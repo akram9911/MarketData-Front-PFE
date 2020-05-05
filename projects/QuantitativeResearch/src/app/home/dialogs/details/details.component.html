@@ -1,0 +1,100 @@
+<div mat-dialog-title class="form-title">Request details</div>
+<div class="modal-container">
+  <table class="table table-hover">
+    <tr>
+      <td><b>Title</b></td>
+      <td>{{ demande?.Title }}</td>
+    </tr>
+    <tr>
+      <td><b>Description</b></td>
+      <td><div [innerHTML]="escapeBreakline(demande?.Subject)"></div></td>
+    </tr>
+    <tr>
+      <td><b>Priority</b></td>
+      <td>{{ demande?.EmergencyLevel.Label }}</td>
+    </tr>
+    <tr>
+      <td><b>Type of ticket</b></td>
+      <td>{{ demande?.TicketType?.DisplayName }}</td>
+    </tr>
+    <tr>
+      <td><b>Creator</b></td>
+      <td>{{ demande?.User.Login }}</td>
+    </tr>
+    <tr>
+      <td><b>Direction</b></td>
+      <td>{{ demande?.Direction }}</td>
+    </tr>
+    <tr>
+      <td><b>Request type</b></td>
+      <td>{{ demande?.RequestType.Name }}</td>
+    </tr>
+    <tr>
+      <td><b>Statut</b></td>
+      <td>{{ demande?.Status.Name }}</td>
+    </tr>
+    <tr *ngIf="show">
+      <td><b>Category</b></td>
+      <td>{{ demande?.Project.Name }}</td>
+    </tr>
+    <tr *ngIf="show">
+      <td><b>Project</b></td>
+      <td>{{ demande?.ProjectType.TypeName }}</td>
+    </tr>
+    <tr *ngIf="!show">
+      <td><b>Quantitative research type </b></td>
+      <td>{{ demande?.QuantitativeResearchType.Label }}</td>
+    </tr>
+    <tr *ngIf="showAttachment">
+      <td><b>Files</b></td>
+      <td>
+        <mat-chip-list>
+          <mat-chip
+            (click)="downloadFile(pj)"
+            *ngFor="let pj of Attachments"
+            matTooltip=" {{ pj.Descriptive || '(Aucune description)' }}"
+          >
+            <mat-icon>attach_file</mat-icon>
+            {{ pj.Name || "()" }}
+          </mat-chip>
+        </mat-chip-list>
+      </td>
+    </tr>
+  </table>
+
+  <div *ngIf="showResponse">
+    <h5>Responses</h5>
+    <hr />
+  <div *ngFor="let f of Responses">
+    <mat-accordion>
+      <mat-expansion-panel >
+        <mat-expansion-panel-header style="background-color:rgb(236, 243, 237);">
+          <mat-panel-title>
+            <B>{{ f.Title}}</B>
+          </mat-panel-title>
+          <mat-panel-description>
+            <div style="margin-left: auto;">
+            <div><B>{{ f.User.Login}}</B></div>
+               {{ f.CreatedOn | date: 'dd/MM/yyyy hh:mm a' }}
+            </div>
+          </mat-panel-description>
+        </mat-expansion-panel-header>
+    
+       <div [innerHTML]="escapeBreakline(f?.Subject)"></div>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+</div>
+
+
+
+
+
+
+  <hr />
+  <div mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="onNoClick()" tabindex="-1">
+      Cancel
+    </button>
+  </div>
+</div>

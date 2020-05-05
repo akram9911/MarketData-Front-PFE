@@ -1,0 +1,274 @@
+import { Injectable } from '@angular/core';
+import { ApiService } from 'src/app/core/services/api.service';
+import { BasicModel } from '../../common/models/basic-model.model';
+import { environment } from 'src/environments/environment';
+import { DatePipe } from '@angular/common';
+import { HttpClient, HttpResponse } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import * as Routes from "src/app/core/common/routes";
+
+@Injectable({
+  providedIn: 'root'
+})
+export class BasicService extends ApiService<BasicModel>{
+
+  class_endpoint : string  = ""
+
+  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+    super(http, datePipe);
+    this.api_url = environment.REFERENTIAL_API_URL;
+  }
+
+  public GetPagedList(
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<BasicModel[]>> {
+    return super.getPagedList(
+      this.class_endpoint + "?pageNo=" + pageNo + "&pageSize=" + pageSize
+    );
+  }
+
+  public Count(): Observable<number> {
+    return super.count(this.class_endpoint + Routes.api_count_suffix);
+  }
+
+  public getAll() : Observable<BasicModel[]>{
+    return super.getList(this.class_endpoint)
+  }
+
+  public GetById(id : number) : Observable<BasicModel>{
+    return super.get(this.class_endpoint + id + "/2");
+  }
+  public GetByShortName(shortName : string) : Observable<BasicModel>{
+    return super.get(this.class_endpoint + `?shortName=${shortName}`);
+  }
+
+  public Add(model: BasicModel): Observable<BasicModel> {
+    return this.post(this.class_endpoint, model);
+  }
+
+  public Update(id: number, model: BasicModel): Observable<any> {
+    return this.put(this.class_endpoint + id, {"ShortName" : model.ShortName , "Description"  : model.Description});
+  }
+
+  public Delete(id : number): Observable<any> {
+    return this.delete(this.class_endpoint + id);
+  }
+}
+
+/**
+ * Conventions
+ */
+@Injectable({
+  providedIn: 'root'
+})
+export class CalendarService extends BasicService{
+  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_calendars_prefix
+  }
+
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class FrequencyService extends BasicService{
+  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_frequencies_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class DateRollingService extends BasicService{
+  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_date_rollings_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class DayCountService extends BasicService{
+  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_day_counts_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class DayTypeService extends BasicService{
+  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_day_types_prefix
+  }
+}
+
+
+/**
+ * Commun services
+ */
+@Injectable({
+  providedIn: 'root'
+})
+export class AssetClassesService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_asset_classes_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class BondSubClassService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_bond_classes_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class FormsService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_forms_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class EquityClassesService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_equity_classes_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class EquityTypesService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_equity_types_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class CountriesService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_countries_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class CurrenciesService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_currencies_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class SectorsService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_sectors_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class SenioritiesService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_seniorities_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class IndexationsService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_indexations_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class ModesService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_modes_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class AmortizationModesService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_amortization_modes_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class CorpActionTypesService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_corp_action_types_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class SwiftCodesService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_swift_codes_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class OptionStylesService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_option_styles_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class SettlementsService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_settlements_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class QuotationModesService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_quotation_modes_prefix
+  }
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class StockExchangeService extends BasicService{
+  constructor(protected http : HttpClient, protected datePipe : DatePipe){
+    super(http, datePipe);
+    this.class_endpoint = Routes.api_stock_exchange_prefix
+  }
+}

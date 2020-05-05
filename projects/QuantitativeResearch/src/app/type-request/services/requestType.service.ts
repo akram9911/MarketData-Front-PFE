@@ -1,0 +1,57 @@
+import { Injectable } from "@angular/core";
+import { ApiService } from "src/app/core/services/api.service";
+import { RequestType } from "../models/requestType.model";
+import { HttpClient, HttpResponse } from "@angular/common/http";
+import { DatePipe } from "@angular/common";
+import { environment } from "src/environments/environment";
+import { Observable } from "rxjs";
+import * as Routes from "src/app/core/common/routes";
+
+@Injectable({
+  providedIn: "root"
+})
+export class RequestTypeService extends ApiService<RequestType> {
+  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe);
+    this.api_url = environment.QR_API_URL;
+  }
+
+  public GetById(id: number): Observable<RequestType> {
+    return super.get(Routes.api_type_request_prefix + id);
+  }
+
+  public GetAll(): Observable<RequestType[]> {
+    return super.getList(Routes.api_type_request_prefix);
+  }
+
+  public Add(element: RequestType): Observable<RequestType> {
+    return this.post(Routes.api_type_request_prefix, element);
+  }
+
+  public Update(id: number, element: RequestType): Observable<any> {
+    return this.put(Routes.api_type_request_prefix + id, element);
+  }
+
+  public Delete(id: number): Observable<any> {
+    return this.delete(Routes.api_type_request_prefix + id);
+  }
+
+  public GetPagedList(
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<RequestType[]>> {
+    return super.getPagedList(
+      Routes.api_type_request_prefix +
+        "?pageNo=" +
+        pageNo +
+        "&pageSize=" +
+        pageSize
+    );
+  }
+
+  public Count(): Observable<number> {
+    return super.count(
+      Routes.api_type_request_prefix + Routes.api_count_suffix
+    );
+  }
+}

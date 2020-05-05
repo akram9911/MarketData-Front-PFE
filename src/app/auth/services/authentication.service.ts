@@ -1,0 +1,128 @@
+import { Injectable } from "@angular/core";
+import { LocalUser } from "../models/user.model";
+import { Observable, BehaviorSubject, empty, of } from "rxjs";
+import { HttpClient, HttpHeaders } from "@angular/common/http";
+import * as Routes from "src/app/core/common/routes";
+import { environment } from "src/environments/environment";
+import { map, tap, catchError } from "rxjs/operators";
+import * as moment from "moment";
+import { SecurityClaimService } from "projects/Security/src/app/security-claims/services/security-claim.service";
+import { Router } from '@angular/router';
+import { AccountService } from 'projects/Security/src/app/users/services/account.service';
+
+@Injectable({
+  providedIn: "root"
+})
+export class AuthenticationService {
+  private currentUserSubject: BehaviorSubject<LocalUser>;
+  public currentUser: Observable<LocalUser>;
+
+  constructor(
+    private http: HttpClient,
+    private _claimService: SecurityClaimService,
+    private _accountServiec: AccountService,
+    private router : Router
+  ) {
+    this.currentUserSubject = new BehaviorSubject<LocalUser>(
+      JSON.parse(localStorage.getItem("currentUser"))
+    );
+    this.currentUser = this.currentUserSubject.asObservable();
+  }
+
+  public get currentUserValue(): LocalUser {
+    return this.currentUserSubject.value;
+  }
+
+  public login(username, password, ad : boolean) {
+    let custom_headers = new HttpHeaders({
+      "Content-Type": "application/x-www-form-urlencoded"
+    });
+    let grant_type = "password";
+    let body = `username=${username}&password=${password}&grant_type=${grant_type}`;
+
+    return this.http
+      .post<any>(
+        `${environment.SECURITY_API_URL}${ad ? Routes.api_adtoken_prefix :  Routes.api_token_prefix}`,
+        body,
+        { headers: custom_headers }
+      )
+      .pipe(
+        map(res => {
+          // store user details and jwt token in local storage to keep user logged in between page refreshes
+          return res;
+        })
+      );
+  }
+
+  logout() {
+    // remove user from local storage and set current user to null
+    localStorage.removeItem("currentUser");
+    this.currentUserSubject.next(null);
+    this.router.navigateByUrl('')
+  }
+
+  updateClaims(userId: number) {
+    return this._accountServiec.GetCurrentUserClaims().pipe(
+      map(claims => {
+        let u = this.currentUserValue;
+        u.claims = claims;
+        localStorage.setItem("currentUser", JSON.stringify(u));
+        this.currentUserSubject.next(u);
+        return u;
+      }),
+      catchError((err,caught) => {
+        let u = this.currentUserValue;
+        u.claims = [];
+        localStorage.setItem("currentUser", JSON.stringify(u));
+        this.currentUserSubject.next(u);
+        return of(1)
+      })
+    )
+  }
+
+  accountInfo(tokenObj: any, ad : boolean): Observable<LocalUser> {
+    let custom_headers = new HttpHeaders({
+      Authorization: `Bearer ${tokenObj.access_token}`
+    });
+    return this.http
+      .get<any>(
+        `${environment.SECURITY_API_URL}${Routes.api_account_info_prefix}`,
+        {
+          headers: custom_headers
+        }
+      )
+      .pipe(
+        map(user => {
+          let u = new LocalUser();
+          u.Id = user.Id;
+          u.firstName = user.FirstName;
+          u.lastName = user.LastName;
+          u.username = user.UserName;
+          u.email = user.Email;
+          u.token = tokenObj.access_token;
+          u.refreshToken = tokenObj.refresh_token;
+          u.expiresIn = moment().add(tokenObj.expires_in, "seconds");
+          u.AD  = ad
+
+          localStorage.setItem("currentUser", JSON.stringify(u));
+          this.currentUserSubject.next(u);
+          return u;
+        })
+      );
+  }
+
+  refreshToken() {
+    let user = this.currentUserValue;
+    let custom_headers = new HttpHeaders({
+      "Content-Type": "application/x-www-form-urlencoded"
+    });
+    let body = `refresh_token=${user.refreshToken}&client_id=PlatformWeb&grant_type=refresh_token`;
+    return this.http
+      .post<any>(
+        `${environment.SECURITY_API_URL}${Routes.api_token_prefix}`,
+        body,
+        { headers: custom_headers }
+      )
+
+  }
+}

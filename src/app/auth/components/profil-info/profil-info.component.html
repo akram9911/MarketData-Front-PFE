@@ -1,0 +1,77 @@
+<div>
+  <div class="form-title">Profile Informations</div>
+  <table class="table">
+    <tr>
+      <th>First Name</th>
+      <td>{{ connectedUser.firstName }}</td>
+    </tr>
+    <tr>
+      <th>Last Name</th>
+      <td>{{ connectedUser.lastName }}</td>
+    </tr>
+    <tr>
+      <th>Email</th>
+      <td>{{ connectedUser.email }}</td>
+    </tr>
+    <tr>
+      <th>UserName</th>
+      <td>{{ connectedUser.username }}</td>
+    </tr>
+    <tr>
+      <th>Password</th>
+      <td>*******</td>
+    </tr>
+    <tr>
+      <td colspan="2">
+        <b>Access rights</b>
+        <br />
+        <br />
+        <table
+          class="table table-striped"
+          *ngIf="groupedProjects.length > 0"
+          style="text-align: center;"
+        >
+          <thead class="thead-dark">
+            <tr>
+              <th colspan="2" style="background-color: transparent;border-color: transparent;">
+                &nbsp;
+              </th>
+              <th colspan="3" style="text-align: center;">
+                Operations
+              </th>
+            </tr>
+            <tr>
+              <th>Project</th>
+              <th>Module</th>
+              <th *ngFor="let co of claimOps">
+                {{ co.Name }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of groupedProjects">
+              <td>
+                {{ item.Project }}
+              </td>
+              <td>
+                {{ item.Area }}
+              </td>
+              <td *ngFor="let co of claimOps">
+                <mat-icon *ngIf="containsRight(item.Claims, co.Id)"
+                  >done</mat-icon
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <ng-container *ngIf="groupedProjects.length == 0">
+          <div class="no-data-info">
+            <br />
+            <mat-icon>info</mat-icon>
+            <h3>No access right</h3>
+          </div>
+        </ng-container>
+      </td>
+    </tr>
+  </table>
+</div>

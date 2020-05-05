@@ -1,0 +1,129 @@
+<div class="modal-container">
+    <div mat-dialog-title class="form-title">New request</div>
+    <form class="mat-dialog-content" (ngSubmit)="submit()" #formControl ="ngForm" enctype="multipart/form-data">
+      <div class="form">
+        <mat-form-field color="accent">
+            <input
+                matInput
+                placeholder="Title"
+                [(ngModel)]="r.Title"
+                name="Title"
+                required
+            />
+        </mat-form-field>
+        <mat-form-field color="accent">
+            <input
+                matInput
+                placeholder="Direction"
+                [(ngModel)]="r.Direction"
+                name="Direction"
+                required
+            />
+        </mat-form-field>
+        <mat-form-field color="accent">
+                <mat-select color="accent" placeholder="Type of ticket" [(ngModel)]="r.TicketTypeID" name="Type of ticket">
+                    <mat-option *ngFor="let E of ticketTypes" [value]="E.ID">
+                        {{E.DisplayName}}
+                      </mat-option>
+                    </mat-select>
+            </mat-form-field>
+        <mat-form-field color="accent">
+                <mat-select color="accent" placeholder="Priority" [(ngModel)]="r.EmergencyLevelID" name="Priority">
+                    <mat-option *ngFor="let E of emergencyLevels" [value]="E.ID">
+                        {{E.Label}}
+                      </mat-option>
+                    </mat-select>
+            </mat-form-field>
+        <mat-form-field color="accent">
+            <mat-select color="accent" placeholder="Request type" [(ngModel)]="r.RequestTypeID" name="Request type">
+                <mat-option *ngFor="let t of typeRequests" [value]="t.ID">
+                    {{t.Name}}
+                    </mat-option>
+            </mat-select>
+        </mat-form-field>
+         
+        <mat-form-field color="accent" *ngIf="r.RequestTypeID === 1" >
+            <mat-select color="accent" placeholder="Category" (selectionChange)="changeProject()"  [(ngModel)]="r.ProjectID" name="Category">
+                <mat-option *ngFor="let s of projects" [value]="s.ID" >
+                    {{s.Name}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field color="accent" *ngIf="r.RequestTypeID === 2" >
+            <mat-select color="accent" placeholder="Quantitative research type" [(ngModel)]="r.QuantitativeResearchTypeID" name="Quantitative research type">
+                <mat-option *ngFor="let s of typeResearchs" [value]="s.ID">
+                    {{s.Label}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field color="accent" *ngIf="r.RequestTypeID === 1">
+            <mat-select color="accent" placeholder="Project" [(ngModel)]="r.ProjectTypeID" name="Project">
+                <mat-option *ngFor="let tp of selectedProjectTypes" [value]="tp.ID">
+                    {{tp.TypeName}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field color="accent">
+            <textarea
+                matInput
+                placeholder="Summary"
+                [(ngModel)]="r.Subject"
+                name="Summary"
+                style="min-height: 70px;"
+            ></textarea>
+        </mat-form-field>    
+        
+        <mat-card class="example-card" style="margin: 1em; background-color: rgb(245, 238, 238)">
+                <mat-card-header>
+                  <h2>Upload files</h2>
+                </mat-card-header>
+                <mat-card-content>
+                        <input type="file" name="file"  (change)="onSelectFile($event)" #fileInput style="display: none" enctype="multipart/form-data">
+                        <mat-form-field >
+                            <input matInput name="filename" [value]="file?.name" placeholder="File" readonly>
+                        </mat-form-field>
+                        <button type="button" mat-raised-button (click)="selectFile()">Select file</button>
+                    <br/>
+                        <mat-form-field >
+                            <input matInput name="Description" [(ngModel)]="description" placeholder="File description">
+                        </mat-form-field>
+                        <button type="button" mat-raised-button (click)="AddFile()" [disabled]="!(file?.name && description)">Add</button>
+                </mat-card-content>
+        </mat-card>
+        <table class="table table-hover">
+            <tr *ngIf="show">
+                <th>Name</th>
+                <th>Description</th>
+                <th>Type</th>
+                <th>Operations</th>
+            </tr>
+            <tr *ngFor="let f of r.Attachments">
+                <td>
+                    {{f.Name}}
+                </td>
+                <td>
+                        {{f.Descriptive}}
+                    </td>
+                <td>
+                        {{f.ContentType}}
+                    </td>
+               
+                    <td>
+                        <mat-button mat-stroked-button (click)="deleteFile(f)">
+                            <mat-icon>delete</mat-icon>
+                        </mat-button>
+                    </td>
+            </tr>
+        </table>
+      </div>
+      <hr>
+      <div mat-dialog-actions align="end">
+        <button mat-button [type]="submit" [disabled]="!formControl.valid">
+          Apply
+        </button>
+        <button mat-button type="button" (click)="onNoClick()" tabindex="-1">Cancel</button>
+      </div>
+    </form>
+  </div>
+  

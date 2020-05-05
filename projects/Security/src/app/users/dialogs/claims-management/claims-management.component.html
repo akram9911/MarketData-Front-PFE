@@ -1,0 +1,79 @@
+<div class="alert alert-danger" *ngIf="errors"></div>
+<div class="row">
+  <div class="col-10">
+    <mat-form-field color="primary">
+      <mat-select
+        placeholder="Security Claims"
+        [(ngModel)]="selectedClaims"
+        name="selectedClaims"
+        multiple
+      >
+        <mat-option *ngFor="let d of allClaims" [value]="d.Id">
+          <div class="row">
+            <div class="col-4">
+              Project : <b>{{ d.ClaimProject?.Name }}</b
+              ><br />
+              Module : <b>{{ d.ClaimArea?.Name }}</b
+              ><br />
+              Operation : <b>{{ d.ClaimOperation?.Name }}</b
+              ><br />
+            </div>
+            <div class="col">
+              <mat-chip-list>
+                <mat-chip *ngFor="let item of d.Datas">
+                  {{ item.Key + " - " + item.Value }}
+                </mat-chip>
+              </mat-chip-list>
+            </div>
+          </div>
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <div class="col-2">
+    <button mat-fab (click)="AddClaims()" color="primary">
+      <mat-icon>done_all</mat-icon>
+    </button>
+  </div>
+</div>
+<table class="table table-hover table-striped">
+  <thead>
+    <th>ID</th>
+    <th>Project</th>
+    <th>Area</th>
+    <th>Operation</th>
+    <th>Datas</th>
+  </thead>
+  <tbody>
+    <tr *ngFor="let c of claims">
+      <td>
+        <b>{{ c.Id }}</b>
+      </td>
+      <td>{{ c.ClaimProject?.Name }}</td>
+      <td>{{ c.ClaimArea?.Name }}</td>
+      <td>{{ c.ClaimOperation?.Name }}</td>
+      <td>
+        <button
+          mat-stroked-button
+          type="button"
+          placement="bottom"
+          [ngbPopover]="popContent"
+          popoverTitle="Datas"
+          *ngIf="c.Datas.length > 0"
+        >
+          Show Data
+        </button>
+        <ng-template #popContent>
+          <ul class="list-group">
+            <li class="list-group-item" *ngFor="let d of c.Datas">
+              {{ d.Key }} - {{ d.Value }}
+            </li>
+          </ul>
+        </ng-template>
+      </td>
+      <td>
+        <mat-icon (click)="DeleteClaim(c)">delete</mat-icon>
+      </td>
+    </tr>
+  </tbody>
+</table>

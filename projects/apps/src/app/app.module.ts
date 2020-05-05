@@ -1,0 +1,53 @@
+import { BrowserModule } from '@angular/platform-browser';
+import { NgModule, ModuleWithProviders, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+import { HomeComponent } from './home/home.component';
+import { DealCheckComponent } from './deal-check/deal-check.component';
+import { AngularMaterialModule } from 'src/app/angular-material.module';
+import { CoreModule } from 'src/app/core/core.module';
+import { CommonModule } from '@angular/common';
+import { SidebarComponent } from './sidebar/sidebar.component';
+import { MatTableExporterModule } from 'mat-table-exporter';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { FormsModule } from '@angular/forms';
+
+import { PushNotificationsModule } from 'ng-push'; //import the module
+
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    HomeComponent,
+    DealCheckComponent,
+    SidebarComponent
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    CoreModule,
+    BrowserAnimationsModule,
+    PushNotificationsModule,
+    CommonModule,
+    MatTableExporterModule,
+    FormsModule
+  ],
+  providers: [],
+  bootstrap: [AppComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+
+})
+export class AppModule { }
+
+
+
+@NgModule({})
+export class AppsSharedModule {
+  static forRoot(): ModuleWithProviders {
+    return {
+      ngModule: AppModule,
+      providers: []
+    };
+  }
+}

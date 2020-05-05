@@ -1,0 +1,18 @@
+<div class="modal-container">
+  <div mat-dialog-title class="form-title">Details</div>
+  <table class="table table-hover">
+    <tr>
+      <td><b>Type</b></td>
+      <td>{{ data.element.DisplayName }}</td>
+    </tr>
+    <tr *ngIf="data.columns.indexOf('CreatedOn') > -1">
+      <td>Date de création</td>
+      <td>{{ data.element.CreatedOn | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+    </tr>
+  </table>
+
+  <br />
+  <div mat-dialog-actions align="end">
+    <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+  </div>
+</div>

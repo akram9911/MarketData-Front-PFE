@@ -1,0 +1,160 @@
+<div>
+  <div class="header-area">
+    <h3>Pricing Data Dashboard</h3>
+    <div class="row kpis">
+      <div class="col-4">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>{{ successfulJobs.length }}</mat-card-title>
+            <mat-card-subtitle>Successful Jobs</mat-card-subtitle>
+            <div class="icon-wrapper">
+              <mat-icon>done_all</mat-icon>
+            </div>
+          </mat-card-header>
+        </mat-card>
+
+      </div>
+      <div class="col-4">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>{{ failedJobs.length }}</mat-card-title>
+            <mat-card-subtitle>Failed Jobs</mat-card-subtitle>
+            <div class="icon-wrapper red">
+              <mat-icon>warning</mat-icon>
+            </div>
+          </mat-card-header>
+        </mat-card>
+
+
+      </div>
+    </div>
+  </div>
+  <div class="row content-area">
+    <div class="col-md-6">
+      <mat-card class="dashboard-card">
+        <mat-card-header>
+          <mat-card-title>
+            <a
+              [routerLink]="[
+                '',
+                { outlets: { primary: 'pricing-data/funding-curve' } }
+              ]"
+            >
+              Funding Curve
+            </a>
+          </mat-card-title>
+          <mat-card-subtitle>
+            {{ fundingCurveTradeDate | date: "dd/MM/yyyy" }}
+          </mat-card-subtitle>
+          <span class="spacer"></span>
+          <mat-select
+            [(ngModel)]="currency"
+            (ngModelChange)="populateFundingCurveData()"
+          >
+            <mat-option value="MAD">
+              <div class="currency-flag currency-flag-mad"></div>
+              MAD
+            </mat-option>
+            <mat-option value="EUR">
+              <div class="currency-flag currency-flag-eur"></div>
+              EUR
+            </mat-option>
+            <mat-option value="USD">
+              <div class="currency-flag currency-flag-usd"></div>
+              USD
+            </mat-option>
+          </mat-select>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="no-data-info" *ngIf="series.length == 0">
+            <br />
+            <mat-icon>info</mat-icon>
+            <h3>No data</h3>
+          </div>
+          <ngx-charts-area-chart
+            [results]="series"
+            [gradient]="gradient"
+            [xAxis]="xAxis"
+            [yAxis]="yAxis"
+            [scheme]="colorScheme"
+            [xAxisTicks]="[]"
+            *ngIf="series.length != 0"
+            [autoScale]="scale"
+          >
+            <ng-template #tooltipTemplate let-model="model">
+              <p>{{ model.series }} ● {{ model.name | date: "dd/MM/yyyy" }}</p>
+              <b>{{ model.value }}</b>
+            </ng-template>
+          </ngx-charts-area-chart>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <div class="col-md-6">
+      <mat-card class="dashboard-card">
+        <mat-card-header>
+          <mat-card-title>
+            <a
+              [routerLink]="[
+                '',
+                { outlets: { primary: 'pricing-data/fx-forward' } }
+              ]"
+            >
+              Fx Forward
+            </a>
+          </mat-card-title>
+          <mat-card-subtitle>
+            {{ fxForwardTradedate | date: "dd/MM/yyyy" }}
+          </mat-card-subtitle>
+          <span class="spacer"></span>
+          <mat-select
+            [(ngModel)]="currencyCombo"
+            name="currencyCombo"
+            (ngModelChange)="populateFxForwardData()"
+          >
+            <mat-option *ngFor="let combo of COMBOS" [value]="combo">
+              <div
+                class="currency-flag currency-flag-{{
+                  currenciesMap.get(combo.CC1) | lowercase
+                }}"
+              ></div>
+              <div
+                class="currency-flag currency-flag-{{
+                  currenciesMap.get(combo.CC2) | lowercase
+                }} second-curr"
+              ></div>
+              &nbsp;
+              <span class="combo-text"
+                >{{ currenciesMap.get(combo.CC1) }}/{{
+                  currenciesMap.get(combo.CC2)
+                }}</span
+              >
+            </mat-option>
+          </mat-select>
+        </mat-card-header>
+
+        <mat-card-content>
+          <div class="no-data-info" *ngIf="fxfseries.length == 0">
+            <br />
+            <mat-icon>info</mat-icon>
+            <h3>No data</h3>
+          </div>
+          <ngx-charts-area-chart
+            [results]="fxfseries"
+            [gradient]="gradient"
+            [xAxis]="xAxis"
+            [yAxis]="yAxis"
+            [scheme]="fxfcolorScheme"
+            [xAxisTicks]="xAxisValues"
+            [autoScale]="scale"
+            *ngIf="fxfseries.length != 0"
+          >
+            <ng-template #tooltipTemplate let-model="model">
+              <p>{{ model.series }} ● {{ model.name | date: "dd/MM/yyyy" }}</p>
+              <b>{{ model.value }}</b>
+            </ng-template>
+          </ngx-charts-area-chart>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,368 @@
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>Funding Curve</h3>
+  </mat-toolbar>
+  <div class="head-banner"></div>
+
+  <div class="actions-banner">
+    <button
+      mat-icon-button
+      class="responsive-button"
+      [matMenuTriggerFor]="gopmenu"
+      matTooltip="operations"
+    >
+      <mat-menu #gopmenu="matMenu">
+        <button
+          mat-menu-item
+          (click)="ToggleFilterExpansion()"
+          matTooltip="Filter"
+        >
+          <mat-icon>search</mat-icon>
+          Filter
+        </button>
+        <button mat-menu-item (click)="Add()" matTooltip="Add">
+          <mat-icon>add</mat-icon>
+          Add
+        </button>
+      </mat-menu>
+      <mat-icon>more_vert</mat-icon>
+    </button>
+    <div class="not-responsive">
+      <button
+        mat-fab
+        class="add-button"
+        (click)="ToggleFilterExpansion()"
+        matTooltip="Filter"
+      >
+        <mat-icon>search</mat-icon>
+      </button>
+      &nbsp;
+      <button
+        mat-fab
+        class="add-button"
+        (click)="ToggleGraph()"
+        matTooltip="Analytics"
+      >
+        <mat-icon>timeline</mat-icon>
+      </button>
+      &nbsp;
+      <button
+        mat-fab
+        class="add-button"
+        [matMenuTriggerFor]="menu"
+        matTooltip="Export"
+      >
+        <mat-menu #menu="matMenu">
+          <button
+            mat-menu-item
+            (click)="
+              exporter.exportTable(exportTypes.XLS, {
+                fileName: 'FundingCurve' + currency
+              })
+            "
+          >
+            <i class="fa fa-file-excel"></i> Excel
+          </button>
+          <button
+            mat-menu-item
+            (click)="
+              exporter.exportTable(exportTypes.CSV, {
+                fileName: 'FundingCurve' + currency
+              })
+            "
+          >
+            <i class="fa fa-file-csv"></i> CSV
+          </button>
+        </mat-menu>
+        <mat-icon>cloud_download</mat-icon>
+      </button>
+      &nbsp;
+      <button mat-fab class="add-button" (click)="Add()" matTooltip="Add">
+        <mat-icon>add</mat-icon>
+      </button>
+      &nbsp;
+    </div>
+  </div>
+
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <br />
+      <div class="row">
+        <mat-form-field class="col">
+          <mat-select
+            [(ngModel)]="currency"
+            name="currency"
+            (ngModelChange)="changeCurrencySelection()"
+          >
+            <mat-option
+              *ngFor="let c of currencies | enumToArray"
+              [value]="c.index"
+            >
+              <div
+                class="currency-flag currency-flag-{{ c.name | lowercase }}"
+              ></div>
+              {{ c.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field class="col-6">
+          <input
+            matInput
+            [matDatepicker]="StartTradeDate"
+            (focus)="StartTradeDate.open()"
+            placeholder="Start Trade Date"
+            name="StartTradeDate"
+            [(ngModel)]="searchCriteria.tradeDateStart"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="StartTradeDate"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #StartTradeDate></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field class="col-6">
+          <input
+            matInput
+            [matDatepicker]="EndTradeDate"
+            (focus)="EndTradeDate.open()"
+            placeholder="End Trade Date"
+            name="EndTradeDate"
+            [(ngModel)]="searchCriteria.tradeDateEnd"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="EndTradeDate"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #EndTradeDate></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="row ">
+        <div class="col">
+          <button
+            mat-flat-button
+            class="float-right"
+            color="primary"
+            (click)="Search(null)"
+          >
+            <mat-icon>search</mat-icon> Search
+          </button>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="GExpanded" class="expansion-area">
+      <div class="row justify-content-md-center">
+        <div class="col col-10">
+          <div *ngIf="series.length > 0" style="height:100%">
+            <h4 class="chart-header">
+              Funding Curve Analysis
+              <mat-slide-toggle
+                color="primary"
+                (change)="ToggleSeries()"
+                [disabled]="SeriesDisabled"
+                [checked]="rateChecked"
+                >{{ SelectedSeries }}</mat-slide-toggle
+              >
+            </h4>
+            <ngx-charts-line-chart
+              [view]="view"
+              [results]="series"
+              [gradient]="gradient"
+              [xAxis]="xAxis"
+              [yAxis]="yAxis"
+              [scheme]="colorScheme"
+              [xAxisTicks]="xAxisTicks"
+              [timeline]="timeline"
+              (select)="onSelect($event)"
+              [xAxisTickFormatting]="xtickformat"
+              s
+            >
+              <ng-template #tooltipTemplate let-model="model">
+                <p>
+                  {{ model.series }} ● {{ model.name | date: "dd/MM/yyyy" }}
+                </p>
+                <b>{{ model.value }}</b>
+              </ng-template>
+            </ngx-charts-line-chart>
+          </div>
+          <div class="no-data-info" *ngIf="series.length == 0">
+            <br />
+            <mat-icon>info</mat-icon>
+            <h5>No data</h5>
+          </div>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <div class="mat-elevation-z8 table-area">
+    <mat-table
+      mat-table
+      matTableExporter
+      [dataSource]="listData"
+      #exporter="matTableExporter"
+      class="ptf_table_hover"
+      matSort
+      hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
+    >
+      <div class="ptf-loading-shade" *ngIf="isLoadingResults">
+        <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+      </div>
+
+      <ng-container matColumnDef="MaturityDate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Maturity Date
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.MaturityDate | date: "dd/MM/yyyy" }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Rate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Rate
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{ element.Rate }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="DiscountFactor">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Discount Factor
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element.DiscountFactor }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="TradeDate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Trade Date
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element.TradeDate | date: "dd/MM/yyyy" }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="CreatedOn">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Created On
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element.CreatedOn | date: "dd/MM/yyyy HH:mm:ss" }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Operations">
+        <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <button
+            mat-icon-button
+            class="responsive-button"
+            [matMenuTriggerFor]="opmenu"
+            matTooltip="operations"
+          >
+            <mat-menu #opmenu="matMenu">
+              <button
+                matTooltip="Détails"
+                (click)="Details(element)"
+                mat-menu-item
+              >
+                <mat-icon>dehaze</mat-icon>
+                Details
+              </button>
+              <button
+                matTooltip="Auditer"
+                mat-menu-item
+                (click)="Audit(element)"
+              >
+                <mat-icon>history</mat-icon>
+                Audit
+              </button>
+              <button
+                matTooltip="Modifier"
+                mat-menu-item
+                (click)="Edit(element)"
+              >
+                <mat-icon>border_color</mat-icon>
+                Edit
+              </button>
+              <button
+                matTooltip="Supprimer"
+                mat-menu-item
+                (click)="Delete(element)"
+              >
+                <mat-icon>delete_outline</mat-icon>
+                Delete
+              </button>
+            </mat-menu>
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <button
+            matTooltip="Détails"
+            (click)="Details(element)"
+            mat-icon-button
+            class="not-responsive"
+          >
+            <mat-icon>dehaze</mat-icon>
+          </button>
+          <button
+            matTooltip="Auditer"
+            mat-icon-button
+            (click)="Audit(element)"
+            class="not-responsive"
+          >
+            <mat-icon>history</mat-icon>
+          </button>
+          <button
+            matTooltip="Modifier"
+            mat-icon-button
+            (click)="Edit(element)"
+            class="not-responsive"
+          >
+            <mat-icon>border_color</mat-icon>
+          </button>
+          <button
+            matTooltip="Supprimer"
+            mat-icon-button
+            (click)="Delete(element)"
+            class="not-responsive"
+          >
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </mat-cell>
+      </ng-container>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
+
+      <mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        class="hover-element-row"
+      >
+      </mat-row>
+    </mat-table>
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h5>No records</h5>
+      </div>
+    </ng-container>
+    <mat-paginator
+      [length]="length"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="Search($event)"
+      showFirstLastButtons
+    ></mat-paginator>
+  </div>
+</div>

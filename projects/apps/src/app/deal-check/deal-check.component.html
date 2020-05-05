@@ -1,0 +1,712 @@
+<div >
+  <mat-toolbar class="head-banner-controls">
+    <h3>Deal Checker - {{ selectedDate | date: "dd/MM/yyyy" }}</h3>
+    <span class="spacer"></span>
+
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <div class="actions-banner">
+      <button
+      mat-fab
+      class="add-button"
+      matTooltip="Filter"
+      (click)="expanded = !expanded"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+    &nbsp;
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Refresh"
+      (click)="applyFilter(selectedDate)"
+    >
+      <mat-icon>refresh</mat-icon>
+    </button>
+    &nbsp;
+    <button
+      mat-fab
+      class="add-button"
+      [matMenuTriggerFor]="menu"
+      matTooltip="Export"
+    >
+      <mat-menu #menu="matMenu">
+        <button
+          mat-menu-item
+          (click)="
+            exporter.exportTable(exportTypes.XLSX, { fileName: 'Deal_Checker' })
+          "
+        >
+          <i class="fa fa-file-excel"></i> Excel
+        </button>
+        <button
+          mat-menu-item
+          (click)="
+            exporter.exportTable(exportTypes.CSV, { fileName: 'Deal_Checker' })
+          "
+        >
+          <i class="fa fa-file-csv"></i> CSV
+        </button>
+      </mat-menu>
+      <mat-icon>cloud_download</mat-icon>
+    </button>
+  </div>
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <mat-form-field class="expansion-filter-field">
+        <input
+          matInput
+          [matDatepicker]="TradeDate"
+          (focus)="TradeDate.open()"
+          [value]="selectedDate"
+          placeholder="Date"
+          name="Date"
+          (dateChange)="applyFilter($event.target.value)"
+        />
+        <mat-datepicker-toggle
+          matSuffix
+          [for]="TradeDate"
+        ></mat-datepicker-toggle>
+        <mat-datepicker #TradeDate></mat-datepicker>
+      </mat-form-field>
+      <mat-checkbox [(ngModel)]="dealsPending" name="dealsPending" (change)="applyFilter(selectedDate)" color="primary">Inclure Pending Deals</mat-checkbox>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <div class="mat-elevation-z8 table-area">
+    <!-- <mat-tab-group [(selectedIndex)]="selectedTabIndex">
+      <mat-tab label="Positions à risque"> -->
+    <table
+      mat-table
+      [dataSource]="datasource"
+      class="ptf_table_hover"
+      matSort
+      matSortDisableClear
+      matTableExporter
+      #exporter="matTableExporter"
+      multiTemplateDataRows
+      hiddenColumns="['expandedDetail']"
+    >
+      <ng-container matColumnDef="Position_ISIN">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          mat-sort-header="Position_ISIN"
+          class="right-border"
+        >
+          ISIN
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          class="right-border"
+          (click)="collapseLine('position', element)"
+        >
+          <b>{{
+            element.ISIN
+          }}</b>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="Position_Date">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Date
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('position', element)"
+        >
+          {{ element.Position?.Date | date: "dd/MM/yyyy" }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="Position_Quantity">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          mat-sort-header="Position_Quantity"
+        >
+          Position
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('position', element)"
+        >
+          {{ element.Position?.Quantity }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="Position_BondName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Bond Name
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('position', element)"
+        >
+          {{ element.Position?.BondName }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="Position_BondMaturityDate">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          mat-sort-header
+          class="right-border"
+        >
+          Bond Maturity Date
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          class="right-border"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('position', element)"
+        >
+          {{ element.Position?.BondMaturityDate | date: "dd/MM/yyyy" }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="ToDayBondDeal_ISIN">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          ISIN
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('bonddeal', element)"
+        >
+          {{ element.ToDayBondDeal?.ISIN }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="ToDayBondDeal_Quantity">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Qty
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('bonddeal', element)"
+        >
+          {{ element.ToDayBondDeal?.Quantity }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="ToDayBondDeal_ValueDate">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          mat-sort-header
+          class="right-border"
+        >
+          Date
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          class="right-border"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('bonddeal', element)"
+        >
+          {{ element.ToDayBondDeal?.ValueDate | date: "dd/MM/yyyy" }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="CollateralYesterDayRepo_Quantity">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Qty
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('yesterday-repo', element)"
+        >
+          {{ element.CollateralYesterDayRepo?.Quantity }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="CollateralYesterDayRepo_ValueDate">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Date
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('yesterday-repo', element)"
+        >
+          {{ element.CollateralYesterDayRepo?.ValueDate | date: "dd/MM/yyyy" }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="CollateralYesterDayPET_Quantity">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Qty
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('yesterday-pet', element)"
+        >
+          {{ element.CollateralYesterDayPET?.Quantity }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="CollateralYesterDayPET_ValueDate">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          mat-sort-header
+          class="right-border"
+        >
+          Date
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          class="right-border"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('yesterday-pet', element)"
+        >
+          {{ element.CollateralYesterDayPET?.ValueDate | date: "dd/MM/yyyy" }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="TombeesToDayRepo_Quantity">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Qty
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('tombees-repo', element)"
+        >
+          {{ element.TombeesToDayRepo?.Quantity }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="TombeesToDayRepo_ValueDate">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Date
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('tombees-repo', element)"
+        >
+          {{ element.TombeesToDayRepo?.ValueDate | date: "dd/MM/yyyy" }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="TombeesToDayPET_Quantity">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Qty
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('tombees-pet', element)"
+        >
+          {{ element.TombeesToDayPET?.Quantity }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="TombeesToDayPET_ValueDate">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          mat-sort-header
+          class="right-border"
+        >
+          Date
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          class="right-border"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('tombees-pet', element)"
+        >
+          {{ element.TombeesToDayPET?.ValueDate | date: "dd/MM/yyyy" }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="AlleesToDayRepo_Quantity">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Qty
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('allees-repo', element)"
+        >
+          {{ element.AlleesToDayRepo?.Quantity }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="AlleesToDayRepo_ValueDate">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Date
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('allees-repo', element)"
+        >
+          {{ element.AlleesToDayRepo?.ValueDate | date: "dd/MM/yyyy" }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="AlleesToDayPET_Quantity">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Qty
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('allees-pet', element)"
+        >
+          {{ element.AlleesToDayPET?.Quantity }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="AlleesToDayPET_ValueDate">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          mat-sort-header
+          class="right-border"
+        >
+          Date
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          class="right-border"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('allees-pet', element)"
+        >
+          {{ element.AlleesToDayPET?.ValueDate | date: "dd/MM/yyyy" }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="GlobalPosition">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          mat-sort-header
+          class="right-border"
+        >
+          Position Globale
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [ngClass]="{
+            'global-cell-danger': element.GlobalPosition < 0,
+            'global-cell': element.GlobalPosition >= 0
+          }"
+          (click)="collapseLine('future_value', element)"
+        >
+          {{ element.GlobalPosition }}
+          <b *ngIf="element.HasFutureDeals" style="color: red">*</b>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="expandedDetail">
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [attr.colspan]="displayedColumns.length"
+        >
+          <div
+            class="example-element-detail"
+           *ngIf="element == expandedElement"
+          >
+          <div *ngFor="let d of collapsedDetails" class="row collapsed-detail-row" >
+
+              <div class="details-title col-2">
+                  <p>{{ d.Title }}</p>
+                </div>
+
+                <table
+                  mat-table
+                  [dataSource]="d.Data"
+                  class="mat-elevation-z8 details-table col-10"
+                >
+                  <ng-container
+                    [matColumnDef]="column"
+                    *ngFor="let column of d.Columns"
+                  >
+                    <th
+                      mat-header-cell
+                      *matHeaderCellDef
+                      class="secondary-header-color"
+                    >
+                      <span
+                        *ngIf="
+                          detailsTitle == 'Position J-1' && column == 'Quantity';
+                          else content
+                        "
+                        >Position</span
+                      >
+                      <ng-template #content>{{ spacelize(column) }}</ng-template>
+                    </th>
+                    <td
+                      mat-cell
+                      *matCellDef="let element"
+                      style="background-color: whitesmoke"
+                    >
+                      <p *ngIf="isDate(element[column])">
+                        {{ element[column] | date: "dd/MM/yyyy" }}
+                      </p>
+                      <p *ngIf="!isDate(element[column])">{{ element[column] }}</p>
+                    </td>
+                  </ng-container>
+
+                  <tr
+                    mat-header-row
+                    *matHeaderRowDef="d.Columns"
+                  ></tr>
+                  <tr
+                    mat-row
+                    *matRowDef="let row; columns: d.Columns"
+                  ></tr>
+                </table>
+
+          </div>
+
+          </div>
+        </td>
+      </ng-container>
+
+      <!--Primary header-->
+      <ng-container matColumnDef="Position">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          colspan="5"
+          style="background-color: lightblue; "
+          class="right-border"
+        >
+          <p>Position J-1</p>
+        </th>
+      </ng-container>
+      <ng-container matColumnDef="ToDayBondDeal">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          colspan="2"
+          style="background-color: lightblue;"
+          class="right-border"
+        >
+          <p>Deals du jour</p>
+        </th>
+      </ng-container>
+      <ng-container matColumnDef="CollateralYesterDayRepo">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          colspan="2"
+          style="background-color: lightblue;"
+          class="primary-header-p"
+        >
+          <p>Position Collateral J-1 <br />Repo</p>
+        </th>
+      </ng-container>
+      <ng-container matColumnDef="CollateralYesterDayPET">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          colspan="2"
+          style="background-color: lightblue;"
+          class="right-border"
+        >
+          <p>
+            Position J-1 <br />
+            P/E Titres
+          </p>
+        </th>
+      </ng-container>
+      <ng-container matColumnDef="TombeesToDayRepo">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          colspan="2"
+          style="background-color: lightblue;"
+          class="primary-header-p"
+        >
+          <p>
+            Tombées du jour <br />
+            Repo
+          </p>
+        </th>
+      </ng-container>
+      <ng-container matColumnDef="TombeesToDayPET">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          colspan="2"
+          style="background-color: lightblue;"
+          class="right-border"
+        >
+          <p>
+            Tombées du jour <br />
+            P/E Titres
+          </p>
+        </th>
+      </ng-container>
+      <ng-container matColumnDef="AlleesToDayRepo">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          colspan="2"
+          style="background-color: lightblue;"
+          class="primary-header-p"
+        >
+          <p>
+            Opérations du jour <br />
+            Repo
+          </p>
+        </th>
+      </ng-container>
+      <ng-container matColumnDef="AlleesToDayPET">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          colspan="2"
+          style="background-color: lightblue;"
+          class="right-border"
+        >
+          <p>
+            Opérations du jour <br />
+            P/E Titres
+          </p>
+        </th>
+      </ng-container>
+      <ng-container matColumnDef="void">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          colspan="2"
+          style="background-color: lightblue;"
+          class="right-border"
+        >
+          <p style="margin-bottom: 0"><mat-icon class="position-global-icon">done_all</mat-icon></p>
+          <i><b style="color: red">*</b> Sous réserve <br>de prochaines opérations</i>
+        </th>
+      </ng-container>
+
+      <tr
+        mat-header-row
+        *matHeaderRowDef="
+          [
+            'Position',
+            'ToDayBondDeal',
+            'CollateralYesterDayRepo',
+            'CollateralYesterDayPET',
+            'TombeesToDayRepo',
+            'TombeesToDayPET',
+            'AlleesToDayRepo',
+            'AlleesToDayPET',
+            'void'
+          ];
+          sticky: true
+        "
+        class="second-header"
+      ></tr>
+      <tr
+        mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+        class="primary-header"
+      ></tr>
+
+      <tr
+        mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        class="hover-element-row"
+        [class.example-expanded-row]="expandedElement === row"
+      ></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: ['expandedDetail']"
+        class="example-detail-row"
+      ></tr>
+    </table>
+
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h3>No records</h3>
+      </div>
+    </ng-container>
+    <!-- </mat-tab>
+
+    </mat-tab-group> -->
+  </div>
+</div>

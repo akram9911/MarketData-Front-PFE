@@ -1,0 +1,76 @@
+<div class="modal-container">
+  <div mat-dialog-title class="form-title">
+    Edit Funding Curve {{ currenciesMap.get(data.currency) }}
+  </div>
+
+  <form class="mat-dialog-content" (ngSubmit)="submit()" #formControl="ngForm">
+    <div class="form" *ngIf="data.columns.indexOf('DiscountFactor') > -1">
+      <mat-form-field color="accent" class="ptf-input">
+        <input
+          matInput
+          placeholder="DiscountFactor"
+          [(ngModel)]="data.element.DiscountFactor"
+          name="DiscountFactor"
+          required
+        />
+      </mat-form-field>
+    </div>
+
+    <div class="form">
+      <mat-form-field color="accent" class="ptf-input">
+        <input
+          matInput
+          [matDatepicker]="TradeDate"
+          (focus)="TradeDate.open()"
+          placeholder="TradeDate"
+          [(ngModel)]="data.element.TradeDate"
+          name="TradeDate"
+          required
+        />
+        <mat-datepicker-toggle
+          matSuffix
+          [for]="TradeDate"
+        ></mat-datepicker-toggle>
+        <mat-datepicker #TradeDate></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <div class="form">
+      <mat-form-field color="accent">
+        <input
+          matInput
+          [matDatepicker]="MaturityDate"
+          (focus)="MaturityDate.open()"
+          placeholder="MaturityDate"
+          [(ngModel)]="data.element.MaturityDate"
+          name="MaturityDate"
+          required
+        />
+        <mat-datepicker-toggle
+          matSuffix
+          [for]="MaturityDate"
+        ></mat-datepicker-toggle>
+        <mat-datepicker #MaturityDate></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <div class="form">
+      <mat-form-field color="accent">
+        <input
+          matInput
+          placeholder="Rate"
+          [(ngModel)]="data.element.Rate"
+          name="Rate"
+          required
+        />
+      </mat-form-field>
+    </div>
+
+    <div mat-dialog-actions align="end">
+      <button mat-button [type]="submit" [disabled]="!formControl.valid">
+        Save
+      </button>
+      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+    </div>
+  </form>
+</div>

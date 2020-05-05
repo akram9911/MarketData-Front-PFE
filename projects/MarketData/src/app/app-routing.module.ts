@@ -1,0 +1,78 @@
+import { NgModule } from "@angular/core";
+import { Routes, RouterModule } from "@angular/router";
+import { HomeComponent } from "./home/home.component";
+import { SidebarComponent } from "./sidebar/sidebar.component";
+import { ConfigurationComponent } from "./configuration/configuration.component";
+import { RatesComponent } from "./rates/rates.component";
+import { EquityComponent } from "./equity/equity.component";
+import { ForexComponent } from "./forex/forex.component";
+import { BondComponent } from "./bond/bond.component";
+import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
+import { JobsComponent } from './jobs/jobs.component';
+import { FieldMappingService } from './field-mapping/services/field-mapping.service';
+import { FieldMappingComponent } from './field-mapping/field-mapping.component';
+import { TransactionCurveSourceApiComponent } from './transaction-curve-source-api/transaction-curve-source-api.component';
+import { HelpComponent } from './help/help.component';
+
+const routes: Routes = [
+  {
+    path: "market-data/home",
+    component: HomeComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "market-data-sidebar",
+    component: SidebarComponent
+  },
+  {
+    path: "market-data/configuration",
+    component: ConfigurationComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "market-data/rates/:curveType",
+    component: RatesComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "market-data/equities/:type",
+    component: EquityComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "market-data/forex/:type",
+    component: ForexComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "market-data/bond",
+    component: BondComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "market-data/jobs",
+    component: JobsComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "market-data/dss-fields",
+    component: FieldMappingComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "market-data/transaction-curve-source-api",
+    component: TransactionCurveSourceApiComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "market-data/help",
+    component: HelpComponent,
+    canActivate: [AuthGuard]
+  }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule {}

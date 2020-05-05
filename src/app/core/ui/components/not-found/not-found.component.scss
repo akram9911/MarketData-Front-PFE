@@ -1,0 +1,23 @@
+.container-layout{
+  background: rgb(18, 116, 128);
+  background: linear-gradient(
+    90deg,
+    rgba(18, 116, 128, 1) 0%,
+    rgba(18, 116, 128, 1) 33%,
+    rgba(27, 177, 195, 0.8687850140056023) 100%
+  );
+  padding : 10% 0;
+  height: 100%;
+  text-align: center;
+}
+
+.lead-title{
+  font-size: 110px;
+  font-weight: 600;
+  color: white;
+}
+h5{
+  font-size: 1.25rem;
+    text-transform: uppercase;
+    color: white;
+}

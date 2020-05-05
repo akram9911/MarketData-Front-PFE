@@ -1,0 +1,25 @@
+<div class="modal-container">
+    <div mat-dialog-title class="form-title">Assign a request</div>
+    <form class="mat-dialog-content" (ngSubmit)="submit()" #formControl ="ngForm">
+      <div class="form">
+            <mat-form-field color="accent">
+                    <mat-select color="accent" 
+                    placeholder="Agent" 
+                    [(ngModel)]="UserID" 
+                    name="Agent"
+                    required>
+                        <mat-option *ngFor="let u of users" [value]="u.ID">
+                            {{u.Login}}
+                          </mat-option>
+                        </mat-select>
+                </mat-form-field>
+      </div>
+      <div mat-dialog-actions align="end">
+            <button mat-flat-button [type]="submit" [disabled]="!formControl.valid">
+              Apply
+            </button>
+            <button mat-flat-button type="button" (click)="onNoClick()" tabindex="-1">Cancel</button>
+          </div>
+
+    </form>
+</div>

@@ -1,0 +1,383 @@
+<div class="layout">
+  <div class="container-fluid">
+    <h3 class="display-4 referential-data-color">
+      Platform Single Window
+    </h3>
+    <div *ngIf="currentUser == null || currentUser.claims.length == 0 " class="alert alert-light" role="alert">
+      <h5 class="alert-heading">Information</h5>
+      <p>It appears that you don't have any module affected to your profile. Contact the administration to finish the seeting of your PSW account.</p>
+      <hr>
+      <button mat-flat-button color="primary" (click)="openEmail()">
+        <mat-icon>contact_support</mat-icon> Contact Us
+      </button>
+    </div>
+    <div  *ngIf="currentUser != null && currentUser.claims.length > 0">
+      <div class="row crater mat-elevation-z8">
+        <div
+          class="col-2 feature-header"
+          [routerLink]="[
+            {
+              outlets: {
+                sidebar: 'data-sidebar',
+                primary: 'data/home'
+              }
+            }
+          ]"
+        >
+          <div class="icon rounded-circle">
+            <mat-icon>folder</mat-icon>
+          </div>
+
+          <h4 class="feature-title">Data</h4>
+        </div>
+
+        <div class="col feature  ">
+          <h5
+            class="lead"
+            [routerLink]="[
+              {
+                outlets: {
+                  sidebar: 'ref-data-sidebar',
+                  primary: 'ref-data/home'
+                }
+              }
+            ]"
+          >
+            Referential Data
+          </h5>
+          <mat-divider style="margin-bottom: 10px;color: white;"></mat-divider>
+          <h6
+            class="feature-child"
+            style="color:lightgray"
+            [routerLink]="[
+              {
+                outlets: {
+                  sidebar: 'ref-data-sidebar',
+                  primary: 'ref-data/bonds'
+                }
+              }
+            ]"
+          >
+            Bonds
+          </h6>
+          <h6
+            class="feature-child"
+            style="color:lightgray"
+            [routerLink]="[
+              {
+                outlets: {
+                  sidebar: 'ref-data-sidebar',
+                  primary: 'ref-data/actions'
+                }
+              }
+            ]"
+          >
+            Actions
+          </h6>
+          <h6
+            class="feature-child"
+            style="color:lightgray"
+            [routerLink]="[
+              {
+                outlets: {
+                  sidebar: 'ref-data-sidebar',
+                  primary: 'ref-data/ost'
+                }
+              }
+            ]"
+          >
+            OST
+          </h6>
+        </div>
+        <div class="col feature ">
+          <h5
+            class="lead"
+            [routerLink]="[
+              {
+                outlets: {
+                  sidebar: 'market-data-sidebar',
+                  primary: 'market-data/home'
+                }
+              }
+            ]"
+          >
+            Market Data
+          </h5>
+          <mat-divider style="margin-bottom: 10px;"></mat-divider>
+          <h6
+            class="feature-child"
+            style="color:lightgray"
+            [routerLink]="[
+              {
+                outlets: {
+                  sidebar: 'market-data-sidebar',
+                  primary: 'market-data/rates/1'
+                }
+              }
+            ]"
+          >
+            Rates
+          </h6>
+          <h6
+            class="feature-child"
+            style="color:lightgray"
+            [routerLink]="[
+              {
+                outlets: {
+                  sidebar: 'market-data-sidebar',
+                  primary: 'market-data/forex/1'
+                }
+              }
+            ]"
+          >
+            Forex
+          </h6>
+          <h6
+            class="feature-child"
+            style="color:lightgray"
+            [routerLink]="[
+              {
+                outlets: {
+                  sidebar: 'market-data-sidebar',
+                  primary: 'market-data/equities/1'
+                }
+              }
+            ]"
+          >
+            Stocks & Indexes
+          </h6>
+        </div>
+        <div class="col feature ">
+          <h5
+            class="lead"
+            [routerLink]="[
+              {
+                outlets: {
+                  sidebar: 'pricing-data-sidebar',
+                  primary: 'pricing-data/home'
+                }
+              }
+            ]"
+          >
+            Pricing Data
+          </h5>
+          <mat-divider style="margin-bottom: 10px;"></mat-divider>
+          <h6
+            class="feature-child"
+            style="color:lightgray"
+            [routerLink]="[
+              {
+                outlets: {
+                  sidebar: 'pricing-data-sidebar',
+                  primary: 'pricing-data/funding-curve'
+                }
+              }
+            ]"
+          >
+            Funding Curve
+          </h6>
+          <h6
+            class="feature-child"
+            style="color:lightgray"
+            [routerLink]="[
+              {
+                outlets: {
+                  sidebar: 'pricing-data-sidebar',
+                  primary: 'pricing-data/fx-forward'
+                }
+              }
+            ]"
+          >
+            Fx Forward
+          </h6>
+          <h6
+            class="feature-child"
+            style="color:lightgray"
+            [routerLink]="[
+              {
+                outlets: {
+                  sidebar: 'pricing-data-sidebar',
+                  primary: 'pricing-data/bam-curve'
+                }
+              }
+            ]"
+          >
+            BAM Curve
+          </h6>
+        </div>
+        <div class="col feature ">
+          <h5
+            class="lead"
+            [routerLink]="[
+              {
+                outlets: {
+                  sidebar: 'deals-sidebar',
+                  primary: 'deals/home'
+                }
+              }
+            ]"
+          >
+            Deals
+          </h5>
+          <mat-divider style="margin-bottom: 10px;"></mat-divider>
+          <h6
+            class="feature-child"
+            style="color:lightgray"
+            [routerLink]="[
+              {
+                outlets: {
+                  sidebar: 'deals-sidebar',
+                  primary: 'deals/swaps'
+                }
+              }
+            ]"
+          >
+            Swaps
+          </h6>
+          <h6
+            class="feature-child"
+            style="color:lightgray"
+            [routerLink]="[
+              {
+                outlets: {
+                  sidebar: 'deals-sidebar',
+                  primary: 'deals/repos'
+                }
+              }
+            ]"
+          >
+            Repos
+          </h6>
+          <h6
+            class="feature-child"
+            style="color:lightgray"
+            [routerLink]="[
+              {
+                outlets: {
+                  sidebar: 'deals-sidebar',
+                  primary: 'deals/iams'
+                }
+              }
+            ]"
+          >
+            Interbank
+          </h6>
+        </div>
+      </div>
+      <div class="row crater mat-elevation-z8">
+        <div
+          class="col-2 feature-header"
+          [routerLink]="[
+            {
+              outlets: {
+                sidebar: 'apps-sidebar',
+                primary: 'apps/deal-checker'
+              }
+            }
+          ]"
+        >
+          <div class="icon rounded-circle">
+            <mat-icon>insert_chart</mat-icon>
+          </div>
+          <h4 class="feature-title">Analytics</h4>
+        </div>
+
+        <div class="col-2 feature ">
+          <h5 class="lead" >Deal Checker</h5>
+          <mat-divider style="margin-bottom: 10px;"></mat-divider>
+        </div>
+      </div>
+      <div class="row crater mat-elevation-z8">
+        <div
+          class="col-2 feature-header"
+          [routerLink]="[
+            {
+              outlets: {
+                sidebar: 'apps-sidebar',
+                primary: 'documentation'
+              }
+            }
+          ]"
+        >
+          <div class="icon rounded-circle">
+            <mat-icon>book</mat-icon>
+          </div>
+          <h4 class="feature-title">Documentation</h4>
+        </div>
+
+        <div class="col feature ">
+          <h5 class="lead">API Documentation</h5>
+          <mat-divider style="margin-bottom: 10px;"></mat-divider>
+        </div>
+        <div class="col feature ">
+          <h5 class="lead">Technical Documentation</h5>
+          <mat-divider style="margin-bottom: 10px;"></mat-divider>
+        </div>
+        <div class="col feature ">
+          <h5 class="lead">User Documentation</h5>
+          <mat-divider style="margin-bottom: 10px;"></mat-divider>
+        </div>
+        <div class="col feature ">
+          <h5 class="lead">Business Documentation</h5>
+          <mat-divider style="margin-bottom: 10px;"></mat-divider>
+        </div>
+      </div>
+
+      <div class="row crater mat-elevation-z8">
+        <div
+          class="col-2 feature-header"
+          [routerLink]="[
+            {
+              outlets: {
+                sidebar: 'security-sidebar',
+                primary: 'security/home'
+              }
+            }
+          ]"
+        >
+          <div class="icon rounded-circle">
+            <mat-icon>lock</mat-icon>
+          </div>
+          <h4 class="feature-title">Security</h4>
+        </div>
+        <div class="col-2 feature">
+          <h5 class="lead">Roles & Users</h5>
+          <mat-divider style="margin-bottom: 10px;"></mat-divider>
+        </div>
+        <div class="col-2 feature">
+          <h5 class="lead">Addins Management</h5>
+          <mat-divider style="margin-bottom: 10px;"></mat-divider>
+        </div>
+      </div>
+      <div class="row crater mat-elevation-z8">
+        <div
+          class="col-2 feature-header"
+          [routerLink]="[
+            {
+              outlets: {
+                sidebar: 'quantitative-research-sidebar',
+                primary: 'quantitative-research'
+              }
+            }
+          ]"
+        >
+          <div class="icon rounded-circle">
+            <mat-icon>info</mat-icon>
+          </div>
+          <h4 class="feature-title">Support</h4>
+        </div>
+        <div class="col-2 feature">
+          <h5 class="lead">Quantitative Support</h5>
+          <mat-divider style="margin-bottom: 10px;"></mat-divider>
+        </div>
+        <div class="col-2 feature">
+          <h5 class="lead">Platform Support</h5>
+          <mat-divider style="margin-bottom: 10px;"></mat-divider>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+

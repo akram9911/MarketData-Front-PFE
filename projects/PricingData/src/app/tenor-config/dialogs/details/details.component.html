@@ -1,0 +1,27 @@
+<div class="modal-container">
+  <div mat-dialog-title class="form-title">Details Tenor configuration</div>
+  <table class="table table-hover table-stripped">
+    <tr>
+      <td>Curve Table</td>
+      <td>{{ data.element.CurveTable }}</td>
+    </tr>
+    <tr>
+      <td>Compounding</td>
+      <td>{{ data.element.Compounding }}</td>
+    </tr>
+    <tr>
+      <td>Default Spread</td>
+      <td>{{ data.element.DefaultSpread }}</td>
+    </tr>
+
+    <tr *ngIf="data.columns.indexOf('CreatedOn') > -1">
+      <td>Created On</td>
+      <td>{{ data.element.CreatedOn | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+    </tr>
+  </table>
+
+  <br />
+  <div mat-dialog-actions align="end">
+    <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+  </div>
+</div>

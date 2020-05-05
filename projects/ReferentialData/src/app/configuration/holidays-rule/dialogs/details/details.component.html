@@ -1,0 +1,31 @@
+<div class="modal-container">
+  <div mat-dialog-title class="form-title">Details Règles des jours feriés</div>
+  <table class="table table-hover">
+    <tr>
+      <th>Date Début</th>
+      <td>{{holidayRule?.StartDate | date :"dd/MM/yyyy"}}</td>
+    </tr>
+    <tr>
+      <th>Date Fin</th>
+      <td>{{holidayRule?.EndDate | date :"dd/MM/yyyy"}}</td>
+    </tr>
+    <tr>
+      <th>Récurrence</th>
+      <td>{{holidayRule?.HolidayRecurrence}}</td>
+    </tr>
+    <tr>
+      <th>Calendrier</th>
+      <td>{{holidayRule?.Calendar.ShortName}}</td>
+    </tr>
+    <tr>
+      <th>Description</th>
+      <td>{{holidayRule?.Description}}</td>
+    </tr>
+
+  </table>
+
+  <br />
+  <div mat-dialog-actions align="end">
+    <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+  </div>
+</div>

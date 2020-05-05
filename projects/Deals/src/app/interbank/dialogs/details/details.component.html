@@ -1,0 +1,97 @@
+<div class="modal-container" >
+    <div mat-dialog-title class="form-title">Details InterBank Deal</div>
+    <table class="table table-striped">
+        <tr>
+          <th>Iam Deal Kplus Id</th>
+          <td>{{ selectedIamDeal?.IamDealKPLUSId }}</td>
+        </tr>
+        <tr>
+          <th>Amount</th>
+          <td>{{ selectedIamDeal?.Amount }}</td>
+        </tr>
+        <tr>
+          <th>Trade Date</th>
+          <td>{{ selectedIamDeal?.TradeDate | date : "dd/MM/yyy HH:mm:ss" }}</td>
+        </tr>
+        <tr >
+          <th>Value Date</th>
+          <td>{{ selectedIamDeal?.ValueDate | date : "dd/MM/yyy HH:mm:ss" }}</td>
+        </tr>
+        <tr>
+          <th>Maturity Date</th>
+          <td>{{ selectedIamDeal?.MaturityDate | date : "dd/MM/yyy HH:mm:ss" }}</td>
+        </tr>
+        <tr>
+            <th>Basis</th>
+            <td>{{ selectedIamDeal?.Basis }}</td>
+        </tr>
+        <tr>
+            <th>RateType</th>
+            <td>{{ selectedIamDeal?.RateType }}</td>
+        </tr>
+        <tr>
+            <th>FixedRate</th>
+            <td>{{ selectedIamDeal?.FixedRate }}</td>
+        </tr>
+        <tr>
+            <th>Interest Calcul Method</th>
+            <td>{{ selectedIamDeal?.InterestCalcMethod }}</td>
+        </tr>
+        <tr>
+            <th>Gross Amount</th>
+            <td>{{ selectedIamDeal?.GrossAmount }}</td>
+        </tr>
+        <tr>
+            <th>Value Rate</th>
+            <td>{{ selectedIamDeal?.ValueRate }}</td>
+        </tr>
+        <tr>
+            <th>Cost of Carry</th>
+            <td>{{ selectedIamDeal?.CostOfCarry }}</td>
+        </tr>
+        <tr>
+            <th>CouponsCumul</th>
+            <td>{{ selectedIamDeal?.CouponsCumul }}</td>
+        </tr>
+        <tr>
+            <th>Last Modification</th>
+            <td>{{ selectedIamDeal?.LastModification }}</td>
+        </tr>
+        <tr>
+            <th>User</th>
+            <td>{{ selectedIamDeal?.User.Name }}</td>
+        </tr>
+        <tr>
+            <th>Last User</th>
+            <td>{{ selectedIamDeal?.LastUser.Name }}</td>
+        </tr>
+        <tr>
+            <th>Folder</th>
+            <td>{{ selectedIamDeal?.Folder.ShortName }}</td>
+        </tr>
+        <tr>
+            <th>Counter Party</th>
+            <td>{{ selectedIamDeal?.CounterParty.Name }}</td>
+        </tr>
+        <tr>
+            <th>Currency</th>
+            <td>{{ selectedIamDeal?.Currency.ShortName }}</td>
+        </tr>
+        <tr>
+            <th>Deal Status</th>
+            <td>{{ selectedIamDeal?.DealStatus.ShortName }}</td>
+        </tr>
+        <tr>
+            <th>Deal Type</th>
+            <td>{{ selectedIamDeal?.DealType.ShortName }}</td>
+        </tr>
+        <tr>
+            <th>Input Mode</th>
+            <td>{{ selectedIamDeal?.InputMode.ShortName }}</td>
+        </tr>
+      </table>
+  <div mat-dialog-actions align="end">
+      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+    </div>
+</div>
+  

@@ -1,0 +1,127 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatDialog, MatTableDataSource, MatPaginator, MatSort, PageEvent, MatSnackBar } from '@angular/material';
+import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
+import { ExportType } from 'mat-table-exporter';
+import { Title } from '@angular/platform-browser';
+import { HttpHeaders } from '@angular/common/http';
+import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
+
+
+@Component({
+  selector: 'app-basic-crud',
+  template: 'NO UI'
+})
+export class BasicCRUDComponent implements OnInit{
+
+  title: string = "";
+  /**
+   * Mat Table DataSource
+   */
+  listData : MatTableDataSource<any>;
+  /**
+   * Spinner running boolean flag
+   */
+  isLoadingResults: boolean = true;
+  /**
+   * Empty data boolean flag
+   */
+  isEmptyResults: boolean = false;
+  /**
+   * Displayed columns in the MAT Table
+   */
+  displayedColumns: string[] = [];
+
+  /**
+   * Paginator view child
+   */
+  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
+  /**
+   * Sort view child
+   */
+  @ViewChild(MatSort, { static: true }) sort: MatSort;
+
+  length = 0;
+  pageSize = DEFAULT_PAGE_SIZE;
+  pageSizeOptions: number[] = [10, 25, 100, 1000];
+  pageEvent: PageEvent;
+
+  expanded: boolean = false;
+  /**
+   * Exporter Enum --PROD ISSUE
+   */
+  exportTypes = ExportType;
+
+
+  DIALOG_CALLBACK = (res : DialogResponse) => {
+    if(res){
+      this.getPagedList()
+      this.ShowNotification(res.message)
+    }
+  }
+
+  constructor(private _dialogService: MatDialog,
+    private _ssService: SidebarStateService,
+    private _titleService : Title,
+    private _snackbar : MatSnackBar) {}
+
+  ngOnInit() {
+    this._ssService.setIsNavDisabled(false);
+    this._titleService.setTitle(`CDG Capital - ${this.title}`)
+  }
+
+  getPagedList(event?: PageEvent) { }
+
+
+  applyFilter(filterValue) {
+    this.listData.filter = filterValue.trim().toLowerCase();
+  }
+
+
+  /**
+   * update the count of the total list (for pagination usage)
+   * @param headers
+   */
+  protected updateLength(headers: HttpHeaders, service) {
+    if (headers.has("X-Total-Count-Found")) {
+      this.length = Number(headers.get("X-Total-Count-Found"));
+    } else {
+      service.Count().subscribe(data => {
+        this.length = data;
+      });
+    }
+  }
+
+  /**
+   * Update the pagination current index
+   */
+  protected pageIndex(): number {
+    if (this.paginator.pageIndex != null) {
+      return this.paginator.pageIndex + 1;
+    }
+    return 1;
+  }
+
+
+  Dialog(data : any , dialog , result_callback ,width = "40%",height = null){
+    const dialogRef = this._dialogService.open(dialog, {
+      data: data,
+      width: width,
+      height : height
+    });
+    dialogRef.afterClosed().subscribe(this.DIALOG_CALLBACK);
+  }
+
+
+   /**
+   * Show toast alert
+   * @param message
+   */
+  ShowNotification(message) {
+    this._snackbar.open(message, "Ok", {
+      duration: 3000
+    });
+  }
+
+
+}

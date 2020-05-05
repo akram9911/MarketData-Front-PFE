@@ -1,0 +1,69 @@
+<div class="modal-container">
+  <div mat-dialog-title class="form-title">
+    Add Dss Field Mapping
+  </div>
+
+  <form
+    class="mat-dialog-content "
+    (ngSubmit)="submit()"
+    [formGroup]="_addForm"
+  >
+  <mat-form-field color="accent">
+    <mat-label>Dss Description</mat-label>
+    <input matInput type="text" formControlName="DssDescription" />
+    <mat-error
+      *ngIf="_addForm.controls['DssDescription'].hasError('ServerValidation')"
+    >
+      <div *ngFor="let err of errors.DssDescription">- {{ err }}</div>
+    </mat-error>
+  </mat-form-field>
+    <mat-form-field color="accent">
+      <mat-label>Extraction Template</mat-label>
+      <mat-select formControlName="ExtractionTemplate">
+        <mat-option *ngFor="let e of extractionTemplates | keyvalue" [value]="e.value">
+          {{ e.value }}
+        </mat-option>
+      </mat-select>
+      <mat-error
+        *ngIf="_addForm.controls['ExtractionTemplate'].hasError('ServerValidation')"
+      >
+        <div *ngFor="let err of errors.ExtractionTemplate">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field color="accent">
+      <mat-label>Field Type</mat-label>
+      <mat-select formControlName="FieldType">
+        <mat-option *ngFor="let e of fieldTypes | keyvalue" [value]="e.value">
+          {{ e.value }}
+        </mat-option>
+      </mat-select>
+      <mat-error
+        *ngIf="_addForm.controls['FieldType'].hasError('ServerValidation')"
+      >
+        <div *ngFor="let err of errors.FieldType">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field color="accent">
+      <mat-label>Filed Name</mat-label>
+      <input matInput type="text" formControlName="FiledName" />
+      <mat-error
+        *ngIf="_addForm.controls['FiledName'].hasError('ServerValidation')"
+      >
+        <div *ngFor="let err of errors.FiledName">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+
+    <mat-checkbox formControlName="IsActive">Active</mat-checkbox>
+
+    <div mat-dialog-actions align="end">
+      <button
+        mat-flat-button
+        type="submit"
+        color="primary"
+        [disabled]="!_addForm.valid"
+      >
+        <mat-icon>add</mat-icon> Ajouter
+      </button>
+    </div>
+  </form>
+</div>

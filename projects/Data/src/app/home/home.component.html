@@ -1,0 +1,134 @@
+<div class="jumbotron">
+  <h1 class="display-4">Data Lake</h1>
+  <p class="lead">
+    Serves as central repositories and shared infrastructure for all
+    market-related activities.<br />
+    Data is accessible through several channels including APIs, Excel connectors
+    and the Platform Single Window (PSW).<br />
+  </p>
+  <hr class="my-4" />
+  <div class="features">
+    <div class="row" style="margin-bottom:30px;">
+      <div
+        class="col-3 feature"
+        style="text-align: center"
+        (click)="
+          navigateTo([
+            {
+              outlets: {
+                sidebar: 'ref-data-sidebar',
+                primary: 'ref-data/home'
+              }
+            }
+          ])
+        "
+      >
+        <i class="fa fa-2x fa-file-invoice-dollar"></i>
+        <h4>Referential Data</h4>
+        <p>
+          Helps you classify and describe the individual characteritics of
+          financial instruments (bond, equity...).
+        </p>
+      </div>
+      <div
+        class="col-3 feature"
+        style="text-align: center"
+        (click)="
+          navigateTo([
+            {
+              outlets: {
+                sidebar: 'market-data-sidebar',
+                primary: 'market-data/home'
+              }
+            }
+          ])
+        "
+      >
+        <i class="fa fa-2x fa-university"></i>
+        <h4>Market Data</h4>
+        <p>
+          Provides you with live market snapshots and close prices of a wide
+          selection of curves, stocks, FX and more.
+        </p>
+      </div>
+      <div
+        class="col-3 feature"
+        style="text-align: center"
+        (click)="
+          navigateTo([
+            {
+              outlets: {
+                sidebar: 'pricing-data-sidebar',
+                primary: 'pricing-data/home'
+              }
+            }
+          ])
+        "
+      >
+        <i class="fa fa-2x fa-chart-line"></i>
+        <h4>Pricing Data</h4>
+        <p>
+          Gives you access to in-house constructed data. <br />
+          Your source for funding curves, MAD processed curves (ZC, tenors..)
+        </p>
+      </div>
+      <div
+        class="col-3 feature"
+        style="text-align: center"
+        (click)="
+          navigateTo([
+            {
+              outlets: {
+                sidebar: 'deals-sidebar',
+                primary: 'deals/home'
+              }
+            }
+          ])
+        "
+      >
+        <i class="fa fa-2x fa-handshake"></i>
+        <h4>Deals</h4>
+        <p>
+          Serves as a secure central repository for transactional data, analysis
+          results and reportings historization
+        </p>
+      </div>
+    </div>
+    <div class="row" style="margin-bottom:30px;">
+      <div class="col-3 feature" style="text-align: center">
+        <i class="fa fa-2x fa-percentage"></i>
+        <h4>Economic Data</h4>
+        <p>
+          Provides you with wide collections of normalized economic data
+          <i>(In Progress 2020)</i>.
+        </p>
+      </div>
+      <div class="col-3 feature" style="text-align: center">
+        <i class="fa fa-2x fa-user-friends"></i>
+        <h4>CRM/Third Parties</h4>
+        <p>
+          Gives you access to third party counterparties information
+          <i>(In Progress 2020)</i>.
+        </p>
+      </div>
+      <div class="col-3 feature" style="text-align: center">
+        <i class="fa fa-2x fa-balance-scale"></i>
+        <h4>Regulatory Framework</h4>
+        <p>
+          <i>(In Progress 2020)</i>
+        </p>
+      </div>
+      <div class="col-3 feature" style="text-align: center">
+        <i class="fa fa-2x fa-database"></i>
+        <h4>Non Structured Data</h4>
+        <p>
+          <i>(In Progress 2020)</i>
+        </p>
+      </div>
+    </div>
+  </div>
+  <!-- <button mat-raised-button color="primary">
+        <mat-icon>help</mat-icon>
+        Get Help
+      </button> -->
+</div>

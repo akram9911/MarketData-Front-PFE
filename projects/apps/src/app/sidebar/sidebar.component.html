@@ -1,0 +1,40 @@
+<mat-tree
+  [dataSource]="dataSource"
+  [treeControl]="treeControl"
+  class="mat-tree-sidebar"
+>
+  <mat-tree-node
+    class="ptf-node"
+    *matTreeNodeDef="let node"
+    matTreeNodePadding
+    [routerLink]="['', { outlets: { primary: node.route } }]"
+    [routerLinkActive]="['active']"
+    [routerLinkActiveOptions]="{ exact: true }"
+  >
+    <button mat-button class="button-link-sidebar">
+      <mat-icon> {{ node.icon }}</mat-icon>
+      {{ node.name }}
+    </button>
+  </mat-tree-node>
+
+  <mat-tree-node
+    *matTreeNodeDef="let node; when: hasChild"
+    matTreeNodePadding
+    [routerLinkActive]="['active']"
+    [routerLinkActiveOptions]="{ exact: true }"
+  >
+    <button
+      matTreeNodeToggle
+      mat-button
+      [attr.aria-label]="'toggle ' + node.name"
+      class="button-link-sidebar"
+    >
+      <mat-icon> {{ node.icon }}</mat-icon>
+      {{ node.name }}
+    </button>
+    <mat-icon class="mat-icon-rtl-mirror">
+      {{ treeControl.isExpanded(node) ? "expand_more" : "chevron_right" }}
+    </mat-icon>
+    <mat-divider></mat-divider>
+  </mat-tree-node>
+</mat-tree>

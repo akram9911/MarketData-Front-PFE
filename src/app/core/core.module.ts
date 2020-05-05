@@ -1,0 +1,51 @@
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { EnumToArrayPipe, ENumAsStringPipe } from "./common/pipes";
+import { CDGCDatatableComponent } from "./ui/components/cdgc-datatable/cdgc-datatable.component";
+import { AngularMaterialModule } from "../angular-material.module";
+import { MatTableExporterModule } from "mat-table-exporter";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { NgxChartsModule } from "@swimlane/ngx-charts";
+import { BrowserModule } from '@angular/platform-browser';
+import { HttpClientModule } from '@angular/common/http';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { CMDSidebarComponent } from './ui/components/cmd-sidebar/cmd-sidebar.component';
+
+import { RouterModule } from '@angular/router';
+import { CmdFaqComponent } from '../core/ui/components/cmd-faq/cmd-faq.component';
+import { DragDropDirective } from './directives/drag-drop.directive';
+import { NotFoundComponent } from './ui/components/not-found/not-found.component';
+
+@NgModule({
+  declarations: [EnumToArrayPipe, ENumAsStringPipe, CDGCDatatableComponent , CMDSidebarComponent, CmdFaqComponent, DragDropDirective, NotFoundComponent],
+  imports: [
+    BrowserModule,
+    HttpClientModule,
+    CommonModule,
+    AngularMaterialModule,
+    MatTableExporterModule,
+    FormsModule,
+    ReactiveFormsModule,
+    NgxChartsModule,
+    NgbModule,
+    RouterModule,
+
+  ],
+  exports: [
+    EnumToArrayPipe,
+    ENumAsStringPipe,
+    CDGCDatatableComponent,
+    FormsModule,
+    ReactiveFormsModule,
+    NgxChartsModule,
+    MatTableExporterModule,
+    AngularMaterialModule,
+    CommonModule,
+    NgbModule,
+    CMDSidebarComponent,
+    CmdFaqComponent
+
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+})
+export class CoreModule {}

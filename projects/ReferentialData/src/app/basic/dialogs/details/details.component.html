@@ -1,0 +1,19 @@
+<div class="modal-container">
+        <div mat-dialog-title class="form-title">Details {{data.title}}</div>
+        <table class="table table-hover">
+          <tr>
+            <td>Name</td>
+            <td>{{ data.element.ShortName }}</td>
+          </tr>
+          <tr>
+            <td>Description</td>
+            <td>{{ data.element.Description }}</td>
+          </tr>
+
+        </table>
+
+        <br />
+        <div mat-dialog-actions align="end">
+          <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+        </div>
+      </div>

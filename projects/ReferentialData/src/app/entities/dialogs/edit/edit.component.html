@@ -1,0 +1,60 @@
+<div class="modal-container">
+        <div mat-dialog-title class="form-title">Add {{ entityTypesMap.get(data.entityType) }}</div>
+        <div mat-dialog-content>
+          <form
+            class="mat-dialog-content"
+            (ngSubmit)="submit()"
+            #formControl="ngForm"
+          >
+            <div
+              class="alert alert-danger lead"
+              *ngIf="errors?.ShortName"
+              style="font-size: smaller"
+            >
+              <div *ngFor="let err of errors?.ShortName">- {{ err }}</div>
+              <div *ngFor="let err of errors?.Description">- {{ err }}</div>
+            </div>
+
+            <div class="form">
+              <mat-form-field color="accent">
+                <input
+                  matInput
+                  placeholder="Name"
+                  [(ngModel)]="_entityElement.ShortName"
+                  name="ShortName"
+                  required
+                />
+              </mat-form-field>
+            </div>
+            <div class="form">
+              <mat-form-field color="accent">
+                <input
+                  matInput
+                  placeholder="Description"
+                  [(ngModel)]="_entityElement.Description"
+                  name="Description"
+                />
+                <mat-hint>(Optional)</mat-hint>
+              </mat-form-field>
+            </div>
+            <div class="form" *ngIf="data.entityType == entityTypes.Issuer">
+              <mat-form-field color="accent">
+                <input
+                  matInput
+                  placeholder="Code"
+                  [(ngModel)]="_entityElement.Code"
+                  name="Code"
+                />
+                <mat-hint>(Optional)</mat-hint>
+              </mat-form-field>
+            </div>
+
+            <div mat-dialog-actions align="end">
+              <button mat-button [type]="submit" [disabled]="!formControl.valid">
+                Save
+              </button>
+              <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>

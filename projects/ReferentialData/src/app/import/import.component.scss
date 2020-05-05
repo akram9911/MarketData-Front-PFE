@@ -1,0 +1,55 @@
+.uploadfilecontainer {
+  background-image: url('/assets/imgs/icons/upload.png');
+  background-repeat: no-repeat;
+  background-size: 100px;
+  background-position: center;
+  height: 200px;
+  width: 80%;
+  margin: 0 auto 20px auto;
+  border: 2px dashed #1C8ADB;
+  border-radius: 10px;
+}
+
+.uploadfilecontainer:hover {
+  cursor: pointer;
+  background-color: #9ecbec !important;
+  opacity: 0.8;
+}
+
+.files-list {
+  display: flex;
+  justify-content: space-between;
+  width: 80%;
+  margin: 10px auto;
+  background: #ffffff;
+  border: 1px dashed;
+  padding: 5px;
+  p{
+    margin: 5px 10px!important;
+  }
+}
+
+.files-list .delete-file {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.files-list .delete-file:hover{
+  color: red;
+}
+
+.files-list .delete-file img {
+  width: 30px;
+}
+
+
+.import-select{
+  width: 80%;
+  margin-left: 10% ;
+}
+
+.import-files{
+  width: 80%;
+  margin: 0 auto 0 10%;
+}

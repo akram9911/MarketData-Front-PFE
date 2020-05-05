@@ -1,0 +1,23 @@
+<div class="modal-container">
+  <div mat-dialog-title class="form-title">Add a new priority</div>
+  <form class="mat-dialog-content" (ngSubmit)="submit()" #formControl="ngForm">
+    <div class="form">
+      <mat-form-field color="accent">
+        <input
+          matInput
+          placeholder="priority"
+          [(ngModel)]="d.Label"
+          name="priority"
+          required
+        />
+      </mat-form-field>
+    </div>
+
+    <div mat-dialog-actions align="end">
+      <button mat-button [type]="submit" [disabled]="!formControl.valid">
+        Save
+      </button>
+      <button mat-button type="button" (click)="onNoClick()" tabindex="-1">Cancel</button>
+    </div>
+  </form>
+</div>

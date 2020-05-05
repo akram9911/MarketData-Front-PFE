@@ -1,0 +1,88 @@
+<div class="back">
+  <button mat-button (click)="navigateHome()"   class="back-button">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+  <button mat-button disabled class="back-title">{{ title }}</button>
+</div>
+
+<mat-accordion>
+  <mat-expansion-panel
+    *ngFor="let node of dataSource"
+    [hideToggle]="node.children.length == 0"
+    [disabled]="node.children.length == 0"
+    class="parent-node"
+  >
+    <mat-expansion-panel-header
+      [routerLink]="
+        node.children.length == 0
+          ? ['', { outlets: { primary: node.route, sidebar: node.sidebar } }]
+          : null
+      "
+      [routerLinkActive]="node.children.length == 0 ? ['active'] : ''"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="node-header"
+    >
+      <mat-panel-title>
+        <mat-icon *ngIf="!fa">{{ node.icon }}</mat-icon>
+        <i [class]="node.icon" *ngIf="fa"></i>
+        &nbsp;&nbsp;{{ node.name }}
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+    <mat-nav-list>
+      <mat-list-item
+        *ngFor="let child of node.children"
+        class="nav-node"
+        [routerLink]="['', { outlets: { primary: child.route } }]"
+        [routerLinkActive]="['active']"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        {{ child.name }}
+      </mat-list-item>
+    </mat-nav-list>
+  </mat-expansion-panel>
+</mat-accordion>
+
+<!--
+
+<mat-tree
+  [dataSource]="dataSource"
+  [treeControl]="treeControl"
+  class="mat-tree-sidebar"
+>
+  <mat-tree-node
+    class="ptf-node"
+    *matTreeNodeDef="let node"
+    matTreeNodePadding
+    [routerLink]="['', { outlets: { primary: node.route } }]"
+    [routerLinkActive]="['active']"
+    [routerLinkActiveOptions]="{ exact: true }"
+  >
+    <button mat-button class="button-link-sidebar">
+      <mat-icon> {{ node.icon }}</mat-icon>
+      {{ node.name }}
+    </button>
+  </mat-tree-node>
+
+  <mat-tree-node
+    *matTreeNodeDef="let node; when: hasChild"
+    matTreeNodePadding
+    [routerLinkActive]="['active']"
+    [routerLinkActiveOptions]="{ exact: true }"
+  >
+    <button
+      matTreeNodeToggle
+      mat-button
+      [attr.aria-label]="'toggle ' + node.name"
+      class="button-link-sidebar"
+    >
+      <mat-icon> {{ node.icon }}</mat-icon>
+      {{ node.name }}
+    </button>
+    <mat-icon class="mat-icon-rtl-mirror">
+      {{ treeControl.isExpanded(node) ? "expand_more" : "chevron_right" }}
+    </mat-icon>
+    <mat-divider></mat-divider>
+  </mat-tree-node>
+</mat-tree>
+
+-->

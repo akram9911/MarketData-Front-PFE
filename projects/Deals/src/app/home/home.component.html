@@ -1,0 +1,146 @@
+<div class="">
+  <div class="header-area">
+    <h3>Dashboard</h3>
+    <div class="row kpis">
+      <div class="col-4">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>{{ successfulJobs.length }}</mat-card-title>
+            <mat-card-subtitle>Successful Jobs</mat-card-subtitle>
+            <div class="icon-wrapper">
+              <mat-icon>done_all</mat-icon>
+            </div>
+          </mat-card-header>
+        </mat-card>
+
+      </div>
+      <div class="col-4">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>{{ failedJobs.length }}</mat-card-title>
+            <mat-card-subtitle>Failed Jobs</mat-card-subtitle>
+            <div class="icon-wrapper red">
+              <mat-icon>warning</mat-icon>
+            </div>
+          </mat-card-header>
+        </mat-card>
+
+
+      </div>
+    </div>
+    <br>
+    <div class="row kpis">
+      <div class="col-4">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>{{ bondCount }}</mat-card-title>
+            <mat-card-subtitle>Bonds</mat-card-subtitle>
+            <div class="icon-wrapper">
+              <mat-icon>folder</mat-icon>
+            </div>
+          </mat-card-header>
+        </mat-card>
+      </div>
+
+      <div class="col-4">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>{{ equityCount }}</mat-card-title>
+            <mat-card-subtitle>Equities</mat-card-subtitle>
+            <div class="icon-wrapper">
+              <mat-icon>attach_money</mat-icon>
+            </div>
+          </mat-card-header>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+  <div class="row content-area">
+    <div class="col-12">
+      <h3 class="lead">
+        <mat-icon>warning</mat-icon>Problèmes De Validations
+      </h3>
+      <mat-table
+        mat-table
+        [dataSource]="listData"
+        class="ptf_table_hover mat-elevation-z8"
+        matSort
+      >
+        <ng-container matColumnDef="Message">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Message
+          </mat-header-cell>
+          <mat-cell mat-cell *matCellDef="let element">
+            {{ element.Message }}
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="EntityName">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            EntityName
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element"> {{ element.EntityName }}</mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="Folder">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Folder
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element?.Folder.ShortName }}
+          </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="KplusId">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            KPLUS ID
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element.KplusId }}
+          </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="Operations">
+          <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+          <mat-cell *matCellDef="let element">
+              <button
+              matTooltip="Refresh Deal"
+              (click)="Refresh(element)"
+              mat-icon-button
+            >
+              <mat-icon>refresh</mat-icon>
+            </button>
+            <button
+            matTooltip="Détails"
+            (click)="Details(element)"
+            mat-icon-button
+          >
+            <mat-icon>dehaze</mat-icon>
+          </button>
+          </mat-cell>
+         
+        </ng-container>
+
+        <mat-header-row *matHeaderRowDef="validationCols"></mat-header-row>
+
+        <mat-row
+          *matRowDef="let row; columns: validationCols"
+          class="hover-element-row"
+        >
+        </mat-row>
+      </mat-table>
+      <ng-container *ngIf="isEmptyResults">
+        <div class="no-data-info">
+          <br />
+          <mat-icon>info</mat-icon>
+          <h3>No records</h3>
+        </div>
+      </ng-container>
+      <mat-paginator
+        [length]="length"
+        [pageSize]="pageSize"
+        [pageSizeOptions]="pageSizeOptions"
+        (page)="pageEvent = getPagedList($event)"
+        showFirstLastButtons
+      ></mat-paginator>
+    </div>
+  </div>
+</div>

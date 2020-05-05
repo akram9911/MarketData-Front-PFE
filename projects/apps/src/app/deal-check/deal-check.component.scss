@@ -1,0 +1,144 @@
+table {
+  width: 100%;
+}
+
+tr.example-detail-row {
+  height: 0;
+}
+
+tr.example-element-row:not(.example-expanded-row):active {
+  background: #efefef;
+}
+
+.example-element-row td {
+  border-bottom-width: 0;
+}
+
+.example-element-detail {
+  overflow: hidden;
+  //display: flex;
+}
+
+.example-element-diagram {
+  min-width: 80px;
+  border: 2px solid black;
+  padding: 8px;
+  font-weight: lighter;
+  margin: 8px 0;
+  height: 104px;
+}
+
+.example-element-symbol {
+  font-weight: bold;
+  font-size: 40px;
+  line-height: normal;
+}
+
+.example-element-description {
+  padding: 16px;
+}
+
+.example-element-description-attribution {
+  opacity: 0.5;
+}
+
+th.mat-header-cell,
+td.mat-cell {
+  text-align: center;
+  padding: 0 !important;
+}
+
+.second-header {
+  background-color: beige;
+}
+
+.primary-header {
+  background-color: aliceblue;
+}
+
+::ng-deep {
+  .mat-sort-header-container {
+    justify-content: center !important;
+  }
+}
+
+.primary-header-color {
+  background-color: lightblue;
+}
+.secondary-header-color {
+  background-color: aliceblue;
+}
+
+.global-cell {
+  background-color: white;
+}
+.global-cell-danger {
+  background-color: #ff6262;
+}
+
+.right-border {
+  border-right: solid 1px rgba(0, 0, 0, 0.12);
+  padding: 2px;
+  p {
+    text-transform: uppercase;
+    font-weight: 700;
+    padding-top: 10px;
+  }
+  mat-icon {
+    color: #2aab2a;
+  }
+}
+
+.primary-header-p {
+  text-transform: uppercase;
+  font-weight: 70;
+  p {
+    text-transform: uppercase;
+    font-weight: 700;
+    padding-top: 10px;
+  }
+}
+
+td {
+  cursor: pointer;
+  font-size: 13px !important;
+}
+td:hover {
+  background-color: lightgray;
+}
+
+.details-title {
+  background-color: lightblue;
+
+  text-align: center;
+  color: rgba(0, 0, 0, 0.54);
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 5px;
+
+  line-height: 6;
+}
+.position-global-icon {
+  color: #2aab2a;
+}
+
+button.mat-fab {
+  z-index: 99999999;
+}
+
+table {
+  border-collapse: unset;
+}
+
+.details-table {
+  padding: 0 !important;
+}
+
+.collapsed-detail-row {
+  border: solid 1px white;
+}
+
+
+table{
+  border-collapse : unset
+}

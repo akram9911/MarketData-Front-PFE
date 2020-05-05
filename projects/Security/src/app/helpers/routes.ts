@@ -1,0 +1,14 @@
+export const api_user_prefix : string = "/User/"
+export const api_addin_prefix : string = "/Addin/"
+export const api_role_prefix : string = "/Role/"
+
+//Claims
+export const api_claim_operation_prefix : string = "/ClaimOperation/"
+export const api_claim_area_prefix : string = "/ClaimArea/"
+export const api_claim_project_prefix : string = "/ClaimProject/"
+export const api_security_claim_prefix : string = "/SecurityClaim/"
+export const api_security_claim_data_prefix : string = "/SecurityClaimData/"
+
+
+export const api_account_prefix : string = "/Account/"
+

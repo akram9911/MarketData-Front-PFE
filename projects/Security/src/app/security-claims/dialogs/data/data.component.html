@@ -1,0 +1,106 @@
+<div class="row" *ngIf="errors">
+  <div class="alert alert-danger col">
+    {{ errors | json }}
+  </div>
+</div>
+<div class="row mat-elevation-z8 form-banner">
+  <div class="col-3">
+    <mat-form-field>
+      <input
+        matInput
+        type="text"
+        [(ngModel)]="selectedData.Key"
+        placeholder="Key"
+        required
+      />
+    </mat-form-field>
+  </div>
+  <div class="col-3">
+    <mat-form-field>
+      <input
+        matInput
+        type="text"
+        [(ngModel)]="selectedData.Value"
+        placeholder="Value"
+        required
+      />
+    </mat-form-field>
+  </div>
+  <div class="col-4">
+    <mat-form-field>
+      <input
+        matInput
+        type="text"
+        [(ngModel)]="selectedData.Description"
+        placeholder="Description"
+      />
+    </mat-form-field>
+  </div>
+  <div class="col-2">
+    <button mat-fab color="primary" (click)="save()">
+      <mat-icon>save</mat-icon>
+    </button>
+  </div>
+</div>
+<div class="row">
+  <mat-table
+    mat-table
+    matTableExporter
+    [dataSource]="datas"
+    class="ptf_table_hover col"
+  >
+    <ng-container matColumnDef="Id">
+      <mat-header-cell *matHeaderCellDef>
+        #
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.Id }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="Key">
+      <mat-header-cell *matHeaderCellDef>
+        Key
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">{{ element.Key }} </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="Value">
+      <mat-header-cell *matHeaderCellDef>
+        Value
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">{{ element.Value }} </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="Description">
+      <mat-header-cell *matHeaderCellDef>
+        Description
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">{{ element.Description }} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="Operations">
+      <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        <button matTooltip="Auditer" mat-icon-button disabled>
+          <mat-icon>history</mat-icon>
+        </button>
+        <button matTooltip="Modifier" mat-icon-button (click)="edit(element)">
+          <mat-icon>border_color</mat-icon>
+        </button>
+        <button
+          matTooltip="Supprimer"
+          mat-icon-button
+          (click)="delete(element)"
+        >
+          <mat-icon>delete_outline</mat-icon>
+        </button>
+      </mat-cell>
+    </ng-container>
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+
+    <mat-row
+      *matRowDef="let row; columns: displayedColumns"
+      class="hover-element-row"
+    >
+    </mat-row>
+  </mat-table>
+</div>

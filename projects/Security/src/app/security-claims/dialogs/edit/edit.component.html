@@ -1,0 +1,80 @@
+<div class="modal-container">
+  <div mat-dialog-title class="form-title">Add</div>
+  <div mat-dialog-content>
+    <form
+      class="mat-dialog-content"
+      (ngSubmit)="submit()"
+      #formControl="ngForm"
+    >
+      <div
+        class="alert alert-danger lead"
+        *ngIf="errors?.Name"
+        style="font-size: smaller"
+      >
+        <div *ngFor="let err of errors?.Name">- {{ err }}</div>
+      </div>
+
+      <div class="form">
+        <mat-form-field color="accent">
+          <mat-select
+            placeholder="Project"
+            [(ngModel)]="securityClaim.ClaimProjectID"
+            name="ClaimProjectID"
+          >
+            <mat-option *ngFor="let p of projects" [value]="p.Id">{{
+              p.Name
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="form">
+        <mat-form-field color="accent">
+          <mat-select
+            placeholder="Area"
+            [(ngModel)]="securityClaim.ClaimAreaID"
+            name="ClaimAreaID"
+          >
+            <mat-option *ngFor="let p of areas" [value]="p.Id">{{
+              p.Name
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="form">
+        <mat-form-field color="accent">
+          <mat-select
+            placeholder="Operation"
+            [(ngModel)]="securityClaim.ClaimOperationID"
+            name="ClaimOperationID"
+          >
+            <mat-option *ngFor="let p of operations" [value]="p.Id">{{
+              p.Name
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="form">
+        <mat-form-field color="accent">
+          <mat-select
+            placeholder="Datas"
+            [(ngModel)]="selectedData"
+            name="selectedData"
+            multiple
+          >
+            <mat-option *ngFor="let d of datas" [value]="d.Id"
+              >{{ d.Key }} - {{ d.Value }}</mat-option
+            >
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div mat-dialog-actions align="end">
+        <button mat-button [type]="submit" [disabled]="!formControl.valid">
+          Save
+        </button>
+        <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

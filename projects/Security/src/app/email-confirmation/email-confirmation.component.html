@@ -1,0 +1,13 @@
+<div class="jumbotron" *ngIf="successFlag">
+  <h1 class="display-3">Félicitation!</h1>
+  <p class="lead">Vous avez activé votre compte avec succès, vous pouvez vous connecter en utilisant l'icône <mat-icon>person</mat-icon> en haut à droite de l'écran.</p>
+  <hr class="my-2">
+  <p>Pour plus d'infos</p>
+  <p class="lead">
+    <button mat-raised-button color="primary">Support</button>
+  </p>
+</div>
+
+<div class="alert alert-danger" *ngIf="errors">
+  {{errors | json}}
+</div>

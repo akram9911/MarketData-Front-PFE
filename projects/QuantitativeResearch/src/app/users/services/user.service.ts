@@ -1,0 +1,53 @@
+import { Injectable } from "@angular/core";
+import { ApiService } from "src/app/core/services/api.service";
+import { User } from "../models/user.model";
+import { DatePipe } from "@angular/common";
+import { environment } from "src/environments/environment";
+import { Observable } from "rxjs";
+import { HttpResponse, HttpClient } from "@angular/common/http";
+import * as Routes from "src/app/core/common/routes";
+
+@Injectable({
+  providedIn: "root"
+})
+export class UserService extends ApiService<User> {
+  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe);
+    this.api_url = environment.QR_API_URL;
+  }
+
+  public GetById(id: number): Observable<User> {
+    return super.get(Routes.api_users_prefix + id);
+  }
+
+  public GetAll(): Observable<User[]> {
+    return super.getList(Routes.api_users_prefix);
+  }
+
+  public Add(element: User): Observable<User> {
+    return this.post(Routes.api_users_prefix, element);
+  }
+
+  public Update(id: number, element: User): Observable<any> {
+    return this.put(Routes.api_users_prefix + id, element);
+  }
+
+  public Delete(id: number): Observable<any> {
+    return this.delete(Routes.api_users_prefix + id);
+  }
+
+  public GetPagedList(
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<User[]>> {
+    return super.getPagedList(
+      Routes.api_users_prefix + "?pageNo=" + pageNo + "&pageSize=" + pageSize
+    );
+  }
+
+  public Count(): Observable<number> {
+    return super.count(Routes.api_users_prefix + Routes.api_count_suffix);
+  }
+
+
+}

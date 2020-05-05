@@ -1,0 +1,52 @@
+import { Injectable } from '@angular/core';
+import { ApiService } from 'src/app/core/services/api.service';
+import { FxSpot } from '../models/fxspot.model';
+import { environment } from 'src/environments/environment';
+import { HttpClient, HttpResponse } from '@angular/common/http';
+import { DatePipe } from '@angular/common';
+import { Observable } from 'rxjs';
+import * as Routes from '../../common/routes'
+import * as CommonRoutes from 'src/app/core/common/routes'
+import { fxspotCriteria } from '../models/fxspotCriteria.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class FxSpotService extends ApiService<FxSpot> {
+
+  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe);
+    this.api_url = environment.DEALS_API_URL;
+  }
+
+  public GetPagedList(
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<FxSpot[]>> {
+    return super.getPagedList(
+      Routes.api_fxspot_prefix + "?pageNo=" + pageNo + "&pageSize=" + pageSize
+    );
+  }
+
+
+  public GetAll(): Observable<FxSpot[]> {
+    return super.getAnyList<FxSpot>(Routes.api_fxspot_prefix );
+  }
+
+  public GetById(id: number): Observable<FxSpot> {
+    return super.get(Routes.api_fxspot_prefix + id + "/2");
+  }
+
+  public Count() : Observable<number>{
+    return super.count(Routes.api_fxspot_prefix + Routes.api_count_suffix);
+  }
+
+  public Search(criteria : fxspotCriteria) : Observable<FxSpot[]> {
+    return super.postAny<FxSpot>(Routes.api_fxspot_prefix + Routes.api_search_suffix, criteria)
+  }
+
+  public GetByKplusId(KplusId : Number) : Observable<FxSpot>
+  {
+    return super.get(Routes.api_fxspot_prefix + Routes.api_Kplus_suffix + KplusId);
+  }
+}

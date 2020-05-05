@@ -1,0 +1,27 @@
+<div class="modal-container">
+  <div mat-dialog-title class="form-title">Details Tenor</div>
+  <table class="table table-hover table-stripped">
+    <tr>
+      <td>Name</td>
+      <td>{{ data.element.Name }}</td>
+    </tr>
+    <tr>
+      <td>Value</td>
+      <td>{{ data.element.Value }}</td>
+    </tr>
+    <tr>
+      <td>Unit</td>
+      <td>{{ data.element.Unit }}</td>
+    </tr>
+
+    <tr *ngIf="data.columns.indexOf('CreatedOn') > -1">
+      <td>Created On</td>
+      <td>{{ data.element.CreatedOn | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+    </tr>
+  </table>
+
+  <br />
+  <div mat-dialog-actions align="end">
+    <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+  </div>
+</div>

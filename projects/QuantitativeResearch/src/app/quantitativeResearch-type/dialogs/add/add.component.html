@@ -1,0 +1,24 @@
+<div class="modal-container">
+    <div mat-dialog-title class="form-title">Add a new quantitative research type</div>
+    <form class="mat-dialog-content" (ngSubmit)="submit()" #formControl="ngForm">
+      <div class="form">
+        <mat-form-field color="accent">
+          <input
+            matInput
+            placeholder="Quantitative research type"
+            [(ngModel)]="d.Label"
+            name="Quantitative research type"
+            required
+          />
+        </mat-form-field>
+      </div>
+  
+      <div mat-dialog-actions align="end">
+        <button mat-button [type]="submit" [disabled]="!formControl.valid">
+          Save
+        </button>
+        <button mat-button type="button" (click)="onNoClick()" tabindex="-1">Cancel</button>
+      </div>
+    </form>
+  </div>
+  

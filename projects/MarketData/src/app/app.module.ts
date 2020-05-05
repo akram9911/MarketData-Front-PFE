@@ -1,0 +1,92 @@
+import { BrowserModule } from "@angular/platform-browser";
+import {
+  NgModule,
+  ModuleWithProviders,
+  CUSTOM_ELEMENTS_SCHEMA
+} from "@angular/core";
+
+import { AppRoutingModule } from "./app-routing.module";
+import { AppComponent } from "./app.component";
+import { HttpClientModule } from "@angular/common/http";
+import { CoreModule } from "src/app/core/core.module";
+import { HomeComponent } from "./home/home.component";
+import { SidebarComponent } from "./sidebar/sidebar.component";
+import { ConfigurationComponent } from "./configuration/configuration.component";
+import { RatesComponent } from "./rates/rates.component";
+import { EquityComponent } from "./equity/equity.component";
+import { ForexComponent } from "./forex/forex.component";
+import { BondComponent } from "./bond/bond.component";
+import { DetailsComponent } from "./rates/dialogs/details/details.component";
+import { JobsComponent } from "./jobs/jobs.component";
+import { FieldMappingComponent } from "./field-mapping/field-mapping.component";
+import { AddComponent as DSSAddComponent } from "./field-mapping/dialogs/add/add.component";
+import { EditComponent as DSSEditComponent } from "./field-mapping/dialogs/edit/edit.component";
+import { DeleteComponent as DSSDeleteComponent } from "./field-mapping/dialogs/delete/delete.component";
+import { HistoryComponent as JobHistoryComponent } from "./jobs/dialogs/history/history.component";
+import { DetailsComponent as JobDetailsComponent } from "./jobs/dialogs/details/details.component";
+import { RescheduleComponent } from "./jobs/dialogs/reschedule/reschedule.component";
+import { AuditComponent } from "./field-mapping/dialogs/audit/audit.component";
+import { TransactionCurveSourceApiComponent } from "./transaction-curve-source-api/transaction-curve-source-api.component";
+import { AddComponent as TCAddComponent } from "./transaction-curve-source-api/dialogs/add/add.component";
+import { EditComponent as TCEditComponent } from "./transaction-curve-source-api/dialogs/edit/edit.component";
+import { DeleteComponent as TCDeleteComponent } from "./transaction-curve-source-api/dialogs/delete/delete.component";
+import { AuditComponent as TCAuditComponent } from "./transaction-curve-source-api/dialogs/audit/audit.component";
+import { HelpComponent } from './help/help.component';
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    HomeComponent,
+    SidebarComponent,
+    ConfigurationComponent,
+    RatesComponent,
+    EquityComponent,
+    ForexComponent,
+    BondComponent,
+    DetailsComponent,
+    JobsComponent,
+    FieldMappingComponent,
+    DSSAddComponent,
+    DSSEditComponent,
+    DSSDeleteComponent,
+    JobHistoryComponent,
+    JobDetailsComponent,
+    RescheduleComponent,
+    AuditComponent,
+    TransactionCurveSourceApiComponent,
+    TCAddComponent,
+    TCEditComponent,
+    TCDeleteComponent,
+    TCAuditComponent,
+    HelpComponent,
+  ],
+  imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
+  entryComponents: [
+    DetailsComponent,
+    DSSAddComponent,
+    DSSEditComponent,
+    DSSDeleteComponent,
+    JobHistoryComponent,
+    JobDetailsComponent,
+    RescheduleComponent,
+    AuditComponent,
+    TCAddComponent,
+    TCEditComponent,
+    TCDeleteComponent,
+    TCAuditComponent
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule {}
+
+@NgModule({})
+export class MarketDataSharedModule {
+  static forRoot(): ModuleWithProviders {
+    return {
+      ngModule: AppModule,
+      providers: []
+    };
+  }
+}

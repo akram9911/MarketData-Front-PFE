@@ -1,0 +1,47 @@
+<div class="modal-container">
+  <div mat-dialog-title class="form-title">
+    Add Transaction Curve Source API
+  </div>
+
+  <form
+    class="mat-dialog-content "
+    (ngSubmit)="submit()"
+    [formGroup]="_addForm"
+  >
+    <mat-form-field color="accent">
+      <mat-label>Type</mat-label>
+      <mat-select formControlName="Type">
+        <mat-option *ngFor="let e of curves | keyvalue" [value]="e.value">
+          {{ e.value }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="_addForm.controls['Type'].hasError('ServerValidation')">
+        <div *ngFor="let err of errors.Type">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field color="accent">
+      <mat-label>Source Api</mat-label>
+      <mat-select formControlName="SourceApi">
+        <mat-option *ngFor="let e of sourceapis | keyvalue" [value]="e.value">
+          {{ e.value }}
+        </mat-option>
+      </mat-select>
+      <mat-error
+        *ngIf="_addForm.controls['SourceApi'].hasError('ServerValidation')"
+      >
+        <div *ngFor="let err of errors.SourceApi">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+    <hr />
+    <div mat-dialog-actions align="end">
+      <button
+        mat-button
+        type="submit"
+        color="primary"
+        [disabled]="!_addForm.valid"
+      >
+        <mat-icon>add</mat-icon> Ajouter
+      </button>
+    </div>
+  </form>
+</div>

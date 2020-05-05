@@ -1,0 +1,86 @@
+<div class="modal-container">
+  <div mat-dialog-title class="form-title">Audit</div>
+  <mat-table
+    mat-table
+    [dataSource]="dataSource"
+    class="ptf_table_hover mat-elevation-z8"
+    matSort
+  >
+    <ng-container matColumnDef="AuditID">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Type Request Audit ID
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{ element.UserAuditID }} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="ID">
+      <mat-header-cell *matHeaderCellDef mat-sort-header> ID </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{ element.ID }} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="RowVersion">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Row Version
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{ element.RowVersion }} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="AuditOperation">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Audit Operation
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        {{ element.AuditOperation }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="UserName">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        User Name
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{ element.UserName }} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="Login">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Login
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.Login }}</mat-cell
+      >
+    </ng-container>
+
+    <ng-container matColumnDef="Email">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Email
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.Email }}</mat-cell
+      >
+    </ng-container>
+
+    <ng-container matColumnDef="Active">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Active
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element"
+      >
+      <mat-icon *ngIf="element.IsActif">done</mat-icon>
+      <mat-icon *ngIf="!element.IsActif">clear</mat-icon>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row
+      *matRowDef="let row; columns: displayedColumns"
+      class="hover-element-row"
+    >
+    </mat-row>
+  </mat-table>
+
+  <mat-paginator
+    [pageSizeOptions]="[5, 10, 25, 100]"
+    [pageSize]="10"
+    showFirstLastButtons
+  ></mat-paginator>
+</div>

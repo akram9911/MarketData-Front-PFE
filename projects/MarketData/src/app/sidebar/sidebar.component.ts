@@ -1,0 +1,194 @@
+import { Component } from "@angular/core";
+import { MenuNode } from "src/app/core/ui/models/tree.model";
+import {
+  InternalCurveType,
+  InternalEquityType,
+  InternalForexType
+} from "../common/enums.enum";
+
+@Component({
+  selector: "app-market-sidebar",
+  template: `
+    <app-cmd-sidebar
+      [dataSource]="TREE_DATA"
+      title="Market Data"
+    ></app-cmd-sidebar>
+  `
+})
+export class SidebarComponent {
+  TREE_DATA: MenuNode[] = [
+    {
+      name: "Dashboard",
+      route: "market-data/home",
+      icon: "dashboard",
+      children: [],
+      active: true,
+      sidebar : "market-data-sidebar",
+      ext : false
+    },
+    {
+      name: "Rates",
+      route: "",
+      icon: "account_balance",
+      children: [
+        {
+          name: "Bond Curves",
+          route: "market-data/rates/" + InternalCurveType.BondCurve,
+          icon: "",
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        },
+        {
+          name: "Swap Curves",
+          route: "market-data/rates/" + InternalCurveType.SwapCurve,
+          icon: "",
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        },
+        {
+          name: "Currency Basis Curves",
+          route: "market-data/rates/" + InternalCurveType.CurrencyBasisCurve,
+          icon: "",
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        },
+        {
+          name: "Moroccan Curves",
+          route: "market-data/rates/" + InternalCurveType.MoroccanBondCurve,
+          icon: "",
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        },
+        {
+          name: "Fixings",
+          route: "market-data/rates/" + InternalCurveType.Fixing,
+          icon: "",
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        }
+      ],
+      active: true,
+      sidebar : "market-data-sidebar",
+      ext : false
+    },
+    {
+      name: "Equities",
+      route: "",
+      icon: "attach_money",
+      children: [
+        {
+          name: "Stocks",
+          route: "market-data/equities/" + InternalEquityType.Stock,
+          icon: "",
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        },
+        {
+          name: "Indices",
+          route: "market-data/equities/" + InternalEquityType.Index,
+          icon: "",
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        }
+      ],
+      active: true,
+      sidebar : "market-data-sidebar",
+      ext : false
+    },
+    {
+      name: "Forex",
+      route: "",
+      icon: "attach_money",
+      children: [
+        {
+          name: "Spots",
+          route: "market-data/forex/" + InternalForexType.Spot,
+          icon: "",
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        },
+        {
+          name: "BAM MAD Fixings",
+          route: "market-data/forex/" + InternalForexType.BAMFixing,
+          icon: "",
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        },
+        {
+          name: "Forwards",
+          route: "market-data/forex/" + InternalForexType.Forward,
+          icon: "",
+          active: false,
+          sidebar : "market-data-sidebar",
+          ext : false
+        }
+      ],
+      active: true,
+      sidebar : "market-data-sidebar",
+      ext : false
+    },
+    {
+      name: "Bonds",
+      route: "market-data/bond",
+      icon: "attach_money",
+      children: [],
+      active: true,
+      sidebar : "market-data-sidebar",
+      ext : false
+    },
+    {
+      name: "Configuration",
+      route: "market-data",
+      icon: "build",
+      children: [
+        {
+          name: "Jobs Management",
+          route: "market-data/jobs",
+          icon: "schedule",
+          children: [],
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        }, {
+          name: "Field Mapping",
+          route: "market-data/dss-fields",
+          icon: "list",
+          children: [],
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        }, {
+          name: "Transaction Curve Source",
+          route: "market-data/transaction-curve-source-api",
+          icon: "cloud_download",
+          children: [],
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        }
+      ],
+      active: true,
+      sidebar : "market-data-sidebar",
+      ext : false
+    },
+    {
+      name: "FAQ",
+      route: "market-data/help",
+      icon: "help",
+      children: [],
+      active: true,
+      sidebar : "market-data-sidebar",
+      ext : false
+    }
+  ];
+  constructor() {}
+}

@@ -1,0 +1,79 @@
+@import "../../../../../variables.scss";
+
+
+mat-expansion-panel{
+  background-color: transparent;
+  box-shadow: none!important;
+  font-size: 13px;
+  font-weight: 400;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  border-radius: none!important;
+}
+
+
+.nav-node{
+  color: white;
+  font-size: 13px;
+  font-weight: 400;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.active{
+  background-color: whitesmoke;
+  color: black!important;
+}
+.node-header.active{
+  color: black!important;
+
+}
+
+.node-header , .node-header:disabled{
+  color: white;
+  font-size: 13px;
+  font-weight: 400;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+.mat-expansion-panel-header-title{
+color: white;
+}
+::ng-deep {
+  mat-list-item.active:hover, mat-list-item.active:focus{
+    background-color: whitesmoke!important;
+  }
+  mat-list-item, .mat-expansion-panel-header{
+    border-bottom : white 1px solid;
+    border-width: thin;
+    border-radius: 0px!important;
+  }
+
+
+
+
+  .mat-expansion-panel-header{
+    cursor: pointer;
+  }
+
+  .mat-expanded{
+    padding: 0px!important;
+  }
+
+  .mat-accordion .mat-expansion-panel:first-of-type {
+    border-top-right-radius: 0px!important;
+    border-top-left-radius: 0px!important;
+}
+}
+
+::ng-deep .node-header > .mat-expansion-indicator:after {
+  color: white;
+}
+
+
+.fa{
+  margin-top: 5px!important;
+}
+
+
+
+
+
+

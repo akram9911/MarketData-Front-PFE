@@ -1,0 +1,47 @@
+<div class="modal-container">
+  <div mat-dialog-title class="form-title">Add Tenor</div>
+  <form class="mat-dialog-content" (ngSubmit)="submit()" #formControl="ngForm">
+    <div class="form">
+      <mat-form-field color="accent">
+        <input
+          matInput
+          placeholder="Name"
+          [(ngModel)]="t.Name"
+          name="Name"
+          required
+        />
+      </mat-form-field>
+    </div>
+    <div class="form">
+      <mat-form-field color="accent">
+        <input
+          matInput
+          placeholder="Value"
+          [(ngModel)]="t.Value"
+          name="Value"
+          required
+        />
+      </mat-form-field>
+    </div>
+    <div class="form">
+      <mat-form-field color="accent">
+        <mat-label>Unit</mat-label>
+        <mat-select [(ngModel)]="t.Unit" name="Unit">
+          <mat-option
+            *ngFor="let tu of tenorUnits | enumToArray"
+            [value]="tu.index"
+          >
+            {{ tu.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div mat-dialog-actions align="end">
+      <button mat-button [type]="submit" [disabled]="!formControl.valid">
+        Save
+      </button>
+      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+    </div>
+  </form>
+</div>

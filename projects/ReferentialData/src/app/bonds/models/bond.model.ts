@@ -1,0 +1,109 @@
+import { IModel } from "src/app/core/models/model";
+import {
+  Issuer,
+  AccruedDayCount,
+  AmortizationFrequency,
+  AmortizationMode,
+  AssetClass,
+  BondSubClass,
+  Calendar,
+  CentralizingAgent,
+  Country,
+  CouponFrequency,
+  Currency,
+  DateRolling,
+  DayCount,
+  Exchange,
+  Form,
+  Guarantor,
+  MaturityDateRolling,
+  Sector,
+  Seniority,
+  TypeOfPaymentLagDays,
+  TypeOfExDvdDays
+} from "../../common/models/common-models.model";
+import { ReferenceDate, CouponMethod, IrregularCoupon } from '../../common/enums/common-eums.enum';
+import { TermSheet } from '../../common/models/termsheet.model';
+
+export class Bond implements IModel {
+  AccruedDayCount: AccruedDayCount;
+  AmortizationFrequency: AmortizationFrequency;
+  AmortizationMode: AmortizationMode;
+  AssetClass: AssetClass;
+  BondSubClass: BondSubClass;
+  Calendar: Calendar;
+  CentralizingAgent: CentralizingAgent;
+  Country: Country;
+  CouponFrequency: CouponFrequency;
+  Currency: Currency;
+  DateRolling: DateRolling;
+  DayCount: DayCount;
+  Exchange: Exchange;
+  Form: Form;
+  Guarantor: Guarantor;
+  Issuer: Issuer;
+  MaturityDateRolling: MaturityDateRolling;
+  Sector: Sector;
+  Seniority: Seniority;
+  TermSheet?: TermSheet;
+  TypeOfExDvdDays?: TypeOfExDvdDays;
+  TypeOfPaymentLagDays?: TypeOfPaymentLagDays;
+  ID: number;
+  RowVersion: number;
+  CreatedOn: Date;
+  Isin: string;
+  Name: string;
+  FpctActif?: any;
+  CurrencyID: number;
+  SectorID: number;
+  BondSubClassID: number;
+  AssetClassID: number;
+  FormID: number;
+  Quotation: boolean;
+  ExchangeID: number;
+  Guaranty: boolean;
+  Collateral?: any;
+  IssuerID: number;
+  CentralizingAgentID: number;
+  GuarantorID: number;
+  SeniorityID: number;
+  IssueDate: Date;
+  MaturityDate: Date;
+  FaceValue: number;
+  SpreadAtIssueDate: number;
+  IssuedQuantity: number;
+  IssuedAmmount: number;
+  AmortizationRounding: number;
+  CouponRounding: number;
+  PriceRounding: number;
+  PaymentLag: number;
+  HasExDividend: boolean;
+  NumberExDvdDays: number;
+  DayCountID: number;
+  DateRollingID: number;
+  CalendarID: number;
+  AmortizationModeID: number;
+  AmortizationFrequencyID: number;
+  CouponFrequencyID: number;
+  TypeOfPaymentLagDaysID?: any;
+  TypeOfExDvdDaysID?: any;
+  IsFloating: boolean;
+  CouponRate: number;
+  IsPerpetual: boolean;
+  IsCallable: boolean;
+  IsPuttable: boolean;
+  IsConvertible: boolean;
+  IsValid: boolean;
+  CountryID: number;
+  IssuePrice: number;
+  MaturityDateRollingID: number;
+  ReferenceDate: ReferenceDate;
+  InterestAdjustment: boolean;
+  IrregularCoupon: IrregularCoupon;
+  AccruedDayCountID: number;
+  AccruedRounding: number;
+  CouponMethod: CouponMethod;
+  IsDematerialized: boolean;
+  FirstRedemptionDate: Date;
+  InterestStartDate: Date;
+}

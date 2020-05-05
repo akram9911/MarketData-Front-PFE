@@ -1,0 +1,321 @@
+import { Component, OnInit, ViewChild} from '@angular/core';
+import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog } from '@angular/material';
+import { SwapDeal } from './models/swap.model';
+import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
+import { ExportType } from 'mat-table-exporter';
+import { SwapDealService } from './services/swap.service';
+import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { HttpHeaders } from '@angular/common/http';
+import { DetailsComponent } from './dialogs/details/details.component';
+import { swapCriteria } from './models/swapCriteria.model';
+import { DealStatus, Folder, User, CounterParty } from '../common/basic.model';
+import { DealStatusService, FolderService, CounterPartyService, UserService } from '../common/basic.service';
+import { FormControl } from "@angular/forms";
+import { Observable, of } from "rxjs";
+import { startWith, map } from "rxjs/operators";
+
+@Component({
+  selector: 'app-swaps',
+  templateUrl: './swaps.component.html',
+  styleUrls: ['./swaps.component.scss']
+})
+export class SwapsComponent implements OnInit {
+
+  title = "Swaps";
+  /**
+   * Mat Table DataSource
+   */
+  listData: MatTableDataSource<SwapDeal>;
+  /**
+   * Spinner running boolean flag
+   */
+  isLoadingResults: boolean = true;
+  /**
+   * Empty data boolean flag
+   */
+  isEmptyResults: boolean = false;
+  /**
+   * Displayed columns in the MAT Table
+   */
+  displayedColumns: string[] = [
+    "KPLUSDealId",
+    "TradeDate",
+    "LiquidationDate",
+    "Operations"
+  ];
+
+  searchFolderControl = new FormControl("");
+  filteredFolders: Observable<Folder[]>;
+
+  searchUserControl = new FormControl("");
+  filteredUsers: Observable<User[]>;
+
+  searchCounterpartyControl = new FormControl("");
+  filteredCounterparties: Observable<CounterParty[]>;
+
+
+   /**
+   * Paginator view child
+   */
+  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
+  /**
+   * Sort view child
+   */
+  @ViewChild(MatSort, { static: true }) sort: MatSort;
+  length = 0;
+  pageSize = DEFAULT_PAGE_SIZE;
+  pageSizeOptions: number[] = [10, 25, 100, 1000];
+  pageEvent: PageEvent;
+
+  advancedSearch = true;
+  KplusId: Number;
+  searchCriteria : swapCriteria;
+  dealstatus : DealStatus[] = [];
+  folders : Folder[] = [];
+  users : User[] = [];
+  counterParties : CounterParty[] = [];
+
+
+  expanded: boolean = true;
+  /**
+   * Exporter Enum --PROD ISSUE
+   */
+  exportTypes = ExportType
+
+ /**
+  *  Swap Component Constructor
+  * @param _swapDealService
+  * @param titleService
+  * @param dialog
+  * @param snackBarNotification
+  */
+  constructor(
+    private _swapDealService: SwapDealService,
+    private _dealStatusService : DealStatusService,
+    private _folderService : FolderService,
+    private _counterPartyService : CounterPartyService,
+    private _userService : UserService,
+    private _sss : SidebarStateService,
+    private dialog: MatDialog
+  ) {}
+
+  ngOnInit() {
+    this.getPagedList(null);
+    this._swapDealService.Count().subscribe(
+      res =>
+      {
+        this.pageSizeOptions = this.pageSizeOptions.concat(res);
+      }
+     );
+    this.searchCriteria = new swapCriteria();
+    this.fillSearchLists();
+    this._sss.setIsNavDisabled(false)
+  }
+
+  private _filterFolder(value: string): Folder[] {
+    const filterValue = value.toLowerCase();
+    return this.folders.filter(x =>
+      x.ShortName.toLowerCase().includes(filterValue)
+    );
+  }
+
+  private _filterUser(value: string): User[] {
+    const filterValue = value.toLowerCase();
+    return this.users.filter(x =>
+      x.Name.toLowerCase().includes(filterValue)
+    );
+  }
+
+  private _filterCounterparties(value: string): CounterParty[] {
+    const filterValue = value.toLowerCase();
+    return this.counterParties.filter(x =>
+      x.Name.toLowerCase().includes(filterValue)
+    );
+  }
+
+  resetFolders(){
+    this.searchFolderControl.patchValue('')
+  }
+
+  resetUsers()
+  {
+    this.searchUserControl.patchValue('')
+  }
+
+  resetCounterparties()
+  {
+    this.searchCounterpartyControl.patchValue('')
+  }
+
+  fillSearchLists(){
+    this._dealStatusService.getAll().subscribe(res => this.dealstatus = res);
+    this._folderService.getAll().subscribe(res => {
+      this.folders = res;
+      this.filteredFolders = of(this.folders);
+      this.filteredFolders = this.searchFolderControl.valueChanges.pipe(
+        startWith(""),
+        map(value => this._filterFolder(value))
+      );
+    });
+    this._userService.getAll().subscribe(res => {
+      this.users = res;
+      this.filteredUsers = of(this.users);
+      this.filteredUsers = this.searchUserControl.valueChanges.pipe(
+        startWith(""),
+        map(value => this._filterUser(value))
+      );
+    });
+    this._counterPartyService
+      .getAll()
+      .subscribe(res => {
+        this.counterParties = res;
+        this.filteredCounterparties = of(this.counterParties);
+        this.filteredCounterparties = this.searchCounterpartyControl.valueChanges.pipe(
+          startWith(""),
+          map(value => this._filterCounterparties(value))
+      );
+      });
+  }
+
+   /**
+   * Get paginated result set of Swaps.
+   * @param event
+   */
+  getPagedList(event?: PageEvent) {
+    this.isLoadingResults = true;
+    if (event != null) {
+      this.pageSize = event.pageSize;
+    }
+    this._swapDealService
+      .GetPagedList(this.pageIndex(), this.pageSize)
+      .subscribe(
+        response => {
+          console.log(response)
+          this.isEmptyResults = false;
+          this.listData = new MatTableDataSource(response.body);
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+          this.updateLength(response.headers);
+        },
+        err => {
+          this.listData = new MatTableDataSource([]);
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
+    return event;
+  }
+
+  /**
+   * update the count of the total list (for pagination usage)
+   * @param headers
+   */
+  private updateLength(headers: HttpHeaders) {
+    if (headers.has("X-Total-Count-Found")) {
+      this.length = Number(headers.get("X-Total-Count-Found"));
+    } else {
+      this._swapDealService.Count().subscribe(data => {
+        this.length = data;
+      });
+    }
+  }
+
+  /**
+   * Update the pagination current index
+   */
+  private pageIndex(): number {
+    if (this.paginator.pageIndex != null) {
+      return this.paginator.pageIndex + 1;
+    }
+    return 1;
+  }
+
+
+
+
+
+  applySearchCriteria(){
+    this.isLoadingResults = true
+    if(this.advancedSearch)
+    {
+    this._swapDealService.Search(this.searchCriteria).subscribe(res => {
+      this.isEmptyResults = false;
+          this.listData = new MatTableDataSource(res);
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+          this.length = res.length
+    },
+    err => {
+      this.listData = new MatTableDataSource([]);
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+    })
+  }else
+  {
+    this._swapDealService.GetByKplusId(this.KplusId).subscribe(res => {
+      this.isEmptyResults = false;
+      this.listData = new MatTableDataSource([]);
+      this.listData.data.push(res);
+      this.listData.sort = this.sort;
+      this.isLoadingResults = false;
+      this.length = 1;
+    },
+      err => {
+        this.listData = new MatTableDataSource([]);
+        this.isEmptyResults = true;
+        this.isLoadingResults = false;
+      })
+  }
+  }
+
+  /**
+   * Details Dialog
+   * @param element
+   */
+  Details(element: SwapDeal) {
+    const dialogRef = this.dialog.open(DetailsComponent, {
+      data: {
+        element: element,
+      },
+      width: "90%",
+      height : "70%"
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result === 1) {
+        this.getPagedList(null);
+      }
+    });
+  }
+
+  /**
+   * Audit Dialog
+   * @param element
+   */
+  Audit(element: SwapDeal) {
+
+  }
+
+  /**
+   * Edit Dialog
+   * @param element
+   */
+  Edit(element: SwapDeal) {
+
+  }
+
+  /**
+   * Delete Dialog
+   * @param element
+   */
+  Delete(element: SwapDeal) {
+
+  }
+
+  /**
+   * Add Dialog
+   */
+  Add() {
+  }
+
+}

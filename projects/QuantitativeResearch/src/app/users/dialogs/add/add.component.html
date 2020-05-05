@@ -1,0 +1,80 @@
+<div class="modal-container">
+  <div mat-dialog-title class="form-title">Add a new user</div>
+  <form class="mat-dialog-content" (ngSubmit)="submit()" #formControl="ngForm">
+    <div class="form">
+      <mat-form-field color="accent">
+        <input
+          matInput
+          placeholder="FirstName"
+          [(ngModel)]="u.FirstName"
+          name="FirstName"
+          required
+        />
+      </mat-form-field>
+    </div>
+    <div class="form">
+      <mat-form-field color="accent">
+        <input
+          matInput
+          placeholder="LastName"
+          [(ngModel)]="u.LastName"
+          name="LastName"
+          required
+        />
+      </mat-form-field>
+    </div>
+    <div class="form">
+      <mat-form-field color="accent">
+        <input
+          matInput
+          placeholder="UserName"
+          [(ngModel)]="u.Login"
+          name="UserName"
+          required
+        />
+      </mat-form-field>
+    </div>
+
+    <div class="form">
+      <mat-form-field color="accent">
+        <input
+          matInput
+          placeholder="Email"
+          [(ngModel)]="u.Email"
+          name="Email"
+          required
+        />
+      </mat-form-field>
+    </div>
+    <div class="form">
+      <mat-form-field color="accent">
+        <input
+          matInput
+          placeholder="Password"
+          type="password"
+          [(ngModel)]="u.Password"
+          name="Password"
+          required
+        />
+      </mat-form-field>
+    </div>
+
+    <div>
+      <mat-radio-group
+      aria-labelledby="role"
+      class="example-radio-group"
+      [(ngModel)]="SelectedRole"
+      name = "role">
+      <mat-radio-button *ngFor="let item of roleList" [value]="item">
+        {{item}}
+      </mat-radio-button>
+    </mat-radio-group>
+    </div>
+    <div mat-dialog-actions align="end">
+      <button mat-button [type]="submit" [disabled]="!formControl.valid">
+        Save
+      </button>
+      <button mat-button type="button" (click)="onNoClick()" tabindex="-1">Cancel</button>
+    </div>
+  </form>
+</div>

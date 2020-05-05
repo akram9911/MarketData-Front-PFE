@@ -1,0 +1,77 @@
+<div class="modal-container">
+    <div mat-dialog-title class="form-title">Reject the request</div>
+<form class="mat-dialog-content" (ngSubmit)="submit()" #formControl ="ngForm">
+    <div class="form">
+        <mat-form-field color="accent">
+            <input
+                matInput
+                placeholder="Title"
+                [(ngModel)]="title"
+                name="Title"
+                required
+            />
+        </mat-form-field> 
+        <mat-form-field color="accent">
+            <textarea
+                matInput
+                placeholder="Summary"
+                [(ngModel)]="subject"
+                name="Summary"
+                style="height: 80px;"
+                required
+            ></textarea>
+        </mat-form-field> 
+
+        <mat-card class="example-card" style="margin: 1em; background-color: rgb(241, 236, 236)">
+            <mat-card-header>
+              <h2>Upload files</h2>
+            </mat-card-header>
+            <mat-card-content>
+                    <input type="file" name="file"  (change)="onSelectFile($event)" #fileInput style="display: none">
+                    <mat-form-field >
+                        <input matInput name="filename" [value]="file?.name" placeholder="File" readonly>
+                    </mat-form-field>
+                    <button type="button" mat-raised-button (click)="selectFile()">Select file</button>
+                    <mat-form-field >
+                        <input matInput name="description" [(ngModel)]="description" placeholder="File description">
+                    </mat-form-field>
+                    <button type="button" mat-raised-button (click)="AddFile()" [disabled]="!(file?.name && description)">Add</button>
+            </mat-card-content>
+    </mat-card>
+    <table class="table table-hover">
+        <tr *ngIf="show">
+            <th>Name</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Operations</th>
+        </tr>
+        <tr *ngFor="let f of attachments">
+            <td>
+                {{f.Name}}
+            </td>
+            <td>
+                    {{f.Descriptive}}
+                </td>
+            <td>
+                    {{f.ContentType}}
+                </td>
+           
+                <td>
+                    <mat-button mat-stroked-button (click)="deleteFile(f)">
+                        <mat-icon>delete</mat-icon>
+                    </mat-button>
+                </td>
+        </tr>
+    </table>
+    <hr>
+    </div>   
+    <div mat-dialog-actions align="end">
+        <ng-container>
+        <button mat-flat-button [type]="submit" [disabled]="!formControl.valid">
+          Apply
+        </button>
+        <button mat-flat-button type="button" (click)="onNoClick()" tabindex="-1">Cancel</button>
+    </ng-container>
+    </div>
+</form>
+</div>

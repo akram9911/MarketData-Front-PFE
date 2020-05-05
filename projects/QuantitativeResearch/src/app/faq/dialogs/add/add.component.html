@@ -1,0 +1,33 @@
+<div class="modal-container">
+    <div mat-dialog-title class="form-title">Add a new FAQ</div>
+    <form class="mat-dialog-content" (ngSubmit)="submit()" #formControl="ngForm">
+      <div class="form">
+        <mat-form-field color="accent">
+          <input
+            matInput
+            placeholder="Subject"
+            [(ngModel)]="d.Subject"
+            name="Subject"
+            required
+          />
+        </mat-form-field>
+        <mat-form-field color="accent">
+          <mat-select color="accent" placeholder="Project" [(ngModel)]="d.ProjectTypeID" name="Project" required>
+              <mat-option *ngFor="let d of projects" [value]="d.ID">
+                  {{d?.TypeName}}
+                </mat-option>
+              </mat-select>
+      </mat-form-field>
+      <editor  [init]="tinymce" apiKey="oq2s8zhce7cbikqvbgktrmy6p0eig9w4z1dcd7e04qbaog4n"
+      plugins="wordcount" [(ngModel)]="dataModel" name="dataModel" ></editor>
+      </div>
+  
+      <div mat-dialog-actions align="end">
+        <button mat-button [type]="submit" [disabled]="!formControl.valid">
+          Save
+        </button>
+        <button mat-button type="button" (click)="onNoClick()" tabindex="-1">Cancel</button>
+      </div>
+    </form>
+  </div>
+  

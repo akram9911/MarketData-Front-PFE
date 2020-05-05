@@ -1,0 +1,23 @@
+.hamburger {
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+@media only screen and (max-width: 768px) {
+  [class="header-main-navigation"] {
+    display: none;
+  }
+}
+
+button.mat-button[disabled] {
+  color: grey;
+}
+
+button {
+  font-size: 16px;
+  font-weight: 100;
+}
+.active-link{
+border-bottom: 3px solid white;
+border-radius: unset;
+}

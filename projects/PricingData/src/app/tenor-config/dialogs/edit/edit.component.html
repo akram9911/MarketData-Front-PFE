@@ -1,0 +1,59 @@
+<div class="modal-container">
+  <div mat-dialog-title class="form-title">Edit Tenor</div>
+  <form class="mat-dialog-content" (ngSubmit)="submit()" #formControl="ngForm">
+    <div class="form">
+      <mat-form-field color="accent">
+        <mat-label>Compounding</mat-label>
+        <mat-select
+          [(ngModel)]="data.element.Compounding"
+          [(value)]="data.element.Compounding"
+          name="Compounding"
+        >
+          <mat-option
+            *ngFor="let tu of compounding | enumToArray"
+            [value]="tu.index"
+          >
+            {{ tu.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form">
+      <mat-form-field color="accent">
+        <mat-label>Curve Table</mat-label>
+        <mat-select
+          [(ngModel)]="data.element.CurveTable"
+          [(value)]="data.element.CurveTable"
+          name="CurveTable"
+        >
+          <mat-option
+            *ngFor="let tu of curveTable | enumToArray"
+            [value]="tu.index"
+          >
+            {{ tu.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="form">
+      <mat-form-field color="accent">
+        <input
+          matInput
+          placeholder="Default Spread"
+          [(ngModel)]="data.element.DefaultSpread"
+          name="DefaultSpread"
+          type="number"
+          required
+        />
+      </mat-form-field>
+    </div>
+
+    <div mat-dialog-actions align="end">
+      <button mat-button [type]="submit" [disabled]="!formControl.valid">
+        Save
+      </button>
+      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+    </div>
+  </form>
+</div>

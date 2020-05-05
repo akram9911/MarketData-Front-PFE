@@ -1,0 +1,91 @@
+import { ApiService } from 'src/app/core/services/api.service';
+import { BasicModel } from './basic.model';
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { DatePipe } from '@angular/common';
+import { environment } from 'src/environments/environment';
+import { Observable } from 'rxjs';
+import * as Routes from '../common/routes'
+
+@Injectable({
+    providedIn: 'root'
+  })
+export class BasicService extends ApiService<BasicModel>
+{
+    class_endpoint : string = "";
+
+    constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+        super(http, datePipe);
+        this.api_url = environment.DEALS_API_URL;
+    }
+
+    public getAll() : Observable<BasicModel[]>{
+        return super.getList(this.class_endpoint)
+    }
+}
+
+@Injectable({
+    providedIn: 'root'
+})
+export class CurrenciesService extends  BasicService
+{
+    constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+        super(http, datePipe);
+        this.class_endpoint = Routes.api_currencies_prefix;
+      }
+}
+
+@Injectable({
+    providedIn: 'root'
+})
+export class DealTypeService extends BasicService
+{
+    constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+        super(http, datePipe);
+        this.class_endpoint = Routes.api_dealtypes_prefix;
+      }
+}
+
+@Injectable({
+    providedIn: 'root'
+})
+export class DealStatusService extends BasicService
+{
+    constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+        super(http, datePipe);
+        this.class_endpoint = Routes.api_dealstatus_prefix;
+      }
+}
+
+@Injectable({
+    providedIn: 'root'
+})
+export class FolderService extends BasicService
+{
+    constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+        super(http, datePipe);
+        this.class_endpoint = Routes.api_folders_prefix + Routes.api_folders_by_token;
+      }
+}
+
+@Injectable({
+    providedIn: 'root'
+})
+export class UserService extends BasicService
+{
+    constructor(protected http: HttpClient, protected datePipe: DatePipe ) {      
+        super(http, datePipe);
+        this.class_endpoint = Routes.api_users_prefix;
+      }
+}
+
+@Injectable({
+    providedIn: 'root'
+})
+export class CounterPartyService extends BasicService
+{
+    constructor(protected http: HttpClient, protected datePipe: DatePipe ) {      
+        super(http, datePipe);
+        this.class_endpoint = Routes.api_counterParties_prefix;
+      }
+}

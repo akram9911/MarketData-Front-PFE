@@ -1,0 +1,92 @@
+<div class="modal-container" >
+    <div mat-dialog-title class="form-title">Details Bond Deal</div>
+    <table class="table table-striped">
+        <tr>
+          <th>Bond Deal Kplus Id</th>
+          <td>{{ selectedBond?.BondDealKPLUSID }}</td>
+        </tr>
+        <tr>
+          <th>Bond ISIN</th>
+          <td>{{ selectedBond?.BondISIN }}</td>
+        </tr>
+        <tr>
+          <th>Quantity</th>
+          <td>{{ selectedBond?.Quantity }}</td>
+        </tr>
+        <tr >
+          <th>Price</th>
+          <td>{{ selectedBond?.Price }}</td>
+        </tr>
+        <tr>
+            <th>Yield</th>
+            <td>{{ selectedBond?.Yield }}</td>
+          </tr>
+        <tr>
+          <th>Value Date</th>
+          <td>{{ selectedBond?.ValueDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+        </tr>
+        <tr>
+            <th>Clearing Mode</th>
+            <td>{{ selectedBond?.ClearingMode.Name }}</td>
+        </tr>
+        <tr>
+            <th>Counterparty</th>
+            <td>{{ selectedBond?.CounterParty.Name }}</td>
+        </tr>
+        <tr>
+            <th>Folder</th>
+            <td>{{ selectedBond?.Folder.ShortName }}</td>
+        </tr>
+        <tr>
+            <th>User</th>
+            <td>{{ selectedBond?.User.Name }}</td>
+        </tr>
+        <tr>
+            <th>Last User</th>
+            <td>{{ selectedBond?.LastUser.Name }}</td>
+        </tr>
+        <tr>
+            <th>Currency</th>
+            <td>{{ selectedBond?.Currency.ShortName }}</td>
+        </tr>
+        <tr>
+            <th>Seller</th>
+            <td>{{ selectedBond?.Seller.Name }}</td>
+        </tr>
+        <tr>
+            <th>Purpose</th>
+            <td>{{ selectedBond?.Purpose.ShortName }}</td>
+        </tr>
+        <tr>
+            <th>Correspondant</th>
+            <td>{{ selectedBond?.Correspondant.ShortName }}</td>
+        </tr>
+        <tr>
+            <th>Deal Status</th>
+            <td>{{ selectedBond?.DealStatus.ShortName }}</td>
+        </tr>
+        <tr>
+            <th>Deal Type</th>
+            <td>{{ selectedBond?.DealType.ShortName }}</td>
+        </tr>
+        <tr>
+            <th>Input Mode</th>
+            <td>{{ selectedBond?.InputMode.ShortName }}</td>
+        </tr>
+        <tr>
+            <th>Trade Date</th>
+            <td>{{ selectedBond?.TradeDate | date: "dd/MM/yyyy HH:mm:ss"  }}</td>
+        </tr>
+        <tr>
+            <th>Last Modification</th>
+            <td>{{ selectedBond?.LastModification | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+        </tr>
+        <tr>
+            <th>Comment</th>
+            <td>{{ selectedBond?.Comment }}</td>
+        </tr>
+      </table>
+  <div mat-dialog-actions align="end">
+      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+    </div>
+</div>

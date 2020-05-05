@@ -1,0 +1,271 @@
+import { Component, OnInit, ViewChild } from "@angular/core";
+import * as Titles from "../../../../../src/app/core/common/strings";
+import {
+  MatTableDataSource,
+  MatPaginator,
+  MatSort,
+  PageEvent,
+  MatDialog,
+  MatSnackBar
+} from "@angular/material";
+import { Bond } from "./models/bond.model";
+import { ExportType } from "mat-table-exporter";
+import { BondService } from "./services/bond.service";
+import { Title } from "@angular/platform-browser";
+import { HttpHeaders } from "@angular/common/http";
+import { DetailsComponent } from "./dialogs/details/details.component";
+import {
+  Issuer,
+  BondSubClass,
+  Currency
+} from "../common/models/common-models.model";
+import {
+  EntityService,
+  IssuerService
+} from "../entities/services/entity.service";
+import {
+  CurrenciesService,
+  BondSubClassService
+} from "../basic/services/basic.service";
+import { BondSearchCriteria } from "../entities/models/bond-search-criteria.model";
+import { AuditComponent } from "./dialogs/audit/audit.component";
+import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
+import { DeleteComponent } from "./dialogs/delete/delete.component";
+import { AddComponent } from "./dialogs/add/add.component";
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { EditComponent } from "./dialogs/edit/edit.component";
+import { Observable, of } from "rxjs";
+import { FormControl } from "@angular/forms";
+import { startWith, map } from "rxjs/operators";
+import { SORTSTRING } from "src/app/core/common/helpers/helpers";
+
+@Component({
+  selector: "app-bonds",
+  templateUrl: "./bonds.component.html",
+  styleUrls: ["./bonds.component.scss"]
+})
+export class BondsComponent extends BasicCRUDComponent {
+  issuers: Issuer[] = [];
+  bondSubClasses: BondSubClass[] = [];
+  currencies: Currency[] = [];
+
+  searchCriteria: BondSearchCriteria;
+
+  searchIssuerControl = new FormControl("");
+  filteredIssuers: Observable<Issuer[]>;
+
+  searchIsinControl = new FormControl("");
+  isins: string[];
+
+  /**
+   *  Bonds Component Constructor
+   * @param _bondService
+   * @param titleService
+   * @param dialog
+   * @param snackBarNotification
+   */
+  constructor(
+    private _bondService: BondService,
+    private titleService: Title,
+    private dialog: MatDialog,
+    private snackBarNotification: MatSnackBar,
+    private _issuerService: IssuerService,
+    private _currencyService: CurrenciesService,
+    private _bscService: BondSubClassService,
+    private _sss: SidebarStateService
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification);
+    this.title = Titles.BondsTitle;
+    this.displayedColumns = [
+      "ISIN",
+      "Name",
+      "Issuer",
+      "CouponRate",
+      "MaturityDate",
+      "IsValid",
+      "Operations"
+    ];
+  }
+
+  ngOnInit() {
+    this.searchCriteria = new BondSearchCriteria();
+
+    super.ngOnInit();
+
+    this.getPagedList(null);
+    this.fillSearchLists();
+
+    this.searchIsinControl.valueChanges.subscribe(v => {
+      this._bondService.AutoCompleteISIN(v).subscribe(res => {
+        this.isins = res;
+      });
+    });
+  }
+
+  fillSearchLists() {
+    this._issuerService.GetAll().subscribe(res => {
+      this.issuers = res.sort(SORTSTRING);
+      this.filteredIssuers = this.searchIssuerControl.valueChanges.pipe(
+        startWith(""),
+        map(value => this._filterIssuers(value))
+      );
+    });
+    this._currencyService.getAll().subscribe(res => (this.currencies = res));
+    this._bscService
+      .getAll()
+      .subscribe(res => (this.bondSubClasses = res.sort(SORTSTRING)));
+    this._bondService.AutoCompleteISIN("").subscribe(res => (this.isins = res));
+  }
+
+  /**
+   * Get paginated result set of BAM Curve.
+   * @param event
+   */
+  getPagedList(event?: PageEvent) {
+    this.isLoadingResults = true;
+    if (event != null) {
+      this.pageSize = event.pageSize;
+    }
+    this._bondService.GetPagedList(this.pageIndex(), this.pageSize).subscribe(
+      response => {
+        this.isEmptyResults = false;
+        this.listData = new MatTableDataSource(response.body);
+        this.listData.sort = this.sort;
+        this.isLoadingResults = false;
+        this.updateLength(response.headers, this._bondService);
+      },
+      err => {
+        this.listData = new MatTableDataSource([]);
+        this.isEmptyResults = true;
+        this.isLoadingResults = false;
+      }
+    );
+    return event;
+  }
+
+  applySearchCriteria() {
+    this.isLoadingResults = true;
+    this.searchCriteria.Bond.IssuerID = this.searchIssuerControl.value.ID;
+    this.searchCriteria.Bond.Isin = this.searchIsinControl.value;
+    this._bondService.Search(this.searchCriteria).subscribe(
+      res => {
+        this.isEmptyResults = false;
+        this.listData = new MatTableDataSource(res);
+        this.listData.sort = this.sort;
+        this.isLoadingResults = false;
+        this.length = res.length;
+      },
+      err => {
+        this.listData = new MatTableDataSource([]);
+        this.isEmptyResults = true;
+        this.isLoadingResults = false;
+      }
+    );
+  }
+
+  private _filterIssuers(value: string): Issuer[] {
+    if (typeof value == "string") {
+      const filterValue = value.toLowerCase();
+      return this.issuers.filter(x =>
+        x.ShortName.toLowerCase().includes(filterValue)
+      );
+    }
+  }
+  resetIssuers() {
+    this.searchIssuerControl.patchValue("");
+  }
+  displayFn(e: Issuer): string | undefined {
+    return e.ShortName;
+  }
+
+  private _filterIsins(value: string) {
+    const filterValue = value.toLowerCase();
+  }
+
+  /**
+   * Details Dialog
+   * @param element
+   */
+  Details(element: Bond) {
+    super.Dialog(
+      element,
+      DetailsComponent,
+      result => {
+        if (result === 1) {
+          this.getPagedList(null);
+        }
+      },
+      "80%",
+      "80%"
+    );
+  }
+
+  /**
+   * Audit Dialog
+   * @param element
+   */
+  Audit(element: Bond) {
+    super.Dialog(
+      element,
+      AuditComponent,
+      result => {
+        if (result === 1) {
+          this.getPagedList(null);
+        }
+      },
+      "60%"
+    );
+  }
+
+  /**
+   * Edit Dialog
+   * @param element
+   */
+  Edit(element: Bond) {
+    super.Dialog(
+      element,
+      EditComponent,
+      result => {
+        if (result === 1) {
+          this.getPagedList(null);
+        }
+      },
+      "80%",
+      "80%"
+    );
+  }
+
+  /**
+   * Delete Dialog
+   * @param element
+   */
+  Delete(element: Bond) {
+    super.Dialog(
+      element,
+      DeleteComponent,
+      result => {
+        if (result === 1) {
+          this.getPagedList(null);
+        }
+      },
+      "40%"
+    );
+  }
+
+  /**
+   * Add Dialog
+   */
+  Add() {
+    super.Dialog(
+      {},
+      AddComponent,
+      result => {
+        if (result === 1) {
+          this.getPagedList(null);
+        }
+      },
+      "80%"
+    );
+  }
+}

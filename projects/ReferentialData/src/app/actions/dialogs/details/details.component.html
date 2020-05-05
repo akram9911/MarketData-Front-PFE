@@ -1,0 +1,133 @@
+<div class="modal-container">
+  <div mat-dialog-title class="form-title">Details Action</div>
+  <mat-tab-group>
+    <mat-tab label="Général">
+      <table class="table table-hover">
+        <tr>
+          <td><b>ISIN</b></td>
+          <td>{{ detailedAction?.Isin }}</td>
+        </tr>
+        <tr>
+          <td><b>Ticker</b></td>
+          <td>{{ detailedAction?.Ticker }}</td>
+        </tr>
+        <tr>
+          <td><b>Nom</b></td>
+          <td>{{ detailedAction?.Description }}</td>
+        </tr>
+        <tr>
+          <td><b>Classe Actif</b></td>
+          <td>{{ detailedAction.AssetClass?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Classe Action</b></td>
+          <td>{{ detailedAction.EquityClass?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Secteur</b></td>
+          <td>{{ detailedAction.Sector?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Emetteur</b></td>
+          <td>{{ detailedAction.Issuer?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Devise</b></td>
+          <td>{{ detailedAction.Currency?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Centralisateur</b></td>
+          <td>{{ detailedAction.CentralizingAgent?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Form</b></td>
+          <td>{{ detailedAction.Form?.ShortName }}</td>
+        </tr>
+
+        <tr>
+          <td><b>Est Dématérialisé</b></td>
+          <td>
+            <mat-icon *ngIf="detailedAction.IsDematerialized">done</mat-icon>
+            <mat-icon *ngIf="!detailedAction.IsDematerialized">clear</mat-icon>
+          </td>
+        </tr>
+      </table>
+    </mat-tab>
+    <mat-tab label="Emission">
+      <table class="table table-hover">
+        <tr>
+          <td><b>Date Introduction</b></td>
+          <td>{{ detailedAction.IntroductionDate | date: "dd/MM/yyyy" }}</td>
+        </tr>
+        <tr>
+          <td><b>Valeur Nominale Initiale</b></td>
+          <td>{{ detailedAction.InitialFaceValue | number: ".8":"fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>Nombre Initial d'Actions</b></td>
+          <td>{{ detailedAction.InitialNumberOfShares }}</td>
+        </tr>
+        <tr>
+          <td><b>Début Premiére Cotation</b></td>
+          <td>
+            {{ detailedAction.FirstQuotationDate | date: "dd/MM/yyyy" }}
+          </td>
+        </tr>
+        <tr>
+          <td><b>Date Jouissance</b></td>
+          <td>
+            {{ detailedAction.EntitlementDate | date: "dd/MM/yyyy" }}
+          </td>
+        </tr>
+      </table>
+    </mat-tab>
+    <mat-tab label="Cotation">
+      <table class="table table-hover">
+        <tr>
+          <td><b>Cotation</b></td>
+          <td>
+            <mat-icon *ngIf="detailedAction.Quotation">done</mat-icon>
+            <mat-icon *ngIf="!detailedAction.Quotation">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Mode Cotation</b></td>
+          <td>{{ detailedAction.QuotationMode?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Place Cotation</b></td>
+          <td>{{ detailedAction.StockExchange?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Est Radié</b></td>
+          <td>
+            <mat-icon *ngIf="detailedAction.IsDelisted">done</mat-icon>
+            <mat-icon *ngIf="!detailedAction.IsDelisted">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Date Radiation</b></td>
+          <td>{{ detailedAction.DelistingDate | date: "dd/MM/yyyy" }}</td>
+        </tr>
+      </table>
+    </mat-tab>
+    <mat-tab label="Autre">
+      <table class="table table-hover">
+        <tr>
+          <td><b>Fréquence Dividende</b></td>
+          <td>{{ detailedAction.DividendFrequency?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Valeur Nominale Actuelle</b></td>
+          <td>{{ detailedAction?.CurrentFaceValue | number: ".8":"fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>Date Valeur Nominale Actuelle</b></td>
+          <td>
+            {{ detailedAction?.CurrentFaceValueDate | date: "dd/MM/yyyy" }}
+          </td>
+        </tr>
+      </table>
+    </mat-tab>
+  </mat-tab-group>
+</div>

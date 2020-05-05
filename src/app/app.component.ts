@@ -1,0 +1,130 @@
+import { Component, ViewChild, ChangeDetectorRef } from "@angular/core";
+import { MatSidenav, MatDialog, MatSnackBar } from "@angular/material";
+import { Router, RoutesRecognized } from "@angular/router";
+import { SidebarStateService } from "./services/singelton/sidebar-state.service";
+import { filter, pairwise } from "rxjs/operators";
+import { LoginComponent } from "./login/login.component";
+import { LocalUser } from "./auth/models/user.model";
+import { AuthenticationService } from "./auth/services/authentication.service";
+import { ChangePasswordComponent } from "./auth/components/change-password/change-password.component";
+import { ProfilInfoComponent } from './auth/components/profil-info/profil-info.component';
+
+@Component({
+  selector: "app-root",
+  templateUrl: "./app.component.html",
+  styleUrls: ["./app.component.scss"]
+})
+export class AppComponent {
+  title = "PSW";
+  opened = false;
+  navDisabled = true;
+  currentUser: LocalUser;
+
+  @ViewChild("sidenav", { static: true }) sidenav: MatSidenav;
+
+  ngOnInit() {
+    if (window.innerWidth < 768) {
+      this.sidenav.fixedTopGap = 55;
+      // this.opened = false;
+    } else {
+      this.sidenav.fixedTopGap = 55;
+      // this.opened = true;
+    }
+    this._sidebarState.setIsNavDisabled(true);
+    this.opened = false;
+
+    this._sidebarState.isNavDisabled().subscribe(res => {
+      this.navDisabled = !!res;
+      this.opened = !res;
+      this.cd.detectChanges();
+    });
+  }
+
+  authenticate() {
+    const dialogRef = this.dialog.open(LoginComponent, {
+      width: "40%"
+    });
+
+    dialogRef.afterClosed().subscribe(result => {});
+  }
+
+  signout() {
+    this.authenticationService.logout();
+    this._router.navigateByUrl("/");
+    this.notification.open("Vous êtes déconnecté !", "Ok", {
+      duration: 5000
+    });
+  }
+
+  previous_route;
+  constructor(
+    private _sidebarState: SidebarStateService,
+    private _router: Router,
+    private cd: ChangeDetectorRef,
+    private dialog: MatDialog,
+    private authenticationService: AuthenticationService,
+    private notification: MatSnackBar
+  ) {
+    this.authenticationService.currentUser.subscribe(
+      x => (this.currentUser = x)
+    );
+
+    _router.events
+      .pipe(
+        filter((evt: any) => evt instanceof RoutesRecognized),
+        pairwise()
+      )
+      .subscribe((events: RoutesRecognized[]) => {
+        this.previous_route = {
+          outlets: {
+            primary: events[0].urlAfterRedirects.substring(
+              1,
+              events[0].urlAfterRedirects.indexOf("(")
+            ),
+            sidebar: events[0].urlAfterRedirects.substring(
+              events[0].urlAfterRedirects.indexOf("(") + 9,
+              events[0].urlAfterRedirects.length - 1
+            )
+          }
+        };
+      });
+  }
+
+  // @HostListener("window:resize", ["$event"])
+  // onResize(event) {
+  //   if (event.target.innerWidth < 768) {
+  //     this.sidenav.fixedTopGap = 55;
+  //     this.opened = false;
+  //   } else {
+  //     this.sidenav.fixedTopGap = 55;
+  //     this.opened = true;
+  //   }
+  // }
+
+  isBiggerScreen() {
+    const width =
+      window.innerWidth ||
+      document.documentElement.clientWidth ||
+      document.body.clientWidth;
+    if (width < 768) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  changePassword() {
+    const dialogRef = this.dialog.open(ChangePasswordComponent, {
+      width: "40%"
+    });
+
+    dialogRef.afterClosed().subscribe(result => {});
+  }
+  showProfil() {
+    const dialogRef = this.dialog.open(ProfilInfoComponent, {
+      width: "40%"
+    });
+
+    dialogRef.afterClosed().subscribe(result => {});
+  }
+}

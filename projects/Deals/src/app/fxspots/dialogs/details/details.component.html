@@ -1,0 +1,73 @@
+<div class="modal-container" >
+    <div mat-dialog-title class="form-title">Details Fx Spot Deal</div>
+    <table class="table table-striped">
+        <tr>
+          <th>Spot Deal Kplus Id</th>
+          <td>{{ selectedFxSpot?.SpotDealKPLUSID }}</td>
+        </tr>
+        <tr>
+          <th>Spot Rate</th>
+          <td>{{ selectedFxSpot?.SpotRate }}</td>
+        </tr>
+        <tr>
+          <th>AmountCcy1</th>
+          <td>{{ selectedFxSpot?.AmountCcy1 }}</td>
+        </tr>
+        <tr >
+          <th>Value Date</th>
+          <td>{{ selectedFxSpot?.ValueDate | date : "dd/MM/yyy HH:mm:ss" }}</td>
+        </tr>
+        <tr>
+          <th>Currency 1 </th>
+          <td>{{ selectedFxSpot?.Currency1.ShortName }}</td>
+        </tr>
+        <tr>
+            <th>Currency 2</th>
+            <td>{{ selectedFxSpot?.Currency2.ShortName }}</td>
+        </tr>
+        <tr>
+            <th>Clearing Mode</th>
+            <td>{{ selectedFxSpot?.ClearingMode.Name }}</td>
+        </tr>
+        <tr>
+            <th>Counterparty</th>
+            <td>{{ selectedFxSpot?.CounterParty.Name }}</td>
+        </tr>
+        <tr>
+            <th>Folder</th>
+            <td>{{ selectedFxSpot?.Folder.ShortName }}</td>
+        </tr>
+        <tr>
+            <th>User</th>
+            <td>{{ selectedFxSpot?.User.Name }}</td>
+        </tr>
+        <tr>
+            <th>Last User</th>
+            <td>{{ selectedFxSpot?.LastUser.Name }}</td>
+        </tr>
+        <tr>
+            <th>Deal Status</th>
+            <td>{{ selectedFxSpot?.DealStatus.ShortName }}</td>
+        </tr>
+        <tr>
+            <th>Input Mode</th>
+            <td>{{ selectedFxSpot?.InputMode.ShortName }}</td>
+        </tr>
+        <tr>
+            <th>Trade Date</th>
+            <td>{{ selectedFxSpot?.TradeDate | date : "dd/MM/yyy HH:mm:ss" }}</td>
+        </tr>
+        <tr>
+            <th>Last Modification</th>
+            <td>{{ selectedFxSpot?.LastModification | date : "dd/MM/yyy HH:mm:ss" }}</td>
+        </tr>
+        <tr>
+            <th>Comment</th>
+            <td>{{ selectedFxSpot?.Comment }}</td>
+        </tr>
+      </table>
+  <div mat-dialog-actions align="end">
+      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+    </div>
+</div>
+  

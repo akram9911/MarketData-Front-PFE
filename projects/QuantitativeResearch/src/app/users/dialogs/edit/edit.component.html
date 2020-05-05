@@ -1,0 +1,53 @@
+<div class="modal-container">
+  <div mat-dialog-title class="form-title">Edit user</div>
+  <form class="mat-dialog-content" (ngSubmit)="submit()" #formControl="ngForm">
+    <div class="form">
+      <mat-form-field color="accent">
+        <input
+          matInput
+          placeholder="UserName"
+          [(ngModel)]="user.Login"
+          name="UserName"
+          disabled
+        />
+      </mat-form-field>
+    </div>
+
+    <div class="form">
+      <mat-form-field color="accent">
+        <input
+          matInput
+          placeholder="Email"
+          [(ngModel)]="user.Email"
+          name="Email"
+          disabled
+        />
+      </mat-form-field>
+    </div>
+    <div>
+      <mat-form-field color="accent">
+        <mat-select color="accent" placeholder="Role" [(ngModel)]="user.RoleID" name="Role" required>
+            <mat-option *ngFor="let item of roleList" [value]="item.ID">
+              {{item?.Name}}
+              </mat-option>
+            </mat-select>
+    </mat-form-field>
+    </div>
+    <div>
+      <mat-form-field color="accent">
+        <mat-select color="accent" placeholder="Department" [(ngModel)]="user.RequestTypeID" name="Department">
+          <mat-option [value]="null"></mat-option>
+            <mat-option *ngFor="let item of Departments" [value]="item.ID">
+              {{item?.Name}}
+              </mat-option>
+            </mat-select>
+    </mat-form-field>
+    </div>
+    <div mat-dialog-actions align="end">
+      <button mat-button [type]="submit" [disabled]="!formControl.valid">
+        Save
+      </button>
+      <button mat-button type="button"  (click)="onNoClick()" tabindex="-1">Cancel</button>
+    </div>
+  </form>
+</div>

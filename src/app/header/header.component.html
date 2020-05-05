@@ -1,0 +1,102 @@
+
+
+
+
+<div class="header-main-navigation">
+  <button
+    mat-button
+    [routerLink]="[
+      {
+        outlets: {
+          sidebar: 'data-sidebar',
+          primary: 'data/home'
+        }
+      }
+    ]"
+    [routerLinkActive]="['active-link']"
+  >
+  <mat-icon>folder_open</mat-icon>
+  Data
+  <a [routerLink]="['/ref-data']" style="display: none;"></a>
+  <a [routerLink]="['/pricing-data']" style="display: none;"></a>
+  <a [routerLink]="['/market-data']" style="display: none;"></a>
+  <a [routerLink]="['/deals']" style="display: none;"></a>
+  </button>
+  <!-- <button
+    mat-button
+    [routerLink]="[
+      {
+        outlets: {
+          sidebar: 'pricing-data-sidebar',
+          primary: 'pricing-data/home'
+        }
+      }
+    ]"
+    [routerLinkActive]="['active-link']"
+    [routerLinkActiveOptions]="{exact: true}"
+  >
+    <i class="fa fa-chart-line"></i>
+    Reporting
+  </button> -->
+  <button
+    mat-button
+    [matMenuTriggerFor]="appMenu"
+    [routerLinkActive]="['active-link']"
+  >
+    <i class="fa fa-layer-group"></i>
+    Analytics
+    <a [routerLink]="['/apps']" style="display: none;"></a>
+
+  </button>
+  <mat-menu #appMenu="matMenu">
+      <button mat-menu-item  [routerLink]="[
+      {
+        outlets: {
+          sidebar: 'apps-sidebar',
+          primary: 'apps/deal-checker'
+        }
+      }
+    ]"><mat-icon>done_all</mat-icon> Deal Checker</button>
+    </mat-menu>
+  <button
+    mat-button
+    routerLink="documentation"
+    [routerLinkActive]="['active-link']"
+    [routerLinkActiveOptions]="{exact: true}"
+  >
+  <mat-icon>menu_book</mat-icon>
+    Documentation
+  </button>
+  <button
+    mat-button
+    [routerLink]="[
+      {
+        outlets: {
+          sidebar: 'security-sidebar',
+          primary: 'security/home'
+        }
+      }
+    ]"
+    [routerLinkActive]="['active-link']"
+    [routerLinkActiveOptions]="{exact: true}"
+  >
+    <mat-icon>lock</mat-icon>
+    Security
+  </button>
+  <button
+    mat-button
+    [routerLink]="[
+      {
+        outlets: {
+          sidebar: 'support-sidebar',
+          primary: 'support'
+        }
+      }
+    ]"
+    [routerLinkActive]="['active-link']"
+  >
+  <mat-icon>help</mat-icon>
+  Support
+  </button>
+
+</div>

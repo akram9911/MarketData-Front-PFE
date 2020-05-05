@@ -1,0 +1,34 @@
+export class EquityAudit {
+  EquityAuditID: number;
+  RowVersion: number;
+  ID: number;
+  CreatedDate: Date;
+  AuditOperation: string;
+  UserName: string;
+  CreatedOn: Date;
+  Isin: string;
+  Ticker: string;
+  Quotation: boolean;
+  Description: string;
+  IntroductionDate: Date;
+  EntitlementDate: Date;
+  FirstQuotationDate: Date;
+  InitialFaceValue: number;
+  InitialNumberOfShares: number;
+  IsDelisted: boolean;
+  DelistingDate: Date;
+  CurrentFaceValue: number;
+  CurrentFaceValueDate: Date;
+  AssetClassID: number;
+  EquityClassID: number;
+  EquityTypeID: number;
+  CurrencyID: number;
+  IssuerID: number;
+  SectorID: number;
+  StockExchangeID: number;
+  QuotationModeID: number;
+  CentralizingAgentID: number;
+  DividendFrequencyID: number;
+  FormID: number;
+  IsDematerialized: boolean;
+}

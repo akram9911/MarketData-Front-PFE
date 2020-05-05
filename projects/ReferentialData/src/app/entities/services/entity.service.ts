@@ -1,0 +1,97 @@
+import { Injectable } from "@angular/core";
+import { ApiService } from "src/app/core/services/api.service";
+import { HttpClient, HttpResponse } from "@angular/common/http";
+import { DatePipe } from "@angular/common";
+import { Observable } from "rxjs";
+import * as Routes from "../../../../../../src/app/core/common/routes";
+import { environment } from "src/environments/environment";
+import { BasicModel } from "../../common/models/basic-model.model";
+import {
+  Guarantor,
+  Issuer,
+  CentralizingAgent
+} from "../../common/models/common-models.model";
+import { EntityType } from "src/app/core/models/enums/entity-type.enum";
+
+
+export class EntityService<T> extends ApiService<T> {
+  endpoint: string = "";
+  constructor(
+    protected http: HttpClient,
+    protected datePipe: DatePipe,
+    endpoint: string
+  ) {
+    super(http, datePipe);
+    this.api_url = environment.REFERENTIAL_API_URL;
+    this.endpoint = endpoint;
+  }
+
+  public GetPagedList(
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<T[]>> {
+    return super.getPagedList(
+      this.endpoint + "?pageNo=" + pageNo + "&pageSize=" + pageSize
+    );
+  }
+
+  public GetAll(): Observable<T[]> {
+    return super.getAnyList(this.endpoint);
+  }
+
+  public Count(): Observable<number> {
+    return super.count(this.endpoint + Routes.api_count_suffix);
+  }
+
+  public Add(model: any): Observable<T> {
+    return super.post(this.endpoint, model);
+  }
+
+  public Delete(id: number): Observable<any> {
+    return super.delete(this.endpoint + id);
+  }
+
+  public Update(
+    id: number,
+    model: BasicModel,
+  ): Observable<any> {
+    return super.put(this.endpoint + id, model);
+  }
+}
+
+
+
+
+@Injectable({
+  providedIn: "root"
+})
+export class IssuerService extends EntityService<Issuer> {
+  constructor(
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe,Routes.api_issuer_prefix);
+  }
+}
+@Injectable({
+  providedIn: "root"
+})
+export class GuarantorService extends EntityService<Guarantor> {
+  constructor(
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe,Routes.api_guarantor_prefix);
+  }
+}
+@Injectable({
+  providedIn: "root"
+})
+export class CentralizingAgentService extends EntityService<CentralizingAgent> {
+  constructor(
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe,Routes.api_centralizing_agent_prefix);
+  }
+}

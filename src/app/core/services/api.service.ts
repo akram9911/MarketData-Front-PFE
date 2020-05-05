@@ -1,0 +1,187 @@
+import { Injectable } from "@angular/core";
+import {
+  HttpHeaders,
+  HttpClient,
+  HttpParams,
+  HttpErrorResponse,
+  HttpResponse
+} from "@angular/common/http";
+import { Observable, throwError } from "rxjs";
+
+import { catchError } from "rxjs/operators";
+import { DatePipe } from "@angular/common";
+import { IModel } from "../models/model";
+import { environment } from "src/environments/environment";
+
+@Injectable()
+export class ApiService<T extends IModel> {
+  private headers: HttpHeaders;
+  protected readonly _dateFormat: string = "yyyyMMddTHHmmss";
+  protected readonly _shortDateFormat: string = "yyyyMMdd";
+  public api_url = "";
+
+  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
+    this.headers = new HttpHeaders()
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
+  }
+
+  protected formatErrors(error: any) {
+    /* console.log(error);
+    let errorMessage;
+    if (error.error instanceof ErrorEvent) {
+     errorMessage = error.error;
+     } else if (error instanceof HttpErrorResponse) {
+     errorMessage = error.error.message;
+     } else if(error instanceof badrequest){
+
+     }else {
+     errorMessage = `Error Code: ${error.status}\nMessage: ${error.message}`;
+     errorMessage = error;
+     } */
+
+
+    return throwError(error.error);
+  }
+
+  protected formatDate(d: Date): string {
+    return this.datePipe.transform(d, this._dateFormat) || "";
+  }
+
+  protected get(
+    path: string,
+    params: HttpParams = new HttpParams()
+  ): Observable<T> {
+    return this.http
+      .get<T>(`${this.api_url}${path}`, {
+        headers: this.headers,
+        params: params
+      })
+      .pipe(catchError(this.formatErrors));
+  }
+
+  protected getList(
+    path: string,
+    params: HttpParams = new HttpParams()
+  ): Observable<T[]> {
+    return this.http
+      .get<T[]>(`${this.api_url}${path}`, {
+        headers: this.headers,
+        params: params
+      })
+      .pipe(catchError(this.formatErrors));
+  }
+
+  /**
+   * Get List of types other than T
+   * @param path
+   * @param params
+   */
+  protected getAnyList<ST>(
+    path: string,
+    params: HttpParams = new HttpParams()
+  ): Observable<ST[]> {
+    return this.http
+      .get<ST[]>(`${this.api_url}${path}`, {
+        headers: this.headers,
+        params: params
+      })
+      .pipe(catchError(this.formatErrors));
+  }
+
+  protected put(
+    path: string,
+    body: Object = {},
+    params: HttpParams = new HttpParams()
+  ): Observable<any> {
+    const headers = new HttpHeaders()
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
+    return this.http
+      .put<any>(`${this.api_url}${path}`, JSON.stringify(body), {
+        headers: headers,
+        params: params
+      })
+      .pipe(catchError(this.formatErrors));
+  }
+
+  protected post(path: string, body: Object = {}): Observable<T> {
+    const headers = new HttpHeaders()
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
+    return this.http
+      .post<T>(`${this.api_url}${path}`, JSON.stringify(body), {
+        headers: headers
+      })
+      .pipe(catchError(this.formatErrors));
+  }
+
+  protected postAny<ST>(
+    path: string,
+    body: Object = {},
+    params = {}
+  ): Observable<ST[]> {
+    const headers = new HttpHeaders()
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
+    return this.http
+      .post<ST[]>(`${this.api_url}${path}`, JSON.stringify(body), {
+        headers: headers,
+        params: params
+      })
+      .pipe(catchError(this.formatErrors));
+  }
+
+  protected delete(path: string): Observable<any> {
+    return this.http
+      .delete(`${this.api_url}${path}`)
+      .pipe(catchError(this.formatErrors));
+  }
+
+  protected getPagedList(
+    path: string,
+  ): Observable<HttpResponse<T[]>> {
+    return this.http
+      .get<T[]>(`${this.api_url}${path}`, {
+        observe: "response",
+        headers: this.headers
+      })
+      .pipe(catchError(this.formatErrors));
+  }
+
+  protected GetRole(
+    path: string,
+    params: HttpParams = new HttpParams()
+  ): Observable<string[]> {
+    return this.http
+      .get<string[]>(`${this.api_url}${path}`, {
+        headers: this.headers,
+        params: params
+      })
+      .pipe(catchError(this.formatErrors));
+  }
+
+  protected count(
+    path: string,
+    params: HttpParams = new HttpParams()
+  ): Observable<number> {
+    return this.http
+      .get<number>(`${this.api_url}${path}`, {
+        headers: this.headers,
+        params: params
+      })
+      .pipe(catchError(this.formatErrors));
+  }
+
+  protected search(
+    path: string,
+    params: HttpParams = new HttpParams()
+  ): Observable<T[]> {
+    return this.http
+      .get<T[]>(`${this.api_url}${path}`, {
+        headers: this.headers,
+        params: params
+      })
+      .pipe(catchError(this.formatErrors));
+  }
+}

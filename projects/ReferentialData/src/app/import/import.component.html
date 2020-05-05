@@ -1,0 +1,117 @@
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>Importation</h3>
+    &nbsp;&nbsp;
+
+    <span class="spacer"></span>
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <div class="actions-banner"></div>
+
+  <mat-card class="table-area">
+    <mat-card-title>
+      <h6>Select XLS/XLSX Files to import</h6>
+    </mat-card-title>
+
+    <div class="alert alert-danger import-select" role="alert" *ngIf="errors != null">
+      <span class="lead" style="font-size: 1rem!important;"> {{errors}} </span>
+    </div>
+
+    <mat-form-field appearance="outline" class="import-select">
+      <mat-label>Table</mat-label>
+      <mat-select [(ngModel)]="selectedTable">
+        <mat-option *ngFor="let t of tables | keyvalue" [value]="t.key">{{
+          t.value
+        }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <div
+      class="uploadfilecontainer"
+      (click)="fileInput.click()"
+      appDragDrop
+      (onFileDropped)="uploadFile($event)"
+    >
+      <input
+        hidden
+        type="file"
+        #fileInput
+        (change)="uploadFile($event.target.files)"
+      />
+    </div>
+
+    <mat-accordion>
+      <mat-expansion-panel
+        *ngFor="let file of files; let i = index"
+        hideToggle
+        class="import-files"
+      >
+        <mat-expansion-panel-header style="padding: 0 24px!important;">
+          <mat-panel-title style="padding:8px;">
+            {{ file.name }}
+          </mat-panel-title>
+
+          <button
+            mat-icon-button
+            class="delete-file"
+            (click)="deleteAttachment(i)"
+          >
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-expansion-panel-header>
+
+        <table
+          *ngIf="results.get(file.name) != []"
+          class="table table-stripped"
+        >
+          <tr *ngFor="let row of results.get(file.name)">
+            <td>
+              {{ row.item }}
+            </td>
+            <td>
+              <span
+                [ngClass]="{
+                  'text-danger': row.error != null,
+                  'text-success': row.error == null
+                }"
+              >
+                {{ row.status }}
+              </span>
+            </td>
+            <td>
+              <button
+              mat-stroked-button
+              color="warn"
+              type="button"
+              placement="bottom"
+              [ngbPopover]="popContent"
+              popoverTitle="Exeption body"
+              *ngIf="row.error != null"
+            >
+              <mat-icon>error</mat-icon>
+            </button>
+
+            <ng-template #popContent>
+              <div class="lead" style="font-size: 15px;">
+                {{ row.error | json }}
+              </div>
+            </ng-template>
+            </td>
+          </tr>
+        </table>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+    <mat-progress-bar style="margin-top: 20px;" mode="determinate" [value]="doneRate"></mat-progress-bar>
+
+    <mat-action-row >
+      <button mat-button (click)="importFiles()">
+        <mat-icon>done_all</mat-icon> Import
+      </button>
+    </mat-action-row>
+  </mat-card>
+</div>

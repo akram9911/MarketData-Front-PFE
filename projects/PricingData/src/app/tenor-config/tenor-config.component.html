@@ -1,0 +1,163 @@
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>Tenor Configuration</h3>
+    <span class="spacer"></span>
+  </mat-toolbar>
+  <div class="head-banner">
+
+  </div>
+
+  <div class="actions-banner">
+      <button
+      mat-fab
+      class="add-button"
+      matTooltip="Filter"
+      (click)="expanded = !expanded"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+    &nbsp;
+    <button
+      mat-fab
+      class="add-button"
+      [matMenuTriggerFor]="menu"
+      matTooltip="Export"
+    >
+      <mat-menu #menu="matMenu">
+        <button
+          mat-menu-item
+          (click)="exporter.exportTable(exportTypes.XLSX, { fileName: 'TenorConfigs' })"
+        >
+          <i class="fa fa-file-excel"></i> Excel
+        </button>
+        <button
+          mat-menu-item
+          (click)="exporter.exportTable(exportTypes.CSV, { fileName: 'TenorConfigs' })"
+        >
+          <i class="fa fa-file-csv"></i> CSV
+        </button>
+      </mat-menu>
+      <mat-icon>cloud_download</mat-icon>
+    </button>
+    &nbsp;
+    <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
+      <mat-icon>add</mat-icon>
+    </button>
+    &nbsp;
+  </div>
+
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <mat-form-field class="expansion-filter-field">
+        <input
+          matInput
+          placeholder="Search"
+          type="text"
+          (keyup)="applyFilter($event.target.value)"
+        />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <div class="mat-elevation-z8 table-area">
+    <mat-table
+      mat-table
+      matTableExporter
+      [dataSource]="listData"
+      class="ptf_table_hover"
+      #exporter="matTableExporter"
+      hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
+      matSort
+    >
+      <div class="ptf-loading-shade" *ngIf="isLoadingResults">
+        <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+      </div>
+      <ng-container matColumnDef="CurveTable">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Curve Table
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{ element.CurveTable }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Compounding">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Compounding
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.Compounding }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="DefaultSpread">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Default Spread
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element"
+          >{{ element.DefaultSpread }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="CreatedOn">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Created On
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element.CreatedOn | date: "dd/MM/yyyy HH:mm:ss" }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Operations">
+        <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <button
+            matTooltip="Détails"
+            (click)="Details(element)"
+            mat-icon-button
+          >
+            <mat-icon>dehaze</mat-icon>
+          </button>
+          <button matTooltip="Auditer" mat-icon-button (click)="Audit(element)">
+            <mat-icon>history</mat-icon>
+          </button>
+          <button matTooltip="Modifier" mat-icon-button (click)="Edit(element)">
+            <mat-icon>border_color</mat-icon>
+          </button>
+          <button
+            matTooltip="Supprimer"
+            mat-icon-button
+            (click)="Delete(element)"
+          >
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </mat-cell>
+      </ng-container>
+      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+
+      <mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        class="hover-element-row"
+      >
+      </mat-row>
+    </mat-table>
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h3>No records</h3>
+      </div>
+    </ng-container>
+    <mat-paginator
+      [length]="length"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="pageEvent = getPagedList($event)"
+      showFirstLastButtons
+    ></mat-paginator>
+  </div>
+</div>

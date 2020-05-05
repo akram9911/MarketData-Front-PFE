@@ -1,0 +1,173 @@
+import { Component, OnInit, ViewChild } from "@angular/core";
+import { BasicService } from "./services/basic.service";
+import {
+  BasicServiceFactory,
+  BasicTypes,
+  BasicTypesMap
+} from "./services/basic-factory";
+import { ActivatedRoute } from "@angular/router";
+import {
+  MatPaginator,
+  MatSort,
+  PageEvent,
+  MatTableDataSource,
+  MatDialog,
+  MatSnackBar
+} from "@angular/material";
+import { ExportType } from "mat-table-exporter";
+import { BasicModel } from "../common/models/basic-model.model";
+import { HttpHeaders } from "@angular/common/http";
+import { DetailsComponent } from "./dialogs/details/details.component";
+import { DeleteComponent } from "./dialogs/delete/delete.component";
+import { AuditComponent } from "./dialogs/audit/audit.component";
+import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
+import { AddComponent } from "./dialogs/add/add.component";
+import { EditComponent } from "./dialogs/edit/edit.component";
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { Title } from "@angular/platform-browser";
+
+@Component({
+  selector: "app-basic",
+  templateUrl: "./basic.component.html",
+  styleUrls: ["./basic.component.scss"]
+})
+export class BasicComponent extends BasicCRUDComponent {
+  _basicService: BasicService;
+  _basicType: BasicTypes;
+  _basicTypesNames = BasicTypesMap;
+
+  constructor(
+    private _serviceFactory: BasicServiceFactory,
+    private route: ActivatedRoute,
+    private dialog: MatDialog,
+    private _sss: SidebarStateService,
+    private _title: Title,
+    private snackbarService: MatSnackBar,
+  ) {
+    super(dialog, _sss, _title, snackbarService);
+    this.title = "Commun";
+    this.displayedColumns = ["ID", "Name", "Description", "Operations"];
+  }
+
+  ngOnInit() {
+    //base ngOnInit
+    super.ngOnInit();
+
+    this.route.paramMap.subscribe(params => {
+      this._basicType = +params.get("type");
+      this.title = this._basicTypesNames.get(this._basicType);
+      this._basicService = this._serviceFactory.Get(this._basicType);
+      if (this._basicService) {
+        this.getPagedList(null);
+      }
+    });
+  }
+
+  getPagedList(event?: PageEvent) {
+    super.getPagedList(event);
+    this.isLoadingResults = true;
+    if (event != null) {
+      this.pageSize = event.pageSize;
+    }
+    this._basicService.GetPagedList(this.pageIndex(), this.pageSize).subscribe(
+      res => {
+        this.isEmptyResults = false;
+        this.listData = new MatTableDataSource<BasicModel>(res.body);
+        this.listData.sort = this.sort;
+        this.isLoadingResults = false;
+        this.updateLength(res.headers, this._basicService);
+      },
+      err => {
+        this.listData = new MatTableDataSource([]);
+        this.isEmptyResults = true;
+        this.isLoadingResults = false;
+      }
+    );
+  }
+
+  Details(element: any) {
+    super.Dialog(
+      {
+        element: element,
+        title: this.title,
+        type: this._basicType
+      },
+      DetailsComponent,
+      result => {
+        if (result === 1) {
+          this.getPagedList(null);
+        }
+      }
+    );
+  }
+
+  Audit(element: any) {
+    super.Dialog(
+      {
+        element: element,
+        title: this.title,
+        type: this._basicType
+      },
+      AuditComponent,
+      result => {
+        if (result === 1) {
+          this.getPagedList(null);
+        }
+      },
+      "80%"
+    );
+  }
+
+  /**
+   * Edit Dialog
+   * @param element
+   */
+  Edit(element: any) {
+    super.Dialog(
+      {
+        element: element,
+        title: this.title,
+        type: this._basicType
+      },
+      EditComponent,
+      result => {
+        if (result === 1) {
+          this.getPagedList(null);
+        }
+      }
+    );
+  }
+
+  /**
+   * Delete Dialog
+   * @param element
+   */
+  Delete(element: any) {
+    super.Dialog(
+      {
+        element: element,
+        title: this.title,
+        type: this._basicType
+      },
+      DeleteComponent,
+      result => {
+        if (result === 1) {
+          this.getPagedList(null);
+        }
+      }
+    );
+  }
+
+  Add() {
+    super.Dialog(
+      { title: this.title, type: this._basicType },
+      AddComponent,
+      result => {
+        if (result === 1) {
+          this.getPagedList(null);
+        }
+      }
+    );
+  }
+}

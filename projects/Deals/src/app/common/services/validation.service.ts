@@ -1,0 +1,35 @@
+import { HttpClient, HttpResponse } from '@angular/common/http';
+import { Validation } from '../validation.model';
+import { ApiService } from 'src/app/core/services/api.service';
+import { DatePipe } from '@angular/common';
+import { environment } from 'src/environments/environment';
+import { Observable } from 'rxjs';
+import { Injectable } from '@angular/core';
+import * as Routes from '../../common/routes'
+
+
+
+@Injectable({
+    providedIn: 'root'
+  })
+  export class ValidationService extends ApiService<Validation> {
+  
+    constructor(protected http: HttpClient, protected datePipe: DatePipe) {
+      super(http, datePipe);
+      this.api_url = environment.DEALS_API_URL;
+    }
+  
+    public GetPagedList(
+      pageNo: number,
+      pageSize: number
+    ): Observable<HttpResponse<Validation[]>> {
+      return super.getPagedList(
+        Routes.api_validation_prefix + "?pageNo=" + pageNo + "&pageSize=" + pageSize
+      );
+    }
+  
+  
+    public GetAll(): Observable<Validation[]> {
+      return super.getAnyList<Validation>(Routes.api_validation_prefix);
+    }
+}

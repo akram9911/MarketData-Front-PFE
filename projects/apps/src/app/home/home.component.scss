@@ -1,0 +1,36 @@
+@import '../../../../../src/variables.scss';
+
+.app-card{
+    background-color:#f5fdfe;
+    width: fit-content;
+    // height: 133px;
+
+    text-align: center;
+    margin-left: 50px;
+    margin-top: 30px;
+    cursor: pointer;
+    
+
+    h5{ 
+        color: #5c5c5c;
+        font-weight: 300;
+    }
+    mat-icon{
+        font-size: 3rem;
+        color: #2aab2a;
+    }
+}
+
+
+
+
+
+.apps{
+    position:absolute;
+    left:50%;
+    top:50%;
+    margin:-100px 0 0 -150px;
+    display: flex
+}
+
+

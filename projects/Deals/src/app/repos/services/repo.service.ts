@@ -1,0 +1,52 @@
+import { Injectable } from '@angular/core';
+import { ApiService } from 'src/app/core/services/api.service';
+import { RepoDeal } from '../models/repo.model';
+import { environment } from 'src/environments/environment';
+import { HttpClient, HttpResponse } from '@angular/common/http';
+import { DatePipe } from '@angular/common';
+import { Observable } from 'rxjs';
+import * as Routes from '../../common/routes'
+import * as CommonRoutes from 'src/app/core/common/routes'
+import { repoCriteria } from '../models/repoCriteria.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class RepoService extends ApiService<RepoDeal> {
+
+  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe);
+    this.api_url = environment.DEALS_API_URL;
+  }
+
+  public GetPagedList(
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<RepoDeal[]>> {
+    return super.getPagedList(
+      Routes.api_repoDeal_prefix + "?pageNo=" + pageNo + "&pageSize=" + pageSize
+    );
+  }
+
+
+  public GetAll(): Observable<RepoDeal[]> {
+    return super.getAnyList<RepoDeal>(Routes.api_repoDeal_prefix);
+  }
+
+  public GetById(id: number): Observable<RepoDeal> {
+    return super.get(Routes.api_repoDeal_prefix + id + "/2");
+  }
+
+  public Count() : Observable<number>{
+    return super.count(Routes.api_repoDeal_prefix + Routes.api_count_suffix);
+  }
+
+  public Search(criteria : repoCriteria) : Observable<RepoDeal[]> {
+    return super.postAny<RepoDeal>(Routes.api_repoDeal_prefix + Routes.api_search_suffix,criteria);
+  }
+
+  public GetByKplusId(KplusId : Number) : Observable<RepoDeal>
+  {
+    return super.get(Routes.api_repoDeal_prefix + Routes.api_Kplus_suffix + KplusId);
+  }
+}

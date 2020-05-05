@@ -1,0 +1,73 @@
+import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
+import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { HolidaysRuleService } from "../../services/holidays-rule.service";
+import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import { HolidayRecurrence, HolidayRecurrenceMap } from "src/app/core/models/enums/holiday-recurrence.enum";
+import { Calendar } from "projects/ReferentialData/src/app/common/models/common-models.model";
+import { CalendarService } from "projects/ReferentialData/src/app/basic/services/basic.service";
+
+@Component({
+  selector: "app-add",
+  templateUrl: "./add.component.html",
+  styleUrls: ["./add.component.scss"]
+})
+export class AddComponent implements OnInit {
+  _addForm: FormGroup;
+
+  holidayRecurrences = HolidayRecurrenceMap;
+  calendars: Calendar[] = [];
+
+  errors;
+
+  constructor(
+    public dialogRef: MatDialogRef<AddComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private _holidayRuleService: HolidaysRuleService,
+    private _calendarService: CalendarService,
+    private _fb: FormBuilder,
+    private _cdr: ChangeDetectorRef
+  ) {}
+
+  ngOnInit() {
+    this.fillLists();
+    this.initForm();
+  }
+
+  initForm() {
+    this._addForm = this._fb.group({
+      StartDate: ["", [Validators.required, ServerValidation]],
+      EndDate: ["", [Validators.required, ServerValidation]],
+      HolidayRecurrence: ["", [ServerValidation]],
+      Description: ["", [Validators.required, ServerValidation]],
+      CalendarID: ["", [Validators.required, ServerValidation]]
+    });
+  }
+
+  fillLists() {
+    this._calendarService.getAll().subscribe(res => {
+      this.calendars = res;
+    });
+  }
+
+  submit() {
+    this._holidayRuleService.Add(this._addForm.value).subscribe(
+      res => {
+        this.dialogRef.close(1);
+      },
+      err => {
+        this.errors = err;
+        this.matchErrorsWithFormControls();
+      }
+    );
+  }
+
+  matchErrorsWithFormControls() {
+    Object.keys(this.errors).map(key => {
+      this._addForm.controls[key].setErrors({
+        ServerValidation: true
+      })
+    });
+    this._cdr.detectChanges();
+  }
+}
