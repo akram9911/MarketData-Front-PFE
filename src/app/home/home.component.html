@@ -3,7 +3,7 @@
     <h3 class="display-4 referential-data-color">
       Platform Single Window
     </h3>
-    <div *ngIf="currentUser == null || currentUser.claims.length == 0 " class="alert alert-light" role="alert">
+    <div *ngIf="currentUser == null || currentUser?.claims?.length == 0 " class="alert alert-light" role="alert">
       <h5 class="alert-heading">Information</h5>
       <p>It appears that you don't have any module affected to your profile. Contact the administration to finish the seeting of your PSW account.</p>
       <hr>
@@ -11,7 +11,7 @@
         <mat-icon>contact_support</mat-icon> Contact Us
       </button>
     </div>
-    <div  *ngIf="currentUser != null && currentUser.claims.length > 0">
+    <div  *ngIf="currentUser != null && currentUser?.claims?.length > 0">
       <div class="row crater mat-elevation-z8">
         <div
           class="col-2 feature-header"

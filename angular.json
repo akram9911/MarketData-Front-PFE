@@ -1117,6 +1117,128 @@
           }
         }
       }
+    },
+    "Documentation": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/Documentation",
+      "sourceRoot": "projects/Documentation/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/Documentation",
+            "index": "projects/Documentation/src/index.html",
+            "main": "projects/Documentation/src/main.ts",
+            "polyfills": "projects/Documentation/src/polyfills.ts",
+            "tsConfig": "projects/Documentation/tsconfig.app.json",
+            "aot": false,
+            "assets": [
+              "projects/Documentation/src/favicon.ico",
+              "projects/Documentation/src/assets"
+            ],
+            "styles": [
+              "projects/Documentation/src/styles.scss"
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/Documentation/src/environments/environment.ts",
+                  "with": "projects/Documentation/src/environments/environment.prod.ts"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": false,
+              "aot": true,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "2mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb",
+                  "maximumError": "10kb"
+                }
+              ]
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "Documentation:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "Documentation:build:production"
+            }
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "Documentation:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/Documentation/src/test.ts",
+            "polyfills": "projects/Documentation/src/polyfills.ts",
+            "tsConfig": "projects/Documentation/tsconfig.spec.json",
+            "karmaConfig": "projects/Documentation/karma.conf.js",
+            "assets": [
+              "projects/Documentation/src/favicon.ico",
+              "projects/Documentation/src/assets"
+            ],
+            "styles": [
+              "projects/Documentation/src/styles.scss"
+            ],
+            "scripts": []
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/Documentation/tsconfig.app.json",
+              "projects/Documentation/tsconfig.spec.json",
+              "projects/Documentation/e2e/tsconfig.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        },
+        "e2e": {
+          "builder": "@angular-devkit/build-angular:protractor",
+          "options": {
+            "protractorConfig": "projects/Documentation/e2e/protractor.conf.js",
+            "devServerTarget": "Documentation:serve"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "Documentation:serve:production"
+            }
+          }
+        }
+      }
     }
   },
   "defaultProject": "PSW"

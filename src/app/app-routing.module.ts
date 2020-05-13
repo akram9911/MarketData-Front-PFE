@@ -21,6 +21,7 @@ import { MarketDataSharedModule } from 'projects/MarketData/src/app/app.module';
 import { DealsSharedModule } from 'projects/Deals/src/app/app.module';
 import { SecuritySharedModule } from 'projects/Security/src/app/app.module';
 import { NotFoundComponent } from './core/ui/components/not-found/not-found.component';
+import { DocumentationSharedModule } from 'projects/Documentation/src/app/app.module';
 
 const routes: Routes = [
   {
@@ -60,6 +61,10 @@ const routes: Routes = [
     path : "security",
     loadChildren:
       "../../projects/Security/src/app/app.module#SecuritySharedModule"
+  }, {
+    path : "documentation",
+    loadChildren:
+      "../../projects/Documentation/src/app/app.module#DocumentationSharedModule"
   },
   {
     path: "ref-data-sidebar",
@@ -129,10 +134,6 @@ const routes: Routes = [
     outlet: "sidebar"
   },
   {
-    path : 'documentation',
-    component : DocumentationHomeComponent
-  },
-  {
     path: '**',
     component : NotFoundComponent
   }
@@ -148,7 +149,8 @@ const routes: Routes = [
     ReferentialDataSharedModule.forRoot(),
     MarketDataSharedModule.forRoot(),
     DealsSharedModule.forRoot(),
-    SecuritySharedModule.forRoot()
+    SecuritySharedModule.forRoot(),
+    DocumentationSharedModule.forRoot()
   ],
   exports: [RouterModule]
 })
