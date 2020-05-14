@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material';
 import { AddComponent } from './dialogs/add/add.component';
+import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
 
 @Component({
   selector: 'app-client-documentation',
@@ -28,7 +29,10 @@ export class ClientDocumentationComponent implements OnInit {
 
 
 
-  constructor(private dialog : MatDialog) { }
+  constructor(private dialog: MatDialog,
+              _sss: SidebarStateService) {
+      _sss.setIsNavDisabled(false)
+     }
 
   ngOnInit() {
   }

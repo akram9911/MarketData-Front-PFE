@@ -18,8 +18,10 @@ export const environment = {
   //DEALS_API_URL : "http://172.23.23.239:1260/api/v1"
   //DEALS_API_URL : "http://172.23.23.238:1109/api/v1"
 
-  APP_EMAIL : "platform@cdgcapital.ma"
+  APP_EMAIL : "platform@cdgcapital.ma",
 
+  //TinyMCE Config
+  WIRIS_PLUGIN_PATH : "http://localhost:4200/assets/scripts/plugin.min.js"
 
 
 

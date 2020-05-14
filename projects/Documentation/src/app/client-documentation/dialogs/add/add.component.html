@@ -1,7 +1,59 @@
+<h1 mat-dialog-title>Add Document</h1>
 
-<editor
-initialValue=""
-apiKey="6h99jghehhqgb6411hm7nmunoy9fm0pchry0rxs4ieufwm1d"
-[init]="tinyConfig"
->
-</editor>
+<div class="container-fluid" mat-dialog-content>
+  <mat-spinner *ngIf="editorLoading" class="editor-spinner"></mat-spinner>
+  <form [formGroup]="addForm">
+    <div class="row" *ngIf="!editorLoading">
+      <div class="col">
+        <mat-form-field>
+          <mat-label>Title</mat-label>
+          <input matInput formControlName="title" />
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row" *ngIf="!editorLoading">
+      <div class="col-6">
+        <mat-form-field>
+          <mat-label>Parent Document</mat-label>
+          <mat-select formControlName="parentId">
+            <mat-option [value]="null">None</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-6">
+        <mat-form-field >
+          <mat-chip-list #chipList aria-label="Tag selection">
+            <mat-chip *ngFor="let tag of tags" [selectable]="selectable"
+                     [removable]="removable" (removed)="remove(tag)">
+              {{tag.name}}
+              <mat-icon matChipRemove *ngIf="removable">cancel</mat-icon>
+            </mat-chip>
+            <input placeholder="New tag..."
+                   [matChipInputFor]="chipList"
+                   [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                   [matChipInputAddOnBlur]="addOnBlur"
+                   (matChipInputTokenEnd)="add($event)">
+          </mat-chip-list>
+        </mat-form-field>
+
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <editor
+          initialValue=""
+          apiKey="6h99jghehhqgb6411hm7nmunoy9fm0pchry0rxs4ieufwm1d"
+          [init]="tinyConfig"
+          (onInit)="editorLoading = false"
+          formControlName="content"
+        >
+        </editor>
+      </div>
+    </div>
+  </form>
+</div>
+<mat-divider class="divider"></mat-divider>
+<div mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close color="primary">Cancel</button>
+  <button mat-flat-button color="primary" cdkFocusInitial>Save</button>
+</div>
