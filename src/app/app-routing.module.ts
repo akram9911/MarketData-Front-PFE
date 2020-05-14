@@ -9,6 +9,7 @@ import { SidebarComponent as RSidebar } from "projects/ReferentialData/src/app/s
 import { SidebarComponent as MDSidebar } from "projects/MarketData/src/app/sidebar/sidebar.component";
 import { SidebarComponent as DealsSidebar } from "projects/Deals/src/app/sidebar/sidebar.component";
 import { SidebarComponent as SecuritySidebar } from "projects/Security/src/app/sidebar/sidebar.component";
+import { SidebarComponent as DocumentationSidebar } from "projects/Documentation/src/app/sidebar/sidebar.component";
 import { SidebarComponent  } from "projects/apps/src/app/sidebar/sidebar.component";
 import { HomeComponent } from "./home/home.component";
 import { HomeComponent as DocumentationHomeComponent } from "./domains/documentation/home/home.component";
@@ -109,6 +110,12 @@ const routes: Routes = [
     path: "security-sidebar",
     loadChildren: "../../projects/Security/src/app/app.module#SecuritySharedModule",
     component: SecuritySidebar,
+    outlet: "sidebar"
+  },
+  {
+    path: "documentation-sidebar",
+    loadChildren: "../../projects/Documentation/src/app/app.module#DocumentationSharedModule",
+    component: DocumentationSidebar,
     outlet: "sidebar"
   },
   {
