@@ -1,1 +1,44 @@
-<p>client-documentation works!</p>
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>{{ title }}</h3>
+    <span class="spacer"></span>
+  </mat-toolbar>
+
+  <div class="head-banner"></div>
+  <div class="actions-banner">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Filter"
+      (click)="expanded = !expanded"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+    &nbsp;
+    <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
+      <mat-icon>add</mat-icon>
+    </button>
+    &nbsp;
+  </div>
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <br />
+
+    </mat-expansion-panel>
+  </mat-accordion>
+  <div class="mat-elevation-z8 table-area">
+
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h5>No records</h5>
+      </div>
+    </ng-container>
+  </div>
+</div>

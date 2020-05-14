@@ -8,9 +8,10 @@ import { CoreModule } from 'src/app/core/core.module';
 import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
 import { SidebarComponent } from './sidebar/sidebar.component';
 import { ClientDocumentationComponent } from './client-documentation/client-documentation.component';
-import { AddComponent } from './client-documentation/dialogs/add/add.component';
+import { AddComponent  as ClientDocAddComponent} from './client-documentation/dialogs/add/add.component';
 import { DocumentationCategoriesComponent } from './documentation-categories/documentation-categories.component';
 import { DocumentationTagsComponent } from './documentation-tags/documentation-tags.component';
+import { EditorModule } from '@tinymce/tinymce-angular';
 
 @NgModule({
   declarations: [
@@ -18,18 +19,22 @@ import { DocumentationTagsComponent } from './documentation-tags/documentation-t
     HomeComponent,
     SidebarComponent,
     ClientDocumentationComponent,
-    AddComponent,
+    ClientDocAddComponent,
     DocumentationCategoriesComponent,
     DocumentationTagsComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    CoreModule
+    CoreModule,
+    EditorModule
   ],
   schemas : [CUSTOM_ELEMENTS_SCHEMA],
   providers: [SidebarStateService],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
+  entryComponents : [
+    ClientDocAddComponent
+  ]
 })
 export class AppModule { }
 
