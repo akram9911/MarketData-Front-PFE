@@ -92,7 +92,8 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
         if (result.status === DialogResponseStatus.Success) {
           this.getAll();
         }
-      }
+      },
+      "80%"
     );
   }
 

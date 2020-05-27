@@ -96,7 +96,11 @@
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
           <div class="desktop-operations">
-            <button matTooltip="Auditer" mat-icon-button>
+            <button
+              matTooltip="Auditer"
+              mat-icon-button
+              (click)="Audit(element)"
+            >
               <mat-icon>history</mat-icon>
             </button>
             <button
@@ -122,7 +126,11 @@
             matTooltip="operations"
           >
             <mat-menu #opmenu="matMenu">
-              <button matTooltip="Auditer" mat-icon-button>
+              <button
+                matTooltip="Auditer"
+                mat-icon-button
+                (click)="Audit(element)"
+              >
                 <mat-icon>history</mat-icon>
               </button>
               <button
