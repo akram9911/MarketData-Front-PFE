@@ -1,9 +1,9 @@
 <div>
   <mat-progress-bar
-  mode="indeterminate"
-  color="primary"
-  *ngIf="isLoadingResults"
-></mat-progress-bar>
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
   <mat-toolbar class="head-banner-controls">
     <h3>{{ title }}</h3>
     <span class="spacer"></span>
@@ -43,7 +43,7 @@
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
-    <button mat-fab class="add-button" matTooltip="Add" >
+    <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
       <mat-icon>add</mat-icon>
     </button>
     &nbsp;
@@ -96,31 +96,20 @@
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
           <div class="desktop-operations">
-            <button
-              matTooltip="Détails"
-
-              mat-icon-button
-            >
-              <mat-icon>dehaze</mat-icon>
-            </button>
-            <button
-              matTooltip="Auditer"
-              mat-icon-button
-
-            >
+            <button matTooltip="Auditer" mat-icon-button>
               <mat-icon>history</mat-icon>
             </button>
             <button
               matTooltip="Modifier"
               mat-icon-button
-
+              (click)="Edit(element)"
             >
               <mat-icon>border_color</mat-icon>
             </button>
             <button
               matTooltip="Supprimer"
               mat-icon-button
-
+              (click)="Delete(element)"
             >
               <mat-icon>delete_outline</mat-icon>
             </button>
@@ -133,27 +122,20 @@
             matTooltip="operations"
           >
             <mat-menu #opmenu="matMenu">
-              <button
-                matTooltip="Détails"
-                mat-icon-button
-              >
-                <mat-icon>dehaze</mat-icon>
-              </button>
-              <button
-                matTooltip="Auditer"
-                mat-icon-button
-              >
+              <button matTooltip="Auditer" mat-icon-button>
                 <mat-icon>history</mat-icon>
               </button>
               <button
                 matTooltip="Modifier"
                 mat-icon-button
+                (click)="Edit(element)"
               >
                 <mat-icon>border_color</mat-icon>
               </button>
               <button
                 matTooltip="Supprimer"
                 mat-icon-button
+                (click)="Delete(element)"
               >
                 <mat-icon>delete_outline</mat-icon>
               </button>
@@ -162,7 +144,9 @@
           </button>
         </mat-cell>
       </ng-container>
-      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
 
       <mat-row
         *matRowDef="let row; columns: displayedColumns"
@@ -185,5 +169,4 @@
       showFirstLastButtons
     ></mat-paginator>
   </div>
-
 </div>

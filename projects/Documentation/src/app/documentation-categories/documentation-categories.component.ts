@@ -5,6 +5,14 @@ import { MatDialog, MatSnackBar, MatTableDataSource } from "@angular/material";
 import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
 import { Title } from "@angular/platform-browser";
 import { Category } from "./models/category.model";
+import { AddComponent } from "./dialogs/add/add.component";
+import {
+  DialogResponseStatus,
+  DialogResponse,
+} from "src/app/core/ui/models/dialog-response.model";
+import { EditComponent } from "./dialogs/edit/edit.component";
+import { DeleteComponent } from "./dialogs/delete/delete.component";
+import { AuditComponent } from './dialogs/audit/audit.component';
 
 @Component({
   selector: "app-documentation-categories",
@@ -33,15 +41,88 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
   }
 
   getAll() {
-    this._categoryService.GetAll().subscribe((res) => {
-      this.isEmptyResults = false;
-      this.listData = new MatTableDataSource<Category>(res);
-      this.listData.sort = this.sort;
-      this.isLoadingResults = false;
-    },err => {
-      this.listData = new MatTableDataSource([]);
-      this.isEmptyResults = true;
-      this.isLoadingResults = false;
-    });
+    this.isLoadingResults = true;
+    this._categoryService.GetAll().subscribe(
+      (res) => {
+        this.isEmptyResults = false;
+        this.listData = new MatTableDataSource<Category>(res);
+        this.listData.sort = this.sort;
+        this.isLoadingResults = false;
+      },
+      (err) => {
+        this.listData = new MatTableDataSource([]);
+        this.isEmptyResults = true;
+        this.isLoadingResults = false;
+      }
+    );
+  }
+
+  /**
+   * Edit Dialog
+   * @param element
+   */
+  Edit(element: any) {
+    super.Dialog(
+      {
+        element: element,
+        title: this.title,
+      },
+      EditComponent,
+      (result: DialogResponse) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getAll();
+        }
+      }
+    );
+  }
+
+
+  /**
+   * Audit Dialog
+   * @param element
+   */
+  Audit(element: any) {
+    super.Dialog(
+      {
+        element: element,
+        title: this.title,
+      },
+      AuditComponent,
+      (result: DialogResponse) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getAll();
+        }
+      }
+    );
+  }
+
+  /**
+   * Delete Dialog
+   * @param element
+   */
+  Delete(element: any) {
+    super.Dialog(
+      {
+        element: element,
+        title: this.title,
+      },
+      DeleteComponent,
+      (result: DialogResponse) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getAll();
+        }
+      }
+    );
+  }
+  Add() {
+    super.Dialog(
+      { title: this.title },
+      AddComponent,
+      (result: DialogResponse) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getAll();
+        }
+      }
+    );
   }
 }

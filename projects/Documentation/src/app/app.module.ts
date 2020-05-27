@@ -1,18 +1,25 @@
-import { BrowserModule } from '@angular/platform-browser';
-import { NgModule, ModuleWithProviders, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { BrowserModule } from "@angular/platform-browser";
+import {
+  NgModule,
+  ModuleWithProviders,
+  CUSTOM_ELEMENTS_SCHEMA,
+} from "@angular/core";
 
-import { AppRoutingModule } from './app-routing.module';
-import { AppComponent } from './app.component';
-import { HomeComponent } from './home/home.component';
-import { CoreModule } from 'src/app/core/core.module';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
-import { SidebarComponent } from './sidebar/sidebar.component';
-import { ClientDocumentationComponent } from './client-documentation/client-documentation.component';
-import { AddComponent  as ClientDocAddComponent} from './client-documentation/dialogs/add/add.component';
-import { DocumentationCategoriesComponent } from './documentation-categories/documentation-categories.component';
-import { DocumentationTagsComponent } from './documentation-tags/documentation-tags.component';
-import { EditorModule } from '@tinymce/tinymce-angular';
-import { AddComponent } from './documentation-categories/dialogs/add/add.component';
+import { AppRoutingModule } from "./app-routing.module";
+import { AppComponent } from "./app.component";
+import { HomeComponent } from "./home/home.component";
+import { CoreModule } from "src/app/core/core.module";
+import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarComponent } from "./sidebar/sidebar.component";
+import { ClientDocumentationComponent } from "./client-documentation/client-documentation.component";
+import { AddComponent as ClientDocAddComponent } from "./client-documentation/dialogs/add/add.component";
+import { DocumentationCategoriesComponent } from "./documentation-categories/documentation-categories.component";
+import { DocumentationTagsComponent } from "./documentation-tags/documentation-tags.component";
+import { EditorModule } from "@tinymce/tinymce-angular";
+import { AddComponent as CategoryAddComponent } from "./documentation-categories/dialogs/add/add.component";
+import { EditComponent as CategoryEditComponent } from "./documentation-categories/dialogs/edit/edit.component";
+import { DeleteComponent as CategoryDeleteComponent } from "./documentation-categories/dialogs/delete/delete.component";
+import { AuditComponent as CategoryAuditComponent } from "./documentation-categories/dialogs/audit/audit.component";
 
 @NgModule({
   declarations: [
@@ -23,32 +30,31 @@ import { AddComponent } from './documentation-categories/dialogs/add/add.compone
     ClientDocAddComponent,
     DocumentationCategoriesComponent,
     DocumentationTagsComponent,
-    AddComponent
+    CategoryAddComponent,
+    CategoryEditComponent,
+    CategoryDeleteComponent,
+    CategoryAuditComponent,
   ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    CoreModule,
-    EditorModule
-  ],
-  schemas : [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [BrowserModule, AppRoutingModule, CoreModule, EditorModule],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [SidebarStateService],
   bootstrap: [AppComponent],
-  entryComponents : [
-    ClientDocAddComponent
-  ]
+  entryComponents: [
+    ClientDocAddComponent,
+    CategoryAddComponent,
+    CategoryEditComponent,
+    CategoryDeleteComponent,
+    CategoryAuditComponent,
+  ],
 })
-export class AppModule { }
-
-
-
+export class AppModule {}
 
 @NgModule({})
 export class DocumentationSharedModule {
   static forRoot(): ModuleWithProviders {
     return {
       ngModule: AppModule,
-      providers: []
+      providers: [],
     };
   }
 }
