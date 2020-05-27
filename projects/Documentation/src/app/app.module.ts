@@ -12,6 +12,7 @@ import { AddComponent  as ClientDocAddComponent} from './client-documentation/di
 import { DocumentationCategoriesComponent } from './documentation-categories/documentation-categories.component';
 import { DocumentationTagsComponent } from './documentation-tags/documentation-tags.component';
 import { EditorModule } from '@tinymce/tinymce-angular';
+import { AddComponent } from './documentation-categories/dialogs/add/add.component';
 
 @NgModule({
   declarations: [
@@ -21,7 +22,8 @@ import { EditorModule } from '@tinymce/tinymce-angular';
     ClientDocumentationComponent,
     ClientDocAddComponent,
     DocumentationCategoriesComponent,
-    DocumentationTagsComponent
+    DocumentationTagsComponent,
+    AddComponent
   ],
   imports: [
     BrowserModule,
