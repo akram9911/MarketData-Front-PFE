@@ -20,6 +20,10 @@ import { AddComponent as CategoryAddComponent } from "./documentation-categories
 import { EditComponent as CategoryEditComponent } from "./documentation-categories/dialogs/edit/edit.component";
 import { DeleteComponent as CategoryDeleteComponent } from "./documentation-categories/dialogs/delete/delete.component";
 import { AuditComponent as CategoryAuditComponent } from "./documentation-categories/dialogs/audit/audit.component";
+import { AddComponent } from './documentation-tags/dialogs/add/add.component';
+import { EditComponent } from './documentation-tags/dialogs/edit/edit.component';
+import { DeleteComponent } from './documentation-tags/dialogs/delete/delete.component';
+import { AuditComponent } from './documentation-tags/dialogs/audit/audit.component';
 
 @NgModule({
   declarations: [
@@ -34,6 +38,10 @@ import { AuditComponent as CategoryAuditComponent } from "./documentation-catego
     CategoryEditComponent,
     CategoryDeleteComponent,
     CategoryAuditComponent,
+    AddComponent,
+    EditComponent,
+    DeleteComponent,
+    AuditComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, CoreModule, EditorModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
