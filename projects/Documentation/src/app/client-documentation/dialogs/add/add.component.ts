@@ -1,69 +1,60 @@
-import { Component, OnInit } from '@angular/core';
-import { environment } from 'src/environments/environment';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { Validation } from 'projects/Deals/src/app/common/validation.model';
-import {COMMA, ENTER} from '@angular/cdk/keycodes';
-import { MatChipInputEvent } from '@angular/material';
+import { Component, OnInit, ViewChild, ElementRef } from "@angular/core";
+import { environment } from "src/environments/environment";
+import { FormGroup, FormBuilder, Validators, FormControl } from "@angular/forms";
+import { Validation } from "projects/Deals/src/app/common/validation.model";
+import { COMMA, ENTER } from "@angular/cdk/keycodes";
+import { MatChipInputEvent, MatAutocomplete, MatAutocompleteSelectedEvent } from "@angular/material";
+import { CategoryService } from "../../../documentation-categories/services/category.service";
+import { Category } from "../../../documentation-categories/models/category.model";
+import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import { TagService } from '../../../documentation-tags/service/tag.service';
+import { Tag } from '../../../documentation-tags/models/tag.model';
+import { Observable } from 'rxjs';
+import { startWith, map } from 'rxjs/operators';
 
 declare let tinymce: any;
 
-export class Tag {
-  name : string
-}
+
 @Component({
-  selector: 'app-add',
-  templateUrl: './add.component.html',
-  styleUrls: ['./add.component.scss']
+  selector: "app-add",
+  templateUrl: "./add.component.html",
+  styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-
   tinyConfig = null;
-  editorLoading : boolean = true
-  addForm : FormGroup
+  editorLoading: boolean = true;
+  addForm: FormGroup;
 
   //tags props
   visible = true;
   selectable = true;
   removable = true;
-  addOnBlur = true;
+  tagControl = new FormControl();
+  filteredTags: Observable<Tag[]>;
+  tags: Tag[] = [];
+  allTags: Tag[] = [];
+
+  @ViewChild('tagInput', {static : false, read : ElementRef } ) tagInput: ElementRef<HTMLInputElement>;
+  @ViewChild('auto' , {static : false}) matAutocomplete: MatAutocomplete;
   readonly separatorKeysCodes: number[] = [ENTER, COMMA];
-  tags: Tag[] = [
-    {name: 'Lemon'},
-    {name: 'Lime'},
-    {name: 'Apple'},
-  ];
 
-  add(event: MatChipInputEvent): void {
-    const input = event.input;
-    const value = event.value;
 
-    // Add our fruit
-    if ((value || '').trim()) {
-      this.tags.push({name: value.trim()});
-    }
+  errors
+  categories: Category[] = [];
 
-    // Reset the input value
-    if (input) {
-      input.value = '';
-    }
-  }
-
-  remove(tag: Tag): void {
-    const index = this.tags.indexOf(tag);
-
-    if (index >= 0) {
-      this.tags.splice(index, 1);
-    }
-  }
-
-  constructor(private fb : FormBuilder) { }
+  constructor(
+    private _categoryService: CategoryService,
+    private _tagService : TagService,
+    private fb: FormBuilder
+  ) {}
 
   ngOnInit() {
     this.initTinyEditor();
     this.initForm();
+    this.fillLists();
   }
 
-  initTinyEditor(): void{
+  initTinyEditor(): void {
     this.tinyConfig = {
       external_plugins: {
         tiny_mce_wiris: environment.WIRIS_PLUGIN_PATH,
@@ -86,20 +77,19 @@ export class AddComponent implements OnInit {
       automatic_uploads: true,
 
       file_picker_callback: (cb, value, meta) => {
-        const input = document.createElement('input');
-        input.setAttribute('type', 'file');
-        input.setAttribute('accept', 'image/*');
+        const input = document.createElement("input");
+        input.setAttribute("type", "file");
+        input.setAttribute("accept", "image/*");
 
-
-        input.onchange =  () => {
+        input.onchange = () => {
           const file = input.files[0];
 
           const reader = new FileReader();
           reader.onload = () => {
-            const id = 'blobid' + (new Date()).getTime();
-            const blobCache =  tinymce.activeEditor.editorUpload.blobCache;
-            const result =  reader.result as string;
-            const base64 = result.split(',')[1];
+            const id = "blobid" + new Date().getTime();
+            const blobCache = tinymce.activeEditor.editorUpload.blobCache;
+            const result = reader.result as string;
+            const base64 = result.split(",")[1];
             const blobInfo = blobCache.create(id, file, base64);
             blobCache.add(blobInfo);
 
@@ -109,23 +99,78 @@ export class AddComponent implements OnInit {
         };
 
         input.click();
-      }
-
+      },
     };
   }
 
-  initForm(): void{
+  initForm(): void {
     this.addForm = this.fb.group({
-      title : ['' , [Validators.required]],
-      parentId : ['',[Validators.required]],
-      content : ['',[Validators.required]]
+      title: ["", [Validators.required]],
+      CategoryId: [null, [Validators.required, ServerValidation]],
+      parentId: ["", [Validators.required]],
+      content: ["", [Validators.required]],
     });
 
-    this.addForm.valueChanges.subscribe(v => console.log(v))
+    this.filteredTags = this.tagControl.valueChanges.pipe(
+      startWith(null),
+      map((value: string | null) => value ? this._filter(value) : this.allTags.slice()));
   }
 
-  call(){
-    console.log("Done  ?")
+  private _filter(value: string): Tag[] {
+    const filterValue = value.toLowerCase();
+    return this.allTags.filter(tag => tag.Name.toLowerCase().indexOf(filterValue) === 0);
   }
 
+  // Tags autocomplete event handlers
+  add(event: MatChipInputEvent): void {
+    const input = event.input;
+    const value = event.value;
+    // Add our fruit
+    if ((value || '').trim()) {
+      this.tags.push(new Tag(value.trim()));
+    }
+    // Reset the input value
+    if (input) {
+      input.value = '';
+    }
+    this.tagControl.setValue(null);
+  }
+
+  remove(tag: Tag): void {
+    const index = this.tags.indexOf(this.tags.filter(x => x.Name === tag.Name)[0]);
+    if (index >= 0) {
+      this.tags.splice(index, 1);
+    }
+  }
+
+  selected(event: MatAutocompleteSelectedEvent): void {
+    this.tags.push(this.allTags.filter(x => x.Name === event.option.viewValue)[0]);
+    this.tagInput.nativeElement.value = null;
+    this.tagControl.setValue(null);
+  }
+
+
+  fillLists(): void {
+    this._categoryService.GetAll().subscribe(
+      (res) => {
+        this.categories = res;
+      },
+      (err) => {
+        console.log("Error loading categories !");
+      }
+    );
+
+    this._tagService.GetAll().subscribe(res => {
+      this.allTags = res
+    },
+    (err) => {
+      console.log("Error loading tags !");
+    })
+  }
+
+
+
+  call() {
+    console.log("Done  ?");
+  }
 }
