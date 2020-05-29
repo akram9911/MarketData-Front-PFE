@@ -38,9 +38,11 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
     //base ngOnInit
     super.ngOnInit();
     this.getAll();
+    this.IsPagedComponent = false;
   }
 
   getAll() {
+    super.getAll();
     this.isLoadingResults = true;
     this._categoryService.GetAll().subscribe(
       (res) => {

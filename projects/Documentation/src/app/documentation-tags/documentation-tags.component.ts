@@ -36,9 +36,11 @@ export class DocumentationTagsComponent extends BasicCRUDComponent {
     //base ngOnInit
     super.ngOnInit();
     this.getAll();
+    this.IsPagedComponent = false;
   }
 
   getAll() {
+    super.getAll();
     this.isLoadingResults = true;
     this._tagService.GetAll().subscribe(
       (res) => {
