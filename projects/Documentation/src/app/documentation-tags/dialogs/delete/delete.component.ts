@@ -1,4 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Inject } from '@angular/core';
+import { TagService } from '../../service/tag.service';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 
 @Component({
   selector: 'app-delete',
@@ -7,9 +10,31 @@ import { Component, OnInit } from '@angular/core';
 })
 export class DeleteComponent implements OnInit {
 
-  constructor() { }
+  constructor(
+    public dialogRef: MatDialogRef<DeleteComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private _tagService : TagService) { }
 
   ngOnInit() {
+  }
+
+
+  delete(){
+    this._tagService.Delete(this.data.element.Id).subscribe(res => {
+      this.dialogRef.close({
+        status : DialogResponseStatus.Success,
+        message : "Elément supprimé avec succès"
+      })
+    }, err => {
+      this.dialogRef.close({
+        status : DialogResponseStatus.Error,
+        message : "Erreur lors de la suppression"
+      })
+    })
+  }
+
+  onNoClick(): void {
+    this.dialogRef.close(null);
   }
 
 }

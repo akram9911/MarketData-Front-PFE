@@ -1,4 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Inject } from '@angular/core';
+import { TagService } from '../../service/tag.service';
+import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { ServerValidation } from 'projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component';
+import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 
 @Component({
   selector: 'app-add',
@@ -7,9 +12,42 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AddComponent implements OnInit {
 
-  constructor() { }
+  addForm: FormGroup;
+  errors;
+
+  constructor(
+    public dialogRef: MatDialogRef<AddComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private _tagService: TagService,
+    private fb: FormBuilder
+  ) {}
 
   ngOnInit() {
+    this.initForm();
+  }
+
+  initForm(): void {
+    this.addForm = this.fb.group({
+      name: ["", [Validators.required, ServerValidation]],
+    });
+  }
+
+  onNoClick(){
+    this.dialogRef.close(null);
+  }
+
+  submit(): void {
+    this._tagService.Add(this.addForm.value).subscribe(
+      (res) => {
+        this.dialogRef.close({
+          status: DialogResponseStatus.Success,
+          message: "Elément créé avec succès",
+        });
+      },
+      (err) => {
+        this.errors = err;
+      }
+    );
   }
 
 }

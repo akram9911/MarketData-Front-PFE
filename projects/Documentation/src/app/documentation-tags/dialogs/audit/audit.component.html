@@ -1,1 +1,103 @@
-<p>audit works!</p>
+<div class="modal-container">
+  <div mat-dialog-title class="form-title">Audit {{ data.title }}</div>
+  <mat-table
+    mat-table
+    [dataSource]="dataSource"
+    class="ptf_table_hover mat-elevation-z8"
+    matSort
+  >
+    <ng-container matColumnDef="CategoryAuditId">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+         CategoryAuditId
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        {{ element.CategoryAuditId }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="ID">
+      <mat-header-cell *matHeaderCellDef mat-sort-header> ID </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{ element.ID }} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="RowVersion">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Row Version
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{ element.RowVersion }} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="CreatedOn">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Created On
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        {{ element.CreatedOn | date: "dd/MM/yyyy HH:mm:ss" }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="CreatedDate">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Created Date
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        {{ element.CreatedDate | date: "dd/MM/yyyy HH:mm:ss" }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="AuditOperation">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Audit Operation
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        <mat-chip-list>
+          <mat-chip *ngIf="element.AuditOperation == 1">INSERT</mat-chip>
+          <mat-chip *ngIf="element.AuditOperation == 2">UPDATE</mat-chip>
+          <mat-chip *ngIf="element.AuditOperation == 3">DELETE</mat-chip>
+        </mat-chip-list>
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="UserName">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        User Name
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{ element.LoggedUserName }} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="Name">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Name
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.Name }}</mat-cell
+      >
+    </ng-container>
+
+
+    <ng-container matColumnDef="Operations">
+      <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        <button matTooltip="Restore" mat-icon-button (click)="Restore(element)">
+          <mat-icon>restore</mat-icon>
+        </button>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row
+      *matRowDef="let row; columns: displayedColumns"
+      class="hover-element-row"
+    >
+    </mat-row>
+  </mat-table>
+
+  <mat-paginator
+    [pageSizeOptions]="[5, 10, 25, 100]"
+    [pageSize]="10"
+    showFirstLastButtons
+  ></mat-paginator>
+  <div mat-dialog-actions align="end">
+      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+    </div>
+</div>
