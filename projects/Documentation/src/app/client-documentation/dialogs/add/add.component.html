@@ -2,88 +2,113 @@
 
 <div class="container-fluid" mat-dialog-content>
   <mat-spinner *ngIf="editorLoading" class="editor-spinner"></mat-spinner>
-  <form [formGroup]="addForm">
-    <div class="row" *ngIf="!editorLoading">
-      <div class="col-6">
-        <mat-form-field appearance="outline">
-          <mat-label>Title</mat-label>
-          <input matInput formControlName="title" />
-        </mat-form-field>
+  <form [formGroup]="addForm" (ngSubmit)="submit()" id="addForm">
+    <div class="row">
+      <div class="col-8">
+        <div class="row">
+          <div class="col-12">
+            <editor
+              initialValue=""
+              apiKey="6h99jghehhqgb6411hm7nmunoy9fm0pchry0rxs4ieufwm1d"
+              [init]="tinyConfig"
+              (onInit)="editorLoading = false"
+              formControlName="content"
+            >
+            </editor>
+          </div>
+        </div>
       </div>
-      <div class="col-6">
-        <mat-form-field color="primary" appearance="outline">
-          <mat-label>Category</mat-label>
-          <mat-select formControlName="CategoryId">
-            <mat-option *ngFor="let cat of categories" [value]="cat.Id">
-              {{ cat.Name }}
-            </mat-option>
-          </mat-select>
-          <mat-error
-            *ngIf="
-              addForm.controls['CategoryId'].hasError(
-                'ServerValidation'
-              )
-            "
-          >
-            <div *ngFor="let err of errors.CategoryId">- {{ err }}</div>
-          </mat-error>
-        </mat-form-field>
-      </div>
-    </div>
-    <div class="row" *ngIf="!editorLoading">
-      <div class="col-6">
-        <mat-form-field appearance="outline">
-          <mat-label>Parent Document</mat-label>
-          <mat-select formControlName="parentId">
-            <mat-option [value]="null">None</mat-option>
-          </mat-select>
-        </mat-form-field>
-      </div>
-      <div class="col-6">
-        <mat-form-field appearance="outline">
-          <mat-chip-list #chipList aria-label="Tags selection">
-            <mat-chip
-              *ngFor="let tag of tags"
-              [selectable]="selectable"
-              [removable]="removable"
-              (removed)="remove(tag)">
-              {{tag.Name}}
-              <mat-icon matChipRemove *ngIf="removable">cancel</mat-icon>
-            </mat-chip>
-            <input
-              placeholder="New tag..."
-              #tagInput
-              [formControl]="tagControl"
-              [matAutocomplete]="auto"
-              [matChipInputFor]="chipList"
-              [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
-              (matChipInputTokenEnd)="add($event)">
-          </mat-chip-list>
-          <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selected($event)">
-            <mat-option *ngFor="let tag of filteredTags | async" [value]="tag.Name">
-              {{tag.Name}}
-            </mat-option>
-          </mat-autocomplete>
-        </mat-form-field>
+      <div class="col"  *ngIf="!editorLoading">
+        <div class="row" >
+          <div class="col">
+            <mat-form-field appearance="outline">
+              <mat-label>Title</mat-label>
+              <input matInput formControlName="title" />
+            </mat-form-field>
+          </div>
+
+        </div>
+        <div class="row">
+          <div class="col">
+            <mat-form-field color="primary" appearance="outline">
+              <mat-label>Category</mat-label>
+              <mat-select formControlName="CategoryId">
+                <mat-option *ngFor="let cat of categories" [value]="cat.Id">
+                  {{ cat.Name }}
+                </mat-option>
+              </mat-select>
+              <mat-error
+                *ngIf="
+                  addForm.controls['CategoryId'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.CategoryId">- {{ err }}</div>
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="row" >
+
+          <div class="col">
+            <mat-form-field appearance="outline">
+              <mat-chip-list #chipList aria-label="Tags selection" formControlName="tags">
+                <mat-chip
+                  *ngFor="let tag of tags"
+                  [selectable]="selectable"
+                  [removable]="removable"
+                  (removed)="remove(tag)">
+                  {{tag.Name}}
+                  <mat-icon matChipRemove *ngIf="removable">cancel</mat-icon>
+                </mat-chip>
+                <mat-error
+                *ngIf="
+                addForm.controls['tags'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.tags">- {{ err }}</div>
+              </mat-error>
+                <input
+                  placeholder="New tag..."
+                  #tagInput
+                  [formControl]="tagControl"
+                  [matAutocomplete]="auto"
+                  [matChipInputFor]="chipList"
+                  [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                  (matChipInputTokenEnd)="add($event)">
+              </mat-chip-list>
+              <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selected($event)">
+                <mat-option *ngFor="let tag of filteredTags | async" [value]="tag.Name">
+                  {{tag.Name}}
+                </mat-option>
+              </mat-autocomplete>
+
+            </mat-form-field>
+
+          </div>
+        </div>
+        <div class="row" >
+          <div class="col">
+            <mat-form-field appearance="outline">
+              <mat-label>Parent Document</mat-label>
+              <mat-select formControlName="parentId">
+                <mat-option [value]="null">None</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+        </div>
 
       </div>
     </div>
-    <div class="row">
-      <div class="col-12">
-        <editor
-          initialValue=""
-          apiKey="6h99jghehhqgb6411hm7nmunoy9fm0pchry0rxs4ieufwm1d"
-          [init]="tinyConfig"
-          (onInit)="editorLoading = false"
-          formControlName="content"
-        >
-        </editor>
-      </div>
-    </div>
+
   </form>
 </div>
 <mat-divider class="divider"></mat-divider>
 <div mat-dialog-actions align="end">
   <button mat-button mat-dialog-close color="primary">Cancel</button>
-  <button mat-flat-button color="primary" cdkFocusInitial>Save</button>
+  <button mat-flat-button color="primary" cdkFocusInitial form="addForm" type="submit">Save</button>
 </div>

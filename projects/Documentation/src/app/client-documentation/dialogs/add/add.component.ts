@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef } from "@angular/core";
+import { Component, OnInit, ViewChild, ElementRef, OnDestroy } from "@angular/core";
 import { environment } from "src/environments/environment";
 import { FormGroup, FormBuilder, Validators, FormControl } from "@angular/forms";
 import { Validation } from "projects/Deals/src/app/common/validation.model";
@@ -9,7 +9,7 @@ import { Category } from "../../../documentation-categories/models/category.mode
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 import { TagService } from '../../../documentation-tags/service/tag.service';
 import { Tag } from '../../../documentation-tags/models/tag.model';
-import { Observable } from 'rxjs';
+import { Observable, of, forkJoin } from 'rxjs';
 import { startWith, map } from 'rxjs/operators';
 
 declare let tinymce: any;
@@ -20,7 +20,7 @@ declare let tinymce: any;
   templateUrl: "./add.component.html",
   styleUrls: ["./add.component.scss"],
 })
-export class AddComponent implements OnInit {
+export class AddComponent implements OnInit, OnDestroy {
   tinyConfig = null;
   editorLoading: boolean = true;
   addForm: FormGroup;
@@ -29,7 +29,7 @@ export class AddComponent implements OnInit {
   visible = true;
   selectable = true;
   removable = true;
-  tagControl = new FormControl();
+  tagControl = new FormControl({}, [ServerValidation]);
   filteredTags: Observable<Tag[]>;
   tags: Tag[] = [];
   allTags: Tag[] = [];
@@ -105,10 +105,11 @@ export class AddComponent implements OnInit {
 
   initForm(): void {
     this.addForm = this.fb.group({
-      title: ["", [Validators.required]],
+      title: ["", [Validators.required,ServerValidation]],
       CategoryId: [null, [Validators.required, ServerValidation]],
-      parentId: ["", [Validators.required]],
-      content: ["", [Validators.required]],
+      parentId: ["", [ServerValidation]],
+      content: ["", [Validators.required,]],
+      tags : [null, [ServerValidation]]
     });
 
     this.filteredTags = this.tagControl.valueChanges.pipe(
@@ -168,9 +169,39 @@ export class AddComponent implements OnInit {
     })
   }
 
+  submit():void {
+    //Add new tags
+    let tagobs : Observable<Tag>[] = [];
+    this.tags.map(t => {
+      if(t.Id == null){
+        tagobs.push(this._tagService.Add(t))
+      }else{
+        tagobs.push(of(t))
+      }
+    })
+    //Forcing the observable to fork even if there is no tags
+    tagobs.push(of(null));
+
+    forkJoin(tagobs).subscribe(res => {
+      //Create the document
+    }, err => {
+      this.errors = {tags : err.Name}
+      this.addForm.controls['tags'].setErrors({ServerValidation: true});
+
+    })
 
 
-  call() {
-    console.log("Done  ?");
+
+
   }
+
+
+  ngOnDestroy(): void {
+    //Called once, before the instance is destroyed.
+
+  }
+
+
+
+
 }
