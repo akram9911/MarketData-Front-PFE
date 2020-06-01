@@ -1,14 +1,17 @@
 import { Component, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material';
+import { MatDialog, MatSnackBar } from '@angular/material';
 import { AddComponent } from './dialogs/add/add.component';
 import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
+import { Title } from '@angular/platform-browser';
+import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 
 @Component({
   selector: 'app-client-documentation',
   templateUrl: './client-documentation.component.html',
   styleUrls: ['./client-documentation.component.scss']
 })
-export class ClientDocumentationComponent implements OnInit {
+export class ClientDocumentationComponent extends BasicCRUDComponent {
   title = "";
   /**
    * Mat Table DataSource
@@ -29,26 +32,35 @@ export class ClientDocumentationComponent implements OnInit {
 
 
 
-  constructor(private dialog: MatDialog,
-              _sss: SidebarStateService) {
-      _sss.setIsNavDisabled(false)
-     }
+  constructor(
+    private dialog: MatDialog,
+    private _sss: SidebarStateService,
+    private _title: Title,
+    private snackbarService: MatSnackBar
+  ) {
+    super(dialog, _sss, _title, snackbarService);
+    this.title = "Documentation";
+  }
 
   ngOnInit() {
+    //base ngOnInit
+    super.ngOnInit();
+    this.getAll();
+    this.IsPagedComponent = false;
   }
 
 
-  /**
-   * Add Dialog
-   */
   Add() {
-    const dialogRef = this.dialog.open(AddComponent, {
-      width: "80%"
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-
-    });
+    super.Dialog(
+      { title: this.title },
+      AddComponent,
+      (result: DialogResponse) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getAll();
+        }
+      },
+      "80%"
+    );
   }
 
 }

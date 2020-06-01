@@ -62,15 +62,7 @@
                   {{tag.Name}}
                   <mat-icon matChipRemove *ngIf="removable">cancel</mat-icon>
                 </mat-chip>
-                <mat-error
-                *ngIf="
-                addForm.controls['tags'].hasError(
-                    'ServerValidation'
-                  )
-                "
-              >
-                <div *ngFor="let err of errors.tags">- {{ err }}</div>
-              </mat-error>
+
                 <input
                   placeholder="New tag..."
                   #tagInput
@@ -85,7 +77,15 @@
                   {{tag.Name}}
                 </mat-option>
               </mat-autocomplete>
-
+              <mat-error
+              *ngIf="
+              addForm.controls['tags'].hasError(
+                  'ServerValidation'
+                )
+              "
+            >
+              <div *ngFor="let err of errors.tags">- {{ err }}</div>
+            </mat-error>
             </mat-form-field>
 
           </div>

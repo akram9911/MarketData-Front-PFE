@@ -1,19 +1,39 @@
-import { Component, OnInit, ViewChild, ElementRef, OnDestroy } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  ViewChild,
+  ElementRef,
+  OnDestroy,
+  Inject,
+} from "@angular/core";
 import { environment } from "src/environments/environment";
-import { FormGroup, FormBuilder, Validators, FormControl } from "@angular/forms";
+import {
+  FormGroup,
+  FormBuilder,
+  Validators,
+  FormControl,
+} from "@angular/forms";
 import { Validation } from "projects/Deals/src/app/common/validation.model";
 import { COMMA, ENTER } from "@angular/cdk/keycodes";
-import { MatChipInputEvent, MatAutocomplete, MatAutocompleteSelectedEvent } from "@angular/material";
+import {
+  MatChipInputEvent,
+  MatAutocomplete,
+  MatAutocompleteSelectedEvent,
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+} from "@angular/material";
 import { CategoryService } from "../../../documentation-categories/services/category.service";
 import { Category } from "../../../documentation-categories/models/category.model";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
-import { TagService } from '../../../documentation-tags/service/tag.service';
-import { Tag } from '../../../documentation-tags/models/tag.model';
-import { Observable, of, forkJoin } from 'rxjs';
-import { startWith, map } from 'rxjs/operators';
+import { TagService } from "../../../documentation-tags/service/tag.service";
+import { Tag } from "../../../documentation-tags/models/tag.model";
+import { Observable, of, forkJoin } from "rxjs";
+import { startWith, map } from "rxjs/operators";
+import { DocumentService } from "../../services/document.service";
+import { DocumentDto } from "../../models/document-dto.model";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
 declare let tinymce: any;
-
 
 @Component({
   selector: "app-add",
@@ -34,17 +54,20 @@ export class AddComponent implements OnInit, OnDestroy {
   tags: Tag[] = [];
   allTags: Tag[] = [];
 
-  @ViewChild('tagInput', {static : false, read : ElementRef } ) tagInput: ElementRef<HTMLInputElement>;
-  @ViewChild('auto' , {static : false}) matAutocomplete: MatAutocomplete;
+  @ViewChild("tagInput", { static: false, read: ElementRef })
+  tagInput: ElementRef<HTMLInputElement>;
+  @ViewChild("auto", { static: false }) matAutocomplete: MatAutocomplete;
   readonly separatorKeysCodes: number[] = [ENTER, COMMA];
 
-
-  errors
+  errors;
   categories: Category[] = [];
 
   constructor(
+    public dialogRef: MatDialogRef<AddComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
     private _categoryService: CategoryService,
-    private _tagService : TagService,
+    private _tagService: TagService,
+    private _documentService: DocumentService,
     private fb: FormBuilder
   ) {}
 
@@ -105,21 +128,26 @@ export class AddComponent implements OnInit, OnDestroy {
 
   initForm(): void {
     this.addForm = this.fb.group({
-      title: ["", [Validators.required,ServerValidation]],
+      title: ["", [Validators.required, ServerValidation]],
       CategoryId: [null, [Validators.required, ServerValidation]],
       parentId: ["", [ServerValidation]],
-      content: ["", [Validators.required,]],
-      tags : [null, [ServerValidation]]
+      content: ["", [Validators.required]],
+      tags: [null, [ServerValidation]],
     });
 
     this.filteredTags = this.tagControl.valueChanges.pipe(
       startWith(null),
-      map((value: string | null) => value ? this._filter(value) : this.allTags.slice()));
+      map((value: string | null) =>
+        value ? this._filter(value) : this.allTags.slice()
+      )
+    );
   }
 
   private _filter(value: string): Tag[] {
     const filterValue = value.toLowerCase();
-    return this.allTags.filter(tag => tag.Name.toLowerCase().indexOf(filterValue) === 0);
+    return this.allTags.filter(
+      (tag) => tag.Name.toLowerCase().indexOf(filterValue) === 0
+    );
   }
 
   // Tags autocomplete event handlers
@@ -127,29 +155,32 @@ export class AddComponent implements OnInit, OnDestroy {
     const input = event.input;
     const value = event.value;
     // Add our fruit
-    if ((value || '').trim()) {
+    if ((value || "").trim()) {
       this.tags.push(new Tag(value.trim()));
     }
     // Reset the input value
     if (input) {
-      input.value = '';
+      input.value = "";
     }
     this.tagControl.setValue(null);
   }
 
   remove(tag: Tag): void {
-    const index = this.tags.indexOf(this.tags.filter(x => x.Name === tag.Name)[0]);
+    const index = this.tags.indexOf(
+      this.tags.filter((x) => x.Name === tag.Name)[0]
+    );
     if (index >= 0) {
       this.tags.splice(index, 1);
     }
   }
 
   selected(event: MatAutocompleteSelectedEvent): void {
-    this.tags.push(this.allTags.filter(x => x.Name === event.option.viewValue)[0]);
+    this.tags.push(
+      this.allTags.filter((x) => x.Name === event.option.viewValue)[0]
+    );
     this.tagInput.nativeElement.value = null;
     this.tagControl.setValue(null);
   }
-
 
   fillLists(): void {
     this._categoryService.GetAll().subscribe(
@@ -161,47 +192,81 @@ export class AddComponent implements OnInit, OnDestroy {
       }
     );
 
-    this._tagService.GetAll().subscribe(res => {
-      this.allTags = res
-    },
-    (err) => {
-      console.log("Error loading tags !");
-    })
-  }
-
-  submit():void {
-    //Add new tags
-    let tagobs : Observable<Tag>[] = [];
-    this.tags.map(t => {
-      if(t.Id == null){
-        tagobs.push(this._tagService.Add(t))
-      }else{
-        tagobs.push(of(t))
+    this._tagService.GetAll().subscribe(
+      (res) => {
+        this.allTags = res;
+      },
+      (err) => {
+        console.log("Error loading tags !");
       }
-    })
-    //Forcing the observable to fork even if there is no tags
-    tagobs.push(of(null));
-
-    forkJoin(tagobs).subscribe(res => {
-      //Create the document
-    }, err => {
-      this.errors = {tags : err.Name}
-      this.addForm.controls['tags'].setErrors({ServerValidation: true});
-
-    })
-
-
-
-
+    );
   }
 
+  submit(): void {
+    //Add new tags
+    let tagobs: Observable<Tag>[] = [];
+    this.tags.map((t) => {
+      if (t.Id == null && !this.checkTagExists(t)) {
+        //new tag written
+        tagobs.push(this._tagService.Add(t));
+      } else if (t.Id == null && this.checkTagExists(t)) {
+        //new tag but already exists to eliminate duplicates
+        tagobs.push(
+          of(
+            this.allTags.find(
+              (x) => x.Name.toLowerCase() === t.Name.toLowerCase()
+            )
+          )
+        );
+      } else {
+        // Selected tag from the autocomplete
+        tagobs.push(of(t));
+      }
+    });
+    /// Forcing the observable to fork even if there is no tags
+    tagobs.push(of(null));
+    forkJoin(tagobs).subscribe(
+      (tags) => {
+        // Create the document
+        const tagIds = tags.filter((x) => x !== null).map((x) => x.Id);
+        this._documentService.Add(this.getValueFromForm(tagIds)).subscribe(
+          (res) => {
+            this.dialogRef.close({
+              status: DialogResponseStatus.Success,
+              message: "Elément créé avec succès",
+            });
+          },
+          (err) => {
+            this.errors = err;
+          }
+        );
+      },
+      (err) => {
+        this.errors = { tags: err.Name };
+        this.addForm.controls["tags"].setErrors({ ServerValidation: true });
+      }
+    );
+  }
+
+  getValueFromForm(tagIds: number[]): DocumentDto {
+    return new DocumentDto({
+      CategoryId: this.addForm.value.CategoryId,
+      Title: this.addForm.value.title,
+      ParentId: this.addForm.value.parentId,
+      Content: this.addForm.value.content,
+      TagIds: tagIds,
+    });
+  }
+
+  checkTagExists(tag: Tag): boolean {
+    return this.allTags.filter(
+      (x) => x.Name.toLowerCase() === tag.Name.toLowerCase()
+    ).length > 0
+      ? true
+      : false;
+  }
 
   ngOnDestroy(): void {
     //Called once, before the instance is destroyed.
-
   }
-
-
-
-
 }
