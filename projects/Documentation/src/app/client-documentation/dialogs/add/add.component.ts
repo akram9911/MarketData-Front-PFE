@@ -29,7 +29,7 @@ import { TagService } from "../../../documentation-tags/service/tag.service";
 import { Tag } from "../../../documentation-tags/models/tag.model";
 import { Observable, of, forkJoin } from "rxjs";
 import { startWith, map } from "rxjs/operators";
-import { DocumentService } from "../../services/document.service";
+import { DocumentService, GroupedDocument } from "../../services/document.service";
 import { DocumentDto } from "../../models/document-dto.model";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
@@ -61,6 +61,7 @@ export class AddComponent implements OnInit, OnDestroy {
 
   errors;
   categories: Category[] = [];
+  documentsTree: GroupedDocument;
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
@@ -141,6 +142,12 @@ export class AddComponent implements OnInit, OnDestroy {
         value ? this._filter(value) : this.allTags.slice()
       )
     );
+
+    this.addForm.controls["CategoryId"].valueChanges.pipe(
+      map((selectedCategory: number | null) =>
+        this.fillDocumentTree(selectedCategory)
+      )
+    )
   }
 
   private _filter(value: string): Tag[] {
@@ -200,6 +207,12 @@ export class AddComponent implements OnInit, OnDestroy {
         console.log("Error loading tags !");
       }
     );
+  }
+
+  fillDocumentTree(categoryId : number) : void {
+    this._documentService.Search(new DocumentDto({CategoryId : categoryId})).subscribe(res => {
+      this.documentsTree = this._documentService.GetTree(res);
+    })
   }
 
   submit(): void {
