@@ -5,6 +5,8 @@ import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.se
 import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
 import { Title } from '@angular/platform-browser';
 import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
+import { CategoryService } from '../documentation-categories/services/category.service';
+import { DocumentService } from './services/document.service';
 
 @Component({
   selector: 'app-client-documentation',
@@ -36,7 +38,9 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
-    private snackbarService: MatSnackBar
+    private snackbarService: MatSnackBar,
+    private categoryService : CategoryService,
+    private documentService : DocumentService
   ) {
     super(dialog, _sss, _title, snackbarService);
     this.title = "Documentation";

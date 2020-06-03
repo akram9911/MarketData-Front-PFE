@@ -21,6 +21,8 @@ import {
   MatAutocompleteSelectedEvent,
   MatDialogRef,
   MAT_DIALOG_DATA,
+  MatTreeFlattener,
+  MatTreeFlatDataSource,
 } from "@angular/material";
 import { CategoryService } from "../../../documentation-categories/services/category.service";
 import { Category } from "../../../documentation-categories/models/category.model";
@@ -33,8 +35,17 @@ import { DocumentService, GroupedDocument } from "../../services/document.servic
 import { DocumentDto } from "../../models/document-dto.model";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import {Document} from '../../models/document.model';
+import { FlatTreeControl } from '@angular/cdk/tree';
+import { FlatNode } from 'src/app/core/ui/models/tree.model';
 
 declare let tinymce: any;
+
+interface DocumentNode {
+  expandable: boolean;
+  name: string;
+  id: number;
+  level: number;
+}
 
 @Component({
   selector: "app-add",
@@ -73,6 +84,22 @@ export class AddComponent implements OnInit, OnDestroy {
     private _documentService: DocumentService,
     private fb: FormBuilder
   ) {}
+
+
+  private _transformer = (node: GroupedDocument, level: number) => {
+    return {
+      expandable: !!node.children && node.children.length > 0,
+      name: node.title,
+      level: level,
+      id : node.id
+    };
+  }
+
+  //Document Tree settings
+  treeControl = new FlatTreeControl<DocumentNode>(node => node.level, node => node.expandable);
+  treeFlattener = new MatTreeFlattener(this._transformer, node => node.level, node => node.expandable, node => node.children);
+  dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
+  hasChild = (_: number, node: DocumentNode) => node.expandable;
 
   ngOnInit() {
     this.initTinyEditor();
@@ -211,11 +238,10 @@ export class AddComponent implements OnInit, OnDestroy {
   }
 
   fillDocumentTree(categoryId : number) : void {
-    console.log("fillDocumentTree")
     this._documentService.Search(new DocumentDto({CategoryId : categoryId})).subscribe(res => {
       this.documents = res
       this.documentsTree = this._documentService.GetTree(res);
-      console.log(this.documentsTree)
+      this.dataSource.data = [this.documentsTree];
     },err => {
       console.log(err)
     })

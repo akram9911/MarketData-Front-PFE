@@ -89,11 +89,13 @@ export class DocumentService extends ApiService<Document> {
 }
 
 export class GroupedDocument {
-  root: Document;
+  title: string;
+  id: number;
   children: GroupedDocument[];
 
-  constructor(root, children) {
-    this.root = root;
+  constructor(doc : Document, children) {
+    this.title = doc.Title;
+    this.id = doc.Id;
     this.children = children;
   }
 }
