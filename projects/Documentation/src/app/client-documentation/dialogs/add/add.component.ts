@@ -29,14 +29,17 @@ import { Category } from "../../../documentation-categories/models/category.mode
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 import { TagService } from "../../../documentation-tags/service/tag.service";
 import { Tag } from "../../../documentation-tags/models/tag.model";
-import { Observable, of, forkJoin } from "rxjs";
-import { startWith, map } from "rxjs/operators";
-import { DocumentService, GroupedDocument } from "../../services/document.service";
+import { Observable, of, forkJoin, Subject } from "rxjs";
+import { startWith, map, takeUntil } from "rxjs/operators";
+import {
+  DocumentService,
+  GroupedDocument,
+} from "../../services/document.service";
 import { DocumentDto } from "../../models/document-dto.model";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import {Document} from '../../models/document.model';
-import { FlatTreeControl } from '@angular/cdk/tree';
-import { FlatNode } from 'src/app/core/ui/models/tree.model';
+import { Document } from "../../models/document.model";
+import { FlatTreeControl } from "@angular/cdk/tree";
+import { FlatNode } from "src/app/core/ui/models/tree.model";
 
 declare let tinymce: any;
 
@@ -75,6 +78,8 @@ export class AddComponent implements OnInit, OnDestroy {
   categories: Category[] = [];
   documentsTree: GroupedDocument;
 
+  private _destroyed$ = new Subject();
+
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -84,19 +89,26 @@ export class AddComponent implements OnInit, OnDestroy {
     private fb: FormBuilder
   ) {}
 
-
   private _transformer = (node: GroupedDocument, level: number) => {
     return {
       expandable: !!node.children && node.children.length > 0,
       name: node.title,
       level: level,
-      id : node.id
+      id: node.id,
     };
-  }
+  };
 
   //Document Tree settings
-  treeControl = new FlatTreeControl<DocumentNode>(node => node.level, node => node.expandable);
-  treeFlattener = new MatTreeFlattener(this._transformer, node => node.level, node => node.expandable, node => node.children);
+  treeControl = new FlatTreeControl<DocumentNode>(
+    (node) => node.level,
+    (node) => node.expandable
+  );
+  treeFlattener = new MatTreeFlattener(
+    this._transformer,
+    (node) => node.level,
+    (node) => node.expandable,
+    (node) => node.children
+  );
   dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
   hasChild = (_: number, node: DocumentNode) => node.expandable;
 
@@ -171,10 +183,10 @@ export class AddComponent implements OnInit, OnDestroy {
       )
     );
 
-    this.addForm.controls['CategoryId'].valueChanges.subscribe(v => {
-      console.log(v)
-      this.fillDocumentTree(v)
-    })
+    this.addForm.controls["CategoryId"].valueChanges.subscribe((v) => {
+      console.log(v);
+      this.fillDocumentTree(v);
+    });
   }
 
   private _filter(value: string): Tag[] {
@@ -217,32 +229,44 @@ export class AddComponent implements OnInit, OnDestroy {
   }
 
   fillLists(): void {
-    this._categoryService.GetAll().subscribe(
-      (res) => {
-        this.categories = res;
-      },
-      (err) => {
-        console.log("Error loading categories !");
-      }
-    );
+    this._categoryService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.categories = res;
+        },
+        (err) => {
+          console.log("Error loading categories !");
+        }
+      );
 
-    this._tagService.GetAll().subscribe(
-      (res) => {
-        this.allTags = res;
-      },
-      (err) => {
-        console.log("Error loading tags !");
-      }
-    );
+    this._tagService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.allTags = res;
+        },
+        (err) => {
+          console.log("Error loading tags !");
+        }
+      );
   }
 
-  fillDocumentTree(categoryId : number) : void {
-    this._documentService.Search(new DocumentDto({CategoryId : categoryId})).subscribe(res => {
-      this.documentsTree = this._documentService.GetTree(res);
-      this.dataSource.data = [this.documentsTree];
-    },err => {
-      console.log(err)
-    })
+  fillDocumentTree(categoryId: number): void {
+    this._documentService
+      .Search(new DocumentDto({ CategoryId: categoryId }))
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.documentsTree = this._documentService.GetTree(res);
+          this.dataSource.data = [this.documentsTree];
+        },
+        (err) => {
+          console.log(err);
+        }
+      );
   }
 
   submit(): void {
@@ -268,27 +292,32 @@ export class AddComponent implements OnInit, OnDestroy {
     });
     /// Forcing the observable to fork even if there is no tags
     tagobs.push(of(null));
-    forkJoin(tagobs).subscribe(
-      (tags) => {
-        // Create the document
-        const tagIds = tags.filter((x) => x !== null).map((x) => x.Id);
-        this._documentService.Add(this.getValueFromForm(tagIds)).subscribe(
-          (res) => {
-            this.dialogRef.close({
-              status: DialogResponseStatus.Success,
-              message: "Elément créé avec succès",
-            });
-          },
-          (err) => {
-            this.errors = err;
-          }
-        );
-      },
-      (err) => {
-        this.errors = { tags: err.Name };
-        this.addForm.controls["tags"].setErrors({ ServerValidation: true });
-      }
-    );
+    forkJoin(tagobs)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (tags) => {
+          // Create the document
+          const tagIds = tags.filter((x) => x !== null).map((x) => x.Id);
+          this._documentService
+            .Add(this.getValueFromForm(tagIds))
+            .pipe(takeUntil(this._destroyed$))
+            .subscribe(
+              (res) => {
+                this.dialogRef.close({
+                  status: DialogResponseStatus.Success,
+                  message: "Elément créé avec succès",
+                });
+              },
+              (err) => {
+                this.errors = err;
+              }
+            );
+        },
+        (err) => {
+          this.errors = { tags: err.Name };
+          this.addForm.controls["tags"].setErrors({ ServerValidation: true });
+        }
+      );
   }
 
   getValueFromForm(tagIds: number[]): DocumentDto {
@@ -309,7 +338,8 @@ export class AddComponent implements OnInit, OnDestroy {
       : false;
   }
 
-  ngOnDestroy(): void {
-    //Called once, before the instance is destroyed.
+  public ngOnDestroy(): void {
+    this._destroyed$.next();
+    this._destroyed$.complete();
   }
 }
