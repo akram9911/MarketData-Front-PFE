@@ -96,10 +96,17 @@
               <mat-label>Parent Document</mat-label>
               <mat-select formControlName="parentId">
                 <mat-option [value]="null">None</mat-option>
+                <mat-option [value]="d.Id" *ngFor="let d of documents">{{d.Title}}</mat-option>
               </mat-select>
             </mat-form-field>
           </div>
 
+        </div>
+
+      <div class="row">
+          <div class="col">
+
+          </div>
         </div>
 
       </div>

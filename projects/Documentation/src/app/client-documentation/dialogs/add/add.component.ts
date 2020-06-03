@@ -32,6 +32,7 @@ import { startWith, map } from "rxjs/operators";
 import { DocumentService, GroupedDocument } from "../../services/document.service";
 import { DocumentDto } from "../../models/document-dto.model";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import {Document} from '../../models/document.model';
 
 declare let tinymce: any;
 
@@ -62,6 +63,7 @@ export class AddComponent implements OnInit, OnDestroy {
   errors;
   categories: Category[] = [];
   documentsTree: GroupedDocument;
+  documents : Document[] = []
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
@@ -143,11 +145,10 @@ export class AddComponent implements OnInit, OnDestroy {
       )
     );
 
-    this.addForm.controls["CategoryId"].valueChanges.pipe(
-      map((selectedCategory: number | null) =>
-        this.fillDocumentTree(selectedCategory)
-      )
-    )
+    this.addForm.controls['CategoryId'].valueChanges.subscribe(v => {
+      console.log(v)
+      this.fillDocumentTree(v)
+    })
   }
 
   private _filter(value: string): Tag[] {
@@ -210,8 +211,13 @@ export class AddComponent implements OnInit, OnDestroy {
   }
 
   fillDocumentTree(categoryId : number) : void {
+    console.log("fillDocumentTree")
     this._documentService.Search(new DocumentDto({CategoryId : categoryId})).subscribe(res => {
+      this.documents = res
       this.documentsTree = this._documentService.GetTree(res);
+      console.log(this.documentsTree)
+    },err => {
+      console.log(err)
     })
   }
 

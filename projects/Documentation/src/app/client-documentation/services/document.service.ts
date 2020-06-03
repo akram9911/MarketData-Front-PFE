@@ -40,12 +40,13 @@ export class DocumentService extends ApiService<Document> {
 
   public Search(document: DocumentDto): Observable<Document[]> {
     return super.postAny<Document>(
-      Routes.api_documents_prefix + CommonRoutes.api_search_suffix
+      Routes.api_documents_prefix + CommonRoutes.api_search_suffix, document
     );
   }
 
   public GetTree(docs: Document[]): GroupedDocument {
     const root = docs.find((x) => x.ParentID == null);
+    console.log(root)
     if (root !== null) {
       return this.getDocsRecursive(root.Id, docs);
     }
@@ -54,19 +55,36 @@ export class DocumentService extends ApiService<Document> {
 
   private getDocsRecursive(root: number, docs: Document[]): GroupedDocument {
     const rootNode = docs.filter((d) => d.Id === root)[0];
-    console.log("Root Node", rootNode);
+    //console.log("Root Node", rootNode);
     const children = docs.filter((d) => d.ParentID === rootNode.Id);
-    console.log("Chidlren");
-    console.log(children);
+    //console.log("Chidlren");
+    //console.log(children);
     if (children.length == 0) {
-      console.log("Leaf Return ");
+      //console.log("Leaf Return ");
       return new GroupedDocument(rootNode, []);
     }
 
     const subs: GroupedDocument[] = [];
     children.forEach((c) => subs.push(this.getDocsRecursive(c.Id, docs)));
-    console.log("Final Return ", new GroupedDocument(rootNode, subs), subs);
+    //console.log("Final Return ", new GroupedDocument(rootNode, subs), subs);
     return new GroupedDocument(rootNode, subs);
+  }
+
+  private getDocsRecursive2(root: number, docs: Document[]): GroupedDocument[] {
+    const rootNode = docs.filter((d) => d.Id === root)[0];
+    //console.log("Root Node", rootNode);
+    const children = docs.filter((d) => d.ParentID === rootNode.Id);
+    //console.log("Chidlren");
+    //console.log(children);
+    if (children.length == 0) {
+      //console.log("Leaf Return ");
+      return [new GroupedDocument(rootNode, [])];
+    }
+
+    const subs: GroupedDocument[] = [];
+    children.forEach((c) => subs.push(this.getDocsRecursive(c.Id, docs)));
+    //console.log("Final Return ", new GroupedDocument(rootNode, subs), subs);
+    return [new GroupedDocument(rootNode, subs)];
   }
 }
 
