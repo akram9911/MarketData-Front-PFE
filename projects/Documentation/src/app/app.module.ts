@@ -24,6 +24,8 @@ import { AddComponent as TagAddComponent } from "./documentation-tags/dialogs/ad
 import { EditComponent as TagEditComponent } from "./documentation-tags/dialogs/edit/edit.component";
 import { DeleteComponent as TagDeleteComponent } from "./documentation-tags/dialogs/delete/delete.component";
 import { AuditComponent as TagAuditComponent } from "./documentation-tags/dialogs/audit/audit.component";
+import { DetailsComponent } from "./client-documentation/dialogs/details/details.component";
+import { MathJaxModule } from "src/app/modules/math-jax/math-jax.module";
 
 @NgModule({
   declarations: [
@@ -42,13 +44,21 @@ import { AuditComponent as TagAuditComponent } from "./documentation-tags/dialog
     TagEditComponent,
     TagDeleteComponent,
     TagAuditComponent,
+    DetailsComponent,
   ],
-  imports: [BrowserModule, AppRoutingModule, CoreModule, EditorModule],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    CoreModule,
+    EditorModule,
+    MathJaxModule.forRoot(),
+  ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [SidebarStateService],
   bootstrap: [AppComponent],
   entryComponents: [
     ClientDocAddComponent,
+    DetailsComponent,
     CategoryAddComponent,
     CategoryEditComponent,
     CategoryDeleteComponent,

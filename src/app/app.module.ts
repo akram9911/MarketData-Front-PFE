@@ -44,6 +44,7 @@ import { OtherDocumentationComponent } from "./domains/documentation/pages/other
 import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 import { EditorModule } from '@tinymce/tinymce-angular';
 import { DocumentationSharedModule } from 'projects/Documentation/src/app/app.module';
+import { MathJaxModule } from './modules/math-jax/math-jax.module';
 
 
 @NgModule({

@@ -40,7 +40,7 @@ import { FlatNode } from 'src/app/core/ui/models/tree.model';
 
 declare let tinymce: any;
 
-interface DocumentNode {
+export interface DocumentNode {
   expandable: boolean;
   name: string;
   id: number;
@@ -74,7 +74,6 @@ export class AddComponent implements OnInit, OnDestroy {
   errors;
   categories: Category[] = [];
   documentsTree: GroupedDocument;
-  documents : Document[] = []
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
@@ -239,7 +238,6 @@ export class AddComponent implements OnInit, OnDestroy {
 
   fillDocumentTree(categoryId : number) : void {
     this._documentService.Search(new DocumentDto({CategoryId : categoryId})).subscribe(res => {
-      this.documents = res
       this.documentsTree = this._documentService.GetTree(res);
       this.dataSource.data = [this.documentsTree];
     },err => {
