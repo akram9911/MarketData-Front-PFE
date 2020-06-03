@@ -16,17 +16,12 @@
     </button>
     &nbsp;
   </div>
-  <mat-accordion>
-    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
-      <br />
+  <div class="mat-elevation-z8 categories-layout table-area">
 
-    </mat-expansion-panel>
-  </mat-accordion>
-  <div class="mat-elevation-z8 table-area">
-
-    <button mat-flat-button *ngFor="let cat of categories" (click)="fillDocumentTree(cat.Id)">
+    <div class="categories"><div class="category-block" *ngFor="let cat of categories" (click)="fillDocumentTree(cat.Id)">
       {{cat.Name}}
-    </button>
+    </div></div>
+
 
     <mat-tree [dataSource]="dataSource" [treeControl]="treeControl" *ngIf="selectedCategory">
       <!-- This is the tree node template for leaf nodes -->

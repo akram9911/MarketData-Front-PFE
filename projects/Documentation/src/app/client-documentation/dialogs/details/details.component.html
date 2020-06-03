@@ -1,3 +1,10 @@
-
-<h2>{{document?.Title}}</h2>
-<div [appMath]="selectedContent" class="content" *ngIf="selectedContent!=null">
+<h1 mat-dialog-title>{{ document?.Title }}</h1>
+<mat-divider></mat-divider>
+<br>
+<div class="container-fluid content" mat-dialog-content>
+  <div
+    [appMath]="selectedContent"
+    class="content"
+    *ngIf="selectedContent != null"
+  ></div>
+</div>
