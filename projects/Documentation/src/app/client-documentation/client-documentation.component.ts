@@ -140,7 +140,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
           this.getAll();
         }
       },
-      "80%"
+      "90%"
     );
   }
 }
