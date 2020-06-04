@@ -17,7 +17,6 @@
     &nbsp;
   </div>
   <div class="mat-elevation-z8 categories-layout table-area">
-
     <div class="categories"><div class="category-block" *ngFor="let cat of categories" (click)="fillDocumentTree(cat.Id)">
       {{cat.Name}}
     </div></div>
@@ -28,7 +27,7 @@
       <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
         <!-- use a disabled button to provide padding for tree leaf -->
         <button mat-icon-button disabled></button>
-        <a (click)="Details(node)">{{ node.name }}</a>
+        <a (click)="Details(node)" class="category-link">{{ node.name }}</a>
       </mat-tree-node>
       <!-- This is the tree node template for expandable nodes -->
       <mat-tree-node
@@ -49,7 +48,7 @@
             }}
           </mat-icon>
         </button>
-        <a (click)="Details(node)">{{ node.name }}</a>
+        <a (click)="Details(node)" class="category-link">{{ node.name }}</a>
 
       </mat-tree-node>
     </mat-tree>

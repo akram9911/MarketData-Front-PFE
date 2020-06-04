@@ -1,0 +1,9 @@
+@import '../../../../../../../src/variables.scss';
+
+
+.category-link{
+  cursor : pointer!important;
+}
+.category-link:hover{
+  color: saturate($color: $color-primary, $amount:5)!important;
+}

@@ -40,13 +40,13 @@ export class DocumentService extends ApiService<Document> {
 
   public Search(document: DocumentDto): Observable<Document[]> {
     return super.postAny<Document>(
-      Routes.api_documents_prefix + CommonRoutes.api_search_suffix, document
+      Routes.api_documents_prefix + CommonRoutes.api_search_suffix,
+      document
     );
   }
 
   public GetTree(docs: Document[]): GroupedDocument {
     const root = docs.find((x) => x.ParentID == null);
-    console.log(root)
     if (root !== null) {
       return this.getDocsRecursive(root.Id, docs);
     }
@@ -55,47 +55,31 @@ export class DocumentService extends ApiService<Document> {
 
   private getDocsRecursive(root: number, docs: Document[]): GroupedDocument {
     const rootNode = docs.filter((d) => d.Id === root)[0];
-    //console.log("Root Node", rootNode);
     const children = docs.filter((d) => d.ParentID === rootNode.Id);
-    //console.log("Chidlren");
-    //console.log(children);
-    if (children.length == 0) {
-      //console.log("Leaf Return ");
+
+    if (children.length === 0) {
+      // Leaf Return
       return new GroupedDocument(rootNode, []);
     }
 
     const subs: GroupedDocument[] = [];
     children.forEach((c) => subs.push(this.getDocsRecursive(c.Id, docs)));
-    //console.log("Final Return ", new GroupedDocument(rootNode, subs), subs);
+    //ordering subs
+    //subs.sort((a, b) => a.order > b.order ? -1 : 0)
     return new GroupedDocument(rootNode, subs);
-  }
-
-  private getDocsRecursive2(root: number, docs: Document[]): GroupedDocument[] {
-    const rootNode = docs.filter((d) => d.Id === root)[0];
-    //console.log("Root Node", rootNode);
-    const children = docs.filter((d) => d.ParentID === rootNode.Id);
-    //console.log("Chidlren");
-    //console.log(children);
-    if (children.length == 0) {
-      //console.log("Leaf Return ");
-      return [new GroupedDocument(rootNode, [])];
-    }
-
-    const subs: GroupedDocument[] = [];
-    children.forEach((c) => subs.push(this.getDocsRecursive(c.Id, docs)));
-    //console.log("Final Return ", new GroupedDocument(rootNode, subs), subs);
-    return [new GroupedDocument(rootNode, subs)];
   }
 }
 
 export class GroupedDocument {
   title: string;
   id: number;
+  order: number;
   children: GroupedDocument[];
 
-  constructor(doc : Document, children) {
+  constructor(doc: Document, children) {
     this.title = doc.Title;
     this.id = doc.Id;
+    this.order = doc.Order;
     this.children = children;
   }
 }

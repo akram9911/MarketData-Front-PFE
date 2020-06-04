@@ -2,9 +2,16 @@
 <mat-divider></mat-divider>
 <br>
 <div class="container-fluid content" mat-dialog-content>
-  <div
+  <div class="row">
+    <div class="col-2">
+      <app-documentation-summary [category]="document?.CategoryId"></app-documentation-summary>
+    </div>
+    <div class="col">
+      <div
     [appMath]="selectedContent"
     class="content"
     *ngIf="selectedContent != null"
   ></div>
+    </div>
+  </div>
 </div>
