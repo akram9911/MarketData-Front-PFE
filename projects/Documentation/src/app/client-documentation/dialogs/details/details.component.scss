@@ -1,3 +1,15 @@
 .summary{
   border-right: 1px solid rgba(0,0,0,.12);
 }
+.cdk-overlay-pane.my-dialog {
+  position: relative!important;
+}
+.close-button{
+  float: right;
+  top:-75px;
+  right:-24px;
+}
+
+.tag{
+  margin:10px;
+}

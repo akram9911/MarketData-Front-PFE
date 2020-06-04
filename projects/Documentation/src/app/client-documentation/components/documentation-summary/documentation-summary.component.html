@@ -28,3 +28,11 @@
 
   </mat-tree-node>
 </mat-tree>
+
+<div *ngIf="emptyResults">
+  <div class="no-data-info">
+    <br />
+    <mat-icon>ac_unit</mat-icon>
+    <h5>No documents attached to this category</h5>
+  </div>
+</div>

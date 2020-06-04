@@ -45,9 +45,8 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
   expanded = true;
 
   categories: Category[] = [];
-  documentsTree: GroupedDocument;
 
-  selectedCategory : boolean = false;
+  selectedCategory : number = null;
 
   constructor(
     private dialog: MatDialog,
@@ -79,42 +78,10 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
     );
   }
 
-  //Document Tree settings
-  private _transformer = (node: GroupedDocument, level: number) => {
-    return {
-      expandable: !!node.children && node.children.length > 0,
-      name: node.title,
-      level,
-      id: node.id,
-    };
-  };
-  treeControl = new FlatTreeControl<DocumentNode>(
-    (node) => node.level,
-    (node) => node.expandable
-  );
-  treeFlattener = new MatTreeFlattener(
-    this._transformer,
-    (node) => node.level,
-    (node) => node.expandable,
-    (node) => node.children
-  );
-  dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
-  hasChild = (_: number, node: DocumentNode) => node.expandable;
 
-  fillDocumentTree(categoryId: number): void {
-    this.documentService
-      .Search(new DocumentDto({ CategoryId: categoryId }))
-      .subscribe(
-        (res) => {
-          this.selectedCategory = true
-          this.documentsTree = this.documentService.GetTree(res);
-          this.dataSource.data = [this.documentsTree];
-        },
-        (err) => {
-          this.selectedCategory = false;
-          console.log(err);
-        }
-      );
+
+  selectCategory(categoryId: number): void {
+   this.selectedCategory = categoryId;
   }
 
   Add() {
@@ -133,7 +100,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
   Details(element : any) : void{
     super.Dialog(
       { title: this.title,
-      element : element },
+      element : {id : element} },
       DetailsComponent,
       (result: DialogResponse) => {
         if (result.status === DialogResponseStatus.Success) {

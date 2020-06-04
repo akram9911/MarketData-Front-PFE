@@ -16,28 +16,35 @@ import {
 import { MatTreeFlattener, MatTreeFlatDataSource } from "@angular/material";
 import { DocumentDto } from "../../models/document-dto.model";
 
+/*
+  Component Type : UI Widget
+  Name : Documentation Summary
+  Description : This component is used to generate the summary of a specific categories, it includes an Input property (Category),
+                and an Output event emitter, that's triggerd when a document is selected.
+*/
 @Component({
   selector: "app-documentation-summary",
   templateUrl: "./documentation-summary.component.html",
   styleUrls: ["./documentation-summary.component.scss"],
 })
 export class DocumentationSummaryComponent implements OnChanges {
+  // selected category
   @Input() category: number;
-  @Output() titleClick:EventEmitter<any> = new EventEmitter();
 
+  // Event emitter to trigger a callback when a document is selected
+  @Output() titleClick: EventEmitter<any> = new EventEmitter();
 
   documentsTree: GroupedDocument;
   emptyResults = false;
 
   constructor(private documentService: DocumentService) {}
 
-
-  titleClicked(documentId : number) : void{
-    this.titleClick.emit(documentId)
+  titleClicked(documentId: number): void {
+    this.titleClick.emit(documentId);
   }
 
   ngOnChanges(change: SimpleChanges) {
-    console.log(change)
+    console.log(change);
     console.log(this.category);
     if (this.category != null) {
       this.fillDocumentTree(this.category);
@@ -73,10 +80,13 @@ export class DocumentationSummaryComponent implements OnChanges {
       .Search(new DocumentDto({ CategoryId: categoryId }))
       .subscribe(
         (res) => {
-          this.emptyResults = false;
-
-          this.documentsTree = this.documentService.GetTree(res);
-          this.dataSource.data = [this.documentsTree];
+          if (res.length > 0) {
+            this.emptyResults = false;
+            this.documentsTree = this.documentService.GetTree(res);
+            this.dataSource.data = [this.documentsTree];
+          } else {
+            this.emptyResults = true;
+          }
         },
         (err) => {
           this.emptyResults = true;
