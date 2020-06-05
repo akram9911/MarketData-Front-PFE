@@ -40,15 +40,14 @@ import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.mod
 import { Document } from "../../models/document.model";
 import { FlatTreeControl } from "@angular/cdk/tree";
 import { FlatNode } from "src/app/core/ui/models/tree.model";
-import { DocumentNode } from '../add/add.component';
+import { DocumentNode } from "../add/add.component";
 
 declare let tinymce: any;
 
-
 @Component({
-  selector: 'app-edit',
-  templateUrl: './edit.component.html',
-  styleUrls: ['./edit.component.scss']
+  selector: "app-edit",
+  templateUrl: "./edit.component.html",
+  styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
   tinyConfig = null;
@@ -72,7 +71,7 @@ export class EditComponent implements OnInit {
   errors;
   categories: Category[] = [];
   documentsTree: GroupedDocument;
-  selectedDocument : Document
+  selectedDocument: Document;
 
   private _destroyed$ = new Subject();
 
@@ -186,19 +185,22 @@ export class EditComponent implements OnInit {
     });
   }
 
-  patchForm(documentId : number) : void{
-    this._documentService.GetById(documentId).subscribe(res => {
-      this.selectedDocument = res
-      this.editForm.patchValue({
-        title:res.Title,
-      CategoryId: res.CategoryId,
-      parentId:res.ParentID,
-      content: res.Content,
-      tags: res.Tags.map((x) =>x.Id)
-      })
-    }, err => {
-      console.log(err)
-    });
+  patchForm(documentId: number): void {
+    this._documentService.GetById(documentId).subscribe(
+      (res) => {
+        this.selectedDocument = res;
+        this.editForm.patchValue({
+          title: res.Title,
+          CategoryId: res.CategoryID,
+          parentId: res.ParentID,
+          content: res.Content,
+        });
+        this.tags = res.Tags
+      },
+      (err) => {
+        console.log(err);
+      }
+    );
   }
 
   private _filter(value: string): Tag[] {
