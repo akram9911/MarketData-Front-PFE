@@ -9,6 +9,7 @@ import { SidebarComponent as RSidebar } from "projects/ReferentialData/src/app/s
 import { SidebarComponent as MDSidebar } from "projects/MarketData/src/app/sidebar/sidebar.component";
 import { SidebarComponent as DealsSidebar } from "projects/Deals/src/app/sidebar/sidebar.component";
 import { SidebarComponent as SecuritySidebar } from "projects/Security/src/app/sidebar/sidebar.component";
+import { SidebarComponent as DocumentationSidebar } from "projects/Documentation/src/app/sidebar/sidebar.component";
 import { SidebarComponent  } from "projects/apps/src/app/sidebar/sidebar.component";
 import { HomeComponent } from "./home/home.component";
 import { HomeComponent as DocumentationHomeComponent } from "./domains/documentation/home/home.component";
@@ -21,6 +22,7 @@ import { MarketDataSharedModule } from 'projects/MarketData/src/app/app.module';
 import { DealsSharedModule } from 'projects/Deals/src/app/app.module';
 import { SecuritySharedModule } from 'projects/Security/src/app/app.module';
 import { NotFoundComponent } from './core/ui/components/not-found/not-found.component';
+import { DocumentationSharedModule } from 'projects/Documentation/src/app/app.module';
 
 const routes: Routes = [
   {
@@ -60,6 +62,10 @@ const routes: Routes = [
     path : "security",
     loadChildren:
       "../../projects/Security/src/app/app.module#SecuritySharedModule"
+  }, {
+    path : "documentation",
+    loadChildren:
+      "../../projects/Documentation/src/app/app.module#DocumentationSharedModule"
   },
   {
     path: "ref-data-sidebar",
@@ -107,6 +113,12 @@ const routes: Routes = [
     outlet: "sidebar"
   },
   {
+    path: "documentation-sidebar",
+    loadChildren: "../../projects/Documentation/src/app/app.module#DocumentationSharedModule",
+    component: DocumentationSidebar,
+    outlet: "sidebar"
+  },
+  {
     path: "home",
     component: HomeComponent
   },
@@ -129,10 +141,6 @@ const routes: Routes = [
     outlet: "sidebar"
   },
   {
-    path : 'documentation',
-    component : DocumentationHomeComponent
-  },
-  {
     path: '**',
     component : NotFoundComponent
   }
@@ -148,7 +156,8 @@ const routes: Routes = [
     ReferentialDataSharedModule.forRoot(),
     MarketDataSharedModule.forRoot(),
     DealsSharedModule.forRoot(),
-    SecuritySharedModule.forRoot()
+    SecuritySharedModule.forRoot(),
+    DocumentationSharedModule.forRoot()
   ],
   exports: [RouterModule]
 })

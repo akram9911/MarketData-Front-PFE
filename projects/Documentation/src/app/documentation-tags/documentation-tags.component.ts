@@ -1,0 +1,130 @@
+import { Component, OnInit } from '@angular/core';
+import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
+import { MatDialog, MatSnackBar, MatTableDataSource } from '@angular/material';
+import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { Title } from '@angular/platform-browser';
+import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
+import { Tag } from './models/tag.model';
+import { TagService } from './service/tag.service';
+import { EditComponent } from './dialogs/edit/edit.component';
+import { AuditComponent } from './dialogs/audit/audit.component';
+import { DeleteComponent } from './dialogs/delete/delete.component';
+import { AddComponent } from './dialogs/add/add.component';
+
+@Component({
+  selector: 'app-documentation-tags',
+  templateUrl: './documentation-tags.component.html',
+  styleUrls: ['./documentation-tags.component.scss']
+})
+export class DocumentationTagsComponent extends BasicCRUDComponent {
+
+  tags: Tag[] = [];
+
+  constructor(
+    private _tagService: TagService,
+    private dialog: MatDialog,
+    private _sss: SidebarStateService,
+    private _title: Title,
+    private snackbarService: MatSnackBar
+  ) {
+    super(dialog, _sss, _title, snackbarService);
+    this.title = "Documentation Tags";
+    this.displayedColumns = [ "Name", "Operations"];
+  }
+
+  ngOnInit() {
+    //base ngOnInit
+    super.ngOnInit();
+    this.getAll();
+    this.IsPagedComponent = false;
+  }
+
+  getAll() {
+    super.getAll();
+    this.isLoadingResults = true;
+    this._tagService.GetAll().subscribe(
+      (res) => {
+        this.isEmptyResults = false;
+        this.listData = new MatTableDataSource<Tag>(res);
+        this.listData.sort = this.sort;
+        this.isLoadingResults = false;
+      },
+      (err) => {
+        this.listData = new MatTableDataSource([]);
+        this.isEmptyResults = true;
+        this.isLoadingResults = false;
+      }
+    );
+  }
+
+  /**
+   * Edit Dialog
+   * @param element
+   */
+  Edit(element: any) {
+    super.Dialog(
+      {
+        element: element,
+        title: this.title,
+      },
+      EditComponent,
+      (result: DialogResponse) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getAll();
+        }
+      }
+    );
+  }
+
+
+  /**
+   * Audit Dialog
+   * @param element
+   */
+  Audit(element: any) {
+    super.Dialog(
+      {
+        element: element,
+        title: this.title,
+      },
+      AuditComponent,
+      (result: DialogResponse) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getAll();
+        }
+      },
+      "80%"
+    );
+  }
+
+  /**
+   * Delete Dialog
+   * @param element
+   */
+  Delete(element: any) {
+    super.Dialog(
+      {
+        element: element,
+        title: this.title,
+      },
+      DeleteComponent,
+      (result: DialogResponse) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getAll();
+        }
+      }
+    );
+  }
+  Add() {
+    super.Dialog(
+      { title: this.title },
+      AddComponent,
+      (result: DialogResponse) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getAll();
+        }
+      }
+    );
+  }
+
+}

@@ -43,6 +43,7 @@ import { UserDocumentationComponent } from "./domains/documentation/pages/user-d
 import { OtherDocumentationComponent } from "./domains/documentation/pages/other-documentation/other-documentation.component";
 import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 import { EditorModule } from '@tinymce/tinymce-angular';
+import { DocumentationSharedModule } from 'projects/Documentation/src/app/app.module';
 
 
 @NgModule({
@@ -64,6 +65,7 @@ import { EditorModule } from '@tinymce/tinymce-angular';
     BrowserModule,
     EditorModule,
     AppRoutingModule,
+    // Shared Modules
     PricingDataSharedModule,
     QuantitativeResearchSharedModule,
     ReferentialDataSharedModule,
@@ -71,13 +73,15 @@ import { EditorModule } from '@tinymce/tinymce-angular';
     DealsSharedModule,
     SecuritySharedModule,
     AppsSharedModule,
+    DocumentationSharedModule,
+    DataSharedModule,
+
     BrowserAnimationsModule,
     AngularMaterialModule,
     MatTableExporterModule,
     NgxChartsModule,
     CoreModule,
     MatCarouselModule,
-    DataSharedModule,
     NgbModule,
     NgxExtendedPdfViewerModule,
   ],

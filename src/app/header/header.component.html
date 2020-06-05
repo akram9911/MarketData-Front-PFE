@@ -60,8 +60,14 @@
     </mat-menu>
   <button
     mat-button
-    routerLink="documentation"
-    [routerLinkActive]="['active-link']"
+    [routerLink]="[
+    {
+      outlets: {
+        sidebar: 'documentation-sidebar',
+        primary: 'documentation'
+      }
+    }
+  ]"    [routerLinkActive]="['active-link']"
     [routerLinkActiveOptions]="{exact: true}"
   >
   <mat-icon>menu_book</mat-icon>

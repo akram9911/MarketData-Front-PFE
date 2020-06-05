@@ -1,0 +1,43 @@
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>{{ title }}</h3>
+    <span class="spacer"></span>
+  </mat-toolbar>
+
+  <div class="head-banner"></div>
+  <div class="actions-banner">
+    <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
+      <mat-icon>add</mat-icon>
+    </button>
+    &nbsp;
+  </div>
+  <div class="mat-elevation-z8 categories-layout table-area">
+    <div class="categories">
+      <div
+        class="category-block"
+        *ngFor="let cat of categories"
+        (click)="selectCategory(cat.Id)"
+      >
+        {{ cat.Name }}
+      </div>
+    </div>
+
+    <app-documentation-summary
+      [category]="selectedCategory"
+      (titleClick)="Details($event)"
+    ></app-documentation-summary>
+
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h5>No records</h5>
+      </div>
+    </ng-container>
+  </div>
+</div>

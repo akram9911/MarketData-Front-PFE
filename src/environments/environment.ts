@@ -6,23 +6,24 @@ export const environment = {
   production: false,
 
   PRICING_URL: "http://172.23.23.239:5001/api/v1",
-  QR_API_URL : "http://172.23.23.238:1104/api/v1",
+  QR_API_URL: "http://172.23.23.238:1104/api/v1",
   //QR_API_URL: "http://172.23.23.239:2226/api/v1",
   REFERENTIAL_API_URL: "http://172.23.23.239:1238/api/v1",
   MARKET_API_URL: "http://172.23.23.239:1220/api/v1",
   //SECURITY_API_URL : "http://platform.cdg.com:1103/api/v1",
   //SECURITY_API_URL : "http://172.23.23.239:9020/api/v1",
-  SECURITY_API_URL : "http://172.23.23.238:1103/api/v1",
-  DEALS_API_URL : "http://172.23.23.238:1108/api/v1",
-  DEALS_ETL_API_URL : "http://172.23.23.238:1109/api/v1",
+  SECURITY_API_URL: "http://172.23.23.238:1103/api/v1",
+  DEALS_API_URL: "http://172.23.23.238:1108/api/v1",
+  DEALS_ETL_API_URL: "http://172.23.23.238:1109/api/v1",
+  DOCUMENTATION_API_URL: "http://localhost:63927/api/v1/",
+
   //DEALS_API_URL : "http://172.23.23.239:1260/api/v1"
   //DEALS_API_URL : "http://172.23.23.238:1109/api/v1"
 
-  APP_EMAIL : "platform@cdgcapital.ma"
+  APP_EMAIL: "platform@cdgcapital.ma",
 
-
-
-
+  //TinyMCE Config
+  WIRIS_PLUGIN_PATH: "http://localhost:4200/assets/scripts/plugin.min.js",
 
   /* PRICING_URL: "http://172.23.23.238:1107/api/v1",
   QR_API_URL: "http://172.23.23.238:1104/api/v1",

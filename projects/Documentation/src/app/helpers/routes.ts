@@ -1,0 +1,3 @@
+export const api_categories_prefix: string = "/categories/";
+export const api_tags_prefix: string = "/tags/";
+export const api_documents_prefix: string = "/documents/";

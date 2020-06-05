@@ -52,10 +52,16 @@ export class BasicCRUDComponent implements OnInit{
    */
   exportTypes = ExportType;
 
+  IsPagedComponent : boolean = true;
+
 
   DIALOG_CALLBACK = (res : DialogResponse) => {
     if(res){
-      this.getPagedList()
+      if(this.IsPagedComponent){
+        this.getPagedList();
+      }else{
+        this.getAll();
+      }
       this.ShowNotification(res.message)
     }
   }
@@ -71,6 +77,8 @@ export class BasicCRUDComponent implements OnInit{
   }
 
   getPagedList(event?: PageEvent) { }
+
+  getAll(){ }
 
 
   applyFilter(filterValue) {
@@ -107,7 +115,9 @@ export class BasicCRUDComponent implements OnInit{
     const dialogRef = this._dialogService.open(dialog, {
       data: data,
       width: width,
-      height : height
+      height : height,
+      autoFocus: false,
+      maxHeight: '90vh'
     });
     dialogRef.afterClosed().subscribe(this.DIALOG_CALLBACK);
   }
