@@ -18,7 +18,8 @@ import { DocumentService, GroupedDocument } from "./services/document.service";
 import { Category } from "../documentation-categories/models/category.model";
 import { DocumentDto } from "./models/document-dto.model";
 import { FlatTreeControl } from "@angular/cdk/tree";
-import { DetailsComponent } from './dialogs/details/details.component';
+import { DetailsComponent } from "./dialogs/details/details.component";
+import { EditComponent } from "./dialogs/edit/edit.component";
 
 @Component({
   selector: "app-client-documentation",
@@ -46,7 +47,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
 
   categories: Category[] = [];
 
-  selectedCategory : number = null;
+  selectedCategory: number = null;
 
   constructor(
     private dialog: MatDialog,
@@ -78,10 +79,8 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
     );
   }
 
-
-
   selectCategory(categoryId: number): void {
-   this.selectedCategory = categoryId;
+    this.selectedCategory = categoryId;
   }
 
   Add() {
@@ -97,11 +96,26 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
     );
   }
 
-  Details(element : any) : void{
+  Details(element: any): void {
     super.Dialog(
-      { title: this.title,
-      element : {id : element} },
+      { title: this.title, element: { id: element } },
       DetailsComponent,
+      (result: DialogResponse) => {
+        console.log(result);
+        if (result.status === DialogResponseStatus.Success) {
+          this.getAll();
+        } else if (result.status === DialogResponseStatus.Callback) {
+          this.Edit(result.callbackObject);
+        }
+      },
+      "90%"
+    );
+  }
+
+  Edit(element: Document): void {
+    super.Dialog(
+      { title: this.title, element },
+      EditComponent,
       (result: DialogResponse) => {
         if (result.status === DialogResponseStatus.Success) {
           this.getAll();

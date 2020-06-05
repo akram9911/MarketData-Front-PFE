@@ -19,7 +19,7 @@ export class TagService extends ApiService<Tag> {
   }
 
   public GetAll(): Observable<Tag[]> {
-    return super.getAnyList<Tag>(Routes.api_tags_prefix);
+    return super.getList(Routes.api_tags_prefix);
   }
 
   public GetById(id: number): Observable<Tag> {

@@ -119,7 +119,7 @@ export class BasicCRUDComponent implements OnInit{
       autoFocus: false,
       maxHeight: '90vh'
     });
-    dialogRef.afterClosed().subscribe(this.DIALOG_CALLBACK);
+    dialogRef.afterClosed().subscribe(result_callback);
   }
 
 

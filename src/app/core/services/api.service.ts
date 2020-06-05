@@ -8,7 +8,7 @@ import {
 } from "@angular/common/http";
 import { Observable, throwError } from "rxjs";
 
-import { catchError } from "rxjs/operators";
+import { catchError, publishReplay, refCount } from "rxjs/operators";
 import { DatePipe } from "@angular/common";
 import { IModel } from "../models/model";
 import { environment } from "src/environments/environment";
@@ -60,16 +60,34 @@ export class ApiService<T extends IModel> {
       .pipe(catchError(this.formatErrors));
   }
 
+
+  list: Observable<T[]>;
+
   protected getList(
     path: string,
     params: HttpParams = new HttpParams()
   ): Observable<T[]> {
-    return this.http
+    if(!this.list){
+      this.list = this.http
       .get<T[]>(`${this.api_url}${path}`, {
         headers: this.headers,
         params: params
       })
-      .pipe(catchError(this.formatErrors));
+      .pipe(
+        publishReplay(1), // this tells Rx to cache the latest emitted
+        refCount(),
+        catchError(this.formatErrors));
+    }
+
+    return this.list;
+
+
+    // return this.http
+    //   .get<T[]>(`${this.api_url}${path}`, {
+    //     headers: this.headers,
+    //     params: params
+    //   })
+    //   .pipe(catchError(this.formatErrors));
   }
 
   /**
