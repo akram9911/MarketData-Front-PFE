@@ -77,6 +77,7 @@ export class AddComponent implements OnInit, OnDestroy {
   errors;
   categories: Category[] = [];
   documentsTree: GroupedDocument;
+  documents : Document[] = []
 
   private _destroyed$ = new Subject();
 
@@ -174,6 +175,7 @@ export class AddComponent implements OnInit, OnDestroy {
       parentId: ["", [ServerValidation]],
       content: ["", [Validators.required]],
       tags: [null, [ServerValidation]],
+      order : [{value : '', disabled : true}, [ServerValidation, Validators.required]]
     });
 
     this.filteredTags = this.tagControl.valueChanges.pipe(
@@ -187,6 +189,14 @@ export class AddComponent implements OnInit, OnDestroy {
       console.log(v);
       this.fillDocumentTree(v);
     });
+
+    this.addForm.controls['parentId'].valueChanges.subscribe(v => {
+      const order = this._documentService.GetNewOrder(this.documents , v);
+      console.log(order, "Order update ..")
+      this.addForm.patchValue({
+        order
+      });
+    })
   }
 
   private _filter(value: string): Tag[] {
@@ -260,6 +270,7 @@ export class AddComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
+          this.documents = res;
           this.documentsTree = this._documentService.GetTree(res);
           this.dataSource.data = [this.documentsTree];
         },
@@ -327,6 +338,7 @@ export class AddComponent implements OnInit, OnDestroy {
       ParentId: this.addForm.value.parentId,
       Content: this.addForm.value.content,
       TagIds: tagIds,
+      Order : this.addForm.value.order
     });
   }
 
