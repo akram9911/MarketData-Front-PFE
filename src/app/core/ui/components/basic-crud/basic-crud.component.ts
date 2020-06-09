@@ -113,13 +113,13 @@ export class BasicCRUDComponent implements OnInit{
 
   Dialog(data : any , dialog , result_callback ,width = "40%",height = null){
     const dialogRef = this._dialogService.open(dialog, {
-      data: data,
-      width: width,
-      height : height,
+      data,
+      width,
+      height,
       autoFocus: false,
       maxHeight: '90vh'
     });
-    dialogRef.afterClosed().subscribe(result_callback);
+    dialogRef.afterClosed().subscribe(result_callback || this.DIALOG_CALLBACK);
   }
 
 

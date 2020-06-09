@@ -36,12 +36,20 @@ export class DetailsComponent implements OnInit {
   }
 
   Edit(){
-     this.dialogRef.close({
-      status: DialogResponseStatus.Callback,
-      message: "Edit Signal to Main Component",
-      callbackObject : this.document
-    });
-  }
+    this.dialogRef.close({
+     status: DialogResponseStatus.EditCallback,
+     message: "Edit Signal to Main Component",
+     callbackObject : this.document
+   });
+ }
+
+ Delete(){
+  this.dialogRef.close({
+   status: DialogResponseStatus.DeleteCallback,
+   message: "Edit Signal to Main Component",
+   callbackObject : this.document
+ });
+}
 
   onNoClick(){
     this.dialogRef.close()

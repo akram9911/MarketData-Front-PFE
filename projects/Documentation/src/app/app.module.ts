@@ -28,6 +28,7 @@ import { DetailsComponent } from "./client-documentation/dialogs/details/details
 import { MathJaxModule } from "src/app/modules/math-jax/math-jax.module";
 import { DocumentationSummaryComponent } from './client-documentation/components/documentation-summary/documentation-summary.component';
 import { EditComponent as DocumentEditComponent } from './client-documentation/dialogs/edit/edit.component';
+import { DeleteComponent as DocumentDeleteComponent } from './client-documentation/dialogs/delete/delete.component';
 
 @NgModule({
   declarations: [
@@ -49,6 +50,7 @@ import { EditComponent as DocumentEditComponent } from './client-documentation/d
     DetailsComponent,
     DocumentationSummaryComponent,
     DocumentEditComponent,
+    DocumentDeleteComponent,
   ],
   imports: [
     BrowserModule,
@@ -71,7 +73,8 @@ import { EditComponent as DocumentEditComponent } from './client-documentation/d
     TagEditComponent,
     TagDeleteComponent,
     TagAuditComponent,
-    DocumentEditComponent
+    DocumentEditComponent,
+    DocumentDeleteComponent
   ],
 })
 export class AppModule {}

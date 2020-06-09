@@ -10,5 +10,7 @@ export enum DialogResponseStatus {
   Success,
   Error,
   Info,
-  Callback
+  Cancel,
+  EditCallback,
+  DeleteCallback
 }

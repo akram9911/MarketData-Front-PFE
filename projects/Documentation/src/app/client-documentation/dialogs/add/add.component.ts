@@ -192,7 +192,6 @@ export class AddComponent implements OnInit, OnDestroy {
 
     this.addForm.controls['parentId'].valueChanges.subscribe(v => {
       const order = this._documentService.GetNewOrder(this.documents , v);
-      console.log(order, "Order update ..")
       this.addForm.patchValue({
         order
       });

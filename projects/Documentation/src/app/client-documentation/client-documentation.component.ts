@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectorRef } from "@angular/core";
 import {
   MatDialog,
   MatSnackBar,
@@ -20,6 +20,7 @@ import { DocumentDto } from "./models/document-dto.model";
 import { FlatTreeControl } from "@angular/cdk/tree";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
+import { DeleteComponent } from "./dialogs/delete/delete.component";
 
 @Component({
   selector: "app-client-documentation",
@@ -74,7 +75,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
         this.categories = res;
       },
       (err) => {
-        console.log("Error loading categories !");
+        super.ShowNotification(err)
       }
     );
   }
@@ -88,7 +89,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
       { title: this.title },
       AddComponent,
       (result: DialogResponse) => {
-        if (result.status === DialogResponseStatus.Success) {
+        if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
         }
       },
@@ -102,10 +103,18 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
       DetailsComponent,
       (result: DialogResponse) => {
         console.log(result);
-        if (result.status === DialogResponseStatus.Success) {
+        if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
-        } else if (result.status === DialogResponseStatus.Callback) {
+        } else if (
+          result &&
+          result.status === DialogResponseStatus.EditCallback
+        ) {
           this.Edit(result.callbackObject);
+        } else if (
+          result &&
+          result.status === DialogResponseStatus.DeleteCallback
+        ) {
+          this.Delete(result.callbackObject);
         }
       },
       "90%"
@@ -117,11 +126,24 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
       { title: this.title, element },
       EditComponent,
       (result: DialogResponse) => {
-        if (result.status === DialogResponseStatus.Success) {
+        if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
         }
       },
       "90%"
+    );
+  }
+
+  Delete(element: Document): void {
+    super.Dialog(
+      { title: this.title, element },
+      DeleteComponent,
+      (result: DialogResponse) => {
+        if (result && result.status === DialogResponseStatus.Success) {
+          this.getAll();
+        }
+      },
+      "40%"
     );
   }
 }
