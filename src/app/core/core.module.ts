@@ -2,7 +2,6 @@ import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { EnumToArrayPipe, ENumAsStringPipe } from "./common/pipes";
 import { CDGCDatatableComponent } from "./ui/components/cdgc-datatable/cdgc-datatable.component";
-import { AngularMaterialModule } from "../angular-material.module";
 import { MatTableExporterModule } from "mat-table-exporter";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NgxChartsModule } from "@swimlane/ngx-charts";
@@ -15,6 +14,7 @@ import { RouterModule } from '@angular/router';
 import { CmdFaqComponent } from '../core/ui/components/cmd-faq/cmd-faq.component';
 import { DragDropDirective } from './directives/drag-drop.directive';
 import { NotFoundComponent } from './ui/components/not-found/not-found.component';
+import { AngularMaterialModule } from '../modules/angular-material/angular-material.module';
 
 @NgModule({
   declarations: [EnumToArrayPipe, ENumAsStringPipe, CDGCDatatableComponent , CMDSidebarComponent, CmdFaqComponent, DragDropDirective, NotFoundComponent],

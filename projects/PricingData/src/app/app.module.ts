@@ -4,12 +4,11 @@ import {
   ModuleWithProviders,
   CUSTOM_ELEMENTS_SCHEMA
 } from "@angular/core";
-
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { FundingCurveComponent } from "./funding-curve/funding-curve.component";
 import { SidebarComponent } from "./sidebar/sidebar.component";
-import { AngularMaterialModule } from "src/app/angular-material.module";
+import { AngularMaterialModule } from "src/app/modules/angular-material/angular-material.module";
 import { ReactiveFormsModule, FormsModule } from "@angular/forms";
 import { HomeComponent } from "./home/home.component";
 import { FundingCurveUSDService } from "./funding-curve/services/fundingcurve-usd.service";

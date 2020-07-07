@@ -8,7 +8,7 @@ import {
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { SidebarComponent } from "./sidebar/sidebar.component";
-import { AngularMaterialModule } from "src/app/angular-material.module";
+import { AngularMaterialModule } from "src/app/modules/angular-material/angular-material.module";
 import { MatTableExporterModule } from "mat-table-exporter";
 
 import { ReactiveFormsModule, FormsModule } from "@angular/forms";
@@ -90,7 +90,7 @@ import { EditorModule } from '@tinymce/tinymce-angular';
 import { TicketTypeComponent } from './ticket-type/ticket-type.component';
 import { AddComponent  as TicketTypeAddComponent} from './ticket-type/dialogs/add/add.component';
 import { EditComponent  as TicketTypeEditComponent} from './ticket-type/dialogs/edit/edit.component';
-import { DeleteComponent  as TicketTypeDeleteComponent} from './ticket-type/dialogs/delete/delete.component'; 
+import { DeleteComponent  as TicketTypeDeleteComponent} from './ticket-type/dialogs/delete/delete.component';
 
 
 @NgModule({

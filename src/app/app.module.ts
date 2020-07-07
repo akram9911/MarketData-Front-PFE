@@ -6,9 +6,7 @@ import { AppComponent } from "./app.component";
 import { PricingDataSharedModule } from "projects/PricingData/src/app/app.module";
 import { QuantitativeResearchSharedModule } from "projects/QuantitativeResearch/src/app/app.module";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
-import { HeaderComponent } from "./header/header.component";
-import { AngularMaterialModule } from "./angular-material.module";
-import { FooterComponent } from "./footer/footer.component";
+import { AngularMaterialModule } from "./modules/angular-material/angular-material.module";
 
 import { MatTableExporterModule } from "mat-table-exporter";
 import { NgxChartsModule } from "@swimlane/ngx-charts";
@@ -44,13 +42,12 @@ import { OtherDocumentationComponent } from "./domains/documentation/pages/other
 import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 import { EditorModule } from '@tinymce/tinymce-angular';
 import { DocumentationSharedModule } from 'projects/Documentation/src/app/app.module';
+import { MainModule } from './modules/main/main.module';
 
 
 @NgModule({
   declarations: [
     AppComponent,
-    HeaderComponent,
-    FooterComponent,
     HomeComponent,
     LoginComponent,
     NotAuthorizedComponent,
@@ -63,6 +60,9 @@ import { DocumentationSharedModule } from 'projects/Documentation/src/app/app.mo
   ],
   imports: [
     BrowserModule,
+
+    MainModule,
+
     EditorModule,
     AppRoutingModule,
     // Shared Modules
