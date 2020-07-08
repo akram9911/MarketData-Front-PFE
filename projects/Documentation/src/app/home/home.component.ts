@@ -9,8 +9,7 @@ import {
 } from "@angular/animations";
 import { MatDialog } from "@angular/material";
 import { UrlRedirectionService } from "src/app/core/services/url-redirection.service";
-import { UserDocumentationComponent } from "src/app/domains/documentation/pages/user-documentation/user-documentation.component";
-import { OtherDocumentationComponent } from "src/app/domains/documentation/pages/other-documentation/other-documentation.component";
+import { PdfDialogComponent } from 'src/app/core/ui/components/pdf-dialog/pdf-dialog.component';
 
 @Component({
   selector: "app-home",
@@ -36,6 +35,12 @@ import { OtherDocumentationComponent } from "src/app/domains/documentation/pages
   ],
 })
 export class HomeComponent implements OnInit {
+  filenames = [
+    "assets/pdfs/referential_addin.pdf",
+    "assets/pdfs/market_addin.pdf",
+    "assets/pdfs/pricing_addin.pdf",
+    "assets/pdfs/deals_addin.pdf",
+  ]
   constructor(
     private _sss: SidebarStateService,
     private dialog: MatDialog,
@@ -67,17 +72,12 @@ export class HomeComponent implements OnInit {
   }
 
   UserDoc(idx: number) {
-    const dialogRef = this.dialog.open(UserDocumentationComponent, {
-      data: idx,
+    const dialogRef = this.dialog.open(PdfDialogComponent, {
+      data: this.filenames[idx],
       width: "80%",
     });
     dialogRef.afterClosed().subscribe((result) => {});
   }
 
-  OtherDoc() {
-    const dialogRef = this.dialog.open(OtherDocumentationComponent, {
-      width: "80%",
-    });
-    dialogRef.afterClosed().subscribe((result) => {});
-  }
+
 }

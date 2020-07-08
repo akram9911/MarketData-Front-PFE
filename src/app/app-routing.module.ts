@@ -11,7 +11,6 @@ import { SidebarComponent as DealsSidebar } from "projects/Deals/src/app/sidebar
 import { SidebarComponent as SecuritySidebar } from "projects/Security/src/app/sidebar/sidebar.component";
 import { SidebarComponent as DocumentationSidebar } from "projects/Documentation/src/app/sidebar/sidebar.component";
 import { SidebarComponent  } from "projects/apps/src/app/sidebar/sidebar.component";
-import { HomeComponent as DocumentationHomeComponent } from "./domains/documentation/home/home.component";
 import { AppsSharedModule } from "projects/apps/src/app/app.module";
 import { DataSharedModule } from "projects/Data/src/app/app.module";
 import { ReferentialDataSharedModule } from "projects/ReferentialData/src/app/app.module";

@@ -15,9 +15,11 @@ import { CmdFaqComponent } from '../core/ui/components/cmd-faq/cmd-faq.component
 import { DragDropDirective } from './directives/drag-drop.directive';
 import { NotFoundComponent } from './ui/components/not-found/not-found.component';
 import { AngularMaterialModule } from '../modules/angular-material/angular-material.module';
+import { PdfDialogComponent } from './ui/components/pdf-dialog/pdf-dialog.component';
+import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 
 @NgModule({
-  declarations: [EnumToArrayPipe, ENumAsStringPipe, CDGCDatatableComponent , CMDSidebarComponent, CmdFaqComponent, DragDropDirective, NotFoundComponent],
+  declarations: [EnumToArrayPipe, ENumAsStringPipe, CDGCDatatableComponent , CMDSidebarComponent, CmdFaqComponent, DragDropDirective, NotFoundComponent, PdfDialogComponent],
   imports: [
     BrowserModule,
     HttpClientModule,
@@ -29,6 +31,8 @@ import { AngularMaterialModule } from '../modules/angular-material/angular-mater
     NgxChartsModule,
     NgbModule,
     RouterModule,
+    NgxExtendedPdfViewerModule,
+
 
   ],
   exports: [
@@ -46,6 +50,9 @@ import { AngularMaterialModule } from '../modules/angular-material/angular-mater
     CmdFaqComponent
 
   ],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  entryComponents : [
+    PdfDialogComponent
+  ]
 })
 export class CoreModule {}

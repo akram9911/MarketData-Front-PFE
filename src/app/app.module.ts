@@ -31,10 +31,6 @@ import { DealsSharedModule } from "projects/Deals/src/app/app.module";
 import { SecuritySharedModule } from "projects/Security/src/app/app.module";
 import { BasicCRUDComponent } from "./core/ui/components/basic-crud/basic-crud.component";
 import { CMDSidebarComponent } from "./core/ui/components/cmd-sidebar/cmd-sidebar.component";
-import { HomeComponent as DocumentationHomeComponent } from "./domains/documentation/home/home.component";
-import { UserDocumentationComponent } from "./domains/documentation/pages/user-documentation/user-documentation.component";
-import { OtherDocumentationComponent } from "./domains/documentation/pages/other-documentation/other-documentation.component";
-import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 import { EditorModule } from '@tinymce/tinymce-angular';
 import { DocumentationSharedModule } from 'projects/Documentation/src/app/app.module';
 import { MainModule } from './modules/main/main.module';
@@ -45,9 +41,6 @@ import { AuthModule } from './auth/auth.module';
   declarations: [
     AppComponent,
     BasicCRUDComponent,
-    DocumentationHomeComponent,
-    UserDocumentationComponent,
-    OtherDocumentationComponent,
   ],
   imports: [
     BrowserModule,
@@ -76,7 +69,6 @@ import { AuthModule } from './auth/auth.module';
     CoreModule,
     MatCarouselModule,
     NgbModule,
-    NgxExtendedPdfViewerModule,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
@@ -93,9 +85,6 @@ import { AuthModule } from './auth/auth.module';
     }
   ],
   bootstrap: [AppComponent],
-  entryComponents: [
-    UserDocumentationComponent,
-    OtherDocumentationComponent
-  ]
+  entryComponents: []
 })
 export class AppModule {}
