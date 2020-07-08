@@ -1,13 +1,14 @@
-import { Component, OnInit, Inject } from "@angular/core";
-import { AuthenticationService } from "../auth/services/authentication.service";
-import { MatDialogRef, MAT_DIALOG_DATA, MatSnackBar } from "@angular/material";
+import { Component, OnInit, Inject } from '@angular/core';
+import { AuthenticationService } from '../../services/authentication.service';
+import { MatDialogRef, MAT_DIALOG_DATA, MatSnackBar } from '@angular/material';
 
 @Component({
-  selector: "app-login",
-  templateUrl: "./login.component.html",
-  styleUrls: ["./login.component.scss"]
+  selector: 'app-login',
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
+
   username: string;
   password: string;
   showSpinner: boolean = true;
@@ -57,4 +58,5 @@ export class LoginComponent implements OnInit {
         }
       );
   }
+
 }

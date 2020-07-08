@@ -1,0 +1,333 @@
+@import "../../../../../variables.scss";
+
+.padded-multiline {
+  line-height: 2;
+  width: 500px;
+  margin: 20px auto;
+}
+.padded-multiline span {
+  color: #fff;
+  display: inline;
+  padding: 0.45rem;
+
+  /* Needs prefixing */
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.home-div {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+}
+
+// ::ng-deep {
+//   .carousel {
+//     height: 100%;
+//   }
+//   .carousel-list {
+//     height: 100%;
+//   }
+//   .carousel-slide {
+//     height: 100% !important;
+//   }
+// }
+
+.header-title {
+  margin-top: 10%;
+  text-align: center;
+  h1 {
+    color: lightgray;
+  }
+  h4 {
+    font-size: 20px;
+    font-weight: 400;
+    color: whitesmoke;
+  }
+}
+.app-icon {
+  cursor: pointer;
+  width: 150px;
+  text-align: center;
+  border: solid 2px #b7ccd8;
+  color: whitesmoke;
+  padding: 8px;
+  margin-left: 8px;
+  i.fa {
+    font-size: xx-large;
+  }
+  p {
+    margin-bottom: 0;
+    font-size: medium;
+    font-weight: 150;
+  }
+}
+
+.apps {
+  display: flex;
+  justify-content: center;
+  font-family: "Trebuchet MS";
+}
+
+$referential-color: #127480;
+$market-color: #4f9ee4;
+$pricing-color: #e44f54;
+$deals-color: #e4954f;
+
+.referential-data-color {
+  background-color: #333f48;
+  text-align: center;
+  width: fit-content;
+  color: white;
+  padding: 5px;
+  display: block;
+  margin: auto;
+}
+.referential-data-color > .apps .app-icon {
+  background-color: $referential-color;
+}
+
+.market-data-color {
+  background-color: $market-color;
+}
+.market-data-color > .apps .app-icon {
+  background-color: $market-color;
+}
+
+.pricing-data-color {
+  background-color: $pricing-color;
+}
+.pricing-data-color > .apps .app-icon {
+  background-color: $pricing-color;
+}
+
+.deals-data-color {
+  background-color: $deals-color;
+}
+.deals-data-color > .apps .app-icon {
+  background-color: $deals-color;
+}
+
+ngb-carousel .picsum-img-wrapper {
+  position: relative;
+  height: 0;
+  padding-top: 55%;
+}
+
+ngb-carousel .picsum-img-wrapper > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-caption {
+  right: 0 !important;
+  left: 0 !important;
+  top: 10% !important;
+  bottom: 0 !important;
+}
+ngb-carousel {
+  height: 800px;
+}
+
+.layout {
+  //background: rgb(51,63,72);
+  //background: #333f48; //linear-gradient(90deg, rgba(51,63,72,1) 0%, rgba(51,63,72,1) 24%, rgba(101,141,27,1) 86%);
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  padding-top: 80px;
+  background-image: url("../../../../../assets/imgs/1_.jpg");
+  background-size: cover;
+  /*  background-repeat: no-repeat;
+  background-size: cover;
+    background-position: left top;*/
+}
+
+.crater {
+  margin: 2rem;
+  font-size: 30px;
+  font-weight: 100;
+  background-color: whitesmoke;
+}
+
+.icon {
+  background-color: #333f48;
+  color: white;
+  width: 48px;
+  height: 48px;
+  position: absolute;
+  left: 2px;
+  top: 12px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.feature {
+  padding: 1.25rem;
+  transition: transform 0.5s ease;
+  cursor: pointer;
+  background-color: whitesmoke;
+  border-right: 1px solid lightgray;
+  color: #070b0e;
+
+  .feature-child {
+    display: none;
+  }
+}
+.feature-title {
+  text-align: center;
+  font-weight: 200;
+  padding-top: 7%;
+  color: white;
+}
+
+.feature:hover {
+  transform: scale(
+    1.1
+  ); /* (150% zoom - Note: if the zoom is too large, it will go outside of the viewport) */
+  z-index: 9999999;
+  background-color: lightslategrey;
+  padding: 30px;
+  .feature-child {
+    display: block;
+    animation: fade-in 1s;
+    font-weight: 100;
+
+  }
+
+  .lead {
+    color: lightgray;
+    font-weight: 400!important;
+  }
+}
+.feature-child:hover{
+  color: $color-primary;
+}
+.feature:not(:hover) .feature-child.did-fade-in {
+  display: block;
+  animation: fade-out 1s;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.feature-header {
+  background-color: #333f48;
+  /* background: repeating-linear-gradient(
+  45deg,
+  #5c811c,
+  #5c811c 10px,
+  #a6d94e 10px,
+  #a6d94e 20px
+); */
+}
+
+#grid {
+  position: relative;
+  width: 60%;
+  margin: 0 auto;
+  padding: 0; /* Clears unordered list default of 40px */
+}
+
+.clear:after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+#grid li {
+  list-style-type: none;
+  position: relative;
+  float: left;
+  width: 27.85714285714286%;
+  padding: 0 0 32.16760145166612% 0;
+  -o-transform: rotate(-60deg) skewY(30deg);
+  -moz-transform: rotate(-60deg) skewY(30deg);
+  -webkit-transform: rotate(-60deg) skewY(30deg);
+  -ms-transform: rotate(-60deg) skewY(30deg);
+  transform: rotate(-60deg) skewY(30deg);
+  background: #fd005f;
+}
+
+#grid li .hexagon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #fdbf00;
+  -o-transform: skewY(-30deg) rotate(60deg);
+  -moz-transform: skewY(-30deg) rotate(60deg);
+  -webkit-transform: skewY(-30deg) rotate(60deg);
+  -ms-transform: skewY(-30deg) rotate(60deg);
+  transform: skewY(-30deg) rotate(60deg);
+  overflow: hidden;
+}
+
+#grid li {
+  list-style-type: none;
+  position: relative;
+  float: left;
+  width: 27.85714285714286%;
+  padding: 0 0 32.16760145166612% 0;
+  -o-transform: rotate(-60deg) skewY(30deg);
+  -moz-transform: rotate(-60deg) skewY(30deg);
+  -webkit-transform: rotate(-60deg) skewY(30deg);
+  -ms-transform: rotate(-60deg) skewY(30deg);
+  transform: rotate(-60deg) skewY(30deg);
+  overflow: hidden;
+  visibility: hidden;
+}
+
+#grid li * {
+  visibility: visible;
+}
+
+#grid li:nth-child(2) {
+  margin: 0 1%;
+}
+#grid li:nth-child(3n + 2) {
+  margin: 0 1%;
+}
+
+#grid li:nth-child(6n + 4),
+#grid li:nth-child(6n + 5),
+#grid li:nth-child(6n + 6) {
+  margin-top: -6.9285714285%;
+  margin-bottom: -6.9285714285%;
+  -o-transform: translateX(50%) rotate(-60deg) skewY(30deg);
+  -moz-transform: translateX(50%) rotate(-60deg) skewY(30deg);
+  -webkit-transform: translateX(50%) rotate(-60deg) skewY(30deg);
+  -ms-transform: translateX(50%) rotate(-60deg) skewY(30deg);
+  transform: translateX(50%) rotate(-60deg) skewY(30deg);
+}
+
+#grid li:nth-child(6n + 4) {
+  margin-left: 0.5%;
+}
+.alert-light{
+  opacity: 0.8;
+    margin-top: 90px;
+}

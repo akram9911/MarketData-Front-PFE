@@ -3,11 +3,11 @@ import { MatSidenav, MatDialog, MatSnackBar } from "@angular/material";
 import { Router, RoutesRecognized } from "@angular/router";
 import { SidebarStateService } from "./services/singelton/sidebar-state.service";
 import { filter, pairwise } from "rxjs/operators";
-import { LoginComponent } from "./login/login.component";
 import { LocalUser } from "./auth/models/user.model";
 import { AuthenticationService } from "./auth/services/authentication.service";
 import { ChangePasswordComponent } from "./auth/components/change-password/change-password.component";
 import { ProfilInfoComponent } from './auth/components/profil-info/profil-info.component';
+import { LoginComponent } from './auth/components/login/login.component';
 
 @Component({
   selector: "app-root",

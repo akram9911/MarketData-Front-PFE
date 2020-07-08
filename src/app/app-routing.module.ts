@@ -11,18 +11,18 @@ import { SidebarComponent as DealsSidebar } from "projects/Deals/src/app/sidebar
 import { SidebarComponent as SecuritySidebar } from "projects/Security/src/app/sidebar/sidebar.component";
 import { SidebarComponent as DocumentationSidebar } from "projects/Documentation/src/app/sidebar/sidebar.component";
 import { SidebarComponent  } from "projects/apps/src/app/sidebar/sidebar.component";
-import { HomeComponent } from "./home/home.component";
 import { HomeComponent as DocumentationHomeComponent } from "./domains/documentation/home/home.component";
 import { AppsSharedModule } from "projects/apps/src/app/app.module";
 import { DataSharedModule } from "projects/Data/src/app/app.module";
 import { ReferentialDataSharedModule } from "projects/ReferentialData/src/app/app.module";
-import { LoginComponent } from './login/login.component';
 import { NotAuthorizedComponent } from './auth/components/not-authorized/not-authorized.component';
 import { MarketDataSharedModule } from 'projects/MarketData/src/app/app.module';
 import { DealsSharedModule } from 'projects/Deals/src/app/app.module';
 import { SecuritySharedModule } from 'projects/Security/src/app/app.module';
 import { NotFoundComponent } from './core/ui/components/not-found/not-found.component';
 import { DocumentationSharedModule } from 'projects/Documentation/src/app/app.module';
+import { HomeComponent } from './modules/main/components/home/home.component';
+import { LoginComponent } from './auth/components/login/login.component';
 
 const routes: Routes = [
   {

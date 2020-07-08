@@ -1,4 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { LocalUser } from 'src/app/auth/models/user.model';
+import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { AuthenticationService } from 'src/app/auth/services/authentication.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-home',
@@ -7,9 +11,19 @@ import { Component, OnInit } from '@angular/core';
 })
 export class HomeComponent implements OnInit {
 
-  constructor() { }
+  currentUser : LocalUser
+  constructor(private _sss: SidebarStateService,
+    private authService : AuthenticationService) {}
 
   ngOnInit() {
+    this._sss.setIsNavDisabled(true)
+    this.authService.currentUser.subscribe(res => {
+      this.currentUser = res
+    })
+  }
+
+  openEmail(){
+    window.open(`mailto:${environment.APP_EMAIL}`)
   }
 
 }
