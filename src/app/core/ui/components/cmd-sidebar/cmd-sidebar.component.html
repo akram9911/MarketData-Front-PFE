@@ -25,7 +25,7 @@
       <mat-panel-title>
         <mat-icon *ngIf="!fa">{{ node.icon }}</mat-icon>
         <i [class]="node.icon" *ngIf="fa"></i>
-        &nbsp;&nbsp;{{ node.name }}
+        <span class="nav-node-title">{{ node.name }}</span>
       </mat-panel-title>
     </mat-expansion-panel-header>
     <mat-nav-list>

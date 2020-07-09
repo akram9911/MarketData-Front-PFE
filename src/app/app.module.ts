@@ -11,7 +11,6 @@ import { AngularMaterialModule } from "./modules/angular-material/angular-materi
 import { MatTableExporterModule } from "mat-table-exporter";
 import { NgxChartsModule } from "@swimlane/ngx-charts";
 import { CoreModule } from "./core/core.module";
-import { MatCarouselModule } from "@ngmodule/material-carousel";
 import { AppsSharedModule } from "projects/apps/src/app/app.module";
 import { DataSharedModule } from "projects/Data/src/app/app.module";
 import { ReferentialDataSharedModule } from "projects/ReferentialData/src/app/app.module";
@@ -44,14 +43,15 @@ import { AuthModule } from './auth/auth.module';
   ],
   imports: [
     BrowserModule,
-
-    MainModule,
-
-    AuthModule,
-
-    EditorModule,
+    BrowserAnimationsModule,
     AppRoutingModule,
-    // Shared Modules
+    //Main Modules
+    CoreModule,
+    MainModule,
+    AuthModule,
+    NgbModule,
+    EditorModule,
+    // Shared Project Modules
     PricingDataSharedModule,
     QuantitativeResearchSharedModule,
     ReferentialDataSharedModule,
@@ -61,14 +61,6 @@ import { AuthModule } from './auth/auth.module';
     AppsSharedModule,
     DocumentationSharedModule,
     DataSharedModule,
-
-    BrowserAnimationsModule,
-    AngularMaterialModule,
-    MatTableExporterModule,
-    NgxChartsModule,
-    CoreModule,
-    MatCarouselModule,
-    NgbModule,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
