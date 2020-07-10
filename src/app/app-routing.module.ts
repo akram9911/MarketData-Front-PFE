@@ -27,93 +27,93 @@ const routes: Routes = [
   {
     path: "pricing-data",
     loadChildren:
-      "../../projects/PricingData/src/app/app.module#PricingDataSharedModule"
+      () => import('../../projects/PricingData/src/app/app.module').then(m => m.PricingDataSharedModule)
   },
   {
     path: "market-data",
     loadChildren:
-      "../../projects/MarketData/src/app/app.module#MarketDataSharedModule"
+      () => import('../../projects/MarketData/src/app/app.module').then(m => m.MarketDataSharedModule)
   },
   {
     path: "support",
     loadChildren:
-      "../../projects/QuantitativeResearch/src/app/app.module#QuantitativeResearchSharedModule"
+      () => import('../../projects/QuantitativeResearch/src/app/app.module').then(m => m.QuantitativeResearchSharedModule)
   },
   {
     path: "apps",
-    loadChildren: "../../projects/apps/src/app/app.module#AppsSharedModule"
+    loadChildren: () => import('../../projects/apps/src/app/app.module').then(m => m.AppsSharedModule)
   },
   {
     path: "data",
-    loadChildren: "../../projects/Data/src/app/app.module#DataSharedModule"
+    loadChildren: () => import('../../projects/Data/src/app/app.module').then(m => m.DataSharedModule)
   },
   {
     path: "ref-data",
     loadChildren:
-      "../../projects/ReferentialData/src/app/app.module#ReferentialDataSharedModule"
+      () => import('../../projects/ReferentialData/src/app/app.module').then(m => m.ReferentialDataSharedModule)
   },
   {
     path: "deals",
     loadChildren:
-      "../../projects/Deals/src/app/app.module#DealsSharedModule"
+      () => import('../../projects/Deals/src/app/app.module').then(m => m.DealsSharedModule)
   },
   {
     path : "security",
     loadChildren:
-      "../../projects/Security/src/app/app.module#SecuritySharedModule"
+      () => import('../../projects/Security/src/app/app.module').then(m => m.SecuritySharedModule)
   }, {
     path : "documentation",
     loadChildren:
-      "../../projects/Documentation/src/app/app.module#DocumentationSharedModule"
+      () => import('../../projects/Documentation/src/app/app.module').then(m => m.DocumentationSharedModule)
   },
   {
     path: "ref-data-sidebar",
     loadChildren:
-      "../../projects/ReferentialData/src/app/app.module#ReferentialDataSharedModule",
+      () => import('../../projects/ReferentialData/src/app/app.module').then(m => m.ReferentialDataSharedModule),
     component: RSidebar,
     outlet: "sidebar"
   },
   {
     path: "pricing-data-sidebar",
     loadChildren:
-      "../../projects/PricingData/src/app/app.module#PricingDataSharedModule",
+      () => import('../../projects/PricingData/src/app/app.module').then(m => m.PricingDataSharedModule),
     component: PDSidebar,
     outlet: "sidebar"
   },
   {
     path: "support-sidebar",
     loadChildren:
-      "../../projects/QuantitativeResearch/src/app/app.module#QuantitativeResearchSharedModule",
+      () => import('../../projects/QuantitativeResearch/src/app/app.module').then(m => m.QuantitativeResearchSharedModule),
     component: QRSidebar,
     outlet: "sidebar"
   },
   {
     path: "apps-sidebar",
-    loadChildren: "../../projects/apps/src/app/app.module#AppsSharedModule",
+    loadChildren: () => import('../../projects/apps/src/app/app.module').then(m => m.AppsSharedModule),
     component: SidebarComponent,
     outlet: "sidebar"
   },
   {
     path: "market-data-sidebar",
-    loadChildren: "../../projects/MarketData/src/app/app.module#MarketDataSharedModule",
+    loadChildren: () => import('../../projects/MarketData/src/app/app.module').then(m => m.MarketDataSharedModule),
     component: MDSidebar,
     outlet: "sidebar"
   },
   {
     path: "deals-sidebar",
-    loadChildren: "../../projects/Deals/src/app/app.module#DealsSharedModule",
+    loadChildren: () => import('../../projects/Deals/src/app/app.module').then(m => m.DealsSharedModule),
     component: DealsSidebar,
     outlet: "sidebar"
   },
   {
     path: "security-sidebar",
-    loadChildren: "../../projects/Security/src/app/app.module#SecuritySharedModule",
+    loadChildren: () => import('../../projects/Security/src/app/app.module').then(m => m.SecuritySharedModule),
     component: SecuritySidebar,
     outlet: "sidebar"
   },
   {
     path: "documentation-sidebar",
-    loadChildren: "../../projects/Documentation/src/app/app.module#DocumentationSharedModule",
+    loadChildren: () => import('../../projects/Documentation/src/app/app.module').then(m => m.DocumentationSharedModule),
     component: DocumentationSidebar,
     outlet: "sidebar"
   },
@@ -135,7 +135,7 @@ const routes: Routes = [
   },
   {
     path: "data-sidebar",
-    loadChildren: "../../projects/Data/src/app/app.module#DataSharedModule",
+    loadChildren: () => import('../../projects/Data/src/app/app.module').then(m => m.DataSharedModule),
     component: DSidebar,
     outlet: "sidebar"
   },
