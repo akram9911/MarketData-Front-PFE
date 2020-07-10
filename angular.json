@@ -22,7 +22,7 @@
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
-            "aot": false,
+            "aot": true,
             "assets": [
               "src/favicon.ico",
               "src/assets",
@@ -61,7 +61,6 @@
               "sourceMap": false,
               "extractCss": true,
               "namedChunks": false,
-              "aot": true,
               "extractLicenses": true,
               "vendorChunk": false,
               "buildOptimizer": true,
@@ -161,7 +160,7 @@
             "main": "projects/PricingData/src/main.ts",
             "polyfills": "projects/PricingData/src/polyfills.ts",
             "tsConfig": "projects/PricingData/tsconfig.app.json",
-            "aot": false,
+            "aot": true,
             "assets": [
               "projects/PricingData/src/favicon.ico",
               "projects/PricingData/src/assets"
@@ -184,7 +183,6 @@
               "sourceMap": false,
               "extractCss": true,
               "namedChunks": false,
-              "aot": true,
               "extractLicenses": true,
               "vendorChunk": false,
               "buildOptimizer": true,
@@ -283,7 +281,7 @@
             "main": "projects/QuantitativeResearch/src/main.ts",
             "polyfills": "projects/QuantitativeResearch/src/polyfills.ts",
             "tsConfig": "projects/QuantitativeResearch/tsconfig.app.json",
-            "aot": false,
+            "aot": true,
             "assets": [
               "projects/QuantitativeResearch/src/favicon.ico",
               "projects/QuantitativeResearch/src/assets"
@@ -306,7 +304,6 @@
               "sourceMap": false,
               "extractCss": true,
               "namedChunks": false,
-              "aot": true,
               "extractLicenses": true,
               "vendorChunk": false,
               "buildOptimizer": true,
@@ -405,7 +402,7 @@
             "main": "projects/apps/src/main.ts",
             "polyfills": "projects/apps/src/polyfills.ts",
             "tsConfig": "projects/apps/tsconfig.app.json",
-            "aot": false,
+            "aot": true,
             "assets": [
               "projects/apps/src/favicon.ico",
               "projects/apps/src/assets"
@@ -428,7 +425,6 @@
               "sourceMap": false,
               "extractCss": true,
               "namedChunks": false,
-              "aot": true,
               "extractLicenses": true,
               "vendorChunk": false,
               "buildOptimizer": true,
@@ -527,7 +523,7 @@
             "main": "projects/Data/src/main.ts",
             "polyfills": "projects/Data/src/polyfills.ts",
             "tsConfig": "projects/Data/tsconfig.app.json",
-            "aot": false,
+            "aot": true,
             "assets": [
               "projects/Data/src/favicon.ico",
               "projects/Data/src/assets"
@@ -550,7 +546,6 @@
               "sourceMap": false,
               "extractCss": true,
               "namedChunks": false,
-              "aot": true,
               "extractLicenses": true,
               "vendorChunk": false,
               "buildOptimizer": true,
@@ -649,7 +644,7 @@
             "main": "projects/ReferentialData/src/main.ts",
             "polyfills": "projects/ReferentialData/src/polyfills.ts",
             "tsConfig": "projects/ReferentialData/tsconfig.app.json",
-            "aot": false,
+            "aot": true,
             "assets": [
               "projects/ReferentialData/src/favicon.ico",
               "projects/ReferentialData/src/assets"
@@ -672,7 +667,6 @@
               "sourceMap": false,
               "extractCss": true,
               "namedChunks": false,
-              "aot": true,
               "extractLicenses": true,
               "vendorChunk": false,
               "buildOptimizer": true,
@@ -771,7 +765,7 @@
             "main": "projects/MarketData/src/main.ts",
             "polyfills": "projects/MarketData/src/polyfills.ts",
             "tsConfig": "projects/MarketData/tsconfig.app.json",
-            "aot": false,
+            "aot": true,
             "assets": [
               "projects/MarketData/src/favicon.ico",
               "projects/MarketData/src/assets"
@@ -794,7 +788,6 @@
               "sourceMap": false,
               "extractCss": true,
               "namedChunks": false,
-              "aot": true,
               "extractLicenses": true,
               "vendorChunk": false,
               "buildOptimizer": true,
@@ -893,7 +886,7 @@
             "main": "projects/Deals/src/main.ts",
             "polyfills": "projects/Deals/src/polyfills.ts",
             "tsConfig": "projects/Deals/tsconfig.app.json",
-            "aot": false,
+            "aot": true,
             "assets": [
               "projects/Deals/src/favicon.ico",
               "projects/Deals/src/assets"
@@ -916,7 +909,6 @@
               "sourceMap": false,
               "extractCss": true,
               "namedChunks": false,
-              "aot": true,
               "extractLicenses": true,
               "vendorChunk": false,
               "buildOptimizer": true,
@@ -1015,7 +1007,7 @@
             "main": "projects/Security/src/main.ts",
             "polyfills": "projects/Security/src/polyfills.ts",
             "tsConfig": "projects/Security/tsconfig.app.json",
-            "aot": false,
+            "aot": true,
             "assets": [
               "projects/Security/src/favicon.ico",
               "projects/Security/src/assets"
@@ -1038,7 +1030,6 @@
               "sourceMap": false,
               "extractCss": true,
               "namedChunks": false,
-              "aot": true,
               "extractLicenses": true,
               "vendorChunk": false,
               "buildOptimizer": true,
@@ -1137,7 +1128,7 @@
             "main": "projects/Documentation/src/main.ts",
             "polyfills": "projects/Documentation/src/polyfills.ts",
             "tsConfig": "projects/Documentation/tsconfig.app.json",
-            "aot": false,
+            "aot": true,
             "assets": [
               "projects/Documentation/src/favicon.ico",
               "projects/Documentation/src/assets"
@@ -1160,7 +1151,6 @@
               "sourceMap": false,
               "extractCss": true,
               "namedChunks": false,
-              "aot": true,
               "extractLicenses": true,
               "vendorChunk": false,
               "buildOptimizer": true,
