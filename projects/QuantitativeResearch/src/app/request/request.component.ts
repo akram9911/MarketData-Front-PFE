@@ -87,13 +87,13 @@ export class RequestComponent implements OnInit {
   Information = Strings.Information;
 
   // Pagination & Sort
-  @ViewChild("MatPaginatorNotAssigned", { read: MatPaginator, static: false })
+  @ViewChild("MatPaginatorNotAssigned", { read: MatPaginator })
   paginatorNotAssigned: MatPaginator;
-  @ViewChild("MatPaginatorAssigned", { read: MatPaginator, static: false })
+  @ViewChild("MatPaginatorAssigned", { read: MatPaginator })
   paginatorAssigned: MatPaginator;
-  @ViewChild("MatPaginatorFinished", { read: MatPaginator, static: false })
+  @ViewChild("MatPaginatorFinished", { read: MatPaginator })
   paginatorFinished: MatPaginator;
-  @ViewChild("MatPaginatorResearched", { read: MatPaginator, static: false })
+  @ViewChild("MatPaginatorResearched", { read: MatPaginator })
   paginatorResearched: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   length = 0;
@@ -125,7 +125,7 @@ export class RequestComponent implements OnInit {
   claims: SecurityClaim[] = [];
   claimsData: SecurityClaimData = null;
 
-  @ViewChild("tabs_group", { read: MatTabGroup, static: false })
+  @ViewChild("tabs_group", { read: MatTabGroup })
   tabs_group: MatTabGroup;
 
   constructor(

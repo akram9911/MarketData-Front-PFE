@@ -69,9 +69,9 @@ export class AddComponent implements OnInit, OnDestroy {
   tags: Tag[] = [];
   allTags: Tag[] = [];
 
-  @ViewChild("tagInput", { static: false, read: ElementRef })
+  @ViewChild("tagInput", { read: ElementRef })
   tagInput: ElementRef<HTMLInputElement>;
-  @ViewChild("auto", { static: false }) matAutocomplete: MatAutocomplete;
+  @ViewChild("auto") matAutocomplete: MatAutocomplete;
   readonly separatorKeysCodes: number[] = [ENTER, COMMA];
 
   errors;

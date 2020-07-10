@@ -30,7 +30,7 @@ export class ProjectComponent implements OnInit {
   IssuperAdmin: boolean = false;
 
   //Pagination & Sort
-  @ViewChild(MatPaginator, { static: false }) paginator: MatPaginator;
+  @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   length = 0;
   pageSize = 10;
