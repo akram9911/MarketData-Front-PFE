@@ -83,7 +83,7 @@ export class AppModule {}
 
 @NgModule({})
 export class MarketDataSharedModule {
-  static forRoot(): ModuleWithProviders {
+  static forRoot(): ModuleWithProviders<AppModule> {
     return {
       ngModule: AppModule,
       providers: []

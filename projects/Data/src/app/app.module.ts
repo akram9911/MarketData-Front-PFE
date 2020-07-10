@@ -34,7 +34,7 @@ export class AppModule { }
 
 @NgModule({})
 export class DataSharedModule {
-  static forRoot(): ModuleWithProviders {
+  static forRoot(): ModuleWithProviders<AppModule> {
     return {
       ngModule: AppModule,
       providers: []

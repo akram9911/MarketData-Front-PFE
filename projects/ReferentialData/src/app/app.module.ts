@@ -175,7 +175,7 @@ export class AppModule {}
 
 @NgModule({})
 export class ReferentialDataSharedModule {
-  static forRoot(): ModuleWithProviders {
+  static forRoot(): ModuleWithProviders<AppModule> {
     return {
       ngModule: AppModule,
       providers: []
