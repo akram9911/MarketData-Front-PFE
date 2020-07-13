@@ -13,7 +13,6 @@ import { MatTableExporterModule } from 'mat-table-exporter';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule } from '@angular/forms';
 
-import { PushNotificationsModule } from 'ng-push'; //import the module
 
 
 @NgModule({
@@ -28,7 +27,6 @@ import { PushNotificationsModule } from 'ng-push'; //import the module
     AppRoutingModule,
     CoreModule,
     BrowserAnimationsModule,
-    PushNotificationsModule,
     CommonModule,
     MatTableExporterModule,
     FormsModule

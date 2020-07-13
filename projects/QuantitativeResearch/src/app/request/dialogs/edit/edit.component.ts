@@ -46,7 +46,7 @@ export class EditComponent implements OnInit {
   description: string;
   IdList: number[] = [];
 
-  @ViewChild('fileInput', null)
+  @ViewChild('fileInput', {})
   fileInput: ElementRef;
 
 

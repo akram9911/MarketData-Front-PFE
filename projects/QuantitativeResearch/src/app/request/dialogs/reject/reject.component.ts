@@ -44,7 +44,7 @@ export class RejectComponent implements OnInit {
   title: string= "";
   status: Status[] = [];
 
-  @ViewChild('fileInput', null)
+  @ViewChild('fileInput', {})
   fileInput: ElementRef;
 
 
