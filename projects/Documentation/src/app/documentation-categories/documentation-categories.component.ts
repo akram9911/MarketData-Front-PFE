@@ -13,6 +13,7 @@ import {
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AuditComponent } from './dialogs/audit/audit.component';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: "app-documentation-categories",
@@ -44,7 +45,9 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
   getAll() {
     super.getAll();
     this.isLoadingResults = true;
-    this._categoryService.GetAll().subscribe(
+    this._categoryService.GetAll()
+    .pipe(takeUntil(this._destroyed$))
+    .subscribe(
       (res) => {
         this.isEmptyResults = false;
         this.listData = new MatTableDataSource<Category>(res);

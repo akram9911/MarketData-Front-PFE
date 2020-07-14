@@ -21,6 +21,7 @@ import { FlatTreeControl } from "@angular/cdk/tree";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: "app-client-documentation",
@@ -70,14 +71,16 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
   }
 
   fillLists(): void {
-    this.categoryService.GetAll().subscribe(
-      (res) => {
-        this.categories = res;
-      },
-      (err) => {
-        super.ShowNotification(err)
-      }
-    );
+    this.categoryService.GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.categories = res;
+        },
+        (err) => {
+          super.ShowNotification(err)
+        }
+      );
   }
 
   selectCategory(categoryId: number): void {

@@ -162,7 +162,6 @@ export class AddComponent implements OnInit, OnDestroy {
           };
           reader.readAsDataURL(file);
         };
-
         input.click();
       },
     };
@@ -186,7 +185,6 @@ export class AddComponent implements OnInit, OnDestroy {
     );
 
     this.addForm.controls["CategoryId"].valueChanges.subscribe((v) => {
-      console.log(v);
       this.fillDocumentTree(v);
     });
 

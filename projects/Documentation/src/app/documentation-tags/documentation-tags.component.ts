@@ -10,6 +10,7 @@ import { EditComponent } from './dialogs/edit/edit.component';
 import { AuditComponent } from './dialogs/audit/audit.component';
 import { DeleteComponent } from './dialogs/delete/delete.component';
 import { AddComponent } from './dialogs/add/add.component';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-documentation-tags',
@@ -42,7 +43,9 @@ export class DocumentationTagsComponent extends BasicCRUDComponent {
   getAll() {
     super.getAll();
     this.isLoadingResults = true;
-    this._tagService.GetAll().subscribe(
+    this._tagService.GetAll()
+    .pipe(takeUntil(this._destroyed$))
+    .subscribe(
       (res) => {
         this.isEmptyResults = false;
         this.listData = new MatTableDataSource<Tag>(res);
