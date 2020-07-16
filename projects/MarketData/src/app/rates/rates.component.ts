@@ -3,7 +3,7 @@ import { ActivatedRoute } from "@angular/router";
 import { InternalCurveType, InternalCurveTypeMap } from "../common/enums.enum";
 import { Curve } from "../configuration/models/curve/curve.model";
 import { CurveService } from "../configuration/services/curve/curve.service";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import {
   MatTableDataSource,
   MatPaginator,

@@ -10,7 +10,7 @@ import {
 } from "@angular/material";
 import * as moment from "moment";
 import { HistoryComponent } from "./dialogs/history/history.component";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { PricingDataJob } from "./models/job.model";
 import { RescheduleComponent } from "./dialogs/reschedule/reschedule.component";
 import { DetailsComponent } from './dialogs/details/details.component';

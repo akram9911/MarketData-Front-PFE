@@ -4,7 +4,7 @@ import { User, ApplicationTypeMap } from './models/user.model';
 import { MatTableDataSource, MatDialog } from '@angular/material';
 import { UserService } from './services/user.service';
 import { Title } from '@angular/platform-browser';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { AddinsComponent } from './dialogs/addins/addins.component';
 import { ClaimsManagementComponent } from './dialogs/claims-management/claims-management.component';
 import { AddComponent } from './dialogs/add/add.component';

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 
 @Component({
   selector: 'app-root',

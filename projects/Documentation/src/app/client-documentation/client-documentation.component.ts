@@ -6,7 +6,7 @@ import {
   MatTreeFlatDataSource,
 } from "@angular/material";
 import { AddComponent, DocumentNode } from "./dialogs/add/add.component";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
 import {

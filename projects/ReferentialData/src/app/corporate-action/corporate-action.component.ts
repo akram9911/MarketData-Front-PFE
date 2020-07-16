@@ -4,7 +4,7 @@ import { HttpHeaders } from '@angular/common/http';
 import { MatTableDataSource, MatDialog, MatSnackBar, PageEvent, MatSort, MatPaginator } from '@angular/material';
 import { CorporateActionService } from './services/corporate-action.service';
 import { Title } from '@angular/platform-browser';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { ExportType } from 'mat-table-exporter';
 import * as Titles from "src/app/core/common/strings";
 import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';

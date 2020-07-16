@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatDialog, MatTableDataSource, MatPaginator, MatSort, PageEvent, MatSnackBar } from '@angular/material';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
 import { ExportType } from 'mat-table-exporter';
 import { Title } from '@angular/platform-browser';

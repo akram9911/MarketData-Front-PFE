@@ -4,7 +4,7 @@ import { MatTableDataSource, MatDialog, PageEvent, MatPaginator, MatSort } from 
 import { SecurityClaim } from "./models/security-claim.model";
 import { SecurityClaimService } from "./services/security-claim.service";
 import { Title } from "@angular/platform-browser";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import {
   ClaimProjectService,
   ClaimAreaService,

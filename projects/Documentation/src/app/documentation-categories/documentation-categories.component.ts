@@ -2,7 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { CategoryService } from "./services/category.service";
 import { MatDialog, MatSnackBar, MatTableDataSource } from "@angular/material";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { Title } from "@angular/platform-browser";
 import { Category } from "./models/category.model";
 import { AddComponent } from "./dialogs/add/add.component";

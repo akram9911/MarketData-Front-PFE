@@ -9,7 +9,7 @@ import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { HomeComponent } from "./home/home.component";
 import { CoreModule } from "src/app/core/core.module";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { SidebarComponent } from "./sidebar/sidebar.component";
 import { ClientDocumentationComponent } from "./client-documentation/client-documentation.component";
 import { AddComponent as ClientDocAddComponent } from "./client-documentation/dialogs/add/add.component";

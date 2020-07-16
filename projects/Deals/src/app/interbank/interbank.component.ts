@@ -4,7 +4,7 @@ import { IamDeal } from './models/iamDeal.model';
 import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
 import { ExportType } from 'mat-table-exporter';
 import { IamDealService } from './services/iamDeal.service';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { HttpHeaders } from '@angular/common/http';
 import { DetailsComponent } from './dialogs/details/details.component';
 import { iamDealCriteria } from './models/iamDealCriteria.model';

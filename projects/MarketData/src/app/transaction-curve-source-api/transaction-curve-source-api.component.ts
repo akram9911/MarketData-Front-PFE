@@ -8,7 +8,7 @@ import { AuditComponent } from './dialogs/audit/audit.component';
 import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog } from '@angular/material';
 import { ExportType } from 'mat-table-exporter';
 import { Title } from '@angular/platform-browser';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { HttpHeaders } from '@angular/common/http';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 

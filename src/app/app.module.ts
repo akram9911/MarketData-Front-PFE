@@ -21,7 +21,6 @@ import {
   MatButtonModule,
   MatInputModule
 } from "@angular/material";
-import { SidebarStateService } from "./services/singelton/sidebar-state.service";
 import { HTTP_INTERCEPTORS, HttpClientModule } from "@angular/common/http";
 import { JwtInterceptor } from "./auth/_helpers/jwt.interceptor";
 import { ErrorInterceptor } from "./auth/_helpers/error.interceptor";
@@ -64,7 +63,6 @@ import { AuthModule } from './auth/auth.module';
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
-    SidebarStateService,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: JwtInterceptor,

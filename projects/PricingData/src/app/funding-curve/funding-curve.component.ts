@@ -30,7 +30,7 @@ import { Currency, CurrencyMap } from "src/app/core/models/enums/currency.enum";
 import { element } from "protractor";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 import { ExportType } from "mat-table-exporter";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { FundingCurveSearchCriteria } from "./models/search/fundingcurve-search-criteria.model";
 registerLocaleData(Localfr, "fr");

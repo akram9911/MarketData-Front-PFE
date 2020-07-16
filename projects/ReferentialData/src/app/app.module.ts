@@ -29,7 +29,6 @@ import { AddComponent as BasicAddComponent } from "./basic/dialogs/add/add.compo
 import { EditComponent as BasicEditComponent } from "./basic/dialogs/edit/edit.component";
 import { DeleteComponent as BasicDeleteComponent } from "./basic/dialogs/delete/delete.component";
 import { AuditComponent as BasicAuditComponent } from "./basic/dialogs/audit/audit.component";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
 import { ActionsComponent } from "./actions/actions.component";
 //Corporate Actions - OST
 import { CorporateActionComponent } from "./corporate-action/corporate-action.component";
@@ -127,7 +126,6 @@ import { ImportComponent } from './import/import.component';
     ImportComponent
   ],
   imports: [BrowserModule, AppRoutingModule, CoreModule],
-  providers: [SidebarStateService],
   bootstrap: [AppComponent],
   entryComponents: [
     BondDetailsComponent,

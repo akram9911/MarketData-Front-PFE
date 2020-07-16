@@ -4,7 +4,7 @@ import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog } from 
 import { ExportType } from 'mat-table-exporter';
 import { FieldMappingService } from './services/field-mapping.service';
 import { Title } from '@angular/platform-browser';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { HttpHeaders } from '@angular/common/http';
 import { AddComponent } from './dialogs/add/add.component';
 import { DeleteComponent } from './dialogs/delete/delete.component';

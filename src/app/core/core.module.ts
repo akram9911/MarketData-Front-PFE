@@ -17,6 +17,7 @@ import { NotFoundComponent } from "./ui/components/not-found/not-found.component
 import { AngularMaterialModule } from "../modules/angular-material/angular-material.module";
 import { PdfDialogComponent } from "./ui/components/pdf-dialog/pdf-dialog.component";
 import { NgxExtendedPdfViewerModule } from "ngx-extended-pdf-viewer";
+import { SidebarStateService } from './services/singelton/sidebar-state.service';
 /**
  * This Module Contains all the major shared components and services between the main projects, it serves as a Shared Module.
  * It exports the major UI Modules: Angular Material and Ngx
@@ -59,6 +60,7 @@ import { NgxExtendedPdfViewerModule } from "ngx-extended-pdf-viewer";
     CMDSidebarComponent,
     CmdFaqComponent,
   ],
+  providers : [SidebarStateService],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   entryComponents: [PdfDialogComponent],
 })

@@ -18,7 +18,7 @@ import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { TenorUnitMap } from "src/app/core/models/enums/tenor-units.enum";
 import { ExportType } from 'mat-table-exporter';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
 
 @Component({

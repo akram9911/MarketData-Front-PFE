@@ -14,7 +14,7 @@ import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { ExportType } from "cdk-table-exporter";
 import { ActivatedRoute } from "@angular/router";
 import { EquityConfigurationService } from "../configuration/services/equity/equity-configuration.service";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import {
   InternalEquityTypeMap,
   InternalEquityType

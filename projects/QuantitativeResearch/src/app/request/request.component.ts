@@ -18,7 +18,7 @@ import { RequestService } from "./services/request.service";
 import { RequestStatusMap } from "src/app/core/models/enums/request-status.enum";
 import { Request } from "./models/request.model";
 import { ExportType } from "mat-table-exporter";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { HttpHeaders } from "@angular/common/http";
 import * as Consts from "src/app/core/common/consts";
 import { ActivatedRoute } from "@angular/router";

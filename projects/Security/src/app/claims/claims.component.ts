@@ -3,16 +3,12 @@ import { ExportType } from 'mat-table-exporter';
 import { ClaimFactory } from './services/claim.service';
 import { ActivatedRoute } from '@angular/router';
 import { MatDialog, MatTableDataSource } from '@angular/material';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
 import { Claim } from './models/claim.model';
 import { ClaimCategory, ClaimCategoryMap } from './models/claim-category.enum';
 import { EditComponent } from './dialogs/edit/edit.component';
 import { AddComponent } from './dialogs/add/add.component';
 import { DeleteComponent } from './dialogs/delete/delete.component';
-
-
-
-
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 
 @Component({
   selector: 'app-claims',
