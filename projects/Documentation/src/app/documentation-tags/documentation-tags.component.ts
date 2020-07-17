@@ -56,6 +56,7 @@ export class DocumentationTagsComponent extends BasicCRUDComponent {
         this.listData = new MatTableDataSource([]);
         this.isEmptyResults = true;
         this.isLoadingResults = false;
+        super.ShowNotification(err.statusText)
       }
     );
   }

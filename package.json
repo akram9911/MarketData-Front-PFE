@@ -37,7 +37,7 @@
     "currency-flags": "git+https://github.com/transferwise/currency-flags.git",
     "file-saver": "^2.0.2",
     "lodash": "^4.17.15",
-    "mat-table-exporter": "^1.2.1",
+    "mat-table-exporter": "^9.0.2",
     "moment": "^2.24.0",
     "ng-push": "^0.2.2",
     "ngx-extended-pdf-viewer": "^2.0.0-alpha.13",

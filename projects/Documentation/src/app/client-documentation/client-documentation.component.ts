@@ -77,8 +77,8 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
         (res) => {
           this.categories = res;
         },
-        (err) => {
-          super.ShowNotification(err)
+        (err ) => {
+          super.ShowNotification(err.statusText)
         }
       );
   }

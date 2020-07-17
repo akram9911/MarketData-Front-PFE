@@ -2,7 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { CategoryService } from "./services/category.service";
 import { MatDialog, MatSnackBar, MatTableDataSource } from "@angular/material";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Title } from "@angular/platform-browser";
 import { Category } from "./models/category.model";
 import { AddComponent } from "./dialogs/add/add.component";
@@ -12,8 +12,8 @@ import {
 } from "src/app/core/ui/models/dialog-response.model";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
-import { AuditComponent } from './dialogs/audit/audit.component';
-import { takeUntil } from 'rxjs/operators';
+import { AuditComponent } from "./dialogs/audit/audit.component";
+import { takeUntil } from "rxjs/operators";
 
 @Component({
   selector: "app-documentation-categories",
@@ -45,22 +45,23 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
   getAll() {
     super.getAll();
     this.isLoadingResults = true;
-    this._categoryService.GetAll()
-    .pipe(takeUntil(this._destroyed$))
-    .subscribe(
-      (res) => {
-        this.isEmptyResults = false;
-        this.listData = new MatTableDataSource<Category>(res);
-        this.listData.sort = this.sort;
-        this.isLoadingResults = false;
-      },
-      (err) => {
-        this.listData = new MatTableDataSource([]);
-        this.isEmptyResults = true;
-        this.isLoadingResults = false;
-        super.ShowNotification("Error while loading categories : " + err);
-      }
-    );
+    this._categoryService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.isEmptyResults = false;
+          this.listData = new MatTableDataSource<Category>(res);
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+        },
+        (err) => {
+          this.listData = new MatTableDataSource([]);
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+          super.ShowNotification(err.statusText);
+        }
+      );
   }
 
   /**
@@ -81,7 +82,6 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
       }
     );
   }
-
 
   /**
    * Audit Dialog
