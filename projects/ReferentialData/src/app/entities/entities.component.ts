@@ -18,7 +18,7 @@ import {
   CentralizingAgent
 } from "../common/models/common-models.model";
 import { HttpHeaders } from "@angular/common/http";
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
 
 import { DetailsComponent } from './dialogs/details/details.component';

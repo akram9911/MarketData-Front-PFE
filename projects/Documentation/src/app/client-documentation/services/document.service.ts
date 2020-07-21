@@ -68,6 +68,11 @@ export class DocumentService extends ApiService<Document> {
     //subs.sort((a, b) => a.order > b.order ? -1 : 0)
     return new GroupedDocument(rootNode, subs);
   }
+
+
+  public GetNewOrder(docs : Document[], parentId : number): number {
+    return docs.filter(x => x.ParentID === parentId).sort((a, b) => a.Order > b.Order ? -1 : 0)[0].Order + 1 || 0;
+  }
 }
 
 export class GroupedDocument {

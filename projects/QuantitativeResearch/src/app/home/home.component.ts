@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { RequestService } from '../request/services/request.service';
 import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
 import { SecurityClaimData } from 'projects/Security/src/app/security-claims/models/security-claim-data.model';

@@ -12,7 +12,7 @@ import { IntraDay } from "../common/models/intraday.model";
 import { EndOfDay } from "../common/models/endofday.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { ExportType } from "cdk-table-exporter";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { Equity } from "../configuration/models/equity/equity.model";
 import { RateService } from "../rates/services/rate.service";
 import { Bond } from '../configuration/models/bond/bond.model';

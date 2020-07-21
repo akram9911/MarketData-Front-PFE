@@ -6,7 +6,7 @@ import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
 import { ExportType } from 'mat-table-exporter';
 import { HolidaysRuleService } from './services/holidays-rule.service';
 import { Title } from '@angular/platform-browser';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { HttpHeaders } from '@angular/common/http';
 import { HolidayRecurrenceMap } from 'src/app/core/models/enums/holiday-recurrence.enum';
 import { DetailsComponent } from './dialogs/details/details.component';

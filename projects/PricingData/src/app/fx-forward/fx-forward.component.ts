@@ -19,7 +19,7 @@ import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 import { ExportType } from "mat-table-exporter";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { FxForwardSearchCriteria } from "./models/search/fxforward-search-criteria.model";
 

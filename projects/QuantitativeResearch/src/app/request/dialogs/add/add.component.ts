@@ -52,7 +52,7 @@ export class AddComponent implements OnInit {
   formData = new FormData();
   requestID: number;
 
-  @ViewChild('fileInput', null)
+  @ViewChild('fileInput', {})
   fileInput: ElementRef;
 
 

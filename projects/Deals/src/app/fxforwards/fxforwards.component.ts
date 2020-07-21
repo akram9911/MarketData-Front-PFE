@@ -3,7 +3,7 @@ import { FxForward } from './models/fxforward.model';
 import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog } from '@angular/material';
 import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
 import { ExportType } from 'mat-table-exporter';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { FxForwardService } from './services/fxforward.service';
 import { HttpHeaders } from '@angular/common/http';
 import { DetailsComponent } from './dialogs/details/details.component';

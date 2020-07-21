@@ -18,7 +18,7 @@ export class CategoryService extends ApiService<Category> {
   }
 
   public GetAll(): Observable<Category[]> {
-    return super.getAnyList<Category>(Routes.api_categories_prefix);
+    return super.getList(Routes.api_categories_prefix);
   }
 
   public GetById(id: number): Observable<Category> {

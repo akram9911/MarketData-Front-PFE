@@ -13,7 +13,7 @@ import { ExportType } from "mat-table-exporter";
 import { EquityService } from "./services/equity.service";
 import { Title } from "@angular/platform-browser";
 import { HttpHeaders } from "@angular/common/http";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { EquitySearchCriteria } from "./models/search/equity-search-criteria.model";
 import {

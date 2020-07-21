@@ -1,0 +1,359 @@
+import {
+  Component,
+  OnInit,
+  ViewChild,
+  ElementRef,
+  OnDestroy,
+  Inject,
+} from "@angular/core";
+import { environment } from "src/environments/environment";
+import {
+  FormGroup,
+  FormBuilder,
+  Validators,
+  FormControl,
+} from "@angular/forms";
+import { Validation } from "projects/Deals/src/app/common/validation.model";
+import { COMMA, ENTER } from "@angular/cdk/keycodes";
+import {
+  MatChipInputEvent,
+  MatAutocomplete,
+  MatAutocompleteSelectedEvent,
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatTreeFlattener,
+  MatTreeFlatDataSource,
+} from "@angular/material";
+import { CategoryService } from "../../../documentation-categories/services/category.service";
+import { Category } from "../../../documentation-categories/models/category.model";
+import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import { TagService } from "../../../documentation-tags/service/tag.service";
+import { Tag } from "../../../documentation-tags/models/tag.model";
+import { Observable, of, forkJoin, Subject } from "rxjs";
+import { startWith, map, takeUntil } from "rxjs/operators";
+import {
+  DocumentService,
+  GroupedDocument,
+} from "../../services/document.service";
+import { DocumentDto } from "../../models/document-dto.model";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { Document } from "../../models/document.model";
+import { FlatTreeControl } from "@angular/cdk/tree";
+import { FlatNode } from "src/app/core/ui/models/tree.model";
+import { DocumentNode } from "../add/add.component";
+
+declare let tinymce: any;
+
+@Component({
+  selector: "app-edit",
+  templateUrl: "./edit.component.html",
+  styleUrls: ["./edit.component.scss"],
+})
+export class EditComponent implements OnInit {
+  tinyConfig = null;
+  editorLoading: boolean = true;
+  editForm: FormGroup;
+
+  //tags props
+  visible = true;
+  selectable = true;
+  removable = true;
+  tagControl = new FormControl({}, [ServerValidation]);
+  filteredTags: Observable<Tag[]>;
+  tags: Tag[] = [];
+  allTags: Tag[] = [];
+
+  @ViewChild("tagInput", { read: ElementRef })
+  tagInput: ElementRef<HTMLInputElement>;
+  @ViewChild("auto") matAutocomplete: MatAutocomplete;
+  readonly separatorKeysCodes: number[] = [ENTER, COMMA];
+
+  errors;
+  categories: Category[] = [];
+  documentsTree: GroupedDocument;
+  selectedDocument: Document;
+
+  private _destroyed$ = new Subject();
+
+  constructor(
+    public dialogRef: MatDialogRef<EditComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private _categoryService: CategoryService,
+    private _tagService: TagService,
+    private _documentService: DocumentService,
+    private fb: FormBuilder
+  ) {}
+
+  private _transformer = (node: GroupedDocument, level: number) => {
+    return {
+      expandable: !!node.children && node.children.length > 0,
+      name: node.title,
+      level: level,
+      id: node.id,
+    };
+  };
+
+  //Document Tree settings
+  treeControl = new FlatTreeControl<DocumentNode>(
+    (node) => node.level,
+    (node) => node.expandable
+  );
+  treeFlattener = new MatTreeFlattener(
+    this._transformer,
+    (node) => node.level,
+    (node) => node.expandable,
+    (node) => node.children
+  );
+  dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
+  hasChild = (_: number, node: DocumentNode) => node.expandable;
+
+  ngOnInit() {
+    this.initTinyEditor();
+    this.initForm();
+    this.fillLists();
+    this.patchForm(this.data.element.Id);
+  }
+
+  initTinyEditor(): void {
+    this.tinyConfig = {
+      external_plugins: {
+        tiny_mce_wiris: environment.WIRIS_PLUGIN_PATH,
+      },
+      height: 500,
+      menubar: true,
+      plugins: [
+        "advlist autolink lists link image charmap print image code ",
+        "preview anchor searchreplace visualblocks code",
+        "fullscreen insertdatetime media table paste",
+        "help wordcount",
+      ],
+      toolbar:
+        "undo redo | formatselect | bold italic | \
+        forecolor backcolor | \
+        tiny_mce_wiris_formulaEditor | \
+        alignleft aligncenter alignright alignjustify | \
+        bullist numlist outdent indent | image | code | help",
+      file_picker_types: "file image media",
+      automatic_uploads: true,
+
+      file_picker_callback: (cb, value, meta) => {
+        const input = document.createElement("input");
+        input.setAttribute("type", "file");
+        input.setAttribute("accept", "image/*");
+
+        input.onchange = () => {
+          const file = input.files[0];
+
+          const reader = new FileReader();
+          reader.onload = () => {
+            const id = "blobid" + new Date().getTime();
+            const blobCache = tinymce.activeEditor.editorUpload.blobCache;
+            const result = reader.result as string;
+            const base64 = result.split(",")[1];
+            const blobInfo = blobCache.create(id, file, base64);
+            blobCache.add(blobInfo);
+
+            cb(blobInfo.blobUri(), { title: file.name });
+          };
+          reader.readAsDataURL(file);
+        };
+
+        input.click();
+      },
+    };
+  }
+
+  initForm(): void {
+    this.editForm = this.fb.group({
+      title: ["", [Validators.required, ServerValidation]],
+      CategoryId: [null, [Validators.required, ServerValidation]],
+      parentId: ["", [ServerValidation]],
+      content: ["", [Validators.required]],
+      tags: [null, [ServerValidation]],
+    });
+
+    this.filteredTags = this.tagControl.valueChanges.pipe(
+      startWith(null),
+      map((value: string | null) =>
+        value ? this._filter(value) : this.allTags.slice()
+      )
+    );
+
+    this.editForm.controls["CategoryId"].valueChanges.subscribe((v) => {
+      console.log(v);
+      this.fillDocumentTree(v);
+    });
+  }
+
+  patchForm(documentId: number): void {
+    this._documentService.GetById(documentId).subscribe(
+      (res) => {
+        this.selectedDocument = res;
+        this.editForm.patchValue({
+          title: res.Title,
+          CategoryId: res.CategoryID,
+          parentId: res.ParentID,
+          content: res.Content,
+        });
+        this.tags = res.Tags
+      },
+      (err) => {
+        console.log(err);
+      }
+    );
+  }
+
+  private _filter(value: string): Tag[] {
+    const filterValue = value.toLowerCase();
+    return this.allTags.filter(
+      (tag) => tag.Name.toLowerCase().indexOf(filterValue) === 0
+    );
+  }
+
+  // Tags autocomplete event handlers
+  add(event: MatChipInputEvent): void {
+    const input = event.input;
+    const value = event.value;
+    // Add our fruit
+    if ((value || "").trim()) {
+      this.tags.push(new Tag(value.trim()));
+    }
+    // Reset the input value
+    if (input) {
+      input.value = "";
+    }
+    this.tagControl.setValue(null);
+  }
+
+  remove(tag: Tag): void {
+    const index = this.tags.indexOf(
+      this.tags.filter((x) => x.Name === tag.Name)[0]
+    );
+    if (index >= 0) {
+      this.tags.splice(index, 1);
+    }
+  }
+
+  selected(event: MatAutocompleteSelectedEvent): void {
+    this.tags.push(
+      this.allTags.filter((x) => x.Name === event.option.viewValue)[0]
+    );
+    this.tagInput.nativeElement.value = null;
+    this.tagControl.setValue(null);
+  }
+
+  fillLists(): void {
+    this._categoryService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.categories = res;
+        },
+        (err) => {
+          console.log("Error loading categories !");
+        }
+      );
+
+    this._tagService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.allTags = res;
+        },
+        (err) => {
+          console.log("Error loading tags !");
+        }
+      );
+  }
+
+  fillDocumentTree(categoryId: number): void {
+    this._documentService
+      .Search(new DocumentDto({ CategoryId: categoryId }))
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.documentsTree = this._documentService.GetTree(res);
+          this.dataSource.data = [this.documentsTree];
+        },
+        (err) => {
+          console.log(err);
+        }
+      );
+  }
+
+  submit(): void {
+    //Add new tags
+    let tagobs: Observable<Tag>[] = [];
+    this.tags.map((t) => {
+      if (t.Id == null && !this.checkTagExists(t)) {
+        //new tag written
+        tagobs.push(this._tagService.Add(t));
+      } else if (t.Id == null && this.checkTagExists(t)) {
+        //new tag but already exists to eliminate duplicates
+        tagobs.push(
+          of(
+            this.allTags.find(
+              (x) => x.Name.toLowerCase() === t.Name.toLowerCase()
+            )
+          )
+        );
+      } else {
+        // Selected tag from the autocomplete
+        tagobs.push(of(t));
+      }
+    });
+    /// Forcing the observable to fork even if there is no tags
+    tagobs.push(of(null));
+    forkJoin(tagobs)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (tags) => {
+          // Create the document
+          const tagIds = tags.filter((x) => x !== null).map((x) => x.Id);
+          this._documentService
+            .Update(this.selectedDocument.Id, this.getValueFromForm(tagIds))
+            .pipe(takeUntil(this._destroyed$))
+            .subscribe(
+              (res) => {
+                this.dialogRef.close({
+                  status: DialogResponseStatus.Success,
+                  message: "Elément modifié avec succès",
+                });
+              },
+              (err) => {
+                this.errors = err;
+              }
+            );
+        },
+        (err) => {
+          this.errors = { tags: err.Name };
+          this.editForm.controls["tags"].setErrors({ ServerValidation: true });
+        }
+      );
+  }
+
+  getValueFromForm(tagIds: number[]): DocumentDto {
+    return new DocumentDto({
+      CategoryId: this.editForm.value.CategoryId,
+      Title: this.editForm.value.title,
+      ParentId: this.editForm.value.parentId,
+      Content: this.editForm.value.content,
+      TagIds: tagIds,
+    });
+  }
+
+  checkTagExists(tag: Tag): boolean {
+    return this.allTags.filter(
+      (x) => x.Name.toLowerCase() === tag.Name.toLowerCase()
+    ).length > 0
+      ? true
+      : false;
+  }
+
+  public ngOnDestroy(): void {
+    this._destroyed$.next();
+    this._destroyed$.complete();
+  }
+}

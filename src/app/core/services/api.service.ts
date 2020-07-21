@@ -4,11 +4,11 @@ import {
   HttpClient,
   HttpParams,
   HttpErrorResponse,
-  HttpResponse
+  HttpResponse,
 } from "@angular/common/http";
 import { Observable, throwError } from "rxjs";
 
-import { catchError } from "rxjs/operators";
+import { catchError, publishReplay, refCount } from "rxjs/operators";
 import { DatePipe } from "@angular/common";
 import { IModel } from "../models/model";
 import { environment } from "src/environments/environment";
@@ -27,21 +27,19 @@ export class ApiService<T extends IModel> {
   }
 
   protected formatErrors(error: any) {
-    /* console.log(error);
     let errorMessage;
     if (error.error instanceof ErrorEvent) {
-     errorMessage = error.error;
-     } else if (error instanceof HttpErrorResponse) {
-     errorMessage = error.error.message;
-     } else if(error instanceof badrequest){
-
-     }else {
-     errorMessage = `Error Code: ${error.status}\nMessage: ${error.message}`;
-     errorMessage = error;
-     } */
-
-
-    return throwError(error.error);
+      errorMessage = error.error;
+    } else if (error instanceof HttpErrorResponse) {
+      errorMessage = {
+        message : error.message,
+        status : error.status,
+        statusText  : error.statusText
+      };
+    } else {
+      errorMessage = `Error Code: ${error.status}\nMessage: ${error.message}`;
+    }
+    return throwError(errorMessage);
   }
 
   protected formatDate(d: Date): string {
@@ -55,21 +53,38 @@ export class ApiService<T extends IModel> {
     return this.http
       .get<T>(`${this.api_url}${path}`, {
         headers: this.headers,
-        params: params
+        params: params,
       })
       .pipe(catchError(this.formatErrors));
   }
+
+  list: Observable<T[]>;
 
   protected getList(
     path: string,
     params: HttpParams = new HttpParams()
   ): Observable<T[]> {
-    return this.http
-      .get<T[]>(`${this.api_url}${path}`, {
-        headers: this.headers,
-        params: params
-      })
-      .pipe(catchError(this.formatErrors));
+    if (!this.list) {
+      this.list = this.http
+        .get<T[]>(`${this.api_url}${path}`, {
+          headers: this.headers,
+          params: params,
+        })
+        .pipe(
+          publishReplay(1), // this tells Rx to cache the latest emitted
+          refCount(),
+          catchError(this.formatErrors)
+        );
+    }
+
+    return this.list;
+
+    // return this.http
+    //   .get<T[]>(`${this.api_url}${path}`, {
+    //     headers: this.headers,
+    //     params: params
+    //   })
+    //   .pipe(catchError(this.formatErrors));
   }
 
   /**
@@ -84,7 +99,7 @@ export class ApiService<T extends IModel> {
     return this.http
       .get<ST[]>(`${this.api_url}${path}`, {
         headers: this.headers,
-        params: params
+        params: params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -100,7 +115,7 @@ export class ApiService<T extends IModel> {
     return this.http
       .put<any>(`${this.api_url}${path}`, JSON.stringify(body), {
         headers: headers,
-        params: params
+        params: params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -111,7 +126,7 @@ export class ApiService<T extends IModel> {
       .set("Accept", "application/json");
     return this.http
       .post<T>(`${this.api_url}${path}`, JSON.stringify(body), {
-        headers: headers
+        headers: headers,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -127,7 +142,7 @@ export class ApiService<T extends IModel> {
     return this.http
       .post<ST[]>(`${this.api_url}${path}`, JSON.stringify(body), {
         headers: headers,
-        params: params
+        params: params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -138,13 +153,11 @@ export class ApiService<T extends IModel> {
       .pipe(catchError(this.formatErrors));
   }
 
-  protected getPagedList(
-    path: string,
-  ): Observable<HttpResponse<T[]>> {
+  protected getPagedList(path: string): Observable<HttpResponse<T[]>> {
     return this.http
       .get<T[]>(`${this.api_url}${path}`, {
         observe: "response",
-        headers: this.headers
+        headers: this.headers,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -156,7 +169,7 @@ export class ApiService<T extends IModel> {
     return this.http
       .get<string[]>(`${this.api_url}${path}`, {
         headers: this.headers,
-        params: params
+        params: params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -168,7 +181,7 @@ export class ApiService<T extends IModel> {
     return this.http
       .get<number>(`${this.api_url}${path}`, {
         headers: this.headers,
-        params: params
+        params: params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -180,7 +193,7 @@ export class ApiService<T extends IModel> {
     return this.http
       .get<T[]>(`${this.api_url}${path}`, {
         headers: this.headers,
-        params: params
+        params: params,
       })
       .pipe(catchError(this.formatErrors));
   }

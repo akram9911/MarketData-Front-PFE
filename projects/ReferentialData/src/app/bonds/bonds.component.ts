@@ -29,7 +29,7 @@ import {
 } from "../basic/services/basic.service";
 import { BondSearchCriteria } from "../entities/models/bond-search-criteria.model";
 import { AuditComponent } from "./dialogs/audit/audit.component";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";

@@ -18,7 +18,7 @@ import {
 } from "rxjs/operators";
 import { from, of } from "rxjs";
 import { GridPanelSeriesComponent } from "@swimlane/ngx-charts";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { FxForwardSearchCriteria } from "../fx-forward/models/search/fxforward-search-criteria.model";
 import { FundingCurveSearchCriteria } from "../funding-curve/models/search/fundingcurve-search-criteria.model";
 import { PricingDataJobHistoryService } from "../job-monitor/services/job-history.service";

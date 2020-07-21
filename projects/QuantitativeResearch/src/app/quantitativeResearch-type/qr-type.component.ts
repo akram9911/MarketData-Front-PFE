@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ExportType } from 'mat-table-exporter';
 import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog, MatSnackBar } from '@angular/material';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { QuantitativeResearchType } from './models/quantitativeResearchType.model';
 import { QuantitativeResearchTypeService } from './services/quantitativeResearchType.service';
 import { AuthenticationService } from 'src/app/auth/services/authentication.service';

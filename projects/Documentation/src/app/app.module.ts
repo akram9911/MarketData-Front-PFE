@@ -9,7 +9,7 @@ import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { HomeComponent } from "./home/home.component";
 import { CoreModule } from "src/app/core/core.module";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { SidebarComponent } from "./sidebar/sidebar.component";
 import { ClientDocumentationComponent } from "./client-documentation/client-documentation.component";
 import { AddComponent as ClientDocAddComponent } from "./client-documentation/dialogs/add/add.component";
@@ -27,6 +27,8 @@ import { AuditComponent as TagAuditComponent } from "./documentation-tags/dialog
 import { DetailsComponent } from "./client-documentation/dialogs/details/details.component";
 import { MathJaxModule } from "src/app/modules/math-jax/math-jax.module";
 import { DocumentationSummaryComponent } from './client-documentation/components/documentation-summary/documentation-summary.component';
+import { EditComponent as DocumentEditComponent } from './client-documentation/dialogs/edit/edit.component';
+import { DeleteComponent as DocumentDeleteComponent } from './client-documentation/dialogs/delete/delete.component';
 
 @NgModule({
   declarations: [
@@ -47,6 +49,8 @@ import { DocumentationSummaryComponent } from './client-documentation/components
     TagAuditComponent,
     DetailsComponent,
     DocumentationSummaryComponent,
+    DocumentEditComponent,
+    DocumentDeleteComponent,
   ],
   imports: [
     BrowserModule,
@@ -69,13 +73,15 @@ import { DocumentationSummaryComponent } from './client-documentation/components
     TagEditComponent,
     TagDeleteComponent,
     TagAuditComponent,
+    DocumentEditComponent,
+    DocumentDeleteComponent
   ],
 })
 export class AppModule {}
 
 @NgModule({})
 export class DocumentationSharedModule {
-  static forRoot(): ModuleWithProviders {
+  static forRoot(): ModuleWithProviders<AppModule> {
     return {
       ngModule: AppModule,
       providers: [],

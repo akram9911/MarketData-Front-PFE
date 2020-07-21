@@ -69,14 +69,15 @@ export class AddComponent implements OnInit, OnDestroy {
   tags: Tag[] = [];
   allTags: Tag[] = [];
 
-  @ViewChild("tagInput", { static: false, read: ElementRef })
+  @ViewChild("tagInput", { read: ElementRef })
   tagInput: ElementRef<HTMLInputElement>;
-  @ViewChild("auto", { static: false }) matAutocomplete: MatAutocomplete;
+  @ViewChild("auto") matAutocomplete: MatAutocomplete;
   readonly separatorKeysCodes: number[] = [ENTER, COMMA];
 
   errors;
   categories: Category[] = [];
   documentsTree: GroupedDocument;
+  documents : Document[] = []
 
   private _destroyed$ = new Subject();
 
@@ -161,7 +162,6 @@ export class AddComponent implements OnInit, OnDestroy {
           };
           reader.readAsDataURL(file);
         };
-
         input.click();
       },
     };
@@ -174,6 +174,7 @@ export class AddComponent implements OnInit, OnDestroy {
       parentId: ["", [ServerValidation]],
       content: ["", [Validators.required]],
       tags: [null, [ServerValidation]],
+      order : [{value : '', disabled : true}, [ServerValidation, Validators.required]]
     });
 
     this.filteredTags = this.tagControl.valueChanges.pipe(
@@ -184,9 +185,15 @@ export class AddComponent implements OnInit, OnDestroy {
     );
 
     this.addForm.controls["CategoryId"].valueChanges.subscribe((v) => {
-      console.log(v);
       this.fillDocumentTree(v);
     });
+
+    this.addForm.controls['parentId'].valueChanges.subscribe(v => {
+      const order = this._documentService.GetNewOrder(this.documents , v);
+      this.addForm.patchValue({
+        order
+      });
+    })
   }
 
   private _filter(value: string): Tag[] {
@@ -260,6 +267,7 @@ export class AddComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
+          this.documents = res;
           this.documentsTree = this._documentService.GetTree(res);
           this.dataSource.data = [this.documentsTree];
         },
@@ -327,6 +335,7 @@ export class AddComponent implements OnInit, OnDestroy {
       ParentId: this.addForm.value.parentId,
       Content: this.addForm.value.content,
       TagIds: tagIds,
+      Order : this.addForm.value.order
     });
   }
 

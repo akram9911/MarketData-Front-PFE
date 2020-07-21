@@ -8,7 +8,7 @@ import {
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { CoreModule } from "src/app/core/core.module";
-import { AngularMaterialModule } from "src/app/angular-material.module";
+import { AngularMaterialModule } from "src/app/modules/angular-material/angular-material.module";
 import { MatTableExporterModule } from "mat-table-exporter";
 import { NgxChartsModule } from "@swimlane/ngx-charts";
 import { HomeComponent } from "./home/home.component";
@@ -29,7 +29,6 @@ import { AddComponent as BasicAddComponent } from "./basic/dialogs/add/add.compo
 import { EditComponent as BasicEditComponent } from "./basic/dialogs/edit/edit.component";
 import { DeleteComponent as BasicDeleteComponent } from "./basic/dialogs/delete/delete.component";
 import { AuditComponent as BasicAuditComponent } from "./basic/dialogs/audit/audit.component";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
 import { ActionsComponent } from "./actions/actions.component";
 //Corporate Actions - OST
 import { CorporateActionComponent } from "./corporate-action/corporate-action.component";
@@ -127,7 +126,6 @@ import { ImportComponent } from './import/import.component';
     ImportComponent
   ],
   imports: [BrowserModule, AppRoutingModule, CoreModule],
-  providers: [SidebarStateService],
   bootstrap: [AppComponent],
   entryComponents: [
     BondDetailsComponent,
@@ -175,7 +173,7 @@ export class AppModule {}
 
 @NgModule({})
 export class ReferentialDataSharedModule {
-  static forRoot(): ModuleWithProviders {
+  static forRoot(): ModuleWithProviders<AppModule> {
     return {
       ngModule: AppModule,
       providers: []

@@ -1,4 +1,5 @@
-@import '../../variables.scss';
+@import "../../../../../variables.scss";
+
 .padded-multiline {
   line-height: 2;
   width: 500px;
@@ -142,7 +143,7 @@ ngb-carousel {
   width: 100%;
   position: absolute;
   padding-top: 80px;
-  background-image: url("../../assets/imgs/1_.jpg");
+  background-image: url("../../../../../assets/imgs/1_.jpg");
   background-size: cover;
   /*  background-repeat: no-repeat;
   background-size: cover;

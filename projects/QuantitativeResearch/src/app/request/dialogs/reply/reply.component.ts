@@ -45,7 +45,7 @@ export class ReplyComponent implements OnInit {
   subject: string = "";
   title: string= "";
 
-  @ViewChild('fileInput', null)
+  @ViewChild('fileInput', {})
   fileInput: ElementRef;
 
 

@@ -4,7 +4,7 @@ import { Equity } from './models/equity.model';
 import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
 import { ExportType } from 'mat-table-exporter';
 import { EquityService } from './services/equity.service';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { HttpHeaders } from '@angular/common/http';
 import { DetailsComponent } from './dialogs/details/details.component';
 import { equityCriteria } from './models/equityCriteria.model';

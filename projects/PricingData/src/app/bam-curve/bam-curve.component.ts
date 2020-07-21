@@ -25,7 +25,7 @@ import {
 } from "src/app/core/ui/components/cdgc-datatable/cdgc-datatable.component";
 import { Observable } from "rxjs";
 import { ExportType } from "mat-table-exporter";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { BAMCurveSearchCriteria } from "./models/search/bamcurve-search-criteria.model";
 

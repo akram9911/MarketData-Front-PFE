@@ -16,7 +16,7 @@ import {
 } from "@angular/material";
 import { Title } from "@angular/platform-browser";
 import { ExportType } from 'mat-table-exporter';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import * as Strings from '../_helpers/helpers';
 import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
 import { AuthenticationService } from 'src/app/auth/services/authentication.service';

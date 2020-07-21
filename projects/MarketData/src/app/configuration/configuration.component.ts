@@ -5,7 +5,7 @@ import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
 import { ExportType } from 'mat-table-exporter';
 import { CurveService } from './services/curve/curve.service';
 import { Title } from '@angular/platform-browser';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { HttpHeaders } from '@angular/common/http';
 import { FixingService } from './services/fixing/fixing.service';
 

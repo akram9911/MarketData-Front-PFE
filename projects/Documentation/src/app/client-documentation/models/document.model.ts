@@ -10,7 +10,7 @@ export class Document {
   Order: number;
   ParentID: number;
   Parent: Document;
-  CategoryId: number;
+  CategoryID: number;
   Category: Category;
   Tags: Tag[] = [];
 }

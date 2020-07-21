@@ -13,7 +13,7 @@ import { DealCheckService } from "./services/deal-check.service";
 import * as moment from "moment";
 import { Title } from "@angular/platform-browser";
 import { forkJoin } from "rxjs";
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 
 
 export class DealDetailUI {

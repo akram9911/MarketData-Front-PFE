@@ -5,7 +5,7 @@ import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/
 import { SecurityClaimData } from 'projects/Security/src/app/security-claims/models/security-claim-data.model';
 import { RoleService } from './services/role.service';
 import { AuthenticationService } from 'src/app/auth/services/authentication.service';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import * as Strings from '../_helpers/helpers';
 import { ExportType } from 'mat-table-exporter';
 import { EditComponent } from './dialogs/edit/edit.component';

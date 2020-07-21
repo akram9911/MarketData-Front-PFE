@@ -1,6 +1,7 @@
 export class DialogResponse{
   status : DialogResponseStatus
   message : string
+  callbackObject : any
 }
 
 
@@ -8,5 +9,8 @@ export class DialogResponse{
 export enum DialogResponseStatus {
   Success,
   Error,
-  Info
+  Info,
+  Cancel,
+  EditCallback,
+  DeleteCallback
 }

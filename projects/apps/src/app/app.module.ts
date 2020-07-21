@@ -5,7 +5,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { HomeComponent } from './home/home.component';
 import { DealCheckComponent } from './deal-check/deal-check.component';
-import { AngularMaterialModule } from 'src/app/angular-material.module';
+import { AngularMaterialModule } from 'src/app/modules/angular-material/angular-material.module';
 import { CoreModule } from 'src/app/core/core.module';
 import { CommonModule } from '@angular/common';
 import { SidebarComponent } from './sidebar/sidebar.component';
@@ -13,7 +13,6 @@ import { MatTableExporterModule } from 'mat-table-exporter';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule } from '@angular/forms';
 
-import { PushNotificationsModule } from 'ng-push'; //import the module
 
 
 @NgModule({
@@ -28,7 +27,6 @@ import { PushNotificationsModule } from 'ng-push'; //import the module
     AppRoutingModule,
     CoreModule,
     BrowserAnimationsModule,
-    PushNotificationsModule,
     CommonModule,
     MatTableExporterModule,
     FormsModule
@@ -44,7 +42,7 @@ export class AppModule { }
 
 @NgModule({})
 export class AppsSharedModule {
-  static forRoot(): ModuleWithProviders {
+  static forRoot(): ModuleWithProviders<AppModule> {
     return {
       ngModule: AppModule,
       providers: []

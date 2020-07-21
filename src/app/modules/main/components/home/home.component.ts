@@ -1,17 +1,16 @@
-import { Component, OnInit } from "@angular/core";
-import { MatCarouselSlide, MatCarouselSlideComponent } from '@ngmodule/material-carousel';
-import { SidebarStateService } from '../services/singelton/sidebar-state.service';
-import { LocalUser } from '../auth/models/user.model';
-import { AuthenticationService } from '../auth/services/authentication.service';
+import { Component, OnInit } from '@angular/core';
+import { LocalUser } from 'src/app/auth/models/user.model';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { AuthenticationService } from 'src/app/auth/services/authentication.service';
 import { environment } from 'src/environments/environment';
 
-
 @Component({
-  selector: "app-home",
-  templateUrl: "./home.component.html",
-  styleUrls: ["./home.component.scss"]
+  selector: 'app-home',
+  templateUrl: './home.component.html',
+  styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit {
+
   currentUser : LocalUser
   constructor(private _sss: SidebarStateService,
     private authService : AuthenticationService) {}
@@ -26,4 +25,5 @@ export class HomeComponent implements OnInit {
   openEmail(){
     window.open(`mailto:${environment.APP_EMAIL}`)
   }
+
 }

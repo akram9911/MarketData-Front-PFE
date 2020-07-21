@@ -4,7 +4,7 @@ import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog } from 
 import { ExportType } from 'mat-table-exporter';
 import { DealsJobService } from './services/deals-job.service';
 import { Title } from '@angular/platform-browser';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { HistoryComponent } from './dialogs/history/history.component';
 
 @Component({

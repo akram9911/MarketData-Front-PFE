@@ -35,7 +35,7 @@ export class MathJaxModule {
     document.getElementsByTagName("head")[0].appendChild(config);
   }
 
-  public static forRoot(): ModuleWithProviders {
+  public static forRoot(): ModuleWithProviders<MathJaxModule> {
     return {
       ngModule: MathJaxModule,
       providers: [{ provide: MathJaxService, useClass: MathJaxService }],

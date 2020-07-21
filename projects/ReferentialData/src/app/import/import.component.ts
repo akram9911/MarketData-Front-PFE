@@ -1,6 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { ExcelImporterService } from "src/app/core/services/excel/excel-importer.service";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { ImportEntityMap, ImportEntity } from "./models/entity-import.enum";
 import { BondService } from "../bonds/services/bond.service";
 import { CorporateActionService } from "../corporate-action/services/corporate-action.service";

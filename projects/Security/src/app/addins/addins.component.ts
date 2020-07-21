@@ -4,10 +4,10 @@ import { MatTableDataSource, MatDialog } from '@angular/material';
 import { Addin } from './models/addin.model';
 import { AddinService } from './services/addin.service';
 import { Title } from '@angular/platform-browser';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
 import { AddComponent } from './dialogs/add/add.component';
 import { EditComponent } from './dialogs/edit/edit.component';
 import { DeleteComponent } from './dialogs/delete/delete.component';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 
 @Component({
   selector: 'app-addins',

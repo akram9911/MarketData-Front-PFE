@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectorRef } from "@angular/core";
 import {
   MatDialog,
   MatSnackBar,
@@ -6,7 +6,7 @@ import {
   MatTreeFlatDataSource,
 } from "@angular/material";
 import { AddComponent, DocumentNode } from "./dialogs/add/add.component";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
 import {
@@ -18,7 +18,10 @@ import { DocumentService, GroupedDocument } from "./services/document.service";
 import { Category } from "../documentation-categories/models/category.model";
 import { DocumentDto } from "./models/document-dto.model";
 import { FlatTreeControl } from "@angular/cdk/tree";
-import { DetailsComponent } from './dialogs/details/details.component';
+import { DetailsComponent } from "./dialogs/details/details.component";
+import { EditComponent } from "./dialogs/edit/edit.component";
+import { DeleteComponent } from "./dialogs/delete/delete.component";
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: "app-client-documentation",
@@ -46,7 +49,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
 
   categories: Category[] = [];
 
-  selectedCategory : number = null;
+  selectedCategory: number = null;
 
   constructor(
     private dialog: MatDialog,
@@ -68,20 +71,20 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
   }
 
   fillLists(): void {
-    this.categoryService.GetAll().subscribe(
-      (res) => {
-        this.categories = res;
-      },
-      (err) => {
-        console.log("Error loading categories !");
-      }
-    );
+    this.categoryService.GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.categories = res;
+        },
+        (err ) => {
+          super.ShowNotification(err.statusText)
+        }
+      );
   }
 
-
-
   selectCategory(categoryId: number): void {
-   this.selectedCategory = categoryId;
+    this.selectedCategory = categoryId;
   }
 
   Add() {
@@ -89,7 +92,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
       { title: this.title },
       AddComponent,
       (result: DialogResponse) => {
-        if (result.status === DialogResponseStatus.Success) {
+        if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
         }
       },
@@ -97,17 +100,53 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
     );
   }
 
-  Details(element : any) : void{
+  Details(element: any): void {
     super.Dialog(
-      { title: this.title,
-      element : {id : element} },
+      { title: this.title, element: { id: element } },
       DetailsComponent,
       (result: DialogResponse) => {
-        if (result.status === DialogResponseStatus.Success) {
+        console.log(result);
+        if (result && result.status === DialogResponseStatus.Success) {
+          this.getAll();
+        } else if (
+          result &&
+          result.status === DialogResponseStatus.EditCallback
+        ) {
+          this.Edit(result.callbackObject);
+        } else if (
+          result &&
+          result.status === DialogResponseStatus.DeleteCallback
+        ) {
+          this.Delete(result.callbackObject);
+        }
+      },
+      "90%"
+    );
+  }
+
+  Edit(element: Document): void {
+    super.Dialog(
+      { title: this.title, element },
+      EditComponent,
+      (result: DialogResponse) => {
+        if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
         }
       },
       "90%"
+    );
+  }
+
+  Delete(element: Document): void {
+    super.Dialog(
+      { title: this.title, element },
+      DeleteComponent,
+      (result: DialogResponse) => {
+        if (result && result.status === DialogResponseStatus.Success) {
+          this.getAll();
+        }
+      },
+      "40%"
     );
   }
 }

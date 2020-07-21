@@ -7,7 +7,7 @@ import { SidebarComponent } from './sidebar/sidebar.component';
 import { HomeComponent } from './home/home.component';
 import { CoreModule } from 'src/app/core/core.module';
 import { BondsComponent } from './bonds/bonds.component';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { EquityComponent } from './equity/equity.component';
 import { FxforwardsComponent } from './fxforwards/fxforwards.component';
 import { FxspotsComponent } from './fxspots/fxspots.component';
@@ -72,7 +72,7 @@ export class AppModule { }
 
 @NgModule({})
 export class DealsSharedModule {
-  static forRoot(): ModuleWithProviders {
+  static forRoot(): ModuleWithProviders<AppModule> {
     return {
       ngModule: AppModule,
       providers: []

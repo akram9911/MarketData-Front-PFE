@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
 import { MatDialog, MatSnackBar, MatTableDataSource } from '@angular/material';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { Title } from '@angular/platform-browser';
 import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { Tag } from './models/tag.model';
@@ -10,6 +10,7 @@ import { EditComponent } from './dialogs/edit/edit.component';
 import { AuditComponent } from './dialogs/audit/audit.component';
 import { DeleteComponent } from './dialogs/delete/delete.component';
 import { AddComponent } from './dialogs/add/add.component';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-documentation-tags',
@@ -42,7 +43,9 @@ export class DocumentationTagsComponent extends BasicCRUDComponent {
   getAll() {
     super.getAll();
     this.isLoadingResults = true;
-    this._tagService.GetAll().subscribe(
+    this._tagService.GetAll()
+    .pipe(takeUntil(this._destroyed$))
+    .subscribe(
       (res) => {
         this.isEmptyResults = false;
         this.listData = new MatTableDataSource<Tag>(res);
@@ -53,6 +56,7 @@ export class DocumentationTagsComponent extends BasicCRUDComponent {
         this.listData = new MatTableDataSource([]);
         this.isEmptyResults = true;
         this.isLoadingResults = false;
+        super.ShowNotification(err.statusText)
       }
     );
   }

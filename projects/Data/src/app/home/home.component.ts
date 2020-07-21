@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatCarouselSlide, MatCarouselSlideComponent } from '@ngmodule/material-carousel';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { Router } from '@angular/router';
 @Component({
   selector: 'app-home',

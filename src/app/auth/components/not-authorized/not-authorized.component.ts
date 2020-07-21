@@ -1,8 +1,8 @@
 import { Component, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material";
-import { LoginComponent } from "src/app/login/login.component";
 import { ActivatedRoute, Router } from "@angular/router";
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { LoginComponent } from '../login/login.component';
 
 @Component({
   selector: "app-not-authorized",

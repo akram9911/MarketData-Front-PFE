@@ -44,8 +44,6 @@ export class DocumentationSummaryComponent implements OnChanges {
   }
 
   ngOnChanges(change: SimpleChanges) {
-    console.log(change);
-    console.log(this.category);
     if (this.category != null) {
       this.fillDocumentTree(this.category);
     } else {

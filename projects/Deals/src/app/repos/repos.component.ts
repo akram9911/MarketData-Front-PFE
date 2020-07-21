@@ -4,7 +4,7 @@ import { RepoDeal } from './models/repo.model';
 import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
 import { ExportType } from 'mat-table-exporter';
 import { RepoService } from './services/repo.service';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { HttpHeaders } from '@angular/common/http';
 import { DetailsComponent } from './dialogs/details/details.component';
 import { repoCriteria } from './models/repoCriteria.model';

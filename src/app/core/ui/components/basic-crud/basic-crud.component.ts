@@ -1,18 +1,19 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatDialog, MatTableDataSource, MatPaginator, MatSort, PageEvent, MatSnackBar } from '@angular/material';
-import { SidebarStateService } from 'src/app/services/singelton/sidebar-state.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
 import { ExportType } from 'mat-table-exporter';
 import { Title } from '@angular/platform-browser';
 import { HttpHeaders } from '@angular/common/http';
 import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
+import { Subject } from 'rxjs';
 
 
 @Component({
   selector: 'app-basic-crud',
   template: 'NO UI'
 })
-export class BasicCRUDComponent implements OnInit{
+export class BasicCRUDComponent implements OnInit, OnDestroy{
 
   title: string = "";
   /**
@@ -54,6 +55,8 @@ export class BasicCRUDComponent implements OnInit{
 
   IsPagedComponent : boolean = true;
 
+  //Subject to destroy all obervables
+  protected _destroyed$ = new Subject();
 
   DIALOG_CALLBACK = (res : DialogResponse) => {
     if(res){
@@ -70,10 +73,16 @@ export class BasicCRUDComponent implements OnInit{
     private _ssService: SidebarStateService,
     private _titleService : Title,
     private _snackbar : MatSnackBar) {}
+ 
 
   ngOnInit() {
     this._ssService.setIsNavDisabled(false);
     this._titleService.setTitle(`CDG Capital - ${this.title}`)
+  }
+
+  ngOnDestroy(): void {
+    this._destroyed$.next();
+    this._destroyed$.complete();
   }
 
   getPagedList(event?: PageEvent) { }
@@ -113,13 +122,13 @@ export class BasicCRUDComponent implements OnInit{
 
   Dialog(data : any , dialog , result_callback ,width = "40%",height = null){
     const dialogRef = this._dialogService.open(dialog, {
-      data: data,
-      width: width,
-      height : height,
+      data,
+      width,
+      height,
       autoFocus: false,
       maxHeight: '90vh'
     });
-    dialogRef.afterClosed().subscribe(this.DIALOG_CALLBACK);
+    dialogRef.afterClosed().subscribe(result_callback || this.DIALOG_CALLBACK);
   }
 
 

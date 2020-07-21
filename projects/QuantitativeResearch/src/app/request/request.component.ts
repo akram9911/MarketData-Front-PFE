@@ -18,7 +18,7 @@ import { RequestService } from "./services/request.service";
 import { RequestStatusMap } from "src/app/core/models/enums/request-status.enum";
 import { Request } from "./models/request.model";
 import { ExportType } from "mat-table-exporter";
-import { SidebarStateService } from "src/app/services/singelton/sidebar-state.service";
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { HttpHeaders } from "@angular/common/http";
 import * as Consts from "src/app/core/common/consts";
 import { ActivatedRoute } from "@angular/router";
@@ -87,13 +87,13 @@ export class RequestComponent implements OnInit {
   Information = Strings.Information;
 
   // Pagination & Sort
-  @ViewChild("MatPaginatorNotAssigned", { read: MatPaginator, static: false })
+  @ViewChild("MatPaginatorNotAssigned", { read: MatPaginator })
   paginatorNotAssigned: MatPaginator;
-  @ViewChild("MatPaginatorAssigned", { read: MatPaginator, static: false })
+  @ViewChild("MatPaginatorAssigned", { read: MatPaginator })
   paginatorAssigned: MatPaginator;
-  @ViewChild("MatPaginatorFinished", { read: MatPaginator, static: false })
+  @ViewChild("MatPaginatorFinished", { read: MatPaginator })
   paginatorFinished: MatPaginator;
-  @ViewChild("MatPaginatorResearched", { read: MatPaginator, static: false })
+  @ViewChild("MatPaginatorResearched", { read: MatPaginator })
   paginatorResearched: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   length = 0;
@@ -125,7 +125,7 @@ export class RequestComponent implements OnInit {
   claims: SecurityClaim[] = [];
   claimsData: SecurityClaimData = null;
 
-  @ViewChild("tabs_group", { read: MatTabGroup, static: false })
+  @ViewChild("tabs_group", { read: MatTabGroup })
   tabs_group: MatTabGroup;
 
   constructor(
