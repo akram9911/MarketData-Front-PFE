@@ -40,6 +40,9 @@ import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.mod
 import { Document } from "../../models/document.model";
 import { FlatTreeControl } from "@angular/cdk/tree";
 import { FlatNode } from "src/app/core/ui/models/tree.model";
+import { AttachmentService } from "../../services/attachment.service";
+import { Attachment } from "../../models/attachment.model";
+import { AttachmentDto } from "../../models/attachment-dto.model";
 
 declare let tinymce: any;
 
@@ -77,7 +80,7 @@ export class AddComponent implements OnInit, OnDestroy {
   errors;
   categories: Category[] = [];
   documentsTree: GroupedDocument;
-  documents : Document[] = []
+  documents: Document[] = [];
 
   private _destroyed$ = new Subject();
 
@@ -87,6 +90,7 @@ export class AddComponent implements OnInit, OnDestroy {
     private _categoryService: CategoryService,
     private _tagService: TagService,
     private _documentService: DocumentService,
+    private _attachmentService: AttachmentService,
     private fb: FormBuilder
   ) {}
 
@@ -174,7 +178,10 @@ export class AddComponent implements OnInit, OnDestroy {
       parentId: ["", [ServerValidation]],
       content: ["", [Validators.required]],
       tags: [null, [ServerValidation]],
-      order : [{value : '', disabled : true}, [ServerValidation, Validators.required]]
+      order: [
+        { value: "", disabled: true },
+        [ServerValidation, Validators.required],
+      ],
     });
 
     this.filteredTags = this.tagControl.valueChanges.pipe(
@@ -188,12 +195,12 @@ export class AddComponent implements OnInit, OnDestroy {
       this.fillDocumentTree(v);
     });
 
-    this.addForm.controls['parentId'].valueChanges.subscribe(v => {
-      const order = this._documentService.GetNewOrder(this.documents , v);
+    this.addForm.controls["parentId"].valueChanges.subscribe((v) => {
+      const order = this._documentService.GetNewOrder(this.documents, v);
       this.addForm.patchValue({
-        order
+        order,
       });
-    })
+    });
   }
 
   private _filter(value: string): Tag[] {
@@ -311,10 +318,37 @@ export class AddComponent implements OnInit, OnDestroy {
             .pipe(takeUntil(this._destroyed$))
             .subscribe(
               (res) => {
-                this.dialogRef.close({
-                  status: DialogResponseStatus.Success,
-                  message: "Elément créé avec succès",
-                });
+                let attachmentsObs: Observable<Attachment>[] = [];
+                if (this.files.length > 0) {
+                  this.files.map((x) => {
+                    attachmentsObs.push(
+                      this._attachmentService.Add(
+                        new AttachmentDto({
+                          Name: x.name,
+                          File: x,
+                          DocumentId: res.Id,
+                        })
+                      )
+                    );
+                  });
+                }
+                attachmentsObs.push(of(null));
+
+                //Add attachments
+                forkJoin(attachmentsObs)
+                  .pipe(takeUntil(this._destroyed$))
+                  .subscribe(
+                    (atts) => {
+                      console.log(atts);
+                      this.dialogRef.close({
+                        status: DialogResponseStatus.Success,
+                        message: "Elément créé avec succès",
+                      });
+                    },
+                    (err) => {
+                      console.log(err);
+                    }
+                  );
               },
               (err) => {
                 this.errors = err;
@@ -335,7 +369,7 @@ export class AddComponent implements OnInit, OnDestroy {
       ParentId: this.addForm.value.parentId,
       Content: this.addForm.value.content,
       TagIds: tagIds,
-      Order : this.addForm.value.order
+      Order: this.addForm.value.order,
     });
   }
 
@@ -346,7 +380,6 @@ export class AddComponent implements OnInit, OnDestroy {
       ? true
       : false;
   }
-
 
   files: any[] = [];
 
@@ -411,13 +444,13 @@ export class AddComponent implements OnInit, OnDestroy {
    */
   formatBytes(bytes, decimals) {
     if (bytes === 0) {
-      return '0 Bytes';
+      return "0 Bytes";
     }
     const k = 1024;
     const dm = decimals <= 0 ? 0 : decimals || 2;
-    const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
+    const sizes = ["Bytes", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + " " + sizes[i];
   }
 
   public ngOnDestroy(): void {
