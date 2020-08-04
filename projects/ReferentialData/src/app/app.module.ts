@@ -70,6 +70,8 @@ import { DeleteComponent as DefaultValueDeleteComponent } from "./configuration/
 import { AuditComponent as DefaultValueAuditComponent } from "./configuration/default-values/dialogs/audit/audit.component";
 import { HelpComponent } from './help/help.component';
 import { ImportComponent } from './import/import.component';
+import { SeedComponent } from './seed/seed.component';
+import { SeedBondsComponent } from './seed/dialogs/seed-bonds/seed-bonds.component';
 
 @NgModule({
   declarations: [
@@ -123,7 +125,9 @@ import { ImportComponent } from './import/import.component';
     DefaultValueDeleteComponent,
     DefaultValueAuditComponent,
     HelpComponent,
-    ImportComponent
+    ImportComponent,
+    SeedComponent,
+    SeedBondsComponent
   ],
   imports: [BrowserModule, AppRoutingModule, CoreModule],
   bootstrap: [AppComponent],

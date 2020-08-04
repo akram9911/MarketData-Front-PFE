@@ -1,0 +1,32 @@
+import { Injectable } from '@angular/core';
+import { ApiService } from 'src/app/core/services/api.service';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { DatePipe } from '@angular/common';
+import { environment } from 'src/environments/environment';
+import { Observable } from 'rxjs';
+import { SeedDto } from '../models/seed-dto.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class SeedService extends ApiService<any> {
+
+  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe);
+    this.api_url = environment.REFERENTIAL_API_URL;
+  }
+
+  public seedBonds( seed : SeedDto) : Observable<any> {
+    const params = new HttpParams()
+      .append("bondCount", String(seed.bondCount))
+      .append("issueDateYearStart", String(seed.issueDateYearStart))
+      .append("issueDateYearEnd", String(seed.issueDateYearEnd))
+      .append("maturityStartStepByYear", String(seed.maturityStartStepByYear))
+      .append("maturityEndStepByYear", String(seed.maturityEndStepByYear));
+
+    return this.postAny("/Data/Seed", {}, params);
+  }
+
+
+
+}

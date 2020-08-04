@@ -256,6 +256,15 @@ export class SidebarComponent {
       ext: false
     },
     {
+      name: "Mock Data",
+      route: "ref-data/seed",
+      icon: "cloud_download",
+      children: [],
+      active: true,
+      sidebar: this.sidebar,
+      ext: false
+    },
+    {
       name: "Configuration",
       route: "ref-data",
       icon: "build",

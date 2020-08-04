@@ -339,7 +339,6 @@ export class AddComponent implements OnInit, OnDestroy {
                   .pipe(takeUntil(this._destroyed$))
                   .subscribe(
                     (atts) => {
-                      console.log(atts);
                       this.dialogRef.close({
                         status: DialogResponseStatus.Success,
                         message: "Elément créé avec succès",
