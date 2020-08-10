@@ -20,6 +20,4 @@ export class SecurityClaimDto{
   ClaimProjectID: number;
   ClaimAreaID: number;
   ClaimOperationID: number;
-
-
 }

@@ -5,6 +5,7 @@ import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-sta
 import { Title } from '@angular/platform-browser';
 import { SeedBondsComponent } from './dialogs/seed-bonds/seed-bonds.component';
 import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
+import { SeedEquityComponent } from './dialogs/seed-equity/seed-equity.component';
 
 @Component({
   selector: 'app-seed',
@@ -31,6 +32,17 @@ export class SeedComponent extends BasicCRUDComponent {
     super.Dialog(
       { title: this.title },
       SeedBondsComponent,
+      (result: DialogResponse) => {
+
+      },
+      "80%"
+    );
+  }
+
+  SeedEquityDialog() : void{
+    super.Dialog(
+      { title: this.title },
+      SeedEquityComponent,
       (result: DialogResponse) => {
 
       },

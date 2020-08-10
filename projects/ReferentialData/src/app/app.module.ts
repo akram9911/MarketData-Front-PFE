@@ -72,6 +72,8 @@ import { HelpComponent } from './help/help.component';
 import { ImportComponent } from './import/import.component';
 import { SeedComponent } from './seed/seed.component';
 import { SeedBondsComponent } from './seed/dialogs/seed-bonds/seed-bonds.component';
+import { MAT_DATE_LOCALE } from '@angular/material';
+import { SeedEquityComponent } from './seed/dialogs/seed-equity/seed-equity.component';
 
 @NgModule({
   declarations: [
@@ -127,7 +129,8 @@ import { SeedBondsComponent } from './seed/dialogs/seed-bonds/seed-bonds.compone
     HelpComponent,
     ImportComponent,
     SeedComponent,
-    SeedBondsComponent
+    SeedBondsComponent,
+    SeedEquityComponent
   ],
   imports: [BrowserModule, AppRoutingModule, CoreModule],
   bootstrap: [AppComponent],
@@ -171,7 +174,10 @@ import { SeedBondsComponent } from './seed/dialogs/seed-bonds/seed-bonds.compone
     DefaultValueDeleteComponent,
     DefaultValueAuditComponent
   ],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  providers : [
+    //{provide: MAT_DATE_LOCALE, useValue: 'fr-FR'},
+  ]
 })
 export class AppModule {}
 

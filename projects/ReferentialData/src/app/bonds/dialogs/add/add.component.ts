@@ -93,6 +93,7 @@ import { Tables, TablesMap } from "src/app/core/models/enums/tables.enum";
 import { DefaultValuesService } from "../../../configuration/default-values/services/default-values.service";
 import { BasicModel } from "../../../common/models/basic-model.model";
 import { TermSheet } from '../../../common/models/termsheet.model';
+import * as moment from 'moment';
 
 @Component({
   selector: "app-add",
@@ -645,34 +646,35 @@ export class AddComponent implements OnInit {
   }
 
   submit() {
-    this._bondService.Add(this.getValueFromForm()).subscribe(
-      res => {
-        this.createdBond = res;
-        forkJoin([
-          this._bondOptionservice.AddItems(
-            this.getBondOptionsFromForm(this.createdBond.ID)
-          ),
-          this._bondCOptionService.AddItems(
-            this.getBondConvertibilityFromForm(this.createdBond.ID)
-          ),
-          this._cashflowService.AddItems(
-            this.getBondCashflowsFromForm(this.createdBond.ID)
-          )
-        ]).subscribe(
-          res => {
-            this.createdFlag = true;
-            this.errors = null;
-          },
-          err => {
-            this.errors = err;
-          }
-        );
-      },
-      err => {
-        this.errors = err;
-        this.matchErrorsWithFormControls();
-      }
-    );
+    console.log(this.getValueFromForm())
+    // this._bondService.Add(this.getValueFromForm()).subscribe(
+    //   res => {
+    //     this.createdBond = res;
+    //     forkJoin([
+    //       this._bondOptionservice.AddItems(
+    //         this.getBondOptionsFromForm(this.createdBond.ID)
+    //       ),
+    //       this._bondCOptionService.AddItems(
+    //         this.getBondConvertibilityFromForm(this.createdBond.ID)
+    //       ),
+    //       this._cashflowService.AddItems(
+    //         this.getBondCashflowsFromForm(this.createdBond.ID)
+    //       )
+    //     ]).subscribe(
+    //       res => {
+    //         this.createdFlag = true;
+    //         this.errors = null;
+    //       },
+    //       err => {
+    //         this.errors = err;
+    //       }
+    //     );
+    //   },
+    //   err => {
+    //     this.errors = err;
+    //     this.matchErrorsWithFormControls();
+    //   }
+    // );
   }
 
   //flags to detect changes in dynamics form arrays
@@ -751,7 +753,9 @@ export class AddComponent implements OnInit {
   //Form Value Getters
   getValueFromForm() {
     //  return new BondDto(flattenObject(this._addForm.value))
-    this.prospectus.Isin = this._generalGroup.value.Isin
+    if(this.prospectus){
+      this.prospectus.Isin = this._generalGroup.value.Isin
+    }
     return new BondDto({
       Isin: this._generalGroup.value.Isin,
       AssetClassID: this._generalGroup.value.AssetClassID,
@@ -770,7 +774,7 @@ export class AddComponent implements OnInit {
       Collateral: this._generalGroup.value.Collateral,
       CentralizingAgentID: this._generalGroup.value.CentralizingAgentID,
       IsDematerialized: this._generalGroup.value.IsDematerialized,
-      IssueDate: this._emissionGroup.value.IssueDate,
+      IssueDate: new Date(this._emissionGroup.value.IssueDate),
       MaturityDate: this._emissionGroup.value.MaturityDate,
       IsPerpetual: this._emissionGroup.value.IsPerpetual,
       FaceValue: this._emissionGroup.value.FaceValue,
