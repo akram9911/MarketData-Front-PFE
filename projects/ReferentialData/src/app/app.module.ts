@@ -74,6 +74,7 @@ import { SeedComponent } from './seed/seed.component';
 import { SeedBondsComponent } from './seed/dialogs/seed-bonds/seed-bonds.component';
 import { MAT_DATE_LOCALE } from '@angular/material';
 import { SeedEquityComponent } from './seed/dialogs/seed-equity/seed-equity.component';
+import { SeedCorpActionComponent } from './seed/dialogs/seed-corp-action/seed-corp-action.component';
 
 @NgModule({
   declarations: [
@@ -130,7 +131,8 @@ import { SeedEquityComponent } from './seed/dialogs/seed-equity/seed-equity.comp
     ImportComponent,
     SeedComponent,
     SeedBondsComponent,
-    SeedEquityComponent
+    SeedEquityComponent,
+    SeedCorpActionComponent
   ],
   imports: [BrowserModule, AppRoutingModule, CoreModule],
   bootstrap: [AppComponent],

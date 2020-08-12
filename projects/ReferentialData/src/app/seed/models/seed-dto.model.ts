@@ -1,3 +1,5 @@
+import { NumberFormatStyle } from '@angular/common';
+
 export class SeedDto {
   bondCount: number;
   issueDateYearStart: number;
@@ -17,6 +19,18 @@ export class SeedEquityDto {
   isinCountryCode: string;
 
   public constructor(init?: Partial<SeedEquityDto>) {
+    Object.assign(this, init);
+  }
+}
+
+export class SeedCorpActionDto {
+  corpActionCount: number;
+  exDateYearStart: number;
+  exDateYearEnd: number;
+  swiftCodeName: string;
+  isinCountryCode: string;
+
+  public constructor(init?: Partial<SeedCorpActionDto>) {
     Object.assign(this, init);
   }
 }

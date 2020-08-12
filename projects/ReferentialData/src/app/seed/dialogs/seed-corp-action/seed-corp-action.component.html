@@ -1,0 +1,67 @@
+<h1 mat-dialog-title>Mock Data - Corp Actions</h1>
+
+<mat-spinner
+  mode="indeterminate"
+  color="primary"
+  class="dialog-spinner"
+  *ngIf="isLoadingResults"
+></mat-spinner>
+
+<div class="container-fluid" mat-dialog-content>
+  <div class="alert alert-danger" *ngIf="errors != null">
+    {{ errors | json }}
+  </div>
+  <form [formGroup]="seedCorpActionForm" (ngSubmit)="submit()" id="seedCorpActionForm">
+    <div class="row">
+      <div class="col">
+        <mat-form-field appearance="outline">
+          <mat-label>Corporate Actions Count</mat-label>
+          <input matInput formControlName="corpActionCount" type="number" />
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-6">
+        <mat-form-field appearance="outline">
+          <mat-label>Ex Date Year Start</mat-label>
+          <input matInput formControlName="exDateYearStart" type="number" />
+        </mat-form-field>
+      </div>
+      <div class="col-6">
+        <mat-form-field appearance="outline">
+          <mat-label>Ex Date Year End</mat-label>
+          <input matInput formControlName="exDateYearEnd" type="number" />
+        </mat-form-field>
+      </div>
+    </div>
+
+  <div class="row">
+    <div class="col-6">
+      <mat-form-field appearance="outline">
+        <mat-label>Swift Code Name</mat-label>
+        <input matInput formControlName="swiftCodeName" />
+      </mat-form-field>
+    </div>
+    <div class="col-6">
+      <mat-form-field appearance="outline">
+        <mat-label>ISIN Country Code</mat-label>
+        <input matInput formControlName="isinCountryCode" />
+      </mat-form-field>
+    </div>
+  </div>
+
+  </form>
+</div>
+<mat-divider class="divider"></mat-divider>
+<div mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close color="primary">Cancel</button>
+  <button
+    mat-flat-button
+    color="primary"
+    cdkFocusInitial
+    form="seedCorpActionForm"
+    type="submit"
+  >
+    Seed
+  </button>
+</div>

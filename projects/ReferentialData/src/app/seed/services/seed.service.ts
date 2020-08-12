@@ -4,7 +4,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 import { environment } from 'src/environments/environment';
 import { Observable } from 'rxjs';
-import { SeedDto, SeedEquityDto } from '../models/seed-dto.model';
+import { SeedDto, SeedEquityDto, SeedCorpActionDto } from '../models/seed-dto.model';
 
 @Injectable({
   providedIn: 'root'
@@ -36,4 +36,17 @@ export class SeedService extends ApiService<any> {
 
     return this.postAny("/Data/Seed", {}, params);
   }
+
+  public seedCorpActions( seed : SeedCorpActionDto) : Observable<any> {
+    const params = new HttpParams()
+      .append("corpActionCount", String(seed.corpActionCount))
+      .append("exDateYearStart", String(seed.exDateYearStart))
+      .append("exDateYearEnd", String(seed.exDateYearEnd))
+      .append("swiftCodeName", seed.swiftCodeName)
+      .append("isinCountryCode", seed.isinCountryCode)
+
+    return this.postAny("/Data/Seed", {}, params);
+  }
+
+
 }
