@@ -255,15 +255,7 @@ export class SidebarComponent {
       sidebar: this.sidebar,
       ext: false
     },
-    {
-      name: "Mock Data",
-      route: "ref-data/seed",
-      icon: "cloud_download",
-      children: [],
-      active: true,
-      sidebar: this.sidebar,
-      ext: false
-    },
+
     {
       name: "Configuration",
       route: "ref-data",
@@ -289,6 +281,14 @@ export class SidebarComponent {
           name: "Champs Obligatoires (OST)",
           route: "ref-data/configuration/required-fields",
           icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false
+        },{
+          name: "Mock Data",
+          route: "ref-data/seed",
+          icon: "cloud_download",
+          children: [],
           active: true,
           sidebar: this.sidebar,
           ext: false

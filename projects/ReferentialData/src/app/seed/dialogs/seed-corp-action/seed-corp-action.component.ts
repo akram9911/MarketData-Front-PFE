@@ -1,22 +1,24 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { Subject } from 'rxjs';
-import { SeedService } from '../../services/seed.service';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
-import { SeedEquityComponent } from '../seed-equity/seed-equity.component';
-import { ServerValidation } from '../../../corporate-action/dialogs/add/add.component';
-import { SeedEquityDto, SeedCorpActionDto } from '../../models/seed-dto.model';
-import { takeUntil } from 'rxjs/operators';
-import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
+import { Component, OnInit, Inject } from "@angular/core";
+import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { Subject } from "rxjs";
+import { SeedService } from "../../services/seed.service";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { SeedEquityComponent } from "../seed-equity/seed-equity.component";
+import { ServerValidation } from "../../../corporate-action/dialogs/add/add.component";
+import { SeedEquityDto, SeedCorpActionDto } from "../../models/seed-dto.model";
+import { takeUntil } from "rxjs/operators";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { SwiftCode } from "../../../common/models/common-models.model";
+import { SwiftCodesService } from "../../../basic/services/basic.service";
 
 @Component({
-  selector: 'app-seed-corp-action',
-  templateUrl: './seed-corp-action.component.html',
-  styleUrls: ['./seed-corp-action.component.scss']
+  selector: "app-seed-corp-action",
+  templateUrl: "./seed-corp-action.component.html",
+  styleUrls: ["./seed-corp-action.component.scss"],
 })
 export class SeedCorpActionComponent implements OnInit {
-
   seedCorpActionForm: FormGroup;
+  swiftCodes: SwiftCode[] = [];
   isLoadingResults = false;
   errors;
 
@@ -24,6 +26,7 @@ export class SeedCorpActionComponent implements OnInit {
 
   constructor(
     private seedService: SeedService,
+    private swiftCodeService: SwiftCodesService,
     public dialogRef: MatDialogRef<SeedEquityComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder
@@ -39,13 +42,25 @@ export class SeedCorpActionComponent implements OnInit {
   swiftCodeName: string;
   isinCountryCode: string;
 
+  fillLists(): void {
+    this.swiftCodeService.getAll().subscribe(
+      (res) => {
+        this.swiftCodes = res;
+      },
+      (err) => {
+        console.log(err);
+      }
+    );
+  }
+
   initForm(): void {
+    this.fillLists();
     this.seedCorpActionForm = this.fb.group({
       corpActionCount: [0, [Validators.required, ServerValidation]],
       exDateYearStart: [0, [Validators.required, ServerValidation]],
       exDateYearEnd: [0, [Validators.required, ServerValidation]],
-      swiftCodeName: ['', [Validators.required, ServerValidation]],
-      isinCountryCode: ['MA', [Validators.required, ServerValidation]],
+      swiftCodeName: ["", [Validators.required, ServerValidation]],
+      isinCountryCode: ["MA", [Validators.required, ServerValidation]],
     });
   }
 
@@ -75,5 +90,4 @@ export class SeedCorpActionComponent implements OnInit {
     this._destroyed$.next();
     this._destroyed$.complete();
   }
-
 }

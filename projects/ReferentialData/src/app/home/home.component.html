@@ -13,7 +13,6 @@
           </mat-card-header>
         </mat-card>
       </div>
-
       <div class="col-4">
         <mat-card>
           <mat-card-header>
@@ -34,6 +33,111 @@
               <mat-icon>visibility</mat-icon>
             </div>
           </mat-card-header>
+        </mat-card>
+      </div>
+    </div>
+    <br />
+    <div class="row kpis">
+      <div class="col-4">
+        <mat-card>
+          <mat-chip-list>
+            <mat-chip
+              ><span class="kpi-number">{{ majorStats?.ValidBonds }}</span> Valid
+              Bonds</mat-chip
+            >
+            <mat-chip
+              ><span class="kpi-number">{{ majorStats?.NonValidBonds }}</span>
+              Non-Valid Bonds</mat-chip
+            >
+            <mat-chip
+              ><span class="kpi-number">{{ majorStats?.NbrBondCallable }}</span>
+              Callable Bonds</mat-chip
+            >
+            <mat-chip
+              ><span class="kpi-number">{{
+                majorStats?.NbrBondConvertible
+              }}</span>
+              Convertible Bonds</mat-chip
+            >
+            <mat-chip
+              ><span class="kpi-number">{{ majorStats?.NbrBondPuttable }}</span>
+              Puttable Bonds</mat-chip
+            >
+            <mat-chip
+              ><span class="kpi-number">{{ majorStats?.NbrBondPerpetual }}</span>
+              Perpetuel Bonds</mat-chip
+            >
+            <mat-chip
+              ><span class="kpi-number">{{ majorStats?.NbrBondFloating }}</span>
+              Floating Bonds</mat-chip
+            >
+            <mat-chip
+              ><span class="kpi-number">{{ majorStats?.NbrBondMAD }}</span> MAD
+              Bonds</mat-chip
+            >
+            <mat-chip
+              ><span class="kpi-number">{{ majorStats?.NbrBondUSD }}</span> USD
+              Bonds</mat-chip
+            >
+            <mat-chip
+              ><span class="kpi-number">{{ majorStats?.NbrBondEUR }}</span> EUR
+              Bonds</mat-chip
+            >
+            <mat-chip
+              ><span class="kpi-number">{{
+                majorStats?.NbrBondOtherCurrencies
+              }}</span>
+              Other Currencies Bonds</mat-chip
+            >
+          </mat-chip-list>
+        </mat-card>
+      </div>
+
+      <div class="col-4">
+        <mat-card>
+          <mat-chip-list>
+            <mat-chip
+              ><span class="kpi-number">{{ majorStats?.NbrEquitiesEUR }}</span>
+              EUR Equities</mat-chip
+            >
+            <mat-chip
+              ><span class="kpi-number">{{ majorStats?.NbrEquitiesMAD }}</span>
+              MAD Equities</mat-chip
+            >
+            <mat-chip
+              ><span class="kpi-number">{{ majorStats?.NbrEquitiesUSD }}</span>
+              USD Equities</mat-chip
+            >
+            <mat-chip
+              ><span class="kpi-number">{{
+                majorStats?.NbrEquitiesOtherCurrencies
+              }}</span>
+              Other Currencies Equities</mat-chip
+            >
+          </mat-chip-list>
+        </mat-card>
+      </div>
+
+      <div class="col-4">
+        <mat-card>
+          <mat-chip-list>
+            <mat-chip
+              ><span class="kpi-number">{{ majorStats?.NbrInterestsCA }}</span>
+              Interests CA</mat-chip
+            >
+            <mat-chip
+              ><span class="kpi-number">{{ majorStats?.NbrMergersCA }}</span>
+              Merger CA</mat-chip
+            >
+            <mat-chip
+              ><span class="kpi-number">{{ majorStats?.NbrDividendsCA }}</span>
+              Dividends CA</mat-chip
+            >
+            <mat-chip
+              ><span class="kpi-number">{{ majorStats?.NbrStockSplitCA }}</span>
+              Stock Split CA</mat-chip
+            >
+          </mat-chip-list>
         </mat-card>
       </div>
     </div>

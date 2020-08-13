@@ -58,6 +58,18 @@ export class ApiService<T extends IModel> {
       .pipe(catchError(this.formatErrors));
   }
 
+  protected getAny<ST>(
+    path: string,
+    params: HttpParams = new HttpParams()
+  ): Observable<ST> {
+    return this.http
+      .get<ST>(`${this.api_url}${path}`, {
+        headers: this.headers,
+        params: params,
+      })
+      .pipe(catchError(this.formatErrors));
+  }
+
   list: Observable<T[]>;
 
   protected getList(

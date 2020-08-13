@@ -37,10 +37,18 @@
 
   <div class="row">
     <div class="col-6">
-      <mat-form-field appearance="outline">
-        <mat-label>Swift Code Name</mat-label>
-        <input matInput formControlName="swiftCodeName" />
-      </mat-form-field>
+      <mat-form-field color="primary">
+        <mat-label>Swift Code</mat-label>
+        <mat-select
+          formControlName="swiftCodeName"
+
+        >
+          <mat-option *ngFor="let sc of swiftCodes" [value]="sc.ShortName">
+            {{ sc.ShortName }}
+          </mat-option>
+        </mat-select>
+        </mat-form-field>
+
     </div>
     <div class="col-6">
       <mat-form-field appearance="outline">

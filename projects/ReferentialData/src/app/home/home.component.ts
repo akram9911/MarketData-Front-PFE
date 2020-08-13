@@ -16,6 +16,8 @@ import { EditComponent as ActionEditComponent } from '../actions/dialogs/edit/ed
 import { DetailsComponent as ActionDetailsComponent } from '../actions/dialogs/details/details.component';
 import { AuditComponent as ActionAuditComponent } from '../actions/dialogs/audit/audit.component';
 import { DeleteComponent as ActionDeleteComponent } from '../actions/dialogs/delete/delete.component';
+import { GeneralInfoService } from './services/general-info.service';
+import { MajorStats } from './models/major.stats.model';
 
 @Component({
   selector: "app-home",
@@ -28,6 +30,7 @@ export class HomeComponent implements OnInit {
     private _equityservice: EquityService,
     private _ostService: CorporateActionService,
     private _bondService: BondService,
+    private generalInfoService : GeneralInfoService,
     private dialog: MatDialog,
   ) {}
 
@@ -149,6 +152,10 @@ export class HomeComponent implements OnInit {
     "Operations"
   ];
 
+  majorStats : MajorStats;
+
+  //TODO : Jhandle erros and progress bars + Memory leaks
+
   ngOnInit() {
     this._sss.setIsNavDisabled(false);
     this.initCounts();
@@ -161,6 +168,10 @@ export class HomeComponent implements OnInit {
     });
     this._equityservice.GetPagedList(1,5).subscribe(res => {
       this.lastEquities = new MatTableDataSource(res.body)
+    })
+
+    this.generalInfoService.GetMajorStats().subscribe( res => {
+      this.majorStats = res
     })
   }
 
