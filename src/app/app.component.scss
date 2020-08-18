@@ -346,7 +346,16 @@ button.mat-icon-button[disabled]{
   padding: 18px;
 }
 
-
 // .mat-drawer-content{
 //   overflow: unset!important;
 // }
+
+.rest-status{
+  background-color: gray;
+    width: fit-content;
+    padding: 5px;
+    position: absolute;
+    bottom: 0;
+    color: white;
+    font-size: small;
+}

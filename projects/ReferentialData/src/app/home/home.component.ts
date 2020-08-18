@@ -173,6 +173,10 @@ export class HomeComponent implements OnInit {
     this.generalInfoService.GetMajorStats().subscribe( res => {
       this.majorStats = res
     })
+
+    this.generalInfoService.GetAllContributors().subscribe(res => {
+      console.log(res)
+    })
   }
 
   initCounts() {
