@@ -18,6 +18,7 @@ import { AuditComponent as ActionAuditComponent } from '../actions/dialogs/audit
 import { DeleteComponent as ActionDeleteComponent } from '../actions/dialogs/delete/delete.component';
 import { GeneralInfoService } from './services/general-info.service';
 import { MajorStats } from './models/major.stats.model';
+import { ContributorDto } from './models/contributor-dto.model';
 
 @Component({
   selector: "app-home",
@@ -174,7 +175,13 @@ export class HomeComponent implements OnInit {
       this.majorStats = res
     })
 
-    this.generalInfoService.GetAllContributors().subscribe(res => {
+    this.generalInfoService.GetTopContributors(new ContributorDto({
+      Instrument : ["CorporateAction"],
+      Operation : ["INSERT"],
+      startDate:"20200818T000000",
+      endDate:"20200819T000000",
+      NumberOfOutputUsers:5
+    })).subscribe(res => {
       console.log(res)
     })
   }

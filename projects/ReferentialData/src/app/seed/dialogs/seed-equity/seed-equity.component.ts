@@ -37,7 +37,7 @@ export class SeedEquityComponent implements OnInit {
       equityCount: [0, [Validators.required, ServerValidation]],
       introductionDateStartYear: [0, [Validators.required, ServerValidation]],
       introductionDateEndYear: [0, [Validators.required, ServerValidation]],
-      isinCountryCode: [0, [Validators.required, ServerValidation]],
+      isinCountryCode: ['MA', [Validators.required, ServerValidation]],
     });
   }
 

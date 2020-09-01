@@ -8,8 +8,11 @@ import { ServerValidation } from "../../../corporate-action/dialogs/add/add.comp
 import { SeedEquityDto, SeedCorpActionDto } from "../../models/seed-dto.model";
 import { takeUntil } from "rxjs/operators";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { SwiftCode } from "../../../common/models/common-models.model";
-import { SwiftCodesService } from "../../../basic/services/basic.service";
+import { SwiftCode, Country } from "../../../common/models/common-models.model";
+import {
+  SwiftCodesService,
+  CountriesService,
+} from "../../../basic/services/basic.service";
 
 @Component({
   selector: "app-seed-corp-action",
@@ -19,6 +22,7 @@ import { SwiftCodesService } from "../../../basic/services/basic.service";
 export class SeedCorpActionComponent implements OnInit {
   seedCorpActionForm: FormGroup;
   swiftCodes: SwiftCode[] = [];
+  countries: Country[] = [];
   isLoadingResults = false;
   errors;
 
@@ -27,6 +31,7 @@ export class SeedCorpActionComponent implements OnInit {
   constructor(
     private seedService: SeedService,
     private swiftCodeService: SwiftCodesService,
+    private countryService: CountriesService,
     public dialogRef: MatDialogRef<SeedEquityComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder
@@ -46,6 +51,15 @@ export class SeedCorpActionComponent implements OnInit {
     this.swiftCodeService.getAll().subscribe(
       (res) => {
         this.swiftCodes = res;
+      },
+      (err) => {
+        console.log(err);
+      }
+    );
+
+    this.countryService.getAll().subscribe(
+      (res) => {
+        this.countries = res;
       },
       (err) => {
         console.log(err);
