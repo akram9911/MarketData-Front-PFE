@@ -19,6 +19,7 @@ import { DeleteComponent as ActionDeleteComponent } from '../actions/dialogs/del
 import { GeneralInfoService } from './services/general-info.service';
 import { MajorStats } from './models/major.stats.model';
 import { ContributorDto } from './models/contributor-dto.model';
+import { GeneralInfoErrorService } from './services/general-info-error.service';
 
 @Component({
   selector: "app-home",
@@ -32,6 +33,7 @@ export class HomeComponent implements OnInit {
     private _ostService: CorporateActionService,
     private _bondService: BondService,
     private generalInfoService : GeneralInfoService,
+    private generlaInfoErrorService : GeneralInfoErrorService,
     private dialog: MatDialog,
   ) {}
 
@@ -182,6 +184,10 @@ export class HomeComponent implements OnInit {
       endDate:"20200819T000000",
       NumberOfOutputUsers:5
     })).subscribe(res => {
+      console.log(res)
+    })
+
+    this.generlaInfoErrorService.GetAll().subscribe(res => {
       console.log(res)
     })
   }

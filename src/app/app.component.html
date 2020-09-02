@@ -23,9 +23,7 @@
         </mat-chip>
       </mat-chip-list> -->
     <!-- [matMenuTriggerFor]="auth" -->
-    <button mat-icon-button [matMenuTriggerFor]="status">
-      <mat-icon>settings</mat-icon>
-    </button>
+
     <button
       mat-icon-button
       (click)="authenticate()"
@@ -36,17 +34,6 @@
     <button mat-icon-button [matMenuTriggerFor]="auth" *ngIf="currentUser">
       <mat-icon>person_outline</mat-icon>
     </button>
-    <mat-menu #status="matMenu">
-      <div class="mat-menu-item">
-        <mat-icon style="color: green;">fiber_manual_record</mat-icon>&nbsp;
-        REST API Connected
-      </div>
-      <mat-divider></mat-divider>
-      <div class="mat-menu-item">
-        <mat-icon style="color: red;">fiber_manual_record</mat-icon>&nbsp;
-        Database Connected
-      </div>
-    </mat-menu>
 
     <mat-menu #auth="matMenu">
       <div class="lead user-card">
@@ -108,13 +95,6 @@
   <!-- Main content -->
   <mat-sidenav-content>
     <router-outlet> </router-outlet>
-
-    <div class="rest-status">
-      <span
-        ><mat-icon style="color: green;">fiber_manual_record</mat-icon>&nbsp;
-        REST API Connected</span
-      >
-    </div>
   </mat-sidenav-content>
 </mat-sidenav-container>
 <!-- <app-footer></app-footer> -->

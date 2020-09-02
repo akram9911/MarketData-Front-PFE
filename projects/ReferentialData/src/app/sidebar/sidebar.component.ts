@@ -303,7 +303,16 @@ export class SidebarComponent {
       route: "ref-data/import",
       icon: "cloud_upload",
       children: [],
-      active: false,
+      active: true,
+      sidebar: this.sidebar,
+      ext: false
+    },
+    {
+      name: "Technical Dashboard",
+      route: "ref-data/tech-dashboard",
+      icon: "cloud_upload",
+      children: [],
+      active: true,
       sidebar: this.sidebar,
       ext: false
     },
@@ -317,5 +326,6 @@ export class SidebarComponent {
       ext: false
     }
   ];
+
   constructor() {}
 }

@@ -14,6 +14,7 @@ import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { HelpComponent } from "./help/help.component";
 import { ImportComponent } from "./import/import.component";
 import { SeedComponent } from './seed/seed.component';
+import { TechnicalDashboardComponent } from './technical-dashboard/technical-dashboard.component';
 
 const routes: Routes = [
   {
@@ -73,6 +74,11 @@ const routes: Routes = [
   {
     path: "ref-data/seed",
     component: SeedComponent,
+    canActivate: [AuthGuard],
+  },
+  {
+    path: "ref-data/tech-dashboard",
+    component: TechnicalDashboardComponent,
     canActivate: [AuthGuard],
   },
   {
