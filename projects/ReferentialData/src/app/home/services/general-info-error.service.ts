@@ -1,0 +1,42 @@
+import { Injectable } from '@angular/core';
+import { ApiService } from 'src/app/core/services/api.service';
+import { HttpClient, HttpResponse } from '@angular/common/http';
+import { DatePipe } from '@angular/common';
+import { environment } from 'src/environments/environment';
+import { GeneralInfoError } from '../models/general-info-error.model';
+import { Observable } from 'rxjs';
+import * as Routes from '../../common/routes';
+import * as CommonRoutes from 'src/app/core/common/routes';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class GeneralInfoErrorService extends ApiService<GeneralInfoError> {
+
+  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe);
+    this.api_url = environment.REFERENTIAL_API_URL;
+  }
+
+  GetAll(): Observable<GeneralInfoError[]> {
+    return super.getAnyList<GeneralInfoError>(Routes.api_gie_prefix);
+  }
+
+
+  public GetById(id: number): Observable<GeneralInfoError> {
+    return super.get(Routes.api_gie_prefix + id + "/2");
+  }
+
+  public GetPagedList(
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<GeneralInfoError[]>> {
+    return super.getPagedList(
+      Routes.api_gie_prefix + "?pageNo=" + pageNo + "&pageSize=" + pageSize
+    );
+  }
+
+  public Count(): Observable<number> {
+    return super.count(Routes.api_gie_prefix + CommonRoutes.api_count_suffix);
+  }
+}

@@ -29,6 +29,8 @@ import { MathJaxModule } from "src/app/modules/math-jax/math-jax.module";
 import { DocumentationSummaryComponent } from './client-documentation/components/documentation-summary/documentation-summary.component';
 import { EditComponent as DocumentEditComponent } from './client-documentation/dialogs/edit/edit.component';
 import { DeleteComponent as DocumentDeleteComponent } from './client-documentation/dialogs/delete/delete.component';
+import { DndDirective } from './client-documentation/directives/dnd.directive';
+import { ProgressComponent } from './client-documentation/components/progress/progress.component';
 
 @NgModule({
   declarations: [
@@ -51,6 +53,10 @@ import { DeleteComponent as DocumentDeleteComponent } from './client-documentati
     DocumentationSummaryComponent,
     DocumentEditComponent,
     DocumentDeleteComponent,
+
+    DndDirective,
+
+    ProgressComponent
   ],
   imports: [
     BrowserModule,

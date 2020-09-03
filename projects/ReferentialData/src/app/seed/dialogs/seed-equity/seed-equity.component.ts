@@ -1,0 +1,70 @@
+import { Component, OnInit, Inject, OnDestroy } from "@angular/core";
+import { SeedService } from "../../services/seed.service";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { SeedDto, SeedEquityDto } from "../../models/seed-dto.model";
+import { ServerValidation } from "../../../corporate-action/dialogs/add/add.component";
+import { Subject } from "rxjs";
+import { takeUntil } from "rxjs/operators";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+
+@Component({
+  selector: 'app-seed-equity',
+  templateUrl: './seed-equity.component.html',
+  styleUrls: ['./seed-equity.component.scss']
+})
+export class SeedEquityComponent implements OnInit {
+
+  seedEquityForm: FormGroup;
+  isLoadingResults = false;
+  errors;
+
+  private _destroyed$ = new Subject();
+
+  constructor(
+    private seedService: SeedService,
+    public dialogRef: MatDialogRef<SeedEquityComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private fb: FormBuilder
+  ) {}
+
+  ngOnInit(): void {
+    this.initForm();
+  }
+
+  initForm(): void {
+    this.seedEquityForm = this.fb.group({
+      equityCount: [0, [Validators.required, ServerValidation]],
+      introductionDateStartYear: [0, [Validators.required, ServerValidation]],
+      introductionDateEndYear: [0, [Validators.required, ServerValidation]],
+      isinCountryCode: ['MA', [Validators.required, ServerValidation]],
+    });
+  }
+
+  submit(): void {
+    this.isLoadingResults = true;
+    this.seedService
+      .seedEquities(new SeedEquityDto(this.seedEquityForm.value))
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.dialogRef.close({
+            status: DialogResponseStatus.Success,
+            message: `${this.seedEquityForm.value.bondCount} Equities créé avec succès`,
+          });
+        },
+        (err) => {
+          this.errors = err;
+          this.isLoadingResults = false;
+        },
+        () => {
+          this.isLoadingResults = false;
+        }
+      );
+  }
+
+  ngOnDestroy(): void {
+    this._destroyed$.next();
+    this._destroyed$.complete();
+  }
+}

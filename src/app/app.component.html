@@ -14,15 +14,16 @@
     />
 
     <div class="spacer"></div>
-    <app-header ></app-header>
+    <app-header></app-header>
     <!-- <app-header *ngIf="currentUser != null && currentUser?.claims?.length > 0"></app-header> -->
     <div class="spacer"></div>
-      <!-- <mat-chip-list>
+    <!-- <mat-chip-list>
         <mat-chip>
           <mat-icon>public</mat-icon> Official website
         </mat-chip>
       </mat-chip-list> -->
     <!-- [matMenuTriggerFor]="auth" -->
+
     <button
       mat-icon-button
       (click)="authenticate()"
@@ -33,18 +34,23 @@
     <button mat-icon-button [matMenuTriggerFor]="auth" *ngIf="currentUser">
       <mat-icon>person_outline</mat-icon>
     </button>
+
     <mat-menu #auth="matMenu">
       <div class="lead user-card">
         <mat-icon class="user-icon">account_circle</mat-icon>
-        <span class="user-name">{{currentUser?.firstName + " " + currentUser?.lastName}}</span>
-        <span class="user-email">{{currentUser?.email || 'email@gmail.com'}}</span>
+        <span class="user-name">{{
+          currentUser?.firstName + " " + currentUser?.lastName
+        }}</span>
+        <span class="user-email">{{
+          currentUser?.email || "email@gmail.com"
+        }}</span>
       </div>
-      <button mat-menu-item (click)="changePassword()" *ngIf="!currentUser?.AD" >
+      <button mat-menu-item (click)="changePassword()" *ngIf="!currentUser?.AD">
         <mat-icon>vpn_key</mat-icon>
         <span>Change password</span>
       </button>
       <mat-divider></mat-divider>
-      <button mat-menu-item (click)="showProfil()" >
+      <button mat-menu-item (click)="showProfil()">
         <mat-icon>person</mat-icon>
         <span>Profile</span>
       </button>
@@ -76,7 +82,12 @@
       Retour
     </button> -->
 
-    <span class="sidebar-footer">Copyright &copy; <a href="https://www.cdgcapital.ma" style="color: white;" target="_blank">CDG Capital</a></span>
+    <span class="sidebar-footer"
+      >Copyright &copy;
+      <a href="https://www.cdgcapital.ma" style="color: white;" target="_blank"
+        >CDG Capital</a
+      ></span
+    >
     <div class="responsive-menu">
       <app-header></app-header>
     </div>

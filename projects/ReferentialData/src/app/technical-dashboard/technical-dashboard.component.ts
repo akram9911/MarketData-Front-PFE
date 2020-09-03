@@ -1,0 +1,133 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { GeneralInfoErrorService } from '../home/services/general-info-error.service';
+import { MatPaginator, MatSort, PageEvent, MatDialog, MatSnackBar, MatTableDataSource } from '@angular/material';
+import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
+import { Title } from '@angular/platform-browser';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { HttpHeaders } from '@angular/common/http';
+import { GeneralInfoError } from '../home/models/general-info-error.model';
+import { DetailsComponent } from './dialogs/details/details.component';
+
+@Component({
+  selector: 'app-technical-dashboard',
+  templateUrl: './technical-dashboard.component.html',
+  styleUrls: ['./technical-dashboard.component.scss']
+})
+export class TechnicalDashboardComponent implements OnInit {
+
+  title = "Technical Dashboard";
+  /**
+   * Mat Table DataSource
+   */
+  listData;
+  /**
+   * Spinner running boolean flag
+   */
+  isLoadingResults: boolean = true;
+  /**
+   * Empty data boolean flag
+   */
+  isEmptyResults: boolean = false;
+  /**
+   * Displayed columns in the MAT Table
+   */
+  displayedColumns: string[] = ["DataSourceType", "Type", "Description","Operations"];
+
+  /**
+   * Paginator view child
+   */
+  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
+  /**
+   * Sort view child
+   */
+  @ViewChild(MatSort, { static: true }) sort: MatSort;
+  length = 0;
+  pageSize = DEFAULT_PAGE_SIZE;
+  pageSizeOptions: number[] = [10, 25, 100, 1000];
+  pageEvent: PageEvent;
+
+  expanded : boolean = false;
+
+  constructor(private generalInfoErrorService : GeneralInfoErrorService,
+    private titleService: Title,
+    private dialog: MatDialog,
+    private snackBarNotification: MatSnackBar,
+    private _sss: SidebarStateService) { }
+
+  ngOnInit(): void {
+    this.titleService.setTitle("CDG Capital - " + this.title);
+    this.getPagedList(null);
+    this._sss.setIsNavDisabled(false)
+  }
+
+  /**
+   * Get paginated result set of BAM Curve.
+   * @param event
+   */
+  getPagedList(event?: PageEvent) {
+    this.isLoadingResults = true;
+    if (event != null) {
+      this.pageSize = event.pageSize;
+    }
+    this.generalInfoErrorService
+    .GetPagedList(this.pageIndex(), this.pageSize)
+    .subscribe(
+      res => {
+        this.isEmptyResults = false;
+        this.listData = new MatTableDataSource<GeneralInfoError>(res.body);
+        this.listData.sort = this.sort;
+        this.isLoadingResults = false;
+        this.updateLength(res.headers);
+      },
+      err => {
+        this.listData = new MatTableDataSource([]);
+        this.isEmptyResults = true;
+        this.isLoadingResults = false;
+      }
+    );
+    return event;
+  }
+
+  /**
+   * update the count of the total list (for pagination usage)
+   * @param headers
+   */
+  private updateLength(headers: HttpHeaders) {
+    if (headers.has("X-Total-Count-Found")) {
+      this.length = Number(headers.get("X-Total-Count-Found"));
+    } else {
+      this.generalInfoErrorService.Count().subscribe(data => {
+        this.length = data;
+      });
+
+    }
+  }
+
+  /**
+   * Update the pagination current index
+   */
+  private pageIndex(): number {
+    if (this.paginator.pageIndex != null) {
+      return this.paginator.pageIndex + 1;
+    }
+    return 1;
+  }
+
+  /**
+   * Details Dialog
+   * @param element
+   */
+  Details(element: GeneralInfoError) {
+    const dialogRef = this.dialog.open(DetailsComponent, {
+      data: element,
+      width: "70%"
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result === 1) {
+        this.getPagedList(null);
+      }
+    });
+  }
+
+}

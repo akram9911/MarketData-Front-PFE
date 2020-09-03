@@ -71,12 +71,12 @@ import { ServerValidation } from "../../../corporate-action/dialogs/add/add.comp
 import { BondDto, BondDtoDefaultValues } from "../../models/bond-dto.model";
 import { CashflowService } from "../../services/cashflow.service";
 import { merge, forkJoin, Observable, of } from "rxjs";
-import { map, every, mergeAll, concatAll } from "rxjs/operators";
+import { map, every, mergeAll, concatAll, startWith } from "rxjs/operators";
 import {
   BondCashFlows,
   BondCashFlowsDto
 } from "../../models/bond-cashflow.model";
-import { flattenObject } from "src/app/core/common/helpers/helpers";
+import { flattenObject, SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { BondService } from "../../services/bond.service";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { BondOptionService } from "../../services/bond-option.service";
@@ -402,7 +402,22 @@ export class EditComponent implements OnInit {
       this.bondSubClasses = res;
     });
     this._issuerService.GetAll().subscribe(res => {
-      this.issuers = res;
+      this.issuers = res.sort(SORTSTRING);
+      this.filteredIssuers = this.searchIssuerControl.valueChanges.pipe(
+        startWith(""),
+        map(value => this._filterIssuers(value))
+      );
+      this.searchIssuerControl.patchValue(
+        this.issuers.find(
+          x => x.ShortName == BondDtoDefaultValues.get("IssuerID")
+        )
+      );
+      //This is redundant just for the sake of kepping the integrity of the general form group, it has nothing todo with the form value, because the the issuer ID is taken from the autocomplete form control.
+      this._generalGroup.patchValue({
+        IssuerID: this.issuers.find(
+          x => x.ShortName == BondDtoDefaultValues.get("IssuerID")
+        ).ID
+      });
     });
     this._guarantorService.GetAll().subscribe(res => {
       this.guarantors = res;
@@ -1138,4 +1153,6 @@ export class EditComponent implements OnInit {
   flattenErrors(obj) {
     return Object.keys(obj).map(x => obj[x]);
   }
+
+
 }

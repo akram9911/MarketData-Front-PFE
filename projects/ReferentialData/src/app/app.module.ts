@@ -70,6 +70,13 @@ import { DeleteComponent as DefaultValueDeleteComponent } from "./configuration/
 import { AuditComponent as DefaultValueAuditComponent } from "./configuration/default-values/dialogs/audit/audit.component";
 import { HelpComponent } from './help/help.component';
 import { ImportComponent } from './import/import.component';
+import { SeedComponent } from './seed/seed.component';
+import { SeedBondsComponent } from './seed/dialogs/seed-bonds/seed-bonds.component';
+import { MAT_DATE_LOCALE } from '@angular/material';
+import { SeedEquityComponent } from './seed/dialogs/seed-equity/seed-equity.component';
+import { SeedCorpActionComponent } from './seed/dialogs/seed-corp-action/seed-corp-action.component';
+import { TechnicalDashboardComponent } from './technical-dashboard/technical-dashboard.component';
+import { DetailsComponent } from './technical-dashboard/dialogs/details/details.component';
 
 @NgModule({
   declarations: [
@@ -123,7 +130,13 @@ import { ImportComponent } from './import/import.component';
     DefaultValueDeleteComponent,
     DefaultValueAuditComponent,
     HelpComponent,
-    ImportComponent
+    ImportComponent,
+    SeedComponent,
+    SeedBondsComponent,
+    SeedEquityComponent,
+    SeedCorpActionComponent,
+    TechnicalDashboardComponent,
+    DetailsComponent
   ],
   imports: [BrowserModule, AppRoutingModule, CoreModule],
   bootstrap: [AppComponent],
@@ -167,7 +180,10 @@ import { ImportComponent } from './import/import.component';
     DefaultValueDeleteComponent,
     DefaultValueAuditComponent
   ],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  providers : [
+    //{provide: MAT_DATE_LOCALE, useValue: 'fr-FR'},
+  ]
 })
 export class AppModule {}
 

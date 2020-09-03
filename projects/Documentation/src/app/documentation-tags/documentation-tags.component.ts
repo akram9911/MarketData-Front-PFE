@@ -119,6 +119,10 @@ export class DocumentationTagsComponent extends BasicCRUDComponent {
       }
     );
   }
+
+  /**
+   * Add Dialog
+   */
   Add() {
     super.Dialog(
       { title: this.title },
@@ -130,5 +134,4 @@ export class DocumentationTagsComponent extends BasicCRUDComponent {
       }
     );
   }
-
 }
