@@ -298,7 +298,7 @@
           Ex Date
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
-          {{ element.ExDate | date: "dd/MM/yyyy HH:mm:ss" }}</mat-cell
+          {{ element.ExDate | date: "dd/MM/yyyy" }}</mat-cell
         >
       </ng-container>
       <ng-container matColumnDef="RecordDate">
@@ -306,7 +306,7 @@
           Record Date
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
-          {{ element.RecordDate | date: "dd/MM/yyyy HH:mm:ss" }}</mat-cell
+          {{ element.RecordDate | date: "dd/MM/yyyy" }}</mat-cell
         >
       </ng-container>
       <ng-container matColumnDef="PaymentDate">
@@ -314,7 +314,7 @@
           Payment Date
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
-          {{ element.PaymentDate | date: "dd/MM/yyyy HH:mm:ss" }}</mat-cell
+          {{ element.PaymentDate | date: "dd/MM/yyyy" }}</mat-cell
         >
       </ng-container>
       <ng-container matColumnDef="Price">
