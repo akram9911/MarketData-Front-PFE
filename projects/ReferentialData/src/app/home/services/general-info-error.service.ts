@@ -46,6 +46,6 @@ export class GeneralInfoErrorService extends ApiService<GeneralInfoError> {
     .append("startDate", this.formatDate(model.startDate))
     .append("endDate", this.formatDate(model.endDate))
     .append("errorTypes", String(model.errorTypes));
-    return super.getAnyList(Routes.api_gie_prefix + CommonRoutes.api_search_suffix);
+    return super.getAnyList(Routes.api_gie_prefix + CommonRoutes.api_search_suffix, params);
   }
 }

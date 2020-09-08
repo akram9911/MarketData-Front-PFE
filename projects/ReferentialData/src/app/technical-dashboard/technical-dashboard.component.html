@@ -18,12 +18,68 @@
     >
       <mat-icon>search</mat-icon>
     </button>
-
-
   </div>
   <mat-accordion>
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
-      Search
+      <br />
+      <div class="row">
+        <mat-form-field class="col-6">
+          <input
+            matInput
+            [matDatepicker]="startDate"
+            (focus)="startDate.open()"
+            placeholder="Start Date"
+            name="startDate"
+            [(ngModel)]="searchCriteria.startDate"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="startDate"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #startDate></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field class="col-6">
+          <input
+            matInput
+            [matDatepicker]="endDate"
+            (focus)="endDate.open()"
+            placeholder="End Date"
+            name="endDate"
+            [(ngModel)]="searchCriteria.endDate"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="endDate"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #endDate></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field class="col-12">
+          <mat-select
+            placeholder="Swift Code"
+            [(ngModel)]="searchCriteria.errorTypes"
+          >
+            <mat-option
+              *ngFor="let c of errorTypesEnum | keyvalue"
+              [value]="c.key"
+              >{{ c.value }}</mat-option
+            >
+          </mat-select></mat-form-field
+        >
+      </div>
+      <div class="row">
+        <div class="col">
+          <button
+            mat-flat-button
+            class="float-right"
+            color="primary"
+            (click)="applySearchCriteria()"
+          >
+            <mat-icon>search</mat-icon> Search
+          </button>
+        </div>
+      </div>
     </mat-expansion-panel>
   </mat-accordion>
 
@@ -78,13 +134,13 @@
             >
               <mat-icon>dehaze</mat-icon>
             </button>
-
           </div>
-
         </mat-cell>
       </ng-container>
 
-      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
 
       <mat-row
         *matRowDef="let row; columns: displayedColumns"
