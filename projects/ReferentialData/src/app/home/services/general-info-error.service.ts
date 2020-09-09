@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from 'src/app/core/services/api.service';
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpResponse, HttpParams } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 import { environment } from 'src/environments/environment';
 import { GeneralInfoError } from '../models/general-info-error.model';
 import { Observable } from 'rxjs';
 import * as Routes from '../../common/routes';
 import * as CommonRoutes from 'src/app/core/common/routes';
+import { GenerlaInfoErrorSearchCriteria } from '../models/search/general-error-search-criteria.model';
 
 @Injectable({
   providedIn: 'root'
@@ -38,5 +39,13 @@ export class GeneralInfoErrorService extends ApiService<GeneralInfoError> {
 
   public Count(): Observable<number> {
     return super.count(Routes.api_gie_prefix + CommonRoutes.api_count_suffix);
+  }
+
+  public Search(model : GenerlaInfoErrorSearchCriteria): Observable<GeneralInfoError[]> {
+    const params = new HttpParams()
+    .append("startDate", this.formatDate(model.startDate))
+    .append("endDate", this.formatDate(model.endDate))
+    .append("errorTypes", String(model.errorTypes));
+    return super.getAnyList(Routes.api_gie_prefix + CommonRoutes.api_search_suffix, params);
   }
 }

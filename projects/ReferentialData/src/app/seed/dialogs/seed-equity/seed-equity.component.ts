@@ -63,6 +63,10 @@ export class SeedEquityComponent implements OnInit {
       );
   }
 
+  onNoClick(){
+    this.dialogRef.close();
+  }
+
   ngOnDestroy(): void {
     this._destroyed$.next();
     this._destroyed$.complete();

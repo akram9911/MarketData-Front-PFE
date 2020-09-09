@@ -1,20 +1,30 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { GeneralInfoErrorService } from '../home/services/general-info-error.service';
-import { MatPaginator, MatSort, PageEvent, MatDialog, MatSnackBar, MatTableDataSource } from '@angular/material';
-import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
-import { Title } from '@angular/platform-browser';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { HttpHeaders } from '@angular/common/http';
-import { GeneralInfoError } from '../home/models/general-info-error.model';
-import { DetailsComponent } from './dialogs/details/details.component';
+import { Component, OnInit, ViewChild } from "@angular/core";
+import { GeneralInfoErrorService } from "../home/services/general-info-error.service";
+import {
+  MatPaginator,
+  MatSort,
+  PageEvent,
+  MatDialog,
+  MatSnackBar,
+  MatTableDataSource,
+} from "@angular/material";
+import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
+import { Title } from "@angular/platform-browser";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { HttpHeaders } from "@angular/common/http";
+import { GeneralInfoError } from "../home/models/general-info-error.model";
+import { DetailsComponent } from "./dialogs/details/details.component";
+import {
+  GenerlaInfoErrorSearchCriteria,
+  ErrorTypes,
+} from "../home/models/search/general-error-search-criteria.model";
 
 @Component({
-  selector: 'app-technical-dashboard',
-  templateUrl: './technical-dashboard.component.html',
-  styleUrls: ['./technical-dashboard.component.scss']
+  selector: "app-technical-dashboard",
+  templateUrl: "./technical-dashboard.component.html",
+  styleUrls: ["./technical-dashboard.component.scss"],
 })
 export class TechnicalDashboardComponent implements OnInit {
-
   title = "Technical Dashboard";
   /**
    * Mat Table DataSource
@@ -31,7 +41,12 @@ export class TechnicalDashboardComponent implements OnInit {
   /**
    * Displayed columns in the MAT Table
    */
-  displayedColumns: string[] = ["DataSourceType", "Type", "Description","Operations"];
+  displayedColumns: string[] = [
+    "DataSourceType",
+    "Type",
+    "Description",
+    "Operations",
+  ];
 
   /**
    * Paginator view child
@@ -46,18 +61,24 @@ export class TechnicalDashboardComponent implements OnInit {
   pageSizeOptions: number[] = [10, 25, 100, 1000];
   pageEvent: PageEvent;
 
-  expanded : boolean = false;
+  expanded: boolean = false;
 
-  constructor(private generalInfoErrorService : GeneralInfoErrorService,
+  searchCriteria: GenerlaInfoErrorSearchCriteria = new GenerlaInfoErrorSearchCriteria();
+  errorTypesEnum = ErrorTypes;
+
+  constructor(
+    private generalInfoErrorService: GeneralInfoErrorService,
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private _sss: SidebarStateService) { }
+    private _sss: SidebarStateService
+  ) {}
 
   ngOnInit(): void {
     this.titleService.setTitle("CDG Capital - " + this.title);
     this.getPagedList(null);
-    this._sss.setIsNavDisabled(false)
+    this.initCriteria();
+    this._sss.setIsNavDisabled(false);
   }
 
   /**
@@ -70,21 +91,21 @@ export class TechnicalDashboardComponent implements OnInit {
       this.pageSize = event.pageSize;
     }
     this.generalInfoErrorService
-    .GetPagedList(this.pageIndex(), this.pageSize)
-    .subscribe(
-      res => {
-        this.isEmptyResults = false;
-        this.listData = new MatTableDataSource<GeneralInfoError>(res.body);
-        this.listData.sort = this.sort;
-        this.isLoadingResults = false;
-        this.updateLength(res.headers);
-      },
-      err => {
-        this.listData = new MatTableDataSource([]);
-        this.isEmptyResults = true;
-        this.isLoadingResults = false;
-      }
-    );
+      .GetPagedList(this.pageIndex(), this.pageSize)
+      .subscribe(
+        (res) => {
+          this.isEmptyResults = false;
+          this.listData = new MatTableDataSource<GeneralInfoError>(res.body);
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+          this.updateLength(res.headers);
+        },
+        (err) => {
+          this.listData = new MatTableDataSource([]);
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
     return event;
   }
 
@@ -96,10 +117,9 @@ export class TechnicalDashboardComponent implements OnInit {
     if (headers.has("X-Total-Count-Found")) {
       this.length = Number(headers.get("X-Total-Count-Found"));
     } else {
-      this.generalInfoErrorService.Count().subscribe(data => {
+      this.generalInfoErrorService.Count().subscribe((data) => {
         this.length = data;
       });
-
     }
   }
 
@@ -113,6 +133,29 @@ export class TechnicalDashboardComponent implements OnInit {
     return 1;
   }
 
+  initCriteria() : void {
+    this.searchCriteria.startDate = new Date();
+    this.searchCriteria.endDate = new Date();
+  }
+
+  applySearchCriteria(): void {
+    this.isLoadingResults = true;
+    this.generalInfoErrorService.Search(this.searchCriteria).subscribe(
+      (res) => {
+        this.isEmptyResults = false;
+        this.listData = new MatTableDataSource(res);
+        this.listData.sort = this.sort;
+        this.isLoadingResults = false;
+        this.length = res.length;
+      },
+      (err) => {
+        this.listData = new MatTableDataSource([]);
+        this.isEmptyResults = true;
+        this.isLoadingResults = false;
+      }
+    );
+  }
+
   /**
    * Details Dialog
    * @param element
@@ -120,14 +163,13 @@ export class TechnicalDashboardComponent implements OnInit {
   Details(element: GeneralInfoError) {
     const dialogRef = this.dialog.open(DetailsComponent, {
       data: element,
-      width: "70%"
+      width: "70%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
       }
     });
   }
-
 }
