@@ -18,6 +18,7 @@ import {
   GenerlaInfoErrorSearchCriteria,
   ErrorTypes,
 } from "../home/models/search/general-error-search-criteria.model";
+import * as moment from "moment";
 
 @Component({
   selector: "app-technical-dashboard",
@@ -66,6 +67,8 @@ export class TechnicalDashboardComponent implements OnInit {
   searchCriteria: GenerlaInfoErrorSearchCriteria = new GenerlaInfoErrorSearchCriteria();
   errorTypesEnum = ErrorTypes;
 
+  ErrorsCount = [];
+
   constructor(
     private generalInfoErrorService: GeneralInfoErrorService,
     private titleService: Title,
@@ -77,12 +80,13 @@ export class TechnicalDashboardComponent implements OnInit {
   ngOnInit(): void {
     this.titleService.setTitle("CDG Capital - " + this.title);
     this.getPagedList(null);
+    this.getTodayStats();
     this.initCriteria();
     this._sss.setIsNavDisabled(false);
   }
 
   /**
-   * Get paginated result set of BAM Curve.
+   * Get paginated result set
    * @param event
    */
   getPagedList(event?: PageEvent) {
@@ -109,6 +113,35 @@ export class TechnicalDashboardComponent implements OnInit {
     return event;
   }
 
+  getTodayStats(): void {
+    this.ErrorsCount = []
+    Object.keys(ErrorTypes).filter((key) => {
+      if(!isNaN(Number(ErrorTypes[key]))){
+        this.generalInfoErrorService
+        .Search({
+          startDate: moment()
+            .set("hour", 0)
+            .set("minute", 0)
+            .set("second", 0)
+            .toDate(),
+          endDate: moment()
+            .set("hour", 23)
+            .set("minute", 59)
+            .set("second", 59)
+            .toDate(),
+          errorTypes: ErrorTypes[key],
+        })
+        .subscribe((res) => {
+          this.ErrorsCount.push([key, res.length])
+        },err => {
+          this.ErrorsCount.push([key, 0])
+
+        });
+      }
+
+    });
+  }
+
   /**
    * update the count of the total list (for pagination usage)
    * @param headers
@@ -133,7 +166,7 @@ export class TechnicalDashboardComponent implements OnInit {
     return 1;
   }
 
-  initCriteria() : void {
+  initCriteria(): void {
     this.searchCriteria.startDate = new Date();
     this.searchCriteria.endDate = new Date();
   }

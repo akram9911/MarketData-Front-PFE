@@ -1,90 +1,26 @@
-<div>
+<div class="dashboard-container">
   <mat-progress-bar
     mode="indeterminate"
     color="primary"
     *ngIf="isLoadingResults"
   ></mat-progress-bar>
-  <mat-toolbar class="head-banner-controls">
+  <div class="header-area">
     <h3>{{ title }}</h3>
-    <span class="spacer"></span>
-  </mat-toolbar>
-  <div class="head-banner"></div>
-  <div class="actions-banner">
-    <button
-      mat-fab
-      class="add-button"
-      matTooltip="Filter"
-      (click)="expanded = !expanded"
-    >
-      <mat-icon>search</mat-icon>
-    </button>
+    <div class="row kpis">
+      <div class="col-2" *ngFor="let item of ErrorsCount" style="margin-bottom: 10px;">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>{{item[1]}}</mat-card-title>
+            <mat-card-subtitle style="font-size: x-small;">{{item[0]}}</mat-card-subtitle>
+          </mat-card-header>
+        </mat-card>
+      </div>
+    </div>
   </div>
-  <mat-accordion>
-    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
-      <br />
-      <div class="row">
-        <mat-form-field class="col-6">
-          <input
-            matInput
-            [matDatepicker]="startDate"
-            (focus)="startDate.open()"
-            placeholder="Start Date"
-            name="startDate"
-            [(ngModel)]="searchCriteria.startDate"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="startDate"
-          ></mat-datepicker-toggle>
-          <mat-datepicker #startDate></mat-datepicker>
-        </mat-form-field>
-        <mat-form-field class="col-6">
-          <input
-            matInput
-            [matDatepicker]="endDate"
-            (focus)="endDate.open()"
-            placeholder="End Date"
-            name="endDate"
-            [(ngModel)]="searchCriteria.endDate"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="endDate"
-          ></mat-datepicker-toggle>
-          <mat-datepicker #endDate></mat-datepicker>
-        </mat-form-field>
-      </div>
-      <div class="row">
-        <mat-form-field class="col-12">
-          <mat-select
-            placeholder="Swift Code"
-            [(ngModel)]="searchCriteria.errorTypes"
-          >
-            <mat-option
-              *ngFor="let c of errorTypesEnum | keyvalue"
-              [value]="c.key"
-              >{{ c.value }}</mat-option
-            >
-          </mat-select></mat-form-field
-        >
-      </div>
-      <div class="row">
-        <div class="col">
-          <button
-            mat-flat-button
-            class="float-right"
-            color="primary"
-            (click)="applySearchCriteria()"
-          >
-            <mat-icon>search</mat-icon> Search
-          </button>
-        </div>
-      </div>
-    </mat-expansion-panel>
-  </mat-accordion>
-
-  <div class="mat-elevation-z8 table-area">
-    <mat-table
+  <div class="row content-area">
+    <div class="col-12">
+      <h3 class="lead"></h3>
+      <mat-table
       mat-table
       matTableExporter
       [dataSource]="listData"
@@ -162,5 +98,8 @@
       (page)="pageEvent = getPagedList($event)"
       showFirstLastButtons
     ></mat-paginator>
+    </div>
   </div>
+
+
 </div>
