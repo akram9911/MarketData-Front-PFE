@@ -21,25 +21,25 @@ import {
   OptionStyle,
   Settlement,
   Indexation,
-  Mode
+  Mode,
 } from "../../../common/models/common-models.model";
 import {
   ReferenceDateMap,
   IrregularCouponMap,
   CouponMethodMap,
-  OptionTypes
+  OptionTypes,
 } from "../../../common/enums/common-eums.enum";
 import {
   FormGroup,
   FormBuilder,
   Validators,
   FormArray,
-  FormControl
+  FormControl,
 } from "@angular/forms";
 import {
   MatDialogRef,
   MAT_DIALOG_DATA,
-  MatTableDataSource
+  MatTableDataSource,
 } from "@angular/material";
 import {
   AssetClassesService,
@@ -59,22 +59,29 @@ import {
   OptionStylesService,
   SettlementsService,
   IndexationsService,
-  ModesService
+  ModesService,
 } from "../../../basic/services/basic.service";
 import {
   EntityService,
   IssuerService,
   CentralizingAgentService,
-  GuarantorService
+  GuarantorService,
 } from "../../../entities/services/entity.service";
 import { ServerValidation } from "../../../corporate-action/dialogs/add/add.component";
 import { BondDto, BondDtoDefaultValues } from "../../models/bond-dto.model";
 import { CashflowService } from "../../services/cashflow.service";
 import { merge, forkJoin, Observable, of } from "rxjs";
-import { map, every, mergeAll, concatAll, startWith } from "rxjs/operators";
+import {
+  map,
+  every,
+  mergeAll,
+  concatAll,
+  startWith,
+  takeUntil,
+} from "rxjs/operators";
 import {
   BondCashFlows,
-  BondCashFlowsDto
+  BondCashFlowsDto,
 } from "../../models/bond-cashflow.model";
 import { flattenObject, SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { BondService } from "../../services/bond.service";
@@ -82,14 +89,15 @@ import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { BondOptionService } from "../../services/bond-option.service";
 import {
   BondEuropeanOptionDto,
-  BondEuropeanOption
+  BondEuropeanOption,
 } from "../../models/bond-european-option.model";
 import { BondConvertibilityOptionService } from "../../services/bond-convertibility-option.service";
 import {
   BondConvertibilityOptions,
-  BondConvertibilityOptionsDto
+  BondConvertibilityOptionsDto,
 } from "../../models/bond-convertibility-options.model";
 import { BasicModel } from "../../../common/models/basic-model.model";
+import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 
 @Component({
   selector: "app-edit",
@@ -98,11 +106,11 @@ import { BasicModel } from "../../../common/models/basic-model.model";
   providers: [
     {
       provide: STEPPER_GLOBAL_OPTIONS,
-      useValue: { showError: true }
-    }
-  ]
+      useValue: { showError: true },
+    },
+  ],
 })
-export class EditComponent implements OnInit {
+export class EditComponent extends TerminateComponent implements OnInit {
   //Lists for general step
   assetClasses: AssetClass[] = [];
   bondSubClasses: BondSubClass[] = [];
@@ -194,7 +202,9 @@ export class EditComponent implements OnInit {
     private _modeService: ModesService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
-  ) {}
+  ) {
+    super();
+  }
 
   ngOnInit() {
     this.editedBond = new Bond();
@@ -220,7 +230,7 @@ export class EditComponent implements OnInit {
       GuarantorID: ["", [Validators.required, ServerValidation]],
       Collateral: ["", [ServerValidation]],
       CentralizingAgentID: ["", [Validators.required, ServerValidation]],
-      IsDematerialized: [false, [Validators.required, ServerValidation]]
+      IsDematerialized: [false, [Validators.required, ServerValidation]],
     });
     this._emissionGroup = this._fb.group({
       IssueDate: ["", [Validators.required, ServerValidation]],
@@ -231,7 +241,7 @@ export class EditComponent implements OnInit {
       IssuedQuantity: [0, [Validators.required, ServerValidation]],
       SpreadAtIssueDate: [0, [Validators.required, ServerValidation]],
       IssuePrice: [0, [Validators.required, ServerValidation]],
-      CountryID: ["", [Validators.required, ServerValidation]]
+      CountryID: ["", [Validators.required, ServerValidation]],
     });
     this._couponGroup = this._fb.group({
       CouponFrequencyID: ["", [Validators.required, ServerValidation]],
@@ -240,20 +250,20 @@ export class EditComponent implements OnInit {
       InterestAdjustment: [false, [ServerValidation]],
       ReferenceDate: [
         BondDtoDefaultValues.get("ReferenceDate"),
-        [Validators.required, ServerValidation]
+        [Validators.required, ServerValidation],
       ],
       IrregularCoupon: [
         BondDtoDefaultValues.get("IrregularCoupon"),
-        [Validators.required, ServerValidation]
+        [Validators.required, ServerValidation],
       ],
       InterestStartDate: ["", [ServerValidation]],
       CouponMethod: [
         BondDtoDefaultValues.get("CouponMethod"),
-        [Validators.required, ServerValidation]
+        [Validators.required, ServerValidation],
       ],
       AmortizationModeID: ["", [Validators.required, ServerValidation]],
       AmortizationFrequencyID: ["", [Validators.required, ServerValidation]],
-      FirstRedemptionDate: ["", [ServerValidation]]
+      FirstRedemptionDate: ["", [ServerValidation]],
     });
     this._conventionsGroup = this._fb.group({
       CalendarID: ["", [Validators.required, ServerValidation]],
@@ -269,16 +279,16 @@ export class EditComponent implements OnInit {
       NumberExDvdDays: [0, [Validators.required, ServerValidation]],
       TypeOfExDvdDaysID: ["", [ServerValidation]],
       PaymentLag: [0, [Validators.required, ServerValidation]],
-      TypeOfPaymentLagDaysID: ["", [ServerValidation]]
+      TypeOfPaymentLagDaysID: ["", [ServerValidation]],
     });
     this._optionaliteGroup = this._fb.group({
       IsCallable: [false, [Validators.required, ServerValidation]],
       IsPuttable: [false, [Validators.required, ServerValidation]],
-      DynamicBondOptions: this._fb.array([])
+      DynamicBondOptions: this._fb.array([]),
     });
     this._convertibiliteGroup = this._fb.group({
       IsConvertible: [false, [Validators.required, ServerValidation]],
-      DynamicBondConvertibilityOptions: this._fb.array([])
+      DynamicBondConvertibilityOptions: this._fb.array([]),
     });
 
     this._editForm = this._fb.group({
@@ -288,191 +298,264 @@ export class EditComponent implements OnInit {
       conventions: this._conventionsGroup,
       optionalite: this._optionaliteGroup,
       convertibilite: this._convertibiliteGroup,
-      DynamicCashflows: this._fb.array([])
+      DynamicCashflows: this._fb.array([]),
     });
     this.patchForm();
   }
 
   patchForm() {
-    this._bondService.GetById(this.data.ID).subscribe(bond => {
-      this.editedBond = bond;
-      this.searchIssuerControl.patchValue(
-        bond.Issuer
-      )
-      this._generalGroup.patchValue({
-        Isin: bond.Isin,
-        AssetClassID: bond.AssetClassID,
-        BondSubClassID: bond.BondSubClassID,
-        FpctActif: bond.FpctActif,
-        Name: bond.Name,
-        IssuerID: bond.IssuerID,//unused but needed for step validation
-        CurrencyID: bond.CurrencyID,
-        SectorID: bond.SectorID,
-        FormID: bond.FormID,
-        Quotation: bond.Quotation,
-        ExchangeID: bond.ExchangeID,
-        SeniorityID: bond.SeniorityID,
-        Guaranty: bond.Guaranty,
-        GuarantorID: bond.GuarantorID,
-        Collateral: bond.Collateral,
-        CentralizingAgentID: bond.CentralizingAgentID,
-        IsDematerialized: bond.IsDematerialized
-      });
-
-      this._emissionGroup.patchValue({
-        IssueDate: bond.IssueDate,
-        MaturityDate: bond.MaturityDate,
-        IsPerpetual: bond.IsPerpetual,
-        FaceValue: bond.FaceValue,
-        IssuedAmmount: bond.IssuedAmmount,
-        IssuedQuantity: bond.IssuedQuantity,
-        SpreadAtIssueDate: bond.SpreadAtIssueDate,
-        IssuePrice: bond.IssuePrice,
-        CountryID: bond.CountryID
-      });
-
-      this._couponGroup.patchValue({
-        CouponFrequencyID: bond.CouponFrequencyID,
-        CouponRate: bond.CouponRate,
-        IsFloating: bond.IsFloating,
-        InterestAdjustment: bond.InterestAdjustment,
-        ReferenceDate: bond.ReferenceDate,
-        IrregularCoupon: bond.IrregularCoupon,
-        InterestStartDate: bond.InterestStartDate,
-        CouponMethod: bond.CouponMethod,
-        AmortizationModeID: bond.AmortizationModeID,
-        AmortizationFrequencyID: bond.AmortizationFrequencyID,
-        FirstRedemptionDate: bond.FirstRedemptionDate
-      });
-
-      this._conventionsGroup.patchValue({
-        CalendarID: bond.CalendarID,
-        MaturityDateRollingID: bond.MaturityDateRollingID,
-        DayCountID: bond.DayCountID,
-        DateRollingID: bond.DateRollingID,
-        AccruedDayCountID: bond.AccruedDayCountID,
-        CouponRounding: bond.CouponRounding,
-        AccruedRounding: bond.AccruedRounding,
-        AmortizationRounding: bond.AmortizationRounding,
-        PriceRounding: bond.PriceRounding,
-        HasExDividend: bond.HasExDividend,
-        NumberExDvdDays: bond.NumberExDvdDays,
-        TypeOfExDvdDaysID: bond.TypeOfExDvdDaysID,
-        PaymentLag: bond.PaymentLag,
-        TypeOfPaymentLagDaysID: bond.TypeOfPaymentLagDaysID
-      });
-
-      this._optionaliteGroup.patchValue({
-        IsCallable: bond.IsCallable,
-        IsPuttable: bond.IsPuttable
-      });
-
-      this._convertibiliteGroup.patchValue({
-        IsConvertible: bond.IsConvertible
-      });
-
-      //add optionalite
-      this._bondService.getBondOptions(bond.ID).subscribe(res => {
-        res.forEach(x => {
-          this.addBondOption(x);
+    this._bondService
+      .GetById(this.data.ID)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((bond) => {
+        this.editedBond = bond;
+        this.searchIssuerControl.patchValue(bond.Issuer);
+        this._generalGroup.patchValue({
+          Isin: bond.Isin,
+          AssetClassID: bond.AssetClassID,
+          BondSubClassID: bond.BondSubClassID,
+          FpctActif: bond.FpctActif,
+          Name: bond.Name,
+          IssuerID: bond.IssuerID, //unused but needed for step validation
+          CurrencyID: bond.CurrencyID,
+          SectorID: bond.SectorID,
+          FormID: bond.FormID,
+          Quotation: bond.Quotation,
+          ExchangeID: bond.ExchangeID,
+          SeniorityID: bond.SeniorityID,
+          Guaranty: bond.Guaranty,
+          GuarantorID: bond.GuarantorID,
+          Collateral: bond.Collateral,
+          CentralizingAgentID: bond.CentralizingAgentID,
+          IsDematerialized: bond.IsDematerialized,
         });
-      });
 
-      //add optionalite
-      this._bondService.getBondConvertibilityOptions(bond.ID).subscribe(res => {
-        res.forEach(x => {
-          this.addBondConvertibilityOption(x);
+        this._emissionGroup.patchValue({
+          IssueDate: bond.IssueDate,
+          MaturityDate: bond.MaturityDate,
+          IsPerpetual: bond.IsPerpetual,
+          FaceValue: bond.FaceValue,
+          IssuedAmmount: bond.IssuedAmmount,
+          IssuedQuantity: bond.IssuedQuantity,
+          SpreadAtIssueDate: bond.SpreadAtIssueDate,
+          IssuePrice: bond.IssuePrice,
+          CountryID: bond.CountryID,
         });
-      });
 
-      //add optionalite
-      this._bondService.getBondCashFlows(bond.ID).subscribe(res => {
-        res.forEach(x => {
-          this.addCashflow(x);
+        this._couponGroup.patchValue({
+          CouponFrequencyID: bond.CouponFrequencyID,
+          CouponRate: bond.CouponRate,
+          IsFloating: bond.IsFloating,
+          InterestAdjustment: bond.InterestAdjustment,
+          ReferenceDate: bond.ReferenceDate,
+          IrregularCoupon: bond.IrregularCoupon,
+          InterestStartDate: bond.InterestStartDate,
+          CouponMethod: bond.CouponMethod,
+          AmortizationModeID: bond.AmortizationModeID,
+          AmortizationFrequencyID: bond.AmortizationFrequencyID,
+          FirstRedemptionDate: bond.FirstRedemptionDate,
         });
+
+        this._conventionsGroup.patchValue({
+          CalendarID: bond.CalendarID,
+          MaturityDateRollingID: bond.MaturityDateRollingID,
+          DayCountID: bond.DayCountID,
+          DateRollingID: bond.DateRollingID,
+          AccruedDayCountID: bond.AccruedDayCountID,
+          CouponRounding: bond.CouponRounding,
+          AccruedRounding: bond.AccruedRounding,
+          AmortizationRounding: bond.AmortizationRounding,
+          PriceRounding: bond.PriceRounding,
+          HasExDividend: bond.HasExDividend,
+          NumberExDvdDays: bond.NumberExDvdDays,
+          TypeOfExDvdDaysID: bond.TypeOfExDvdDaysID,
+          PaymentLag: bond.PaymentLag,
+          TypeOfPaymentLagDaysID: bond.TypeOfPaymentLagDaysID,
+        });
+
+        this._optionaliteGroup.patchValue({
+          IsCallable: bond.IsCallable,
+          IsPuttable: bond.IsPuttable,
+        });
+
+        this._convertibiliteGroup.patchValue({
+          IsConvertible: bond.IsConvertible,
+        });
+
+        //add optionalite
+        this._bondService
+          .getBondOptions(bond.ID)
+          .pipe(takeUntil(this._destroyed$))
+          .subscribe((res) => {
+            res.forEach((x) => {
+              this.addBondOption(x);
+            });
+          });
+
+        //add optionalite
+        this._bondService
+          .getBondConvertibilityOptions(bond.ID)
+          .pipe(takeUntil(this._destroyed$))
+          .subscribe((res) => {
+            res.forEach((x) => {
+              this.addBondConvertibilityOption(x);
+            });
+          });
+
+        //add optionalite
+        this._bondService
+          .getBondCashFlows(bond.ID)
+          .pipe(takeUntil(this._destroyed$))
+          .subscribe((res) => {
+            res.forEach((x) => {
+              this.addCashflow(x);
+            });
+          });
       });
-    });
   }
 
   fillLists() {
-    this._assetClassService.getAll().subscribe(res => {
-      this.assetClasses = res;
-    });
-    this._bondSubClassService.getAll().subscribe(res => {
-      this.bondSubClasses = res;
-    });
-    this._issuerService.GetAll().subscribe(res => {
-      this.issuers = res.sort(SORTSTRING);
-      this.filteredIssuers = this.searchIssuerControl.valueChanges.pipe(
-        startWith(""),
-        map(value => this._filterIssuers(value))
-      );
-      this.searchIssuerControl.patchValue(
-        this.issuers.find(
-          x => x.ShortName == BondDtoDefaultValues.get("IssuerID")
-        )
-      );
-      //This is redundant just for the sake of kepping the integrity of the general form group, it has nothing todo with the form value, because the the issuer ID is taken from the autocomplete form control.
-      this._generalGroup.patchValue({
-        IssuerID: this.issuers.find(
-          x => x.ShortName == BondDtoDefaultValues.get("IssuerID")
-        ).ID
+    this._assetClassService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.assetClasses = res;
       });
-    });
-    this._guarantorService.GetAll().subscribe(res => {
-      this.guarantors = res;
-    });
-    this._centralizingAgentService.GetAll().subscribe(res => {
-      this.centralizingAgents = res;
-    });
-    this._currencyService.getAll().subscribe(res => {
-      this.currencies = res;
-    });
-    this._sectorService.getAll().subscribe(res => {
-      this.sectors = res;
-    });
-    this._formService.getAll().subscribe(res => {
-      this.forms = res;
-    });
-    this._stockExchangeService.getAll().subscribe(res => {
-      this.stockExchanges = res;
-    });
-    this._seniorityService.getAll().subscribe(res => {
-      this.seniorities = res;
-    });
-    this._countryService.getAll().subscribe(res => {
-      this.countries = res;
-    });
-    this._frequencyService.getAll().subscribe(res => {
-      this.frequencies = res;
-    });
-    this._amortizationModeService.getAll().subscribe(res => {
-      this.amortizationModes = res;
-    });
-    this._calendarService.getAll().subscribe(res => {
-      this.calendars = res;
-    });
-    this._dateRollingService.getAll().subscribe(res => {
-      this.dateRollings = res;
-    });
-    this._dayCountService.getAll().subscribe(res => {
-      this.dayCounts = res;
-    });
-    this._dayTypeService.getAll().subscribe(res => {
-      this.dayTypes = res;
-    });
-    this._optionStyleService.getAll().subscribe(res => {
-      this.optionStyles = res;
-    });
-    this._settelementService.getAll().subscribe(res => {
-      this.settelements = res;
-    });
-    this._indexationService.getAll().subscribe(res => {
-      this.indexations = res;
-    });
-    this._modeService.getAll().subscribe(res => {
-      this.modes = res;
-    });
+    this._bondSubClassService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.bondSubClasses = res;
+      });
+    this._issuerService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.issuers = res.sort(SORTSTRING);
+        this.filteredIssuers = this.searchIssuerControl.valueChanges.pipe(
+          startWith(""),
+          map((value) => this._filterIssuers(value))
+        );
+        this.searchIssuerControl.patchValue(
+          this.issuers.find(
+            (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
+          )
+        );
+        //This is redundant just for the sake of kepping the integrity of the general form group, it has nothing todo with the form value, because the the issuer ID is taken from the autocomplete form control.
+        this._generalGroup.patchValue({
+          IssuerID: this.issuers.find(
+            (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
+          ).ID,
+        });
+      });
+    this._guarantorService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.guarantors = res;
+      });
+    this._centralizingAgentService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.centralizingAgents = res;
+      });
+    this._currencyService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.currencies = res;
+      });
+    this._sectorService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.sectors = res;
+      });
+    this._formService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.forms = res;
+      });
+    this._stockExchangeService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.stockExchanges = res;
+      });
+    this._seniorityService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.seniorities = res;
+      });
+    this._countryService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.countries = res;
+      });
+    this._frequencyService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.frequencies = res;
+      });
+    this._amortizationModeService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.amortizationModes = res;
+      });
+    this._calendarService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.calendars = res;
+      });
+    this._dateRollingService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.dateRollings = res;
+      });
+    this._dayCountService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.dayCounts = res;
+      });
+    this._dayTypeService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.dayTypes = res;
+      });
+    this._optionStyleService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.optionStyles = res;
+      });
+    this._settelementService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.settelements = res;
+      });
+    this._indexationService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.indexations = res;
+      });
+    this._modeService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.modes = res;
+      });
   }
 
   //Form Array Getters
@@ -495,37 +578,37 @@ export class EditComponent implements OnInit {
         general: this._fb.group({
           OptionType: [
             V ? V.OptionType : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           StartDate: [
             V ? V.StartDate : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           EndDate: [
             V ? V.EndDate : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           Strike: [V ? V.Strike : "", [Validators.required, ServerValidation]],
           OptionStyleID: [
             V ? V.OptionStyleID : "",
-            [Validators.required, ServerValidation]
-          ]
+            [Validators.required, ServerValidation],
+          ],
         }),
         conventions: this._fb.group({
           OptionFrequencyID: [
             V ? V.OptionFrequencyID : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           DateRollingID: [
             V ? V.DateRollingID : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           NotificationPeriod: [
             V ? V.NotificationPeriod : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
-          DayTypeID: [V ? V.DayTypeID : "", [ServerValidation]]
-        })
+          DayTypeID: [V ? V.DayTypeID : "", [ServerValidation]],
+        }),
       })
     );
   }
@@ -534,7 +617,8 @@ export class EditComponent implements OnInit {
     if (this.DynamicBondOptions.value[i].ID != null) {
       this._bondOptionservice
         .Delete(this.DynamicBondOptions.value[i].ID)
-        .subscribe(res => {});
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {});
     }
     this.DynamicBondOptions.removeAt(i);
   }
@@ -546,52 +630,52 @@ export class EditComponent implements OnInit {
         general: this._fb.group({
           StartDate: [
             V ? V.StartDate : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           EndDate: [
             V ? V.EndDate : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           ConvertedSecurityAssetClassID: [
             V ? V.ConvertedSecurityAssetClassID : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           ConvertedSecurityIsin: [
             V ? V.ConvertedSecurityIsin : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           ConversionRatio: [
             V ? V.ConversionRatio : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           AccruedOnConversion: [
             V ? V.AccruedOnConversion : false,
-            [Validators.required, ServerValidation]
-          ]
+            [Validators.required, ServerValidation],
+          ],
         }),
         option: this._fb.group({
           ConversionTypeID: [
             V ? V.ConversionTypeID : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           ConversionFrequencyID: [
             V ? V.ConversionFrequencyID : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           SettlementID: [
             V ? V.SettlementID : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           DateRollingID: [
             V ? V.DateRollingID : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           NotificationPeriod: [
             V ? V.NotificationPeriod : 0,
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
-          DayTypeID: [V ? V.DayTypeID : "", [ServerValidation]]
-        })
+          DayTypeID: [V ? V.DayTypeID : "", [ServerValidation]],
+        }),
       })
     );
   }
@@ -600,7 +684,8 @@ export class EditComponent implements OnInit {
     if (this.DynamicBondConvertibilityOptions.value[i].ID != null) {
       this._bondCOptionService
         .Delete(this.DynamicBondConvertibilityOptions.value[i].ID)
-        .subscribe(res => {});
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {});
     }
     this.DynamicBondConvertibilityOptions.removeAt(i);
   }
@@ -612,32 +697,32 @@ export class EditComponent implements OnInit {
         periode_montant: this._fb.group({
           PeriodStart: [
             V ? V.PeriodStart : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           PeriodEnd: [
             V ? V.PeriodEnd : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           PaymentDate: [
             V ? V.PaymentDate : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           InterestCashFlow: [
             V ? V.InterestCashFlow : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           RedemptionCashFlow: [
             V ? V.RedemptionCashFlow : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           ReimbursedNominal: [
             V ? V.ReimbursedNominal : "",
-            [Validators.required, ServerValidation]
+            [Validators.required, ServerValidation],
           ],
           RemainingNominal: [
             V ? V.RemainingNominal : "",
-            [Validators.required, ServerValidation]
-          ]
+            [Validators.required, ServerValidation],
+          ],
         }),
         fixing_taux: this._fb.group({
           FixStart: [V ? V.FixStart : "", [ServerValidation]],
@@ -647,118 +732,126 @@ export class EditComponent implements OnInit {
           AdditiveMargin: [V ? V.AdditiveMargin : 0, [ServerValidation]],
           MultiplicativeMargin: [
             V ? V.MultiplicativeMargin : "",
-            [ServerValidation]
+            [ServerValidation],
           ],
           Cap: [V ? V.Cap : "", [ServerValidation]],
           Floor: [V ? V.Floor : "", [ServerValidation]],
           EffectiveRate: [V ? V.EffectiveRate : 0, [ServerValidation]],
-          ResetFrequencyID: [V ? V.ResetFrequencyID : "", [ServerValidation]]
-        })
+          ResetFrequencyID: [V ? V.ResetFrequencyID : "", [ServerValidation]],
+        }),
       })
     );
   }
 
   generateCashflow() {
     this.cashflowGenerationErrors = null;
-    this._cashflowService.Generate(this.getValueFromForm()).subscribe(
-      res => {
-        res.forEach(cf => {
-          cf.ID = null; //forcing it to be saved not updated
-          this.addCashflow(cf);
-        });
-      },
-      err => {
-        this.cashflowGenerationErrors = err;
-      }
-    );
+    this._cashflowService
+      .Generate(this.getValueFromForm())
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          res.forEach((cf) => {
+            cf.ID = null; //forcing it to be saved not updated
+            this.addCashflow(cf);
+          });
+        },
+        (err) => {
+          this.cashflowGenerationErrors = err;
+        }
+      );
   }
 
   deleteCashflow(i: number) {
     if (this.DynamicCashflows.value[i].ID != null) {
       this._cashflowService
         .Delete(this.DynamicCashflows.value[i].ID)
-        .subscribe(res => {});
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {});
     }
     this.DynamicCashflows.removeAt(i);
   }
 
   getValueFromCashflowForm() {
-    let vs = this.DynamicCashflows.value.map(element => {
+    let vs = this.DynamicCashflows.value.map((element) => {
       return flattenObject(element);
     });
   }
 
   submit() {
-    console.log(this.getValueFromForm());
-    this._bondService.Edit(this.data.ID, this.getValueFromForm()).subscribe(
-      res => {
-        let obs: Observable<any>[] = [];
-        this.DynamicBondOptions.value.map(x => {
-          if (x.ID != null) {
-            obs.push(
-              this._bondOptionservice.Edit(
-                x.ID,
-                this.getBondOptionsFromForm(this.data.ID, x)
-              )
-            );
-          } else {
-            obs.push(
-              this._bondOptionservice.Add(
-                this.getBondOptionsFromForm(this.data.ID, x)
-              )
-            );
-          }
-        });
+    this._bondService
+      .Edit(this.data.ID, this.getValueFromForm())
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          let obs: Observable<any>[] = [];
+          this.DynamicBondOptions.value.map((x) => {
+            if (x.ID != null) {
+              obs.push(
+                this._bondOptionservice.Edit(
+                  x.ID,
+                  this.getBondOptionsFromForm(this.data.ID, x)
+                )
+              );
+            } else {
+              obs.push(
+                this._bondOptionservice.Add(
+                  this.getBondOptionsFromForm(this.data.ID, x)
+                )
+              );
+            }
+          });
 
-        this.DynamicBondConvertibilityOptions.value.map(x => {
-          if (x.ID != null) {
-            obs.push(
-              this._bondCOptionService.Edit(
-                x.ID,
-                this.getBondConvertibilityFromForm(this.data.ID, x)
-              )
-            );
-          } else {
-            obs.push(
-              this._bondCOptionService.Add(
-                this.getBondConvertibilityFromForm(this.data.ID, x)
-              )
-            );
-          }
-        });
+          this.DynamicBondConvertibilityOptions.value.map((x) => {
+            if (x.ID != null) {
+              obs.push(
+                this._bondCOptionService.Edit(
+                  x.ID,
+                  this.getBondConvertibilityFromForm(this.data.ID, x)
+                )
+              );
+            } else {
+              obs.push(
+                this._bondCOptionService.Add(
+                  this.getBondConvertibilityFromForm(this.data.ID, x)
+                )
+              );
+            }
+          });
 
-        this.DynamicCashflows.value.map(x => {
-          if (x.ID != null) {
-            obs.push(
-              this._cashflowService.Edit(
-                x.ID,
-                this.getBondCashflowsFromForm(this.data.ID, x)
-              )
-            );
-          } else {
-            obs.push(
-              this._cashflowService.Add(
-                this.getBondCashflowsFromForm(this.data.ID, x)
-              )
-            );
-          }
-        });
+          this.DynamicCashflows.value.map((x) => {
+            if (x.ID != null) {
+              obs.push(
+                this._cashflowService.Edit(
+                  x.ID,
+                  this.getBondCashflowsFromForm(this.data.ID, x)
+                )
+              );
+            } else {
+              obs.push(
+                this._cashflowService.Add(
+                  this.getBondCashflowsFromForm(this.data.ID, x)
+                )
+              );
+            }
+          });
 
-        forkJoin(obs).subscribe(
-          res => {
-            this.updatedFlag = true;
-            this.errors = null;
-          },
-          err => {
-            this.errors = err;
-          }
-        );
-      },
-      err => {
-        this.errors = err;
-        this.matchErrorsWithFormControls();
-      }
-    );
+          forkJoin(obs)
+            .pipe(takeUntil(this._destroyed$))
+            .subscribe(
+              (res) => {
+                this.updatedFlag = true;
+                this.errors = null;
+              },
+              (err) => {
+                this.errors = err;
+              }
+            );
+        },
+        (err) => {
+          this.errors = err;
+          this.matchErrorsWithFormControls();
+        }
+      );
   }
 
   //flags to detect changes in dynamics form arrays
@@ -773,24 +866,24 @@ export class EditComponent implements OnInit {
       !this.bondCashflowsValidationchangedFlag
     ) {
       this.DynamicBondOptions.valueChanges.subscribe(
-        res => (this.bondOptionsValidationchangedFlag = true)
+        (res) => (this.bondOptionsValidationchangedFlag = true)
       );
       this.DynamicBondConvertibilityOptions.valueChanges.subscribe(
-        res => (this.bondConvertibilityOptionsValidationchangedFlag = true)
+        (res) => (this.bondConvertibilityOptionsValidationchangedFlag = true)
       );
-      this.DynamicCashflows.valueChanges.subscribe(res => {
+      this.DynamicCashflows.valueChanges.subscribe((res) => {
         this.bondCashflowsValidationchangedFlag = true;
       });
     }
 
     let bond = this.getValueFromForm();
-    this._bondService.Edit(this.editedBond.ID, bond).subscribe(res => {
+    this._bondService.Edit(this.editedBond.ID, bond).subscribe((res) => {
       bond.IsValid = validation;
 
       let obs: Observable<any>[] = [];
 
-      if (this.bondOptionsValidationchangedFlag)
-        this.DynamicBondOptions.value.map(x => {
+      if (this.bondOptionsValidationchangedFlag) {
+        this.DynamicBondOptions.value.map((x) => {
           if (x.ID != null) {
             obs.push(
               this._bondOptionservice.Edit(
@@ -806,8 +899,9 @@ export class EditComponent implements OnInit {
             );
           }
         });
-      if (this.bondConvertibilityOptionsValidationchangedFlag)
-        this.DynamicBondConvertibilityOptions.value.map(x => {
+      }
+      if (this.bondConvertibilityOptionsValidationchangedFlag) {
+        this.DynamicBondConvertibilityOptions.value.map((x) => {
           if (x.ID != null) {
             obs.push(
               this._bondCOptionService.Edit(
@@ -823,8 +917,9 @@ export class EditComponent implements OnInit {
             );
           }
         });
-      if (this.bondCashflowsValidationchangedFlag)
-        this.DynamicCashflows.value.map(x => {
+      }
+      if (this.bondCashflowsValidationchangedFlag) {
+        this.DynamicCashflows.value.map((x) => {
           if (x.ID != null) {
             obs.push(
               this._cashflowService.Edit(
@@ -840,30 +935,35 @@ export class EditComponent implements OnInit {
             );
           }
         });
-
-      obs.push(of(1)); //This is cheating : the Bond options, convertibility and cashflows could be all empty at some point, and forkjoin needs at least on obesrvable to execute, so we add this empty obervable to garantee that we will have at least one observable to execute .
-      forkJoin(obs).subscribe(
-        res => {
-          this._bondService.Edit(this.editedBond.ID, bond).subscribe(
-            res => {
-              this.validationResponse = res;
-              this.dialogRef.close(1);
-            },
-            err => {
-              this.errors = err;
-            }
-          );
-        },
-        err => {
-          this.errors = err;
-        },
-        () => {
-          //complete callback in both cases (success / error) to invalidate the options flags
-          this.bondOptionsValidationchangedFlag = false;
-          this.bondConvertibilityOptionsValidationchangedFlag = false;
-          this.bondCashflowsValidationchangedFlag = false;
-        }
-      );
+      }
+      /*This is cheating : the Bond options, convertibility and cashflows could be all empty at some point,
+      and forkjoin needs at least on obesrvable to execute, so we add this empty obervable
+      to garantee that we will have at least one observable to execute .*/
+      obs.push(of(1));
+      forkJoin(obs)
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe(
+          (res) => {
+            this._bondService.Edit(this.editedBond.ID, bond).subscribe(
+              (res) => {
+                this.validationResponse = res;
+                this.dialogRef.close(1);
+              },
+              (err) => {
+                this.errors = err;
+              }
+            );
+          },
+          (err) => {
+            this.errors = err;
+          },
+          () => {
+            //complete callback in both cases (success / error) to invalidate the options flags
+            this.bondOptionsValidationchangedFlag = false;
+            this.bondConvertibilityOptionsValidationchangedFlag = false;
+            this.bondCashflowsValidationchangedFlag = false;
+          }
+        );
     });
   }
 
@@ -926,7 +1026,7 @@ export class EditComponent implements OnInit {
       IsCallable: this._optionaliteGroup.value.IsCallable,
       IsPuttable: this._optionaliteGroup.value.IsPuttable,
       IsConvertible: this._convertibiliteGroup.value.IsConvertible,
-      IsValid: this.editedBond.IsValid
+      IsValid: this.editedBond.IsValid,
     });
   }
   getBondOptionsFromForm(bondId: number, bond: any): BondEuropeanOptionDto {
@@ -940,7 +1040,7 @@ export class EditComponent implements OnInit {
       OptionFrequencyID: bond.conventions.OptionFrequencyID,
       DateRollingID: bond.conventions.DateRollingID,
       NotificationPeriod: bond.conventions.NotificationPeriod,
-      DayTypeID: bond.conventions.DayTypeID
+      DayTypeID: bond.conventions.DayTypeID,
     });
   }
   getBondConvertibilityFromForm(
@@ -960,7 +1060,7 @@ export class EditComponent implements OnInit {
       SettlementID: bond.option.SettlementID,
       DateRollingID: bond.option.DateRollingID,
       NotificationPeriod: bond.option.NotificationPeriod,
-      DayTypeID: bond.option.DayTypeID
+      DayTypeID: bond.option.DayTypeID,
     });
   }
   getBondCashflowsFromForm(bondId: number, bond: any): BondCashFlowsDto {
@@ -982,7 +1082,7 @@ export class EditComponent implements OnInit {
       Cap: bond.fixing_taux.Cap,
       Floor: bond.fixing_taux.Floor,
       EffectiveRate: bond.fixing_taux.EffectiveRate,
-      ResetFrequencyID: bond.fixing_taux.ResetFrequencyID
+      ResetFrequencyID: bond.fixing_taux.ResetFrequencyID,
     });
   }
 
@@ -1011,12 +1111,12 @@ export class EditComponent implements OnInit {
   private _filterIssuers(value: string | Issuer): Issuer[] {
     if (typeof value == "string") {
       const filterValue = value.toLowerCase();
-      return this.issuers.filter(x =>
+      return this.issuers.filter((x) =>
         x.ShortName.toLowerCase().includes(filterValue)
       );
     } else {
       this._generalGroup.patchValue({
-        IssuerID: value.ID
+        IssuerID: value.ID,
       });
     }
   }
@@ -1028,11 +1128,11 @@ export class EditComponent implements OnInit {
     return e.ShortName;
   }
   getLabelFromArray(id: number, arr: BasicModel[]): BasicModel {
-    return arr.find(x => x.ID == id);
+    return arr.find((x) => x.ID == id);
   }
 
   matchErrorsWithFormControls() {
-    Object.keys(this.errors).map(key => {
+    Object.keys(this.errors).map((key) => {
       if (
         [
           "Isin",
@@ -1051,11 +1151,11 @@ export class EditComponent implements OnInit {
           "GuarantorID",
           "Collateral",
           "CentralizingAgentID",
-          "IsDematerialized"
+          "IsDematerialized",
         ].includes(key)
       ) {
         this._generalGroup.controls[key].setErrors({
-          ServerValidation: true
+          ServerValidation: true,
         });
       } else if (
         [
@@ -1067,11 +1167,11 @@ export class EditComponent implements OnInit {
           "IssuedQuantity",
           "SpreadAtIssueDate",
           "IssuePrice",
-          "CountryID"
+          "CountryID",
         ].includes(key)
       ) {
         this._emissionGroup.controls[key].setErrors({
-          ServerValidation: true
+          ServerValidation: true,
         });
       } else if (
         [
@@ -1085,11 +1185,11 @@ export class EditComponent implements OnInit {
           "CouponMethod",
           "AmortizationModeID",
           "AmortizationFrequencyID",
-          "FirstRedemptionDate"
+          "FirstRedemptionDate",
         ].includes(key)
       ) {
         this._couponGroup.controls[key].setErrors({
-          ServerValidation: true
+          ServerValidation: true,
         });
       } else if (
         [
@@ -1106,11 +1206,11 @@ export class EditComponent implements OnInit {
           "NumberExDvdDays",
           "TypeOfExDvdDaysID",
           "PaymentLag",
-          "TypeOfPaymentLagDaysID"
+          "TypeOfPaymentLagDaysID",
         ].includes(key)
       ) {
         this._conventionsGroup.controls[key].setErrors({
-          ServerValidation: true
+          ServerValidation: true,
         });
       } else if (
         [
@@ -1127,19 +1227,19 @@ export class EditComponent implements OnInit {
           "NumberExDvdDays",
           "TypeOfExDvdDaysID",
           "PaymentLag",
-          "TypeOfPaymentLagDaysID"
+          "TypeOfPaymentLagDaysID",
         ].includes(key)
       ) {
         this._couponGroup.controls[key].setErrors({
-          ServerValidation: true
+          ServerValidation: true,
         });
       } else if (["IsCallable", "IsPuttable"].includes(key)) {
         this._optionaliteGroup.controls[key].setErrors({
-          ServerValidation: true
+          ServerValidation: true,
         });
       } else if (["IsConvertible"].includes(key)) {
         this._convertibiliteGroup.controls[key].setErrors({
-          ServerValidation: true
+          ServerValidation: true,
         });
       }
     });
@@ -1151,8 +1251,6 @@ export class EditComponent implements OnInit {
   }
 
   flattenErrors(obj) {
-    return Object.keys(obj).map(x => obj[x]);
+    return Object.keys(obj).map((x) => obj[x]);
   }
-
-
 }

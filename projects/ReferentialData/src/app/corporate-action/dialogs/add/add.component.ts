@@ -3,34 +3,39 @@ import {
   OnInit,
   Inject,
   ViewChild,
-  ChangeDetectorRef
+  ChangeDetectorRef,
 } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
 import { CorporateActionService } from "../../services/corporate-action.service";
 import {
   SwiftCodesService,
   CorpActionTypesService,
-  CurrenciesService
+  CurrenciesService,
 } from "../../../basic/services/basic.service";
-import { EntityService, CentralizingAgentService } from "../../../entities/services/entity.service";
+import {
+  EntityService,
+  CentralizingAgentService,
+} from "../../../entities/services/entity.service";
 import {
   SwiftCode,
   CorpActionType,
   Currency,
-  CentralizingAgent
+  CentralizingAgent,
 } from "../../../common/models/common-models.model";
 import { CorporateActionDto } from "../../models/search/corporate-action-dto.model";
 import {
   FormGroup,
   FormControl,
   FormBuilder,
-  AbstractControl
+  AbstractControl,
 } from "@angular/forms";
 import { Validators } from "@angular/forms";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
-import { RequiredFieldsService } from '../../../configuration/required-fields/services/required-fields.service';
-import { RequiredFields } from '../../../configuration/required-fields/models/required-fields.model';
-import { BasicModel } from '../../../common/models/basic-model.model';
+import { RequiredFieldsService } from "../../../configuration/required-fields/services/required-fields.service";
+import { RequiredFields } from "../../../configuration/required-fields/models/required-fields.model";
+import { BasicModel } from "../../../common/models/basic-model.model";
+import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
+import { takeUntil } from "rxjs/operators";
 
 export function ServerValidation(control: AbstractControl) {
   return null;
@@ -43,14 +48,14 @@ export function ServerValidation(control: AbstractControl) {
   providers: [
     {
       provide: STEPPER_GLOBAL_OPTIONS,
-      useValue: { showError: true }
-    }
-  ]
+      useValue: { showError: true },
+    },
+  ],
 })
-export class AddComponent implements OnInit {
+export class AddComponent extends TerminateComponent implements OnInit {
   _action: CorporateActionDto;
 
-  emptyControl : FormControl = new FormControl()
+  emptyControl: FormControl = new FormControl();
 
   swiftCodes: SwiftCode[] = [];
   osttypes: CorpActionType[] = [];
@@ -58,9 +63,9 @@ export class AddComponent implements OnInit {
   centraliseurs: CentralizingAgent[] = [];
 
   _addForm: FormGroup;
-  _generalGroup : FormGroup
-  _datesGroup : FormGroup
-  _priceGroup : FormGroup
+  _generalGroup: FormGroup;
+  _datesGroup: FormGroup;
+  _priceGroup: FormGroup;
   errors: any;
 
   constructor(
@@ -71,10 +76,12 @@ export class AddComponent implements OnInit {
     private _ostService: CorpActionTypesService,
     private _currencyService: CurrenciesService,
     private _centralizingAgentService: CentralizingAgentService,
-    private _requiredFieldService : RequiredFieldsService,
+    private _requiredFieldService: RequiredFieldsService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
-  ) {}
+  ) {
+    super();
+  }
 
   ngOnInit() {
     this.initForms();
@@ -88,85 +95,126 @@ export class AddComponent implements OnInit {
       UnderlyingSecurityIsin: ["", [Validators.required, ServerValidation]],
       CurrencyID: ["", [Validators.required, ServerValidation]],
       MarketCode: ["", [Validators.required, ServerValidation]],
-      CentralizingAgentID: ["", [Validators.required, ServerValidation]]
-    })
+      CentralizingAgentID: ["", [Validators.required, ServerValidation]],
+    });
     this._datesGroup = this._fb.group({
       RecordDate: ["", [Validators.required, ServerValidation]],
       ExDate: ["", [, ServerValidation]],
       PaymentDate: ["", [Validators.required, ServerValidation]],
       OptionPeriodStart: ["", [ServerValidation]],
       OptionPeriodEnd: ["", [ServerValidation]],
-      LastTradingDate: ["", [ServerValidation]]
-    })
+      LastTradingDate: ["", [ServerValidation]],
+    });
     this._priceGroup = this._fb.group({
-      Price: [0, [ ServerValidation]],
-      ParityIn: [0, [ ServerValidation]],
-      ParityOut: [0, [ ServerValidation]],
+      Price: [0, [ServerValidation]],
+      ParityIn: [0, [ServerValidation]],
+      ParityOut: [0, [ServerValidation]],
       NewIsin: ["", [ServerValidation]],
       NewName: ["", [ServerValidation]],
-      OldName: ["", [ServerValidation]]
-    })
+      OldName: ["", [ServerValidation]],
+    });
     this._addForm = this._fb.group({
       general: this._generalGroup,
-      dates: this._datesGroup ,
-      price: this._priceGroup
+      dates: this._datesGroup,
+      price: this._priceGroup,
     });
-    this.SwiftCodeValueChange()
+    this.SwiftCodeValueChange();
   }
 
-  SwiftCodeValueChange(){
-    this._generalGroup.get("SwiftCodeID").valueChanges.subscribe(SwiftCode => {
-      this._requiredFieldService.GetAll().subscribe(res => {
-        let swiftRules : RequiredFields = res.filter(x=> x.SwiftCodeID == SwiftCode)[0]
-        if(swiftRules){
-          this._datesGroup.get("ExDate").setValidators(this.getRequired(swiftRules.ExDate))
-          this._datesGroup.get("OptionPeriodStart").setValidators(this.getRequired(swiftRules.OptionPeriodStart))
-          this._datesGroup.get("OptionPeriodEnd").setValidators(this.getRequired(swiftRules.OptionPeriodEnd))
-          this._datesGroup.get("LastTradingDate").setValidators(this.getRequired(swiftRules.LastTradingDate))
+  SwiftCodeValueChange() {
+    this._generalGroup
+      .get("SwiftCodeID")
+      .valueChanges.subscribe((SwiftCode) => {
+        this._requiredFieldService
+          .GetAll()
+          .pipe(takeUntil(this._destroyed$))
+          .subscribe((res) => {
+            let swiftRules: RequiredFields = res.filter(
+              (x) => x.SwiftCodeID == SwiftCode
+            )[0];
+            if (swiftRules) {
+              this._datesGroup
+                .get("ExDate")
+                .setValidators(this.getRequired(swiftRules.ExDate));
+              this._datesGroup
+                .get("OptionPeriodStart")
+                .setValidators(this.getRequired(swiftRules.OptionPeriodStart));
+              this._datesGroup
+                .get("OptionPeriodEnd")
+                .setValidators(this.getRequired(swiftRules.OptionPeriodEnd));
+              this._datesGroup
+                .get("LastTradingDate")
+                .setValidators(this.getRequired(swiftRules.LastTradingDate));
 
-          this._priceGroup.get("Price").setValidators(this.getRequired(swiftRules.Price))
-          this._priceGroup.get("ParityIn").setValidators(this.getRequired(swiftRules.ParityIn))
-          this._priceGroup.get("ParityOut").setValidators(this.getRequired(swiftRules.ParityOut))
-          this._priceGroup.get("NewName").setValidators(this.getRequired(swiftRules.NewName))
-          this._priceGroup.get("OldName").setValidators(this.getRequired(swiftRules.OldName))
-          this._priceGroup.get("NewIsin").setValidators(this.getRequired(swiftRules.NewIsin))
+              this._priceGroup
+                .get("Price")
+                .setValidators(this.getRequired(swiftRules.Price));
+              this._priceGroup
+                .get("ParityIn")
+                .setValidators(this.getRequired(swiftRules.ParityIn));
+              this._priceGroup
+                .get("ParityOut")
+                .setValidators(this.getRequired(swiftRules.ParityOut));
+              this._priceGroup
+                .get("NewName")
+                .setValidators(this.getRequired(swiftRules.NewName));
+              this._priceGroup
+                .get("OldName")
+                .setValidators(this.getRequired(swiftRules.OldName));
+              this._priceGroup
+                .get("NewIsin")
+                .setValidators(this.getRequired(swiftRules.NewIsin));
 
-          this._addForm.updateValueAndValidity();
-
-        }
-      })
-    })
+              this._addForm.updateValueAndValidity();
+            }
+          });
+      });
   }
   //TODO : add in common helpers
-  getRequired(b : boolean){
-    return b ? [Validators.required,ServerValidation] : [ServerValidation]
+  getRequired(b: boolean) {
+    return b ? [Validators.required, ServerValidation] : [ServerValidation];
   }
 
   fillLists() {
-    this._swiftService.getAll().subscribe(res => {
-      this.swiftCodes = res;
-    });
-    this._currencyService.getAll().subscribe(res => {
-      this.currencies = res;
-    });
-    this._ostService.getAll().subscribe(res => {
-      this.osttypes = res;
-    });
-    this._centralizingAgentService.GetAll().subscribe(res => {
-      this.centraliseurs = res;
-    });
+    this._swiftService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.swiftCodes = res;
+      });
+    this._currencyService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.currencies = res;
+      });
+    this._ostService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.osttypes = res;
+      });
+    this._centralizingAgentService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.centraliseurs = res;
+      });
   }
 
   submit() {
-    this._corpService.Add(this.getValueFromForm()).subscribe(
-      res => {
-        this.dialogRef.close(1);
-      },
-      err => {
-        this.errors = err;
-        this.matchErrorsWithFormControls();
-      }
-    );
+    this._corpService
+      .Add(this.getValueFromForm())
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.dialogRef.close(1);
+        },
+        (err) => {
+          this.errors = err;
+          this.matchErrorsWithFormControls();
+        }
+      );
   }
 
   getValueFromForm() {
@@ -188,38 +236,50 @@ export class AddComponent implements OnInit {
       ParityIn: this._addForm.value.price.ParityIn,
       ParityOut: this._addForm.value.price.ParityOut,
       NewIsin: this._addForm.value.price.NewIsin,
-      NewName: this._addForm.value.price.NewName
+      NewName: this._addForm.value.price.NewName,
     });
   }
 
   getLabelFromArray(id: number, arr: BasicModel[]): BasicModel {
-    return arr.find(x => x.ID == id);
+    return arr.find((x) => x.ID == id);
   }
 
   matchErrorsWithFormControls() {
-
-
-     Object.keys(this.errors).map(key => {
-       if (
-         ["SwiftCodeID","CorpActionTypeID","UnderlyingSecurityIsin","CurrencyID","MarketCode","CentralizingAgentID"].includes(key)
-       ) {
-         this._generalGroup.controls[key].setErrors({
-           ServerValidation: true
-         });
-       } else if (
-         ["RecordDate","ExDate","PaymentDate","OptionPeriodStart","OptionPeriodEnd","LastTradingDate"].includes(key)
-       ) {
-         this._datesGroup.controls[key].setErrors({
-           ServerValidation: true
-         });
-       } else if (
-         ["Price", "ParityIn", "ParityOut", "NewIsin", "NewName"].includes(key)
-       ) {
-         this._priceGroup.controls[key].setErrors({
-           ServerValidation: true
-         });
-       }
-     });
+    Object.keys(this.errors).map((key) => {
+      if (
+        [
+          "SwiftCodeID",
+          "CorpActionTypeID",
+          "UnderlyingSecurityIsin",
+          "CurrencyID",
+          "MarketCode",
+          "CentralizingAgentID",
+        ].includes(key)
+      ) {
+        this._generalGroup.controls[key].setErrors({
+          ServerValidation: true,
+        });
+      } else if (
+        [
+          "RecordDate",
+          "ExDate",
+          "PaymentDate",
+          "OptionPeriodStart",
+          "OptionPeriodEnd",
+          "LastTradingDate",
+        ].includes(key)
+      ) {
+        this._datesGroup.controls[key].setErrors({
+          ServerValidation: true,
+        });
+      } else if (
+        ["Price", "ParityIn", "ParityOut", "NewIsin", "NewName"].includes(key)
+      ) {
+        this._priceGroup.controls[key].setErrors({
+          ServerValidation: true,
+        });
+      }
+    });
     this._cdr.detectChanges();
   }
 
@@ -227,7 +287,7 @@ export class AddComponent implements OnInit {
     this.dialogRef.close();
   }
 
-  flattenErrors(obj){
-    return Object.keys(obj).map(x => obj[x])
+  flattenErrors(obj) {
+    return Object.keys(obj).map((x) => obj[x]);
   }
 }

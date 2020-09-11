@@ -17,7 +17,6 @@ export class MathJaxService {
   private readonly notifier: ReplaySubject<boolean>;
 
   constructor() {
-    console.log(`service constructor`);
     this.notifier = new ReplaySubject<boolean>();
     window.hubReady = this.notifier;
   }

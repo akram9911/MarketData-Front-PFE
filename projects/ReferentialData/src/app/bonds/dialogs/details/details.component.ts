@@ -5,21 +5,22 @@ import { BondService } from "../../services/bond.service";
 import {
   ReferenceDateMap,
   CouponMethodMap,
-  IrregularCouponMap
+  IrregularCouponMap,
 } from "../../../common/enums/common-eums.enum";
 import { BondEuropeanOption } from "../../models/bond-european-option.model";
 import * as moment from "moment";
 import { BondConvertibilityOptions } from "../../models/bond-convertibility-options.model";
 import { BondCashFlows } from "../../models/bond-cashflow.model";
-import { saveAs } from 'file-saver';
-
+import { saveAs } from "file-saver";
+import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
+import { takeUntil } from "rxjs/operators";
 
 @Component({
   selector: "app-details",
   templateUrl: "./details.component.html",
-  styleUrls: ["./details.component.scss"]
+  styleUrls: ["./details.component.scss"],
 })
-export class DetailsComponent implements OnInit {
+export class DetailsComponent extends TerminateComponent implements OnInit {
   //Enums Maps
   referenceDateMap = ReferenceDateMap;
   couponMethodMap = CouponMethodMap;
@@ -37,7 +38,7 @@ export class DetailsComponent implements OnInit {
     "OptionFrequency",
     "DateRolling",
     "NotificationPeriod",
-    "DayType"
+    "DayType",
   ];
 
   bondConvertibilityOptions: BondConvertibilityOptions[] = [];
@@ -75,61 +76,75 @@ export class DetailsComponent implements OnInit {
     "MultiplicativeMargin",
     "Cap",
     "Floor",
-    "ResetFrequency"
+    "ResetFrequency",
   ];
 
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: Bond,
     private _bondService: BondService
-  ) {}
+  ) {
+    super();
+  }
 
   ngOnInit() {
-    this._bondService.GetById(this.data.ID).subscribe(res => {
-      this.selectedBond = res;
-    });
+    this._bondService
+      .GetById(this.data.ID)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.selectedBond = res;
+      });
 
-    this._bondService.getBondOptions(this.data.ID).subscribe(
-      res => {
-        this.bondOptions = res;
-      },
-      err => {
-        this.bondOptions = [];
-      }
-    );
+    this._bondService
+      .getBondOptions(this.data.ID)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.bondOptions = res;
+        },
+        (err) => {
+          this.bondOptions = [];
+        }
+      );
 
-    this._bondService.getBondConvertibilityOptions(this.data.ID).subscribe(
-      res => {
-        this.bondConvertibilityOptions = res;
-      },
-      err => {
-        this.bondConvertibilityOptions = [];
-      }
-    );
+    this._bondService
+      .getBondConvertibilityOptions(this.data.ID)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.bondConvertibilityOptions = res;
+        },
+        (err) => {
+          this.bondConvertibilityOptions = [];
+        }
+      );
 
-    this._bondService.getBondCashFlows(this.data.ID).subscribe(
-      res => {
-        this.bondCashFlows = res;
-      },
-      err => {
-        this.bondCashFlows = [];
-      }
-    );
+    this._bondService
+      .getBondCashFlows(this.data.ID)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.bondCashFlows = res;
+        },
+        (err) => {
+          this.bondCashFlows = [];
+        }
+      );
   }
 
   onNoClick(): void {
     this.dialogRef.close();
   }
 
-  Download(file , filename){
+  Download(file, filename) {
     const byteCharacters = atob(file);
     const byteNumbers = new Array(byteCharacters.length);
     for (let i = 0; i < byteCharacters.length; i++) {
-        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      byteNumbers[i] = byteCharacters.charCodeAt(i);
     }
     const byteArray = new Uint8Array(byteNumbers);
     const blob = new Blob([byteArray]);
-    saveAs(blob, filename)
+    saveAs(blob, filename);
   }
 
   isDate(e) {

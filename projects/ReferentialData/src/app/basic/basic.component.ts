@@ -3,7 +3,7 @@ import { BasicService } from "./services/basic.service";
 import {
   BasicServiceFactory,
   BasicTypes,
-  BasicTypesMap
+  BasicTypesMap,
 } from "./services/basic-factory";
 import { ActivatedRoute } from "@angular/router";
 import {
@@ -12,7 +12,7 @@ import {
   PageEvent,
   MatTableDataSource,
   MatDialog,
-  MatSnackBar
+  MatSnackBar,
 } from "@angular/material";
 import { ExportType } from "mat-table-exporter";
 import { BasicModel } from "../common/models/basic-model.model";
@@ -20,17 +20,18 @@ import { HttpHeaders } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
+import { takeUntil } from "rxjs/operators";
 
 @Component({
   selector: "app-basic",
   templateUrl: "./basic.component.html",
-  styleUrls: ["./basic.component.scss"]
+  styleUrls: ["./basic.component.scss"],
 })
 export class BasicComponent extends BasicCRUDComponent {
   _basicService: BasicService;
@@ -43,7 +44,7 @@ export class BasicComponent extends BasicCRUDComponent {
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
-    private snackbarService: MatSnackBar,
+    private snackbarService: MatSnackBar
   ) {
     super(dialog, _sss, _title, snackbarService);
     this.title = "Commun";
@@ -54,7 +55,7 @@ export class BasicComponent extends BasicCRUDComponent {
     //base ngOnInit
     super.ngOnInit();
 
-    this.route.paramMap.subscribe(params => {
+    this.route.paramMap.subscribe((params) => {
       this._basicType = +params.get("type");
       this.title = this._basicTypesNames.get(this._basicType);
       this._basicService = this._serviceFactory.Get(this._basicType);
@@ -70,20 +71,23 @@ export class BasicComponent extends BasicCRUDComponent {
     if (event != null) {
       this.pageSize = event.pageSize;
     }
-    this._basicService.GetPagedList(this.pageIndex(), this.pageSize).subscribe(
-      res => {
-        this.isEmptyResults = false;
-        this.listData = new MatTableDataSource<BasicModel>(res.body);
-        this.listData.sort = this.sort;
-        this.isLoadingResults = false;
-        this.updateLength(res.headers, this._basicService);
-      },
-      err => {
-        this.listData = new MatTableDataSource([]);
-        this.isEmptyResults = true;
-        this.isLoadingResults = false;
-      }
-    );
+    this._basicService
+      .GetPagedList(this.pageIndex(), this.pageSize)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.isEmptyResults = false;
+          this.listData = new MatTableDataSource<BasicModel>(res.body);
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+          this.updateLength(res.headers, this._basicService);
+        },
+        (err) => {
+          this.listData = new MatTableDataSource([]);
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
   }
 
   Details(element: any) {
@@ -91,10 +95,10 @@ export class BasicComponent extends BasicCRUDComponent {
       {
         element: element,
         title: this.title,
-        type: this._basicType
+        type: this._basicType,
       },
       DetailsComponent,
-      result => {
+      (result) => {
         if (result === 1) {
           this.getPagedList(null);
         }
@@ -107,10 +111,10 @@ export class BasicComponent extends BasicCRUDComponent {
       {
         element: element,
         title: this.title,
-        type: this._basicType
+        type: this._basicType,
       },
       AuditComponent,
-      result => {
+      (result) => {
         if (result === 1) {
           this.getPagedList(null);
         }
@@ -128,10 +132,10 @@ export class BasicComponent extends BasicCRUDComponent {
       {
         element: element,
         title: this.title,
-        type: this._basicType
+        type: this._basicType,
       },
       EditComponent,
-      result => {
+      (result) => {
         if (result === 1) {
           this.getPagedList(null);
         }
@@ -148,10 +152,10 @@ export class BasicComponent extends BasicCRUDComponent {
       {
         element: element,
         title: this.title,
-        type: this._basicType
+        type: this._basicType,
       },
       DeleteComponent,
-      result => {
+      (result) => {
         if (result === 1) {
           this.getPagedList(null);
         }
@@ -163,7 +167,7 @@ export class BasicComponent extends BasicCRUDComponent {
     super.Dialog(
       { title: this.title, type: this._basicType },
       AddComponent,
-      result => {
+      (result) => {
         if (result === 1) {
           this.getPagedList(null);
         }

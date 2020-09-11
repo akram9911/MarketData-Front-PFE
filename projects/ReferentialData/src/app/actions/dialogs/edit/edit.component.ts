@@ -11,7 +11,7 @@ import {
   Frequency,
   QuotationMode,
   Currency,
-  Form
+  Form,
 } from "../../../common/models/common-models.model";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
@@ -26,23 +26,25 @@ import {
   StockExchangeService,
   FormsService,
   FrequencyService,
-  QuotationModesService
+  QuotationModesService,
 } from "../../../basic/services/basic.service";
 import {
   EntityService,
   IssuerService,
-  CentralizingAgentService
+  CentralizingAgentService,
 } from "../../../entities/services/entity.service";
 import { ServerValidation } from "../../../corporate-action/dialogs/add/add.component";
 import { Equity } from "../../models/equity.model";
-import { BasicModel } from '../../../common/models/basic-model.model';
+import { BasicModel } from "../../../common/models/basic-model.model";
+import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
+import { takeUntil } from "rxjs/operators";
 
 @Component({
   selector: "app-edit",
   templateUrl: "./edit.component.html",
-  styleUrls: ["./edit.component.scss"]
+  styleUrls: ["./edit.component.scss"],
 })
-export class EditComponent implements OnInit {
+export class EditComponent extends TerminateComponent implements OnInit {
   selectedEquity: Equity;
   _action: EquityDto;
 
@@ -82,11 +84,13 @@ export class EditComponent implements OnInit {
     private _quotationService: QuotationModesService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
-  ) {}
+  ) {
+    super();
+  }
 
   ngOnInit() {
     this.initForm();
-    this.patchForm()
+    this.patchForm();
     this.fillLists();
   }
 
@@ -103,128 +107,165 @@ export class EditComponent implements OnInit {
       CurrencyID: ["", [Validators.required, ServerValidation]],
       CentralizingAgentID: ["", [Validators.required, ServerValidation]],
       FormID: ["", [Validators.required, ServerValidation]],
-      IsDematerialized: ["", [ServerValidation]]
+      IsDematerialized: ["", [ServerValidation]],
     });
     this._emissionGroup = this._fb.group({
       IntroductionDate: ["", [Validators.required, ServerValidation]],
       InitialFaceValue: ["", [Validators.required, ServerValidation]],
       InitialNumberOfShares: ["", [Validators.required, ServerValidation]],
       FirstQuotationDate: ["", [Validators.required, ServerValidation]],
-      EntitlementDate: ["", [Validators.required, ServerValidation]]
+      EntitlementDate: ["", [Validators.required, ServerValidation]],
     });
     this._cotationGroup = this._fb.group({
       Quotation: ["", [ServerValidation]],
       QuotationModeID: ["", [Validators.required, ServerValidation]],
       StockExchangeID: ["", [Validators.required, ServerValidation]],
       IsDelisted: ["", [ServerValidation]],
-      DelistingDate: ["", [ServerValidation]]
+      DelistingDate: ["", [ServerValidation]],
     });
     this._otherGroup = this._fb.group({
       DividendFrequencyID: ["", [Validators.required, ServerValidation]],
       CurrentFaceValue: ["", [Validators.required, ServerValidation]],
-      CurrentFaceValueDate: ["", [Validators.required, ServerValidation]]
+      CurrentFaceValueDate: ["", [Validators.required, ServerValidation]],
     });
     this._addForm = this._fb.group({
       general: this._generalGroup,
       emission: this._emissionGroup,
       cotation: this._cotationGroup,
-      other: this._otherGroup
+      other: this._otherGroup,
     });
   }
 
   patchForm() {
-    this._equityService.GetById(this.data.element.ID).subscribe(
-      res => {
-        this.selectedEquity = res;
-        this._generalGroup.patchValue({
-          Isin: this.selectedEquity.Isin,
-          Ticker: this.selectedEquity.Ticker,
-          Description: this.selectedEquity.Description,
-          AssetClassID: this.selectedEquity.AssetClassID,
-          EquityClassID: this.selectedEquity.EquityClassID,
-          EquityTypeID: this.selectedEquity.EquityTypeID,
-          SectorID: this.selectedEquity.SectorID,
-          IssuerID: this.selectedEquity.IssuerID,
-          CurrencyID: this.selectedEquity.CurrencyID,
-          CentralizingAgentID: this.selectedEquity.CentralizingAgentID,
-          FormID: this.selectedEquity.FormID,
-          IsDematerialized: this.selectedEquity.IsDematerialized
-        });
+    this._equityService
+      .GetById(this.data.element.ID)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.selectedEquity = res;
+          this._generalGroup.patchValue({
+            Isin: this.selectedEquity.Isin,
+            Ticker: this.selectedEquity.Ticker,
+            Description: this.selectedEquity.Description,
+            AssetClassID: this.selectedEquity.AssetClassID,
+            EquityClassID: this.selectedEquity.EquityClassID,
+            EquityTypeID: this.selectedEquity.EquityTypeID,
+            SectorID: this.selectedEquity.SectorID,
+            IssuerID: this.selectedEquity.IssuerID,
+            CurrencyID: this.selectedEquity.CurrencyID,
+            CentralizingAgentID: this.selectedEquity.CentralizingAgentID,
+            FormID: this.selectedEquity.FormID,
+            IsDematerialized: this.selectedEquity.IsDematerialized,
+          });
 
-        this._emissionGroup.patchValue({
-          IntroductionDate: this.selectedEquity.IntroductionDate,
-          InitialFaceValue: this.selectedEquity.InitialFaceValue,
-          InitialNumberOfShares: this.selectedEquity.InitialNumberOfShares,
-          FirstQuotationDate: this.selectedEquity.FirstQuotationDate,
-          EntitlementDate: this.selectedEquity.EntitlementDate
-        });
+          this._emissionGroup.patchValue({
+            IntroductionDate: this.selectedEquity.IntroductionDate,
+            InitialFaceValue: this.selectedEquity.InitialFaceValue,
+            InitialNumberOfShares: this.selectedEquity.InitialNumberOfShares,
+            FirstQuotationDate: this.selectedEquity.FirstQuotationDate,
+            EntitlementDate: this.selectedEquity.EntitlementDate,
+          });
 
-        this._cotationGroup.patchValue({
-          Quotation: this.selectedEquity.Quotation,
-          QuotationModeID: this.selectedEquity.QuotationModeID,
-          StockExchangeID: this.selectedEquity.StockExchangeID,
-          IsDelisted: this.selectedEquity.IsDelisted,
-          DelistingDate: this.selectedEquity.DelistingDate
-        });
+          this._cotationGroup.patchValue({
+            Quotation: this.selectedEquity.Quotation,
+            QuotationModeID: this.selectedEquity.QuotationModeID,
+            StockExchangeID: this.selectedEquity.StockExchangeID,
+            IsDelisted: this.selectedEquity.IsDelisted,
+            DelistingDate: this.selectedEquity.DelistingDate,
+          });
 
-        this._otherGroup.patchValue({
-          DividendFrequencyID: this.selectedEquity.DividendFrequencyID,
-          CurrentFaceValue: this.selectedEquity.CurrentFaceValue,
-          CurrentFaceValueDate: this.selectedEquity.CurrentFaceValueDate
-        });
-      },
-      err => {
-        //ERROR MANAGEMENT
-      }
-    );
+          this._otherGroup.patchValue({
+            DividendFrequencyID: this.selectedEquity.DividendFrequencyID,
+            CurrentFaceValue: this.selectedEquity.CurrentFaceValue,
+            CurrentFaceValueDate: this.selectedEquity.CurrentFaceValueDate,
+          });
+        },
+        (err) => {
+          //ERROR MANAGEMENT
+        }
+      );
   }
 
   fillLists() {
-    this._equityClassesService.getAll().subscribe(res => {
-      this.equityClasses = res;
-    });
-    this._assetClassesService.getAll().subscribe(res => {
-      this.assetClasses = res;
-    });
+    this._equityClassesService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.equityClasses = res;
+      });
+    this._assetClassesService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.assetClasses = res;
+      });
 
-    this._currencyService.getAll().subscribe(res => {
-      this.currencies = res;
-    });
+    this._currencyService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.currencies = res;
+      });
 
-    this._equityTypeService.getAll().subscribe(res => {
-      this.equityTypes = res;
-    });
-    this._sectorService.getAll().subscribe(res => {
-      this.sectors = res;
-    });
-    this._issuerService.GetAll().subscribe(res => {
-      this.issuers = res;
-    });
-    this._centralizingAgentService.GetAll().subscribe(res => {
-      this.centralizingAgents = res;
-    });
-    this._stockEService.getAll().subscribe(res => {
-      this.stockExchanges = res;
-    });
-    this._formService.getAll().subscribe(res => {
-      this.forms = res;
-    });
-    this._frequencyService.getAll().subscribe(res => {
-      this.dividendFrequencies = res;
-    });
-    this._quotationService.getAll().subscribe(res => {
-      this.quotationModes = res;
-    });
+    this._equityTypeService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.equityTypes = res;
+      });
+    this._sectorService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.sectors = res;
+      });
+    this._issuerService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.issuers = res;
+      });
+    this._centralizingAgentService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.centralizingAgents = res;
+      });
+    this._stockEService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.stockExchanges = res;
+      });
+    this._formService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.forms = res;
+      });
+    this._frequencyService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.dividendFrequencies = res;
+      });
+    this._quotationService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.quotationModes = res;
+      });
   }
 
   submit() {
     this._equityService
       .Edit(this.getValueFromForm(), this.data.element.ID)
+      .pipe(takeUntil(this._destroyed$))
       .subscribe(
-        res => {
+        (res) => {
           this.dialogRef.close(1);
         },
-        err => {
+        (err) => {
           this.errors = err;
           this.matchErrorsWithFormControls();
         }
@@ -257,16 +298,16 @@ export class EditComponent implements OnInit {
       DelistingDate: this._addForm.value.cotation.DelistingDate,
       DividendFrequencyID: this._addForm.value.other.DividendFrequencyID,
       CurrentFaceValue: this._addForm.value.other.CurrentFaceValue,
-      CurrentFaceValueDate: this._addForm.value.other.CurrentFaceValueDate
+      CurrentFaceValueDate: this._addForm.value.other.CurrentFaceValueDate,
     });
   }
 
   getLabelFromArray(id: number, arr: BasicModel[]): BasicModel {
-    return arr.find(x => x.ID == id);
+    return arr.find((x) => x.ID == id);
   }
 
   matchErrorsWithFormControls() {
-    Object.keys(this.errors).map(key => {
+    Object.keys(this.errors).map((key) => {
       if (
         [
           "Isin",
@@ -280,11 +321,11 @@ export class EditComponent implements OnInit {
           "SectorID",
           "CentralizingAgentID",
           "FormID",
-          "IsDematerialized"
+          "IsDematerialized",
         ].includes(key)
       ) {
         this._generalGroup.controls[key].setErrors({
-          ServerValidation: true
+          ServerValidation: true,
         });
       } else if (
         [
@@ -292,11 +333,11 @@ export class EditComponent implements OnInit {
           "InitialFaceValue",
           "InitialNumberOfShares",
           "FirstQuotationDate",
-          "EntitlementDate"
+          "EntitlementDate",
         ].includes(key)
       ) {
         this._emissionGroup.controls[key].setErrors({
-          ServerValidation: true
+          ServerValidation: true,
         });
       } else if (
         [
@@ -304,21 +345,21 @@ export class EditComponent implements OnInit {
           "QuotationModeID",
           "StockExchangeID",
           "IsDelisted",
-          "DelistingDate"
+          "DelistingDate",
         ].includes(key)
       ) {
         this._cotationGroup.controls[key].setErrors({
-          ServerValidation: true
+          ServerValidation: true,
         });
       } else if (
         [
           "DividendFrequencyID",
           "CurrentFaceValue",
-          "CurrentFaceValueDate"
+          "CurrentFaceValueDate",
         ].includes(key)
       ) {
         this._otherGroup.controls[key].setErrors({
-          ServerValidation: true
+          ServerValidation: true,
         });
       }
     });
@@ -330,6 +371,6 @@ export class EditComponent implements OnInit {
   }
 
   flattenErrors(obj) {
-    return Object.keys(obj).map(x => obj[x]);
+    return Object.keys(obj).map((x) => obj[x]);
   }
 }

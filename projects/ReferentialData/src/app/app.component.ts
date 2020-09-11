@@ -3,8 +3,7 @@ import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-sta
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+  template: 'NO UI',
 })
 export class AppComponent implements OnInit {
   ngOnInit(): void {
@@ -12,9 +11,7 @@ export class AppComponent implements OnInit {
   }
   title = 'ReferentialData';
 
-
   constructor(private _sidebarStateService : SidebarStateService){
-    
   }
-  
+
 }

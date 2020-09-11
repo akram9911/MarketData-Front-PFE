@@ -1,8 +1,16 @@
-import { Component, OnInit, ViewChild, Inject } from '@angular/core';
+import { Component, OnInit, ViewChild, Inject } from "@angular/core";
 import * as moment from "moment";
-import { MatTableDataSource, MatPaginator, MatSort, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
-import { CorporateActionAuditService } from '../../services/audit/corporate-action-audit.service';
-import { CorporateActionAudit } from '../../models/corporate-action-audit.model';
+import {
+  MatTableDataSource,
+  MatPaginator,
+  MatSort,
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+} from "@angular/material";
+import { CorporateActionAuditService } from "../../services/audit/corporate-action-audit.service";
+import { CorporateActionAudit } from "../../models/corporate-action-audit.model";
+import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
+import { takeUntil } from "rxjs/operators";
 
 const COLUMNS: string[] = [
   "CorporateActionAuditID",
@@ -30,16 +38,15 @@ const COLUMNS: string[] = [
   "NewName",
   "MarketCode",
   "CentralizingAgentID",
-  "Operations"
+  "Operations",
 ];
 @Component({
-  selector: 'app-audit',
-  templateUrl: './audit.component.html',
-  styleUrls: ['./audit.component.scss']
+  selector: "app-audit",
+  templateUrl: "./audit.component.html",
+  styleUrls: ["./audit.component.scss"],
 })
-export class AuditComponent implements OnInit {
-
-  displayedColumns = COLUMNS
+export class AuditComponent extends TerminateComponent implements OnInit {
+  displayedColumns = COLUMNS;
 
   columnsToBeDisplayed = [
     "CorporateActionAuditID",
@@ -49,10 +56,10 @@ export class AuditComponent implements OnInit {
     "AuditOperation",
     "UserName",
     "CreatedOn",
-    "Operations"
+    "Operations",
   ];
   selectAllColumnsToggle = false;
-  query = ""
+  query = "";
 
   dataSource: MatTableDataSource<CorporateActionAudit>;
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
@@ -61,48 +68,62 @@ export class AuditComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<AuditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private _corpAuditService: CorporateActionAuditService,
-  ) {}
+    private _corpAuditService: CorporateActionAuditService
+  ) {
+    super();
+  }
 
   ngOnInit() {
     this.listAudit();
   }
 
   listAudit() {
-    this._corpAuditService.GetAudit(this.data.ID).subscribe(res => {
-      this.dataSource = new MatTableDataSource(res);
-      this.dataSource.paginator = this.paginator;
-      this.dataSource.sort = this.sort;
-    });
+    this._corpAuditService
+      .GetAudit(this.data.ID)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.dataSource = new MatTableDataSource(res);
+        this.dataSource.paginator = this.paginator;
+        this.dataSource.sort = this.sort;
+      });
   }
 
-  restore(element : CorporateActionAudit) {
-    this._corpAuditService.Restore(this.data.ID, element.CorporateActionAuditID).subscribe(res => {
-      this.dialogRef.close(1)
-    }, err => {
-      this.dialogRef.close(-1)
-    })
+  restore(element: CorporateActionAudit) {
+    this._corpAuditService
+      .Restore(this.data.ID, element.CorporateActionAuditID)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.dialogRef.close(1);
+        },
+        (err) => {
+          this.dialogRef.close(-1);
+        }
+      );
   }
 
   isDate(e) {
-    return moment(e, "YYYY-MM-DDTHH:mm:ss.SSSSSSS", true).isValid() ||  moment(e, "YYYY-MM-DDTHH:mm:ss", true).isValid();
+    return (
+      moment(e, "YYYY-MM-DDTHH:mm:ss.SSSSSSS", true).isValid() ||
+      moment(e, "YYYY-MM-DDTHH:mm:ss", true).isValid()
+    );
   }
 
-  toggleAll(){
+  toggleAll() {
     this.selectAllColumnsToggle = !this.selectAllColumnsToggle;
-    if(this.selectAllColumnsToggle){
-      this.columnsToBeDisplayed = this.displayedColumns
+    if (this.selectAllColumnsToggle) {
+      this.columnsToBeDisplayed = this.displayedColumns;
       return;
     }
-    this.columnsToBeDisplayed = ["CorporateActionAuditID",
-    "RowVersion",
-    "ID",
-    "CreatedDate",
-    "AuditOperation",
-    "UserName",
-    "CreatedOn",
-    "Operations"]
+    this.columnsToBeDisplayed = [
+      "CorporateActionAuditID",
+      "RowVersion",
+      "ID",
+      "CreatedDate",
+      "AuditOperation",
+      "UserName",
+      "CreatedOn",
+      "Operations",
+    ];
   }
-
-
 }

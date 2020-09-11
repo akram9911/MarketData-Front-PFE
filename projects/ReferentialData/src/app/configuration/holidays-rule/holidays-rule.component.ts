@@ -1,93 +1,66 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from "@angular/core";
 import * as Titles from "src/app/core/common/strings";
-import { HolidayRule } from './models/holiday-rule.model';
-import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog } from '@angular/material';
-import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
-import { ExportType } from 'mat-table-exporter';
-import { HolidaysRuleService } from './services/holidays-rule.service';
-import { Title } from '@angular/platform-browser';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { HttpHeaders } from '@angular/common/http';
-import { HolidayRecurrenceMap } from 'src/app/core/models/enums/holiday-recurrence.enum';
-import { DetailsComponent } from './dialogs/details/details.component';
-import { DeleteComponent } from './dialogs/delete/delete.component';
-import { AddComponent } from './dialogs/add/add.component';
-import { EditComponent } from './dialogs/edit/edit.component';
-import { AuditComponent } from './dialogs/audit/audit.component';
-
+import { HolidayRule } from "./models/holiday-rule.model";
+import {
+  MatTableDataSource,
+  MatPaginator,
+  MatSort,
+  PageEvent,
+  MatDialog,
+  MatSnackBar,
+} from "@angular/material";
+import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
+import { ExportType } from "mat-table-exporter";
+import { HolidaysRuleService } from "./services/holidays-rule.service";
+import { Title } from "@angular/platform-browser";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { HttpHeaders } from "@angular/common/http";
+import { HolidayRecurrenceMap } from "src/app/core/models/enums/holiday-recurrence.enum";
+import { DetailsComponent } from "./dialogs/details/details.component";
+import { DeleteComponent } from "./dialogs/delete/delete.component";
+import { AddComponent } from "./dialogs/add/add.component";
+import { EditComponent } from "./dialogs/edit/edit.component";
+import { AuditComponent } from "./dialogs/audit/audit.component";
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { takeUntil } from "rxjs/operators";
 
 @Component({
-  selector: 'app-holidays-rule',
-  templateUrl: './holidays-rule.component.html',
-  styleUrls: ['./holidays-rule.component.scss']
+  selector: "app-holidays-rule",
+  templateUrl: "./holidays-rule.component.html",
+  styleUrls: ["./holidays-rule.component.scss"],
 })
-export class HolidaysRuleComponent implements OnInit {
-
-  title = Titles.HolidaysRulesConfigurationsTitle;
-  /**
-   * Mat Table DataSource
-   */
-  listData: MatTableDataSource<HolidayRule>;
-  /**
-   * Spinner running boolean flag
-   */
-  isLoadingResults: boolean = true;
-  /**
-   * Empty data boolean flag
-   */
-  isEmptyResults: boolean = false;
-  /**
-   * Displayed columns in the MAT Table
-   */
-  displayedColumns: string[] = [
-    "Description",
-    "StartDate",
-    "EndDate",
-    "Recurrence",
-    "Calendar",
-    "Operations"
-  ];
+export class HolidaysRuleComponent extends BasicCRUDComponent {
+  holidayRecurrenceMap = HolidayRecurrenceMap;
 
   /**
-   * Paginator view child
+   *  Equity Component Constructor
+   * @param _bondService
+   * @param titleService
+   * @param dialog
+   * @param snackBarNotification
    */
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  /**
-   * Sort view child
-   */
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  length = 0;
-  pageSize = DEFAULT_PAGE_SIZE;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
-
-
-  expanded: boolean = false;
-  /**
-   * Exporter Enum --PROD ISSUE
-   */
-  exportTypes = ExportType
-
-  holidayRecurrenceMap = HolidayRecurrenceMap
-
- /**
-  *  Equity Component Constructor
-  * @param _bondService
-  * @param titleService
-  * @param dialog
-  * @param snackBarNotification
-  */
   constructor(
     private _holidayRuleService: HolidaysRuleService,
     private titleService: Title,
     private dialog: MatDialog,
-    private _sss : SidebarStateService
-  ) {}
+    private _sss: SidebarStateService,
+    private snackBarNotification: MatSnackBar
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification);
+    this.title = Titles.HolidaysRulesConfigurationsTitle;
+    this.displayedColumns = [
+      "Description",
+      "StartDate",
+      "EndDate",
+      "Recurrence",
+      "Calendar",
+      "Operations",
+    ];
+  }
 
   ngOnInit() {
-    this.titleService.setTitle("CDG Capital - " + this.title);
+    super.ngOnInit();
     this.getPagedList(null);
-    this._sss.setIsNavDisabled(false)
   }
 
   /**
@@ -101,15 +74,16 @@ export class HolidaysRuleComponent implements OnInit {
     }
     this._holidayRuleService
       .GetPagedList(this.pageIndex(), this.pageSize)
+      .pipe(takeUntil(this._destroyed$))
       .subscribe(
-        response => {
+        (response) => {
           this.isEmptyResults = false;
           this.listData = new MatTableDataSource(response.body);
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
-          this.updateLength(response.headers);
+          this.updateLength(response.headers, this._holidayRuleService);
         },
-        err => {
+        (err) => {
           this.listData = new MatTableDataSource([]);
           this.isEmptyResults = true;
           this.isLoadingResults = false;
@@ -118,37 +92,9 @@ export class HolidaysRuleComponent implements OnInit {
     return event;
   }
 
-  /**
-   * update the count of the total list (for pagination usage)
-   * @param headers
-   */
-  private updateLength(headers: HttpHeaders) {
-    if (headers.has("X-Total-Count-Found")) {
-      this.length = Number(headers.get("X-Total-Count-Found"));
-    } else {
-      this._holidayRuleService.Count().subscribe(data => {
-        this.length = data;
-      });
-    }
-  }
-
-  /**
-   * Update the pagination current index
-   */
-  private pageIndex(): number {
-    if (this.paginator.pageIndex != null) {
-      return this.paginator.pageIndex + 1;
-    }
-    return 1;
-  }
-
-  applyFilter(filterValue : string) {
-
+  applyFilter(filterValue: string) {
     this.listData.filter = filterValue.trim().toLowerCase();
-
   }
-
-
 
   /**
    * Details Dialog
@@ -156,11 +102,11 @@ export class HolidaysRuleComponent implements OnInit {
    */
   Details(element: HolidayRule) {
     const dialogRef = this.dialog.open(DetailsComponent, {
-      data : element,
-      width: "40%"
+      data: element,
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
       }
@@ -173,11 +119,11 @@ export class HolidaysRuleComponent implements OnInit {
    */
   Audit(element: HolidayRule) {
     const dialogRef = this.dialog.open(AuditComponent, {
-      data : element,
-      width: "80%"
+      data: element,
+      width: "80%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
       }
@@ -190,11 +136,11 @@ export class HolidaysRuleComponent implements OnInit {
    */
   Edit(element: HolidayRule) {
     const dialogRef = this.dialog.open(EditComponent, {
-      data : element,
-      width: "40%"
+      data: element,
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
       }
@@ -207,11 +153,11 @@ export class HolidaysRuleComponent implements OnInit {
    */
   Delete(element: HolidayRule) {
     const dialogRef = this.dialog.open(DeleteComponent, {
-      data : element,
-      width: "40%"
+      data: element,
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
       }
@@ -223,14 +169,13 @@ export class HolidaysRuleComponent implements OnInit {
    */
   Add() {
     const dialogRef = this.dialog.open(AddComponent, {
-      width: "40%"
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
       }
     });
   }
-
 }
