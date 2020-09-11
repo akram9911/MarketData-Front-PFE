@@ -7,13 +7,14 @@ import { Title } from '@angular/platform-browser';
 import { HttpHeaders } from '@angular/common/http';
 import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { Subject } from 'rxjs';
+import { TerminateComponent } from '../terminate/terminate.component';
 
 
 @Component({
   selector: 'app-basic-crud',
   template: 'NO UI'
 })
-export class BasicCRUDComponent implements OnInit, OnDestroy{
+export class BasicCRUDComponent extends TerminateComponent implements OnInit, OnDestroy{
 
   title: string = "";
   /**
@@ -55,8 +56,6 @@ export class BasicCRUDComponent implements OnInit, OnDestroy{
 
   IsPagedComponent : boolean = true;
 
-  //Subject to destroy all obervables
-  protected _destroyed$ = new Subject();
 
   DIALOG_CALLBACK = (res : DialogResponse) => {
     if(res){
@@ -72,18 +71,16 @@ export class BasicCRUDComponent implements OnInit, OnDestroy{
   constructor(private _dialogService: MatDialog,
     private _ssService: SidebarStateService,
     private _titleService : Title,
-    private _snackbar : MatSnackBar) {}
- 
+    private _snackbar : MatSnackBar) {
+      super();
+    }
+
 
   ngOnInit() {
     this._ssService.setIsNavDisabled(false);
     this._titleService.setTitle(`CDG Capital - ${this.title}`)
   }
 
-  ngOnDestroy(): void {
-    this._destroyed$.next();
-    this._destroyed$.complete();
-  }
 
   getPagedList(event?: PageEvent) { }
 

@@ -6,7 +6,7 @@ import {
   MatSort,
   PageEvent,
   MatDialog,
-  MatSnackBar
+  MatSnackBar,
 } from "@angular/material";
 import { BasicModel } from "../common/models/basic-model.model";
 import { ExportType } from "mat-table-exporter";
@@ -15,69 +15,31 @@ import { Title } from "@angular/platform-browser";
 import {
   Issuer,
   Guarantor,
-  CentralizingAgent
+  CentralizingAgent,
 } from "../common/models/common-models.model";
 import { HttpHeaders } from "@angular/common/http";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 
-import { DetailsComponent } from './dialogs/details/details.component';
-import { AddComponent } from './dialogs/add/add.component';
-import { AuditComponent } from './dialogs/audit/audit.component';
-import { EntityType } from 'src/app/core/models/enums/entity-type.enum';
-import { DeleteComponent } from './dialogs/delete/delete.component';
-import { EditComponent } from './dialogs/edit/edit.component';
-import { EntitiesFactory } from './services/entity-factory';
-
-
+import { DetailsComponent } from "./dialogs/details/details.component";
+import { AddComponent } from "./dialogs/add/add.component";
+import { AuditComponent } from "./dialogs/audit/audit.component";
+import { EntityType } from "src/app/core/models/enums/entity-type.enum";
+import { DeleteComponent } from "./dialogs/delete/delete.component";
+import { EditComponent } from "./dialogs/edit/edit.component";
+import { EntitiesFactory } from "./services/entity-factory";
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { takeUntil } from "rxjs/operators";
 
 @Component({
   selector: "app-entities",
   templateUrl: "./entities.component.html",
-  styleUrls: ["./entities.component.scss"]
+  styleUrls: ["./entities.component.scss"],
 })
-export class EntitiesComponent implements OnInit {
-  title = Titles.EntitiesTitle;
-  /**
-   * Mat Table DataSource
-   */
-  listData;
-  /**
-   * Spinner running boolean flag
-   */
-  isLoadingResults: boolean = true;
-  /**
-   * Empty data boolean flag
-   */
-  isEmptyResults: boolean = false;
-  /**
-   * Displayed columns in the MAT Table
-   */
-  displayedColumns: string[] = [ "Name", "Description", "Operations"];
-
-  /**
-   * Paginator view child
-   */
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  /**
-   * Sort view child
-   */
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  length = 0;
-  pageSize = DEFAULT_PAGE_SIZE;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
-
-  expanded: boolean = false;
-  /**
-   * Exporter Enum --PROD ISSUE
-   */
-  exportTypes = ExportType;
-
+export class EntitiesComponent extends BasicCRUDComponent {
   selectedEntity = EntityType.Issuer;
-  entities = EntityType
-
-  _entityService : EntityService<any>
+  entities = EntityType;
+  _entityService: EntityService<any>;
 
   constructor(
     private _entityFactory: EntitiesFactory,
@@ -85,13 +47,16 @@ export class EntitiesComponent implements OnInit {
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
     private _sss: SidebarStateService
-  ) {}
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification);
+    this.title = Titles.EntitiesTitle;
+    this.displayedColumns = ["Name", "Description", "Operations"];
+  }
 
   ngOnInit() {
-    this.titleService.setTitle("CDG Capital - " + this.title);
+    super.ngOnInit();
     this.getPagedList(null);
-    this._sss.setIsNavDisabled(false)
-    this._entityService = this._entityFactory.Get(this.selectedEntity)
+    this._entityService = this._entityFactory.Get(this.selectedEntity);
   }
 
   /**
@@ -99,57 +64,32 @@ export class EntitiesComponent implements OnInit {
    * @param event
    */
   getPagedList(event?: PageEvent) {
-    this._entityService = this._entityFactory.Get(this.selectedEntity)
+    this._entityService = this._entityFactory.Get(this.selectedEntity);
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
     }
     this._entityService
-    .GetPagedList(this.pageIndex(), this.pageSize)
-    .subscribe(
-      res => {
-        this.isEmptyResults = false;
-        this.listData = new MatTableDataSource<Issuer>(res.body);
-        this.listData.sort = this.sort;
-        this.isLoadingResults = false;
-        this.updateLength(res.headers);
-      },
-      err => {
-        this.listData = new MatTableDataSource([]);
-        this.isEmptyResults = true;
-        this.isLoadingResults = false;
-      }
-    );
+      .GetPagedList(this.pageIndex(), this.pageSize)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.isEmptyResults = false;
+          this.listData = new MatTableDataSource<Issuer>(res.body);
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+          this.updateLength(res.headers, this._entityService);
+        },
+        (err) => {
+          this.listData = new MatTableDataSource([]);
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
     return event;
   }
 
-  /**
-   * update the count of the total list (for pagination usage)
-   * @param headers
-   */
-  private updateLength(headers: HttpHeaders) {
-    if (headers.has("X-Total-Count-Found")) {
-      this.length = Number(headers.get("X-Total-Count-Found"));
-    } else {
-      this._entityService.Count().subscribe(data => {
-        this.length = data;
-      });
-
-    }
-  }
-
-  /**
-   * Update the pagination current index
-   */
-  private pageIndex(): number {
-    if (this.paginator.pageIndex != null) {
-      return this.paginator.pageIndex + 1;
-    }
-    return 1;
-  }
-
-
-  applyFilter(value){
+  applyFilter(value) {
     this.listData.filter = value.trim().toLowerCase();
   }
 
@@ -161,12 +101,12 @@ export class EntitiesComponent implements OnInit {
     const dialogRef = this.dialog.open(DetailsComponent, {
       data: {
         element: element,
-        entityType: this.selectedEntity
+        entityType: this.selectedEntity,
       },
-      width: "40%"
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
       }
@@ -181,12 +121,12 @@ export class EntitiesComponent implements OnInit {
     const dialogRef = this.dialog.open(AuditComponent, {
       data: {
         element: element,
-        entityType: this.selectedEntity
+        entityType: this.selectedEntity,
       },
-      width: "80%"
+      width: "80%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
       }
@@ -201,12 +141,12 @@ export class EntitiesComponent implements OnInit {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
         element: element,
-        entityType: this.selectedEntity
+        entityType: this.selectedEntity,
       },
-      width: "40%"
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
       }
@@ -221,12 +161,12 @@ export class EntitiesComponent implements OnInit {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
         element: element,
-        entityType: this.selectedEntity
+        entityType: this.selectedEntity,
       },
-      width: "40%"
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
       }
@@ -239,25 +179,15 @@ export class EntitiesComponent implements OnInit {
   Add() {
     const dialogRef = this.dialog.open(AddComponent, {
       data: {
-        entityType: this.selectedEntity
+        entityType: this.selectedEntity,
       },
-      width: "40%"
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
       }
-    });
-  }
-
-  /**
-   * Show toast alert
-   * @param message
-   */
-  showNotification(message) {
-    this.snackBarNotification.open(message, "Ok", {
-      duration: 3000
     });
   }
 }

@@ -6,7 +6,7 @@ import {
   MatSort,
   PageEvent,
   MatDialog,
-  MatSnackBar
+  MatSnackBar,
 } from "@angular/material";
 import { Bond } from "./models/bond.model";
 import { ExportType } from "mat-table-exporter";
@@ -17,19 +17,19 @@ import { DetailsComponent } from "./dialogs/details/details.component";
 import {
   Issuer,
   BondSubClass,
-  Currency
+  Currency,
 } from "../common/models/common-models.model";
 import {
   EntityService,
-  IssuerService
+  IssuerService,
 } from "../entities/services/entity.service";
 import {
   CurrenciesService,
-  BondSubClassService
+  BondSubClassService,
 } from "../basic/services/basic.service";
 import { BondSearchCriteria } from "../entities/models/bond-search-criteria.model";
 import { AuditComponent } from "./dialogs/audit/audit.component";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
@@ -37,13 +37,14 @@ import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { Observable, of } from "rxjs";
 import { FormControl } from "@angular/forms";
-import { startWith, map } from "rxjs/operators";
+import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
+import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 
 @Component({
   selector: "app-bonds",
   templateUrl: "./bonds.component.html",
-  styleUrls: ["./bonds.component.scss"]
+  styleUrls: ["./bonds.component.scss"],
 })
 export class BondsComponent extends BasicCRUDComponent {
   issuers: Issuer[] = [];
@@ -84,38 +85,41 @@ export class BondsComponent extends BasicCRUDComponent {
       "CouponRate",
       "MaturityDate",
       "IsValid",
-      "Operations"
+      "Operations",
     ];
+    this.searchCriteria = new BondSearchCriteria();
   }
 
   ngOnInit() {
-    this.searchCriteria = new BondSearchCriteria();
-
     super.ngOnInit();
-
     this.getPagedList(null);
     this.fillSearchLists();
-
-    this.searchIsinControl.valueChanges.subscribe(v => {
-      this._bondService.AutoCompleteISIN(v).subscribe(res => {
+    this.searchIsinControl.valueChanges.subscribe((v) => {
+      this._bondService.AutoCompleteISIN(v).subscribe((res) => {
         this.isins = res;
       });
     });
   }
 
   fillSearchLists() {
-    this._issuerService.GetAll().subscribe(res => {
+    this._issuerService.GetAll().subscribe((res) => {
       this.issuers = res.sort(SORTSTRING);
       this.filteredIssuers = this.searchIssuerControl.valueChanges.pipe(
         startWith(""),
-        map(value => this._filterIssuers(value))
+        map((value) => this._filterIssuers(value))
       );
     });
-    this._currencyService.getAll().subscribe(res => (this.currencies = res));
+    this._currencyService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.currencies = res));
     this._bscService
       .getAll()
-      .subscribe(res => (this.bondSubClasses = res.sort(SORTSTRING)));
-    this._bondService.AutoCompleteISIN("").subscribe(res => (this.isins = res));
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.bondSubClasses = res.sort(SORTSTRING)));
+    this._bondService
+      .AutoCompleteISIN("")
+      .subscribe((res) => (this.isins = res));
   }
 
   /**
@@ -127,20 +131,23 @@ export class BondsComponent extends BasicCRUDComponent {
     if (event != null) {
       this.pageSize = event.pageSize;
     }
-    this._bondService.GetPagedList(this.pageIndex(), this.pageSize).subscribe(
-      response => {
-        this.isEmptyResults = false;
-        this.listData = new MatTableDataSource(response.body);
-        this.listData.sort = this.sort;
-        this.isLoadingResults = false;
-        this.updateLength(response.headers, this._bondService);
-      },
-      err => {
-        this.listData = new MatTableDataSource([]);
-        this.isEmptyResults = true;
-        this.isLoadingResults = false;
-      }
-    );
+    this._bondService
+      .GetPagedList(this.pageIndex(), this.pageSize)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (response) => {
+          this.isEmptyResults = false;
+          this.listData = new MatTableDataSource(response.body);
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+          this.updateLength(response.headers, this._bondService);
+        },
+        (err) => {
+          this.listData = new MatTableDataSource([]);
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
     return event;
   }
 
@@ -148,26 +155,29 @@ export class BondsComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     this.searchCriteria.Bond.IssuerID = this.searchIssuerControl.value.ID;
     this.searchCriteria.Bond.Isin = this.searchIsinControl.value;
-    this._bondService.Search(this.searchCriteria).subscribe(
-      res => {
-        this.isEmptyResults = false;
-        this.listData = new MatTableDataSource(res);
-        this.listData.sort = this.sort;
-        this.isLoadingResults = false;
-        this.length = res.length;
-      },
-      err => {
-        this.listData = new MatTableDataSource([]);
-        this.isEmptyResults = true;
-        this.isLoadingResults = false;
-      }
-    );
+    this._bondService
+      .Search(this.searchCriteria)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.isEmptyResults = false;
+          this.listData = new MatTableDataSource(res);
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+          this.length = res.length;
+        },
+        (err) => {
+          this.listData = new MatTableDataSource([]);
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
   }
 
   private _filterIssuers(value: string): Issuer[] {
     if (typeof value == "string") {
       const filterValue = value.toLowerCase();
-      return this.issuers.filter(x =>
+      return this.issuers.filter((x) =>
         x.ShortName.toLowerCase().includes(filterValue)
       );
     }
@@ -191,7 +201,7 @@ export class BondsComponent extends BasicCRUDComponent {
     super.Dialog(
       element,
       DetailsComponent,
-      result => {
+      (result) => {
         if (result === 1) {
           this.getPagedList(null);
         }
@@ -209,7 +219,7 @@ export class BondsComponent extends BasicCRUDComponent {
     super.Dialog(
       element,
       AuditComponent,
-      result => {
+      (result) => {
         if (result === 1) {
           this.getPagedList(null);
         }
@@ -226,7 +236,7 @@ export class BondsComponent extends BasicCRUDComponent {
     super.Dialog(
       element,
       EditComponent,
-      result => {
+      (result) => {
         if (result === 1) {
           this.getPagedList(null);
         }
@@ -244,7 +254,7 @@ export class BondsComponent extends BasicCRUDComponent {
     super.Dialog(
       element,
       DeleteComponent,
-      result => {
+      (result) => {
         if (result === 1) {
           this.getPagedList(null);
         }
@@ -260,7 +270,7 @@ export class BondsComponent extends BasicCRUDComponent {
     super.Dialog(
       {},
       AddComponent,
-      result => {
+      (result) => {
         if (result === 1) {
           this.getPagedList(null);
         }

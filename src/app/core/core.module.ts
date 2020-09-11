@@ -18,6 +18,7 @@ import { AngularMaterialModule } from "../modules/angular-material/angular-mater
 import { PdfDialogComponent } from "./ui/components/pdf-dialog/pdf-dialog.component";
 import { NgxExtendedPdfViewerModule } from "ngx-extended-pdf-viewer";
 import { SidebarStateService } from './services/singelton/sidebar-state.service';
+import { TerminateComponent } from '../core/ui/components/terminate/terminate.component';
 /**
  * This Module Contains all the major shared components and services between the main projects, it serves as a Shared Module.
  * It exports the major UI Modules: Angular Material and Ngx
@@ -32,6 +33,7 @@ import { SidebarStateService } from './services/singelton/sidebar-state.service'
     DragDropDirective,
     NotFoundComponent,
     PdfDialogComponent,
+    TerminateComponent,
   ],
   imports: [
     BrowserModule,
