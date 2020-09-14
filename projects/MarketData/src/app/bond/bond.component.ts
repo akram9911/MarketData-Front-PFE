@@ -6,18 +6,22 @@ import {
   MatPaginator,
   MatSort,
   PageEvent,
-  MatDialog
+  MatDialog,
+  MatSnackBar,
 } from "@angular/material";
 import { IntraDay } from "../common/models/intraday.model";
 import { EndOfDay } from "../common/models/endofday.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { ExportType } from "cdk-table-exporter";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Equity } from "../configuration/models/equity/equity.model";
 import { RateService } from "../rates/services/rate.service";
-import { Bond } from '../configuration/models/bond/bond.model';
-import { BondConfigurationService } from '../configuration/services/bond/bond-configuration.service';
-import { DetailsComponent } from '../rates/dialogs/details/details.component';
+import { Bond } from "../configuration/models/bond/bond.model";
+import { BondConfigurationService } from "../configuration/services/bond/bond-configuration.service";
+import { DetailsComponent } from "../rates/dialogs/details/details.component";
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { Title } from "@angular/platform-browser";
+import { takeUntil } from "rxjs/operators";
 
 export const BOND_INTRADAY_COLUMNS = [
   "Ric",
@@ -25,7 +29,7 @@ export const BOND_INTRADAY_COLUMNS = [
   "TradeDate",
   "MaturityDate",
   "SnapTime",
-  "Operations"
+  "Operations",
 ];
 export const BOND_ENDOFDAY_COLUMNS = [
   "Ric",
@@ -33,15 +37,15 @@ export const BOND_ENDOFDAY_COLUMNS = [
   "TradeDate",
   "MaturityDate",
   "CreatedOn",
-  "Operations"
+  "Operations",
 ];
 
 @Component({
   selector: "app-bond",
   templateUrl: "./bond.component.html",
-  styleUrls: ["./bond.component.scss"]
+  styleUrls: ["./bond.component.scss"],
 })
-export class BondComponent implements OnInit {
+export class BondComponent extends BasicCRUDComponent {
   rics: Bond[] = [];
 
   //search
@@ -50,93 +54,75 @@ export class BondComponent implements OnInit {
   snapTimeValues = SNAP_TIME_VALUES;
   snapInterval = false;
 
-  title = "";
-  /**
-   * Mat Table DataSource
-   */
-  listData: MatTableDataSource<IntraDay | EndOfDay>;
-  /**
-   * Spinner running boolean flag
-   */
-  isLoadingResults: boolean = false;
-  /**
-   * Empty data boolean flag
-   */
-  isEmptyResults: boolean = false;
-  /**
-   * Displayed columns in the MAT Table
-   */
-  displayedColumns: string[] = BOND_INTRADAY_COLUMNS;
-
-  expanded = true;
-
-  /**
-   * Paginator view child
-   */
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  /**
-   * Sort view child
-   */
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  length = 0;
-  pageSize = DEFAULT_PAGE_SIZE;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
-
-  /**
-   * Exporter Enum --PROD ISSUE
-   */
-  exportTypes = ExportType;
-
   constructor(
     private _bondService: BondConfigurationService,
     private _rateService: RateService,
     private _sss: SidebarStateService,
-    private dialog : MatDialog
-  ) {}
+    private dialog: MatDialog,
+    private snackBarNotification: MatSnackBar,
+    private titleService: Title
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification);
+    this.title = "Bonds";
+    this.displayedColumns = BOND_INTRADAY_COLUMNS;
+    this.criteria = new CurveSearchCriteria();
+    this.expanded = true;
+  }
 
   ngOnInit() {
-    this.criteria = new CurveSearchCriteria();
-    this._sss.setIsNavDisabled(false);
-    this.title = "Bonds"
-    this.listData = new MatTableDataSource([]);
+    super.ngOnInit();
     this.fillLists();
   }
 
   initSearchCriteria() {
     //Default values
     this.criteria.InstrumentTemplate = "IntraDay";
-    this.criteria.ChainRic = this.rics[0].Ric
+    this.criteria.ChainRic = this.rics[0].Ric;
   }
 
   fillLists() {
     //depth issues
-    this._bondService.GetAll().subscribe(res => {
-      this.rics = res
-      this.initSearchCriteria();
-    });
+    this._bondService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.isEmptyResults = false;
+          this.isLoadingResults = false;
+
+          this.rics = res;
+          this.initSearchCriteria();
+        },
+        (err) => {
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
   }
 
   getCurves(event?: PageEvent) {
     this.displayedColumns =
-    this.criteria.InstrumentTemplate == "IntraDay"
-          ? BOND_INTRADAY_COLUMNS
-          : BOND_ENDOFDAY_COLUMNS;
+      this.criteria.InstrumentTemplate === "IntraDay"
+        ? BOND_INTRADAY_COLUMNS
+        : BOND_ENDOFDAY_COLUMNS;
 
-    this._rateService.GetFixingsCurves(this.criteria).subscribe(
-      response => {
-        this.isEmptyResults = false;
-        this.listData = new MatTableDataSource(
-          response.sort((i1, i2) => (i1.ID > i2.ID ? 1 : -1))
-        );
-        this.isLoadingResults = false;
-      },
-      err => {
-        this.listData = new MatTableDataSource([]);
-        this.isEmptyResults = true;
-        this.isLoadingResults = false;
-      }
-    );
+    this._rateService
+      .GetFixingsCurves(this.criteria)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (response) => {
+          this.isEmptyResults = false;
+          this.listData = new MatTableDataSource(
+            response.sort((i1, i2) => (i1.ID > i2.ID ? 1 : -1))
+          );
+          this.isLoadingResults = false;
+        },
+        (err) => {
+          this.listData = new MatTableDataSource([]);
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
   }
 
   /**
@@ -148,13 +134,13 @@ export class BondComponent implements OnInit {
       data: {
         element: element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
-        moroccanCurve: false
+        moroccanCurve: false,
       },
       width: "40%",
-      height : "70%"
+      height: "70%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getCurves();
       }

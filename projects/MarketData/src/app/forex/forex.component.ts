@@ -6,23 +6,24 @@ import {
   MatPaginator,
   MatSort,
   PageEvent,
-  MatDialog
+  MatDialog,
+  MatSnackBar,
 } from "@angular/material";
 import { IntraDay } from "../common/models/intraday.model";
 import { EndOfDay } from "../common/models/endofday.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { ExportType } from "cdk-table-exporter";
 import { ActivatedRoute } from "@angular/router";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import {
-  InternalForexTypeMap,
-  InternalForexType
-} from "../common/enums.enum";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { InternalForexTypeMap, InternalForexType } from "../common/enums.enum";
 import { Equity } from "../configuration/models/equity/equity.model";
 import { RateService } from "../rates/services/rate.service";
-import { Forex } from '../configuration/models/forex/forex.model';
-import { ForexConfigurationService } from '../configuration/services/forex/forex-configuration.service';
-import { DetailsComponent } from '../rates/dialogs/details/details.component';
+import { Forex } from "../configuration/models/forex/forex.model";
+import { ForexConfigurationService } from "../configuration/services/forex/forex-configuration.service";
+import { DetailsComponent } from "../rates/dialogs/details/details.component";
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { Title } from "@angular/platform-browser";
+import { takeUntil } from "rxjs/operators";
 
 export const SPOT_INTRADAY_COLUMNS = [
   "Ric",
@@ -30,14 +31,14 @@ export const SPOT_INTRADAY_COLUMNS = [
   "ValueDate",
   "TradeDate",
   "DssSnapTime",
-  "Operations"
+  "Operations",
 ];
 export const SPOT_ENDOFDAY_COLUMNS = [
   "Ric",
   "MidPrice",
   "TradeDate",
   "CreatedOn",
-  "Operations"
+  "Operations",
 ];
 export const BAM_INTRADAY_COLUMNS = [
   "Ric",
@@ -45,22 +46,22 @@ export const BAM_INTRADAY_COLUMNS = [
   "ValueDate",
   "TradeDate",
   "DssSnapTime",
-  "Operations"
+  "Operations",
 ];
 export const BAM_ENDOFDAY_COLUMNS = [
   "Ric",
   "Rate",
   "TradeDate",
   "CreatedOn",
-  "Operations"
+  "Operations",
 ];
 
 @Component({
   selector: "app-forex",
   templateUrl: "./forex.component.html",
-  styleUrls: ["./forex.component.scss"]
+  styleUrls: ["./forex.component.scss"],
 })
-export class ForexComponent implements OnInit {
+export class ForexComponent extends BasicCRUDComponent {
   selectedForex: number;
   rics: Forex[] = [];
 
@@ -70,59 +71,26 @@ export class ForexComponent implements OnInit {
   snapTimeValues = SNAP_TIME_VALUES;
   snapInterval = false;
 
-  title = "";
-  /**
-   * Mat Table DataSource
-   */
-  listData: MatTableDataSource<IntraDay | EndOfDay>;
-  /**
-   * Spinner running boolean flag
-   */
-  isLoadingResults: boolean = false;
-  /**
-   * Empty data boolean flag
-   */
-  isEmptyResults: boolean = false;
-  /**
-   * Displayed columns in the MAT Table
-   */
-  displayedColumns: string[] = SPOT_INTRADAY_COLUMNS;
-
-  expanded = true;
-
-  /**
-   * Paginator view child
-   */
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  /**
-   * Sort view child
-   */
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  length = 0;
-  pageSize = DEFAULT_PAGE_SIZE;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
-
-  /**
-   * Exporter Enum --PROD ISSUE
-   */
-  exportTypes = ExportType;
-
   constructor(
     private _route: ActivatedRoute,
     private _forexService: ForexConfigurationService,
     private _rateService: RateService,
     private _sss: SidebarStateService,
-    private dialog : MatDialog
-  ) {}
+    private dialog: MatDialog,
+    private snackBarNotification: MatSnackBar,
+    private titleService: Title
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification);
+    this.displayedColumns = SPOT_INTRADAY_COLUMNS;
+    this.criteria = new CurveSearchCriteria();
+    this.expanded = true;
+  }
 
   ngOnInit() {
-    this.criteria = new CurveSearchCriteria();
-    this._sss.setIsNavDisabled(false);
-    this._route.params.subscribe(res => {
+    super.ngOnInit();
+    this._route.params.subscribe((res) => {
       this.selectedForex = +res.type;
-      this.title =
-        "Forex - " + InternalForexTypeMap.get(this.selectedForex);
+      this.title = "Forex - " + InternalForexTypeMap.get(this.selectedForex);
       this.listData = new MatTableDataSource([]);
       this.fillLists();
     });
@@ -131,19 +99,29 @@ export class ForexComponent implements OnInit {
   initSearchCriteria() {
     //Default values
     this.criteria.InstrumentTemplate = "IntraDay";
-    this.criteria.ChainRic = this.rics[0].Ric
+    this.criteria.ChainRic = this.rics[0].Ric;
   }
 
   fillLists() {
     //depth issues
-    this._forexService.GetAll().subscribe(res => {
-      this.rics = res.filter(
-        x =>  x.Type == InternalForexTypeMap.get(this.selectedForex)
+    this._forexService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.isLoadingResults = false;
+          this.rics = res.filter(
+            (x) => x.Type == InternalForexTypeMap.get(this.selectedForex)
+          );
+          if (this.selectedForex == InternalForexType.Forward) {
+            this.rics = this.rics.filter((x) => x.IsActive);
+          }
+          this.initSearchCriteria();
+        },
+        (err) => {
+          this.isLoadingResults = false;
+        }
       );
-       if(this.selectedForex == InternalForexType.Forward)
-         this.rics = this.rics.filter(x => x.IsActive)
-      this.initSearchCriteria();
-    });
   }
 
   getCurves(event?: PageEvent) {
@@ -155,20 +133,23 @@ export class ForexComponent implements OnInit {
         : this.criteria.InstrumentTemplate == "IntraDay"
         ? BAM_INTRADAY_COLUMNS
         : BAM_ENDOFDAY_COLUMNS;
-    this._rateService.GetFixingsCurves(this.criteria).subscribe(
-      response => {
-        this.isEmptyResults = false;
-        this.listData = new MatTableDataSource(
-          response.sort((i1, i2) => (i1.ID > i2.ID ? 1 : -1))
-        );
-        this.isLoadingResults = false;
-      },
-      err => {
-        this.listData = new MatTableDataSource([]);
-        this.isEmptyResults = true;
-        this.isLoadingResults = false;
-      }
-    );
+    this._rateService
+      .GetFixingsCurves(this.criteria)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (response) => {
+          this.isEmptyResults = false;
+          this.listData = new MatTableDataSource(
+            response.sort((i1, i2) => (i1.ID > i2.ID ? 1 : -1))
+          );
+          this.isLoadingResults = false;
+        },
+        (err) => {
+          this.listData = new MatTableDataSource([]);
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
   }
 
   /**
@@ -180,13 +161,13 @@ export class ForexComponent implements OnInit {
       data: {
         element: element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
-        moroccanCurve: false
+        moroccanCurve: false,
       },
       width: "40%",
-      height : "70%"
+      height: "70%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getCurves();
       }
