@@ -15,7 +15,7 @@
     ]"
     [routerLinkActive]="['active-link']"
   >
-  <mat-icon>folder_open</mat-icon>
+
   Data
   <a [routerLink]="['/ref-data']" style="display: none;"></a>
   <a [routerLink]="['/pricing-data']" style="display: none;"></a>
@@ -43,8 +43,7 @@
     [matMenuTriggerFor]="appMenu"
     [routerLinkActive]="['active-link']"
   >
-    <i class="fa fa-layer-group"></i>
-    Analytics
+    Analytics&nbsp;<mat-icon>keyboard_arrow_down</mat-icon>
     <a [routerLink]="['/apps']" style="display: none;"></a>
 
   </button>
@@ -70,7 +69,6 @@
   ]"    [routerLinkActive]="['active-link']"
     [routerLinkActiveOptions]="{exact: true}"
   >
-  <mat-icon>menu_book</mat-icon>
     Documentation
   </button>
   <button
@@ -86,7 +84,6 @@
     [routerLinkActive]="['active-link']"
     [routerLinkActiveOptions]="{exact: true}"
   >
-    <mat-icon>lock</mat-icon>
     Security
   </button>
   <button
@@ -101,7 +98,6 @@
     ]"
     [routerLinkActive]="['active-link']"
   >
-  <mat-icon>help</mat-icon>
   Support
   </button>
 
