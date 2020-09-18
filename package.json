@@ -8,7 +8,8 @@
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e",
-    "compodoc": "compodoc -p tsconfig.json"
+    "compodoc": "compodoc -p tsconfig.json",
+    "build-prod" : "ng build --prod --baseHref=/PSW/ --namedChunks=true"
   },
   "private": true,
   "dependencies": {
