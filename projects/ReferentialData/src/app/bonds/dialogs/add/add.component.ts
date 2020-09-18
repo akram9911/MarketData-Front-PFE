@@ -89,7 +89,7 @@ import {
   BondCashFlows,
   BondCashFlowsDto,
 } from "../../models/bond-cashflow.model";
-import { flattenObject, SORTSTRING } from "src/app/core/common/helpers/helpers";
+import { flattenObject, SORTSTRING, SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { BondService } from "../../services/bond.service";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { BondOptionService } from "../../services/bond-option.service";
@@ -102,6 +102,7 @@ import { BasicModel } from "../../../common/models/basic-model.model";
 import { TermSheet } from "../../../common/models/termsheet.model";
 import * as moment from "moment";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
+
 
 @Component({
   selector: "app-add",
@@ -867,8 +868,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Collateral: this._generalGroup.value.Collateral,
       CentralizingAgentID: this._generalGroup.value.CentralizingAgentID,
       IsDematerialized: this._generalGroup.value.IsDematerialized,
-      IssueDate: new Date(this._emissionGroup.value.IssueDate),
-      MaturityDate: this._emissionGroup.value.MaturityDate,
+      IssueDate: SHORTDATE(this._emissionGroup.value.IssueDate),
+      MaturityDate: SHORTDATE(this._emissionGroup.value.MaturityDate),
       IsPerpetual: this._emissionGroup.value.IsPerpetual,
       FaceValue: this._emissionGroup.value.FaceValue,
       IssuedAmmount: this._emissionGroup.value.IssuedAmmount,
@@ -882,11 +883,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
       InterestAdjustment: this._couponGroup.value.InterestAdjustment,
       ReferenceDate: this._couponGroup.value.ReferenceDate,
       IrregularCoupon: this._couponGroup.value.IrregularCoupon,
-      InterestStartDate: this._couponGroup.value.InterestStartDate,
+      InterestStartDate: SHORTDATE(this._couponGroup.value.InterestStartDate),
       CouponMethod: this._couponGroup.value.CouponMethod,
       AmortizationModeID: this._couponGroup.value.AmortizationModeID,
       AmortizationFrequencyID: this._couponGroup.value.AmortizationFrequencyID,
-      FirstRedemptionDate: this._couponGroup.value.FirstRedemptionDate,
+      FirstRedemptionDate: SHORTDATE(this._couponGroup.value.FirstRedemptionDate),
       CalendarID: this._conventionsGroup.value.CalendarID,
       MaturityDateRollingID: this._conventionsGroup.value.MaturityDateRollingID,
       DayCountID: this._conventionsGroup.value.DayCountID,
@@ -913,8 +914,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
       return new BondEuropeanOptionDto({
         BondID: bondId,
         OptionType: bondOption.general.OptionType,
-        StartDate: bondOption.general.StartDate,
-        EndDate: bondOption.general.EndDate,
+        StartDate: SHORTDATE(bondOption.general.StartDate),
+        EndDate: SHORTDATE(bondOption.general.EndDate),
         Strike: bondOption.general.Strike,
         OptionStyleID: bondOption.general.OptionStyleID,
         OptionFrequencyID: bondOption.conventions.OptionFrequencyID,
@@ -931,8 +932,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
       (bondConvertibility) => {
         return new BondConvertibilityOptionsDto({
           BondID: bondId,
-          StartDate: bondConvertibility.general.StartDate,
-          EndDate: bondConvertibility.general.EndDate,
+          StartDate: SHORTDATE(bondConvertibility.general.StartDate),
+          EndDate: SHORTDATE(bondConvertibility.general.EndDate),
           ConvertedSecurityAssetClassID:
             bondConvertibility.general.ConvertedSecurityAssetClassID,
           ConvertedSecurityIsin:
@@ -954,15 +955,15 @@ export class AddComponent extends TerminateComponent implements OnInit {
     return this.DynamicCashflows.value.map((cashflow) => {
       return new BondCashFlowsDto({
         BondID: bondId,
-        PeriodStart: cashflow.periode_montant.PeriodStart,
-        PeriodEnd: cashflow.periode_montant.PeriodEnd,
-        PaymentDate: cashflow.periode_montant.PaymentDate,
+        PeriodStart: SHORTDATE(cashflow.periode_montant.PeriodStart),
+        PeriodEnd: SHORTDATE(cashflow.periode_montant.PeriodEnd),
+        PaymentDate: SHORTDATE(cashflow.periode_montant.PaymentDate),
         InterestCashFlow: cashflow.periode_montant.InterestCashFlow,
         RedemptionCashFlow: cashflow.periode_montant.RedemptionCashFlow,
         ReimbursedNominal: cashflow.periode_montant.ReimbursedNominal,
         RemainingNominal: cashflow.periode_montant.RemainingNominal,
-        FixStart: cashflow.fixing_taux.FixStart,
-        FixEnd: cashflow.fixing_taux.FixEnd,
+        FixStart: SHORTDATE(cashflow.fixing_taux.FixStart),
+        FixEnd: SHORTDATE(cashflow.fixing_taux.FixEnd),
         IndexationRateID: cashflow.fixing_taux.IndexationRateID,
         ModeID: cashflow.fixing_taux.ModeID,
         AdditiveMargin: cashflow.fixing_taux.AdditiveMargin,
@@ -1143,4 +1144,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
   flattenErrors(obj) {
     return Object.keys(obj).map((x) => obj[x]);
   }
+
+
 }

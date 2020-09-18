@@ -29,8 +29,8 @@ export class BondEuropeanOption {
 export class BondEuropeanOptionDto {
   //general
   OptionType: string;
-  StartDate: Date;
-  EndDate: Date;
+  StartDate: string;
+  EndDate: string;
   Strike: number;
   OptionStyleID: number;
   //conventions

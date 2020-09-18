@@ -83,7 +83,7 @@ import {
   BondCashFlows,
   BondCashFlowsDto,
 } from "../../models/bond-cashflow.model";
-import { flattenObject, SORTSTRING } from "src/app/core/common/helpers/helpers";
+import { flattenObject, SORTSTRING, SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { BondService } from "../../services/bond.service";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { BondOptionService } from "../../services/bond-option.service";
@@ -988,8 +988,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
       Collateral: this._generalGroup.value.Collateral,
       CentralizingAgentID: this._generalGroup.value.CentralizingAgentID,
       IsDematerialized: this._generalGroup.value.IsDematerialized,
-      IssueDate: this._emissionGroup.value.IssueDate,
-      MaturityDate: this._emissionGroup.value.MaturityDate,
+      IssueDate: SHORTDATE(this._emissionGroup.value.IssueDate),
+      MaturityDate: SHORTDATE(this._emissionGroup.value.MaturityDate),
       IsPerpetual: this._emissionGroup.value.IsPerpetual,
       FaceValue: this._emissionGroup.value.FaceValue,
       IssuedAmmount: this._emissionGroup.value.IssuedAmmount,
@@ -1003,11 +1003,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
       InterestAdjustment: this._couponGroup.value.InterestAdjustment,
       ReferenceDate: this._couponGroup.value.ReferenceDate,
       IrregularCoupon: this._couponGroup.value.IrregularCoupon,
-      InterestStartDate: this._couponGroup.value.InterestStartDate,
+      InterestStartDate: SHORTDATE(this._couponGroup.value.InterestStartDate),
       CouponMethod: this._couponGroup.value.CouponMethod,
       AmortizationModeID: this._couponGroup.value.AmortizationModeID,
       AmortizationFrequencyID: this._couponGroup.value.AmortizationFrequencyID,
-      FirstRedemptionDate: this._couponGroup.value.FirstRedemptionDate,
+      FirstRedemptionDate: SHORTDATE(this._couponGroup.value.FirstRedemptionDate),
       CalendarID: this._conventionsGroup.value.CalendarID,
       MaturityDateRollingID: this._conventionsGroup.value.MaturityDateRollingID,
       DayCountID: this._conventionsGroup.value.DayCountID,
@@ -1033,8 +1033,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
     return new BondEuropeanOptionDto({
       BondID: bondId,
       OptionType: bond.general.OptionType,
-      StartDate: bond.general.StartDate,
-      EndDate: bond.general.EndDate,
+      StartDate: SHORTDATE(bond.general.StartDate),
+      EndDate: SHORTDATE(bond.general.EndDate),
       Strike: bond.general.Strike,
       OptionStyleID: bond.general.OptionStyleID,
       OptionFrequencyID: bond.conventions.OptionFrequencyID,
@@ -1049,8 +1049,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
   ): BondConvertibilityOptionsDto {
     return new BondConvertibilityOptionsDto({
       BondID: bondId,
-      StartDate: bond.general.StartDate,
-      EndDate: bond.general.EndDate,
+      StartDate: SHORTDATE(bond.general.StartDate),
+      EndDate: SHORTDATE(bond.general.EndDate),
       ConvertedSecurityAssetClassID: bond.general.ConvertedSecurityAssetClassID,
       ConvertedSecurityIsin: bond.general.ConvertedSecurityIsin,
       ConversionRatio: bond.general.ConversionRatio,
@@ -1066,15 +1066,15 @@ export class EditComponent extends TerminateComponent implements OnInit {
   getBondCashflowsFromForm(bondId: number, bond: any): BondCashFlowsDto {
     return new BondCashFlowsDto({
       BondID: bondId,
-      PeriodStart: bond.periode_montant.PeriodStart,
-      PeriodEnd: bond.periode_montant.PeriodEnd,
-      PaymentDate: bond.periode_montant.PaymentDate,
+      PeriodStart: SHORTDATE(bond.periode_montant.PeriodStart),
+      PeriodEnd: SHORTDATE(bond.periode_montant.PeriodEnd),
+      PaymentDate: SHORTDATE(bond.periode_montant.PaymentDate),
       InterestCashFlow: bond.periode_montant.InterestCashFlow,
       RedemptionCashFlow: bond.periode_montant.RedemptionCashFlow,
       ReimbursedNominal: bond.periode_montant.ReimbursedNominal,
       RemainingNominal: bond.periode_montant.RemainingNominal,
-      FixStart: bond.fixing_taux.FixStart,
-      FixEnd: bond.fixing_taux.FixEnd,
+      FixStart: SHORTDATE(bond.fixing_taux.FixStart),
+      FixEnd: SHORTDATE(bond.fixing_taux.FixEnd),
       IndexationRateID: bond.fixing_taux.IndexationRateID,
       ModeID: bond.fixing_taux.ModeID,
       AdditiveMargin: bond.fixing_taux.AdditiveMargin,

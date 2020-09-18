@@ -40,19 +40,19 @@ export class BondCashFlows implements IModel {
 export class BondCashFlowsDto {
   RemainingNominal: number;
   ReimbursedNominal: number;
-  FixStart: Date;
-  FixEnd: Date;
+  FixStart: string;
+  FixEnd: string;
   IndexationRateID: number;
   Floor: number;
   Cap: number;
   AdditiveMargin: number;
   MultiplicativeMargin: number;
-  PeriodStart: Date;
-  PeriodEnd: Date;
+  PeriodStart: string;
+  PeriodEnd: string;
   EffectiveRate: number;
   InterestCashFlow: number;
   RedemptionCashFlow: number;
-  PaymentDate: Date;
+  PaymentDate: string;
   ModeID: number;
   BondID: number;
   ResetFrequencyID: number;

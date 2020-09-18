@@ -29,8 +29,8 @@ export class BondDto implements IModel{
   IsDematerialized: boolean= null;
 
   //Emisison Step
-  IssueDate: Date= null;
-  MaturityDate: Date= null;
+  IssueDate: string;
+  MaturityDate: string;
   IsPerpetual: boolean= null;
   FaceValue: number= null;
   IssuedAmmount: number= null;
@@ -46,11 +46,11 @@ export class BondDto implements IModel{
   InterestAdjustment: boolean= null;
   ReferenceDate: string= null; // Enum
   IrregularCoupon: string= null; // Enum
-  InterestStartDate: Date= null;
+  InterestStartDate: string;
   CouponMethod: string= null; //Enum
   AmortizationModeID: number= null;
   AmortizationFrequencyID: number= null;
-  FirstRedemptionDate: Date= null;
+  FirstRedemptionDate: string;
 
   //Conventions Step
   CalendarID: number= null;

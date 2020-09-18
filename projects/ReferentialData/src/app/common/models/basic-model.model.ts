@@ -6,6 +6,7 @@ export class BasicModel{
     CreatedOn: Date;
     ShortName: string;
     Description: string;
+    DataSourceType : string;
 }
 
 export class BasicModelAudit{
@@ -17,6 +18,7 @@ export class BasicModelAudit{
     CreatedOn: Date;
     ShortName: string;
     Description: string;
+    DataSourceType : string;
 
     static describe(instance) : Array<string>{
         return Object.getOwnPropertyNames(instance)

@@ -36,6 +36,7 @@ import { RequiredFields } from "../../../configuration/required-fields/models/re
 import { BasicModel } from "../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
+import { SHORTDATE } from 'src/app/core/common/helpers/helpers';
 
 export function ServerValidation(control: AbstractControl) {
   return null;
@@ -226,12 +227,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CurrencyID: this._addForm.value.general.CurrencyID,
       MarketCode: this._addForm.value.general.MarketCode,
       CentralizingAgentID: this._addForm.value.general.CentralizingAgentID,
-      RecordDate: this._addForm.value.dates.RecordDate,
-      ExDate: this._addForm.value.dates.ExDate,
-      PaymentDate: this._addForm.value.dates.PaymentDate,
-      OptionPeriodStart: this._addForm.value.dates.OptionPeriodStart,
-      OptionPeriodEnd: this._addForm.value.dates.OptionPeriodEnd,
-      LastTradingDate: this._addForm.value.dates.LastTradingDate,
+      RecordDate: SHORTDATE(this._addForm.value.dates.RecordDate),
+      ExDate: SHORTDATE(this._addForm.value.dates.ExDate),
+      PaymentDate: SHORTDATE(this._addForm.value.dates.PaymentDate),
+      OptionPeriodStart: SHORTDATE(this._addForm.value.dates.OptionPeriodStart),
+      OptionPeriodEnd: SHORTDATE(this._addForm.value.dates.OptionPeriodEnd),
+      LastTradingDate: SHORTDATE(this._addForm.value.dates.LastTradingDate),
       Price: this._addForm.value.price.Price,
       ParityIn: this._addForm.value.price.ParityIn,
       ParityOut: this._addForm.value.price.ParityOut,

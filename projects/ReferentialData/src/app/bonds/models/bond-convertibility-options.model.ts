@@ -34,8 +34,8 @@ export class BondConvertibilityOptions {
 
 export class BondConvertibilityOptionsDto {
   //Général
-  StartDate: Date;
-  EndDate: Date;
+  StartDate: string;
+  EndDate: string;
   ConvertedSecurityAssetClassID: number;
   ConvertedSecurityIsin: string;
   ConversionRatio: number;

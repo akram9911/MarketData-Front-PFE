@@ -14,21 +14,21 @@ export class EquityDto {
   FormID: number;
   IsDematerialized: boolean;
 
-  IntroductionDate: Date;
+  IntroductionDate: string
   InitialFaceValue: number;
   InitialNumberOfShares: number;
-  FirstQuotationDate: Date;
-  EntitlementDate: Date;
+  FirstQuotationDate: string
+  EntitlementDate: string
 
   Quotation: boolean;
   QuotationModeID: number;
   StockExchangeID: number;
   IsDelisted: boolean;
-  DelistingDate: Date;
+  DelistingDate: string
 
   DividendFrequencyID: number;
   CurrentFaceValue: number;
-  CurrentFaceValueDate: Date;
+  CurrentFaceValueDate: string
   EquityTermSheet: EquityTermSheet;
 
   public constructor(init?: Partial<EquityDto>) {

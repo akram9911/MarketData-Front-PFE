@@ -93,6 +93,17 @@
       </mat-cell>
     </ng-container>
 
+    <ng-container
+      matColumnDef="DataSourceType"
+    >
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        DataSourceType
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.DataSourceType }}
+      </mat-cell>
+    </ng-container>
+
     <ng-container matColumnDef="Operations">
       <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
       <mat-cell *matCellDef="let element">

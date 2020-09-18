@@ -25,6 +25,7 @@ export class EditComponent implements OnInit {
     ) { }
 
   ngOnInit() {
+    this._entityService = this._entityFactory.Get(this.data.entityType )
       this._entityElement = this.data.element
 
   }

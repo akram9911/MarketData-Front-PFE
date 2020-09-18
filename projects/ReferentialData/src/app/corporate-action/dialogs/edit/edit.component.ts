@@ -30,6 +30,7 @@ import { RequiredFields } from "../../../configuration/required-fields/models/re
 import { BasicModel } from "../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
+import { SHORTDATE } from 'src/app/core/common/helpers/helpers';
 
 @Component({
   selector: "app-edit",
@@ -248,12 +249,12 @@ export class EditComponent extends TerminateComponent implements OnInit {
       CurrencyID: this._editForm.value.general.CurrencyID,
       MarketCode: this._editForm.value.general.MarketCode,
       CentralizingAgentID: this._editForm.value.general.CentralizingAgentID,
-      RecordDate: this._editForm.value.dates.RecordDate,
-      ExDate: this._editForm.value.dates.ExDate,
-      PaymentDate: this._editForm.value.dates.PaymentDate,
-      OptionPeriodStart: this._editForm.value.dates.OptionPeriodStart,
-      OptionPeriodEnd: this._editForm.value.dates.OptionPeriodEnd,
-      LastTradingDate: this._editForm.value.dates.LastTradingDate,
+      RecordDate: SHORTDATE(this._editForm.value.dates.RecordDate),
+      ExDate: SHORTDATE(this._editForm.value.dates.ExDate),
+      PaymentDate: SHORTDATE(this._editForm.value.dates.PaymentDate),
+      OptionPeriodStart: SHORTDATE(this._editForm.value.dates.OptionPeriodStart),
+      OptionPeriodEnd: SHORTDATE(this._editForm.value.dates.OptionPeriodEnd),
+      LastTradingDate: SHORTDATE(this._editForm.value.dates.LastTradingDate),
       Price: this._editForm.value.price.Price,
       ParityIn: this._editForm.value.price.ParityIn,
       ParityOut: this._editForm.value.price.ParityOut,

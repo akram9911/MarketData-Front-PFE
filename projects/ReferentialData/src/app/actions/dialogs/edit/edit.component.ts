@@ -38,6 +38,7 @@ import { Equity } from "../../models/equity.model";
 import { BasicModel } from "../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
+import { SHORTDATE } from 'src/app/core/common/helpers/helpers';
 
 @Component({
   selector: "app-edit",
@@ -286,19 +287,19 @@ export class EditComponent extends TerminateComponent implements OnInit {
       CentralizingAgentID: this._addForm.value.general.CentralizingAgentID,
       FormID: this._addForm.value.general.FormID,
       IsDematerialized: this._addForm.value.general.IsDematerialized,
-      IntroductionDate: this._addForm.value.emission.IntroductionDate,
+      IntroductionDate: SHORTDATE(this._addForm.value.emission.IntroductionDate),
       InitialFaceValue: this._addForm.value.emission.InitialFaceValue,
       InitialNumberOfShares: this._addForm.value.emission.InitialNumberOfShares,
-      FirstQuotationDate: this._addForm.value.emission.FirstQuotationDate,
-      EntitlementDate: this._addForm.value.emission.EntitlementDate,
+      FirstQuotationDate: SHORTDATE(this._addForm.value.emission.FirstQuotationDate),
+      EntitlementDate: SHORTDATE(this._addForm.value.emission.EntitlementDate),
       Quotation: this._addForm.value.cotation.Quotation,
       QuotationModeID: this._addForm.value.cotation.QuotationModeID,
       StockExchangeID: this._addForm.value.cotation.StockExchangeID,
       IsDelisted: this._addForm.value.cotation.IsDelisted,
-      DelistingDate: this._addForm.value.cotation.DelistingDate,
+      DelistingDate: SHORTDATE(this._addForm.value.cotation.DelistingDate),
       DividendFrequencyID: this._addForm.value.other.DividendFrequencyID,
       CurrentFaceValue: this._addForm.value.other.CurrentFaceValue,
-      CurrentFaceValueDate: this._addForm.value.other.CurrentFaceValueDate,
+      CurrentFaceValueDate: SHORTDATE(this._addForm.value.other.CurrentFaceValueDate),
     });
   }
 

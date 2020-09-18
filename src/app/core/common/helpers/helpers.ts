@@ -1,3 +1,5 @@
+import * as moment from 'moment';
+
 export const flattenObject = (obj) => {
   const flattened = {}
 
@@ -12,6 +14,10 @@ export const flattenObject = (obj) => {
   return flattened
 }
 
+
+export const SHORTDATE = (value: string) => {
+  return moment(value).isValid() ? moment(value).format('YYYY-MM-D') : null ;
+}
 
 
 export const SORTSTRING = (a,b) => {return a.ShortName > b.ShortName ? 1 : -1}
