@@ -8,12 +8,12 @@ export class CorporateActionDto{
     ParityIn: number;
     ParityOut: number;
     Price: number;
-    RecordDate: Date;
-    ExDate: Date;
-    PaymentDate: Date;
-    LastTradingDate: Date;
-    OptionPeriodStart: Date;
-    OptionPeriodEnd: Date;
+    RecordDate: string;
+    ExDate: string;
+    PaymentDate: string;
+    LastTradingDate: string;
+    OptionPeriodStart: string;
+    OptionPeriodEnd: string;
     SwiftCodeID: number;
     OldName: string;
     NewName: string;
