@@ -67,8 +67,13 @@ export class HomeComponent implements OnInit {
       this.currentState_user === "initial" ? "final" : "initial";
   }
 
-  go(link: string) {
-    this._url.GoWithToken(link);
+  go(link: string, token : boolean = true) {
+    if(token){
+      this._url.GoWithToken(link);
+    }else{
+      window.open(link ,'_blank');
+    }
+
   }
 
   UserDoc(idx: number) {

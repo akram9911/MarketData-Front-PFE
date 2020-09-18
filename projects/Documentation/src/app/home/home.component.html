@@ -14,37 +14,37 @@
     <div [@changeDivSize]="currentState">
       <mat-card
         class="sub-link lead mat-elevation-z8"
-        (click)="go('http://172.23.23.239:1238/')"
+        (click)="go('http://151.106.35.191/referential/')"
       >
         <i class="fa-lg fa fa-file-invoice-dollar"></i> Referential Data API
       </mat-card>
       <mat-card
         class="sub-link lead mat-elevation-z8"
-        (click)="go('http://172.23.23.239:1220/')"
+        (click)="go('http://151.106.35.191/marketdataconnector/')"
       >
         <i class="fa-lg fa fa-landmark"></i> Market Data API
       </mat-card>
       <mat-card
         class="sub-link lead mat-elevation-z8"
-        (click)="go('http://172.23.23.239:5001/')"
+        (click)="go('http://151.106.35.191/pricing/',false)"
       >
         <i class="fa-lg fa fa-chart-line"></i> Pricing Data API
       </mat-card>
       <mat-card
         class="sub-link lead mat-elevation-z8"
-        (click)="go('http://172.23.23.239:1260/')"
+        (click)="go('http://151.106.35.191/deals/',false)"
       >
         <i class="fa-lg fa fa-handshake"></i> Deals API
       </mat-card>
       <mat-card
         class="sub-link lead mat-elevation-z8"
-        (click)="go('http://151.106.35.191/security/')"
+        (click)="go('http://151.106.35.191/security/',false)"
       >
         <i class="fa-lg fa fa-user-shield"></i> Security API
       </mat-card>
       <mat-card
         class="sub-link lead mat-elevation-z8"
-        (click)="go('http://172.23.23.239:2226/')"
+        (click)="go('http://151.106.35.191/qr/')"
       >
         <i class="fa-lg fa fa-question-circle"></i> Quantitative Research API
       </mat-card>
@@ -63,34 +63,39 @@
     <div [@changeDivSize]="currentState_technical" >
       <mat-card
       class="sub-link lead mat-elevation-z8"
+      (click)="go('http://151.106.35.191/doctech/referenceData/index.html',false)"
     >
       <i class="fa-lg fa fa-file-invoice-dollar"></i> Referential Data Technical Docs
     </mat-card>
     <mat-card
       class="sub-link lead mat-elevation-z8"
+      (click)="go('http://151.106.35.191/doctech/MarketDataConnector/index.html',false)"
     >
       <i class="fa-lg fa fa-landmark"></i> Market Data Technical Docs
     </mat-card>
     <mat-card
       class="sub-link lead mat-elevation-z8"
+      (click)="go('http://151.106.35.191/doctech/PricingData/index.html',false)"
     >
       <i class="fa-lg fa fa-chart-line"></i> Pricing Data Technical Docs
     </mat-card>
 
     <mat-card
       class="sub-link lead mat-elevation-z8"
+      (click)="go('http://151.106.35.191/doctech/Security/index.html',false)"
     >
       <i class="fa-lg fa fa-user-shield"></i> Security Technical Docs
     </mat-card>
     <mat-card
       class="sub-link lead mat-elevation-z8"
+      (click)="go('http://151.106.35.191/doctech/qr/index.html',false)"
     >
       <i class="fa-lg fa fa-question-circle"></i> Quantitative Research Technical Docs
     </mat-card>
     </div>
   </div>
 
-  <div class="icon-card-container">
+  <!-- <div class="icon-card-container">
     <mat-card
       class="mat-elevation-z8 icon_card"
     >
@@ -101,7 +106,7 @@
       />
       <h3 class="lead">WebApp Documentation</h3>
     </mat-card>
-  </div>
+  </div> -->
 
   <div class="icon-card-container">
     <mat-card
