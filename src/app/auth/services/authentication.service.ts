@@ -7,11 +7,12 @@ import { environment } from "src/environments/environment";
 import { map, tap, catchError } from "rxjs/operators";
 import * as moment from "moment";
 import { SecurityClaimService } from "projects/Security/src/app/security-claims/services/security-claim.service";
-import { Router } from '@angular/router';
-import { AccountService } from 'projects/Security/src/app/users/services/account.service';
+import { Router } from "@angular/router";
+import { AccountService } from "projects/Security/src/app/users/services/account.service";
+import { browser } from "protractor";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class AuthenticationService {
   private currentUserSubject: BehaviorSubject<LocalUser>;
@@ -21,7 +22,7 @@ export class AuthenticationService {
     private http: HttpClient,
     private _claimService: SecurityClaimService,
     private _accountServiec: AccountService,
-    private router : Router
+    private router: Router
   ) {
     this.currentUserSubject = new BehaviorSubject<LocalUser>(
       JSON.parse(localStorage.getItem("currentUser"))
@@ -33,21 +34,23 @@ export class AuthenticationService {
     return this.currentUserSubject.value;
   }
 
-  public login(username, password, ad : boolean) {
+  public login(username, password, ad: boolean) {
     let custom_headers = new HttpHeaders({
-      "Content-Type": "application/x-www-form-urlencoded"
+      "Content-Type": "application/x-www-form-urlencoded",
     });
     let grant_type = "password";
     let body = `username=${username}&password=${password}&grant_type=${grant_type}`;
 
     return this.http
       .post<any>(
-        `${environment.SECURITY_API_URL}${ad ? Routes.api_adtoken_prefix :  Routes.api_token_prefix}`,
+        `${environment.SECURITY_API_URL}${
+          ad ? Routes.api_adtoken_prefix : Routes.api_token_prefix
+        }`,
         body,
         { headers: custom_headers }
       )
       .pipe(
-        map(res => {
+        map((res) => {
           // store user details and jwt token in local storage to keep user logged in between page refreshes
           return res;
         })
@@ -57,42 +60,44 @@ export class AuthenticationService {
   logout() {
     // remove user from local storage and set current user to null
     localStorage.removeItem("currentUser");
+    const cookies = document.cookie.split(";");
+    document.cookie = '';
     this.currentUserSubject.next(null);
-    this.router.navigateByUrl('')
+    this.router.navigateByUrl("");
   }
 
   updateClaims(userId: number) {
     return this._accountServiec.GetCurrentUserClaims().pipe(
-      map(claims => {
+      map((claims) => {
         let u = this.currentUserValue;
         u.claims = claims;
         localStorage.setItem("currentUser", JSON.stringify(u));
         this.currentUserSubject.next(u);
         return u;
       }),
-      catchError((err,caught) => {
+      catchError((err, caught) => {
         let u = this.currentUserValue;
         u.claims = [];
         localStorage.setItem("currentUser", JSON.stringify(u));
         this.currentUserSubject.next(u);
-        return of(1)
+        return of(1);
       })
-    )
+    );
   }
 
-  accountInfo(tokenObj: any, ad : boolean): Observable<LocalUser> {
+  accountInfo(tokenObj: any, ad: boolean): Observable<LocalUser> {
     let custom_headers = new HttpHeaders({
-      Authorization: `Bearer ${tokenObj.access_token}`
+      Authorization: `Bearer ${tokenObj.access_token}`,
     });
     return this.http
       .get<any>(
         `${environment.SECURITY_API_URL}${Routes.api_account_info_prefix}`,
         {
-          headers: custom_headers
+          headers: custom_headers,
         }
       )
       .pipe(
-        map(user => {
+        map((user) => {
           let u = new LocalUser();
           u.Id = user.Id;
           u.firstName = user.FirstName;
@@ -102,7 +107,7 @@ export class AuthenticationService {
           u.token = tokenObj.access_token;
           u.refreshToken = tokenObj.refresh_token;
           u.expiresIn = moment().add(tokenObj.expires_in, "seconds");
-          u.AD  = ad
+          u.AD = ad;
 
           localStorage.setItem("currentUser", JSON.stringify(u));
           this.currentUserSubject.next(u);
@@ -114,15 +119,13 @@ export class AuthenticationService {
   refreshToken() {
     let user = this.currentUserValue;
     let custom_headers = new HttpHeaders({
-      "Content-Type": "application/x-www-form-urlencoded"
+      "Content-Type": "application/x-www-form-urlencoded",
     });
     let body = `refresh_token=${user.refreshToken}&client_id=PlatformWeb&grant_type=refresh_token`;
-    return this.http
-      .post<any>(
-        `${environment.SECURITY_API_URL}${Routes.api_token_prefix}`,
-        body,
-        { headers: custom_headers }
-      )
-
+    return this.http.post<any>(
+      `${environment.SECURITY_API_URL}${Routes.api_token_prefix}`,
+      body,
+      { headers: custom_headers }
+    );
   }
 }

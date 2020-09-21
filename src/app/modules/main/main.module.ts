@@ -6,6 +6,7 @@ import { HomeComponent } from './components/home/home.component';
 import { CoreModule } from 'src/app/core/core.module';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 
 
@@ -19,7 +20,8 @@ import { RouterModule } from '@angular/router';
     CommonModule,
     BrowserModule,
     RouterModule,
-    CoreModule
+    CoreModule,
+    NgbModule
   ],
   exports : [
     HeaderComponent,

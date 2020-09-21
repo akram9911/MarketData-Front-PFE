@@ -22,6 +22,7 @@ import { NotFoundComponent } from './core/ui/components/not-found/not-found.comp
 import { DocumentationSharedModule } from 'projects/Documentation/src/app/app.module';
 import { HomeComponent } from './modules/main/components/home/home.component';
 import { LoginComponent } from './auth/components/login/login.component';
+import { SolutionsSidebarComponent } from 'projects/apps/src/app/solutions-sidebar/solutions-sidebar.component';
 
 const routes: Routes = [
   {
@@ -91,6 +92,12 @@ const routes: Routes = [
     path: "apps-sidebar",
     loadChildren: () => import('../../projects/apps/src/app/app.module').then(m => m.AppsSharedModule),
     component: SidebarComponent,
+    outlet: "sidebar"
+  },
+  {
+    path: "solutions-sidebar",
+    loadChildren: () => import('../../projects/apps/src/app/app.module').then(m => m.AppsSharedModule),
+    component: SolutionsSidebarComponent,
     outlet: "sidebar"
   },
   {

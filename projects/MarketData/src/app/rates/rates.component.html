@@ -64,7 +64,7 @@
     &nbsp;
   </div>
   <mat-accordion>
-    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area ">
       <br />
       <div
         *ngIf="
@@ -318,9 +318,9 @@
         </div>
       </div>
     </mat-expansion-panel>
-    <mat-expansion-panel [(expanded)]="graphExpanded" class="expansion-area">
+    <mat-expansion-panel [(expanded)]="graphExpanded" class="expansion-area expansion-area-graph">
       <div class="row justify-content-md-center">
-        <div class="col col-10">
+        <div class="col">
           <div *ngIf="series.length > 0" style="height:100%">
             <h4 class="chart-header">
               <mat-slide-toggle
@@ -332,7 +332,6 @@
               >
             </h4>
             <ngx-charts-line-chart
-              [view]="view"
               [results]="series"
               [gradient]="gradient"
               [xAxis]="xAxis"

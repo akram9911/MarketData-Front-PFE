@@ -26,19 +26,19 @@
       </mat-card>
       <mat-card
         class="sub-link lead mat-elevation-z8"
-        (click)="go('http://151.106.35.191/pricing/',false)"
+        (click)="go('http://151.106.35.191/pricing/')"
       >
         <i class="fa-lg fa fa-chart-line"></i> Pricing Data API
       </mat-card>
       <mat-card
         class="sub-link lead mat-elevation-z8"
-        (click)="go('http://151.106.35.191/deals/',false)"
+        (click)="go('http://151.106.35.191/deals/')"
       >
         <i class="fa-lg fa fa-handshake"></i> Deals API
       </mat-card>
       <mat-card
         class="sub-link lead mat-elevation-z8"
-        (click)="go('http://151.106.35.191/security/',false)"
+        (click)="go('http://151.106.35.191/security/')"
       >
         <i class="fa-lg fa fa-user-shield"></i> Security API
       </mat-card>
@@ -46,7 +46,7 @@
         class="sub-link lead mat-elevation-z8"
         (click)="go('http://151.106.35.191/qr/')"
       >
-        <i class="fa-lg fa fa-question-circle"></i> Quantitative Research API
+        <i class="fa-lg fa fa-question-circle"></i> Support API
       </mat-card>
     </div>
   </div>
@@ -82,6 +82,13 @@
 
     <mat-card
       class="sub-link lead mat-elevation-z8"
+      (click)="go('http://151.106.35.191/doctech/DealData/index.html',false)"
+    >
+      <i class="fa-lg fa fa-chart-line"></i> Deals  Technical Docs
+    </mat-card>
+
+    <mat-card
+      class="sub-link lead mat-elevation-z8"
       (click)="go('http://151.106.35.191/doctech/Security/index.html',false)"
     >
       <i class="fa-lg fa fa-user-shield"></i> Security Technical Docs
@@ -90,7 +97,7 @@
       class="sub-link lead mat-elevation-z8"
       (click)="go('http://151.106.35.191/doctech/qr/index.html',false)"
     >
-      <i class="fa-lg fa fa-question-circle"></i> Quantitative Research Technical Docs
+      <i class="fa-lg fa fa-question-circle"></i> Support Technical Docs
     </mat-card>
     </div>
   </div>

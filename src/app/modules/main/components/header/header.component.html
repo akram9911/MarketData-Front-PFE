@@ -1,7 +1,3 @@
-
-
-
-
 <div class="header-main-navigation">
   <button
     mat-button
@@ -15,61 +11,65 @@
     ]"
     [routerLinkActive]="['active-link']"
   >
-
-  Data
-  <a [routerLink]="['/ref-data']" style="display: none;"></a>
-  <a [routerLink]="['/pricing-data']" style="display: none;"></a>
-  <a [routerLink]="['/market-data']" style="display: none;"></a>
-  <a [routerLink]="['/deals']" style="display: none;"></a>
+    <i class="fas fa-database" style="color: white"></i>&nbsp;Data
+    <a [routerLink]="['/ref-data']" style="display: none"></a>
+    <a [routerLink]="['/pricing-data']" style="display: none"></a>
+    <a [routerLink]="['/market-data']" style="display: none"></a>
+    <a [routerLink]="['/deals']" style="display: none"></a>
   </button>
-  <!-- <button
-    mat-button
-    [routerLink]="[
-      {
-        outlets: {
-          sidebar: 'pricing-data-sidebar',
-          primary: 'pricing-data/home'
-        }
-      }
-    ]"
-    [routerLinkActive]="['active-link']"
-    [routerLinkActiveOptions]="{exact: true}"
-  >
-    <i class="fa fa-chart-line"></i>
-    Reporting
-  </button> -->
   <button
     mat-button
     [matMenuTriggerFor]="appMenu"
     [routerLinkActive]="['active-link']"
   >
-    Analytics&nbsp;<mat-icon>keyboard_arrow_down</mat-icon>
-    <a [routerLink]="['/apps']" style="display: none;"></a>
-
+    <i class="fas fa-cog"></i>&nbsp;Analytics
+    <a [routerLink]="['/apps']" style="display: none"></a>
   </button>
   <mat-menu #appMenu="matMenu">
-      <button mat-menu-item  [routerLink]="[
-      {
-        outlets: {
-          sidebar: 'apps-sidebar',
-          primary: 'apps/deal-checker'
+    <button
+      mat-menu-item
+      [routerLink]="[
+        {
+          outlets: {
+            sidebar: 'apps-sidebar',
+            primary: 'apps/deal-checker'
+          }
         }
-      }
-    ]"><mat-icon>done_all</mat-icon> Deal Checker</button>
-    </mat-menu>
+      ]"
+    >
+      <mat-icon>done_all</mat-icon> Deal Checker
+    </button>
+  </mat-menu>
+
   <button
     mat-button
     [routerLink]="[
-    {
-      outlets: {
-        sidebar: 'documentation-sidebar',
-        primary: 'documentation'
+      {
+        outlets: {
+          sidebar: 'solutions-sidebar',
+          primary: 'solutions/home'
+        }
       }
-    }
-  ]"    [routerLinkActive]="['active-link']"
-    [routerLinkActiveOptions]="{exact: true}"
+    ]"
+    [routerLinkActive]="['active-link']"
+    [routerLinkActiveOptions]="{ exact: true }"
   >
-    Documentation
+    <i class="fas fa-chart-line"></i>&nbsp;Solutions
+  </button>
+  <button
+    mat-button
+    [routerLink]="[
+      {
+        outlets: {
+          sidebar: 'documentation-sidebar',
+          primary: 'documentation'
+        }
+      }
+    ]"
+    [routerLinkActive]="['active-link']"
+    [routerLinkActiveOptions]="{ exact: true }"
+  >
+    <i class="fas fa-book"></i>&nbsp;Documentation
   </button>
   <button
     mat-button
@@ -82,9 +82,9 @@
       }
     ]"
     [routerLinkActive]="['active-link']"
-    [routerLinkActiveOptions]="{exact: true}"
+    [routerLinkActiveOptions]="{ exact: true }"
   >
-    Security
+    <i class="fas fa-user-lock"></i>&nbsp;Security
   </button>
   <button
     mat-button
@@ -98,7 +98,6 @@
     ]"
     [routerLinkActive]="['active-link']"
   >
-  Support
+    <i class="fas fa-info-circle"></i>&nbsp;Support
   </button>
-
 </div>

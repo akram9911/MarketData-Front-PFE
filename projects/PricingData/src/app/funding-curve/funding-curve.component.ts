@@ -114,7 +114,7 @@ export class FundingCurveComponent implements OnInit {
     this._sss.setIsNavDisabled(false);
     this.titleService.setTitle("CDG Capital - Pricing Data");
     this.getFundingService();
-    //this.getPagedList(null);
+    this.getPagedList(null);
   }
 
   getFundingService() {

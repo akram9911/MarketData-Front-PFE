@@ -12,6 +12,8 @@ import { SidebarComponent } from './sidebar/sidebar.component';
 import { MatTableExporterModule } from 'mat-table-exporter';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule } from '@angular/forms';
+import { SolutionsComponent } from './solutions/solutions.component';
+import { SolutionsSidebarComponent } from './solutions-sidebar/solutions-sidebar.component';
 
 
 
@@ -20,7 +22,9 @@ import { FormsModule } from '@angular/forms';
     AppComponent,
     HomeComponent,
     DealCheckComponent,
-    SidebarComponent
+    SidebarComponent,
+    SolutionsComponent,
+    SolutionsSidebarComponent
   ],
   imports: [
     BrowserModule,

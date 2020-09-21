@@ -1,26 +1,39 @@
-import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
-import { HomeComponent } from './home/home.component';
-import { DealCheckComponent } from './deal-check/deal-check.component';
-import { SidebarComponent } from './sidebar/sidebar.component';
-import { AuthGuard } from 'src/app/auth/_helpers/auth.guard';
-import { DealCheckerGuard } from 'src/app/auth/_helpers/deal-checker.guard';
+import { NgModule } from "@angular/core";
+import { Routes, RouterModule } from "@angular/router";
+import { HomeComponent } from "./home/home.component";
+import { DealCheckComponent } from "./deal-check/deal-check.component";
+import { SidebarComponent } from "./sidebar/sidebar.component";
+import { SolutionsComponent } from "./solutions/solutions.component";
+import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
+import { DealCheckerGuard } from "src/app/auth/_helpers/deal-checker.guard";
+import { SolutionsSidebarComponent } from "./solutions-sidebar/solutions-sidebar.component";
 
-
-const routes: Routes = [{
-  path : 'apps/home',
-  component : HomeComponent
-},{
-  path  : 'apps/deal-checker',
-  component : DealCheckComponent,
-  canActivate : [AuthGuard]
-},{
-  path : 'apps/sidebar',
-  component : SidebarComponent
-}];
+const routes: Routes = [
+  {
+    path: "apps/home",
+    component: HomeComponent,
+  },
+  {
+    path: "apps/deal-checker",
+    component: DealCheckComponent,
+    canActivate: [AuthGuard],
+  },
+  {
+    path: "apps/sidebar",
+    component: SidebarComponent,
+  },
+  {
+    path: "solutions/home",
+    component: SolutionsComponent,
+  },
+  {
+    path: "solutions-sidebar",
+    component: SolutionsSidebarComponent,
+  },
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

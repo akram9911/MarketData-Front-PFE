@@ -23,7 +23,12 @@
         </mat-chip>
       </mat-chip-list> -->
     <!-- [matMenuTriggerFor]="auth" -->
-
+      <button mat-button *ngIf="currentUser != null" (click)="signout()" class="callbutton">
+        Logout
+      </button>
+      <button mat-button *ngIf="currentUser == null" (click)="authenticate()" class="callbutton">
+        Login
+      </button>
     <button
       mat-icon-button
       (click)="authenticate()"

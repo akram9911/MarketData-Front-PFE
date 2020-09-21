@@ -21,8 +21,8 @@ export class IntradayService extends ApiService<IntraDay>{
     chainRics: string[],
     tradeDateStart: Date,
     tradeDateEnd: Date,
-    createdOnStart: Date,
-    createdOnEnd: Date,
+    SnapDateStart: Date,
+    SnapDateEnd: Date,
     maturityDateStart: Date,
     maturityDateEnd: Date
   ): Observable<IntraDay[]> {
@@ -30,10 +30,10 @@ export class IntradayService extends ApiService<IntraDay>{
       this.datePipe.transform(tradeDateStart, this._dateFormat) || "";
     let f_tradeDateEnd =
       this.datePipe.transform(tradeDateEnd, this._dateFormat) || "";
-    let f_createdOnStart =
-      this.datePipe.transform(createdOnStart, this._dateFormat) || "";
-    let f_createdOnEnd =
-      this.datePipe.transform(createdOnEnd, this._dateFormat) || "";
+    let f_snapDateStart =
+      this.datePipe.transform(SnapDateStart, this._dateFormat) || "";
+    let f_snapDateEnd =
+      this.datePipe.transform(SnapDateEnd, this._dateFormat) || "";
     let f_maturityDateStart =
       this.datePipe.transform(maturityDateStart, this._dateFormat) || "";
     let f_maturityDateEnd =
@@ -42,7 +42,7 @@ export class IntradayService extends ApiService<IntraDay>{
     return super.postAny<IntraDay>(
       Routes.api_intradays_prefix +
         "AllSnapTime/InstrumentId" +
-        `?tradeDateStart=${f_tradeDateStart}&tradeDateEnd=${f_tradeDateEnd}&createdOnStart=${f_createdOnStart}&createdOnEnd=${f_createdOnEnd}&maturityDateStart=${f_maturityDateStart}&maturityDateEnd=${f_maturityDateEnd}`,
+        `?tradeDateStart=${f_tradeDateStart}&tradeDateEnd=${f_tradeDateEnd}&SnapTimeStart=${f_snapDateStart}&SnapTimeEnd=${f_snapDateEnd}&maturityDateStart=${f_maturityDateStart}&maturityDateEnd=${f_maturityDateEnd}`,
       chainRics
     );
   }

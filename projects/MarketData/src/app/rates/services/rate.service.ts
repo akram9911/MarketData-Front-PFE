@@ -187,6 +187,7 @@ export class RateService extends ApiService<IntraDay> {
 
 
   GetOtherCurves(criteria : CurveSearchCriteria): Observable<any> {
+    console.log(criteria)
     let isIntraDaySnapTimeInterval =
       criteria.InstrumentTemplate == "IntraDay" &&
       (criteria.SnapDateStart != null ||

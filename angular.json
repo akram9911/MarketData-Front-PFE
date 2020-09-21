@@ -44,8 +44,10 @@
               "src/main.scss"
             ],
             "scripts": [
+              "node_modules/jquery/dist/jquery.min.js",
               "node_modules/ngx-extended-pdf-viewer/assets/pdf.js",
-              "node_modules/ngx-extended-pdf-viewer/assets/viewer.js",
+              "node_modules/ngx-extended-pdf-viewer/assets/viewer.js"
+
             ]
           },
           "configurations": {
@@ -140,6 +142,7 @@
           }
         }
       }
+
     },
     "PricingData": {
       "projectType": "application",

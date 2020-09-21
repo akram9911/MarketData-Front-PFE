@@ -1,147 +1,333 @@
-<div class="home-layout">
+<div class="home-layout container-fluid">
   <div class="mini" id="work-process">
     <div class="mini-content">
-      <div class="container">
+      <div class="container-fluid">
         <div class="row">
-          <div class="offset-lg-3 col-lg-6">
-            <div class="info">
-              <h1>Platform Single Window</h1>
-              <p>
-
-              </p>
+          <div class="col-6">
+            <div class="row">
+              <div class="offset-lg-2 col-lg-8">
+                <div class="info">
+                  <h1>Platform Single Window</h1>
+                  <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Placeat dolore qui tenetur.app-header
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-2 col-md-3 col-sm-6 col-6">
-            <a
-              [routerLink]="[
-                {
-                  outlets: {
-                    sidebar: 'ref-data-sidebar',
-                    primary: 'ref-data/home'
-                  }
-                }
-              ]"
-              class="mini-box"
-            >
-              <i
-                ><img
-                  src="assets/imgs/icons/finance/Finance Color-02.png"
-                  alt=""
-              /></i>
-              <strong>Referential Data</strong>
-              <span>Bonds, Equities & OSTs</span>
-            </a>
-          </div>
-          <div class="col-lg-2 col-md-3 col-sm-6 col-6">
-            <a
-              [routerLink]="[
-                {
-                  outlets: {
-                    sidebar: 'deals-sidebar',
-                    primary: 'deals/home'
-                  }
-                }
-              ]"
-              class="mini-box"
-            >
-              <i
-                ><img
-                  src="assets/imgs/icons/finance/Finance Color-46.png"
-                  alt=""
-              /></i>
-              <strong>Deals</strong>
-              <span>Bonds, Spots, Swaps, Repos, Interbank</span>
-            </a>
-          </div>
-          <div class="col-lg-2 col-md-3 col-sm-6 col-6">
-            <a
-              [routerLink]="[
-                {
-                  outlets: {
-                    sidebar: 'market-data-sidebar',
-                    primary: 'market-data/home'
-                  }
-                }
-              ]"
-              class="mini-box"
-            >
-              <i
-                ><img
-                  src="assets/imgs/icons/finance/Finance Color-62.png"
-                  alt=""
-              /></i>
-              <strong>Market Data</strong>
-              <span>Rates, Forex, Indexes & more</span>
-            </a>
-          </div>
-          <div class="col-lg-2 col-md-3 col-sm-6 col-6">
-            <a
-              [routerLink]="[
-                {
-                  outlets: {
-                    sidebar: 'pricing-data-sidebar',
-                    primary: 'pricing-data/home'
-                  }
-                }
-              ]"
-              class="mini-box"
-            >
-              <i
-                ><img
-                  src="assets/imgs/icons/finance/Finance Color-03.png"
-                  alt=""
-              /></i>
-              <strong>Pricing Data </strong>
-              <span>Funding Curves, BAM, Fx Forward</span>
-            </a>
-          </div>
-          <div class="col-lg-2 col-md-3 col-sm-6 col-6">
-            <a
-              [routerLink]="[
-                {
-                  outlets: {
-                    sidebar: 'quantitative-research-sidebar',
-                    primary: 'quantitative-research'
-                  }
-                }
-              ]"
-              class="mini-box"
-            >
-              <i
-                ><img
-                  src="assets/imgs/icons/finance/Finance Color-20.png"
-                  alt=""
-              /></i>
-              <strong>Support</strong>
-              <span>Quantitative Research</span>
-            </a>
-          </div>
-          <div class="col-lg-2 col-md-3 col-sm-6 col-6">
-            <a
-              [routerLink]="[
-                {
-                  outlets: {
-                    sidebar: 'security-sidebar',
-                    primary: 'security/home'
-                  }
-                }
-              ]"
-              class="mini-box"
-            >
-              <i
-                ><img
-                  src="assets/imgs/icons/finance/Finance Color-19.png"
-                  alt=""
-              /></i>
-              <strong>Security</strong>
-              <span>User management & Addins</span>
-            </a>
+          <div class="col-6">
+            <div class="row ">
+              <div class="col-lg-6 col-md-12">
+                <div class="holderCircle">
+                  <div class="round"></div>
+                  <div
+                    class="dotCircle"
+                    style="
+                      transform: rotate(252deg);
+                      transition: all 2s ease 0s;
+                    "
+                  >
+                    <span
+                      class="itemDot itemDot1 active"
+                      data-tab="1"
+                      style="
+                        left: 412px;
+                        top: 212px;
+                        transform: rotate(108deg);
+                        transition: all 1s ease 0s;
+                      "
+                    >
+                      <i class="fa fa-database"></i>
+                      <span class="forActive"></span>
+                    </span>
+                    <span
+                      class="itemDot itemDot2"
+                      data-tab="2"
+                      style="
+                        left: 312px;
+                        top: 385px;
+                        transform: rotate(108deg);
+                        transition: all 1s ease 0s;
+                      "
+                    >
+                      <i class="fa fa-cog"></i>
+                      <span class="forActive"></span>
+                    </span>
+                    <span
+                      class="itemDot itemDot3"
+                      data-tab="3"
+                      style="
+                        left: 112px;
+                        top: 385px;
+                        transform: rotate(108deg);
+                        transition: all 1s ease 0s;
+                      "
+                    >
+                      <i class="fa fa-chart-line"></i>
+                      <span class="forActive"></span>
+                    </span>
+                    <span
+                      class="itemDot itemDot4"
+                      data-tab="4"
+                      style="
+                        left: 12px;
+                        top: 212px;
+                        transform: rotate(108deg);
+                        transition: all 1s ease 0s;
+                      "
+                    >
+                      <i class="fa fa-book"></i>
+                      <span class="forActive"></span>
+                    </span>
+                    <span
+                      class="itemDot itemDot5"
+                      data-tab="5"
+                      style="
+                        left: 112px;
+                        top: 39px;
+                        transform: rotate(108deg);
+                        transition: all 1s ease 0s;
+                      "
+                    >
+                      <i class="fa fa-user-lock"></i>
+                      <span class="forActive"></span>
+                    </span>
+                    <span
+                      class="itemDot itemDot6"
+                      data-tab="6"
+                      style="
+                        left: 312px;
+                        top: 39px;
+                        transform: rotate(108deg);
+                        transition: all 1s ease 0s;
+                      "
+                    >
+                      <i class="fa fa-info-circle"></i>
+                      <span class="forActive"></span>
+                    </span>
+                  </div>
+                  <div class="contentCircle">
+                    <div class="CirItem title-box CirItem1 active">
+                      <h2 class="title"><span>Data</span></h2>
+                      <p>
+                        Serves as central repositories and shared infrastructure
+                        for all market-related activities.
+                      </p>
+                      <i class="fa fa-database"></i>
+                    </div>
+                    <div class="CirItem title-box CirItem2">
+                      <h2 class="title"><span>Analytics </span></h2>
+                      <p>
+                        It is a long established fact that a reader will be
+                        distracted by the readable content of a page when
+                        looking at its layout.
+                      </p>
+                      <i class="fa fa-cog"></i>
+                    </div>
+                    <div class="CirItem title-box CirItem3">
+                      <h2 class="title"><span>Solutions</span></h2>
+                      <p>
+                        It is a long established fact that a reader will be
+                        distracted by the readable content of a page when
+                        looking at its layout.
+                      </p>
+                      <i class="fa fa-chart-line"></i>
+                    </div>
+                    <div class="CirItem title-box CirItem4">
+                      <h2 class="title"><span>Documentation</span></h2>
+                      <p>
+                        It is a long established fact that a reader will be
+                        distracted by the readable content of a page when
+                        looking at its layout.
+                      </p>
+                      <i class="fa fa-book"></i>
+                    </div>
+                    <div class="CirItem title-box CirItem5">
+                      <h2 class="title"><span>Security</span></h2>
+                      <p>
+                        It is a long established fact that a reader will be
+                        distracted by the readable content of a page when
+                        looking at its layout.
+                      </p>
+                      <i class="fa fa-user-lock"></i>
+                    </div>
+                    <div class="CirItem title-box CirItem6">
+                      <h2 class="title"><span>Support</span></h2>
+                      <p>
+                        It is a long established fact that a reader will be
+                        distracted by the readable content of a page when
+                        looking at its layout.
+                      </p>
+                      <i class="fa fa-infoo-circle"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-12"></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 </div>
+
+<!--
+
+<section class="home-layout">
+  <div class="container">
+    <div class="row">
+      <div class="col">
+        <div class="info">
+          <h1>Platform Single Window</h1>
+        <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat dolore qui tenetur.app-header
+        </p>
+      </div>
+      </div>
+    </div>
+    <div class="row align-items-center">
+      <div class="col-lg-3 col-md-12"></div>
+      <div class="col-lg-6 col-md-12">
+        <div class="holderCircle">
+          <div class="round"></div>
+          <div
+            class="dotCircle"
+            style="transform: rotate(252deg); transition: all 2s ease 0s"
+          >
+            <span
+              class="itemDot itemDot1"
+              data-tab="1"
+              style="
+                left: 412px;
+                top: 212px;
+                transform: rotate(108deg);
+                transition: all 1s ease 0s;
+              "
+            >
+              <i class="fa fa-database"></i>
+              <span class="forActive"></span>
+            </span>
+            <span
+              class="itemDot itemDot2"
+              data-tab="2"
+              style="
+                left: 312px;
+                top: 385px;
+                transform: rotate(108deg);
+                transition: all 1s ease 0s;
+              "
+            >
+              <i class="fa fa-cog"></i>
+              <span class="forActive"></span>
+            </span>
+            <span
+              class="itemDot itemDot3"
+              data-tab="3"
+              style="
+                left: 112px;
+                top: 385px;
+                transform: rotate(108deg);
+                transition: all 1s ease 0s;
+              "
+            >
+              <i class="fa fa-chart-line"></i>
+              <span class="forActive"></span>
+            </span>
+            <span
+              class="itemDot itemDot4 active"
+              data-tab="4"
+              style="
+                left: 12px;
+                top: 212px;
+                transform: rotate(108deg);
+                transition: all 1s ease 0s;
+              "
+            >
+              <i class="fa fa-book"></i>
+              <span class="forActive"></span>
+            </span>
+            <span
+              class="itemDot itemDot5"
+              data-tab="5"
+              style="
+                left: 112px;
+                top: 39px;
+                transform: rotate(108deg);
+                transition: all 1s ease 0s;
+              "
+            >
+              <i class="fa fa-user-lock"></i>
+              <span class="forActive"></span>
+            </span>
+            <span
+              class="itemDot itemDot6"
+              data-tab="6"
+              style="
+                left: 312px;
+                top: 39px;
+                transform: rotate(108deg);
+                transition: all 1s ease 0s;
+              "
+            >
+              <i class="fa fa-info-circle"></i>
+              <span class="forActive"></span>
+            </span>
+          </div>
+          <div class="contentCircle">
+            <div class="CirItem title-box CirItem1">
+              <h2 class="title"><span>Data</span></h2>
+              <p>
+                Serves as central repositories and shared infrastructure for all market-related activities.
+
+              </p>
+              <i class="fa fa-database"></i>
+            </div>
+            <div class="CirItem title-box CirItem2">
+              <h2 class="title"><span>Analytics </span></h2>
+              <p>
+                It is a long established fact that a reader will be distracted
+                by the readable content of a page when looking at its layout.
+              </p>
+              <i class="fa fa-cog"></i>
+            </div>
+            <div class="CirItem title-box CirItem3">
+              <h2 class="title"><span>Solutions</span></h2>
+              <p>
+                It is a long established fact that a reader will be distracted
+                by the readable content of a page when looking at its layout.
+              </p>
+              <i class="fa fa-chart-line"></i>
+            </div>
+            <div class="CirItem title-box CirItem4">
+              <h2 class="title"><span>Documentation</span></h2>
+              <p>
+                It is a long established fact that a reader will be distracted
+                by the readable content of a page when looking at its layout.
+              </p>
+              <i class="fa fa-book"></i>
+            </div>
+            <div class="CirItem title-box CirItem5">
+              <h2 class="title"><span>Security</span></h2>
+              <p>
+                It is a long established fact that a reader will be distracted
+                by the readable content of a page when looking at its layout.
+              </p>
+              <i class="fa fa-user-lock"></i>
+            </div>
+            <div class="CirItem title-box CirItem6">
+              <h2 class="title"><span>Support</span></h2>
+              <p>
+                It is a long established fact that a reader will be distracted
+                by the readable content of a page when looking at its layout.
+              </p>
+              <i class="fa fa-infoo-circle"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-12"></div>
+    </div>
+  </div>
+</section> -->

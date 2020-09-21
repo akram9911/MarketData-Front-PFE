@@ -112,7 +112,7 @@ export class FxForwardComponent implements OnInit {
     this._sss.setIsNavDisabled(false);
     this.titleService.setTitle("CDG Capital - Fx Forward");
     this.currencyCombo = this.COMBOS[0];
-    //this.getCurrencyPagedList(null);
+    this.Search(null);
   }
 
   /**
