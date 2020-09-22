@@ -10,6 +10,7 @@ import { SecurityClaimService } from "projects/Security/src/app/security-claims/
 import { Router } from "@angular/router";
 import { AccountService } from "projects/Security/src/app/users/services/account.service";
 import { browser } from "protractor";
+import { CookieService } from 'ngx-cookie';
 
 @Injectable({
   providedIn: "root",
@@ -22,7 +23,8 @@ export class AuthenticationService {
     private http: HttpClient,
     private _claimService: SecurityClaimService,
     private _accountServiec: AccountService,
-    private router: Router
+    private router: Router,
+    private cookieService: CookieService
   ) {
     this.currentUserSubject = new BehaviorSubject<LocalUser>(
       JSON.parse(localStorage.getItem("currentUser"))
@@ -59,9 +61,17 @@ export class AuthenticationService {
 
   logout() {
     // remove user from local storage and set current user to null
+    this.cookieService.remove('PlatformWebHelpMarketData');
+    this.cookieService.remove('PlatformWebHelpQuantitativeResearch');
+    this.cookieService.remove('PlatformWebHelpPricing');
+    this.cookieService.remove('PlatformWebHelpRefenceData');
+    this.cookieService.remove('PlatformWebHelpSecurity');
+    this.cookieService.remove('PlatformWebHelpDeals');
+
+    this.cookieService.removeAll();
+
     localStorage.removeItem("currentUser");
-    const cookies = document.cookie.split(";");
-    document.cookie = '';
+
     this.currentUserSubject.next(null);
     this.router.navigateByUrl("");
   }

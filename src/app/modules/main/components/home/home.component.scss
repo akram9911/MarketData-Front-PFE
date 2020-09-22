@@ -146,6 +146,12 @@
   padding: 20px;
 }
 
+
+.download-btn{
+  background-color: #60861C;
+    color: white;
+}
+
 /*******************************************************/
 .holderCircle {
   width: 500px;
@@ -340,4 +346,12 @@
   font-size: 17px;
   line-height: 2em;
   color: #fff;
+}
+
+
+
+@media only screen and (max-width: 768px) {
+  .slider{
+    display: none;
+  }
 }

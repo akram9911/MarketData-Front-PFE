@@ -3,20 +3,24 @@
     <div class="mini-content">
       <div class="container-fluid">
         <div class="row">
-          <div class="col-6">
+          <div class="col-6 col-sm-12 col-lg-6 col-md-6 col-xs-12">
             <div class="row">
-              <div class="offset-lg-2 col-lg-8">
+              <div class="offset-lg-2 col-lg-8 col-sm-12 col-xs-12 col-md-8">
                 <div class="info">
                   <h1>Platform Single Window</h1>
                   <p>
                     Lorem ipsum dolor sit amet consectetur adipisicing elit.
                     Placeat dolore qui tenetur.app-header
                   </p>
+                  <button mat-button class="download-btn" *ngIf="currentUser">
+                    <mat-icon style="margin-right: 10px;">cloud_download</mat-icon>Download the latest version of the Excel Addin
+                  </button>
                 </div>
               </div>
             </div>
+
           </div>
-          <div class="col-6">
+          <div class="col-6 slider">
             <div class="row ">
               <div class="col-lg-6 col-md-12">
                 <div class="holderCircle">

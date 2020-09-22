@@ -7,38 +7,72 @@
     </button>
 
     <img
-      src="https://www.cdgcapital.ma/sites/default/files/logo.png"
+      src="assets/imgs/logo.png"
       alt="image"
       class="brand-img"
       routerLink="/"
     />
 
     <div class="spacer"></div>
-    <!-- <app-header></app-header> -->
-    <app-header *ngIf="currentUser != null && currentUser?.claims?.length > 0"></app-header>
+    <app-header
+      *ngIf="currentUser != null && currentUser?.claims?.length > 0"
+    ></app-header>
     <div class="spacer"></div>
-    <!-- <mat-chip-list>
-        <mat-chip>
-          <mat-icon>public</mat-icon> Official website
-        </mat-chip>
-      </mat-chip-list> -->
-    <!-- [matMenuTriggerFor]="auth" -->
-      <button mat-button *ngIf="currentUser != null" (click)="signout()" class="callbutton">
-        Logout
-      </button>
-      <button mat-button *ngIf="currentUser == null" (click)="authenticate()" class="callbutton">
-        Login
-      </button>
+
+    <button
+      mat-button
+      *ngIf="currentUser != null"
+      (click)="signout()"
+      class="callbutton"
+    >
+      Logout
+    </button>
+    <button
+      mat-button
+      *ngIf="currentUser == null"
+      (click)="authenticate()"
+      class="callbutton"
+    >
+      Login
+    </button>
     <button
       mat-icon-button
       (click)="authenticate()"
       *ngIf="currentUser == null"
+      class="profile-btn"
     >
       <mat-icon>person_outline</mat-icon>
     </button>
-    <button mat-icon-button [matMenuTriggerFor]="auth" *ngIf="currentUser">
+    <button
+      mat-icon-button
+      [matMenuTriggerFor]="auth"
+      *ngIf="currentUser"
+      class="profile-btn"
+    >
       <mat-icon>person_outline</mat-icon>
     </button>
+
+    <button
+      mat-icon-button
+      [matMenuTriggerFor]="responsivemenu"
+      class="responsive-menu-btn"
+    >
+      <mat-icon>more_vert</mat-icon>
+    </button>
+
+    <mat-menu #responsivemenu>
+      <button mat-menu-item (click)="showProfil()" *ngIf="currentUser">
+        <span>Profile</span>
+      </button>
+      <button
+        mat-menu-item
+        (click)="authenticate()"
+        *ngIf="currentUser == null"
+      >
+        <span>Login</span>
+      </button>
+      <mat-divider></mat-divider>
+    </mat-menu>
 
     <mat-menu #auth="matMenu">
       <div class="lead user-card">
@@ -89,7 +123,7 @@
 
     <span class="sidebar-footer"
       >Copyright &copy;
-      <a href="https://www.cdgcapital.ma" style="color: white;" target="_blank"
+      <a href="https://www.cdgcapital.ma" style="color: white" target="_blank"
         >CDG Capital</a
       ></span
     >

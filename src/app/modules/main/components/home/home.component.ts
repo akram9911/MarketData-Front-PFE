@@ -26,6 +26,10 @@ export class HomeComponent implements OnInit {
       this.currentUser = res;
     });
 
+    this.circularSlideJqueryCode();
+  }
+
+  circularSlideJqueryCode(): void {
     let i = 2;
 
     $(document).ready(function () {
@@ -58,7 +62,7 @@ export class HomeComponent implements OnInit {
 
       $(".itemDot").click(function () {
         var dataTab = $(this).data("tab");
-        console.log(dataTab)
+        console.log(dataTab);
         $(".itemDot").removeClass("active");
         $(this).addClass("active");
         $(".CirItem").removeClass("active");

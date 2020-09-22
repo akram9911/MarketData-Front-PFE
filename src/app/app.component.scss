@@ -69,8 +69,8 @@ mat-sidenav mat-icon {
   cursor: pointer;
   transform: scale(0.5);
   position: absolute;
-    left: -2%;
-    width: 25%;
+  left: -2%;
+  width: 25%;
 
     //TEMPORARY SOLUTION
 }
@@ -210,6 +210,10 @@ mat-grid-tile {
   }
 }
 
+.responsive-menu-btn{
+  display: none;
+}
+
 @media (max-width:767px) {
   .nav-tool-items {
     margin-right: 0;
@@ -219,11 +223,21 @@ mat-grid-tile {
     visibility: visible !important;
   }
   .brand-img{
-    transform: scale(0.2);
+    transform: scale(0.9);
+    position: absolute;
+    left: 13%;
   }
   .responsive-menu{
     visibility: visible !important;
-
+  }
+  .profile-btn{
+    display: none;
+  }
+  .callbutton{
+    display: none;
+  }
+  .responsive-menu-btn{
+    display: block;
   }
 }
 

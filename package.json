@@ -42,6 +42,7 @@
     "mat-table-exporter": "^9.0.2",
     "moment": "^2.24.0",
     "ng-push": "^0.2.2",
+    "ngx-cookie": "^5.0.0",
     "ngx-extended-pdf-viewer": "^2.0.0-alpha.13",
     "rxjs": "~6.6.0",
     "tslib": "^1.10.0",
