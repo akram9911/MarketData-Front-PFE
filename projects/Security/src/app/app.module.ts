@@ -38,6 +38,7 @@ import { DataComponent } from "./security-claims/dialogs/data/data.component";
 import { DeleteComponent as UserDeleteComponent } from "./users/dialogs/delete/delete.component";
 import { EditComponent as UserEditComponent} from './users/dialogs/edit/edit.component';
 import { EmailConfirmationComponent } from './email-confirmation/email-confirmation.component';
+import { ProfileComponent } from './profile/profile.component';
 
 @NgModule({
   declarations: [
@@ -69,7 +70,8 @@ import { EmailConfirmationComponent } from './email-confirmation/email-confirmat
     DataComponent,
     UserDeleteComponent,
     UserEditComponent,
-    EmailConfirmationComponent
+    EmailConfirmationComponent,
+    ProfileComponent
   ],
   imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
