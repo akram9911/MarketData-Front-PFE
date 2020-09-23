@@ -1,20 +1,18 @@
-import { Injectable } from '@angular/core';
-import { ApiService } from 'src/app/core/services/api.service';
-import { TransactionCurve } from '../models/transactional-curve.model';
-import { HttpClient, HttpResponse } from '@angular/common/http';
-import { DatePipe } from '@angular/common';
-import { environment } from 'src/environments/environment';
-import { Observable } from 'rxjs';
+import { Injectable } from "@angular/core";
+import { ApiService } from "src/app/core/services/api.service";
+import { TransactionCurve } from "../models/transactional-curve.model";
+import { HttpClient, HttpResponse } from "@angular/common/http";
+import { DatePipe } from "@angular/common";
+import { environment } from "src/environments/environment";
+import { Observable } from "rxjs";
 import * as Routes from "../../helpers/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
-import { CurveSearchCriteria } from '../models/search/curve-criteria.model';
-
+import { CurveSearchCriteria } from "../models/search/curve-criteria.model";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class TransactionCurveService extends ApiService<TransactionCurve> {
-
   constructor(protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe);
     this.api_url = environment.MARKET_API_URL;
@@ -25,7 +23,11 @@ export class TransactionCurveService extends ApiService<TransactionCurve> {
     pageSize: number
   ): Observable<HttpResponse<TransactionCurve[]>> {
     return super.getPagedList(
-      Routes.api_transaction_curve_prefix + "?pageNo=" + pageNo + "&pageSize=" + pageSize
+      Routes.api_transaction_curve_prefix +
+        "?pageNo=" +
+        pageNo +
+        "&pageSize=" +
+        pageSize
     );
   }
 
@@ -37,21 +39,63 @@ export class TransactionCurveService extends ApiService<TransactionCurve> {
     return super.get(Routes.api_transaction_curve_prefix + id + "/2");
   }
 
-  public Search(tradeDateStart : Date,
-    tradeDateEnd : Date,
-    createdOnStart : Date,
-    createdOnEnd : Date,
-    maturityDateStart : Date,
-    maturityDateEnd : Date) : Observable<TransactionCurve[]>{
-    return super.getAnyList<TransactionCurve>(Routes.api_transaction_curve_prefix + CommonRoutes.api_search_suffix
-      + `?tradeDateStart=${this.formatDate(tradeDateStart)}&tradeDateEnd=${this.formatDate(tradeDateEnd)}&createdOnStart=${this.formatDate(createdOnStart)}&createdOnEnd=${this.formatDate(createdOnEnd)}&maturityDateStart=${this.formatDate(maturityDateStart)}&maturityDateEnd=${this.formatDate(maturityDateEnd)}`);
+  public Search(
+    tradeDateStart: Date,
+    tradeDateEnd: Date,
+    createdOnStart: Date,
+    createdOnEnd: Date,
+    maturityDateStart: Date,
+    maturityDateEnd: Date,
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<TransactionCurve[]>> {
+    return super.getPagedList(
+      Routes.api_transaction_curve_prefix +
+        CommonRoutes.api_search_suffix +
+        `?tradeDateStart=${this.formatDate(
+          tradeDateStart
+        )}&tradeDateEnd=${this.formatDate(
+          tradeDateEnd
+        )}&createdOnStart=${this.formatDate(
+          createdOnStart
+        )}&createdOnEnd=${this.formatDate(
+          createdOnEnd
+        )}&maturityDateStart=${this.formatDate(
+          maturityDateStart
+        )}&maturityDateEnd=${this.formatDate(
+          maturityDateEnd
+        )}&pageNo=${pageNo}&pageSize=${pageSize}`
+    );
   }
-  public GetFirstCreated(createdOnStart : Date, createdOnEnd : Date) : Observable<TransactionCurve[]>{
-    return
+  public GetFirstCreated(
+    createdOnStart: Date,
+    createdOnEnd: Date,
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<TransactionCurve[]>> {
+    return super.getPagedList(
+      Routes.api_transaction_curve_prefix +
+        `FirstCreatedOn?createdOnStart=${this.formatDate(
+          createdOnStart
+        )}&createdOnEnd=${this.formatDate(
+          createdOnEnd
+        )}&pageNo=${pageNo}&pageSize=${pageSize}`
+    );
   }
 
-  public GetLastCreated(createdOnStart : Date, createdOnEnd : Date) : Observable<TransactionCurve[]>{
-    return super.getAnyList<TransactionCurve>(Routes.api_transaction_curve_prefix
-      + `LastCreatedOn?createdOnStart=${this.formatDate(createdOnStart)}&createdOnEnd=${this.formatDate(createdOnEnd)}`);
+  public GetLastCreated(
+    createdOnStart: Date,
+    createdOnEnd: Date,
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<TransactionCurve[]>> {
+    return super.getPagedList(
+      Routes.api_transaction_curve_prefix +
+        `LastCreatedOn?createdOnStart=${this.formatDate(
+          createdOnStart
+        )}&createdOnEnd=${this.formatDate(
+          createdOnEnd
+        )}&pageNo=${pageNo}&pageSize=${pageSize}`
+    );
   }
 }

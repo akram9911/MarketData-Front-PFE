@@ -438,7 +438,9 @@ export class RateService extends ApiService<IntraDay> {
         null,
         null,
         null,
-        null
+        null,
+        criteria.pageNo,
+        criteria.pageSize
       );
     } else if (criteria.CreatedOn != null) {
       return this._transactionService.GetLastCreated(
@@ -447,7 +449,9 @@ export class RateService extends ApiService<IntraDay> {
           .add(23, "hours")
           .add(59, "minutes")
           .add(59, "seconds")
-          .toDate()
+          .toDate(),
+        criteria.pageNo,
+        criteria.pageSize
       );
     } else if (
       criteria.TradeDateStart != null ||
@@ -459,7 +463,9 @@ export class RateService extends ApiService<IntraDay> {
         null,
         null,
         null,
-        null
+        null,
+        criteria.pageNo,
+        criteria.pageSize
       );
     }
   }

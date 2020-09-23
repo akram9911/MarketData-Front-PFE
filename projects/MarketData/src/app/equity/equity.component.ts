@@ -26,6 +26,7 @@ import { DetailsComponent } from "../rates/dialogs/details/details.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
+import { HttpHeaders, HttpResponse } from '@angular/common/http';
 
 export const STOCK_INTRADAY_COLUMNS = [
   "Ric",
@@ -129,6 +130,13 @@ export class EquityComponent extends BasicCRUDComponent {
   }
 
   getCurves(event?: PageEvent) {
+    this.isLoadingResults = true;
+    this.criteria.pageNo = this.pageIndex();
+    if (event != null) {
+      this.criteria.pageSize = event.pageSize;
+    } else {
+      this.criteria.pageSize = DEFAULT_PAGE_SIZE;
+    }
     this.displayedColumns =
       this.selectedEquity === InternalEquityType.Stock
         ? this.criteria.InstrumentTemplate === "IntraDay"
@@ -144,8 +152,9 @@ export class EquityComponent extends BasicCRUDComponent {
         (response) => {
           this.isEmptyResults = false;
           this.listData = new MatTableDataSource(
-            response.sort((i1, i2) => (i1.ID > i2.ID ? 1 : -1))
+            response.body.sort((i1, i2) => (i1.ID > i2.ID ? 1 : -1))
           );
+          this.updateLength(response.headers);
           this.isLoadingResults = false;
         },
         (err) => {
@@ -154,6 +163,26 @@ export class EquityComponent extends BasicCRUDComponent {
           this.isLoadingResults = false;
         }
       );
+    return event;
+  }
+
+
+  updateLength(headers: HttpHeaders) {
+    if (headers.has("X-Total-Count-Found")) {
+      this.length = Number(headers.get("X-Total-Count-Found"));
+    } else {
+      return 100;
+    }
+  }
+
+  /**
+   * Update the pagination current index
+   */
+  pageIndex(): number {
+    if (this.paginator.pageIndex != null) {
+      return this.paginator.pageIndex + 1;
+    }
+    return 1;
   }
 
   /**

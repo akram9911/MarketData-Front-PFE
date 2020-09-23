@@ -171,7 +171,7 @@
           </div>
         </div>
 
-        <div class="row ">
+        <div class="row">
           <div class="col button-group">
             <button
               mat-flat-button
@@ -316,7 +316,9 @@
         </mat-cell>
       </ng-container>
 
-      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
 
       <mat-row
         *matRowDef="let row; columns: displayedColumns"
@@ -331,5 +333,12 @@
         <h5>No records</h5>
       </div>
     </ng-container>
+    <mat-paginator
+      [length]="length"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="pageEvent = getCurves($event)"
+      showFirstLastButtons
+    ></mat-paginator>
   </div>
 </div>

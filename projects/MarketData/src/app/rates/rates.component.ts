@@ -3,13 +3,13 @@ import { ActivatedRoute } from "@angular/router";
 import { InternalCurveType, InternalCurveTypeMap } from "../common/enums.enum";
 import { Curve } from "../configuration/models/curve/curve.model";
 import { CurveService } from "../configuration/services/curve/curve.service";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import {
   MatTableDataSource,
   MatPaginator,
   MatSort,
   PageEvent,
-  MatDialog
+  MatDialog,
 } from "@angular/material";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { ExportType } from "mat-table-exporter";
@@ -77,7 +77,7 @@ export const SNAP_TIME_VALUES = [
   "22:00:00",
   "22:30:00",
   "23:00:00",
-  "23:30:00"
+  "23:30:00",
 ];
 
 export const INTRADAY_COLUMNS = [
@@ -88,7 +88,7 @@ export const INTRADAY_COLUMNS = [
   "ValueDate",
   "TradeDate",
   "DssSnapTime",
-  "Operations"
+  "Operations",
 ];
 
 export const ENDOFDAY_COLUMNS = [
@@ -99,7 +99,7 @@ export const ENDOFDAY_COLUMNS = [
   "StartDate",
   "TradeDate",
   "CreatedOn",
-  "Operations"
+  "Operations",
 ];
 
 export const TRANSACTION_COLUMNS = [
@@ -110,27 +110,27 @@ export const TRANSACTION_COLUMNS = [
   "TransactionDate",
   "TradeDate",
   "CreatedOn",
-  "Operations"
+  "Operations",
 ];
 export const FIXING_INTRADAY_COLUMNS = [
   "Ric",
   "Rate",
   "TradeDate",
   "DssSnapTime",
-  "Operations"
+  "Operations",
 ];
 export const FIXING_ENDOFDAY_COLUMNS = [
   "Ric",
   "ClosePrice",
   "TradeDate",
   "CreatedOn",
-  "Operations"
+  "Operations",
 ];
 
 @Component({
   selector: "app-rates",
   templateUrl: "./rates.component.html",
-  styleUrls: ["./rates.component.scss"]
+  styleUrls: ["./rates.component.scss"],
 })
 export class RatesComponent implements OnInit {
   selectedCurve: number;
@@ -196,7 +196,7 @@ export class RatesComponent implements OnInit {
   ngOnInit() {
     this.criteria = new CurveSearchCriteria();
     this._sss.setIsNavDisabled(false);
-    this._route.params.subscribe(res => {
+    this._route.params.subscribe((res) => {
       this.selectedCurve = +res.curveType;
       this.title = "Rates - " + InternalCurveTypeMap.get(this.selectedCurve);
       this.listData = new MatTableDataSource([]);
@@ -213,18 +213,18 @@ export class RatesComponent implements OnInit {
     switch (this.selectedCurve) {
       case InternalCurveType.BondCurve:
         this.criteria.ChainRic = this.chainRics.find(
-          x => x.Description == "GOV US"
+          (x) => x.Description == "GOV US"
         ).ChainRic;
 
         break;
       case InternalCurveType.SwapCurve:
         this.criteria.ChainRic = this.chainRics.find(
-          x => x.Description == "EUR OIS"
+          (x) => x.Description == "EUR OIS"
         ).ChainRic;
         break;
       case InternalCurveType.CurrencyBasisCurve:
         this.criteria.ChainRic = this.chainRics.find(
-          x => x.Description == "EUR USD OIS"
+          (x) => x.Description == "EUR USD OIS"
         ).ChainRic;
         break;
       case InternalCurveType.MoroccanBondCurve:
@@ -233,7 +233,7 @@ export class RatesComponent implements OnInit {
         break;
       case InternalCurveType.Fixing:
         this.criteria.ChainRic = this.fixings.find(
-          x => x.Description == "EONIA"
+          (x) => x.Description == "EONIA"
         ).Ric;
         break;
     }
@@ -242,33 +242,33 @@ export class RatesComponent implements OnInit {
   fillLists() {
     //depth issues
     if (this.selectedCurve == InternalCurveType.Fixing) {
-      this._fixingService.GetAll().subscribe(res => {
+      this._fixingService.GetAll().subscribe((res) => {
         this.fixings = res;
         this.initSearchCriteria();
       });
     } else {
-      this._curveService.GetPagedList(1, 9999).subscribe(res => {
+      this._curveService.GetPagedList(1, 9999).subscribe((res) => {
         this.chainRics = res.body
-          .map(x =>
+          .map((x) =>
             x.InternalCurveType == InternalCurveTypeMap.get(this.selectedCurve)
               ? new Curve(x)
               : null
           )
-          .filter(x => x != null);
+          .filter((x) => x != null);
         this.initSearchCriteria();
       });
     }
   }
 
-
-
   getCurves(event?: PageEvent) {
     this.isLoadingResults = true;
+    this.criteria.pageNo = this.pageIndex();
     if (event != null) {
       this.pageSize = event.pageSize;
+    } else {
+      this.criteria.pageSize = DEFAULT_PAGE_SIZE;
     }
-    this.criteria.pageNo = 1;
-    this.criteria.pageSize = DEFAULT_PAGE_SIZE;
+
     if (this.selectedCurve == InternalCurveType.Fixing) {
       if (this.criteria.InstrumentTemplate == "IntraDay") {
         this.displayedColumns = FIXING_INTRADAY_COLUMNS;
@@ -276,9 +276,8 @@ export class RatesComponent implements OnInit {
         this.displayedColumns = FIXING_ENDOFDAY_COLUMNS;
       }
       this._rateService.GetFixingsCurves(this.criteria).subscribe(
-        response => {
+        (response) => {
           this.isEmptyResults = false;
-          this.isLoadingResults = false;
           this.listData = new MatTableDataSource(
             response.body.sort((i1, i2) =>
               i1.MaturityDate > i2.MaturityDate ? 1 : -1
@@ -286,42 +285,47 @@ export class RatesComponent implements OnInit {
           );
           this.generateGraphData(response);
           this.ToggleSeries(false);
+          this.updateLength(response.headers);
 
           this.isLoadingResults = false;
         },
-        err => {
+        (err) => {
           this.listData = new MatTableDataSource([]);
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
       );
-    } else if (this.selectedCurve == InternalCurveType.MoroccanBondCurve) {
+    } else if (this.selectedCurve === InternalCurveType.MoroccanBondCurve) {
       this.displayedColumns = TRANSACTION_COLUMNS;
-      if(this.criteria.TradeDate != null || this.criteria.TradeDateStart !=null || this.criteria.TradeDateEnd !=null || this.criteria.CreatedOn !=null ){
+      if (
+        this.criteria.TradeDate != null ||
+        this.criteria.TradeDateStart != null ||
+        this.criteria.TradeDateEnd != null ||
+        this.criteria.CreatedOn != null
+      ) {
         this._rateService.GetTransactionCurves(this.criteria).subscribe(
-          response => {
+          (response) => {
             this.isEmptyResults = false;
             this.listData = new MatTableDataSource(
-              response.sort((a, b) => (a.CreatedOn > b.CreatedOn ? -1 : 1))
+              response.body.sort((a, b) => (a.CreatedOn > b.CreatedOn ? -1 : 1))
             );
-            this.generateGraphData(response);
+            this.generateGraphData(response.body);
             this.ToggleSeries(false);
+            this.updateLength(response.headers);
 
             this.isLoadingResults = false;
           },
-          err => {
+          (err) => {
             this.isEmptyResults = true;
             this.listData = new MatTableDataSource([]);
             this.isLoadingResults = false;
           }
         );
-      }else{
+      } else {
         this.isEmptyResults = true;
         this.isLoadingResults = false;
-
-        this.listData = new MatTableDataSource([])
+        this.listData = new MatTableDataSource([]);
       }
-
     } else {
       if (this.criteria.InstrumentTemplate == "IntraDay") {
         this.displayedColumns = INTRADAY_COLUMNS;
@@ -330,7 +334,6 @@ export class RatesComponent implements OnInit {
       }
       this._rateService.GetOtherCurves(this.criteria).subscribe(
         (response: HttpResponse<any>) => {
-          console.log(response.headers.get('X-Total-Count-Found'));
           this.isLoadingResults = false;
           this.isEmptyResults = false;
           this.listData = new MatTableDataSource(
@@ -338,23 +341,44 @@ export class RatesComponent implements OnInit {
               i1.MaturityDate > i2.MaturityDate ? 1 : -1
             ) //TODO add sort by createdOn
           );
+          this.listData.sort = this.sort;
+          this.updateLength(response.headers);
+
           this.generateGraphData(response.body);
           this.ToggleSeries(false);
-
         },
-        err => {
+        (err) => {
           this.listData = new MatTableDataSource([]);
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
       );
     }
+    return event;
+  }
+
+  updateLength(headers: HttpHeaders) {
+    if (headers.has("X-Total-Count-Found")) {
+      this.length = Number(headers.get("X-Total-Count-Found"));
+    } else {
+      return 100;
+    }
+  }
+
+  /**
+   * Update the pagination current index
+   */
+  pageIndex(): number {
+    if (this.paginator.pageIndex != null) {
+      return this.paginator.pageIndex + 1;
+    }
+    return 1;
   }
 
   getRicDescription(): Curve | Fixing {
     return (
-      this.chainRics.find(x => x.ChainRic == this.criteria.ChainRic) ||
-      this.fixings.find(x => x.Ric == this.criteria.ChainRic)
+      this.chainRics.find((x) => x.ChainRic == this.criteria.ChainRic) ||
+      this.fixings.find((x) => x.Ric == this.criteria.ChainRic)
     );
   }
 
@@ -366,7 +390,7 @@ export class RatesComponent implements OnInit {
   timeline = false;
   view: any[] = [1300, 300];
   colorScheme = {
-    domain: ["#106d60"]
+    domain: ["#106d60"],
   };
   xAxisTicks = [];
   series: any[] = [];
@@ -382,7 +406,7 @@ export class RatesComponent implements OnInit {
     this.rateData = [];
     this.discountFactorData = [];
     this.xAxisTicks = GraphHelpers.generateXAxisTicks(data, 10, "MaturityDate");
-    data.forEach(element => {
+    data.forEach((element) => {
       this.rateData.push({
         //name : formatDate(element.MaturityDate,'short','fr'),
         name: element.MaturityDate,
@@ -392,7 +416,7 @@ export class RatesComponent implements OnInit {
             : this.criteria.InstrumentTemplate == "IntraDay"
             ? element.PrimaryActivity
             : element.Yield,
-        data: element
+        data: element,
       });
 
       this.discountFactorData.push({
@@ -402,7 +426,7 @@ export class RatesComponent implements OnInit {
           this.criteria.InstrumentTemplate == "IntraDay"
             ? element.SecondaryActivity
             : element.ClosePrice,
-        data: element
+        data: element,
       });
     });
   }
@@ -416,15 +440,15 @@ export class RatesComponent implements OnInit {
       this.series = [
         {
           name: this.SelectedSeries,
-          series: this.rateData
-        }
+          series: this.rateData,
+        },
       ];
     } else {
       this.series = [
         {
           name: this.SelectedSeries,
-          series: this.discountFactorData
-        }
+          series: this.discountFactorData,
+        },
       ];
     }
   }
@@ -438,13 +462,16 @@ export class RatesComponent implements OnInit {
       data: {
         element: element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
-        moroccanCurve: this.selectedCurve == InternalCurveType.MoroccanBondCurve ? true : false
+        moroccanCurve:
+          this.selectedCurve == InternalCurveType.MoroccanBondCurve
+            ? true
+            : false,
       },
       width: "40%",
-      height : "70%"
+      height: "70%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getCurves();
       }
