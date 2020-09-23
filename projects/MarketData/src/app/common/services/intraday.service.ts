@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from 'src/app/core/services/api.service';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 import { environment } from 'src/environments/environment';
 import { Observable } from 'rxjs';
@@ -24,8 +24,10 @@ export class IntradayService extends ApiService<IntraDay>{
     SnapDateStart: Date,
     SnapDateEnd: Date,
     maturityDateStart: Date,
-    maturityDateEnd: Date
-  ): Observable<IntraDay[]> {
+    maturityDateEnd: Date,
+    pageNo : number,
+    pageSize : number
+  ): Observable<HttpResponse<IntraDay[]>> {
     let f_tradeDateStart =
       this.datePipe.transform(tradeDateStart, this._dateFormat) || "";
     let f_tradeDateEnd =
@@ -39,10 +41,10 @@ export class IntradayService extends ApiService<IntraDay>{
     let f_maturityDateEnd =
       this.datePipe.transform(maturityDateEnd, this._dateFormat) || "";
 
-    return super.postAny<IntraDay>(
+    return super.postPagedList(
       Routes.api_intradays_prefix +
         "AllSnapTime/InstrumentId" +
-        `?tradeDateStart=${f_tradeDateStart}&tradeDateEnd=${f_tradeDateEnd}&SnapTimeStart=${f_snapDateStart}&SnapTimeEnd=${f_snapDateEnd}&maturityDateStart=${f_maturityDateStart}&maturityDateEnd=${f_maturityDateEnd}`,
+        `?tradeDateStart=${f_tradeDateStart}&tradeDateEnd=${f_tradeDateEnd}&SnapTimeStart=${f_snapDateStart}&SnapTimeEnd=${f_snapDateEnd}&maturityDateStart=${f_maturityDateStart}&maturityDateEnd=${f_maturityDateEnd}&pageNo=${pageNo}&pageSize=${pageSize}`,
       chainRics
     );
   }
@@ -50,17 +52,19 @@ export class IntradayService extends ApiService<IntraDay>{
   public GetLastSnapIntraDayByInstrument(
     chainRics: string[],
     snapTimeStart: Date,
-    snapTimeEnd: Date
-  ): Observable<IntraDay[]> {
+    snapTimeEnd: Date,
+    pageNo : number,
+    pageSize : number
+  ): Observable<HttpResponse<IntraDay[]>> {
     let f_snapTimeStart =
       this.datePipe.transform(snapTimeStart, this._dateFormat) || "";
     let f_snapTimeEnd =
       this.datePipe.transform(snapTimeEnd, this._dateFormat) || "";
 
-    return super.postAny<IntraDay>(
+    return super.postPagedList(
       Routes.api_intradays_prefix +
         "LastSnapTime/InstrumentId" +
-        `?snapTimeStart=${f_snapTimeStart}&snapTimeEnd=${f_snapTimeEnd}`,
+        `?snapTimeStart=${f_snapTimeStart}&snapTimeEnd=${f_snapTimeEnd}&pageNo=${pageNo}&pageSize=${pageSize}`,
       chainRics
     );
   }
@@ -68,17 +72,19 @@ export class IntradayService extends ApiService<IntraDay>{
   public GetFirstSnapIntraDayByInstrument(
     chainRics: string[],
     snapTimeStart: Date,
-    snapTimeEnd: Date
-  ): Observable<IntraDay[]> {
+    snapTimeEnd: Date,
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<IntraDay[]>> {
     let f_snapTimeStart =
       this.datePipe.transform(snapTimeStart, this._dateFormat) || "";
     let f_snapTimeEnd =
       this.datePipe.transform(snapTimeEnd, this._dateFormat) || "";
 
-    return super.postAny<IntraDay>(
+    return super.postPagedList(
       Routes.api_intradays_prefix +
         "FirstSnapTime/InstrumentId" +
-        `?snapTimeStart=${f_snapTimeStart}&snapTimeEnd=${f_snapTimeEnd}`,
+        `?snapTimeStart=${f_snapTimeStart}&snapTimeEnd=${f_snapTimeEnd}&pageNo=${pageNo}&pageSize=${pageSize}`,
       chainRics
     );
   }
@@ -86,13 +92,17 @@ export class IntradayService extends ApiService<IntraDay>{
   public GetLastSnapIntraDay(
     rics: string[],
     snapTimeStart: Date,
-    snapTimeEnd: Date
-  ): Observable<IntraDay[]> {
+    snapTimeEnd: Date,
+    pageNo : number,
+    pageSize: number
+  ): Observable<HttpResponse<IntraDay[]>> {
     let params = new HttpParams()
       .append("snapTimeStart", this.formatDate(snapTimeStart))
       .append("snapTimeEnd", this.formatDate(snapTimeEnd))
+      .append("pageNo", String(pageNo))
+      .append("pageSize", String(pageSize))
       .append("rics[0]", rics[0]);
-    return super.getAnyList<IntraDay>(
+    return super.getPagedList(
       Routes.api_intradays_prefix + "LastSnapTime",
       params
     );
@@ -101,13 +111,17 @@ export class IntradayService extends ApiService<IntraDay>{
   public GetFirstSnapIntraDay(
     rics: string[],
     snapTimeStart: Date,
-    snapTimeEnd: Date
-  ): Observable<IntraDay[]> {
+    snapTimeEnd: Date,
+    pageNo : number,
+    pageSize: number
+  ): Observable<HttpResponse<IntraDay[]>> {
     let params = new HttpParams()
       .append("snapTimeStart", this.formatDate(snapTimeStart))
       .append("snapTimeEnd", this.formatDate(snapTimeEnd))
+      .append("pageNo", String(pageNo))
+      .append("pageSize", String(pageSize))
       .append("rics[0]", rics[0]);
-    return super.getAnyList<IntraDay>(
+    return super.getPagedList(
       Routes.api_intradays_prefix + "FirstSnapTime",
       params
     );
@@ -120,8 +134,10 @@ export class IntradayService extends ApiService<IntraDay>{
     snapTimeStart: Date,
     snapTimeEnd: Date,
     maturityDateStart: Date,
-    maturityDateEnd: Date
-  ): Observable<IntraDay[]> {
+    maturityDateEnd: Date,
+    pageNo : number,
+    pageSize: number
+  ): Observable<HttpResponse<IntraDay[]>> {
     let params = new HttpParams()
       .append("tradeDateStart", this.formatDate(tradeDateStart))
       .append("tradeDateEnd", this.formatDate(tradeDateEnd))
@@ -129,8 +145,10 @@ export class IntradayService extends ApiService<IntraDay>{
       .append("snapTimeEnd", this.formatDate(snapTimeEnd))
       .append("maturityDateStart", this.formatDate(maturityDateStart))
       .append("maturityDateEnd", this.formatDate(maturityDateEnd))
+      .append("pageNo", String(pageNo))
+      .append("pageSize", String(pageSize))
       .append("rics[0]", rics[0]);
-    return super.getAnyList<IntraDay>(
+    return super.getPagedList(
       Routes.api_intradays_prefix + "AllSnapTime",
       params
     );
@@ -139,7 +157,4 @@ export class IntradayService extends ApiService<IntraDay>{
   public GetById(id: number): Observable<IntraDay> {
     return super.get(Routes.api_intradays_prefix + id + "/2");
   }
-
-
-
 }

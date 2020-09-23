@@ -225,6 +225,7 @@ export class RequestComponent implements OnInit {
 
   // Mat Table Pagination
   loadPage(event) {
+    debugger;
     this.searchCriteria.Title = "";
     this.searchCriteria.Direction = "";
     this.isLoadingResults = true;
@@ -233,9 +234,7 @@ export class RequestComponent implements OnInit {
     }
     this.isEmptyResults = false;
     if (this.label === Strings.NewRequests) {
-      this.statusToShowID = this.status
-        .filter(y => y.Name === Strings.Open)
-        .map(y => y.ID);
+      this.statusToShowID = [this.status.find(x => x.Name === Strings.Open).ID];
       this._rService
         .GetPagedList(
           this.selectedType.ID,

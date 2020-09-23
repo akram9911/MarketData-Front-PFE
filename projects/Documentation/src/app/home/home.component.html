@@ -1,158 +1,170 @@
-<div class="container-layout">
-  <h4 class="lead lead-title">Documentation</h4>
-  <hr />
-  <div class="icon-card-container">
-    <mat-card class="mat-elevation-z8 icon_card" (click)="changeState()">
-      <img
-        src="assets/imgs/icons/api_icon.png"
-        style="width: 50%;"
-        alt="api icon"
-      />
-      <h3 class="lead">API Documentation</h3>
-    </mat-card>
+<div class="jumbotron">
+  <h1 class="display-4">Documentation</h1>
+  <p class="lead">
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod aperiam ea
+    soluta sint numquam eveniet magnam, sapiente in totam doloremque quam
+    quaerat reprehenderit qui obcaecati tempore animi? Incidunt, eum totam?
+    <br />
+  </p>
+  <hr class="my-4" />
+  <div class="features">
+    <div class="row" style="margin-bottom: 30px">
+      <div
+        class="col-4 feature"
+        style="text-align: center"
+        [matMenuTriggerFor]="apidocmenu"
+      >
+        <i class="fa fa-2x fa-at"></i>
+        <h4>API Documentation</h4>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta hic
+          fuga porro aspernatur.
+        </p>
+        <mat-menu #apidocmenu>
+          <button
+            mat-menu-item
+            (click)="go('http://151.106.35.191/referential/')"
+          >
+            <i class="fa-lg fa fa-file-invoice-dollar"></i> Referential Data API
+          </button>
+          <mat-divider></mat-divider>
+          <button
+            mat-menu-item
+            (click)="go('http://151.106.35.191/marketdataconnector/')"
+          >
+            <i class="fa-lg fa fa-landmark"></i> Market Data API
+          </button>
+          <mat-divider></mat-divider>
 
-    <div [@changeDivSize]="currentState">
-      <mat-card
-        class="sub-link lead mat-elevation-z8"
-        (click)="go('http://151.106.35.191/referential/')"
-      >
-        <i class="fa-lg fa fa-file-invoice-dollar"></i> Referential Data API
-      </mat-card>
-      <mat-card
-        class="sub-link lead mat-elevation-z8"
-        (click)="go('http://151.106.35.191/marketdataconnector/')"
-      >
-        <i class="fa-lg fa fa-landmark"></i> Market Data API
-      </mat-card>
-      <mat-card
-        class="sub-link lead mat-elevation-z8"
-        (click)="go('http://151.106.35.191/pricing/')"
-      >
-        <i class="fa-lg fa fa-chart-line"></i> Pricing Data API
-      </mat-card>
-      <mat-card
-        class="sub-link lead mat-elevation-z8"
-        (click)="go('http://151.106.35.191/deals/')"
-      >
-        <i class="fa-lg fa fa-handshake"></i> Deals API
-      </mat-card>
-      <mat-card
-        class="sub-link lead mat-elevation-z8"
-        (click)="go('http://151.106.35.191/security/')"
-      >
-        <i class="fa-lg fa fa-user-shield"></i> Security API
-      </mat-card>
-      <mat-card
-        class="sub-link lead mat-elevation-z8"
-        (click)="go('http://151.106.35.191/qr/')"
-      >
-        <i class="fa-lg fa fa-question-circle"></i> Support API
-      </mat-card>
-    </div>
-  </div>
+          <button mat-menu-item (click)="go('http://151.106.35.191/pricing/')">
+            <i class="fa-lg fa fa-chart-line"></i> Pricing Data API
+          </button>
+          <mat-divider></mat-divider>
 
-  <div class="icon-card-container">
-    <mat-card class="mat-elevation-z8 icon_card" (click)="changeTechnicalState()">
-      <img
-        src="assets/imgs/icons/technical_icon.png"
-        style="width: 50%;"
-        alt="api icon"
-      />
-      <h3 class="lead">Technical Documentation</h3>
-    </mat-card>
-    <div [@changeDivSize]="currentState_technical" >
-      <mat-card
-      class="sub-link lead mat-elevation-z8"
-      (click)="go('http://151.106.35.191/doctech/referenceData/index.html',false)"
-    >
-      <i class="fa-lg fa fa-file-invoice-dollar"></i> Referential Data Technical Docs
-    </mat-card>
-    <mat-card
-      class="sub-link lead mat-elevation-z8"
-      (click)="go('http://151.106.35.191/doctech/MarketDataConnector/index.html',false)"
-    >
-      <i class="fa-lg fa fa-landmark"></i> Market Data Technical Docs
-    </mat-card>
-    <mat-card
-      class="sub-link lead mat-elevation-z8"
-      (click)="go('http://151.106.35.191/doctech/PricingData/index.html',false)"
-    >
-      <i class="fa-lg fa fa-chart-line"></i> Pricing Data Technical Docs
-    </mat-card>
+          <button mat-menu-item (click)="go('http://151.106.35.191/deals/')">
+            <i class="fa-lg fa fa-handshake"></i> Deals API
+          </button>
+          <mat-divider></mat-divider>
 
-    <mat-card
-      class="sub-link lead mat-elevation-z8"
-      (click)="go('http://151.106.35.191/doctech/DealData/index.html',false)"
-    >
-      <i class="fa-lg fa fa-chart-line"></i> Deals  Technical Docs
-    </mat-card>
+          <button mat-menu-item (click)="go('http://151.106.35.191/security/')">
+            <i class="fa-lg fa fa-user-shield"></i> Security API
+          </button>
+          <mat-divider></mat-divider>
 
-    <mat-card
-      class="sub-link lead mat-elevation-z8"
-      (click)="go('http://151.106.35.191/doctech/Security/index.html',false)"
-    >
-      <i class="fa-lg fa fa-user-shield"></i> Security Technical Docs
-    </mat-card>
-    <mat-card
-      class="sub-link lead mat-elevation-z8"
-      (click)="go('http://151.106.35.191/doctech/qr/index.html',false)"
-    >
-      <i class="fa-lg fa fa-question-circle"></i> Support Technical Docs
-    </mat-card>
-    </div>
-  </div>
-
-  <!-- <div class="icon-card-container">
-    <mat-card
-      class="mat-elevation-z8 icon_card"
-    >
-      <img
-        src="assets/imgs/icons/front_icon.png"
-        style="width: 50%;"
-        alt="api icon"
-      />
-      <h3 class="lead">WebApp Documentation</h3>
-    </mat-card>
-  </div> -->
-
-  <div class="icon-card-container">
-    <mat-card
-      class="mat-elevation-z8 icon_card"
-      (click)="changeUserState()"
-    >
-      <img
-        src="assets/imgs/icons/user_doc.png"
-        style="width: 50%;"
-        alt="api icon"
-      />
-      <h3 class="lead">User Documentation</h3>
-    </mat-card>
-    <div [@changeDivSize]="currentState_user">
-      <mat-card
-        class="sub-link lead mat-elevation-z8"
-        (click)="UserDoc(0)"
+          <button mat-menu-item (click)="go('http://151.106.35.191/qr/')">
+            <i class="fa-lg fa fa-question-circle"></i> Support API
+          </button>
+        </mat-menu>
+      </div>
+      <div
+        class="col-4 feature"
+        style="text-align: center"
+        [matMenuTriggerFor]="techdocmenu"
       >
-        <i class="fa-lg fa fa-file-invoice-dollar"></i> Referential Data Addin
-      </mat-card>
-      <mat-card
-        class="sub-link lead mat-elevation-z8"
-        (click)="UserDoc(1)"
-      >
-        <i class="fa-lg fa fa-landmark"></i> Market Data Addin
-      </mat-card>
-      <mat-card
-        class="sub-link lead mat-elevation-z8"
-        (click)="UserDoc(2)"
-      >
-        <i class="fa-lg fa fa-chart-line"></i> Pricing Data Addin
-      </mat-card>
-      <mat-card
-        class="sub-link lead mat-elevation-z8"
-        (click)="UserDoc(3)"
-      >
-        <i class="fa-lg fa fa-handshake"></i> Deals Addin
-      </mat-card>
+        <i class="fa fa-2x fa-code"></i>
+        <h4>Technical Documentation</h4>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta hic
+          fuga porro aspernatur.
+        </p>
+        <mat-menu #techdocmenu>
+          <button
+            mat-menu-item
+            (click)="
+              go(
+                'http://151.106.35.191/doctech/referenceData/index.html',
+                false
+              )
+            "
+          >
+            <i class="fa-lg fa fa-file-invoice-dollar"></i> Referential Data
+            Technical Documentation
+          </button>
+          <mat-divider></mat-divider>
+          <button
+            mat-menu-item
+            (click)="
+              go(
+                'http://151.106.35.191/doctech/MarketDataConnector/index.html',
+                false
+              )
+            "
+          >
+            <i class="fa-lg fa fa-landmark"></i> Market Data Technical Documentation
+          </button>
+          <mat-divider></mat-divider>
 
+          <button
+            mat-menu-item
+            (click)="
+              go('http://151.106.35.191/doctech/PricingData/index.html', false)
+            "
+          >
+            <i class="fa-lg fa fa-chart-line"></i> Pricing Data Technical Documentation
+          </button>
+          <mat-divider></mat-divider>
+
+          <button
+            mat-menu-item
+            (click)="
+              go('http://151.106.35.191/doctech/DealData/index.html', false)
+            "
+          >
+            <i class="fa-lg fa fa-handshake"></i> Deals Technical Documentation
+          </button>
+          <mat-divider></mat-divider>
+
+          <button
+            mat-menu-item
+            (click)="
+              go('http://151.106.35.191/doctech/Security/index.html', false)
+            "
+          >
+            <i class="fa-lg fa fa-user-shield"></i> Security Technical Documentation
+          </button>
+          <mat-divider></mat-divider>
+
+          <button
+            mat-menu-item
+            (click)="go('http://151.106.35.191/doctech/qr/index.html', false)"
+          >
+            <i class="fa-lg fa fa-question-circle"></i> Support Technical Documentation
+          </button>
+        </mat-menu>
+      </div>
+      <div
+        class="col-4 feature"
+        style="text-align: center"
+        [matMenuTriggerFor]="addinmenu"
+      >
+        <i class="fa fa-2x fa-file-excel"></i>
+        <h4>Addin Documentation</h4>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta hic
+          fuga porro aspernatur.
+        </p>
+        <mat-menu #addinmenu>
+          <button mat-menu-item (click)="UserDoc(0)">
+            <i class="fa-lg fa fa-file-invoice-dollar"></i> Referential Data
+            Addin
+          </button>
+          <mat-divider></mat-divider>
+          <button mat-menu-item (click)="UserDoc(1)">
+            <i class="fa-lg fa fa-landmark"></i> Market Data Addin
+          </button>
+          <mat-divider></mat-divider>
+
+          <button mat-menu-item (click)="UserDoc(2)">
+            <i class="fa-lg fa fa-chart-line"></i> Pricing Data Addin
+          </button>
+          <mat-divider></mat-divider>
+
+          <button mat-menu-item (click)="UserDoc(3)">
+            <i class="fa-lg fa fa-handshake"></i> Deals Addin
+          </button>
+          <mat-divider></mat-divider>
+        </mat-menu>
+      </div>
     </div>
   </div>
 </div>

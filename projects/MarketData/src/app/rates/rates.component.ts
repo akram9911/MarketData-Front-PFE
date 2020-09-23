@@ -13,7 +13,7 @@ import {
 } from "@angular/material";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { ExportType } from "mat-table-exporter";
-import { HttpHeaders } from "@angular/common/http";
+import { HttpHeaders, HttpResponse } from "@angular/common/http";
 import { RateService } from "./services/rate.service";
 import { IntraDay } from "../common/models/intraday.model";
 import { CurveSearchCriteria } from "./models/search/curve-criteria.model";
@@ -260,8 +260,15 @@ export class RatesComponent implements OnInit {
     }
   }
 
+
+
   getCurves(event?: PageEvent) {
     this.isLoadingResults = true;
+    if (event != null) {
+      this.pageSize = event.pageSize;
+    }
+    this.criteria.pageNo = 1;
+    this.criteria.pageSize = DEFAULT_PAGE_SIZE;
     if (this.selectedCurve == InternalCurveType.Fixing) {
       if (this.criteria.InstrumentTemplate == "IntraDay") {
         this.displayedColumns = FIXING_INTRADAY_COLUMNS;
@@ -271,8 +278,9 @@ export class RatesComponent implements OnInit {
       this._rateService.GetFixingsCurves(this.criteria).subscribe(
         response => {
           this.isEmptyResults = false;
+          this.isLoadingResults = false;
           this.listData = new MatTableDataSource(
-            response.sort((i1, i2) =>
+            response.body.sort((i1, i2) =>
               i1.MaturityDate > i2.MaturityDate ? 1 : -1
             )
           );
@@ -321,17 +329,18 @@ export class RatesComponent implements OnInit {
         this.displayedColumns = ENDOFDAY_COLUMNS;
       }
       this._rateService.GetOtherCurves(this.criteria).subscribe(
-        response => {
+        (response: HttpResponse<any>) => {
+          console.log(response.headers.get('X-Total-Count-Found'));
+          this.isLoadingResults = false;
           this.isEmptyResults = false;
           this.listData = new MatTableDataSource(
-            response.sort((i1, i2) =>
+            response.body.sort((i1, i2) =>
               i1.MaturityDate > i2.MaturityDate ? 1 : -1
             ) //TODO add sort by createdOn
           );
-          this.generateGraphData(response);
+          this.generateGraphData(response.body);
           this.ToggleSeries(false);
 
-          this.isLoadingResults = false;
         },
         err => {
           this.listData = new MatTableDataSource([]);
@@ -396,8 +405,6 @@ export class RatesComponent implements OnInit {
         data: element
       });
     });
-    console.log(this.rateData);
-    console.log(this.discountFactorData);
   }
 
   ToggleSeries(toggle: boolean = true) {

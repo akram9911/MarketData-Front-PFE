@@ -15,7 +15,7 @@ export class SidebarComponent {
   sidebar = "ref-data-sidebar";
   TREE_DATA: MenuNode[] = [
     {
-      name: "Dashboard",
+      name: "Overview",
       route: "ref-data/home",
       icon: "dashboard",
       children: [],
@@ -308,7 +308,7 @@ export class SidebarComponent {
       ext: false
     },
     {
-      name: "Technical Dashboard",
+      name: "System",
       route: "ref-data/tech-dashboard",
       icon: "cloud_upload",
       children: [],

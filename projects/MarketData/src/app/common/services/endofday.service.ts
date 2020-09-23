@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from 'src/app/core/services/api.service';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 import { environment } from 'src/environments/environment';
 import { Observable } from 'rxjs';
@@ -24,17 +24,21 @@ export class EndOfDayService extends ApiService<EndOfDay>{
     createdOnStart: Date,
     createdOnEnd: Date,
     maturityDateStart: Date,
-    maturityDateEnd: Date
-  ): Observable<EndOfDay[]> {
+    maturityDateEnd: Date,
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<EndOfDay[]>> {
     let params = new HttpParams()
       .append("tradeDateStart", this.formatDate(tradeDateStart))
       .append("tradeDateEnd", this.formatDate(tradeDateEnd))
       .append("createdOnStart", this.formatDate(createdOnStart))
       .append("createdOnEnd", this.formatDate(createdOnEnd))
       .append("maturityDateStart", this.formatDate(maturityDateStart))
-      .append("maturityDateEnd", this.formatDate(maturityDateEnd));
+      .append("maturityDateEnd", this.formatDate(maturityDateEnd))
+      .append("pageNo", String(pageNo))
+      .append("pageSize", String(pageSize));
 
-    return super.postAny<EndOfDay>(
+    return super.postPagedList(
       Routes.api_endofday_prefix + "AllTime/InstrumentId",
       chainRics,
       params
@@ -48,8 +52,10 @@ export class EndOfDayService extends ApiService<EndOfDay>{
     createdOnStart: Date,
     createdOnEnd: Date,
     maturityDateStart: Date,
-    maturityDateEnd: Date
-  ): Observable<EndOfDay[]> {
+    maturityDateEnd: Date,
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<EndOfDay[]>> {
     let params = new HttpParams()
       .append("tradeDateStart", this.formatDate(tradeDateStart))
       .append("tradeDateEnd", this.formatDate(tradeDateEnd))
@@ -57,9 +63,11 @@ export class EndOfDayService extends ApiService<EndOfDay>{
       .append("createdOnEnd", this.formatDate(createdOnEnd))
       .append("maturityDateStart", this.formatDate(maturityDateStart))
       .append("maturityDateEnd", this.formatDate(maturityDateEnd))
+      .append("pageNo", String(pageNo))
+      .append("pageSize", String(pageSize))
       .append("rics[0]", rics[0]);
 
-    return super.getAnyList<EndOfDay>(
+    return super.getPagedList(
       Routes.api_endofday_prefix + "AllTime",
       params
     );

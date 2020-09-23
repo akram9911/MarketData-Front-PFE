@@ -165,11 +165,26 @@ export class ApiService<T extends IModel> {
       .pipe(catchError(this.formatErrors));
   }
 
-  protected getPagedList(path: string): Observable<HttpResponse<T[]>> {
+  protected getPagedList(path: string, params= {}): Observable<HttpResponse<T[]>> {
     return this.http
       .get<T[]>(`${this.api_url}${path}`, {
         observe: "response",
         headers: this.headers,
+        params
+      })
+      .pipe(catchError(this.formatErrors));
+  }
+
+  protected postPagedList(
+    path: string,
+    body: object = {},
+    params = {}
+  ): Observable<HttpResponse<T[]>> {
+    return this.http
+      .post<T[]>(`${this.api_url}${path}`, JSON.stringify(body), {
+        observe: "response",
+        headers: this.headers,
+        params
       })
       .pipe(catchError(this.formatErrors));
   }

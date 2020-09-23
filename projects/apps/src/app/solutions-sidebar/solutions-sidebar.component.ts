@@ -35,6 +35,13 @@ export class SolutionsSidebarComponent  {
           active: true,
           sidebar: this.sidebar,
           ext: false
+        }, {
+          name: "Deal Checker",
+          route: "solutions/deal-checker",
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false
         },
       ],
       active: true,
@@ -69,7 +76,7 @@ export class SolutionsSidebarComponent  {
     },
 
     {
-      name: "Issuer Services",
+      name: "Securities Services",
       route: "",
       icon: "business_center",
       children: [

@@ -19,27 +19,20 @@
   </button>
   <button
     mat-button
-    [matMenuTriggerFor]="appMenu"
+    [routerLink]="[
+      {
+        outlets: {
+          sidebar: 'analytics-sidebar',
+          primary: 'analytics/home'
+        }
+      }
+    ]"
     [routerLinkActive]="['active-link']"
+    [routerLinkActiveOptions]="{ exact: true }"
   >
     <i class="fas fa-cog"></i>&nbsp;Analytics
     <a [routerLink]="['/apps']" style="display: none"></a>
   </button>
-  <mat-menu #appMenu="matMenu">
-    <button
-      mat-menu-item
-      [routerLink]="[
-        {
-          outlets: {
-            sidebar: 'apps-sidebar',
-            primary: 'apps/deal-checker'
-          }
-        }
-      ]"
-    >
-      <mat-icon>done_all</mat-icon> Deal Checker
-    </button>
-  </mat-menu>
 
   <button
     mat-button

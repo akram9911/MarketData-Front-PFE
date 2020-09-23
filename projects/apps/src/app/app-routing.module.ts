@@ -10,16 +10,16 @@ import { SolutionsSidebarComponent } from "./solutions-sidebar/solutions-sidebar
 
 const routes: Routes = [
   {
-    path: "apps/home",
+    path: "analytics/home",
     component: HomeComponent,
   },
   {
-    path: "apps/deal-checker",
+    path: "solutions/deal-checker",
     component: DealCheckComponent,
     canActivate: [AuthGuard],
   },
   {
-    path: "apps/sidebar",
+    path: "analytics/sidebar",
     component: SidebarComponent,
   },
   {

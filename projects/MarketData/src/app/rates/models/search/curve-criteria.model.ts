@@ -12,4 +12,7 @@ export class CurveSearchCriteria{
   CreatedOn : Date
   TradeDateStart : Date
   TradeDateEnd : Date
+
+  pageNo : number
+  pageSize : number
 }

@@ -1,66 +1,32 @@
-import { Component, OnInit } from "@angular/core";
-import { MatTreeFlatDataSource, MatTreeFlattener } from "@angular/material";
-import { FlatTreeControl } from "@angular/cdk/tree";
-interface MenuNode {
-  name: string;
-  route: string;
-  icon: string;
-  children?: MenuNode[];
-}
-interface ExampleFlatNode {
-  expandable: boolean;
-  name: string;
-  level: number;
-}
+import { Component, OnInit } from '@angular/core';
+import { MenuNode } from 'src/app/core/ui/models/tree.model';
 
-const TREE_DATA: MenuNode[] = [
-  {
-    name: "Deal Checker",
-    route: "apps/deal-checker",
-    icon: "done_all",
-    children: []
-  },
-
-  // {
-  //   name: "Help",
-  //   route: "pricing-data/help",
-  //   icon: "help",
-  //   children: []
-  // }
-];
 @Component({
   selector: "app-sidebar",
-  templateUrl: "./sidebar.component.html",
-  styleUrls: ["./sidebar.component.scss"]
+  template: `
+    <app-cmd-sidebar
+      [dataSource]="TREE_DATA"
+      title="Analytics"
+    ></app-cmd-sidebar>
+  `
 })
-export class SidebarComponent implements OnInit {
-  constructor() {
-    this.dataSource.data = TREE_DATA;
-  }
+export class SidebarComponent  {
 
-  private _transformer = (node: MenuNode, level: number) => {
-    return {
-      expandable: !!node.children && node.children.length > 0,
-      name: node.name,
-      level: level,
-      route: node.route,
-      icon: node.icon
-    };
-  };
+  sidebar = "analytics-sidebar";
+  TREE_DATA: MenuNode[] = [
 
-  treeControl = new FlatTreeControl<ExampleFlatNode>(
-    node => node.level,
-    node => node.expandable
-  );
-  treeFlattener = new MatTreeFlattener(
-    this._transformer,
-    node => node.level,
-    node => node.expandable,
-    node => node.children
-  );
-  dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
+    {
+      name: "Pricer",
+      route: "",
+      icon: "corporate_fare",
+      children: [],
+      active: true,
+      sidebar: this.sidebar,
+      ext: false
+    }
+  ];
 
-  hasChild = (_: number, node: ExampleFlatNode) => node.expandable;
-
-  ngOnInit() {}
+  constructor() {}
 }
+
+

@@ -89,7 +89,7 @@ const routes: Routes = [
     outlet: "sidebar"
   },
   {
-    path: "apps-sidebar",
+    path: "analytics-sidebar",
     loadChildren: () => import('../../projects/apps/src/app/app.module').then(m => m.AppsSharedModule),
     component: SidebarComponent,
     outlet: "sidebar"
