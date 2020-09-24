@@ -16,7 +16,7 @@ export const environment = {
   //SECURITY_API_URL: "http://172.23.23.238:1103/api/v1",
   DEALS_API_URL: "http://172.23.23.238:1108/api/v1",
   DEALS_ETL_API_URL: "http://172.23.23.238:1109/api/v1",
-  DOCUMENTATION_API_URL: "http://localhost:44340/api/v1/",
+  DOCUMENTATION_API_URL: "http://localhost:44340/api/v1",
 
   //DEALS_API_URL : "http://172.23.23.239:1260/api/v1"
   //DEALS_API_URL : "http://172.23.23.238:1109/api/v1"
