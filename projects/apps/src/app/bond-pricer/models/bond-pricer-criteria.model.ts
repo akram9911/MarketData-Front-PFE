@@ -15,3 +15,9 @@ export enum BondPricerCurveType{
   TenorCurve= 1,
   TransactionCurve
 }
+
+
+export const BondPricerCurveTypeMap = new Map<number, string>([
+    [BondPricerCurveType.TenorCurve, "Tenor Curve"],
+    [BondPricerCurveType.TransactionCurve, "Transaction Curve"],
+  ]);
