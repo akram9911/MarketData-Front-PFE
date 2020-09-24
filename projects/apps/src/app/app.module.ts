@@ -14,6 +14,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule } from '@angular/forms';
 import { SolutionsComponent } from './solutions/solutions.component';
 import { SolutionsSidebarComponent } from './solutions-sidebar/solutions-sidebar.component';
+import { BondPricerComponent } from './bond-pricer/bond-pricer.component';
 
 
 
@@ -24,7 +25,8 @@ import { SolutionsSidebarComponent } from './solutions-sidebar/solutions-sidebar
     DealCheckComponent,
     SidebarComponent,
     SolutionsComponent,
-    SolutionsSidebarComponent
+    SolutionsSidebarComponent,
+    BondPricerComponent
   ],
   imports: [
     BrowserModule,

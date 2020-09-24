@@ -1,0 +1,97 @@
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>Bond Pricer</h3>
+    <span class="spacer"></span>
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <div class="row">
+          <div class="col-6">
+            <mat-form-field>
+              <mat-select
+                placeholder="ISIN"
+                [(ngModel)]="criteria.isin"
+              >
+                <mat-option
+                  *ngFor="let b of bonds"
+                  [value]="b.Isin"
+                  >{{ b.Name }}</mat-option
+                >
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col-6">
+            <mat-form-field>
+              <input
+                matInput
+                [matDatepicker]="PricingDate"
+                (focus)="PricingDate.open()"
+                placeholder="Pricing Date"
+                name="PricingDate"
+                [(ngModel)]="criteria.pricingDate"
+              />
+              <mat-datepicker-toggle
+                matSuffix
+                [for]="PricingDate"
+              ></mat-datepicker-toggle>
+              <mat-datepicker #PricingDate></mat-datepicker>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <mat-form-field>
+              <mat-select
+                placeholder="Curve Type"
+                [(ngModel)]="criteria.curveType"
+              >
+                <mat-option
+                  *ngFor="let c of curves | keyvalue"
+                  >{{ c.key }}</mat-option
+                >
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <div class="mat-elevation-z8 table-area">
+    <mat-table
+      mat-table
+      matTableExporter
+      [dataSource]="listData"
+      class="ptf_table_hover"
+      #exporter="matTableExporter"
+      hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
+      matSort
+    >
+      <div class="ptf-loading-shade" *ngIf="isLoadingResults">
+        <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+      </div>
+
+
+      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+
+      <mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        class="hover-element-row"
+      >
+      </mat-row>
+    </mat-table>
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h3>No records</h3>
+      </div>
+    </ng-container>
+
+  </div>
+</div>

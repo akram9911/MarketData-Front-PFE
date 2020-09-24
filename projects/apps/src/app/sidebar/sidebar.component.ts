@@ -17,7 +17,7 @@ export class SidebarComponent  {
 
     {
       name: "Pricer",
-      route: "",
+      route: "analytics/bond-pricer",
       icon: "corporate_fare",
       children: [],
       active: true,

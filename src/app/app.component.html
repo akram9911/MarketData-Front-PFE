@@ -45,7 +45,14 @@
     </button>
     <button
       mat-icon-button
-      [matMenuTriggerFor]="auth"
+      [routerLink]="[
+      {
+        outlets: {
+          sidebar: 'security-sidebar',
+          primary: 'my-profile'
+        }
+      }
+    ]"
       *ngIf="currentUser"
       class="profile-btn"
     >

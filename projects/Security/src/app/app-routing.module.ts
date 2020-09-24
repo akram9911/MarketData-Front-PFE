@@ -9,6 +9,7 @@ import { RolesComponent } from './roles/roles.component';
 import { SecurityClaimsComponent } from './security-claims/security-claims.component';
 import { AuthGuard } from 'src/app/auth/_helpers/auth.guard';
 import { EmailConfirmationComponent } from './email-confirmation/email-confirmation.component';
+import { ProfileComponent } from './profile/profile.component';
 
 
 const routes: Routes = [
@@ -49,7 +50,12 @@ const routes: Routes = [
   {
     path : "security/confirm-email/:user/:token",
     component : EmailConfirmationComponent,
-  }
+  },
+  {
+    path : "my-profile",
+    component : ProfileComponent,
+    canActivate : [AuthGuard]
+  },
 ];
 
 @NgModule({
