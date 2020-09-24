@@ -41,7 +41,6 @@ footer span.copyright {
   font-size: 90%;
   line-height: 40px;
   text-transform: none;
-  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   color:blak;
 }
 
@@ -50,7 +49,6 @@ footer ul.quicklinks {
   line-height: 40px;
   margin-bottom: 0;
   text-transform: none;
-  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
 ul.social-buttons {
@@ -87,7 +85,7 @@ ul.social-buttons li a:active, ul.social-buttons li a:focus, ul.social-buttons l
 
 /* Profile sidebar */
 .profile-sidebar {
-  padding: 20px 0 10px 0;
+  padding: 20px 10px 10px 10px;
   background: #fff;
 }
 
@@ -190,4 +188,15 @@ ul.social-buttons li a:active, ul.social-buttons li a:focus, ul.social-buttons l
     display: block;
 }
 
+
+.user-icon{
+  display: block;
+  font-size: 60px;
+  margin-left: 35%;
+  margin-bottom: 50px;
+}
+
+.nav-link{
+  cursor: pointer;
+}
 
