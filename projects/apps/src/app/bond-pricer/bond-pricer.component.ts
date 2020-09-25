@@ -3,12 +3,14 @@ import { MatTableDataSource } from "@angular/material";
 import { Bond } from "projects/ReferentialData/src/app/bonds/models/bond.model";
 import { BondService } from "projects/ReferentialData/src/app/bonds/services/bond.service";
 import { BondSearchCriteria } from "projects/ReferentialData/src/app/entities/models/bond-search-criteria.model";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { LONGDATE, SHORTDATE } from "src/app/core/common/helpers/helpers";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import {
   BondPricerCurveType,
   BondPricerCurveTypeMap,
   BondPricingSearchCriteria,
 } from "./models/bond-pricer-criteria.model";
+import { BondPricing } from "./models/bond-pricing.model";
 import { PricerService } from "./services/pricer.service";
 
 @Component({
@@ -25,16 +27,20 @@ export class BondPricerComponent implements OnInit {
   bonds: Bond[] = [];
   curves = BondPricerCurveTypeMap;
 
-  listData: MatTableDataSource<any>;
-  displayedColumns: string[] = ["Price", "Sensibilities", "Time"];
+  bondPricing: BondPricing;
+
+  paramsError = false;
+
+  bondPricingDate
 
   constructor(
     private bondService: BondService,
     private pricingService: PricerService,
-    private sss : SidebarStateService
+    private sss: SidebarStateService
   ) {}
 
   ngOnInit(): void {
+    this.sss.setIsNavDisabled(false);
     this.fillLists();
     this.criteria = new BondPricingSearchCriteria();
   }
@@ -48,22 +54,72 @@ export class BondPricerComponent implements OnInit {
   }
 
   getPrices(): void {
-    if (this.criteria.curveType === BondPricerCurveType.TenorCurve) {
-      this.displayedColumns = ["Price", "Sensibilities", "Time"];
-    } else {
-      this.displayedColumns = ["PriceT", "TimeT"];
+    this.paramsError = false
+    this.criteria.pricingDate = LONGDATE(this.bondPricingDate);
+    if (
+      this.criteria.curveType != null &&
+      this.criteria.yieldToMaturity == null
+    ) {
+      this.pricingService.getBondPricingCurveType(this.criteria).subscribe(
+        (res) => {
+          this.isEmptyResults = false;
+          this.bondPricing = res;
+          //this.fillChartData(this.bondPricing.Sensibilities);
+          this.isLoadingResults = false;
+        },
+        (err) => {
+          this.bondPricing = null;
+
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
+    } else if (
+      this.criteria.curveType == null &&
+      this.criteria.yieldToMaturity != null
+    ) {
+      this.pricingService.getBondPricingYield(this.criteria).subscribe(
+        (res) => {
+          this.isEmptyResults = false;
+          this.bondPricing = new BondPricing();
+          this.bondPricing.Price = res;
+          //this.fillChartData(this.bondPricing.Sensibilities);
+          this.isLoadingResults = false;
+        },
+        (err) => {
+          this.bondPricing = null;
+
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
+    }else{
+      this.paramsError = true
     }
-    this.pricingService.getBondPricing(this.criteria).subscribe(
-      (res) => {
-        this.isEmptyResults = false;
-        this.listData = new MatTableDataSource(res);
-        this.isLoadingResults = false;
-      },
-      (err) => {
-        this.listData = new MatTableDataSource([]);
-        this.isEmptyResults = true;
-        this.isLoadingResults = false;
-      }
-    );
   }
+
+  fillChartData(sensitivities): void {
+    this.sensitivitiesChartData = [];
+    let series = [];
+    Object.keys(sensitivities).map((key) => {
+      series.push({ name: key, value: sensitivities[key] });
+    });
+    this.sensitivitiesChartData = [{ name: "Senstivities", series }];
+  }
+
+  sensitivitiesChartData: any[] = [];
+
+  // options
+  showXAxis = true;
+  showYAxis = true;
+  gradient = false;
+  showLegend = true;
+  showXAxisLabel = true;
+  xAxisLabel = "Sensitivities";
+  showYAxisLabel = true;
+  yAxisLabel = "Value";
+
+  colorScheme = {
+    domain: ["#5AA454", "#A10A28", "#C7B42C", "#AAAAAA"],
+  };
 }

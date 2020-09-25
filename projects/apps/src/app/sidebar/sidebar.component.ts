@@ -16,8 +16,42 @@ export class SidebarComponent  {
   TREE_DATA: MenuNode[] = [
 
     {
-      name: "Pricer",
-      route: "analytics/bond-pricer",
+      name: "Pricing",
+      route: "",
+      icon: "corporate_fare",
+      children: [{
+        name: "Bond Pricer",
+        route: "analytics/bond-pricer",
+        icon: "corporate_fare",
+        children: [],
+        active: true,
+        sidebar: this.sidebar,
+        ext: false
+      },{
+        name: "Bond Price Evolution",
+        route: "",
+        icon: "corporate_fare",
+        children: [],
+        active: true,
+        sidebar: this.sidebar,
+        ext: false
+      }],
+      active: true,
+      sidebar: this.sidebar,
+      ext: false
+    },
+    {
+      name: "PNL Analysis",
+      route: "",
+      icon: "corporate_fare",
+      children: [],
+      active: true,
+      sidebar: this.sidebar,
+      ext: false
+    },
+    {
+      name: "PNL Simulation",
+      route: "",
       icon: "corporate_fare",
       children: [],
       active: true,

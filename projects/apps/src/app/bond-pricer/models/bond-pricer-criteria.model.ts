@@ -1,7 +1,8 @@
+import { StringMapWithRename } from '@angular/compiler/src/compiler_facade_interface';
 
 export class BondPricingSearchCriteria{
   isin : string;
-  pricingDate: Date;
+  pricingDate: string;
   curveType: BondPricerCurveType;
 
   pricingDateStart: Date;
@@ -12,7 +13,7 @@ export class BondPricingSearchCriteria{
 }
 
 export enum BondPricerCurveType{
-  TenorCurve= 1,
+  TenorCurve,
   TransactionCurve
 }
 

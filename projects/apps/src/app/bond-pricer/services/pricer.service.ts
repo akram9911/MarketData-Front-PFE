@@ -10,16 +10,26 @@ import { BondPricing } from "../models/bond-pricing.model";
 @Injectable({
   providedIn: "root",
 })
-export class PricerService extends ApiService<BondPricing> {
+export class PricerService extends ApiService<any> {
   constructor(protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe);
-    this.api_url = environment.MARKET_API_URL;
+    this.api_url = environment.QUANTHUB_API_URL;
   }
 
-  getBondPricing(
+  getBondPricingCurveType(
     criteria: BondPricingSearchCriteria
-  ): Observable<BondPricing[]> {
-    return of(PRICES);
+  ): Observable<BondPricing> {
+    return super.get(
+      `Pricers/Bond?bondIsin=${criteria.isin}&pricingDate=${criteria.pricingDate}&curveType=${criteria.curveType}`
+    );
+  }
+
+  getBondPricingYield(
+    criteria: BondPricingSearchCriteria
+  ): Observable<number> {
+    return super.get(
+      `Pricers/Bond?bondIsin=${criteria.isin}&pricingDate=${criteria.pricingDate}&yieldToMaturity=${criteria.yieldToMaturity}`
+    );
   }
 }
 

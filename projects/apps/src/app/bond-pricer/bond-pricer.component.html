@@ -12,6 +12,11 @@
   <mat-accordion>
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
       <br />
+      <div class="row " *ngIf="paramsError">
+        <div class="col-12 alert alert-danger">
+          <p>Veuillez remplir soit <i>YieldToMaturity</i> ou bien <i>CurveType</i> et non pas les deux.</p>
+        </div>
+      </div>
       <div class="row">
         <div class="col-6">
           <mat-form-field>
@@ -30,7 +35,7 @@
               (focus)="PricingDate.open()"
               placeholder="Pricing Date"
               name="PricingDate"
-              [(ngModel)]="criteria.pricingDate"
+              [(ngModel)]="bondPricingDate"
             />
             <mat-datepicker-toggle
               matSuffix
@@ -41,16 +46,30 @@
         </div>
       </div>
       <div class="row">
-        <div class="col-12">
+        <div class="col-6">
           <mat-form-field>
             <mat-select
               placeholder="Curve Type"
               [(ngModel)]="criteria.curveType"
             >
+            <mat-option  [value]="null">
+              None
+            </mat-option>
               <mat-option *ngFor="let c of curves | keyvalue" [value]="c.key">{{
                 c.value
               }}</mat-option>
+
             </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-6">
+          <mat-form-field>
+            <mat-label>Yield To Maturity</mat-label>
+            <input
+              matInput
+              type="number"
+              [(ngModel)]="criteria.yieldToMaturity"
+            />
           </mat-form-field>
         </div>
       </div>
@@ -70,83 +89,38 @@
   </mat-accordion>
 
   <div class="mat-elevation-z8 table-area">
-    <mat-table
-      mat-table
-      matTableExporter
-      [dataSource]="listData"
-      class="ptf_table_hover"
-      #exporter="matTableExporter"
-      hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
-      matSort
-    >
-      <ng-container matColumnDef="Price" class="col-price">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Price
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <i>{{ element?.Price | number: ".8"}}</i>
-        </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="PriceT" class="col-price">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Price
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <i>{{ element?.Price | number: ".8"}}</i>
-        </mat-cell>
-      </ng-container>
+    <mat-card *ngIf="sensitivitiesChartData.length > 0" style="height: 100%;">
+      <ngx-charts-bar-vertical
 
-      <ng-container matColumnDef="Sensibilities" class="col-sens">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Sensibilities
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <mat-chip-list>
-            <mat-chip *ngFor="let s of element.Sensibilities | keyvalue">
-              {{s.key + " - "+ s.value}}
-            </mat-chip>
-          </mat-chip-list>
-
-        </mat-cell>
-      </ng-container>
-
-      <ng-container matColumnDef="Time" >
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Time
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <i>{{ element?.Time | number: ".8"}}</i>
-        </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="TimeT" >
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Time
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <i>{{ element?.Time | number: ".8"}}</i>
-        </mat-cell>
-      </ng-container>
-
-      <div class="ptf-loading-shade" *ngIf="isLoadingResults">
-        <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
-      </div>
-
-      <mat-header-row
-        *matHeaderRowDef="displayedColumns; sticky: true"
-      ></mat-header-row>
-
-      <mat-row
-        *matRowDef="let row; columns: displayedColumns"
-        class="hover-element-row"
+        [scheme]="colorScheme"
+        [results]="sensitivitiesChartData"
+        [gradient]="gradient"
+        [xAxis]="showXAxis"
+        [yAxis]="showYAxis"
+        [showXAxisLabel]="showXAxisLabel"
+        [showYAxisLabel]="showYAxisLabel"
+        [xAxisLabel]="xAxisLabel"
+        [yAxisLabel]="yAxisLabel"
       >
-      </mat-row>
-    </mat-table>
-    <ng-container *ngIf="isEmptyResults">
-      <div class="no-data-info">
-        <br />
-        <mat-icon>info</mat-icon>
-        <h3>No records</h3>
-      </div>
-    </ng-container>
+      </ngx-charts-bar-vertical>
+    </mat-card>
+    <mat-card *ngIf="bondPricing">
+      <h4>
+        Price : <span>{{ bondPricing?.Price }}</span>
+      </h4>
+      <h4 *ngIf="bondPricing.Sensibilities != null">Sensetivities</h4>
+      <table class="table table-bordered table-hover table-striped" *ngIf="bondPricing.Sensibilities != null">
+        <tr *ngFor="let item of bondPricing?.Sensibilities | keyvalue">
+          <td>
+            <b>{{ item.key }}</b>
+          </td>
+          <td>{{ item.value }}</td>
+        </tr>
+        <tr>
+          <td><b>Time</b></td>
+          <td>{{ bondPricing?.Time }}</td>
+        </tr>
+      </table>
+    </mat-card>
   </div>
 </div>
