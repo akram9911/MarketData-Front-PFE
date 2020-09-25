@@ -78,16 +78,15 @@ export class HomeComponent implements OnInit {
     if (this.claims !== []
       && this.claims.find(x => x.Datas.find(y => y.Key === Strings.Role))) {
         this.claims.map(x => {
-          x.Datas.map(d => {
+          this.Role = x.Datas.map(d => {
             if ( d.Key === Strings.Role && d.Value === Strings.Admin ) {
-              this.Role = 'Admin'
+              return 'Admin'
             }
           })
         })
       //this.claimsDataRole = this.claims.find(x => x.Datas.find(y => y.Key === Strings.Role)).Datas.find(res => res.Key === Strings.Role);
       }
     this.seuil = this.claimsData.Value;
-    this._sss.setIsNavDisabled(false);
   }
 
   loadStatus() {
@@ -109,7 +108,7 @@ export class HomeComponent implements OnInit {
   }
 
   getSupportRequestCount() {
-    this._rService.Count(this.supportID, this.status.filter(y => y.Name === Strings.Open).map(y => y.ID)).subscribe( res => {
+    this._rService.Count(this.supportID, [this.status.find(y => y.Name === Strings.Open).ID]).subscribe( res => {
       this.supportOpen = res;
     });
 
@@ -141,7 +140,7 @@ export class HomeComponent implements OnInit {
   }
 
   loadData() {
-    this.route.paramMap.subscribe(res => {
+    console.log(this.Role)
       this.notAssignedListData = new MatTableDataSource([]);
       if (this.Role === Strings.Admin) {
         this.requestNotAssignedColumns = ["Title", "Request Type", "Priority", "Type", "Direction",
@@ -150,7 +149,7 @@ export class HomeComponent implements OnInit {
         this.requestNotAssignedColumns = ["Title", "Request Type", "Priority", "Type", "Direction",
         "Project", "Project details", "Quantitative research type", "Creator"];
       }
-     
+
 
       this.requestOpen.StatusID = this.status.filter(y => y.Name === Strings.Open).map(y => y.ID)[0];
       this.requestOpen.Title = "";
@@ -163,7 +162,6 @@ export class HomeComponent implements OnInit {
         err => {
           this.notAssignedListData = new MatTableDataSource([]);
         });
-    });
 
   }
 

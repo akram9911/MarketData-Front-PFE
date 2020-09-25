@@ -1,10 +1,11 @@
+
 .mini {
   // min-height: 215px;
-  overflow: hidden;
   position: relative;
   padding-top: 90px;
   padding-bottom: 90px;
   height: 100%;
+  overflow: hidden
 }
 
 .mini:before {
@@ -131,6 +132,7 @@
   height: 100%;
   background-size: cover;
   background-position: center center;
+  overflow: scroll;
 }
 
 .carousel {
@@ -139,11 +141,24 @@
   padding: 20px !important;
 }
 
-.mat-card {
-  opacity: 0.9;
-  box-shadow: none !important;
-  border-radius: 20px;
-  padding: 20px;
+
+
+.example-card {
+  border-radius: 15px;
+  opacity:0.8;
+  color:black!important;
+}
+
+.card-img{
+  //transform: scale(0.8);
+  width: 100px;
+  height: 100px;
+}
+
+.example-header-image {
+  background-image: url('https://origin2.cdn.componentsource.com/sites/default/files/styles/image_large/public/images/product_description/devart/devart-excel-add-in-cloud-pack/img_689201.png');
+  background-size: cover;
+
 }
 
 
@@ -229,7 +244,7 @@
   top: 45px;
   width: 410px;
   height: 410px;
-  border: 2px dotted #4A691F;
+  border: 2px dotted #fff;
   border-radius: 100%;
   -webkit-animation: rotation 100s infinite linear;
 }
@@ -301,8 +316,9 @@
   top: 0;
   left: 50%;
   margin-left: -90px;
-  color: #000000;
-  opacity: 0.1;
+  color: #333F48;
+  opacity: 0.4;
+  z-index: -99999999;
 }
 @media only screen and (min-width: 300px) and (max-width: 599px) {
   .holderCircle {
@@ -355,3 +371,35 @@
     display: none;
   }
 }
+
+
+.excel-card{
+  background-color: lightgrey;
+    opacity: 0.9;
+    color: #333F48;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    font-weight: 200;
+    font-size: 19px;
+
+    margin-top: 100px;
+
+    .excel-card-img{
+      width: 120px;
+      height: 100px;
+      float: left;
+      margin-top: 20px;
+    }
+
+    .excel-card-title{
+      font-size: 21px;
+      font-weight: bold;
+    }
+}
+
+hr{
+  border-top: 2px solid #fff;
+}
+
+
