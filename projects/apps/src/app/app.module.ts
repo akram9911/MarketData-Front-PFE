@@ -15,6 +15,7 @@ import { FormsModule } from '@angular/forms';
 import { SolutionsComponent } from './solutions/solutions.component';
 import { SolutionsSidebarComponent } from './solutions-sidebar/solutions-sidebar.component';
 import { BondPricerComponent } from './bond-pricer/bond-pricer.component';
+import { BondPriceEvolutionComponent } from './bond-price-evolution/bond-price-evolution.component';
 
 
 
@@ -26,7 +27,8 @@ import { BondPricerComponent } from './bond-pricer/bond-pricer.component';
     SidebarComponent,
     SolutionsComponent,
     SolutionsSidebarComponent,
-    BondPricerComponent
+    BondPricerComponent,
+    BondPriceEvolutionComponent
   ],
   imports: [
     BrowserModule,

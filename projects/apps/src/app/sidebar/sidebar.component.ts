@@ -29,7 +29,7 @@ export class SidebarComponent  {
         ext: false
       },{
         name: "Bond Price Evolution",
-        route: "",
+        route: "analytics/bond-price-evolution",
         icon: "corporate_fare",
         children: [],
         active: true,

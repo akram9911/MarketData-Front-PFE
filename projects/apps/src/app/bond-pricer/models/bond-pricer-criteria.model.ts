@@ -5,8 +5,8 @@ export class BondPricingSearchCriteria{
   pricingDate: string;
   curveType: BondPricerCurveType;
 
-  pricingDateStart: Date;
-  pricingDateEnd: Date;
+  pricingDateStart: string;
+  pricingDateEnd: string;
 
   yieldToMaturity: number;
 
