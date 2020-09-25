@@ -3,6 +3,7 @@ import { Bond } from "projects/ReferentialData/src/app/bonds/models/bond.model";
 import { BondService } from "projects/ReferentialData/src/app/bonds/services/bond.service";
 import { BondSearchCriteria } from "projects/ReferentialData/src/app/entities/models/bond-search-criteria.model";
 import { LONGDATE } from "src/app/core/common/helpers/helpers";
+import { GraphHelpers } from 'src/app/core/graphs/graph-helpers';
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import {
   BondPricingSearchCriteria,
@@ -61,40 +62,47 @@ export class BondPriceEvolutionComponent implements OnInit {
       (res) => {
         this.isEmptyResults = false;
         this.bondPriceEvolution = res;
-        //this.fillChartData(this.bondPricing.Sensibilities);
+        this.generateGraphData(res);
+        console.log(this.series.length)
         this.isLoadingResults = false;
       },
       (err) => {
         this.bondPriceEvolution = null;
-
         this.isEmptyResults = true;
         this.isLoadingResults = false;
       }
     );
   }
 
-  fillChartData(sensitivities): void {
-    this.sensitivitiesChartData = [];
-    let series = [];
-    Object.keys(sensitivities).map((key) => {
-      series.push({ name: key, value: sensitivities[key] });
+  generateGraphData(data) {
+    let evolutionData = [];
+    Object.keys(data).map((key) => {
+      evolutionData.push({
+        name: key,
+        value : data[key],
+      })
     });
-    this.sensitivitiesChartData = [{ name: "Senstivities", series }];
+
+
+
+    this.series = [
+      {
+        name: this.criteria.isin +" Price Evolution",
+        series: evolutionData,
+      },
+    ];
+
   }
 
-  sensitivitiesChartData: any[] = [];
-
-  // options
-  showXAxis = true;
-  showYAxis = true;
-  gradient = false;
-  showLegend = true;
-  showXAxisLabel = true;
-  xAxisLabel = "Sensitivities";
-  showYAxisLabel = true;
-  yAxisLabel = "Value";
-
+  gradient = true;
+  xAxis = true;
+  yAxis = true;
+  timeline = false;
   colorScheme = {
-    domain: ["#5AA454", "#A10A28", "#C7B42C", "#AAAAAA"],
+    domain: ["#106d60"],
   };
+  xAxisTicks = [];
+  series: any[] = [];
+
+  xtickformat = GraphHelpers.xTickDateFormat;
 }

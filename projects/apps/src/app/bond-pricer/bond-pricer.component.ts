@@ -33,6 +33,8 @@ export class BondPricerComponent implements OnInit {
 
   bondPricingDate
 
+  error
+
   constructor(
     private bondService: BondService,
     private pricingService: PricerService,
@@ -54,6 +56,7 @@ export class BondPricerComponent implements OnInit {
   }
 
   getPrices(): void {
+    this.error = null
     this.paramsError = false
     this.criteria.pricingDate = LONGDATE(this.bondPricingDate);
     if (
@@ -64,12 +67,12 @@ export class BondPricerComponent implements OnInit {
         (res) => {
           this.isEmptyResults = false;
           this.bondPricing = res;
-          //this.fillChartData(this.bondPricing.Sensibilities);
+          this.generateGraphData(this.bondPricing.Sensibilities, this.bondPricing.Time);
           this.isLoadingResults = false;
         },
         (err) => {
           this.bondPricing = null;
-
+          this.error = err.Message
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
@@ -83,7 +86,7 @@ export class BondPricerComponent implements OnInit {
           this.isEmptyResults = false;
           this.bondPricing = new BondPricing();
           this.bondPricing.Price = res;
-          //this.fillChartData(this.bondPricing.Sensibilities);
+          this.generateGraphData(this.bondPricing.Sensibilities, this.bondPricing.Time);
           this.isLoadingResults = false;
         },
         (err) => {
@@ -98,26 +101,27 @@ export class BondPricerComponent implements OnInit {
     }
   }
 
-  fillChartData(sensitivities): void {
-    this.sensitivitiesChartData = [];
-    let series = [];
-    Object.keys(sensitivities).map((key) => {
-      series.push({ name: key, value: sensitivities[key] });
+  generateGraphData(data, time) {
+    let sensibilitiesData = [];
+    Object.keys(data).map((key) => {
+      sensibilitiesData.push({
+        name: key,
+        value : data[key],
+      })
     });
-    this.sensitivitiesChartData = [{ name: "Senstivities", series }];
+    sensibilitiesData.push({name : "Time", value :time})
+
+
+
+    this.series = sensibilitiesData
+
   }
 
-  sensitivitiesChartData: any[] = [];
-
-  // options
-  showXAxis = true;
-  showYAxis = true;
-  gradient = false;
-  showLegend = true;
-  showXAxisLabel = true;
-  xAxisLabel = "Sensitivities";
-  showYAxisLabel = true;
-  yAxisLabel = "Value";
+  xAxis = true;
+  yAxis = true;
+  timeline = false;
+  xAxisTicks = [];
+  series: any[] = [];
 
   colorScheme = {
     domain: ["#5AA454", "#A10A28", "#C7B42C", "#AAAAAA"],

@@ -34,7 +34,7 @@ export class PricerService extends ApiService<any> {
     criteria: BondPricingSearchCriteria
   ): Observable<number> {
     return super.get(
-      `Pricers/Bond?bondIsin=${criteria.isin}&pricingDateStart=${criteria.pricingDateStart}&pricingDateEndt=${criteria.pricingDateEnd}&curveType=${criteria.curveType}`
+      `Pricers/Bond?bondIsin=${criteria.isin}&pricingDateStart=${criteria.pricingDateStart}&pricingDateEnd=${criteria.pricingDateEnd}&curveType=${criteria.curveType}`
     );
   }
 }
