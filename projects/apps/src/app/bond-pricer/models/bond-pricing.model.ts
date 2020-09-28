@@ -1,6 +1,14 @@
 export class BondPricing{
   Price: number;
-  Sensibilities: any;
+  Sensitivities: Sensitivity[] = [];
   Accrued :number;
   Time: number;
+  PriceBC: number;
+  PricingCurve : any
+}
+
+
+export class Sensitivity{
+  Tenor :string
+   Price : number
 }

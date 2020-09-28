@@ -174,7 +174,7 @@
             <table class="table table-hover">
               <tr>
                 <td>Price (%)</td>
-                <td>-</td>
+                <td>{{ bondPricing?.PriceBC }}</td>
               </tr>
               <tr>
                 <td>Price</td>
@@ -199,16 +199,16 @@
             </table>
           </div>
           <div class="col-6">
-            <h4 *ngIf="bondPricing.Sensibilities != null">
+            <h4 *ngIf="bondPricing.Sensitivities != null">
               Sensitivities (Bp)
             </h4>
             <table
               class="table table-hover"
-              *ngIf="bondPricing.Sensibilities != null"
+              *ngIf="bondPricing.Sensitivities != null"
             >
-              <tr *ngFor="let item of bondPricing?.Sensibilities | keyvalue">
-                <td>{{ item.key }}</td>
-                <td>{{ item.value }}</td>
+              <tr *ngFor="let item of bondPricing?.Sensitivities">
+                <td>{{ item.Tenor }}</td>
+                <td>{{ item.Price }}</td>
               </tr>
               <tr>
                 <td>Theta</td>
@@ -503,7 +503,39 @@
         </div>
       </mat-tab>
       <mat-tab label="Curve Details">
-        <h1>In Progress</h1>
+        <div class="row card" *ngIf="curveSeries.length > 0">
+          <div class="col-11">
+            <ngx-charts-line-chart
+            [results]="curveSeries"
+            [xAxis]="true"
+            [yAxis]="true"
+            [scheme]="colorScheme"
+            [xAxisTickFormatting]="xtickformat"
+            [autoScale]="true"
+          >
+          <ng-template #tooltipTemplate let-model="model">
+            <p>
+              Date : {{ model.name | date: "dd/MM/yyyy" }}
+            </p>
+            <b>{{  model.value  }}</b>
+          </ng-template>
+          </ngx-charts-line-chart>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <table
+            class="table table-hover"
+            *ngIf="curveData.length> 0"
+          >
+            <tr *ngFor="let item of curveData">
+              <td>{{ item.name | date : 'dd/MM/yyyy'}}</td>
+              <td>{{ item.value }}</td>
+            </tr>
+
+          </table>
+          </div>
+        </div>
       </mat-tab>
     </mat-tab-group>
   </div>

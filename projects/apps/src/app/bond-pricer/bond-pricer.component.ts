@@ -5,6 +5,7 @@ import { Bond } from "projects/ReferentialData/src/app/bonds/models/bond.model";
 import { BondService } from "projects/ReferentialData/src/app/bonds/services/bond.service";
 import { BondSearchCriteria } from "projects/ReferentialData/src/app/entities/models/bond-search-criteria.model";
 import { LONGDATE, SHORTDATE } from "src/app/core/common/helpers/helpers";
+import { GraphHelpers } from 'src/app/core/graphs/graph-helpers';
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import {
   BondPricerCurveType,
@@ -67,7 +68,6 @@ export class BondPricerComponent implements OnInit {
 
   ngOnInit(): void {
     this.sss.setIsNavDisabled(false);
-    this.fillLists();
     this.criteria = new BondPricingSearchCriteria();
   }
 
@@ -117,9 +117,10 @@ export class BondPricerComponent implements OnInit {
           this.isEmptyResults = false;
           this.bondPricing = res;
           this.generateGraphData(
-            this.bondPricing.Sensibilities,
+            this.bondPricing.Sensitivities,
             this.bondPricing.Time
           );
+          this.generateCurveData(this.bondPricing.PricingCurve);
           this.getDetails();
           this.isLoadingResults = false;
         },
@@ -140,7 +141,7 @@ export class BondPricerComponent implements OnInit {
           this.bondPricing = new BondPricing();
           this.bondPricing.Price = res;
           this.generateGraphData(
-            this.bondPricing.Sensibilities,
+            this.bondPricing.Sensitivities,
             this.bondPricing.Time
           );
           this.isLoadingResults = false;
@@ -159,14 +160,28 @@ export class BondPricerComponent implements OnInit {
 
   generateGraphData(data, time) {
     let sensibilitiesData = [];
-    Object.keys(data).forEach((key) => {
+    data.forEach(item => {
       sensibilitiesData.push({
-        name: key,
-        value: data[key],
+        name: item.Tenor,
+        value: item.Price,
       });
     });
     sensibilitiesData.push({ name: "Theta", value: time });
     this.series = sensibilitiesData;
+  }
+
+  generateCurveData(data){
+    this.curveData = []
+    Object.keys(data).map(key => {
+      this.curveData.push({
+        name : key,
+        value : data[key]
+      })
+    })
+    this.curveData = this.curveData.sort((a,b) => {
+      return new Date(a) > new Date(b) ? -1 : 1;
+    })
+    this.curveSeries = [{name : 'Pricing Curve' , series : this.curveData}];
   }
 
   xAxis = true;
@@ -174,8 +189,13 @@ export class BondPricerComponent implements OnInit {
   timeline = false;
   xAxisTicks = [];
   series: any[] = [];
+  curveSeries: any[] = [];
+  curveData : any[] = []
 
   colorScheme = {
     domain: ["#5AA454", "#A10A28", "#C7B42C", "#AAAAAA"],
   };
+
+  xtickformat = GraphHelpers.xTickDateFormat;
+
 }

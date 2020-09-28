@@ -1,3 +1,5 @@
+import * as moment from 'moment';
+
 export class GraphHelpers {
   static generateXAxisTicks(data: any[], minTicks: number, fieldName: string) {
     if (data.length <= minTicks) {
@@ -18,6 +20,6 @@ export class GraphHelpers {
   }
 
   static xTickDateFormat(val) {
-    return new Date(val).toLocaleDateString();
+    return moment(val).format('D/MM/YYYY');
   }
 }
