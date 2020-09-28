@@ -65,12 +65,12 @@
   <div *ngIf="showResponse">
     <h5>Responses</h5>
     <hr />
-  <div *ngFor="let f of Responses">
+  <div *ngFor="let f of Responses; let i = index">
     <mat-accordion>
       <mat-expansion-panel >
         <mat-expansion-panel-header style="background-color:rgb(236, 243, 237);">
           <mat-panel-title>
-            <B>{{ f.Title}}</B>
+            <B>Response {{i+1}}</B>
           </mat-panel-title>
           <mat-panel-description>
             <div style="margin-left: auto;">
@@ -79,7 +79,7 @@
             </div>
           </mat-panel-description>
         </mat-expansion-panel-header>
-    
+
        <div [innerHTML]="escapeBreakline(f?.Subject)"></div>
       </mat-expansion-panel>
     </mat-accordion>

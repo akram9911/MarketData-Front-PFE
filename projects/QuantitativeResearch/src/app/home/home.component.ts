@@ -67,10 +67,11 @@ export class HomeComponent implements OnInit {
     }
 
   ngOnInit() {
-    this.loadStatus();
+
     if (this._authService.currentUserValue) {
       this.claims = this._authService.currentUserValue.claims;
     }
+
     if (this.claims !== []
       && this.claims.find(x => x.Datas.find(y => y.Key === Strings.Seuil))) {
         this.claimsData = this.claims.find(x => x.Datas.find(y => y.Key === Strings.Seuil)).Datas.find(res => res.Key === Strings.Seuil);
@@ -78,15 +79,21 @@ export class HomeComponent implements OnInit {
     if (this.claims !== []
       && this.claims.find(x => x.Datas.find(y => y.Key === Strings.Role))) {
         this.claims.map(x => {
-          this.Role = x.Datas.map(d => {
+
+          x.Datas.forEach(d => {
+
             if ( d.Key === Strings.Role && d.Value === Strings.Admin ) {
-              return 'Admin'
+              console.log("Found")
+              this.Role=  'Admin'
             }
           })
         })
       //this.claimsDataRole = this.claims.find(x => x.Datas.find(y => y.Key === Strings.Role)).Datas.find(res => res.Key === Strings.Role);
       }
     this.seuil = this.claimsData.Value;
+
+    this.loadStatus();
+
   }
 
   loadStatus() {
@@ -140,7 +147,6 @@ export class HomeComponent implements OnInit {
   }
 
   loadData() {
-    console.log(this.Role)
       this.notAssignedListData = new MatTableDataSource([]);
       if (this.Role === Strings.Admin) {
         this.requestNotAssignedColumns = ["Title", "Request Type", "Priority", "Type", "Direction",

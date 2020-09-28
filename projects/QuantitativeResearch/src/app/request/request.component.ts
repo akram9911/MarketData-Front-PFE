@@ -667,7 +667,7 @@ export class RequestComponent implements OnInit {
         element: element,
         columns: this.requestNotAssignedColumns
       },
-      width: "40%",
+      width: "80%",
       height: "90%"
     });
 
