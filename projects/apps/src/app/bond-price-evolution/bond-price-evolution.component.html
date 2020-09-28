@@ -106,8 +106,7 @@
 
   <div class="mat-elevation-z8 table-area">
     <div class="row card" *ngIf="series.length > 0">
-      <div class="col-12">
-        <div style="height: 100%;">
+      <div class="col-11">
           <ngx-charts-line-chart
             [results]="series"
             [gradient]="gradient"
@@ -124,7 +123,6 @@
             <b>{{ "Price : " + model.value  }}</b>
           </ng-template>
           </ngx-charts-line-chart>
-        </div>
       </div>
     </div>
     <div class="row card" *ngIf="bondPriceEvolution">

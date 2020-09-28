@@ -20,8 +20,8 @@ export class ProfileComponent implements OnInit {
   groupedProjects = [];
   claimOps : ClaimOperation[] = []
 
-  overviewExpanded = true
-  matrixExpanded = false
+  overviewExpanded = false
+  matrixExpanded = true
 
 
   constructor(private _authService: AuthenticationService,

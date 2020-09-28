@@ -26,7 +26,8 @@ export class SidebarComponent  {
         children: [],
         active: true,
         sidebar: this.sidebar,
-        ext: false
+        ext: false,
+
       },{
         name: "Bond Price Evolution",
         route: "analytics/bond-price-evolution",

@@ -1,5 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { MatTableDataSource } from "@angular/material";
+import { BondCashFlows } from "projects/ReferentialData/src/app/bonds/models/bond-cashflow.model";
 import { Bond } from "projects/ReferentialData/src/app/bonds/models/bond.model";
 import { BondService } from "projects/ReferentialData/src/app/bonds/services/bond.service";
 import { BondSearchCriteria } from "projects/ReferentialData/src/app/entities/models/bond-search-criteria.model";
@@ -22,18 +23,41 @@ export class BondPricerComponent implements OnInit {
   isLoadingResults: boolean = false;
   isEmptyResults: boolean = false;
   expanded: boolean = true;
+  gexpanded: boolean = true;
 
   criteria: BondPricingSearchCriteria;
   bonds: Bond[] = [];
   curves = BondPricerCurveTypeMap;
 
   bondPricing: BondPricing;
+  bond: Bond;
+  cashflows: BondCashFlows[] = [];
+  bondCashFlowsDisplayColumns=[
+    "PeriodStart",
+    "PeriodEnd",
+    "EffectiveRate",
+    "PaymentDate",
+    "InterestCashFlow",
+    "RedemptionCashFlow",
+    "TotalCashFlow",
+    "ReimbursedNominal",
+    "RemainingNominal",
+    "FixStart",
+    "FixEnd",
+    "IndexationRate",
+    "Mode",
+    "AdditiveMargin",
+    "MultiplicativeMargin",
+    "Cap",
+    "Floor",
+    "ResetFrequency",
+  ];
 
   paramsError = false;
 
-  bondPricingDate
+  bondPricingDate;
 
-  error
+  error;
 
   constructor(
     private bondService: BondService,
@@ -55,10 +79,35 @@ export class BondPricerComponent implements OnInit {
     });
   }
 
+  getDetails(): void {
+    let criteria = new BondSearchCriteria();
+    criteria.Bond.Isin = this.criteria.isin;
+
+    this.bondService.Search(criteria, 1, 1).subscribe(
+      (res) => {
+        this.bond = res[0];
+        this.bondService.getBondCashFlows(this.bond.ID).subscribe(
+          (res) => {
+            this.cashflows = res;
+            this.isLoadingResults = false;
+          },
+          (err) => {
+            this.isLoadingResults = false;
+          }
+        );
+      },
+      (err) => {
+        this.isLoadingResults = false;
+      }
+    );
+  }
+
   getPrices(): void {
-    this.error = null
-    this.paramsError = false
+    this.isLoadingResults = true;
+    this.error = null;
+    this.paramsError = false;
     this.criteria.pricingDate = LONGDATE(this.bondPricingDate);
+    this.series = [];
     if (
       this.criteria.curveType != null &&
       this.criteria.yieldToMaturity == null
@@ -67,12 +116,16 @@ export class BondPricerComponent implements OnInit {
         (res) => {
           this.isEmptyResults = false;
           this.bondPricing = res;
-          this.generateGraphData(this.bondPricing.Sensibilities, this.bondPricing.Time);
+          this.generateGraphData(
+            this.bondPricing.Sensibilities,
+            this.bondPricing.Time
+          );
+          this.getDetails();
           this.isLoadingResults = false;
         },
         (err) => {
           this.bondPricing = null;
-          this.error = err.Message
+          this.error = err.Message;
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
@@ -86,7 +139,10 @@ export class BondPricerComponent implements OnInit {
           this.isEmptyResults = false;
           this.bondPricing = new BondPricing();
           this.bondPricing.Price = res;
-          this.generateGraphData(this.bondPricing.Sensibilities, this.bondPricing.Time);
+          this.generateGraphData(
+            this.bondPricing.Sensibilities,
+            this.bondPricing.Time
+          );
           this.isLoadingResults = false;
         },
         (err) => {
@@ -96,25 +152,21 @@ export class BondPricerComponent implements OnInit {
           this.isLoadingResults = false;
         }
       );
-    }else{
-      this.paramsError = true
+    } else {
+      this.paramsError = true;
     }
   }
 
   generateGraphData(data, time) {
     let sensibilitiesData = [];
-    Object.keys(data).map((key) => {
+    Object.keys(data).forEach((key) => {
       sensibilitiesData.push({
         name: key,
-        value : data[key],
-      })
+        value: data[key],
+      });
     });
-    sensibilitiesData.push({name : "Time", value :time})
-
-
-
-    this.series = sensibilitiesData
-
+    sensibilitiesData.push({ name: "Time", value: time });
+    this.series = sensibilitiesData;
   }
 
   xAxis = true;

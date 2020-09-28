@@ -17,6 +17,7 @@ import { RoleComponent } from './role/role.component';
 import { StatusComponent } from './status/status.component';
 import { FaqComponent } from './faq/faq.component';
 import { TicketTypeComponent } from './ticket-type/ticket-type.component';
+import { OverviewComponent } from './overview/overview.component';
 
 const routes: Routes = [
   {
@@ -92,7 +93,12 @@ const routes: Routes = [
   },
   {
     path: "support",
-    redirectTo: "support/home",
+    redirectTo: "support/overview",
+    canActivate: [AuthGuard, QRGuard]
+  },
+  {
+    path: "support/overview",
+    component : OverviewComponent,
     canActivate: [AuthGuard, QRGuard]
   }
 ];

@@ -1,14 +1,18 @@
 .container-layout{
-  background: rgb(18, 116, 128);
-  background: linear-gradient(
-    90deg,
-    rgba(18, 116, 128, 1) 0%,
-    rgba(18, 116, 128, 1) 33%,
-    rgba(27, 177, 195, 0.8687850140056023) 100%
-  );
+  // background: rgb(18, 116, 128);
+  // background: linear-gradient(
+  //   90deg,
+  //   rgba(18, 116, 128, 1) 0%,
+  //   rgba(18, 116, 128, 1) 33%,
+  //   rgba(27, 177, 195, 0.8687850140056023) 100%
+  // );
+  background-image: url("../../../../../assets/gifs/Forrest4.gif");
   padding : 10% 0;
   height: 100%;
   text-align: center;
+background-repeat: no-repeat;
+background-attachment: fixed;
+background-size: cover;
 }
 
 .lead-title{
@@ -16,8 +20,30 @@
   font-weight: 600;
   color: white;
 }
-h5{
-  font-size: 1.25rem;
+h3{
     text-transform: uppercase;
     color: white;
+
+    font-family: Roboto, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-top: 15px;
+}
+.contact-btn{
+  margin-top: 50px;
+
+
+    font-size: 14px;
+    text-decoration: none;
+    text-transform: uppercase;
+    background: #658D1B;
+    display: inline-block;
+    padding: 16px 38px;
+    border: 2px solid transparent;
+    border-radius: 40px;
+    color: #fff;
+    font-weight: 400;
+    -webkit-transition: 0.2s all;
+    transition: 0.2s all;
 }
