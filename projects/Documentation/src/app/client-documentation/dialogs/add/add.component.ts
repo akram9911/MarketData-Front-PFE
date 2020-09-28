@@ -43,6 +43,8 @@ import { FlatNode } from "src/app/core/ui/models/tree.model";
 import { AttachmentService } from "../../services/attachment.service";
 import { Attachment } from "../../models/attachment.model";
 import { AttachmentDto } from "../../models/attachment-dto.model";
+import { VersionService } from '../../../documentation-version/service/version.service';
+import { Version } from '../../../documentation-version/models/version.model';
 
 declare let tinymce: any;
 
@@ -91,6 +93,7 @@ export class AddComponent implements OnInit, OnDestroy {
     private _tagService: TagService,
     private _documentService: DocumentService,
     private _attachmentService: AttachmentService,
+    private _versionService: VersionService,
     private fb: FormBuilder
   ) {}
 
@@ -178,6 +181,8 @@ export class AddComponent implements OnInit, OnDestroy {
       parentId: ["", [ServerValidation]],
       content: ["", [Validators.required]],
       tags: [null, [ServerValidation]],
+      isDraft: [true, [ServerValidation]],
+      version: [null, [Validators.required, ServerValidation]],
       order: [
         { value: "", disabled: true },
         [ServerValidation, Validators.required],
@@ -339,6 +344,14 @@ export class AddComponent implements OnInit, OnDestroy {
                   .pipe(takeUntil(this._destroyed$))
                   .subscribe(
                     (atts) => {
+                      this._versionService.Add({DocumentID:res.Id, Name:this.addForm.value.version}).subscribe(
+                        (res) => {
+                          console.log(res);
+                        },
+                        (err) => {
+                          this.errors = err;
+                        }
+                      );
                       this.dialogRef.close({
                         status: DialogResponseStatus.Success,
                         message: "Elément créé avec succès",
@@ -366,6 +379,7 @@ export class AddComponent implements OnInit, OnDestroy {
       CategoryId: this.addForm.value.CategoryId,
       Title: this.addForm.value.title,
       ParentId: this.addForm.value.parentId,
+      IsDraft: this.addForm.value.isDraft,
       Content: this.addForm.value.content,
       TagIds: tagIds,
       Order: this.addForm.value.order,

@@ -1,7 +1,7 @@
 export class Version{
-    Id: number;
-    RowVersion: number;
-    CreatedOn: Date;
+    Id?: number;
+    RowVersion?: number;
+    CreatedOn?: Date;
     DocumentID:number;
     Name: string;
   

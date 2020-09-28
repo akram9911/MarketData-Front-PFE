@@ -53,6 +53,7 @@ export class DocumentationSummaryComponent implements OnChanges {
 
   //Document Tree settings
   private _transformer = (node: GroupedDocument, level: number) => {
+    console.log("---------node----------", node);
     return {
       expandable: !!node.children && node.children.length > 0,
       name: node.title,
@@ -75,7 +76,7 @@ export class DocumentationSummaryComponent implements OnChanges {
 
   fillDocumentTree(categoryId: number): void {
     this.documentService
-      .Search(new DocumentDto({ CategoryId: categoryId }))
+      .Search(new DocumentDto({ CategoryId: categoryId, IsDraft:true }))
       .subscribe(
         (res) => {
           if (res.length > 0) {

@@ -12,18 +12,7 @@
           style="font-size: smaller"
         >
           <div *ngFor="let err of errors?.Name">- {{ err }}</div>
-          <!-- <div *ngFor="let err of errors?.Code">- {{ err }}</div> -->
         </div>
-  
-        <!-- <div class="form">
-          <mat-form-field color="accent">
-            <input
-              matInput
-              placeholder="Code"
-             formControlName="code"
-            />
-          </mat-form-field>
-        </div> -->
         <div class="form">
           <mat-form-field color="accent">
             <input
@@ -31,6 +20,23 @@
               placeholder="Name"
               formControlName="name"
             />
+          </mat-form-field>
+        </div>
+        <div class="form">
+          <mat-form-field color="primary" appearance="outline">
+            <mat-label>Documents</mat-label>
+            <mat-select disabled formControlName="documentId">
+              <mat-option *ngFor="let doc of documents" [value]="doc.Id">
+                {{ doc.Title }}
+              </mat-option>
+            </mat-select>
+            <mat-error
+              *ngIf="
+              editForm.controls['documentId'].hasError('ServerValidation')
+              "
+            >
+              <div *ngFor="let err of errors.CategoryId">- {{ err }}</div>
+            </mat-error>
           </mat-form-field>
         </div>
   

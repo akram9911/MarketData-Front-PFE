@@ -33,7 +33,7 @@ export class DocumentationVersionComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, _title, snackbarService);
     this.title = "Documentation Versions";
-    this.displayedColumns = ["Name", "Operations"];
+    this.displayedColumns = ["Name","DocumentID", "Operations"];
   }
 
   ngOnInit() {
@@ -46,7 +46,7 @@ export class DocumentationVersionComponent extends BasicCRUDComponent {
   getAll() {
     super.getAll();
     this.isLoadingResults = true;
-    this._versionService
+    let result = this._versionService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
@@ -77,6 +77,7 @@ export class DocumentationVersionComponent extends BasicCRUDComponent {
       },
       EditComponent,
       (result: DialogResponse) => {
+        console.log("result.statussssss", result.status)
         if (result.status === DialogResponseStatus.Success) {
           this.getAll();
         }

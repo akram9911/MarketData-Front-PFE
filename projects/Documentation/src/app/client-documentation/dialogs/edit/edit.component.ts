@@ -41,6 +41,8 @@ import { Document } from "../../models/document.model";
 import { FlatTreeControl } from "@angular/cdk/tree";
 import { FlatNode } from "src/app/core/ui/models/tree.model";
 import { DocumentNode } from "../add/add.component";
+import { VersionService } from '../../../documentation-version/service/version.service';
+import { Version } from '../../../documentation-version/models/version.model';
 
 declare let tinymce: any;
 
@@ -81,8 +83,9 @@ export class EditComponent implements OnInit {
     private _categoryService: CategoryService,
     private _tagService: TagService,
     private _documentService: DocumentService,
-    private fb: FormBuilder
-  ) {}
+    private fb: FormBuilder,
+    private _VersionService: VersionService,
+  ) { }
 
   private _transformer = (node: GroupedDocument, level: number) => {
     return {
@@ -170,6 +173,8 @@ export class EditComponent implements OnInit {
       parentId: ["", [ServerValidation]],
       content: ["", [Validators.required]],
       tags: [null, [ServerValidation]],
+      isDraft: [null, [ServerValidation]],
+      version: [null, [ServerValidation]],
     });
 
     this.filteredTags = this.tagControl.valueChanges.pipe(
@@ -317,6 +322,27 @@ export class EditComponent implements OnInit {
             .pipe(takeUntil(this._destroyed$))
             .subscribe(
               (res) => {
+                if (this.data.element.Name != this.editForm.value.name) {
+                  this._VersionService
+                    .Update(this.data.element.Id, this.editForm.value)
+                    .subscribe(
+                      (res) => {
+                       console.log(res);
+                      },
+                      (err) => {
+                        this.errors = err;
+                      }
+                    );
+                }else{
+                  this._VersionService.Add({DocumentID:this.selectedDocument.Id, Name:this.editForm.value.version}).subscribe(
+                    (res) => {
+                      console.log(res);
+                    },
+                    (err) => {
+                      this.errors = err;
+                    }
+                  );
+                }
                 this.dialogRef.close({
                   status: DialogResponseStatus.Success,
                   message: "Elément modifié avec succès",
@@ -340,6 +366,7 @@ export class EditComponent implements OnInit {
       Title: this.editForm.value.title,
       ParentId: this.editForm.value.parentId,
       Content: this.editForm.value.content,
+      IsDraft: this.editForm.value.isDraft,
       TagIds: tagIds,
     });
   }

@@ -11,7 +11,7 @@ import { VersionAuditService } from '../../service/audit/version-audit.service';
 })
 export class AuditComponent implements OnInit {
   displayedColumns: string[] = [
-    "CategoryAuditId",
+    "VersionAuditId",
     "ID",
     "RowVersion",
     "CreatedOn",
@@ -19,7 +19,6 @@ export class AuditComponent implements OnInit {
     "AuditOperation",
     "UserName",
     "Name",
-    "Code",
     "Operations",
   ];
   dataSource: MatTableDataSource<VersionAudit>;
@@ -27,13 +26,13 @@ export class AuditComponent implements OnInit {
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   constructor(
-    private _categoryAuditService: VersionAuditService,
+    private _versionAuditService: VersionAuditService,
     public dialogRef: MatDialogRef<AuditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
   ngOnInit() {
-    this._categoryAuditService
+    this._versionAuditService
       .GetAudit(this.data.element.Id)
       .subscribe((res) => {
         this.dataSource = new MatTableDataSource(res);
@@ -43,8 +42,8 @@ export class AuditComponent implements OnInit {
   }
 
   Restore(element) {
-    this._categoryAuditService
-      .Restore(this.data.element.Id, element.CategoryAuditId)
+    this._versionAuditService
+      .Restore(this.data.element.Id, element.VersionAuditId)
       .subscribe(
         (res) => {
           this.dialogRef.close({

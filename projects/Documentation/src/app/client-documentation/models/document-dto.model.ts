@@ -4,6 +4,7 @@ export class DocumentDto {
   Order: number;
   ParentId: number;
   CategoryId: number;
+  IsDraft:boolean;
   TagIds: number[];
 
   public constructor(init?: Partial<DocumentDto>) {
