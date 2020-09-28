@@ -29,21 +29,17 @@
           <mat-form-field>
             <mat-select placeholder="ISIN" [(ngModel)]="criteria.isin">
               <mat-option value="MA0002010413"
-                >BDT DU 19042011 4 15 A 10 ANS (31/01/2011 ●
-                19/04/2021)</mat-option
-              >
+                >BDT DU 19042011 4 15 A 10 ANS
+              </mat-option>
               <mat-option value="MA0002009936"
-                >BDT DU 01032010 4 20 A 15 ANS (01/03/2010 ●
-                01/03/2025)</mat-option
-              >
+                >BDT DU 01032010 4 20 A 15 ANS
+              </mat-option>
               <mat-option value="MA0002009993"
-                >BDT DU 03052010 4 40 A 20 ANS (03/05/2010 ●
-                03/05/2030)</mat-option
-              >
+                >BDT DU 03052010 4 40 A 20 ANS
+              </mat-option>
               <mat-option value="MA0002008128"
-                >BDT DU 05/02/2007 3,65% A 15 ANS (05/02/2007 ●
-                05/02/2022)</mat-option
-              >
+                >BDT DU 05/02/2007 3,65% A 15 ANS
+              </mat-option>
               <mat-option value="MA0002007740"
                 >BDT DU 02/01/2006 5,95% A 20 ANS</mat-option
               >
@@ -138,7 +134,7 @@
             color="primary"
             (click)="getPrices()"
           >
-            <mat-icon>search</mat-icon> Price
+            <i class="fas fa-chart-line"></i> Price
           </button>
         </div>
       </div>
@@ -173,43 +169,49 @@
         </div>
         <div class="row recap-card" *ngIf="bondPricing">
           <div class="col-6">
+            <h4>Results</h4>
+
             <table class="table table-hover">
+              <tr>
+                <td>Price (%)</td>
+                <td>-</td>
+              </tr>
               <tr>
                 <td>Price</td>
                 <td>{{ bondPricing?.Price }}</td>
               </tr>
               <tr>
-                <td>Accrued Coupon</td>
+                <td>Accrued</td>
                 <td>{{ bondPricing?.Accrued }}</td>
               </tr>
               <tr>
-                <td>Tetha</td>
+                <td>Theta</td>
                 <td>{{ bondPricing?.Time }}</td>
               </tr>
               <tr>
                 <td>Pricing Date</td>
-                <td>{{ criteria?.pricingDate | date : 'dd/mm/yyyy' }}</td>
+                <td>{{ criteria?.pricingDate | date: "dd/MM/yyyy" }}</td>
               </tr>
               <tr>
                 <td>Curve Type</td>
-                <td>{{ curves[criteria?.curveType] }}</td>
+                <td>{{ curves.get(criteria.curveType) }}</td>
               </tr>
-            </table >
+            </table>
           </div>
           <div class="col-6">
-            <h4 *ngIf="bondPricing.Sensibilities != null">Sensitivities(Bp)</h4>
+            <h4 *ngIf="bondPricing.Sensibilities != null">
+              Sensitivities (Bp)
+            </h4>
             <table
-              class="table  table-hover"
+              class="table table-hover"
               *ngIf="bondPricing.Sensibilities != null"
             >
               <tr *ngFor="let item of bondPricing?.Sensibilities | keyvalue">
-                <td>
-                  <b>{{ item.key }}</b>
-                </td>
+                <td>{{ item.key }}</td>
                 <td>{{ item.value }}</td>
               </tr>
               <tr>
-                <td><b>Time</b></td>
+                <td>Theta</td>
                 <td>{{ bondPricing?.Time }}</td>
               </tr>
             </table>
@@ -334,180 +336,174 @@
                 </tr>
               </table>
 
-              <hr>
+              <hr />
 
               <h3>Cashflows</h3>
               <mat-table
-              mat-table
-              matTableExporter
-              [dataSource]="cashflows"
-              class="ptf_table_hover"
-            >
-              <ng-container matColumnDef="PeriodStart">
-                <mat-header-cell *matHeaderCellDef >
-                  Period Start
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.PeriodStart | date: "dd/MM/yyyy" }}
-                </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="PeriodEnd">
-                <mat-header-cell *matHeaderCellDef >
-                  Period End
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.PeriodEnd | date: "dd/MM/yyyy" }}
-                </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="EffectiveRate">
-                <mat-header-cell *matHeaderCellDef >
-                  EffectiveRate
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.EffectiveRate }}
-                </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="PaymentDate">
-                <mat-header-cell *matHeaderCellDef >
-                  PaymentDate
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.PaymentDate | date: "dd/MM/yyyy" }}
-                </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="InterestCashFlow">
-                <mat-header-cell *matHeaderCellDef >
-                  InterestCashFlow
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.InterestCashFlow }}
-                </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="RedemptionCashFlow">
-                <mat-header-cell *matHeaderCellDef >
-                  RedemptionCashFlow
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.RedemptionCashFlow }}
-                </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="TotalCashFlow">
-                <mat-header-cell *matHeaderCellDef >
-                  TotalCashFlow
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.TotalCashFlow }}
-                </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="ReimbursedNominal">
-                <mat-header-cell *matHeaderCellDef >
-                  ReimbursedNominal
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.ReimbursedNominal }}
-                </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="RemainingNominal">
-                <mat-header-cell *matHeaderCellDef >
-                  RemainingNominal
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.RemainingNominal }}
-                </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="FixStart">
-                <mat-header-cell *matHeaderCellDef >
-                  FixStart
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.FixStart | date: "dd/MM/yyyy" }}
-                </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="FixEnd">
-                <mat-header-cell *matHeaderCellDef >
-                  FixEnd
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.FixEnd | date: "dd/MM/yyyy" }}
-                </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="IndexationRate">
-                <mat-header-cell *matHeaderCellDef >
-                  IndexationRate
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.IndexationRate?.ShortName }}
-                </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="Mode">
-                <mat-header-cell *matHeaderCellDef >
-                  Mode
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.Mode?.ShortName }}
-                </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="AdditiveMargin">
-                <mat-header-cell *matHeaderCellDef >
-                  AdditiveMargin
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.AdditiveMargin }}
-                </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="MultiplicativeMargin">
-                <mat-header-cell *matHeaderCellDef >
-                  MultiplicativeMargin
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.MultiplicativeMargin }}
-                </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="Cap">
-                <mat-header-cell *matHeaderCellDef >
-                  Cap
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.Cap }}
-                </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="Floor">
-                <mat-header-cell *matHeaderCellDef >
-                  Floor
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.Floor }}
-                </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="ResetFrequency">
-                <mat-header-cell *matHeaderCellDef >
-                  ResetFrequency
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element.ResetFrequency?.ShortName }}
-                </mat-cell>
-              </ng-container>
-              <mat-header-row
-                *matHeaderRowDef="bondCashFlowsDisplayColumns; sticky: true"
-              ></mat-header-row>
-
-              <mat-row
-                *matRowDef="let row; columns: bondCashFlowsDisplayColumns"
-                class="hover-element-row"
+                mat-table
+                matTableExporter
+                [dataSource]="cashflows"
+                class="ptf_table_hover"
               >
-              </mat-row>
-            </mat-table>
-            <ng-container *ngIf="cashflows.length == 0">
-              <div class="no-data-info">
-                <br />
-                <mat-icon>info</mat-icon>
-                <h3>No records</h3>
-              </div>
-            </ng-container>
+                <ng-container matColumnDef="PeriodStart">
+                  <mat-header-cell *matHeaderCellDef>
+                    Period Start
+                  </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.PeriodStart | date: "dd/MM/yyyy" }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="PeriodEnd">
+                  <mat-header-cell *matHeaderCellDef>
+                    Period End
+                  </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.PeriodEnd | date: "dd/MM/yyyy" }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="EffectiveRate">
+                  <mat-header-cell *matHeaderCellDef>
+                    EffectiveRate
+                  </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.EffectiveRate }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="PaymentDate">
+                  <mat-header-cell *matHeaderCellDef>
+                    PaymentDate
+                  </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.PaymentDate | date: "dd/MM/yyyy" }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="InterestCashFlow">
+                  <mat-header-cell *matHeaderCellDef>
+                    InterestCashFlow
+                  </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.InterestCashFlow }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="RedemptionCashFlow">
+                  <mat-header-cell *matHeaderCellDef>
+                    RedemptionCashFlow
+                  </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.RedemptionCashFlow }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="TotalCashFlow">
+                  <mat-header-cell *matHeaderCellDef>
+                    TotalCashFlow
+                  </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.TotalCashFlow }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="ReimbursedNominal">
+                  <mat-header-cell *matHeaderCellDef>
+                    ReimbursedNominal
+                  </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.ReimbursedNominal }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="RemainingNominal">
+                  <mat-header-cell *matHeaderCellDef>
+                    RemainingNominal
+                  </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.RemainingNominal }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="FixStart">
+                  <mat-header-cell *matHeaderCellDef>
+                    FixStart
+                  </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.FixStart | date: "dd/MM/yyyy" }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="FixEnd">
+                  <mat-header-cell *matHeaderCellDef> FixEnd </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.FixEnd | date: "dd/MM/yyyy" }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="IndexationRate">
+                  <mat-header-cell *matHeaderCellDef>
+                    IndexationRate
+                  </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.IndexationRate?.ShortName }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="Mode">
+                  <mat-header-cell *matHeaderCellDef> Mode </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.Mode?.ShortName }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="AdditiveMargin">
+                  <mat-header-cell *matHeaderCellDef>
+                    AdditiveMargin
+                  </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.AdditiveMargin }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="MultiplicativeMargin">
+                  <mat-header-cell *matHeaderCellDef>
+                    MultiplicativeMargin
+                  </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.MultiplicativeMargin }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="Cap">
+                  <mat-header-cell *matHeaderCellDef> Cap </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.Cap }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="Floor">
+                  <mat-header-cell *matHeaderCellDef> Floor </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.Floor }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="ResetFrequency">
+                  <mat-header-cell *matHeaderCellDef>
+                    ResetFrequency
+                  </mat-header-cell>
+                  <mat-cell mat-cell *matCellDef="let element">
+                    {{ element.ResetFrequency?.ShortName }}
+                  </mat-cell>
+                </ng-container>
+                <mat-header-row
+                  *matHeaderRowDef="bondCashFlowsDisplayColumns; sticky: true"
+                ></mat-header-row>
+
+                <mat-row
+                  *matRowDef="let row; columns: bondCashFlowsDisplayColumns"
+                  class="hover-element-row"
+                >
+                </mat-row>
+              </mat-table>
+              <ng-container *ngIf="cashflows.length == 0">
+                <div class="no-data-info">
+                  <br />
+                  <mat-icon>info</mat-icon>
+                  <h3>No records</h3>
+                </div>
+              </ng-container>
             </div>
           </div>
         </div>
-
+      </mat-tab>
+      <mat-tab label="Curve Details">
+        <h1>In Progress</h1>
       </mat-tab>
     </mat-tab-group>
   </div>

@@ -1,4 +1,5 @@
 import { Component, OnInit } from "@angular/core";
+import { BondCashFlows } from 'projects/ReferentialData/src/app/bonds/models/bond-cashflow.model';
 import { Bond } from "projects/ReferentialData/src/app/bonds/models/bond.model";
 import { BondService } from "projects/ReferentialData/src/app/bonds/services/bond.service";
 import { BondSearchCriteria } from "projects/ReferentialData/src/app/entities/models/bond-search-criteria.model";
@@ -57,18 +58,63 @@ export class BondPriceEvolutionComponent implements OnInit {
     this.paramsError = false;
     this.criteria.pricingDateStart = LONGDATE(this.bondPricingDateStart);
     this.criteria.pricingDateEnd = LONGDATE(this.bondPricingDateEnd);
-
+    this.isLoadingResults = true;
     this.pricingService.getBondPriceEvolution(this.criteria).subscribe(
       (res) => {
         this.isEmptyResults = false;
         this.bondPriceEvolution = res;
         this.generateGraphData(res);
-        console.log(this.series.length)
+        this.getDetails();
         this.isLoadingResults = false;
       },
       (err) => {
         this.bondPriceEvolution = null;
         this.isEmptyResults = true;
+        this.isLoadingResults = false;
+      }
+    );
+  }
+
+  bond: Bond;
+  cashflows: BondCashFlows[] = [];
+  bondCashFlowsDisplayColumns=[
+    "PeriodStart",
+    "PeriodEnd",
+    "EffectiveRate",
+    "PaymentDate",
+    "InterestCashFlow",
+    "RedemptionCashFlow",
+    "TotalCashFlow",
+    "ReimbursedNominal",
+    "RemainingNominal",
+    "FixStart",
+    "FixEnd",
+    "IndexationRate",
+    "Mode",
+    "AdditiveMargin",
+    "MultiplicativeMargin",
+    "Cap",
+    "Floor",
+    "ResetFrequency",
+  ];
+  getDetails(): void {
+    let criteria = new BondSearchCriteria();
+    criteria.Bond.Isin = this.criteria.isin;
+
+    this.bondService.Search(criteria, 1, 1).subscribe(
+      (res) => {
+        this.bond = res[0];
+        this.bondService.getBondCashFlows(this.bond.ID).subscribe(
+          (res) => {
+            this.cashflows = res;
+            this.isLoadingResults = false;
+          },
+          (err) => {
+            this.isLoadingResults = false;
+          }
+        );
+      },
+      (err) => {
         this.isLoadingResults = false;
       }
     );

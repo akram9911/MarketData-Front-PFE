@@ -24,12 +24,12 @@
         <!-- SIDEBAR MENU -->
         <div class="profile-usermenu sidebar-sticky">
           <ul class="nav flex-column">
-            <li class="active nav-item">
+            <!-- <li class="active nav-item">
               <a class="nav-link active" (click)="matrixExpanded=false;overviewExpanded=true;">
                 <i class="fa fa-home"></i>
                 Overview
              </a>
-            </li>
+            </li> -->
             <li class="nav-item">
               <a class="nav-link" (click)="matrixExpanded=true;overviewExpanded=false;">
             <i class="fa fa-check-double"></i>
@@ -70,6 +70,7 @@
       </div>
 
       <div class="profile-content" *ngIf="matrixExpanded">
+        <h3>Access Rights</h3>
         <table
         class="table table-striped"
         *ngIf="groupedProjects.length > 0"

@@ -165,7 +165,7 @@ export class BondPricerComponent implements OnInit {
         value: data[key],
       });
     });
-    sensibilitiesData.push({ name: "Time", value: time });
+    sensibilitiesData.push({ name: "Theta", value: time });
     this.series = sensibilitiesData;
   }
 
