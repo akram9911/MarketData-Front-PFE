@@ -1,8 +1,9 @@
 <div>
-  <div class="progress-layout" *ngIf="isLoadingResults">
-    <mat-progress-spinner mode="indeterminate" class="progress-spinner">
-    </mat-progress-spinner>
-  </div>
+    <mat-progress-bar
+      mode="indeterminate"
+      color="primary"
+      *ngIf="isLoadingResults"
+    ></mat-progress-bar>
   <mat-toolbar class="head-banner-controls">
     <h3>Security Claims</h3>
     <span class="spacer"></span>

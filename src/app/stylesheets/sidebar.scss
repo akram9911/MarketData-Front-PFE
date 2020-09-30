@@ -1,0 +1,36 @@
+.mat-sidenav {
+  padding: 15px;
+  //width: 100%
+}
+
+.mat-list-item.active {
+  background: rgba(0, 0, 0, .04);
+}
+
+.mat-sidenav-content {
+  //padding: 5px 5px 0;
+  padding: 0 0 30px 0 ;
+}
+
+.mat-sidenav {
+  width: 300px;
+  //background-color: $color-primary-light;
+  // background: rgb(101,141,27);
+  // background: linear-gradient(0deg, rgba(101,141,27,1) 0%, rgba(51,63,72,1) 34%);
+ color: #FFF;
+  background-color: #333F48;
+}
+
+
+.mat-sidenav-container {
+  height: 93%;
+  display: flex;
+  flex: 1 1 auto;
+}
+
+
+mat-sidenav mat-icon {
+  margin-right: 12px;
+}
+
+

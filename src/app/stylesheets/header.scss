@@ -1,0 +1,114 @@
+.header {
+  position: sticky;
+  position: -webkit-sticky;
+  top: 0;
+  z-index: 1000;
+  justify-content: flex-start;
+  display: flex;
+  background: linear-gradient(90deg, $color-primary-dark 0%, rgba(19,34,37,1) 54%, $color-primary 100%);
+}
+
+
+.brand-img{
+  cursor: pointer;
+  transform: scale(0.5);
+  position: absolute;
+  left: -2%;
+  width: 25%;
+
+    //TEMPORARY SOLUTION
+}
+.brand{
+  position: relative;
+}
+
+.hamburger {
+  margin-top: 5px;
+  cursor: pointer;
+}
+.spacer {
+  flex: 1 1 auto;
+}
+
+
+.callbutton{
+  background-color: #b2e05e;
+    color: #323E47;
+    border-radius: 30px;
+    /* padding: 8px!important; */
+    font-size: 12px;
+    /* height: fit-content!important; */
+    /* min-width: 0!important; */
+    padding-right: 11px;
+    padding-left: 11px;
+}
+
+
+.user-icon{
+  display: block;
+  font-size: 60px;
+  margin-left: 35%;
+  margin-bottom: 50px;
+}
+
+.user-name{
+  color: #202124;
+    font: 500 13px/22px Google Sans,Roboto,RobotoDraft,Helvetica,Arial,sans-serif;
+    letter-spacing: .29px;
+    margin: 0;
+    text-align: center;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    display: block;
+}
+
+.user-email{
+  color: #5f6368;
+    font: 400 12px/19px Roboto,RobotoDraft,Helvetica,Arial,sans-serif;
+    letter-spacing: normal;
+    text-align: center;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    display: block;
+}
+.user-card{
+  padding: 18px;
+}
+
+.responsive-menu-btn{
+  display: none;
+}
+.responsive-menu{
+  display: none
+}
+
+
+
+
+/*Media Queries*/
+@media (max-width:767px) {
+  .nav-tool-items {
+    margin-right: 0;
+  }
+
+  .hamburger {
+    visibility: visible !important;
+  }
+  .brand-img{
+    transform: scale(0.9);
+    position: absolute;
+    left: 13%;
+  }
+  .responsive-menu{
+    visibility: visible !important;
+  }
+  .profile-btn{
+    display: none;
+  }
+  .callbutton{
+    display: none;
+  }
+  .responsive-menu-btn{
+    display: block;
+  }
+}

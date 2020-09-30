@@ -1,26 +1,8 @@
 @import '../variables.scss';
 
-html,
-body {
-  height: 100%;
-}
 
-body {
-  margin: 0;
-  font-family: 'Roboto', sans-serif;
-}
 
-.header {
-  justify-content: flex-start;
-  display: flex;
-  background: linear-gradient(90deg, $color-primary-dark 0%, rgba(19,34,37,1) 54%, $color-primary 100%);
-}
 
-.mat-sidenav-container {
-  height: 93%;
-  display: flex;
-  flex: 1 1 auto;
-}
 
 .mat-nav-list .mat-list-item {
   font-size: 15px;
@@ -31,58 +13,11 @@ body {
   margin-right: 13px;
 }
 
-.mat-sidenav,
-.mat-sidenav-content {
-  padding: 15px;
-  width: 100%
-}
 
-.mat-list-item.active {
-  background: rgba(0, 0, 0, .04);
-}
 
-.mat-sidenav-content {
-  //padding: 5px 5px 0;
-  padding: 0;
-}
 
-.mat-sidenav {
-  width: 300px;
-  //background-color: $color-primary-light;
-  // background: rgb(101,141,27);
-  // background: linear-gradient(0deg, rgba(101,141,27,1) 0%, rgba(51,63,72,1) 34%);
- color: #FFF;
-  background-color: #333F48;
-}
 
-.header {
-  position: sticky;
-  position: -webkit-sticky;
-  top: 0;
-  z-index: 1000;
-}
 
-mat-sidenav mat-icon {
-  margin-right: 12px;
-}
-
-.brand-img{
-  cursor: pointer;
-  transform: scale(0.5);
-  position: absolute;
-  left: -2%;
-  width: 25%;
-
-    //TEMPORARY SOLUTION
-}
-.brand{
-  position: relative;
-}
-
-.hamburger {
-  margin-top: 5px;
-  cursor: pointer;
-}
 
 .mat-radio-button,
 .mat-radio-group {
@@ -148,15 +83,8 @@ body .mat-list-item {
   font-size: 20px;
 }
 
-body .push-right {
-  margin-right: 10px;
-}
 
-.no-data {
-  text-align: center;
-  padding-top: 30px;
-  color: #6c75a9;
-}
+
 
 .button-wrapper {
   margin: 20px 0 0 0;
@@ -211,36 +139,8 @@ mat-grid-tile {
   }
 }
 
-.responsive-menu-btn{
-  display: none;
-}
 
-@media (max-width:767px) {
-  .nav-tool-items {
-    margin-right: 0;
-  }
 
-  .hamburger {
-    visibility: visible !important;
-  }
-  .brand-img{
-    transform: scale(0.9);
-    position: absolute;
-    left: 13%;
-  }
-  .responsive-menu{
-    visibility: visible !important;
-  }
-  .profile-btn{
-    display: none;
-  }
-  .callbutton{
-    display: none;
-  }
-  .responsive-menu-btn{
-    display: block;
-  }
-}
 
 .mat-list-base .mat-list-item{
     color: #fff;
@@ -264,34 +164,10 @@ mat-grid-tile {
   background-color: red;
 }
 
-.alert{
-  position: relative;
-  padding: .75rem 1.25rem;
-  margin-bottom: 1rem;
-  border: 1px solid transparent;
-  border-radius: .25rem;
-}
-
-.alert-primary{
-  color: #004085;
-  background-color: #cce5ff;
-  border-color: #b8daff;
-}
-.alert-danger{
-  color: #721c24;
-  background-color: #f8d7da;
-  border-color: #f5c6cb;
-}
 
 
-.spacer {
-  flex: 1 1 auto;
-}
 
 
-.responsive-menu{
-  display: none
-}
 
 
 // mat-sidenav-content{
@@ -305,24 +181,7 @@ button.mat-icon-button[disabled]{
 }
 
 
-.button-back{
-  position: absolute;
-    bottom: 0;
-    left: 0;
-    margin-bottom: 30px;
-    border-radius: 0px;
-    width: 100%;
-}
 
-
-.sidebar-footer{
-  position: absolute;
-    bottom: 15px;
-    width: 90%;
-    text-align: center;
-    font-size: smaller;
-    font-weight: 100;
-}
 
 ::ng-deep{
   .mat-form-field-required-marker{
@@ -330,36 +189,6 @@ button.mat-icon-button[disabled]{
   }
 }
 
-.user-icon{
-  display: block;
-  font-size: 60px;
-  margin-left: 35%;
-  margin-bottom: 50px;
-}
-
-.user-name{
-  color: #202124;
-    font: 500 13px/22px Google Sans,Roboto,RobotoDraft,Helvetica,Arial,sans-serif;
-    letter-spacing: .29px;
-    margin: 0;
-    text-align: center;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    display: block;
-}
-
-.user-email{
-  color: #5f6368;
-    font: 400 12px/19px Roboto,RobotoDraft,Helvetica,Arial,sans-serif;
-    letter-spacing: normal;
-    text-align: center;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    display: block;
-}
-.user-card{
-  padding: 18px;
-}
 
 // .mat-drawer-content{
 //   overflow: unset!important;
@@ -379,17 +208,6 @@ button.mat-icon-button[disabled]{
   margin-top : 1%
 }
 
-.callbutton{
-  background-color: #b2e05e;
-    color: #323E47;
-    border-radius: 30px;
-    /* padding: 8px!important; */
-    font-size: 12px;
-    /* height: fit-content!important; */
-    /* min-width: 0!important; */
-    padding-right: 11px;
-    padding-left: 11px;
-}
 
 .expansion-area-graph{
   overflow: scroll!important;
