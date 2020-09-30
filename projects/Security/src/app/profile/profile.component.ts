@@ -81,10 +81,10 @@ export class ProfileComponent implements OnInit {
   }
 
   changePassword() {
-    const dialogRef = this.dialog.open(ChangePasswordComponent, {
-      width: "40%"
-    });
+    // const dialogRef = this.dialog.open(ChangePasswordComponent, {
+    //   width: "40%"
+    // });
 
-    dialogRef.afterClosed().subscribe(result => {});
+    // dialogRef.afterClosed().subscribe(result => {});
   }
 }

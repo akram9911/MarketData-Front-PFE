@@ -77,28 +77,7 @@ import { ProfileComponent } from './profile/profile.component';
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [],
   bootstrap: [AppComponent],
-  entryComponents: [
-    AddinsDialogComponent,
-    ClaimDeleteComponent,
-    ClaimEditComponent,
-    ClaimAuditComponent,
-    ClaimAddComponent,
-    RoleEditComponent,
-    RoleDeleteComponent,
-    RoleAuditComponent,
-    RoleAddComponent,
-    SCAddComponent,
-    SCEditComponent,
-    SCDeleteComponent,
-    ClaimsManagementComponent,
-    AddinAddComponent,
-    AddinEditComponent,
-    AddinDeleteComponent,
-    DataComponent,
-    AddComponent,
-    UserDeleteComponent,
-    UserEditComponent
-  ]
+
 })
 export class AppModule {}
 

@@ -55,7 +55,7 @@ const routes: Routes = [
     path : "my-profile",
     component : ProfileComponent,
     canActivate : [AuthGuard]
-  },
+  }
 ];
 
 @NgModule({
