@@ -4,7 +4,7 @@ import {
   FieldTypeMap,
   ExtractionTemplateMap
 } from "../../../common/enums.enum";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FieldMappingService } from "../../services/field-mapping.service";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';

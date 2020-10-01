@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { EntityAuditService } from '../../services/audit/entities-audit.service';
 import { BasicModelAudit, BasicModel } from '../../../common/models/basic-model.model';
 import { EntitiesAuditFactory } from '../../services/audit/entities-audit-factory';

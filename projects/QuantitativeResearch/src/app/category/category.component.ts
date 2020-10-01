@@ -1,6 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Project } from './models/project.model';
-import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog, MatSnackBar } from '@angular/material';
 import { ProjectService } from './services/project.service';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { AddComponent } from './dialogs/add/add.component';
@@ -11,6 +10,11 @@ import { AuthenticationService } from 'src/app/auth/services/authentication.serv
 import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
 import { SecurityClaimData } from 'projects/Security/src/app/security-claims/models/security-claim-data.model';
 import * as Strings from '../_helpers/helpers';
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'app-category',
@@ -18,7 +22,7 @@ import * as Strings from '../_helpers/helpers';
   styleUrls: ['./category.component.scss']
 })
 export class CategoryComponent implements OnInit {
-  exportTypes = ExportType 
+  exportTypes = ExportType
 
   //Data Table Props
   listData: MatTableDataSource<Project>;
@@ -59,7 +63,7 @@ export class CategoryComponent implements OnInit {
           this.values.push(element.Datas.find(y => y.Key === Strings.Role).Value);
         }
       });
-      
+
       if (this.values.includes(Strings.SuperAdmin)) {
         this.IssuperAdmin = true;
       } else {

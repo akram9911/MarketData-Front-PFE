@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject, OnDestroy } from "@angular/core";
 import { SeedService } from "../../services/seed.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { SeedDto, SeedEquityDto } from "../../models/seed-dto.model";
 import { ServerValidation } from "../../../corporate-action/dialogs/add/add.component";

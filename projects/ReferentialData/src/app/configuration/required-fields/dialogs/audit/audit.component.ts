@@ -4,16 +4,13 @@ import {
   Inject,
   ViewChild,
 } from "@angular/core";
-import {
-  MAT_DIALOG_DATA,
-  MatDialogRef,
-  MatTableDataSource,
-  MatPaginator,
-  MatSort
-} from "@angular/material";
 import * as moment from "moment";
 import { RequiredFieldsAuditService } from '../../services/audit/required-fields-audit.service';
 import { RequiredFieldsAudit } from '../../models/audit/required-fields-audit.model';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-audit",

@@ -1,5 +1,4 @@
 import { Component, OnInit, Inject, ViewChild } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA, MatTableDataSource, MatPaginator, MatSort, ShowOnDirtyErrorStateMatcher } from '@angular/material';
 import { RequestAuditService } from '../../services/audit/request-audit.service';
 import { RequestAudit } from '../../models/request-audit.model';
 import { RequestTypeService } from '../../../type-request/services/requestType.service';
@@ -7,6 +6,10 @@ import { AuthenticationService } from 'src/app/auth/services/authentication.serv
 import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
 import { SecurityClaimData } from 'projects/Security/src/app/security-claims/models/security-claim-data.model';
 import * as Strings from '../../../_helpers/helpers';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-audit",
@@ -23,7 +26,7 @@ export class AuditComponent implements OnInit {
   claims: SecurityClaim[] = [];
   claimsData: SecurityClaimData = null ;
 
-  
+
   constructor(
     public dialogRef: MatDialogRef<AuditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -45,7 +48,7 @@ export class AuditComponent implements OnInit {
         this.dataSource = new MatTableDataSource(data);
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
-          
+
         this.show = !this.show;
         this.displayedColumns = [
           "RequestAuditID",
@@ -67,7 +70,7 @@ export class AuditComponent implements OnInit {
           "ProjectTypeID",
           "Operations"
         ];
-          
+
     });
   }
 
@@ -92,5 +95,5 @@ export class AuditComponent implements OnInit {
     } else {
       return str;
     }
-  } 
+  }
 }

@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject, Input } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { RequestService } from '../../services/request.service';
 import { User } from '../../../users/models/user.model';
 import { UserService } from '../../../users/services/user.service';
@@ -32,7 +32,7 @@ export class AssigneComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    
+
     this._requestService.GetById(this.data.element.ID).subscribe(res => {
       this.r = new RequestDto(res);
       this.LoadUsers();
@@ -44,8 +44,8 @@ export class AssigneComponent implements OnInit {
 
   LoadUsers() {
     this._userService.GetPagedList(1, 999999999).subscribe( res => {
-        this.users = res.body.filter(x => x.IsActif 
-          && (x.Role.Name === Strings.Admin || x.Role.Name === Strings.SuperAdmin 
+        this.users = res.body.filter(x => x.IsActif
+          && (x.Role.Name === Strings.Admin || x.Role.Name === Strings.SuperAdmin
             || (x.Role.Name === Strings.Agent && (x.RequestTypeID === this.r.RequestTypeID || x.RequestTypeID === null))));
     });
   }
@@ -57,7 +57,7 @@ export class AssigneComponent implements OnInit {
       }
       this.r.AgentID = this.UserID;
       this.r.StatusID = this.status.filter(y => y.Name === Strings.Submitted).map(y => y.ID)[0];
-      
+
       this._requestService.Update(this.data.element.ID, this.r).subscribe( res => {
       this.dialogRef.close(1);
     },
@@ -68,7 +68,7 @@ export class AssigneComponent implements OnInit {
     } else {
       this.dialogRef.close(2);
     }
-    
+
   }
 
   onNoClick() {

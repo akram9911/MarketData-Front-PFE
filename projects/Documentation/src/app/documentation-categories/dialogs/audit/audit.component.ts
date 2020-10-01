@@ -1,14 +1,12 @@
 import { Component, OnInit, ViewChild, Inject } from "@angular/core";
 import { CategoryAudit } from "../../models/audit/category-audit.model";
-import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
-  MAT_DIALOG_DATA,
-  MatDialogRef,
-} from "@angular/material";
+
 import { CategoryAuditService } from "../../services/audit/category-audit.service";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-audit",

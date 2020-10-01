@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { BondService } from "../../services/bond.service";
 import { forkJoin, Observable, of } from "rxjs";
 import { CashflowService } from "../../services/cashflow.service";

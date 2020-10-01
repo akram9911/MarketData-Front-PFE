@@ -1,12 +1,5 @@
 import { Component, OnInit, Inject, ViewChild } from "@angular/core";
 import {
-  MAT_DIALOG_DATA,
-  MatDialogRef,
-  MatTableDataSource,
-  MatPaginator,
-  MatSort
-} from "@angular/material";
-import {
   IssuerAuditService,
   GuarantorAuditService,
   CentralizingAgentAuditService,
@@ -18,6 +11,9 @@ import {
 } from "../../../common/models/basic-model.model";
 import { EntityType } from "src/app/core/models/enums/entity-type.enum";
 import { EntitiesAuditFactory } from "../../services/audit/entities-audit-factory";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-audit",

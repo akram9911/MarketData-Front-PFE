@@ -1,11 +1,4 @@
 import { Component, OnInit, Inject, ViewChild } from "@angular/core";
-import {
-  MatTableDataSource,
-  MatDialogRef,
-  MAT_DIALOG_DATA,
-  MatPaginator,
-  MatSort
-} from "@angular/material";
 import { FundingCurveMADAuditService } from "../../services/audit/fundingcurveaudit-mad.service";
 import { FundingCurveEURAuditService } from "../../services/audit/fundingcurveaudit-eur.service";
 import { FundingCurveUSDAuditService } from "../../services/audit/fundingcurveaudit-usd.service";
@@ -13,6 +6,10 @@ import { FundingCurveGBPAuditService } from "../../services/audit/fundingcurveau
 import { FundingCurveAEDAuditService } from "../../services/audit/fundingcurveaudit-aed.service";
 import { FundingCurveJPYAuditService } from "../../services/audit/fundingcurveaudit-jpy.service";
 import { Currency, CurrencyMap } from "src/app/core/models/enums/currency.enum";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-audit",

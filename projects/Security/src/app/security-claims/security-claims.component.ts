@@ -1,6 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { ExportType } from "mat-table-exporter";
-import { MatTableDataSource, MatDialog, PageEvent, MatPaginator, MatSort } from "@angular/material";
 import { SecurityClaim } from "./models/security-claim.model";
 import { SecurityClaimService } from "./services/security-claim.service";
 import { Title } from "@angular/platform-browser";
@@ -22,6 +21,10 @@ import { DeleteComponent } from './dialogs/delete/delete.component';
 import { HttpHeaders } from '@angular/common/http';
 import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
 import { DataComponent } from './dialogs/data/data.component';
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-security-claims",

@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { RequestTypeService } from "../../services/requestType.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { RequestType } from '../../models/requestType.model';
 
 @Component({

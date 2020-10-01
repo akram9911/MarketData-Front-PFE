@@ -1,13 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import * as Titles from "../../../../../src/app/core/common/strings";
-import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
-  PageEvent,
-  MatDialog,
-  MatSnackBar,
-} from "@angular/material";
 import { Bond } from "./models/bond.model";
 import { ExportType } from "mat-table-exporter";
 import { BondService } from "./services/bond.service";
@@ -40,6 +32,10 @@ import { FormControl } from "@angular/forms";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
+import { MatDialog } from '@angular/material/dialog';
+import { PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-bonds",

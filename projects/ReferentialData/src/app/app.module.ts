@@ -8,9 +8,6 @@ import {
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { CoreModule } from "src/app/core/core.module";
-import { AngularMaterialModule } from "src/app/modules/angular-material/angular-material.module";
-import { MatTableExporterModule } from "mat-table-exporter";
-import { NgxChartsModule } from "@swimlane/ngx-charts";
 import { HomeComponent } from "./home/home.component";
 import { SidebarComponent } from "./sidebar/sidebar.component";
 
@@ -22,7 +19,6 @@ import { DeleteComponent as BondDeleteComponent } from "./bonds/dialogs/delete/d
 import { EditComponent as BondEditComponent } from "./bonds/dialogs/edit/edit.component";
 
 import { EntitiesComponent } from "./entities/entities.component";
-import { ReactiveFormsModule, FormsModule } from "@angular/forms";
 import { BasicComponent } from "./basic/basic.component";
 import { DetailsComponent as BasicDetailsComponent } from "./basic/dialogs/details/details.component";
 import { AddComponent as BasicAddComponent } from "./basic/dialogs/add/add.component";
@@ -72,7 +68,6 @@ import { HelpComponent } from './help/help.component';
 import { ImportComponent } from './import/import.component';
 import { SeedComponent } from './seed/seed.component';
 import { SeedBondsComponent } from './seed/dialogs/seed-bonds/seed-bonds.component';
-import { MAT_DATE_LOCALE } from '@angular/material';
 import { SeedEquityComponent } from './seed/dialogs/seed-equity/seed-equity.component';
 import { SeedCorpActionComponent } from './seed/dialogs/seed-corp-action/seed-corp-action.component';
 import { TechnicalDashboardComponent } from './technical-dashboard/technical-dashboard.component';

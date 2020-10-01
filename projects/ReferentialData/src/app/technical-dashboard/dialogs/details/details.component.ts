@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { GeneralInfoErrorService } from "../../../home/services/general-info-error.service";
 import { GeneralInfoError } from "../../../home/models/general-info-error.model";
-import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 @Component({
   selector: "app-details",

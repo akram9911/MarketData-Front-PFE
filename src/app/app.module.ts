@@ -16,11 +16,6 @@ import { DataSharedModule } from "projects/Data/src/app/app.module";
 import { ReferentialDataSharedModule } from "projects/ReferentialData/src/app/app.module";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import bootstrap from "bootstrap";
-import {
-  MatCardModule,
-  MatButtonModule,
-  MatInputModule
-} from "@angular/material";
 import { HTTP_INTERCEPTORS, HttpClientModule } from "@angular/common/http";
 import { JwtInterceptor } from "./auth/_helpers/jwt.interceptor";
 import { ErrorInterceptor } from "./auth/_helpers/error.interceptor";

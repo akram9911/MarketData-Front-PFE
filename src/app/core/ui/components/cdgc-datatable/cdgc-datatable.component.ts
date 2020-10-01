@@ -6,14 +6,11 @@ import {
   EventEmitter,
   ViewChild
 } from "@angular/core";
-import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
-  PageEvent
-} from "@angular/material";
 import { Observable, BehaviorSubject } from "rxjs";
 import { DataSource } from "@angular/cdk/collections";
+import { PageEvent, MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "cdgc-datatable",

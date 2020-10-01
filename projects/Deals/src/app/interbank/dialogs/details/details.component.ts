@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { IamDeal } from '../../models/iamDeal.model';
 import { IamDealService } from '../../services/iamDeal.service';
 
@@ -15,9 +15,9 @@ export class DetailsComponent implements OnInit {
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _iamDealService : IamDealService
-  ) 
+  )
   {
-    
+
   }
 
   ngOnInit() {

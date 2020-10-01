@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import {
   RequestStatus,
   RequestStatusMap
@@ -81,9 +81,9 @@ export class DetailsComponent implements OnInit {
         console.log(err);
         this.dialogRef.close(0);
       }
-    ); 
+    );
   }
-  
+
   downloadFile(pj) {
     FileSaver.saveAs(pj.File, pj.Name);
   }
@@ -94,5 +94,5 @@ export class DetailsComponent implements OnInit {
     } else {
       return str;
     }
-  } 
+  }
 }

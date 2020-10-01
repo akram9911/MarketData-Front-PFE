@@ -1,8 +1,5 @@
-import { Component, OnInit } from "@angular/core";
-import { MatTreeFlatDataSource, MatTreeFlattener } from "@angular/material";
-import { FlatTreeControl } from "@angular/cdk/tree";
-import { MenuNode, FlatNode } from "src/app/core/ui/models/tree.model";
-import { CMDSidebarComponent } from "src/app/core/ui/components/cmd-sidebar/cmd-sidebar.component";
+import { Component } from "@angular/core";
+import { MenuNode } from "src/app/core/ui/models/tree.model";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
 import { SecurityClaimData } from "projects/Security/src/app/security-claims/models/security-claim-data.model";

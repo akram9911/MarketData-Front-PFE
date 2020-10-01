@@ -1,8 +1,8 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { SecurityClaimService } from '../../services/security-claim.service';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
 import { Observable, forkJoin } from 'rxjs';
 import { SecurityClaim } from '../../models/security-claim.model';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-delete',

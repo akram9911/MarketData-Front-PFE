@@ -2,7 +2,7 @@ import { Component, OnInit, Inject } from '@angular/core';
 import { JobPeriodMap } from '../../services/models/pricing-data-reschedule-query.model';
 import { FormGroup, FormBuilder } from '@angular/forms';
 import { JobService } from '../../services/job.service';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ServerValidation } from 'projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component';
 
 @Component({

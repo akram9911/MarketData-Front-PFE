@@ -2,7 +2,6 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { BondService } from '../bonds/services/bond.service';
 import { EquityService } from '../equity/services/equity.service';
-import { MatTableDataSource, MatSort, MatPaginator, PageEvent, MatDialog } from '@angular/material';
 import { Validation } from '../common/validation.model';
 import { ValidationService } from '../common/services/validation.service';
 import { DealsJobHistory } from '../jobs/models/deals-job-history.model';
@@ -13,6 +12,10 @@ import { DetailsComponent as BondDetailsComponent } from "../bonds/dialogs/detai
 import { DetailsComponent as EquityDetailsComponent } from "../equity/dialogs/details/details.component";
 import { HomeService } from './services/home.service';
 import { Bond } from '../bonds/models/bond.model';
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'app-home',
@@ -144,22 +147,22 @@ export class HomeComponent implements OnInit {
   {
     // console.log(element);
      this._homeService.RefreshByKplusId(element.KplusId, element.EntityName).subscribe(res =>
-      { 
-        console.log(res); 
+      {
+        console.log(res);
      });
   }
 
   Details(element: Validation) {
      /* console.log(element.EntityName);
       this._homeService.GetByKplusId(element.KplusId, element.EntityName).subscribe(res =>
-      { 
+      {
          console.log(res);
-         this.entity = res;      
+         this.entity = res;
       });*/
       var dialogRef;
       switch(element.EntityName)
       {
-        case "BondDeal" : 
+        case "BondDeal" :
           dialogRef = this.dialog.open(BondDetailsComponent, {
              data: {
                element: element,
@@ -180,7 +183,7 @@ export class HomeComponent implements OnInit {
              });
              break;
       }
-      
+
 
 
       dialogRef.afterClosed().subscribe(result => {
@@ -189,7 +192,7 @@ export class HomeComponent implements OnInit {
           }
         });
 
-        
+
   }
 
 }

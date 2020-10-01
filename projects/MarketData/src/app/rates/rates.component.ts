@@ -4,13 +4,6 @@ import { InternalCurveType, InternalCurveTypeMap } from "../common/enums.enum";
 import { Curve } from "../configuration/models/curve/curve.model";
 import { CurveService } from "../configuration/services/curve/curve.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
-  PageEvent,
-  MatDialog,
-} from "@angular/material";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { ExportType } from "mat-table-exporter";
 import { HttpHeaders, HttpResponse } from "@angular/common/http";
@@ -28,6 +21,10 @@ import { EndOfDayService } from "../common/services/endofday.service";
 import { EndOfDay } from "../common/models/endofday.model";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 import { DetailsComponent } from "./dialogs/details/details.component";
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 export const SNAP_TIME_VALUES = [
   "00:00:00",

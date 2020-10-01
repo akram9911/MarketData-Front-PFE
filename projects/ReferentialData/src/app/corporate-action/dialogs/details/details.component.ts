@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { CorporateActionService } from '../../services/corporate-action.service';
 import { CorporateAction } from '../../models/corporate-action.model';
 
@@ -10,7 +10,7 @@ import { CorporateAction } from '../../models/corporate-action.model';
 })
 export class DetailsComponent implements OnInit {
 
-  detailedCorpAction : CorporateAction = null 
+  detailedCorpAction : CorporateAction = null
 
   constructor(public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: CorporateAction,

@@ -1,18 +1,15 @@
 import { Component, OnInit, Inject, ViewChild } from "@angular/core";
 import { BasicAuditServiceFactory } from "../../services/audit/basic_audit-factory";
-import {
-  MatDialogRef,
-  MAT_DIALOG_DATA,
-  MatPaginator,
-  MatSort,
-  MatTableDataSource,
-} from "@angular/material";
 import { BasicAuditService } from "../../services/audit/basic-audit.service";
 import { BasicTypes } from "../../services/basic-factory";
 import { BasicModelAudit } from "../../../common/models/basic-model.model";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-audit",

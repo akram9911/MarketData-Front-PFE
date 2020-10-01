@@ -1,13 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { BAMCurve } from "./models/bamcurve.model";
-import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
-  PageEvent,
-  MatDialog,
-  MatSnackBar
-} from "@angular/material";
 import { BAMCurveService } from "./services/bamcurve.service";
 import { Title } from "@angular/platform-browser";
 import { HttpHeaders } from "@angular/common/http";
@@ -28,6 +20,11 @@ import { ExportType } from "mat-table-exporter";
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { BAMCurveSearchCriteria } from "./models/search/bamcurve-search-criteria.model";
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-bam-curve",

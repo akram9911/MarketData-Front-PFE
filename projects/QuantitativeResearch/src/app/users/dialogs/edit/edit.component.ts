@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { UserService } from "../../services/user.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { User} from '../../models/user.model';
 import { RoleService } from '../../../role/services/role.service';
 import { Role } from '../../../role/models/role.model';
@@ -16,7 +16,7 @@ export class EditComponent implements OnInit {
   user: User;
   roleList: Role[] = [];
   Departments: RequestType[] = [];
-  
+
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,

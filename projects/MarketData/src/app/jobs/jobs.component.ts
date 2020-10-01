@@ -1,11 +1,4 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import {
-  MatTableDataSource,
-  MatSort,
-  MatDialog,
-  PageEvent,
-  MatPaginator
-} from "@angular/material";
 import { ExportType } from "mat-table-exporter";
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { Title } from "@angular/platform-browser";
@@ -19,6 +12,10 @@ import { DetailsComponent } from './dialogs/details/details.component';
 import { HistoryComponent } from './dialogs/history/history.component';
 import { MarketDataManualQuery } from './services/models/market-data-manual-query.model';
 import { RescheduleComponent } from './dialogs/reschedule/reschedule.component';
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-jobs",

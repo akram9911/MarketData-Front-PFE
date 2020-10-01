@@ -1,14 +1,6 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { RequiredFields } from "./models/required-fields.model";
 import * as Titles from "src/app/core/common/strings";
-import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
-  PageEvent,
-  MatDialog,
-  MatSnackBar,
-} from "@angular/material";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { RequiredFieldsService } from "./services/required-fields.service";
 import { Title } from "@angular/platform-browser";
@@ -22,6 +14,10 @@ import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
+import { MatDialog } from '@angular/material/dialog';
+import { PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-required-fields",

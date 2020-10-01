@@ -1,16 +1,12 @@
 import { Component, OnInit, ViewChild, Inject } from "@angular/core";
 import { DealsJob } from "../../models/deals-job.model";
-import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
-  PageEvent,
-  MatDialogRef,
-  MAT_DIALOG_DATA
-} from "@angular/material";
 import { DealsJobHistory } from "../../models/deals-job-history.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { DealsJobHistoryService } from "../../services/deals-job-history.service";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-history",

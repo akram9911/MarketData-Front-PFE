@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { SwapDeal, SwapLeg, SwapSchedule } from '../../models/swap.model';
-import { MatDialogRef, MAT_DIALOG_DATA, MatTableDataSource } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { element } from 'protractor';
 import { SwapDealService } from '../../services/swap.service';
 
@@ -12,13 +12,13 @@ import { SwapDealService } from '../../services/swap.service';
 export class DetailsComponent implements OnInit {
 
 
-  displayedColumns: string[] = 
+  displayedColumns: string[] =
   [
     'StartDate',
     'MaturityDate',
 ];
 
-dispalyedSwapScheduleColumns : string[] = 
+dispalyedSwapScheduleColumns : string[] =
 [
   'SwapLegId',
   'Indexation',
@@ -48,25 +48,25 @@ dispalyedSwapScheduleColumns : string[] =
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _SwapDealService : SwapDealService
-  ) 
+  )
   {
   }
 
   ngOnInit() {
     let data : SwapSchedule[] = []
     this._SwapDealService.GetById(this.data.element.ID).subscribe(res => {
-      
+
       this.selectedSwapDeal = res;
       this.swapLegs = res.SwapLegs;
-       res.SwapLegs.forEach(swapLeg => 
-       {   
-        
+       res.SwapLegs.forEach(swapLeg =>
+       {
+
          for(let i = 0;i<swapLeg.SwapSchedules.length;i++)
          {
             swapLeg.SwapSchedules[i].SwapLeg = swapLeg;
             data.push(swapLeg.SwapSchedules[i]);
          }
-          
+
         });
         this.swapSchedules = data
         console.log("swapSchedule : " + this.swapSchedules);
@@ -74,7 +74,7 @@ dispalyedSwapScheduleColumns : string[] =
       //TODO
     })
   //  console.log(this.selectedSwapDeal);
-    
+
   }
   onNoClick(): void {
     this.dialogRef.close();

@@ -1,9 +1,13 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ExportType } from 'mat-table-exporter';
 import { Attachment } from './models/attachment.model';
-import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog, MatSnackBar } from '@angular/material';
 import { AttachmentService } from './services/project.service';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 
 @Component({
@@ -12,7 +16,7 @@ import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-sta
   styleUrls: ['./attachments.component.scss']
 })
 export class AttachmentComponent implements OnInit {
-  exportTypes = ExportType 
+  exportTypes = ExportType
 
   //Data Table Props
   listData: MatTableDataSource<Attachment>;

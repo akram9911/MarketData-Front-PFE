@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { ExportType } from 'mat-table-exporter';
-import { MatTableDataSource, MatDialog } from '@angular/material';
 import { Role } from './models/role.model';
 import { RoleService } from './services/role.service';
 import { Title } from '@angular/platform-browser';
@@ -8,6 +7,8 @@ import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-sta
 import { AddComponent } from './dialogs/add/add.component';
 import { EditComponent } from './dialogs/edit/edit.component';
 import { DeleteComponent } from './dialogs/delete/delete.component';
+import { MatDialog } from '@angular/material/dialog';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'app-roles',

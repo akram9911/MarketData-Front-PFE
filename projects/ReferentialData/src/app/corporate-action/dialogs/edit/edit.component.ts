@@ -11,7 +11,7 @@ import {
   Validators,
   FormControl,
 } from "@angular/forms";
-import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { CorporateActionService } from "../../services/corporate-action.service";
 import {
   SwiftCodesService,

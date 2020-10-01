@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { QuantitativeResearchType } from '../../models/quantitativeResearchType.model';
 import { QuantitativeResearchTypeService } from '../../services/quantitativeResearchType.service';
 

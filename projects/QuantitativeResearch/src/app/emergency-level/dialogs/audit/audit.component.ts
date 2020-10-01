@@ -1,13 +1,10 @@
 import { Component, OnInit, ViewChild, Inject } from "@angular/core";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 import { EmergencyLevelAudit } from "../../models/emergencylevel-audit.model";
 import { EmergencyLevelAuditService } from "../../services/audit/emergency-level-audit.service";
-import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
-  MatDialogRef,
-  MAT_DIALOG_DATA
-} from "@angular/material";
 
 @Component({
   selector: "app-audit",

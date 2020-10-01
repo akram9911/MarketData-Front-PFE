@@ -1,8 +1,11 @@
 import { Component, OnInit, ViewChild, Inject } from '@angular/core';
-import { MatTableDataSource, MatPaginator, MatSort, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
 import { HolidayRuleAudit } from '../../models/audit/holiday-rule-audit.model';
 import { HolidayRuleAuditService } from '../../services/audit/holiday-rule-audit.service';
 import * as moment from 'moment'
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'app-audit',

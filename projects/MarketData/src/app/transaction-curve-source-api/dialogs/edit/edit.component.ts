@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { SourceApiMap, TransactionCurveTypeMap } from '../../../common/enums.enum';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { AddComponent } from 'projects/PricingData/src/app/funding-curve/dialogs/add/add.component';
 import { CruveSourceApiService } from '../../services/cruve-source-api.service';
 import { ServerValidation } from 'projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component';

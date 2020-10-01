@@ -1,17 +1,13 @@
 import { Component, OnInit, ViewChild, Inject } from "@angular/core";
 import { PricingDataJobHistory } from "../../models/job-history.model";
-import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
-  MatDialogRef,
-  MAT_DIALOG_DATA,
-  PageEvent
-} from "@angular/material";
 import { PricingDataJobHistoryService } from "../../services/job-history.service";
 import { PricingDataJobHistorySearchCriteria } from "../../models/pricing-data-job-history-criteria.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { PricingDataJob } from "../../models/job.model";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-history",

@@ -51,7 +51,6 @@ import { DetailsComponent  as HomeDetailsComponent} from './home/dialogs/details
 import { AssigneComponent  as RequestAssigneComponent} from './request/dialogs/assigne/assigne.component';
 import { RejectComponent as RequestRejectComponent} from './request/dialogs/reject/reject.component';
 import { ReplyComponent  as RequestReplyComponent} from './request/dialogs/reply/reply.component';
-import { MatInputModule } from '@angular/material';
 
 import { CategoryComponent } from './category/category.component';
 import { AddComponent  as ProjectAddComponent} from './category/dialogs/add/add.component';
@@ -170,7 +169,6 @@ import { OverviewComponent } from './overview/overview.component';
     EditorModule,
     AppRoutingModule,
     CoreModule,
-    MatInputModule
   ],
   providers: [],
   bootstrap: [AppComponent],

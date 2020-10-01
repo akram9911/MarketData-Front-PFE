@@ -5,7 +5,6 @@ import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/
 import { SecurityClaimData } from 'projects/Security/src/app/security-claims/models/security-claim-data.model';
 import { AuthenticationService } from 'src/app/auth/services/authentication.service';
 import * as Strings from '../_helpers/helpers';
-import { MatTableDataSource, MatSnackBar, MatDialog } from '@angular/material';
 import { Request } from '../request/models/request.model';
 import { ActivatedRoute } from '@angular/router';
 import { RequestSearch } from '../request/models/requestSearch.model';
@@ -16,6 +15,9 @@ import { RequestTypeService } from '../type-request/services/requestType.service
 import { AssigneComponent } from './dialogs/assigne/assigne.component';
 import { RejectComponent } from './dialogs/reject/reject.component';
 import { DetailsComponent } from './dialogs/details/details.component';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'app-home',

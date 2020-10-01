@@ -6,14 +6,6 @@ import {
   BasicTypesMap,
 } from "./services/basic-factory";
 import { ActivatedRoute } from "@angular/router";
-import {
-  MatPaginator,
-  MatSort,
-  PageEvent,
-  MatTableDataSource,
-  MatDialog,
-  MatSnackBar,
-} from "@angular/material";
 import { ExportType } from "mat-table-exporter";
 import { BasicModel } from "../common/models/basic-model.model";
 import { HttpHeaders } from "@angular/common/http";
@@ -27,6 +19,10 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
+import { MatDialog } from '@angular/material/dialog';
+import { PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-basic",

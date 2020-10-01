@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
-import { MatDialog, MatSnackBar, MatTableDataSource } from '@angular/material';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { Title } from '@angular/platform-browser';
 import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
@@ -11,6 +10,9 @@ import { AuditComponent } from './dialogs/audit/audit.component';
 import { DeleteComponent } from './dialogs/delete/delete.component';
 import { AddComponent } from './dialogs/add/add.component';
 import { takeUntil } from 'rxjs/operators';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'app-documentation-tags',

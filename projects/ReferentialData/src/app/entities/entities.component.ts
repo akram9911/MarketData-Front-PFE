@@ -1,13 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import * as Titles from "../../../../../src/app/core/common/strings";
-import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
-  PageEvent,
-  MatDialog,
-  MatSnackBar,
-} from "@angular/material";
 import { BasicModel } from "../common/models/basic-model.model";
 import { ExportType } from "mat-table-exporter";
 import { EntityService } from "./services/entity.service";
@@ -30,6 +22,10 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { EntitiesFactory } from "./services/entity-factory";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
+import { MatDialog } from '@angular/material/dialog';
+import { PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-entities",

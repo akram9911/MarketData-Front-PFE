@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TransactionCurveService } from "../../services/transaction-curve.service";
 import { IntraDay } from "../../../common/models/intraday.model";
 import { EndOfDay } from "../../../common/models/endofday.model";

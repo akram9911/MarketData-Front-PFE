@@ -5,14 +5,6 @@ import { RequestType } from "./models/requestType.model";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import {
-  MatTableDataSource,
-  PageEvent,
-  MatDialog,
-  MatSnackBar,
-  MatPaginator,
-  MatSort
-} from "@angular/material";
 import { RequestTypeService } from "./services/requestType.service";
 import { Title } from "@angular/platform-browser";
 import { ExportType } from 'mat-table-exporter';
@@ -21,6 +13,11 @@ import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/
 import { SecurityClaimData } from 'projects/Security/src/app/security-claims/models/security-claim-data.model';
 import * as Strings from '../_helpers/helpers';
 import { AuthenticationService } from 'src/app/auth/services/authentication.service';
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-type-request",
@@ -28,7 +25,7 @@ import { AuthenticationService } from 'src/app/auth/services/authentication.serv
   styleUrls: ["./type-request.component.scss"]
 })
 export class TypeRequestComponent implements OnInit {
-  exportTypes = ExportType 
+  exportTypes = ExportType
 
   //Data Table Props
   listData: MatTableDataSource<RequestType>;
@@ -70,7 +67,7 @@ export class TypeRequestComponent implements OnInit {
           this.values.push(element.Datas.find(y => y.Key === Strings.Role).Value);
         }
       });
-      
+
       if (this.values.includes(Strings.SuperAdmin)) {
         this.IssuperAdmin = true;
       } else {

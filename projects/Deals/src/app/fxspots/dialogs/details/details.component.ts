@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FxSpot } from '../../models/fxspot.model';
 import { FxSpotService } from '../../services/fxspot.service';
 
@@ -15,7 +15,7 @@ export class DetailsComponent implements OnInit {
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _FxSpotService : FxSpotService
-  ) 
+  )
   {
   }
 

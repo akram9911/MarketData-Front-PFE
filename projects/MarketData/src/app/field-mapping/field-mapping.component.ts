@@ -1,13 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { DssField } from "./models/field-mapping.model";
-import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
-  PageEvent,
-  MatDialog,
-  MatSnackBar,
-} from "@angular/material";
 import { ExportType } from "mat-table-exporter";
 import { FieldMappingService } from "./services/field-mapping.service";
 import { Title } from "@angular/platform-browser";
@@ -20,6 +12,10 @@ import { AuditComponent } from "./dialogs/audit/audit.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
+import { MatDialog } from '@angular/material/dialog';
+import { PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-field-mapping",

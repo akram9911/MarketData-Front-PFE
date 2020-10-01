@@ -1,5 +1,4 @@
 import { Component, OnInit, Inject, ViewChild, ElementRef } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
 import { ResponseService } from '../../../response/services/response.service';
 import { Response, Action } from '../../../response/models/response.model';
 import { Request } from '../../models/request.model';
@@ -12,6 +11,7 @@ import { RequestDto } from '../../models/request-dto.model';
 import { StatusService } from '../../../status/services/status.service';
 import { Status } from '../../../status/models/status.model';
 import * as Strings from '../../../_helpers/helpers'
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-reject',
@@ -87,7 +87,7 @@ export class RejectComponent implements OnInit {
         let arr = new Uint8Array(reader.result as ArrayBuffer);
         for (let index = 0; index < arr.length; index++) {
           bytearr.push(arr[index])
-          
+
         }
         this.newAttachement.File = bytearr;
         this.attachments.push(this.newAttachement);

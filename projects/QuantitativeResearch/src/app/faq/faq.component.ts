@@ -1,7 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ExportType } from 'mat-table-exporter';
 import { Faq } from './models/faq.model';
-import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog, MatSnackBar } from '@angular/material';
 import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
 import { SecurityClaimData } from 'projects/Security/src/app/security-claims/models/security-claim-data.model';
 import { AuthenticationService } from 'src/app/auth/services/authentication.service';
@@ -12,6 +11,11 @@ import { DeleteComponent } from './dialogs/delete/delete.component';
 import { EditComponent } from './dialogs/edit/edit.component';
 import { FaqService } from './services/faq.service';
 import { DetailComponent } from './dialogs/detail/detail.component';
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'app-faq',
@@ -19,7 +23,7 @@ import { DetailComponent } from './dialogs/detail/detail.component';
   styleUrls: ['./faq.component.scss']
 })
 export class FaqComponent implements OnInit {
-  exportTypes = ExportType 
+  exportTypes = ExportType
 
   //Data Table Props
   listData: MatTableDataSource<Faq>;
@@ -60,7 +64,7 @@ export class FaqComponent implements OnInit {
           this.values.push(element.Datas.find(y => y.Key === Strings.Role).Value);
         }
       });
-      
+
       if (this.values.includes(Strings.SuperAdmin)) {
         this.IssuperAdmin = true;
       } else {

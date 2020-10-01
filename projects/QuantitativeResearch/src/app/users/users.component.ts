@@ -6,20 +6,17 @@ import { AuditComponent } from "./dialogs/audit/audit.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
-import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
-  PageEvent,
-  MatDialog,
-  MatSnackBar
-} from "@angular/material";
 import { Title } from "@angular/platform-browser";
 import { ExportType } from 'mat-table-exporter';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import * as Strings from '../_helpers/helpers';
 import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
 import { AuthenticationService } from 'src/app/auth/services/authentication.service';
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-users",
@@ -27,7 +24,7 @@ import { AuthenticationService } from 'src/app/auth/services/authentication.serv
   styleUrls: ["./users.component.scss"]
 })
 export class UsersComponent implements OnInit {
-  exportTypes = ExportType 
+  exportTypes = ExportType
 
   //Data Table Props
   listData: MatTableDataSource<User>;
@@ -45,7 +42,7 @@ export class UsersComponent implements OnInit {
   pageSize = 10;
   pageSizeOptions: number[] = [10, 25, 100, 1000];
   pageEvent: PageEvent;
-  
+
 
   expanded: boolean = false;
 
@@ -69,14 +66,14 @@ export class UsersComponent implements OnInit {
           this.values.push(element.Datas.find(y => y.Key === Strings.Role).Value);
         }
       });
-      
+
       if (this.values.includes(Strings.SuperAdmin)) {
         this.IssuperAdmin = true;
       } else {
         this.IssuperAdmin = false;
       }
     }
-    
+
     this._sss.setIsNavDisabled(false);
     this.getList(null);
   }

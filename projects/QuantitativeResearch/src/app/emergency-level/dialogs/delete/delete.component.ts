@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { EmergencyLevelAuditService } from "../../services/audit/emergency-level-audit.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { EmergencyLevel } from '../../models/emergencylevel.model';
 import { EmergencyLevelService } from '../../services/emergency-level.service';
 

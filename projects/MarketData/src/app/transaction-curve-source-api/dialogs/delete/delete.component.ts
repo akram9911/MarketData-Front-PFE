@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { CruveSourceApiService } from '../../services/cruve-source-api.service';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 
 @Component({

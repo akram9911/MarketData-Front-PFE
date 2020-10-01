@@ -1,5 +1,4 @@
 import { Component, OnInit, ViewChild} from '@angular/core';
-import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog } from '@angular/material';
 import { IamDeal } from './models/iamDeal.model';
 import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
 import { ExportType } from 'mat-table-exporter';
@@ -13,6 +12,10 @@ import { CurrenciesService, DealStatusService, FolderService, UserService } from
 import { FormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
 import { startWith, map } from "rxjs/operators";
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'app-interbank',

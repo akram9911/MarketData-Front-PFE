@@ -2,7 +2,7 @@ import { Component, OnInit, Inject } from "@angular/core";
 import { CurveTable } from "src/app/core/models/enums/curve-table.enum";
 import { TenorConfigService } from "../../services/tenorconfig.service";
 import { Compounding } from "src/app/core/models/enums/compounding.enum";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 @Component({
   selector: "app-edit",

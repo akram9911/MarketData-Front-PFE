@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { HolidaysRuleService } from "../../services/holidays-rule.service";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 import { HolidayRecurrence, HolidayRecurrenceMap } from "src/app/core/models/enums/holiday-recurrence.enum";

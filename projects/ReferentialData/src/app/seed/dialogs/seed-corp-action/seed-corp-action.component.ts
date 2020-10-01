@@ -2,7 +2,7 @@ import { Component, OnInit, Inject } from "@angular/core";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { Subject } from "rxjs";
 import { SeedService } from "../../services/seed.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { SeedEquityComponent } from "../seed-equity/seed-equity.component";
 import { ServerValidation } from "../../../corporate-action/dialogs/add/add.component";
 import { SeedEquityDto, SeedCorpActionDto } from "../../models/seed-dto.model";

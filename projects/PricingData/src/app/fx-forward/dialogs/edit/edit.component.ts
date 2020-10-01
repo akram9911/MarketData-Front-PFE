@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { FxforwardService } from "../../services/fxforward.service";
-import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { CurrencyMap } from "src/app/core/models/enums/currency.enum";
 
 @Component({

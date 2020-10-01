@@ -1,5 +1,4 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
 import {
   ClaimProjectService,
   ClaimAreaService,
@@ -18,6 +17,7 @@ import {
 import { SecurityClaimDataService } from "../../services/security-claim-data.service";
 import { SecurityClaimService } from "../../services/security-claim.service";
 import { SecurityClaimData } from "../../models/security-claim-data.model";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 @Component({
   selector: "app-add",

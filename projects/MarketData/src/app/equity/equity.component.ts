@@ -1,14 +1,6 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { CurveSearchCriteria } from "../rates/models/search/curve-criteria.model";
 import { SNAP_TIME_VALUES } from "../rates/rates.component";
-import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
-  PageEvent,
-  MatDialog,
-  MatSnackBar,
-} from "@angular/material";
 import { IntraDay } from "../common/models/intraday.model";
 import { EndOfDay } from "../common/models/endofday.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
@@ -27,6 +19,10 @@ import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
 import { HttpHeaders, HttpResponse } from '@angular/common/http';
+import { MatDialog } from '@angular/material/dialog';
+import { PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTableDataSource } from '@angular/material/table';
 
 export const STOCK_INTRADAY_COLUMNS = [
   "Ric",

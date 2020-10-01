@@ -3,8 +3,11 @@ import { TransactionCurveSourceApiAudit } from '../../models/audit/curve-source-
 import { CurveSourceApiAuditService } from '../../services/audit/curve-source-api-audit.service';
 import { DssFieldAudit } from '../../../field-mapping/models/audit/field-mapping-audit.model';
 import * as moment from 'moment';
-import { MatTableDataSource, MatPaginator, MatSort, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'app-audit',

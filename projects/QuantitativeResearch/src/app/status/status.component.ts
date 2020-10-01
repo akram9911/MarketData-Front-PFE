@@ -1,6 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Status } from './models/status.model';
-import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog, MatSnackBar } from '@angular/material';
 import { ExportType } from 'mat-table-exporter';
 import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
 import { SecurityClaimData } from 'projects/Security/src/app/security-claims/models/security-claim-data.model';
@@ -11,6 +10,11 @@ import * as Strings from '../_helpers/helpers';
 import { EditComponent } from './dialogs/edit/edit.component';
 import { DeleteComponent } from './dialogs/delete/delete.component';
 import { AddComponent } from './dialogs/add/add.component';
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'app-status',
@@ -18,7 +22,7 @@ import { AddComponent } from './dialogs/add/add.component';
   styleUrls: ['./status.component.scss']
 })
 export class StatusComponent implements OnInit {
-  exportTypes = ExportType 
+  exportTypes = ExportType
 
   //Data Table Props
   listData: MatTableDataSource<Status>;
@@ -59,7 +63,7 @@ export class StatusComponent implements OnInit {
           this.values.push(element.Datas.find(y => y.Key === Strings.Role).Value);
         }
       });
-      
+
       if (this.values.includes(Strings.SuperAdmin)) {
         this.IssuperAdmin = true;
       } else {

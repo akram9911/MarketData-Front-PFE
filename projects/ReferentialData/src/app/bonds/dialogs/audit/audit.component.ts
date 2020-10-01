@@ -5,18 +5,15 @@ import {
   ViewChild,
   ChangeDetectorRef,
 } from "@angular/core";
-import {
-  MAT_DIALOG_DATA,
-  MatDialogRef,
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
-} from "@angular/material";
 import { BondAuditService } from "../../services/audit/bond-audit.service";
 import { BondAudit } from "../../models/bond-audit.model";
 import * as moment from "moment";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-audit",

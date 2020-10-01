@@ -19,7 +19,6 @@ import { FundingCurveMADService } from "./funding-curve/services/fundingcurve-ma
 import { FundingCurveEURService } from "./funding-curve/services/fundingcurve-eur.service";
 import { HttpClientModule } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
-import { MAT_DATE_FORMATS } from "@angular/material";
 import { CUSTOM_DATE_FORMATS } from "src/app/core/common/consts";
 import { MatTableExporterModule } from "mat-table-exporter";
 
@@ -70,6 +69,7 @@ import { JobMonitorComponent } from "./job-monitor/job-monitor.component";
 import { HistoryComponent } from "./job-monitor/dialogs/history/history.component";
 import { RescheduleComponent } from './job-monitor/dialogs/reschedule/reschedule.component';
 import { DetailsComponent as JobDetailsComponent} from './job-monitor/dialogs/details/details.component';
+import { MAT_DATE_FORMATS } from '@angular/material/core';
 
 @NgModule({
   declarations: [

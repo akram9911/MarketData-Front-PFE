@@ -1,5 +1,4 @@
 import { Component, OnInit } from "@angular/core";
-import { MatTableDataSource } from "@angular/material";
 import { BondCashFlows } from "projects/ReferentialData/src/app/bonds/models/bond-cashflow.model";
 import { Bond } from "projects/ReferentialData/src/app/bonds/models/bond.model";
 import { BondService } from "projects/ReferentialData/src/app/bonds/services/bond.service";

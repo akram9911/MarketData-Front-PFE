@@ -1,8 +1,5 @@
-import { Component, OnInit } from "@angular/core";
-import { MatTreeFlatDataSource, MatTreeFlattener } from "@angular/material";
-import { FlatTreeControl } from "@angular/cdk/tree";
-import { MenuNode, FlatNode } from "src/app/core/ui/models/tree.model";
-import { Router } from "@angular/router";
+import { Component } from "@angular/core";
+import { MenuNode } from "src/app/core/ui/models/tree.model";
 import { ClaimCategory } from "../claims/models/claim-category.enum";
 
 

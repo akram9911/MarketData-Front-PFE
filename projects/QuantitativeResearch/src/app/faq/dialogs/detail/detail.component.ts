@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FaqService } from '../../services/faq.service';
 import { Faq } from '../../models/faq.model';
 
@@ -12,7 +12,7 @@ import { Faq } from '../../models/faq.model';
 export class DetailComponent implements OnInit {
 
   d: Faq = new Faq();
-  
+
   constructor(
     public dialogRef: MatDialogRef<DetailComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,

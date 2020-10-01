@@ -1,13 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { EmergencyLevel } from "./models/emergencylevel.model";
-import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
-  PageEvent,
-  MatDialog,
-  MatSnackBar
-} from "@angular/material";
 import { EmergencyLevelService } from "./services/emergency-level.service";
 import { Title } from "@angular/platform-browser";
 import { DetailsComponent } from "./dialogs/details/details.component";
@@ -21,6 +13,11 @@ import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/
 import { SecurityClaimData } from 'projects/Security/src/app/security-claims/models/security-claim-data.model';
 import { AuthenticationService } from 'src/app/auth/services/authentication.service';
 import * as Strings from '../_helpers/helpers';
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-emergency-level",
@@ -28,7 +25,7 @@ import * as Strings from '../_helpers/helpers';
   styleUrls: ["./emergency-level.component.scss"]
 })
 export class EmergencyLevelComponent implements OnInit {
-  exportTypes = ExportType 
+  exportTypes = ExportType
 
   //Data Table Props
   listData: MatTableDataSource<EmergencyLevel>;
@@ -70,7 +67,7 @@ export class EmergencyLevelComponent implements OnInit {
           this.values.push(element.Datas.find(y => y.Key === Strings.Role).Value);
         }
       });
-      
+
       if (this.values.includes(Strings.SuperAdmin)) {
         this.IssuperAdmin = true;
       } else {

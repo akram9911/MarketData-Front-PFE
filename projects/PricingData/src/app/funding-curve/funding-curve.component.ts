@@ -6,14 +6,6 @@ import { FundingCurveUSDService } from "./services/fundingcurve-usd.service";
 import { FundingCurveGBPService } from "./services/fundingcurve-gbp.service";
 import { FundingCurveAEDService } from "./services/fundingcurve-aed.service";
 import { FundingCurveJPYService } from "./services/fundingcurve-jpy.service";
-import {
-  PageEvent,
-  MatSort,
-  MatPaginator,
-  MatTableDataSource,
-  MatDialog,
-  MatSnackBar
-} from "@angular/material";
 import { HttpHeaders } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
@@ -33,6 +25,11 @@ import { ExportType } from "mat-table-exporter";
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { FundingCurveSearchCriteria } from "./models/search/fundingcurve-search-criteria.model";
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 registerLocaleData(Localfr, "fr");
 
 /**

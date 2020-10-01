@@ -1,6 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ProjectType } from './models/projectType.model';
-import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog, MatSnackBar } from '@angular/material';
 import { ExportType } from 'mat-table-exporter';
 import { ProjectTypeService } from './services/projectType.service';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
@@ -11,6 +10,11 @@ import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/
 import { SecurityClaimData } from 'projects/Security/src/app/security-claims/models/security-claim-data.model';
 import * as Strings from '../_helpers/helpers';
 import { AuthenticationService } from 'src/app/auth/services/authentication.service';
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'app-project',

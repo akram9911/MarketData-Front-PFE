@@ -1,12 +1,8 @@
 import { Component, OnInit, ViewChild, Inject } from "@angular/core";
-import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
-  MatDialogRef,
-  MAT_DIALOG_DATA
-} from "@angular/material";
-
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 import * as moment from "moment";
 import { DefaultValueAudit } from "../../models/audit/default-value-audit.model";
 import { DefaultValueAuditService } from "../../services/audit/default-value-audit.service";

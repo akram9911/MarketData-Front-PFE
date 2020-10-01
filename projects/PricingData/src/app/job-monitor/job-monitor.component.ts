@@ -1,13 +1,6 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { JobService } from "./services/job.service";
 import { Title } from "@angular/platform-browser";
-import {
-  PageEvent,
-  MatPaginator,
-  MatSort,
-  MatTableDataSource,
-  MatDialog
-} from "@angular/material";
 import * as moment from "moment";
 import { HistoryComponent } from "./dialogs/history/history.component";
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
@@ -15,6 +8,10 @@ import { PricingDataJob } from "./models/job.model";
 import { RescheduleComponent } from "./dialogs/reschedule/reschedule.component";
 import { DetailsComponent } from './dialogs/details/details.component';
 import { PricingDataManualQuery } from './services/models/pricing-data-manual-query.model';
+import { MatDialog } from '@angular/material/dialog';
+import { PageEvent } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-job-monitor",

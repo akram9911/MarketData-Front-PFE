@@ -9,9 +9,9 @@ import { Observable, throwError } from "rxjs";
 import { catchError } from "rxjs/operators";
 import { AuthenticationService } from "../services/authentication.service";
 import { JwtInterceptor } from "./jwt.interceptor";
-import { MatSnackBar } from "@angular/material";
 import { Router, RouterStateSnapshot } from "@angular/router";
 import * as moment from "moment";
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Injectable()
 export class ErrorInterceptor implements HttpInterceptor {

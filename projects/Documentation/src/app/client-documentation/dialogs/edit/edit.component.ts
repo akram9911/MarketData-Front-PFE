@@ -15,15 +15,7 @@ import {
 } from "@angular/forms";
 import { Validation } from "projects/Deals/src/app/common/validation.model";
 import { COMMA, ENTER } from "@angular/cdk/keycodes";
-import {
-  MatChipInputEvent,
-  MatAutocomplete,
-  MatAutocompleteSelectedEvent,
-  MatDialogRef,
-  MAT_DIALOG_DATA,
-  MatTreeFlattener,
-  MatTreeFlatDataSource,
-} from "@angular/material";
+
 import { CategoryService } from "../../../documentation-categories/services/category.service";
 import { Category } from "../../../documentation-categories/models/category.model";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
@@ -41,6 +33,10 @@ import { Document } from "../../models/document.model";
 import { FlatTreeControl } from "@angular/cdk/tree";
 import { FlatNode } from "src/app/core/ui/models/tree.model";
 import { DocumentNode } from "../add/add.component";
+import { MatAutocomplete, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
+import { MatChipInputEvent } from '@angular/material/chips';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatTreeFlattener, MatTreeFlatDataSource } from '@angular/material/tree';
 
 declare let tinymce: any;
 

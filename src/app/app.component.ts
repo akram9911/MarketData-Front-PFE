@@ -1,5 +1,4 @@
 import { Component, ViewChild, ChangeDetectorRef } from "@angular/core";
-import { MatSidenav, MatDialog, MatSnackBar } from "@angular/material";
 import { Router, RoutesRecognized } from "@angular/router";
 import { filter, pairwise } from "rxjs/operators";
 import { LocalUser } from "./auth/models/user.model";
@@ -8,6 +7,9 @@ import { ChangePasswordComponent } from "./auth/components/change-password/chang
 import { ProfilInfoComponent } from './auth/components/profil-info/profil-info.component';
 import { LoginComponent } from './auth/components/login/login.component';
 import { SidebarStateService } from './core/services/singelton/sidebar-state.service';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSidenav } from '@angular/material/sidenav';
 
 @Component({
   selector: "app-root",

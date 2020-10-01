@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { User} from "../../models/user.model";
 import { UserService } from "../../services/user.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 @Component({
   selector: "app-add",

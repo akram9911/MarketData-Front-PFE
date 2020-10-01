@@ -37,11 +37,6 @@ import {
   FormControl,
 } from "@angular/forms";
 import {
-  MatDialogRef,
-  MAT_DIALOG_DATA,
-  MatTableDataSource,
-} from "@angular/material";
-import {
   AssetClassesService,
   BondSubClassService,
   CurrenciesService,
@@ -98,6 +93,7 @@ import {
 } from "../../models/bond-convertibility-options.model";
 import { BasicModel } from "../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 @Component({
   selector: "app-edit",

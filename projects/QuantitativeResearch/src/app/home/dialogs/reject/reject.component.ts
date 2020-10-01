@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject, ViewChild, ElementRef } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ResponseService } from '../../../response/services/response.service';
 import { Response, Action } from '../../../response/models/response.model';
 import { Attachment } from '../../../attachment/models/attachment.model';
@@ -84,7 +84,7 @@ export class RejectComponent implements OnInit {
         let arr = new Uint8Array(reader.result as ArrayBuffer);
         for (let index = 0; index < arr.length; index++) {
           bytearr.push(arr[index])
-          
+
         }
         this.newAttachement.File = bytearr;
         this.attachments.push(this.newAttachement);

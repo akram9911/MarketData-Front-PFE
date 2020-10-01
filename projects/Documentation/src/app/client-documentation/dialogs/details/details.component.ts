@@ -1,10 +1,10 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA, MatDialog } from "@angular/material";
 import { DocumentService } from "../../services/document.service";
 import { Document } from "../../models/document.model";
 import { MathContent } from "src/app/modules/math-jax/models/math-content.model";
 import { EditComponent } from "../edit/edit.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { MatDialogRef, MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: "app-details",

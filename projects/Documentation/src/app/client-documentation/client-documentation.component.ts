@@ -1,10 +1,4 @@
 import { Component, OnInit, ChangeDetectorRef } from "@angular/core";
-import {
-  MatDialog,
-  MatSnackBar,
-  MatTreeFlattener,
-  MatTreeFlatDataSource,
-} from "@angular/material";
 import { AddComponent, DocumentNode } from "./dialogs/add/add.component";
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
@@ -16,12 +10,12 @@ import {
 import { CategoryService } from "../documentation-categories/services/category.service";
 import { DocumentService, GroupedDocument } from "./services/document.service";
 import { Category } from "../documentation-categories/models/category.model";
-import { DocumentDto } from "./models/document-dto.model";
-import { FlatTreeControl } from "@angular/cdk/tree";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { takeUntil } from 'rxjs/operators';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: "app-client-documentation",

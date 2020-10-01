@@ -3,7 +3,6 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { CorporateActionService } from "../corporate-action/services/corporate-action.service";
 import { BondService } from "../bonds/services/bond.service";
 import { EquityService } from "../actions/services/equity.service";
-import { MatTableDataSource, MatDialog } from "@angular/material";
 import { Bond } from "../bonds/models/bond.model";
 import { Equity } from "../actions/models/equity.model";
 
@@ -23,6 +22,8 @@ import { GeneralInfoErrorService } from "./services/general-info-error.service";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
 import { forkJoin } from "rxjs";
+import { MatDialog } from '@angular/material/dialog';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-home",

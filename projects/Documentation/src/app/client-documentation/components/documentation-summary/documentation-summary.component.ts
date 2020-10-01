@@ -13,8 +13,8 @@ import {
   GroupedDocument,
   DocumentService,
 } from "../../services/document.service";
-import { MatTreeFlattener, MatTreeFlatDataSource } from "@angular/material";
 import { DocumentDto } from "../../models/document-dto.model";
+import { MatTreeFlattener, MatTreeFlatDataSource } from '@angular/material/tree';
 
 /*
   Component Type : UI Widget

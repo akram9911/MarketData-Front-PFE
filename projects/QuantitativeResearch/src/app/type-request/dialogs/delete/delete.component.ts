@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { RequestTypeService } from "../../services/requestType.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 @Component({
   selector: "app-delete",
@@ -18,7 +18,7 @@ export class DeleteComponent implements OnInit {
 
   Delete() {
     this._trService.Delete(this.data.element.ID).subscribe( res => {
-      this.dialogRef.close(1);  
+      this.dialogRef.close(1);
     },
     err => {
       console.log(err);

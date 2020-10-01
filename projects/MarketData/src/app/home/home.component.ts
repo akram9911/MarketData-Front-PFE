@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { MatTableDataSource } from '@angular/material/table';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { MenuNode } from 'src/app/core/ui/models/tree.model';
 import { InternalCurveType } from '../common/enums.enum';
 import { MarketDataJobHistorySearchCriteria } from '../jobs/models/market-data-job-history-criteria.model';
 import { MarketDataJobHistory } from '../jobs/models/market-data-job-history.model';
-import { MatTableDataSource } from '@angular/material';
 import { MarketDataJobsHistoryService } from '../jobs/services/market-data-jobs-history.service';
 
 @Component({

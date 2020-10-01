@@ -7,9 +7,9 @@ import {
   transition,
   animate,
 } from "@angular/animations";
-import { MatDialog } from "@angular/material";
 import { UrlRedirectionService } from "src/app/core/services/url-redirection.service";
 import { PdfDialogComponent } from 'src/app/core/ui/components/pdf-dialog/pdf-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: "app-home",

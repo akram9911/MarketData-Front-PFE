@@ -4,15 +4,6 @@ import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import {
-  MatTableDataSource,
-  PageEvent,
-  MatSnackBar,
-  MatDialog,
-  MatPaginator,
-  MatSort,
-  MatTabGroup
-} from "@angular/material";
 import { Title } from "@angular/platform-browser";
 import { RequestService } from "./services/request.service";
 import { RequestStatusMap } from "src/app/core/models/enums/request-status.enum";
@@ -46,6 +37,12 @@ import * as Strings from "../_helpers/helpers";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { TicketTypeService } from '../ticket-type/services/ticketType.service';
 import { TicketType } from '../ticket-type/models/ticketType.model';
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
+import { MatTabGroup } from '@angular/material/tabs';
 
 @Component({
   selector: "app-request",

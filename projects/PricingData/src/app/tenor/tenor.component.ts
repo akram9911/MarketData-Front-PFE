@@ -1,13 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { Tenor } from "./models/tenor.model";
-import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
-  PageEvent,
-  MatDialog,
-  MatSnackBar
-} from "@angular/material";
 import { TenorService } from "./services/tenor.service";
 import { Title } from "@angular/platform-browser";
 import { HttpHeaders } from "@angular/common/http";
@@ -20,6 +12,11 @@ import { TenorUnitMap } from "src/app/core/models/enums/tenor-units.enum";
 import { ExportType } from 'mat-table-exporter';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-tenor",
@@ -27,7 +24,7 @@ import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
   styleUrls: ["./tenor.component.scss"]
 })
 export class TenorComponent implements OnInit {
-  exportTypes = ExportType 
+  exportTypes = ExportType
 
   //Data Table Props
   listData: MatTableDataSource<Tenor>;

@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { EntityService } from '../../services/entity.service';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { BasicModel } from '../../../common/models/basic-model.model';
 import { Issuer } from '../../../common/models/common-models.model';
 import { EntityType, EntityTypeMap } from 'src/app/core/models/enums/entity-type.enum';

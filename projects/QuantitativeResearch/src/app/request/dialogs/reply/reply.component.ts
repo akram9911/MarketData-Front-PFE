@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject, ViewChild, ElementRef } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ResponseService } from '../../../response/services/response.service';
 import { Response, Action } from '../../../response/models/response.model';
 import { Request } from '../../models/request.model';
@@ -52,7 +52,7 @@ export class ReplyComponent implements OnInit {
   newAttachement: Attachment = null;
   attachments: Attachment[] = [];
   statusList: Status[] = [];
-  
+
   ngOnInit() {
     this.response = new Response();
     this.r = new Request();
@@ -64,9 +64,9 @@ export class ReplyComponent implements OnInit {
       this.count = res.filter(x => x.RequestID === this.data.element.ID).length;
       this.count++;
     });
-    
+
   }
-  
+
   onSelectFile(event) {
     if (event.target.files && event.target.files.length > 0) {
       this.file = event.target.files[0];
@@ -89,7 +89,7 @@ export class ReplyComponent implements OnInit {
         let arr = new Uint8Array(reader.result as ArrayBuffer);
         for (let index = 0; index < arr.length; index++) {
           bytearr.push(arr[index])
-          
+
         }
         this.newAttachement.File = bytearr;
         this.attachments.push(this.newAttachement);
@@ -106,11 +106,11 @@ export class ReplyComponent implements OnInit {
     this.show = false;
    }
   }
-  
+
   onNoClick() {
     this.dialogRef.close();
-  } 
-   
+  }
+
   submit() {
     this.response.Title = "Response " + this.count++;
     this.response.RequestID = this.r.ID;
@@ -119,28 +119,28 @@ export class ReplyComponent implements OnInit {
     this.r.StatusID = this.statusId;
     this.requestDto = new RequestDto(this.r);
 
-    if (this.r.StatusID === this.statusList.filter(y => y.Name === Strings.Resolved).map(y => y.ID)[0] 
-      && (this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Submitted).map(y => y.ID)[0] 
+    if (this.r.StatusID === this.statusList.filter(y => y.Name === Strings.Resolved).map(y => y.ID)[0]
+      && (this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Submitted).map(y => y.ID)[0]
       || this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.InProgress).map(y => y.ID)[0]) ) {
         this.response.action = Action.Resolved;
     }
-    if (this.r.StatusID === this.statusList.filter(y => y.Name === Strings.InProgress).map(y => y.ID)[0] 
+    if (this.r.StatusID === this.statusList.filter(y => y.Name === Strings.InProgress).map(y => y.ID)[0]
       && (this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Submitted).map(y => y.ID)[0])) {
         this.response.action = Action.InProgress;
     }
     if (this.r.StatusID === this.statusList.filter(y => y.Name === Strings.Rejected).map(y => y.ID)[0]
-      && (this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Submitted).map(y => y.ID)[0] 
+      && (this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Submitted).map(y => y.ID)[0]
       || this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.InProgress).map(y => y.ID)[0]) ) {
       this.response.action = Action.Reject;
     }
-    if (this.r.StatusID === this.statusList.filter(y => y.Name === Strings.Open).map(y => y.ID)[0] 
-      && (this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Resolved).map(y => y.ID)[0] 
+    if (this.r.StatusID === this.statusList.filter(y => y.Name === Strings.Open).map(y => y.ID)[0]
+      && (this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Resolved).map(y => y.ID)[0]
       || this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Rejected).map(y => y.ID)[0]) ) {
       this.response.action = Action.Open;
       this.requestDto.AgentID = null;
     }
-    if (this.r.StatusID === this.statusList.filter(y => y.Name === Strings.Closed).map(y => y.ID)[0] 
-      && (this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Submitted).map(y => y.ID)[0] 
+    if (this.r.StatusID === this.statusList.filter(y => y.Name === Strings.Closed).map(y => y.ID)[0]
+      && (this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Submitted).map(y => y.ID)[0]
       || this.data.element.Status.ID ===  this.statusList.filter(y => y.Name === Strings.InProgress).map(y => y.ID)[0]
       || this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Resolved).map(y => y.ID)[0]
       || this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Rejected).map(y => y.ID)[0]) ) {
@@ -154,7 +154,7 @@ export class ReplyComponent implements OnInit {
     }
     this._requestService.Update(this.r.ID, this.requestDto).subscribe(() => {
       this._responseService.Add(this.response).subscribe( res => {
-        this.response.Attachments.forEach(item => { 
+        this.response.Attachments.forEach(item => {
           item.ResponseID = res.ID;
           });
         this._attachmentService.AddAll(this.attachments).subscribe(x => {

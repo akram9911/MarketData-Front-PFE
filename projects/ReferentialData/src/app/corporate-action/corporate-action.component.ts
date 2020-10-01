@@ -1,14 +1,6 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { CorporateAction } from "./models/corporate-action.model";
 import { HttpHeaders } from "@angular/common/http";
-import {
-  MatTableDataSource,
-  MatDialog,
-  MatSnackBar,
-  PageEvent,
-  MatSort,
-  MatPaginator,
-} from "@angular/material";
 import { CorporateActionService } from "./services/corporate-action.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
@@ -35,6 +27,10 @@ import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { FormControl } from "@angular/forms";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
+import { MatDialog } from '@angular/material/dialog';
+import { PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: "app-corporate-action",

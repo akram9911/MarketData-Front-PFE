@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ExportType } from 'mat-table-exporter';
 import { User, ApplicationTypeMap } from './models/user.model';
-import { MatTableDataSource, MatDialog } from '@angular/material';
 import { UserService } from './services/user.service';
 import { Title } from '@angular/platform-browser';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
@@ -10,6 +9,8 @@ import { ClaimsManagementComponent } from './dialogs/claims-management/claims-ma
 import { AddComponent } from './dialogs/add/add.component';
 import { DeleteComponent } from './dialogs/delete/delete.component';
 import { EditComponent } from './dialogs/edit/edit.component';
+import { MatDialog } from '@angular/material/dialog';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'app-users',

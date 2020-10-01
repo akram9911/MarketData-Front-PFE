@@ -13,17 +13,7 @@ import {
   Validators,
   FormControl,
 } from "@angular/forms";
-import { Validation } from "projects/Deals/src/app/common/validation.model";
 import { COMMA, ENTER } from "@angular/cdk/keycodes";
-import {
-  MatChipInputEvent,
-  MatAutocomplete,
-  MatAutocompleteSelectedEvent,
-  MatDialogRef,
-  MAT_DIALOG_DATA,
-  MatTreeFlattener,
-  MatTreeFlatDataSource,
-} from "@angular/material";
 import { CategoryService } from "../../../documentation-categories/services/category.service";
 import { Category } from "../../../documentation-categories/models/category.model";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
@@ -39,10 +29,13 @@ import { DocumentDto } from "../../models/document-dto.model";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { Document } from "../../models/document.model";
 import { FlatTreeControl } from "@angular/cdk/tree";
-import { FlatNode } from "src/app/core/ui/models/tree.model";
 import { AttachmentService } from "../../services/attachment.service";
 import { Attachment } from "../../models/attachment.model";
 import { AttachmentDto } from "../../models/attachment-dto.model";
+import { MatAutocomplete, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
+import { MatChipInputEvent } from '@angular/material/chips';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatTreeFlattener, MatTreeFlatDataSource } from '@angular/material/tree';
 
 declare let tinymce: any;
 

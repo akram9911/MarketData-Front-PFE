@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { BondService } from '../../services/bond.service';
 import { Bond } from '../../models/bond.model';
 import { HomeService } from '../../../home/services/home.service';
@@ -23,7 +23,7 @@ export class DetailsComponent implements OnInit {
 
   ngOnInit() {
     if(this.data.source == "home")
-    {    
+    {
         this._homeService.GetByKplusId(this.data.element.KplusId, "BondDeal").subscribe( res => {
             this.selectedBond = res
           },err => {
@@ -38,7 +38,7 @@ export class DetailsComponent implements OnInit {
       })
     }
     console.log(this.data);
-    
+
   }
   onNoClick(): void {
     this.dialogRef.close();

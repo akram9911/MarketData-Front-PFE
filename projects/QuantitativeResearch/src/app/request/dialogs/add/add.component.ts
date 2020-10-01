@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject, ElementRef, ViewChild } from "@angular/core";
 import { Request } from "../../models/request.model";
 import { RequestService } from "../../services/request.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { RequestTypeService } from '../../../type-request/services/requestType.service';
 import { RequestType } from '../../../type-request/models/requestType.model';
 
@@ -33,7 +33,7 @@ export class AddComponent implements OnInit {
   // the new model to be added
   r: Request = null;
   request: RequestDto;
- 
+
   status: Status[] = [];
   ticketTypes: TicketType[] = [];
   typeRequests: RequestType[] = [];
@@ -74,9 +74,9 @@ export class AddComponent implements OnInit {
     private _statusService: StatusService,
     private _ticketTypeService: TicketTypeService
     ) {}
-  
+
     ngOnInit() {
-      
+
       this.fillAllItemsLists();
       this.r = new Request();
       this.uploadForm = this.formBuilder.group({
@@ -87,23 +87,23 @@ export class AddComponent implements OnInit {
 
     fillAllItemsLists() {
 
-      this._typeRequestService.GetAll().subscribe(res => { 
+      this._typeRequestService.GetAll().subscribe(res => {
         this.typeRequests = res;
       });
 
-      this._projectService.GetAll().subscribe(res => { 
+      this._projectService.GetAll().subscribe(res => {
         this.projects = res;
       });
 
-      this._typeProjectService.GetAll().subscribe(res => { 
+      this._typeProjectService.GetAll().subscribe(res => {
         this.typeProjects = res;
       });
 
-      this._typeResearchService.GetAll().subscribe(res => { 
+      this._typeResearchService.GetAll().subscribe(res => {
         this.typeResearchs = res;
       });
 
-      this._emergencyLevelService.GetAll().subscribe(res => { 
+      this._emergencyLevelService.GetAll().subscribe(res => {
         this.emergencyLevels = res;
       });
 
@@ -122,7 +122,7 @@ export class AddComponent implements OnInit {
         this.newAttachement = new Attachment(this.file.name, this.file.type);
       }
     }
-  
+
     selectFile(): void {
       this.fileInput.nativeElement.click();
     }
@@ -138,7 +138,7 @@ export class AddComponent implements OnInit {
           let arr = new Uint8Array(reader.result as ArrayBuffer);
           for (let index = 0; index < arr.length; index++) {
             bytearr.push(arr[index])
-            
+
           }
           this.newAttachement.File = bytearr
           this.r.Attachments.push(this.newAttachement);
@@ -156,9 +156,9 @@ export class AddComponent implements OnInit {
       this.show = false;
      }
     }
-   
 
-    changeProject() { 
+
+    changeProject() {
       this.selectedProjectTypes = this.typeProjects.map(p => {
         if (p.ProjectID === this.r.ProjectID) {
           return p;
@@ -173,7 +173,7 @@ export class AddComponent implements OnInit {
     onNoClick() {
       this.dialogRef.close();
     }
-  
+
     submit() {
       this.request = new RequestDto(this.r);
       this.request.StatusID = this.status.filter( x => x.Name = Strings.Open).map(y => y.ID)[0];
@@ -181,13 +181,13 @@ export class AddComponent implements OnInit {
       this.request.Attachments = this.r.Attachments;
       this._requestService.Add(this.request).subscribe(
         res => {
-          this.dialogRef.close(1);        
+          this.dialogRef.close(1);
         },
         err => {
           console.log(err);
           this.dialogRef.close(0);
         }
       );
-      
+
 }
 }
