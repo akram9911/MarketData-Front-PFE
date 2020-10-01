@@ -22,6 +22,7 @@ import { ContributorDto } from "./models/contributor-dto.model";
 import { GeneralInfoErrorService } from "./services/general-info-error.service";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
+import { forkJoin } from "rxjs";
 
 @Component({
   selector: "app-home",
@@ -41,101 +42,12 @@ export class HomeComponent extends TerminateComponent implements OnInit {
     super();
   }
 
+  isLoadingResults = false;
+  error;
+
   bondCount = 0;
   ostCount = 0;
   equityCount = 0;
-
-  data = [
-    {
-      name: "Puttable",
-      series: [
-        {
-          name: "Oui",
-          value: 15,
-          extra: {
-            code: "de",
-          },
-        },
-        {
-          name: "Non",
-          value: 2,
-          extra: {
-            code: "de",
-          },
-        },
-      ],
-    },
-    {
-      name: "Validée",
-      series: [
-        {
-          name: "Oui",
-          value: 23,
-          extra: {
-            code: "us",
-          },
-        },
-        {
-          name: "Non",
-          value: 1,
-          extra: {
-            code: "us",
-          },
-        },
-      ],
-    },
-    {
-      name: "Perpetuel",
-      series: [
-        {
-          name: "Oui",
-          value: 23,
-          extra: {
-            code: "fr",
-          },
-        },
-        {
-          name: "Non",
-          value: 17,
-          extra: {
-            code: "fr",
-          },
-        },
-      ],
-    },
-    {
-      name: "Taux variable",
-      series: [
-        {
-          name: "Oui",
-          value: 22,
-          extra: {
-            code: "uk",
-          },
-        },
-        {
-          name: "Non",
-          value: 4,
-          extra: {
-            code: "uk",
-          },
-        },
-      ],
-    },
-  ];
-
-  view: any[] = [700, 400];
-
-  // options
-  showXAxis = true;
-  showYAxis = true;
-  gradient = false;
-  showLegend = true;
-  showXAxisLabel = false;
-
-  colorScheme = {
-    domain: ["#5AA454", "#A10A28", "#C7B42C", "#AAAAAA"],
-  };
 
   lastBonds: MatTableDataSource<Bond>;
   bondCols = [
@@ -170,61 +82,64 @@ export class HomeComponent extends TerminateComponent implements OnInit {
   }
 
   fillLists() {
-    this._bondService
-      .GetPagedList(1, 5)
+    this.isLoadingResults = true;
+    forkJoin([
+      this._bondService.GetPagedList(1, 5).pipe(takeUntil(this._destroyed$)),
+      this._equityservice.GetPagedList(1, 5).pipe(takeUntil(this._destroyed$)),
+      this.generalInfoService.GetMajorStats(),
+    ])
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.lastBonds = new MatTableDataSource(res.body);
-      });
-    this._equityservice
-      .GetPagedList(1, 5)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.lastEquities = new MatTableDataSource(res.body);
-      });
+      .subscribe(
+        (res) => {
+          this.lastBonds = new MatTableDataSource(res[0].body);
+          this.lastEquities = new MatTableDataSource(res[1].body);
+          this.majorStats = res[2];
+        },
+        (err) => {
+          this.error = err;
+        },
+        () => {
+          this.isLoadingResults = false;
+        }
+      );
 
-    this.generalInfoService
-      .GetMajorStats()
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.majorStats = res;
-      });
-
-    this.generalInfoService
-      .GetTopContributors(
-        new ContributorDto({
-          Instrument: ["CorporateAction"],
-          Operation: ["INSERT"],
-          startDate: "20200818T000000",
-          endDate: "20200819T000000",
-          NumberOfOutputUsers: 5,
-        })
-      )
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        console.log(res);
-      });
+    // this.generalInfoService
+    //   .GetTopContributors(
+    //     new ContributorDto({
+    //       Instrument: ["CorporateAction"],
+    //       Operation: ["INSERT"],
+    //       startDate: "20200818T000000",
+    //       endDate: "20200819T000000",
+    //       NumberOfOutputUsers: 5,
+    //     })
+    //   )
+    //   .pipe(takeUntil(this._destroyed$))
+    //   .subscribe((res) => {
+    //     console.log(res);
+    //   });
   }
 
   initCounts() {
-    this._bondService
-      .Count()
+    this.isLoadingResults = true;
+    forkJoin([
+      this._bondService.Count(),
+      this._equityservice.Count(),
+      this._ostService.Count(),
+    ])
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.bondCount = res;
-      });
-    this._equityservice
-      .Count()
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.equityCount = res;
-      });
-    this._ostService
-      .Count()
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.ostCount = res;
-      });
+      .subscribe(
+        (res) => {
+          this.bondCount = res[0];
+          this.equityCount = res[1];
+          this.ostCount = res[2];
+        },
+        (err) => {
+          this.error = err;
+        },
+        () => {
+          this.isLoadingResults = false;
+        }
+      );
   }
 
   /**
