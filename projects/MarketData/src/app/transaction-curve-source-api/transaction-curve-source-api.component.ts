@@ -5,73 +5,40 @@ import { AddComponent } from './dialogs/add/add.component';
 import { DeleteComponent } from './dialogs/delete/delete.component';
 import { EditComponent } from './dialogs/edit/edit.component';
 import { AuditComponent } from './dialogs/audit/audit.component';
-import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog } from '@angular/material';
+import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog, MatSnackBar } from '@angular/material';
 import { ExportType } from 'mat-table-exporter';
 import { Title } from '@angular/platform-browser';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { HttpHeaders } from '@angular/common/http';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
+import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
 
 @Component({
   selector: 'app-transaction-curve-source-api',
   templateUrl: './transaction-curve-source-api.component.html',
   styleUrls: ['./transaction-curve-source-api.component.scss']
 })
-export class TransactionCurveSourceApiComponent implements OnInit {
-
-  title = "Transaction Curve Source API";
-  /**
-   * Mat Table DataSource
-   */
-  listData: MatTableDataSource<TransactionCurveSourceApi>;
-  /**
-   * Spinner running boolean flag
-   */
-  isLoadingResults: boolean = true;
-  /**
-   * Empty data boolean flag
-   */
-  isEmptyResults: boolean = false;
-  /**
-   * Displayed columns in the MAT Table
-   */
-  displayedColumns: string[] = [
-    "Type",
-    "SourceApi",
-    "Operations"
-  ];
-
-  /**
-   * Paginator view child
-   */
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  /**
-   * Sort view child
-   */
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  length = 0;
-  pageSize = 100;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
-
-
-  /**
-   * Exporter Enum --PROD ISSUE
-   */
-  exportTypes = ExportType
-
+export class TransactionCurveSourceApiComponent extends BasicCRUDComponent {
 
   constructor(
     private _curveSourceService : CruveSourceApiService,
-    private titleService: Title,
     private dialog: MatDialog,
     private _sss : SidebarStateService,
-  ) {}
+    private snackBarNotification: MatSnackBar,
+    private titleService: Title
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification);
+    this.title = "Transaction Curve Source API";
+    this.displayedColumns = [
+      "Type",
+      "SourceApi",
+      "Operations"
+    ];
+  }
 
   ngOnInit() {
-    this.titleService.setTitle("CDG Capital - " + this.title);
+    super.ngOnInit();
     this.getPagedList(null);
-    this._sss.setIsNavDisabled(false)
   }
 
   /**
@@ -91,7 +58,7 @@ export class TransactionCurveSourceApiComponent implements OnInit {
           this.listData = new MatTableDataSource(response.body);
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
-          this.updateLength(response.headers);
+          this.updateLength(response.headers, this._curveSourceService);
         },
         err => {
           this.listData = new MatTableDataSource([]);
@@ -100,30 +67,6 @@ export class TransactionCurveSourceApiComponent implements OnInit {
         }
       );
     return event;
-  }
-
-  /**
-   * update the count of the total list (for pagination usage)
-   * @param headers
-   */
-  private updateLength(headers: HttpHeaders) {
-    if (headers.has("X-Total-Count-Found")) {
-      this.length = Number(headers.get("X-Total-Count-Found"));
-    } else {
-      this._curveSourceService.GetAll().subscribe(data => {
-        this.length = data.length;
-      });
-    }
-  }
-
-  /**
-   * Update the pagination current index
-   */
-  private pageIndex(): number {
-    if (this.paginator.pageIndex != null) {
-      return this.paginator.pageIndex + 1;
-    }
-    return 1;
   }
 
   Add() {

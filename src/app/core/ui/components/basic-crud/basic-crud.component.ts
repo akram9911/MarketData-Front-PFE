@@ -49,6 +49,7 @@ export class BasicCRUDComponent extends TerminateComponent implements OnInit, On
   pageEvent: PageEvent;
 
   expanded: boolean = false;
+  graphExpanded: boolean = false;
   /**
    * Exporter Enum --PROD ISSUE
    */

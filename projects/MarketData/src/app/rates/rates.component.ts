@@ -9,7 +9,7 @@ import {
   MatPaginator,
   MatSort,
   PageEvent,
-  MatDialog,
+  MatDialog, MatSnackBar
 } from "@angular/material";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { ExportType } from "mat-table-exporter";
@@ -28,6 +28,8 @@ import { EndOfDayService } from "../common/services/endofday.service";
 import { EndOfDay } from "../common/models/endofday.model";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 import { DetailsComponent } from "./dialogs/details/details.component";
+import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
+import { Title } from '@angular/platform-browser';
 
 export const SNAP_TIME_VALUES = [
   "00:00:00",
@@ -132,7 +134,8 @@ export const FIXING_ENDOFDAY_COLUMNS = [
   templateUrl: "./rates.component.html",
   styleUrls: ["./rates.component.scss"],
 })
-export class RatesComponent implements OnInit {
+export class RatesComponent extends BasicCRUDComponent{
+
   selectedCurve: number;
   chainRics: Curve[] = [];
   fixings: Fixing[] = [];
@@ -145,44 +148,6 @@ export class RatesComponent implements OnInit {
 
   CURVES = InternalCurveType;
 
-  title = "";
-  /**
-   * Mat Table DataSource
-   */
-  listData: MatTableDataSource<IntraDay | TransactionCurve | Fixing | EndOfDay>;
-  /**
-   * Spinner running boolean flag
-   */
-  isLoadingResults: boolean = false;
-  /**
-   * Empty data boolean flag
-   */
-  isEmptyResults: boolean = false;
-  /**
-   * Displayed columns in the MAT Table
-   */
-  displayedColumns: string[] = INTRADAY_COLUMNS;
-
-  expanded = true;
-  graphExpanded = false;
-
-  /**
-   * Paginator view child
-   */
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  /**
-   * Sort view child
-   */
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  length = 0;
-  pageSize = DEFAULT_PAGE_SIZE;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
-
-  /**
-   * Exporter Enum --PROD ISSUE
-   */
-  exportTypes = ExportType;
 
   constructor(
     private _route: ActivatedRoute,
@@ -190,12 +155,18 @@ export class RatesComponent implements OnInit {
     private _fixingService: FixingService,
     private _rateService: RateService,
     private _sss: SidebarStateService,
-    private dialog: MatDialog
-  ) {}
-
-  ngOnInit() {
+    private dialog: MatDialog,
+    private snackBarNotification: MatSnackBar,
+    private titleService: Title
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification);
+    this.title = "Rates";
+    this.displayedColumns = INTRADAY_COLUMNS;
     this.criteria = new CurveSearchCriteria();
-    this._sss.setIsNavDisabled(false);
+  }
+
+  ngOnInit() : void{
+    super.ngOnInit();
     this._route.params.subscribe((res) => {
       this.selectedCurve = +res.curveType;
       this.title = "Rates - " + InternalCurveTypeMap.get(this.selectedCurve);
@@ -245,6 +216,10 @@ export class RatesComponent implements OnInit {
       this._fixingService.GetAll().subscribe((res) => {
         this.fixings = res;
         this.initSearchCriteria();
+      },err => {
+
+      },() => {
+        this.isLoadingResults = false
       });
     } else {
       this._curveService.GetPagedList(1, 9999).subscribe((res) => {
@@ -256,6 +231,10 @@ export class RatesComponent implements OnInit {
           )
           .filter((x) => x != null);
         this.initSearchCriteria();
+      },err => {
+
+      }, () => {
+        this.isLoadingResults = false
       });
     }
   }
