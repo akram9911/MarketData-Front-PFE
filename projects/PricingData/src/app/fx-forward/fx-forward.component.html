@@ -23,7 +23,7 @@
       mat-fab
       class="add-button"
       matTooltip="Analytics"
-      (click)="ToggleGraph()"
+      (click)="graphExpanded = !graphExpanded"
     >
       <mat-icon>timeline</mat-icon>
     </button>
@@ -171,7 +171,7 @@
           mat-flat-button
           class="float-right"
           color="primary"
-          (click)="Search(null)"
+          (click)="applySearchCriteria()"
         >
           <mat-icon>search</mat-icon> Search
         </button>
@@ -181,13 +181,12 @@
   </mat-accordion>
 
   <mat-accordion>
-    <mat-expansion-panel [(expanded)]="GExpanded" class="expansion-area">
+    <mat-expansion-panel [(expanded)]="graphExpanded" class="expansion-area">
       <div class="row justify-content-md-center">
         <div class="col col-10">
-          <div *ngIf="series.length > 0">
+          <div *ngIf="series.length > 0" style="height: 100%;">
             <h4 class="chart-header">Fx Forward Analysis</h4>
             <ngx-charts-line-chart
-              [view]="view"
               [results]="series"
               [gradient]="gradient"
               [xAxis]="xAxis"
@@ -309,7 +308,7 @@
       [length]="length"
       [pageSize]="pageSize"
       [pageSizeOptions]="pageSizeOptions"
-      (page)="pageEvent = Search($event)"
+      (page)="pageEvent = getPagedList($event)"
       showFirstLastButtons
     ></mat-paginator>
   </div>

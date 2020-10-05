@@ -267,7 +267,7 @@ export class HomeComponent implements OnInit {
   populateFxForwardData() {
     this.fxfRateData = [];
     this._fxService
-      .GetCurrencyPagedList(
+      .GetPagedList(
         1,
         1,
         this.currencyCombo.CC1,

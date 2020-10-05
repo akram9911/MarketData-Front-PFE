@@ -22,35 +22,19 @@ import { ExportType } from "mat-table-exporter";
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { FxForwardSearchCriteria } from "./models/search/fxforward-search-criteria.model";
+import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
+import * as Titles from "../../../../../src/app/core/common/strings";
+
 
 @Component({
   selector: "app-fx-forward",
   templateUrl: "./fx-forward.component.html",
   styleUrls: ["./fx-forward.component.scss"]
 })
-export class FxForwardComponent implements OnInit {
-  exportTypes = ExportType;
+export class FxForwardComponent extends BasicCRUDComponent {
 
-  //Data Table Props
-  listData: MatTableDataSource<FXForward>;
-  isLoadingResults: boolean = false;
-  isEmptyResults: boolean = false;
-  displayedColumns: string[] = [
-    "MaturityDate",
-    "Rate",
-    "TradeDate",
-    "CreatedOn",
-    "Operations"
-  ];
+
   data: FXForward[] = [];
-
-  //Pagination & Sort
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  length = 0;
-  pageSize = DEFAULT_PAGE_SIZE;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
 
   //Currency Selections
   CC1: Currency;
@@ -76,7 +60,6 @@ export class FxForwardComponent implements OnInit {
   searchCriteria: FxForwardSearchCriteria;
 
   //Graph Props
-  GExpanded: boolean = false;
   gradient = true;
   xAxis = true;
   yAxis = true;
@@ -92,7 +75,6 @@ export class FxForwardComponent implements OnInit {
 
   xtickformat = GraphHelpers.xTickDateFormat;
 
-  expanded: boolean = true;
 
   /**
    * Fx Forward Component constructor
@@ -105,83 +87,88 @@ export class FxForwardComponent implements OnInit {
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
     private _sss: SidebarStateService
-  ) {}
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification);
+    this.title = Titles.fxforwardTitle;
+    this.displayedColumns = [
+      "MaturityDate",
+      "Rate",
+      "TradeDate",
+      "CreatedOn",
+      "Operations"
+    ];
+    this.searchCriteria = new FxForwardSearchCriteria();
+  }
 
   ngOnInit() {
-    this.searchCriteria = new FxForwardSearchCriteria();
-    this._sss.setIsNavDisabled(false);
-    this.titleService.setTitle("CDG Capital - Fx Forward");
+    super.ngOnInit();
     this.currencyCombo = this.COMBOS[0];
-    this.Search(null);
+    this.getPagedList(null);
   }
 
-  /**
-   * Get paginated result set of FxForward based on the selected currency combo.
-   * @param event
-   */
-  Search(event?: PageEvent) {
-    if (this.currencyCombo != null) {
-      this.isLoadingResults = true;
-      if (event != null) {
-        this.pageSize = event.pageSize;
-      }
-      this.searchCriteria.ccy1 = this.currencyCombo.CC1
-      this.searchCriteria.ccy2 = this.currencyCombo.CC2
-      this.searchCriteria.pageNo = this.pageIndex()
-      this.searchCriteria.pageSize = this.pageSize
+  getPagedList(event?: PageEvent) {
+    this.isLoadingResults = true;
+    if (event != null) this.pageSize = event.pageSize;
+    this._fxforwardService
+      .GetPagedList(this.pageIndex(), this.pageSize, this.currencyCombo.CC1,this.currencyCombo.CC2)
+      .subscribe(
+        (response) => {
+          this.isEmptyResults = false;
 
-      this._fxforwardService
-        .SearchCurrency(
-          this.searchCriteria
-        )
-        .subscribe(
-          response => {
-            this.isEmptyResults = false;
-            this.listData = new MatTableDataSource(response);
-            this.data = response;
-            this.listData.sort = this.sort;
-            this.isLoadingResults = false;
-            this.updateLength()
-            this.generateGraphData();
-          },
-          err => {
-            this.listData = new MatTableDataSource([]);
-            this.data = [];
-            this.generateGraphData();
-            this.isEmptyResults = true;
-            this.isLoadingResults = false;
-          }
-        );
-      return event;
-    }
+          this.listData = new MatTableDataSource(response.body);
+          this.data = response.body;
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+          this.updateLength(response.headers, this._fxforwardService);
+          this.generateGraphData();
+        },
+        (err) => {
+          this.listData = new MatTableDataSource([]);
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
+    return event;
   }
 
-  /**
-   * update the count of the total list (for pagination usage)
-   * @param headers
-   */
-  private updateLength() {
-    this.searchCriteria.pageNo = null
-    this.searchCriteria.pageSize = null
-      this._fxforwardService.SearchCurrency( this.searchCriteria).subscribe(data => {
-        this.length = data.length;
-      });
-  }
 
-  /**
-   * Update the pagination current index
-   */
-  private pageIndex(): number {
-    if (this.paginator.pageIndex != null) return this.paginator.pageIndex + 1;
-    return 1;
-  }
+  // Search(event?: PageEvent) {
+  //   if (this.currencyCombo != null) {
+  //     this.isLoadingResults = true;
+  //     if (event != null) {
+  //       this.pageSize = event.pageSize;
+  //     }
+  //     this.searchCriteria.ccy1 = this.currencyCombo.CC1
+  //     this.searchCriteria.ccy2 = this.currencyCombo.CC2
+  //     this.searchCriteria.pageNo = this.pageIndex()
+  //     this.searchCriteria.pageSize = this.pageSize
 
-  /**
-   * Toggle the collapsible container of the graph
-   */
-  ToggleGraph() {
-    this.GExpanded = !this.GExpanded;
-  }
+  //     this._fxforwardService
+  //       .SearchCurrency(
+  //         this.searchCriteria
+  //       )
+  //       .subscribe(
+  //         response => {
+  //           this.isEmptyResults = false;
+  //           this.listData = new MatTableDataSource(response);
+  //           this.data = response;
+  //           this.listData.sort = this.sort;
+  //           this.isLoadingResults = false;
+  //           this.generateGraphData();
+  //           this.length = response.length
+
+  //         },
+  //         err => {
+  //           this.listData = new MatTableDataSource([]);
+  //           this.data = [];
+  //           this.generateGraphData();
+  //           this.isEmptyResults = true;
+  //           this.isLoadingResults = false;
+  //         }
+  //       );
+  //     return event;
+  //   }
+  // }
 
   /**
    * Generate graph series from the result data
@@ -253,7 +240,7 @@ export class FxForwardComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {
-        this.Search(null);
+        this.getPagedList(null);
       }
     });
   }
@@ -269,7 +256,7 @@ export class FxForwardComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {
-        this.Search(null);
+        this.getPagedList(null);
         this.showNotification("Fx Forward restored");
       }
     });
@@ -287,7 +274,7 @@ export class FxForwardComponent implements OnInit {
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {
-        this.Search(null);
+        this.getPagedList(null);
         this.showNotification("Fx Forward edited");
       }
     });
@@ -304,7 +291,7 @@ export class FxForwardComponent implements OnInit {
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {
-        this.Search(null);
+        this.getPagedList(null);
         this.showNotification("Fx Forward deleted");
       }
     });
@@ -321,7 +308,7 @@ export class FxForwardComponent implements OnInit {
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {
-        this.Search(null);
+        this.getPagedList(null);
         this.showNotification("Fx Forward added");
       } else if (result == 0) {
         this.showNotification("An error occured !");

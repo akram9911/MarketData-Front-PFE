@@ -12,7 +12,7 @@ import {
   MatPaginator,
   MatTableDataSource,
   MatDialog,
-  MatSnackBar
+  MatSnackBar,
 } from "@angular/material";
 import { HttpHeaders } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
@@ -24,15 +24,16 @@ import { filter } from "rxjs/operators";
 import { Title } from "@angular/platform-browser";
 import { formatDate, registerLocaleData } from "@angular/common";
 import * as _ from "lodash";
-
+import * as Titles from "../../../../../src/app/core/common/strings";
 import Localfr from "@angular/common/locales/fr";
 import { Currency, CurrencyMap } from "src/app/core/models/enums/currency.enum";
 import { element } from "protractor";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 import { ExportType } from "mat-table-exporter";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { FundingCurveSearchCriteria } from "./models/search/fundingcurve-search-criteria.model";
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 registerLocaleData(Localfr, "fr");
 
 /**
@@ -41,39 +42,17 @@ registerLocaleData(Localfr, "fr");
 @Component({
   selector: "app-funding-curve",
   templateUrl: "./funding-curve.component.html",
-  styleUrls: ["./funding-curve.component.scss"]
+  styleUrls: ["./funding-curve.component.scss"],
 })
-export class FundingCurveComponent implements OnInit {
-  exportTypes = ExportType;
+export class FundingCurveComponent extends BasicCRUDComponent {
   currency: Currency = Currency.EUR;
   currencies = Currency;
   currenciesMap = CurrencyMap;
   _fundingCurveService;
-  isLoadingResults: boolean = false;
-  isEmptyResults: boolean = false;
-  displayedColumns: string[] = [
-    "MaturityDate",
-    "Rate",
-    "DiscountFactor",
-    "TradeDate",
-    "CreatedOn",
-    "Operations"
-  ];
-  listData: MatTableDataSource<any>;
+
   data: any[] = [];
 
   searchCriteria: FundingCurveSearchCriteria;
-
-  //Pagination and Sort Vars
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  // MatPaginator
-  length = 0;
-  pageSize = DEFAULT_PAGE_SIZE;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
-  expanded: boolean = true;
-  GExpanded: boolean = false;
 
   // NGX Graph options
   gradient = true;
@@ -81,9 +60,8 @@ export class FundingCurveComponent implements OnInit {
   yAxis = true;
   grdient = true;
   timeline = true;
-  view: any[] = [1300, 300];
   colorScheme = {
-    domain: ["#106d60"]
+    domain: ["#106d60"],
   };
   xAxisTicks = [];
   series: any[] = [];
@@ -107,12 +85,22 @@ export class FundingCurveComponent implements OnInit {
     private _fcserviceaed: FundingCurveAEDService,
     private _fcservicejpy: FundingCurveJPYService,
     private _sss: SidebarStateService
-  ) {}
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification);
+    this.title = Titles.fundingCurveTitle;
+    this.displayedColumns = [
+      "MaturityDate",
+      "Rate",
+      "DiscountFactor",
+      "TradeDate",
+      "CreatedOn",
+      "Operations",
+    ];
+    this.searchCriteria = new FundingCurveSearchCriteria();
+  }
 
   ngOnInit() {
-    this.searchCriteria = new FundingCurveSearchCriteria();
-    this._sss.setIsNavDisabled(false);
-    this.titleService.setTitle("CDG Capital - Pricing Data");
+    super.ngOnInit();
     this.getFundingService();
     this.getPagedList(null);
   }
@@ -124,7 +112,7 @@ export class FundingCurveComponent implements OnInit {
       "DiscountFactor",
       "TradeDate",
       "CreatedOn",
-      "Operations"
+      "Operations",
     ];
     this.SeriesDisabled = false;
 
@@ -136,7 +124,7 @@ export class FundingCurveComponent implements OnInit {
           "Rate",
           "TradeDate",
           "CreatedOn",
-          "Operations"
+          "Operations",
         ];
         this.SeriesDisabled = true;
         break;
@@ -183,18 +171,18 @@ export class FundingCurveComponent implements OnInit {
     this._fundingCurveService
       .GetPagedList(this.pageIndex(), this.pageSize)
       .subscribe(
-        response => {
+        (response) => {
           this.isEmptyResults = false;
 
           this.listData = new MatTableDataSource(response.body);
           this.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
-          this.updateLength();
+          this.updateLength(response.headers, this._fundingCurveService);
           this.generateGraphData();
           this.ToggleSeries(false);
         },
-        err => {
+        (err) => {
           this.listData = new MatTableDataSource([]);
           this.isEmptyResults = true;
           this.isLoadingResults = false;
@@ -203,26 +191,6 @@ export class FundingCurveComponent implements OnInit {
     return event;
   }
 
-  private updateLength() {
-    this.searchCriteria.pageNo = null;
-    this.searchCriteria.pageSize = null;
-    this._fundingCurveService.Search(this.searchCriteria).subscribe(data => {
-      this.length = data.length;
-    });
-  }
-
-  private pageIndex(): number {
-    if (this.paginator.pageIndex != null) return this.paginator.pageIndex + 1;
-    return 1;
-  }
-
-  //Toggle functions
-  ToggleFilterExpansion() {
-    this.expanded = !this.expanded;
-  }
-  ToggleGraph() {
-    this.GExpanded = !this.GExpanded;
-  }
   ToggleSeries(toggle: boolean = true) {
     if (toggle) {
       this.SelectedSeries =
@@ -233,8 +201,8 @@ export class FundingCurveComponent implements OnInit {
       this.series = [
         {
           name: this.SelectedSeries,
-          series: this.rateData
-        }
+          series: this.rateData,
+        },
       ];
       return;
     }
@@ -242,15 +210,15 @@ export class FundingCurveComponent implements OnInit {
       this.series = [
         {
           name: this.SelectedSeries,
-          series: this.rateData
-        }
+          series: this.rateData,
+        },
       ];
     } else {
       this.series = [
         {
           name: this.SelectedSeries,
-          series: this.discountFactorData
-        }
+          series: this.discountFactorData,
+        },
       ];
     }
   }
@@ -264,18 +232,18 @@ export class FundingCurveComponent implements OnInit {
       10,
       "MaturityDate"
     );
-    this.data.forEach(element => {
+    this.data.forEach((element) => {
       this.rateData.push({
         //name : formatDate(element.MaturityDate,'short','fr'),
         name: Date.parse(element.MaturityDate),
         value: element.Rate,
-        data: element
+        data: element,
       });
       this.discountFactorData.push({
         //name : formatDate(element.MaturityDate,'short','fr'),
         name: Date.parse(element.MaturityDate),
         value: element.DiscountFactor,
-        data: element
+        data: element,
       });
     });
   }
@@ -290,24 +258,25 @@ export class FundingCurveComponent implements OnInit {
     this.searchCriteria.pageNo = this.pageIndex();
     this.searchCriteria.pageSize = this.pageSize;
     this._fundingCurveService.Search(this.searchCriteria).subscribe(
-      result => {
+      (result) => {
         this.listData = new MatTableDataSource(result);
         this.data = result;
         this.listData.sort = this.sort;
         this.pageSize = result.length;
-        this.updateLength();
         this.isLoadingResults = false;
         this.isEmptyResults = false;
         this.generateGraphData();
         this.ToggleSeries(false);
+        this.updateLength(result.headers, this._fundingCurveService);
+
       },
-      err => {
+      (err) => {
         this.isLoadingResults = false;
         this.listData = new MatTableDataSource([]);
         this.isEmptyResults = true;
       }
     );
-    return event
+    return event;
   }
 
   @HostListener("window:resize", ["$event"])
@@ -322,7 +291,7 @@ export class FundingCurveComponent implements OnInit {
             "MaturityDate",
             "Rate",
             "DiscountFactor",
-            "Operations"
+            "Operations",
           ];
           break;
       }
@@ -334,7 +303,7 @@ export class FundingCurveComponent implements OnInit {
             "Rate",
             "TradeDate",
             "CreatedOn",
-            "Operations"
+            "Operations",
           ];
           break;
         default:
@@ -344,7 +313,7 @@ export class FundingCurveComponent implements OnInit {
             "DiscountFactor",
             "TradeDate",
             "CreatedOn",
-            "Operations"
+            "Operations",
           ];
           break;
       }
@@ -357,12 +326,12 @@ export class FundingCurveComponent implements OnInit {
       data: {
         element: element,
         currency: this.currency,
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
-      width: "40%"
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.Search(null);
       }
@@ -373,12 +342,12 @@ export class FundingCurveComponent implements OnInit {
     const dialogRef = this.dialog.open(AuditComponent, {
       data: {
         element: element,
-        currency: this.currency
+        currency: this.currency,
       },
-      width: "80%"
+      width: "80%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.Search(null);
         this.showNotification("Funding Curve restored");
@@ -394,15 +363,15 @@ export class FundingCurveComponent implements OnInit {
           DiscountFactor: element.DiscountFactor,
           TradeDate: element.TradeDate,
           MaturityDate: element.MaturityDate,
-          Rate: element.Rate
+          Rate: element.Rate,
         },
         currency: this.currency,
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.Search(null);
         this.showNotification("Funding Curve edited");
@@ -414,12 +383,12 @@ export class FundingCurveComponent implements OnInit {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
         element: element,
-        currency: this.currency
+        currency: this.currency,
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.Search(null);
         this.showNotification("Funding Curve deleted");
@@ -431,12 +400,12 @@ export class FundingCurveComponent implements OnInit {
     const dialogRef = this.dialog.open(AddComponent, {
       data: {
         currency: this.currency,
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.Search(null);
         this.showNotification("Funding Curve added");
@@ -449,7 +418,7 @@ export class FundingCurveComponent implements OnInit {
   //Toast
   showNotification(message) {
     this.snackBarNotification.open(message, "Ok", {
-      duration: 3000
+      duration: 3000,
     });
   }
 }

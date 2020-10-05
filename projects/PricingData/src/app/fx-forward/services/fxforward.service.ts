@@ -41,19 +41,6 @@ export class FxforwardService extends ApiService<FXForward> {
 
   public GetPagedList(
     pageNo: number,
-    pageSize: number
-  ): Observable<HttpResponse<FXForward[]>> {
-    return super.getPagedList(
-      Routes.api_fxforward_prefix +
-        "?pageNo=" +
-        pageNo +
-        "&pageSize=" +
-        pageSize
-    );
-  }
-
-  public GetCurrencyPagedList(
-    pageNo: number,
     pageSize: number,
     ccy1: Currency,
     ccy2: Currency

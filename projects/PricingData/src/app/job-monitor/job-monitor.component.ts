@@ -6,7 +6,7 @@ import {
   MatPaginator,
   MatSort,
   MatTableDataSource,
-  MatDialog
+  MatDialog, MatSnackBar
 } from "@angular/material";
 import * as moment from "moment";
 import { HistoryComponent } from "./dialogs/history/history.component";
@@ -15,47 +15,49 @@ import { PricingDataJob } from "./models/job.model";
 import { RescheduleComponent } from "./dialogs/reschedule/reschedule.component";
 import { DetailsComponent } from './dialogs/details/details.component';
 import { PricingDataManualQuery } from './services/models/pricing-data-manual-query.model';
+import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
+import * as Titles from "../../../../../src/app/core/common/strings";
+
 
 @Component({
   selector: "app-job-monitor",
   templateUrl: "./job-monitor.component.html",
   styleUrls: ["./job-monitor.component.scss"]
 })
-export class JobMonitorComponent implements OnInit {
-  //Data Table Props
-  listData: MatTableDataSource<PricingDataJob>;
-  isLoadingResults: boolean = true;
-  isEmptyResults: boolean = false;
-  displayedColumns: string[] = [
-    "EndUserFriendlyName",
-    "LastRunDate",
-    "IsRunning",
-    "IsScheduled",
-    "Operations"
-  ];
-  errors
+export class JobMonitorComponent extends BasicCRUDComponent {
 
-  // Sort
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
+  errors
 
   constructor(
     private _jobService: JobService,
     private titleService: Title,
     private dialog: MatDialog,
-    private _sss: SidebarStateService
-  ) {}
+    private _sss: SidebarStateService,
+    private snackBarNotification: MatSnackBar,
+
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification);
+    this.title = Titles.jobsTitle;
+    this.displayedColumns = [
+      "EndUserFriendlyName",
+      "LastRunDate",
+      "IsRunning",
+      "IsScheduled",
+      "Operations"
+    ];
+    this.IsPagedComponent = false;
+  }
 
   ngOnInit() {
-    this._sss.setIsNavDisabled(false);
-    this.titleService.setTitle("CDG Capital - BAM Curve");
-    this.getPagedList(null);
+    super.ngOnInit();
+    this.getAll();
   }
 
   /**
    * Get paginated result set of BAM Curve.
    * @param event
    */
-  getPagedList(event?: PageEvent) {
+  getAll() {
     this.isLoadingResults = true;
 
     this._jobService.GetAll().subscribe(
@@ -71,7 +73,6 @@ export class JobMonitorComponent implements OnInit {
         this.isLoadingResults = false;
       }
     );
-    return event;
   }
 
   History(element: PricingDataJob) {
@@ -84,7 +85,7 @@ export class JobMonitorComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {
-        this.getPagedList(null);
+        this.getAll();
       }
     });
   }
@@ -95,8 +96,8 @@ export class JobMonitorComponent implements OnInit {
     query.isImmediate = true
     query.executionDateTime = new Date()
     this._jobService.RunManually(query).subscribe(res => {
-      this.getPagedList(null)
-      setTimeout(() => ( this.getPagedList(null) ),60000);
+      this.getAll()
+      setTimeout(() => ( this.getAll() ),60000);
     },err => {
       this.errors = err
     })
@@ -112,7 +113,7 @@ export class JobMonitorComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {
-        this.getPagedList(null);
+        this.getAll();
       }
     });
   }
@@ -127,7 +128,7 @@ export class JobMonitorComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {
-        this.getPagedList(null);
+        this.getAll();
       }
     });
   }

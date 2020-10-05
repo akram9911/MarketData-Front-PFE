@@ -123,7 +123,7 @@ export class BondComponent extends BasicCRUDComponent {
           this.listData = new MatTableDataSource(
             response.body.sort((i1, i2) => (i1.ID > i2.ID ? 1 : -1))
           );
-          this.updateLength(response.headers);
+          this.updateLength(response.headers,this._rateService);
           this.isLoadingResults = false;
         },
         (err) => {
@@ -135,23 +135,6 @@ export class BondComponent extends BasicCRUDComponent {
       return event;
   }
 
-  updateLength(headers: HttpHeaders) {
-    if (headers.has("X-Total-Count-Found")) {
-      this.length = Number(headers.get("X-Total-Count-Found"));
-    } else {
-      return 100;
-    }
-  }
-
-  /**
-   * Update the pagination current index
-   */
-  pageIndex(): number {
-    if (this.paginator.pageIndex != null) {
-      return this.paginator.pageIndex + 1;
-    }
-    return 1;
-  }
 
   /**
    * Details Dialog

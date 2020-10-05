@@ -6,7 +6,7 @@ import {
   MatSort,
   PageEvent,
   MatDialog,
-  MatSnackBar
+  MatSnackBar,
 } from "@angular/material";
 import { CompoundingMap } from "src/app/core/models/enums/compounding.enum";
 import { CurveTableMap } from "src/app/core/models/enums/curve-table.enum";
@@ -19,40 +19,18 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { filter } from "rxjs/operators";
-import { ExportType } from 'mat-table-exporter';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
+import { ExportType } from "mat-table-exporter";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import * as Titles from "../../../../../src/app/core/common/strings";
 
 @Component({
   selector: "app-tenor-config",
   templateUrl: "./tenor-config.component.html",
-  styleUrls: ["./tenor-config.component.scss"]
+  styleUrls: ["./tenor-config.component.scss"],
 })
-export class TenorConfigComponent implements OnInit {
-  exportTypes = ExportType 
-
-  //Data Table Props
-  listData: MatTableDataSource<TenorConfig>;
-  isLoadingResults: boolean = true;
-  isEmptyResults: boolean = false;
-  displayedColumns: string[] = [
-    "CurveTable",
-    "Compounding",
-    "DefaultSpread",
-    "CreatedOn",
-    "Operations"
-  ];
-
-  //Pagination & Sort
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  length = 0;
-  pageSize = DEFAULT_PAGE_SIZE;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
-
-  expanded: boolean = false;
-
+export class TenorConfigComponent extends BasicCRUDComponent {
   //Enums Maps
   compoundingMap = CompoundingMap;
   curveTableMap = CurveTableMap;
@@ -62,12 +40,21 @@ export class TenorConfigComponent implements OnInit {
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private _sss :SidebarStateService
-  ) {}
+    private _sss: SidebarStateService
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification);
+    this.title = Titles.tenorConfigTitle;
+    this.displayedColumns = [
+      "CurveTable",
+      "Compounding",
+      "DefaultSpread",
+      "CreatedOn",
+      "Operations",
+    ];
+  }
 
   ngOnInit() {
-    this._sss.setIsNavDisabled(false)
-    this.titleService.setTitle("CDG Capital - Tenor Configuration");
+    super.ngOnInit();
     this.getPagedList(null);
   }
 
@@ -82,41 +69,20 @@ export class TenorConfigComponent implements OnInit {
     }
 
     this._tcService.GetPagedList(this.pageIndex(), this.pageSize).subscribe(
-      response => {
+      (response) => {
         this.isEmptyResults = false;
         this.listData = new MatTableDataSource(response.body);
         this.listData.sort = this.sort;
         this.isLoadingResults = false;
-        this.updateLength(response.headers);
+        this.updateLength(response.headers, this._tcService);
       },
-      err => {
+      (err) => {
         this.listData = new MatTableDataSource([]);
         this.isEmptyResults = true;
         this.isLoadingResults = false;
       }
     );
     return event;
-  }
-
-  /**
-   * update the count of the total list (for pagination usage)
-   * @param headers
-   */
-  private updateLength(headers: HttpHeaders) {
-    if (headers.has("X-Total-Count-Found"))
-      this.length = Number(headers.get("X-Total-Count-Found"));
-    else
-      this._tcService.Count().subscribe(data => {
-        this.length = data;
-      });
-  }
-
-  /**
-   * Update the pagination current index
-   */
-  private pageIndex(): number {
-    if (this.paginator.pageIndex != null) return this.paginator.pageIndex + 1;
-    return 1;
   }
 
   applyFilter(filterValue) {
@@ -127,12 +93,12 @@ export class TenorConfigComponent implements OnInit {
     const dialogRef = this.dialog.open(DetailsComponent, {
       data: {
         element: element,
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
-      width: "40%"
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
       }
@@ -142,15 +108,15 @@ export class TenorConfigComponent implements OnInit {
   Audit(element: TenorConfig) {
     const dialogRef = this.dialog.open(AuditComponent, {
       data: {
-        element: element
+        element: element,
       },
-      width: "80%"
+      width: "80%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
-        this.showNotification("Tenor Configuration restored");
+        this.ShowNotification("Tenor Configuration restored");
       }
     });
   }
@@ -159,15 +125,15 @@ export class TenorConfigComponent implements OnInit {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
         element: element,
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
-        this.showNotification("Tenor Configuration edited");
+        this.ShowNotification("Tenor Configuration edited");
       }
     });
   }
@@ -175,15 +141,15 @@ export class TenorConfigComponent implements OnInit {
   Delete(element: TenorConfig) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element
+        element: element,
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
-        this.showNotification("Tenor Configuration deleted");
+        this.ShowNotification("Tenor Configuration deleted");
       }
     });
   }
@@ -191,25 +157,20 @@ export class TenorConfigComponent implements OnInit {
   Add() {
     const dialogRef = this.dialog.open(AddComponent, {
       data: {
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
-        this.showNotification("Tenor Configuration added");
+        this.ShowNotification("Tenor Configuration added");
       } else if (result == 0) {
-        this.showNotification("An error occured !");
+        this.ShowNotification("An error occured !");
       }
     });
   }
 
-  //Toast
-  showNotification(message) {
-    this.snackBarNotification.open(message, "Ok", {
-      duration: 3000
-    });
-  }
+
 }

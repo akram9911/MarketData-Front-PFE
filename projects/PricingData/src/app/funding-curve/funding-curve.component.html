@@ -19,7 +19,7 @@
       <mat-menu #gopmenu="matMenu">
         <button
           mat-menu-item
-          (click)="ToggleFilterExpansion()"
+          (click)="expanded = !expanded"
           matTooltip="Filter"
         >
           <mat-icon>search</mat-icon>
@@ -36,7 +36,7 @@
       <button
         mat-fab
         class="add-button"
-        (click)="ToggleFilterExpansion()"
+        (click)="expanded = !expanded"
         matTooltip="Filter"
       >
         <mat-icon>search</mat-icon>
@@ -45,7 +45,7 @@
       <button
         mat-fab
         class="add-button"
-        (click)="ToggleGraph()"
+        (click)="graphExpanded = !graphExpanded"
         matTooltip="Analytics"
       >
         <mat-icon>timeline</mat-icon>
@@ -159,7 +159,7 @@
   </mat-accordion>
 
   <mat-accordion>
-    <mat-expansion-panel [(expanded)]="GExpanded" class="expansion-area">
+    <mat-expansion-panel [(expanded)]="graphExpanded" class="expansion-area">
       <div class="row justify-content-md-center">
         <div class="col col-10">
           <div *ngIf="series.length > 0" style="height:100%">
@@ -174,7 +174,6 @@
               >
             </h4>
             <ngx-charts-line-chart
-              [view]="view"
               [results]="series"
               [gradient]="gradient"
               [xAxis]="xAxis"
@@ -361,7 +360,7 @@
       [length]="length"
       [pageSize]="pageSize"
       [pageSizeOptions]="pageSizeOptions"
-      (page)="Search($event)"
+      (page)="getPagedList($event)"
       showFirstLastButtons
     ></mat-paginator>
   </div>
