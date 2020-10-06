@@ -264,7 +264,7 @@ export class RatesComponent extends BasicCRUDComponent{
           );
           this.generateGraphData(response);
           this.ToggleSeries(false);
-          this.updateLength(response.headers);
+          this.updateLength(response.headers, this._rateService);
 
           this.isLoadingResults = false;
         },
@@ -290,7 +290,7 @@ export class RatesComponent extends BasicCRUDComponent{
             );
             this.generateGraphData(response.body);
             this.ToggleSeries(false);
-            this.updateLength(response.headers);
+            this.updateLength(response.headers, this._rateService);
 
             this.isLoadingResults = false;
           },
@@ -321,7 +321,7 @@ export class RatesComponent extends BasicCRUDComponent{
             ) //TODO add sort by createdOn
           );
           this.listData.sort = this.sort;
-          this.updateLength(response.headers);
+          this.updateLength(response.headers, this._rateService);
 
           this.generateGraphData(response.body);
           this.ToggleSeries(false);
@@ -336,23 +336,7 @@ export class RatesComponent extends BasicCRUDComponent{
     return event;
   }
 
-  updateLength(headers: HttpHeaders) {
-    if (headers.has("X-Total-Count-Found")) {
-      this.length = Number(headers.get("X-Total-Count-Found"));
-    } else {
-      return 100;
-    }
-  }
 
-  /**
-   * Update the pagination current index
-   */
-  pageIndex(): number {
-    if (this.paginator.pageIndex != null) {
-      return this.paginator.pageIndex + 1;
-    }
-    return 1;
-  }
 
   getRicDescription(): Curve | Fixing {
     return (

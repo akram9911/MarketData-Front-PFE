@@ -1,74 +1,43 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { DealsJob } from './models/deals-job.model';
-import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog } from '@angular/material';
+import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog, MatSnackBar } from '@angular/material';
 import { ExportType } from 'mat-table-exporter';
 import { DealsJobService } from './services/deals-job.service';
 import { Title } from '@angular/platform-browser';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { HistoryComponent } from './dialogs/history/history.component';
+import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
 
 @Component({
   selector: 'app-jobs',
   templateUrl: './jobs.component.html',
   styleUrls: ['./jobs.component.scss']
 })
-export class JobsComponent implements OnInit {
-
-  title = "Deals Jobs";
-  /**
-   * Mat Table DataSource
-   */
-  listData: MatTableDataSource<DealsJob>;
-  /**
-   * Spinner running boolean flag
-   */
-  isLoadingResults: boolean = true;
-  /**
-   * Empty data boolean flag
-   */
-  isEmptyResults: boolean = false;
-  /**
-   * Displayed columns in the MAT Table
-   */
-  displayedColumns: string[] = [
-    "Name",
-    "StartDate",
-    "EndDate",
-    "PeriodMinutes",
-    "Operations"
-  ];
-
-  /**
-   * Paginator view child
-   */
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  /**
-   * Sort view child
-   */
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  length = 0;
-  pageSize = 100;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
-
-  /**
-   * Exporter Enum --PROD ISSUE
-   */
-  exportTypes = ExportType;
-
+export class JobsComponent extends BasicCRUDComponent  {
   errors
 
   constructor(
     private _jobService: DealsJobService,
     private titleService: Title,
     private dialog: MatDialog,
-    private _sss: SidebarStateService
-  ) {}
+    private _sss: SidebarStateService,
+    private snackBarNotification: MatSnackBar
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification);
+    this.title = "Deals Jobs";
+    this.displayedColumns =[
+      "Name",
+      "StartDate",
+      "EndDate",
+      "PeriodMinutes",
+      "Operations"
+    ];
+    this.IsPagedComponent = false;
+  }
 
   ngOnInit() {
-    this.titleService.setTitle("CDG Capital - " + this.title);
+    super.ngOnInit();
     this.getAll();
-    this._sss.setIsNavDisabled(false);
   }
 
   /**

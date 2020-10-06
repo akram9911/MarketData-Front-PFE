@@ -1,26 +1,36 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { MatDialog, MatTableDataSource, MatPaginator, MatSort, PageEvent, MatSnackBar } from '@angular/material';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
-import { ExportType } from 'mat-table-exporter';
-import { Title } from '@angular/platform-browser';
-import { HttpHeaders } from '@angular/common/http';
-import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { Subject } from 'rxjs';
-import { TerminateComponent } from '../terminate/terminate.component';
-
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import {
+  MatDialog,
+  MatTableDataSource,
+  MatPaginator,
+  MatSort,
+  PageEvent,
+  MatSnackBar,
+} from "@angular/material";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
+import { ExportType } from "mat-table-exporter";
+import { Title } from "@angular/platform-browser";
+import { HttpHeaders } from "@angular/common/http";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
+import { Subject } from "rxjs";
+import { TerminateComponent } from "../terminate/terminate.component";
 
 @Component({
-  selector: 'app-basic-crud',
-  template: 'NO UI'
+  selector: "app-basic-crud",
+  template: "NO UI",
 })
-export class BasicCRUDComponent extends TerminateComponent implements OnInit, OnDestroy{
-
+export class BasicCRUDComponent
+  extends TerminateComponent
+  implements OnInit, OnDestroy {
   title: string = "";
   /**
    * Mat Table DataSource
    */
-  listData : MatTableDataSource<any>;
+  listData: MatTableDataSource<any>;
   /**
    * Spinner running boolean flag
    */
@@ -55,43 +65,40 @@ export class BasicCRUDComponent extends TerminateComponent implements OnInit, On
    */
   exportTypes = ExportType;
 
-  IsPagedComponent : boolean = true;
+  IsPagedComponent: boolean = true;
 
-
-  DIALOG_CALLBACK = (res : DialogResponse) => {
-    if(res){
-      if(this.IsPagedComponent){
+  DIALOG_CALLBACK = (res: DialogResponse) => {
+    if (res) {
+      if (this.IsPagedComponent) {
         this.getPagedList();
-      }else{
+      } else {
         this.getAll();
       }
-      this.ShowNotification(res.message)
+      this.ShowNotification(res.message);
     }
-  }
+  };
 
-  constructor(private _dialogService: MatDialog,
+  constructor(
+    private _dialogService: MatDialog,
     private _ssService: SidebarStateService,
-    private _titleService : Title,
-    private _snackbar : MatSnackBar) {
-      super();
-    }
-
+    private _titleService: Title,
+    private _snackbar: MatSnackBar
+  ) {
+    super();
+  }
 
   ngOnInit() {
     this._ssService.setIsNavDisabled(false);
-    this._titleService.setTitle(`CDG Capital - ${this.title}`)
+    this._titleService.setTitle(`CDG Capital - ${this.title}`);
   }
 
+  getPagedList(event?: PageEvent) {}
 
-  getPagedList(event?: PageEvent) { }
-
-  getAll(){ }
-
+  getAll() {}
 
   applyFilter(filterValue) {
     this.listData.filter = filterValue.trim().toLowerCase();
   }
-
 
   /**
    * update the count of the total list (for pagination usage)
@@ -100,13 +107,15 @@ export class BasicCRUDComponent extends TerminateComponent implements OnInit, On
   protected updateLength(headers: HttpHeaders, service) {
     if (headers.has("X-Total-Count-Found")) {
       this.length = Number(headers.get("X-Total-Count-Found"));
+      this.pageSizeOptions.concat(this.length);
     } else {
-      service.Count().subscribe(data => {
+      service.Count().subscribe((data) => {
         this.length = data;
+        this.pageSizeOptions.concat(this.length);
       });
     }
-  }
 
+  }
   /**
    * Update the pagination current index
    */
@@ -117,28 +126,24 @@ export class BasicCRUDComponent extends TerminateComponent implements OnInit, On
     return 1;
   }
 
-
-  Dialog(data : any , dialog , result_callback ,width = "40%",height = null){
+  Dialog(data: any, dialog, result_callback, width = "40%", height = null) {
     const dialogRef = this._dialogService.open(dialog, {
       data,
       width,
       height,
       autoFocus: false,
-      maxHeight: '90vh'
+      maxHeight: "90vh",
     });
     dialogRef.afterClosed().subscribe(result_callback || this.DIALOG_CALLBACK);
   }
 
-
-   /**
+  /**
    * Show toast alert
    * @param message
    */
   ShowNotification(message) {
     this._snackbar.open(message, "Ok", {
-      duration: 3000
+      duration: 3000,
     });
   }
-
-
 }
