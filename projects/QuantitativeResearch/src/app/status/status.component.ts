@@ -1,128 +1,104 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { Status } from './models/status.model';
-import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog, MatSnackBar } from '@angular/material';
-import { ExportType } from 'mat-table-exporter';
-import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
-import { SecurityClaimData } from 'projects/Security/src/app/security-claims/models/security-claim-data.model';
-import { StatusService } from './services/status.service';
-import { AuthenticationService } from 'src/app/auth/services/authentication.service';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import * as Strings from '../_helpers/helpers';
-import { EditComponent } from './dialogs/edit/edit.component';
-import { DeleteComponent } from './dialogs/delete/delete.component';
-import { AddComponent } from './dialogs/add/add.component';
+import { takeUntil } from "rxjs/operators";
+import { Component, OnInit, ViewChild } from "@angular/core";
+import { Status } from "./models/status.model";
+import {
+  MatTableDataSource,
+  MatPaginator,
+  MatSort,
+  PageEvent,
+  MatDialog,
+  MatSnackBar,
+} from "@angular/material";
+import { ExportType } from "mat-table-exporter";
+import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
+import { SecurityClaimData } from "projects/Security/src/app/security-claims/models/security-claim-data.model";
+import { StatusService } from "./services/status.service";
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import * as Strings from "../_helpers/helpers";
+import { EditComponent } from "./dialogs/edit/edit.component";
+import { DeleteComponent } from "./dialogs/delete/delete.component";
+import { AddComponent } from "./dialogs/add/add.component";
+import { Title } from "@angular/platform-browser";
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 
 @Component({
-  selector: 'app-status',
-  templateUrl: './status.component.html',
-  styleUrls: ['./status.component.scss']
+  selector: "app-status",
+  templateUrl: "./status.component.html",
+  styleUrls: ["./status.component.scss"],
 })
-export class StatusComponent implements OnInit {
-  exportTypes = ExportType 
-
-  //Data Table Props
-  listData: MatTableDataSource<Status>;
-  isLoadingResults: boolean = true;
-  isEmptyResults: boolean = false;
-  displayedColumns: string[] = ["Name", "Operations"];
-
-  //Pagination & Sort
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  length = 0;
-  pageSize = 10;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
-  claims: SecurityClaim[] = [];
-  claimsData: SecurityClaimData = null;
+export class StatusComponent extends BasicCRUDComponent {
   IssuperAdmin: boolean = false;
-  values: string[] = [];
-
-  expanded: boolean = false;
 
   constructor(
     private _statusService: StatusService,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
     private _authService: AuthenticationService,
-    private _sss : SidebarStateService,
-  ) {}
+    private _sss: SidebarStateService,
+    private titleService: Title
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification);
+    this.title = "Statuses";
+    this.displayedColumns = ["Name", "Operations"];
+  }
 
   ngOnInit() {
-    this._sss.setIsNavDisabled(false)
+    super.ngOnInit();
     if (this._authService.currentUserValue) {
-      this.claims = this._authService.currentUserValue.claims;
-    }
-    if ( this.claims !== []) {
-      this.claims.forEach(element => {
-        if (element.Datas.find(y => y.Key === Strings.Role)) {
-          this.values.push(element.Datas.find(y => y.Key === Strings.Role).Value);
-        }
-      });
-      
-      if (this.values.includes(Strings.SuperAdmin)) {
+      if (
+        this._authService.currentUserValue.QR.roles.includes(Strings.SuperAdmin)
+      ) {
         this.IssuperAdmin = true;
       } else {
         this.IssuperAdmin = false;
       }
     }
-    this.getList(null);
+    this.getPagedList(null);
   }
 
   /**
    * Get paginated result set of Directions.
    * @param event
    */
-  getList(event?: PageEvent) {
-    this.isLoadingResults = true;
-    if (event != null) {
-      this.pageSize = event.pageSize;
-    }
+  getPagedList(event?: PageEvent) {
+    super.getPagedList(event);
 
-    this._statusService.GetAll().subscribe(
-      response => {
-        this.isEmptyResults = false;
-        this.listData = new MatTableDataSource(response);
-        this.listData.sort = this.sort;
-        this.isLoadingResults = false;
-        this.length = response.length;
-      },
-      err => {
-        this.listData = new MatTableDataSource([]);
-        this.isEmptyResults = true;
-        this.isLoadingResults = false;
-      }
-    );
+    this._statusService
+      .GetPagedList(this.pageIndex(), this.pageSize)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (response) => {
+          this.isEmptyResults = false;
+          this.listData = new MatTableDataSource(response.body);
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+          this.updateLength(response.headers, this._statusService);
+        },
+        (err) => {
+          this.listData = new MatTableDataSource([]);
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
     return event;
-  }
-
-  /**
-   * Update the pagination current index
-   */
-  private pageIndex(): number {
-    if (this.paginator.pageIndex != null) return this.paginator.pageIndex + 1;
-    return 1;
-  }
-
-  applyFilter(filterValue) {
-    this.listData.filter = filterValue.trim().toLowerCase();
   }
 
   Edit(element: Status) {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
         element: element,
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.getList(null);
-        this.showNotification("Succeed");
+        this.getPagedList(null);
+        this.ShowNotification("Succeed");
       } else if (result === 0) {
-        this.showNotification("Error !");
+        this.ShowNotification("Error !");
       }
     });
   }
@@ -130,17 +106,17 @@ export class StatusComponent implements OnInit {
   Delete(element: Status) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element
+        element: element,
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.getList(null);
-        this.showNotification("Succeed");
+        this.getPagedList(null);
+        this.ShowNotification("Succeed");
       } else if (result === 0) {
-        this.showNotification("Error !");
+        this.ShowNotification("Error !");
       }
     });
   }
@@ -148,25 +124,18 @@ export class StatusComponent implements OnInit {
   Add() {
     const dialogRef = this.dialog.open(AddComponent, {
       data: {
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.getList(null);
-        this.showNotification("Succeed");
+        this.getPagedList(null);
+        this.ShowNotification("Succeed");
       } else if (result === 0) {
-        this.showNotification("Error !");
+        this.ShowNotification("Error !");
       }
-    });
-  }
-
-  //Toast
-  showNotification(message) {
-    this.snackBarNotification.open(message, "Ok", {
-      duration: 3000
     });
   }
 }

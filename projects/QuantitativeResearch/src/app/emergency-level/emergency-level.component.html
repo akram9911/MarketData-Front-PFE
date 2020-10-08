@@ -2,7 +2,7 @@
   <mat-toolbar class="head-banner-controls">
     <h3>Priorities</h3>
     <span class="spacer"></span>
-   
+
   </mat-toolbar>
   <div class="head-banner">
 
@@ -74,9 +74,9 @@
         <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
       </div>
 
-      <ng-container matColumnDef="Priority">
+      <ng-container matColumnDef="Name">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Priority
+          Name
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
           {{ element.Label }}
@@ -121,7 +121,7 @@
       [length]="length"
       [pageSize]="pageSize"
       [pageSizeOptions]="pageSizeOptions"
-      (page)="pageEvent = getList($event)"
+      (page)="pageEvent = getPagedList($event)"
       showFirstLastButtons
     ></mat-paginator>
   </div>

@@ -42,7 +42,7 @@ export class QuantitativeResearchTypeService extends ApiService<QuantitativeRese
     pageSize: number
   ): Observable<HttpResponse<QuantitativeResearchType[]>> {
     return super.getPagedList(
-      Routes.api_typeProjects_prefix + "?pageNo=" + pageNo + "&pageSize=" + pageSize
+      Routes.api_rechercheTypes_prefix + "?pageNo=" + pageNo + "&pageSize=" + pageSize
     );
   }
 

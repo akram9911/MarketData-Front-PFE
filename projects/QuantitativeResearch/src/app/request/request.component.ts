@@ -225,7 +225,6 @@ export class RequestComponent implements OnInit {
 
   // Mat Table Pagination
   loadPage(event) {
-    debugger;
     this.searchCriteria.Title = "";
     this.searchCriteria.Direction = "";
     this.isLoadingResults = true;

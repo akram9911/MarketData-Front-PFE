@@ -1,3 +1,4 @@
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { User } from "./models/user.model";
 import { UserService } from "./services/user.service";
@@ -12,28 +13,36 @@ import {
   MatSort,
   PageEvent,
   MatDialog,
-  MatSnackBar
+  MatSnackBar,
 } from "@angular/material";
 import { Title } from "@angular/platform-browser";
-import { ExportType } from 'mat-table-exporter';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import * as Strings from '../_helpers/helpers';
-import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
-import { AuthenticationService } from 'src/app/auth/services/authentication.service';
+import { ExportType } from "mat-table-exporter";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import * as Strings from "../_helpers/helpers";
+import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
+import { takeUntil } from "rxjs/operators";
 
 @Component({
   selector: "app-users",
   templateUrl: "./users.component.html",
-  styleUrls: ["./users.component.scss"]
+  styleUrls: ["./users.component.scss"],
 })
-export class UsersComponent implements OnInit {
-  exportTypes = ExportType 
+export class UsersComponent extends BasicCRUDComponent {
+  exportTypes = ExportType;
 
   //Data Table Props
   listData: MatTableDataSource<User>;
   isLoadingResults: boolean = true;
   isEmptyResults: boolean = false;
-  displayedColumns: string[] = ["UserName", "Email", "Active", "Role", "Department", "Operations"];
+  displayedColumns: string[] = [
+    "UserName",
+    "Email",
+    "Active",
+    "Role",
+    "Department",
+    "Operations",
+  ];
   claims: SecurityClaim[] = [];
   IssuperAdmin: boolean = false;
   values: string[] = [];
@@ -45,7 +54,6 @@ export class UsersComponent implements OnInit {
   pageSize = 10;
   pageSizeOptions: number[] = [10, 25, 100, 1000];
   pageEvent: PageEvent;
-  
 
   expanded: boolean = false;
 
@@ -56,88 +64,72 @@ export class UsersComponent implements OnInit {
     private snackBarNotification: MatSnackBar,
     private _authService: AuthenticationService,
     private _sss: SidebarStateService
-  ) {}
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification);
+    this.title = "Users";
+    this.displayedColumns = [
+      "UserName",
+      "Email",
+      "Active",
+      "Role",
+      "Department",
+      "Operations",
+    ];
+  }
 
   ngOnInit() {
-    this.titleService.setTitle("CDG Capital - Users");
+    super.ngOnInit();
     if (this._authService.currentUserValue) {
-      this.claims = this._authService.currentUserValue.claims;
-    }
-    if ( this.claims !== []) {
-      this.claims.forEach(element => {
-        if (element.Datas.find(y => y.Key === Strings.Role)) {
-          this.values.push(element.Datas.find(y => y.Key === Strings.Role).Value);
-        }
-      });
-      
-      if (this.values.includes(Strings.SuperAdmin)) {
+      if (
+        this._authService.currentUserValue.QR.roles.includes(Strings.SuperAdmin)
+      ) {
         this.IssuperAdmin = true;
       } else {
         this.IssuperAdmin = false;
       }
     }
-    
-    this._sss.setIsNavDisabled(false);
-    this.getList(null);
+    this.getPagedList(null);
   }
 
   /**
    * Get paginated result set of Directions.
    * @param event
    */
-  getList(event?: PageEvent) {
-    this.isLoadingResults = true;
-    if (event != null) {
-      this.pageSize = event.pageSize;
-    }
+  getPagedList(event?: PageEvent) {
+    super.getPagedList(event);
 
-    this._uService.GetPagedList(this.pageIndex(), this.pageSize).subscribe(
-      response => {
-        this.isEmptyResults = false;
-        this.listData = new MatTableDataSource(response.body);
-        this.listData.sort = this.sort;
-        this.isLoadingResults = false;
-        this.updateLength();
-      },
-      err => {
-        this.listData = new MatTableDataSource([]);
-        this.isEmptyResults = true;
-        this.isLoadingResults = false;
-      }
-    );
+    this._uService
+      .GetPagedList(this.pageIndex(), this.pageSize)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (response) => {
+          this.isEmptyResults = false;
+          this.listData = new MatTableDataSource(response.body);
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+          this.updateLength(response.headers, this._uService);
+        },
+        (err) => {
+          this.listData = new MatTableDataSource([]);
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
     return event;
-  }
-
-  /**
-   * Update the pagination current index
-   */
-  private pageIndex(): number {
-    if (this.paginator.pageIndex != null) return this.paginator.pageIndex + 1;
-    return 1;
-  }
-
-  private updateLength(){
-    this._uService.GetAll().subscribe(res => {
-      this.length = res.length;
-    });
-  }
-
-  applyFilter(filterValue) {
-    this.listData.filter = filterValue.trim().toLowerCase();
   }
 
   Details(element: User) {
     const dialogRef = this.dialog.open(DetailsComponent, {
       data: {
         element: element,
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
-      width: "40%"
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.getList(null);
+        this.getPagedList(null);
       }
     });
   }
@@ -145,15 +137,15 @@ export class UsersComponent implements OnInit {
   Audit(element: User) {
     const dialogRef = this.dialog.open(AuditComponent, {
       data: {
-        element: element
+        element: element,
       },
-      width: "80%"
+      width: "80%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.getList(null);
-        this.showNotification("User restored");
+        this.getPagedList(null);
+        this.ShowNotification("User restored");
       }
     });
   }
@@ -162,15 +154,15 @@ export class UsersComponent implements OnInit {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
         element: element,
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.getList(null);
-        this.showNotification("User edited");
+        this.getPagedList(null);
+        this.ShowNotification("User edited");
       }
     });
   }
@@ -178,15 +170,15 @@ export class UsersComponent implements OnInit {
   Delete(element: User) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element
+        element: element,
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.getList(null);
-        this.showNotification("User deleted");
+        this.getPagedList(null);
+        this.ShowNotification("User deleted");
       }
     });
   }
@@ -194,25 +186,18 @@ export class UsersComponent implements OnInit {
   Add() {
     const dialogRef = this.dialog.open(AddComponent, {
       data: {
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.getList(null);
-        this.showNotification("User added");
+        this.getPagedList(null);
+        this.ShowNotification("User added");
       } else if (result === 0) {
-        this.showNotification("An error occured !");
+        this.ShowNotification("An error occured !");
       }
-    });
-  }
-
-  //Toast
-  showNotification(message) {
-    this.snackBarNotification.open(message, "Ok", {
-      duration: 3000
     });
   }
 }

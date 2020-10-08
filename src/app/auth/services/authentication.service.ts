@@ -11,6 +11,8 @@ import { Router } from "@angular/router";
 import { AccountService } from "projects/Security/src/app/users/services/account.service";
 import { browser } from "protractor";
 import { CookieService } from 'ngx-cookie';
+import * as Strings from 'projects/QuantitativeResearch/src/app/_helpers/helpers';
+
 
 @Injectable({
   providedIn: "root",
@@ -81,6 +83,7 @@ export class AuthenticationService {
       map((claims) => {
         let u = this.currentUserValue;
         u.claims = claims;
+        u.QR = { roles : this.getQRRoles(claims)}
         localStorage.setItem("currentUser", JSON.stringify(u));
         this.currentUserSubject.next(u);
         return u;
@@ -93,6 +96,19 @@ export class AuthenticationService {
         return of(1);
       })
     );
+  }
+
+  getQRRoles(claims) : any {
+    let roles = []
+    if ( claims !== []) {
+      claims.forEach(element => {
+        if (element.Datas.find(y => y.Key === Strings.Role)) {
+         roles.push(element.Datas.find(y => y.Key === Strings.Role).Value);
+        }
+      });
+    }
+
+    return roles;
   }
 
   accountInfo(tokenObj: any, ad: boolean): Observable<LocalUser> {

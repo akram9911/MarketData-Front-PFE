@@ -92,7 +92,12 @@ export class BasicCRUDComponent
     this._titleService.setTitle(`CDG Capital - ${this.title}`);
   }
 
-  getPagedList(event?: PageEvent) {}
+  getPagedList(event?: PageEvent) {
+    this.isLoadingResults = true;
+    if (event != null) {
+      this.pageSize = event.pageSize;
+    }
+  }
 
   getAll() {}
 
@@ -105,6 +110,7 @@ export class BasicCRUDComponent
    * @param headers
    */
   protected updateLength(headers: HttpHeaders, service) {
+    console.log(headers)
     if (headers.has("X-Total-Count-Found")) {
       this.length = Number(headers.get("X-Total-Count-Found"));
       this.pageSizeOptions.concat(this.length);

@@ -2,10 +2,10 @@
     <mat-toolbar class="head-banner-controls">
       <h3>Categories</h3>
       <span class="spacer"></span>
-      
+
     </mat-toolbar>
     <div class="head-banner">
-  
+
       </div>
     <div class="actions-banner">
         <button
@@ -45,7 +45,7 @@
       </button>
       &nbsp;
     </div>
-  
+
     <mat-accordion>
       <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
         <mat-form-field class="expansion-filter-field">
@@ -59,7 +59,7 @@
         </mat-form-field>
       </mat-expansion-panel>
     </mat-accordion>
-  
+
     <div class="mat-elevation-z8 table-area">
       <mat-table
         mat-table
@@ -73,7 +73,7 @@
         <div class="ptf-loading-shade" *ngIf="isLoadingResults">
           <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
         </div>
-  
+
         <ng-container matColumnDef="Name">
           <mat-header-cell *matHeaderCellDef mat-sort-header>
             Name
@@ -82,7 +82,7 @@
             {{ element.Name }}
           </mat-cell>
         </ng-container>
-  
+
         <ng-container matColumnDef="Operations">
           <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
           <mat-cell *matCellDef="let element">
@@ -100,7 +100,7 @@
           </mat-cell>
         </ng-container>
         <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-  
+
         <mat-row
           *matRowDef="let row; columns: displayedColumns"
           class="hover-element-row"
@@ -118,9 +118,8 @@
         [length]="length"
         [pageSize]="pageSize"
         [pageSizeOptions]="pageSizeOptions"
-        (page)="pageEvent = getList()"
+        (page)="pageEvent = getPagedList($event)"
         showFirstLastButtons
       ></mat-paginator>
     </div>
   </div>
-  

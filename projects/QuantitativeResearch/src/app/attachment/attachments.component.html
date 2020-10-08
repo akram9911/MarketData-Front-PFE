@@ -107,7 +107,12 @@
         <ng-container matColumnDef="Operations">
           <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
           <mat-cell *matCellDef="let element">
-
+            <button
+            matTooltip="Download"
+            mat-icon-button
+          >
+            <mat-icon>cloud_download</mat-icon>
+          </button>
           </mat-cell>
         </ng-container>
         <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
@@ -129,7 +134,7 @@
         [length]="length"
         [pageSize]="pageSize"
         [pageSizeOptions]="pageSizeOptions"
-        (page)="pageEvent = getList()"
+        (page)="pageEvent = getPagedList()"
         showFirstLastButtons
       ></mat-paginator>
     </div>

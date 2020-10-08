@@ -1,8 +1,8 @@
 <div>
   <mat-toolbar class="head-banner-controls">
-    <h3>Users</h3>
+    <h3>{{title}}</h3>
     <span class="spacer"></span>
-    
+
   </mat-toolbar>
   <div class="head-banner">
 
@@ -144,7 +144,7 @@
       [length]="length"
       [pageSize]="pageSize"
       [pageSizeOptions]="pageSizeOptions"
-      (page)="getList($event)"
+      (page)="pageEvent = getPagedList($event)"
       showFirstLastButtons
     ></mat-paginator>
   </div>

@@ -92,6 +92,14 @@ export class SidebarComponent {
           sidebar: this.sidebar
         },
         {
+          name: "Roles",
+          route: ROUTING_PREFIX + "roles",
+          icon: "people",
+          active: true,
+          ext: false,
+          sidebar: this.sidebar
+        },
+        {
           name: "Categories",
           route: ROUTING_PREFIX + "project",
           icon: "people",
@@ -104,14 +112,6 @@ export class SidebarComponent {
           route: ROUTING_PREFIX + "projectsDetails",
           icon: "people",
           active: true,
-          ext: false,
-          sidebar: this.sidebar
-        },
-        {
-          name: "Roles",
-          route: ROUTING_PREFIX + "roles",
-          icon: "people",
-          active: false,
           ext: false,
           sidebar: this.sidebar
         },
