@@ -1,5 +1,12 @@
-import { PSWTableDataSource } from 'src/app/core/extensions/PSWTableDataSource';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { PSWTableDataSource } from "src/app/core/extensions/PSWTableDataSource";
+import {
+  AfterViewInit,
+  Component,
+  HostListener,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+} from "@angular/core";
 import {
   MatDialog,
   MatTableDataSource,
@@ -19,9 +26,12 @@ import {
 } from "src/app/core/ui/models/dialog-response.model";
 import { Subject } from "rxjs";
 import { TerminateComponent } from "../terminate/terminate.component";
-import * as _ from 'lodash';
+import * as _ from "lodash";
 
-
+/**
+ * This is the Generic CRUD Compoenents with the major lifecycle hooks implements accordignly to the needs of PSW.
+ * It has no UI nor StyleSheet.
+ */
 @Component({
   selector: "app-basic-crud",
   template: "NO UI",
@@ -54,22 +64,43 @@ export class BasicCRUDComponent
   /**
    * Sort view child
    */
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
+  @ViewChild(MatSort, { static: false }) sort: MatSort;
 
+  /**
+   * DataTable page data length
+   */
   length = 0;
+  /**
+   * DataTable page data size
+   */
   pageSize = DEFAULT_PAGE_SIZE;
+  /**
+   * DataTable page size options
+   */
   pageSizeOptions: number[] = [10, 25, 100, 1000];
+  /**
+   * DataTable page event
+   */
   pageEvent: PageEvent;
-
+  /**
+   * Search accordion expanded flag
+   */
   expanded: boolean = false;
+  /**
+   * Graph accordion expanded flag
+   */
   graphExpanded: boolean = false;
   /**
    * Exporter Enum --PROD ISSUE
    */
   exportTypes = ExportType;
-
+  /**
+   * Paged component flag for dialog callbacks condition to call wether getPagedList or getAll
+   */
   IsPagedComponent: boolean = true;
-
+  /**
+   * Dialog Default Callback
+   */
   DIALOG_CALLBACK = (res: DialogResponse) => {
     if (res) {
       if (this.IsPagedComponent) {
@@ -79,8 +110,15 @@ export class BasicCRUDComponent
       }
       this.ShowNotification(res.message);
     }
-  };
+  }
 
+  /**
+   * Component Constructor
+   * @param _dialogService
+   * @param _ssSer vice
+   * @param _titleService
+   * @param _snackbar
+   */
   constructor(
     private _dialogService: MatDialog,
     private _ssService: SidebarStateService,
@@ -89,18 +127,24 @@ export class BasicCRUDComponent
   ) {
     super();
   }
-
-
-
+  /**
+   * OnInit Implementation
+   */
   ngOnInit() {
     this._ssService.setIsNavDisabled(false);
     this._titleService.setTitle(`CDG Capital - ${this.title}`);
-
   }
-
+  /**
+   * AfterViewInit Implementation
+   */
   ngAfterViewInit(): void {
-    this.listData = new PSWTableDataSource([],this.sort);
+    this.listData = new PSWTableDataSource([], this.sort);
   }
+
+   @HostListener("window:resize", ["$event"])
+   onResize(event) {
+    console.log(event.target)
+   }
 
   getPagedList(event?: PageEvent) {
     this.isLoadingResults = true;
@@ -108,7 +152,6 @@ export class BasicCRUDComponent
       this.pageSize = event.pageSize;
     }
   }
-
 
   getAll() {}
 
@@ -121,7 +164,6 @@ export class BasicCRUDComponent
    * @param headers
    */
   protected updateLength(headers: HttpHeaders, service) {
-    console.log(headers)
     if (headers.has("X-Total-Count-Found")) {
       this.length = Number(headers.get("X-Total-Count-Found"));
       this.pageSizeOptions.concat(this.length);
@@ -131,7 +173,6 @@ export class BasicCRUDComponent
         this.pageSizeOptions.concat(this.length);
       });
     }
-
   }
   /**
    * Update the pagination current index

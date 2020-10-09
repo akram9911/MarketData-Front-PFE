@@ -248,7 +248,7 @@
         <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
       </div>
 
-      <ng-container matColumnDef="SwiftCode">
+      <ng-container matColumnDef="SwiftCode.ShortName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Swift Code
         </mat-header-cell>
@@ -258,7 +258,7 @@
           </div>
         </mat-cell>
       </ng-container>
-      <ng-container matColumnDef="CorporateActionType">
+      <ng-container matColumnDef="CorpActionType.ShortName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Type OST
         </mat-header-cell>
@@ -267,7 +267,7 @@
         </mat-cell>
       </ng-container>
 
-      <ng-container matColumnDef="Currency">
+      <ng-container matColumnDef="Currency.ShortName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Currency
         </mat-header-cell>
@@ -285,7 +285,7 @@
           </mat-chip-list>
         </mat-cell>
       </ng-container>
-      <ng-container matColumnDef="ISIN">
+      <ng-container matColumnDef="UnderlyingSecurityIsin">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           ISIN
         </mat-header-cell>

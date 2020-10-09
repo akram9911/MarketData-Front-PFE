@@ -52,8 +52,8 @@ export class HolidaysRuleComponent extends BasicCRUDComponent {
       "Description",
       "StartDate",
       "EndDate",
-      "Recurrence",
-      "Calendar",
+      "HolidayRecurrence",
+      "Calendar.ShortName",
       "Operations",
     ];
   }

@@ -79,9 +79,9 @@ export class BondsComponent extends BasicCRUDComponent {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.BondsTitle;
     this.displayedColumns = [
-      "ISIN",
+      "Isin",
       "Name",
-      "Issuer",
+      "Issuer.ShortName",
       "CouponRate",
       "MaturityDate",
       "IsValid",

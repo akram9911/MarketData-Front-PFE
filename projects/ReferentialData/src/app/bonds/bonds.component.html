@@ -245,7 +245,7 @@
         <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
       </div>
 
-      <ng-container matColumnDef="ISIN">
+      <ng-container matColumnDef="Isin">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           ISIN
         </mat-header-cell>
@@ -261,7 +261,7 @@
         <mat-cell *matCellDef="let element"> {{ element.Name }}</mat-cell>
       </ng-container>
 
-      <ng-container matColumnDef="Issuer">
+      <ng-container matColumnDef="Issuer.ShortName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Issuer
         </mat-header-cell>

@@ -50,7 +50,7 @@ export class EntitiesComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.EntitiesTitle;
-    this.displayedColumns = ["Name", "Description", "Operations"];
+    this.displayedColumns = ["ShortName", "Description", "Operations"];
   }
 
   ngOnInit() {
@@ -64,18 +64,15 @@ export class EntitiesComponent extends BasicCRUDComponent {
    * @param event
    */
   getPagedList(event?: PageEvent) {
+    super.getPagedList(event);
     this._entityService = this._entityFactory.Get(this.selectedEntity);
-    this.isLoadingResults = true;
-    if (event != null) {
-      this.pageSize = event.pageSize;
-    }
     this._entityService
       .GetPagedList(this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource<Issuer>(res.body);
+          this.listData.data = res.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.updateLength(res.headers, this._entityService);
@@ -87,10 +84,6 @@ export class EntitiesComponent extends BasicCRUDComponent {
         }
       );
     return event;
-  }
-
-  applyFilter(value) {
-    this.listData.filter = value.trim().toLowerCase();
   }
 
   /**

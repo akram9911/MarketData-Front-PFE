@@ -95,12 +95,12 @@ export class ActionsComponent extends BasicCRUDComponent {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.EquitiesTitle;
     this.displayedColumns = [
-      "ISIN",
-      "Currency",
+      "Isin",
+      "Currency.ShortName",
       "Ticker",
-      "Name",
-      "Issuer",
-      "ActionType",
+      "Description",
+      "Issuer.ShortName",
+      "EquityType.ShortName",
       "IntroductionDate",
       "Operations",
     ];
@@ -187,7 +187,6 @@ export class ActionsComponent extends BasicCRUDComponent {
         (response) => {
           this.isEmptyResults = false;
           this.listData.data = response.body;
-          this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.updateLength(response.headers, this._equityService);
         },
@@ -209,7 +208,6 @@ export class ActionsComponent extends BasicCRUDComponent {
       .subscribe((res) => {
         this.isEmptyResults = false;
         this.listData.data = res;
-        this.listData.sort = this.sort;
         this.isLoadingResults = false;
         this.length = res.length;
       });

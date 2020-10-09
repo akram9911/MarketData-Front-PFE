@@ -266,7 +266,7 @@
         <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
       </div>
 
-      <ng-container matColumnDef="ISIN">
+      <ng-container matColumnDef="Isin">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           ISIN
         </mat-header-cell>
@@ -275,7 +275,7 @@
         </mat-cell>
       </ng-container>
 
-      <ng-container matColumnDef="Currency">
+      <ng-container matColumnDef="Currency.ShortName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Currency
         </mat-header-cell>
@@ -301,7 +301,7 @@
           <i>{{ element.Ticker }}</i></mat-cell
         >
       </ng-container>
-      <ng-container matColumnDef="Name">
+      <ng-container matColumnDef="Description">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Name
         </mat-header-cell>
@@ -310,7 +310,7 @@
         >
       </ng-container>
 
-      <ng-container matColumnDef="Issuer">
+      <ng-container matColumnDef="Issuer.ShortName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Issuer
         </mat-header-cell>
@@ -319,7 +319,7 @@
         </mat-cell>
       </ng-container>
 
-      <ng-container matColumnDef="ActionType">
+      <ng-container matColumnDef="EquityType.ShortName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           ActionType
         </mat-header-cell>

@@ -1,3 +1,4 @@
+import { DialogResponseStatus } from './../../../../../src/app/core/ui/models/dialog-response.model';
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { BasicService } from "./services/basic.service";
 import {
@@ -48,7 +49,7 @@ export class BasicComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, _title, snackbarService);
     this.title = "Commun";
-    this.displayedColumns = ["ID", "Name", "Description", "Operations"];
+    this.displayedColumns = ["ID", "ShortName", "Description", "Operations"];
   }
 
   ngOnInit() {
@@ -155,9 +156,12 @@ export class BasicComponent extends BasicCRUDComponent {
         type: this._basicType,
       },
       DeleteComponent,
-      (result) => {
+      (result ) => {
         if (result === 1) {
           this.getPagedList(null);
+        }
+        if(result.status == DialogResponseStatus.Error){
+          //this.ShowNotification(result.message)
         }
       }
     );

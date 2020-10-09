@@ -71,10 +71,10 @@ export class CorporateActionComponent extends BasicCRUDComponent {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.CorporateActionsTitle;
     this.displayedColumns = [
-      "SwiftCode",
-      "CorporateActionType",
-      "Currency",
-      "ISIN",
+      "SwiftCode.ShortName",
+      "CorpActionType.ShortName",
+      "Currency.ShortName",
+      "UnderlyingSecurityIsin",
       "ExDate",
       "RecordDate",
       "PaymentDate",
