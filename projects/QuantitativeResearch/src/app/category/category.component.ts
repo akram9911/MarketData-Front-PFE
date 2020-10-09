@@ -69,13 +69,13 @@ export class CategoryComponent extends BasicCRUDComponent {
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
+          this.listData.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.updateLength(response.headers, this._projectService);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }

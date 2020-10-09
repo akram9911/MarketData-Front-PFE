@@ -42,7 +42,7 @@ export class EmergencyLevelComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Emergency Levels";
-    this.displayedColumns = ["Name", "Operations"];
+    this.displayedColumns = ["Label", "Operations"];
   }
 
   ngOnInit() {
@@ -72,13 +72,13 @@ export class EmergencyLevelComponent extends BasicCRUDComponent {
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
+          this.listData.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.updateLength(response.headers, this._elService);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }

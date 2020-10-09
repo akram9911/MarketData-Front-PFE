@@ -93,7 +93,7 @@ export class SecurityClaimsComponent implements OnInit {
         this.updateLength(res.headers);
       },
       err => {
-        this.listData = new MatTableDataSource([]);
+        this.listData.data = [];
         this.isEmptyResults = true;
         this.isLoadingResults = false;
       }

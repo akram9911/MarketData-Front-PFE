@@ -92,7 +92,7 @@ export class ForexComponent extends BasicCRUDComponent {
     this._route.params.subscribe((res) => {
       this.selectedForex = +res.type;
       this.title = "Forex - " + InternalForexTypeMap.get(this.selectedForex);
-      this.listData = new MatTableDataSource([]);
+      this.listData.data = [];
       this.fillLists();
     });
   }
@@ -154,7 +154,7 @@ export class ForexComponent extends BasicCRUDComponent {
           this.isLoadingResults = false;
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }

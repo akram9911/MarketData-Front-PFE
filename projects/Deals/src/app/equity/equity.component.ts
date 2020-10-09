@@ -177,13 +177,13 @@ export class EquityComponent extends BasicCRUDComponent {
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
+          this.listData.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.updateLength(response.headers, this._equityService);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
@@ -218,13 +218,13 @@ export class EquityComponent extends BasicCRUDComponent {
         .subscribe(
           (res) => {
             this.isEmptyResults = false;
-            this.listData = new MatTableDataSource(res);
+            this.listData.data = res;
             this.listData.sort = this.sort;
             this.isLoadingResults = false;
             this.length = res.length;
           },
           (err) => {
-            this.listData = new MatTableDataSource([]);
+            this.listData.data = [];
             this.isEmptyResults = true;
             this.isLoadingResults = false;
           }
@@ -236,14 +236,14 @@ export class EquityComponent extends BasicCRUDComponent {
         .subscribe(
           (res) => {
             this.isEmptyResults = false;
-            this.listData = new MatTableDataSource([]);
+            this.listData.data = [];
             this.listData.data.push(res);
             this.listData.sort = this.sort;
             this.isLoadingResults = false;
             this.length = 1;
           },
           (err) => {
-            this.listData = new MatTableDataSource([]);
+            this.listData.data = [];
             this.isEmptyResults = true;
             this.isLoadingResults = false;
           }

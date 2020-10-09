@@ -56,7 +56,7 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
           this.isLoadingResults = false;
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
           super.ShowNotification(err.statusText);

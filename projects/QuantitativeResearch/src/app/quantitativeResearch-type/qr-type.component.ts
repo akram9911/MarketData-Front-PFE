@@ -40,7 +40,7 @@ export class QuantitativeResearchTypeComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Quantitative Research Types";
-    this.displayedColumns = ["Name", "Operations"];
+    this.displayedColumns = ["Label", "Operations"];
   }
 
   ngOnInit() {
@@ -70,13 +70,13 @@ export class QuantitativeResearchTypeComponent extends BasicCRUDComponent {
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
+          this.listData.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.updateLength(response.headers, this._qrTypeService);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }

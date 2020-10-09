@@ -42,7 +42,7 @@ export class TypeRequestComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Request Types";
-    this.displayedColumns = ["Type", "Operations"];
+    this.displayedColumns = ["DisplayName", "Operations"];
   }
 
   ngOnInit() {
@@ -72,13 +72,13 @@ export class TypeRequestComponent extends BasicCRUDComponent {
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
+          this.listData.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.updateLength(response.headers, this._trService);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
@@ -145,7 +145,7 @@ export class TypeRequestComponent extends BasicCRUDComponent {
     });
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.getList(null);
+        this.getPagedList(null);
         this.ShowNotification("Type Demande deleted");
       }
     });

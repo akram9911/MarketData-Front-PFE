@@ -83,7 +83,7 @@ export class HistoryComponent implements OnInit {
         this.updateLength();
       },
       err => {
-        this.listData = new MatTableDataSource([]);
+        this.listData.data = [];
         this.data = [];
         this.isEmptyResults = true;
         this.isLoadingResults = false;

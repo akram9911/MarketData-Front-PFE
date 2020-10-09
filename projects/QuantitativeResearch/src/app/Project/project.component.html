@@ -75,7 +75,7 @@
         <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
       </div>
 
-      <ng-container matColumnDef="Project">
+      <ng-container matColumnDef="TypeName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Project
         </mat-header-cell>
@@ -84,12 +84,12 @@
         </mat-cell>
       </ng-container>
 
-      <ng-container matColumnDef="Category">
+      <ng-container matColumnDef="Project.Name">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Category
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          {{ element?.Project.Name }}
+          {{ element?.Project?.Name }}
         </mat-cell>
       </ng-container>
 

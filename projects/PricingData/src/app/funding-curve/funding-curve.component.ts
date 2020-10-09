@@ -146,7 +146,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
       default:
         console.log("Default Action");
         this._fundingCurveService = null;
-        this.listData = new MatTableDataSource([]);
+        this.listData.data = [];
         this.data = [];
         this.generateGraphData();
         this.series = [];
@@ -174,7 +174,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
         (response) => {
           this.isEmptyResults = false;
 
-          this.listData = new MatTableDataSource(response.body);
+          this.listData.data = response.body;
           this.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
@@ -183,7 +183,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
           this.ToggleSeries(false);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
@@ -272,7 +272,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
       },
       (err) => {
         this.isLoadingResults = false;
-        this.listData = new MatTableDataSource([]);
+        this.listData.data = [];
         this.isEmptyResults = true;
       }
     );

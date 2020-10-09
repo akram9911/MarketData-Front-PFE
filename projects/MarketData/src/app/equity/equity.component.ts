@@ -98,7 +98,7 @@ export class EquityComponent extends BasicCRUDComponent {
       this.selectedEquity = +res.type;
       this.title =
         "Equities - " + InternalEquityTypeMap.get(this.selectedEquity);
-      this.listData = new MatTableDataSource([]);
+      this.listData.data = [];
       this.fillLists();
     });
   }
@@ -158,7 +158,7 @@ export class EquityComponent extends BasicCRUDComponent {
           this.isLoadingResults = false;
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }

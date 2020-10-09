@@ -100,7 +100,7 @@ export class BamCurveComponent extends BasicCRUDComponent {
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
+          this.listData.data = response.body;
           this.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
@@ -108,7 +108,7 @@ export class BamCurveComponent extends BasicCRUDComponent {
           this.generateGraphData();
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.data = [];
           this.generateGraphData();
           this.isEmptyResults = true;
@@ -170,7 +170,7 @@ export class BamCurveComponent extends BasicCRUDComponent {
       .subscribe(
         (res) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(res);
+          this.listData.data = res;
           this.data = res;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
@@ -178,7 +178,7 @@ export class BamCurveComponent extends BasicCRUDComponent {
           this.generateGraphData();
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.data = [];
           this.generateGraphData();
           this.isEmptyResults = true;

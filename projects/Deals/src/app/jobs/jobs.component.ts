@@ -50,12 +50,12 @@ export class JobsComponent extends BasicCRUDComponent  {
     this._jobService.GetPagedList(1,10).subscribe(
       response => {
         this.isEmptyResults = false;
-        this.listData = new MatTableDataSource(response.body);
+        this.listData.data = response.body;
         this.listData.sort = this.sort;
         this.isLoadingResults = false;
       },
       err => {
-        this.listData = new MatTableDataSource([]);
+        this.listData.data = [];
         this.isEmptyResults = true;
         this.isLoadingResults = false;
       }

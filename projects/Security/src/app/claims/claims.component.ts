@@ -75,7 +75,7 @@ export class ClaimsComponent implements OnInit {
         this.isLoadingResults = false;
       },
       err => {
-        this.listData = new MatTableDataSource([]);
+        this.listData.data = [];
         this.isEmptyResults = true;
         this.isLoadingResults = false;
       },() => {

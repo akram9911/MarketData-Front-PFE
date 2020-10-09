@@ -1,4 +1,5 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { PSWTableDataSource } from 'src/app/core/extensions/PSWTableDataSource';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import {
   MatDialog,
   MatTableDataSource,
@@ -18,6 +19,8 @@ import {
 } from "src/app/core/ui/models/dialog-response.model";
 import { Subject } from "rxjs";
 import { TerminateComponent } from "../terminate/terminate.component";
+import * as _ from 'lodash';
+
 
 @Component({
   selector: "app-basic-crud",
@@ -25,7 +28,7 @@ import { TerminateComponent } from "../terminate/terminate.component";
 })
 export class BasicCRUDComponent
   extends TerminateComponent
-  implements OnInit, OnDestroy {
+  implements OnInit, OnDestroy, AfterViewInit {
   title: string = "";
   /**
    * Mat Table DataSource
@@ -87,9 +90,16 @@ export class BasicCRUDComponent
     super();
   }
 
+
+
   ngOnInit() {
     this._ssService.setIsNavDisabled(false);
     this._titleService.setTitle(`CDG Capital - ${this.title}`);
+
+  }
+
+  ngAfterViewInit(): void {
+    this.listData = new PSWTableDataSource([],this.sort);
   }
 
   getPagedList(event?: PageEvent) {
@@ -98,6 +108,7 @@ export class BasicCRUDComponent
       this.pageSize = event.pageSize;
     }
   }
+
 
   getAll() {}
 

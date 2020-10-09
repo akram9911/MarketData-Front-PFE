@@ -102,13 +102,13 @@ export class HomeComponent implements OnInit {
       response => {
         console.log(response);
         this.isEmptyResults = false;
-        this.listData = new MatTableDataSource(response.body);
+        this.listData.data = response.body;
         this.listData.sort = this.sort;
         this.isLoadingResults = false;
         this.updateLength(response.headers);
       },
       err => {
-        this.listData = new MatTableDataSource([]);
+        this.listData.data = [];
         this.isEmptyResults = true;
         this.isLoadingResults = false;
       }
@@ -144,22 +144,22 @@ export class HomeComponent implements OnInit {
   {
     // console.log(element);
      this._homeService.RefreshByKplusId(element.KplusId, element.EntityName).subscribe(res =>
-      { 
-        console.log(res); 
+      {
+        console.log(res);
      });
   }
 
   Details(element: Validation) {
      /* console.log(element.EntityName);
       this._homeService.GetByKplusId(element.KplusId, element.EntityName).subscribe(res =>
-      { 
+      {
          console.log(res);
-         this.entity = res;      
+         this.entity = res;
       });*/
       var dialogRef;
       switch(element.EntityName)
       {
-        case "BondDeal" : 
+        case "BondDeal" :
           dialogRef = this.dialog.open(BondDetailsComponent, {
              data: {
                element: element,
@@ -180,7 +180,7 @@ export class HomeComponent implements OnInit {
              });
              break;
       }
-      
+
 
 
       dialogRef.afterClosed().subscribe(result => {
@@ -189,7 +189,7 @@ export class HomeComponent implements OnInit {
           }
         });
 
-        
+
   }
 
 }

@@ -115,7 +115,7 @@ export class FxForwardComponent extends BasicCRUDComponent {
         (response) => {
           this.isEmptyResults = false;
 
-          this.listData = new MatTableDataSource(response.body);
+          this.listData.data = response.body;
           this.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
@@ -123,7 +123,7 @@ export class FxForwardComponent extends BasicCRUDComponent {
           this.generateGraphData();
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
@@ -159,7 +159,7 @@ export class FxForwardComponent extends BasicCRUDComponent {
 
   //         },
   //         err => {
-  //           this.listData = new MatTableDataSource([]);
+  //           this.listData.data = [];
   //           this.data = [];
   //           this.generateGraphData();
   //           this.isEmptyResults = true;
@@ -207,7 +207,7 @@ export class FxForwardComponent extends BasicCRUDComponent {
     this._fxforwardService.SearchCurrency(this.searchCriteria).subscribe(
       res => {
         this.isEmptyResults = false;
-        this.listData = new MatTableDataSource(res);
+        this.listData.data = res;
         this.data = res;
         this.listData.sort = this.sort;
         this.isLoadingResults = false;
@@ -215,7 +215,7 @@ export class FxForwardComponent extends BasicCRUDComponent {
         this.generateGraphData();
       },
       err => {
-        this.listData = new MatTableDataSource([]);
+        this.listData.data = [];
         this.data = [];
         this.generateGraphData();
         this.isEmptyResults = true;

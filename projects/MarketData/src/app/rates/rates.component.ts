@@ -170,7 +170,7 @@ export class RatesComponent extends BasicCRUDComponent{
     this._route.params.subscribe((res) => {
       this.selectedCurve = +res.curveType;
       this.title = "Rates - " + InternalCurveTypeMap.get(this.selectedCurve);
-      this.listData = new MatTableDataSource([]);
+      this.listData.data = [];
       this.series = [];
       this.graphExpanded = false;
       this.expanded = true;
@@ -269,7 +269,7 @@ export class RatesComponent extends BasicCRUDComponent{
           this.isLoadingResults = false;
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
@@ -296,14 +296,14 @@ export class RatesComponent extends BasicCRUDComponent{
           },
           (err) => {
             this.isEmptyResults = true;
-            this.listData = new MatTableDataSource([]);
+            this.listData.data = [];
             this.isLoadingResults = false;
           }
         );
       } else {
         this.isEmptyResults = true;
         this.isLoadingResults = false;
-        this.listData = new MatTableDataSource([]);
+        this.listData.data = [];
       }
     } else {
       if (this.criteria.InstrumentTemplate == "IntraDay") {
@@ -327,7 +327,7 @@ export class RatesComponent extends BasicCRUDComponent{
           this.ToggleSeries(false);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }

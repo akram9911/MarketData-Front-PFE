@@ -41,7 +41,7 @@ export class FaqComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "FAQ Management";
-    this.displayedColumns = ["Subject", "Project", "Operations"];
+    this.displayedColumns = ["Subject", "ProjectType.TypeName", "Operations"];
   }
 
   ngOnInit() {
@@ -70,13 +70,13 @@ export class FaqComponent extends BasicCRUDComponent {
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
+          this.listData.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.updateLength(response.headers, this._faqService);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }

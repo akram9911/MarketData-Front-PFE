@@ -34,8 +34,8 @@ export class AttachmentComponent extends BasicCRUDComponent {
     this.displayedColumns = [
       "Name",
       "Descriptive",
-      "Request ID",
-      "Response ID",
+      "RequestID",
+      "ResponseID",
       "Operations",
     ];
   }
@@ -58,13 +58,13 @@ export class AttachmentComponent extends BasicCRUDComponent {
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
+          this.listData.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.updateLength(response.headers, this._attachmentService);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }

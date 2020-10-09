@@ -83,7 +83,7 @@ export class BasicComponent extends BasicCRUDComponent {
           this.updateLength(res.headers, this._basicService);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }

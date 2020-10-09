@@ -105,7 +105,7 @@ export class TechnicalDashboardComponent implements OnInit {
           this.updateLength(res.headers);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
@@ -176,13 +176,13 @@ export class TechnicalDashboardComponent implements OnInit {
     this.generalInfoErrorService.Search(this.searchCriteria).subscribe(
       (res) => {
         this.isEmptyResults = false;
-        this.listData = new MatTableDataSource(res);
+        this.listData.data = res;
         this.listData.sort = this.sort;
         this.isLoadingResults = false;
         this.length = res.length;
       },
       (err) => {
-        this.listData = new MatTableDataSource([]);
+        this.listData.data = [];
         this.isEmptyResults = true;
         this.isLoadingResults = false;
       }

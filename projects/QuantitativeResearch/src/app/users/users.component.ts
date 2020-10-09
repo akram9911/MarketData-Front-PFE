@@ -22,6 +22,9 @@ import * as Strings from "../_helpers/helpers";
 import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { takeUntil } from "rxjs/operators";
+import * as _ from 'lodash';
+import { PSWTableDataSource } from 'src/app/core/extensions/PSWTableDataSource';
+
 
 @Component({
   selector: "app-users",
@@ -29,33 +32,10 @@ import { takeUntil } from "rxjs/operators";
   styleUrls: ["./users.component.scss"],
 })
 export class UsersComponent extends BasicCRUDComponent {
-  exportTypes = ExportType;
 
-  //Data Table Props
-  listData: MatTableDataSource<User>;
-  isLoadingResults: boolean = true;
-  isEmptyResults: boolean = false;
-  displayedColumns: string[] = [
-    "UserName",
-    "Email",
-    "Active",
-    "Role",
-    "Department",
-    "Operations",
-  ];
-  claims: SecurityClaim[] = [];
+
   IssuperAdmin: boolean = false;
-  values: string[] = [];
 
-  //Pagination & Sort
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  length = 0;
-  pageSize = 10;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
-
-  expanded: boolean = false;
 
   constructor(
     private _uService: UserService,
@@ -68,11 +48,11 @@ export class UsersComponent extends BasicCRUDComponent {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Users";
     this.displayedColumns = [
-      "UserName",
+      "Login",
       "Email",
       "Active",
-      "Role",
-      "Department",
+      "Role.Name",
+      "RequestType.Name",
       "Operations",
     ];
   }
@@ -104,13 +84,13 @@ export class UsersComponent extends BasicCRUDComponent {
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
-          this.listData.sort = this.sort;
+         // this.listData = new PSWTableDataSource(response.body, this.sort);
+          this.listData.data = response.body
           this.isLoadingResults = false;
           this.updateLength(response.headers, this._uService);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = []
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }

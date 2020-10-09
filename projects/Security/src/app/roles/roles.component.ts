@@ -54,7 +54,7 @@ export class RolesComponent implements OnInit {
       },
       err => {
         console.log("Error")
-        this.listData = new MatTableDataSource([]);
+        this.listData.data = [];
         this.isEmptyResults = true;
         this.isLoadingResults = false;
       }

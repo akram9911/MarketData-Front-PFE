@@ -40,7 +40,7 @@ export class RoleComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Roles";
-    this.displayedColumns = ["Name", "Operations"];
+    this.displayedColumns = ["DisplayName", "Operations"];
   }
 
   ngOnInit() {
@@ -63,20 +63,18 @@ export class RoleComponent extends BasicCRUDComponent {
    */
   getPagedList(event?: PageEvent) {
     super.getPagedList(event);
-
     this._roleService
       .GetPagedList(this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
-          this.listData.sort = this.sort;
+          this.listData.data = response.body;
           this.isLoadingResults = false;
           this.updateLength(response.headers, this._roleService);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }

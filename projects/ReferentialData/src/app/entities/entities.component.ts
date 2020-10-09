@@ -81,7 +81,7 @@ export class EntitiesComponent extends BasicCRUDComponent {
           this.updateLength(res.headers, this._entityService);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
