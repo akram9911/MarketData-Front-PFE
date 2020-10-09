@@ -58,6 +58,11 @@ export class BasicCRUDComponent
   displayedColumns: string[] = [];
 
   /**
+   * Displayed columns in the MAT Table
+   */
+  columns: string[] = [];
+
+  /**
    * Paginator view child
    */
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
@@ -110,7 +115,7 @@ export class BasicCRUDComponent
       }
       this.ShowNotification(res.message);
     }
-  }
+  };
 
   /**
    * Component Constructor
@@ -141,10 +146,17 @@ export class BasicCRUDComponent
     this.listData = new PSWTableDataSource([], this.sort);
   }
 
-   @HostListener("window:resize", ["$event"])
-   onResize(event) {
-    console.log(event.target)
-   }
+  @HostListener("window:resize", ["$event"])
+  onResize(event) {
+    if (event.target.innerWidth < 850) {
+      if (this.displayedColumns.length > 3) {
+        this.displayedColumns = this.displayedColumns.slice(0, 2);
+        this.displayedColumns.push("Operations");
+      }
+    } else {
+      this.displayedColumns = this.columns;
+    }
+  }
 
   getPagedList(event?: PageEvent) {
     this.isLoadingResults = true;

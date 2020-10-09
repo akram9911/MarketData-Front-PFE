@@ -53,7 +53,7 @@
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
       <br />
       <div class="row">
-        <mat-form-field class="col-6">
+        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
           <input
             type="text"
             name="ISIN"
@@ -73,7 +73,7 @@
           </mat-autocomplete>
         </mat-form-field>
 
-        <mat-form-field class="col-6">
+        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
           <mat-select
             placeholder="Currency"
             [(ngModel)]="searchCriteria?.Bond.CurrencyID"
@@ -92,7 +92,7 @@
         </mat-form-field>
       </div>
       <div class="row">
-        <mat-form-field class="col-6">
+        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
           <mat-select
             placeholder="Classe Obligation"
             [(ngModel)]="searchCriteria?.Bond.BondSubClassID"
@@ -105,7 +105,7 @@
           </mat-select>
         </mat-form-field>
 
-        <mat-form-field class="col-6">
+        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
           <input
             type="text"
             name="Emetteur"
@@ -141,7 +141,7 @@
       </div>
 
       <div class="row">
-        <mat-form-field class="col-6">
+        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
           <input
             matInput
             [matDatepicker]="StartMaturityDate"
@@ -156,7 +156,7 @@
           ></mat-datepicker-toggle>
           <mat-datepicker #StartMaturityDate></mat-datepicker>
         </mat-form-field>
-        <mat-form-field class="col-6">
+        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
           <input
             matInput
             [matDatepicker]="EndMaturityDate"
@@ -174,42 +174,42 @@
       </div>
       <div class="row">
         <mat-checkbox
-          class="col-2"
+          class="col-md-6 col-lg-2 col-xs-6"
           [(ngModel)]="searchCriteria.IsPerpetual"
           color="primary"
         >
           Emission Perpetuelle
         </mat-checkbox>
         <mat-checkbox
-          class="col-2"
+          class="col-md-6 col-lg-2 col-xs-6"
           [(ngModel)]="searchCriteria.IsFloating"
           color="primary"
         >
           Taux Variable
         </mat-checkbox>
         <mat-checkbox
-          class="col-2"
+          class="col-md-6 col-lg-2 col-xs-6"
           [(ngModel)]="searchCriteria.IsPuttable"
           color="primary"
         >
           Puttable
         </mat-checkbox>
         <mat-checkbox
-          class="col-2"
+          class="col-md-6 col-lg-2 col-xs-6"
           [(ngModel)]="searchCriteria.IsConvertible"
           color="primary"
         >
           Convertible
         </mat-checkbox>
         <mat-checkbox
-          class="col-2"
+          class="col-md-6 col-lg-2 col-xs-6"
           [(ngModel)]="searchCriteria.IsCallable"
           color="primary"
         >
           Callable
         </mat-checkbox>
         <mat-checkbox
-          class="col-2"
+          class="col-md-6 col-lg-2 col-xs-6"
           [(ngModel)]="searchCriteria.IsValid"
           color="primary"
         >
