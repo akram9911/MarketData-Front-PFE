@@ -48,7 +48,7 @@ export class HolidaysRuleComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.HolidaysRulesConfigurationsTitle;
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "Description",
       "StartDate",
       "EndDate",

@@ -68,7 +68,7 @@ export class ReposComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Repos";
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "RepoDealKPLUSId",
       "BondISIN",
       "TradeDate",

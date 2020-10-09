@@ -88,7 +88,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.fundingCurveTitle;
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "MaturityDate",
       "Rate",
       "DiscountFactor",
@@ -106,7 +106,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   }
 
   getFundingService() {
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "MaturityDate",
       "Rate",
       "DiscountFactor",
@@ -119,7 +119,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     switch (this.currency) {
       case Currency.MAD:
         this._fundingCurveService = this._fcservicemad;
-        this.displayedColumns = [
+        this.displayedColumns = this.columns = [
           "MaturityDate",
           "Rate",
           "TradeDate",
@@ -284,10 +284,10 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     if (event.target.innerWidth < 768) {
       switch (this.currency) {
         case Currency.MAD:
-          this.displayedColumns = ["MaturityDate", "Rate", "Operations"];
+          this.displayedColumns = this.columns = ["MaturityDate", "Rate", "Operations"];
           break;
         default:
-          this.displayedColumns = [
+          this.displayedColumns = this.columns = [
             "MaturityDate",
             "Rate",
             "DiscountFactor",
@@ -298,7 +298,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     } else {
       switch (this.currency) {
         case Currency.MAD:
-          this.displayedColumns = [
+          this.displayedColumns = this.columns = [
             "MaturityDate",
             "Rate",
             "TradeDate",
@@ -307,7 +307,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
           ];
           break;
         default:
-          this.displayedColumns = [
+          this.displayedColumns = this.columns = [
             "MaturityDate",
             "Rate",
             "DiscountFactor",

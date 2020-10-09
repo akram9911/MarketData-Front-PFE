@@ -80,7 +80,7 @@ export class FxspotsComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "FxSpots";
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "SpotDealKPLUSID",
       "SpotRate",
       "AmountCcy1",

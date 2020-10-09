@@ -81,7 +81,7 @@ export class BondsComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Bonds";
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "BondDealKPLUSID",
       "BondISIN",
       "Quantity",

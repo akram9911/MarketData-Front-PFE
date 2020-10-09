@@ -94,7 +94,7 @@ export class ActionsComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.EquitiesTitle;
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "Isin",
       "Currency.ShortName",
       "Ticker",

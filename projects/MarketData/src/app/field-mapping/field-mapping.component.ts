@@ -35,7 +35,7 @@ export class FieldMappingComponent extends BasicCRUDComponent {
     private snackBarNotification: MatSnackBar
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "DssDescription",
       "FieldName",
       "ExtractionTemplate",

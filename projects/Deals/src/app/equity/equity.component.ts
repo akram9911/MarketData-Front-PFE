@@ -84,7 +84,7 @@ export class EquityComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Equities";
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "EquityDealKPLUSID",
       "EquityISIN",
       "Quantity",

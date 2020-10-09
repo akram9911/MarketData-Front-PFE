@@ -69,7 +69,7 @@ export class InterbankComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "IamDeals";
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "IamDealKPLUSId",
       "Amount",
       "TradeDate",

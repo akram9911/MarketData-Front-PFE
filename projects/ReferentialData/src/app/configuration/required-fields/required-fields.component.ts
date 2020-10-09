@@ -45,7 +45,7 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.RequiredFieldsConfigurationsTitle;
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "SwiftCode.ShortName",
       "ExDate",
       "Price",

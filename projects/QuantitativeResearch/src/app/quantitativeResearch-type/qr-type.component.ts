@@ -40,7 +40,7 @@ export class QuantitativeResearchTypeComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Quantitative Research Types";
-    this.displayedColumns = ["Label", "Operations"];
+    this.displayedColumns = this.columns = ["Label", "Operations"];
   }
 
   ngOnInit() {

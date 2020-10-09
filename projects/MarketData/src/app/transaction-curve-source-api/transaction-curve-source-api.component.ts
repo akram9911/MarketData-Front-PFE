@@ -29,7 +29,7 @@ export class TransactionCurveSourceApiComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Transaction Curve Source API";
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "Type",
       "SourceApi",
       "Operations"

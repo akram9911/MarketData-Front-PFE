@@ -40,7 +40,7 @@ export class ProjectComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Projects";
-    this.displayedColumns = ["TypeName", "Project.Name", "Operations"];
+    this.displayedColumns = this.columns = ["TypeName", "Project.Name", "Operations"];
   }
 
   ngOnInit() {

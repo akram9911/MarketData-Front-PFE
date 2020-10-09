@@ -44,7 +44,7 @@ export class TenorConfigComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.tenorConfigTitle;
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "CurveTable",
       "Compounding",
       "DefaultSpread",

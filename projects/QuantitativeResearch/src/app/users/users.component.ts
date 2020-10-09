@@ -47,7 +47,7 @@ export class UsersComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Users";
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "Login",
       "Email",
       "Active",

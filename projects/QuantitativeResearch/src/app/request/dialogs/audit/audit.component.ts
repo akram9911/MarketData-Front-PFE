@@ -23,7 +23,7 @@ export class AuditComponent implements OnInit {
   claims: SecurityClaim[] = [];
   claimsData: SecurityClaimData = null ;
 
-  
+
   constructor(
     public dialogRef: MatDialogRef<AuditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -45,7 +45,7 @@ export class AuditComponent implements OnInit {
         this.dataSource = new MatTableDataSource(data);
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
-          
+
         this.show = !this.show;
         this.displayedColumns = [
           "RequestAuditID",
@@ -67,7 +67,7 @@ export class AuditComponent implements OnInit {
           "ProjectTypeID",
           "Operations"
         ];
-          
+
     });
   }
 
@@ -92,5 +92,5 @@ export class AuditComponent implements OnInit {
     } else {
       return str;
     }
-  } 
+  }
 }

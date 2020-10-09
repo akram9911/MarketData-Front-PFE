@@ -38,7 +38,7 @@ export class TenorComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.tenorTitle;
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "Name",
       "Value",
       "Unit",

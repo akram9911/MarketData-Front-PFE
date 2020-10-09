@@ -42,7 +42,7 @@ export class TypeRequestComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Request Types";
-    this.displayedColumns = ["DisplayName", "Operations"];
+    this.displayedColumns = this.columns = ["DisplayName", "Operations"];
   }
 
   ngOnInit() {

@@ -49,7 +49,7 @@ export class BasicComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, _title, snackbarService);
     this.title = "Commun";
-    this.displayedColumns = ["ID", "ShortName", "Description", "Operations"];
+    this.displayedColumns = this.columns = ["ID", "ShortName", "Description", "Operations"];
   }
 
   ngOnInit() {

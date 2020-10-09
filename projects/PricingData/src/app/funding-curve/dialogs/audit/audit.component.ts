@@ -64,7 +64,7 @@ export class AuditComponent implements OnInit {
     switch (this.data.currency) {
       case Currency.MAD:
         this._fundingCurveAuditService = this._fcaservicemad;
-        this.displayedColumns = [
+        this.displayedColumns  = [
           "AuditID",
           "ID",
           "RowVersion",

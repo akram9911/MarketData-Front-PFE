@@ -40,7 +40,7 @@ export class RoleComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Roles";
-    this.displayedColumns = ["DisplayName", "Operations"];
+    this.displayedColumns = this.columns = ["DisplayName", "Operations"];
   }
 
   ngOnInit() {

@@ -30,7 +30,7 @@ export class DocumentationTagsComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, _title, snackbarService);
     this.title = "Documentation Tags";
-    this.displayedColumns = [ "Name", "Operations"];
+    this.displayedColumns = this.columns = [ "Name", "Operations"];
   }
 
   ngOnInit() {

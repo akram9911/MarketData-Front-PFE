@@ -71,7 +71,7 @@ export class SwapsComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Swaps";
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "KPLUSDealId",
       "TradeDate",
       "LiquidationDate",

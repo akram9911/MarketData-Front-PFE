@@ -71,7 +71,7 @@ export class BamCurveComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.bamCurveTitle;
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "MaturityDate",
       "Rate",
       "TradeDate",

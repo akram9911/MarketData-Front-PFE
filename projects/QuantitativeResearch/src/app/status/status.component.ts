@@ -40,7 +40,7 @@ export class StatusComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Statuses";
-    this.displayedColumns = ["DisplayName", "Operations"];
+    this.displayedColumns = this.columns = ["DisplayName", "Operations"];
   }
 
   ngOnInit() {

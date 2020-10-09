@@ -40,7 +40,7 @@ export class TicketTypeComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Ticket Types";
-    this.displayedColumns = ["DisplayName", "Operations"];
+    this.displayedColumns = this.columns = ["DisplayName", "Operations"];
   }
 
   ngOnInit() {

@@ -148,9 +148,9 @@ export class BasicCRUDComponent
 
   @HostListener("window:resize", ["$event"])
   onResize(event) {
-    if (event.target.innerWidth < 850) {
-      if (this.displayedColumns.length > 3) {
-        this.displayedColumns = this.displayedColumns.slice(0, 2);
+    if (event.target.innerWidth < 950) {
+      if (this.displayedColumns.length > 5) {
+        this.displayedColumns = this.displayedColumns.slice(0, 4);
         this.displayedColumns.push("Operations");
       }
     } else {

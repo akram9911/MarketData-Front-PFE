@@ -39,7 +39,7 @@ export class JobsComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Market Data Jobs";
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "Name",
       "DueTime",
       "IsScheduled",

@@ -81,7 +81,7 @@ export class FxforwardsComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "FxForwards";
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "ForwardDealKPLUSID",
       "SpotRate",
       "AmountCcy1",

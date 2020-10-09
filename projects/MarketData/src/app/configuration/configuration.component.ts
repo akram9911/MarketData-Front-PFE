@@ -27,7 +27,7 @@ export class ConfigurationComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Configuration";
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "ChainRic",
       "Active",
       "TypeInterne",

@@ -50,7 +50,7 @@ export class EntitiesComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.EntitiesTitle;
-    this.displayedColumns = ["ShortName", "Description", "Operations"];
+    this.displayedColumns = this.columns = ["ShortName", "Description", "Operations"];
   }
 
   ngOnInit() {

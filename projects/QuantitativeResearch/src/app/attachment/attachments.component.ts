@@ -31,7 +31,7 @@ export class AttachmentComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Attachments";
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "Name",
       "Descriptive",
       "RequestID",

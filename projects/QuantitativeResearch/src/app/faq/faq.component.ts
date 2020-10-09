@@ -41,7 +41,7 @@ export class FaqComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "FAQ Management";
-    this.displayedColumns = ["Subject", "ProjectType.TypeName", "Operations"];
+    this.displayedColumns = this.columns = ["Subject", "ProjectType.TypeName", "Operations"];
   }
 
   ngOnInit() {

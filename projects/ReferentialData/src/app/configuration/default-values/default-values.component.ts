@@ -49,7 +49,7 @@ export class DefaultValuesComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.DefaultValuesConfigurationsTitle;
-    this.displayedColumns = ["Tables", "Navfields", "DefaultValue", "Operations"];
+    this.displayedColumns = this.columns = ["Tables", "Navfields", "DefaultValue", "Operations"];
   }
 
   ngOnInit() {

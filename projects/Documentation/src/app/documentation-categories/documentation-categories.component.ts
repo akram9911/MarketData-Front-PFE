@@ -32,7 +32,7 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, _title, snackbarService);
     this.title = "Documentation Categories";
-    this.displayedColumns = ["Code", "Name", "Operations"];
+    this.displayedColumns = this.columns = ["Code", "Name", "Operations"];
   }
 
   ngOnInit() {

@@ -42,7 +42,7 @@ export class EmergencyLevelComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Emergency Levels";
-    this.displayedColumns = ["Label", "Operations"];
+    this.displayedColumns = this.columns = ["Label", "Operations"];
   }
 
   ngOnInit() {

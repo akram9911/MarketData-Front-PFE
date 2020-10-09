@@ -38,7 +38,7 @@ export class JobMonitorComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.jobsTitle;
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "EndUserFriendlyName",
       "LastRunDate",
       "IsRunning",
