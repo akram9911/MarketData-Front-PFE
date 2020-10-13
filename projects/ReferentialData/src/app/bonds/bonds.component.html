@@ -1,9 +1,9 @@
 <div>
   <mat-progress-bar
-  mode="indeterminate"
-  color="primary"
-  *ngIf="isLoadingResults"
-></mat-progress-bar>
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
   <mat-toolbar class="head-banner-controls">
     <h3>{{ title }}</h3>
     <span class="spacer"></span>
@@ -20,14 +20,9 @@
       <mat-icon>search</mat-icon>
     </button>
     &nbsp;
-    <button
-    mat-fab
-    class="add-button"
-    matTooltip="Refresh"
-    (click)="refresh()"
-  >
-    <mat-icon>refresh</mat-icon>
-  </button>&nbsp;
+    <button mat-fab class="add-button" matTooltip="Refresh" (click)="refresh()">
+      <mat-icon>refresh</mat-icon></button
+    >&nbsp;
     <button
       mat-fab
       class="add-button"
@@ -224,7 +219,7 @@
           Valide
         </mat-checkbox>
       </div>
-      <div class="row ">
+      <div class="row">
         <div class="col">
           <button
             mat-flat-button
@@ -340,46 +335,48 @@
           </div>
 
           <button
-            mat-icon-button
+            mat-button
             id="responsive-operations"
             [matMenuTriggerFor]="opmenu"
             matTooltip="operations"
           >
-            <mat-menu #opmenu="matMenu">
-              <button
-                matTooltip="Détails"
-                (click)="Details(element)"
-                mat-icon-button
-              >
-                <mat-icon>dehaze</mat-icon>
-              </button>
-              <button
-                matTooltip="Auditer"
-                mat-icon-button
-                (click)="Audit(element)"
-              >
-                <mat-icon>history</mat-icon>
-              </button>
-              <button
-                matTooltip="Modifier"
-                mat-icon-button
-                (click)="Edit(element)"
-              >
-                <mat-icon>border_color</mat-icon>
-              </button>
-              <button
-                matTooltip="Supprimer"
-                mat-icon-button
-                (click)="Delete(element)"
-              >
-                <mat-icon>delete_outline</mat-icon>
-              </button>
-            </mat-menu>
             <mat-icon>more_vert</mat-icon>
           </button>
+          <mat-menu #opmenu="matMenu">
+            <button
+              matTooltip="Détails"
+              (click)="Details(element)"
+              mat-icon-button
+            >
+              <mat-icon>dehaze</mat-icon>
+            </button>
+            <button
+              matTooltip="Auditer"
+              mat-icon-button
+              (click)="Audit(element)"
+            >
+              <mat-icon>history</mat-icon>
+            </button>
+            <button
+              matTooltip="Modifier"
+              mat-icon-button
+              (click)="Edit(element)"
+            >
+              <mat-icon>border_color</mat-icon>
+            </button>
+            <button
+              matTooltip="Supprimer"
+              mat-icon-button
+              (click)="Delete(element)"
+            >
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </mat-menu>
         </mat-cell>
       </ng-container>
-      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
 
       <mat-row
         *matRowDef="let row; columns: displayedColumns"

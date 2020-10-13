@@ -19,6 +19,7 @@ import {
   ErrorTypes,
 } from "../home/models/search/general-error-search-criteria.model";
 import * as moment from "moment";
+import { GeneralInfoService } from "../home/services/general-info.service";
 
 @Component({
   selector: "app-technical-dashboard",
@@ -69,12 +70,16 @@ export class TechnicalDashboardComponent implements OnInit {
 
   ErrorsCount = [];
 
+  apiStatus: boolean = false;
+  dbStatus: boolean = false;
+
   constructor(
     private generalInfoErrorService: GeneralInfoErrorService,
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private _sss: SidebarStateService
+    private _sss: SidebarStateService,
+    private infoService: GeneralInfoService
   ) {}
 
   ngOnInit(): void {
@@ -83,6 +88,8 @@ export class TechnicalDashboardComponent implements OnInit {
     this.getTodayStats();
     this.initCriteria();
     this._sss.setIsNavDisabled(false);
+
+    this.updateStatuses();
   }
 
   /**
@@ -114,32 +121,47 @@ export class TechnicalDashboardComponent implements OnInit {
   }
 
   getTodayStats(): void {
-    this.ErrorsCount = []
+    this.ErrorsCount = [];
     Object.keys(ErrorTypes).filter((key) => {
-      if(!isNaN(Number(ErrorTypes[key]))){
+      if (!isNaN(Number(ErrorTypes[key]))) {
         this.generalInfoErrorService
-        .Search({
-          startDate: moment()
-            .set("hour", 0)
-            .set("minute", 0)
-            .set("second", 0)
-            .toDate(),
-          endDate: moment()
-            .set("hour", 23)
-            .set("minute", 59)
-            .set("second", 59)
-            .toDate(),
-          errorTypes: ErrorTypes[key],
-        })
-        .subscribe((res) => {
-          this.ErrorsCount.push([key, res.length])
-        },err => {
-          this.ErrorsCount.push([key, 0])
-
-        });
+          .Search({
+            startDate: moment()
+              .set("hour", 0)
+              .set("minute", 0)
+              .set("second", 0)
+              .toDate(),
+            endDate: moment()
+              .set("hour", 23)
+              .set("minute", 59)
+              .set("second", 59)
+              .toDate(),
+            errorTypes: ErrorTypes[key],
+          })
+          .subscribe(
+            (res) => {
+              this.ErrorsCount.push([key, res.length]);
+            },
+            (err) => {
+              this.ErrorsCount.push([key, 0]);
+            }
+          );
       }
-
     });
+  }
+
+  updateStatuses() {
+    const this1 = this;
+    setTimeout(() => {
+      this.infoService.GetApiStatus().subscribe(
+        (res) => (this.apiStatus = true),
+        (err) => (this.apiStatus = false)
+      );
+      this.infoService.GetDBStatus().subscribe(
+        (res) => (this.dbStatus = true),
+        (err) => (this.dbStatus = false)
+      );
+    }, 5000);
   }
 
   /**
