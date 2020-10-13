@@ -55,7 +55,11 @@ export class ApiService<T extends IModel> {
         headers: this.headers,
         params: params,
       })
-      .pipe(catchError(this.formatErrors));
+      .pipe(
+        publishReplay(1), // this tells Rx to cache the latest emitted
+        refCount(),
+        catchError(this.formatErrors)
+      );
   }
 
   protected getAny<ST>(
@@ -67,7 +71,11 @@ export class ApiService<T extends IModel> {
         headers: this.headers,
         params: params,
       })
-      .pipe(catchError(this.formatErrors));
+      .pipe(
+        publishReplay(1), // this tells Rx to cache the latest emitted
+        refCount(),
+        catchError(this.formatErrors)
+      );
   }
 
   list: Observable<T[]>;
@@ -113,7 +121,11 @@ export class ApiService<T extends IModel> {
         headers: this.headers,
         params: params,
       })
-      .pipe(catchError(this.formatErrors));
+      .pipe(
+        publishReplay(1), // this tells Rx to cache the latest emitted
+        refCount(),
+        catchError(this.formatErrors)
+      );
   }
 
   protected put(
@@ -165,14 +177,21 @@ export class ApiService<T extends IModel> {
       .pipe(catchError(this.formatErrors));
   }
 
-  protected getPagedList(path: string, params= {}): Observable<HttpResponse<T[]>> {
+  protected getPagedList(
+    path: string,
+    params = {}
+  ): Observable<HttpResponse<T[]>> {
     return this.http
       .get<T[]>(`${this.api_url}${path}`, {
         observe: "response",
         headers: this.headers,
-        params
+        params,
       })
-      .pipe(catchError(this.formatErrors));
+      .pipe(
+        publishReplay(1), // this tells Rx to cache the latest emitted
+        refCount(),
+        catchError(this.formatErrors)
+      );
   }
 
   protected postPagedList(
@@ -184,7 +203,7 @@ export class ApiService<T extends IModel> {
       .post<T[]>(`${this.api_url}${path}`, JSON.stringify(body), {
         observe: "response",
         headers: this.headers,
-        params
+        params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -210,7 +229,11 @@ export class ApiService<T extends IModel> {
         headers: this.headers,
         params: params,
       })
-      .pipe(catchError(this.formatErrors));
+      .pipe(
+        publishReplay(1), // this tells Rx to cache the latest emitted
+        refCount(),
+        catchError(this.formatErrors)
+      );
   }
 
   protected search(
@@ -222,6 +245,10 @@ export class ApiService<T extends IModel> {
         headers: this.headers,
         params: params,
       })
-      .pipe(catchError(this.formatErrors));
+      .pipe(
+        publishReplay(1), // this tells Rx to cache the latest emitted
+        refCount(),
+        catchError(this.formatErrors)
+      );
   }
 }

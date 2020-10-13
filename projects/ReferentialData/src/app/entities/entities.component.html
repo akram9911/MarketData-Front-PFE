@@ -33,6 +33,14 @@
     </button>
     &nbsp;
     <button
+    mat-fab
+    class="add-button"
+    matTooltip="Refresh"
+    (click)="refresh()"
+  >
+    <mat-icon>refresh</mat-icon>
+  </button>&nbsp;
+    <button
       mat-fab
       class="add-button"
       [matMenuTriggerFor]="menu"

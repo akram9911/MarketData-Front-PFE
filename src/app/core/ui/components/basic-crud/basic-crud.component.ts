@@ -167,6 +167,14 @@ export class BasicCRUDComponent
 
   getAll() {}
 
+  refresh(): void{
+    if (this.IsPagedComponent) {
+      this.getPagedList();
+    } else {
+      this.getAll();
+    }
+  }
+
   applyFilter(filterValue) {
     this.listData.filter = filterValue.trim().toLowerCase();
   }
