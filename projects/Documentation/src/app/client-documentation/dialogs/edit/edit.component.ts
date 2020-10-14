@@ -173,8 +173,8 @@ export class EditComponent implements OnInit {
       parentId: ["", [ServerValidation]],
       content: ["", [Validators.required]],
       tags: [null, [ServerValidation]],
-      isDraft: [null, [ServerValidation]],
-      version: [null, [ServerValidation]],
+      isDraft: ["", [ServerValidation]],
+      version: ["", [ServerValidation]],
     });
 
     this.filteredTags = this.tagControl.valueChanges.pipe(
@@ -198,7 +198,7 @@ export class EditComponent implements OnInit {
           title: res.Title,
           CategoryId: res.CategoryID,
           parentId: res.ParentID,
-          content: res.Content,
+          content: res.DocumentContents.filter(d => d.DocumentID == documentId),
         });
         this.tags = res.Tags
       },

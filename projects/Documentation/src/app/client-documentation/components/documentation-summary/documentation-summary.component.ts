@@ -30,35 +30,50 @@ import { DocumentDto } from "../../models/document-dto.model";
 export class DocumentationSummaryComponent implements OnChanges {
   // selected category
   @Input() category: number;
+  @Input() draftChecked: boolean;
 
   // Event emitter to trigger a callback when a document is selected
   @Output() titleClick: EventEmitter<any> = new EventEmitter();
+  @Output() documentContentSelected: EventEmitter<any> = new EventEmitter();
 
   documentsTree: GroupedDocument;
   emptyResults = false;
+  previousValue = undefined;
+  constructor(private documentService: DocumentService) { }
 
-  constructor(private documentService: DocumentService) {}
 
   titleClicked(documentId: number): void {
     this.titleClick.emit(documentId);
+    this.documentContentSelected.emit(documentId);
+    console.log("documentContentSelected", this.documentContentSelected);
   }
 
   ngOnChanges(change: SimpleChanges) {
-    if (this.category != null) {
-      this.fillDocumentTree(this.category);
-    } else {
-      this.emptyResults = true;
+    this.previousValue = change.category.previousValue;
+    if (this.previousValue && 
+      this.previousValue != null && 
+      change.category.firstChange) {
+      this.draftChecked = true;
+      if (this.category != null) {
+        this.onChangeDraft(this.draftChecked);
+      } else {
+        this.emptyResults = true;
+      }
+    }else if(!change.category.firstChange){
+      this.draftChecked = false;
+      this.onChangeDraft(this.draftChecked);
     }
   }
 
   //Document Tree settings
   private _transformer = (node: GroupedDocument, level: number) => {
-    console.log("---------node----------", node);
+    console.log("node", node);
     return {
       expandable: !!node.children && node.children.length > 0,
       name: node.title,
       level,
       id: node.id,
+      content: node.documentContent.filter( p => p.Content),
     };
   };
   treeControl = new FlatTreeControl<DocumentNode>(
@@ -74,9 +89,9 @@ export class DocumentationSummaryComponent implements OnChanges {
   dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
   hasChild = (_: number, node: DocumentNode) => node.expandable;
 
-  fillDocumentTree(categoryId: number): void {
+  fillDocumentTree(categoryId: number, draft: boolean): void {
     this.documentService
-      .Search(new DocumentDto({ CategoryId: categoryId, IsDraft:true }))
+      .Search(new DocumentDto({ CategoryId: categoryId, IsDraft: draft }))
       .subscribe(
         (res) => {
           if (res.length > 0) {
@@ -92,5 +107,10 @@ export class DocumentationSummaryComponent implements OnChanges {
           console.log(err);
         }
       );
+  }
+
+  onChangeDraft(checked: boolean) {
+    this.draftChecked = checked;
+    this.fillDocumentTree(this.category, checked);
   }
 }

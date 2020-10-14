@@ -142,5 +142,5 @@ export class BasicCRUDComponent implements OnInit, OnDestroy{
     });
   }
 
-
+  
 }

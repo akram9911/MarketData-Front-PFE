@@ -46,7 +46,7 @@ export class DocumentationVersionComponent extends BasicCRUDComponent {
   getAll() {
     super.getAll();
     this.isLoadingResults = true;
-    let result = this._versionService
+    this._versionService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe(

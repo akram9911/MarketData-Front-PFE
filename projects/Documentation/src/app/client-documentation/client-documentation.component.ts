@@ -22,6 +22,7 @@ import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { takeUntil } from 'rxjs/operators';
+import {Document} from './models/document.model';
 
 @Component({
   selector: "app-client-documentation",
@@ -46,10 +47,13 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
    */
 
   expanded = true;
-
   categories: Category[] = [];
-
+  documents: Document[] = [];
   selectedCategory: number = null;
+  /**
+   * check if document is draft
+   */
+  isDraft: boolean = false;
 
   constructor(
     private dialog: MatDialog,
@@ -83,8 +87,22 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
       );
   }
 
+  documentListsByCategory(): void {
+    this.documentService.GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.documents = res;
+        },
+        (err ) => {
+          super.ShowNotification(err.statusText)
+        }
+      );
+  }
+
   selectCategory(categoryId: number): void {
-    this.selectedCategory = categoryId;
+      this.selectedCategory = categoryId;
+    this.isDraft = false;
   }
 
   Add() {
@@ -105,7 +123,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
       { title: this.title, element: { id: element } },
       DetailsComponent,
       (result: DialogResponse) => {
-        console.log(result);
+        console.log("result------>", result);
         if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
         } else if (

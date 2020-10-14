@@ -36,6 +36,7 @@ import { EditComponent as VersionEditComponent } from "./documentation-version/d
 import { DeleteComponent as VersionDeleteComponent } from "./documentation-version/dialogs/delete/delete.component";
 import { AuditComponent as VersionAuditComponent } from "./documentation-version/dialogs/audit/audit.component";
 import { DocumentationVersionComponent } from './documentation-version/documentation-version.component';
+import { AuditComponent as DocumentAuditComponenet} from './client-documentation/dialogs/audit/audit.component';
 
 @NgModule({
   declarations: [
@@ -65,6 +66,7 @@ import { DocumentationVersionComponent } from './documentation-version/documenta
     DocumentDeleteComponent,
     DndDirective,
     ProgressComponent,
+    DocumentAuditComponenet,
   ],
   imports: [
     BrowserModule,
@@ -93,6 +95,7 @@ import { DocumentationVersionComponent } from './documentation-version/documenta
     TagAuditComponent,
     DocumentEditComponent,
     DocumentDeleteComponent,
+    DocumentAuditComponenet
   ],
 })
 export class AppModule {}

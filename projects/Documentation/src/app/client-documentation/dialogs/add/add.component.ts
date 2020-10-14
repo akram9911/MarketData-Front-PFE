@@ -45,6 +45,8 @@ import { Attachment } from "../../models/attachment.model";
 import { AttachmentDto } from "../../models/attachment-dto.model";
 import { VersionService } from '../../../documentation-version/service/version.service';
 import { Version } from '../../../documentation-version/models/version.model';
+import { DocumentContentDto } from '../../models/document-content-dto.model';
+import { DocumentContent } from '../../models/document-content.model';
 
 declare let tinymce: any;
 
@@ -81,6 +83,8 @@ export class AddComponent implements OnInit, OnDestroy {
 
   errors;
   categories: Category[] = [];
+  versions: Version[] = [];
+  contents: DocumentContent[] = [];
   documentsTree: GroupedDocument;
   documents: Document[] = [];
 
@@ -95,7 +99,7 @@ export class AddComponent implements OnInit, OnDestroy {
     private _attachmentService: AttachmentService,
     private _versionService: VersionService,
     private fb: FormBuilder
-  ) {}
+  ) { }
 
   private _transformer = (node: GroupedDocument, level: number) => {
     return {
@@ -180,9 +184,11 @@ export class AddComponent implements OnInit, OnDestroy {
       CategoryId: [null, [Validators.required, ServerValidation]],
       parentId: ["", [ServerValidation]],
       content: ["", [Validators.required]],
+      documentContentId: [null, [Validators.required]],
       tags: [null, [ServerValidation]],
       isDraft: [true, [ServerValidation]],
-      version: [null, [Validators.required, ServerValidation]],
+      isActiveContent: [true, [ServerValidation]],
+      VersionId: [null, [Validators.required, ServerValidation]],
       order: [
         { value: "", disabled: true },
         [ServerValidation, Validators.required],
@@ -260,6 +266,19 @@ export class AddComponent implements OnInit, OnDestroy {
         }
       );
 
+    this._versionService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.versions = res;
+          console.log("======> res ==== versions", res);
+        },
+        (err) => {
+          console.log("Error loading versions !");
+        }
+      );
+
     this._tagService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
@@ -282,12 +301,39 @@ export class AddComponent implements OnInit, OnDestroy {
           this.documents = res;
           this.documentsTree = this._documentService.GetTree(res);
           this.dataSource.data = [this.documentsTree];
+
+          this._documentService
+            .GetByDocumentId(5)
+            .pipe(takeUntil(this._destroyed$))
+            .subscribe(
+              (res) => {
+                this.contents = res;
+                console.log("======> res ====contents====", res);
+              },
+              (err) => {
+                console.log("Error loading contents !");
+              }
+            );
         },
         (err) => {
           console.log(err);
         }
       );
   }
+  
+  // addCategory(): void {
+  //   this._categoryService.Add(this.addForm.value).subscribe(
+  //     (res) => {
+  //       this.dialogRef.close({
+  //         status: DialogResponseStatus.Success,
+  //         message: "Elément créé avec succès",
+  //       });
+  //     },
+  //     (err) => {
+  //       this.errors = err;
+  //     }
+  //   );
+  // }
 
   submit(): void {
     //Add new tags
@@ -323,44 +369,58 @@ export class AddComponent implements OnInit, OnDestroy {
             .pipe(takeUntil(this._destroyed$))
             .subscribe(
               (res) => {
-                let attachmentsObs: Observable<Attachment>[] = [];
-                if (this.files.length > 0) {
-                  this.files.map((x) => {
-                    attachmentsObs.push(
-                      this._attachmentService.Add(
-                        new AttachmentDto({
-                          Name: x.name,
-                          File: x,
-                          DocumentId: res.Id,
-                        })
-                      )
-                    );
-                  });
-                }
-                attachmentsObs.push(of(null));
+                // let attachmentsObs: Observable<Attachment>[] = [];
+                // if (this.files.length > 0) {
+                //   this.files.map((x) => {
+                //     attachmentsObs.push(
+                //       this._attachmentService.Add(
+                //         new AttachmentDto({
+                //           Name: x.name,
+                //           File: x,
+                //           DocumentId: res.Id,
+                //         })
+                //       )
+                //     );
+                //   });
+                // }
+                // attachmentsObs.push(of(null));
 
                 //Add attachments
-                forkJoin(attachmentsObs)
+                // forkJoin(attachmentsObs)
+                //   .pipe(takeUntil(this._destroyed$))
+                //   .subscribe(
+                //     (atts) => {
+                //       // this._versionService.Add({ DocumentID: res.Id, Name: this.addForm.value.version }).subscribe(
+                //       //   (res) => {
+                //       //     console.log(res);
+                //       //   },
+                //       //   (err) => {
+                //       //     this.errors = err;
+                //       //   }
+                //       // );
+
+                //       this.dialogRef.close({
+                //         status: DialogResponseStatus.Success,
+                //         message: "Elément créé avec succès",
+                //       });
+                //     },
+                //     (err) => {
+                //       console.log(err);
+                //     }
+                //   );
+
+                this._documentService
+                  .AddContent(this.getValueContentFromForm(res.Id))
                   .pipe(takeUntil(this._destroyed$))
                   .subscribe(
-                    (atts) => {
-                      this._versionService.Add({DocumentID:res.Id, Name:this.addForm.value.version}).subscribe(
-                        (res) => {
-                          console.log(res);
-                        },
-                        (err) => {
-                          this.errors = err;
-                        }
-                      );
-                      this.dialogRef.close({
-                        status: DialogResponseStatus.Success,
-                        message: "Elément créé avec succès",
-                      });
+                    (result) => {
+                      console.log("result", result);
                     },
                     (err) => {
                       console.log(err);
                     }
                   );
+
               },
               (err) => {
                 this.errors = err;
@@ -379,9 +439,17 @@ export class AddComponent implements OnInit, OnDestroy {
       CategoryId: this.addForm.value.CategoryId,
       Title: this.addForm.value.title,
       ParentId: this.addForm.value.parentId,
-      IsDraft: this.addForm.value.isDraft,
-      Content: this.addForm.value.content,
       TagIds: tagIds,
+    });
+  }
+
+  getValueContentFromForm(documentId: number): DocumentContentDto {
+    return new DocumentContentDto({
+      DocumentId: documentId,
+      VersionId: this.addForm.value.VersionId,
+      Content: this.addForm.value.content,
+      IsDraft: this.addForm.value.isDraft,
+      IsActiveContent: this.addForm.value.isActiveContent,
       Order: this.addForm.value.order,
     });
   }

@@ -22,15 +22,16 @@
       <div class="col-2 summary">
         <app-documentation-summary
           [category]="document?.CategoryID"
+          [draftClicked]="isDraft"
           (titleClick)="getItem($event)"
+          (documentContentSelected)="getByDocumentId($event)"
         ></app-documentation-summary>
       </div>
       <div class="col">
         <div
-          [appMath]="selectedContent"
           class="content"
-          *ngIf="selectedContent != null"
-        ></div>
+          *ngIf="documentContentByVersion && documentContentByVersion != null "
+        >{{documentContentByVersion.Content}}</div>
 
         <p *ngIf="document?.Tags.length > 0">
           Tags :
@@ -40,6 +41,15 @@
             class="tag"
           >
             <mat-icon>local_offer</mat-icon> {{ tag.Name }}
+          </button>
+        </p>
+        
+        <p >
+          Choose a version for this document:
+          <button
+            mat-stroked-button (click)="getBy(document.Id,item.Id)"
+            *ngFor="let item of versiontList"
+            class="tag"> {{ item.Name }}
           </button>
         </p>
       </div>
