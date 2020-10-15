@@ -38,8 +38,8 @@ export class BondService extends ApiService<Bond> {
     return super.get(Routes.api_bond_prefix + id + "/2");
   }
 
-  public Search(criteria : BondSearchCriteria, pageNo : number, pageSize: number) :Observable<Bond[]>{
-      return super.postAny<Bond>(Routes.api_bond_prefix + Routes.api_search_suffix + `?pageNo=${pageNo}&pageSize=${pageSize}`,criteria)
+  public Search(criteria : BondSearchCriteria, pageNo : number, pageSize: number) :Observable<HttpResponse<Bond[]>>{
+      return super.SearchPost<Bond>(Routes.api_bond_prefix + Routes.api_search_suffix + `?pageNo=${pageNo}&pageSize=${pageSize}`,criteria)
   }
 
 

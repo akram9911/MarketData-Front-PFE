@@ -151,21 +151,25 @@ export class BondsComponent extends BasicCRUDComponent {
     return event;
   }
 
-  applySearchCriteria() {
+  applySearchCriteria(event?: PageEvent) {
+    this.isLoadingResults = true;
+    if (event != null) {
+      this.pageSize = event.pageSize;
+    }
     this.isLoadingResults = true;
     this.searchCriteria.Bond.IssuerID = this.searchIssuerControl.value.ID;
     this.searchCriteria.Bond.Isin = this.searchIsinControl.value;
 
     this._bondService
-      .Search(this.searchCriteria,1,100)
+      .Search(this.searchCriteria,this.pageIndex(),this.pageSize)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
           this.isEmptyResults = false;
-          this.listData.data = res;
+          this.listData.data = res.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
-          this.length = res.length;
+          this.updateLength(res.headers, this._bondService);
         },
         (err) => {
           this.listData.data = [];
@@ -183,6 +187,7 @@ export class BondsComponent extends BasicCRUDComponent {
       );
     }
   }
+
   resetIssuers() {
     this.searchIssuerControl.patchValue("");
   }

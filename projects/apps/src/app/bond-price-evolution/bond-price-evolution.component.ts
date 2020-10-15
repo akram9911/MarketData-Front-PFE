@@ -50,7 +50,7 @@ export class BondPriceEvolutionComponent implements OnInit {
     let validCriteria = new BondSearchCriteria();
     validCriteria.IsValid = true;
     this.bondService.Search(validCriteria, 1, 25).subscribe((res) => {
-      this.bonds = res;
+      this.bonds = res.body;
     });
   }
 

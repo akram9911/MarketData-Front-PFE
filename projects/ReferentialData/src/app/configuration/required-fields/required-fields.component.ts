@@ -101,7 +101,7 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
   Audit(element: RequiredFields) {
     const dialogRef = this.dialog.open(AuditComponent, {
       data: element,
-      width: "80%",
+      width: "80%",height : "80%"
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -118,7 +118,7 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
   Edit(element: RequiredFields) {
     const dialogRef = this.dialog.open(EditComponent, {
       data: element,
-      width: "40%",
+      width: "40%",height : "80%"
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -135,7 +135,7 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
   Delete(element: RequiredFields) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: element,
-      width: "40%",
+      width: "40%",height : "80%"
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -150,7 +150,7 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
    */
   Add() {
     const dialogRef = this.dialog.open(AddComponent, {
-      width: "40%",
+      width: "40%",height : "80%"
     });
 
     dialogRef.afterClosed().subscribe((result) => {

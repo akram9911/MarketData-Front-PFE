@@ -251,4 +251,23 @@ export class ApiService<T extends IModel> {
         catchError(this.formatErrors)
       );
   }
+
+
+
+  protected SearchPost<ST>(
+    path: string,
+    body: object = {},
+    params = {}
+  ): Observable<HttpResponse<T[]>> {
+    return this.http
+    .post<T[]>(`${this.api_url}${path}`,JSON.stringify(body),{
+      observe: "response",
+      headers: this.headers,
+      params,
+    }).pipe(
+      publishReplay(1), // this tells Rx to cache the latest emitted
+      refCount(),
+      catchError(this.formatErrors)
+    );
+  }
 }

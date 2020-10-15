@@ -62,7 +62,6 @@ export class HomeComponent implements OnInit {
 
       $(".itemDot").click(function () {
         var dataTab = $(this).data("tab");
-        console.log(dataTab);
         $(".itemDot").removeClass("active");
         $(this).addClass("active");
         $(".CirItem").removeClass("active");

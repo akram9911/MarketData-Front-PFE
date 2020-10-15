@@ -150,6 +150,7 @@ export class HomeComponent extends TerminateComponent implements OnInit {
     const dialogRef = this.dialog.open(DetailsComponent, {
       data: element,
       width: "80%",
+      height : "80%"
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -167,6 +168,7 @@ export class HomeComponent extends TerminateComponent implements OnInit {
     const dialogRef = this.dialog.open(AuditComponent, {
       data: element,
       width: "60%",
+      height : "80%"
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -184,6 +186,7 @@ export class HomeComponent extends TerminateComponent implements OnInit {
     const dialogRef = this.dialog.open(EditComponent, {
       data: element,
       width: "80%",
+      height : "80%"
     });
 
     dialogRef.afterClosed().subscribe((result) => {

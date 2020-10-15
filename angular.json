@@ -1232,6 +1232,127 @@
           }
         }
       }
+    },
+    "Analytics": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/Analytics",
+      "sourceRoot": "projects/Analytics/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/Analytics",
+            "index": "projects/Analytics/src/index.html",
+            "main": "projects/Analytics/src/main.ts",
+            "polyfills": "projects/Analytics/src/polyfills.ts",
+            "tsConfig": "projects/Analytics/tsconfig.app.json",
+            "aot": true,
+            "assets": [
+              "projects/Analytics/src/favicon.ico",
+              "projects/Analytics/src/assets"
+            ],
+            "styles": [
+              "projects/Analytics/src/styles.scss"
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/Analytics/src/environments/environment.ts",
+                  "with": "projects/Analytics/src/environments/environment.prod.ts"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": false,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "2mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb",
+                  "maximumError": "10kb"
+                }
+              ]
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "Analytics:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "Analytics:build:production"
+            }
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "Analytics:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/Analytics/src/test.ts",
+            "polyfills": "projects/Analytics/src/polyfills.ts",
+            "tsConfig": "projects/Analytics/tsconfig.spec.json",
+            "karmaConfig": "projects/Analytics/karma.conf.js",
+            "assets": [
+              "projects/Analytics/src/favicon.ico",
+              "projects/Analytics/src/assets"
+            ],
+            "styles": [
+              "projects/Analytics/src/styles.scss"
+            ],
+            "scripts": []
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/Analytics/tsconfig.app.json",
+              "projects/Analytics/tsconfig.spec.json",
+              "projects/Analytics/e2e/tsconfig.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        },
+        "e2e": {
+          "builder": "@angular-devkit/build-angular:protractor",
+          "options": {
+            "protractorConfig": "projects/Analytics/e2e/protractor.conf.js",
+            "devServerTarget": "Analytics:serve"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "Analytics:serve:production"
+            }
+          }
+        }
+      }
     }
   },
   "defaultProject": "PSW"
