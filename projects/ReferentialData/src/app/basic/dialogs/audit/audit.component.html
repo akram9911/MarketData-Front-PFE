@@ -1,5 +1,6 @@
-<div class="modal-container">
-  <div mat-dialog-title class="form-title">Audit {{ data.title }}</div>
+<h1 mat-dialog-title>Audit {{data.title}}</h1>
+
+  <div class="container-fluid" mat-dialog-content>
   <mat-table
     mat-table
     [dataSource]="dataSource"
@@ -105,7 +106,9 @@
     [pageSize]="10"
     showFirstLastButtons
   ></mat-paginator>
+
+  </div>
+
   <div mat-dialog-actions align="end">
-      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
-    </div>
-</div>
+    <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+  </div>

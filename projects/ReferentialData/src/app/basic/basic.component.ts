@@ -1,4 +1,3 @@
-import { DialogResponseStatus } from './../../../../../src/app/core/ui/models/dialog-response.model';
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { BasicService } from "./services/basic.service";
 import {
@@ -28,6 +27,7 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
+import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 
 @Component({
   selector: "app-basic",
@@ -116,8 +116,11 @@ export class BasicComponent extends BasicCRUDComponent {
       },
       AuditComponent,
       (result) => {
-        if (result === 1) {
+        if (result.status == DialogResponseStatus.Success) {
           this.getPagedList(null);
+        }
+        if(result.status == DialogResponseStatus.Error){
+          //this.ShowNotification(result.message)
         }
       },
       "80%"
@@ -136,9 +139,12 @@ export class BasicComponent extends BasicCRUDComponent {
         type: this._basicType,
       },
       EditComponent,
-      (result) => {
-        if (result === 1) {
+      (result ) => {
+        if (result.status == DialogResponseStatus.Success) {
           this.getPagedList(null);
+        }
+        if(result.status == DialogResponseStatus.Error){
+          //this.ShowNotification(result.message)
         }
       }
     );
@@ -157,7 +163,7 @@ export class BasicComponent extends BasicCRUDComponent {
       },
       DeleteComponent,
       (result ) => {
-        if (result === 1) {
+        if (result.status == DialogResponseStatus.Success) {
           this.getPagedList(null);
         }
         if(result.status == DialogResponseStatus.Error){
@@ -172,8 +178,11 @@ export class BasicComponent extends BasicCRUDComponent {
       { title: this.title, type: this._basicType },
       AddComponent,
       (result) => {
-        if (result === 1) {
+        if (result.status == DialogResponseStatus.Success) {
           this.getPagedList(null);
+        }
+        if(result.status == DialogResponseStatus.Error){
+          //this.ShowNotification(result.message)
         }
       }
     );

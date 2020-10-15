@@ -132,7 +132,6 @@ export class DefaultValuesComponent extends BasicCRUDComponent {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: element,
       width: "40%",
-      height : "80%"
     });
 
     dialogRef.afterClosed().subscribe((result) => {

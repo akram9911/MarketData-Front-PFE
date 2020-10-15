@@ -16,7 +16,7 @@ import {
   BasicModelAudit,
   BasicModel
 } from "../../../common/models/basic-model.model";
-import { EntityType } from "src/app/core/models/enums/entity-type.enum";
+import { EntityType, EntityTypeMap } from "src/app/core/models/enums/entity-type.enum";
 import { EntitiesAuditFactory } from "../../services/audit/entities-audit-factory";
 
 @Component({
@@ -30,6 +30,8 @@ export class AuditComponent implements OnInit {
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   entityTypes = EntityType;
+  entityTypesMap = EntityTypeMap
+
   _auditService: EntityAuditService<BasicModelAudit>;
   auditID : string
 

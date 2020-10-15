@@ -235,7 +235,7 @@ export class ActionsComponent extends BasicCRUDComponent {
       data: {
         element: element,
       },
-      width: "80%",
+      width: "80%",height: "80%"
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -252,7 +252,7 @@ export class ActionsComponent extends BasicCRUDComponent {
   Audit(element: Equity) {
     const dialogRef = this.dialog.open(AuditComponent, {
       data: element,
-      width: "80%",
+      width: "80%",height: "80%"
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -271,7 +271,7 @@ export class ActionsComponent extends BasicCRUDComponent {
       data: {
         element: element,
       },
-      width: "80%",
+      width: "80%",height: "80%"
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -305,7 +305,7 @@ export class ActionsComponent extends BasicCRUDComponent {
    */
   Add() {
     const dialogRef = this.dialog.open(AddComponent, {
-      width: "80%",
+      width: "80%",height: "80%"
     });
 
     dialogRef.afterClosed().subscribe((result) => {

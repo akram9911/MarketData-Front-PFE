@@ -1,100 +1,98 @@
-<div class="modal-container">
-    <div mat-dialog-title class="form-title">
-      Modifier une règles des jours feriés
+<h1 mat-dialog-title>Edit Holiday Rule</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <form
+    class="mat-dialog-content"
+    (ngSubmit)="submit()"
+    [formGroup]="_editForm"
+  >
+    <mat-form-field color="accent">
+      <mat-label>Date Début</mat-label>
+      <input
+        matInput
+        [matDatepicker]="StartDate"
+        (focus)="StartDate.open()"
+        placeholder="Date Début"
+        formControlName="StartDate"
+      />
+      <mat-datepicker-toggle
+        matSuffix
+        [for]="StartDate"
+      ></mat-datepicker-toggle>
+      <mat-datepicker #StartDate></mat-datepicker>
+      <mat-error
+        *ngIf="_editForm.controls['StartDate'].hasError('ServerValidation')"
+      >
+        <div *ngFor="let err of errors.StartDate">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field color="accent">
+      <mat-label>Date Fin</mat-label>
+      <input
+        matInput
+        [matDatepicker]="EndDate"
+        (focus)="EndDate.open()"
+        placeholder="Date Fin"
+        formControlName="EndDate"
+      />
+      <mat-datepicker-toggle matSuffix [for]="EndDate"></mat-datepicker-toggle>
+      <mat-datepicker #EndDate></mat-datepicker>
+      <mat-error
+        *ngIf="_editForm.controls['EndDate'].hasError('ServerValidation')"
+      >
+        <div *ngFor="let err of errors.EndDate">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field color="accent">
+      <mat-label>Récurrence</mat-label>
+      <mat-select formControlName="HolidayRecurrence">
+        <mat-option
+          *ngFor="let e of holidayRecurrences | keyvalue"
+          [value]="e.value"
+        >
+          {{ e.value }}
+        </mat-option>
+      </mat-select>
+      <mat-error
+        *ngIf="
+          _editForm.controls['HolidayRecurrence'].hasError('ServerValidation')
+        "
+      >
+        <div *ngFor="let err of errors.HolidayRecurrence">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field color="accent">
+      <mat-label>Calendrier</mat-label>
+      <mat-select formControlName="CalendarID">
+        <mat-option *ngFor="let e of calendars" [value]="e.ID">
+          {{ e.ShortName }}
+        </mat-option>
+      </mat-select>
+      <mat-error
+        *ngIf="_editForm.controls['CalendarID'].hasError('ServerValidation')"
+      >
+        <div *ngFor="let err of errors.CalendarID">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field color="accent">
+      <mat-label>Description</mat-label>
+      <input matInput type="text" formControlName="Description" />
+      <mat-error
+        *ngIf="_editForm.controls['Description'].hasError('ServerValidation')"
+      >
+        <div *ngFor="let err of errors.Description">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+
+    <div mat-dialog-actions align="end">
+      <button
+        mat-flat-button
+        type="submit"
+        color="primary"
+        [disabled]="!_editForm.valid"
+      >
+        <mat-icon>edit</mat-icon> Modifier
+      </button>
     </div>
-
-    <form
-      class="mat-dialog-content "
-      (ngSubmit)="submit()"
-      [formGroup]="_editForm"
-    >
-      <mat-form-field color="accent">
-        <mat-label>Date Début</mat-label>
-        <input
-          matInput
-          [matDatepicker]="StartDate"
-          (focus)="StartDate.open()"
-          placeholder="Date Début"
-          formControlName="StartDate"
-        />
-        <mat-datepicker-toggle
-          matSuffix
-          [for]="StartDate"
-        ></mat-datepicker-toggle>
-        <mat-datepicker #StartDate></mat-datepicker>
-        <mat-error
-          *ngIf="_editForm.controls['StartDate'].hasError('ServerValidation')"
-        >
-          <div *ngFor="let err of errors.StartDate">- {{ err }}</div>
-        </mat-error>
-      </mat-form-field>
-      <mat-form-field color="accent">
-        <mat-label>Date Fin</mat-label>
-        <input
-          matInput
-          [matDatepicker]="EndDate"
-          (focus)="EndDate.open()"
-          placeholder="Date Fin"
-          formControlName="EndDate"
-        />
-        <mat-datepicker-toggle matSuffix [for]="EndDate"></mat-datepicker-toggle>
-        <mat-datepicker #EndDate></mat-datepicker>
-        <mat-error
-          *ngIf="_editForm.controls['EndDate'].hasError('ServerValidation')"
-        >
-          <div *ngFor="let err of errors.EndDate">- {{ err }}</div>
-        </mat-error>
-      </mat-form-field>
-      <mat-form-field color="accent">
-        <mat-label>Récurrence</mat-label>
-        <mat-select formControlName="HolidayRecurrence">
-          <mat-option
-            *ngFor="let e of holidayRecurrences | keyvalue"
-            [value]="e.value"
-          >
-            {{ e.value }}
-          </mat-option>
-        </mat-select>
-        <mat-error
-          *ngIf="
-            _editForm.controls['HolidayRecurrence'].hasError('ServerValidation')
-          "
-        >
-          <div *ngFor="let err of errors.HolidayRecurrence">- {{ err }}</div>
-        </mat-error>
-      </mat-form-field>
-      <mat-form-field color="accent">
-        <mat-label>Calendrier</mat-label>
-        <mat-select formControlName="CalendarID">
-          <mat-option *ngFor="let e of calendars" [value]="e.ID">
-            {{ e.ShortName }}
-          </mat-option>
-        </mat-select>
-        <mat-error
-          *ngIf="_editForm.controls['CalendarID'].hasError('ServerValidation')"
-        >
-          <div *ngFor="let err of errors.CalendarID">- {{ err }}</div>
-        </mat-error>
-      </mat-form-field>
-      <mat-form-field color="accent">
-        <mat-label>Description</mat-label>
-        <input matInput type="text" formControlName="Description" />
-        <mat-error
-          *ngIf="_editForm.controls['Description'].hasError('ServerValidation')"
-        >
-          <div *ngFor="let err of errors.Description">- {{ err }}</div>
-        </mat-error>
-      </mat-form-field>
-
-      <div mat-dialog-actions align="end">
-        <button
-          mat-flat-button
-          type="submit"
-          color="primary"
-          [disabled]="!_editForm.valid"
-        >
-          <mat-icon>edit</mat-icon> Modifier
-        </button>
-      </div>
-    </form>
-  </div>
+  </form>
+</div>

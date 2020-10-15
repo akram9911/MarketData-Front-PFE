@@ -1,12 +1,13 @@
-<div class="modal-container">
-  <div mat-dialog-title class="form-title">Add Bond</div>
+<h1 mat-dialog-title>Add Bond</h1>
+
+<div class="container-fluid" mat-dialog-content>
 
   <form
     class="mat-dialog-content "
     (ngSubmit)="submit()"
     [formGroup]="_addForm"
   >
-    <mat-horizontal-stepper #stepper>
+    <mat-horizontal-stepper #stepper >
       <!--General Step -->
       <mat-step [stepControl]="_addForm['controls'].general" errorMessage="">
         <div formGroupName="general">

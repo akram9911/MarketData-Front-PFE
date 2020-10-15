@@ -135,7 +135,7 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
   Delete(element: RequiredFields) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: element,
-      width: "40%",height : "80%"
+      width: "40%",
     });
 
     dialogRef.afterClosed().subscribe((result) => {

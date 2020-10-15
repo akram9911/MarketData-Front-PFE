@@ -1,5 +1,6 @@
-<div class="modal-container">
-  <div mat-dialog-title class="form-title">Details Corporate Action</div>
+<h1 mat-dialog-title>Details Corporate Action</h1>
+
+<div class="container-fluid" mat-dialog-content>
   <mat-tab-group>
     <mat-tab label="Général">
       <table class="table table-hover">
@@ -33,61 +34,67 @@
       <table class="table table-hover">
         <tr>
           <td><b>Record Date</b></td>
-          <td>{{ detailedCorpAction?.RecordDate | date : "dd/MM/yyyy" }}</td>
+          <td>{{ detailedCorpAction?.RecordDate | date: "dd/MM/yyyy" }}</td>
         </tr>
         <tr>
           <td><b>Ex Date</b></td>
-          <td>{{ detailedCorpAction?.ExDate | date : "dd/MM/yyyy" }}</td>
+          <td>{{ detailedCorpAction?.ExDate | date: "dd/MM/yyyy" }}</td>
         </tr>
         <tr>
           <td><b>Date Paiement</b></td>
-          <td>{{ detailedCorpAction?.PaymentDate | date : "dd/MM/yyyy" }}</td>
+          <td>{{ detailedCorpAction?.PaymentDate | date: "dd/MM/yyyy" }}</td>
         </tr>
         <tr>
           <td><b>Début Période Option</b></td>
-          <td>{{ detailedCorpAction?.OptionPeriodStart | date : "dd/MM/yyyy" }}</td>
+          <td>
+            {{ detailedCorpAction?.OptionPeriodStart | date: "dd/MM/yyyy" }}
+          </td>
         </tr>
         <tr>
           <td><b>Fin Période Option</b></td>
-          <td>{{ detailedCorpAction?.OptionPeriodEnd | date : "dd/MM/yyyy" }}</td>
+          <td>
+            {{ detailedCorpAction?.OptionPeriodEnd | date: "dd/MM/yyyy" }}
+          </td>
         </tr>
         <tr>
           <td><b>Date Dernière Cotation</b></td>
-          <td>{{ detailedCorpAction?.LastTradingDate | date : "dd/MM/yyyy" }}</td>
+          <td>
+            {{ detailedCorpAction?.LastTradingDate | date: "dd/MM/yyyy" }}
+          </td>
         </tr>
       </table>
     </mat-tab>
     <mat-tab label="Prix/Ratio/Changement">
-        <table class="table table-hover">
-            <tr>
-                <td><b>Prix</b></td>
-                <td>{{detailedCorpAction.Price | number: ".8":"fr-FR"}}</td>
-            </tr>
-            <tr>
-                <td><b>Parity In</b></td>
-                <td>{{detailedCorpAction.ParityIn | number: ".8":"fr-FR" }}</td>
-            </tr>
-            <tr>
-                <td><b>Parity Out</b></td>
-                <td>{{detailedCorpAction.ParityOut | number: ".8":"fr-FR"}}</td>
-            </tr>
-            <tr>
-                <td><b>Nouveau ISIN</b></td>
-                <td>{{detailedCorpAction.NewIsin }}</td>
-            </tr>
-            <tr>
-                <td><b>Ancien Nom</b></td>
-                <td>{{detailedCorpAction.OldName}}</td>
-            </tr>
-            <tr>
-                <td><b>Nouveau Nom</b></td>
-                <td>{{detailedCorpAction.NewName}}</td>
-            </tr>
-            <tr>
-                <td><b>Prospectus</b></td>
-                <td>-</td>
-            </tr>
-        </table>
+      <table class="table table-hover">
+        <tr>
+          <td><b>Prix</b></td>
+          <td>{{ detailedCorpAction.Price | number: ".8":"fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>Parity In</b></td>
+          <td>{{ detailedCorpAction.ParityIn | number: ".8":"fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>Parity Out</b></td>
+          <td>{{ detailedCorpAction.ParityOut | number: ".8":"fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>Nouveau ISIN</b></td>
+          <td>{{ detailedCorpAction.NewIsin }}</td>
+        </tr>
+        <tr>
+          <td><b>Ancien Nom</b></td>
+          <td>{{ detailedCorpAction.OldName }}</td>
+        </tr>
+        <tr>
+          <td><b>Nouveau Nom</b></td>
+          <td>{{ detailedCorpAction.NewName }}</td>
+        </tr>
+        <tr>
+          <td><b>Prospectus</b></td>
+          <td>-</td>
+        </tr>
+      </table>
     </mat-tab>
   </mat-tab-group>
 </div>
