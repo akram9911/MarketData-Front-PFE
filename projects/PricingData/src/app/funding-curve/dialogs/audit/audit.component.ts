@@ -48,12 +48,10 @@ export class AuditComponent implements OnInit {
 
   getFundingCurveAuditService() {
     this.displayedColumns = [
-      "AuditID",
-      "ID",
+
       "RowVersion",
-      "CreatedOn",
-      "CreatedDate",
       "AuditOperation",
+      "CreatedOn",
       "UserName",
       "DiscountFactor",
       "TradeDate",

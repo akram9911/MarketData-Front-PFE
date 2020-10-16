@@ -15,7 +15,7 @@ export class HelpComponent  {
 
 
   faqs : FAQ[]= []
-  title : string = ""
+  title : string = "Market Data"
 
 
 
