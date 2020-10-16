@@ -22,7 +22,7 @@ export class SolutionsSidebarComponent  {
       children: [
         {
           name: "Reporting validation",
-          route: "",
+          route: "solutions/repoting-validation",
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -30,7 +30,7 @@ export class SolutionsSidebarComponent  {
         },
         {
           name: "Portfolio simulation",
-          route: "",
+          route: "solutions/portfolio-simulation",
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -55,7 +55,7 @@ export class SolutionsSidebarComponent  {
       children: [
         {
           name: "CapVar",
-          route: "",
+          route: "solutions/capvar",
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -63,7 +63,7 @@ export class SolutionsSidebarComponent  {
         },
         {
           name: "Simulator",
-          route: "",
+          route: "solutions/simulator",
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -82,7 +82,7 @@ export class SolutionsSidebarComponent  {
       children: [
         {
           name: "Origination",
-          route: "",
+          route: "solutions/origination",
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -90,7 +90,7 @@ export class SolutionsSidebarComponent  {
         },
         {
           name: "Balance",
-          route: "",
+          route: "solutions/balance",
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,

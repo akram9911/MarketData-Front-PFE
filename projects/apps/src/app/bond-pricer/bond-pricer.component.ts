@@ -85,7 +85,7 @@ export class BondPricerComponent implements OnInit {
 
     this.bondService.Search(criteria, 1, 1).subscribe(
       (res) => {
-        this.bond = res[0];
+        this.bond = res.body[0];
         this.bondService.getBondCashFlows(this.bond.ID).subscribe(
           (res) => {
             this.cashflows = res;

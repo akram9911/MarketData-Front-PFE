@@ -43,7 +43,7 @@ export class SidebarComponent  {
     },
     {
       name: "PNL Analysis",
-      route: "",
+      route: "pnl-analysis",
       icon: "corporate_fare",
       children: [],
       active: true,
@@ -52,7 +52,7 @@ export class SidebarComponent  {
     },
     {
       name: "PNL Simulation",
-      route: "",
+      route: "pnl-simulation",
       icon: "corporate_fare",
       children: [],
       active: true,
