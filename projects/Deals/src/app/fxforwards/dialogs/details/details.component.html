@@ -1,80 +1,83 @@
-<div class="modal-container" >
-    <div mat-dialog-title class="form-title">Details FxForward Deal</div>
-    <table class="table table-striped">
-        <tr>
-          <th>Forward Deal Kplus Id</th>
-          <td>{{ selectedForward?.ForwardDealKPLUSID }}</td>
-        </tr>
-        <tr>
-          <th>Spot Rate</th>
-          <td>{{ selectedForward?.SpotRate }}</td>
-        </tr>
-        <tr>
-          <th>Forward Rate</th>
-          <td>{{ selectedForward?.ForwardRate }}</td>
-        </tr>
-        <tr>
-          <th>AmountCcy1</th>
-          <td>{{ selectedForward?.AmountCcy1 }}</td>
-        </tr>
-        <tr >
-          <th>Maturity</th>
-          <td>{{ selectedForward?.Maturity | date : "dd/MM/yyy HH:mm:ss" }}</td>
-        </tr>
-        <tr>
-            <th>Value Date</th>
-            <td>{{ selectedForward?.ValueDate | date: "dd/MM/yyy HH:mm:ss" }}</td>
-          </tr>
-        <tr>
-          <th>Currency 1 </th>
-          <td>{{ selectedForward?.Currency1.ShortName }}</td>
-        </tr>
-        <tr>
-            <th>Currency 2</th>
-            <td>{{ selectedForward?.Currency2.ShortName }}</td>
-        </tr>
-        <tr>
-            <th>Clearing Mode</th>
-            <td>{{ selectedForward?.ClearingMode.Name }}</td>
-        </tr>
-        <tr>
-            <th>Counterparty</th>
-            <td>{{ selectedForward?.CounterParty.Name }}</td>
-        </tr>
-        <tr>
-            <th>Folder</th>
-            <td>{{ selectedForward?.Folder.ShortName }}</td>
-        </tr>
-        <tr>
-            <th>User</th>
-            <td>{{ selectedForward?.User.Name }}</td>
-        </tr>
-        <tr>
-            <th>Last User</th>
-            <td>{{ selectedForward?.LastUser.Name }}</td>
-        </tr>
-        <tr>
-            <th>Deal Status</th>
-            <td>{{ selectedForward?.DealStatus.ShortName }}</td>
-        </tr>
-        <tr>
-            <th>Input Mode</th>
-            <td>{{ selectedForward?.InputMode.ShortName }}</td>
-        </tr>
-        <tr>
-            <th>Trade Date</th>
-            <td>{{ selectedForward?.TradeDate | date : "dd/MM/yyy HH:mm:ss" }}</td>
-        </tr>
-        <tr>
-            <th>Last Modification</th>
-            <td>{{ selectedForward?.LastModification | date : "dd/MM/yyy HH:mm:ss" }}</td>
-        </tr>
-        <tr>
-            <th>Comment</th>
-            <td>{{ selectedForward?.Comment }}</td>
-        </tr>
-      </table>
+<h1 mat-dialog-title>Details FxForward Deal</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <table class="table table-striped">
+    <tr>
+      <th>Forward Deal Kplus Id</th>
+      <td>{{ selectedForward?.ForwardDealKPLUSID }}</td>
+    </tr>
+    <tr>
+      <th>Spot Rate</th>
+      <td>{{ selectedForward?.SpotRate }}</td>
+    </tr>
+    <tr>
+      <th>Forward Rate</th>
+      <td>{{ selectedForward?.ForwardRate }}</td>
+    </tr>
+    <tr>
+      <th>AmountCcy1</th>
+      <td>{{ selectedForward?.AmountCcy1 }}</td>
+    </tr>
+    <tr>
+      <th>Maturity</th>
+      <td>{{ selectedForward?.Maturity | date: "dd/MM/yyy HH:mm:ss" }}</td>
+    </tr>
+    <tr>
+      <th>Value Date</th>
+      <td>{{ selectedForward?.ValueDate | date: "dd/MM/yyy HH:mm:ss" }}</td>
+    </tr>
+    <tr>
+      <th>Currency 1</th>
+      <td>{{ selectedForward?.Currency1.ShortName }}</td>
+    </tr>
+    <tr>
+      <th>Currency 2</th>
+      <td>{{ selectedForward?.Currency2.ShortName }}</td>
+    </tr>
+    <tr>
+      <th>Clearing Mode</th>
+      <td>{{ selectedForward?.ClearingMode.Name }}</td>
+    </tr>
+    <tr>
+      <th>Counterparty</th>
+      <td>{{ selectedForward?.CounterParty.Name }}</td>
+    </tr>
+    <tr>
+      <th>Folder</th>
+      <td>{{ selectedForward?.Folder.ShortName }}</td>
+    </tr>
+    <tr>
+      <th>User</th>
+      <td>{{ selectedForward?.User.Name }}</td>
+    </tr>
+    <tr>
+      <th>Last User</th>
+      <td>{{ selectedForward?.LastUser.Name }}</td>
+    </tr>
+    <tr>
+      <th>Deal Status</th>
+      <td>{{ selectedForward?.DealStatus.ShortName }}</td>
+    </tr>
+    <tr>
+      <th>Input Mode</th>
+      <td>{{ selectedForward?.InputMode.ShortName }}</td>
+    </tr>
+    <tr>
+      <th>Trade Date</th>
+      <td>{{ selectedForward?.TradeDate | date: "dd/MM/yyy HH:mm:ss" }}</td>
+    </tr>
+    <tr>
+      <th>Last Modification</th>
+      <td>
+        {{ selectedForward?.LastModification | date: "dd/MM/yyy HH:mm:ss" }}
+      </td>
+    </tr>
+    <tr>
+      <th>Comment</th>
+      <td>{{ selectedForward?.Comment }}</td>
+    </tr>
+  </table>
   <div mat-dialog-actions align="end">
-      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
-    </div>
+    <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+  </div>
 </div>

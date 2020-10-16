@@ -1,5 +1,6 @@
-<div class="modal-container">
-  <div mat-dialog-title class="form-title">Details Swap Deal</div>
+<h1 mat-dialog-title>Details Swap Deal</h1>
+
+<div class="container-fluid" mat-dialog-content>
   <mat-tab-group>
     <mat-tab label="General">
       <table class="table table-striped">
@@ -46,12 +47,12 @@
         <tr>
           <th>Folder</th>
           <td>{{ swapLegs[0]?.Folder?.ShortName }}</td>
-          <td>{{ swapLegs[1]?.Folder?.ShortName }}</td>         
+          <td>{{ swapLegs[1]?.Folder?.ShortName }}</td>
         </tr>
         <tr>
           <th>Counterparty</th>
           <td>{{ swapLegs[0]?.CounterParty?.ShortName }}</td>
-          <td>{{ swapLegs[1]?.CounterParty?.ShortName }}</td>         
+          <td>{{ swapLegs[1]?.CounterParty?.ShortName }}</td>
         </tr>
           <tr *ngFor = "let column of displayedColumns">
             <th>{{ column }}</th>
@@ -59,113 +60,113 @@
               {{swapLeg[column] | date : "dd/MM/yyy HH:mm:ss"}}
             </td>
           </tr>
-          <tr>  
+          <tr>
             <th>LegType</th>
             <td>{{ swapLegs[0]?.LegType?.ShortName }}</td>
             <td>{{ swapLegs[1]?.LegType?.ShortName }}</td>
           </tr>
 
-          <tr>  
+          <tr>
             <th>Currency</th>
             <td>{{ swapLegs[0]?.Currency?.ShortName }}</td>
             <td>{{ swapLegs[1]?.Currency?.ShortName }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>FloatingRate</th>
             <td>{{ swapLegs[0]?.FloatingRate?.ShortName }}</td>
             <td>{{ swapLegs[1]?.FloatingRate?.ShortName }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>FixedRate</th>
             <td>{{ swapLegs[0]?.FixedRate }}</td>
             <td>{{ swapLegs[1]?.FixedRate }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>Indexation</th>
             <td>{{ swapLegs[0]?.Indexation }}</td>
             <td>{{ swapLegs[1]?.Indexation }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>PrincipalAmount</th>
             <td>{{ swapLegs[0]?.PrincipalAmount }}</td>
             <td>{{ swapLegs[1]?.PrincipalAmount }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>Frequency</th>
             <td>{{ swapLegs[0]?.Frequency }}</td>
             <td>{{ swapLegs[1]?.Frequency }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>AdditiveMargin</th>
             <td>{{ swapLegs[0]?.AdditiveMargin }}</td>
             <td>{{ swapLegs[1]?.AdditiveMargin }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>MultiplyMargin</th>
             <td>{{ swapLegs[0]?.MultiplyMargin }}</td>
             <td>{{ swapLegs[1]?.MultiplyMargin }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>InterestCalcMethod</th>
             <td>{{ swapLegs[0]?.InterestCalcMethod }}</td>
             <td>{{ swapLegs[1]?.InterestCalcMethod }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>IsPrincipalReset</th>
             <td>{{ swapLegs[0]?.IsPrincipalReset }}</td>
             <td>{{ swapLegs[1]?.IsPrincipalReset }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>AmortizationFrequency</th>
             <td>{{ swapLegs[0]?.AmortizationFrequency }}</td>
             <td>{{ swapLegs[1]?.AmortizationFrequency }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>AmortizingType</th>
             <td>{{ swapLegs[0]?.AmortizingType }}</td>
             <td>{{ swapLegs[1]?.AmortizingType }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>AmortizingRate</th>
             <td>{{ swapLegs[0]?.AmortizingRate }}</td>
             <td>{{ swapLegs[1]?.AmortizingRate }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>Basis</th>
             <td>{{ swapLegs[0]?.Basis }}</td>
             <td>{{ swapLegs[1]?.Basis }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>BusinessDayConv</th>
             <td>{{ swapLegs[0]?.BusinessDayConv }}</td>
             <td>{{ swapLegs[1]?.BusinessDayConv }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>EndDateBusinessDayConv</th>
             <td>{{ swapLegs[0]?.EndDateBusinessDayConv }}</td>
             <td>{{ swapLegs[1]?.EndDateBusinessDayConv }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>Netting</th>
             <td>{{ swapLegs[0]?.Netting }}</td>
             <td>{{ swapLegs[1]?.Netting }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>NominalExchange</th>
             <td>{{ swapLegs[0]?.NominalExchange }}</td>
             <td>{{ swapLegs[1]?.NominalExchange }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>PaymentLag</th>
             <td>{{ swapLegs[0]?.PaymentLag }}</td>
             <td>{{ swapLegs[1]?.PaymentLag }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>PaymentLagType</th>
             <td>{{ swapLegs[0]?.PaymentLagType }}</td>
             <td>{{ swapLegs[1]?.PaymentLagType }}</td>
           </tr>
-          <tr>  
+          <tr>
             <th>ResetInArrears</th>
             <td>{{ swapLegs[0]?.ResetInArrears }}</td>
             <td>{{ swapLegs[1]?.ResetInArrears }}</td>
@@ -174,11 +175,11 @@
     </mat-tab>
     <mat-tab label="Swap Schedules">
       <table mat-table [dataSource]="swapSchedules">
-        <ng-container [matColumnDef]="column" *ngFor="let column of dispalyedSwapScheduleColumns">               
+        <ng-container [matColumnDef]="column" *ngFor="let column of dispalyedSwapScheduleColumns">
           <th mat-header-cell *matHeaderCellDef>{{column == 'SwapLegId' ? "LegType" : column}}</th>
           <td mat-cell *matCellDef="let element" >
             {{  column == 'SwapLegId' ? element?.SwapLeg?.LegType?.ShortName : (column == 'FloatingRate' ? element[column]?.ShortName : element[column])   }}
-          </td>        
+          </td>
         </ng-container>
         <tr mat-header-row *matHeaderRowDef="dispalyedSwapScheduleColumns"></tr>
         <tr mat-row *matRowDef="let row; columns: dispalyedSwapScheduleColumns;"></tr>

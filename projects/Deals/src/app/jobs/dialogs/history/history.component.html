@@ -1,11 +1,12 @@
-<div class="modal-container">
-  <div mat-dialog-title class="form-title">Job History</div>
+<h1 mat-dialog-title>Job History</h1>
+
+<div class="container-fluid" mat-dialog-content>
 
   <mat-table
     mat-table
     matTableExporter
     [dataSource]="listData"
-    class="ptf_table_hover mat-elevation-z8 "
+    class="ptf_table_hover"
     matSort
   >
     <div class="ptf-loading-shade" *ngIf="isLoadingResults">
