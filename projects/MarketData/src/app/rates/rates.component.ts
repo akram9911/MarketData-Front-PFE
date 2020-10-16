@@ -430,7 +430,7 @@ export class RatesComponent extends BasicCRUDComponent{
             ? true
             : false,
       },
-      width: "40%",
+      width: "60%",
       height: "70%",
     });
 

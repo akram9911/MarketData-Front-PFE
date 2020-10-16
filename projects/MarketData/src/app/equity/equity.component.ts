@@ -196,7 +196,7 @@ export class EquityComponent extends BasicCRUDComponent {
         instrumentTemplate: this.criteria.InstrumentTemplate,
         moroccanCurve: false,
       },
-      width: "40%",
+      width: "60%",
       height: "70%",
     });
 

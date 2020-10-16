@@ -1,31 +1,36 @@
-<div class="modal-container">
-  <div mat-dialog-title class="form-title">
-    Add Dss Field Mapping
-  </div>
+<h1 mat-dialog-title>Edit Dss Field Mapping</h1>
 
+<div class="container-fluid" mat-dialog-content>
   <form
-    class="mat-dialog-content "
+    class="mat-dialog-content"
     (ngSubmit)="submit()"
     [formGroup]="_editForm"
   >
-  <mat-form-field color="accent">
-    <mat-label>Dss Description</mat-label>
-    <input matInput type="text" formControlName="DssDescription" />
-    <mat-error
-      *ngIf="_editForm.controls['DssDescription'].hasError('ServerValidation')"
-    >
-      <div *ngFor="let err of errors.DssDescription">- {{ err }}</div>
-    </mat-error>
-  </mat-form-field>
+    <mat-form-field color="accent">
+      <mat-label>Dss Description</mat-label>
+      <input matInput type="text" formControlName="DssDescription" />
+      <mat-error
+        *ngIf="
+          _editForm.controls['DssDescription'].hasError('ServerValidation')
+        "
+      >
+        <div *ngFor="let err of errors.DssDescription">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
     <mat-form-field color="accent">
       <mat-label>Extraction Template</mat-label>
       <mat-select formControlName="ExtractionTemplate">
-        <mat-option *ngFor="let e of extractionTemplates | keyvalue" [value]="e.value">
+        <mat-option
+          *ngFor="let e of extractionTemplates | keyvalue"
+          [value]="e.value"
+        >
           {{ e.value }}
         </mat-option>
       </mat-select>
       <mat-error
-        *ngIf="_editForm.controls['ExtractionTemplate'].hasError('ServerValidation')"
+        *ngIf="
+          _editForm.controls['ExtractionTemplate'].hasError('ServerValidation')
+        "
       >
         <div *ngFor="let err of errors.ExtractionTemplate">- {{ err }}</div>
       </mat-error>
