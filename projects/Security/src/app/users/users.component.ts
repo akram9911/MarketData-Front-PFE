@@ -78,7 +78,7 @@ export class UsersComponent implements OnInit {
        data: {
          element: element
        },
-       width: "50%"
+       width: "50%",height : "80%"
      });
 
      dialogRef.afterClosed().subscribe(result => {
@@ -109,7 +109,7 @@ export class UsersComponent implements OnInit {
       data: {
         element: element
       },
-      width: "50%"
+      width: "50%",height : "80%"
     });
 
     dialogRef.afterClosed().subscribe(result => {
@@ -151,7 +151,7 @@ export class UsersComponent implements OnInit {
       data: {
         element: element
       },
-      width: "50%"
+      width: "50%",height : "80%"
     });
 
     dialogRef.afterClosed().subscribe(result => {
