@@ -165,7 +165,7 @@
           <mat-autocomplete #autoCounterParty="matAutocomplete">
             <mat-option
               *ngFor="let c of filteredCounterparties | async"
-              [value]="c.Name"
+              [value]="c.ShortName"
               >{{ c.Name }}</mat-option
             >
           </mat-autocomplete>
@@ -193,7 +193,7 @@
             (focus)="TradeDateFin.open()"
             placeholder="Trade Date End"
             name="TradeDateFin"
-            [(ngModel)]="searchCriteria.TradeDateFin"
+            [(ngModel)]="searchCriteria.TradeDateEnd"
           />
           <mat-datepicker-toggle
             matSuffix
@@ -225,7 +225,7 @@
             (focus)="ValueDateFin.open()"
             placeholder="Value Date End"
             name="ValueDateFin"
-            [(ngModel)]="searchCriteria.ValueDateFin"
+            [(ngModel)]="searchCriteria.ValueDateEnd"
           />
           <mat-datepicker-toggle
             matSuffix

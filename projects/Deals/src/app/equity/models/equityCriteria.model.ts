@@ -2,7 +2,7 @@ export class equityCriteria
 {
     Isin : string;
     TradeDateStart : string;
-    TradeDateFin : string;
+    TradeDateEnd : string;
     Folder : string;
     Currency : string;
     DealType : string;
@@ -10,7 +10,7 @@ export class equityCriteria
     User : string;
     Cpty : string;
     SettlementDateStart : string;
-    SettlementDateFin : string;
+    SettlementDateEnd : string;
 
     constructor() {
     }

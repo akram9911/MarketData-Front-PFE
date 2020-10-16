@@ -126,17 +126,17 @@
           <mat-form-field class="col-6">
             <input
               matInput
-              [matDatepicker]="TradeDateFin"
-              (focus)="TradeDateFin.open()"
+              [matDatepicker]="TradeDateEnd"
+              (focus)="TradeDateEnd.open()"
               placeholder="Trade Date End"
-              name="TradeDateFin"
-              [(ngModel)]="searchCriteria.TradeDateFin"
+              name="TradeDateEnd"
+              [(ngModel)]="searchCriteria.TradeDateEnd"
             />
             <mat-datepicker-toggle
               matSuffix
-              [for]="TradeDateFin"
+              [for]="TradeDateEnd"
             ></mat-datepicker-toggle>
-            <mat-datepicker #TradeDateFin></mat-datepicker>
+            <mat-datepicker #TradeDateEnd></mat-datepicker>
           </mat-form-field>
         </div>
         <div class="row" *ngIf="advancedSearch">
@@ -158,17 +158,17 @@
           <mat-form-field class="col-6" >
             <input
               matInput
-              [matDatepicker]="ValueDateFin"
-              (focus)="ValueDateFin.open()"
+              [matDatepicker]="ValueDateEnd"
+              (focus)="ValueDateEnd.open()"
               placeholder="Value Date End"
-              name="ValueDateFin"
-              [(ngModel)]="searchCriteria.ValueDateFin"
+              name="ValueDateEnd"
+              [(ngModel)]="searchCriteria.ValueDateEnd"
             />
             <mat-datepicker-toggle
               matSuffix
-              [for]="ValueDateFin"
+              [for]="ValueDateEnd"
             ></mat-datepicker-toggle>
-            <mat-datepicker #ValueDateFin></mat-datepicker>
+            <mat-datepicker #ValueDateEnd></mat-datepicker>
           </mat-form-field>
         </div>
         <div class="row" *ngIf="advancedSearch">
@@ -190,17 +190,17 @@
           <mat-form-field class="col-6">
             <input
               matInput
-              [matDatepicker]="MaturityDateFin"
-              (focus)="MaturityDateFin.open()"
+              [matDatepicker]="MaturityDateEnd"
+              (focus)="MaturityDateEnd.open()"
               placeholder="Maturity Date End"
-              name="MaturityDateFin"
-              [(ngModel)]="searchCriteria.MaturityDateFin"
+              name="MaturityDateEnd"
+              [(ngModel)]="searchCriteria.MaturityDateEnd"
             />
             <mat-datepicker-toggle
               matSuffix
-              [for]="MaturityDateFin"
+              [for]="MaturityDateEnd"
             ></mat-datepicker-toggle>
-            <mat-datepicker #MaturityDateFin></mat-datepicker>
+            <mat-datepicker #MaturityDateEnd></mat-datepicker>
           </mat-form-field>
         </div>
         <div class="row ">

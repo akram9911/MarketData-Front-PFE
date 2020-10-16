@@ -1,8 +1,8 @@
 export class fxspotCriteria{
     TradeDateStart: string
-    TradeDateFin: string
+    TradeDateEnd: string
     ValueDateStart: string
-    ValueDateFin: string
+    ValueDateEnd: string
     Folder: string
     CurrencyOne: string
     CurrencyTwo: string

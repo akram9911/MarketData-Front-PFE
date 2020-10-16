@@ -1,9 +1,9 @@
 export class repoCriteria {
     Isin: string
     TradeDateStart: string
-    TradeDateFin: string
+    TradeDateEnd: string
     ValueDateStart: string
-    ValueDateFin: string
+    ValueDateEnd: string
     Folder: string
     DealStatus: string
     User: string

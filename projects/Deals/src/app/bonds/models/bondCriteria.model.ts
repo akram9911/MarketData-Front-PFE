@@ -2,7 +2,7 @@ export class bondCriteria
 {
     Isin : string;
     TradeDateStart : string;
-    TradeDateFin : string;
+    TradeDateEnd : string;
     Folder : string;
     Currency : string;
     DealType : string;
@@ -10,7 +10,7 @@ export class bondCriteria
     User : string;
     Cpty : string;
     ValueDateStart : string;
-    ValueDateFin : string;
+    ValueDateEnd : string;
 
     constructor() {
     }
