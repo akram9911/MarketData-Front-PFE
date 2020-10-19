@@ -1,9 +1,10 @@
-<div class="modal-container">
-        <div mat-dialog-title class="form-title">Audit Request</div>
+<h1 mat-dialog-title>Audit Request</h1>
+
+<div class="container-fluid" mat-dialog-content>
         <mat-table
           mat-table
           [dataSource]="dataSource"
-          class="ptf_table_hover mat-elevation-z8"
+          class="ptf_table_hover"
           matSort
         >
       <ng-container matColumnDef="RequestAuditID">
@@ -14,19 +15,19 @@
           {{ element?.RequestAuditID || "-" }}
         </mat-cell>
       </ng-container>
-  
+
       <ng-container matColumnDef="ID">
         <mat-header-cell *matHeaderCellDef mat-sort-header> ID </mat-header-cell>
         <mat-cell *matCellDef="let element"> {{ element?.ID || "-" }} </mat-cell>
       </ng-container>
-  
+
       <ng-container matColumnDef="RowVersion">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Row Version
         </mat-header-cell>
         <mat-cell *matCellDef="let element"> {{ element?.RowVersion || "-" }} </mat-cell>
       </ng-container>
-  
+
       <ng-container matColumnDef="CreatedOn">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Created On
@@ -35,7 +36,7 @@
           {{ element?.CreatedOn | date: "dd/MM/yyyy HH:mm:ss" }}
         </mat-cell>
       </ng-container>
-  
+
       <ng-container matColumnDef="CreatedDate">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Created Date
@@ -44,7 +45,7 @@
           {{ element?.CreatedDate | date: "dd/MM/yyyy HH:mm:ss" }}
         </mat-cell>
       </ng-container>
-  
+
       <ng-container matColumnDef="AuditOperation">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Audit Operation
@@ -53,14 +54,14 @@
           {{ element?.AuditOperation || "-" }}
         </mat-cell>
       </ng-container>
-  
+
       <ng-container matColumnDef="UserName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           User Name
         </mat-header-cell>
         <mat-cell *matCellDef="let element"> {{ element?.UserName || "-" }} </mat-cell>
       </ng-container>
-  
+
       <ng-container matColumnDef="Title">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Title
@@ -153,19 +154,19 @@
                             {{ element?.ProjectTypeID || "-" }}
                             </mat-cell>
                         </ng-container>
-  
+
       <ng-container matColumnDef="Operations" >
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
-          <button matTooltip="Restore" 
-          mat-icon-button 
-          *ngIf="claimsData.Value === 'Admin'" 
+          <button matTooltip="Restore"
+          mat-icon-button
+          *ngIf="claimsData.Value === 'Admin'"
           (click)="Restore(element)">
             <mat-icon>restore</mat-icon>
           </button>
         </mat-cell>
       </ng-container>
-  
+
           <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
           <mat-row
             *matRowDef="let row; columns: displayedColumns"
@@ -173,11 +174,10 @@
           >
           </mat-row>
         </mat-table>
-      
+
         <mat-paginator
           [pageSizeOptions]="[5, 10, 25, 100]"
           [pageSize]="10"
           showFirstLastButtons
         ></mat-paginator>
       </div>
-      

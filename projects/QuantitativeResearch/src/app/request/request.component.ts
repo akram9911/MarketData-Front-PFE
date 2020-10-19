@@ -667,7 +667,7 @@ export class RequestComponent implements OnInit {
         columns: this.requestNotAssignedColumns
       },
       width: "80%",
-      height: "90%"
+      height: "80%"
     });
 
     dialogRef.afterClosed().subscribe(result => {
@@ -702,7 +702,7 @@ export class RequestComponent implements OnInit {
         element: element
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",height : "80%"
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {
@@ -740,7 +740,7 @@ export class RequestComponent implements OnInit {
         element: element
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",height : "80%"
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {
@@ -755,7 +755,7 @@ export class RequestComponent implements OnInit {
       data: {
         element: element
       },
-      width: "98%"
+      width: "98%",height : "80%"
     });
 
     dialogRef.afterClosed().subscribe(result => {
@@ -773,7 +773,7 @@ export class RequestComponent implements OnInit {
         columns: this.requestNotAssignedColumns
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",height : "80%"
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {
@@ -789,7 +789,7 @@ export class RequestComponent implements OnInit {
         element: element
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",height : "80%"
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {
@@ -805,7 +805,7 @@ export class RequestComponent implements OnInit {
         columns: this.requestNotAssignedColumns
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",height : "80%"
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {
