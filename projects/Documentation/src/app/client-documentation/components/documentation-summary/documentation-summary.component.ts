@@ -41,11 +41,9 @@ export class DocumentationSummaryComponent implements OnChanges {
   previousValue = undefined;
   constructor(private documentService: DocumentService) { }
 
-
   titleClicked(documentId: number): void {
     this.titleClick.emit(documentId);
     this.documentContentSelected.emit(documentId);
-    console.log("documentContentSelected", this.documentContentSelected);
   }
 
   ngOnChanges(change: SimpleChanges) {
@@ -73,7 +71,7 @@ export class DocumentationSummaryComponent implements OnChanges {
       name: node.title,
       level,
       id: node.id,
-      content: node.documentContent.filter( p => p.Content),
+      //content: node.,
     };
   };
   treeControl = new FlatTreeControl<DocumentNode>(
@@ -95,6 +93,7 @@ export class DocumentationSummaryComponent implements OnChanges {
       .subscribe(
         (res) => {
           if (res.length > 0) {
+            console.log("res----===> ", res);
             this.emptyResults = false;
             this.documentsTree = this.documentService.GetTree(res);
             this.dataSource.data = [this.documentsTree];

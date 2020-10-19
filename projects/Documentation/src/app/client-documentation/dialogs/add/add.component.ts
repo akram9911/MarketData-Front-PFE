@@ -272,7 +272,6 @@ export class AddComponent implements OnInit, OnDestroy {
       .subscribe(
         (res) => {
           this.versions = res;
-          console.log("======> res ==== versions", res);
         },
         (err) => {
           console.log("Error loading versions !");
@@ -302,38 +301,23 @@ export class AddComponent implements OnInit, OnDestroy {
           this.documentsTree = this._documentService.GetTree(res);
           this.dataSource.data = [this.documentsTree];
 
-          this._documentService
-            .GetByDocumentId(5)
-            .pipe(takeUntil(this._destroyed$))
-            .subscribe(
-              (res) => {
-                this.contents = res;
-                console.log("======> res ====contents====", res);
-              },
-              (err) => {
-                console.log("Error loading contents !");
-              }
-            );
+          // this._documentService
+          //   .GetByDocumentId(this.documentsTree.id) // not Ok
+          //   .pipe(takeUntil(this._destroyed$))
+          //   .subscribe(
+          //     (res) => {
+          //       this.contents = res;
+          //     },
+          //     (err) => {
+          //       console.log("Error loading contents !");
+          //     }
+          //   );
         },
         (err) => {
           console.log(err);
         }
       );
   }
-  
-  // addCategory(): void {
-  //   this._categoryService.Add(this.addForm.value).subscribe(
-  //     (res) => {
-  //       this.dialogRef.close({
-  //         status: DialogResponseStatus.Success,
-  //         message: "Elément créé avec succès",
-  //       });
-  //     },
-  //     (err) => {
-  //       this.errors = err;
-  //     }
-  //   );
-  // }
 
   submit(): void {
     //Add new tags
@@ -365,7 +349,7 @@ export class AddComponent implements OnInit, OnDestroy {
           // Create the document
           const tagIds = tags.filter((x) => x !== null).map((x) => x.Id);
           this._documentService
-            .Add(this.getValueFromForm(tagIds))
+            .Add(this.getValueFromForm())
             .pipe(takeUntil(this._destroyed$))
             .subscribe(
               (res) => {
@@ -410,11 +394,25 @@ export class AddComponent implements OnInit, OnDestroy {
                 //   );
 
                 this._documentService
-                  .AddContent(this.getValueContentFromForm(res.Id))
+                  .AddContent(this.getValueContentFromForm(res.Id, tagIds))
                   .pipe(takeUntil(this._destroyed$))
                   .subscribe(
-                    (result) => {
-                      console.log("result", result);
+                    (resultContent) => {
+                      let attachmentsObs: Observable<Attachment>[] = [];
+                      if (this.files.length > 0) {
+                        this.files.map((x) => {
+                          attachmentsObs.push(
+                            this._attachmentService.Add(new AttachmentDto({Name: x.name, File: x, DocumentContentId: resultContent.Id,})
+                            )
+                            
+                          );
+                        });
+                      }
+                      attachmentsObs.push(of(null));
+                      this.dialogRef.close({
+                                status: DialogResponseStatus.Success,
+                                message: "Elément créé avec succès",
+                              });
                     },
                     (err) => {
                       console.log(err);
@@ -434,23 +432,23 @@ export class AddComponent implements OnInit, OnDestroy {
       );
   }
 
-  getValueFromForm(tagIds: number[]): DocumentDto {
+  getValueFromForm(): DocumentDto {
     return new DocumentDto({
       CategoryId: this.addForm.value.CategoryId,
-      Title: this.addForm.value.title,
       ParentId: this.addForm.value.parentId,
-      TagIds: tagIds,
+      IsDraft: this.addForm.value.isDraft,
     });
   }
 
-  getValueContentFromForm(documentId: number): DocumentContentDto {
+  getValueContentFromForm(documentId: number, tagIds: number[]): DocumentContentDto {
     return new DocumentContentDto({
       DocumentId: documentId,
       VersionId: this.addForm.value.VersionId,
+      Title: this.addForm.value.title,
       Content: this.addForm.value.content,
-      IsDraft: this.addForm.value.isDraft,
       IsActiveContent: this.addForm.value.isActiveContent,
       Order: this.addForm.value.order,
+      TagIds: tagIds,
     });
   }
 

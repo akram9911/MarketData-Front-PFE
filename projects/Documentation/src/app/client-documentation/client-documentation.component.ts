@@ -93,6 +93,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
       .subscribe(
         (res) => {
           this.documents = res;
+          console.log("this.documents", this.documents);
         },
         (err ) => {
           super.ShowNotification(err.statusText)
@@ -123,7 +124,6 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
       { title: this.title, element: { id: element } },
       DetailsComponent,
       (result: DialogResponse) => {
-        console.log("result------>", result);
         if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
         } else if (

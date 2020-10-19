@@ -1,4 +1,4 @@
-import { Document } from "./document.model";
+import { DocumentContent } from './document-content.model';
 
 export class Attachment {
   Id: number;
@@ -6,5 +6,5 @@ export class Attachment {
   CreatedOn: Date;
   Name: string;
   File: any;
-  Document: Document;
+  DocumentContent: DocumentContent;
 }

@@ -6,11 +6,10 @@ export class Document {
   Id: number;
   RowVersion: number;
   CreatedOn: Date;
-  Title: string;
   ParentID: number;
   Parent: Document;
+  IsDraft: boolean;
   CategoryID: number;
   Category: Category;
-  Tags: Tag[] = [];
   DocumentContents: DocumentContent[] = [];
 }

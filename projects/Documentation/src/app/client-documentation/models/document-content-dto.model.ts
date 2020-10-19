@@ -1,13 +1,14 @@
 export class DocumentContentDto {
-    Content: string;
-    Order?: number;
-    VersionId: number;
-    DocumentId: number;
-    IsDraft:boolean;
-    IsActiveContent:boolean;
-    AttachmentIds?: number[];
-  
-    public constructor(init?: Partial<DocumentContentDto>) {
-      Object.assign(this, init);
-    }
+  Title?: string;
+  Content?: string;
+  Order?: number;
+  IsActiveContent?:boolean;
+  VersionId: number;
+  DocumentId: number;
+  AttachmentIds?: number[];
+  TagIds?: number[];
+
+  public constructor(init?: Partial<DocumentContentDto>) {
+    Object.assign(this, init);
   }
+}

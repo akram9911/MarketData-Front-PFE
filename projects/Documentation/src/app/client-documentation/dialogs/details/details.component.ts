@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject } from "@angular/core";
+import { Component, OnInit, Inject, Output, EventEmitter } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA, MatDialog } from "@angular/material";
 import { DocumentService } from "../../services/document.service";
 import { Document } from "../../models/document.model";
@@ -7,6 +7,8 @@ import { EditComponent } from "../edit/edit.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { DocumentContent } from '../../models/document-content.model';
 import { Version } from '../../../documentation-version/models/version.model';
+import { version } from 'punycode';
+import { Tag } from '../../../documentation-tags/models/tag.model';
 
 export interface MathContents {
   latex?: string;
@@ -28,11 +30,15 @@ export class DetailsComponent implements OnInit {
   versiontList: Version[];
   isDraft: boolean;
   isDraftedDocument: boolean;
+  tags:Tag[];
 
   //The WYSIWYG content to be displayed with mathjax
   selectedContent: MathContent;
   selectedContents: MathContents;
 
+  @Output() emitterVersionId: EventEmitter<any> = new EventEmitter();
+  documentTitle: string;
+  currentContent: string;
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -43,20 +49,22 @@ export class DetailsComponent implements OnInit {
   ngOnInit() {
     this.getItem(this.data.element.id);
     this.getByDocumentId(this.data.element.id);
+    //this.getBy(this.data.element.id, 2);
   }
 
   getItem(id: number): void {
     this.documentService.GetById(id).subscribe((res) => {
       this.document = res;
+      this.documentTitle = res.DocumentContents.filter(t => t.DocumentID === id)[0].Title;
+      this.currentContent = res.DocumentContents.filter(t => t.IsActiveContent === true)[0].Content;
     });
   }
 
   getByDocumentId(id: number) {
     this.documentService.GetByDocumentId(id).subscribe((result) => {
       this.documentContent = result;
-      console.log("documentContent", result);
+      this.tags = result.filter(t => t.DocumentID == id)[0].Tags;
       this.versiontList = result.map(o => o.Version);
-      //this.isDraftedDocument = result.IsDraft;
       this.selectedContents = {
         mathmls: result.map(o => o.Content),
       };
@@ -66,8 +74,13 @@ export class DetailsComponent implements OnInit {
   getBy(documentId: number, versionId: number) {
     this.documentService.GetBy(documentId, versionId).subscribe((result) => {
       this.documentContentByVersion = result;
-      console.log("this.documentContentByVersion", this.documentContentByVersion);
+      //this.emitterVersionId.emit(this.documentContentByVersion.VersionID);
     });
+  }
+
+  restoreVersion(documentId: number, versionId: number){
+    console.log("documentId", documentId);
+    console.log("versionId", versionId);
   }
 
   Edit() {

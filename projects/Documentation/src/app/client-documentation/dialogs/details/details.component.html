@@ -8,7 +8,7 @@
         <button mat-menu-item (click)="Edit()"><mat-icon>edit</mat-icon> Edit</button>
         <button mat-menu-item (click)="Delete()"><mat-icon>delete</mat-icon> Delete</button>
       </mat-menu>
-      {{ document?.Title }}
+      {{ documentTitle }}
     </h1>
 
     <button mat-button class="close-button" (click)="onNoClick()">
@@ -30,28 +30,47 @@
       <div class="col">
         <div
           class="content"
-          *ngIf="documentContentByVersion && documentContentByVersion != null "
-        >{{documentContentByVersion.Content}}</div>
+          *ngIf="currentContent && currentContent != null "
+        >{{currentContent}}</div>
 
-        <p *ngIf="document?.Tags.length > 0">
+        <p *ngIf="tags && tags?.length > 0">
           Tags :
           <button
             mat-stroked-button
-            *ngFor="let tag of document.Tags"
+            *ngFor="let tag of tags"
             class="tag"
           >
             <mat-icon>local_offer</mat-icon> {{ tag.Name }}
           </button>
         </p>
         
-        <p >
-          Choose a version for this document:
+        <!-- <p>
+          Show a version for this document :
           <button
             mat-stroked-button (click)="getBy(document.Id,item.Id)"
             *ngFor="let item of versiontList"
             class="tag"> {{ item.Name }}
           </button>
-        </p>
+        </p> -->
+
+        <div class="row">
+          <div class="col-3">
+            <mat-form-field color="primary" appearance="outline">
+              <mat-label>document versions :</mat-label>
+              <mat-select>
+                <mat-option *ngFor="let item of versiontList" [value]="item.Id" (click)="getBy(document.Id,item.Id)">
+                  {{ item.Name }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col-9 selectedContent" *ngIf="documentContentByVersion && documentContentByVersion != null " 
+          (click)="restoreVersion(documentContentByVersion.DocumentID, documentContentByVersion.VersionID)">
+            
+        {{documentContentByVersion.Content}}
+          </div>
+        </div>
+
       </div>
     </div>
   </div>

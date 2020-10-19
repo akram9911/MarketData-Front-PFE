@@ -46,6 +46,10 @@ export class DocumentService extends ApiService<Document> {
     return super.post(Routes.api_documentContents_prefix, model);
   }
 
+  public UpdateContent(id: number, model: DocumentContentDto): Observable<any> {
+    return super.put(Routes.api_documentContents_prefix + id, model);
+  }
+
   public Update(id: number, model: DocumentDto): Observable<any> {
     return super.put(Routes.api_documents_prefix + id, model);
   }
@@ -106,9 +110,9 @@ export class GroupedDocument {
   documentContent: DocumentContent[];
 
   constructor(doc: Document, children) {
-    this.title = doc.Title;
+    this.title = doc.DocumentContents.find(d => d.DocumentID === doc.Id).Title;
     this.id = doc.Id;
-    this.order = 0 ;// doc.DocumentContents.filter(o => o.DocumentID === doc.Id)[0].Order;
+    this.order = doc.DocumentContents.filter(d => d.DocumentID === doc.Id)[0].Order;
     this.children = children;
     this.documentContent= doc.DocumentContents;
   }
