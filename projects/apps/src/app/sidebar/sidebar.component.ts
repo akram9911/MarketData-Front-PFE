@@ -36,6 +36,15 @@ export class SidebarComponent  {
         active: true,
         sidebar: this.sidebar,
         ext: false
+      },
+      {
+      name: "SWAP Pricer",
+        route: "analytics/swap-pricer",
+        icon: "corporate_fare",
+        children: [],
+        active: true,
+        sidebar: this.sidebar,
+        ext: false
       }],
       active: true,
       sidebar: this.sidebar,

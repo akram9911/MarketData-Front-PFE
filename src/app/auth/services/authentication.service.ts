@@ -63,12 +63,13 @@ export class AuthenticationService {
 
   logout() {
     // remove user from local storage and set current user to null
-    this.cookieService.remove('PlatformWebHelpMarketData');
-    this.cookieService.remove('PlatformWebHelpQuantitativeResearch');
-    this.cookieService.remove('PlatformWebHelpPricing');
-    this.cookieService.remove('PlatformWebHelpRefenceData');
-    this.cookieService.remove('PlatformWebHelpSecurity');
-    this.cookieService.remove('PlatformWebHelpDeals');
+    const options = {domain : "151.106.35.191" ,path : "/"}
+    this.cookieService.remove('PlatformWebHelpMarketData',options);
+    this.cookieService.remove('PlatformWebHelpQuantitativeResearch',options);
+    this.cookieService.remove('PlatformWebHelpPricing',options);
+    this.cookieService.remove('PlatformWebHelpRefenceData',options);
+    this.cookieService.remove('PlatformWebHelpSecurity',options);
+    this.cookieService.remove('PlatformWebHelpDeals',options);
 
     this.cookieService.removeAll();
 
@@ -120,6 +121,7 @@ export class AuthenticationService {
         `${environment.SECURITY_API_URL}${Routes.api_account_info_prefix}`,
         {
           headers: custom_headers,
+          withCredentials : false
         }
       )
       .pipe(

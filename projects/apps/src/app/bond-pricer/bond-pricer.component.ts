@@ -7,6 +7,7 @@ import { BondSearchCriteria } from "projects/ReferentialData/src/app/entities/mo
 import { LONGDATE, SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { GraphHelpers } from 'src/app/core/graphs/graph-helpers';
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { SELECTEDISINS } from '../bond-price-evolution/bond-price-evolution.component';
 import {
   BondPricerCurveType,
   BondPricerCurveTypeMap,
@@ -59,6 +60,8 @@ export class BondPricerComponent implements OnInit {
   bondPricingDate;
 
   error;
+  selectedISINS = SELECTEDISINS;
+
 
   constructor(
     private bondService: BondService,

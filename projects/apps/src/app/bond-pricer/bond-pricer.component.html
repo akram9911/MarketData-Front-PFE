@@ -28,58 +28,8 @@
         <div class="col-6">
           <mat-form-field>
             <mat-select placeholder="ISIN" [(ngModel)]="criteria.isin">
-              <mat-option value="MA0002010413"
-                >BDT DU 19042011 4 15 A 10 ANS
-              </mat-option>
-              <mat-option value="MA0002009936"
-                >BDT DU 01032010 4 20 A 15 ANS
-              </mat-option>
-              <mat-option value="MA0002009993"
-                >BDT DU 03052010 4 40 A 20 ANS
-              </mat-option>
-              <mat-option value="MA0002008128"
-                >BDT DU 05/02/2007 3,65% A 15 ANS
-              </mat-option>
-              <mat-option value="MA0002007740"
-                >BDT DU 02/01/2006 5,95% A 20 ANS</mat-option
-              >
-              <mat-option value="MA0002008029"
-                >BDT DU 04/12/2006 4,50% A 30 ANS</mat-option
-              >
-              <mat-option value="MA0002007922"
-                >BDT DU 05/06/2006 5,15% A 20 ANS</mat-option
-              >
-              <mat-option value="MA0002007641"
-                >BDT DU 03/10/2005 5,95% A 20 ANS</mat-option
-              >
-              <mat-option value="MA0002007518"
-                >BDT DU 28/02/2005 6,00% A 20 ANS</mat-option
-              >
-              <mat-option value="MA0002007096"
-                >BDT DU 05/04/2004 6,10% A 20 ANS</mat-option
-              >
-              <mat-option value="MA0002010934"
-                >BDT DU 19/04/2012 4,40% 15 ANS</mat-option
-              >
-              <mat-option value="MA0002015198"
-                >BDT 050218 10 ANS 3,30%</mat-option
-              >
-              <mat-option value="MA0002015248"
-                >BDT 020418 20 ANS 3,95%</mat-option
-              >
-              <mat-option value="MA0002015545">BDT 160735 3 15A</mat-option>
-              <mat-option value="MA0002015537">BDT 140250 4 30A</mat-option>
-              <mat-option value="MA0002015529">BDT 170630 2.7 10A</mat-option>
-              <mat-option value="MA0002015362">BDT 150419 3.50% 15A</mat-option>
-              <mat-option value="MA0002015388"
-                >BDT 141019 2.60 5 ANS</mat-option
-              >
-              <mat-option value="MA0002014944"
-                >BDT DU 17/04/2017 2,80% A 5 ANS</mat-option
-              >
-              <mat-option value="MA0002015073"
-                >BDT 18/09/2017 2,85% 5 YEARS</mat-option
-              >
+              <mat-option *ngFor="let isin of selectedISINS" [value]="isin.isin">{{isin.name}}</mat-option>
+
             </mat-select>
           </mat-form-field>
         </div>
@@ -115,7 +65,7 @@
             </mat-select>
           </mat-form-field>
         </div>
-        <!-- <div class="col-6">
+       <div class="col-6">
           <mat-form-field>
             <mat-label>Yield To Maturity</mat-label>
             <input
@@ -124,7 +74,7 @@
               [(ngModel)]="criteria.yieldToMaturity"
             />
           </mat-form-field>
-        </div> -->
+        </div>
       </div>
       <div class="row">
         <div class="col button-group">
