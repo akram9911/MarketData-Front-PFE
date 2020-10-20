@@ -38,7 +38,7 @@ export class SidebarComponent  {
         ext: false
       },
       {
-      name: "SWAP Pricer",
+      name: "Swap Pricer",
         route: "analytics/swap-pricer",
         icon: "corporate_fare",
         children: [],

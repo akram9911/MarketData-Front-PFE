@@ -59,6 +59,8 @@ export class BamCurveComponent extends BasicCRUDComponent {
   series: any[] = [];
   rateData: any;
 
+  advancedSearch : boolean = false
+
   /**
    * Bam Forward Component constructor*
    */
@@ -79,11 +81,21 @@ export class BamCurveComponent extends BasicCRUDComponent {
       "Operations",
     ];
     this.searchCriteria = new BAMCurveSearchCriteria();
+    this.expanded = true;
+
   }
 
   ngOnInit() {
     super.ngOnInit();
     this.getPagedList(null);
+  }
+
+  refresh(event? : PageEvent){
+    if(this.searchCriteria.tradeDateEnd != null ||this.searchCriteria.tradeDateStart != null){
+      this.Search(event);
+    }else{
+      this.getPagedList(event);
+    }
   }
 
   /**
@@ -170,11 +182,11 @@ export class BamCurveComponent extends BasicCRUDComponent {
       .subscribe(
         (res) => {
           this.isEmptyResults = false;
-          this.listData.data = res;
-          this.data = res;
+          this.listData.data = res.body;
+          this.data = res.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
-          this.length = res.length;
+          this.updateLength(res.headers, this._bamCurveService);
           this.generateGraphData();
         },
         (err) => {

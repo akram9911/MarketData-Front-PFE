@@ -59,8 +59,8 @@ export class FundingCurveJPYService extends ApiService<FundingCurveJPY> {
 
   public Search(
     criteria : FundingCurveSearchCriteria
-  ): Observable<FundingCurveJPY[]> {
-    return super.search(
+  ): Observable<HttpResponse<FundingCurveJPY[]>> {
+    return super.getPagedList(
       Routes.api_fundingCurveJPY_prefix +
       CommonRoutes.api_search_suffix +
         "?tradeDateStart=" +

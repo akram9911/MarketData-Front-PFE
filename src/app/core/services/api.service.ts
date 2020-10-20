@@ -8,7 +8,7 @@ import {
 } from "@angular/common/http";
 import { Observable, throwError } from "rxjs";
 
-import { catchError, publishReplay, refCount } from "rxjs/operators";
+import { catchError, map, publishReplay, refCount } from "rxjs/operators";
 import { DatePipe } from "@angular/common";
 import { IModel } from "../models/model";
 import { environment } from "src/environments/environment";
@@ -56,8 +56,6 @@ export class ApiService<T extends IModel> {
         params: params,
       })
       .pipe(
-        publishReplay(1), // this tells Rx to cache the latest emitted
-        refCount(),
         catchError(this.formatErrors)
       );
   }
@@ -72,8 +70,6 @@ export class ApiService<T extends IModel> {
         params: params,
       })
       .pipe(
-        publishReplay(1), // this tells Rx to cache the latest emitted
-        refCount(),
         catchError(this.formatErrors)
       );
   }
@@ -91,8 +87,6 @@ export class ApiService<T extends IModel> {
           params: params,
         })
         .pipe(
-          publishReplay(1), // this tells Rx to cache the latest emitted
-          refCount(),
           catchError(this.formatErrors)
         );
     }
@@ -122,8 +116,6 @@ export class ApiService<T extends IModel> {
         params: params,
       })
       .pipe(
-        publishReplay(1), // this tells Rx to cache the latest emitted
-        refCount(),
         catchError(this.formatErrors)
       );
   }
@@ -188,8 +180,6 @@ export class ApiService<T extends IModel> {
         params,
       })
       .pipe(
-        publishReplay(1), // this tells Rx to cache the latest emitted
-        refCount(),
         catchError(this.formatErrors)
       );
   }
@@ -230,8 +220,6 @@ export class ApiService<T extends IModel> {
         params: params,
       })
       .pipe(
-        publishReplay(1), // this tells Rx to cache the latest emitted
-        refCount(),
         catchError(this.formatErrors)
       );
   }
@@ -246,8 +234,6 @@ export class ApiService<T extends IModel> {
         params: params,
       })
       .pipe(
-        publishReplay(1), // this tells Rx to cache the latest emitted
-        refCount(),
         catchError(this.formatErrors)
       );
   }
@@ -265,8 +251,6 @@ export class ApiService<T extends IModel> {
       headers: this.headers,
       params,
     }).pipe(
-      publishReplay(1), // this tells Rx to cache the latest emitted
-      refCount(),
       catchError(this.formatErrors)
     );
   }

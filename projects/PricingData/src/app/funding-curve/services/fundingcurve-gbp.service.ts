@@ -60,8 +60,8 @@ export class FundingCurveGBPService extends ApiService<FundingCurveGBP> {
 
   public Search(
     criteria : FundingCurveSearchCriteria
-  ): Observable<FundingCurveGBP[]> {
-    return super.search(
+  ): Observable<HttpResponse<FundingCurveGBP[]>> {
+    return super.getPagedList(
       Routes.api_fundingCurveGBP_prefix +
       CommonRoutes.api_search_suffix +
         "?tradeDateStart=" +

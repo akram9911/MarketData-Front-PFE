@@ -59,8 +59,8 @@ export class BAMCurveService extends ApiService<BAMCurve> {
     tradeDateEnd: Date,
     pageNo : number,
     pageSize : number
-  ): Observable<BAMCurve[]> {
-    return super.search(
+  ): Observable<HttpResponse<BAMCurve[]>> {
+    return super.getPagedList(
       Routes.api_bamCurves_prefix +
         CommonRoutes.api_search_suffix +
         "?tradeDateStart=" +

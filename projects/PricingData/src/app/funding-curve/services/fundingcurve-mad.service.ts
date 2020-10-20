@@ -60,8 +60,8 @@ export class FundingCurveMADService extends ApiService<FundingCurveMAD> {
 
   public Search(
     criteria : FundingCurveSearchCriteria
-  ): Observable<FundingCurveMAD[]> {
-    return super.search(
+  ): Observable<HttpResponse<FundingCurveMAD[]>> {
+    return super.getPagedList(
       Routes.api_fundingCurveMAD_prefix +
       CommonRoutes.api_search_suffix +
         "?tradeDateStart=" +

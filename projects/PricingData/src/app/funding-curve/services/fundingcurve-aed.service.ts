@@ -60,8 +60,8 @@ export class FundingCurveAEDService extends ApiService<FundingCurveAED> {
 
   public Search(
     criteria : FundingCurveSearchCriteria
-  ): Observable<FundingCurveAED[]> {
-    return super.search(
+  ): Observable<HttpResponse<FundingCurveAED[]>> {
+    return super.getPagedList(
       Routes.api_fundingCurveAED_prefix +
       CommonRoutes.api_search_suffix +
         "?tradeDateStart=" +

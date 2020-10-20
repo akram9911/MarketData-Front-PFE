@@ -239,7 +239,7 @@ export class HomeComponent extends TerminateComponent implements OnInit {
   AuditAction(element: Equity) {
     const dialogRef = this.dialog.open(ActionAuditComponent, {
       data: element,
-      width: "60%",
+      width: "80%",
     });
 
     dialogRef.afterClosed().subscribe((result) => {

@@ -64,7 +64,24 @@
   <mat-accordion>
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
       <br>
-      <div class="row">
+      <div class="row" *ngIf="!advancedSearch">
+        <mat-form-field class="col-12">
+          <input
+            matInput
+            [matDatepicker]="TradeDate"
+            (focus)="TradeDate.open()"
+            placeholder=" Trade Date"
+            name="TradeDate"
+            [(ngModel)]="searchCriteria.tradeDateStart"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="TradeDate"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #TradeDate></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="row"  *ngIf="advancedSearch">
         <mat-form-field class="col-6">
           <input
             matInput
@@ -96,8 +113,10 @@
           <mat-datepicker #EndTradeDate></mat-datepicker>
         </mat-form-field>
        </div>
+
        <div class="row ">
         <div class="col">
+
           <button
             mat-flat-button
             class="float-right"
@@ -106,6 +125,14 @@
           >
             <mat-icon>search</mat-icon> Search
           </button>
+
+          <button
+          mat-flat-button
+          class="float-right"
+          (click)="advancedSearch = !advancedSearch"
+        >
+           <mat-icon>add</mat-icon> Advanced
+        </button>
         </div>
       </div>
     </mat-expansion-panel>
@@ -117,7 +144,6 @@
         <div class="col col-10">
           <div *ngIf="series.length > 0" style="height:100%">
             <h4 class="chart-header">BAM Curve Analysis</h4>
-
             <ngx-charts-line-chart
               [results]="series"
               [gradient]="gradient"
@@ -290,7 +316,7 @@
       [length]="length"
       [pageSize]="pageSize"
       [pageSizeOptions]="pageSizeOptions"
-      (page)=" getPagedList($event)"
+      (page)=" refresh($event)"
       showFirstLastButtons
     ></mat-paginator>
   </div>

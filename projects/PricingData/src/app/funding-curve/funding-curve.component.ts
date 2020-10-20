@@ -14,7 +14,7 @@ import {
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
-import { HttpHeaders } from "@angular/common/http";
+import { HttpHeaders, HttpResponse } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
@@ -73,6 +73,9 @@ export class FundingCurveComponent extends BasicCRUDComponent {
 
   xtickformat = GraphHelpers.xTickDateFormat;
 
+  advancedSearch : boolean = false
+
+
   constructor(
     private route: ActivatedRoute,
     private titleService: Title,
@@ -97,6 +100,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
       "Operations",
     ];
     this.searchCriteria = new FundingCurveSearchCriteria();
+    this.expanded = true;
   }
 
   ngOnInit() {
@@ -163,6 +167,18 @@ export class FundingCurveComponent extends BasicCRUDComponent {
       this.isLoadingResults = false;
       this.isEmptyResults = true;
     }
+  }
+
+  refresh(event?: PageEvent) {
+    if (
+      this.searchCriteria.tradeDateEnd != null ||
+      this.searchCriteria.tradeDateStart != null
+    ) {
+      this.Search(event);
+    } else {
+      this.getPagedList(event);
+    }
+    return event;
   }
 
   getPagedList(event?: PageEvent) {
@@ -257,17 +273,19 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     if (event != null) this.pageSize = event.pageSize;
     this.searchCriteria.pageNo = this.pageIndex();
     this.searchCriteria.pageSize = this.pageSize;
+    this.searchCriteria.tradeDateEnd = this.searchCriteria.tradeDateEnd || this.searchCriteria.tradeDateStart
     this._fundingCurveService.Search(this.searchCriteria).subscribe(
-      (result) => {
-        this.listData = new MatTableDataSource(result);
-        this.data = result;
+      (response : HttpResponse<any[]>) => {
+        console.log(response)
+        this.listData.data = response.body;
+        this.data = response.body;
         this.listData.sort = this.sort;
-        this.pageSize = result.length;
         this.isLoadingResults = false;
         this.isEmptyResults = false;
+        this.updateLength(response.headers, this._fundingCurveService);
+
         this.generateGraphData();
         this.ToggleSeries(false);
-        this.updateLength(result.headers, this._fundingCurveService);
 
       },
       (err) => {

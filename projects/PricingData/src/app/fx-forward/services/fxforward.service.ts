@@ -60,8 +60,8 @@ export class FxforwardService extends ApiService<FXForward> {
 
   public SearchCurrency(
     criteria: FxForwardSearchCriteria
-  ): Observable<FXForward[]> {
-    return super.search(
+  ): Observable<HttpResponse<FXForward[]>> {
+    return super.getPagedList(
       Routes.api_fxforward_prefix +
         CommonRoutes.api_search_suffix +
         "?tradeDateStart=" +
@@ -78,7 +78,9 @@ export class FxforwardService extends ApiService<FXForward> {
             this.transform(criteria.maturityDateStart, this._shortDateFormat)
            +
        "&maturityDateEnd=" +
-            this.transform(criteria.maturityDateEnd, this._shortDateFormat)
+       (criteria.maturityDateEnd != null
+        ? this.transform(criteria.maturityDateEnd, this._shortDateFormat)
+        : this.transform(criteria.maturityDateStart, this._shortDateFormat))
           +
         (criteria.pageNo != null ? "&pageNo=" + criteria.pageNo : "") +
         (criteria.pageSize != null ? "&pageSize=" + criteria.pageSize : "")

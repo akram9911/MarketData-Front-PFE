@@ -230,7 +230,7 @@ export class BondsComponent extends BasicCRUDComponent {
           this.getPagedList(null);
         }
       },
-      "60%"
+      "80%"
     );
   }
 

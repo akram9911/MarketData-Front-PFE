@@ -7,7 +7,7 @@ import {
   MatPaginator,
   MatSort,
   MatDialog,
-  MatSnackBar
+  MatSnackBar,
 } from "@angular/material";
 import { HttpHeaders } from "@angular/common/http";
 import { Currency, CurrencyMap } from "src/app/core/models/enums/currency.enum";
@@ -19,21 +19,18 @@ import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 import { ExportType } from "mat-table-exporter";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { FxForwardSearchCriteria } from "./models/search/fxforward-search-criteria.model";
-import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import * as Titles from "../../../../../src/app/core/common/strings";
-
 
 @Component({
   selector: "app-fx-forward",
   templateUrl: "./fx-forward.component.html",
-  styleUrls: ["./fx-forward.component.scss"]
+  styleUrls: ["./fx-forward.component.scss"],
 })
 export class FxForwardComponent extends BasicCRUDComponent {
-
-
   data: FXForward[] = [];
 
   //Currency Selections
@@ -44,16 +41,16 @@ export class FxForwardComponent extends BasicCRUDComponent {
   COMBOS = [
     {
       CC1: Currency.EUR,
-      CC2: Currency.USD
+      CC2: Currency.USD,
     },
     {
       CC1: Currency.USD,
-      CC2: Currency.GBP
+      CC2: Currency.GBP,
     },
     {
       CC1: Currency.USD,
-      CC2: Currency.JPY
-    }
+      CC2: Currency.JPY,
+    },
   ];
   currencyCombo;
 
@@ -67,7 +64,7 @@ export class FxForwardComponent extends BasicCRUDComponent {
   timeline = true;
   view: any[] = [1300, 300];
   colorScheme = {
-    domain: ["#106d60"]
+    domain: ["#106d60"],
   };
   xAxisTicks = [];
   series: any[] = [];
@@ -75,6 +72,7 @@ export class FxForwardComponent extends BasicCRUDComponent {
 
   xtickformat = GraphHelpers.xTickDateFormat;
 
+  advancedSearch : boolean = false
 
   /**
    * Fx Forward Component constructor
@@ -95,9 +93,10 @@ export class FxForwardComponent extends BasicCRUDComponent {
       "Rate",
       "TradeDate",
       "CreatedOn",
-      "Operations"
+      "Operations",
     ];
     this.searchCriteria = new FxForwardSearchCriteria();
+    this.expanded = true;
   }
 
   ngOnInit() {
@@ -110,7 +109,12 @@ export class FxForwardComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) this.pageSize = event.pageSize;
     this._fxforwardService
-      .GetPagedList(this.pageIndex(), this.pageSize, this.currencyCombo.CC1,this.currencyCombo.CC2)
+      .GetPagedList(
+        this.pageIndex(),
+        this.pageSize,
+        this.currencyCombo.CC1,
+        this.currencyCombo.CC2
+      )
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
@@ -130,7 +134,6 @@ export class FxForwardComponent extends BasicCRUDComponent {
       );
     return event;
   }
-
 
   // Search(event?: PageEvent) {
   //   if (this.currencyCombo != null) {
@@ -183,38 +186,54 @@ export class FxForwardComponent extends BasicCRUDComponent {
     );
     if (this.data.length > 0) {
       this.data.sort((a, b) => (a.MaturityDate > b.MaturityDate ? 1 : -1));
-      this.data.forEach(element => {
+      this.data.forEach((element) => {
         this.rateData.push({
           name: new Date(element.MaturityDate.toString()).getTime(),
           value: element.Rate,
-          data: element
+          data: element,
         });
       });
       this.series = [
         {
           name: "Rate",
-          series: this.rateData
-        }
+          series: this.rateData,
+        },
       ];
     }
   }
 
+  refresh(event?: PageEvent) {
+    console.log("Refresh Method")
+    if (
+      this.searchCriteria.tradeDateEnd != null ||
+      this.searchCriteria.tradeDateStart != null ||
+      this.searchCriteria.maturityDateStart != null ||
+      this.searchCriteria.maturityDateEnd != null
+    ) {
+      this.applySearchCriteria(event);
+    } else {
+      this.getPagedList(event);
+    }
+    return event;
+  }
 
-
-  applySearchCriteria() {
-    this.searchCriteria.ccy1 = this.currencyCombo.CC1
-    this.searchCriteria.ccy2 = this.currencyCombo.CC2
+  applySearchCriteria(event?: PageEvent) {
+    if (event != null) this.pageSize = event.pageSize;
+    this.searchCriteria.pageSize = this.pageSize;
+    this.searchCriteria.pageNo = this.pageIndex();
+    this.searchCriteria.ccy1 = this.currencyCombo.CC1;
+    this.searchCriteria.ccy2 = this.currencyCombo.CC2;
     this._fxforwardService.SearchCurrency(this.searchCriteria).subscribe(
-      res => {
+      response=> {
         this.isEmptyResults = false;
-        this.listData.data = res;
-        this.data = res;
+        this.listData.data = response.body;
+        this.data = response.body;
         this.listData.sort = this.sort;
         this.isLoadingResults = false;
-        this.length = res.length;
+        this.updateLength(response.headers, this._fxforwardService);
         this.generateGraphData();
       },
-      err => {
+      (err) => {
         this.listData.data = [];
         this.data = [];
         this.generateGraphData();
@@ -233,12 +252,12 @@ export class FxForwardComponent extends BasicCRUDComponent {
       data: {
         element: element,
         currency: this.currencyCombo,
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
-      width: "40%"
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
       }
@@ -249,12 +268,12 @@ export class FxForwardComponent extends BasicCRUDComponent {
     const dialogRef = this.dialog.open(AuditComponent, {
       data: {
         element: element,
-        currency: this.currencyCombo
+        currency: this.currencyCombo,
       },
-      width: "80%"
+      width: "80%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
         this.showNotification("Fx Forward restored");
@@ -267,12 +286,12 @@ export class FxForwardComponent extends BasicCRUDComponent {
       data: {
         element: element,
         currency: this.currencyCombo,
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
         this.showNotification("Fx Forward edited");
@@ -284,12 +303,12 @@ export class FxForwardComponent extends BasicCRUDComponent {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
         element: element,
-        currency: this.currencyCombo
+        currency: this.currencyCombo,
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
         this.showNotification("Fx Forward deleted");
@@ -301,12 +320,12 @@ export class FxForwardComponent extends BasicCRUDComponent {
     const dialogRef = this.dialog.open(AddComponent, {
       data: {
         currency: this.currencyCombo,
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
         this.showNotification("Fx Forward added");
@@ -319,7 +338,7 @@ export class FxForwardComponent extends BasicCRUDComponent {
   //Toast
   showNotification(message) {
     this.snackBarNotification.open(message, "Ok", {
-      duration: 3000
+      duration: 3000,
     });
   }
 }

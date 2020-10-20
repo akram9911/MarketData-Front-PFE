@@ -56,7 +56,7 @@ export class SidebarComponent {
           ext : false
         },
         {
-          name: "Moroccan Curves",
+          name: "Moroccan Curve",
           route: "market-data/rates/" + InternalCurveType.MoroccanBondCurve,
           icon: "",
           active: true,

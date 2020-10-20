@@ -178,7 +178,7 @@ export class HomeComponent implements OnInit {
             let criteria = new FundingCurveSearchCriteria();
             criteria.tradeDateStart = criteria.tradeDateEnd = this.fundingCurveTradeDate;
             this._fcServiceMAD.Search(criteria).subscribe(res => {
-              res.forEach(element => {
+              res.body.forEach(element => {
                 this.rateData.push({
                   name: element.MaturityDate,
                   value: element.Rate
@@ -206,7 +206,7 @@ export class HomeComponent implements OnInit {
             let criteria = new FundingCurveSearchCriteria();
             criteria.tradeDateStart = criteria.tradeDateEnd = this.fundingCurveTradeDate;
             this._fcServiceEUR.Search(criteria).subscribe(res => {
-              res.forEach(element => {
+              res.body.forEach(element => {
                 this.rateData.push({
                   name: element.MaturityDate,
                   value: element.Rate
@@ -238,7 +238,7 @@ export class HomeComponent implements OnInit {
             let criteria = new FundingCurveSearchCriteria();
             criteria.tradeDateStart = criteria.tradeDateEnd = this.fundingCurveTradeDate;
             this._fcServiceUSD.Search(criteria).subscribe(res => {
-              res.forEach(element => {
+              res.body.forEach(element => {
                 this.rateData.push({
                   name: element.MaturityDate,
                   value: element.Rate
@@ -284,7 +284,7 @@ export class HomeComponent implements OnInit {
         searchCriteria.maturityDateStart = new Date("01/01/1990");
 
         this._fxService.SearchCurrency(searchCriteria).subscribe(res => {
-          res.forEach(element => {
+          res.body.forEach(element => {
             this.fxfRateData.push({
               name: element.MaturityDate,
               value: element.Rate
