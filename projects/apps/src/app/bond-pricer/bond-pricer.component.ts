@@ -142,11 +142,13 @@ export class BondPricerComponent implements OnInit {
         (res) => {
           this.isEmptyResults = false;
           this.bondPricing = new BondPricing();
-          this.bondPricing.Price = res;
-          this.generateGraphData(
-            this.bondPricing.Sensitivities,
-            this.bondPricing.Time
-          );
+          this.bondPricing = res;
+          // this.generateGraphData(
+          //   this.bondPricing.Sensitivities,
+          //   this.bondPricing.Time
+          // );
+          this.generateCurveData(this.bondPricing.PricingCurve);
+          this.getDetails();
           this.isLoadingResults = false;
         },
         (err) => {

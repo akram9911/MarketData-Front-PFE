@@ -24,7 +24,7 @@ export class PricerService extends ApiService<any> {
     );
   }
 
-  getBondPricingYield(criteria: BondPricingSearchCriteria): Observable<number> {
+  getBondPricingYield(criteria: BondPricingSearchCriteria): Observable<BondPricing> {
     return super.get(
       `Pricers/Bond?bondIsin=${criteria.isin}&pricingDate=${criteria.pricingDate}&yieldToMaturity=${criteria.yieldToMaturity}`
     );
