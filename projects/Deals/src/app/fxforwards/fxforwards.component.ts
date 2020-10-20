@@ -90,6 +90,8 @@ export class FxforwardsComponent extends BasicCRUDComponent {
       "Operations",
     ];
     this.searchCriteria = new fxforwardCriteria();
+    this.expanded = true;
+
   }
 
   ngOnInit() {

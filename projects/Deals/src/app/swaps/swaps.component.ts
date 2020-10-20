@@ -78,6 +78,8 @@ export class SwapsComponent extends BasicCRUDComponent {
       "Operations",
     ];
     this.searchCriteria = new swapCriteria();
+    this.expanded = true;
+
   }
 
   ngOnInit() {

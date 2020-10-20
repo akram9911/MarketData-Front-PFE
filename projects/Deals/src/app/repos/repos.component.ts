@@ -76,6 +76,8 @@ export class ReposComponent extends BasicCRUDComponent {
       "Operations",
     ];
     this.searchCriteria = new repoCriteria();
+    this.expanded = true;
+
   }
 
   ngOnInit() {

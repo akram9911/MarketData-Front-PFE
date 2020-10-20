@@ -94,6 +94,8 @@ export class EquityComponent extends BasicCRUDComponent {
       "Operations",
     ];
     this.searchCriteria = new equityCriteria();
+    this.expanded = true;
+
   }
 
   ngOnInit() {

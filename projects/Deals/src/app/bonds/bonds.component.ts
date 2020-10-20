@@ -91,6 +91,7 @@ export class BondsComponent extends BasicCRUDComponent {
       "Operations",
     ];
     this.searchCriteria = new bondCriteria();
+    this.expanded = true;
   }
 
   ngOnInit() {

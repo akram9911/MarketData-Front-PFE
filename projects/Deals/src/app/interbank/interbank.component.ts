@@ -77,6 +77,8 @@ export class InterbankComponent extends BasicCRUDComponent {
       "Operations",
     ];
     this.searchCriteria = new iamDealCriteria();
+    this.expanded = true;
+
   }
 
   ngOnInit() {

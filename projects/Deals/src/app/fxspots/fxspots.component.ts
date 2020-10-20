@@ -89,6 +89,8 @@ export class FxspotsComponent extends BasicCRUDComponent {
       "Operations",
     ];
     this.searchCriteria = new fxspotCriteria();
+    this.expanded = true;
+
   }
 
   ngOnInit() {
