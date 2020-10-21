@@ -92,7 +92,7 @@
   </mat-accordion>
 
   <div class="mat-elevation-z8 table-area">
-    <mat-tab-group *ngIf="bondPricing">
+    <mat-tab-group *ngIf="bondPricing" (selectedTabChange)="refreshData()">
       <mat-tab label="Pricing">
         <div class="row card" *ngIf="error">
           <div class="col-lg-12">

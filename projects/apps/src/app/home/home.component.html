@@ -9,7 +9,16 @@
       <div
         class="col-3 feature"
         style="text-align: center"
-
+        (click)="
+          navigateTo([
+            {
+              outlets: {
+                sidebar: 'analytics-sidebar',
+                primary: 'analytics/bond-pricer'
+              }
+            }
+          ])
+        "
       >
         <i class="fa fa-2x fa-calculator"></i>
         <h4>Bond Pricer</h4>

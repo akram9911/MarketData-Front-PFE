@@ -133,7 +133,26 @@
         <mat-datepicker #EndTradeDate></mat-datepicker>
       </mat-form-field>
      </div>
-     <div class="row" *ngIf="advancedSearch">
+
+
+     <div class="row" *ngIf="!advancedSearch">
+      <mat-form-field class="col-6">
+        <input
+          matInput
+          [matDatepicker]="TradeDate"
+          (focus)="TradeDate.open()"
+          placeholder="Trade Date"
+          name="TradeDate"
+          [(ngModel)]="searchCriteria.tradeDateStart"
+        />
+        <mat-datepicker-toggle
+          matSuffix
+          [for]="TradeDate"
+        ></mat-datepicker-toggle>
+        <mat-datepicker #TradeDate></mat-datepicker>
+      </mat-form-field>
+     </div>
+     <div class="row" >
       <mat-form-field class="col-6">
         <input
           matInput
@@ -163,39 +182,6 @@
           [for]="EndMaturityDate"
         ></mat-datepicker-toggle>
         <mat-datepicker #EndMaturityDate></mat-datepicker>
-      </mat-form-field>
-     </div>
-
-     <div class="row" *ngIf="!advancedSearch">
-      <mat-form-field class="col-6">
-        <input
-          matInput
-          [matDatepicker]="MaturityDate"
-          (focus)="MaturityDate.open()"
-          placeholder=" Maturity Date"
-          name="MaturityDate"
-          [(ngModel)]="searchCriteria.maturityDateStart"
-        />
-        <mat-datepicker-toggle
-          matSuffix
-          [for]="MaturityDate"
-        ></mat-datepicker-toggle>
-        <mat-datepicker #MaturityDate></mat-datepicker>
-      </mat-form-field>
-      <mat-form-field class="col-6">
-        <input
-          matInput
-          [matDatepicker]="TradeDate"
-          (focus)="TradeDate.open()"
-          placeholder="Trade Date"
-          name="TradeDate"
-          [(ngModel)]="searchCriteria.tradeDateStart"
-        />
-        <mat-datepicker-toggle
-          matSuffix
-          [for]="TradeDate"
-        ></mat-datepicker-toggle>
-        <mat-datepicker #TradeDate></mat-datepicker>
       </mat-form-field>
      </div>
      <div class="row ">
