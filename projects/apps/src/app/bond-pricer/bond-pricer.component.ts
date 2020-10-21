@@ -164,13 +164,16 @@ export class BondPricerComponent implements OnInit {
 
   generateGraphData(data, time) {
     let sensibilitiesData = [];
-    data.forEach((item) => {
-      sensibilitiesData.push({
-        name: item.Tenor,
-        value: item.Price,
+    if(data.length > 0){
+      data.forEach((item) => {
+        sensibilitiesData.push({
+          name: item.Tenor,
+          value: item.Price,
+        });
       });
-    });
-    sensibilitiesData.push({ name: "Theta", value: time });
+      sensibilitiesData.push({ name: "Theta", value: time });
+    }
+
     this.series = sensibilitiesData;
   }
 
