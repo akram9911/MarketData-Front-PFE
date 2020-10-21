@@ -4,7 +4,49 @@
 <div class="container-fluid" mat-dialog-content>
   <div class="alert alert-danger" *ngIf="errors"></div>
 <div class="row">
+  <div class="col-4">
+    <mat-form-field color="primary">
+      <mat-select
+        placeholder="Project"
+        [(ngModel)]="selectedProject"
+        (selectionChange)="filterClaims()"
+        multiple
+      >
+      <mat-option [value]="null"> - </mat-option>
+      <mat-option [value]="p.Id" *ngFor="let p of projects">{{p.Name}}</mat-option></mat-select>
+
+      </mat-form-field>
+  </div>
+  <div class="col-4">
+    <mat-form-field color="primary">
+      <mat-select
+        placeholder="Area"
+        [(ngModel)]="selectedArea"
+        (selectionChange)="filterClaims()"
+        multiple
+      >
+      <mat-option [value]="null"> - </mat-option>
+      <mat-option [value]="a.Id" *ngFor="let a of areas">{{a.Name}}</mat-option></mat-select>
+
+      </mat-form-field>
+  </div>
+  <div class="col-4">
+    <mat-form-field color="primary">
+      <mat-select
+        placeholder="Operation"
+        [(ngModel)]="selectedOperation"
+        (selectionChange)="filterClaims()"
+        multiple
+      >
+      <mat-option [value]="null"> - </mat-option>
+      <mat-option [value]="o.Id" *ngFor="let o of operations">{{o.Name}}</mat-option></mat-select>
+
+      </mat-form-field>
+  </div>
+</div>
+<div class="row">
   <div class="col-10">
+
     <mat-form-field color="primary">
       <mat-select
         placeholder="Security Claims"
@@ -12,7 +54,7 @@
         name="selectedClaims"
         multiple
       >
-        <mat-option *ngFor="let d of allClaims" [value]="d.Id">
+        <mat-option *ngFor="let d of filteredClaims" [value]="d.Id" [disabled]="ClaimAffected(d.Id)">
           <div class="row">
             <div class="col-4">
               Project : <b>{{ d.ClaimProject?.Name }}</b
