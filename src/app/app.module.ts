@@ -19,7 +19,7 @@ import bootstrap from "bootstrap";
 import {
   MatCardModule,
   MatButtonModule,
-  MatInputModule
+  MatInputModule, MAT_SNACK_BAR_DATA
 } from "@angular/material";
 import { HTTP_INTERCEPTORS, HttpClientModule } from "@angular/common/http";
 import { JwtInterceptor } from "./auth/_helpers/jwt.interceptor";
@@ -72,7 +72,8 @@ import { AuthModule } from './auth/auth.module';
       provide: HTTP_INTERCEPTORS,
       useClass: ErrorInterceptor,
       multi: true
-    }
+    },
+    { provide: MAT_SNACK_BAR_DATA, useValue: {} },
   ],
   bootstrap: [AppComponent],
   entryComponents: []

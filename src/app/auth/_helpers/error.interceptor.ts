@@ -1,9 +1,11 @@
+import { ToastService } from "./../../core/ui/services/toast.service";
+import { ErrorDialogService } from "./../../core/errors/error-dialog.service";
 import { Injectable } from "@angular/core";
 import {
   HttpRequest,
   HttpHandler,
   HttpEvent,
-  HttpInterceptor
+  HttpInterceptor,
 } from "@angular/common/http";
 import { Observable, throwError } from "rxjs";
 import { catchError } from "rxjs/operators";
@@ -18,7 +20,8 @@ export class ErrorInterceptor implements HttpInterceptor {
   constructor(
     private authenticationService: AuthenticationService,
     private _notification: MatSnackBar,
-    private router: Router
+    private router: Router,
+    private toast: ToastService
   ) {}
 
   intercept(
@@ -26,7 +29,7 @@ export class ErrorInterceptor implements HttpInterceptor {
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
     return next.handle(request).pipe(
-      catchError(err => {
+      catchError((err) => {
         if (err.status === 401) {
           if (
             this.authenticationService.currentUserValue != null &&
@@ -41,7 +44,7 @@ export class ErrorInterceptor implements HttpInterceptor {
               "Vous n'êtes pas autorisé(e) pour effectuer cette opération !",
               "Ok",
               {
-                duration: 5000
+                duration: 5000,
               }
             );
             const error = err.error.message || err.statusText;
@@ -52,14 +55,21 @@ export class ErrorInterceptor implements HttpInterceptor {
               "Vous n'êtes pas autorisé(e) pour effectuer cette opération !",
               "Ok",
               {
-                duration: 5000
+                duration: 5000,
               }
             );
             const error = err.error.message || err.statusText;
             return throwError(err);
           }
+        }
+        if (err.status === 404) {
+          const error =
+            err.error.message || err.error.Message || err.statusText;
+          return throwError(err);
         } else {
-          const error = err.error.message || err.statusText;
+          const error =
+            err.error.message || err.error.Message || err.statusText;
+          this.toast.Open(err.status, error ?? JSON.stringify(err));
           return throwError(err);
         }
       })

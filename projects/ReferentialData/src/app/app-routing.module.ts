@@ -1,3 +1,4 @@
+import { SeedBondsComponent } from './seed/dialogs/seed-bonds/seed-bonds.component';
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { SidebarComponent } from "./sidebar/sidebar.component";

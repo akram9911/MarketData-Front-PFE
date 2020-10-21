@@ -17,8 +17,11 @@ import { NotFoundComponent } from "./ui/components/not-found/not-found.component
 import { AngularMaterialModule } from "../modules/angular-material/angular-material.module";
 import { PdfDialogComponent } from "./ui/components/pdf-dialog/pdf-dialog.component";
 import { NgxExtendedPdfViewerModule } from "ngx-extended-pdf-viewer";
-import { SidebarStateService } from './services/singelton/sidebar-state.service';
-import { TerminateComponent } from '../core/ui/components/terminate/terminate.component';
+import { SidebarStateService } from "./services/singelton/sidebar-state.service";
+import { TerminateComponent } from "../core/ui/components/terminate/terminate.component";
+import { ErrorDialogComponent } from "./errors/error-dialog/error-dialog.component";
+import { MAT_SNACK_BAR_DATA } from "@angular/material";
+import { MinifyPipe } from './pipes/minify.pipe';
 /**
  * This Module Contains all the major shared components and services between the main projects, it serves as a Shared Module.
  * It exports the major UI Modules: Angular Material and Ngx
@@ -34,6 +37,8 @@ import { TerminateComponent } from '../core/ui/components/terminate/terminate.co
     NotFoundComponent,
     PdfDialogComponent,
     TerminateComponent,
+    ErrorDialogComponent,
+    MinifyPipe
   ],
   imports: [
     BrowserModule,
@@ -61,9 +66,12 @@ import { TerminateComponent } from '../core/ui/components/terminate/terminate.co
     NgbModule,
     CMDSidebarComponent,
     CmdFaqComponent,
+    MinifyPipe
   ],
-  providers : [SidebarStateService],
+  providers: [
+    SidebarStateService,
+  ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  entryComponents: [PdfDialogComponent],
+  entryComponents: [PdfDialogComponent, ErrorDialogComponent],
 })
 export class CoreModule {}

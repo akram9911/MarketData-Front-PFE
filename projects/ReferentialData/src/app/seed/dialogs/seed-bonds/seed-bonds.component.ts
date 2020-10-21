@@ -55,6 +55,7 @@ export class SeedBondsComponent implements OnInit, OnDestroy {
         },
         (err) => {
           this.errors = err;
+          this.isLoadingResults = false;
         },
         () => {
           this.isLoadingResults = false;
