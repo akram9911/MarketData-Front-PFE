@@ -1,10 +1,11 @@
 export class DocumentContentDto {
+  Id?: number;
   Title?: string;
   Content?: string;
   Order?: number;
   IsActiveContent?:boolean;
-  VersionId: number;
-  DocumentId: number;
+  VersionId?: number;
+  DocumentId?: number;
   AttachmentIds?: number[];
   TagIds?: number[];
 

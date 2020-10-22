@@ -43,11 +43,11 @@ export class DocumentService extends ApiService<Document> {
   }
 
   public AddContent(model: DocumentContentDto): Observable<DocumentContent> {
-    return super.post(Routes.api_documentContents_prefix, model);
+    return super.post(Routes.api_documentContents_prefix +"/" , model);
   }
 
   public UpdateContent(id: number, model: DocumentContentDto): Observable<any> {
-    return super.put(Routes.api_documentContents_prefix + id, model);
+    return super.put(Routes.api_documentContents_prefix +"/" + id, model);
   }
 
   public Update(id: number, model: DocumentDto): Observable<any> {

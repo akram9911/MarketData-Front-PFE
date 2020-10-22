@@ -23,6 +23,7 @@ import {
   MAT_DIALOG_DATA,
   MatTreeFlattener,
   MatTreeFlatDataSource,
+  MatSnackBar,
 } from "@angular/material";
 import { CategoryService } from "../../../documentation-categories/services/category.service";
 import { Category } from "../../../documentation-categories/models/category.model";
@@ -98,7 +99,8 @@ export class AddComponent implements OnInit, OnDestroy {
     private _documentService: DocumentService,
     private _attachmentService: AttachmentService,
     private _versionService: VersionService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private _snackBar: MatSnackBar
   ) { }
 
   private _transformer = (node: GroupedDocument, level: number) => {
@@ -300,18 +302,6 @@ export class AddComponent implements OnInit, OnDestroy {
           this.documents = res;
           this.documentsTree = this._documentService.GetTree(res);
           this.dataSource.data = [this.documentsTree];
-
-          // this._documentService
-          //   .GetByDocumentId(this.documentsTree.id) // not Ok
-          //   .pipe(takeUntil(this._destroyed$))
-          //   .subscribe(
-          //     (res) => {
-          //       this.contents = res;
-          //     },
-          //     (err) => {
-          //       console.log("Error loading contents !");
-          //     }
-          //   );
         },
         (err) => {
           console.log(err);
@@ -353,46 +343,6 @@ export class AddComponent implements OnInit, OnDestroy {
             .pipe(takeUntil(this._destroyed$))
             .subscribe(
               (res) => {
-                // let attachmentsObs: Observable<Attachment>[] = [];
-                // if (this.files.length > 0) {
-                //   this.files.map((x) => {
-                //     attachmentsObs.push(
-                //       this._attachmentService.Add(
-                //         new AttachmentDto({
-                //           Name: x.name,
-                //           File: x,
-                //           DocumentId: res.Id,
-                //         })
-                //       )
-                //     );
-                //   });
-                // }
-                // attachmentsObs.push(of(null));
-
-                //Add attachments
-                // forkJoin(attachmentsObs)
-                //   .pipe(takeUntil(this._destroyed$))
-                //   .subscribe(
-                //     (atts) => {
-                //       // this._versionService.Add({ DocumentID: res.Id, Name: this.addForm.value.version }).subscribe(
-                //       //   (res) => {
-                //       //     console.log(res);
-                //       //   },
-                //       //   (err) => {
-                //       //     this.errors = err;
-                //       //   }
-                //       // );
-
-                //       this.dialogRef.close({
-                //         status: DialogResponseStatus.Success,
-                //         message: "Elément créé avec succès",
-                //       });
-                //     },
-                //     (err) => {
-                //       console.log(err);
-                //     }
-                //   );
-
                 this._documentService
                   .AddContent(this.getValueContentFromForm(res.Id, tagIds))
                   .pipe(takeUntil(this._destroyed$))
@@ -402,23 +352,32 @@ export class AddComponent implements OnInit, OnDestroy {
                       if (this.files.length > 0) {
                         this.files.map((x) => {
                           attachmentsObs.push(
-                            this._attachmentService.Add(new AttachmentDto({Name: x.name, File: x, DocumentContentId: resultContent.Id,})
+                            this._attachmentService.Add(new AttachmentDto({ Name: x.name, File: x, DocumentContentId: resultContent.Id, })
                             )
-                            
+
                           );
                         });
                       }
                       attachmentsObs.push(of(null));
-                      this.dialogRef.close({
-                                status: DialogResponseStatus.Success,
-                                message: "Elément créé avec succès",
-                              });
+                      //Add attachments
+                      forkJoin(attachmentsObs)
+                        .pipe(takeUntil(this._destroyed$))
+                        .subscribe(
+                          (atts) => {
+                            this.dialogRef.close();
+                            this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
+                          },
+                          (err) => {
+                            console.log(err);
+                            this.dialogRef.close();
+                            this._snackBar.open("Erreur l'ors de la creation", " ERROR", { duration: 2000, });
+                          }
+                        );
                     },
                     (err) => {
                       console.log(err);
                     }
                   );
-
               },
               (err) => {
                 this.errors = err;

@@ -17,4 +17,8 @@ export class DocumentContent {
   Version?: Version;
   DocumentID?: number;
   Document?: Document;
+
+  public constructor(init?: Partial<DocumentContent>) {
+    Object.assign(this, init);
+  }
 }

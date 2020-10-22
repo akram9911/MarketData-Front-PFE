@@ -23,6 +23,7 @@ import {
   MAT_DIALOG_DATA,
   MatTreeFlattener,
   MatTreeFlatDataSource,
+  MatSnackBar,
 } from "@angular/material";
 import { CategoryService } from "../../../documentation-categories/services/category.service";
 import { Category } from "../../../documentation-categories/models/category.model";
@@ -74,12 +75,13 @@ export class EditComponent implements OnInit {
 
   errors;
   categories: Category[] = [];
-  documentContent: DocumentContent;
   versions: Version[] = [];
   documentsTree: GroupedDocument;
   selectedDocument: Document;
 
   private _destroyed$ = new Subject();
+  documentContent: DocumentContent[];
+  existingDocumentContentByVersion: DocumentContentDto;
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
@@ -89,6 +91,7 @@ export class EditComponent implements OnInit {
     private _documentService: DocumentService,
     private fb: FormBuilder,
     private _versionService: VersionService,
+    private _snackBar: MatSnackBar
   ) { }
 
   private _transformer = (node: GroupedDocument, level: number) => {
@@ -119,7 +122,6 @@ export class EditComponent implements OnInit {
     this.initForm();
     this.fillLists();
     this.patchForm(this.data.element.Id);
-    console.log("this.editForm.value", this.editForm.value);
   }
 
   initTinyEditor(): void {
@@ -187,7 +189,6 @@ export class EditComponent implements OnInit {
         [ServerValidation, Validators.required],
       ],
     });
-
     this.filteredTags = this.tagControl.valueChanges.pipe(
       startWith(null),
       map((value: string | null) =>
@@ -202,34 +203,30 @@ export class EditComponent implements OnInit {
   }
 
   patchForm(documentId: number): void {
-    this._documentService
-      .GetBy(documentId, this.editForm.value.VersionId) // a verifier
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe(
-        (res) => {
-          this.documentContent = res;
-        },
-        (err) => {
-          console.log("Error loading contents !");
-        }
-      );
     this._documentService.GetById(documentId).subscribe(
       (res) => {
         this.selectedDocument = res;
         this.editForm.patchValue({
-          title: this.selectedDocument.DocumentContents.find(p => p.DocumentID === documentId).Title,
+          title: this.selectedDocument.DocumentContents.find(p => p.DocumentID === documentId && p.IsActiveContent).Title,
           CategoryId: res.CategoryID,
           isDraft: res.IsDraft,
           parentId: res.ParentID,
-          VersionId: this.selectedDocument.DocumentContents.find(p => p.DocumentID === documentId).VersionID,
-          content: this.selectedDocument.DocumentContents.find(p => p.DocumentID === documentId).Content
+          VersionId: this.selectedDocument.DocumentContents.find(p => p.DocumentID === documentId && p.IsActiveContent).VersionID,
+          content: this.selectedDocument.DocumentContents.find(p => p.DocumentID === documentId && p.IsActiveContent).Content
         });
-        this.tags = this.selectedDocument.DocumentContents.find(p => p.DocumentID === documentId).Tags;
       },
       (err) => {
         console.log(err);
       }
     );
+
+    this._documentService.GetByDocumentId(documentId).subscribe(
+      (resultContent) => {
+        this.tags = resultContent.find(t => t.DocumentID === documentId).Tags;
+      },
+      (err) => {
+        console.log(err);
+      });
   }
 
   private _filter(value: string): Tag[] {
@@ -283,6 +280,16 @@ export class EditComponent implements OnInit {
           console.log("Error loading categories !");
         }
       );
+
+    this._documentService
+      .GetByDocumentId(this.data.element.Id)
+      .subscribe(
+        (result) => {
+          this.documentContent = result;
+        },
+        (err) => {
+          console.log(err);
+        });
 
     this._versionService
       .GetAll()
@@ -351,61 +358,124 @@ export class EditComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (tags) => {
-          // Create the document
+          // Create the documentContent
           const tagIds = tags.filter((x) => x !== null).map((x) => x.Id);
-          this._documentService
-            .Update(this.selectedDocument.Id, this.getValueFromForm())
-            .pipe(takeUntil(this._destroyed$))
-            .subscribe(
-              (res) => {
+          let currentContent = this.documentContent.filter(p => p.IsActiveContent === true)[0];
+          this.existingDocumentContentByVersion = this.documentContent.find(v => v.DocumentID === this.selectedDocument.Id
+            && v.VersionID === this.editForm.value.VersionId);
+            currentContent.IsActiveContent = false;
 
-                this._documentService
-                  .UpdateContent(this.selectedDocument.Id, this.getValueContentFromForm(res.Id, tagIds))
-                  .pipe(takeUntil(this._destroyed$))
-                  .subscribe(
-                    (result) => {
-                      console.log("result", result);
-                      this.dialogRef.close({
-                        status: DialogResponseStatus.Success,
-                        message: "Elément modifié avec succès",
-                      });
-                    },
-                    (err) => {
-                      console.log(err);
-                    }
-                  );
+          if (this.existingDocumentContentByVersion) {
+            this.existingDocumentContentByVersion.Content = this.editForm.value.content;
+            this.existingDocumentContentByVersion.IsActiveContent = false;
+            this.existingDocumentContentByVersion.Order = this.editForm.value.order;
+            this.existingDocumentContentByVersion.Title = this.editForm.value.title;
+            this.existingDocumentContentByVersion.TagIds = tagIds;
 
-                // if (this.data.element.Name != this.editForm.value.name) {
-                //   this._versionService
-                //     .Update(this.data.element.Id, this.editForm.value)
-                //     .subscribe(
-                //       (res) => {
-                //        console.log(res);
-                //       },
-                //       (err) => {
-                //         this.errors = err;
-                //       }
-                //     );
-                // }else{
-                //   this._versionService.Add({DocumentID:this.selectedDocument.Id, Name:this.editForm.value.version}).subscribe(
-                //     (res) => {
-                //       console.log(res);
-                //     },
-                //     (err) => {
-                //       this.errors = err;
-                //     }
-                //   );
-                // }
-                
-              },
-              (err) => {
-                this.errors = err;
-              }
-            );
+            this._documentService
+              .UpdateContent(this.existingDocumentContentByVersion.Id, this.existingDocumentContentByVersion)
+              .pipe(takeUntil(this._destroyed$))
+              .subscribe(
+                (result) => {
+                  this._documentService
+                    .UpdateContent(currentContent.Id, currentContent)
+                    .subscribe(
+                      (res) => {
+                        this._documentService
+                          .Update(this.selectedDocument.Id, this.getValueFromForm())
+                          .pipe(takeUntil(this._destroyed$))
+                          .subscribe(
+                            (res) => {
+                              this.existingDocumentContentByVersion.IsActiveContent = true;
+                              this._documentService
+                                .UpdateContent(this.existingDocumentContentByVersion.Id, this.existingDocumentContentByVersion)
+                                .subscribe(
+                                  (res) => {
+                                    this.onNoClick();
+                                    this.showNotification("succeeds");
+                                  }
+                                  ,
+                                  (err) => {
+                                    this.errors = err;
+                                    this.onNoClick();
+                                    this.showNotification("Error");
+                                  });
+                            },
+                            (err) => {
+                              this.errors = err;
+                            }
+                          );
+                      },
+                      (err) => {
+                        console.log(err);
+                        this.onNoClick();
+                        this.showNotification("Error");
+                      }
+                    );
+                },
+                (err) => {
+                  console.log("err", err);
+                  this.onNoClick();
+                  this.showNotification("Error");
+                }
+              );
+          }
+          else {
+            this._documentService
+              .AddContent(this.getValueContentFromForm(this.selectedDocument.Id, tagIds))
+              .pipe(takeUntil(this._destroyed$))
+              .subscribe(
+                (result) => {
+                  this._documentService
+                    .UpdateContent(currentContent.Id, currentContent)
+                    .subscribe(
+                      (res) => {
+                        this._documentService
+                          .Update(this.selectedDocument.Id, this.getValueFromForm())
+                          .pipe(takeUntil(this._destroyed$))
+                          .subscribe(
+                            (res) => {
+                              result.IsActiveContent = true;
+                              this._documentService
+                                .UpdateContent(result.Id, result)
+                                .subscribe(
+                                  (res) => {
+                                    this.onNoClick();
+                                    this.showNotification("succeeds");
+                                  }
+                                  ,
+                                  (err) => {
+                                    this.errors = err;
+                                    this.onNoClick();
+                                    this.showNotification("Error");
+                                  });
+                            },
+                            (err) => {
+                              this.errors = err;
+                            }
+                          );
+                      },
+                      (err) => {
+                        console.log(err);
+                        this.onNoClick();
+                        this.showNotification("Error");
+                      }
+                    );
+                },
+                (err) => {
+                  console.log("err", err);
+                  this.onNoClick();
+                  this.showNotification("Error");
+                }
+              );
+          }
+
         },
         (err) => {
           this.errors = { tags: err.Name };
           this.editForm.controls["tags"].setErrors({ ServerValidation: true });
+          this.onNoClick();
+          this.showNotification("Error");
         }
       );
   }
@@ -423,9 +493,10 @@ export class EditComponent implements OnInit {
       DocumentId: documentId,
       VersionId: this.editForm.value.VersionId,
       Content: this.editForm.value.content,
-      IsActiveContent: this.editForm.value.isActiveContent,
+      IsActiveContent: false,
       Order: this.editForm.value.order,
       Title: this.editForm.value.title,
+      TagIds: tagIds,
     });
   }
 
@@ -440,5 +511,15 @@ export class EditComponent implements OnInit {
   public ngOnDestroy(): void {
     this._destroyed$.next();
     this._destroyed$.complete();
+  }
+
+  onNoClick() {
+    this.dialogRef.close(null);
+  }
+
+  showNotification(message) {
+    this._snackBar.open(message, "Ok", {
+      duration: 3000
+    });
   }
 }

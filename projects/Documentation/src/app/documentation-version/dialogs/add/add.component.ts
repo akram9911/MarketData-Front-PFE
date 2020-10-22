@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MatSnackBar, MAT_DIALOG_DATA } from '@angular/material';
 import { ServerValidation } from 'projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -25,49 +25,40 @@ export class AddComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _versionService: VersionService,
     private _documentService: DocumentService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private _snackBar: MatSnackBar
   ) {}
 
   ngOnInit() {
     this.initForm();
-    this.documentsLists();
   }
 
   initForm(): void {
     this.addForm = this.fb.group({
-      documentId: ["", [Validators.required, ServerValidation]],
       name: ["", [Validators.required, ServerValidation]],
     });
-  }
-
-  documentsLists(): void {
-    this._documentService
-      .GetAll()
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe(
-        (res) => {
-          this.documents = res;
-        },
-        (err) => {
-          console.log("Error loading documets !");
-        }
-      );
   }
 
   onNoClick(){
     this.dialogRef.close(null);
   }
 
+  showNotification(message) {
+    this._snackBar.open(message, "Ok", {
+      duration: 3000
+    });
+  }
+
   submit(): void {
     this._versionService.Add(this.addForm.value).subscribe(
       (res) => {
-        this.dialogRef.close({
-          status: DialogResponseStatus.Success,
-          message: "Elément créé avec succès",
-        });
+        this.showNotification("succeeds");
+        this.onNoClick();
       },
       (err) => {
         this.errors = err;
+        this.onNoClick();
+        this.showNotification("Error");
       }
     );
   }

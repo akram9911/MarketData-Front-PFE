@@ -59,7 +59,6 @@ export class EditComponent implements OnInit {
   fillForm(id: number): void {
     this._VersionService.GetById(id).subscribe((res) => {
       this.editForm.patchValue({
-        documentId:res.DocumentID,
         name: res.Name,
       });
     });
