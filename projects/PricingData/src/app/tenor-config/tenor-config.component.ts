@@ -51,6 +51,9 @@ export class TenorConfigComponent extends BasicCRUDComponent {
       "CreatedOn",
       "Operations",
     ];
+    this.SEARCH_CONTRAINT = () => {
+      return false;
+    };
   }
 
   ngOnInit() {
@@ -63,11 +66,7 @@ export class TenorConfigComponent extends BasicCRUDComponent {
    * @param event
    */
   getPagedList(event?: PageEvent) {
-    this.isLoadingResults = true;
-    if (event != null) {
-      this.pageSize = event.pageSize;
-    }
-
+    super.getPagedList(event);
     this._tcService.GetPagedList(this.pageIndex(), this.pageSize).subscribe(
       (response) => {
         this.isEmptyResults = false;
@@ -167,10 +166,7 @@ export class TenorConfigComponent extends BasicCRUDComponent {
         this.getPagedList(null);
         this.ShowNotification("Tenor Configuration added");
       } else if (result == 0) {
-        this.ShowNotification("An error occured !");
       }
     });
   }
-
-
 }

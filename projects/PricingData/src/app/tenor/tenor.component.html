@@ -7,13 +7,10 @@
   <mat-toolbar class="head-banner-controls">
     <h3>Tenor</h3>
     <span class="spacer"></span>
-
   </mat-toolbar>
-  <div class="head-banner">
-
-  </div>
+  <div class="head-banner"></div>
   <div class="actions-banner">
-      <button
+    <button
       mat-fab
       class="add-button"
       matTooltip="Filter"
@@ -25,19 +22,32 @@
     <button
       mat-fab
       class="add-button"
+      matTooltip="Refresh"
+      (click)="pagination(null)"
+    >
+      <mat-icon>refresh</mat-icon>
+    </button>
+    &nbsp;
+    <button
+      mat-fab
+      class="add-button"
       [matMenuTriggerFor]="menu"
       matTooltip="Export"
     >
       <mat-menu #menu="matMenu">
         <button
           mat-menu-item
-          (click)="exporter.exportTable(exportTypes.XLSX, { fileName: 'Tenors' })"
+          (click)="
+            exporter.exportTable(exportTypes.XLSX, { fileName: 'Tenors' })
+          "
         >
           <i class="fa fa-file-excel"></i> Excel
         </button>
         <button
           mat-menu-item
-          (click)="exporter.exportTable(exportTypes.CSV, { fileName: 'Tenors' })"
+          (click)="
+            exporter.exportTable(exportTypes.CSV, { fileName: 'Tenors' })
+          "
         >
           <i class="fa fa-file-csv"></i> CSV
         </button>
@@ -136,7 +146,9 @@
           </button>
         </mat-cell>
       </ng-container>
-      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
 
       <mat-row
         *matRowDef="let row; columns: displayedColumns"
@@ -155,7 +167,7 @@
       [length]="length"
       [pageSize]="pageSize"
       [pageSizeOptions]="pageSizeOptions"
-      (page)="pageEvent = getPagedList($event)"
+      (page)="pageEvent = pagination($event)"
       showFirstLastButtons
     ></mat-paginator>
   </div>

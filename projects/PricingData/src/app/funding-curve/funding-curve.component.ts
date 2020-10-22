@@ -101,6 +101,16 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     ];
     this.searchCriteria = new FundingCurveSearchCriteria();
     this.expanded = true;
+    this.SEARCH_CONTRAINT = () => {
+      if (this.advancedSearch) {
+        return (
+          this.searchCriteria.tradeDateEnd != null ||
+          this.searchCriteria.tradeDateStart != null
+        );
+      } else {
+        return this.searchCriteria.tradeDateStart != null;
+      }
+    };
   }
 
   ngOnInit() {
@@ -162,23 +172,11 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   changeCurrencySelection() {
     this.getFundingService();
     if (this._fundingCurveService != null) {
-      this.getPagedList(null);
+      this.pagination(this.pageEvent);
     } else {
       this.isLoadingResults = false;
       this.isEmptyResults = true;
     }
-  }
-
-  refresh(event?: PageEvent) {
-    if (
-      this.searchCriteria.tradeDateEnd != null ||
-      this.searchCriteria.tradeDateStart != null
-    ) {
-      this.Search(event);
-    } else {
-      this.getPagedList(event);
-    }
-    return event;
   }
 
   getPagedList(event?: PageEvent) {
@@ -268,15 +266,13 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     this.Details(ev.data);
   }
 
-  Search(event?: PageEvent) {
-    this.isLoadingResults = true;
-    if (event != null) this.pageSize = event.pageSize;
+  applySearchCriteria(event?: PageEvent, firstCallIndex = null) {
+    super.applySearchCriteria(event, firstCallIndex);
     this.searchCriteria.pageNo = this.pageIndex();
     this.searchCriteria.pageSize = this.pageSize;
     this.searchCriteria.tradeDateEnd = this.searchCriteria.tradeDateEnd || this.searchCriteria.tradeDateStart
     this._fundingCurveService.Search(this.searchCriteria).subscribe(
       (response : HttpResponse<any[]>) => {
-        console.log(response)
         this.listData.data = response.body;
         this.data = response.body;
         this.listData.sort = this.sort;
@@ -297,47 +293,6 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     return event;
   }
 
-  @HostListener("window:resize", ["$event"])
-  onResize(event) {
-    if (event.target.innerWidth < 768) {
-      switch (this.currency) {
-        case Currency.MAD:
-          this.displayedColumns = this.columns = ["MaturityDate", "Rate", "Operations"];
-          break;
-        default:
-          this.displayedColumns = this.columns = [
-            "MaturityDate",
-            "Rate",
-            "DiscountFactor",
-            "Operations",
-          ];
-          break;
-      }
-    } else {
-      switch (this.currency) {
-        case Currency.MAD:
-          this.displayedColumns = this.columns = [
-            "MaturityDate",
-            "Rate",
-            "TradeDate",
-            "CreatedOn",
-            "Operations",
-          ];
-          break;
-        default:
-          this.displayedColumns = this.columns = [
-            "MaturityDate",
-            "Rate",
-            "DiscountFactor",
-            "TradeDate",
-            "CreatedOn",
-            "Operations",
-          ];
-          break;
-      }
-    }
-  }
-
   //CRUD Dialog injections
   Details(element: any) {
     const dialogRef = this.dialog.open(DetailsComponent, {
@@ -351,7 +306,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.Search(null);
+        this.getPagedList(null);
       }
     });
   }
@@ -367,8 +322,8 @@ export class FundingCurveComponent extends BasicCRUDComponent {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.Search(null);
-        this.showNotification("Funding Curve restored");
+        this.getPagedList(null);
+        this.ShowNotification("Funding Curve restored");
       }
     });
   }
@@ -391,8 +346,8 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     });
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.Search(null);
-        this.showNotification("Funding Curve edited");
+        this.getPagedList(null);
+        this.ShowNotification("Funding Curve edited");
       }
     });
   }
@@ -408,8 +363,8 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     });
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.Search(null);
-        this.showNotification("Funding Curve deleted");
+        this.getPagedList(null);
+        this.ShowNotification("Funding Curve deleted");
       }
     });
   }
@@ -425,18 +380,10 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     });
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.Search(null);
-        this.showNotification("Funding Curve added");
+        this.getPagedList(null);
+        this.ShowNotification("Funding Curve added");
       } else if (result == 0) {
-        this.showNotification("An error occured !");
       }
-    });
-  }
-
-  //Toast
-  showNotification(message) {
-    this.snackBarNotification.open(message, "Ok", {
-      duration: 3000,
     });
   }
 }

@@ -42,6 +42,16 @@
         <mat-icon>search</mat-icon>
       </button>
       &nbsp;
+
+      <button
+        mat-fab
+        class="add-button"
+        matTooltip="Refresh"
+        (click)="pagination(null)"
+      >
+        <mat-icon>refresh</mat-icon>
+      </button>
+      &nbsp;
       <button
         mat-fab
         class="add-button"
@@ -127,7 +137,6 @@
           ></mat-datepicker-toggle>
           <mat-datepicker #TradeDate></mat-datepicker>
         </mat-form-field>
-
       </div>
       <div class="row" *ngIf="advancedSearch">
         <mat-form-field class="col-6">
@@ -161,23 +170,23 @@
           <mat-datepicker #EndTradeDate></mat-datepicker>
         </mat-form-field>
       </div>
-      <div class="row ">
+      <div class="row">
         <div class="col">
           <button
             mat-flat-button
             class="float-right"
             color="primary"
-            (click)="Search(null)"
+            (click)="applySearchCriteria(null, 1)"
           >
             <mat-icon>search</mat-icon> Search
           </button>
           <button
-          mat-flat-button
-          class="float-right"
-          (click)="advancedSearch = !advancedSearch"
-        >
-           <mat-icon>add</mat-icon> Advanced
-        </button>
+            mat-flat-button
+            class="float-right"
+            (click)="advancedSearch = !advancedSearch"
+          >
+            <mat-icon>add</mat-icon> Advanced
+          </button>
         </div>
       </div>
     </mat-expansion-panel>
@@ -187,7 +196,7 @@
     <mat-expansion-panel [(expanded)]="graphExpanded" class="expansion-area">
       <div class="row justify-content-md-center">
         <div class="col col-10">
-          <div *ngIf="series.length > 0" style="height:100%">
+          <div *ngIf="series.length > 0" style="height: 100%">
             <h4 class="chart-header">
               Funding Curve Analysis
               <mat-slide-toggle
@@ -208,7 +217,6 @@
               [timeline]="timeline"
               (select)="onSelect($event)"
               [xAxisTickFormatting]="xtickformat"
-
             >
               <ng-template #tooltipTemplate let-model="model">
                 <p>
@@ -385,7 +393,7 @@
       [length]="length"
       [pageSize]="pageSize"
       [pageSizeOptions]="pageSizeOptions"
-      (page)="refresh($event)"
+      (page)="pageEvent = pagination($event)"
       showFirstLastButtons
     ></mat-paginator>
   </div>

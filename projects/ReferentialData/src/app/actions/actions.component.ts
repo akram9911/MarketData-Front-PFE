@@ -112,7 +112,6 @@ export class ActionsComponent extends BasicCRUDComponent {
 
     this.getPagedList(null);
     this.fillSearchLists();
-    this._sss.setIsNavDisabled(false);
     this.searchIsinControl.valueChanges.subscribe((v) => {
       this._equityService.AutoCompleteISIN(v).subscribe((res) => {
         this.isins = res;

@@ -117,6 +117,9 @@ export class BasicCRUDComponent
     }
   };
 
+
+  SEARCH_CONTRAINT
+
   /**
    * Component Constructor
    * @param _dialogService
@@ -165,14 +168,33 @@ export class BasicCRUDComponent
     }
   }
 
-  getAll() {}
+  getAll() {
+    this.isLoadingResults = true;
+  }
 
-  refresh(): void{
-    if (this.IsPagedComponent) {
-      this.getPagedList();
-    } else {
-      this.getAll();
+
+  applySearchCriteria(event?: PageEvent, firstCallIndex = null){
+    this.isLoadingResults = true;
+    if(firstCallIndex != null){
+      this.paginator.pageIndex = 0;
     }
+    if (event != null) { this.pageSize = event.pageSize; }
+  }
+
+  pagination(event?: PageEvent){
+    if(this.SEARCH_CONTRAINT()){
+      console.log("SEARCH")
+      this.applySearchCriteria(event);
+    }else{
+      if (this.IsPagedComponent) {
+        console.log("PAGED LIST")
+        this.getPagedList(event);
+      } else {
+        console.log("All")
+        this.getAll();
+      }
+    }
+    return event;
   }
 
   applyFilter(filterValue) {
@@ -184,7 +206,6 @@ export class BasicCRUDComponent
    * @param headers
    */
   protected updateLength(headers: HttpHeaders, service) {
-    console.log(headers)
     if (headers.has("X-Total-Count-Found")) {
       this.length = Number(headers.get("X-Total-Count-Found"));
       this.pageSizeOptions.concat(this.length);

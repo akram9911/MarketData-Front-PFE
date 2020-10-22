@@ -45,6 +45,9 @@ export class TenorComponent extends BasicCRUDComponent {
       "CreatedOn",
       "Operations",
     ];
+    this.SEARCH_CONTRAINT = () => {
+      return false;
+    };
   }
 
   ngOnInit() {
@@ -57,11 +60,7 @@ export class TenorComponent extends BasicCRUDComponent {
    * @param event
    */
   getPagedList(event?: PageEvent) {
-    this.isLoadingResults = true;
-    if (event != null) {
-      this.pageSize = event.pageSize;
-    }
-
+    super.getPagedList(event);
     this._tenorService.GetPagedList(this.pageIndex(), this.pageSize).subscribe(
       (response) => {
         this.isEmptyResults = false;
@@ -110,7 +109,7 @@ export class TenorComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
-        this.showNotification("Tenor restored");
+        this.ShowNotification("Tenor restored");
       }
     });
   }
@@ -127,7 +126,7 @@ export class TenorComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
-        this.showNotification("Tenor edited");
+        this.ShowNotification("Tenor edited");
       }
     });
   }
@@ -143,7 +142,7 @@ export class TenorComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
-        this.showNotification("Tenor deleted");
+        this.ShowNotification("Tenor deleted");
       }
     });
   }
@@ -159,17 +158,9 @@ export class TenorComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
-        this.showNotification("Tenor added");
+        this.ShowNotification("Tenor added");
       } else if (result == 0) {
-        this.showNotification("An error occured !");
       }
-    });
-  }
-
-  //Toast
-  showNotification(message) {
-    this.snackBarNotification.open(message, "Ok", {
-      duration: 3000,
     });
   }
 }

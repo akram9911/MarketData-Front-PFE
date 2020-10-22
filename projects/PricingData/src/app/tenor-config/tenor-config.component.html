@@ -23,6 +23,15 @@
     </button>
     &nbsp;
     <button
+    mat-fab
+    class="add-button"
+    matTooltip="Refresh"
+    (click)="pagination(null)"
+  >
+    <mat-icon>refresh</mat-icon>
+  </button>
+  &nbsp;
+    <button
       mat-fab
       class="add-button"
       [matMenuTriggerFor]="menu"
@@ -156,7 +165,7 @@
       [length]="length"
       [pageSize]="pageSize"
       [pageSizeOptions]="pageSizeOptions"
-      (page)="pageEvent = getPagedList($event)"
+      (page)="pageEvent = pagination($event)"
       showFirstLastButtons
     ></mat-paginator>
   </div>

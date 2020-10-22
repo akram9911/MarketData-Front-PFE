@@ -72,7 +72,7 @@ export class FxForwardComponent extends BasicCRUDComponent {
 
   xtickformat = GraphHelpers.xTickDateFormat;
 
-  advancedSearch : boolean = false
+  advancedSearch: boolean = false;
 
   /**
    * Fx Forward Component constructor
@@ -97,6 +97,18 @@ export class FxForwardComponent extends BasicCRUDComponent {
     ];
     this.searchCriteria = new FxForwardSearchCriteria();
     this.expanded = true;
+    this.SEARCH_CONTRAINT = () => {
+      if (this.advancedSearch) {
+        return (
+          this.searchCriteria.tradeDateEnd != null ||
+          this.searchCriteria.tradeDateStart != null ||
+          this.searchCriteria.maturityDateStart != null ||
+          this.searchCriteria.maturityDateEnd != null
+        );
+      } else {
+        return this.searchCriteria.tradeDateStart != null;
+      }
+    };
   }
 
   ngOnInit() {
@@ -106,8 +118,7 @@ export class FxForwardComponent extends BasicCRUDComponent {
   }
 
   getPagedList(event?: PageEvent) {
-    this.isLoadingResults = true;
-    if (event != null) this.pageSize = event.pageSize;
+    super.getPagedList(event);
     this._fxforwardService
       .GetPagedList(
         this.pageIndex(),
@@ -118,7 +129,6 @@ export class FxForwardComponent extends BasicCRUDComponent {
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
-
           this.listData.data = response.body;
           this.data = response.body;
           this.listData.sort = this.sort;
@@ -134,44 +144,6 @@ export class FxForwardComponent extends BasicCRUDComponent {
       );
     return event;
   }
-
-  // Search(event?: PageEvent) {
-  //   if (this.currencyCombo != null) {
-  //     this.isLoadingResults = true;
-  //     if (event != null) {
-  //       this.pageSize = event.pageSize;
-  //     }
-  //     this.searchCriteria.ccy1 = this.currencyCombo.CC1
-  //     this.searchCriteria.ccy2 = this.currencyCombo.CC2
-  //     this.searchCriteria.pageNo = this.pageIndex()
-  //     this.searchCriteria.pageSize = this.pageSize
-
-  //     this._fxforwardService
-  //       .SearchCurrency(
-  //         this.searchCriteria
-  //       )
-  //       .subscribe(
-  //         response => {
-  //           this.isEmptyResults = false;
-  //           this.listData = new MatTableDataSource(response);
-  //           this.data = response;
-  //           this.listData.sort = this.sort;
-  //           this.isLoadingResults = false;
-  //           this.generateGraphData();
-  //           this.length = response.length
-
-  //         },
-  //         err => {
-  //           this.listData.data = [];
-  //           this.data = [];
-  //           this.generateGraphData();
-  //           this.isEmptyResults = true;
-  //           this.isLoadingResults = false;
-  //         }
-  //       );
-  //     return event;
-  //   }
-  // }
 
   /**
    * Generate graph series from the result data
@@ -202,29 +174,14 @@ export class FxForwardComponent extends BasicCRUDComponent {
     }
   }
 
-  refresh(event?: PageEvent) {
-    console.log("Refresh Method")
-    if (
-      this.searchCriteria.tradeDateEnd != null ||
-      this.searchCriteria.tradeDateStart != null ||
-      this.searchCriteria.maturityDateStart != null ||
-      this.searchCriteria.maturityDateEnd != null
-    ) {
-      this.applySearchCriteria(event);
-    } else {
-      this.getPagedList(event);
-    }
-    return event;
-  }
-
-  applySearchCriteria(event?: PageEvent) {
-    if (event != null) this.pageSize = event.pageSize;
+  applySearchCriteria(event?: PageEvent, firstCallIndex = null) {
+    super.applySearchCriteria(event, firstCallIndex);
     this.searchCriteria.pageSize = this.pageSize;
     this.searchCriteria.pageNo = this.pageIndex();
     this.searchCriteria.ccy1 = this.currencyCombo.CC1;
     this.searchCriteria.ccy2 = this.currencyCombo.CC2;
     this._fxforwardService.SearchCurrency(this.searchCriteria).subscribe(
-      response=> {
+      (response) => {
         this.isEmptyResults = false;
         this.listData.data = response.body;
         this.data = response.body;
@@ -276,7 +233,7 @@ export class FxForwardComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
-        this.showNotification("Fx Forward restored");
+        this.ShowNotification("Fx Forward restored");
       }
     });
   }
@@ -294,7 +251,7 @@ export class FxForwardComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
-        this.showNotification("Fx Forward edited");
+        this.ShowNotification("Fx Forward edited");
       }
     });
   }
@@ -311,7 +268,7 @@ export class FxForwardComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
-        this.showNotification("Fx Forward deleted");
+        this.ShowNotification("Fx Forward deleted");
       }
     });
   }
@@ -328,17 +285,9 @@ export class FxForwardComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
-        this.showNotification("Fx Forward added");
+        this.ShowNotification("Fx Forward added");
       } else if (result == 0) {
-        this.showNotification("An error occured !");
       }
-    });
-  }
-
-  //Toast
-  showNotification(message) {
-    this.snackBarNotification.open(message, "Ok", {
-      duration: 3000,
     });
   }
 }

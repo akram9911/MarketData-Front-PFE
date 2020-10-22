@@ -59,7 +59,7 @@ export class BamCurveComponent extends BasicCRUDComponent {
   series: any[] = [];
   rateData: any;
 
-  advancedSearch : boolean = false
+  advancedSearch: boolean = false;
 
   /**
    * Bam Forward Component constructor*
@@ -82,20 +82,21 @@ export class BamCurveComponent extends BasicCRUDComponent {
     ];
     this.searchCriteria = new BAMCurveSearchCriteria();
     this.expanded = true;
-
+    this.SEARCH_CONTRAINT = () => {
+      if (this.advancedSearch) {
+        return (
+          this.searchCriteria.tradeDateEnd != null ||
+          this.searchCriteria.tradeDateStart != null
+        );
+      } else {
+        return this.searchCriteria.tradeDateStart != null;
+      }
+    };
   }
 
   ngOnInit() {
     super.ngOnInit();
     this.getPagedList(null);
-  }
-
-  refresh(event? : PageEvent){
-    if(this.searchCriteria.tradeDateEnd != null ||this.searchCriteria.tradeDateStart != null){
-      this.Search(event);
-    }else{
-      this.getPagedList(event);
-    }
   }
 
   /**
@@ -170,13 +171,13 @@ export class BamCurveComponent extends BasicCRUDComponent {
    * Mat Table Filter method. filterValue have two possible types string or Date.
    * in the case of date type the filter method calls searchTradeDateChange
    */
-  Search(event?: PageEvent) {
-    if (event != null) this.pageSize = event.pageSize;
+  applySearchCriteria(event?: PageEvent, firstCallIndex = null) {
+    super.applySearchCriteria(event, firstCallIndex);
     this._bamCurveService
       .Search(
         this.searchCriteria.tradeDateStart,
         this.searchCriteria.tradeDateEnd || this.searchCriteria.tradeDateStart,
-        this.pageIndex(),
+        firstCallIndex || this.pageIndex(),
         this.pageSize
       )
       .subscribe(
@@ -215,7 +216,7 @@ export class BamCurveComponent extends BasicCRUDComponent {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.Search(null);
+        this.getPagedList(null);
       }
     });
   }
@@ -234,8 +235,8 @@ export class BamCurveComponent extends BasicCRUDComponent {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.Search(null);
-        this.showNotification("BAM Curve restored");
+        this.getPagedList(null);
+        this.ShowNotification("BAM Curve restored");
       }
     });
   }
@@ -255,8 +256,8 @@ export class BamCurveComponent extends BasicCRUDComponent {
     });
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.Search(null);
-        this.showNotification("BAM Curve edited");
+        this.getPagedList(null);
+        this.ShowNotification("BAM Curve edited");
       }
     });
   }
@@ -275,8 +276,8 @@ export class BamCurveComponent extends BasicCRUDComponent {
     });
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.Search(null);
-        this.showNotification("BAM Curve deleted");
+        this.getPagedList(null);
+        this.ShowNotification("BAM Curve deleted");
       }
     });
   }
@@ -294,21 +295,9 @@ export class BamCurveComponent extends BasicCRUDComponent {
     });
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.Search(null);
-        this.showNotification("BAM Curve added");
+        this.getPagedList(null);
       } else if (result == 0) {
-        this.showNotification("An error occured !");
       }
-    });
-  }
-
-  /**
-   * Show toast alert
-   * @param message
-   */
-  showNotification(message) {
-    this.snackBarNotification.open(message, "Ok", {
-      duration: 3000,
     });
   }
 }
