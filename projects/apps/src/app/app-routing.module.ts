@@ -11,19 +11,13 @@ import { BondPricerComponent } from './bond-pricer/bond-pricer.component';
 import { BondPriceEvolutionComponent } from './bond-price-evolution/bond-price-evolution.component';
 
 const routes: Routes = [
-  {
-    path: "analytics/home",
-    component: HomeComponent,
-  },
+
   {
     path: "solutions/deal-checker",
     component: DealCheckComponent,
     canActivate: [AuthGuard],
   },
-  {
-    path: "analytics/sidebar",
-    component: SidebarComponent,
-  },
+
   {
     path: "solutions/home",
     component: SolutionsComponent,

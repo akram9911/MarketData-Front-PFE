@@ -1,3 +1,4 @@
+import { AnalyticsSharedModule } from './../../projects/Analytics/src/app/app.module';
 import { BrowserModule } from "@angular/platform-browser";
 import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 
@@ -60,6 +61,7 @@ import { AuthModule } from './auth/auth.module';
     AppsSharedModule,
     DocumentationSharedModule,
     DataSharedModule,
+    AnalyticsSharedModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
@@ -76,6 +78,5 @@ import { AuthModule } from './auth/auth.module';
     { provide: MAT_SNACK_BAR_DATA, useValue: {} },
   ],
   bootstrap: [AppComponent],
-  entryComponents: []
 })
 export class AppModule {}

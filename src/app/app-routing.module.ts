@@ -10,7 +10,7 @@ import { SidebarComponent as MDSidebar } from "projects/MarketData/src/app/sideb
 import { SidebarComponent as DealsSidebar } from "projects/Deals/src/app/sidebar/sidebar.component";
 import { SidebarComponent as SecuritySidebar } from "projects/Security/src/app/sidebar/sidebar.component";
 import { SidebarComponent as DocumentationSidebar } from "projects/Documentation/src/app/sidebar/sidebar.component";
-import { SidebarComponent  } from "projects/apps/src/app/sidebar/sidebar.component";
+import { SidebarComponent as AnalyticsSidebarComponent } from "projects/Analytics/src/app/sidebar/sidebar.component";
 import { AppsSharedModule } from "projects/apps/src/app/app.module";
 import { DataSharedModule } from "projects/Data/src/app/app.module";
 import { ReferentialDataSharedModule } from "projects/ReferentialData/src/app/app.module";
@@ -23,6 +23,7 @@ import { DocumentationSharedModule } from 'projects/Documentation/src/app/app.mo
 import { HomeComponent } from './modules/main/components/home/home.component';
 import { LoginComponent } from './auth/components/login/login.component';
 import { SolutionsSidebarComponent } from 'projects/apps/src/app/solutions-sidebar/solutions-sidebar.component';
+import { AnalyticsSharedModule } from 'projects/Analytics/src/app/app.module';
 
 const routes: Routes = [
   {
@@ -43,6 +44,10 @@ const routes: Routes = [
   {
     path: "apps",
     loadChildren: () => import('../../projects/apps/src/app/app.module').then(m => m.AppsSharedModule)
+  },
+  {
+    path: "analytics",
+    loadChildren: () => import('../../projects/Analytics/src/app/app.module').then(m => m.AnalyticsSharedModule)
   },
   {
     path: "data",
@@ -90,8 +95,8 @@ const routes: Routes = [
   },
   {
     path: "analytics-sidebar",
-    loadChildren: () => import('../../projects/apps/src/app/app.module').then(m => m.AppsSharedModule),
-    component: SidebarComponent,
+    loadChildren: () => import('../../projects/Analytics/src/app/app.module').then(m => m.AnalyticsSharedModule),
+    component: AnalyticsSidebarComponent,
     outlet: "sidebar"
   },
   {
@@ -163,7 +168,8 @@ const routes: Routes = [
     MarketDataSharedModule.forRoot(),
     DealsSharedModule.forRoot(),
     SecuritySharedModule.forRoot(),
-    DocumentationSharedModule.forRoot()
+    DocumentationSharedModule.forRoot(),
+    AnalyticsSharedModule.forRoot()
   ],
   exports: [RouterModule]
 })

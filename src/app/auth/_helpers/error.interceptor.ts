@@ -1,5 +1,4 @@
 import { ToastService } from "./../../core/ui/services/toast.service";
-import { ErrorDialogService } from "./../../core/errors/error-dialog.service";
 import { Injectable } from "@angular/core";
 import {
   HttpRequest,
