@@ -177,6 +177,7 @@ export class DetailsComponent implements OnInit, OnChanges {
   }
 
   restoreVersion(documentContentId: number, selectedContent: DocumentContent) {
+    this.getByDocumentId(selectedContent.DocumentID);
     let thisContent = this.documentContent.filter(p => p.IsActiveContent === true)[0];
     if (thisContent)
     thisContent.IsActiveContent = false;
