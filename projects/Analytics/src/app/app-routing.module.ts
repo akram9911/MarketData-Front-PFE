@@ -13,8 +13,14 @@ const routes: Routes = [
   {
     path: "analytics/sidebar",
     component: SidebarComponent,
+  }
+  ,{
+    path: "analytics/bond-pricer",
+    component: BondPricerComponent,
+  },{
+    path: "analytics/bond-price-evolution",
+    component: BondPriceEvolutionComponent,
   },
-
 ];
 
 @NgModule({
