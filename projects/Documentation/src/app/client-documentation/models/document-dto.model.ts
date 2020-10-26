@@ -1,10 +1,8 @@
-export class DocumentDto {
-  Title: string;
-  Content: string;
+export class  DocumentDto {
   Order: number;
   ParentId: number;
   CategoryId: number;
-  TagIds: number[];
+  IsDraft:boolean;
 
   public constructor(init?: Partial<DocumentDto>) {
     Object.assign(this, init);

@@ -31,6 +31,12 @@ import { EditComponent as DocumentEditComponent } from './client-documentation/d
 import { DeleteComponent as DocumentDeleteComponent } from './client-documentation/dialogs/delete/delete.component';
 import { DndDirective } from './client-documentation/directives/dnd.directive';
 import { ProgressComponent } from './client-documentation/components/progress/progress.component';
+import { AddComponent as VersionAddComponent } from "./documentation-version/dialogs/add/add.component";
+import { EditComponent as VersionEditComponent } from "./documentation-version/dialogs/edit/edit.component";
+import { DeleteComponent as VersionDeleteComponent } from "./documentation-version/dialogs/delete/delete.component";
+import { AuditComponent as VersionAuditComponent } from "./documentation-version/dialogs/audit/audit.component";
+import { DocumentationVersionComponent } from './documentation-version/documentation-version.component';
+import { AuditComponent as DocumentAuditComponenet} from './client-documentation/dialogs/audit/audit.component';
 
 @NgModule({
   declarations: [
@@ -40,11 +46,16 @@ import { ProgressComponent } from './client-documentation/components/progress/pr
     ClientDocumentationComponent,
     ClientDocAddComponent,
     DocumentationCategoriesComponent,
+    DocumentationVersionComponent,
     DocumentationTagsComponent,
     CategoryAddComponent,
     CategoryEditComponent,
     CategoryDeleteComponent,
     CategoryAuditComponent,
+    VersionAddComponent,
+    VersionEditComponent,
+    VersionDeleteComponent,
+    VersionAuditComponent,
     TagAddComponent,
     TagEditComponent,
     TagDeleteComponent,
@@ -53,10 +64,9 @@ import { ProgressComponent } from './client-documentation/components/progress/pr
     DocumentationSummaryComponent,
     DocumentEditComponent,
     DocumentDeleteComponent,
-
     DndDirective,
-
-    ProgressComponent
+    ProgressComponent,
+    DocumentAuditComponenet,
   ],
   imports: [
     BrowserModule,
@@ -75,12 +85,17 @@ import { ProgressComponent } from './client-documentation/components/progress/pr
     CategoryEditComponent,
     CategoryDeleteComponent,
     CategoryAuditComponent,
+    VersionAddComponent,
+    VersionEditComponent,
+    VersionDeleteComponent,
+    VersionAuditComponent,
     TagAddComponent,
     TagEditComponent,
     TagDeleteComponent,
     TagAuditComponent,
     DocumentEditComponent,
-    DocumentDeleteComponent
+    DocumentDeleteComponent,
+    DocumentAuditComponenet
   ],
 })
 export class AppModule {}

@@ -23,6 +23,7 @@ import {
   MAT_DIALOG_DATA,
   MatTreeFlattener,
   MatTreeFlatDataSource,
+  MatSnackBar,
 } from "@angular/material";
 import { CategoryService } from "../../../documentation-categories/services/category.service";
 import { Category } from "../../../documentation-categories/models/category.model";
@@ -43,6 +44,10 @@ import { FlatNode } from "src/app/core/ui/models/tree.model";
 import { AttachmentService } from "../../services/attachment.service";
 import { Attachment } from "../../models/attachment.model";
 import { AttachmentDto } from "../../models/attachment-dto.model";
+import { VersionService } from '../../../documentation-version/service/version.service';
+import { Version } from '../../../documentation-version/models/version.model';
+import { DocumentContentDto } from '../../models/document-content-dto.model';
+import { DocumentContent } from '../../models/document-content.model';
 
 declare let tinymce: any;
 
@@ -79,6 +84,8 @@ export class AddComponent implements OnInit, OnDestroy {
 
   errors;
   categories: Category[] = [];
+  versions: Version[] = [];
+  contents: DocumentContent[] = [];
   documentsTree: GroupedDocument;
   documents: Document[] = [];
 
@@ -91,8 +98,10 @@ export class AddComponent implements OnInit, OnDestroy {
     private _tagService: TagService,
     private _documentService: DocumentService,
     private _attachmentService: AttachmentService,
-    private fb: FormBuilder
-  ) {}
+    private _versionService: VersionService,
+    private fb: FormBuilder,
+    private _snackBar: MatSnackBar
+  ) { }
 
   private _transformer = (node: GroupedDocument, level: number) => {
     return {
@@ -177,7 +186,11 @@ export class AddComponent implements OnInit, OnDestroy {
       CategoryId: [null, [Validators.required, ServerValidation]],
       parentId: ["", [ServerValidation]],
       content: ["", [Validators.required]],
+      documentContentId: [null, [Validators.required]],
       tags: [null, [ServerValidation]],
+      isDraft: [true, [ServerValidation]],
+      isActiveContent: [true, [ServerValidation]],
+      VersionId: [null, [Validators.required, ServerValidation]],
       order: [
         { value: "", disabled: true },
         [ServerValidation, Validators.required],
@@ -255,6 +268,18 @@ export class AddComponent implements OnInit, OnDestroy {
         }
       );
 
+    this._versionService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.versions = res;
+        },
+        (err) => {
+          console.log("Error loading versions !");
+        }
+      );
+
     this._tagService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
@@ -314,35 +339,40 @@ export class AddComponent implements OnInit, OnDestroy {
           // Create the document
           const tagIds = tags.filter((x) => x !== null).map((x) => x.Id);
           this._documentService
-            .Add(this.getValueFromForm(tagIds))
+            .Add(this.getValueFromForm())
             .pipe(takeUntil(this._destroyed$))
             .subscribe(
               (res) => {
-                let attachmentsObs: Observable<Attachment>[] = [];
-                if (this.files.length > 0) {
-                  this.files.map((x) => {
-                    attachmentsObs.push(
-                      this._attachmentService.Add(
-                        new AttachmentDto({
-                          Name: x.name,
-                          File: x,
-                          DocumentId: res.Id,
-                        })
-                      )
-                    );
-                  });
-                }
-                attachmentsObs.push(of(null));
-
-                //Add attachments
-                forkJoin(attachmentsObs)
+                this._documentService
+                  .AddContent(this.getValueContentFromForm(res.Id, tagIds))
                   .pipe(takeUntil(this._destroyed$))
                   .subscribe(
-                    (atts) => {
-                      this.dialogRef.close({
-                        status: DialogResponseStatus.Success,
-                        message: "Elément créé avec succès",
-                      });
+                    (resultContent) => {
+                      let attachmentsObs: Observable<Attachment>[] = [];
+                      if (this.files.length > 0) {
+                        this.files.map((x) => {
+                          attachmentsObs.push(
+                            this._attachmentService.Add(new AttachmentDto({ Name: x.name, File: x, DocumentContentId: resultContent.Id, })
+                            )
+
+                          );
+                        });
+                      }
+                      attachmentsObs.push(of(null));
+                      //Add attachments
+                      forkJoin(attachmentsObs)
+                        .pipe(takeUntil(this._destroyed$))
+                        .subscribe(
+                          (atts) => {
+                            this.dialogRef.close();
+                            this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
+                          },
+                          (err) => {
+                            console.log(err);
+                            this.dialogRef.close();
+                            this._snackBar.open("Erreur l'ors de la creation", " ERROR", { duration: 2000, });
+                          }
+                        );
                     },
                     (err) => {
                       console.log(err);
@@ -361,14 +391,23 @@ export class AddComponent implements OnInit, OnDestroy {
       );
   }
 
-  getValueFromForm(tagIds: number[]): DocumentDto {
+  getValueFromForm(): DocumentDto {
     return new DocumentDto({
       CategoryId: this.addForm.value.CategoryId,
-      Title: this.addForm.value.title,
       ParentId: this.addForm.value.parentId,
+      IsDraft: this.addForm.value.isDraft,
+    });
+  }
+
+  getValueContentFromForm(documentId: number, tagIds: number[]): DocumentContentDto {
+    return new DocumentContentDto({
+      DocumentId: documentId,
+      VersionId: this.addForm.value.VersionId,
+      Title: this.addForm.value.title,
       Content: this.addForm.value.content,
-      TagIds: tagIds,
+      IsActiveContent: this.addForm.value.isActiveContent,
       Order: this.addForm.value.order,
+      TagIds: tagIds,
     });
   }
 

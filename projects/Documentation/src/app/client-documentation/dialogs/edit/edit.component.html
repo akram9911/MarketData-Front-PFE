@@ -27,6 +27,38 @@
             </mat-form-field>
           </div>
         </div>
+        <div class="row" *ngIf="!editorLoading">
+          <div class="col-12">
+            <mat-checkbox formControlName="isDraft" color="primary" class="example-margin">Draft</mat-checkbox>
+          </div>
+        </div>
+        <!-- <div class="row" *ngIf="!editorLoading">
+          <div class="col-12">
+            <mat-form-field appearance="outline">
+              <mat-label>Version</mat-label>
+              <input matInput formControlName="version" />
+            </mat-form-field>
+          </div>
+        </div> -->
+        <div class="row">
+          <div class="col">
+            <mat-form-field color="primary" appearance="outline">
+              <mat-label>Version</mat-label>
+              <mat-select formControlName="VersionId">
+                <mat-option *ngFor="let item of versions" [value]="item.Id">
+                  {{ item.Name }}
+                </mat-option>
+              </mat-select>
+              <mat-error
+                *ngIf="
+                  editForm.controls['VersionId'].hasError('ServerValidation')
+                "
+              >
+                <div *ngFor="let err of errors.VersionId">- {{ err }}</div>
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
         <div class="row">
           <div class="col">
             <mat-form-field color="primary" appearance="outline">

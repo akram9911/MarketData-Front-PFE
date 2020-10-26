@@ -12,6 +12,11 @@
       </div>
     </div>
     <div class="row" *ngIf="!editorLoading">
+      <div class="col-12">
+        <mat-checkbox formControlName="isDraft" color="primary" class="example-margin">Draft</mat-checkbox>
+      </div>
+    </div>
+    <div class="row" *ngIf="!editorLoading">
       <div class="col">
         <mat-form-field appearance="outline">
           <mat-chip-list
@@ -78,11 +83,31 @@
         <div class="row">
           <div class="col-8">
             <mat-form-field color="primary" appearance="outline">
+              <mat-label>Version</mat-label>
+              <mat-select formControlName="VersionId">
+                <mat-option *ngFor="let item of versions" [value]="item.Id">
+                  {{ item.Name }}
+                </mat-option>
+              </mat-select>
+              <mat-error
+                *ngIf="
+                  addForm.controls['VersionId'].hasError('ServerValidation')
+                "
+              >
+                <div *ngFor="let err of errors.VersionId">- {{ err }}</div>
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-8">
+            <mat-form-field color="primary" appearance="outline">
               <mat-label>Category</mat-label>
               <mat-select formControlName="CategoryId">
                 <mat-option *ngFor="let cat of categories" [value]="cat.Id">
                   {{ cat.Name }}
                 </mat-option>
+                <!-- <button type="button" class="btn btn-primary buttonAdd"  >Add a new Category</button> -->
               </mat-select>
               <mat-error
                 *ngIf="

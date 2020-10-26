@@ -3,12 +3,18 @@
 <div *ngIf="document != null">
   <div mat-dialog-title>
     <h1>
-      <button mat-icon-button [matMenuTriggerFor]="documentActions" class="actions-menu"><mat-icon>more_vert</mat-icon></button>
+      <button mat-icon-button [matMenuTriggerFor]="documentActions" class="actions-menu">
+        <mat-icon>more_vert</mat-icon>
+      </button>
       <mat-menu #documentActions="matMenu">
-        <button mat-menu-item (click)="Edit()"><mat-icon>edit</mat-icon> Edit</button>
-        <button mat-menu-item (click)="Delete()"><mat-icon>delete</mat-icon> Delete</button>
+        <button mat-menu-item (click)="Edit()">
+          <mat-icon>edit</mat-icon> Edit
+        </button>
+        <button mat-menu-item (click)="Delete()">
+          <mat-icon>delete</mat-icon> Delete
+        </button>
       </mat-menu>
-      {{ document?.Title }}
+      {{ documentTitle }}
     </h1>
 
     <button mat-button class="close-button" (click)="onNoClick()">
@@ -19,29 +25,71 @@
   <br />
   <div class="container-fluid content" mat-dialog-content>
     <div class="row">
-      <div class="col-2 summary">
-        <app-documentation-summary
-          [category]="document?.CategoryID"
-          (titleClick)="getItem($event)"
-        ></app-documentation-summary>
-      </div>
-      <div class="col">
-        <div
-          [appMath]="selectedContent"
-          class="content"
-          *ngIf="selectedContent != null"
-        ></div>
-
-        <p *ngIf="document?.Tags.length > 0">
+      <div class="col-8">
+        <p *ngIf="tags && tags?.length > 0">
           Tags :
-          <button
-            mat-stroked-button
-            *ngFor="let tag of document.Tags"
-            class="tag"
-          >
+          <button mat-stroked-button *ngFor="let tag of tags" class="tag">
             <mat-icon>local_offer</mat-icon> {{ tag.Name }}
           </button>
         </p>
+        <p>
+          <u> Current Version</u>
+          <b> : {{currentVersion}} </b>
+        </p>
+      </div>
+      <div class="col-4">
+        <mat-form-field color="primary" appearance="outline">
+          <mat-label>Select document content version :</mat-label>
+          <mat-select>
+            <mat-option *ngFor="let item of versiontList" [value]="item.Id" (click)="getBy(document.Id,item.Id)">
+              {{ item.Name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    
+  <mat-divider></mat-divider>
+  <br />
+    <div class="row">
+      <!-- <div class="col-2 summary">
+        <app-documentation-summary 
+        [category]="document?.CategoryID" 
+        [draftClicked]="isDraft"
+          (titleClick)="getItem($event)" 
+          (documentContentSelected)="getByDocumentId($event)"
+          >
+        </app-documentation-summary>
+      </div> -->
+      <div class="col-12">
+        <mat-spinner *ngIf="editorLoading" class="editor-spinner"></mat-spinner>
+        <form [formGroup]="detailstForm"
+          (ngSubmit)="restoreVersion(documentContentByVersion.Id, documentContentByVersion)" id="detailstForm">
+          <div class="row">
+            <div class="col-8">
+              <editor [disabled]="true" initialValue="" apiKey="6h99jghehhqgb6411hm7nmunoy9fm0pchry0rxs4ieufwm1d" [init]="tinyConfig"
+                (onInit)="editorLoading = false" formControlName="content"
+                *ngIf="currentContent && currentContent != null ">
+              </editor>
+            </div>
+            <div class="col-4">
+
+              <div class="" *ngIf="documentContentByVersion && documentContentByVersion != null ">
+                <div class="">
+                  <editor [disabled]="true" initialValue="" apiKey="6h99jghehhqgb6411hm7nmunoy9fm0pchry0rxs4ieufwm1d" [init]="tinyConfig"
+                    (onInit)="editorLoading = false" formControlName="selectedContent">
+                  </editor>
+                </div>
+                <div class="restoreVersionButton">
+                  <button mat-flat-button color="primary" cdkFocusInitial form="detailstForm" type="submit">
+                    Restore this version
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </form>
       </div>
     </div>
   </div>

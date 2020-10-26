@@ -1,3 +1,12 @@
+<div class="draft" *ngIf="previousValue || previousValue === null">
+    <mat-checkbox 
+    color="primary" 
+    class="" 
+    [checked]="draftChecked"
+    (change)="onChangeDraft($event.checked)"
+     >
+     Show draft documents</mat-checkbox>
+</div>
 <mat-tree [dataSource]="dataSource" [treeControl]="treeControl" *ngIf="!emptyResults">
   <!-- This is the tree node template for leaf nodes -->
   <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
@@ -16,6 +25,7 @@
       type="button"
       [attr.aria-label]="'toggle ' + node.name"
     >
+    
       <mat-icon class="mat-icon-rtl-mirror">
         {{
           treeControl.isExpanded(node)

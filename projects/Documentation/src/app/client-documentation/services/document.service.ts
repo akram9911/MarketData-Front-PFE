@@ -8,6 +8,10 @@ import { environment } from "src/environments/environment";
 import { Observable, of } from "rxjs";
 import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../helpers/routes";
+import { DocumentContent } from '../models/document-content.model';
+import { VersionDto } from '../../documentation-version/models/version-dto.model';
+import { Version } from '../../documentation-version/models/version.model';
+import { DocumentContentDto } from '../models/document-content-dto.model';
 
 @Injectable({
   providedIn: "root",
@@ -26,8 +30,24 @@ export class DocumentService extends ApiService<Document> {
     return super.get(Routes.api_documents_prefix + id);
   }
 
+  public GetByDocumentId(documentId: number): Observable<DocumentContent[]> {
+    return super.getAnyList(Routes.api_documentContents_prefix + "?documentId=" + documentId);
+  }
+
+  public GetBy(documentId: number, versionId: number): Observable<DocumentContent> {
+    return super.get(Routes.api_documentContents_prefix + "?documentId=" + documentId +"&versionId=" + versionId);
+  }
+
   public Add(model: DocumentDto): Observable<Document> {
     return super.post(Routes.api_documents_prefix, model);
+  }
+
+  public AddContent(model: DocumentContentDto): Observable<DocumentContent> {
+    return super.post(Routes.api_documentContents_prefix +"/" , model);
+  }
+
+  public UpdateContent(id: number, model: DocumentContentDto): Observable<any> {
+    return super.put(Routes.api_documentContents_prefix +"/" + id, model);
   }
 
   public Update(id: number, model: DocumentDto): Observable<any> {
@@ -42,6 +62,13 @@ export class DocumentService extends ApiService<Document> {
     return super.postAny<Document>(
       Routes.api_documents_prefix + CommonRoutes.api_search_suffix,
       document
+    );
+  }
+
+  public SearchVersion(version: VersionDto): Observable<Version[]> {
+    return super.postAny<Version>(
+      Routes.api_versions_prefix + CommonRoutes.api_search_suffix,
+      version
     );
   }
 
@@ -71,7 +98,7 @@ export class DocumentService extends ApiService<Document> {
 
 
   public GetNewOrder(docs : Document[], parentId : number): number {
-    return docs.filter(x => x.ParentID === parentId).sort((a, b) => a.Order > b.Order ? -1 : 0)[0].Order + 1 || 0;
+    return docs.filter(x => x.ParentID === parentId).map(p => p.DocumentContents.sort((a, b) => a.Order > b.Order ? -1 : 0))[0].map(u => u.Order)[0] + 1 || 0;
   }
 }
 
@@ -80,11 +107,13 @@ export class GroupedDocument {
   id: number;
   order: number;
   children: GroupedDocument[];
+  documentContent: DocumentContent[];
 
   constructor(doc: Document, children) {
-    this.title = doc.Title;
+    this.title = doc.DocumentContents.find(d => d.DocumentID === doc.Id).Title;
     this.id = doc.Id;
-    this.order = doc.Order;
+    this.order = doc.DocumentContents.filter(d => d.DocumentID === doc.Id)[0].Order;
     this.children = children;
+    this.documentContent= doc.DocumentContents;
   }
 }

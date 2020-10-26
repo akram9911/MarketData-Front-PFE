@@ -60,6 +60,19 @@ export class ApiService<T extends IModel> {
       );
   }
 
+  protected getBy(
+    path1: string,
+    path2: string,
+    params: HttpParams = new HttpParams()
+  ): Observable<T> {
+    return this.http
+      .get<T>(`${this.api_url}${path1 +"&"+ path2}`, {
+        headers: this.headers,
+        params: params,
+      })
+      .pipe(catchError(this.formatErrors));
+  }
+
   protected getAny<ST>(
     path: string,
     params: HttpParams = new HttpParams()
