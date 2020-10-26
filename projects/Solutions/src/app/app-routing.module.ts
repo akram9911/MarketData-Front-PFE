@@ -3,12 +3,8 @@ import { Routes, RouterModule } from "@angular/router";
 import { HomeComponent } from "./home/home.component";
 import { DealCheckComponent } from "./deal-check/deal-check.component";
 import { SidebarComponent } from "./sidebar/sidebar.component";
-import { SolutionsComponent } from "./solutions/solutions.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { DealCheckerGuard } from "src/app/auth/_helpers/deal-checker.guard";
-import { SolutionsSidebarComponent } from "./solutions-sidebar/solutions-sidebar.component";
-import { BondPricerComponent } from './bond-pricer/bond-pricer.component';
-import { BondPriceEvolutionComponent } from './bond-price-evolution/bond-price-evolution.component';
 
 const routes: Routes = [
 
@@ -20,11 +16,11 @@ const routes: Routes = [
 
   {
     path: "solutions/home",
-    component: SolutionsComponent,
+    component: HomeComponent,
   },
   {
     path: "solutions-sidebar",
-    component: SolutionsSidebarComponent,
+    component: SidebarComponent,
   }
 ];
 

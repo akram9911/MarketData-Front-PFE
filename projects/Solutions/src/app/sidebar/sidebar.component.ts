@@ -6,11 +6,11 @@ import { MenuNode } from 'src/app/core/ui/models/tree.model';
   template: `
     <app-cmd-sidebar
       [dataSource]="TREE_DATA"
-      title="Solutions"
+      title="Analytics"
     ></app-cmd-sidebar>
   `
 })
-export class SolutionsSidebarComponent  {
+export class SidebarComponent  {
 
   sidebar = "solutions-sidebar";
   TREE_DATA: MenuNode[] = [

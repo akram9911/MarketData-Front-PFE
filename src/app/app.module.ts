@@ -1,3 +1,4 @@
+import { SolutionsSharedModule } from './../../projects/Solutions/src/app/app.module';
 import { AnalyticsSharedModule } from './../../projects/Analytics/src/app/app.module';
 import { BrowserModule } from "@angular/platform-browser";
 import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
@@ -12,7 +13,6 @@ import { AngularMaterialModule } from "./modules/angular-material/angular-materi
 import { MatTableExporterModule } from "mat-table-exporter";
 import { NgxChartsModule } from "@swimlane/ngx-charts";
 import { CoreModule } from "./core/core.module";
-import { AppsSharedModule } from "projects/apps/src/app/app.module";
 import { DataSharedModule } from "projects/Data/src/app/app.module";
 import { ReferentialDataSharedModule } from "projects/ReferentialData/src/app/app.module";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
@@ -58,7 +58,7 @@ import { AuthModule } from './auth/auth.module';
     MarketDataSharedModule,
     DealsSharedModule,
     SecuritySharedModule,
-    AppsSharedModule,
+    SolutionsSharedModule,
     DocumentationSharedModule,
     DataSharedModule,
     AnalyticsSharedModule

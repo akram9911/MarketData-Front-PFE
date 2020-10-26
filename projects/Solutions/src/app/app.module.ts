@@ -12,10 +12,6 @@ import { SidebarComponent } from './sidebar/sidebar.component';
 import { MatTableExporterModule } from 'mat-table-exporter';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule } from '@angular/forms';
-import { SolutionsComponent } from './solutions/solutions.component';
-import { SolutionsSidebarComponent } from './solutions-sidebar/solutions-sidebar.component';
-import { BondPricerComponent } from './bond-pricer/bond-pricer.component';
-import { BondPriceEvolutionComponent } from './bond-price-evolution/bond-price-evolution.component';
 
 
 
@@ -25,10 +21,6 @@ import { BondPriceEvolutionComponent } from './bond-price-evolution/bond-price-e
     HomeComponent,
     DealCheckComponent,
     SidebarComponent,
-    SolutionsComponent,
-    SolutionsSidebarComponent,
-    BondPricerComponent,
-    BondPriceEvolutionComponent
   ],
   imports: [
     BrowserModule,
@@ -49,7 +41,7 @@ export class AppModule { }
 
 
 @NgModule({})
-export class AppsSharedModule {
+export class SolutionsSharedModule {
   static forRoot(): ModuleWithProviders<AppModule> {
     return {
       ngModule: AppModule,

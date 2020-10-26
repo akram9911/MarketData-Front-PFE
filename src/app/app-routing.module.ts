@@ -1,3 +1,4 @@
+import { SolutionsSharedModule } from './../../projects/Solutions/src/app/app.module';
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { PricingDataSharedModule } from "projects/PricingData/src/app/app.module";
@@ -11,7 +12,7 @@ import { SidebarComponent as DealsSidebar } from "projects/Deals/src/app/sidebar
 import { SidebarComponent as SecuritySidebar } from "projects/Security/src/app/sidebar/sidebar.component";
 import { SidebarComponent as DocumentationSidebar } from "projects/Documentation/src/app/sidebar/sidebar.component";
 import { SidebarComponent as AnalyticsSidebarComponent } from "projects/Analytics/src/app/sidebar/sidebar.component";
-import { AppsSharedModule } from "projects/apps/src/app/app.module";
+import { SidebarComponent as SolutionsSidebarComponent } from "projects/Solutions/src/app/sidebar/sidebar.component";
 import { DataSharedModule } from "projects/Data/src/app/app.module";
 import { ReferentialDataSharedModule } from "projects/ReferentialData/src/app/app.module";
 import { NotAuthorizedComponent } from './auth/components/not-authorized/not-authorized.component';
@@ -22,7 +23,6 @@ import { NotFoundComponent } from './core/ui/components/not-found/not-found.comp
 import { DocumentationSharedModule } from 'projects/Documentation/src/app/app.module';
 import { HomeComponent } from './modules/main/components/home/home.component';
 import { LoginComponent } from './auth/components/login/login.component';
-import { SolutionsSidebarComponent } from 'projects/apps/src/app/solutions-sidebar/solutions-sidebar.component';
 import { AnalyticsSharedModule } from 'projects/Analytics/src/app/app.module';
 
 const routes: Routes = [
@@ -42,8 +42,8 @@ const routes: Routes = [
       () => import('../../projects/QuantitativeResearch/src/app/app.module').then(m => m.QuantitativeResearchSharedModule)
   },
   {
-    path: "apps",
-    loadChildren: () => import('../../projects/apps/src/app/app.module').then(m => m.AppsSharedModule)
+    path: "solutions",
+    loadChildren: () => import('../../projects/Solutions/src/app/app.module').then(m => m.SolutionsSharedModule)
   },
   {
     path: "analytics",
@@ -101,7 +101,7 @@ const routes: Routes = [
   },
   {
     path: "solutions-sidebar",
-    loadChildren: () => import('../../projects/apps/src/app/app.module').then(m => m.AppsSharedModule),
+    loadChildren: () => import('../../projects/Solutions/src/app/app.module').then(m => m.SolutionsSharedModule),
     component: SolutionsSidebarComponent,
     outlet: "sidebar"
   },
@@ -162,7 +162,7 @@ const routes: Routes = [
     RouterModule.forRoot(routes),
     PricingDataSharedModule.forRoot(),
     QuantitativeResearchSharedModule.forRoot(),
-    AppsSharedModule.forRoot(),
+    SolutionsSharedModule.forRoot(),
     DataSharedModule.forRoot(),
     ReferentialDataSharedModule.forRoot(),
     MarketDataSharedModule.forRoot(),
