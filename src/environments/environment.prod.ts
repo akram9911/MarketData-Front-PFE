@@ -12,7 +12,7 @@ export const environment = {
   DEALS_API_URL : "http://151.106.35.191/deals/api/v1",
   DEALS_ETL_API_URL : "http://172.23.23.238:1109/api/v1",
   APP_EMAIL : "platform@cdgcapital.ma",
-  DOCUMENTATION_API_URL: "http://151.106.35.191/platformdocs/api/v1/",
+  DOCUMENTATION_API_URL: "http://151.106.35.191/platform-docs/api/v1/",
   QUANTHUB_API_URL: "http://151.106.35.191/quant-hub/api/v1/",
 
 

@@ -49,14 +49,10 @@ export class AddComponent implements OnInit {
   submit(): void {
     this._categoryService.Add(this.addForm.value).subscribe(
       (res) => {
-        this.onNoClick();
-        this.showNotification("succeeds");
-        this.saveEvent.emit(this.documentationCategoriesComponent.ngOnInit());
+        this.dialogRef.close({status : DialogResponseStatus.Success, message : "Category created !"})
       },
       (err) => {
         this.errors = err;
-        this.onNoClick();
-        this.showNotification("Error");
       }
     );
   }

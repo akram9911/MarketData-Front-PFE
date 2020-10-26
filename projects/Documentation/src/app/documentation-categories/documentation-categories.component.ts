@@ -44,7 +44,6 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
 
   getAll() {
     super.getAll();
-    this.isLoadingResults = true;
     this._categoryService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
