@@ -1,6 +1,6 @@
 {
   "name": "psw",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -9,7 +9,8 @@
     "lint": "ng lint",
     "e2e": "ng e2e",
     "compodoc": "compodoc -p tsconfig.json",
-    "build-prod": "ng build --prod --baseHref=/PSW/ --namedChunks=true"
+    "build-prod": "ng build --prod --baseHref=/PSW/ --namedChunks=true",
+    "upgrade-version": "standard-version && git push --follow-tags"
   },
   "private": true,
   "dependencies": {

@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.1.0](https://dev.azure.com///compare/v2.0.2...v2.1.0) (2020-10-26)
+
+
+### Features
+
+* **analytics:** finished relocation pricers to new analytics project ([d8ff793](https://dev.azure.com///commit/d8ff7937aa02be05c0f8b751a02530bf5346b968))
+* **analytics:** relocated analytics project with home and sidebar ([f7c38c5](https://dev.azure.com///commit/f7c38c5acae98377c81ea36d216f430bc1b5456a))
+* **security:** ADDED FILTERS TO CLAIM MANAGEMENT X) ([b5f7596](https://dev.azure.com///commit/b5f759624ee9046ada605eb0e9865019ff039f6d))
+
+
+### Bug Fixes
+
+* **deals:** fix dialog titles and content ([978acf3](https://dev.azure.com///commit/978acf341e186d567fdbc58a41bc7de7e3bffd1c))
+* **security:** fix dialog titles and content ([31e1a00](https://dev.azure.com///commit/31e1a0046c35439900e78e44b90313e876a51c03))
+
 ### [2.0.2](https://dev.azure.com///compare/v0.0.1...v2.0.2) (2020-09-28)
 
 ### 0.0.1 (2020-09-28)
