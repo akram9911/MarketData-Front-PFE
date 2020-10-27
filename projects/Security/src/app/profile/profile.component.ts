@@ -1,67 +1,67 @@
-import { Component, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material';
-import { from } from 'rxjs';
-import { groupBy, mergeMap, toArray } from 'rxjs/operators';
-import { ChangePasswordComponent } from 'src/app/auth/components/change-password/change-password.component';
-import { LocalUser } from 'src/app/auth/models/user.model';
-import { AuthenticationService } from 'src/app/auth/services/authentication.service';
-import { ClaimOperation, ClaimArea } from '../claims/models/claim.model';
-import { ClaimOperationService } from '../claims/services/claim.service';
-import { SecurityClaim } from '../security-claims/models/security-claim.model';
+import { Component, OnInit } from "@angular/core";
+import { MatDialog } from "@angular/material";
+import { from } from "rxjs";
+import { groupBy, mergeMap, toArray } from "rxjs/operators";
+import { ChangePasswordComponent } from "src/app/auth/components/change-password/change-password.component";
+import { LocalUser } from "src/app/auth/models/user.model";
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
+import { ClaimOperation, ClaimArea } from "../claims/models/claim.model";
+import { ClaimOperationService } from "../claims/services/claim.service";
+import { SecurityClaim } from "../security-claims/models/security-claim.model";
 
 @Component({
-  selector: 'app-profile',
-  templateUrl: './profile.component.html',
-  styleUrls: ['./profile.component.scss']
+  selector: "app-profile",
+  templateUrl: "./profile.component.html",
+  styleUrls: ["./profile.component.scss"],
 })
 export class ProfileComponent implements OnInit {
-
   connectedUser: LocalUser;
   groupedProjects = [];
-  claimOps : ClaimOperation[] = []
+  claimOps: ClaimOperation[] = [];
 
-  overviewExpanded = false
-  matrixExpanded = true
+  overviewExpanded = false;
+  matrixExpanded = true;
 
-
-  constructor(private _authService: AuthenticationService,
-    private _coService : ClaimOperationService,
-    private dialog : MatDialog) {}
+  constructor(
+    private _authService: AuthenticationService,
+    private _coService: ClaimOperationService,
+    private dialog: MatDialog
+  ) {}
 
   ngOnInit() {
-    this._coService.getAll().subscribe(res => {
-      this.claimOps = res.sort((a,b) => a.Id > b.Id ? -1 : 1 )
-    })
+    this._coService.getAll().subscribe((res) => {
+      this.claimOps = res.sort((a, b) => (a.Id > b.Id ? -1 : 1));
+    });
     this.connectedUser = this._authService.currentUserValue;
-    let claims = this.connectedUser.claims
-    claims.forEach(x => {
-      if(x.ClaimArea == null ){
-        x.ClaimArea = new ClaimArea()
-        x.ClaimArea.Name = "DEFAULT"
+    let claims = this.connectedUser.claims;
+    claims.forEach((x) => {
+      if (x.ClaimArea == null) {
+        x.ClaimArea = new ClaimArea();
+        x.ClaimArea.Name = " - ";
       }
-    })
+    });
     let projects = new Map<string, any>([]);
     from(this.connectedUser.claims)
       .pipe(
-        groupBy(x => x.ClaimProject.Name),
-        mergeMap(group => {
+        groupBy((x) => x.ClaimProject.Name),
+        mergeMap((group) => {
           return group.pipe(toArray());
         }),
-        mergeMap(arr => {
+        mergeMap((arr) => {
           return from(arr).pipe(
-            groupBy(x => x.ClaimArea.Name ),
-            mergeMap(group => {
+            groupBy((x) => x.ClaimArea.Name),
+            mergeMap((group) => {
               return group.pipe(toArray());
             })
           );
         })
       )
-      .subscribe(res => {
-         this.groupedProjects.push({
-           Project: res[0].ClaimProject.Name,
-           Area: res[0].ClaimArea.Name,
-           Claims: res
-         });
+      .subscribe((res) => {
+        this.groupedProjects.push({
+          Project: res[0].ClaimProject.Name,
+          Area: res[0].ClaimArea.Name,
+          Claims: res,
+        });
       });
 
     /* this.connectedUser.claims.forEach(c => {
@@ -76,15 +76,17 @@ export class ProfileComponent implements OnInit {
  */
   }
 
-  containsRight(claims : SecurityClaim[] , operationId : number){
-    return claims.filter(x => x.ClaimOperationID == operationId).length > 0 ? true : false
+  containsRight(claims: SecurityClaim[], operationId: number) {
+    return claims.filter((x) => x.ClaimOperationID == operationId).length > 0
+      ? true
+      : false;
   }
 
   changePassword() {
-    // const dialogRef = this.dialog.open(ChangePasswordComponent, {
-    //   width: "40%"
-    // });
+    const dialogRef = this.dialog.open(ChangePasswordComponent, {
+      width: "40%",
+    });
 
-    // dialogRef.afterClosed().subscribe(result => {});
+    dialogRef.afterClosed().subscribe((result) => {});
   }
 }
