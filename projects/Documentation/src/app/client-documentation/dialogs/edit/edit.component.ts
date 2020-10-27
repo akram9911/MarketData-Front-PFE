@@ -24,6 +24,7 @@ import {
   MatTreeFlattener,
   MatTreeFlatDataSource,
   MatSnackBar,
+  MatDialog,
 } from "@angular/material";
 import { CategoryService } from "../../../documentation-categories/services/category.service";
 import { Category } from "../../../documentation-categories/models/category.model";
@@ -37,7 +38,7 @@ import {
   GroupedDocument,
 } from "../../services/document.service";
 import { DocumentDto } from "../../models/document-dto.model";
-import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { DialogResponseStatus, DialogResponse } from "src/app/core/ui/models/dialog-response.model";
 import { Document } from "../../models/document.model";
 import { FlatTreeControl } from "@angular/cdk/tree";
 import { FlatNode } from "src/app/core/ui/models/tree.model";
@@ -46,6 +47,11 @@ import { VersionService } from '../../../documentation-version/service/version.s
 import { Version } from '../../../documentation-version/models/version.model';
 import { DocumentContent } from '../../models/document-content.model';
 import { DocumentContentDto } from '../../models/document-content-dto.model';
+import { BaseAddDialog } from '../base-add-dialog';
+import { Title } from '@angular/platform-browser';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { AddComponent as CategoryAddComponent  } from '../../../documentation-categories/dialogs/add/add.component';
+import { AddComponent as VersionAddComponent } from "../../../documentation-version/dialogs/add/add.component";
 
 declare let tinymce: any;
 
@@ -54,7 +60,7 @@ declare let tinymce: any;
   templateUrl: "./edit.component.html",
   styleUrls: ["./edit.component.scss"],
 })
-export class EditComponent implements OnInit {
+export class EditComponent extends BaseAddDialog  implements OnInit {
   tinyConfig = null;
   editorLoading: boolean = true;
   editForm: FormGroup;
@@ -79,9 +85,11 @@ export class EditComponent implements OnInit {
   documentsTree: GroupedDocument;
   selectedDocument: Document;
 
-  private _destroyed$ = new Subject();
+  _destroyed$ = new Subject();
   documentContent: DocumentContent[];
   existingDocumentContentByVersion: DocumentContentDto;
+  title = "Documentation Categories";
+  titleVersion = "Documentation Versions";
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
@@ -91,8 +99,13 @@ export class EditComponent implements OnInit {
     private _documentService: DocumentService,
     private fb: FormBuilder,
     private _versionService: VersionService,
-    private _snackBar: MatSnackBar
-  ) { }
+    private _snackBar: MatSnackBar,
+    private dialog: MatDialog,
+    private _sss: SidebarStateService,
+    private _title: Title,
+  ) { 
+    super(dialog, _sss, _title, _snackBar);
+  }
 
   private _transformer = (node: GroupedDocument, level: number) => {
     return {
@@ -478,6 +491,30 @@ export class EditComponent implements OnInit {
           this.showNotification("Error");
         }
       );
+  }
+
+  addCategory(){
+    this.Dialog(
+      { title: this.title },
+      CategoryAddComponent,
+      (result: DialogResponse) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.fillLists();
+        }
+      }
+    );
+  }
+
+  addVersion(){
+    this.Dialog(
+      { title: this.titleVersion },
+      VersionAddComponent,
+      (result: DialogResponse) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.fillLists();
+        }
+      }
+    );
   }
 
   getValueFromForm(): DocumentDto {

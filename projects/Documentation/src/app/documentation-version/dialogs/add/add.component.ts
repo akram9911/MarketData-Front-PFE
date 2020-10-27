@@ -52,13 +52,10 @@ export class AddComponent implements OnInit {
   submit(): void {
     this._versionService.Add(this.addForm.value).subscribe(
       (res) => {
-        this.showNotification("succeeds");
-        this.onNoClick();
+        this.dialogRef.close({status : DialogResponseStatus.Success, message : "Version created !"})
       },
       (err) => {
         this.errors = err;
-        this.onNoClick();
-        this.showNotification("Error");
       }
     );
   }

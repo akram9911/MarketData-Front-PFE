@@ -84,17 +84,13 @@
           <div class="col-8">
             <mat-form-field color="primary" appearance="outline">
               <mat-label>Version</mat-label>
-              <mat-select formControlName="VersionId">
-                <mat-option *ngFor="let item of versions" [value]="item.Id">
-                  {{ item.Name }}
-                </mat-option>
-              </mat-select>
+              <input matInput formControlName="version" />
               <mat-error
                 *ngIf="
-                  addForm.controls['VersionId'].hasError('ServerValidation')
+                  addForm.controls['version'].hasError('ServerValidation')
                 "
               >
-                <div *ngFor="let err of errors.VersionId">- {{ err }}</div>
+                <div *ngFor="let err of errors.version">- {{ err }}</div>
               </mat-error>
             </mat-form-field>
           </div>
@@ -107,7 +103,7 @@
                 <mat-option *ngFor="let cat of categories" [value]="cat.Id">
                   {{ cat.Name }}
                 </mat-option>
-                <!-- <button type="button" class="btn btn-primary buttonAdd"  >Add a new Category</button> -->
+                <button type="button" class="btn btn-primary buttonAdd" (click)="addCategory()" >Add a new Category</button>
               </mat-select>
               <mat-error
                 *ngIf="

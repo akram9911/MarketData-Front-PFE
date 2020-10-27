@@ -48,6 +48,7 @@
                 <mat-option *ngFor="let item of versions" [value]="item.Id">
                   {{ item.Name }}
                 </mat-option>
+                <button type="button" class="btn btn-primary buttonAdd" (click)="addVersion()" >Add a new Version</button>
               </mat-select>
               <mat-error
                 *ngIf="
@@ -67,6 +68,7 @@
                 <mat-option *ngFor="let cat of categories" [value]="cat.Id">
                   {{ cat.Name }}
                 </mat-option>
+                <button type="button" class="btn btn-primary buttonAdd" (click)="addCategory()" >Add a new Category</button>
               </mat-select>
               <mat-error
                 *ngIf="
