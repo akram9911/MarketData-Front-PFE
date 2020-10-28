@@ -53,6 +53,8 @@ export class AddComponent implements OnInit {
       },
       (err) => {
         this.errors = err;
+        this.onNoClick();
+        this.showNotification("Error");
       }
     );
   }

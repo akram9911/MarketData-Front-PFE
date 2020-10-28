@@ -106,7 +106,7 @@ export class EditComponent extends BaseAddDialog  implements OnInit {
   ) { 
     super(dialog, _sss, _title, _snackBar);
   }
-
+  
   private _transformer = (node: GroupedDocument, level: number) => {
     return {
       expandable: !!node.children && node.children.length > 0,
