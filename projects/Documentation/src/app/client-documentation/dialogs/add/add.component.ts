@@ -351,16 +351,14 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
         (tags) => {
           // Create the document
           const tagIds = tags.filter((x) => x !== null).map((x) => x.Id);
-
-          this._versionService.Add({Name:this.addForm.value.version})
-            .pipe(takeUntil(this._destroyed$))
-            .subscribe((resultVersion) => {
-              this._documentService.Add(this.getValueFromForm())
+          let existingVersion = this.versions.find(v => v.Name === this.addForm.value.version);
+          if(existingVersion){
+            this._documentService.Add(this.getValueFromForm())
                 .pipe(takeUntil(this._destroyed$))
                 .subscribe(
                   (res) => {
                     this._documentService
-                      .AddContent(this.getValueContentFromForm(res.Id, tagIds, resultVersion.Id))
+                      .AddContent(this.getValueContentFromForm(res.Id, tagIds, existingVersion.Id))
                       .pipe(takeUntil(this._destroyed$))
                       .subscribe(
                         (resultContent) => {
@@ -368,9 +366,9 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
                           if (this.files.length > 0) {
                             this.files.map((x) => {
                               attachmentsObs.push(
-                                this._attachmentService.Add(new AttachmentDto({ Name: x.name, File: x, DocumentContentId: resultContent.Id, })
+                                this._attachmentService
+                                .Add(new AttachmentDto({ Name: x.name, File: x, DocumentContentId: resultContent.Id, })
                                 )
-
                               );
                             });
                           }
@@ -399,7 +397,59 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
                     this.errors = err;
                   }
                 );
+           
+          }
+          else{
+            this._versionService.Add({Name:this.addForm.value.version})
+            .pipe(takeUntil(this._destroyed$))
+            .subscribe((resultVersion) => {
+              this._documentService.Add(this.getValueFromForm())
+                .pipe(takeUntil(this._destroyed$))
+                .subscribe(
+                  (res) => {
+                    this._documentService
+                      .AddContent(this.getValueContentFromForm(res.Id, tagIds, resultVersion.Id))
+                      .pipe(takeUntil(this._destroyed$))
+                      .subscribe(
+                        (resultContent) => {
+                          let attachmentsObs: Observable<Attachment>[] = [];
+                          if (this.files.length > 0) {
+                            this.files.map((x) => {
+                              attachmentsObs.push(
+                                this._attachmentService
+                                .Add(new AttachmentDto({ Name: x.name, File: x, DocumentContentId: resultContent.Id, })
+                                )
+                              );
+                            });
+                          }
+                          
+                          attachmentsObs.push(of(null));
+                          //Add attachments
+                          forkJoin(attachmentsObs)
+                            .pipe(takeUntil(this._destroyed$))
+                            .subscribe(
+                              (atts) => {
+                                this.dialogRef.close();
+                                this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
+                              },
+                              (err) => {
+                                console.log(err);
+                                this.dialogRef.close();
+                                this._snackBar.open("Erreur l'ors de la creation", " ERROR", { duration: 2000, });
+                              }
+                            );
+                        },
+                        (err) => {
+                          console.log(err);
+                        }
+                      );
+                  },
+                  (err) => {
+                    this.errors = err;
+                  }
+                );
             });
+          }
         },
         (err) => {
           this.errors = { tags: err.Name };
