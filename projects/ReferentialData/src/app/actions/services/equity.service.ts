@@ -1,20 +1,19 @@
-import { Injectable } from '@angular/core';
-import { ApiService } from 'src/app/core/services/api.service';
-import { Equity } from '../models/equity.model';
-import { environment } from 'src/environments/environment';
-import { HttpClient, HttpResponse } from '@angular/common/http';
-import { DatePipe } from '@angular/common';
-import { Observable } from 'rxjs';
-import * as Routes from "../../../../../../src/app/core/common/routes";
-import { EquitySearchCriteria } from '../models/search/equity-search-criteria.model';
-import { EquityDto } from '../models/search/equity-dto.model';
-
+import { Injectable } from "@angular/core";
+import { ApiService } from "src/app/core/services/api.service";
+import { Equity } from "../models/equity.model";
+import { environment } from "src/environments/environment";
+import { HttpClient, HttpResponse } from "@angular/common/http";
+import { DatePipe } from "@angular/common";
+import { Observable } from "rxjs";
+import * as Routes from "../../common/routes";
+import * as CommonRoutes from "../../../../../../src/app/core/common/routes";
+import { EquitySearchCriteria } from "../models/search/equity-search-criteria.model";
+import { EquityDto } from "../models/search/equity-dto.model";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
-export class EquityService extends ApiService<Equity>{
-
+export class EquityService extends ApiService<Equity> {
   constructor(protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe);
     this.api_url = environment.REFERENTIAL_API_URL;
@@ -30,32 +29,46 @@ export class EquityService extends ApiService<Equity>{
   }
 
   public Count(): Observable<number> {
-    return super.count(Routes.api_equities_prefix + Routes.api_count_suffix);
+    return super.count(
+      Routes.api_equities_prefix + CommonRoutes.api_count_suffix
+    );
   }
 
   public GetById(id: number): Observable<Equity> {
     return super.get(Routes.api_equities_prefix + id + "/2");
   }
 
-  public Search(model : EquitySearchCriteria, pageNo: number,pageSize: number) :Observable<Equity[]>{
-    return super.postAny<Equity>(Routes.api_equities_prefix + Routes.api_search_suffix + "?pageNo=" + pageNo + "&pageSize=" + pageSize, model)
+  public Search(
+    model: EquitySearchCriteria,
+    pageNo: number,
+    pageSize: number
+  ): Observable<Equity[]> {
+    return super.postAny<Equity>(
+      Routes.api_equities_prefix +
+        CommonRoutes.api_search_suffix +
+        "?pageNo=" +
+        pageNo +
+        "&pageSize=" +
+        pageSize,
+      model
+    );
   }
 
-  public Add(model : EquityDto) : Observable<Equity>{
-    return super.post(Routes.api_equities_prefix, model)
+  public Add(model: EquityDto): Observable<Equity> {
+    return super.post(Routes.api_equities_prefix, model);
   }
 
-  public Edit(model : EquityDto, id : number ) : Observable<Equity>{
-    return super.put(Routes.api_equities_prefix + id ,model);
+  public Edit(model: EquityDto, id: number): Observable<Equity> {
+    return super.put(Routes.api_equities_prefix + id, model);
   }
 
-  public Delete(id : number ) : Observable<Equity>{
-    return super.delete(Routes.api_equities_prefix + id );
+  public Delete(id: number): Observable<Equity> {
+    return super.delete(Routes.api_equities_prefix + id);
   }
 
-  public AutoCompleteISIN(query : string) : Observable<string[]>{
-    return super.getAnyList<string>(Routes.api_equities_prefix+'AutoComplete?isin=' + query)
+  public AutoCompleteISIN(query: string): Observable<string[]> {
+    return super.getAnyList<string>(
+      Routes.api_equities_prefix + "AutoComplete?isin=" + query
+    );
   }
-
-
 }

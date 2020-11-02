@@ -1,3 +1,5 @@
+//Security Endpoints
+
 export const api_user_prefix : string = "/User/"
 export const api_addin_prefix : string = "/Addin/"
 export const api_role_prefix : string = "/Role/"
@@ -9,6 +11,8 @@ export const api_claim_project_prefix : string = "/ClaimProject/"
 export const api_security_claim_prefix : string = "/SecurityClaim/"
 export const api_security_claim_data_prefix : string = "/SecurityClaimData/"
 
-
+//Account Endpoints
+export const api_token_prefix:string = "/token"
+export const api_adtoken_prefix:string = "/adtoken"
 export const api_account_prefix : string = "/Account/"
-
+export const api_account_info_prefix:string = "/Account/CurrentUserInfo"

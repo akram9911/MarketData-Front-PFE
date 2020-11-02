@@ -4,10 +4,11 @@ import { CorporateActionAudit } from "../../models/corporate-action-audit.model"
 import { HttpClient } from "@angular/common/http";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
-import * as Routes from "src/app/core/common/routes";
+import * as Routes from "../../../common/routes";
+import * as CommonRoutes from "src/app/core/common/routes";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class CorporateActionAuditService extends ApiAuditService<
   CorporateActionAudit
@@ -19,20 +20,20 @@ export class CorporateActionAuditService extends ApiAuditService<
 
   public GetById(id: number): Observable<CorporateActionAudit> {
     return super.get(
-      Routes.api_corporate_action_prefix + Routes.api_auditId_suffix + id
+      Routes.api_corporate_action_prefix + CommonRoutes.api_auditId_suffix + id
     );
   }
 
   public GetAudit(id: number): Observable<CorporateActionAudit[]> {
     return super.getList(
-      Routes.api_corporate_action_prefix + Routes.api_audit_suffix + id
+      Routes.api_corporate_action_prefix + CommonRoutes.api_audit_suffix + id
     );
   }
 
   public Restore(Id: number, auditId: number): Observable<any> {
     return super.put(
       Routes.api_corporate_action_prefix +
-        Routes.api_audit_suffix +
+        CommonRoutes.api_audit_suffix +
         Id +
         "/" +
         auditId

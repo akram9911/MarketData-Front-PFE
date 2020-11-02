@@ -3,7 +3,8 @@ import { ApiService } from "src/app/core/services/api.service";
 import { HttpClient, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { Observable } from "rxjs";
-import * as Routes from "../../../../../../src/app/core/common/routes";
+import * as Routes from "../../common/routes";
+import * as CommonRoutes from "src/app/core/common/routes";
 import { environment } from "src/environments/environment";
 import { BasicModel } from "../../common/models/basic-model.model";
 import {
@@ -40,7 +41,7 @@ export class EntityService<T> extends ApiService<T> {
   }
 
   public Count(): Observable<number> {
-    return super.count(this.endpoint + Routes.api_count_suffix);
+    return super.count(this.endpoint + CommonRoutes.api_count_suffix);
   }
 
   public Add(model: any): Observable<T> {

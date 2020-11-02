@@ -5,7 +5,8 @@ import { HttpClient, HttpResponse } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 import { environment } from 'src/environments/environment';
 import { Observable } from 'rxjs';
-import * as Routes from 'src/app/core/common/routes'
+import * as Routes from '../../common/routes'
+import * as CommonRoutes from 'src/app/core/common/routes'
 import { BondDto } from '../../entities/models/bond-dto.model';
 
 @Injectable({
@@ -28,7 +29,7 @@ export class CashflowService extends ApiService<BondCashFlows> {
   }
 
   public Count(): Observable<number> {
-    return super.count(Routes.api_bond_cashflows_prefix + Routes.api_count_suffix);
+    return super.count(Routes.api_bond_cashflows_prefix + CommonRoutes.api_count_suffix);
   }
 
   public GetById(id: number): Observable<BondCashFlows> {

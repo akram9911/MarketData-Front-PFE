@@ -24,7 +24,7 @@ export class SidebarComponent {
       ext: false
     },
     {
-      name: "Obligations",
+      name: "Bonds",
       route: "ref-data/bonds",
       icon: "folder",
       children: [],
@@ -33,7 +33,7 @@ export class SidebarComponent {
       ext: false
     },
     {
-      name: "Actions",
+      name: "Equities",
       route: "ref-data/actions",
       icon: "attach_money",
       children: [],
@@ -42,7 +42,7 @@ export class SidebarComponent {
       ext: false
     },
     {
-      name: "Opérations sur Titres",
+      name: "Corporate Actions",
       route: "ref-data/ost",
       icon: "visibility",
       children: [],
@@ -51,7 +51,7 @@ export class SidebarComponent {
       ext: false
     },
     {
-      name: "Agents & Tiers",
+      name: "Entities",
       route: "ref-data/tiers",
       icon: "people",
       children: [],
@@ -65,7 +65,7 @@ export class SidebarComponent {
       icon: "menu_book",
       children: [
         {
-          name: "Calendriers",
+          name: "Calendars",
           route: "ref-data/basic/" + BasicTypes.Calendar,
           icon: "keyboard_arrow_right",
           active: true,
@@ -73,7 +73,7 @@ export class SidebarComponent {
           ext: false
         },
         {
-          name: "Fréquences",
+          name: "Frequencies",
           route: "ref-data/basic/" + BasicTypes.Frequency,
           icon: "keyboard_arrow_right",
           active: true,
@@ -81,7 +81,7 @@ export class SidebarComponent {
           ext: false
         },
         {
-          name: "Ajustements de Date",
+          name: "Date Rollings",
           route: "ref-data/basic/" + BasicTypes.DateRolling,
           icon: "keyboard_arrow_right",
           active: true,
@@ -89,7 +89,7 @@ export class SidebarComponent {
           ext: false
         },
         {
-          name: "Comptages des Jours",
+          name: "Day Counts",
           route: "ref-data/basic/" + BasicTypes.DayCount,
           icon: "keyboard_arrow_right",
           active: true,
@@ -97,7 +97,7 @@ export class SidebarComponent {
           ext: false
         },
         {
-          name: "Types de Jour",
+          name: "Day Types",
           route: "ref-data/basic/" + BasicTypes.DayType,
           icon: "keyboard_arrow_right",
           active: true,
@@ -110,7 +110,7 @@ export class SidebarComponent {
       ext: false
     },
     {
-      name: "Commun",
+      name: "Common",
       route: "",
       icon: "view_module",
       children: [
@@ -123,7 +123,7 @@ export class SidebarComponent {
           ext: false
         },
         {
-          name: "Bond Sub Class",
+          name: "Bond Sub Classes",
           route: "ref-data/basic/" + BasicTypes.BondSubClass,
           icon: "keyboard_arrow_right",
           active: true,
@@ -262,7 +262,7 @@ export class SidebarComponent {
       icon: "build",
       children: [
         {
-          name: "Règles des Jours Feriés",
+          name: "Holiday Rules",
           route: "ref-data/configuration/holidays-rule",
           icon: "keyboard_arrow_right",
           active: true,
@@ -270,7 +270,7 @@ export class SidebarComponent {
           ext: false
         },
         {
-          name: "Valeurs par Défaut",
+          name: "Default Values",
           route: "ref-data/configuration/default-values",
           icon: "keyboard_arrow_right",
           active: true,
@@ -278,7 +278,7 @@ export class SidebarComponent {
           ext: false
         },
         {
-          name: "Champs Obligatoires (OST)",
+          name: "Required Fields (CorpActions)",
           route: "ref-data/configuration/required-fields",
           icon: "keyboard_arrow_right",
           active: true,
@@ -299,7 +299,7 @@ export class SidebarComponent {
       ext: false
     },
     {
-      name: "Importation",
+      name: "Import Data",
       route: "ref-data/import",
       icon: "cloud_upload",
       children: [],
@@ -308,9 +308,9 @@ export class SidebarComponent {
       ext: false
     },
     {
-      name: "System",
+      name: "System Dashboard",
       route: "ref-data/tech-dashboard",
-      icon: "cloud_upload",
+      icon: "dns",
       children: [],
       active: true,
       sidebar: this.sidebar,

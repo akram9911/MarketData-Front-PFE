@@ -5,7 +5,7 @@ import { HttpClient, HttpParams } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
-import * as Routes from "../../helpers/routes";
+import * as Routes from '../../Common/routes'
 import { UserUpdateDto } from "../models/user-update-dto.model";
 
 @Injectable({

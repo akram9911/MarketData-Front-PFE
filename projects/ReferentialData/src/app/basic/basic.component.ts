@@ -28,6 +28,7 @@ import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
 
 @Component({
   selector: "app-basic",
@@ -48,7 +49,7 @@ export class BasicComponent extends BasicCRUDComponent {
     private snackbarService: MatSnackBar
   ) {
     super(dialog, _sss, _title, snackbarService);
-    this.title = "Commun";
+    this.title = "Common";
     this.displayedColumns = this.columns = ["ID", "ShortName", "Description", "Operations"];
   }
 
@@ -117,6 +118,7 @@ export class BasicComponent extends BasicCRUDComponent {
       AuditComponent,
       (result) => {
         if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT)
           this.getPagedList(null);
         }
         if(result.status == DialogResponseStatus.Error){
@@ -141,6 +143,7 @@ export class BasicComponent extends BasicCRUDComponent {
       EditComponent,
       (result ) => {
         if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT)
           this.getPagedList(null);
         }
         if(result.status == DialogResponseStatus.Error){
@@ -164,6 +167,7 @@ export class BasicComponent extends BasicCRUDComponent {
       DeleteComponent,
       (result ) => {
         if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT)
           this.getPagedList(null);
         }
         if(result.status == DialogResponseStatus.Error){
@@ -179,6 +183,7 @@ export class BasicComponent extends BasicCRUDComponent {
       AddComponent,
       (result) => {
         if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT)
           this.getPagedList(null);
         }
         if(result.status == DialogResponseStatus.Error){

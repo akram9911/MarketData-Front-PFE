@@ -4,7 +4,9 @@ import { Bond } from "../models/bond.model";
 import { HttpClient, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { Observable } from "rxjs";
-import * as Routes from "src/app/core/common/routes";
+import * as CommonRoutes from "src/app/core/common/routes";
+import * as Routes from "../../common/routes";
+
 import { environment } from "src/environments/environment";
 import { BondEuropeanOption } from "../models/bond-european-option.model";
 import { BondConvertibilityOptions } from "../models/bond-convertibility-options.model";
@@ -31,7 +33,7 @@ export class BondService extends ApiService<Bond> {
   }
 
   public Count(): Observable<number> {
-    return super.count(Routes.api_bond_prefix + Routes.api_count_suffix);
+    return super.count(Routes.api_bond_prefix + CommonRoutes.api_count_suffix);
   }
 
   public GetById(id: number): Observable<Bond> {
@@ -39,7 +41,7 @@ export class BondService extends ApiService<Bond> {
   }
 
   public Search(criteria : BondSearchCriteria, pageNo : number, pageSize: number) :Observable<HttpResponse<Bond[]>>{
-      return super.SearchPost<Bond>(Routes.api_bond_prefix + Routes.api_search_suffix + `?pageNo=${pageNo}&pageSize=${pageSize}`,criteria)
+      return super.SearchPost<Bond>(Routes.api_bond_prefix + CommonRoutes.api_search_suffix + `?pageNo=${pageNo}&pageSize=${pageSize}`,criteria)
   }
 
 

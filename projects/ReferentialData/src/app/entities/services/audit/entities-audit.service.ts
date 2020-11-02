@@ -15,7 +15,8 @@ import {
   GuarantorAudit,
   CentralizingAgentAudit
 } from "../../../common/models/common-models.model";
-import * as Routes from "src/app/core/common/routes";
+import * as Routes from "../../../common/routes";
+import * as CommonRoutes from "src/app/core/common/routes";
 
 export class EntityAuditService<T> extends ApiAuditService<T> {
   endpoint = "";
@@ -26,16 +27,16 @@ export class EntityAuditService<T> extends ApiAuditService<T> {
   }
 
   public GetById(id: number): Observable<T> {
-    return super.get(this.endpoint + Routes.api_audit_suffix + id);
+    return super.get(this.endpoint + CommonRoutes.api_audit_suffix + id);
   }
 
   public GetAudit(id: number): Observable<T[]> {
-    return super.getList(this.endpoint + Routes.api_audit_suffix + id);
+    return super.getList(this.endpoint + CommonRoutes.api_audit_suffix + id);
   }
 
   public Restore(Id: number, auditId: number): Observable<any> {
     return super.put(
-      this.endpoint + Routes.api_audit_suffix + Id + "/" + auditId
+      this.endpoint + CommonRoutes.api_audit_suffix + Id + "/" + auditId
     );
   }
 }

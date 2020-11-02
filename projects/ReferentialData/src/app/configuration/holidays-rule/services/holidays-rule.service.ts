@@ -4,7 +4,8 @@ import { HolidayRule } from '../models/holiday-rule.model';
 import { HttpResponse, HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { DatePipe } from '@angular/common';
-import * as Routes from "src/app/core/common/routes";
+import * as CommonRoutes from "src/app/core/common/routes";
+import * as Routes from "../../../common/routes";
 import { environment } from 'src/environments/environment';
 import { HolidayRuleDto } from '../models/holiday-rule-dto.model';
 
@@ -30,7 +31,7 @@ export class HolidaysRuleService extends ApiService<HolidayRule> {
   }
 
   public Count(): Observable<number> {
-    return super.count(Routes.api_holidays_rule_prefix + Routes.api_count_suffix);
+    return super.count(Routes.api_holidays_rule_prefix + CommonRoutes.api_count_suffix);
   }
 
   public GetById(id: number): Observable<HolidayRule> {

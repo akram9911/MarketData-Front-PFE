@@ -5,7 +5,8 @@ import { environment } from 'src/environments/environment';
 import { DatePipe } from '@angular/common';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import * as Routes from "src/app/core/common/routes";
+import * as Routes from "../../common/routes";
+import * as CommonRoutes from "src/app/core/common/routes";
 
 @Injectable({
   providedIn: 'root'
@@ -29,7 +30,7 @@ export class BasicService extends ApiService<BasicModel>{
   }
 
   public Count(): Observable<number> {
-    return super.count(this.class_endpoint + Routes.api_count_suffix);
+    return super.count(this.class_endpoint + CommonRoutes.api_count_suffix);
   }
 
   public getAll() : Observable<BasicModel[]>{
