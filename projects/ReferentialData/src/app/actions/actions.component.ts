@@ -45,6 +45,7 @@ import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
 
 @Component({
   selector: "app-actions",
@@ -256,6 +257,7 @@ export class ActionsComponent extends BasicCRUDComponent {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
+        this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT)
         this.getPagedList(null);
       }
     });
@@ -275,6 +277,7 @@ export class ActionsComponent extends BasicCRUDComponent {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
+        this.ShowNotification(NOTIFICATION_EDITED_ELEMENT)
         this.getPagedList(null);
       }
     });
@@ -294,6 +297,7 @@ export class ActionsComponent extends BasicCRUDComponent {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
+        this.ShowNotification(NOTIFICATION_DELETED_ELEMENT)
         this.getPagedList(null);
       }
     });
@@ -309,18 +313,9 @@ export class ActionsComponent extends BasicCRUDComponent {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
+        this.ShowNotification(NOTIFICATION_ADDED_ELEMENT)
         this.getPagedList(null);
       }
-    });
-  }
-
-  /**
-   * Show toast alert
-   * @param message
-   */
-  showNotification(message) {
-    this.snackBarNotification.open(message, "Ok", {
-      duration: 3000,
     });
   }
 }
