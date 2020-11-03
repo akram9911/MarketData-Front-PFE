@@ -87,7 +87,7 @@ export class SeedCorpActionComponent implements OnInit {
         (res) => {
           this.dialogRef.close({
             status: DialogResponseStatus.Success,
-            message: `${this.seedCorpActionForm.value.bondCount} Corporate Actions créés avec succès`,
+            message: `${this.seedCorpActionForm.value.bondCount} Corporate Actions created successfully`,
           });
         },
         (err) => {

@@ -50,7 +50,7 @@ export class SeedEquityComponent implements OnInit {
         (res) => {
           this.dialogRef.close({
             status: DialogResponseStatus.Success,
-            message: `${this.seedEquityForm.value.bondCount} Equities créé avec succès`,
+            message: `${this.seedEquityForm.value.bondCount} Equities created successfully`,
           });
         },
         (err) => {

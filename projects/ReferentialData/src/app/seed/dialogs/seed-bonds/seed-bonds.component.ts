@@ -50,7 +50,7 @@ export class SeedBondsComponent implements OnInit, OnDestroy {
         (res) => {
           this.dialogRef.close({
             status: DialogResponseStatus.Success,
-            message: `${this.seedBondForm.value.bondCount} Bonds créé avec succès`,
+            message: `${this.seedBondForm.value.bondCount} Bonds created successfully.`,
           });
         },
         (err) => {
