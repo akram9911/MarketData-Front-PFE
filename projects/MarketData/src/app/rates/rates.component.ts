@@ -169,7 +169,6 @@ export class RatesComponent extends BasicCRUDComponent{
     super.ngOnInit();
     this._route.params.subscribe((res) => {
       this.selectedCurve = +res.curveType;
-      this.title = "Rates - " + InternalCurveTypeMap.get(this.selectedCurve);
       this.listData.data = [];
       this.series = [];
       this.graphExpanded = false;

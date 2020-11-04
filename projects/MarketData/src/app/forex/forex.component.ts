@@ -82,6 +82,7 @@ export class ForexComponent extends BasicCRUDComponent {
     private titleService: Title
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
+    this.title = "Forex";
     this.displayedColumns = SPOT_INTRADAY_COLUMNS;
     this.criteria = new CurveSearchCriteria();
     this.expanded = true;
@@ -91,7 +92,6 @@ export class ForexComponent extends BasicCRUDComponent {
     super.ngOnInit();
     this._route.params.subscribe((res) => {
       this.selectedForex = +res.type;
-      this.title = "Forex - " + InternalForexTypeMap.get(this.selectedForex);
       this.listData.data = [];
       this.fillLists();
     });

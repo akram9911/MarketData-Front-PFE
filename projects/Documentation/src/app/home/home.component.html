@@ -1,7 +1,8 @@
 <div class="jumbotron">
   <h1 class="display-4">Documentation</h1>
   <p class="lead">
-    Gives access to a broad range of documentations on every section of the platform (API Documentation, Technical Docs, Excel Addins Docs ...).
+    Gives access to a broad range of documentations on every section of the
+    platform (API Documentation, Technical Docs, Excel Addins Docs ...).
     <br />
   </p>
   <hr class="my-4" />
@@ -14,43 +15,17 @@
       >
         <i class="fa fa-2x fa-at"></i>
         <h4>API Documentation</h4>
-        <p>
-          Provides you with the complete REST API Documentation.
-        </p>
+        <p>Provides you with the complete REST API Documentation.</p>
         <mat-menu #apidocmenu>
-          <button
-            mat-menu-item
-            (click)="go('http://151.106.35.191/referential/')"
-          >
-            <i class="fa-lg fa fa-file-invoice-dollar"></i> Referential Data API
-          </button>
-          <mat-divider></mat-divider>
-          <button
-            mat-menu-item
-            (click)="go('http://151.106.35.191/marketdataconnector/')"
-          >
-            <i class="fa-lg fa fa-landmark"></i> Market Data API
-          </button>
-          <mat-divider></mat-divider>
-
-          <button mat-menu-item (click)="go('http://151.106.35.191/pricing/')">
-            <i class="fa-lg fa fa-chart-line"></i> Pricing Data API
-          </button>
-          <mat-divider></mat-divider>
-
-          <button mat-menu-item (click)="go('http://151.106.35.191/deals/')">
-            <i class="fa-lg fa fa-handshake"></i> Deals API
-          </button>
-          <mat-divider></mat-divider>
-
-          <!-- <button mat-menu-item (click)="go('http://151.106.35.191/security/')">
-            <i class="fa-lg fa fa-user-shield"></i> Security API
-          </button>
-          <mat-divider></mat-divider> -->
-
-          <button mat-menu-item (click)="go('http://151.106.35.191/qr/')">
-            <i class="fa-lg fa fa-question-circle"></i> Support API
-          </button>
+          <div *ngFor="let api of apis">
+            <button
+              mat-menu-item
+              (click)="_url.GoWithToken(api.url, api.token)"
+            >
+              <i [class]="api.icon"></i> {{ api.title }}
+            </button>
+            <mat-divider></mat-divider>
+          </div>
         </mat-menu>
       </div>
       <div
@@ -60,72 +35,17 @@
       >
         <i class="fa fa-2x fa-code"></i>
         <h4>Technical Documentation</h4>
-        <p>
-         Access detailed technical documentation.
-        </p>
+        <p>Access detailed technical documentation.</p>
         <mat-menu #techdocmenu>
-          <button
-            mat-menu-item
-            (click)="
-              go(
-                'http://151.106.35.191/doctech/referenceData/index.html',
-                false
-              )
-            "
-          >
-            <i class="fa-lg fa fa-file-invoice-dollar"></i> Referential Data
-            Technical Documentation
-          </button>
-          <mat-divider></mat-divider>
-          <button
-            mat-menu-item
-            (click)="
-              go(
-                'http://151.106.35.191/doctech/MarketDataConnector/index.html',
-                false
-              )
-            "
-          >
-            <i class="fa-lg fa fa-landmark"></i> Market Data Technical Documentation
-          </button>
-          <mat-divider></mat-divider>
-
-          <button
-            mat-menu-item
-            (click)="
-              go('http://151.106.35.191/doctech/PricingData/index.html', false)
-            "
-          >
-            <i class="fa-lg fa fa-chart-line"></i> Pricing Data Technical Documentation
-          </button>
-          <mat-divider></mat-divider>
-
-          <button
-            mat-menu-item
-            (click)="
-              go('http://151.106.35.191/doctech/DealData/index.html', false)
-            "
-          >
-            <i class="fa-lg fa fa-handshake"></i> Deals Technical Documentation
-          </button>
-          <mat-divider></mat-divider>
-
-          <button
-            mat-menu-item
-            (click)="
-              go('http://151.106.35.191/doctech/Security/index.html', false)
-            "
-          >
-            <i class="fa-lg fa fa-user-shield"></i> Security Technical Documentation
-          </button>
-          <mat-divider></mat-divider>
-
-          <button
-            mat-menu-item
-            (click)="go('http://151.106.35.191/doctech/qr/index.html', false)"
-          >
-            <i class="fa-lg fa fa-question-circle"></i> Support Technical Documentation
-          </button>
+          <div *ngFor="let tech of technicalDocs">
+            <button
+              mat-menu-item
+              (click)="_url.GoWithToken(tech.url, tech.token)"
+            >
+              <i [class]="tech.icon"></i> {{ tech.title }}
+            </button>
+            <mat-divider></mat-divider>
+          </div>
         </mat-menu>
       </div>
       <div
@@ -136,28 +56,16 @@
         <i class="fa fa-2x fa-file-excel"></i>
         <h4>Addin Documentation</h4>
         <p>
-         Gives you the full documentation of the Excel Addin templates and functions.
+          Gives you the full documentation of the Excel Addin templates and
+          functions.
         </p>
         <mat-menu #addinmenu>
-          <button mat-menu-item (click)="UserDoc(0)">
-            <i class="fa-lg fa fa-file-invoice-dollar"></i> Referential Data
-            Addin
-          </button>
-          <mat-divider></mat-divider>
-          <button mat-menu-item (click)="UserDoc(1)">
-            <i class="fa-lg fa fa-landmark"></i> Market Data Addin
-          </button>
-          <mat-divider></mat-divider>
-
-          <button mat-menu-item (click)="UserDoc(2)">
-            <i class="fa-lg fa fa-chart-line"></i> Pricing Data Addin
-          </button>
-          <mat-divider></mat-divider>
-
-          <button mat-menu-item (click)="UserDoc(3)">
-            <i class="fa-lg fa fa-handshake"></i> Deals Addin
-          </button>
-          <mat-divider></mat-divider>
+          <div *ngFor="let addin of addins">
+            <button mat-menu-item (click)="UserDoc(addin.url)">
+              <i [class]="addin.icon"></i> {{ addin.title }}
+            </button>
+            <mat-divider></mat-divider>
+          </div>
         </mat-menu>
       </div>
     </div>
