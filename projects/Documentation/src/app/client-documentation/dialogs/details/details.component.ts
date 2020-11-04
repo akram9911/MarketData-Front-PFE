@@ -12,7 +12,11 @@ import { Tag } from '../../../documentation-tags/models/tag.model';
 import { environment } from 'src/environments/environment';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DocumentContentDto } from '../../models/document-content-dto.model';
-
+import { Attachment } from '../../models/attachment.model';
+import {  
+  saveAs as importedSaveAs  
+} from "file-saver";
+import { AttachmentService } from '../../services/attachment.service';
 export interface MathContents {
   latex?: string;
   mathmls?: string[];
@@ -24,7 +28,7 @@ declare let tinymce: any;
   templateUrl: "./details.component.html",
   styleUrls: ["./details.component.scss"],
 })
-export class DetailsComponent implements OnInit, OnChanges {
+export class DetailsComponent implements OnInit {
 
   //Selected Document to view
   document: Document;
@@ -37,7 +41,7 @@ export class DetailsComponent implements OnInit, OnChanges {
   tags: Tag[];
   tinyConfig = null;
   detailstForm: FormGroup;
-
+  currentAttachments: Attachment[]
   //The WYSIWYG content to be displayed with mathjax
   selectedContent: MathContent;
   selectedContents: MathContents;
@@ -51,15 +55,11 @@ export class DetailsComponent implements OnInit, OnChanges {
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private documentService: DocumentService,
+    private attachmentService: AttachmentService,
     private _dialogService: MatDialog,
     private fb: FormBuilder,
     private _snackBar: MatSnackBar
   ) { }
-
-  ngOnChanges(changes: SimpleChanges): void {
-    console.log("change", changes);
-    //this.restoreVersion()
-  }
 
   ngOnInit() {
     this.initTinyEditor();
@@ -122,6 +122,7 @@ export class DetailsComponent implements OnInit, OnChanges {
     this.detailstForm = this.fb.group({
       content: [""],
       selectedContent: ["", [Validators.required]],
+      attachment: ["", [Validators.required]],
     });
   }
 
@@ -135,7 +136,7 @@ export class DetailsComponent implements OnInit, OnChanges {
           this.currentContent = res.DocumentContents.filter(t => t.IsActiveContent === true)[0].Content;
 
           this.detailstForm.patchValue({
-            content: res.DocumentContents.filter(t => t.IsActiveContent === true)[0].Content
+            content: res.DocumentContents.filter(t => t.IsActiveContent === true)[0].Content,
           });
         },
         (err) => {
@@ -150,7 +151,8 @@ export class DetailsComponent implements OnInit, OnChanges {
         (result) => {
           this.documentContent = result;
           this.tags = result.filter(t => t.DocumentID == id && t.IsActiveContent == true)[0].Tags;
-          this.currentVersion = result.filter(t => t.DocumentID == id && t.IsActiveContent == true)[0].Version.Name
+          this.currentVersion = result.filter(t => t.DocumentID == id && t.IsActiveContent == true)[0].Version.Name;
+          this.currentAttachments = result.filter(t => t.DocumentID == id && t.IsActiveContent == true)[0].Attachments;
           this.versiontList = result.map(o => o.Version);
           this.selectedContents = {
             mathmls: result.map(o => o.Content),
@@ -167,6 +169,7 @@ export class DetailsComponent implements OnInit, OnChanges {
       .subscribe(
         (result) => {
           this.documentContentByVersion = result;
+          console.log('documentContentByVersion', this.documentContentByVersion);
           this.detailstForm.patchValue({
             selectedContent: result.Content
           });
@@ -180,7 +183,7 @@ export class DetailsComponent implements OnInit, OnChanges {
     this.getByDocumentId(selectedContent.DocumentID);
     let thisContent = this.documentContent.filter(p => p.IsActiveContent === true)[0];
     if (thisContent)
-    thisContent.IsActiveContent = false;
+      thisContent.IsActiveContent = false;
     selectedContent.IsActiveContent = true;
 
     if (thisContent.VersionID != selectedContent.VersionID) {
@@ -211,6 +214,19 @@ export class DetailsComponent implements OnInit, OnChanges {
 
       this.showNotification("You trying to restore current version");
     }
+  }
+
+  downloandAttachment(data){ 
+      const attachment = data.Name;  
+      var docFile = attachment.slice(0, -4);  
+      this.attachmentService
+      .GetAttachments(data.Id)
+      .subscribe((res) => {  
+          importedSaveAs(res, docFile)  
+      },
+      (err) =>{        
+        this.showNotification(err.statusText);
+      });  
   }
 
   Edit() {

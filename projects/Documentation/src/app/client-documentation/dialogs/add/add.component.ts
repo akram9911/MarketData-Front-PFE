@@ -49,7 +49,7 @@ import { VersionService } from '../../../documentation-version/service/version.s
 import { Version } from '../../../documentation-version/models/version.model';
 import { DocumentContentDto } from '../../models/document-content-dto.model';
 import { DocumentContent } from '../../models/document-content.model';
-import { AddComponent as CategoryAddComponent  } from '../../../documentation-categories/dialogs/add/add.component';
+import { AddComponent as CategoryAddComponent } from '../../../documentation-categories/dialogs/add/add.component';
 import { BaseAddDialog } from '../base-add-dialog';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { Title } from '@angular/platform-browser';
@@ -111,10 +111,10 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
     private _sss: SidebarStateService,
     private _title: Title,
     private _snackBar: MatSnackBar
-  ) { 
+  ) {
     super(dialog, _sss, _title, _snackBar);
   }
-  
+
 
   private _transformer = (node: GroupedDocument, level: number) => {
     return {
@@ -352,103 +352,81 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
           // Create the document
           const tagIds = tags.filter((x) => x !== null).map((x) => x.Id);
           let existingVersion = this.versions.find(v => v.Name === this.addForm.value.version);
-          if(existingVersion){
+          if (existingVersion) {
             this._documentService.Add(this.getValueFromForm())
-                .pipe(takeUntil(this._destroyed$))
-                .subscribe(
-                  (res) => {
-                    this._documentService
-                      .AddContent(this.getValueContentFromForm(res.Id, tagIds, existingVersion.Id))
-                      .pipe(takeUntil(this._destroyed$))
-                      .subscribe(
-                        (resultContent) => {
-                          let attachmentsObs: Observable<Attachment>[] = [];
-                          if (this.files.length > 0) {
-                            this.files.map((x) => {
-                              attachmentsObs.push(
-                                this._attachmentService
-                                .Add(new AttachmentDto({ Name: x.name, File: x, DocumentContentId: resultContent.Id, })
-                                )
-                              );
-                            });
-                          }
-                          attachmentsObs.push(of(null));
-                          //Add attachments
-                          forkJoin(attachmentsObs)
-                            .pipe(takeUntil(this._destroyed$))
-                            .subscribe(
-                              (atts) => {
-                                this.dialogRef.close();
-                                this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
-                              },
-                              (err) => {
-                                console.log(err);
-                                this.dialogRef.close();
-                                this._snackBar.open("Erreur l'ors de la creation", " ERROR", { duration: 2000, });
-                              }
-                            );
-                        },
-                        (err) => {
-                          console.log(err);
+              .pipe(takeUntil(this._destroyed$))
+              .subscribe(
+                (res) => {
+                  this._documentService
+                    .AddContent(this.getValueContentFromForm(res.Id, tagIds, existingVersion.Id))
+                    .pipe(takeUntil(this._destroyed$))
+                    .subscribe(
+                      (resultContent) => {
+                        if (this.files.length > 0) {
+                          this.files.map((x) => {
+                            let formData = new FormData();
+                            formData.append('File', x)
+                            this._attachmentService
+                              .Add(formData, resultContent.Id
+                              ).pipe(takeUntil(this._destroyed$))
+                              .subscribe(
+                                (atts) => {
+                                  this.dialogRef.close();
+                                  this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
+                                },
+                                (err) => {
+                                  this.errors = err;
+                                  this.dialogRef.close();
+                                  this.showNotification("Error");
+                                });
+                          });
                         }
-                      );
-                  },
-                  (err) => {
-                    this.errors = err;
-                  }
-                );
-           
+                      });
+                },
+                (err) => {
+                  this.errors = err;
+                }
+              );
           }
-          else{
-            this._versionService.Add({Name:this.addForm.value.version})
-            .pipe(takeUntil(this._destroyed$))
-            .subscribe((resultVersion) => {
-              this._documentService.Add(this.getValueFromForm())
-                .pipe(takeUntil(this._destroyed$))
-                .subscribe(
-                  (res) => {
-                    this._documentService
-                      .AddContent(this.getValueContentFromForm(res.Id, tagIds, resultVersion.Id))
-                      .pipe(takeUntil(this._destroyed$))
-                      .subscribe(
-                        (resultContent) => {
-                          let attachmentsObs: Observable<Attachment>[] = [];
-                          if (this.files.length > 0) {
-                            this.files.map((x) => {
-                              attachmentsObs.push(
+          else {
+            this._versionService.Add({ Name: this.addForm.value.version })
+              .pipe(takeUntil(this._destroyed$))
+              .subscribe((resultVersion) => {
+                this._documentService.Add(this.getValueFromForm())
+                  .pipe(takeUntil(this._destroyed$))
+                  .subscribe(
+                    (res) => {
+                      this._documentService
+                        .AddContent(this.getValueContentFromForm(res.Id, tagIds, resultVersion.Id))
+                        .pipe(takeUntil(this._destroyed$))
+                        .subscribe(
+                          (resultContent) => {
+                            if (this.files.length > 0) {
+                              this.files.map((x) => {
+                                let formData = new FormData();
+                                formData.append('File', x)
                                 this._attachmentService
-                                .Add(new AttachmentDto({ Name: x.name, File: x, DocumentContentId: resultContent.Id, })
-                                )
-                              );
-                            });
-                          }
-                          
-                          attachmentsObs.push(of(null));
-                          //Add attachments
-                          forkJoin(attachmentsObs)
-                            .pipe(takeUntil(this._destroyed$))
-                            .subscribe(
-                              (atts) => {
-                                this.dialogRef.close();
-                                this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
-                              },
-                              (err) => {
-                                console.log(err);
-                                this.dialogRef.close();
-                                this._snackBar.open("Erreur l'ors de la creation", " ERROR", { duration: 2000, });
-                              }
-                            );
-                        },
-                        (err) => {
-                          console.log(err);
-                        }
-                      );
-                  },
-                  (err) => {
-                    this.errors = err;
-                  }
-                );
-            });
+                                  .Add(formData, resultContent.Id
+                                  ).pipe(takeUntil(this._destroyed$))
+                                  .subscribe(
+                                    (atts) => {
+                                      this.dialogRef.close();
+                                      this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
+                                    },
+                                    (err) => {
+                                      this.errors = err;
+                                      this.dialogRef.close();
+                                      this.showNotification("Error");
+                                    });
+                              });
+                            }
+                          });
+                    },
+                    (err) => {
+                      this.errors = err;
+                    }
+                  );
+              });
           }
         },
         (err) => {
@@ -466,7 +444,7 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
     });
   }
 
-  getValueContentFromForm(documentId: number, tagIds: number[], versionId:number): DocumentContentDto {
+  getValueContentFromForm(documentId: number, tagIds: number[], versionId: number): DocumentContentDto {
     return new DocumentContentDto({
       DocumentId: documentId,
       VersionId: versionId,
@@ -478,7 +456,7 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
     });
   }
 
-  addCategory(){
+  addCategory() {
     this.Dialog(
       { title: this.title },
       CategoryAddComponent,
@@ -573,5 +551,11 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
   public ngOnDestroy(): void {
     this._destroyed$.next();
     this._destroyed$.complete();
+  }
+
+  showNotification(message) {
+    this._snackBar.open(message, "Ok", {
+      duration: 3000
+    });
   }
 }

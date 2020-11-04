@@ -126,15 +126,15 @@
             <div class="container" appDnd (fileDropped)="onFileDropped($event)">
               <input
                 type="file"
-                #fileDropRef
-                id="fileDropRef"
+                #File
+                id="File"
                 multiple
                 (change)="fileBrowseHandler($event.target.files)"
               />
 
               <h3>Drag and drop file here</h3>
               <h3>or</h3>
-              <label for="fileDropRef">Browse for file</label>
+              <label style="background-color: #8bb937;" for="File">Browse for file</label>
             </div>
             <div class="files-list">
               <div
@@ -151,7 +151,7 @@
                   <app-progress [progress]="file?.progress"></app-progress>
                 </div>
 
-                <div class="delete" (click)="deleteFile(i)"></div>
+                <div class="delete" (click)="deleteFile(i)"><mat-icon>clear</mat-icon></div>
               </div>
             </div>
           </div>

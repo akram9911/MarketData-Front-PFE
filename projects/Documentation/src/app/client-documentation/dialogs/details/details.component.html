@@ -48,9 +48,9 @@
         </mat-form-field>
       </div>
     </div>
-    
-  <mat-divider></mat-divider>
-  <br />
+
+    <mat-divider></mat-divider>
+    <br />
     <div class="row">
       <!-- <div class="col-2 summary">
         <app-documentation-summary 
@@ -67,26 +67,44 @@
           (ngSubmit)="restoreVersion(documentContentByVersion.Id, documentContentByVersion)" id="detailstForm">
           <div class="row">
             <div class="col-8">
-              <editor [disabled]="true" initialValue="" apiKey="6h99jghehhqgb6411hm7nmunoy9fm0pchry0rxs4ieufwm1d" [init]="tinyConfig"
-                (onInit)="editorLoading = false" formControlName="content"
+              <editor [disabled]="true" initialValue="" apiKey="6h99jghehhqgb6411hm7nmunoy9fm0pchry0rxs4ieufwm1d"
+                [init]="tinyConfig" (onInit)="editorLoading = false" formControlName="content"
                 *ngIf="currentContent && currentContent != null ">
               </editor>
             </div>
             <div class="col-4">
-
               <div class="" *ngIf="documentContentByVersion && documentContentByVersion != null ">
                 <div class="">
-                  <editor [disabled]="true" initialValue="" apiKey="6h99jghehhqgb6411hm7nmunoy9fm0pchry0rxs4ieufwm1d" [init]="tinyConfig"
-                    (onInit)="editorLoading = false" formControlName="selectedContent">
+                  <editor [disabled]="true" initialValue="" apiKey="6h99jghehhqgb6411hm7nmunoy9fm0pchry0rxs4ieufwm1d"
+                    [init]="tinyConfig" (onInit)="editorLoading = false" formControlName="selectedContent">
                   </editor>
                 </div>
                 <div class="restoreVersionButton">
-                  <button mat-flat-button color="primary" cdkFocusInitial form="detailstForm" type="submit">
+                  <button class="buttonBgColor" mat-flat-button cdkFocusInitial form="detailstForm" type="submit">
                     Restore this version
                   </button>
                 </div>
+                <br />
+                <mat-divider></mat-divider>
+                <br />
+                <div class="attachmentNames" *ngIf="documentContentByVersion.Attachments && documentContentByVersion.Attachments.length > 0">
+                  <div *ngFor="let item of documentContentByVersion.Attachments">
+                    <p class="attachment" (click)= "downloandAttachment(item)" mat-stroked-button>{{item.Name}}</p>
+                  </div>
+                </div>
               </div>
-
+            </div>
+          </div>
+          <br />
+          <mat-divider></mat-divider>
+          <br />
+          <div class="row">
+            <div class="col-8 attachmentNames" *ngIf="currentAttachments && currentAttachments?.length > 0">
+              <div class="" *ngFor="let item of currentAttachments">
+                <button class="attachment" (click)= "downloandAttachment(item)" mat-stroked-button>{{item.Name}}</button>
+              </div>
+            </div>
+            <div class="col-4">
             </div>
           </div>
         </form>
