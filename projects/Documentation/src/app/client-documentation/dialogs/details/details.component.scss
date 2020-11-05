@@ -22,3 +22,18 @@
   margin-top: 10px;
     display: grid;
 }
+.buttonBgColor{
+  background-color: #697176;
+}
+.attachmentNames{
+  display: flex;
+}
+
+.attachment{
+  background-color: #8bb937;
+  width: max-content;
+  border-radius: 21px;
+  padding: 9px;
+  cursor: pointer;
+  margin-left: 15px;
+}

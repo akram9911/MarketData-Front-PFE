@@ -12,6 +12,7 @@ import { catchError, map, publishReplay, refCount } from "rxjs/operators";
 import { DatePipe } from "@angular/common";
 import { IModel } from "../models/model";
 import { environment } from "src/environments/environment";
+import { Attachment } from 'projects/QuantitativeResearch/src/app/attachment/models/attachment.model';
 
 @Injectable()
 export class ApiService<T extends IModel> {
@@ -60,6 +61,11 @@ export class ApiService<T extends IModel> {
       );
   }
 
+  public getAttachments(path: string): Observable < Blob > {  
+    return this.http.get(`${this.api_url}${path}`, {  
+        responseType: 'blob'  
+    });
+  }
   protected getBy(
     path1: string,
     path2: string,
@@ -158,6 +164,14 @@ export class ApiService<T extends IModel> {
         headers: headers,
       })
       .pipe(catchError(this.formatErrors));
+  }
+
+  postAttachments(path: string, data: FormData): Observable<Attachment> {
+    let headers = new HttpHeaders();
+    headers.append('Content-Type', 'application/json');
+    const httpOptions = { headers: headers };
+    return this.http.post<Attachment>(`${this.api_url}${path}`,
+      data, httpOptions);
   }
 
   protected postAny<ST>(

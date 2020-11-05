@@ -1,6 +1,6 @@
 export class AttachmentDto {
   Name: string;
-  File: any;
+  File: Blob;
   DocumentContentId: number;
 
   public constructor(init?: Partial<AttachmentDto>) {
