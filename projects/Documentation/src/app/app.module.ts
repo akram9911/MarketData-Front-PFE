@@ -37,6 +37,7 @@ import { DeleteComponent as VersionDeleteComponent } from "./documentation-versi
 import { AuditComponent as VersionAuditComponent } from "./documentation-version/dialogs/audit/audit.component";
 import { DocumentationVersionComponent } from './documentation-version/documentation-version.component';
 import { AuditComponent as DocumentAuditComponenet} from './client-documentation/dialogs/audit/audit.component';
+import { DeleteAttachmentComponent } from './client-documentation/dialogs/delete-attachment/delete-attachment.component';
 
 @NgModule({
   declarations: [
@@ -67,6 +68,7 @@ import { AuditComponent as DocumentAuditComponenet} from './client-documentation
     DndDirective,
     ProgressComponent,
     DocumentAuditComponenet,
+    DeleteAttachmentComponent,
   ],
   imports: [
     BrowserModule,

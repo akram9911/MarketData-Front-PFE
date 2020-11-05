@@ -53,6 +53,7 @@ import { Title } from '@angular/platform-browser';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { AddComponent as CategoryAddComponent } from '../../../documentation-categories/dialogs/add/add.component';
 import { AddComponent as VersionAddComponent } from "../../../documentation-version/dialogs/add/add.component";
+import { DeleteAttachmentComponent } from '../../../client-documentation/dialogs/delete-attachment/delete-attachment.component';
 import {
   saveAs as importedSaveAs
 } from "file-saver";
@@ -96,6 +97,7 @@ export class EditComponent extends BaseAddDialog implements OnInit {
   existingDocumentContentByVersion: DocumentContentDto;
   title = "Documentation Categories";
   titleVersion = "Documentation Versions";
+  titleAttachment = "Documentation Attachments";
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
@@ -441,6 +443,10 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                                             });
                                       });
                                     }
+                                    else {
+                                      this.dialogRef.close();
+                                      this._snackBar.open("Elément modifié avec succès sans fichier", " OK", { duration: 2000, });
+                                    }
                                   },
                                   (err) => {
                                     this.errors = err;
@@ -505,6 +511,10 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                                               this.showNotification("Error");
                                             });
                                       });
+                                    }
+                                    else {
+                                      this.dialogRef.close();
+                                      this._snackBar.open("Elément modifié avec succès sans fichier", " OK", { duration: 2000, });
                                     }
                                   }
                                   ,
@@ -665,20 +675,21 @@ export class EditComponent extends BaseAddDialog implements OnInit {
   */
   deleteFile(index: number) {
     this.allAttachments.splice(index, 1);
-    let currentAttachmentId = this.allAttachments[index].Id
-    //this.attachmentService.Delete()
   }
 
-  removeAttachment(index: number,attachmentId: number ) {
-    this.allAttachments.splice(index, 1);
-    this.attachmentService.Delete(attachmentId)
-    .subscribe((resultAttachment) =>{
-      console.log(resultAttachment);
+  removeAttachment(index: number, attachmentId: number) {
+    this.Dialog(
+      { title: this.titleAttachment,
+        attachmentId: attachmentId,},
       
-    },
-    (err) => {
-      console.log(err);
-    });
+      DeleteAttachmentComponent,
+      
+      (result: DialogResponse) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.allAttachments.splice(index, 1);
+        }
+      }
+    );
   }
 
   downloandAttachment(data) {
