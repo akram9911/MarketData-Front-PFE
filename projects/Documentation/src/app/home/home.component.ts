@@ -1,14 +1,6 @@
-import { QR_API_NAME } from "./../../../../../src/environments/environment.consts";
 import { environment } from "src/environments/environment";
 import { Component, OnInit } from "@angular/core";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import {
-  trigger,
-  state,
-  style,
-  transition,
-  animate,
-} from "@angular/animations";
 import { MatDialog } from "@angular/material";
 import { UrlRedirectionService } from "src/app/core/services/url-redirection.service";
 import { PdfDialogComponent } from "src/app/core/ui/components/pdf-dialog/pdf-dialog.component";
