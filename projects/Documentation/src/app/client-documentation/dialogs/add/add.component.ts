@@ -381,6 +381,11 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
                                 });
                           });
                         }
+                        this.dialogRef.close();
+                        this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
+                      },
+                      (err) => {
+                        this.errors = err;
                       });
                 },
                 (err) => {
@@ -420,6 +425,11 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
                                     });
                               });
                             }
+                            this.dialogRef.close();
+                            this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
+                          },
+                          (err) => {
+                            this.errors = err;
                           });
                     },
                     (err) => {
