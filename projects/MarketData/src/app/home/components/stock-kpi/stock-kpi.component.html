@@ -1,9 +1,11 @@
 <mat-card>
-  <mat-progress-spinner  mode="indeterminate"
-  *ngIf="loading"
+ <div class="stock-kpi-spinner" *ngIf="loading">
+  <mat-progress-spinner  mode="indeterminate" diameter="30"
   color="primary">
   </mat-progress-spinner>
-  <div class="row">
+  <p>Refreshing data ...</p>
+ </div>
+ <div class="row">
     <div class="col-6" *ngIf="highs.length > 0">
       <h6 class="high">Les 5 plus fortes hausses</h6>
       <table  class="table table-striped table-hover table-kpis">
