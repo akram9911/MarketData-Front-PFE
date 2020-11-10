@@ -1,8 +1,8 @@
 import * as moment from 'moment'
-import { CurveSearchCriteria } from '../rates/models/search/curve-criteria.model';
+import { CurveSearchCriteria, CurveSearchCriteriaRics } from '../rates/models/search/curve-criteria.model';
 
 export class MarketDataHelpers{
-  static buildSnapTime(criteria : CurveSearchCriteria): moment.Moment {
+  static buildSnapTime(criteria : CurveSearchCriteria | CurveSearchCriteriaRics): moment.Moment {
     if (criteria.SnapTime != null && criteria.DssSnapTime != null) {
       let time = moment(criteria.SnapTime, "HH:mm:ss");
       return moment(criteria.DssSnapTime)

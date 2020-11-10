@@ -1,0 +1,50 @@
+<mat-card>
+  <mat-progress-spinner  mode="indeterminate"
+  *ngIf="loading"
+  color="primary">
+  </mat-progress-spinner>
+  <div class="row">
+    <div class="col-6" *ngIf="highs.length > 0">
+      <h6 class="high">Les 5 plus fortes hausses</h6>
+      <table  class="table table-striped table-hover table-kpis">
+        <thead>
+          <tr>
+            <th>Instrument</th>
+            <th>Cours</th>
+            <th>Diff</th>
+            <th>Diff%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let high of highs">
+            <td>{{ high.Description }}</td>
+            <td>{{ high.Price }}</td>
+            <td class="high"><mat-icon>arrow_upward</mat-icon> {{ high.Difference | number : ".2"}}</td>
+            <td class="high">{{ high.DifferencePercentage  | number : ".2"}} %</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col-6" *ngIf="lows.length > 0">
+      <h6 class="low">Les 5 plus fortes baisses</h6>
+      <table  class="table table-striped table-hover table-kpis">
+        <thead>
+          <tr>
+            <th>Instrument</th>
+            <th>Cours</th>
+            <th>Diff</th>
+            <th>Diff%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let low of lows">
+            <td>{{ low.Description }}</td>
+            <td>{{ low.Price }}</td>
+            <td class="low"><mat-icon>arrow_downward</mat-icon> {{ low.Difference | number : ".2"}}</td>
+            <td class="low">{{ low.DifferencePercentage | number : ".2"}} %</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</mat-card>

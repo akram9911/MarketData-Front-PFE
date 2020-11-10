@@ -1,0 +1,20 @@
+.table-kpis{
+  font-size: 9px;
+}
+.low{
+  color: red;
+  .mat-icon{
+    font-size: 10px!important;
+    width: 10px!important;
+    height: 10px!important;
+  }
+}
+
+.high{
+  color: green;
+  .mat-icon{
+    font-size: 10px!important;
+    width: 10px!important;
+    height: 10px!important;
+  }
+}

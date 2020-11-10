@@ -32,6 +32,8 @@ import { EditComponent as TCEditComponent } from "./transaction-curve-source-api
 import { DeleteComponent as TCDeleteComponent } from "./transaction-curve-source-api/dialogs/delete/delete.component";
 import { AuditComponent as TCAuditComponent } from "./transaction-curve-source-api/dialogs/audit/audit.component";
 import { HelpComponent } from './help/help.component';
+import { IndexKpiComponent } from './home/components/index-kpi/index-kpi.component';
+import { StockKpiComponent } from './home/components/stock-kpi/stock-kpi.component';
 
 @NgModule({
   declarations: [
@@ -59,6 +61,8 @@ import { HelpComponent } from './help/help.component';
     TCDeleteComponent,
     TCAuditComponent,
     HelpComponent,
+    IndexKpiComponent,
+    StockKpiComponent,
   ],
   imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
   entryComponents: [

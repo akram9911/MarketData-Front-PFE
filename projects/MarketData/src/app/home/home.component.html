@@ -2,8 +2,9 @@
   <div class="header-area">
     <h3>Market Data Dashboard</h3>
     <div class="row kpis">
-      <div class="col-4">
-        <mat-card>
+      <div class="col-12">
+        <stock-kpi></stock-kpi>
+        <!-- <mat-card>
           <mat-card-header>
             <mat-card-title>{{ successfulJobs.length }}</mat-card-title>
             <mat-card-subtitle>Successful Jobs</mat-card-subtitle>
@@ -11,21 +12,7 @@
               <mat-icon>done_all</mat-icon>
             </div>
           </mat-card-header>
-        </mat-card>
-
-      </div>
-      <div class="col-4">
-        <mat-card>
-          <mat-card-header>
-            <mat-card-title>{{ failedJobs.length }}</mat-card-title>
-            <mat-card-subtitle>Failed Jobs</mat-card-subtitle>
-            <div class="icon-wrapper red">
-              <mat-icon>warning</mat-icon>
-            </div>
-          </mat-card-header>
-        </mat-card>
-
-
+        </mat-card> -->
       </div>
     </div>
   </div>
@@ -126,7 +113,7 @@
               <mat-icon>error</mat-icon>
             </button>
             <ng-template #popContent>
-              <div class="lead" style="font-size: 15px;">
+              <div class="lead" style="font-size: 15px">
                 {{ element.ExceptionOccured }}
               </div>
             </ng-template>
@@ -146,7 +133,9 @@
 
   <div class="row content">
     <div class="col-12">
-      <h3 class="lead"><mat-icon>done_all</mat-icon> Last Successful Job History</h3>
+      <h3 class="lead">
+        <mat-icon>done_all</mat-icon> Last Successful Job History
+      </h3>
 
       <mat-table
         mat-table
@@ -242,7 +231,7 @@
               <mat-icon>done</mat-icon>
             </button>
             <ng-template #popContent>
-              <div class="lead" style="font-size: 15px;">
+              <div class="lead" style="font-size: 15px">
                 {{ element.ExceptionOccured }}
               </div>
             </ng-template>

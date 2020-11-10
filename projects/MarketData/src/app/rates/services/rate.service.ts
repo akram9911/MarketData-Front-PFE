@@ -6,7 +6,7 @@ import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
 import * as Routes from "../../helpers/routes";
-import { CurveSearchCriteria } from "../models/search/curve-criteria.model";
+import { CurveSearchCriteria, CurveSearchCriteriaRics } from "../models/search/curve-criteria.model";
 import { IntradayService } from "../../common/services/intraday.service";
 import { EndOfDayService } from "../../common/services/endofday.service";
 import { MarketDataHelpers } from "../../helpers/helpers";
@@ -213,6 +213,200 @@ export class RateService extends ApiService<IntraDay> {
         } else {
           return this._intradayService.GetLastSnapIntraDay(
             [criteria.ChainRic],
+            null,
+            null,
+            criteria.pageNo,
+            criteria.pageSize
+          );
+        }
+      }
+    }
+  }
+
+  GetFixingsCurvesRics(criteria: CurveSearchCriteriaRics): Observable<any> {
+    // SnapTime Interval
+    let isIntraDaySnapTimeInterval =
+      criteria.InstrumentTemplate == criteria.InstrumentTemplate &&
+      (criteria.SnapDateStart != null || criteria.SnapDateEnd != null);
+
+    let isEndOfDaySnapTimeInterval =
+      criteria.InstrumentTemplate == criteria.InstrumentTemplate &&
+      (criteria.SnapDateStart != null || criteria.SnapDateEnd != null);
+    if (isIntraDaySnapTimeInterval) {
+      return this._intradayService.GetAllSnapIntraDay(
+        criteria.ChainRic,
+        null,
+        null,
+        criteria.SnapDateStart,
+        criteria.SnapDateEnd,
+        null,
+        null,
+        criteria.pageNo,
+        criteria.pageSize
+      );
+    } else if (isEndOfDaySnapTimeInterval) {
+      return this._endofdayService.GetEndOfday(
+        criteria.ChainRic,
+        null,
+        null,
+        criteria.SnapDateStart,
+        criteria.SnapDateEnd,
+        null,
+        null,
+        criteria.pageNo,
+        criteria.pageSize
+      );
+    }
+
+    let snapTime = MarketDataHelpers.buildSnapTime(criteria);
+
+    if (criteria.InstrumentTemplate == "EndOfDay") {
+      if (criteria.TradeDate != null) {
+        if (snapTime != null) {
+          return this._endofdayService.GetEndOfday(
+            criteria.ChainRic,
+            criteria.TradeDate,
+            criteria.TradeDate,
+            moment(snapTime, "dd-MM-yyyy").toDate(),
+            snapTime.toDate(),
+            null,
+            null,
+            criteria.pageNo,
+            criteria.pageSize
+          );
+        } else if (criteria.DssSnapTime != null) {
+          return this._endofdayService.GetEndOfday(
+            criteria.ChainRic,
+            criteria.TradeDate,
+            criteria.TradeDate,
+            criteria.DssSnapTime,
+            moment(criteria.DssSnapTime)
+              .add(1, "days")
+              .add(-1, "seconds")
+              .toDate(),
+            null,
+            null,
+            criteria.pageNo,
+            criteria.pageSize
+          );
+        } else {
+          return this._endofdayService.GetEndOfday(
+            criteria.ChainRic,
+            criteria.TradeDate,
+            criteria.TradeDate,
+            null,
+            null,
+            null,
+            null,
+            criteria.pageNo,
+            criteria.pageSize
+          );
+        }
+      } else {
+        if (snapTime != null) {
+          return this._endofdayService.GetEndOfday(
+            criteria.ChainRic,
+            null,
+            null,
+            moment(snapTime, "dd-MM-yyyy").toDate(),
+            snapTime.toDate(),
+            null,
+            null,
+            criteria.pageNo,
+            criteria.pageSize
+          );
+        } else if (criteria.DssSnapTime != null) {
+          return this._endofdayService.GetEndOfday(
+            criteria.ChainRic,
+            null,
+            null,
+            criteria.DssSnapTime,
+            moment(criteria.DssSnapTime)
+              .add(1, "days")
+              .add(-1, "seconds")
+              .toDate(),
+            null,
+            null,
+            criteria.pageNo,
+            criteria.pageSize
+          );
+        } else {
+          return this._endofdayService.GetEndOfday(
+            criteria.ChainRic,
+            moment().toDate(),
+            moment().add(1, "days").toDate(),
+            null,
+            null,
+            null,
+            null,
+            criteria.pageNo,
+            criteria.pageSize
+          );
+        }
+      }
+    } else {
+      // intraday
+      if (criteria.TradeDate != null) {
+        if (snapTime != null) {
+          return this._intradayService.GetAllSnapIntraDay(
+            criteria.ChainRic,
+            criteria.TradeDate,
+            criteria.TradeDate,
+            moment(snapTime, "dd-MM-yyyy").toDate(),
+            snapTime.toDate(),
+            null,
+            null,
+            criteria.pageNo,
+            criteria.pageSize
+          );
+        } else if (criteria.DssSnapTime != null) {
+          return this._intradayService.GetAllSnapIntraDay(
+            criteria.ChainRic,
+            criteria.TradeDate,
+            criteria.TradeDate,
+            criteria.DssSnapTime,
+            moment(criteria.DssSnapTime).add(1, "days").toDate(),
+            null,
+            null,
+            criteria.pageNo,
+            criteria.pageSize
+          );
+        } else {
+          return this._intradayService.GetAllSnapIntraDay(
+            criteria.ChainRic,
+            criteria.TradeDate,
+            criteria.TradeDate,
+            null,
+            null,
+            null,
+            null,
+            criteria.pageNo,
+            criteria.pageSize
+          );
+        }
+      } else {
+        if (snapTime != null) {
+          return this._intradayService.GetFirstSnapIntraDay(
+            criteria.ChainRic,
+            moment(snapTime, "dd-MM-yyyy").toDate(),
+            snapTime.toDate(),
+            criteria.pageNo,
+            criteria.pageSize
+          );
+        } else if (criteria.DssSnapTime != null) {
+          return this._intradayService.GetLastSnapIntraDay(
+            criteria.ChainRic,
+            criteria.DssSnapTime,
+            moment(criteria.DssSnapTime)
+              .add(1, "days")
+              .add(-1, "seconds")
+              .toDate(),
+            criteria.pageNo,
+            criteria.pageSize
+          );
+        } else {
+          return this._intradayService.GetLastSnapIntraDay(
+            criteria.ChainRic,
             null,
             null,
             criteria.pageNo,
