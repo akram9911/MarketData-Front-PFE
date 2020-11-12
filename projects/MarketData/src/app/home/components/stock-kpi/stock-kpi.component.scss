@@ -1,8 +1,16 @@
 .table-kpis{
-  font-size: 9px;
+  font-size: 12px!important;
+
+}
+.stock-details{
+  font-size: 12px!important;
+  .mat-chip{
+    font-size: 12px!important;
+  }
 }
 .low{
   color: red;
+
   .mat-icon{
     font-size: 10px!important;
     width: 10px!important;

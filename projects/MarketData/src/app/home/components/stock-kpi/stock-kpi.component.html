@@ -1,14 +1,13 @@
 <mat-card>
- <div class="stock-kpi-spinner" *ngIf="loading">
-  <mat-progress-spinner  mode="indeterminate" diameter="30"
-  color="primary">
-  </mat-progress-spinner>
-  <p>Refreshing data ...</p>
- </div>
- <div class="row">
+  <div class="stock-kpi-spinner" *ngIf="loading">
+    <mat-progress-spinner mode="indeterminate" diameter="30" color="primary">
+    </mat-progress-spinner>
+    <p>Refreshing data ...</p>
+  </div>
+  <div class="row">
     <div class="col-6" *ngIf="highs.length > 0">
       <h6 class="high">Les 5 plus fortes hausses</h6>
-      <table  class="table table-striped table-hover table-kpis">
+      <table class="table table-hover table-kpis">
         <thead>
           <tr>
             <th>Instrument</th>
@@ -19,17 +18,62 @@
         </thead>
         <tbody>
           <tr *ngFor="let high of highs">
-            <td>{{ high.Description }}</td>
+            <td>
+              <a
+                [ngbPopover]="popContent"
+                placement="right"
+                popoverTitle="Details"
+                >{{ high.Description }}</a
+              >
+              <ng-template #popContent>
+                <div class="stock-details">
+                  <table class="table table-bordered">
+                    <tr>
+                      <td>
+
+                        <mat-chip-list
+                          ><mat-chip>Ticker : {{
+                            high.org.Ticker
+                          }}</mat-chip></mat-chip-list
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Isin : <b>{{ high.org.Isin }}</b></td>
+                    </tr>
+                    <tr>
+                      <td>Ric : <b>{{ high.org.Ric }}</b></td>
+                    </tr>
+                    <tr>
+                      <td>Currency : <b>{{ high.org.CurrencyCode }}</b></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        Stock Exchange : <b>{{ high.org.ExchangeDescription }}</b>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Trade Date : <b>{{ high.org.TradeDate | date: "dd/MM/yyyy"}}</b></td>
+                    </tr>
+                  </table>
+                </div>
+              </ng-template>
+            </td>
             <td>{{ high.Price }}</td>
-            <td class="high"><mat-icon>arrow_upward</mat-icon> {{ high.Difference | number : ".2"}}</td>
-            <td class="high">{{ high.DifferencePercentage  | number : ".2"}} %</td>
+            <td class="high">
+              <mat-icon>arrow_upward</mat-icon>
+              {{ high.Difference | number: ".2" }}
+            </td>
+            <td class="high">
+              {{ high.DifferencePercentage | number: ".2" }} %
+            </td>
           </tr>
         </tbody>
       </table>
     </div>
     <div class="col-6" *ngIf="lows.length > 0">
       <h6 class="low">Les 5 plus fortes baisses</h6>
-      <table  class="table table-striped table-hover table-kpis">
+      <table class="table table-hover table-kpis">
         <thead>
           <tr>
             <th>Instrument</th>
@@ -40,10 +84,53 @@
         </thead>
         <tbody>
           <tr *ngFor="let low of lows">
-            <td>{{ low.Description }}</td>
+            <td>
+              <a
+                [ngbPopover]="popContent"
+                placement="right"
+                popoverTitle="Details"
+                >{{ low.Description }}</a
+              >
+              <ng-template #popContent>
+                <div class="stock-details">
+                  <table class="table table-bordered">
+                    <tr>
+                      <td>
+
+                        <mat-chip-list
+                          ><mat-chip>Ticker : {{
+                            low.org.Ticker
+                          }}</mat-chip></mat-chip-list
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Isin : <b>{{ low.org.Isin }}</b></td>
+                    </tr>
+                    <tr>
+                      <td>Ric : <b>{{ low.org.Ric }}</b></td>
+                    </tr>
+                    <tr>
+                      <td>Currency : <b>{{ low.org.CurrencyCode }}</b></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        Stock Exchange : <b>{{ low.org.ExchangeDescription }}</b>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Trade Date : <b>{{ low.org.TradeDate | date: "dd/MM/yyyy"}}</b></td>
+                    </tr>
+                  </table>
+                </div>
+              </ng-template>
+            </td>
             <td>{{ low.Price }}</td>
-            <td class="low"><mat-icon>arrow_downward</mat-icon> {{ low.Difference | number : ".2"}}</td>
-            <td class="low">{{ low.DifferencePercentage | number : ".2"}} %</td>
+            <td class="low">
+              <mat-icon>arrow_downward</mat-icon>
+              {{ low.Difference | number: ".2" }}
+            </td>
+            <td class="low">{{ low.DifferencePercentage | number: ".2" }} %</td>
           </tr>
         </tbody>
       </table>

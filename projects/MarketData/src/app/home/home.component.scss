@@ -1,9 +1,8 @@
 @import "../../../../../src/variables.scss";
 
 .header-area {
-  position: relative;
   padding-bottom: 4.5rem;
-  z-index: -999;
+  z-index: 5;
   height: auto !important;
   background: rgb(18, 116, 128);
   background: linear-gradient(
