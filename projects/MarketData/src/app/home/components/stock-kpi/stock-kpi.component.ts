@@ -1,3 +1,4 @@
+import { StockKpiService } from "./services/stock-kpi.service";
 import { Component, Input, OnInit } from "@angular/core";
 import { forkJoin, Observable, of } from "rxjs";
 import { EndOfDay } from "../../../common/models/endofday.model";
@@ -25,7 +26,8 @@ export class StockKpiComponent implements OnInit {
 
   constructor(
     private rateService: RateService,
-    private equityService: EquityConfigurationService
+    private equityService: EquityConfigurationService,
+    private stockKpiService: StockKpiService
   ) {}
 
   ngOnInit(): void {
@@ -33,10 +35,17 @@ export class StockKpiComponent implements OnInit {
   }
 
   getRics() {
+    this.loading = true;
     this.equityService.GetAll().subscribe(
       (res) => {
         this.rics = res.filter((x) => x.Type == "Stock");
-        this.getStockKpis();
+        this.stockKpiService
+          .GetKpis(res.filter((x) => x.Type == "Stock").map((x) => x.Ric))
+          .subscribe((res) => {
+            this.highs = res.Highs;
+            this.lows = res.Lows;
+            this.loading = false;
+          });
       },
       (err) => {}
     );
@@ -87,9 +96,9 @@ export class StockKpiComponent implements OnInit {
 
         this.highs = this.result.slice(0, 5);
         this.result.sort((a, b) =>
-        a.DifferencePercentage > b.DifferencePercentage ? 1 : -1
-      );
-        this.lows = this.result.slice(0,5);
+          a.DifferencePercentage > b.DifferencePercentage ? 1 : -1
+        );
+        this.lows = this.result.slice(0, 5);
         this.loading = false;
       },
       (err) => {

@@ -228,7 +228,6 @@ export class RateService extends ApiService<IntraDay> {
     let isIntraDaySnapTimeInterval =
       criteria.InstrumentTemplate == criteria.InstrumentTemplate &&
       (criteria.SnapDateStart != null || criteria.SnapDateEnd != null);
-
     let isEndOfDaySnapTimeInterval =
       criteria.InstrumentTemplate == criteria.InstrumentTemplate &&
       (criteria.SnapDateStart != null || criteria.SnapDateEnd != null);

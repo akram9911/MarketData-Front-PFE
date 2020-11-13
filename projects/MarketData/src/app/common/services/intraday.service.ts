@@ -1,17 +1,16 @@
-import { Injectable } from '@angular/core';
-import { ApiService } from 'src/app/core/services/api.service';
-import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
-import { DatePipe } from '@angular/common';
-import { environment } from 'src/environments/environment';
-import { Observable } from 'rxjs';
-import * as Routes from '../../helpers/routes'
-import { IntraDay } from '../models/intraday.model';
+import { Injectable } from "@angular/core";
+import { ApiService } from "src/app/core/services/api.service";
+import { HttpClient, HttpParams, HttpResponse } from "@angular/common/http";
+import { DatePipe } from "@angular/common";
+import { environment } from "src/environments/environment";
+import { Observable } from "rxjs";
+import * as Routes from "../../helpers/routes";
+import { IntraDay } from "../models/intraday.model";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
-export class IntradayService extends ApiService<IntraDay>{
-
+export class IntradayService extends ApiService<IntraDay> {
   constructor(protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe);
     this.api_url = environment.MARKET_API_URL;
@@ -25,8 +24,8 @@ export class IntradayService extends ApiService<IntraDay>{
     SnapDateEnd: Date,
     maturityDateStart: Date,
     maturityDateEnd: Date,
-    pageNo : number,
-    pageSize : number
+    pageNo: number,
+    pageSize: number
   ): Observable<HttpResponse<IntraDay[]>> {
     let f_tradeDateStart =
       this.datePipe.transform(tradeDateStart, this._dateFormat) || "";
@@ -53,8 +52,8 @@ export class IntradayService extends ApiService<IntraDay>{
     chainRics: string[],
     snapTimeStart: Date,
     snapTimeEnd: Date,
-    pageNo : number,
-    pageSize : number
+    pageNo: number,
+    pageSize: number
   ): Observable<HttpResponse<IntraDay[]>> {
     let f_snapTimeStart =
       this.datePipe.transform(snapTimeStart, this._dateFormat) || "";
@@ -93,18 +92,20 @@ export class IntradayService extends ApiService<IntraDay>{
     rics: string[],
     snapTimeStart: Date,
     snapTimeEnd: Date,
-    pageNo : number,
+    pageNo: number,
     pageSize: number
   ): Observable<HttpResponse<IntraDay[]>> {
-    let params = new HttpParams()
-      .append("snapTimeStart", this.formatDate(snapTimeStart))
-      .append("snapTimeEnd", this.formatDate(snapTimeEnd))
-      .append("pageNo", String(pageNo))
-      .append("pageSize", String(pageSize))
-      .append("rics[0]", rics[0]);
+    let params = `?snapTimeStart=${this.formatDate(
+      snapTimeStart
+    )}&snapTimeEnd=${this.formatDate(snapTimeEnd)}&pageNo=${String(
+      pageNo
+    )}&pageSize=${String(pageSize)}`;
+
+    rics.forEach((ric, idx) => {
+      params += `&rics[${idx}]=${ric}`;
+    });
     return super.getPagedList(
-      Routes.api_intradays_prefix + "LastSnapTime",
-      params
+      Routes.api_intradays_prefix + "LastSnapTime" + params
     );
   }
 
@@ -112,7 +113,7 @@ export class IntradayService extends ApiService<IntraDay>{
     rics: string[],
     snapTimeStart: Date,
     snapTimeEnd: Date,
-    pageNo : number,
+    pageNo: number,
     pageSize: number
   ): Observable<HttpResponse<IntraDay[]>> {
     let params = new HttpParams()
@@ -135,7 +136,7 @@ export class IntradayService extends ApiService<IntraDay>{
     snapTimeEnd: Date,
     maturityDateStart: Date,
     maturityDateEnd: Date,
-    pageNo : number,
+    pageNo: number,
     pageSize: number
   ): Observable<HttpResponse<IntraDay[]>> {
     let params = new HttpParams()
