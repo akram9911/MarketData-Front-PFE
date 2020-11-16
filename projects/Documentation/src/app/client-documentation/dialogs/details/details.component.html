@@ -102,10 +102,10 @@
           <div class="row">
             <div class="col-8 attachmentNames" *ngIf="currentAttachments && currentAttachments?.length > 0">
               <div class="" *ngFor="let item of currentAttachments">
-                <button class="attachment" (click)="downloandAttachment(item)" mat-stroked-button>
+                <p class="attachment" (click)="downloandAttachment(item)" mat-stroked-button>
                   <mat-icon> attach_file</mat-icon>
                   {{item.Name}}
-                </button>
+                </p>
               </div>
             </div>
             <div class="col-4">

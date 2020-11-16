@@ -93,7 +93,6 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
       .subscribe(
         (res) => {
           this.documents = res;
-          console.log("this.documents", this.documents);
         },
         (err ) => {
           super.ShowNotification(err.statusText)

@@ -53,6 +53,7 @@ import { AddComponent as CategoryAddComponent } from '../../../documentation-cat
 import { BaseAddDialog } from '../base-add-dialog';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { Title } from '@angular/platform-browser';
+import { Resources } from '../../../helpers/resources';
 
 declare let tinymce: any;
 
@@ -97,6 +98,7 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
 
   _destroyed$ = new Subject();
   title = "Documentation Categories";
+  initParentDocumentId: number;
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
@@ -313,6 +315,8 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
       .subscribe(
         (res) => {
           this.documents = res;
+          this.initParentDocumentId = res.filter(d => d.CategoryID == categoryId
+            && d.DocumentContents.find(c => c.Title == d.Category.Name + Resources.resources.parentDocument))[0]?.Id;
           this.documentsTree = this._documentService.GetTree(res);
           this.dataSource.data = [this.documentsTree];
         },
@@ -320,6 +324,14 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
           console.log(err);
         }
       );
+  }
+
+  UpdateDocumentParent(): DocumentDto {
+    return new DocumentDto({
+      CategoryId: this.addForm.value.CategoryId,
+      ParentId: this.addForm.value.parentId != null ? this.addForm.value.parentId : this.initParentDocumentId,
+      IsDraft: this.addForm.value.isDraft,
+    });
   }
 
   submit(): void {
@@ -356,9 +368,24 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
             this._documentService.Add(this.getValueFromForm())
               .pipe(takeUntil(this._destroyed$))
               .subscribe(
-                (res) => {
+                (resAdd) => {
+                  this._documentService.GetById(resAdd.ParentID)
+                    .subscribe((resultAddDocument) => {
+                      if (resultAddDocument.IsDraft && !this.addForm.value.isDraft) {
+                        resultAddDocument.IsDraft = false;
+                        this._documentService.Update(resultAddDocument.Id, this.updateDocumentParent(resultAddDocument))
+                          .subscribe((resultUpdateDocumentParent) => {
+                          });
+                      }
+                      else if (!resultAddDocument.IsDraft && this.addForm.value.isDraft === true) {
+                        resultAddDocument.IsDraft = true;
+                        this._documentService.Update(resultAddDocument.Id, this.updateDocumentParent(resultAddDocument))
+                          .subscribe((resultUpdateDocumentParent) => {
+                          });
+                      }
+                    });
                   this._documentService
-                    .AddContent(this.getValueContentFromForm(res.Id, tagIds, existingVersion.Id))
+                    .AddContent(this.getValueContentFromForm(resAdd.Id, tagIds, existingVersion.Id))
                     .pipe(takeUntil(this._destroyed$))
                     .subscribe(
                       (resultContent) => {
@@ -401,6 +428,21 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
                   .pipe(takeUntil(this._destroyed$))
                   .subscribe(
                     (res) => {
+                      this._documentService.GetById(res.ParentID)
+                        .subscribe((resultAddDocument) => {
+                          if (resultAddDocument.IsDraft && !this.addForm.value.isDraft) {
+                            resultAddDocument.IsDraft = false;
+                            this._documentService.Update(resultAddDocument.Id, this.updateDocumentParent(resultAddDocument))
+                              .subscribe((resultUpdateDocumentParent) => {
+                              });
+                          }
+                          else if (!resultAddDocument.IsDraft && this.addForm.value.isDraft === true) {
+                            resultAddDocument.IsDraft = true;
+                            this._documentService.Update(resultAddDocument.Id, this.updateDocumentParent(resultAddDocument))
+                              .subscribe((resultUpdateDocumentParent) => {
+                              });
+                          }
+                        });
                       this._documentService
                         .AddContent(this.getValueContentFromForm(res.Id, tagIds, resultVersion.Id))
                         .pipe(takeUntil(this._destroyed$))
@@ -446,10 +488,20 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
       );
   }
 
+  private updateDocumentParent(resultAddDocument: Document) {
+    return new DocumentDto({
+      CategoryId: resultAddDocument.CategoryID,
+      ParentId: resultAddDocument.ParentID,
+      IsDraft: resultAddDocument.IsDraft
+    });
+  }
+
   getValueFromForm(): DocumentDto {
     return new DocumentDto({
       CategoryId: this.addForm.value.CategoryId,
-      ParentId: this.addForm.value.parentId,
+      ParentId: (this.addForm.value.parentId
+        && this.addForm.value.parentId != null
+        && this.addForm.value.parentId != "") ? this.addForm.value.parentId : this.initParentDocumentId,
       IsDraft: this.addForm.value.isDraft,
     });
   }
@@ -473,6 +525,7 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
       (result: DialogResponse) => {
         if (result.status === DialogResponseStatus.Success) {
           this.fillLists();
+          this.fillDocumentTree(result.id);
         }
       }
     );
@@ -561,6 +614,13 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
   public ngOnDestroy(): void {
     this._destroyed$.next();
     this._destroyed$.complete();
+  }
+
+  onNoClick(): void {
+    this.dialogRef.close({
+      status: DialogResponseStatus.Cancel,
+      message: "Dialog Closed",
+    });
   }
 
   showNotification(message) {
