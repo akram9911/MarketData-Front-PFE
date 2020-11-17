@@ -24,6 +24,8 @@ import { DetailsComponent as SwapDetailsComponent } from './swaps/dialogs/detail
 import { JobsComponent } from './jobs/jobs.component';
 import { HistoryComponent } from './jobs/dialogs/history/history.component';
 import { HelpComponent } from './help/help.component';
+import { SeedComponent } from './seed/seed.component';
+import { SeedBondsComponent } from './seed/dialogs/seed-bonds/seed-bonds.component';
 
 @NgModule({
   declarations: [
@@ -46,7 +48,9 @@ import { HelpComponent } from './help/help.component';
     SwapDetailsComponent,
     JobsComponent,
     HistoryComponent,
-    HelpComponent
+    HelpComponent,
+    SeedComponent,
+    SeedBondsComponent,
   ],
   imports: [
     BrowserModule,

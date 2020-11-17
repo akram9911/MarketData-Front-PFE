@@ -1,3 +1,4 @@
+import { SeedComponent } from './seed/seed.component';
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { HomeComponent } from "./home/home.component";
@@ -62,6 +63,11 @@ const routes: Routes = [
   {
     path: "deals/jobs",
     component: JobsComponent,
+    canActivate : [AuthGuard,DealsGuard]
+  },
+  {
+    path: "deals/seed",
+    component: SeedComponent,
     canActivate : [AuthGuard,DealsGuard]
   },
   {

@@ -66,8 +66,8 @@ export class HomeComponent implements OnInit {
 
   ngOnInit() {
     this.initCount();
-    this.getKpis()
-    this.getPagedList(null);
+    //this.getKpis()
+    //this.getPagedList(null);
   }
 
   initCount()

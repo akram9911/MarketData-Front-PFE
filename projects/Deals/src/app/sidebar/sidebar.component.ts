@@ -86,6 +86,15 @@ export class SidebarComponent {
       ext: false
     },
     {
+      name: "Mock Data",
+      route: "deals/seed",
+      icon: "cogs",
+      children: [],
+      active: true,
+      sidebar: this.sidebar,
+      ext: false
+    },
+    {
       name: "Jobs Management",
       route: "deals/jobs",
       icon: "attach_money",
