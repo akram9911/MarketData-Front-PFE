@@ -23,6 +23,7 @@
     <div class="row">
       <div class="col-4">
         <mat-form-field appearance="outline">
+          <mat-label>Currencies</mat-label>
           <mat-select
             placeholder="Currencies"
             formControlName="Currencies"
@@ -36,6 +37,7 @@
       </div>
       <div class="col-4">
         <mat-form-field appearance="outline">
+          <mat-label>Deal Types</mat-label>
           <mat-select
             placeholder="Deal Types"
             formControlName="DealTypes"
@@ -49,6 +51,7 @@
       </div>
       <div class="col-4">
         <mat-form-field appearance="outline">
+          <mat-label>Deal Statuses</mat-label>
           <mat-select
             placeholder="Deal Statuses"
             formControlName="DealStatuses"
@@ -65,6 +68,7 @@
 
       <div class="col-4">
         <mat-form-field appearance="outline">
+          <mat-label>Folders</mat-label>
           <mat-select placeholder="Folders" formControlName="Folders" multiple>
             <mat-option *ngFor="let c of folders" [value]="c.ID">{{
               c.ShortName
@@ -75,6 +79,7 @@
 
       <div class="col-4">
         <mat-form-field appearance="outline">
+          <mat-label>Users</mat-label>
           <mat-select placeholder="Users" formControlName="Users" multiple>
             <mat-option *ngFor="let c of users" [value]="c.ID">{{
               c.ShortName
@@ -84,6 +89,7 @@
       </div>
       <div class="col-4">
         <mat-form-field appearance="outline">
+          <mat-label>CounterParties</mat-label>
           <mat-select
             placeholder="Counter Parties"
             formControlName="CounterParties"
@@ -99,6 +105,7 @@
     <div class="row">
       <div class="col-6">
         <mat-form-field appearance="outline">
+          <mat-label>Trade Date Start</mat-label>
           <input
             matInput
             [matDatepicker]="TradeDateStart"
@@ -115,6 +122,7 @@
       </div>
       <div class="col-6">
         <mat-form-field appearance="outline">
+          <mat-label>Trade Date End</mat-label>
           <input
             matInput
             [min]="seedBondForm.value.TradeDateStart"
@@ -135,6 +143,7 @@
     <div class="row">
       <div class="col-6">
         <mat-form-field appearance="outline">
+          <mat-label>Value Date Start</mat-label>
           <input
             matInput
             [matDatepicker]="ValueDateStart"
@@ -151,6 +160,7 @@
       </div>
       <div class="col-6">
         <mat-form-field appearance="outline">
+          <mat-label>Value Date End</mat-label>
           <input
             matInput
             [min]="seedBondForm.value.ValueDateStart"

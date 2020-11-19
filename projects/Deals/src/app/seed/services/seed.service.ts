@@ -6,6 +6,7 @@ import { Injectable } from '@angular/core';
 import { ApiService } from 'src/app/core/services/api.service';
 import { HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { EquitySeedDto } from '../models/equity-seed-dto.model';
 
 @Injectable({
   providedIn: 'root'
@@ -18,9 +19,11 @@ export class SeedService  extends ApiService<any>{
   }
 
   public seedBonds( seed : BondSeedDto) : Observable<any> {
-    const params = new HttpParams();
+    return this.postAny("/Data/Seed", seed);
+  }
 
-    return this.postAny("/Data/Seed", {}, params);
+  public seedEquities( seed : EquitySeedDto) : Observable<any> {
+    return this.postAny("/Data/Seed", seed);
   }
 
 }

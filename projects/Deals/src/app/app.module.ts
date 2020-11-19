@@ -26,6 +26,7 @@ import { HistoryComponent } from './jobs/dialogs/history/history.component';
 import { HelpComponent } from './help/help.component';
 import { SeedComponent } from './seed/seed.component';
 import { SeedBondsComponent } from './seed/dialogs/seed-bonds/seed-bonds.component';
+import { SeedEquityComponent } from './seed/dialogs/seed-equity/seed-equity.component';
 
 @NgModule({
   declarations: [
@@ -51,6 +52,7 @@ import { SeedBondsComponent } from './seed/dialogs/seed-bonds/seed-bonds.compone
     HelpComponent,
     SeedComponent,
     SeedBondsComponent,
+    SeedEquityComponent,
   ],
   imports: [
     BrowserModule,

@@ -5,6 +5,7 @@ import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-sta
 import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
 import { DialogResponse } from 'src/app/core/ui/models/dialog-response.model';
 import { SeedBondsComponent } from './dialogs/seed-bonds/seed-bonds.component';
+import { SeedEquityComponent } from './dialogs/seed-equity/seed-equity.component';
 
 @Component({
   selector: 'app-seed',
@@ -27,6 +28,17 @@ export class SeedComponent extends BasicCRUDComponent {
     super.Dialog(
       { title: this.title },
       SeedBondsComponent,
+      (result: DialogResponse) => {
+        this.ShowNotification(result.message);
+      },
+      "80%"
+    );
+  }
+
+  SeedEquityDialog(): void {
+    super.Dialog(
+      { title: this.title },
+      SeedEquityComponent,
       (result: DialogResponse) => {
         this.ShowNotification(result.message);
       },
