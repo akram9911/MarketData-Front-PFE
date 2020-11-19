@@ -1,0 +1,328 @@
+<h1 mat-dialog-title>Mock Data - {{data.title}}</h1>
+
+<mat-spinner
+  mode="indeterminate"
+  color="primary"
+  class="dialog-spinner"
+  *ngIf="isLoadingResults"
+></mat-spinner>
+
+<div class="container-fluid" mat-dialog-content>
+  <div class="alert alert-danger" *ngIf="errors != null">
+    {{ errors | json }}
+  </div>
+  <form [formGroup]="seedForm" (ngSubmit)="submit()" id="seedForm">
+    <div class="row">
+      <div class="col">
+        <mat-form-field appearance="outline" *ngIf="seedForm.controls['BondCount'] != null">
+          <mat-label>Bond Count</mat-label>
+          <input matInput formControlName="BondCount" type="number" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" *ngIf="seedForm.controls['FxSpotCount'] != null">
+          <mat-label>FxSpot Count</mat-label>
+          <input matInput formControlName="FxSpotCount" type="number" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" *ngIf="seedForm.controls['EquityCount'] != null">
+          <mat-label>Equity Count</mat-label>
+          <input matInput formControlName="EquityCount" type="number" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" *ngIf="seedForm.controls['FxForwardCount'] != null">
+          <mat-label>FxForward Count</mat-label>
+          <input matInput formControlName="FxForwardCount" type="number" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" *ngIf="seedForm.controls['SwapCount'] != null">
+          <mat-label>Swap Count</mat-label>
+          <input matInput formControlName="SwapCount" type="number" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" *ngIf="seedForm.controls['RepoCount'] != null">
+          <mat-label>Repo Count</mat-label>
+          <input matInput formControlName="RepoCount" type="number" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" *ngIf="seedForm.controls['IamCount'] != null">
+          <mat-label>Iam Count</mat-label>
+          <input matInput formControlName="IamCount" type="number" />
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row" *ngIf="seedForm.controls['CCY1'] != null">
+      <div class="col-6">
+        <mat-form-field appearance="outline">
+          <mat-label>CCY1</mat-label>
+          <mat-select
+            placeholder="CCY1"
+            formControlName="CCY1"
+            multiple
+          >
+            <mat-option *ngFor="let c of currencies" [value]="c.ID">{{
+              c.ShortName
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-6">
+        <mat-form-field appearance="outline">
+          <mat-label>CCY2</mat-label>
+          <mat-select
+            placeholder="CCY2"
+            formControlName="CCY2"
+            multiple
+          >
+            <mat-option *ngFor="let c of currencies" [value]="c.ID">{{
+              c.ShortName
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-4" *ngIf="seedForm.controls['Currencies'] != null">
+        <mat-form-field appearance="outline" >
+          <mat-label>Currencies</mat-label>
+          <mat-select
+            placeholder="Currencies"
+            formControlName="Currencies"
+            multiple
+          >
+            <mat-option *ngFor="let c of currencies" [value]="c.ID">{{
+              c.ShortName
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-4" *ngIf="seedForm.controls['DealTypes'] != null">
+        <mat-form-field appearance="outline" >
+          <mat-label>Deal Types</mat-label>
+          <mat-select
+            placeholder="Deal Types"
+            formControlName="DealTypes"
+            multiple
+          >
+            <mat-option *ngFor="let c of dealtypes" [value]="c.ID">{{
+              c.ShortName
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-4" *ngIf="seedForm.controls['DealStatuses'] != null">
+        <mat-form-field appearance="outline" >
+          <mat-label>Deal Statuses</mat-label>
+          <mat-select
+            placeholder="Deal Statuses"
+            formControlName="DealStatuses"
+            multiple
+          >
+            <mat-option *ngFor="let c of dealstatus" [value]="c.ID">{{
+              c.ShortName
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+   <!--  </div>
+    <div class="row"> -->
+
+      <div class="col-4" *ngIf="seedForm.controls['Folders'] != null">
+        <mat-form-field appearance="outline" >
+          <mat-label>Folders</mat-label>
+          <mat-select placeholder="Folders" formControlName="Folders" multiple>
+            <mat-option *ngFor="let c of folders" [value]="c.ID">{{
+              c.ShortName
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="col-4" *ngIf="seedForm.controls['Users'] != null">
+        <mat-form-field appearance="outline" >
+          <mat-label>Users</mat-label>
+          <mat-select placeholder="Users" formControlName="Users" multiple>
+            <mat-option *ngFor="let c of users" [value]="c.ID">{{
+              c.ShortName
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-4" *ngIf="seedForm.controls['CounterParties'] != null">
+        <mat-form-field appearance="outline" >
+          <mat-label>CounterParties</mat-label>
+          <mat-select
+            placeholder="Counter Parties"
+            formControlName="CounterParties"
+            multiple
+          >
+            <mat-option *ngFor="let c of counterParties" [value]="c.ID">{{
+              c.ShortName
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row" *ngIf="seedForm.controls['TradeDateStart'] != null">
+      <div class="col-6">
+        <mat-form-field appearance="outline">
+          <mat-label>Trade Date Start</mat-label>
+          <input
+            matInput
+            [matDatepicker]="TradeDateStart"
+            (focus)="TradeDateStart.open()"
+            placeholder="Trade Date Start"
+            formControlName="TradeDateStart"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="TradeDateStart"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #TradeDateStart></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="col-6">
+        <mat-form-field appearance="outline">
+          <mat-label>Trade Date End</mat-label>
+          <input
+            matInput
+            [min]="seedForm.value.TradeDateStart"
+            [matDatepicker]="TradeDateEnd"
+            (focus)="TradeDateEnd.open()"
+            placeholder="Trade Date End"
+            formControlName="TradeDateEnd"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="TradeDateEnd"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #TradeDateEnd></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="row" *ngIf="seedForm.controls['ValueDateStart'] != null">
+      <div class="col-6">
+        <mat-form-field appearance="outline">
+          <mat-label>Value Date Start</mat-label>
+          <input
+            matInput
+            [matDatepicker]="ValueDateStart"
+            (focus)="ValueDateStart.open()"
+            placeholder="value Date Start"
+            formControlName="ValueDateStart"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="ValueDateStart"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #ValueDateStart></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="col-6">
+        <mat-form-field appearance="outline">
+          <mat-label>Value Date End</mat-label>
+          <input
+            matInput
+            [min]="seedForm.value.ValueDateStart"
+            [matDatepicker]="ValueDateEnd"
+            (focus)="ValueDateEnd.open()"
+            placeholder="Value Date End"
+            formControlName="ValueDateEnd"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="ValueDateEnd"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #ValueDateEnd></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="row" *ngIf="seedForm.controls['SettlementDateStart'] != null">
+      <div class="col-6">
+        <mat-form-field appearance="outline">
+          <mat-label>Settlement Date Start</mat-label>
+          <input
+            matInput
+            [matDatepicker]="SettlementDateStart"
+            (focus)="SettlementDateStart.open()"
+            placeholder="Settlement Date Start"
+            formControlName="SettlementDateStart"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="SettlementDateStart"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #SettlementDateStart></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="col-6">
+        <mat-form-field appearance="outline">
+          <mat-label>Settlement Date End</mat-label>
+          <input
+            matInput
+            [min]="seedForm.value.SettlementDateStart"
+            [matDatepicker]="SettlementDateEnd"
+            (focus)="SettlementDateEnd.open()"
+            placeholder="Settlement Date End"
+            formControlName="SettlementDateEnd"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="SettlementDateEnd"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #SettlementDateEnd></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="row" *ngIf="seedForm.controls['MaturityDateStart'] != null">
+      <div class="col-6">
+        <mat-form-field appearance="outline">
+          <mat-label>Maturity Date Start</mat-label>
+          <input
+            matInput
+            [matDatepicker]="MaturityDateStart"
+            (focus)="MaturityDateStart.open()"
+            placeholder="Maturity Date Start"
+            formControlName="MaturityDateStart"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="MaturityDateStart"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #MaturityDateStart></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="col-6">
+        <mat-form-field appearance="outline">
+          <mat-label>Maturity Date End</mat-label>
+          <input
+            matInput
+            [min]="seedForm.value.MaturityDateStart"
+            [matDatepicker]="MaturityDateEnd"
+            (focus)="MaturityDateEnd.open()"
+            placeholder="Maturity Date End"
+            formControlName="MaturityDateEnd"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="MaturityDateEnd"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #MaturityDateEnd></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </div>
+  </form>
+</div>
+<mat-divider class="divider"></mat-divider>
+<br>
+<div mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-button mat-dialog-close color="primary" (click)="onNoClick()">
+    Cancel
+  </button>
+  <button
+    mat-flat-button
+    color="primary"
+    cdkFocusInitial
+    form="seedBondForm"
+    type="submit"
+  >
+    Seed
+  </button>
+</div>

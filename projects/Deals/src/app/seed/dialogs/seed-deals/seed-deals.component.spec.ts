@@ -1,20 +1,20 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SeedEquityComponent } from './seed-equity.component';
+import { SeedDealsComponent } from './seed-deals.component';
 
-describe('SeedEquityComponent', () => {
-  let component: SeedEquityComponent;
-  let fixture: ComponentFixture<SeedEquityComponent>;
+describe('SeedDealsComponent', () => {
+  let component: SeedDealsComponent;
+  let fixture: ComponentFixture<SeedDealsComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ SeedEquityComponent ]
+      declarations: [ SeedDealsComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(SeedEquityComponent);
+    fixture = TestBed.createComponent(SeedDealsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

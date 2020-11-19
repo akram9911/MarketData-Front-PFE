@@ -4,8 +4,7 @@ import { Title } from '@angular/platform-browser';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
 import { DialogResponse } from 'src/app/core/ui/models/dialog-response.model';
-import { SeedBondsComponent } from './dialogs/seed-bonds/seed-bonds.component';
-import { SeedEquityComponent } from './dialogs/seed-equity/seed-equity.component';
+import { SeedDealsComponent } from './dialogs/seed-deals/seed-deals.component';
 
 @Component({
   selector: 'app-seed',
@@ -24,23 +23,13 @@ export class SeedComponent extends BasicCRUDComponent {
     this.title = "Seed Deals Data";
   }
 
-  SeedBondDialog(): void {
-    super.Dialog(
-      { title: this.title },
-      SeedBondsComponent,
-      (result: DialogResponse) => {
-        this.ShowNotification(result.message);
-      },
-      "80%"
-    );
-  }
 
-  SeedEquityDialog(): void {
+  SeedDialog(title, value): void {
     super.Dialog(
-      { title: this.title },
-      SeedEquityComponent,
+      { title, value   },
+      SeedDealsComponent,
       (result: DialogResponse) => {
-        this.ShowNotification(result.message);
+        //this.ShowNotification(result.message);
       },
       "80%"
     );
