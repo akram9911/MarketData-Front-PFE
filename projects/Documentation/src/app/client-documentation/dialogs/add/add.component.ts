@@ -398,7 +398,10 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
                               ).pipe(takeUntil(this._destroyed$))
                               .subscribe(
                                 (atts) => {
-                                  this.dialogRef.close();
+                                  this.dialogRef.close({
+                                    status: DialogResponseStatus.Success, message: "Elément créé avec succès !",
+                                    id: resAdd.CategoryID, resultObject: resAdd
+                                  });
                                   this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
                                 },
                                 (err) => {
@@ -408,7 +411,10 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
                                 });
                           });
                         }
-                        this.dialogRef.close();
+                        this.dialogRef.close({
+                          status: DialogResponseStatus.Success, message: "Elément créé avec succès !",
+                          id: resAdd.CategoryID, resultObject: resAdd
+                        });
                         this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
                       },
                       (err) => {
@@ -427,8 +433,8 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
                 this._documentService.Add(this.getValueFromForm())
                   .pipe(takeUntil(this._destroyed$))
                   .subscribe(
-                    (res) => {
-                      this._documentService.GetById(res.ParentID)
+                    (resAdd) => {
+                      this._documentService.GetById(resAdd.ParentID)
                         .subscribe((resultAddDocument) => {
                           if (resultAddDocument.IsDraft && !this.addForm.value.isDraft) {
                             resultAddDocument.IsDraft = false;
@@ -444,7 +450,7 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
                           }
                         });
                       this._documentService
-                        .AddContent(this.getValueContentFromForm(res.Id, tagIds, resultVersion.Id))
+                        .AddContent(this.getValueContentFromForm(resAdd.Id, tagIds, resultVersion.Id))
                         .pipe(takeUntil(this._destroyed$))
                         .subscribe(
                           (resultContent) => {
@@ -457,7 +463,10 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
                                   ).pipe(takeUntil(this._destroyed$))
                                   .subscribe(
                                     (atts) => {
-                                      this.dialogRef.close();
+                                      this.dialogRef.close({
+                                        status: DialogResponseStatus.Success, message: "Elément créé avec succès !",
+                                        id: resAdd.CategoryID, resultObject: resAdd
+                                      });
                                       this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
                                     },
                                     (err) => {
@@ -466,8 +475,10 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
                                       this.showNotification("Error");
                                     });
                               });
-                            }
-                            this.dialogRef.close();
+                            } this.dialogRef.close({
+                              status: DialogResponseStatus.Success, message: "Elément créé avec succès !",
+                              id: resAdd.CategoryID, resultObject: resAdd
+                            });
                             this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
                           },
                           (err) => {

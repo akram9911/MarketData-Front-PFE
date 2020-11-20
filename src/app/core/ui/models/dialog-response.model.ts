@@ -3,6 +3,7 @@ export class DialogResponse{
   message : string
   callbackObject : any
   id: number
+  resultObject?: any
 }
 
 

@@ -429,18 +429,6 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                             (resUpdate) => {
                               this._documentService.GetById(resUpdate.ParentID)
                               .subscribe((resultAddDocument) => {
-                                if (resultAddDocument.IsDraft && !this.editForm.value.isDraft) {
-                                  resultAddDocument.IsDraft = false;
-                                  this._documentService.Update(resultAddDocument.Id, this.updateDocumentParent(resultAddDocument))
-                                    .subscribe((resultUpdateDocumentParent) => {
-                                    });
-                                }
-                                else if (!resultAddDocument.IsDraft && this.editForm.value.isDraft === true) {
-                                  resultAddDocument.IsDraft = true;
-                                  this._documentService.Update(resultAddDocument.Id, this.updateDocumentParent(resultAddDocument))
-                                    .subscribe((resultUpdateDocumentParent) => {
-                                    });
-                                }
                               });
                               
                               this.existingDocumentContentByVersion.IsActiveContent = true;
@@ -516,18 +504,6 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                             (resUpdate) => {
                               this._documentService.GetById(resUpdate.ParentID)
                                 .subscribe((resultAddDocument) => {
-                                  if (resultAddDocument.IsDraft && !this.editForm.value.isDraft) {
-                                    resultAddDocument.IsDraft = false;
-                                    this._documentService.Update(resultAddDocument.Id, this.updateDocumentParent(resultAddDocument))
-                                      .subscribe((resultUpdateDocumentParent) => {
-                                      });
-                                  }
-                                  else if (!resultAddDocument.IsDraft && this.editForm.value.isDraft === true) {
-                                    resultAddDocument.IsDraft = true;
-                                    this._documentService.Update(resultAddDocument.Id, this.updateDocumentParent(resultAddDocument))
-                                      .subscribe((resultUpdateDocumentParent) => {
-                                      });
-                                  }
                                 });
                               result.IsActiveContent = true;
                               this._documentService
