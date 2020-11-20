@@ -74,10 +74,13 @@ export class DocumentService extends ApiService<Document> {
 
   public GetTree(docs: Document[]): GroupedDocument {
     const root = docs.find((x) => x.ParentID == null);
-    if (root !== null) {
+    if (root && root !== null) {
       return this.getDocsRecursive(root.Id, docs);
+    }else{
+      let parentId = docs.find( p => p.Parent.Parent != null).ParentID
+      const rootDraft = docs.find((x) => x.ParentID == parentId);
+     return this.getDocsRecursive(rootDraft.Id, docs);
     }
-    return null;
   }
 
   private getDocsRecursive(root: number, docs: Document[]): GroupedDocument {
@@ -96,7 +99,6 @@ export class DocumentService extends ApiService<Document> {
     return new GroupedDocument(rootNode, subs);
   }
 
-
   public GetNewOrder(docs : Document[], parentId : number): number {
     return docs.filter(x => x.ParentID === parentId).map(p => p.DocumentContents.sort((a, b) => a.Order > b.Order ? -1 : 0))[0].map(u => u.Order)[0] + 1 || 0;
   }
@@ -106,6 +108,7 @@ export class GroupedDocument {
   title: string;
   id: number;
   order: number;
+  isDraft:boolean;
   children: GroupedDocument[];
   documentContent: DocumentContent[];
 
@@ -113,6 +116,7 @@ export class GroupedDocument {
     this.title = doc.DocumentContents.find(d => d.DocumentID === doc.Id).Title;
     this.id = doc.Id;
     this.order = doc.DocumentContents.filter(d => d.DocumentID === doc.Id)[0].Order;
+    this.isDraft = doc.IsDraft;
     this.children = children;
     this.documentContent= doc.DocumentContents;
   }

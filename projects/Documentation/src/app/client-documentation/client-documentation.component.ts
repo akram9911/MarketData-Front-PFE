@@ -93,7 +93,6 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
       .subscribe(
         (res) => {
           this.documents = res;
-          console.log("this.documents", this.documents);
         },
         (err ) => {
           super.ShowNotification(err.statusText)
@@ -113,6 +112,9 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
       (result: DialogResponse) => {
         if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
+          this.selectedCategory = result.resultObject.CategoryID;
+          this.isDraft = result.resultObject.IsDraft;
+          this.isLoadingResults = false;
         }
       },
       "80%"
@@ -149,6 +151,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
       (result: DialogResponse) => {
         if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
+          this.isLoadingResults = false;
         }
       },
       "90%"
@@ -162,6 +165,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
       (result: DialogResponse) => {
         if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
+          this.isLoadingResults = false;
         }
       },
       "40%"

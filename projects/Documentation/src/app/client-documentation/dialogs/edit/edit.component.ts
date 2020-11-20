@@ -58,6 +58,7 @@ import {
   saveAs as importedSaveAs
 } from "file-saver";
 import { AttachmentService } from '../../services/attachment.service';
+import { Resources } from '../../../helpers/resources';
 
 declare let tinymce: any;
 
@@ -98,6 +99,7 @@ export class EditComponent extends BaseAddDialog implements OnInit {
   title = "Documentation Categories";
   titleVersion = "Documentation Versions";
   titleAttachment = "Documentation Attachments";
+  initParentDocumentId: number;
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
@@ -357,6 +359,8 @@ export class EditComponent extends BaseAddDialog implements OnInit {
         (res) => {
           this.documentsTree = this._documentService.GetTree(res);
           this.dataSource.data = [this.documentsTree];
+          this.initParentDocumentId = res.filter(d => d.CategoryID == categoryId
+            && d.DocumentContents.find(c => c.Title == d.Category.Name + Resources.resources.parentDocument))[0]?.Id;
         },
         (err) => {
           console.log(err);
@@ -405,6 +409,10 @@ export class EditComponent extends BaseAddDialog implements OnInit {
             this.existingDocumentContentByVersion.Title = this.editForm.value.title;
             this.existingDocumentContentByVersion.TagIds = tagIds;
 
+            if (this.existingDocumentContentByVersion.Title === this.editForm.value.title &&
+              this.existingDocumentContentByVersion.Content === this.editForm.value.content &&
+              this.files.length == 0) { this.existingDocumentContentByVersion.IsActiveContent = true; }
+
             this._documentService
               .UpdateContent(this.existingDocumentContentByVersion.Id, this.existingDocumentContentByVersion)
               .pipe(takeUntil(this._destroyed$))
@@ -413,12 +421,16 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                   this._documentService
                     .UpdateContent(currentContent.Id, currentContent)
                     .subscribe(
-                      (res) => {
+                      (resUpdateContent) => {
                         this._documentService
                           .Update(this.selectedDocument.Id, this.getValueFromForm())
                           .pipe(takeUntil(this._destroyed$))
                           .subscribe(
-                            (res) => {
+                            (resUpdate) => {
+                              this._documentService.GetById(resUpdate.ParentID)
+                              .subscribe((resultAddDocument) => {
+                              });
+                              
                               this.existingDocumentContentByVersion.IsActiveContent = true;
                               this._documentService
                                 .UpdateContent(this.existingDocumentContentByVersion.Id, this.existingDocumentContentByVersion)
@@ -434,7 +446,7 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                                           .subscribe(
                                             (atts) => {
                                               this.dialogRef.close();
-                                              this._snackBar.open("Elément modifié avec succès", " OK", { duration: 2000, });
+                                              this.showNotification(Resources.resources.successUpdated);
                                             },
                                             (err) => {
                                               this.errors = err;
@@ -445,7 +457,7 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                                     }
                                     else {
                                       this.dialogRef.close();
-                                      this._snackBar.open("Elément modifié avec succès sans fichier", " OK", { duration: 2000, });
+                                      this.showNotification(Resources.resources.successUpdated);
                                     }
                                   },
                                   (err) => {
@@ -456,6 +468,8 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                             },
                             (err) => {
                               this.errors = err;
+                              this.dialogRef.close();
+                              this.showNotification(Resources.resources.errorWhenUpdatingDocument);
                             }
                           );
                       },
@@ -482,12 +496,15 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                   this._documentService
                     .UpdateContent(currentContent.Id, currentContent)
                     .subscribe(
-                      (res) => {
+                      (resUpdateContent) => {
                         this._documentService
                           .Update(this.selectedDocument.Id, this.getValueFromForm())
                           .pipe(takeUntil(this._destroyed$))
                           .subscribe(
-                            (res) => {
+                            (resUpdate) => {
+                              this._documentService.GetById(resUpdate.ParentID)
+                                .subscribe((resultAddDocument) => {
+                                });
                               result.IsActiveContent = true;
                               this._documentService
                                 .UpdateContent(result.Id, result)
@@ -503,7 +520,7 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                                           .subscribe(
                                             (atts) => {
                                               this.dialogRef.close();
-                                              this._snackBar.open("Elément modifié avec succès", " OK", { duration: 2000, });
+                                              this.showNotification(Resources.resources.successUpdated);
                                             },
                                             (err) => {
                                               this.errors = err;
@@ -514,10 +531,9 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                                     }
                                     else {
                                       this.dialogRef.close();
-                                      this._snackBar.open("Elément modifié avec succès sans fichier", " OK", { duration: 2000, });
+                                      this.showNotification(Resources.resources.successUpdated);
                                     }
-                                  }
-                                  ,
+                                  },
                                   (err) => {
                                     this.errors = err;
                                     this.onNoClick();
@@ -526,6 +542,8 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                             },
                             (err) => {
                               this.errors = err;
+                              this.dialogRef.close();
+                              this.showNotification(Resources.resources.errorWhenUpdatingDocument);
                             }
                           );
                       },
@@ -554,6 +572,14 @@ export class EditComponent extends BaseAddDialog implements OnInit {
       );
   }
 
+  private updateDocumentParent(resultAddDocument: Document) {
+    return new DocumentDto({
+      CategoryId: resultAddDocument.CategoryID,
+      ParentId: resultAddDocument.ParentID,
+      IsDraft: resultAddDocument.IsDraft
+    });
+  }
+
   addCategory() {
     this.Dialog(
       { title: this.title },
@@ -561,6 +587,7 @@ export class EditComponent extends BaseAddDialog implements OnInit {
       (result: DialogResponse) => {
         if (result.status === DialogResponseStatus.Success) {
           this.fillLists();
+          this.fillDocumentTree(result.id);
         }
       }
     );
@@ -581,7 +608,7 @@ export class EditComponent extends BaseAddDialog implements OnInit {
   getValueFromForm(): DocumentDto {
     return new DocumentDto({
       CategoryId: this.editForm.value.CategoryId,
-      ParentId: this.editForm.value.parentId,
+      ParentId: this.editForm.value.parentId != null ? this.editForm.value.parentId : this.initParentDocumentId,
       IsDraft: this.editForm.value.isDraft,
     });
   }
@@ -605,7 +632,6 @@ export class EditComponent extends BaseAddDialog implements OnInit {
       ? true
       : false;
   }
-
 
   /**
  * format bytes
@@ -679,11 +705,13 @@ export class EditComponent extends BaseAddDialog implements OnInit {
 
   removeAttachment(index: number, attachmentId: number) {
     this.Dialog(
-      { title: this.titleAttachment,
-        attachmentId: attachmentId,},
-      
+      {
+        title: this.titleAttachment,
+        attachmentId: attachmentId,
+      },
+
       DeleteAttachmentComponent,
-      
+
       (result: DialogResponse) => {
         if (result.status === DialogResponseStatus.Success) {
           this.allAttachments.splice(index, 1);

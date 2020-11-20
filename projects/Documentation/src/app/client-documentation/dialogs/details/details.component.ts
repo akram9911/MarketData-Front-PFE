@@ -132,11 +132,11 @@ export class DetailsComponent implements OnInit {
       .subscribe(
         (res) => {
           this.document = res;
-          this.documentTitle = res.DocumentContents.filter(t => t.DocumentID === id)[0].Title;
-          this.currentContent = res.DocumentContents.filter(t => t.IsActiveContent === true)[0].Content;
+          this.documentTitle = res.DocumentContents.filter(t => t.DocumentID === id)[0]?.Title;
+          this.currentContent = res.DocumentContents.filter(t => t.IsActiveContent === true)[0]?.Content;
 
           this.detailstForm.patchValue({
-            content: res.DocumentContents.filter(t => t.IsActiveContent === true)[0].Content,
+            content: res.DocumentContents.filter(t => t.IsActiveContent === true)[0]?.Content,
           });
         },
         (err) => {
@@ -150,9 +150,9 @@ export class DetailsComponent implements OnInit {
       .subscribe(
         (result) => {
           this.documentContent = result;
-          this.tags = result.filter(t => t.DocumentID == id && t.IsActiveContent == true)[0].Tags;
-          this.currentVersion = result.filter(t => t.DocumentID == id && t.IsActiveContent == true)[0].Version.Name;
-          this.currentAttachments = result.filter(t => t.DocumentID == id && t.IsActiveContent == true)[0].Attachments;
+          this.tags = result.filter(t => t.DocumentID == id && t.IsActiveContent == true)[0]?.Tags;
+          this.currentVersion = result.filter(t => t.DocumentID == id && t.IsActiveContent == true)[0]?.Version.Name;
+          this.currentAttachments = result.filter(t => t.DocumentID == id && t.IsActiveContent == true)[0]?.Attachments;
           this.versiontList = result.map(o => o.Version);
           this.selectedContents = {
             mathmls: result.map(o => o.Content),
@@ -169,7 +169,6 @@ export class DetailsComponent implements OnInit {
       .subscribe(
         (result) => {
           this.documentContentByVersion = result;
-          console.log('documentContentByVersion', this.documentContentByVersion);
           this.detailstForm.patchValue({
             selectedContent: result.Content
           });
@@ -211,7 +210,6 @@ export class DetailsComponent implements OnInit {
           }
         );
     } else {
-
       this.showNotification("You trying to restore current version");
     }
   }

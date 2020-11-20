@@ -100,15 +100,14 @@
             <mat-form-field color="primary" appearance="outline">
               <mat-label>Category</mat-label>
               <mat-select formControlName="CategoryId">
+                <mat-option *ngIf="categories.length === 0"></mat-option>
                 <mat-option *ngFor="let cat of categories" [value]="cat.Id">
                   {{ cat.Name }}
                 </mat-option>
                 <button type="button" class="btn btn-primary buttonAdd" (click)="addCategory()" >Add a new Category</button>
               </mat-select>
               <mat-error
-                *ngIf="
-                  addForm.controls['CategoryId'].hasError('ServerValidation')
-                "
+                *ngIf=" addForm.controls['CategoryId'].hasError('ServerValidation')"
               >
                 <div *ngFor="let err of errors.CategoryId">- {{ err }}</div>
               </mat-error>
@@ -207,7 +206,7 @@
 </div>
 <mat-divider class="divider"></mat-divider>
 <div mat-dialog-actions align="end">
-  <button mat-button mat-dialog-close color="primary">Cancel</button>
+  <button mat-button mat-dialog-close color="primary" (click) = " onNoClick()">Cancel</button>
   <button
     mat-flat-button
     color="primary"

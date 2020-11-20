@@ -6,6 +6,10 @@ import { ServerValidation } from "projects/ReferentialData/src/app/corporate-act
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { Category } from '../../models/category.model';
 import { DocumentationCategoriesComponent } from '../../documentation-categories.component';
+import { DocumentService } from '../../../client-documentation/services/document.service';
+import { DocumentContentDto } from '../../../client-documentation/models/document-content-dto.model';
+import { VersionService } from '../../../documentation-version/service/version.service';
+import { Resources } from '../../../helpers/resources';
 
 @Component({
   selector: "app-add",
@@ -16,14 +20,16 @@ export class AddComponent implements OnInit {
   addForm: FormGroup;
   errors;
   @Output() saveEvent = new EventEmitter<any>();
-  documentationCategoriesComponent:DocumentationCategoriesComponent;
+  documentationCategoriesComponent: DocumentationCategoriesComponent;
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _categoryService: CategoryService,
+    private _versionService: VersionService,
+    private _documentService: DocumentService,
     private fb: FormBuilder,
     private _snackBar: MatSnackBar
-  ) {}
+  ) { }
 
   ngOnInit() {
     this.initForm();
@@ -36,7 +42,7 @@ export class AddComponent implements OnInit {
     });
   }
 
-  onNoClick(){
+  onNoClick() {
     this.dialogRef.close(null);
   }
 
@@ -47,9 +53,27 @@ export class AddComponent implements OnInit {
   }
 
   submit(): void {
-    this._categoryService.Add(this.addForm.value).subscribe(
+    this._categoryService.Add(
+      this.addForm.value)
+      .subscribe(
       (res) => {
-        this.dialogRef.close({status : DialogResponseStatus.Success, message : "Category created !"})
+        this._documentService.Add( {
+            CategoryId: res.Id,
+            Order: 0,
+            IsDraft: false,
+            ParentId: null})
+            .subscribe(
+            (resultDocument) => {
+              this._versionService.Add({ Name: res.Code + " version" })
+              .subscribe((resultVersion) => {
+                this._documentService
+                  .AddContent(this.getValueContentFromForm(resultDocument.Id, resultVersion.Id))
+                  .subscribe(
+                    (resultContent) => {
+                      this.dialogRef.close({ status: DialogResponseStatus.Success, message: "Category created !", id: res.Id });
+                    });
+              });
+            });
       },
       (err) => {
         this.errors = err;
@@ -57,5 +81,16 @@ export class AddComponent implements OnInit {
         this.showNotification("Error");
       }
     );
+  }
+
+  getValueContentFromForm(documentId: number, versionId: number): DocumentContentDto {
+    return new DocumentContentDto({
+      DocumentId: documentId,
+      VersionId: versionId,
+      Title: this.addForm.value.name + Resources.resources.parentDocument,
+      Content: this.addForm.value.name + Resources.resources.parentDocument,
+      IsActiveContent: true,
+      Order: 0,
+    });
   }
 }
