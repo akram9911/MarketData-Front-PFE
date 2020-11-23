@@ -22,23 +22,6 @@
             />
           </mat-form-field>
         </div>
-        <div class="form">
-          <mat-form-field color="primary" appearance="outline">
-            <mat-label>Documents</mat-label>
-            <mat-select disabled formControlName="documentId">
-              <mat-option *ngFor="let doc of documents" [value]="doc.Id">
-                {{ doc.Title }}
-              </mat-option>
-            </mat-select>
-            <mat-error
-              *ngIf="
-              editForm.controls['documentId'].hasError('ServerValidation')
-              "
-            >
-              <div *ngFor="let err of errors.CategoryId">- {{ err }}</div>
-            </mat-error>
-          </mat-form-field>
-        </div>
   
         <div mat-dialog-actions align="end">
           <button mat-button [type]="submit" [disabled]="!editForm.valid">

@@ -38,7 +38,6 @@ export class EditComponent implements OnInit {
 
   initForm(): void {
     this.editForm = this.fb.group({
-      documentId: ["", [Validators.required, ServerValidation,]],
       name: ["", [Validators.required, ServerValidation]],
     });
   }
