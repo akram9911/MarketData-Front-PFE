@@ -80,3 +80,20 @@ mat-chip {
     font-size: 20px;
   }
 }
+.card-chart{
+  padding: 20px;
+  height: 100%;
+  background-color: white;
+}
+
+.graph-spinner{
+  width: fit-content;
+  margin: auto;
+  p{
+    margin-top: 10px;
+    font-size: 11px;
+  }
+  .mat-progress-spinner{
+    margin: auto;
+  }
+}

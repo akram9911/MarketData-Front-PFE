@@ -63,7 +63,8 @@ export class AppComponent {
     private cd: ChangeDetectorRef,
     private dialog: MatDialog,
     private authenticationService: AuthenticationService,
-    private notification: MatSnackBar
+    private notification: MatSnackBar,
+    private sss : SidebarStateService
   ) {
     this.authenticationService.currentUser.subscribe(
       x => (this.currentUser = x)
@@ -88,6 +89,10 @@ export class AppComponent {
           }
         };
       });
+  }
+
+  toggleNavIsDisabled(ev){
+    this.sss.NavToogle$.next(ev)
   }
 
   // @HostListener("window:resize", ["$event"])

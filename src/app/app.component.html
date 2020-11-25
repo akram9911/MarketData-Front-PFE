@@ -2,8 +2,12 @@
   class="header app-toolbar no-print mat-toolbar mat-primary mat-elevation-z6 mat-toolbar-multiple-rows"
 >
   <mat-toolbar-row>
+    <button
+      mat-icon-button
+      (click)="sidenav.toggle()"
+      [disabled]="navDisabled"
 
-    <button mat-icon-button (click)="sidenav.toggle()" [disabled]="navDisabled">
+    >
       <mat-icon>menu</mat-icon>
     </button>
 
@@ -47,13 +51,13 @@
     <button
       mat-icon-button
       [routerLink]="[
-      {
-        outlets: {
-          sidebar: 'security-sidebar',
-          primary: 'my-profile'
+        {
+          outlets: {
+            sidebar: 'security-sidebar',
+            primary: 'my-profile'
+          }
         }
-      }
-    ]"
+      ]"
       *ngIf="currentUser"
       class="profile-btn"
     >
@@ -117,6 +121,7 @@
     [(opened)]="opened"
     [fixedInViewport]="true"
     [fixedTopGap]
+    (openedChange)="toggleNavIsDisabled($event)"
   >
     <router-outlet name="sidebar"> </router-outlet>
 
@@ -128,7 +133,7 @@
       <mat-icon>reply</mat-icon>
       Retour
     </button> -->
-<!--
+    <!--
     <span class="sidebar-footer"
       >Copyright &copy;
       <a href="https://www.cdgcapital.ma" style="color: white" target="_blank"
