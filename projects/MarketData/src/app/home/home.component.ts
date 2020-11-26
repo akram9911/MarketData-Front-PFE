@@ -41,7 +41,6 @@ export class HomeComponent implements OnInit {
     this.title.setTitle("CDG Capital - Market Data Dashboard");
     this.fillLists();
     this._sss.NavToogle$.asObservable().subscribe(res => {
-      console.log("Nav Toggle")
       this.refreshData()
     })
   }

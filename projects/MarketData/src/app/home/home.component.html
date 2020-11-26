@@ -2,13 +2,27 @@
   <div class="header-area">
     <h3>Market Data Dashboard</h3>
     <div class="row kpis">
+      <div class="col-4">
+        <app-forex-kpi ric="MAD="></app-forex-kpi>
+      </div>
+      <div class="col-4">
+        <app-forex-kpi ric="EUR="></app-forex-kpi>
+      </div>
+      <div class="col-4">
+        <app-forex-kpi ric="GBP="></app-forex-kpi>
+      </div>
+    </div>
+  </div>
+  <br>
+  <div class="content-area">
+    <div class="row ">
       <div class="col-12">
         <stock-kpi></stock-kpi>
       </div>
     </div>
   </div>
   <br />
-  <div class="content-area justify-content-md-center">
+  <div class="content justify-content-md-center">
     <mat-card>
       <div class="row"  *ngIf="chainRics.length > 0 ">
         <div class="col">

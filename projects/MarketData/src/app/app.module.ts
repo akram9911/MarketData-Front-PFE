@@ -34,6 +34,7 @@ import { AuditComponent as TCAuditComponent } from "./transaction-curve-source-a
 import { HelpComponent } from './help/help.component';
 import { IndexKpiComponent } from './home/components/index-kpi/index-kpi.component';
 import { StockKpiComponent } from './home/components/stock-kpi/stock-kpi.component';
+import { ForexKpiComponent } from './home/components/forex-kpi/forex-kpi.component';
 
 @NgModule({
   declarations: [
@@ -63,6 +64,7 @@ import { StockKpiComponent } from './home/components/stock-kpi/stock-kpi.compone
     HelpComponent,
     IndexKpiComponent,
     StockKpiComponent,
+    ForexKpiComponent,
   ],
   imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
   entryComponents: [
