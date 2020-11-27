@@ -23,6 +23,7 @@ import { ErrorDialogComponent } from "./errors/error-dialog/error-dialog.compone
 import { MAT_SNACK_BAR_DATA } from "@angular/material";
 import { MinifyPipe } from './pipes/minify.pipe';
 import { LineChartComponent } from './ui/components/charts/line-chart/line-chart.component';
+import { ExportDialogComponent } from '../core/ui/components/export-dialog/export-dialog.component';
 /**
  * This Module Contains all the major shared components and services between the main projects, it serves as a Shared Module.
  * It exports the major UI Modules: Angular Material and Ngx
@@ -40,7 +41,8 @@ import { LineChartComponent } from './ui/components/charts/line-chart/line-chart
     TerminateComponent,
     ErrorDialogComponent,
     MinifyPipe,
-    LineChartComponent
+    LineChartComponent,
+    ExportDialogComponent
   ],
   imports: [
     BrowserModule,

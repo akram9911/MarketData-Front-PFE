@@ -25,7 +25,7 @@ export class SidebarComponent {
     {
       name: "Bond",
       route: "deals/bonds",
-      icon: "attach_money",
+      icon: "folder",
       children: [],
       active: true,
       sidebar: this.sidebar,
@@ -34,7 +34,7 @@ export class SidebarComponent {
     {
       name: "Equity",
       route: "deals/equity",
-      icon: "attach_money",
+      icon: "folder_special",
       children: [],
       active: true,
       sidebar: this.sidebar,
@@ -52,7 +52,7 @@ export class SidebarComponent {
     {
       name: "Fx Forward",
       route: "deals/fxforwards",
-      icon: "attach_money",
+      icon: "trending_up",
       children: [],
       active: true,
       sidebar: this.sidebar,
@@ -61,7 +61,7 @@ export class SidebarComponent {
     {
       name: "Swaps",
       route: "deals/swaps",
-      icon: "attach_money",
+      icon: "repeat",
       children: [],
       active: true,
       sidebar: this.sidebar,
@@ -70,7 +70,7 @@ export class SidebarComponent {
     {
       name: "Repos",
       route: "deals/repos",
-      icon: "attach_money",
+      icon: "request_quote",
       children: [],
       active: true,
       sidebar: this.sidebar,
@@ -79,7 +79,7 @@ export class SidebarComponent {
     {
       name: "Interbank",
       route: "deals/iams",
-      icon: "attach_money",
+      icon: "apartment",
       children: [],
       active: true,
       sidebar: this.sidebar,
@@ -88,7 +88,7 @@ export class SidebarComponent {
     {
       name: "Mock Data",
       route: "deals/seed",
-      icon: "cogs",
+      icon: "file_copy",
       children: [],
       active: true,
       sidebar: this.sidebar,

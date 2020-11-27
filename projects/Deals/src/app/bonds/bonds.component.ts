@@ -33,6 +33,8 @@ import {
 import { FormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { BONDS_DEALS_FIELDNAMES } from "../common/fieldnames";
 
 @Component({
   selector: "app-bonds",
@@ -266,6 +268,25 @@ export class BondsComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
+      }
+    });
+  }
+
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export Bond Deals",
+        Criteria: null,
+        FieldsNames: BONDS_DEALS_FIELDNAMES,
+      },
+      width: "40%",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this._bondService
+          .Download(this.searchCriteria, result, "Bonds");
+
       }
     });
   }

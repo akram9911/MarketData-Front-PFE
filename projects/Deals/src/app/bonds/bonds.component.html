@@ -22,7 +22,7 @@
     <button
       mat-fab
       class="add-button"
-      [matMenuTriggerFor]="menu"
+      (click)="Export()"
       matTooltip="Export"
     >
       <mat-menu #menu="matMenu">

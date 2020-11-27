@@ -12,7 +12,7 @@ import { catchError, map, publishReplay, refCount } from "rxjs/operators";
 import { DatePipe } from "@angular/common";
 import { IModel } from "../models/model";
 import { environment } from "src/environments/environment";
-import { Attachment } from 'projects/QuantitativeResearch/src/app/attachment/models/attachment.model';
+import { Attachment } from "projects/QuantitativeResearch/src/app/attachment/models/attachment.model";
 
 @Injectable()
 export class ApiService<T extends IModel> {
@@ -56,14 +56,12 @@ export class ApiService<T extends IModel> {
         headers: this.headers,
         params: params,
       })
-      .pipe(
-        catchError(this.formatErrors)
-      );
+      .pipe(catchError(this.formatErrors));
   }
 
-  public getAttachments(path: string): Observable < Blob > {  
-    return this.http.get(`${this.api_url}${path}`, {  
-        responseType: 'blob'  
+  public getAttachments(path: string): Observable<Blob> {
+    return this.http.get(`${this.api_url}${path}`, {
+      responseType: "blob",
     });
   }
   protected getBy(
@@ -72,7 +70,7 @@ export class ApiService<T extends IModel> {
     params: HttpParams = new HttpParams()
   ): Observable<T> {
     return this.http
-      .get<T>(`${this.api_url}${path1 +"&"+ path2}`, {
+      .get<T>(`${this.api_url}${path1 + "&" + path2}`, {
         headers: this.headers,
         params: params,
       })
@@ -88,9 +86,7 @@ export class ApiService<T extends IModel> {
         headers: this.headers,
         params: params,
       })
-      .pipe(
-        catchError(this.formatErrors)
-      );
+      .pipe(catchError(this.formatErrors));
   }
 
   list: Observable<T[]>;
@@ -105,9 +101,7 @@ export class ApiService<T extends IModel> {
           headers: this.headers,
           params: params,
         })
-        .pipe(
-          catchError(this.formatErrors)
-        );
+        .pipe(catchError(this.formatErrors));
     }
 
     return this.list;
@@ -134,9 +128,7 @@ export class ApiService<T extends IModel> {
         headers: this.headers,
         params: params,
       })
-      .pipe(
-        catchError(this.formatErrors)
-      );
+      .pipe(catchError(this.formatErrors));
   }
 
   protected put(
@@ -168,10 +160,13 @@ export class ApiService<T extends IModel> {
 
   postAttachments(path: string, data: FormData): Observable<Attachment> {
     let headers = new HttpHeaders();
-    headers.append('Content-Type', 'application/json');
+    headers.append("Content-Type", "application/json");
     const httpOptions = { headers: headers };
-    return this.http.post<Attachment>(`${this.api_url}${path}`,
-      data, httpOptions);
+    return this.http.post<Attachment>(
+      `${this.api_url}${path}`,
+      data,
+      httpOptions
+    );
   }
 
   protected postAny<ST>(
@@ -206,9 +201,7 @@ export class ApiService<T extends IModel> {
         headers: this.headers,
         params,
       })
-      .pipe(
-        catchError(this.formatErrors)
-      );
+      .pipe(catchError(this.formatErrors));
   }
 
   protected postPagedList(
@@ -246,9 +239,7 @@ export class ApiService<T extends IModel> {
         headers: this.headers,
         params: params,
       })
-      .pipe(
-        catchError(this.formatErrors)
-      );
+      .pipe(catchError(this.formatErrors));
   }
 
   protected search(
@@ -260,12 +251,8 @@ export class ApiService<T extends IModel> {
         headers: this.headers,
         params: params,
       })
-      .pipe(
-        catchError(this.formatErrors)
-      );
+      .pipe(catchError(this.formatErrors));
   }
-
-
 
   protected SearchPost<ST>(
     path: string,
@@ -273,12 +260,37 @@ export class ApiService<T extends IModel> {
     params = {}
   ): Observable<HttpResponse<T[]>> {
     return this.http
-    .post<T[]>(`${this.api_url}${path}`,JSON.stringify(body),{
-      observe: "response",
-      headers: this.headers,
-      params,
-    }).pipe(
-      catchError(this.formatErrors)
-    );
+      .post<T[]>(`${this.api_url}${path}`, JSON.stringify(body), {
+        observe: "response",
+        headers: this.headers,
+        params,
+      })
+      .pipe(catchError(this.formatErrors));
+  }
+
+  protected download(
+    path: string,
+    filename,
+    body: object = {},
+    params = {}
+  ) {
+    return this.http
+      .post(`${this.api_url}${path}`, JSON.stringify(body), {
+        headers: this.headers,
+        responseType : 'blob' as 'json' ,
+        params,
+      })
+      .pipe(catchError(this.formatErrors)).subscribe((res) => {
+        let binaryData = [];
+        binaryData.push(res);
+        let downloadLink = document.createElement("a");
+        downloadLink.href = window.URL.createObjectURL(
+          new Blob(binaryData, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+        );
+        if (filename)
+                downloadLink.setAttribute('download', filename);
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+      });
   }
 }

@@ -1,0 +1,21 @@
+<h1 mat-dialog-title>Export {{ data.Title }}</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <h5>Select Fields</h5>
+
+  <mat-checkbox
+    *ngFor="let field of selectedFields; let i = index"
+    [(ngModel)]="field.IsChecked"
+    [value]="field.FieldName"
+    class="field-checkbox"
+    >{{ field.Label }}</mat-checkbox
+  >
+  <mat-divider></mat-divider>
+  <br>
+  <div mat-dialog-actions align="end">
+    <button mat-button (click)="submit()" tabindex="-1">
+      <mat-icon>cloud_download</mat-icon> Export
+    </button>
+    <button mat-button tabindex="-1">Cancel</button>
+  </div>
+</div>

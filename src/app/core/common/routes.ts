@@ -31,6 +31,7 @@ export const api_auditId_suffix: string = "AuditId/";
 export const api_count_suffix: string = "Count";
 export const api_search_suffix: string = "Search/";
 export const api_AllStatus_suffix: string = "All/";
+export const api_download_suffix: string = "Download/";
 
 
 export const api_token_prefix:string = "/token"
