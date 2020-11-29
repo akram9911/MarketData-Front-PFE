@@ -11,6 +11,8 @@ import { AuditComponent } from './dialogs/audit/audit.component';
 import { DeleteComponent } from './dialogs/delete/delete.component';
 import { AddComponent } from './dialogs/add/add.component';
 import { takeUntil } from 'rxjs/operators';
+import { AuthenticationService } from 'src/app/auth/services/authentication.service';
+import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
 
 @Component({
   selector: 'app-documentation-tags',
@@ -20,13 +22,15 @@ import { takeUntil } from 'rxjs/operators';
 export class DocumentationTagsComponent extends BasicCRUDComponent {
 
   tags: Tag[] = [];
+  isAdmin : SecurityClaim;
 
   constructor(
     private _tagService: TagService,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
-    private snackbarService: MatSnackBar
+    private snackbarService: MatSnackBar,
+    private _authService: AuthenticationService,
   ) {
     super(dialog, _sss, _title, snackbarService);
     this.title = "Documentation Tags";
@@ -41,6 +45,8 @@ export class DocumentationTagsComponent extends BasicCRUDComponent {
   }
 
   getAll() {
+    this.isAdmin = this._authService.currentUserValue.claims
+    .filter( c => c.ClaimProject.Name == "platformdocs" && c.ClaimOperation.Name === "update")[0];
     super.getAll();
     this.isLoadingResults = true;
     this._tagService.GetAll()

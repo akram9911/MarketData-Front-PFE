@@ -14,6 +14,8 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
 import { takeUntil } from "rxjs/operators";
+import { AuthenticationService } from 'src/app/auth/services/authentication.service';
+import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
 
 @Component({
   selector: "app-documentation-categories",
@@ -22,13 +24,16 @@ import { takeUntil } from "rxjs/operators";
 })
 export class DocumentationCategoriesComponent extends BasicCRUDComponent {
   categories: Category[] = [];
-
+  claims:SecurityClaim[];
+  isAdmin : SecurityClaim;
+  currentUser:any;
   constructor(
     private _categoryService: CategoryService,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
-    private snackbarService: MatSnackBar
+    private snackbarService: MatSnackBar,
+    private _authService: AuthenticationService,
   ) {
     super(dialog, _sss, _title, snackbarService);
     this.title = "Documentation Categories";
@@ -43,6 +48,8 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
   }
 
   getAll() {
+    this.isAdmin = this._authService.currentUserValue.claims
+    .filter( c => c.ClaimProject.Name == "platformdocs" && c.ClaimOperation.Name === "update")[0];
     super.getAll();
     this._categoryService
       .GetAll()
@@ -75,7 +82,7 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
       },
       EditComponent,
       (result: DialogResponse) => {
-        if (result.status === DialogResponseStatus.Success) {
+        if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
         }
       }
@@ -94,7 +101,7 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
       },
       AuditComponent,
       (result: DialogResponse) => {
-        if (result.status === DialogResponseStatus.Success) {
+        if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
         }
       },
@@ -114,7 +121,7 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
       },
       DeleteComponent,
       (result: DialogResponse) => {
-        if (result.status === DialogResponseStatus.Success) {
+        if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
         }
       }
@@ -125,7 +132,7 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
       { title: this.title },
       AddComponent,
       (result: DialogResponse) => {
-        if (result.status === DialogResponseStatus.Success) {
+        if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
         }
       }
