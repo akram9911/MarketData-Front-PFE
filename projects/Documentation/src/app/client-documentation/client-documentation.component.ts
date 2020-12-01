@@ -23,6 +23,8 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { takeUntil } from 'rxjs/operators';
 import {Document} from './models/document.model';
+import { AuthenticationService } from 'src/app/auth/services/authentication.service';
+import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
 
 @Component({
   selector: "app-client-documentation",
@@ -54,6 +56,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
    * check if document is draft
    */
   isDraft: boolean = false;
+  isAdmin : SecurityClaim;
 
   constructor(
     private dialog: MatDialog,
@@ -61,7 +64,8 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
     private _title: Title,
     private snackbarService: MatSnackBar,
     private categoryService: CategoryService,
-    private documentService: DocumentService
+    private documentService: DocumentService,
+    private _authService: AuthenticationService,
   ) {
     super(dialog, _sss, _title, snackbarService);
     this.title = "Documentation";
@@ -75,6 +79,8 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
   }
 
   fillLists(): void {
+    this.isAdmin = this._authService.currentUserValue.claims
+    .filter( c => c.ClaimProject.Name == "platformdocs" && c.ClaimOperation.Name === "update")[0];
     this.categoryService.GetAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe(

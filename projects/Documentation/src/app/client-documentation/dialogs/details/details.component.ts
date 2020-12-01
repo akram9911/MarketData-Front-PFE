@@ -17,6 +17,8 @@ import {
   saveAs as importedSaveAs  
 } from "file-saver";
 import { AttachmentService } from '../../services/attachment.service';
+import { AuthenticationService } from 'src/app/auth/services/authentication.service';
+import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
 export interface MathContents {
   latex?: string;
   mathmls?: string[];
@@ -51,6 +53,8 @@ export class DetailsComponent implements OnInit {
   currentContent: string;
   currentVersion: string;
   editorLoading: boolean = true;
+  isAdmin : SecurityClaim;
+  
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -58,7 +62,8 @@ export class DetailsComponent implements OnInit {
     private attachmentService: AttachmentService,
     private _dialogService: MatDialog,
     private fb: FormBuilder,
-    private _snackBar: MatSnackBar
+    private _snackBar: MatSnackBar,
+    private _authService: AuthenticationService,
   ) { }
 
   ngOnInit() {
@@ -119,6 +124,8 @@ export class DetailsComponent implements OnInit {
   }
 
   initForm(): void {
+    this.isAdmin = this._authService.currentUserValue.claims
+    .filter( c => c.ClaimProject.Name == "platformdocs" && c.ClaimOperation.Name === "update")[0];
     this.detailstForm = this.fb.group({
       content: [""],
       selectedContent: ["", [Validators.required]],

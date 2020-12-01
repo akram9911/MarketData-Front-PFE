@@ -3,7 +3,7 @@
 <div *ngIf="document != null">
   <div mat-dialog-title>
     <h1>
-      <button mat-icon-button [matMenuTriggerFor]="documentActions" class="actions-menu">
+      <button mat-icon-button *ngIf ="isAdmin" [matMenuTriggerFor]="documentActions" class="actions-menu">
         <mat-icon>more_vert</mat-icon>
       </button>
       <mat-menu #documentActions="matMenu">
@@ -79,7 +79,7 @@
                     [init]="tinyConfig" (onInit)="editorLoading = false" formControlName="selectedContent">
                   </editor>
                 </div>
-                <div class="restoreVersionButton">
+                <div *ngIf ="isAdmin" class="restoreVersionButton">
                   <button class="buttonBgColor" mat-flat-button cdkFocusInitial form="detailstForm" type="submit">
                     Restore this version
                   </button>

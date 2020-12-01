@@ -6,31 +6,38 @@ import { DocumentationTagsComponent } from './documentation-tags/documentation-t
 import { ClientDocumentationComponent } from './client-documentation/client-documentation.component';
 import { DocumentationCategoriesComponent } from './documentation-categories/documentation-categories.component';
 import { DocumentationVersionComponent } from './documentation-version/documentation-version.component';
+import { AuthGuard } from 'src/app/auth/_helpers/auth.guard';
 
 const routes: Routes = [
   {
     path: "documentation",
     component: HomeComponent,
+    canActivate: [AuthGuard]
   },
   {
     path: "documentation-sidebar",
     component: SidebarComponent,
+    canActivate: [AuthGuard]
   },
   {
     path: "documentation/docs",
     component: ClientDocumentationComponent,
+    canActivate: [AuthGuard]
   },
   {
     path: "documentation/categories",
     component: DocumentationCategoriesComponent,
+    canActivate: [AuthGuard]
   },
   {
     path: "documentation/tags",
     component: DocumentationTagsComponent,
+    canActivate: [AuthGuard]
   },
   {
     path: "documentation/version",
     component: DocumentationVersionComponent,
+    canActivate: [AuthGuard]
   },
 ];
 
