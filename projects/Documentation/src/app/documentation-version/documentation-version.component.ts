@@ -14,6 +14,8 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
 import { takeUntil } from "rxjs/operators";
+import { AuthenticationService } from 'src/app/auth/services/authentication.service';
+import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
 
 
 @Component({
@@ -23,13 +25,15 @@ import { takeUntil } from "rxjs/operators";
 })
 export class DocumentationVersionComponent extends BasicCRUDComponent {
   categories: Version[] = [];
-
+  isAdmin : SecurityClaim;
+  
   constructor(
     private _versionService: VersionService,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
-    private snackbarService: MatSnackBar
+    private snackbarService: MatSnackBar,
+    private _authService: AuthenticationService,
   ) {
     super(dialog, _sss, _title, snackbarService);
     this.title = "Documentation Versions";
@@ -44,6 +48,8 @@ export class DocumentationVersionComponent extends BasicCRUDComponent {
   }
 
   getAll() {
+    this.isAdmin = this._authService.currentUserValue.claims
+    .filter( c => c.ClaimProject.Name == "platformdocs" && c.ClaimOperation.Name === "update")[0];
     super.getAll();
     this.isLoadingResults = true;
     this._versionService

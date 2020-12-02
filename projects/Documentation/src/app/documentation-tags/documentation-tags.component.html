@@ -43,7 +43,7 @@
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
-    <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
+    <button  *ngIf ="isAdmin" mat-fab class="add-button" matTooltip="Add" (click)="Add()">
       <mat-icon>add</mat-icon>
     </button>
     &nbsp;
@@ -86,7 +86,7 @@
       <ng-container matColumnDef="Operations">
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
-          <div class="desktop-operations">
+          <div class="desktop-operations" *ngIf ="isAdmin">
             <button
               matTooltip="Auditer"
               mat-icon-button

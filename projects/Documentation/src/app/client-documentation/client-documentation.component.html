@@ -11,7 +11,7 @@
 
   <div class="head-banner"></div>
   <div class="actions-banner">
-    <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
+    <button *ngIf ="isAdmin" mat-fab class="add-button" matTooltip="Add" (click)="Add()">
       <mat-icon>add</mat-icon>
     </button>
     &nbsp;

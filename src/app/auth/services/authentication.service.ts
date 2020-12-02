@@ -70,6 +70,7 @@ export class AuthenticationService {
     this.cookieService.remove('PlatformWebHelpRefenceData',options);
     this.cookieService.remove('PlatformWebHelpSecurity',options);
     this.cookieService.remove('PlatformWebHelpDeals',options);
+    this.cookieService.remove('PlatformWebHelpPlatformDocs',options);
 
     this.cookieService.removeAll();
 
