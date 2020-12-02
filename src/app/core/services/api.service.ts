@@ -268,29 +268,28 @@ export class ApiService<T extends IModel> {
       .pipe(catchError(this.formatErrors));
   }
 
-  protected download(
-    path: string,
-    filename,
-    body: object = {},
-    params = {}
-  ) {
+  protected download(path: string, filename, body: object = {}, params = {}) {
     return this.http
       .post(`${this.api_url}${path}`, JSON.stringify(body), {
         headers: this.headers,
-        responseType : 'blob' as 'json' ,
+        responseType: "blob" as "json",
         params,
       })
-      .pipe(catchError(this.formatErrors)).subscribe((res) => {
+      .pipe(catchError(this.formatErrors))
+      .subscribe((res) => {
         let binaryData = [];
         binaryData.push(res);
         let downloadLink = document.createElement("a");
         downloadLink.href = window.URL.createObjectURL(
-          new Blob(binaryData, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+          new Blob(binaryData, {
+            type:
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          })
         );
-        if (filename)
-                downloadLink.setAttribute('download', filename);
+        if (filename) downloadLink.setAttribute("download", filename);
         document.body.appendChild(downloadLink);
         downloadLink.click();
+        return true;
       });
   }
 }

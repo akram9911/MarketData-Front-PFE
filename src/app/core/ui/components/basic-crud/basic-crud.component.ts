@@ -53,6 +53,10 @@ export class BasicCRUDComponent
    */
   isEmptyResults: boolean = false;
   /**
+   * Spinner Export boolean flag
+   */
+  downloadLoading: boolean = false;
+  /**
    * Displayed columns in the MAT Table
    */
   displayedColumns: string[] = [];
@@ -117,8 +121,7 @@ export class BasicCRUDComponent
     }
   };
 
-
-  SEARCH_CONTRAINT
+  SEARCH_CONTRAINT;
 
   /**
    * Component Constructor
@@ -172,25 +175,26 @@ export class BasicCRUDComponent
     this.isLoadingResults = true;
   }
 
-
-  applySearchCriteria(event?: PageEvent, firstCallIndex = null){
+  applySearchCriteria(event?: PageEvent, firstCallIndex = null) {
     this.isLoadingResults = true;
-    if(firstCallIndex != null){
+    if (firstCallIndex != null) {
       this.paginator.pageIndex = 0;
     }
-    if (event != null) { this.pageSize = event.pageSize; }
+    if (event != null) {
+      this.pageSize = event.pageSize;
+    }
   }
 
-  pagination(event?: PageEvent){
-    if(this.SEARCH_CONTRAINT()){
-      console.log("SEARCH")
+  pagination(event?: PageEvent) {
+    if (this.SEARCH_CONTRAINT()) {
+      console.log("SEARCH");
       this.applySearchCriteria(event);
-    }else{
+    } else {
       if (this.IsPagedComponent) {
-        console.log("PAGED LIST")
+        console.log("PAGED LIST");
         this.getPagedList(event);
       } else {
-        console.log("All")
+        console.log("All");
         this.getAll();
       }
     }

@@ -284,9 +284,8 @@ export class BondsComponent extends BasicCRUDComponent {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
-        this._bondService
-          .Download(this.searchCriteria, result, "Bonds");
-
+        this.downloadLoading = true;
+        this.downloadLoading = !this._bondService.Download(this.searchCriteria, result, "Bonds");
       }
     });
   }
