@@ -21,6 +21,8 @@ export class FieldGroup {
   FieldNames: Field[] = [];
 }
 
+export const FIELDSNAMELIST_SUFFIX = "FielsNameList";
+
 @Component({
   selector: "app-export-dialog",
   templateUrl: "./export-dialog.component.html",
@@ -51,4 +53,9 @@ export class ExportDialogComponent implements OnInit {
       return obj;
     }));
   }
+
+  onNoClick(): void {
+    this.dialogRef.close();
+  }
+
 }

@@ -40,7 +40,7 @@
         </mat-form-field>
       </div>
       <div class="row" *ngIf="advancedSearch">
-        <mat-form-field class="col-6">
+        <mat-form-field class="col">
           <mat-select
             placeholder="Deal Status"
             [(ngModel)]="searchCriteria.DealStatus"
@@ -52,7 +52,7 @@
             }}</mat-option>
           </mat-select>
         </mat-form-field>
-        <mat-form-field class="col-6">
+        <mat-form-field class="col">
           <input
             type="text"
             name="CounterParty"
@@ -72,9 +72,7 @@
           </mat-autocomplete>
           <mat-icon matSuffix (click)="resetCounterparties()">clear</mat-icon>
         </mat-form-field>
-      </div>
-      <div class="row" *ngIf="advancedSearch">
-        <mat-form-field class="col-6">
+        <mat-form-field class="col">
           <input
             type="text"
             name="Folder"
@@ -94,7 +92,7 @@
           </mat-autocomplete>
           <mat-icon matSuffix (click)="resetFolders()">clear</mat-icon>
         </mat-form-field>
-        <mat-form-field class="col-6">
+        <mat-form-field class="col">
           <input
             type="text"
             name="User"

@@ -18,11 +18,10 @@
     </div>
   </div>
   <mat-divider></mat-divider>
-  <br />
-  <div mat-dialog-actions align="end">
-    <button mat-button (click)="submit()" tabindex="-1">
+  <div mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-flat-button (click)="submit()" tabindex="-1" color="primary" cdkFocusInitial>
       <mat-icon>cloud_download</mat-icon> Export
     </button>
-    <button mat-button tabindex="-1">Cancel</button>
+    <button mat-button tabindex="-1" (click)="onNoClick()">Cancel</button>
   </div>
 </div>

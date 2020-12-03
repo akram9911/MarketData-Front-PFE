@@ -49,4 +49,12 @@ export class RepoService extends ApiService<RepoDeal> {
   {
     return super.get(Routes.api_repoDeal_prefix + Routes.api_Kplus_suffix + KplusId);
   }
+
+  public Download(obj : any, filename : string) {
+    return super.download(
+      Routes.api_repoDeal_prefix + CommonRoutes.api_download_suffix,
+      filename,
+      obj,
+    );
+  }
 }

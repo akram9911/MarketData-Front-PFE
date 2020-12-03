@@ -27,6 +27,8 @@ import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
+import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { REPO_DEALS_FIELDNAMES } from "../common/fieldnames";
 
 @Component({
   selector: "app-repos",
@@ -203,6 +205,29 @@ export class ReposComponent extends BasicCRUDComponent {
           }
         );
     }
+  }
+
+
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export Repo Deals",
+        FieldGroups : [{
+          Label : "Repo Deals",
+          GroupName : FIELDSNAMELIST_SUFFIX,
+          FieldNames : REPO_DEALS_FIELDNAMES
+        }]
+      },
+      width: "40%",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        let model = Object.assign({}, this.searchCriteria, ...result)
+        this.downloadLoading = !this._repoService.Download(model, "Repos.xlsx");
+      }
+    });
   }
 
   /**

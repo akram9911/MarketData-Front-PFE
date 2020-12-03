@@ -34,6 +34,8 @@ import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { Title } from "@angular/platform-browser";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { FXSPOT_DEALS_FIELDNAMES } from "../common/fieldnames";
 
 @Component({
   selector: "app-fxspots",
@@ -261,6 +263,28 @@ export class FxspotsComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
+      }
+    });
+  }
+
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export FxSopt Deals",
+        FieldGroups : [{
+          Label : "FxSopt Deals",
+          GroupName : FIELDSNAMELIST_SUFFIX,
+          FieldNames : FXSPOT_DEALS_FIELDNAMES
+        }]
+      },
+      width: "40%",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        let model = Object.assign({}, this.searchCriteria, ...result)
+        this.downloadLoading = !this._fxSpotService.Download(model, "FxSpots.xlsx");
       }
     });
   }

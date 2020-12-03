@@ -20,26 +20,7 @@
         <mat-icon>search</mat-icon>
       </button>
       &nbsp;
-      <button
-        mat-fab
-        class="add-button"
-        [matMenuTriggerFor]="menu"
-        matTooltip="Export"
-      >
-        <mat-menu #menu="matMenu">
-          <button
-            mat-menu-item
-            (click)="exporter.exportTable(exportTypes.XLSX, { fileName: 'iams' })"
-          >
-            <i class="fa fa-file-excel"></i> Excel
-          </button>
-          <button
-            mat-menu-item
-            (click)="exporter.exportTable(exportTypes.CSV, { fileName: 'iams' })"
-          >
-            <i class="fa fa-file-csv"></i> CSV
-          </button>
-        </mat-menu>
+      <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
         <mat-icon>cloud_download</mat-icon>
       </button>
       &nbsp;
@@ -61,7 +42,7 @@
         </div>
         <div class="row" *ngIf="advancedSearch">
 
-          <mat-form-field class="col-6">
+          <mat-form-field class="col">
             <mat-select
               placeholder="Currency"
               [(ngModel)]="searchCriteria.Currency"
@@ -73,7 +54,7 @@
               }}</mat-option>
             </mat-select>
           </mat-form-field>
-          <mat-form-field class="col-6">
+          <mat-form-field class="col">
             <mat-select
               placeholder="Deal Status"
               [(ngModel)]="searchCriteria.DealStatus"
@@ -85,10 +66,7 @@
               }}</mat-option>
             </mat-select>
           </mat-form-field>
-
-        </div>
-        <div class="row" *ngIf="advancedSearch">
-          <mat-form-field class="col-6">
+          <mat-form-field class="col">
             <input type="text" name="Folder" placeholder="Folder" aria-label="Number" matInput [formControl]="searchFolderControl" [matAutocomplete]="autoFolder" [(ngModel)]="searchCriteria.Folder">
             <mat-autocomplete #autoFolder="matAutocomplete">
               <mat-option *ngFor="let c of filteredFolders | async" [value]="c.ShortName">{{
@@ -97,7 +75,7 @@
             </mat-autocomplete>
             <mat-icon matSuffix (click)="resetFolders()">clear</mat-icon>
         </mat-form-field>
-        <mat-form-field class="col-6">
+        <mat-form-field class="col">
           <input type="text" name="User" placeholder="User" aria-label="Number" matInput [formControl]="searchUserControl" [matAutocomplete]="autoUser" [(ngModel)]="searchCriteria.User">
             <mat-autocomplete #autoUser="matAutocomplete">
               <mat-option *ngFor="let c of filteredUsers | async" [value]="c.Name">{{

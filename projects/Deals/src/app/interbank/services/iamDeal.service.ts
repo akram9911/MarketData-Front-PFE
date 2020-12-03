@@ -49,4 +49,12 @@ export class IamDealService extends ApiService<IamDeal> {
   {
     return super.get(Routes.api_iamDeal_prefix + Routes.api_Kplus_suffix + KplusId);
   }
+
+  public Download(obj : any, filename : string) {
+    return super.download(
+      Routes.api_iamDeal_prefix + CommonRoutes.api_download_suffix,
+      filename,
+      obj,
+    );
+  }
 }

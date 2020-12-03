@@ -33,7 +33,7 @@ import {
 import { FormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
-import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { BONDS_DEALS_FIELDNAMES } from "../common/fieldnames";
 
 @Component({
@@ -276,8 +276,11 @@ export class BondsComponent extends BasicCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Bond Deals",
-        Criteria: null,
-        FieldGroups : []
+        FieldGroups : [{
+          Label : "Bond Deals",
+          GroupName : FIELDSNAMELIST_SUFFIX,
+          FieldNames : BONDS_DEALS_FIELDNAMES
+        }]
       },
       width: "40%",
     });
@@ -285,7 +288,8 @@ export class BondsComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        this.downloadLoading = !this._bondService.Download(this.searchCriteria, result, "Bonds.xlsx");
+        let model = Object.assign({}, this.searchCriteria, ...result)
+        this.downloadLoading = !this._bondService.Download(model, "Bonds.xlsx");
       }
     });
   }

@@ -37,7 +37,7 @@ import { startWith, map, takeUntil } from "rxjs/operators";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
 import { bondCriteria } from "../bonds/models/bondCriteria.model";
-import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { EQUITIES_DEALS_FIELDNAMES } from "../common/fieldnames";
 @Component({
   selector: "app-equity",
@@ -280,8 +280,11 @@ export class EquityComponent extends BasicCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Equity Deals",
-        Criteria: null,
-        FieldsNames: EQUITIES_DEALS_FIELDNAMES,
+        FieldGroups : [{
+          Label : "Equity Deals",
+          GroupName : FIELDSNAMELIST_SUFFIX,
+          FieldNames : EQUITIES_DEALS_FIELDNAMES
+        }]
       },
       width: "40%",
     });
@@ -289,7 +292,8 @@ export class EquityComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        this.downloadLoading = !this._equityService.Download(this.searchCriteria, result, "Equities.xlsx");
+        let model = Object.assign({}, this.searchCriteria, ...result)
+        this.downloadLoading = !this._equityService.Download(model, "Equities.xlsx");
       }
     });
   }

@@ -255,7 +255,6 @@ export class SwapsComponent extends BasicCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Swap Deals",
-        Criteria: null,
         FieldGroups : [{
           Label : "Swap Deals",
           GroupName : "SwapDealFieldsNameList",

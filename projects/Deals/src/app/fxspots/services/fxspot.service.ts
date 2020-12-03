@@ -49,4 +49,12 @@ export class FxSpotService extends ApiService<FxSpot> {
   {
     return super.get(Routes.api_fxspot_prefix + Routes.api_Kplus_suffix + KplusId);
   }
+
+  public Download(obj : any, filename : string) {
+    return super.download(
+      Routes.api_fxspot_prefix + CommonRoutes.api_download_suffix,
+      filename,
+      obj,
+    );
+  }
 }

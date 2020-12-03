@@ -49,4 +49,12 @@ export class FxForwardService extends ApiService<FxForward> {
   {
     return super.get(Routes.api_fxforword_prefix + Routes.api_Kplus_suffix + KplusId);
   }
+
+  public Download(obj : any, filename : string) {
+    return super.download(
+      Routes.api_fxforword_prefix + CommonRoutes.api_download_suffix,
+      filename,
+      obj,
+    );
+  }
 }

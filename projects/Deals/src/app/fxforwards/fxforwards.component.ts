@@ -35,6 +35,8 @@ import { startWith, map, takeUntil } from "rxjs/operators";
 import { Title } from "@angular/platform-browser";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { equityCriteria } from "../equity/models/equityCriteria.model";
+import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { FXFORWARDS_DEALS_FIELDNAMES } from "../common/fieldnames";
 
 @Component({
   selector: "app-fxforwards",
@@ -264,6 +266,28 @@ export class FxforwardsComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
+      }
+    });
+  }
+
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export FXForward Deals",
+        FieldGroups : [{
+          Label : "FxForward Deals",
+          GroupName : FIELDSNAMELIST_SUFFIX,
+          FieldNames : FXFORWARDS_DEALS_FIELDNAMES
+        }]
+      },
+      width: "40%",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        let model = Object.assign({}, this.searchCriteria, ...result)
+        this.downloadLoading = !this._fxforwardService.Download(model, "FxForwards.xlsx");
       }
     });
   }

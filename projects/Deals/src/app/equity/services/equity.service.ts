@@ -50,11 +50,11 @@ export class EquityService extends ApiService<Equity> {
     return super.count(Routes.api_equity_prefix + Routes.api_count_suffix);
   }
 
-  public Download(criteria: equityCriteria, fields: string[], filename : string) {
+  public Download(obj : any, filename : string) {
     return super.download(
-      Routes.api_bond_prefix + CommonRoutes.api_download_suffix,
+      Routes.api_equity_prefix + CommonRoutes.api_download_suffix,
       filename,
-      { ...criteria, FielsNameList: fields },
+      obj,
     );
   }
 }
