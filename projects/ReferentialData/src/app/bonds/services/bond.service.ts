@@ -86,4 +86,12 @@ export class BondService extends ApiService<Bond> {
   public AutoCompleteISIN(query : string) : Observable<string[]>{
     return super.getAnyList<string>(Routes.api_bond_prefix+'AutoComplete?isin=' + query)
   }
+
+  public Download(obj : any, filename : string) {
+    return super.download(
+      Routes.api_bond_prefix + CommonRoutes.api_download_suffix,
+      filename,
+      obj,
+    );
+  }
 }

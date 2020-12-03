@@ -40,6 +40,8 @@ import { FormControl } from "@angular/forms";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { BONDS_FIELDNAMES } from "../common/fieldnames";
 
 @Component({
   selector: "app-bonds",
@@ -283,5 +285,27 @@ export class BondsComponent extends BasicCRUDComponent {
       },
       "80%"
     );
+  }
+
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export Bonds",
+        FieldGroups : [{
+          Label : "Bonds",
+          GroupName : "-",
+          FieldNames : BONDS_FIELDNAMES
+        }]
+      },
+      width: "80%",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        let model = Object.assign({}, this.searchCriteria, ...result)
+        this.downloadLoading = !this._bondService.Download(model, "Bonds.xlsx");
+      }
+    });
   }
 }

@@ -23,28 +23,7 @@
     <button mat-fab class="add-button" matTooltip="Refresh" (click)="pagination(null)">
       <mat-icon>refresh</mat-icon></button
     >&nbsp;
-    <button
-      mat-fab
-      class="add-button"
-      [matMenuTriggerFor]="menu"
-      matTooltip="Export"
-    >
-      <mat-menu #menu="matMenu">
-        <button
-          mat-menu-item
-          (click)="
-            exporter.exportTable(exportTypes.XLSX, { fileName: 'Bonds' })
-          "
-        >
-          <i class="fa fa-file-excel"></i> Excel
-        </button>
-        <button
-          mat-menu-item
-          (click)="exporter.exportTable(exportTypes.CSV, { fileName: 'Bonds' })"
-        >
-          <i class="fa fa-file-csv"></i> CSV
-        </button>
-      </mat-menu>
+    <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
