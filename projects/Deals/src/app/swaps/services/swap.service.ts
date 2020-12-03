@@ -49,4 +49,12 @@ export class SwapDealService extends ApiService<SwapDeal> {
   {
     return super.get(Routes.api_swapDeal_prefix + Routes.api_Kplus_suffix + KplusId);
   }
+
+  public Download(obj : any, filename : string) {
+    return super.download(
+      Routes.api_bond_prefix + CommonRoutes.api_download_suffix,
+      filename,
+      obj,
+    );
+  }
 }

@@ -49,4 +49,12 @@ export class EquityService extends ApiService<Equity> {
   public Count() : Observable<number>{
     return super.count(Routes.api_equity_prefix + Routes.api_count_suffix);
   }
+
+  public Download(criteria: equityCriteria, fields: string[], filename : string) {
+    return super.download(
+      Routes.api_bond_prefix + CommonRoutes.api_download_suffix,
+      filename,
+      { ...criteria, FielsNameList: fields },
+    );
+  }
 }

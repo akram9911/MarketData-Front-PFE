@@ -1,17 +1,24 @@
-<h1 mat-dialog-title>Export {{ data.Title }}</h1>
+<h1 mat-dialog-title>{{ Config?.Title }}</h1>
 
 <div class="container-fluid" mat-dialog-content>
-  <h5>Select Fields</h5>
+  <div class="row">
+    <div *ngFor="let grp of Config.FieldGroups" class="col">
+      <h5>
+        Select Fields for : <i>{{ grp.Label }}</i>
+      </h5>
 
-  <mat-checkbox
-    *ngFor="let field of selectedFields; let i = index"
-    [(ngModel)]="field.IsChecked"
-    [value]="field.FieldName"
-    class="field-checkbox"
-    >{{ field.Label }}</mat-checkbox
-  >
+      <mat-checkbox
+        *ngFor="let field of grp.FieldNames"
+        [(ngModel)]="field.IsChecked"
+        [value]="field.FieldName"
+        color="primary"
+        class="field-checkbox"
+        >{{ field.Label }}</mat-checkbox
+      >
+    </div>
+  </div>
   <mat-divider></mat-divider>
-  <br>
+  <br />
   <div mat-dialog-actions align="end">
     <button mat-button (click)="submit()" tabindex="-1">
       <mat-icon>cloud_download</mat-icon> Export

@@ -277,7 +277,7 @@ export class BondsComponent extends BasicCRUDComponent {
       data: {
         Title: "Export Bond Deals",
         Criteria: null,
-        FieldsNames: BONDS_DEALS_FIELDNAMES,
+        FieldGroups : []
       },
       width: "40%",
     });
@@ -285,7 +285,7 @@ export class BondsComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        this.downloadLoading = !this._bondService.Download(this.searchCriteria, result, "Bonds");
+        this.downloadLoading = !this._bondService.Download(this.searchCriteria, result, "Bonds.xlsx");
       }
     });
   }

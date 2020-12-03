@@ -4,7 +4,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
 
 export class ExportDialogConfig {
   Title: string;
-  FieldsNames: Field[];
+  FieldGroups: FieldGroup[];
   Criteria: any;
   $Service: any;
 }
@@ -15,6 +15,12 @@ export class Field {
   IsChecked: boolean = false;
 }
 
+export class FieldGroup {
+  Label: string;
+  GroupName: string;
+  FieldNames: Field[] = [];
+}
+
 @Component({
   selector: "app-export-dialog",
   templateUrl: "./export-dialog.component.html",
@@ -22,6 +28,8 @@ export class Field {
 })
 export class ExportDialogComponent implements OnInit {
   selectedFields;
+  Config: ExportDialogConfig;
+  fieldGroups: FieldGroup[] = [];
   FieldsForm;
 
   constructor(
@@ -31,12 +39,16 @@ export class ExportDialogComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.selectedFields = this.data.FieldsNames;
+    this.Config = { ...this.data };
   }
 
-
   submit() {
-
-    this.dialogRef.close(this.selectedFields.filter(x => x.IsChecked  ).map(x => x.FieldName))
+    this.dialogRef.close( this.Config.FieldGroups.map((x) => {
+      let obj = {};
+      obj[x.GroupName] = x.FieldNames.filter((x) => x.IsChecked).map(
+        (x) => x.FieldName
+      );
+      return obj;
+    }));
   }
 }

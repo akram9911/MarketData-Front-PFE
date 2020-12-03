@@ -7,11 +7,10 @@
 
   <div class="download-spinner" *ngIf="downloadLoading">
     <mat-progress-spinner
-    mode="indeterminate"
-    color="primary"
-
-  ></mat-progress-spinner>
-  <b>Download in progress ...</b>
+      mode="indeterminate"
+      color="primary"
+    ></mat-progress-spinner>
+    <b>Download in progress ...</b>
   </div>
   <mat-toolbar class="head-banner-controls">
     <h3>{{ title }}</h3>
@@ -28,28 +27,7 @@
       <mat-icon>search</mat-icon>
     </button>
     &nbsp;
-    <button
-      mat-fab
-      class="add-button"
-      (click)="Export()"
-      matTooltip="Export"
-    >
-      <mat-menu #menu="matMenu">
-        <button
-          mat-menu-item
-          (click)="
-            exporter.exportTable(exportTypes.XLSX, { fileName: 'bonds' })
-          "
-        >
-          <i class="fa fa-file-excel"></i> Excel
-        </button>
-        <button
-          mat-menu-item
-          (click)="exporter.exportTable(exportTypes.CSV, { fileName: 'bonds' })"
-        >
-          <i class="fa fa-file-csv"></i> CSV
-        </button>
-      </mat-menu>
+    <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
@@ -243,7 +221,7 @@
           <mat-datepicker #ValueDateFin></mat-datepicker>
         </mat-form-field>
       </div>
-      <div class="row ">
+      <div class="row">
         <div class="col">
           <button
             mat-flat-button

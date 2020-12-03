@@ -27,6 +27,8 @@ import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { Title } from "@angular/platform-browser";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { SWAPLEG_DEALS_FIELDNAMES, SWAPSCEHDULE_DEALS_FIELDNAMES, SWAP_DEALS_FIELDNAMES } from "../common/fieldnames";
 
 @Component({
   selector: "app-swaps",
@@ -245,6 +247,39 @@ export class SwapsComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
+      }
+    });
+  }
+
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export Swap Deals",
+        Criteria: null,
+        FieldGroups : [{
+          Label : "Swap Deals",
+          GroupName : "SwapDealFieldsNameList",
+          FieldNames : SWAP_DEALS_FIELDNAMES
+        },
+        {
+          Label : "Swap Legs",
+          GroupName : "SwapLegFieldsNameList",
+          FieldNames : SWAPLEG_DEALS_FIELDNAMES
+        },
+        {
+          Label : "Swap Schedule",
+          GroupName : "SwapScheduleFieldsNameList",
+          FieldNames : SWAPSCEHDULE_DEALS_FIELDNAMES
+        }]
+      },
+      width: "80%",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        let model = Object.assign({}, this.searchCriteria, ...result)
+        this.downloadLoading = true;
+        this.downloadLoading = !this._swapDealService.Download(model, "Swaps.xlsx");
       }
     });
   }
