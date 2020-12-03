@@ -35,6 +35,7 @@ import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { BONDS_DEALS_FIELDNAMES } from "../common/fieldnames";
+import { DEAL_STATUS_ICONS } from "../common/icons";
 
 @Component({
   selector: "app-bonds",
@@ -60,6 +61,8 @@ export class BondsComponent extends BasicCRUDComponent {
   folders: Folder[] = [];
   users: User[] = [];
   counterParties: CounterParty[] = [];
+
+  dealStatusIconsMap = DEAL_STATUS_ICONS;
 
   /**
    *  Bond Component Constructor
@@ -90,6 +93,7 @@ export class BondsComponent extends BasicCRUDComponent {
       "Price",
       "ValueDate",
       "TradeDate",
+      "DealStatus.ShortName",
       "Operations",
     ];
     this.searchCriteria = new bondCriteria();

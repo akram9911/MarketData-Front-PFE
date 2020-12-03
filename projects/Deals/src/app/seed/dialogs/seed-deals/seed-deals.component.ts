@@ -58,6 +58,8 @@ export class SeedDealsComponent implements OnInit, OnDestroy {
   users: User[] = [];
   counterParties: CounterParty[] = [];
 
+  saveToDBFlag = true;
+
   private _destroyed$ = new Subject();
 
   constructor(

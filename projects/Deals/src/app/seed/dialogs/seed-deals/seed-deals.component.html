@@ -1,4 +1,9 @@
-<h1 mat-dialog-title>Mock Data - {{data.title}}</h1>
+<h1 mat-dialog-title class="seed-title">
+  Mock Data - {{ data.title }}
+  <mat-slide-toggle color="primary" class="seed-toggle" [(ngModel)]="saveToDBFlag"
+    >Save to Database</mat-slide-toggle
+  >
+</h1>
 
 <mat-spinner
   mode="indeterminate"
@@ -14,31 +19,52 @@
   <form [formGroup]="seedForm" (ngSubmit)="submit()" id="seedForm">
     <div class="row">
       <div class="col">
-        <mat-form-field appearance="outline" *ngIf="seedForm.controls['BondCount'] != null">
+        <mat-form-field
+          appearance="outline"
+          *ngIf="seedForm.controls['BondCount'] != null"
+        >
           <mat-label>Bond Count</mat-label>
           <input matInput formControlName="BondCount" type="number" />
         </mat-form-field>
-        <mat-form-field appearance="outline" *ngIf="seedForm.controls['FxSpotCount'] != null">
+        <mat-form-field
+          appearance="outline"
+          *ngIf="seedForm.controls['FxSpotCount'] != null"
+        >
           <mat-label>FxSpot Count</mat-label>
           <input matInput formControlName="FxSpotCount" type="number" />
         </mat-form-field>
-        <mat-form-field appearance="outline" *ngIf="seedForm.controls['EquityCount'] != null">
+        <mat-form-field
+          appearance="outline"
+          *ngIf="seedForm.controls['EquityCount'] != null"
+        >
           <mat-label>Equity Count</mat-label>
           <input matInput formControlName="EquityCount" type="number" />
         </mat-form-field>
-        <mat-form-field appearance="outline" *ngIf="seedForm.controls['FxForwardCount'] != null">
+        <mat-form-field
+          appearance="outline"
+          *ngIf="seedForm.controls['FxForwardCount'] != null"
+        >
           <mat-label>FxForward Count</mat-label>
           <input matInput formControlName="FxForwardCount" type="number" />
         </mat-form-field>
-        <mat-form-field appearance="outline" *ngIf="seedForm.controls['SwapCount'] != null">
+        <mat-form-field
+          appearance="outline"
+          *ngIf="seedForm.controls['SwapCount'] != null"
+        >
           <mat-label>Swap Count</mat-label>
           <input matInput formControlName="SwapCount" type="number" />
         </mat-form-field>
-        <mat-form-field appearance="outline" *ngIf="seedForm.controls['RepoCount'] != null">
+        <mat-form-field
+          appearance="outline"
+          *ngIf="seedForm.controls['RepoCount'] != null"
+        >
           <mat-label>Repo Count</mat-label>
           <input matInput formControlName="RepoCount" type="number" />
         </mat-form-field>
-        <mat-form-field appearance="outline" *ngIf="seedForm.controls['IamCount'] != null">
+        <mat-form-field
+          appearance="outline"
+          *ngIf="seedForm.controls['IamCount'] != null"
+        >
           <mat-label>Iam Count</mat-label>
           <input matInput formControlName="IamCount" type="number" />
         </mat-form-field>
@@ -48,11 +74,7 @@
       <div class="col-6">
         <mat-form-field appearance="outline">
           <mat-label>CCY1</mat-label>
-          <mat-select
-            placeholder="CCY1"
-            formControlName="CCY1"
-            multiple
-          >
+          <mat-select placeholder="CCY1" formControlName="CCY1" multiple>
             <mat-option *ngFor="let c of currencies" [value]="c.ID">{{
               c.ShortName
             }}</mat-option>
@@ -62,11 +84,7 @@
       <div class="col-6">
         <mat-form-field appearance="outline">
           <mat-label>CCY2</mat-label>
-          <mat-select
-            placeholder="CCY2"
-            formControlName="CCY2"
-            multiple
-          >
+          <mat-select placeholder="CCY2" formControlName="CCY2" multiple>
             <mat-option *ngFor="let c of currencies" [value]="c.ID">{{
               c.ShortName
             }}</mat-option>
@@ -77,7 +95,7 @@
 
     <div class="row">
       <div class="col-4" *ngIf="seedForm.controls['Currencies'] != null">
-        <mat-form-field appearance="outline" >
+        <mat-form-field appearance="outline">
           <mat-label>Currencies</mat-label>
           <mat-select
             placeholder="Currencies"
@@ -91,7 +109,7 @@
         </mat-form-field>
       </div>
       <div class="col-4" *ngIf="seedForm.controls['DealTypes'] != null">
-        <mat-form-field appearance="outline" >
+        <mat-form-field appearance="outline">
           <mat-label>Deal Types</mat-label>
           <mat-select
             placeholder="Deal Types"
@@ -105,7 +123,7 @@
         </mat-form-field>
       </div>
       <div class="col-4" *ngIf="seedForm.controls['DealStatuses'] != null">
-        <mat-form-field appearance="outline" >
+        <mat-form-field appearance="outline">
           <mat-label>Deal Statuses</mat-label>
           <mat-select
             placeholder="Deal Statuses"
@@ -118,11 +136,11 @@
           </mat-select>
         </mat-form-field>
       </div>
-   <!--  </div>
+      <!--  </div>
     <div class="row"> -->
 
       <div class="col-4" *ngIf="seedForm.controls['Folders'] != null">
-        <mat-form-field appearance="outline" >
+        <mat-form-field appearance="outline">
           <mat-label>Folders</mat-label>
           <mat-select placeholder="Folders" formControlName="Folders" multiple>
             <mat-option *ngFor="let c of folders" [value]="c.ID">{{
@@ -133,7 +151,7 @@
       </div>
 
       <div class="col-4" *ngIf="seedForm.controls['Users'] != null">
-        <mat-form-field appearance="outline" >
+        <mat-form-field appearance="outline">
           <mat-label>Users</mat-label>
           <mat-select placeholder="Users" formControlName="Users" multiple>
             <mat-option *ngFor="let c of users" [value]="c.ID">{{
@@ -143,7 +161,7 @@
         </mat-form-field>
       </div>
       <div class="col-4" *ngIf="seedForm.controls['CounterParties'] != null">
-        <mat-form-field appearance="outline" >
+        <mat-form-field appearance="outline">
           <mat-label>CounterParties</mat-label>
           <mat-select
             placeholder="Counter Parties"
@@ -311,7 +329,7 @@
   </form>
 </div>
 <mat-divider class="divider"></mat-divider>
-<br>
+<br />
 <div mat-dialog-actions align="end" class="dialog-actions">
   <button mat-button mat-dialog-close color="primary" (click)="onNoClick()">
     Cancel

@@ -311,6 +311,20 @@
         </mat-cell>
       </ng-container>
 
+      <ng-container matColumnDef="DealStatus.ShortName">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Deal Status
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          <mat-chip-list>
+            <mat-chip
+              >
+              {{ element.DealStatus.ShortName }}</mat-chip
+            >
+          </mat-chip-list>
+        </mat-cell>
+      </ng-container>
+
       <ng-container matColumnDef="Operations">
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
