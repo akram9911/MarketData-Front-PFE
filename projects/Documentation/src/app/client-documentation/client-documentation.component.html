@@ -32,8 +32,8 @@
       [draftClicked]="isDraft"
       (titleClick)="Details($event)"
     ></app-documentation-summary>
-
-    <ng-container *ngIf="isEmptyResults">
+    
+    <ng-container *ngIf="isEmptyResults || categories.length === 0">
       <div class="no-data-info">
         <br />
         <mat-icon>info</mat-icon>
