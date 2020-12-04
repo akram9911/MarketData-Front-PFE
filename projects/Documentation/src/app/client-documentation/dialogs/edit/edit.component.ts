@@ -457,7 +457,7 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                                     }
                                     else {
                                       this.dialogRef.close();
-                                      this.showNotification(Resources.resources.successUpdated);
+                                      this.showNotification(Resources.resources.successUpdatedWhitoutFile);
                                     }
                                   },
                                   (err) => {
@@ -531,7 +531,7 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                                     }
                                     else {
                                       this.dialogRef.close();
-                                      this.showNotification(Resources.resources.successUpdated);
+                                      this.showNotification(Resources.resources.successUpdatedWhitoutFile);
                                     }
                                   },
                                   (err) => {

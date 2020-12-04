@@ -39,7 +39,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
   /**
    * Spinner running boolean flag
    */
-  isLoadingResults: boolean = false;
+  isLoadingResults: boolean = true;
   /**
    * Empty data boolean flag
    */
@@ -86,8 +86,10 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
       .subscribe(
         (res) => {
           this.categories = res;
+          this.isLoadingResults = false;
         },
         (err ) => {
+          this.isLoadingResults = false;
           super.ShowNotification(err.statusText)
         }
       );
