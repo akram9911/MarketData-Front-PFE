@@ -65,8 +65,6 @@ import { DeleteAttachmentComponent } from './client-documentation/dialogs/delete
     DocumentationSummaryComponent,
     DocumentEditComponent,
     DocumentDeleteComponent,
-    DndDirective,
-    ProgressComponent,
     DocumentAuditComponenet,
     DeleteAttachmentComponent,
   ],

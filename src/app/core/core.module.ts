@@ -24,6 +24,8 @@ import { MAT_SNACK_BAR_DATA } from "@angular/material";
 import { MinifyPipe } from './pipes/minify.pipe';
 import { LineChartComponent } from './ui/components/charts/line-chart/line-chart.component';
 import { ExportDialogComponent } from '../core/ui/components/export-dialog/export-dialog.component';
+import { DndDirective } from "projects/Documentation/src/app/client-documentation/directives/dnd.directive";
+import { ProgressComponent } from "projects/Documentation/src/app/client-documentation/components/progress/progress.component";
 /**
  * This Module Contains all the major shared components and services between the main projects, it serves as a Shared Module.
  * It exports the major UI Modules: Angular Material and Ngx
@@ -42,7 +44,9 @@ import { ExportDialogComponent } from '../core/ui/components/export-dialog/expor
     ErrorDialogComponent,
     MinifyPipe,
     LineChartComponent,
-    ExportDialogComponent
+    ExportDialogComponent,
+    DndDirective,
+    ProgressComponent
   ],
   imports: [
     BrowserModule,
@@ -70,7 +74,9 @@ import { ExportDialogComponent } from '../core/ui/components/export-dialog/expor
     NgbModule,
     CMDSidebarComponent,
     CmdFaqComponent,
-    MinifyPipe
+    MinifyPipe,
+    DndDirective,
+    ProgressComponent
   ],
   providers: [
     SidebarStateService,

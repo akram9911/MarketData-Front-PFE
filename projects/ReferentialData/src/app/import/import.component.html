@@ -22,15 +22,55 @@
       <span class="lead" style="font-size: 1rem!important;"> {{errors}} </span>
     </div>
 
-    <mat-form-field appearance="outline" class="import-select">
-      <mat-label>Table</mat-label>
-      <mat-select [(ngModel)]="selectedTable">
-        <mat-option *ngFor="let t of tables | keyvalue" [value]="t.key">{{
-          t.value
-        }}</mat-option>
-      </mat-select>
-    </mat-form-field>
-    <div
+    <div class="row">
+      <div class="col">
+        <mat-form-field appearance="outline" class="import-select">
+          <mat-label>Table</mat-label>
+          <mat-select [(ngModel)]="selectedTable">
+            <mat-option *ngFor="let t of tables | keyvalue" [value]="t.key">{{
+              t.value
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <div class="container" appDnd (fileDropped)="onFileDropped($event)">
+          <input
+            type="file"
+            #File
+            id="File"
+            multiple
+            (change)="fileBrowseHandler($event.target.files)"
+          />
+
+          <h3>Drag and drop file here</h3>
+          <h3>or</h3>
+          <label style="background-color: #8bb937;" for="File">Browse for file</label>
+        </div>
+        <div class="files-list">
+          <div
+            class="single-file"
+            *ngFor="let file of files; let i = index"
+          >
+            <div class="info">
+              <h4 class="name">
+                {{ file?.name }}
+              </h4>
+              <p class="size">
+                {{ formatBytes(file?.size, 0) }}
+              </p>
+              <app-progress [progress]="file?.progress"></app-progress>
+            </div>
+            <div class="delete" (click)="deleteFile(i)"><mat-icon>clear</mat-icon></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+   <!--  <div
       class="uploadfilecontainer"
       (click)="fileInput.click()"
       appDragDrop
@@ -42,9 +82,9 @@
         #fileInput
         (change)="uploadFile($event.target.files)"
       />
-    </div>
+    </div> -->
 
-    <mat-accordion>
+   <!--  <mat-accordion>
       <mat-expansion-panel
         *ngFor="let file of files; let i = index"
         hideToggle
@@ -104,7 +144,7 @@
           </tr>
         </table>
       </mat-expansion-panel>
-    </mat-accordion>
+    </mat-accordion> -->
 
     <mat-progress-bar style="margin-top: 20px;" mode="determinate" [value]="doneRate"></mat-progress-bar>
 

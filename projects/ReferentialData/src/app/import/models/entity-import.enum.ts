@@ -9,11 +9,11 @@ export enum ImportEntity{
 }
 
 export const ImportEntityMap = new Map<number, string>([
-  [ImportEntity.Bond , "Obligations"],
-  [ImportEntity.Equity , "Actions"],
-  [ImportEntity.CorporateAction , "OSTs"],
+  [ImportEntity.Bond , "Bonds"],
+  [ImportEntity.Equity , "Equities"],
+  [ImportEntity.CorporateAction , "Corporate Actions"],
   [ImportEntity.BondCashFlow , "CashFlows"],
   [ImportEntity.BondOption , "Options"],
-  [ImportEntity.BondConvertibility , "Convertibilités"],
-  [ImportEntity.All , "Tout"],
+  [ImportEntity.BondConvertibility , "Convertibilities"],
+  [ImportEntity.All , "All"],
 ])
