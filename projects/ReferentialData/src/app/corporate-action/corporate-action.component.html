@@ -27,28 +27,9 @@
   >
     <mat-icon>refresh</mat-icon>
   </button>&nbsp;
-    <button
-      mat-fab
-      class="add-button"
-      [matMenuTriggerFor]="menu"
-      matTooltip="Export"
-    >
-      <mat-menu #menu="matMenu">
-        <button
-          mat-menu-item
-          (click)="exporter.exportTable(exportTypes.XLSX, { fileName: 'OST' })"
-        >
-          <i class="fa fa-file-excel"></i> Excel
-        </button>
-        <button
-          mat-menu-item
-          (click)="exporter.exportTable(exportTypes.CSV, { fileName: 'OST' })"
-        >
-          <i class="fa fa-file-csv"></i> CSV
-        </button>
-      </mat-menu>
-      <mat-icon>cloud_download</mat-icon>
-    </button>
+  <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
+    <mat-icon>cloud_download</mat-icon>
+  </button>
     &nbsp;
     <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
       <mat-icon>add</mat-icon>

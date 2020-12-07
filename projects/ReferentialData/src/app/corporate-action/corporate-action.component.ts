@@ -35,6 +35,8 @@ import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { FormControl } from "@angular/forms";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { OST_FIELDNAMES } from "../common/fieldnames";
 
 @Component({
   selector: "app-corporate-action",
@@ -247,6 +249,28 @@ export class CorporateActionComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
+      }
+    });
+  }
+
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export Corporate Actions",
+        FieldGroups : [{
+          Label : "Corporate Actions",
+          GroupName : "-",
+          FieldNames : OST_FIELDNAMES
+        }]
+      },
+      width: "80%",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        let model = Object.assign({}, this.searchCriteria, ...result)
+        this.downloadLoading = !this._ostService.Download(model, "CorporateActions.xlsx");
       }
     });
   }

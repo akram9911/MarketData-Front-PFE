@@ -46,6 +46,8 @@ import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { EQUITY_FIELDNAMES } from "../common/fieldnames";
 
 @Component({
   selector: "app-actions",
@@ -315,6 +317,28 @@ export class ActionsComponent extends BasicCRUDComponent {
       if (result === 1) {
         this.ShowNotification(NOTIFICATION_ADDED_ELEMENT)
         this.getPagedList(null);
+      }
+    });
+  }
+
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export Equities",
+        FieldGroups : [{
+          Label : "Equities",
+          GroupName : "-",
+          FieldNames : EQUITY_FIELDNAMES
+        }]
+      },
+      width: "80%",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        let model = Object.assign({}, this.searchCriteria, ...result)
+        this.downloadLoading = !this._equityService.Download(model, "Equities.xlsx");
       }
     });
   }
