@@ -55,6 +55,7 @@ export class BondPriceEvolutionComponent implements OnInit {
   bondPricingDateStart;
   bondPricingDateEnd;
    selectedISINS = SELECTEDISINS;
+   error;
 
 
   constructor(
@@ -91,6 +92,7 @@ export class BondPriceEvolutionComponent implements OnInit {
         this.isLoadingResults = false;
       },
       (err) => {
+        this.error = err.Message;
         this.bondPriceEvolution = null;
         this.isEmptyResults = true;
         this.isLoadingResults = false;
@@ -133,11 +135,13 @@ export class BondPriceEvolutionComponent implements OnInit {
             this.isLoadingResults = false;
           },
           (err) => {
+            this.error = err.Message;
             this.isLoadingResults = false;
           }
         );
       },
       (err) => {
+        this.error = err.Message;
         this.isLoadingResults = false;
       }
     );

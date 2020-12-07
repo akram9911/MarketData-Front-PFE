@@ -152,7 +152,7 @@ export class BondPricerComponent implements OnInit {
         },
         (err) => {
           this.bondPricing = null;
-
+          this.error = err.Message;
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
