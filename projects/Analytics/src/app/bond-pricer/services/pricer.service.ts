@@ -20,13 +20,13 @@ export class PricerService extends ApiService<any> {
     criteria: BondPricingSearchCriteria
   ): Observable<BondPricing> {
     return super.get(
-      `Pricers/Bond?bondIsin=${criteria.isin}&pricingDate=${criteria.pricingDate}&curveType=${criteria.curveType}`
+      `/Pricers/Bond?bondIsin=${criteria.isin}&pricingDate=${criteria.pricingDate}&curveType=${criteria.curveType}`
     );
   }
 
   getBondPricingYield(criteria: BondPricingSearchCriteria): Observable<BondPricing> {
     return super.get(
-      `Pricers/Bond?bondIsin=${criteria.isin}&pricingDate=${criteria.pricingDate}&yieldToMaturity=${criteria.yieldToMaturity}`
+      `/Pricers/Bond?bondIsin=${criteria.isin}&pricingDate=${criteria.pricingDate}&yieldToMaturity=${criteria.yieldToMaturity}`
     );
   }
 
@@ -34,7 +34,7 @@ export class PricerService extends ApiService<any> {
     criteria: BondPricingSearchCriteria
   ): Observable<number> {
     return super.get(
-      `Pricers/Bond?bondIsin=${criteria.isin}&pricingDateStart=${criteria.pricingDateStart}&pricingDateEnd=${criteria.pricingDateEnd}&curveType=${criteria.curveType}`
+      `/Pricers/Bond?bondIsin=${criteria.isin}&pricingDateStart=${criteria.pricingDateStart}&pricingDateEnd=${criteria.pricingDateEnd}&curveType=${criteria.curveType}`
     );
   }
 }
