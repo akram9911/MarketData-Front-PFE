@@ -534,7 +534,7 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
       { title: this.title },
       CategoryAddComponent,
       (result: DialogResponse) => {
-        if (result.status === DialogResponseStatus.Success) {
+        if (result && result.status === DialogResponseStatus.Success) {
           this.fillLists();
           this.fillDocumentTree(result.id);
         }
@@ -599,11 +599,36 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
    * @param files (Files List)
    */
   prepareFilesList(files: Array<any>) {
-    for (const item of files) {
-      item.progress = 0;
-      this.files.push(item);
+    if(files.length > 0){
+      for (const item of files) {
+       let fileExtension = this.getFileExtension(item.name)
+        item.progress = 0;
+        let existingFile = this.files.filter(f => f.name === item.name)[0];
+        if (existingFile ) {
+          this._snackBar.open(Resources.resources.existingFile, " OK", { duration: 2000, });
+        }
+        else if(item.size > 5242880){
+          this._snackBar.open(Resources.resources.size, " OK", { duration: 2000, });
+        }
+        else if(fileExtension == fileExtensionEnum.EXCEL 
+          || fileExtension == fileExtensionEnum.WORD 
+          || fileExtension == fileExtensionEnum.PDF 
+          || fileExtension == fileExtensionEnum.JPEG
+          || fileExtension == fileExtensionEnum.PNG
+          || fileExtension == fileExtensionEnum.JPG
+          || fileExtension == fileExtensionEnum.WORDX){
+          this.files.push(item);
+        }
+        else{
+          this._snackBar.open(Resources.resources.errorType, " OK", { duration: 2000, });
+        }
+      }
+      this.uploadFilesSimulator(0);
     }
-    this.uploadFilesSimulator(0);
+  }
+
+  getFileExtension(filename: string) {
+    return (/[.]/.exec(filename)) ? /[^.]+$/.exec(filename)[0] : undefined;
   }
 
   /**
@@ -639,4 +664,14 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
       duration: 3000
     });
   }
+}
+
+export enum fileExtensionEnum {
+  EXCEL = "xlsx",
+  WORD = "doc",
+  WORDX = "docx",
+  PDF = "pdf",
+  JPG = "jpg",
+  JPEG = "jpeg",
+  PNG = "png"
 }
