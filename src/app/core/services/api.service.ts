@@ -185,6 +185,24 @@ export class ApiService<T extends IModel> {
       .pipe(catchError(this.formatErrors));
   }
 
+
+  protected uploadFiles(
+    path: string,
+    body: Object = {},
+    params = {}
+  ): Observable<any> {
+
+    //.set("Content-Type","multipart/form-data")
+    const headers = new HttpHeaders()
+      .set("Accept", "application/json");
+    return this.http
+      .post(`${this.api_url}${path}`,body, {
+        headers: headers,
+        params: params,
+      })
+      .pipe(catchError(this.formatErrors));
+  }
+
   protected delete(path: string): Observable<any> {
     return this.http
       .delete(`${this.api_url}${path}`)

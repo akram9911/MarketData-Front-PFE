@@ -1,9 +1,10 @@
 <div>
-  <mat-progress-bar
+  <mat-progress-spinner
     mode="indeterminate"
     color="primary"
-    *ngIf="isLoadingResults"
-  ></mat-progress-bar>
+    class="import-spinner"
+    *ngIf="uploadLoading"
+  ></mat-progress-spinner>
   <mat-toolbar class="head-banner-controls">
     <h3>Importation</h3>
     &nbsp;&nbsp;
@@ -18,20 +19,51 @@
       <h6>Select XLS/XLSX Files to import</h6>
     </mat-card-title>
 
-    <div class="alert alert-danger import-select" role="alert" *ngIf="errors != null">
-      <span class="lead" style="font-size: 1rem!important;"> {{errors}} </span>
+    <div
+      class="alert alert-danger"
+      role="alert"
+      *ngIf="errors != null"
+    >
+      <span class="lead" style="font-size: 1rem !important">
+        {{ errors | json }}
+      </span>
     </div>
 
     <div class="row">
       <div class="col">
         <mat-form-field appearance="outline" class="import-select">
+          <mat-label>Import Mode</mat-label>
+          <mat-select [(ngModel)]="commonFLag">
+            <mat-option  [value]="false">Main Models</mat-option>
+
+            <mat-option  [value]="true">Common Models</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+    </div>
+
+    <div class="row">
+      <div class="col-10">
+        <mat-form-field appearance="outline" class="import-select" *ngIf="!commonFLag">
           <mat-label>Table</mat-label>
           <mat-select [(ngModel)]="selectedTable">
-            <mat-option *ngFor="let t of tables | keyvalue" [value]="t.key">{{
-              t.value
+            <mat-option *ngFor="let t of importEntity | enumToArray" [value]="t.index">{{
+              t.name
             }}</mat-option>
           </mat-select>
         </mat-form-field>
+        <mat-form-field appearance="outline" class="import-select" *ngIf="commonFLag">
+          <mat-label>Table</mat-label>
+          <mat-select [(ngModel)]="selectedTable">
+            <mat-option *ngFor="let t of importCommonEntity | enumToArray" [value]="t.index">{{
+              t.name
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-2">
+        <mat-checkbox [(ngModel)]="allowUpdate" color="primary" class="allow-update-checkbox">Allow Update </mat-checkbox>
       </div>
     </div>
     <div class="row">
@@ -41,19 +73,17 @@
             type="file"
             #File
             id="File"
-            multiple
             (change)="fileBrowseHandler($event.target.files)"
           />
 
           <h3>Drag and drop file here</h3>
           <h3>or</h3>
-          <label style="background-color: #8bb937;" for="File">Browse for file</label>
+          <label style="background-color: #8bb937" for="File"
+            >Browse for file</label
+          >
         </div>
         <div class="files-list">
-          <div
-            class="single-file"
-            *ngFor="let file of files; let i = index"
-          >
+          <div class="single-file" *ngFor="let file of files; let i = index">
             <div class="info">
               <h4 class="name">
                 {{ file?.name }}
@@ -63,93 +93,15 @@
               </p>
               <app-progress [progress]="file?.progress"></app-progress>
             </div>
-            <div class="delete" (click)="deleteFile(i)"><mat-icon>clear</mat-icon></div>
+            <div class="delete" (click)="deleteFile(i)">
+              <mat-icon>clear</mat-icon>
+            </div>
           </div>
         </div>
       </div>
     </div>
-
-
-   <!--  <div
-      class="uploadfilecontainer"
-      (click)="fileInput.click()"
-      appDragDrop
-      (onFileDropped)="uploadFile($event)"
-    >
-      <input
-        hidden
-        type="file"
-        #fileInput
-        (change)="uploadFile($event.target.files)"
-      />
-    </div> -->
-
-   <!--  <mat-accordion>
-      <mat-expansion-panel
-        *ngFor="let file of files; let i = index"
-        hideToggle
-        class="import-files"
-      >
-        <mat-expansion-panel-header style="padding: 0 24px!important;">
-          <mat-panel-title style="padding:8px;">
-            {{ file.name }}
-          </mat-panel-title>
-
-          <button
-            mat-icon-button
-            class="delete-file"
-            (click)="deleteAttachment(i)"
-          >
-            <mat-icon>delete</mat-icon>
-          </button>
-        </mat-expansion-panel-header>
-
-        <table
-          *ngIf="results.get(file.name) != []"
-          class="table table-stripped"
-        >
-          <tr *ngFor="let row of results.get(file.name)">
-            <td>
-              {{ row.item }}
-            </td>
-            <td>
-              <span
-                [ngClass]="{
-                  'text-danger': row.error != null,
-                  'text-success': row.error == null
-                }"
-              >
-                {{ row.status }}
-              </span>
-            </td>
-            <td>
-              <button
-              mat-stroked-button
-              color="warn"
-              type="button"
-              placement="bottom"
-              [ngbPopover]="popContent"
-              popoverTitle="Exeption body"
-              *ngIf="row.error != null"
-            >
-              <mat-icon>error</mat-icon>
-            </button>
-
-            <ng-template #popContent>
-              <div class="lead" style="font-size: 15px;">
-                {{ row.error | json }}
-              </div>
-            </ng-template>
-            </td>
-          </tr>
-        </table>
-      </mat-expansion-panel>
-    </mat-accordion> -->
-
-    <mat-progress-bar style="margin-top: 20px;" mode="determinate" [value]="doneRate"></mat-progress-bar>
-
-    <mat-action-row >
-      <button mat-button (click)="importFiles()">
+    <mat-action-row>
+      <button mat-flat-button (click)="submit()" color="primary">
         <mat-icon>done_all</mat-icon> Import
       </button>
     </mat-action-row>

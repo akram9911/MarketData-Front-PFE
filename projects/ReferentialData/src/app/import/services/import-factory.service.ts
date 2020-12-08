@@ -1,14 +1,46 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { DatePipe } from '@angular/common';
-import { ImportEntity } from '../models/entity-import.enum';
+import { Injectable } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { DatePipe } from "@angular/common";
+import { ImportEntity } from "../models/entity-import.enum";
+import { Observable } from "rxjs";
+import { ApiService } from "src/app/core/services/api.service";
+import { environment } from "src/environments/environment";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
-export class ImportFactoryService {
+export class DataService extends ApiService<any> {
+  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe);
+    this.api_url = environment.REFERENTIAL_API_URL;
+  }
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) { }
+  Upload(workSheetName: number, allowUpdate: boolean, files): Observable<any> {
+    const formData: FormData = new FormData();
+    for (let i = 0; i < files.length; i++) {
+      formData.append(i.toString(), files[i], files[i].name);
+    }
+    return super.uploadFiles(
+      `/Data/Upload?workSheetName=${workSheetName}&allowUpdate=${allowUpdate}`,
+      formData,
+      {reportProgress: true, observe: "events"}
+    );
+  }
 
+  UploadCommon(
+    commonWorkSheetName: number,
+    allowUpdate: boolean,
+    files
+  ): Observable<any> {
 
+    const formData: FormData = new FormData();
+    for (let i = 0; i < files.length; i++) {
+      formData.append(i.toString(), files[i], files[i].name);
+    }
+    return super.uploadFiles(
+      `/Data/UploadCommon?commonWorkSheetName=${commonWorkSheetName}&allowUpdate=${allowUpdate}`,
+      formData,
+      {reportProgress: true, observe: "events"}
+    );
+  }
 }
