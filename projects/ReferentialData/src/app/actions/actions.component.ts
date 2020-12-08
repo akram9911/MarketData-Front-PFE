@@ -254,7 +254,7 @@ export class ActionsComponent extends BasicCRUDComponent {
   Audit(element: Equity) {
     const dialogRef = this.dialog.open(AuditComponent, {
       data: element,
-      width: "80%",height: "80%"
+      width: "80%",
     });
 
     dialogRef.afterClosed().subscribe((result) => {
