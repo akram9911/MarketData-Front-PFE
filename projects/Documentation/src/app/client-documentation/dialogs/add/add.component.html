@@ -3,67 +3,6 @@
 <div class="container-fluid" mat-dialog-content>
   <mat-spinner *ngIf="editorLoading" class="editor-spinner"></mat-spinner>
   <form [formGroup]="addForm" (ngSubmit)="submit()" id="addForm">
-    <div class="row" *ngIf="!editorLoading">
-      <div class="col-12">
-        <mat-form-field appearance="outline">
-          <mat-label>Title</mat-label>
-          <input matInput formControlName="title" />
-        </mat-form-field>
-      </div>
-    </div>
-    <div class="row" *ngIf="!editorLoading">
-      <div class="col-12">
-        <mat-checkbox formControlName="isDraft" color="primary" class="example-margin">Draft</mat-checkbox>
-      </div>
-    </div>
-    <div class="row" *ngIf="!editorLoading">
-      <div class="col">
-        <mat-form-field appearance="outline">
-          <mat-chip-list
-            #chipList
-            aria-label="Tags selection"
-            formControlName="tags"
-          >
-            <mat-chip
-              *ngFor="let tag of tags"
-              [selectable]="selectable"
-              [removable]="removable"
-              (removed)="remove(tag)"
-            >
-              {{ tag.Name }}
-              <mat-icon matChipRemove *ngIf="removable">cancel</mat-icon>
-            </mat-chip>
-
-            <input
-              placeholder="New tag..."
-              #tagInput
-              [formControl]="tagControl"
-              [matAutocomplete]="auto"
-              [matChipInputFor]="chipList"
-              [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
-              (matChipInputTokenEnd)="add($event)"
-            />
-          </mat-chip-list>
-          <mat-autocomplete
-            #auto="matAutocomplete"
-            (optionSelected)="selected($event)"
-          >
-            <mat-option
-              *ngFor="let tag of filteredTags | async"
-              [value]="tag.Name"
-            >
-              {{ tag.Name }}
-            </mat-option>
-          </mat-autocomplete>
-          <mat-error
-            *ngIf="addForm.controls['tags'].hasError('ServerValidation')"
-          >
-            <div *ngFor="let err of errors.tags">- {{ err }}</div>
-          </mat-error>
-        </mat-form-field>
-      </div>
-    </div>
-
     <div class="row">
       <div class="col-8">
         <div class="row">
@@ -81,7 +20,16 @@
       </div>
       <div class="col" *ngIf="!editorLoading">
         <div class="row">
-          <div class="col-8">
+          <div class="col-12">
+            <mat-form-field appearance="outline">
+              <mat-label>Title</mat-label>
+              <input matInput formControlName="title" />
+            </mat-form-field>
+          </div>
+          <div class="col-12">
+            <mat-checkbox formControlName="isDraft" color="primary" class="example-margin">Draft</mat-checkbox>
+          </div>
+          <div class="col-12">
             <mat-form-field color="primary" appearance="outline">
               <mat-label>Version</mat-label>
               <input matInput formControlName="version" />
@@ -117,6 +65,52 @@
             <mat-form-field appearance="outline">
               <mat-label>Order</mat-label>
               <input matInput formControlName="order" />
+            </mat-form-field>
+          </div>
+          
+          <div class="col-12">
+            <mat-form-field appearance="outline">
+              <mat-chip-list
+                #chipList
+                aria-label="Tags selection"
+                formControlName="tags"
+              >
+                <mat-chip
+                  *ngFor="let tag of tags"
+                  [selectable]="selectable"
+                  [removable]="removable"
+                  (removed)="remove(tag)"
+                >
+                  {{ tag.Name }}
+                  <mat-icon matChipRemove *ngIf="removable">cancel</mat-icon>
+                </mat-chip>
+    
+                <input
+                  placeholder="New tag..."
+                  #tagInput
+                  [formControl]="tagControl"
+                  [matAutocomplete]="auto"
+                  [matChipInputFor]="chipList"
+                  [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                  (matChipInputTokenEnd)="add($event)"
+                />
+              </mat-chip-list>
+              <mat-autocomplete
+                #auto="matAutocomplete"
+                (optionSelected)="selected($event)"
+              >
+                <mat-option
+                  *ngFor="let tag of filteredTags | async"
+                  [value]="tag.Name"
+                >
+                  {{ tag.Name }}
+                </mat-option>
+              </mat-autocomplete>
+              <mat-error
+                *ngIf="addForm.controls['tags'].hasError('ServerValidation')"
+              >
+                <div *ngFor="let err of errors.tags">- {{ err }}</div>
+              </mat-error>
             </mat-form-field>
           </div>
         </div>

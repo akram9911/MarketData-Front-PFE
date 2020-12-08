@@ -610,13 +610,13 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
         else if(item.size > 5242880){
           this._snackBar.open(Resources.resources.size, " OK", { duration: 2000, });
         }
-        else if(fileExtension == fileExtensionEnum.EXCEL 
-          || fileExtension == fileExtensionEnum.WORD 
+        else if(fileExtension == fileExtensionEnum.XLSX 
+          || fileExtension == fileExtensionEnum.DOC 
           || fileExtension == fileExtensionEnum.PDF 
           || fileExtension == fileExtensionEnum.JPEG
           || fileExtension == fileExtensionEnum.PNG
           || fileExtension == fileExtensionEnum.JPG
-          || fileExtension == fileExtensionEnum.WORDX){
+          || fileExtension == fileExtensionEnum.DOCX){
           this.files.push(item);
         }
         else{
@@ -667,9 +667,9 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
 }
 
 export enum fileExtensionEnum {
-  EXCEL = "xlsx",
-  WORD = "doc",
-  WORDX = "docx",
+  XLSX = "xlsx",
+  DOC = "doc",
+  DOCX = "docx",
   PDF = "pdf",
   JPG = "jpg",
   JPEG = "jpeg",

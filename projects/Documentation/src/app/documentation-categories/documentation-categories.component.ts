@@ -63,9 +63,9 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
         },
         (err) => {
           this.listData.data = [];
+          super.ShowNotification(" No records ");
           this.isEmptyResults = true;
           this.isLoadingResults = false;
-          super.ShowNotification(err.statusText);
         }
       );
   }
