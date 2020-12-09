@@ -39,11 +39,11 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
   /**
    * Spinner running boolean flag
    */
-  isLoadingResults: boolean = true;
+  isLoadingResults = true;
   /**
    * Empty data boolean flag
    */
-  isEmptyResults: boolean = false;
+  isEmptyResults = false;
   /**
    * Displayed columns in the MAT Table
    */
@@ -52,6 +52,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
   categories: Category[] = [];
   documents: Document[] = [];
   selectedCategory: number = null;
+  isEmpty: boolean = true;
   /**
    * check if document is draft
    */
@@ -87,10 +88,12 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
         (res) => {
           this.categories = res;
           this.isLoadingResults = false;
+          this.isEmptyResults = false;
         },
         (err ) => {
+          super.ShowNotification(" No records ");
           this.isLoadingResults = false;
-          super.ShowNotification(err.statusText)
+          this.isEmptyResults = true;
         }
       );
   }

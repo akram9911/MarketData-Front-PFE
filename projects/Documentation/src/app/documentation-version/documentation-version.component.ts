@@ -51,7 +51,6 @@ export class DocumentationVersionComponent extends BasicCRUDComponent {
     this.isAdmin = this._authService.currentUserValue.claims
     .filter( c => c.ClaimProject.Name == "platformdocs" && c.ClaimOperation.Name === "update")[0];
     super.getAll();
-    this.isLoadingResults = true;
     this._versionService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
@@ -66,7 +65,7 @@ export class DocumentationVersionComponent extends BasicCRUDComponent {
           this.listData = new MatTableDataSource([]);
           this.isEmptyResults = true;
           this.isLoadingResults = false;
-          super.ShowNotification(err.statusText);
+          super.ShowNotification(" No records ");
         }
       );
   }
