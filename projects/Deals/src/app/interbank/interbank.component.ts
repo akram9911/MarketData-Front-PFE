@@ -28,7 +28,10 @@ import { startWith, map, takeUntil } from "rxjs/operators";
 import { Title } from "@angular/platform-browser";
 import { fxspotCriteria } from "../fxspots/models/fxspotCriteria.model";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
-import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import {
+  ExportDialogComponent,
+  FIELDSNAMELIST_SUFFIX,
+} from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { INTERBANK_DEALS_FIELDNAMES } from "../common/fieldnames";
 
 @Component({
@@ -80,7 +83,6 @@ export class InterbankComponent extends BasicCRUDComponent {
     ];
     this.searchCriteria = new iamDealCriteria();
     this.expanded = true;
-
   }
 
   ngOnInit() {
@@ -238,11 +240,13 @@ export class InterbankComponent extends BasicCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export InterBank Deals",
-        FieldGroups : [{
-          Label : "InterBank Deals",
-          GroupName : FIELDSNAMELIST_SUFFIX,
-          FieldNames : INTERBANK_DEALS_FIELDNAMES
-        }]
+        FieldGroups: [
+          {
+            Label: "InterBank Deals",
+            GroupName: FIELDSNAMELIST_SUFFIX,
+            FieldNames: INTERBANK_DEALS_FIELDNAMES,
+          },
+        ],
       },
       width: "40%",
     });
@@ -250,10 +254,53 @@ export class InterbankComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.searchCriteria, ...result)
-        this.downloadLoading = !this._iamDealService.Download(model, "Interbanks.xlsx");
+        let model = Object.assign({}, this.transformCriteria(), ...result);
+        this.downloadLoading = !this._iamDealService.Download(
+          model,
+          "Interbanks.xlsx"
+        );
       }
     });
+  }
+
+  transformCriteria() {
+    return {
+      IamDealKPLUSId: this.KplusId != null ? [this.KplusId] : null,
+      FolderId:
+        this.searchCriteria.Folder != null
+          ? [
+              this.folders.filter(
+                (x) => x.ShortName == this.searchCriteria.Folder
+              )[0].ID,
+            ]
+          : null,
+      UserId:
+        this.searchCriteria.User != null
+          ? [this.users.filter((x) => x.Name == this.searchCriteria.User)[0].ID]
+          : null,
+      CurrencyId:
+        this.searchCriteria.Currency != null
+          ? [
+              this.currencies.filter(
+                (x) => x.Name == this.searchCriteria.Currency
+              )[0].ID,
+            ]
+          : null,
+      DealStatusId:
+        this.searchCriteria.DealStatus != null
+          ? [
+              this.dealstatus.filter(
+                (x) => x.ShortName == this.searchCriteria.DealStatus
+              )[0].ID,
+            ]
+          : null,
+      ValueDateStart: this.searchCriteria.ValueDateStart,
+      ValueDateEnd: this.searchCriteria.ValueDateEnd,
+      TradeDateStart: this.searchCriteria.TradeDateStart,
+      TradeDateEnd: this.searchCriteria.TradeDateEnd,
+      MaturityDateStart: this.searchCriteria.MaturityDateStart,
+      MaturityDateEnd: this.searchCriteria.MaturityDateEnd,
+    };
   }
 
   /**

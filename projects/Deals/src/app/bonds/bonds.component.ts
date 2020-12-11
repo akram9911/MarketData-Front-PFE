@@ -33,7 +33,10 @@ import {
 import { FormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
-import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import {
+  ExportDialogComponent,
+  FIELDSNAMELIST_SUFFIX,
+} from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { BONDS_DEALS_FIELDNAMES } from "../common/fieldnames";
 import { DEAL_STATUS_ICONS } from "../common/icons";
 
@@ -280,11 +283,13 @@ export class BondsComponent extends BasicCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Bond Deals",
-        FieldGroups : [{
-          Label : "Bond Deals",
-          GroupName : FIELDSNAMELIST_SUFFIX,
-          FieldNames : BONDS_DEALS_FIELDNAMES
-        }]
+        FieldGroups: [
+          {
+            Label: "Bond Deals",
+            GroupName: FIELDSNAMELIST_SUFFIX,
+            FieldNames: BONDS_DEALS_FIELDNAMES,
+          },
+        ],
       },
       width: "40%",
     });
@@ -292,10 +297,68 @@ export class BondsComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.searchCriteria, ...result)
+        let model = Object.assign({}, this.transformCriteria(), ...result);
         this.downloadLoading = !this._bondService.Download(model, "Bonds.xlsx");
       }
     });
+  }
+
+  transformCriteria() {
+    return {
+      BondDealKPLUSID: this.KplusId != null ? [this.KplusId] : null,
+      BondISIN:
+        this.searchCriteria.Isin != null ? [this.searchCriteria.Isin] : null,
+      CptyId:
+        this.searchCriteria.Cpty != null
+          ? [
+              this.counterParties.filter(
+                (x) => x.ShortName == this.searchCriteria.Cpty
+              )[0].ID,
+            ]
+          : null,
+      FolderId:
+        this.searchCriteria.Folder != null
+          ? [
+              this.folders.filter(
+                (x) => x.ShortName == this.searchCriteria.Folder
+              )[0].ID,
+            ]
+          : null,
+      UserId:
+        this.searchCriteria.User != null
+          ? [this.users.filter((x) => x.Name == this.searchCriteria.User)[0].ID]
+          : null,
+      CurrencyId:
+        this.searchCriteria.Currency != null
+          ? [
+              this.currencies.filter(
+                (x) => x.Name == this.searchCriteria.Currency
+              )[0].ID,
+            ]
+          : null,
+
+      DealStatusId:
+        this.searchCriteria.DealStatus != null
+          ? [
+              this.dealstatus.filter(
+                (x) => x.ShortName == this.searchCriteria.DealStatus
+              )[0].ID,
+            ]
+          : null,
+
+      DealTypeId:
+        this.searchCriteria.DealType != null
+          ? [
+              this.dealtypes.filter(
+                (x) => x.ShortName == this.searchCriteria.DealType
+              )[0].ID,
+            ]
+          : null,
+      ValueDateStart: this.searchCriteria.ValueDateStart,
+      ValueDateEnd: this.searchCriteria.ValueDateEnd,
+      TradeDateStart: this.searchCriteria.TradeDateStart,
+      TradeDateEnd: this.searchCriteria.TradeDateEnd,
+    };
   }
 
   /**

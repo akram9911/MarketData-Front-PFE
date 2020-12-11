@@ -21,7 +21,7 @@ export class FieldGroup {
   FieldNames: Field[] = [];
 }
 
-export const FIELDSNAMELIST_SUFFIX = "FielsNameList";
+export const FIELDSNAMELIST_SUFFIX = "FieldsNameList";
 
 @Component({
   selector: "app-export-dialog",

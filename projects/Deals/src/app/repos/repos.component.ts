@@ -224,10 +224,49 @@ export class ReposComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.searchCriteria, ...result)
+        let model = Object.assign({}, this.transformCriteria(), ...result)
         this.downloadLoading = !this._repoService.Download(model, "Repos.xlsx");
       }
     });
+  }
+
+  transformCriteria() {
+    return {
+      RepoDealKPLUSId: this.KplusId != null ? [this.KplusId] : null,
+      Isin: this.searchCriteria.Isin != null ? [this.searchCriteria.Isin] : null,
+      FolderId:
+        this.searchCriteria.Folder != null
+          ? [
+              this.folders.filter(
+                (x) => x.ShortName == this.searchCriteria.Folder
+              )[0].ID,
+            ]
+          : null,
+      UserId:
+        this.searchCriteria.User != null
+          ? [this.users.filter((x) => x.Name == this.searchCriteria.User)[0].ID]
+          : null,
+      CurrencyId:
+        this.searchCriteria.Currency != null
+          ? [
+              this.currencies.filter(
+                (x) => x.Name == this.searchCriteria.Currency
+              )[0].ID,
+            ]
+          : null,
+      DealStatusId:
+        this.searchCriteria.DealStatus != null
+          ? [
+              this.dealstatus.filter(
+                (x) => x.ShortName == this.searchCriteria.DealStatus
+              )[0].ID,
+            ]
+          : null,
+      ValueDateStart: this.searchCriteria.ValueDateStart,
+      ValueDateEnd: this.searchCriteria.ValueDateEnd,
+      TradeDateStart: this.searchCriteria.TradeDateStart,
+      TradeDateEnd: this.searchCriteria.TradeDateEnd,
+    };
   }
 
   /**

@@ -28,7 +28,11 @@ import { startWith, map, takeUntil } from "rxjs/operators";
 import { Title } from "@angular/platform-browser";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
-import { SWAPLEG_DEALS_FIELDNAMES, SWAPSCEHDULE_DEALS_FIELDNAMES, SWAP_DEALS_FIELDNAMES } from "../common/fieldnames";
+import {
+  SWAPLEG_DEALS_FIELDNAMES,
+  SWAPSCEHDULE_DEALS_FIELDNAMES,
+  SWAP_DEALS_FIELDNAMES,
+} from "../common/fieldnames";
 
 @Component({
   selector: "app-swaps",
@@ -81,7 +85,6 @@ export class SwapsComponent extends BasicCRUDComponent {
     ];
     this.searchCriteria = new swapCriteria();
     this.expanded = true;
-
   }
 
   ngOnInit() {
@@ -255,32 +258,75 @@ export class SwapsComponent extends BasicCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Swap Deals",
-        FieldGroups : [{
-          Label : "Swap Deals",
-          GroupName : "SwapDealFieldsNameList",
-          FieldNames : SWAP_DEALS_FIELDNAMES
-        },
-        {
-          Label : "Swap Legs",
-          GroupName : "SwapLegFieldsNameList",
-          FieldNames : SWAPLEG_DEALS_FIELDNAMES
-        },
-        {
-          Label : "Swap Schedule",
-          GroupName : "SwapScheduleFieldsNameList",
-          FieldNames : SWAPSCEHDULE_DEALS_FIELDNAMES
-        }]
+        FieldGroups: [
+          {
+            Label: "Swap Deals",
+            GroupName: "SwapDealFieldsNameList",
+            FieldNames: SWAP_DEALS_FIELDNAMES,
+          },
+          {
+            Label: "Swap Legs",
+            GroupName: "SwapLegFieldsNameList",
+            FieldNames: SWAPLEG_DEALS_FIELDNAMES,
+          },
+          {
+            Label: "Swap Schedule",
+            GroupName: "SwapScheduleFieldsNameList",
+            FieldNames: SWAPSCEHDULE_DEALS_FIELDNAMES,
+          },
+        ],
       },
       width: "80%",
     });
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
-        let model = Object.assign({}, this.searchCriteria, ...result)
+        let model = Object.assign({}, this.transformCriteria(), ...result);
         this.downloadLoading = true;
-        this.downloadLoading = !this._swapDealService.Download(model, "Swaps.xlsx");
+        this.downloadLoading = !this._swapDealService.Download(
+          model,
+          "Swaps.xlsx"
+        );
       }
     });
+  }
+
+  transformCriteria() {
+    return {
+      KPLUSDealId: this.KplusId != null ? [this.KplusId] : null,
+      FolderId:
+        this.searchCriteria.Folder != null
+          ? [
+              this.folders.filter(
+                (x) => x.ShortName == this.searchCriteria.Folder
+              )[0].ID,
+            ]
+          : null,
+      UserId:
+        this.searchCriteria.User != null
+          ? [this.users.filter((x) => x.Name == this.searchCriteria.User)[0].ID]
+          : null,
+      CounterPartyId:
+        this.searchCriteria.CounterParty != null
+          ? [
+              this.counterParties.filter(
+                (x) => x.ShortName == this.searchCriteria.CounterParty
+              )[0].ID,
+            ]
+          : null,
+      DealStatusId:
+        this.searchCriteria.DealStatus != null
+          ? [
+              this.dealstatus.filter(
+                (x) => x.ShortName == this.searchCriteria.DealStatus
+              )[0].ID,
+            ]
+          : null,
+      MaturityDateStart: this.searchCriteria.MaturityDateStart,
+      MaturityDateEnd: this.searchCriteria.MaturityDateEnd,
+      TradeDateStart: this.searchCriteria.TradeDateStart,
+      TradeDateEnd: this.searchCriteria.TradeDateEnd,
+    };
   }
 
   /**

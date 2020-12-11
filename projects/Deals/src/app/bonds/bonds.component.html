@@ -75,7 +75,7 @@
             placeholder="Deal Type"
             [(ngModel)]="searchCriteria.DealType"
           >
-            <mat-option value="" selected>None</mat-option>
+          <mat-option [value]="null" selected>None</mat-option>
 
             <mat-option *ngFor="let c of dealtypes" [value]="c.ShortName">{{
               c.ShortName
@@ -89,7 +89,7 @@
             placeholder="Deal Status"
             [(ngModel)]="searchCriteria.DealStatus"
           >
-            <mat-option value="" selected>None</mat-option>
+            <mat-option [value]="null" selected>None</mat-option>
 
             <mat-option *ngFor="let c of dealstatus" [value]="c.ShortName">{{
               c.ShortName

@@ -37,7 +37,10 @@ import { startWith, map, takeUntil } from "rxjs/operators";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
 import { bondCriteria } from "../bonds/models/bondCriteria.model";
-import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import {
+  ExportDialogComponent,
+  FIELDSNAMELIST_SUFFIX,
+} from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { EQUITIES_DEALS_FIELDNAMES } from "../common/fieldnames";
 @Component({
   selector: "app-equity",
@@ -97,7 +100,6 @@ export class EquityComponent extends BasicCRUDComponent {
     ];
     this.searchCriteria = new equityCriteria();
     this.expanded = true;
-
   }
 
   ngOnInit() {
@@ -275,16 +277,17 @@ export class EquityComponent extends BasicCRUDComponent {
     });
   }
 
-
   Export() {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Equity Deals",
-        FieldGroups : [{
-          Label : "Equity Deals",
-          GroupName : FIELDSNAMELIST_SUFFIX,
-          FieldNames : EQUITIES_DEALS_FIELDNAMES
-        }]
+        FieldGroups: [
+          {
+            Label: "Equity Deals",
+            GroupName: FIELDSNAMELIST_SUFFIX,
+            FieldNames: EQUITIES_DEALS_FIELDNAMES,
+          },
+        ],
       },
       width: "40%",
     });
@@ -292,10 +295,69 @@ export class EquityComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.searchCriteria, ...result)
-        this.downloadLoading = !this._equityService.Download(model, "Equities.xlsx");
+        let model = Object.assign({}, this.transformCriteria(), ...result);
+        this.downloadLoading = !this._equityService.Download(
+          model,
+          "Equities.xlsx"
+        );
       }
     });
+  }
+
+  transformCriteria() {
+    return {
+      EquityDealKPLUSID: this.KplusId != null ? [this.KplusId] : null,
+      EquityISIN:
+        this.searchCriteria.Isin != null ? [this.searchCriteria.Isin] : null,
+      CptyId:
+        this.searchCriteria.Cpty != null
+          ? [
+              this.counterParties.filter(
+                (x) => x.ShortName == this.searchCriteria.Cpty
+              )[0].ID,
+            ]
+          : null,
+      FolderId:
+        this.searchCriteria.Folder != null
+          ? [
+              this.folders.filter(
+                (x) => x.ShortName == this.searchCriteria.Folder
+              )[0].ID,
+            ]
+          : null,
+      UserId:
+        this.searchCriteria.User != null
+          ? [this.users.filter((x) => x.Name == this.searchCriteria.User)[0].ID]
+          : null,
+      CurrencyId:
+        this.searchCriteria.Currency != null
+          ? [
+              this.currencies.filter(
+                (x) => x.Name == this.searchCriteria.Currency
+              )[0].ID,
+            ]
+          : null,
+      DealStatusId:
+        this.searchCriteria.DealStatus != null
+          ? [
+              this.dealstatus.filter(
+                (x) => x.ShortName == this.searchCriteria.DealStatus
+              )[0].ID,
+            ]
+          : null,
+      DealTypeId:
+        this.searchCriteria.DealType != null
+          ? [
+              this.dealtypes.filter(
+                (x) => x.ShortName == this.searchCriteria.DealType
+              )[0].ID,
+            ]
+          : null,
+      ValueDateStart: this.searchCriteria.SettlementDateStart,
+      ValueDateEnd: this.searchCriteria.SettlementDateEnd,
+      TradeDateStart: this.searchCriteria.TradeDateStart,
+      TradeDateEnd: this.searchCriteria.TradeDateEnd,
+    };
   }
 
   /**

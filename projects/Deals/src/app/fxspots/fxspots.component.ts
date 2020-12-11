@@ -34,7 +34,10 @@ import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { Title } from "@angular/platform-browser";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
-import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import {
+  ExportDialogComponent,
+  FIELDSNAMELIST_SUFFIX,
+} from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { FXSPOT_DEALS_FIELDNAMES } from "../common/fieldnames";
 
 @Component({
@@ -92,7 +95,6 @@ export class FxspotsComponent extends BasicCRUDComponent {
     ];
     this.searchCriteria = new fxspotCriteria();
     this.expanded = true;
-
   }
 
   ngOnInit() {
@@ -271,11 +273,13 @@ export class FxspotsComponent extends BasicCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export FxSopt Deals",
-        FieldGroups : [{
-          Label : "FxSopt Deals",
-          GroupName : FIELDSNAMELIST_SUFFIX,
-          FieldNames : FXSPOT_DEALS_FIELDNAMES
-        }]
+        FieldGroups: [
+          {
+            Label: "FxSopt Deals",
+            GroupName: FIELDSNAMELIST_SUFFIX,
+            FieldNames: FXSPOT_DEALS_FIELDNAMES,
+          },
+        ],
       },
       width: "40%",
     });
@@ -283,10 +287,67 @@ export class FxspotsComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.searchCriteria, ...result)
-        this.downloadLoading = !this._fxSpotService.Download(model, "FxSpots.xlsx");
+        let model = Object.assign({}, this.transformCriteria(), ...result);
+        this.downloadLoading = !this._fxSpotService.Download(
+          model,
+          "FxSpots.xlsx"
+        );
       }
     });
+  }
+
+  transformCriteria() {
+    return {
+      SpotDealKPLUSID: this.KplusId != null ? [this.KplusId] : null,
+      CptyId:
+        this.searchCriteria.CounterParty != null
+          ? [
+              this.counterParties.filter(
+                (x) => x.ShortName == this.searchCriteria.CounterParty
+              )[0].ID,
+            ]
+          : null,
+      FolderId:
+        this.searchCriteria.Folder != null
+          ? [
+              this.folders.filter(
+                (x) => x.ShortName == this.searchCriteria.Folder
+              )[0].ID,
+            ]
+          : null,
+      UserId:
+        this.searchCriteria.User != null
+          ? [this.users.filter((x) => x.Name == this.searchCriteria.User)[0].ID]
+          : null,
+      CurrencyId1:
+        this.searchCriteria.CurrencyOne != null
+          ? [
+              this.currencies.filter(
+                (x) => x.Name == this.searchCriteria.CurrencyOne
+              )[0].ID,
+            ]
+          : null,
+      CurrencyId2:
+        this.searchCriteria.CurrencyTwo != null
+          ? [
+              this.currencies.filter(
+                (x) => x.Name == this.searchCriteria.CurrencyTwo
+              )[0].ID,
+            ]
+          : null,
+      DealStatusId:
+        this.searchCriteria.DealStatus != null
+          ? [
+              this.dealstatus.filter(
+                (x) => x.ShortName == this.searchCriteria.DealStatus
+              )[0].ID,
+            ]
+          : null,
+      ValueDateStart: this.searchCriteria.ValueDateStart,
+      ValueDateEnd: this.searchCriteria.ValueDateEnd,
+      TradeDateStart: this.searchCriteria.TradeDateStart,
+      TradeDateEnd: this.searchCriteria.TradeDateEnd,
+    };
   }
 
   /**
