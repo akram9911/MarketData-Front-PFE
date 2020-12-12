@@ -5,7 +5,7 @@
     <p>Gathering data ...</p>
   </div>
   <mat-card-header class="forex-description" *ngIf="!loading">
-    <mat-card-title>{{ result?.SecurityDescription }}</mat-card-title>
+    <mat-card-title>{{ result?.SecurityDescription | minify : 20}}</mat-card-title>
   </mat-card-header>
   <mat-card-content *ngIf="!loading">
     <div class="row">

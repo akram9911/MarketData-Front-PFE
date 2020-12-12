@@ -4,6 +4,7 @@
 export const CONSTS = {
   BASE_URL_VPS : "http://151.106.35.191",
   BASE_URL_CDGC : "http://172.23.23.238",
+
   API_VERSION_SUFFIX : "api/v1",
   PRICING_API_NAME : "/pricing/",
   QR_API_NAME : "/qr/",

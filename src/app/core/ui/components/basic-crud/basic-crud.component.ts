@@ -230,14 +230,14 @@ export class BasicCRUDComponent
     return 1;
   }
 
-  Dialog(data: any, dialog, result_callback, width = "40%", height = null) {
+  Dialog(data: any, dialog, result_callback, width = "40%", height = null,disableClose = false) {
     const dialogRef = this._dialogService.open(dialog, {
       data,
       width,
       height,
       autoFocus: false,
       maxHeight: "90vh",
-      disableClose: true
+      disableClose: false
     });
     dialogRef.afterClosed().subscribe(result_callback || this.DIALOG_CALLBACK);
   }
