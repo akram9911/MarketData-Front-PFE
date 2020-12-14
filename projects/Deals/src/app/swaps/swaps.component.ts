@@ -262,31 +262,34 @@ export class SwapsComponent extends BasicCRUDComponent {
           {
             Label: "Swap Deals",
             GroupName: "SwapDealFieldsNameList",
-            FieldNames: SWAP_DEALS_FIELDNAMES,
+            SubGroups: SWAP_DEALS_FIELDNAMES,
           },
           {
             Label: "Swap Legs",
             GroupName: "SwapLegFieldsNameList",
-            FieldNames: SWAPLEG_DEALS_FIELDNAMES,
+            SubGroups: SWAPLEG_DEALS_FIELDNAMES,
           },
           {
             Label: "Swap Schedule",
             GroupName: "SwapScheduleFieldsNameList",
-            FieldNames: SWAPSCEHDULE_DEALS_FIELDNAMES,
+            SubGroups: SWAPSCEHDULE_DEALS_FIELDNAMES,
           },
         ],
       },
-      width: "80%",
+      width: "60%",
+      autoFocus: false,
+      maxHeight: '90vh'
     });
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         let model = Object.assign({}, this.transformCriteria(), ...result);
         this.downloadLoading = true;
-        this.downloadLoading = !this._swapDealService.Download(
+        this._swapDealService.Download(
           model,
           "Swaps.xlsx"
         );
+        this.downloadLoading = false;
       }
     });
   }

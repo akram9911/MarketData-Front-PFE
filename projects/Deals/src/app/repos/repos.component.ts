@@ -215,7 +215,7 @@ export class ReposComponent extends BasicCRUDComponent {
         FieldGroups : [{
           Label : "Repo Deals",
           GroupName : FIELDSNAMELIST_SUFFIX,
-          FieldNames : REPO_DEALS_FIELDNAMES
+          SubGroups : REPO_DEALS_FIELDNAMES
         }]
       },
       width: "40%",

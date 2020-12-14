@@ -18,7 +18,12 @@ export class Field {
 export class FieldGroup {
   Label: string;
   GroupName: string;
-  FieldNames: Field[] = [];
+  SubGroups: FieldSubGroup[] = [];
+}
+
+export class FieldSubGroup{
+  Label : string;
+  Fields : Field[]= [];
 }
 
 export const FIELDSNAMELIST_SUFFIX = "FieldsNameList";
@@ -41,15 +46,18 @@ export class ExportDialogComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    console.log(this.data)
     this.Config = { ...this.data };
   }
 
   submit() {
     this.dialogRef.close( this.Config.FieldGroups.map((x) => {
       let obj = {};
-      obj[x.GroupName] = x.FieldNames.filter((x) => x.IsChecked).map(
-        (x) => x.FieldName
-      );
+      obj[x.GroupName] = x.SubGroups.map(grp => {
+        return grp.Fields.filter((x) => x.IsChecked).map(
+          (x) => x.FieldName
+        );
+      })[0]
       return obj;
     }));
   }

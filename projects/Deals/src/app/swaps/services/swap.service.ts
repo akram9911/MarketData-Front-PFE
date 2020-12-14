@@ -52,7 +52,7 @@ export class SwapDealService extends ApiService<SwapDeal> {
 
   public Download(obj : any, filename : string) {
     return super.download(
-      Routes.api_bond_prefix + CommonRoutes.api_download_suffix,
+      Routes.api_swapDeal_prefix + CommonRoutes.api_download_suffix,
       filename,
       obj,
     );

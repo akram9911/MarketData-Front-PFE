@@ -80,7 +80,7 @@ export class BondsComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.BondsTitle;
-    this.displayedColumns = this.columns =  [
+    this.displayedColumns = this.columns = [
       "Isin",
       "Name",
       "Issuer.ShortName",
@@ -163,7 +163,7 @@ export class BondsComponent extends BasicCRUDComponent {
     this.searchCriteria.Bond.Isin = this.searchIsinControl.value;
 
     this._bondService
-      .Search(this.searchCriteria,this.pageIndex(),this.pageSize)
+      .Search(this.searchCriteria, this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
@@ -291,11 +291,13 @@ export class BondsComponent extends BasicCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Bonds",
-        FieldGroups : [{
-          Label : "Bonds",
-          GroupName : "-",
-          FieldNames : BONDS_FIELDNAMES
-        }]
+        FieldGroups: [
+          {
+            Label: "Bonds",
+            GroupName: "BondFieldsNameList",
+            FieldNames: BONDS_FIELDNAMES,
+          },
+        ],
       },
       width: "80%",
     });
@@ -303,9 +305,38 @@ export class BondsComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.searchCriteria, ...result)
+        let model = Object.assign({}, this.transformCriteria(), ...result);
         this.downloadLoading = !this._bondService.Download(model, "Bonds.xlsx");
       }
     });
+  }
+
+  transformCriteria() {
+    return {
+      StartMaturityDate: this.searchCriteria.StartMaturityDate,
+      EndMaturityDate: this.searchCriteria.EndMaturityDate,
+      IsFloating: this.searchCriteria.IsFloating,
+      IsCallable: this.searchCriteria.IsCallable,
+      IsPuttable: this.searchCriteria.IsPuttable,
+      IsPerpetual: this.searchCriteria.IsPerpetual,
+      IsConvertible: this.searchCriteria.IsConvertible,
+      IsValid: this.searchCriteria.IsValid,
+      BondIsins:
+        this.searchCriteria.Bond.Isin != null
+          ? [this.searchCriteria.Bond.Isin]
+          : null,
+      CurrencyIDList:
+        this.searchCriteria.Bond.CurrencyID != null
+          ? [this.searchCriteria.Bond.CurrencyID]
+          : null,
+      BondSubClassIDList:
+        this.searchCriteria.Bond.BondSubClassID != null
+          ? [this.searchCriteria.Bond.BondSubClassID]
+          : null,
+      IssuerIDList:
+        this.searchCriteria.Bond.IssuerID != null
+          ? [this.searchCriteria.Bond.IssuerID]
+          : null,
+    };
   }
 }

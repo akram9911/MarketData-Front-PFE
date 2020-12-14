@@ -285,7 +285,7 @@ export class EquityComponent extends BasicCRUDComponent {
           {
             Label: "Equity Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            FieldNames: EQUITIES_DEALS_FIELDNAMES,
+            SubGroups: EQUITIES_DEALS_FIELDNAMES,
           },
         ],
       },
@@ -296,10 +296,11 @@ export class EquityComponent extends BasicCRUDComponent {
       if (result != null) {
         this.downloadLoading = true;
         let model = Object.assign({}, this.transformCriteria(), ...result);
-        this.downloadLoading = !this._equityService.Download(
+        this._equityService.Download(
           model,
           "Equities.xlsx"
         );
+        this.downloadLoading = false;
       }
     });
   }

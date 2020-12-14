@@ -287,11 +287,11 @@ export class BondsComponent extends BasicCRUDComponent {
           {
             Label: "Bond Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            FieldNames: BONDS_DEALS_FIELDNAMES,
+            SubGroups: BONDS_DEALS_FIELDNAMES,
           },
         ],
       },
-      width: "40%",
+      width: "60%",
     });
 
     dialogRef.afterClosed().subscribe((result) => {

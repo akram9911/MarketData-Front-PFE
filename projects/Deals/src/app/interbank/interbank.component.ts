@@ -244,7 +244,7 @@ export class InterbankComponent extends BasicCRUDComponent {
           {
             Label: "InterBank Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            FieldNames: INTERBANK_DEALS_FIELDNAMES,
+            SubGroups: INTERBANK_DEALS_FIELDNAMES,
           },
         ],
       },

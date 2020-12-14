@@ -1,27 +1,39 @@
 <h1 mat-dialog-title>{{ Config?.Title }}</h1>
-
-<div class="container-fluid" mat-dialog-content>
-  <div class="row">
-    <div *ngFor="let grp of Config.FieldGroups" class="col">
-      <h5>
-        Select Fields for : <i>{{ grp.Label }}</i>
-      </h5>
-
-      <mat-checkbox
-        *ngFor="let field of grp.FieldNames"
-        [(ngModel)]="field.IsChecked"
-        [value]="field.FieldName"
+<mat-dialog-content>
+  <div class="container-fluid" >
+    <div class="row">
+      <div *ngFor="let grp of Config.FieldGroups">
+        <h5>{{ grp.Label }}</h5>
+        <div class="row" *ngFor="let subgrp of grp.SubGroups">
+          <div class="col-4">
+            {{ subgrp.Label }}
+          </div>
+          <div class="col">
+            <mat-checkbox
+              *ngFor="let field of subgrp.Fields"
+              [(ngModel)]="field.IsChecked"
+              [value]="field.FieldName"
+              color="primary"
+              class="field-checkbox"
+              >{{ field.Label }}</mat-checkbox
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+    <mat-divider></mat-divider>
+    <div mat-dialog-actions align="end" class="dialog-actions">
+      <button
+        mat-flat-button
+        (click)="submit()"
+        tabindex="-1"
         color="primary"
-        class="field-checkbox"
-        >{{ field.Label }}</mat-checkbox
+        cdkFocusInitial
       >
+        <mat-icon>cloud_download</mat-icon> Export
+      </button>
+      <button mat-button tabindex="-1" (click)="onNoClick()">Cancel</button>
     </div>
   </div>
-  <mat-divider></mat-divider>
-  <div mat-dialog-actions align="end" class="dialog-actions">
-    <button mat-flat-button (click)="submit()" tabindex="-1" color="primary" cdkFocusInitial>
-      <mat-icon>cloud_download</mat-icon> Export
-    </button>
-    <button mat-button tabindex="-1" (click)="onNoClick()">Cancel</button>
-  </div>
-</div>
+</mat-dialog-content>
+
