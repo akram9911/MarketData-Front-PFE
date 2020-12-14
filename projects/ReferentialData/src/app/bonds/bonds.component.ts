@@ -41,7 +41,7 @@ import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
-import { BONDS_FIELDNAMES } from "../common/fieldnames";
+import { BONDCASHFLOW_FIELDNAMES, BONDCONVERTIBILITYOPTIONS_FIELDNAMES, BONDEUROPEANOPTIONS_FIELDNAMES, BONDS_FIELDNAMES } from "../common/fieldnames";
 
 @Component({
   selector: "app-bonds",
@@ -295,11 +295,28 @@ export class BondsComponent extends BasicCRUDComponent {
           {
             Label: "Bonds",
             GroupName: "BondFieldsNameList",
-            FieldNames: BONDS_FIELDNAMES,
+            SubGroups: BONDS_FIELDNAMES,
+          },
+          {
+            Label: "Bonds European Options",
+            GroupName: "BondEuropeanOptionsFieldsNameList",
+            SubGroups: BONDEUROPEANOPTIONS_FIELDNAMES,
+          },
+          {
+            Label: "Bonds Convertibility Options",
+            GroupName: "BondConvertibilityOptionsFieldsNameList",
+            SubGroups: BONDCONVERTIBILITYOPTIONS_FIELDNAMES,
+          },
+          {
+            Label: "Bonds Cashflows",
+            GroupName: "BondCashFlowFieldsNameList",
+            SubGroups: BONDCASHFLOW_FIELDNAMES,
           },
         ],
       },
-      width: "80%",
+      width: "70%",
+      autoFocus: false,
+      maxHeight: '90vh'
     });
 
     dialogRef.afterClosed().subscribe((result) => {

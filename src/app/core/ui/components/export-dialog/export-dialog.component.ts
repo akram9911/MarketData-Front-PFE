@@ -19,11 +19,13 @@ export class FieldGroup {
   Label: string;
   GroupName: string;
   SubGroups: FieldSubGroup[] = [];
+  LastCheckedState: boolean = false;
 }
 
-export class FieldSubGroup{
-  Label : string;
-  Fields : Field[]= [];
+export class FieldSubGroup {
+  Label: string;
+  Fields: Field[] = [];
+  LastCheckedState: boolean = false;
 }
 
 export const FIELDSNAMELIST_SUFFIX = "FieldsNameList";
@@ -46,24 +48,40 @@ export class ExportDialogComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    console.log(this.data)
     this.Config = { ...this.data };
   }
 
+  toggleSubgroup(subgrp: FieldSubGroup) {
+    subgrp.LastCheckedState = !subgrp.LastCheckedState;
+    subgrp.Fields.forEach((x) => {
+      x.IsChecked = subgrp.LastCheckedState;
+    });
+  }
+
+  toggleGroup($event, grp: FieldGroup) {
+    $event.stopPropagation();
+    grp.LastCheckedState = !grp.LastCheckedState;
+    grp.SubGroups.forEach((subg) => {
+      subg.Fields.forEach((x) => {
+        x.IsChecked = grp.LastCheckedState;
+      });
+    });
+  }
+
   submit() {
-    this.dialogRef.close( this.Config.FieldGroups.map((x) => {
-      let obj = {};
-      obj[x.GroupName] = x.SubGroups.map(grp => {
-        return grp.Fields.filter((x) => x.IsChecked).map(
-          (x) => x.FieldName
-        );
-      })[0]
-      return obj;
-    }));
+    this.dialogRef.close(
+      this.Config.FieldGroups.map((x) => {
+        let obj = {};
+        let arr = x.SubGroups.map((grp) => {
+          return grp.Fields.filter((x) => x.IsChecked).map((x) => x.FieldName);
+        });
+        obj[x.GroupName] = [].concat(...arr);
+        return obj;
+      })
+    );
   }
 
   onNoClick(): void {
     this.dialogRef.close();
   }
-
 }

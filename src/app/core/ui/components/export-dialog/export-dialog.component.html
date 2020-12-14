@@ -1,39 +1,52 @@
 <h1 mat-dialog-title>{{ Config?.Title }}</h1>
 <mat-dialog-content>
-  <div class="container-fluid" >
-    <div class="row">
-      <div *ngFor="let grp of Config.FieldGroups">
-        <h5>{{ grp.Label }}</h5>
-        <div class="row" *ngFor="let subgrp of grp.SubGroups">
-          <div class="col-4">
-            {{ subgrp.Label }}
-          </div>
-          <div class="col">
-            <mat-checkbox
-              *ngFor="let field of subgrp.Fields"
-              [(ngModel)]="field.IsChecked"
-              [value]="field.FieldName"
-              color="primary"
-              class="field-checkbox"
-              >{{ field.Label }}</mat-checkbox
-            >
-          </div>
+  <mat-accordion>
+    <mat-expansion-panel
+      *ngFor="let grp of Config.FieldGroups; let i = index"
+      [expanded]="i == 0"
+    >
+      <mat-expansion-panel-header style="padding: 0 24px !important">
+        <mat-panel-title>
+          <mat-checkbox
+            color="primary"
+            (click)="toggleGroup($event, grp)"
+            [checked]="grp.LastCheckedState"
+          >
+          </mat-checkbox>&nbsp;
+          {{ grp.Label }}
+        </mat-panel-title>
+        <mat-panel-description> &nbsp; </mat-panel-description>
+      </mat-expansion-panel-header>
+      <div class="row" *ngFor="let subgrp of grp.SubGroups">
+        <div class="col-2">
+          <span (click)="toggleSubgroup(subgrp)" class="grp-label">{{
+            subgrp.Label
+          }}</span>
+        </div>
+        <div class="col">
+          <mat-checkbox
+            *ngFor="let field of subgrp.Fields"
+            [(ngModel)]="field.IsChecked"
+            [value]="field.FieldName"
+            color="primary"
+            class="field-checkbox"
+            >{{ field.Label }}</mat-checkbox
+          >
         </div>
       </div>
-    </div>
-    <mat-divider></mat-divider>
-    <div mat-dialog-actions align="end" class="dialog-actions">
-      <button
-        mat-flat-button
-        (click)="submit()"
-        tabindex="-1"
-        color="primary"
-        cdkFocusInitial
-      >
-        <mat-icon>cloud_download</mat-icon> Export
-      </button>
-      <button mat-button tabindex="-1" (click)="onNoClick()">Cancel</button>
-    </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+  <mat-divider></mat-divider>
+  <div mat-dialog-actions align="end" class="dialog-actions">
+    <button
+      mat-flat-button
+      (click)="submit()"
+      tabindex="-1"
+      color="primary"
+      cdkFocusInitial
+    >
+      <mat-icon>cloud_download</mat-icon> Export
+    </button>
+    <button mat-button tabindex="-1" (click)="onNoClick()">Cancel</button>
   </div>
 </mat-dialog-content>
-

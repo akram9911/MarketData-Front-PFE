@@ -257,21 +257,59 @@ export class CorporateActionComponent extends BasicCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Corporate Actions",
-        FieldGroups : [{
-          Label : "Corporate Actions",
-          GroupName : "-",
-          FieldNames : OST_FIELDNAMES
-        }]
+        FieldGroups: [
+          {
+            Label: "Corporate Actions",
+            GroupName: "CorporateActionFieldsNameList",
+            SubGroups: OST_FIELDNAMES,
+          },
+        ],
       },
       width: "80%",
+      autoFocus: false,
+      maxHeight: "90vh",
     });
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.searchCriteria, ...result)
-        this.downloadLoading = !this._ostService.Download(model, "CorporateActions.xlsx");
+        let model = Object.assign({}, this.transformCriteria(), ...result);
+        this.downloadLoading = !this._ostService.Download(
+          model,
+          "CorporateActions.xlsx"
+        );
       }
     });
+  }
+
+  transformCriteria() {
+    return {
+      StartRecordDate: this.searchCriteria.StartRecordDate,
+      EndRecordDate: this.searchCriteria.EndRecordDate,
+      StartExDate: this.searchCriteria.StartExDate,
+      EndExDate: this.searchCriteria.EndExDate,
+      StartPaymentDate: this.searchCriteria.StartPaymentDate,
+      EndPaymentDate: this.searchCriteria.EndPaymentDate,
+      UnderlyingSecurityIsinList:
+        this.searchCriteria.CorporateAction.UnderlyingSecurityIsin != null
+          ? [this.searchCriteria.CorporateAction.UnderlyingSecurityIsin]
+          : null,
+      NewIsinList:
+        this.searchCriteria.CorporateAction.NewIsin != null
+          ? [this.searchCriteria.CorporateAction.NewIsin]
+          : null,
+      CurrencyIDList:
+        this.searchCriteria.CorporateAction.CurrencyID != null
+          ? [this.searchCriteria.CorporateAction.CurrencyID]
+          : null,
+      SwiftCodeIDList:
+        this.searchCriteria.CorporateAction.SwiftCodeID != null
+          ? [this.searchCriteria.CorporateAction.SwiftCodeID]
+          : null,
+      CorpActionTypeIDList:
+        this.searchCriteria.CorporateAction.CorpActionTypeID != null
+          ? [this.searchCriteria.CorporateAction.CorpActionTypeID]
+          : null,
+    };
   }
 }

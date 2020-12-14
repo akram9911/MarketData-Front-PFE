@@ -6,3 +6,20 @@
 .dialog-actions{
   margin-top: 10px;
 }
+
+
+ .mat-expansion-panel-header-title,
+ .mat-expansion-panel-header-description {
+  flex-basis: 0;
+  font-size: 18px!important;
+    font-family: 'Montserrat'!important;
+}
+
+ .mat-expansion-panel-header-description {
+  justify-content: space-between;
+  align-items: center;
+}
+.grp-label:hover{
+  color: lightseagreen;
+  cursor: pointer;
+}

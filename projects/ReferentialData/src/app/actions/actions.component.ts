@@ -45,7 +45,12 @@ import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_DELETED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+  NOTIFICATION_RESTORED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { EQUITY_FIELDNAMES } from "../common/fieldnames";
 
@@ -110,7 +115,7 @@ export class ActionsComponent extends BasicCRUDComponent {
     this.searchCriteria = new EquitySearchCriteria();
   }
 
-  ngOnInit() : void {
+  ngOnInit(): void {
     super.ngOnInit();
 
     this.getPagedList(null);
@@ -237,7 +242,8 @@ export class ActionsComponent extends BasicCRUDComponent {
       data: {
         element: element,
       },
-      width: "80%",height: "80%"
+      width: "80%",
+      height: "80%",
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -259,7 +265,7 @@ export class ActionsComponent extends BasicCRUDComponent {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT)
+        this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         this.getPagedList(null);
       }
     });
@@ -274,12 +280,13 @@ export class ActionsComponent extends BasicCRUDComponent {
       data: {
         element: element,
       },
-      width: "80%",height: "80%"
+      width: "80%",
+      height: "80%",
     });
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.ShowNotification(NOTIFICATION_EDITED_ELEMENT)
+        this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         this.getPagedList(null);
       }
     });
@@ -299,7 +306,7 @@ export class ActionsComponent extends BasicCRUDComponent {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.ShowNotification(NOTIFICATION_DELETED_ELEMENT)
+        this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
         this.getPagedList(null);
       }
     });
@@ -310,12 +317,13 @@ export class ActionsComponent extends BasicCRUDComponent {
    */
   Add() {
     const dialogRef = this.dialog.open(AddComponent, {
-      width: "80%",height: "80%"
+      width: "80%",
+      height: "80%",
     });
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
-        this.ShowNotification(NOTIFICATION_ADDED_ELEMENT)
+        this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
         this.getPagedList(null);
       }
     });
@@ -325,21 +333,65 @@ export class ActionsComponent extends BasicCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Equities",
-        FieldGroups : [{
-          Label : "Equities",
-          GroupName : "-",
-          FieldNames : EQUITY_FIELDNAMES
-        }]
+        FieldGroups: [
+          {
+            Label: "Equities",
+            GroupName: "EquityFieldsNameList",
+            SubGroups: EQUITY_FIELDNAMES,
+          },
+        ],
       },
-      width: "80%",
+      width: "60%",
+      autoFocus: false,
+      maxHeight: "90vh",
     });
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.searchCriteria, ...result)
-        this.downloadLoading = !this._equityService.Download(model, "Equities.xlsx");
+        let model = Object.assign({}, this.transformCriteria(), ...result);
+        this.downloadLoading = !this._equityService.Download(
+          model,
+          "Equities.xlsx"
+        );
       }
     });
+  }
+
+  transformCriteria() {
+    return {
+      Equity: {
+        Ticker: this.searchCriteria.Equity.Ticker,
+        Description: this.searchCriteria.Equity.Description,
+      },
+      StartIntroductionDate: this.searchCriteria.StartIntroductionDate,
+      EndIntroductionDate: this.searchCriteria.EndIntroductionDate,
+      IsDelisted: this.searchCriteria.IsDelisted,
+      Quotation: this.searchCriteria.Quotation,
+      EquityClassIDList:
+        this.searchCriteria.Equity.EquityClassID != null
+          ? [this.searchCriteria.Equity.EquityClassID]
+          : null,
+      EquityTypeIDList:
+        this.searchCriteria.Equity.EquityTypeID != null
+          ? [this.searchCriteria.Equity.EquityTypeID]
+          : null,
+      CurrencyIDList:
+        this.searchCriteria.Equity.CurrencyID != null
+          ? [this.searchCriteria.Equity.CurrencyID]
+          : null,
+      SectorIDList:
+        this.searchCriteria.Equity.SectorID != null
+          ? [this.searchCriteria.Equity.SectorID]
+          : null,
+      StockExchangeIDList:
+        this.searchCriteria.Equity.StockExchangeID != null
+          ? [this.searchCriteria.Equity.StockExchangeID]
+          : null,
+      EquityIsins:
+        this.searchCriteria.Equity.Isin != null
+          ? [this.searchCriteria.Equity.Isin]
+          : null,
+    };
   }
 }
