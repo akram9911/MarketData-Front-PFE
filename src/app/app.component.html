@@ -24,6 +24,7 @@
     ></app-header>
     <div class="spacer"></div>
 
+
     <button
       mat-button
       *ngIf="currentUser != null"
@@ -124,6 +125,8 @@
     (openedChange)="toggleNavIsDisabled($event)"
   >
     <router-outlet name="sidebar"> </router-outlet>
+    <h4 class="version-number" *ngIf="debug">Version {{pswVersion}}</h4>
+
 
     <!-- <button
       mat-flat-button

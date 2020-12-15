@@ -84,8 +84,10 @@ export class AuthenticationService {
     return this._accountServiec.GetCurrentUserClaims().pipe(
       map((claims) => {
         let u = this.currentUserValue;
-        u.claims = claims;
+
         u.QR = { roles : this.getQRRoles(claims)}
+        u.claims = claims;
+        u.debug = true
         localStorage.setItem("currentUser", JSON.stringify(u));
         this.currentUserSubject.next(u);
         return u;
@@ -109,9 +111,11 @@ export class AuthenticationService {
         }
       });
     }
-
     return roles;
   }
+
+
+
 
   accountInfo(tokenObj: any, ad: boolean): Observable<LocalUser> {
     let custom_headers = new HttpHeaders({

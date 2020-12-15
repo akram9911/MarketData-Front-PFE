@@ -22,6 +22,7 @@ import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
+import { ExcelService } from "src/app/core/services/excel.service";
 
 @Component({
   selector: "app-required-fields",
@@ -41,7 +42,8 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
     private titleService: Title,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
-    private snackBarNotification: MatSnackBar
+    private snackBarNotification: MatSnackBar,
+    private _excelService: ExcelService
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.RequiredFieldsConfigurationsTitle;
@@ -96,6 +98,31 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
 
   applyFilter(filterValue: string) {
     this.listData.filter = filterValue;
+  }
+
+  Export() {
+    this._requiredFieldService.GetPagedList(1,999).subscribe((res) => {
+      console.log(res)
+      this._excelService.exportAsExcelFile(
+        res.body.map((x) => {
+          return {
+            ID: x.ID,
+            SwiftCode: x.SwiftCode.ShortName,
+            NewIsin : x.NewIsin,
+            NewName : x.NewName,
+            OldName : x.OldName,
+            OptionPeriodStart : x.OptionPeriodStart,
+            OptionPeriodEnd : x.OptionPeriodEnd,
+            LastTradingDate : x.LastTradingDate,
+            ExDate : x.ExDate,
+            ParityIn : x.ParityIn,
+            ParityOut : x.ParityOut,
+            Price : x.Price,
+          };
+        }),
+        'required_fields'
+      );
+    });
   }
 
   Audit(element: RequiredFields) {

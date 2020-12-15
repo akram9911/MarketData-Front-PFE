@@ -23,6 +23,7 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
+import { ExcelService } from "src/app/core/services/excel.service";
 
 @Component({
   selector: "app-holidays-rule",
@@ -44,7 +45,8 @@ export class HolidaysRuleComponent extends BasicCRUDComponent {
     private titleService: Title,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
-    private snackBarNotification: MatSnackBar
+    private snackBarNotification: MatSnackBar,
+    private _excelService: ExcelService
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.HolidaysRulesConfigurationsTitle;
@@ -94,6 +96,24 @@ export class HolidaysRuleComponent extends BasicCRUDComponent {
 
   applyFilter(filterValue: string) {
     this.listData.filter = filterValue.trim().toLowerCase();
+  }
+
+  Export() {
+    this._holidayRuleService.GetPagedList(1,999).subscribe((res) => {
+      this._excelService.exportAsExcelFile(
+        res.body.map((x) => {
+          return {
+            ID: x.ID,
+            Description: x.Description,
+            Calendar: x.Calendar.ShortName,
+            HolidayRecurrence: x.HolidayRecurrence,
+            StartDate : x.StartDate,
+            EndDate : x.EndDate
+          };
+        }),
+        'Holiday_rules'
+      );
+    });
   }
 
   /**

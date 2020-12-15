@@ -46,6 +46,7 @@
     "ngx-cookie": "^5.0.0",
     "ngx-extended-pdf-viewer": "^2.0.0-alpha.13",
     "rxjs": "~6.6.0",
+    "sweetalert2": "^10.12.5",
     "tslib": "^1.10.0",
     "xlsx": "^0.15.5",
     "zone.js": "~0.10.2"

@@ -5,20 +5,24 @@ import { filter, pairwise } from "rxjs/operators";
 import { LocalUser } from "./auth/models/user.model";
 import { AuthenticationService } from "./auth/services/authentication.service";
 import { ChangePasswordComponent } from "./auth/components/change-password/change-password.component";
-import { ProfilInfoComponent } from './auth/components/profil-info/profil-info.component';
-import { LoginComponent } from './auth/components/login/login.component';
-import { SidebarStateService } from './core/services/singelton/sidebar-state.service';
+import { ProfilInfoComponent } from "./auth/components/profil-info/profil-info.component";
+import { LoginComponent } from "./auth/components/login/login.component";
+import { SidebarStateService } from "./core/services/singelton/sidebar-state.service";
+import { environment } from "src/environments/environment";
 
 @Component({
   selector: "app-root",
   templateUrl: "./app.component.html",
-  styleUrls: ["./app.component.scss"]
+  styleUrls: ["./app.component.scss"],
 })
 export class AppComponent {
   title = "PSW";
   opened = false;
   navDisabled = true;
   currentUser: LocalUser;
+
+  pswVersion = environment.VERSION;
+  debug: boolean = false;
 
   @ViewChild("sidenav", { static: true }) sidenav: MatSidenav;
 
@@ -33,26 +37,31 @@ export class AppComponent {
     this._sidebarState.setIsNavDisabled(true);
     this.opened = false;
 
-    this._sidebarState.isNavDisabled().subscribe(res => {
+    this._sidebarState.isNavDisabled().subscribe((res) => {
       this.navDisabled = !!res;
       this.opened = !res;
       this.cd.detectChanges();
     });
+
+    if(this.currentUser != null){
+      this.debug = this.currentUser.debug
+      console.log(this.currentUser)
+    }
   }
 
   authenticate() {
     const dialogRef = this.dialog.open(LoginComponent, {
-      width: "40%"
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {});
+    dialogRef.afterClosed().subscribe((result) => {});
   }
 
   signout() {
     this.authenticationService.logout();
     this._router.navigateByUrl("/");
     this.notification.open("Vous êtes déconnecté !", "Ok", {
-      duration: 5000
+      duration: 5000,
     });
   }
 
@@ -64,11 +73,14 @@ export class AppComponent {
     private dialog: MatDialog,
     private authenticationService: AuthenticationService,
     private notification: MatSnackBar,
-    private sss : SidebarStateService
+    private sss: SidebarStateService
   ) {
-    this.authenticationService.currentUser.subscribe(
-      x => (this.currentUser = x)
-    );
+    this.authenticationService.currentUser.subscribe((x) => {
+      this.currentUser = x;
+
+    });
+
+
 
     _router.events
       .pipe(
@@ -85,14 +97,14 @@ export class AppComponent {
             sidebar: events[0].urlAfterRedirects.substring(
               events[0].urlAfterRedirects.indexOf("(") + 9,
               events[0].urlAfterRedirects.length - 1
-            )
-          }
+            ),
+          },
         };
       });
   }
 
-  toggleNavIsDisabled(ev){
-    this.sss.NavToogle$.next(ev)
+  toggleNavIsDisabled(ev) {
+    this.sss.NavToogle$.next(ev);
   }
 
   // @HostListener("window:resize", ["$event"])
@@ -120,16 +132,16 @@ export class AppComponent {
 
   changePassword() {
     const dialogRef = this.dialog.open(ChangePasswordComponent, {
-      width: "40%"
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {});
+    dialogRef.afterClosed().subscribe((result) => {});
   }
   showProfil() {
     const dialogRef = this.dialog.open(ProfilInfoComponent, {
-      width: "40%"
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {});
+    dialogRef.afterClosed().subscribe((result) => {});
   }
 }

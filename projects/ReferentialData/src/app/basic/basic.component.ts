@@ -29,6 +29,7 @@ import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
+import { ExcelService } from "src/app/core/services/excel.service";
 
 @Component({
   selector: "app-basic",
@@ -46,7 +47,8 @@ export class BasicComponent extends BasicCRUDComponent {
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
-    private snackbarService: MatSnackBar
+    private snackbarService: MatSnackBar,
+    private _excelService: ExcelService
   ) {
     super(dialog, _sss, _title, snackbarService);
     this.title = "Common";
@@ -90,6 +92,21 @@ export class BasicComponent extends BasicCRUDComponent {
           this.isLoadingResults = false;
         }
       );
+  }
+
+  Export() {
+    this._basicService.getAll().subscribe((res) => {
+      this._excelService.exportAsExcelFile(
+        res.map((x) => {
+          return {
+            ID: x.ID,
+            ShortName: x.ShortName,
+            Description: x.Description,
+          };
+        }),
+        this.title
+      );
+    });
   }
 
   Details(element: any) {

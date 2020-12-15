@@ -23,6 +23,7 @@ import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
+import { ExcelService } from "src/app/core/services/excel.service";
 
 @Component({
   selector: "app-default-values",
@@ -45,7 +46,8 @@ export class DefaultValuesComponent extends BasicCRUDComponent {
     private titleService: Title,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
-    private snackBarNotification: MatSnackBar
+    private snackBarNotification: MatSnackBar,
+    private _excelService: ExcelService
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.DefaultValuesConfigurationsTitle;
@@ -87,6 +89,22 @@ export class DefaultValuesComponent extends BasicCRUDComponent {
   }
 
   applySearchCriteria() {}
+
+  Export() {
+    this._defaultService.GetAll().subscribe((res) => {
+      this._excelService.exportAsExcelFile(
+        res.map((x) => {
+          return {
+            ID: x.ID,
+            Table: x.Tables,
+            NavFields: x.Navfields,
+            DefaultValue : x.DefaultValue
+          };
+        }),
+        'Default_Values'
+      );
+    });
+  }
 
   /**
    * Audit Dialog

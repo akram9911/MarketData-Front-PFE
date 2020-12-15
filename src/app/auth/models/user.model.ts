@@ -13,6 +13,7 @@ export class LocalUser{
     expiresIn : moment.Moment
     AD : boolean = false
     QR : any
+    debug : boolean;
 
     claims : SecurityClaim[]
 

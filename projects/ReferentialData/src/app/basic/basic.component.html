@@ -31,23 +31,10 @@
     <button
       mat-fab
       class="add-button"
-      [matMenuTriggerFor]="menu"
       matTooltip="Export"
+      (click)="Export()"
     >
-      <mat-menu #menu="matMenu">
-        <button
-          mat-menu-item
-          (click)="exporter.exportTable(exportTypes.XLSX, { fileName: title })"
-        >
-          <i class="fa fa-file-excel"></i> Excel
-        </button>
-        <button
-          mat-menu-item
-          (click)="exporter.exportTable(exportTypes.CSV, { fileName: title })"
-        >
-          <i class="fa fa-file-csv"></i> CSV
-        </button>
-      </mat-menu>
+
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;

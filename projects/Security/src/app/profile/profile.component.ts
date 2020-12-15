@@ -8,6 +8,7 @@ import { AuthenticationService } from "src/app/auth/services/authentication.serv
 import { ClaimOperation, ClaimArea } from "../claims/models/claim.model";
 import { ClaimOperationService } from "../claims/services/claim.service";
 import { SecurityClaim } from "../security-claims/models/security-claim.model";
+import Swal from 'sweetalert2';
 
 @Component({
   selector: "app-profile",
@@ -74,6 +75,15 @@ export class ProfileComponent implements OnInit {
       }
     })
  */
+  }
+
+  showVersion(){
+    Swal.fire({
+      title: 'Error!',
+      text: 'Do you want to continue',
+      icon: 'error',
+      confirmButtonText: 'Cool'
+    })
   }
 
   containsRight(claims: SecurityClaim[], operationId: number) {

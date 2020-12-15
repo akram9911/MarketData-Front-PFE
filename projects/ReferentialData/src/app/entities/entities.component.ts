@@ -30,6 +30,7 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { EntitiesFactory } from "./services/entity-factory";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
+import { ExcelService } from "src/app/core/services/excel.service";
 
 @Component({
   selector: "app-entities",
@@ -46,11 +47,16 @@ export class EntitiesComponent extends BasicCRUDComponent {
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private _sss: SidebarStateService
+    private _sss: SidebarStateService,
+    private _excelService: ExcelService
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.EntitiesTitle;
-    this.displayedColumns = this.columns = ["ShortName", "Description", "Operations"];
+    this.displayedColumns = this.columns = [
+      "ShortName",
+      "Description",
+      "Operations",
+    ];
   }
 
   ngOnInit() {
@@ -84,6 +90,22 @@ export class EntitiesComponent extends BasicCRUDComponent {
         }
       );
     return event;
+  }
+
+  Export() {
+    this._entityService.GetAll().subscribe((res) => {
+      this._excelService.exportAsExcelFile(
+        res.map((x) => {
+          return {
+            ID: x.ID,
+            ShortName: x.ShortName,
+            Description: x.Description,
+            Code: x.Code,
+          };
+        }),
+        this.title
+      );
+    });
   }
 
   /**
