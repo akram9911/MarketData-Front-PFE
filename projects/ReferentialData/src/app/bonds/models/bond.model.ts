@@ -106,4 +106,5 @@ export class Bond implements IModel {
   IsDematerialized: boolean;
   FirstRedemptionDate: Date;
   InterestStartDate: Date;
+  DataSourceType : string
 }

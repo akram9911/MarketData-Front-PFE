@@ -29,6 +29,8 @@ export class CorporateAction implements IModel{
     CentralizingAgentID: number;
     CentralizingAgent: CentralizingAgent;
     CorporateTermSheet: CorporateTermSheet;
+    DataSourceType : string
+
 
     public constructor(init?:Partial<CorporateAction>) {
         Object.assign(this, init);
