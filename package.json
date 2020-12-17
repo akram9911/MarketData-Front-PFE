@@ -10,8 +10,8 @@
     "e2e": "ng e2e",
     "compodoc": "compodoc -p tsconfig.json",
     "build-prod": "ng build --prod --baseHref=/PSW/ --namedChunks=true",
-    "buildCdgkTest": "ng build --configuration cdgkTest --baseHref=/PSW/ --namedChunks=true",
-    "buildCdgkProd": "ng build --configuration cdgkProd --baseHref=/PSW/ --namedChunks=true",
+    "buildCdgkTest": "ng build --configuration cdgkTest --namedChunks=true",
+    "buildCdgkProd": "ng build --configuration cdgkProd --namedChunks=true",
     "upgrade-version": "standard-version && git push --follow-tags"
   },
   "private": true,

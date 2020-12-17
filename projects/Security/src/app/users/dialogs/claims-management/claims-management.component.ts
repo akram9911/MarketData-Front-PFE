@@ -66,8 +66,8 @@ export class ClaimsManagementComponent implements OnInit {
   filterClaims() {
     this.filteredClaims = this.allClaims.filter((c) => {
       if (
-        this.selectedProject.indexOf(c.ClaimProjectID) != -1 &&
-        this.selectedArea.indexOf(c.ClaimAreaID) != -1 &&
+        this.selectedProject.indexOf(c.ClaimProjectID) != -1 ||
+        this.selectedArea.indexOf(c.ClaimAreaID) != -1 ||
         this.selectedOperation.indexOf(c.ClaimOperationID) != -1
       ) {
         return c;

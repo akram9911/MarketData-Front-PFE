@@ -3,9 +3,11 @@
 
 export const CONSTS = {
   BASE_URL_VPS : "http://151.106.35.191",
-  BASE_URL_CDGC : "http://172.23.23.238",
+  BASE_URL_CDGC_PROD : "http://172.23.23.238",
+  BASE_URL_CDGK_TEST : "http://172.23.23.239",
 
   API_VERSION_SUFFIX : "api/v1",
+
   PRICING_API_NAME : "/pricing/",
   QR_API_NAME : "/qr/",
   REFERENTIAL_API_NAME : "/referential/",
@@ -15,4 +17,6 @@ export const CONSTS = {
   DEALS_ETL_API_NAME : "/deals-etl/",
   PLATFORMDOCS_API_NAME : "/platform-docs/",
   QUANTHUB_API_NAME : "/quant-hub/",
+
+
 }

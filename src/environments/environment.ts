@@ -21,9 +21,8 @@ export const environment = {
   QUANTHUB_API_URL: BASE_URL + CONSTS.QUANTHUB_API_NAME + CONSTS.API_VERSION_SUFFIX,
   VERSION: require('../../package.json').version,
   APP_EMAIL: "platform@cdgcapital.ma",
-
   //TinyMCE Config
-  WIRIS_PLUGIN_PATH: "http://151.106.35.191/PSW/assets/scripts/plugin.min.js",
+  WIRIS_PLUGIN_PATH: `${BASE_URL}/PSW/assets/scripts/plugin.min.js`,
 };
 
 /*
