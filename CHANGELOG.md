@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.2.0](https://dev.azure.com///compare/v2.1.0...v2.2.0) (2020-12-17)
+
+
+### Features
+
+* **deals:** added equities seed component ([892272c](https://dev.azure.com///commit/892272c3cdaee16a52b393c819be857a4e199117))
+* **market:** added stock kpi comp with highs and lows ([8f72ea4](https://dev.azure.com///commit/8f72ea470d6329c0b80aec2e41ae2d9661fb2d7c))
+* **market:** stock kpi updated service for intra ([17e87dd](https://dev.azure.com///commit/17e87dd5da1be1bfe2b9372d2f77ae59e786b50b))
+* **ref-data:** Added export services and interfaces ([9ae33ce](https://dev.azure.com///commit/9ae33cee70b2e193d664f18a476ee879540880dc))
+* **ref-data:** Implemented export + added select all actions to export dialog ([ddda721](https://dev.azure.com///commit/ddda72145023a140c035bad7282e6d73ff5d9fbb))
+* **security:** fixed profile page + added qr roles ([d6920ee](https://dev.azure.com///commit/d6920eed77e8e12efcdcfaccbea3446343706e7f))
+
+
+### Bug Fixes
+
+* **pricer:** fixed quanthub path issue ([f1b747c](https://dev.azure.com///commit/f1b747ca2f84b267e46f9cd2af81e77f775f8d52))
+
 ## [2.1.0](https://dev.azure.com///compare/v2.0.2...v2.1.0) (2020-10-26)
 
 
