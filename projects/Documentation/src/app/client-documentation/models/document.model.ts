@@ -10,6 +10,8 @@ export class Document {
   Parent: Document;
   IsDraft: boolean;
   CategoryID: number;
+  CreatedBy:string;
+  ModifiedBy:string;
   Category: Category;
   DocumentContents: DocumentContent[] = [];
 }

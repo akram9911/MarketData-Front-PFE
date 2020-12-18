@@ -27,6 +27,7 @@ export class BaseAddDialog extends TerminateComponent{
       height,
       autoFocus: false,
       maxHeight: "90vh",
+      disableClose: true
     });
     dialogRef.afterClosed().subscribe(result_callback || this.DIALOG_CALLBACK);
   }

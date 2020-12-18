@@ -80,19 +80,10 @@ export class DetailsComponent implements OnInit {
       },
       height: 500,
       menubar: false,
-      readonly: 1,
-      plugins: [
-        "advlist autolink lists link image charmap print image code ",
-        "preview anchor searchreplace visualblocks code",
-        "fullscreen insertdatetime media table paste",
-        "help wordcount",
-      ],
+      readonly : true,
+      plugins: ["export", "fullscreen" ],
       toolbar:
-        "undo redo | formatselect | bold italic | \
-        forecolor backcolor | \
-        tiny_mce_wiris_formulaEditor | \
-        alignleft aligncenter alignright alignjustify | \
-        bullist numlist outdent indent | image | code | help",
+        "export | fullscreen",
       file_picker_types: "file image media",
       automatic_uploads: true,
 

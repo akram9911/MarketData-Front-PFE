@@ -54,6 +54,8 @@ import { BaseAddDialog } from '../base-add-dialog';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { Title } from '@angular/platform-browser';
 import { Resources } from '../../../helpers/resources';
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
+import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
 
 declare let tinymce: any;
 
@@ -95,6 +97,7 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
   contents: DocumentContent[] = [];
   documentsTree: GroupedDocument;
   documents: Document[] = [];
+  isAdmin : SecurityClaim;
 
   _destroyed$ = new Subject();
   title = "Documentation Categories";
@@ -112,7 +115,8 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
-    private _snackBar: MatSnackBar
+    private _snackBar: MatSnackBar,
+    private _authService: AuthenticationService,
   ) {
     super(dialog, _sss, _title, _snackBar);
   }
@@ -156,16 +160,21 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
       menubar: true,
       plugins: [
         "advlist autolink lists link image charmap print image code ",
-        "preview anchor searchreplace visualblocks code",
-        "fullscreen insertdatetime media table paste",
+        "preview anchor searchreplace visualblocks export",
+        "fullscreen insertdatetime media powerpaste table paste",
+        "fullscreen",
         "help wordcount",
       ],
-      toolbar:
+      toolbar1:"export | fullscreen",
+      powerpaste_allow_local_images: true,
+      powerpaste_word_import: 'prompt',
+      powerpaste_html_import: 'prompt',
+      toolbar2:
         "undo redo | formatselect | bold italic | \
         forecolor backcolor | \
         tiny_mce_wiris_formulaEditor | \
         alignleft aligncenter alignright alignjustify | \
-        bullist numlist outdent indent | image | code | help",
+        bullist numlist outdent indent | image | help",
       file_picker_types: "file image media",
       automatic_uploads: true,
 
@@ -196,6 +205,8 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
   }
 
   initForm(): void {
+    this.isAdmin = this._authService.currentUserValue.claims
+    .filter( c => c.ClaimProject.Name == "platformdocs" && c.ClaimOperation.Name === "update")[0];
     this.addForm = this.fb.group({
       title: ["", [Validators.required, ServerValidation]],
       CategoryId: [null, [Validators.required, ServerValidation]],
@@ -316,7 +327,7 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
         (res) => {
           this.documents = res;
           this.initParentDocumentId = res.filter(d => d.CategoryID == categoryId
-            && d.DocumentContents.find(c => c.Title == d.Category.Name + Resources.resources.parentDocument))[0]?.Id;
+            && d.DocumentContents.find(c => c.Title == d.Category.Name))[0]?.Id;
           this.documentsTree = this._documentService.GetTree(res);
           this.dataSource.data = [this.documentsTree];
         },
