@@ -3,6 +3,7 @@ import { MatTreeFlatDataSource, MatTreeFlattener } from "@angular/material";
 import { FlatTreeControl } from "@angular/cdk/tree";
 import { MenuNode, FlatNode } from "src/app/core/ui/models/tree.model";
 import { Router } from "@angular/router";
+import { BasicTypes } from "../basic/services/basic-factory.service";
 
 @Component({
   selector: "app-sidebar",
@@ -81,6 +82,128 @@ export class SidebarComponent {
       route: "deals/iams",
       icon: "apartment",
       children: [],
+      active: true,
+      sidebar: this.sidebar,
+      ext: false
+    },
+    {
+      name: "Common",
+      route: "",
+      icon: "menu_book",
+      children: [
+        {
+          name: "Folders",
+          route: "deals/basic/" + BasicTypes.Folder,
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false
+        },
+        {
+          name: "Clearing Mode",
+          route: "deals/basic/" + BasicTypes.ClearingMode,
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false
+        },
+        {
+          name: "CounterParty",
+          route: "deals/basic/" + BasicTypes.CounterParty,
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false
+        },
+        {
+          name: "Leg Types",
+          route: "deals/basic/" + BasicTypes.LegType,
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false
+        },
+        {
+          name: "Floating Rates",
+          route: "deals/basic/" + BasicTypes.FloatingRate,
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false
+        },
+        {
+          name: "Users",
+          route: "deals/basic/" + BasicTypes.User,
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false
+        },
+        {
+          name: "Currency",
+          route: "deals/basic/" + BasicTypes.Currency,
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false
+        },
+        {
+          name: "Seller",
+          route: "deals/basic/" + BasicTypes.Seller,
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false
+        },
+        {
+          name: "Puposes",
+          route: "deals/basic/" + BasicTypes.Purpose,
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false
+        },
+        {
+          name: "Correspondants",
+          route: "deals/basic/" + BasicTypes.Correspondant,
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false
+        },
+        {
+          name: "Deal Statuses",
+          route: "deals/basic/" + BasicTypes.DealStatus,
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false
+        },
+        {
+          name: "Deal Types",
+          route: "deals/basic/" + BasicTypes.DealType,
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false
+        },
+        {
+          name: "Input Modes",
+          route: "deals/basic/" + BasicTypes.InputMode,
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false
+        },
+        {
+          name: "Brokers",
+          route: "deals/basic/" + BasicTypes.Broker,
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false
+        },
+      ],
       active: true,
       sidebar: this.sidebar,
       ext: false

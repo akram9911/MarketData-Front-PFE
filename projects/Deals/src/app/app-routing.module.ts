@@ -14,6 +14,7 @@ import { InterbankComponent } from './interbank/interbank.component';
 import { JobsComponent } from './jobs/jobs.component';
 import { DealsGuard } from 'src/app/auth/_helpers/deals.guard';
 import { HelpComponent } from './help/help.component';
+import { BasicComponent } from './basic/basic.component';
 
 const routes: Routes = [
   {
@@ -74,7 +75,12 @@ const routes: Routes = [
     path: "deals/help",
     component: HelpComponent,
     canActivate : [AuthGuard,DealsGuard]
-  }
+  },
+  {
+    path: "deals/basic/:type",
+    component: BasicComponent,
+    canActivate: [AuthGuard],
+  },
 ];
 
 @NgModule({

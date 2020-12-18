@@ -73,7 +73,7 @@ export class FolderService extends BasicService
 })
 export class UserService extends BasicService
 {
-    constructor(protected http: HttpClient, protected datePipe: DatePipe ) {      
+    constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
         super(http, datePipe);
         this.class_endpoint = Routes.api_users_prefix;
       }
@@ -84,8 +84,99 @@ export class UserService extends BasicService
 })
 export class CounterPartyService extends BasicService
 {
-    constructor(protected http: HttpClient, protected datePipe: DatePipe ) {      
+    constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
         super(http, datePipe);
         this.class_endpoint = Routes.api_counterParties_prefix;
       }
+}
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ClearingModeService extends BasicService
+{
+  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+      super(http, datePipe);
+      this.class_endpoint = Routes.api_clearingmode_prefix;
+    }
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class LegTypeService extends BasicService
+{
+  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+      super(http, datePipe);
+      this.class_endpoint = Routes.api_legtype_prefix;
+    }
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class FloatingRateService extends BasicService
+{
+  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+      super(http, datePipe);
+      this.class_endpoint = Routes.api_floatingrate_prefix;
+    }
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class PurposeService extends BasicService
+{
+  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+      super(http, datePipe);
+      this.class_endpoint = Routes.api_floatingrate_prefix;
+    }
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class InputModeService extends BasicService
+{
+  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+      super(http, datePipe);
+      this.class_endpoint = Routes.api_inputmode_prefix;
+    }
+}
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class SellerService extends BasicService
+{
+  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+      super(http, datePipe);
+      this.class_endpoint = Routes.api_inputmode_prefix;
+    }
+}
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class CorrespondantService extends BasicService
+{
+  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+      super(http, datePipe);
+      this.class_endpoint = Routes.api_correspondant_prefix;
+    }
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class BrokerService extends BasicService
+{
+  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
+      super(http, datePipe);
+      this.class_endpoint = Routes.api_broker_prefix;
+    }
 }

@@ -51,7 +51,7 @@ export class HomeComponent implements OnInit {
     {
       token: true,
       url: environment.BASE_URL + CONSTS.PRICING_API_NAME,
-      title: "PRICING Data API",
+      title: "Pricing Data API",
       icon: "fa-lg fa fa-chart-line",
     },
     {
