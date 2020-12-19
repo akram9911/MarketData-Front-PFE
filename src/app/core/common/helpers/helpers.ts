@@ -15,10 +15,10 @@ export const flattenObject = (obj) => {
 }
 
 
-export const SHORTDATE = (value: string) => {
+export const SHORTDATE = (value) => {
   return moment(value).isValid() ? moment(value).format('YYYY-MM-D') : null ;
 }
-export const LONGDATE = (value: string) => {
+export const LONGDATE = (value) => {
   return moment(value).isValid() ? moment(value).format('YYYYMMDDT000000') : null ;
 }
 

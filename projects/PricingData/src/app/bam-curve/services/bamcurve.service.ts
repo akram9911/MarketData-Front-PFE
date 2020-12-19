@@ -55,8 +55,8 @@ export class BAMCurveService extends ApiService<BAMCurve> {
   }
 
   public Search(
-    tradeDateStart: Date,
-    tradeDateEnd: Date,
+    tradeDateStart: string,
+    tradeDateEnd: string,
     pageNo : number,
     pageSize : number
   ): Observable<HttpResponse<BAMCurve[]>> {

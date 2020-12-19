@@ -24,6 +24,7 @@ import { FundingCurveSearchCriteria } from "../funding-curve/models/search/fundi
 import { PricingDataJobHistoryService } from "../job-monitor/services/job-history.service";
 import { PricingDataJobHistory } from "../job-monitor/models/job-history.model";
 import { PricingDataJobHistorySearchCriteria } from "../job-monitor/models/pricing-data-job-history-criteria.model";
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 
 @Component({
   selector: "app-home",
@@ -278,10 +279,10 @@ export class HomeComponent implements OnInit {
         let searchCriteria = new FxForwardSearchCriteria();
         searchCriteria.ccy1 = this.currencyCombo.CC1;
         searchCriteria.ccy2 = this.currencyCombo.CC2;
-        searchCriteria.tradeDateStart = this.fxForwardTradedate;
-        searchCriteria.tradeDateEnd = this.fxForwardTradedate;
-        searchCriteria.maturityDateEnd = new Date("01/01/3000");
-        searchCriteria.maturityDateStart = new Date("01/01/1990");
+        searchCriteria.tradeDateStart = SHORTDATE(this.fxForwardTradedate);
+        searchCriteria.tradeDateEnd = SHORTDATE(this.fxForwardTradedate);
+        searchCriteria.maturityDateEnd = "3000-01-01";
+        searchCriteria.maturityDateStart = "1990-01-01";
 
         this._fxService.SearchCurrency(searchCriteria).subscribe(res => {
           res.body.forEach(element => {

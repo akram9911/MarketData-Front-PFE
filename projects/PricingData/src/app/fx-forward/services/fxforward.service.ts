@@ -65,22 +65,22 @@ export class FxforwardService extends ApiService<FXForward> {
       Routes.api_fxforward_prefix +
         CommonRoutes.api_search_suffix +
         "?tradeDateStart=" +
-        this.transform(criteria.tradeDateStart, this._shortDateFormat) +
+        criteria.tradeDateStart +
         "&tradeDateEnd=" +
         (criteria.tradeDateEnd != null
-          ? this.transform(criteria.tradeDateEnd, this._shortDateFormat)
-          : this.transform(criteria.tradeDateStart, this._shortDateFormat)) +
+          ? criteria.tradeDateEnd
+          : criteria.tradeDateStart) +
         "&ccy1=" +
         criteria.ccy1.toString() +
         "&ccy2=" +
         criteria.ccy2.toString() +
        "&maturityDateStart=" +
-            this.transform(criteria.maturityDateStart, this._shortDateFormat)
+            criteria.maturityDateStart
            +
        "&maturityDateEnd=" +
        (criteria.maturityDateEnd != null
-        ? this.transform(criteria.maturityDateEnd, this._shortDateFormat)
-        : this.transform(criteria.maturityDateStart, this._shortDateFormat))
+        ? criteria.maturityDateEnd
+        : criteria.maturityDateStart)
           +
         (criteria.pageNo != null ? "&pageNo=" + criteria.pageNo : "") +
         (criteria.pageSize != null ? "&pageSize=" + criteria.pageSize : "")
