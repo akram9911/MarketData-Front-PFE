@@ -29,6 +29,9 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { BAMCurveSearchCriteria } from "./models/search/bamcurve-search-criteria.model";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { BAMCURVE_FIELDNAMES } from "../common/fieldnames";
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 
 @Component({
   selector: "app-bam-curve",
@@ -166,6 +169,9 @@ export class BamCurveComponent extends BasicCRUDComponent {
   onSelect(ev) {
     this.Details(ev.data);
   }
+  updateDates(ev){
+    this.searchCriteria.tradeDateStart = this.searchCriteria.tradeDateEnd = SHORTDATE(ev.value)
+  }
 
   /**
    * Mat Table Filter method. filterValue have two possible types string or Date.
@@ -199,6 +205,34 @@ export class BamCurveComponent extends BasicCRUDComponent {
         }
       );
     return event;
+  }
+
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export FxFowards",
+        FieldGroups: [
+          {
+            Label: "BAM Curve",
+            GroupName: "BamCurveFieldsNameList",
+            SubGroups: BAMCURVE_FIELDNAMES,
+          },
+        ],
+      },
+      width: "60%",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        let model = Object.assign({}, this.searchCriteria, ...result);
+        this._bamCurveService
+          .Download(model, "BAMCurve.xlsx")
+          .subscribe((res) => {
+            this.downloadLoading = false;
+          });
+      }
+    });
   }
 
   /**

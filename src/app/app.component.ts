@@ -45,7 +45,6 @@ export class AppComponent {
 
     if(this.currentUser != null){
       this.debug = this.currentUser.debug
-      console.log(this.currentUser)
     }
   }
 

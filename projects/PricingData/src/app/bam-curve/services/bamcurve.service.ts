@@ -71,4 +71,12 @@ export class BAMCurveService extends ApiService<BAMCurve> {
         "&pageSize=" + pageSize
     );
   }
+
+  public Download(obj : any, filename : string){
+    return super.download(
+      Routes.api_bamCurves_prefix + CommonRoutes.api_download_suffix,
+      filename,
+      obj,
+    );
+  }
 }

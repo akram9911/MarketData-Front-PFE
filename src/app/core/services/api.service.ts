@@ -6,13 +6,14 @@ import {
   HttpErrorResponse,
   HttpResponse,
 } from "@angular/common/http";
-import { Observable, throwError } from "rxjs";
+import { Observable, of, throwError } from "rxjs";
 
 import { catchError, map, publishReplay, refCount } from "rxjs/operators";
 import { DatePipe } from "@angular/common";
 import { IModel } from "../models/model";
 import { environment } from "src/environments/environment";
 import { Attachment } from "projects/QuantitativeResearch/src/app/attachment/models/attachment.model";
+import { AnyMxRecord } from "dns";
 
 @Injectable()
 export class ApiService<T extends IModel> {
@@ -185,18 +186,15 @@ export class ApiService<T extends IModel> {
       .pipe(catchError(this.formatErrors));
   }
 
-
   protected uploadFiles(
     path: string,
     body: Object = {},
     params = {}
   ): Observable<any> {
-
     //.set("Content-Type","multipart/form-data")
-    const headers = new HttpHeaders()
-      .set("Accept", "application/json");
+    const headers = new HttpHeaders().set("Accept", "application/json");
     return this.http
-      .post(`${this.api_url}${path}`,body, {
+      .post(`${this.api_url}${path}`, body, {
         headers: headers,
         params: params,
       })
@@ -286,28 +284,35 @@ export class ApiService<T extends IModel> {
       .pipe(catchError(this.formatErrors));
   }
 
-  protected download(path: string, filename, body: object = {}, params = {}) {
+  protected download(
+    path: string,
+    filename,
+    body: object = {},
+    params = {}
+  ): Observable<any> {
     return this.http
       .post(`${this.api_url}${path}`, JSON.stringify(body), {
         headers: this.headers,
         responseType: "blob" as "json",
         params,
       })
-      .pipe(catchError(this.formatErrors))
-      .subscribe((res) => {
-        let binaryData = [];
-        binaryData.push(res);
-        let downloadLink = document.createElement("a");
-        downloadLink.href = window.URL.createObjectURL(
-          new Blob(binaryData, {
-            type:
-              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-          })
-        );
-        if (filename) downloadLink.setAttribute("download", filename);
-        document.body.appendChild(downloadLink);
-        downloadLink.click();
-        return true;
-      });
+      .pipe(
+        catchError(this.formatErrors),
+        map((res) => {
+          let binaryData = [];
+          binaryData.push(res);
+          let downloadLink = document.createElement("a");
+          downloadLink.href = window.URL.createObjectURL(
+            new Blob(binaryData, {
+              type:
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            })
+          );
+          if (filename) downloadLink.setAttribute("download", filename);
+          document.body.appendChild(downloadLink);
+          downloadLink.click();
+          return of(true);
+        })
+      );
   }
 }

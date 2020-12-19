@@ -97,4 +97,12 @@ export class FxforwardService extends ApiService<FXForward> {
     if (date == null) return "";
     return this.datePipe.transform(date, this._shortDateFormat);
   }
+
+  public Download(obj : any, filename : string){
+    return super.download(
+      Routes.api_fxforward_prefix + CommonRoutes.api_download_suffix,
+      filename,
+      obj,
+    );
+  }
 }

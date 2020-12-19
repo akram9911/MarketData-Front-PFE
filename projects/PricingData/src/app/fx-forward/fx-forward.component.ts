@@ -24,6 +24,10 @@ import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { FxForwardSearchCriteria } from "./models/search/fxforward-search-criteria.model";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import * as Titles from "../../../../../src/app/core/common/strings";
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { FXFORWARD_FIELDNAMES } from "../common/fieldnames";
+import { of } from "rxjs";
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 
 @Component({
   selector: "app-fx-forward",
@@ -202,6 +206,38 @@ export class FxForwardComponent extends BasicCRUDComponent {
 
   onSelect(ev) {
     this.Details(ev.data);
+  }
+
+  updateDates(ev){
+    this.searchCriteria.tradeDateStart = this.searchCriteria.tradeDateEnd = SHORTDATE(ev.value)
+  }
+
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export FxFowards",
+        FieldGroups: [
+          {
+            Label: "FxForward",
+            GroupName: "FXForwardFieldsNameList",
+            SubGroups: FXFORWARD_FIELDNAMES,
+          },
+        ],
+      },
+      width: "60%",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        let model = Object.assign({}, this.searchCriteria, ...result);
+        this._fxforwardService
+          .Download(model, "FxFowards.xlsx")
+          .subscribe((res) => {
+            this.downloadLoading = false;
+          });
+      }
+    });
   }
 
   Details(element: FXForward) {
