@@ -284,6 +284,7 @@ export class HomeComponent implements OnInit {
         searchCriteria.maturityDateEnd = "3000-01-01";
         searchCriteria.maturityDateStart = "1990-01-01";
 
+
         this._fxService.SearchCurrency(searchCriteria).subscribe(res => {
           res.body.forEach(element => {
             this.fxfRateData.push({

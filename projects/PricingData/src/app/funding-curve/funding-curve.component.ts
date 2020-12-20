@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, HostListener } from "@angular/core";
+import { Component } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { FundingCurveMADService } from "./services/fundingcurve-mad.service";
 import { FundingCurveEURService } from "./services/fundingcurve-eur.service";
@@ -6,34 +6,27 @@ import { FundingCurveUSDService } from "./services/fundingcurve-usd.service";
 import { FundingCurveGBPService } from "./services/fundingcurve-gbp.service";
 import { FundingCurveAEDService } from "./services/fundingcurve-aed.service";
 import { FundingCurveJPYService } from "./services/fundingcurve-jpy.service";
-import {
-  PageEvent,
-  MatSort,
-  MatPaginator,
-  MatTableDataSource,
-  MatDialog,
-  MatSnackBar,
-} from "@angular/material";
-import { HttpHeaders, HttpResponse } from "@angular/common/http";
+import { PageEvent, MatDialog, MatSnackBar } from "@angular/material";
+import { HttpResponse } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
-import { filter } from "rxjs/operators";
 import { Title } from "@angular/platform-browser";
-import { formatDate, registerLocaleData } from "@angular/common";
+import { registerLocaleData } from "@angular/common";
 import * as _ from "lodash";
 import * as Titles from "../../../../../src/app/core/common/strings";
 import Localfr from "@angular/common/locales/fr";
 import { Currency, CurrencyMap } from "src/app/core/models/enums/currency.enum";
-import { element } from "protractor";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
-import { ExportType } from "mat-table-exporter";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { FundingCurveSearchCriteria } from "./models/search/fundingcurve-search-criteria.model";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { FUNDINGCURVE_FIELDNAMES } from "../common/fieldnames";
+import { CurveService } from "./services/curve.service";
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 registerLocaleData(Localfr, "fr");
 
 /**
@@ -73,8 +66,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
 
   xtickformat = GraphHelpers.xTickDateFormat;
 
-  advancedSearch : boolean = false
-
+  advancedSearch: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -87,6 +79,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     private _fcservicegbp: FundingCurveGBPService,
     private _fcserviceaed: FundingCurveAEDService,
     private _fcservicejpy: FundingCurveJPYService,
+    private _curveService: CurveService,
     private _sss: SidebarStateService
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
@@ -266,13 +259,19 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     this.Details(ev.data);
   }
 
+  updateDates(ev) {
+    this.searchCriteria.tradeDateStart = this.searchCriteria.tradeDateEnd =
+      ev.value;
+  }
+
   applySearchCriteria(event?: PageEvent, firstCallIndex = null) {
     super.applySearchCriteria(event, firstCallIndex);
     this.searchCriteria.pageNo = this.pageIndex();
     this.searchCriteria.pageSize = this.pageSize;
-    this.searchCriteria.tradeDateEnd = this.searchCriteria.tradeDateEnd || this.searchCriteria.tradeDateStart
+    this.searchCriteria.tradeDateEnd =
+      this.searchCriteria.tradeDateEnd || this.searchCriteria.tradeDateStart;
     this._fundingCurveService.Search(this.searchCriteria).subscribe(
-      (response : HttpResponse<any[]>) => {
+      (response: HttpResponse<any[]>) => {
         this.listData.data = response.body;
         this.data = response.body;
         this.listData.sort = this.sort;
@@ -282,7 +281,6 @@ export class FundingCurveComponent extends BasicCRUDComponent {
 
         this.generateGraphData();
         this.ToggleSeries(false);
-
       },
       (err) => {
         this.isLoadingResults = false;
@@ -291,6 +289,48 @@ export class FundingCurveComponent extends BasicCRUDComponent {
       }
     );
     return event;
+  }
+
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export FundingCurve",
+        FieldGroups: [
+          {
+            Label: "Funding Curve",
+            GroupName: "Fields",
+            SubGroups: FUNDINGCURVE_FIELDNAMES,
+          },
+        ],
+      },
+      width: "60%",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        let model = this.transformFieldsResult(result[0].Fields);
+        this._curveService
+          .Download(model, "FundingCurve.xlsx")
+          .subscribe((res) => {
+            this.downloadLoading = false;
+          });
+      }
+    });
+  }
+
+  transformFieldsResult(fields) {
+    return {
+      CurrencyIdList: [this.currency],
+      tradeDateStart: SHORTDATE(this.searchCriteria.tradeDateStart),
+      tradeDateEnd: SHORTDATE(this.searchCriteria.tradeDateEnd),
+      FundingCurveEURFieldsNameList: fields,
+      FundingCurveMADFieldsNameList: fields,
+      FundingCurveUSDFieldsNameList: fields,
+      FundingCurveGBPFieldsNameList: fields,
+      FundingCurveJPYFieldsNameList: fields,
+      FundingCurveAEDFieldsNameList: fields,
+    };
   }
 
   //CRUD Dialog injections
