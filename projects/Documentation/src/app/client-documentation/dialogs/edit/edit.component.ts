@@ -428,7 +428,8 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                     .UpdateContent(currentContent.Id, currentContent)
                     .subscribe(
                       (resUpdateContent) => {
-                        this._documentService
+                        if(this.selectedDocument.ParentID !== null){
+                          this._documentService
                           .Update(this.selectedDocument.Id, this.getValueFromForm())
                           .pipe(takeUntil(this._destroyed$))
                           .subscribe(
@@ -478,6 +479,9 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                               this.showNotification(Resources.resources.errorWhenUpdatingDocument);
                             }
                           );
+                        }
+                        this.dialogRef.close();
+                        this.showNotification(Resources.resources.successUpdatedWhitoutFile);
                       },
                       (err) => {
                         console.log(err);
@@ -503,7 +507,8 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                     .UpdateContent(currentContent.Id, currentContent)
                     .subscribe(
                       (resUpdateContent) => {
-                        this._documentService
+                        if(this.selectedDocument.ParentID !== null){
+                          this._documentService
                           .Update(this.selectedDocument.Id, this.getValueFromForm())
                           .pipe(takeUntil(this._destroyed$))
                           .subscribe(
@@ -552,6 +557,10 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                               this.showNotification(Resources.resources.errorWhenUpdatingDocument);
                             }
                           );
+                        }
+                        
+                        this.dialogRef.close();
+                        this.showNotification(Resources.resources.successUpdatedWhitoutFile);
                       },
                       (err) => {
                         console.log(err);

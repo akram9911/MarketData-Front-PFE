@@ -4,7 +4,7 @@ export class Resources{
     static resources =
     {
         successUpdated : "Element succefully updated",
-        successUpdatedWhitoutFile : "Element succefully updated, but whitout attachment",
+        successUpdatedWhitoutFile : "Element succefully updated",
         error : "Error",
         errorWhenUpdatingDocument : "Error, Can't doing this modification",
         existingFile: "Error, file already uploaded",

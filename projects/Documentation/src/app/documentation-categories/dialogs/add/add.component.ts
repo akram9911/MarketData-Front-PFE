@@ -89,7 +89,7 @@ export class AddComponent implements OnInit {
       DocumentId: documentId,
       VersionId: versionId,
       Title: this.addForm.value.name ,
-      Content: this.addForm.value.name ,
+      Content: "<h3> Description de la Category : </h3> <br/>" +this.addForm.value.description ,
       IsActiveContent: true,
       Order: 0,
     });

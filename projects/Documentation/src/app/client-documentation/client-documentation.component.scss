@@ -2,14 +2,19 @@
 
 .category-block{
   cursor: pointer;
-  width: 150px;
-  height: 150px;
+  width: 221px;
+  height: 100px;
   background-color: white;
   font-weight: 100;
   text-align: center;
-  line-height: 150px;
+  line-height: 50px;
   margin: 10px;
+  padding: 20px;
+  border: 1px #658d1b solid;
   font-family: sans-serif;
+  text-overflow: ellipsis; 
+   white-space: nowrap; 
+   overflow: hidden;
 }
 .category-block:hover{
     background-color: saturate($color: $color-primary, $amount:5);
@@ -21,8 +26,9 @@
   color: saturate($color: $color-primary, $amount:5)!important;
 }
 .categories{
-  display: inline-flex;
+  display: flex;
   margin-top: 20px;
+  flex-wrap: wrap;
 }
 
 .categories-layout{
