@@ -78,7 +78,13 @@ export class LoginComponent implements OnInit {
     }).then((result) => {
       if(result.value != null){
         this.accountService.GetUserInfoFromEmail(result.value).subscribe(res => {
-          console.log(res)
+          this.accountService.ResetPassword(res.Id).subscribe(res => {
+            Swal.fire(
+              'Success',
+              'A confirmation email has been sent to your email account.',
+              'success'
+            )
+          })
         })
       }
     })

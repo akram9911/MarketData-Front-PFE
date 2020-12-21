@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { ApiService } from "src/app/core/services/api.service";
 import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
-import { environment } from "src/environments/environment";
+import { BASE_URL, environment } from "src/environments/environment";
 import * as Routes from '../../Common/routes'
 import { Observable } from "rxjs";
 import { RegisterDto } from "../models/register-dto.model";
@@ -50,5 +50,14 @@ export class AccountService extends ApiService<any> {
 
   GetUserInfoFromEmail(email : string) : Observable<any>{
     return super.get(Routes.api_account_info_prefix + '?email='+email);
+  }
+
+  ResetPassword(userId : number) : Observable<any>{
+    const resetUrl = BASE_URL + 'PSW/security/resetPassword';
+    return super.get(Routes.api_reset_password_prefix + `?userId=${userId}&resetUrl=${resetUrl}`);
+  }
+
+  ConfirmResetPassword(userId: number, ResetToken : string, NewPassword : string): Observable<any>{
+    return super.put(Routes.api_reset_password_prefix,{userId, ResetToken, NewPassword})
   }
 }

@@ -10,6 +10,7 @@ import { SecurityClaimsComponent } from './security-claims/security-claims.compo
 import { AuthGuard } from 'src/app/auth/_helpers/auth.guard';
 import { EmailConfirmationComponent } from './email-confirmation/email-confirmation.component';
 import { ProfileComponent } from './profile/profile.component';
+import { ResetPasswordComponent } from './reset-password/reset-password.component';
 
 
 const routes: Routes = [
@@ -55,6 +56,10 @@ const routes: Routes = [
     path : "my-profile",
     component : ProfileComponent,
     canActivate : [AuthGuard]
+  },
+  {
+    path : "security/reset-password",
+    component : ResetPasswordComponent,
   }
 ];
 
