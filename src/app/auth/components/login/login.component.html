@@ -28,7 +28,8 @@
 
   <mat-checkbox [(ngModel)]="AD" color="primary">Active Directory</mat-checkbox
   ><br />
-
+  <a (click)="forgetPassword()" color="primary" class="forget-link">Forgot my password</a>
+  <br />
   <button mat-raised-button color="primary" (click)="login()">
     Login
   </button>

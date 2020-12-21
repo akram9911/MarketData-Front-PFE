@@ -47,4 +47,8 @@ export class AccountService extends ApiService<any> {
   ChangePassword(currentPassword : string , newPassword : string) : Observable<any>{
     return super.put(Routes.api_account_prefix + 'ChangePassword', {CurrentPassword : currentPassword , NewPassword : newPassword})
   }
+
+  GetUserInfoFromEmail(email : string) : Observable<any>{
+    return super.get(Routes.api_account_info_prefix + '?email='+email);
+  }
 }
