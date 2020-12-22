@@ -3,13 +3,17 @@ import { ApiService } from "src/app/core/services/api.service";
 import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { BASE_URL, environment } from "src/environments/environment";
-import * as Routes from '../../Common/routes'
+import * as Routes from "../../Common/routes";
 import { Observable } from "rxjs";
 import { RegisterDto } from "../models/register-dto.model";
 import { SecurityClaim } from "../../security-claims/models/security-claim.model";
+import * as VPSProdEnv from "src/environments/environment.vps.prod";
+import * as VPSTestEnv from "src/environments/environment.vps";
+import * as CDGKProdEnv from "src/environments/environment.cdgk.prod";
+import * as CDGKTestEnv from "src/environments/environment.cdgk";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class AccountService extends ApiService<any> {
   constructor(protected http: HttpClient, protected datePipe: DatePipe) {
@@ -40,24 +44,65 @@ export class AccountService extends ApiService<any> {
     );
   }
 
-  ConfirmEmail(userId : number, token : string) : Observable<any>{
-    return super.post(Routes.api_account_prefix + 'ConfirmEmail?userId='+userId , token)
+  ConfirmEmail(userId: number, token: string): Observable<any> {
+    return super.post(
+      Routes.api_account_prefix + "ConfirmEmail?userId=" + userId,
+      token
+    );
   }
 
-  ChangePassword(currentPassword : string , newPassword : string) : Observable<any>{
-    return super.put(Routes.api_account_prefix + 'ChangePassword', {CurrentPassword : currentPassword , NewPassword : newPassword})
+  ChangePassword(
+    currentPassword: string,
+    newPassword: string
+  ): Observable<any> {
+    return super.put(Routes.api_account_prefix + "ChangePassword", {
+      CurrentPassword: currentPassword,
+      NewPassword: newPassword,
+    });
   }
 
-  GetUserInfoFromEmail(email : string) : Observable<any>{
-    return super.get(Routes.api_account_info_prefix + '?email='+email);
+  GetUserInfoFromEmail(email: string): Observable<any> {
+    return super.get(Routes.api_account_info_prefix + "?email=" + email);
   }
 
-  ResetPassword(userId : number) : Observable<any>{
-    const resetUrl = BASE_URL + 'PSW/security/resetPassword';
-    return super.get(Routes.api_reset_password_prefix + `?userId=${userId}&resetUrl=${resetUrl}`);
+  ResetPassword(userId: number): Observable<any> {
+    let pswPrefix = "";
+    switch (environment.environmentName) {
+      case VPSProdEnv.environment.environmentName:
+        pswPrefix = "/PSW";
+        break;
+      case VPSTestEnv.environment.environmentName:
+        pswPrefix = "/PSW";
+        break;
+      case CDGKProdEnv.environment.environmentName:
+        pswPrefix = "";
+        break;
+      case CDGKTestEnv.environment.environmentName:
+        pswPrefix = ":5005";
+        break;
+    }
+    let resetUrl = "";
+    if (pswPrefix == "") {
+      resetUrl = "http://localhost:4200/security/reset-password";
+    } else {
+      resetUrl = BASE_URL + pswPrefix + "/security/reset-password";
+    }
+    console.log(resetUrl)
+    return super.get(
+      Routes.api_reset_password_prefix +
+        `?userId=${userId}&resetUrl=${resetUrl}`
+    );
   }
 
-  ConfirmResetPassword(userId: number, ResetToken : string, NewPassword : string): Observable<any>{
-    return super.put(Routes.api_reset_password_prefix,{userId, ResetToken, NewPassword})
+  ConfirmResetPassword(
+    userId: number,
+    ResetToken: string,
+    NewPassword: string
+  ): Observable<any> {
+    return super.put(Routes.api_reset_password_prefix, {
+      userId,
+      ResetToken,
+      NewPassword,
+    });
   }
 }

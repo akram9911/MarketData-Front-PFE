@@ -5,6 +5,8 @@ export const BASE_URL = CONSTS.BASE_URL_VPS;
 
 export const environment = {
   production: true,
+  environmentName: 'VPSProd',
+
   BASE_URL,
   PRICING_URL: BASE_URL  + CONSTS.PRICING_API_NAME + CONSTS.API_VERSION_SUFFIX,
   QR_API_URL: BASE_URL + CONSTS.QR_API_NAME + CONSTS.API_VERSION_SUFFIX,

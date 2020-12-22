@@ -40,8 +40,8 @@ export class ResetPasswordComponent implements OnInit {
 
   ngOnInit(): void {
     this.route.queryParamMap.subscribe((queryParams) => {
-      this.userId = queryParams.get("i");
-      this.token = queryParams.get("rt");
+      this.userId = +queryParams.get("i");
+      this.token = decodeURIComponent(queryParams.get("rt"));
       if (this.token == null && this.userId == null) {
         this.router.navigate(["/not-found"]);
       }
@@ -80,7 +80,9 @@ export class ResetPasswordComponent implements OnInit {
               "Success",
               "Your password has been successfully modified.",
               "success"
-            );
+            ).then((res) => {
+              this.router.navigate(["/"]);
+            });
           },
           (err) => {
             this.errors$ = err;
