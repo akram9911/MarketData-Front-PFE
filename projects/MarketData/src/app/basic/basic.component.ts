@@ -1,0 +1,73 @@
+import { Component, OnInit } from '@angular/core';
+import { MatDialog, MatSnackBar, MatTableDataSource } from '@angular/material';
+import { Title } from '@angular/platform-browser';
+import { ActivatedRoute } from '@angular/router';
+import { takeUntil } from 'rxjs/operators';
+import { ExcelService } from 'src/app/core/services/excel.service';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
+import { BasicModel } from '../common/basic.model';
+import { BasicFactoryService, BasicTypes, BasicTypesMap } from './services/basic-factory.service';
+import { BasicService } from './services/basic.service';
+
+@Component({
+  selector: 'app-basic',
+  templateUrl: './basic.component.html',
+  styleUrls: ['./basic.component.scss']
+})
+export class BasicComponent extends BasicCRUDComponent {
+
+  _basicService: BasicService;
+  _basicType: BasicTypes;
+  _basicTypesNames = BasicTypesMap;
+
+  constructor(
+    private _serviceFactory: BasicFactoryService,
+    private route: ActivatedRoute,
+    private dialog: MatDialog,
+    private _sss: SidebarStateService,
+    private _title: Title,
+    private snackbarService: MatSnackBar,
+    private _excelService: ExcelService
+  ) {
+    super(dialog, _sss, _title, snackbarService);
+    this.title = "Common";
+    this.displayedColumns = this.columns = ["ID","ShortName"];
+  }
+
+  ngOnInit() {
+    //base ngOnInit
+    super.ngOnInit();
+    this.route.paramMap.subscribe((params) => {
+      this._basicType = +params.get("type");
+      this.title = this._basicTypesNames.get(this._basicType);
+      this._basicService = this._serviceFactory.Get(this._basicType);
+      if (this._basicService) {
+        this.getAll();
+      }
+    });
+  }
+
+  getAll() {
+    super.getAll();
+    this.isLoadingResults = true;
+
+    this._basicService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.isEmptyResults = false;
+          this.listData = new MatTableDataSource<BasicModel>(res);
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+        },
+        (err) => {
+          this.listData.data = [];
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
+  }
+
+}

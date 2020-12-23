@@ -13,6 +13,7 @@ import { FieldMappingService } from './field-mapping/services/field-mapping.serv
 import { FieldMappingComponent } from './field-mapping/field-mapping.component';
 import { TransactionCurveSourceApiComponent } from './transaction-curve-source-api/transaction-curve-source-api.component';
 import { HelpComponent } from './help/help.component';
+import { BasicComponent } from "./basic/basic.component";
 
 const routes: Routes = [
   {
@@ -62,6 +63,11 @@ const routes: Routes = [
   {
     path: "market-data/transaction-curve-source-api",
     component: TransactionCurveSourceApiComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "market-data/basic/:type",
+    component: BasicComponent,
     canActivate: [AuthGuard]
   },
   {

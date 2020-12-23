@@ -1,5 +1,6 @@
 import { Component } from "@angular/core";
 import { MenuNode } from "src/app/core/ui/models/tree.model";
+import { BasicTypes } from "../basic/services/basic-factory.service";
 import {
   InternalCurveType,
   InternalEquityType,
@@ -175,6 +176,61 @@ export class SidebarComponent {
           sidebar : "market-data-sidebar",
           ext : false
         }
+      ],
+      active: true,
+      sidebar : "market-data-sidebar",
+      ext : false
+    },
+    {
+      name: "Common",
+      route: "",
+      icon: "build",
+      children: [
+        {
+          name: "Issuers",
+          route: "market-data/basic/" + BasicTypes.Issuer,
+          icon: "",
+          children: [],
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        },
+        {
+          name: "Countries",
+          route: "market-data/basic/" + BasicTypes.Country,
+          icon: "",
+          children: [],
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        },
+        {
+          name: "Currencies",
+          route: "market-data/basic/" + BasicTypes.Currency,
+          icon: "",
+          children: [],
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        },
+        {
+          name: "Index Descriptions",
+          route: "market-data/basic/" + BasicTypes.IndexDescription,
+          icon: "",
+          children: [],
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        },
+        {
+          name: "Tenor Descriptions",
+          route: "market-data/basic/" + BasicTypes.TenorDescription,
+          icon: "",
+          children: [],
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        },
       ],
       active: true,
       sidebar : "market-data-sidebar",

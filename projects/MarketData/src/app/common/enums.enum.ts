@@ -88,3 +88,5 @@ export enum TransactionCurveType{
 export const TransactionCurveTypeMap = new Map<number,string>([
   [TransactionCurveType.MoroccanBondCurve , "MoroccanBondCurve"],
 ])
+
+
