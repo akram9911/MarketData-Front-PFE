@@ -39,6 +39,7 @@ export class AddComponent implements OnInit {
     this.addForm = this.fb.group({
       code: ["", [Validators.required, ServerValidation]],
       name: ["", [Validators.required, ServerValidation]],
+      description: ["", [Validators.required, ServerValidation]],
     });
   }
 
@@ -87,8 +88,8 @@ export class AddComponent implements OnInit {
     return new DocumentContentDto({
       DocumentId: documentId,
       VersionId: versionId,
-      Title: this.addForm.value.name + Resources.resources.parentDocument,
-      Content: this.addForm.value.name + Resources.resources.parentDocument,
+      Title: this.addForm.value.name ,
+      Content: "<h3> Description de la Category : </h3> <br/>" +this.addForm.value.description ,
       IsActiveContent: true,
       Order: 0,
     });

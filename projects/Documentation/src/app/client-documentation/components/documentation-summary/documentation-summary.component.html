@@ -5,7 +5,7 @@
     [checked]="draftChecked"
     (change)="onChangeDraft($event.checked)"
      >
-     Show draft documents</mat-checkbox>
+     Draft documents </mat-checkbox>
 </div>
 <mat-tree [dataSource]="dataSource" [treeControl]="treeControl" *ngIf="!emptyResults">
   <!-- This is the tree node template for leaf nodes -->

@@ -16,6 +16,8 @@ import { AuditComponent } from "./dialogs/audit/audit.component";
 import { takeUntil } from "rxjs/operators";
 import { AuthenticationService } from 'src/app/auth/services/authentication.service';
 import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
+import {DetailsComponent as DetailsCategory} from './dialogs/details/details.component'
+import { from } from "rxjs";
 
 @Component({
   selector: "app-documentation-categories",
@@ -135,6 +137,19 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
         if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
         }
+      }
+    );
+  }
+
+  displayCategory(categoryId: number){
+    this.Dialog(
+      {
+        title: this.title,
+        categoryId: categoryId
+      },
+      DetailsCategory,
+      (result: DialogResponse) => {
+        console.log(result);
       }
     );
   }

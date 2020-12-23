@@ -157,16 +157,22 @@ export class EditComponent extends BaseAddDialog implements OnInit {
       menubar: true,
       plugins: [
         "advlist autolink lists link image charmap print image code ",
-        "preview anchor searchreplace visualblocks code",
+        "preview anchor searchreplace visualblocks",
         "fullscreen insertdatetime media table paste",
+        "export",
+        "fullscreen",
         "help wordcount",
       ],
-      toolbar:
+      powerpaste_allow_local_images: true,
+      powerpaste_word_import: 'prompt',
+      powerpaste_html_import: 'prompt',
+      toolbar1:"export | fullscreen",
+      toolbar2:
         "undo redo | formatselect | bold italic | \
         forecolor backcolor | \
         tiny_mce_wiris_formulaEditor | \
         alignleft aligncenter alignright alignjustify | \
-        bullist numlist outdent indent | image | code | help",
+        bullist numlist outdent indent | image | help",
       file_picker_types: "file image media",
       automatic_uploads: true,
 
@@ -360,7 +366,7 @@ export class EditComponent extends BaseAddDialog implements OnInit {
           this.documentsTree = this._documentService.GetTree(res);
           this.dataSource.data = [this.documentsTree];
           this.initParentDocumentId = res.filter(d => d.CategoryID == categoryId
-            && d.DocumentContents.find(c => c.Title == d.Category.Name + Resources.resources.parentDocument))[0]?.Id;
+            && d.DocumentContents.find(c => c.Title == d.Category.Name ))[0]?.Id;
         },
         (err) => {
           console.log(err);
@@ -422,7 +428,8 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                     .UpdateContent(currentContent.Id, currentContent)
                     .subscribe(
                       (resUpdateContent) => {
-                        this._documentService
+                        if(this.selectedDocument.ParentID !== null){
+                          this._documentService
                           .Update(this.selectedDocument.Id, this.getValueFromForm())
                           .pipe(takeUntil(this._destroyed$))
                           .subscribe(
@@ -472,6 +479,9 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                               this.showNotification(Resources.resources.errorWhenUpdatingDocument);
                             }
                           );
+                        }
+                        this.dialogRef.close();
+                        this.showNotification(Resources.resources.successUpdatedWhitoutFile);
                       },
                       (err) => {
                         console.log(err);
@@ -497,7 +507,8 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                     .UpdateContent(currentContent.Id, currentContent)
                     .subscribe(
                       (resUpdateContent) => {
-                        this._documentService
+                        if(this.selectedDocument.ParentID !== null){
+                          this._documentService
                           .Update(this.selectedDocument.Id, this.getValueFromForm())
                           .pipe(takeUntil(this._destroyed$))
                           .subscribe(
@@ -546,6 +557,10 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                               this.showNotification(Resources.resources.errorWhenUpdatingDocument);
                             }
                           );
+                        }
+                        
+                        this.dialogRef.close();
+                        this.showNotification(Resources.resources.successUpdatedWhitoutFile);
                       },
                       (err) => {
                         console.log(err);

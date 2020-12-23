@@ -4,4 +4,5 @@ export class Category {
   CreatedOn: Date;
   Code: string;
   Name: string;
+  Description: string;
 }
