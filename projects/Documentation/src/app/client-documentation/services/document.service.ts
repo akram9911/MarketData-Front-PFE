@@ -77,7 +77,7 @@ export class DocumentService extends ApiService<Document> {
     if (root && root !== null) {
       return this.getDocsRecursive(root.Id, docs);
     }else{
-      let parentId = docs.find( p => p.Parent.Parent != null).ParentID
+      let parentId = docs.find( p => p.ParentID != null).ParentID
       const rootDraft = docs.find((x) => x.ParentID == parentId);
      return this.getDocsRecursive(rootDraft.Id, docs);
     }
@@ -111,6 +111,7 @@ export class GroupedDocument {
   isDraft:boolean;
   children: GroupedDocument[];
   documentContent: DocumentContent[];
+  parentId:number;
 
   constructor(doc: Document, children) {
     this.title = doc.DocumentContents.find(d => d.DocumentID === doc.Id).Title;
@@ -119,5 +120,6 @@ export class GroupedDocument {
     this.isDraft = doc.IsDraft;
     this.children = children;
     this.documentContent= doc.DocumentContents;
+    this.parentId = doc.ParentID;
   }
 }
