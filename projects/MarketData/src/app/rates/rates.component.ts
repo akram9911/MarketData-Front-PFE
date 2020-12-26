@@ -257,7 +257,7 @@ export class RatesComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     this.criteria.pageNo = this.pageIndex();
     if (event != null) {
-      this.pageSize = event.pageSize;
+      this.criteria.pageSize = event.pageSize;
     } else {
       this.criteria.pageSize = DEFAULT_PAGE_SIZE;
     }
