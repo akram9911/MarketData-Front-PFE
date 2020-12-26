@@ -225,7 +225,14 @@ export class ReposComponent extends BasicCRUDComponent {
       if (result != null) {
         this.downloadLoading = true;
         let model = Object.assign({}, this.transformCriteria(), ...result)
-        this.downloadLoading = !this._repoService.Download(model, "Repos.xlsx");
+        this._repoService.Download(model, "Repos.xlsx").subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackBarNotification.open(err.Message);
+          }
+        );
       }
     });
   }

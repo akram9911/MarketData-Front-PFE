@@ -255,9 +255,16 @@ export class InterbankComponent extends BasicCRUDComponent {
       if (result != null) {
         this.downloadLoading = true;
         let model = Object.assign({}, this.transformCriteria(), ...result);
-        this.downloadLoading = !this._iamDealService.Download(
+        this._iamDealService.Download(
           model,
           "Interbanks.xlsx"
+        ).subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackBarNotification.open(err.Message);
+          }
         );
       }
     });

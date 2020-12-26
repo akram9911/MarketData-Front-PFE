@@ -299,8 +299,14 @@ export class EquityComponent extends BasicCRUDComponent {
         this._equityService.Download(
           model,
           "Equities.xlsx"
+        ).subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackBarNotification.open(err.Message);
+          }
         );
-        this.downloadLoading = false;
       }
     });
   }

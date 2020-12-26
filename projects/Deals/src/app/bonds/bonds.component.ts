@@ -298,7 +298,14 @@ export class BondsComponent extends BasicCRUDComponent {
       if (result != null) {
         this.downloadLoading = true;
         let model = Object.assign({}, this.transformCriteria(), ...result);
-        this.downloadLoading = !this._bondService.Download(model, "Bonds.xlsx");
+        this._bondService.Download(model, "Bonds.xlsx").subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackBarNotification.open(err.Message);
+          }
+        );;
       }
     });
   }

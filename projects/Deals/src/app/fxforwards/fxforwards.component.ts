@@ -291,9 +291,16 @@ export class FxforwardsComponent extends BasicCRUDComponent {
       if (result != null) {
         this.downloadLoading = true;
         let model = Object.assign({}, this.transformCriteria(), ...result);
-        this.downloadLoading = !this._fxforwardService.Download(
+        this._fxforwardService.Download(
           model,
           "FxForwards.xlsx"
+        ).subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackBarNotification.open(err.Message);
+          }
         );
       }
     });

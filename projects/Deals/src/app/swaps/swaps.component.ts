@@ -288,8 +288,14 @@ export class SwapsComponent extends BasicCRUDComponent {
         this._swapDealService.Download(
           model,
           "Swaps.xlsx"
+        ).subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackBarNotification.open(err.Message);
+          }
         );
-        this.downloadLoading = false;
       }
     });
   }
