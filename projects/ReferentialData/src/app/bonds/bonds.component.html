@@ -4,6 +4,13 @@
     color="primary"
     *ngIf="isLoadingResults"
   ></mat-progress-bar>
+  <div class="download-spinner" *ngIf="downloadLoading">
+    <mat-progress-spinner
+      mode="indeterminate"
+      color="primary"
+    ></mat-progress-spinner>
+    <b>Download in progress ...</b>
+  </div>
   <mat-toolbar class="head-banner-controls">
     <h3>{{ title }}</h3>
     <span class="spacer"></span>
@@ -20,7 +27,12 @@
       <mat-icon>search</mat-icon>
     </button>
     &nbsp;
-    <button mat-fab class="add-button" matTooltip="Refresh" (click)="pagination(null)">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Refresh"
+      (click)="pagination(null)"
+    >
       <mat-icon>refresh</mat-icon></button
     >&nbsp;
     <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
@@ -360,7 +372,7 @@
       <mat-row
         *matRowDef="let row; columns: displayedColumns"
         class="hover-element-row"
-        [ngClass]="{'simulated-row': row.DataSourceType==='Simulation'}"
+        [ngClass]="{ 'simulated-row': row.DataSourceType === 'Simulation' }"
       >
       </mat-row>
     </mat-table>

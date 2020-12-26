@@ -350,9 +350,13 @@ export class ActionsComponent extends BasicCRUDComponent {
       if (result != null) {
         this.downloadLoading = true;
         let model = Object.assign({}, this.transformCriteria(), ...result);
-        this.downloadLoading = !this._equityService.Download(
-          model,
-          "Equities.xlsx"
+        this._equityService.Download(model, "Equities.xlsx").subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackBarNotification.open(err.Message);
+          }
         );
       }
     });

@@ -41,7 +41,12 @@ import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
-import { BONDCASHFLOW_FIELDNAMES, BONDCONVERTIBILITYOPTIONS_FIELDNAMES, BONDEUROPEANOPTIONS_FIELDNAMES, BONDS_FIELDNAMES } from "../common/fieldnames";
+import {
+  BONDCASHFLOW_FIELDNAMES,
+  BONDCONVERTIBILITYOPTIONS_FIELDNAMES,
+  BONDEUROPEANOPTIONS_FIELDNAMES,
+  BONDS_FIELDNAMES,
+} from "../common/fieldnames";
 
 @Component({
   selector: "app-bonds",
@@ -316,14 +321,21 @@ export class BondsComponent extends BasicCRUDComponent {
       },
       width: "70%",
       autoFocus: false,
-      maxHeight: '90vh'
+      maxHeight: "90vh",
     });
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
         let model = Object.assign({}, this.transformCriteria(), ...result);
-        this.downloadLoading = !this._bondService.Download(model, "Bonds.xlsx");
+        this._bondService.Download(model, "Bonds.xlsx").subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackBarNotification.open(err.Message);
+          }
+        );
       }
     });
   }

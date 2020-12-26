@@ -4,13 +4,20 @@
     color="primary"
     *ngIf="isLoadingResults"
   ></mat-progress-bar>
-  <mat-toolbar class="head-banner-controls ">
+  <div class="download-spinner" *ngIf="downloadLoading">
+    <mat-progress-spinner
+      mode="indeterminate"
+      color="primary"
+    ></mat-progress-spinner>
+    <b>Download in progress ...</b>
+  </div>
+  <mat-toolbar class="head-banner-controls">
     <h3>{{ title }}</h3>
     <span class="spacer"></span>
     &nbsp;
   </mat-toolbar>
-  <div class="head-banner "></div>
-  <div class="actions-banner ">
+  <div class="head-banner"></div>
+  <div class="actions-banner">
     <button
       mat-fab
       class="add-button"
@@ -21,16 +28,16 @@
     </button>
     &nbsp;
     <button
-    mat-fab
-    class="add-button"
-    matTooltip="Refresh"
-    (click)="pagination(null)"
-  >
-    <mat-icon>refresh</mat-icon>
-  </button>&nbsp;
-  <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
-    <mat-icon>cloud_download</mat-icon>
-  </button>
+      mat-fab
+      class="add-button"
+      matTooltip="Refresh"
+      (click)="pagination(null)"
+    >
+      <mat-icon>refresh</mat-icon></button
+    >&nbsp;
+    <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
+      <mat-icon>cloud_download</mat-icon>
+    </button>
     &nbsp;
     <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
       <mat-icon>add</mat-icon>
@@ -222,7 +229,7 @@
           Cotation
         </mat-checkbox>
       </div>
-      <div class="row ">
+      <div class="row">
         <div class="col">
           <button
             mat-flat-button
@@ -396,13 +403,14 @@
           </button>
         </mat-cell>
       </ng-container>
-      <mat-header-row *matHeaderRowDef="displayedColumns; sticky : true"></mat-header-row>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
 
       <mat-row
         *matRowDef="let row; columns: displayedColumns"
         class="hover-element-row"
-        [ngClass]="{'simulated-row': row.DataSourceType==='Simulation'}"
-
+        [ngClass]="{ 'simulated-row': row.DataSourceType === 'Simulation' }"
       >
       </mat-row>
     </mat-table>
