@@ -320,6 +320,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   }
 
   transformFieldsResult(fields) {
+    console.log(this.searchCriteria)
     return {
       CurrencyIdList: [this.currency],
       tradeDateStart: SHORTDATE(this.searchCriteria.tradeDateStart),

@@ -1,27 +1,34 @@
-import * as moment from 'moment';
+import * as moment from "moment";
 
 export const flattenObject = (obj) => {
-  const flattened = {}
+  const flattened = {};
 
   Object.keys(obj).forEach((key) => {
-    if (typeof obj[key] === 'object' && obj[key] !== null) {
-      Object.assign(flattened, flattenObject(obj[key]))
+    if (typeof obj[key] === "object" && obj[key] !== null) {
+      Object.assign(flattened, flattenObject(obj[key]));
     } else {
-      flattened[key] = obj[key]
+      flattened[key] = obj[key];
     }
-  })
+  });
 
-  return flattened
-}
-
+  return flattened;
+};
 
 export const SHORTDATE = (value) => {
-  return moment(value).isValid() ? moment(value).format('YYYY-MM-D') : null ;
-}
+  return value != null
+    ? moment(value).isValid()
+      ? moment(value).format("YYYY-MM-D")
+      : null
+    : null;
+};
 export const LONGDATE = (value) => {
-  return moment(value).isValid() ? moment(value).format('YYYYMMDDT000000') : null ;
-}
+  return value != null
+    ? moment(value).isValid()
+      ? moment(value).format("YYYYMMDDT000000")
+      : null
+    : null;
+};
 
-export const SORTSTRING = (a,b) => {return a.ShortName > b.ShortName ? 1 : -1}
-
-
+export const SORTSTRING = (a, b) => {
+  return a.ShortName > b.ShortName ? 1 : -1;
+};
