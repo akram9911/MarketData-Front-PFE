@@ -91,7 +91,7 @@ export class EquityComponent extends BasicCRUDComponent {
     private titleService: Title
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
-    this.displayedColumns = STOCK_INTRADAY_COLUMNS;
+    this.displayedColumns = this.columns = STOCK_INTRADAY_COLUMNS;
     this.criteria = new CurveSearchCriteria();
     this.expanded = true;
   }

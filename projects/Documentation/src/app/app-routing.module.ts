@@ -13,7 +13,7 @@ const routes: Routes = [
   {
     path: "documentation",
     component: HomeComponent,
-    canActivate: [AuthGuard,PlatformDocsGuard]
+    canActivate: [AuthGuard]
   },
   {
     path: "documentation-sidebar",

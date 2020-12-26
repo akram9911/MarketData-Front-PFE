@@ -232,31 +232,55 @@ export class SeedDealsComponent implements OnInit, OnDestroy {
     let obs: Observable<any> = new Observable();
     switch (this.data.value) {
       case SeedCategory.Bond:
-        obs = this.seedService.seedBonds(new BondSeedDto(this.seedForm.value));
+        obs = this.saveToDBFlag
+          ? this.seedService.seedBonds(new BondSeedDto(this.seedForm.value))
+          : this.seedService.seedBondsExcel(
+              new BondSeedDto(this.seedForm.value)
+            );
         break;
       case SeedCategory.Equity:
-        obs = this.seedService.seedEquities(
-          new EquitySeedDto(this.seedForm.value)
-        );
+        obs = this.saveToDBFlag
+          ? this.seedService.seedEquities(
+              new EquitySeedDto(this.seedForm.value)
+            )
+          : this.seedService.seedEquitiesExcel(
+              new EquitySeedDto(this.seedForm.value)
+            );
         break;
       case SeedCategory.FxSpot:
-        obs = this.seedService.seedFxSpots(
-          new FxSpotSeedDto(this.seedForm.value)
-        );
+        obs = this.saveToDBFlag
+          ? this.seedService.seedFxSpots(new FxSpotSeedDto(this.seedForm.value))
+          : this.seedService.seedFxSpotsExcel(
+              new FxSpotSeedDto(this.seedForm.value)
+            );
         break;
       case SeedCategory.FxForward:
-        obs = this.seedService.seedFxForwards(
-          new FxForwardSeedDto(this.seedForm.value)
-        );
+        obs = this.saveToDBFlag
+          ? this.seedService.seedFxForwards(
+              new FxForwardSeedDto(this.seedForm.value)
+            )
+          : this.seedService.seedFxForwardsExcel(
+              new FxForwardSeedDto(this.seedForm.value)
+            );
         break;
       case SeedCategory.Swap:
-        obs = this.seedService.seedSwaps(new SwapSeedDto(this.seedForm.value));
+        obs = this.saveToDBFlag
+          ? this.seedService.seedSwaps(new SwapSeedDto(this.seedForm.value))
+          : this.seedService.seedSwapsExcel(
+              new SwapSeedDto(this.seedForm.value)
+            );
         break;
       case SeedCategory.Repo:
-        obs = this.seedService.seedRepos(new RepoSeedDto(this.seedForm.value));
+        obs = this.saveToDBFlag
+          ? this.seedService.seedRepos(new RepoSeedDto(this.seedForm.value))
+          : this.seedService.seedReposExcel(
+              new RepoSeedDto(this.seedForm.value)
+            );
         break;
       case SeedCategory.Iam:
-        obs = this.seedService.seedIams(new IamSeedDto(this.seedForm.value));
+        obs = this.saveToDBFlag
+          ? this.seedService.seedIams(new IamSeedDto(this.seedForm.value))
+          : this.seedService.seedIamsExcel(new IamSeedDto(this.seedForm.value));
         break;
     }
 

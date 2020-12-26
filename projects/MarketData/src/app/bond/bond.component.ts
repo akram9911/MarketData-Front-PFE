@@ -69,7 +69,7 @@ export class BondComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Bonds";
-    this.displayedColumns = BOND_INTRADAY_COLUMNS;
+    this.displayedColumns = this.columns = BOND_INTRADAY_COLUMNS;
     this.criteria = new CurveSearchCriteria();
     this.expanded = true;
   }

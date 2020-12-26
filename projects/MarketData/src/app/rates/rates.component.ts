@@ -171,7 +171,7 @@ export class RatesComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = "Rates";
-    this.displayedColumns = INTRADAY_COLUMNS;
+    this.displayedColumns =this.columns = INTRADAY_COLUMNS;
     this.criteria = new CurveSearchCriteria();
   }
 

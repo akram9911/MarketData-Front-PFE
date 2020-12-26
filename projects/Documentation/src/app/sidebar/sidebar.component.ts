@@ -17,7 +17,7 @@ export class SidebarComponent {
   sidebar = "documentation-sidebar";
   TREE_DATA: MenuNode[] = [
     {
-      name: "Client Documentation",
+      name: "PlatformDocs",
       route: "",
       icon: "description",
       children: [
