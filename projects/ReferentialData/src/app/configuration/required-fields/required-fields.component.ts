@@ -59,6 +59,9 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
       "LastTradingDate",
       "Operations",
     ];
+    this.SEARCH_CONTRAINT = () => {
+      return false;
+    };
   }
 
   ngOnInit() {

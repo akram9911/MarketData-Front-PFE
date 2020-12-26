@@ -95,6 +95,9 @@ export class BondsComponent extends BasicCRUDComponent {
       "Operations",
     ];
     this.searchCriteria = new BondSearchCriteria();
+    this.SEARCH_CONTRAINT = () => {
+      return this.searchCriteria.isTouched()
+    };
   }
 
   ngOnInit() {

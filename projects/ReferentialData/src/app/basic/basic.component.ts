@@ -53,6 +53,9 @@ export class BasicComponent extends BasicCRUDComponent {
     super(dialog, _sss, _title, snackbarService);
     this.title = "Common";
     this.displayedColumns = this.columns = ["ID", "ShortName", "Description", "Operations"];
+    this.SEARCH_CONTRAINT = () => {
+      return false;
+    };
   }
 
   ngOnInit() {

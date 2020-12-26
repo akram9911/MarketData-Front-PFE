@@ -113,6 +113,9 @@ export class ActionsComponent extends BasicCRUDComponent {
       "Operations",
     ];
     this.searchCriteria = new EquitySearchCriteria();
+    this.SEARCH_CONTRAINT = () => {
+      return this.searchCriteria.isTouched()
+    };
   }
 
   ngOnInit(): void {

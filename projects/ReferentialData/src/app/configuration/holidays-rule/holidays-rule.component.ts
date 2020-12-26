@@ -58,6 +58,9 @@ export class HolidaysRuleComponent extends BasicCRUDComponent {
       "Calendar.ShortName",
       "Operations",
     ];
+    this.SEARCH_CONTRAINT = () => {
+      return false;
+    };
   }
 
   ngOnInit() {

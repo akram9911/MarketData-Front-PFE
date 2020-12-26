@@ -57,6 +57,9 @@ export class EntitiesComponent extends BasicCRUDComponent {
       "Description",
       "Operations",
     ];
+    this.SEARCH_CONTRAINT = () => {
+      return false;
+    };
   }
 
   ngOnInit() {

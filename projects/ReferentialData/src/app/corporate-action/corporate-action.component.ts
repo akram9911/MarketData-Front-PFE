@@ -84,6 +84,9 @@ export class CorporateActionComponent extends BasicCRUDComponent {
       "Operations",
     ];
     this.searchCriteria = new CorporateActionSearchCriteria();
+    this.SEARCH_CONTRAINT = () => {
+      return this.searchCriteria.isTouched()
+    };
   }
 
   ngOnInit() {

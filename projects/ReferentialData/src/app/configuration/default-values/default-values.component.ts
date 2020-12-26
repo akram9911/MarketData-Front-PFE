@@ -52,6 +52,9 @@ export class DefaultValuesComponent extends BasicCRUDComponent {
     super(dialog, _sss, titleService, snackBarNotification);
     this.title = Titles.DefaultValuesConfigurationsTitle;
     this.displayedColumns = this.columns = ["Tables", "Navfields", "DefaultValue", "Operations"];
+    this.SEARCH_CONTRAINT = () => {
+      return false;
+    };
   }
 
   ngOnInit() {
