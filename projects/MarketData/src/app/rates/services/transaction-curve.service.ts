@@ -98,4 +98,28 @@ export class TransactionCurveService extends ApiService<TransactionCurve> {
         )}&pageNo=${pageNo}&pageSize=${pageSize}`
     );
   }
+
+  public SearchDownload(obj: any, filename: string) {
+    return super.download(
+      Routes.api_transaction_curve_prefix + "Download",
+      filename,
+      obj
+    );
+  }
+
+  public GetFirstCreatedDownload(obj: any, filename: string) {
+    return super.download(
+      Routes.api_transaction_curve_prefix + "FirstCreatedOnDownload",
+      filename,
+      obj
+    );
+  }
+
+  public GetLastCreatedDownload(obj: any, filename: string) {
+    return super.download(
+      Routes.api_transaction_curve_prefix + "LastCreatedOnDownload",
+      filename,
+      obj
+    );
+  }
 }

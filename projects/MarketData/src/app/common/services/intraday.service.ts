@@ -155,6 +155,56 @@ export class IntradayService extends ApiService<IntraDay> {
     );
   }
 
+  /** Download Methods */
+  public GetIntraDayByInstrumentDownload(obj: any, filename: string) {
+    return super.download(
+      Routes.api_intradays_prefix + "AllSnapTimeDownload/InstrumentId",
+      filename,
+      obj
+    );
+  }
+
+  public GetLastSnapIntraDayByInstrumentDownload(obj: any, filename: string) {
+    return super.download(
+      Routes.api_intradays_prefix + "LastSnapTimeDownload/InstrumentId",
+      filename,
+      obj
+    );
+  }
+
+  public GetFirstSnapIntraDayByInstrumentDownload(obj: any, filename: string) {
+    return super.download(
+      Routes.api_intradays_prefix + "FirstSnapTimeDownload/InstrumentId",
+      filename,
+      obj
+    );
+  }
+
+  public GetLastSnapIntraDayDownload(obj: any, filename: string) {
+    return super.download(
+      Routes.api_intradays_prefix + "LastSnapTimeDownload",
+      filename,
+      obj
+    );
+  }
+
+  public GetFirstSnapIntraDayDownload(obj: any, filename: string) {
+    return super.download(
+      Routes.api_intradays_prefix + "FirstSnapTimeDownload",
+      filename,
+      obj
+    );
+  }
+
+  public GetAllSnapIntraDayDownload(obj: any, filename: string) {
+    return super.download(
+      Routes.api_intradays_prefix + "AllSnapTimeDownload",
+      filename,
+      obj
+    );
+  }
+
+
   public GetById(id: number): Observable<IntraDay> {
     return super.get(Routes.api_intradays_prefix + id + "/2");
   }

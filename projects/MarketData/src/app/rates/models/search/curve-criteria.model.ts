@@ -8,13 +8,26 @@ export class CurveSearchCriteria{
   SnapDateEnd : Date
   DssSnapTime : Date
   SnapTime : Time
-
   CreatedOn : Date
   TradeDateStart : Date
   TradeDateEnd : Date
-
   pageNo : number
   pageSize : number
+}
+
+
+export class CurveExportCriteria{
+  rics : string[]
+  instrumentIds  : string[]
+  fieldsNameList : string[]
+  createdOnStart : string
+  createdOnEnd : string
+  snapTimeStart :string
+  snapTimeEnd : string
+  tradeDateStart : string
+  tradeDateEnd : string
+  snapDateStart : string
+  snapDateEnd : string
 }
 
 

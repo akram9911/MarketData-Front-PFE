@@ -27,6 +27,9 @@ import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
 import { HttpHeaders, HttpResponse } from '@angular/common/http';
+import { ENDOFDAY_FIELDNAMES, INTRADAY_FIELDNAMES } from "../common/fieldnames";
+import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { RateExportService } from "../rates/services/rate-export.service";
 
 export const STOCK_INTRADAY_COLUMNS = [
   "Ric",
@@ -81,6 +84,7 @@ export class EquityComponent extends BasicCRUDComponent {
     private _route: ActivatedRoute,
     private _equitiesService: EquityConfigurationService,
     private _rateService: RateService,
+    private _rateExportService: RateExportService,
     private _sss: SidebarStateService,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
@@ -154,7 +158,7 @@ export class EquityComponent extends BasicCRUDComponent {
           this.listData = new MatTableDataSource(
             response.body.sort((i1, i2) => (i1.ID > i2.ID ? 1 : -1))
           );
-          this.updateLength(response.headers);
+          this.updateLength(response.headers, this._rateService);
           this.isLoadingResults = false;
         },
         (err) => {
@@ -166,23 +170,45 @@ export class EquityComponent extends BasicCRUDComponent {
     return event;
   }
 
+  Export() {
+    const fieldsList =
+        this.criteria.InstrumentTemplate == "IntraDay"
+        ? INTRADAY_FIELDNAMES
+        : ENDOFDAY_FIELDNAMES;
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: `Export ${InternalEquityTypeMap.get(this.selectedEquity)}`,
+        FieldGroups: [
+          {
+            Label: InternalEquityTypeMap.get(this.selectedEquity),
+            GroupName: FIELDSNAMELIST_SUFFIX,
+            SubGroups: fieldsList,
+          },
+        ],
+      },
+      width: "70%",
+    });
 
-  updateLength(headers: HttpHeaders) {
-    if (headers.has("X-Total-Count-Found")) {
-      this.length = Number(headers.get("X-Total-Count-Found"));
-    } else {
-      return 100;
-    }
-  }
-
-  /**
-   * Update the pagination current index
-   */
-  pageIndex(): number {
-    if (this.paginator.pageIndex != null) {
-      return this.paginator.pageIndex + 1;
-    }
-    return 1;
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        this._rateExportService
+        .GetFixingsCurvesExport(
+          this.criteria,
+          InternalEquityTypeMap.get(this.selectedEquity)+".xlsx",
+          result[0][FIELDSNAMELIST_SUFFIX]
+        )
+        .subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackBarNotification.open(err.Message);
+          }
+        );
+        this.downloadLoading = false;
+      }
+    });
   }
 
   /**

@@ -23,6 +23,9 @@ import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
 import { HttpHeaders } from '@angular/common/http';
+import { RateExportService } from "../rates/services/rate-export.service";
+import { ENDOFDAY_FIELDNAMES, INTRADAY_FIELDNAMES } from "../common/fieldnames";
+import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 
 export const BOND_INTRADAY_COLUMNS = [
   "Ric",
@@ -58,6 +61,7 @@ export class BondComponent extends BasicCRUDComponent {
   constructor(
     private _bondService: BondConfigurationService,
     private _rateService: RateService,
+    private _rateExportService: RateExportService,
     private _sss: SidebarStateService,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
@@ -135,6 +139,47 @@ export class BondComponent extends BasicCRUDComponent {
       return event;
   }
 
+
+  Export() {
+    const fieldsList =
+        this.criteria.InstrumentTemplate == "IntraDay"
+        ? INTRADAY_FIELDNAMES
+        : ENDOFDAY_FIELDNAMES;
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: `Export Bonds`,
+        FieldGroups: [
+          {
+            Label: this.criteria.InstrumentTemplate,
+            GroupName: FIELDSNAMELIST_SUFFIX,
+            SubGroups: fieldsList,
+          },
+        ],
+      },
+      width: "70%",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        this._rateExportService
+        .GetFixingsCurvesExport(
+          this.criteria,
+          "Bonds.xlsx",
+          result[0][FIELDSNAMELIST_SUFFIX]
+        )
+        .subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackBarNotification.open(err.Message);
+          }
+        );
+        this.downloadLoading = false;
+      }
+    });
+  }
 
   /**
    * Details Dialog

@@ -13,6 +13,7 @@ import { bondCriteria } from "../models/bondCriteria.model";
   providedIn: "root",
 })
 export class BondService extends ApiService<Bond> {
+
   constructor(protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe);
     this.api_url = environment.DEALS_API_URL;

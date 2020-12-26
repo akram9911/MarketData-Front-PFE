@@ -1,17 +1,16 @@
-import { Injectable } from '@angular/core';
-import { ApiService } from 'src/app/core/services/api.service';
-import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
-import { DatePipe } from '@angular/common';
-import { environment } from 'src/environments/environment';
-import { Observable } from 'rxjs';
-import * as Routes from '../../helpers/routes'
-import { EndOfDay } from '../models/endofday.model';
+import { Injectable } from "@angular/core";
+import { ApiService } from "src/app/core/services/api.service";
+import { HttpClient, HttpParams, HttpResponse } from "@angular/common/http";
+import { DatePipe } from "@angular/common";
+import { environment } from "src/environments/environment";
+import { Observable } from "rxjs";
+import * as Routes from "../../helpers/routes";
+import { EndOfDay } from "../models/endofday.model";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
-export class EndOfDayService extends ApiService<EndOfDay>{
-
+export class EndOfDayService extends ApiService<EndOfDay> {
   constructor(protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe);
     this.api_url = environment.MARKET_API_URL;
@@ -67,15 +66,27 @@ export class EndOfDayService extends ApiService<EndOfDay>{
       .append("pageSize", String(pageSize))
       .append("rics[0]", rics[0]);
 
-    return super.getPagedList(
-      Routes.api_endofday_prefix + "AllTime",
-      params
+    return super.getPagedList(Routes.api_endofday_prefix + "AllTime", params);
+  }
+
+  /*Download methods */
+  public GetEndOfdayByInstrumentDownload(obj: any, filename: string) {
+    return super.download(
+      Routes.api_endofday_prefix + "AllTimeDownload/InstrumentId",
+      filename,
+      obj
     );
   }
 
-  public GetById(id : number) : Observable<EndOfDay>{
-    return super.get(Routes.api_endofday_prefix + id + '/2')
+  public GetEndOfdayDownload(obj: any, filename: string) {
+    return super.download(
+      Routes.api_endofday_prefix + "AllTimeDownload",
+      filename,
+      obj
+    );
   }
 
-
+  public GetById(id: number): Observable<EndOfDay> {
+    return super.get(Routes.api_endofday_prefix + id + "/2");
+  }
 }

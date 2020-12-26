@@ -9,7 +9,8 @@ import {
   MatPaginator,
   MatSort,
   PageEvent,
-  MatDialog, MatSnackBar
+  MatDialog,
+  MatSnackBar,
 } from "@angular/material";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { ExportType } from "mat-table-exporter";
@@ -28,8 +29,18 @@ import { EndOfDayService } from "../common/services/endofday.service";
 import { EndOfDay } from "../common/models/endofday.model";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
-import { Title } from '@angular/platform-browser';
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { Title } from "@angular/platform-browser";
+import {
+  ExportDialogComponent,
+  FIELDSNAMELIST_SUFFIX,
+} from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import {
+  ENDOFDAY_FIELDNAMES,
+  INTRADAY_FIELDNAMES,
+  TRANSACTIONCURVE_FIELDNAMES,
+} from "../common/fieldnames";
+import { RateExportService } from "./services/rate-export.service";
 
 export const SNAP_TIME_VALUES = [
   "00:00:00",
@@ -134,8 +145,7 @@ export const FIXING_ENDOFDAY_COLUMNS = [
   templateUrl: "./rates.component.html",
   styleUrls: ["./rates.component.scss"],
 })
-export class RatesComponent extends BasicCRUDComponent{
-
+export class RatesComponent extends BasicCRUDComponent {
   selectedCurve: number;
   chainRics: Curve[] = [];
   fixings: Fixing[] = [];
@@ -148,12 +158,12 @@ export class RatesComponent extends BasicCRUDComponent{
 
   CURVES = InternalCurveType;
 
-
   constructor(
     private _route: ActivatedRoute,
     private _curveService: CurveService,
     private _fixingService: FixingService,
     private _rateService: RateService,
+    private _rateExportService: RateExportService,
     private _sss: SidebarStateService,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
@@ -165,7 +175,7 @@ export class RatesComponent extends BasicCRUDComponent{
     this.criteria = new CurveSearchCriteria();
   }
 
-  ngOnInit() : void{
+  ngOnInit(): void {
     super.ngOnInit();
     this._route.params.subscribe((res) => {
       this.selectedCurve = +res.curveType;
@@ -212,29 +222,34 @@ export class RatesComponent extends BasicCRUDComponent{
   fillLists() {
     //depth issues
     if (this.selectedCurve == InternalCurveType.Fixing) {
-      this._fixingService.GetAll().subscribe((res) => {
-        this.fixings = res;
-        this.initSearchCriteria();
-      },err => {
-
-      },() => {
-        this.isLoadingResults = false
-      });
+      this._fixingService.GetAll().subscribe(
+        (res) => {
+          this.fixings = res;
+          this.initSearchCriteria();
+        },
+        (err) => {},
+        () => {
+          this.isLoadingResults = false;
+        }
+      );
     } else {
-      this._curveService.GetPagedList(1, 9999).subscribe((res) => {
-        this.chainRics = res.body
-          .map((x) =>
-            x.InternalCurveType == InternalCurveTypeMap.get(this.selectedCurve)
-              ? new Curve(x)
-              : null
-          )
-          .filter((x) => x != null);
-        this.initSearchCriteria();
-      },err => {
-
-      }, () => {
-        this.isLoadingResults = false
-      });
+      this._curveService.GetPagedList(1, 9999).subscribe(
+        (res) => {
+          this.chainRics = res.body
+            .map((x) =>
+              x.InternalCurveType ==
+              InternalCurveTypeMap.get(this.selectedCurve)
+                ? new Curve(x)
+                : null
+            )
+            .filter((x) => x != null);
+          this.initSearchCriteria();
+        },
+        (err) => {},
+        () => {
+          this.isLoadingResults = false;
+        }
+      );
     }
   }
 
@@ -335,8 +350,6 @@ export class RatesComponent extends BasicCRUDComponent{
     return event;
   }
 
-
-
   getRicDescription(): Curve | Fixing {
     return (
       this.chainRics.find((x) => x.ChainRic == this.criteria.ChainRic) ||
@@ -413,6 +426,90 @@ export class RatesComponent extends BasicCRUDComponent{
         },
       ];
     }
+  }
+
+  Export() {
+    const fieldsList =
+      this.selectedCurve === InternalCurveType.MoroccanBondCurve
+        ? TRANSACTIONCURVE_FIELDNAMES
+        : this.criteria.InstrumentTemplate == "IntraDay"
+        ? INTRADAY_FIELDNAMES
+        : ENDOFDAY_FIELDNAMES;
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: `Export ${InternalCurveTypeMap.get(this.selectedCurve)}`,
+        FieldGroups: [
+          {
+            Label: this.criteria.InstrumentTemplate,
+            GroupName: FIELDSNAMELIST_SUFFIX,
+            SubGroups: fieldsList,
+          },
+        ],
+      },
+      width: "70%",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        if (this.selectedCurve == InternalCurveType.Fixing) {
+          this._rateExportService
+            .GetFixingsCurvesExport(
+              this.criteria,
+              InternalCurveTypeMap.get(this.selectedCurve) + ".xlsx",
+              result[0][FIELDSNAMELIST_SUFFIX]
+            )
+            .subscribe(
+              (response) => {
+                this.downloadLoading = false;
+              },
+              (err) => {
+                this.snackBarNotification.open(err.Message);
+              }
+            );
+        } else if (this.selectedCurve === InternalCurveType.MoroccanBondCurve) {
+          if (
+            this.criteria.TradeDate != null ||
+            this.criteria.TradeDateStart != null ||
+            this.criteria.TradeDateEnd != null ||
+            this.criteria.CreatedOn != null
+          ) {
+            this._rateExportService
+              .GetTransactionCurvesExport(
+                this.criteria,
+                InternalCurveTypeMap.get(this.selectedCurve) + ".xlsx",
+                result[0][FIELDSNAMELIST_SUFFIX]
+              )
+              .subscribe(
+                (response) => {
+                  this.downloadLoading = false;
+                },
+                (err) => {
+                  this.snackBarNotification.open(err.Message);
+                }
+              );
+          } else {
+            //error
+          }
+        } else {
+          this._rateExportService
+            .GetOtherCurvesExport(
+              this.criteria,
+              InternalCurveTypeMap.get(this.selectedCurve) + ".xlsx",
+              result[0][FIELDSNAMELIST_SUFFIX]
+            )
+            .subscribe(
+              (response) => {
+                this.downloadLoading = false;
+              },
+              (err) => {
+                this.snackBarNotification.open(err.Message);
+              }
+            );
+        }
+        this.downloadLoading = false;
+      }
+    });
   }
 
   /**
