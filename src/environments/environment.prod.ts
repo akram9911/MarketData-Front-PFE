@@ -19,6 +19,8 @@ export const environment = {
   QUANTHUB_API_URL: BASE_URL + CONSTS.QUANTHUB_API_NAME + CONSTS.API_VERSION_SUFFIX,
   VERSION: require('../../package.json').version,
 
+  ADDIN_URL : `${BASE_URL}/downloads/addin.zip`,
+
   APP_EMAIL: "platform@cdgcapital.ma",
 
   //the url to the deployed psw

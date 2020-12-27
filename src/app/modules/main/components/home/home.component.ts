@@ -5,6 +5,7 @@ import { LocalUser } from "src/app/auth/models/user.model";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { environment } from "src/environments/environment";
+import { UrlRedirectionService } from "src/app/core/services/url-redirection.service";
 
 @Component({
   selector: "app-home",
@@ -17,7 +18,9 @@ export class HomeComponent implements OnInit {
   currentUser: LocalUser;
   constructor(
     private _sss: SidebarStateService,
-    private authService: AuthenticationService
+    private authService: AuthenticationService,
+    public _url: UrlRedirectionService
+
   ) {}
 
   ngOnInit() {
@@ -27,6 +30,10 @@ export class HomeComponent implements OnInit {
     });
 
     this.circularSlideJqueryCode();
+  }
+
+  downloadAddin(){
+    this._url.GoWithToken(environment.ADDIN_URL,false);
   }
 
   circularSlideJqueryCode(): void {

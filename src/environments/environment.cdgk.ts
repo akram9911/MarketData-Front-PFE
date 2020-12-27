@@ -18,6 +18,8 @@ export const environment = {
   DOCUMENTATION_API_URL: `${BASE_URL}:3002/${CONSTS.API_VERSION_SUFFIX}`,
   QUANTHUB_API_URL: `${BASE_URL}:3001/${CONSTS.API_VERSION_SUFFIX}`,
 
+  ADDIN_URL : `${BASE_URL}/downloads/addin.zip`,
+
   //PSW Version
   VERSION: require('../../package.json').version,
   APP_EMAIL: "platform@cdgcapital.ma",
