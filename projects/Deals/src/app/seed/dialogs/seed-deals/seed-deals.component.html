@@ -16,7 +16,7 @@
   <div class="alert alert-danger" *ngIf="errors != null">
     {{ errors | json }}
   </div>
-  <form [formGroup]="seedForm" (ngSubmit)="submit()" id="seedForm">
+  <form [formGroup]="seedForm"  id="seedForm">
     <div class="row">
       <div class="col">
         <mat-form-field
@@ -339,7 +339,7 @@
     color="primary"
     cdkFocusInitial
     form="seedBondForm"
-    type="submit"
+    (click)="submit()"
   >
     Seed
   </button>
