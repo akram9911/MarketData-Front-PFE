@@ -39,7 +39,7 @@
               <div *ngIf="document && document.ParentID">
                 <p *ngIf="tags && tags?.length > 0">
                   Tags :
-                  <button mat-stroked-button *ngFor="let tag of tags" class="tag">
+                  <button type="button" mat-stroked-button *ngFor="let tag of tags" class="tag">
                     <mat-icon>local_offer</mat-icon> {{ tag.Name }}
                   </button>
                 </p>
