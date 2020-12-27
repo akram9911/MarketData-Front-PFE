@@ -438,12 +438,10 @@ export class RequestComponent implements OnInit {
     if (this.selectedTypeID === 1) {
       this.requestNotAssignedColumns = [
         "Title",
-        "Request Type",
         "Priority",
         "Direction",
         "Status",
         "Type",
-        "Subject",
         "Project",
         "Project details",
         "Creator",
@@ -451,12 +449,10 @@ export class RequestComponent implements OnInit {
       ];
       this.requestAssignedColumns = [
         "Title",
-        "Request Type",
         "Priority",
         "Direction",
         "Type",
         "Status",
-        "Subject",
         "Project",
         "Project details",
         "Creator",
@@ -475,7 +471,6 @@ export class RequestComponent implements OnInit {
       ];
       this.searchResultColumns = [
         "Title",
-        "Request Type",
         "Priority",
         "Direction",
         "Type",
@@ -489,24 +484,20 @@ export class RequestComponent implements OnInit {
     } else {
       this.requestNotAssignedColumns = [
         "Title",
-        "Request Type",
         "Priority",
         "Direction",
         "Type",
         "Status",
-        "Subject",
         "Quantitative research type",
         "Creator",
         "Operations"
       ];
       this.requestAssignedColumns = [
         "Title",
-        "Request Type",
         "Priority",
         "Direction",
         "Type",
         "Status",
-        "Subject",
         "Quantitative research type",
         "Creator",
         "Agent",
@@ -524,7 +515,6 @@ export class RequestComponent implements OnInit {
       ];
       this.searchResultColumns = [
         "Title",
-        "Request Type",
         "Priority",
         "Direction",
         "Type",
