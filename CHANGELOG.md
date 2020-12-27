@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.0.0](https://dev.azure.com///compare/v2.2.1...v3.0.0) (2020-12-27)
+
+
+### Bug Fixes
+
+* **ref-data:** fixed download call to subscriptions ([e8444ff](https://dev.azure.com///commit/e8444ffaeba76db79ecc5eb2d4de89b266f378dd))
+
 ### [2.2.1](https://dev.azure.com///compare/v2.2.0...v2.2.1) (2020-12-17)
 
 ## [2.2.0](https://dev.azure.com///compare/v2.1.0...v2.2.0) (2020-12-17)
