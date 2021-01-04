@@ -172,6 +172,8 @@ export class SwapsComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
+    }else{
+      this.pageSize = DEFAULT_PAGE_SIZE
     }
     this._swapDealService
       .GetPagedList(this.pageIndex(), this.pageSize)

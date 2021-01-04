@@ -147,6 +147,8 @@ export class ReposComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
+    }else{
+      this.pageSize = DEFAULT_PAGE_SIZE
     }
     this._repoService.GetPagedList(this.pageIndex(), this.pageSize).subscribe(
       (response) => {
@@ -257,7 +259,7 @@ export class ReposComponent extends BasicCRUDComponent {
         this.searchCriteria.Currency != null
           ? [
               this.currencies.filter(
-                (x) => x.Name == this.searchCriteria.Currency
+                (x) => x.ShortName == this.searchCriteria.Currency
               )[0].ID,
             ]
           : null,

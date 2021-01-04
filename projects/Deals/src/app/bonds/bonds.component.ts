@@ -39,6 +39,7 @@ import {
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { BONDS_DEALS_FIELDNAMES } from "../common/fieldnames";
 import { DEAL_STATUS_ICONS } from "../common/icons";
+import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 
 @Component({
   selector: "app-bonds",
@@ -196,6 +197,8 @@ export class BondsComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
+    }else{
+      this.pageSize = DEFAULT_PAGE_SIZE
     }
     this._bondService
       .GetPagedList(this.pageIndex(), this.pageSize)
@@ -339,7 +342,7 @@ export class BondsComponent extends BasicCRUDComponent {
         this.searchCriteria.Currency != null
           ? [
               this.currencies.filter(
-                (x) => x.Name == this.searchCriteria.Currency
+                (x) => x.ShortName == this.searchCriteria.Currency
               )[0].ID,
             ]
           : null,

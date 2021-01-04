@@ -153,6 +153,8 @@ export class InterbankComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
+    }else{
+      this.pageSize = DEFAULT_PAGE_SIZE
     }
     this._iamDealService
       .GetPagedList(this.pageIndex(), this.pageSize)
@@ -289,7 +291,7 @@ export class InterbankComponent extends BasicCRUDComponent {
         this.searchCriteria.Currency != null
           ? [
               this.currencies.filter(
-                (x) => x.Name == this.searchCriteria.Currency
+                (x) => x.ShortName == this.searchCriteria.Currency
               )[0].ID,
             ]
           : null,

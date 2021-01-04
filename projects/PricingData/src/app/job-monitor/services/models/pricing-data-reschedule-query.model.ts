@@ -1,5 +1,5 @@
 export class PricingDataReScheduleQuery {
-  jobName: StringConstructor;
+  jobName: string;
   ExecutionDateTime: Date;
   jobPeriod: JobPeriod;
   periodValue: number;

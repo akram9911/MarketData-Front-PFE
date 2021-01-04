@@ -45,7 +45,7 @@
       <div class="form">
         <mat-form-field color="primary">
           <mat-label>Job Period</mat-label>
-          <mat-select formControlName="jobPeriode">
+          <mat-select formControlName="jobPeriod">
             <mat-option
               *ngFor="let period of jobPeriods | keyvalue"
               [value]="period.key"
@@ -55,12 +55,12 @@
           </mat-select>
           <mat-error
             *ngIf="
-              _rescheduleForm.controls['jobPeriode'].hasError(
+              _rescheduleForm.controls['jobPeriod'].hasError(
                 'ServerValidation'
               )
             "
           >
-            <div *ngFor="let err of errors.jobPeriode">- {{ err }}</div>
+            <div *ngFor="let err of errors.jobPeriod">- {{ err }}</div>
           </mat-error>
         </mat-form-field>
       </div>

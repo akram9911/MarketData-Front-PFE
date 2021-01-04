@@ -176,6 +176,8 @@ export class EquityComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
+    }else{
+      this.pageSize = DEFAULT_PAGE_SIZE
     }
     this._equityService
       .GetPagedList(this.pageIndex(), this.pageSize)
@@ -340,7 +342,7 @@ export class EquityComponent extends BasicCRUDComponent {
         this.searchCriteria.Currency != null
           ? [
               this.currencies.filter(
-                (x) => x.Name == this.searchCriteria.Currency
+                (x) => x.ShortName == this.searchCriteria.Currency
               )[0].ID,
             ]
           : null,

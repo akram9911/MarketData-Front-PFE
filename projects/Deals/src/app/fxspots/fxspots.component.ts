@@ -186,6 +186,8 @@ export class FxspotsComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
+    }else{
+      this.pageSize = DEFAULT_PAGE_SIZE
     }
     this._fxSpotService
       .GetPagedList(this.pageIndex(), this.pageSize)
@@ -330,7 +332,7 @@ export class FxspotsComponent extends BasicCRUDComponent {
         this.searchCriteria.CurrencyOne != null
           ? [
               this.currencies.filter(
-                (x) => x.Name == this.searchCriteria.CurrencyOne
+                (x) => x.ShortName == this.searchCriteria.CurrencyOne
               )[0].ID,
             ]
           : null,
@@ -338,7 +340,7 @@ export class FxspotsComponent extends BasicCRUDComponent {
         this.searchCriteria.CurrencyTwo != null
           ? [
               this.currencies.filter(
-                (x) => x.Name == this.searchCriteria.CurrencyTwo
+                (x) => x.ShortName == this.searchCriteria.CurrencyTwo
               )[0].ID,
             ]
           : null,

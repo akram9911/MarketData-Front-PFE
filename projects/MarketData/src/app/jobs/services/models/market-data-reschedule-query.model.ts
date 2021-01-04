@@ -1,5 +1,5 @@
 export class MarketDataReScheduleQuery {
-  jobName: StringConstructor;
+  jobName: string;
   ExecutionDateTime: Date;
   jobPeriod: JobPeriod;
   periodValue: number;
