@@ -315,4 +315,36 @@ export class ApiService<T extends IModel> {
         })
       );
   }
+
+
+  protected downloadGet(
+    path: string,
+    filename,
+    params = {}
+  ): Observable<any> {
+    return this.http
+      .get(`${this.api_url}${path}`,  {
+        headers: this.headers,
+        responseType: "blob" as "json",
+        params,
+      })
+      .pipe(
+        catchError(this.formatErrors),
+        map((res) => {
+          let binaryData = [];
+          binaryData.push(res);
+          let downloadLink = document.createElement("a");
+          downloadLink.href = window.URL.createObjectURL(
+            new Blob(binaryData, {
+              type:
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            })
+          );
+          if (filename) downloadLink.setAttribute("download", filename);
+          document.body.appendChild(downloadLink);
+          downloadLink.click();
+          return of(true);
+        })
+      );
+  }
 }

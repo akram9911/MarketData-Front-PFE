@@ -17,6 +17,7 @@ export class SeedBondsComponent implements OnInit, OnDestroy {
   seedBondForm: FormGroup;
   isLoadingResults = false;
   errors;
+  saveToDBFlag = true;
 
   private _destroyed$ = new Subject();
 
@@ -43,7 +44,8 @@ export class SeedBondsComponent implements OnInit, OnDestroy {
 
   submit(): void {
     this.isLoadingResults = true;
-    this.seedService
+    if(this.saveToDBFlag){
+      this.seedService
       .seedBonds(new SeedDto(this.seedBondForm.value))
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
@@ -61,6 +63,27 @@ export class SeedBondsComponent implements OnInit, OnDestroy {
           this.isLoadingResults = false;
         }
       );
+    }else{
+      this.seedService
+      .seedExportBonds(new SeedDto(this.seedBondForm.value))
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.dialogRef.close({
+            status: DialogResponseStatus.Success,
+            message: `${this.seedBondForm.value.bondCount} Bonds simulated successfully.`,
+          });
+        },
+        (err) => {
+          this.errors = err;
+          this.isLoadingResults = false;
+        },
+        () => {
+          this.isLoadingResults = false;
+        }
+      );
+    }
+
   }
 
 

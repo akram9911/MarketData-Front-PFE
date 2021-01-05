@@ -25,6 +25,7 @@ export class SeedCorpActionComponent implements OnInit {
   countries: Country[] = [];
   isLoadingResults = false;
   errors;
+  saveToDBFlag = true
 
   private _destroyed$ = new Subject();
 
@@ -80,14 +81,15 @@ export class SeedCorpActionComponent implements OnInit {
 
   submit(): void {
     this.isLoadingResults = true;
-    this.seedService
+    if(this.saveToDBFlag){
+      this.seedService
       .seedCorpActions(new SeedCorpActionDto(this.seedCorpActionForm.value))
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
           this.dialogRef.close({
             status: DialogResponseStatus.Success,
-            message: `${this.seedCorpActionForm.value.bondCount} Corporate Actions created successfully`,
+            message: `${this.seedCorpActionForm.value.corpActionCount} Corporate Actions created successfully`,
           });
         },
         (err) => {
@@ -98,6 +100,27 @@ export class SeedCorpActionComponent implements OnInit {
           this.isLoadingResults = false;
         }
       );
+    }else{
+      this.seedService
+      .seedExportCorpActions(new SeedCorpActionDto(this.seedCorpActionForm.value))
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.dialogRef.close({
+            status: DialogResponseStatus.Success,
+            message: `${this.seedCorpActionForm.value.corpActionCount} Corporate Actions simulated successfully`,
+          });
+        },
+        (err) => {
+          this.errors = err;
+          this.isLoadingResults = false;
+        },
+        () => {
+          this.isLoadingResults = false;
+        }
+      );
+    }
+
   }
 
   onNoClick(){

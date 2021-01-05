@@ -49,4 +49,40 @@ export class SeedService extends ApiService<any> {
   }
 
 
+  //Export Methods
+
+  public seedExportBonds( seed : SeedDto) : Observable<any> {
+    const params = new HttpParams()
+      .append("bondCount", String(seed.bondCount))
+      .append("issueDateYearStart", String(seed.issueDateYearStart))
+      .append("issueDateYearEnd", String(seed.issueDateYearEnd))
+      .append("maturityStartStepByYear", String(seed.maturityStartStepByYear))
+      .append("maturityEndStepByYear", String(seed.maturityEndStepByYear));
+
+    return this.downloadGet("/Data/Simulation","Bonds.xlsx", params);
+  }
+
+  public seedExportEquities( seed : SeedEquityDto) : Observable<any> {
+    const params = new HttpParams()
+      .append("equityCount", String(seed.equityCount))
+      .append("introductionDateStartYear", String(seed.introductionDateStartYear))
+      .append("introductionDateEndYear", String(seed.introductionDateEndYear))
+      .append("isinCountryCode", seed.isinCountryCode)
+
+    return this.downloadGet("/Data/Simulation", "Equities.xlsx", params);
+  }
+
+  public seedExportCorpActions( seed : SeedCorpActionDto) : Observable<any> {
+    const params = new HttpParams()
+      .append("corpActionCount", String(seed.corpActionCount))
+      .append("exDateYearStart", String(seed.exDateYearStart))
+      .append("exDateYearEnd", String(seed.exDateYearEnd))
+      .append("swiftCodeName", seed.swiftCodeName)
+      .append("isinCountryCode", seed.isinCountryCode)
+
+    return this.downloadGet("/Data/Simulation", "CorporateActions.xlsx", params);
+  }
+
+
+
 }

@@ -18,6 +18,7 @@ export class SeedEquityComponent implements OnInit {
   seedEquityForm: FormGroup;
   isLoadingResults = false;
   errors;
+  saveToDBFlag = true
 
   private _destroyed$ = new Subject();
 
@@ -43,14 +44,15 @@ export class SeedEquityComponent implements OnInit {
 
   submit(): void {
     this.isLoadingResults = true;
-    this.seedService
+    if(this.saveToDBFlag){
+      this.seedService
       .seedEquities(new SeedEquityDto(this.seedEquityForm.value))
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
           this.dialogRef.close({
             status: DialogResponseStatus.Success,
-            message: `${this.seedEquityForm.value.bondCount} Equities created successfully`,
+            message: `${this.seedEquityForm.value.equityCount} Equities created successfully`,
           });
         },
         (err) => {
@@ -61,6 +63,26 @@ export class SeedEquityComponent implements OnInit {
           this.isLoadingResults = false;
         }
       );
+    }else{
+      this.seedService
+      .seedExportEquities(new SeedEquityDto(this.seedEquityForm.value))
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.dialogRef.close({
+            status: DialogResponseStatus.Success,
+            message: `${this.seedEquityForm.value.equityCount} Equities simulated successfully`,
+          });
+        },
+        (err) => {
+          this.errors = err;
+          this.isLoadingResults = false;
+        },
+        () => {
+          this.isLoadingResults = false;
+        }
+      );
+    }
   }
 
   onNoClick(){
