@@ -95,6 +95,22 @@ export class FxspotsComponent extends BasicCRUDComponent {
     ];
     this.searchCriteria = new fxspotCriteria();
     this.expanded = true;
+    this.SEARCH_CONTRAINT = () => {
+      if (this.advancedSearch) {
+        return (
+          this.searchCriteria.CurrencyOne != null ||
+          this.searchCriteria.CurrencyTwo != null ||
+          this.searchCriteria.DealStatus != null ||
+          this.searchCriteria.Folder != null ||
+          this.searchCriteria.User != null ||
+          this.searchCriteria.CounterParty != null ||
+          this.searchCriteria.TradeDateStart != null ||
+          this.searchCriteria.ValueDateStart != null
+        );
+      } else {
+        return this.KplusId != null;
+      }
+    };
   }
 
   ngOnInit() {

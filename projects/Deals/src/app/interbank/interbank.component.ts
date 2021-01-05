@@ -83,6 +83,21 @@ export class InterbankComponent extends BasicCRUDComponent {
     ];
     this.searchCriteria = new iamDealCriteria();
     this.expanded = true;
+    this.SEARCH_CONTRAINT = () => {
+      if (this.advancedSearch) {
+        return (
+          this.searchCriteria.Currency != null ||
+          this.searchCriteria.DealStatus != null ||
+          this.searchCriteria.Folder != null ||
+          this.searchCriteria.User != null ||
+          this.searchCriteria.TradeDateStart != null ||
+          this.searchCriteria.ValueDateStart != null ||
+          this.searchCriteria.MaturityDateStart != null
+        );
+      } else {
+        return this.KplusId != null;
+      }
+    };
   }
 
   ngOnInit() {

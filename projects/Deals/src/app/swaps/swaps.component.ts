@@ -85,6 +85,20 @@ export class SwapsComponent extends BasicCRUDComponent {
     ];
     this.searchCriteria = new swapCriteria();
     this.expanded = true;
+    this.SEARCH_CONTRAINT = () => {
+      if (this.advancedSearch) {
+        return (
+          this.searchCriteria.DealStatus != null ||
+          this.searchCriteria.Folder != null ||
+          this.searchCriteria.User != null ||
+          this.searchCriteria.CounterParty != null ||
+          this.searchCriteria.TradeDateStart != null ||
+          this.searchCriteria.MaturityDateStart != null
+        );
+      } else {
+        return this.KplusId != null;
+      }
+    };
   }
 
   ngOnInit() {

@@ -79,7 +79,20 @@ export class ReposComponent extends BasicCRUDComponent {
     ];
     this.searchCriteria = new repoCriteria();
     this.expanded = true;
-
+    this.SEARCH_CONTRAINT = () => {
+      if (this.advancedSearch) {
+        return (
+          this.searchCriteria.Currency != null ||
+          this.searchCriteria.DealStatus != null ||
+          this.searchCriteria.Folder != null ||
+          this.searchCriteria.User != null ||
+          this.searchCriteria.TradeDateStart != null ||
+          this.searchCriteria.ValueDateStart != null
+        );
+      } else {
+        return this.KplusId != null;
+      }
+    };
   }
 
   ngOnInit() {

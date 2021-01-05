@@ -187,14 +187,11 @@ export class BasicCRUDComponent
 
   pagination(event?: PageEvent) {
     if (this.SEARCH_CONTRAINT()) {
-      console.log("SEARCH");
       this.applySearchCriteria(event);
     } else {
       if (this.IsPagedComponent) {
-        console.log("PAGED LIST");
         this.getPagedList(event);
       } else {
-        console.log("All");
         this.getAll();
       }
     }

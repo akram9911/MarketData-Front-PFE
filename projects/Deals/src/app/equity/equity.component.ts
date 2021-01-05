@@ -100,6 +100,23 @@ export class EquityComponent extends BasicCRUDComponent {
     ];
     this.searchCriteria = new equityCriteria();
     this.expanded = true;
+    this.SEARCH_CONTRAINT = () => {
+      if (this.advancedSearch) {
+        return (
+          this.searchCriteria.Isin != null ||
+          this.searchCriteria.Currency != null ||
+          this.searchCriteria.DealType != null ||
+          this.searchCriteria.DealStatus != null ||
+          this.searchCriteria.Folder != null ||
+          this.searchCriteria.User != null ||
+          this.searchCriteria.Cpty != null ||
+          this.searchCriteria.TradeDateStart != null ||
+          this.searchCriteria.SettlementDateStart != null
+        );
+      } else {
+        return this.KplusId != null;
+      }
+    };
   }
 
   ngOnInit() {

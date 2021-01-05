@@ -102,6 +102,23 @@ export class BondsComponent extends BasicCRUDComponent {
     ];
     this.searchCriteria = new bondCriteria();
     this.expanded = true;
+    this.SEARCH_CONTRAINT = () => {
+      if (this.advancedSearch) {
+        return (
+          this.searchCriteria.Isin != null ||
+          this.searchCriteria.Currency != null ||
+          this.searchCriteria.DealType != null ||
+          this.searchCriteria.DealStatus != null ||
+          this.searchCriteria.Folder != null ||
+          this.searchCriteria.User != null ||
+          this.searchCriteria.Cpty != null ||
+          this.searchCriteria.TradeDateStart != null ||
+          this.searchCriteria.ValueDateStart != null
+        );
+      } else {
+        return this.KplusId != null;
+      }
+    };
   }
 
   ngOnInit() {
