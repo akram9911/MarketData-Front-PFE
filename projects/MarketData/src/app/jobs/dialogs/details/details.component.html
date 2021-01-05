@@ -1,6 +1,5 @@
-<div class="details">
-  <div mat-dialog-title class="form-title">Details</div>
-
+<h1 mat-dialog-title>Details</h1>
+<div class="container-fluid" mat-dialog-content>
   <table class="table table-hover table-stripped">
     <tr>
       <td><b>Name</b></td>
@@ -76,7 +75,7 @@
           <mat-icon>error</mat-icon>
         </button>
         <ng-template #popContent>
-          <div class="lead" style="font-size: 15px;">
+          <div class="lead" style="font-size: 15px">
             {{ selectedJob?.State?.LastExceptionDescription }}
           </div>
         </ng-template>
