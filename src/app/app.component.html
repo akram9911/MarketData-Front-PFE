@@ -77,6 +77,7 @@
       <button mat-menu-item (click)="showProfil()" *ngIf="currentUser">
         <span>Profile</span>
       </button>
+      <mat-divider></mat-divider>
       <button
         mat-menu-item
         (click)="authenticate()"
@@ -84,7 +85,13 @@
       >
         <span>Login</span>
       </button>
-      <mat-divider></mat-divider>
+      <button
+        mat-menu-item
+        (click)="signout()"
+        *ngIf="currentUser != null"
+      >
+        <span>Logout</span>
+      </button>
     </mat-menu>
 
     <mat-menu #auth="matMenu">
