@@ -43,10 +43,17 @@ export class CorporateActionService extends ApiService<CorporateAction> {
   }
 
   public Search(
-    criteria: CorporateActionSearchCriteria
-  ): Observable<CorporateAction[]> {
-    return super.postAny<CorporateAction>(
-      Routes.api_corporate_action_prefix + CommonRoutes.api_search_suffix,
+    criteria: CorporateActionSearchCriteria,
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<CorporateAction[]>> {
+    return super.postPagedList(
+      Routes.api_corporate_action_prefix +
+        CommonRoutes.api_search_suffix +
+        "?pageNo=" +
+        pageNo +
+        "&pageSize=" +
+        pageSize,
       criteria
     );
   }
@@ -71,11 +78,11 @@ export class CorporateActionService extends ApiService<CorporateAction> {
     );
   }
 
-  public Download(obj : any, filename : string) {
+  public Download(obj: any, filename: string) {
     return super.download(
       Routes.api_corporate_action_prefix + CommonRoutes.api_download_suffix,
       filename,
-      obj,
+      obj
     );
   }
 }

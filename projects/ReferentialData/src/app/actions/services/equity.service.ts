@@ -42,8 +42,8 @@ export class EquityService extends ApiService<Equity> {
     model: EquitySearchCriteria,
     pageNo: number,
     pageSize: number
-  ): Observable<Equity[]> {
-    return super.postAny<Equity>(
+  ): Observable<HttpResponse<Equity[]>> {
+    return super.postPagedList(
       Routes.api_equities_prefix +
         CommonRoutes.api_search_suffix +
         "?pageNo=" +

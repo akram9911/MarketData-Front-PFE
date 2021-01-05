@@ -425,7 +425,7 @@
       [length]="length"
       [pageSize]="pageSize"
       [pageSizeOptions]="pageSizeOptions"
-      (page)="pagination($event)"
+      (page)="pageEvent = pagination($event)"
       showFirstLastButtons
     ></mat-paginator>
   </div>

@@ -85,7 +85,7 @@ export class CorporateActionComponent extends BasicCRUDComponent {
     ];
     this.searchCriteria = new CorporateActionSearchCriteria();
     this.SEARCH_CONTRAINT = () => {
-      return this.searchCriteria.isTouched()
+      return this.searchCriteria.isTouched();
     };
   }
 
@@ -151,19 +151,19 @@ export class CorporateActionComponent extends BasicCRUDComponent {
     return event;
   }
 
-  applySearchCriteria() {
-    this.isLoadingResults = true;
+  applySearchCriteria(event?: PageEvent) {
+    super.applySearchCriteria(event);
     this.searchCriteria.CorporateAction.UnderlyingSecurityIsin = this.searchIsinControl.value;
     this._ostService
-      .Search(this.searchCriteria)
+      .Search(this.searchCriteria, this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
           this.isEmptyResults = false;
-          this.listData.data = res;
+          this.listData.data = res.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
-          this.length = res.length;
+          this.updateLength(res.headers, this._ostService);
         },
         (err) => {
           this.listData.data = [];

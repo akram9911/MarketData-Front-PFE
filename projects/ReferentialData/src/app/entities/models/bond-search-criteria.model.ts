@@ -21,9 +21,9 @@ export class BondSearchCriteria {
     if (
       this.Bond.Isin != "" ||
       this.Bond.CurrencyID != null ||
+      this.Bond.IssuerID != null ||
       this.Bond.BondSubClassID != null ||
-      this.StartMaturityDate != null ||
-      this.EndMaturityDate != null
+      this.StartMaturityDate != null
     ) {
       return true;
     }

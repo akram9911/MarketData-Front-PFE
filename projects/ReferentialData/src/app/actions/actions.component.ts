@@ -120,7 +120,6 @@ export class ActionsComponent extends BasicCRUDComponent {
 
   ngOnInit(): void {
     super.ngOnInit();
-
     this.getPagedList(null);
     this.fillSearchLists();
     this.searchIsinControl.valueChanges.subscribe((v) => {
@@ -209,18 +208,20 @@ export class ActionsComponent extends BasicCRUDComponent {
     return event;
   }
 
-  applySearchCriteria() {
+  applySearchCriteria(event?: PageEvent) {
+    super.applySearchCriteria(event);
     this.searchCriteria.Equity.IssuerID = this.searchIssuerControl.value.ID;
     this.searchCriteria.Equity.Isin = this.searchIsinControl.value;
     this._equityService
-      .Search(this.searchCriteria, 1, 10)
+      .Search(this.searchCriteria, this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.isEmptyResults = false;
-        this.listData.data = res;
+        this.listData.data = res.body;
         this.isLoadingResults = false;
-        this.length = res.length;
+        this.updateLength(res.headers, this._equityService);
       });
+    return event;
   }
 
   private _filterIssuers(value: string): Issuer[] {

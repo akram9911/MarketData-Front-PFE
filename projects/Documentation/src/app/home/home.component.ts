@@ -4,7 +4,7 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { MatDialog } from "@angular/material";
 import { UrlRedirectionService } from "src/app/core/services/url-redirection.service";
 import { PdfDialogComponent } from "src/app/core/ui/components/pdf-dialog/pdf-dialog.component";
-import { CONSTS } from "src/environments/environment.consts";
+import { CdgkProdConsts, CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-home",
@@ -38,37 +38,37 @@ export class HomeComponent implements OnInit {
   apis = [
     {
       token: true,
-      url: environment.BASE_URL + CONSTS.REFERENTIAL_API_NAME,
+      url: environment.BASE_URL + (environment.environmentName == 'cdgkProd' ? CdgkProdConsts.REFERENTIAL_API_NAME : CONSTS.REFERENTIAL_API_NAME),
       title: "Referential Data API",
       icon: "fa-lg fa fa-file-invoice-dollar",
     },
     {
       token: true,
-      url: environment.BASE_URL + CONSTS.MARKET_API_NAME,
+      url: environment.BASE_URL + (environment.environmentName == 'cdgkProd' ? CdgkProdConsts.MARKET_API_NAME : CONSTS.MARKET_API_NAME),
       title: "Market Data API",
       icon: "fa-lg fa fa-landmark",
     },
     {
       token: true,
-      url: environment.BASE_URL + CONSTS.PRICING_API_NAME,
+      url: environment.BASE_URL + (environment.environmentName == 'cdgkProd' ? CdgkProdConsts.PRICING_API_NAME : CONSTS.PRICING_API_NAME),
       title: "Pricing Data API",
       icon: "fa-lg fa fa-chart-line",
     },
     {
       token: true,
-      url: environment.BASE_URL + CONSTS.DEALS_API_NAME,
+      url: environment.BASE_URL + (environment.environmentName == 'cdgkProd' ? CdgkProdConsts.DEALS_API_NAME : CONSTS.DEALS_API_NAME),
       title: "Deals Data API",
       icon: "fa-lg fa fa-handshake",
     },
     {
       token: true,
-      url: environment.BASE_URL + CONSTS.SECURITY_API_NAME,
+      url: environment.BASE_URL + (environment.environmentName == 'cdgkProd' ? CdgkProdConsts.SECURITY_API_NAME : CONSTS.SECURITY_API_NAME),
       title: "Security API",
       icon: "fa-lg fa fa-user-shield",
     },
     {
       token: true,
-      url: environment.BASE_URL + CONSTS.QR_API_NAME,
+      url: environment.BASE_URL + (environment.environmentName == 'cdgkProd' ? CdgkProdConsts.QR_API_NAME : CONSTS.QR_API_NAME),
       title: "Support API",
       icon: "fa-lg fa fa-question-circle",
     },
@@ -95,7 +95,7 @@ export class HomeComponent implements OnInit {
     },
     {
       token: false,
-      url: environment.BASE_URL + "/doctech/DealData/index.html",
+      url: environment.BASE_URL + "/doctech/DealsData/index.html",
       title: "Deals Technical Documentation",
       icon: "fa-lg fa fa-handshake",
     },

@@ -169,7 +169,6 @@ export class BondsComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     this.searchCriteria.Bond.IssuerID = this.searchIssuerControl.value.ID;
     this.searchCriteria.Bond.Isin = this.searchIsinControl.value;
-
     this._bondService
       .Search(this.searchCriteria, this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
