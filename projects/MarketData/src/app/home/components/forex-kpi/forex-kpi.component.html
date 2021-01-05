@@ -44,8 +44,11 @@
         >Prev. Close: {{ result?.PreviousClosePrice | number: ".4" }}</span
       >
       <span class="separator-ver lighterGrayFont"
-        >Bid/Ask: {{ result?.BidPrice | number: ".4" }}</span
+        >Bid: {{ result?.BidPrice | number: ".4" }}</span
       >
+      <span class="lighterGrayFont"
+        >Ask: {{ result?.AskPrice | number: ".4" }}</span
+      ><br/>
       <span class="lighterGrayFont"
         >Day's Range: {{ result?.LowPrice | number: ".4" }} -
         {{ result?.HighPrice | number: ".4" }}</span

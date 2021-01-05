@@ -114,6 +114,7 @@ export const BONDCASHFLOW_FIELDNAMES = [
   {
     Label: "Cashflow",
     Fields: [
+      { FieldName: "Bond.Isin", Label: "Isin" , IsChecked: true},
       { FieldName: "ID", Label: "ID" , IsChecked: true},
       { FieldName: "RowVersion", Label: "RowVersion" },
       { FieldName: "CreatedOn", Label: "CreatedOn" },
@@ -144,6 +145,7 @@ export const BONDCONVERTIBILITYOPTIONS_FIELDNAMES = [
   {
     Label: "Convertibility Options",
     Fields: [
+      { FieldName: "Bond.Isin", Label: "Isin" , IsChecked: true},
       { FieldName: "ID", Label: "ID", IsChecked: true },
       { FieldName: "RowVersion", Label: "RowVersion" },
       { FieldName: "CreatedOn", Label: "CreatedOn" },
@@ -174,6 +176,7 @@ export const BONDEUROPEANOPTIONS_FIELDNAMES = [
   {
     Label: "European Options",
     Fields: [
+      { FieldName: "Bond.Isin", Label: "Isin" , IsChecked: true},
       { FieldName: "ID", Label: "ID" , IsChecked: true},
       { FieldName: "RowVersion", Label: "RowVersion" },
       { FieldName: "CreatedOn", Label: "CreatedOn" },
