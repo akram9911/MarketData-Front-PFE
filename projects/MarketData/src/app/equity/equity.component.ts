@@ -141,6 +141,7 @@ export class EquityComponent extends BasicCRUDComponent {
     } else {
       this.criteria.pageSize = DEFAULT_PAGE_SIZE;
     }
+    this.criteria.toggleCriteria(!this.snapInterval);
     this.displayedColumns =
       this.selectedEquity === InternalEquityType.Stock
         ? this.criteria.InstrumentTemplate === "IntraDay"

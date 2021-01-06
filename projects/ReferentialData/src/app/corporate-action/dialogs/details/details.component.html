@@ -68,27 +68,27 @@
       <table class="table table-hover">
         <tr>
           <td><b>Prix</b></td>
-          <td>{{ detailedCorpAction.Price | number: ".8":"fr-FR" }}</td>
+          <td>{{ detailedCorpAction?.Price | number: ".8":"fr-FR" }}</td>
         </tr>
         <tr>
           <td><b>Parity In</b></td>
-          <td>{{ detailedCorpAction.ParityIn | number: ".8":"fr-FR" }}</td>
+          <td>{{ detailedCorpAction?.ParityIn | number: ".8":"fr-FR" }}</td>
         </tr>
         <tr>
           <td><b>Parity Out</b></td>
-          <td>{{ detailedCorpAction.ParityOut | number: ".8":"fr-FR" }}</td>
+          <td>{{ detailedCorpAction?.ParityOut | number: ".8":"fr-FR" }}</td>
         </tr>
         <tr>
           <td><b>Nouveau ISIN</b></td>
-          <td>{{ detailedCorpAction.NewIsin }}</td>
+          <td>{{ detailedCorpAction?.NewIsin }}</td>
         </tr>
         <tr>
           <td><b>Ancien Nom</b></td>
-          <td>{{ detailedCorpAction.OldName }}</td>
+          <td>{{ detailedCorpAction?.OldName }}</td>
         </tr>
         <tr>
           <td><b>Nouveau Nom</b></td>
-          <td>{{ detailedCorpAction.NewName }}</td>
+          <td>{{ detailedCorpAction?.NewName }}</td>
         </tr>
         <tr>
           <td><b>Prospectus</b></td>

@@ -137,6 +137,7 @@ export class ForexComponent extends BasicCRUDComponent {
     } else {
       this.criteria.pageSize = DEFAULT_PAGE_SIZE;
     }
+    this.criteria.toggleCriteria(!this.snapInterval);
     this.displayedColumns =
       this.selectedForex == InternalForexType.Spot
         ? this.criteria.InstrumentTemplate == "IntraDay"

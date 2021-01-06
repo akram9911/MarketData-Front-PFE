@@ -261,6 +261,10 @@ export class RatesComponent extends BasicCRUDComponent {
     } else {
       this.criteria.pageSize = DEFAULT_PAGE_SIZE;
     }
+    //Cancel inactive criteria interface
+    if(this.selectedCurve != InternalCurveType.MoroccanBondCurve){
+      this.criteria.toggleCriteria(!this.snapInterval);
+    }
 
     if (this.selectedCurve == InternalCurveType.Fixing) {
       if (this.criteria.InstrumentTemplate == "IntraDay") {

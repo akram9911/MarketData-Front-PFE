@@ -13,6 +13,18 @@ export class CurveSearchCriteria{
   TradeDateEnd : Date
   pageNo : number
   pageSize : number
+
+
+  toggleCriteria(dflt : boolean){
+    if(dflt){
+      this.SnapDateStart = null
+      this.SnapDateEnd = null
+    }else{
+      this.TradeDate = null
+      this.DssSnapTime = null
+      this.SnapTime = null
+    }
+  }
 }
 
 
