@@ -12,7 +12,6 @@ export class TerminateComponent implements OnDestroy {
   constructor() { }
 
   public ngOnDestroy(): void {
-    console.log("Destroy Mechanism Called");
     this._destroyed$.next();
     this._destroyed$.complete();
   }

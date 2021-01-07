@@ -34,19 +34,14 @@
       <mat-icon>timeline</mat-icon>
     </button>
     &nbsp;
-    <button
-      mat-fab
-      class="add-button"
-      (click)="Export()"
-      matTooltip="Export"
-    >
+    <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
 
     &nbsp;
   </div>
   <mat-accordion>
-    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area ">
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
       <br />
       <div
         *ngIf="
@@ -177,18 +172,22 @@
                 (focus)="SnapDateEnd.open()"
                 placeholder="Snap Date End"
                 name="SnapDateEnd"
+                [min]="criteria.SnapDateStart"
                 [(ngModel)]="criteria.SnapDateEnd"
               />
               <mat-datepicker-toggle
                 matSuffix
                 [for]="SnapDateEnd"
               ></mat-datepicker-toggle>
-              <mat-datepicker #SnapDateEnd></mat-datepicker>
+              <mat-datepicker
+                #SnapDateEnd
+                [startAt]="criteria.SnapDateStart"
+              ></mat-datepicker>
             </mat-form-field>
           </div>
         </div>
 
-        <div class="row ">
+        <div class="row">
           <div class="col button-group">
             <button
               mat-flat-button
@@ -276,17 +275,21 @@
                 (focus)="TradeDateEnd.open()"
                 placeholder="Trade Date End"
                 name="Trade Date End"
+                [min]="criteria.TradeDateStart"
                 [(ngModel)]="criteria.TradeDateEnd"
               />
               <mat-datepicker-toggle
                 matSuffix
                 [for]="TradeDateEnd"
               ></mat-datepicker-toggle>
-              <mat-datepicker #TradeDateEnd></mat-datepicker>
+              <mat-datepicker
+                #TradeDateEnd
+                [startAt]="criteria.TradeDateStart"
+              ></mat-datepicker>
             </mat-form-field>
           </div>
         </div>
-        <div class="row ">
+        <div class="row">
           <div class="col button-group">
             <button
               mat-flat-button
@@ -300,10 +303,13 @@
         </div>
       </div>
     </mat-expansion-panel>
-    <mat-expansion-panel [(expanded)]="graphExpanded" class="expansion-area expansion-area-graph">
+    <mat-expansion-panel
+      [(expanded)]="graphExpanded"
+      class="expansion-area expansion-area-graph"
+    >
       <div class="row justify-content-md-center">
         <div class="col">
-          <div *ngIf="series.length > 0" style="height:100%">
+          <div *ngIf="series.length > 0" style="height: 100%">
             <h4 class="chart-header">
               <mat-slide-toggle
                 color="primary"
@@ -482,7 +488,9 @@
           </button>
         </mat-cell>
       </ng-container>
-      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
       <mat-row
         *matRowDef="let row; columns: displayedColumns"
         class="hover-element-row"

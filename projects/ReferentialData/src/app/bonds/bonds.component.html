@@ -157,13 +157,14 @@
             (focus)="EndMaturityDate.open()"
             placeholder="Date Maturité Fin"
             name="EndMaturityDate"
+            [min]="searchCriteria.StartMaturityDate"
             [(ngModel)]="searchCriteria.EndMaturityDate"
           />
           <mat-datepicker-toggle
             matSuffix
             [for]="EndMaturityDate"
           ></mat-datepicker-toggle>
-          <mat-datepicker #EndMaturityDate></mat-datepicker>
+          <mat-datepicker #EndMaturityDate [startAt]="searchCriteria.StartMaturityDate"></mat-datepicker>
         </mat-form-field>
       </div>
       <div class="row">
@@ -228,11 +229,8 @@
   <div class="mat-elevation-z8 table-area">
     <mat-table
       mat-table
-      matTableExporter
       [dataSource]="listData"
       class="ptf_table_hover"
-      #exporter="matTableExporter"
-      hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
       matSort
     >
       <div class="ptf-loading-shade" *ngIf="isLoadingResults">

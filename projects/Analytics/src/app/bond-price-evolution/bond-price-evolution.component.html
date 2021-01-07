@@ -61,13 +61,14 @@
               (focus)="PricingDateEnd.open()"
               placeholder="Pricing Date End"
               name="PricingDateEnd"
+              [min]="bondPricingDateStart"
               [(ngModel)]="bondPricingDateEnd"
             />
             <mat-datepicker-toggle
               matSuffix
               [for]="PricingDateEnd"
             ></mat-datepicker-toggle>
-            <mat-datepicker #PricingDateEnd></mat-datepicker>
+            <mat-datepicker #PricingDateEnd [startAt]="bondPricingDateStart"></mat-datepicker>
           </mat-form-field>
         </div>
       </div>

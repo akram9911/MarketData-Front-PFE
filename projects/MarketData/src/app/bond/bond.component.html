@@ -143,13 +143,14 @@
                 (focus)="SnapDateEnd.open()"
                 placeholder="Snap Date End"
                 name="SnapDateEnd"
+                [min]="criteria.SnapDateStart"
                 [(ngModel)]="criteria.SnapDateEnd"
               />
               <mat-datepicker-toggle
                 matSuffix
                 [for]="SnapDateEnd"
               ></mat-datepicker-toggle>
-              <mat-datepicker #SnapDateEnd></mat-datepicker>
+              <mat-datepicker #SnapDateEnd [startAt]="criteria.SnapDateStart"></mat-datepicker>
             </mat-form-field>
           </div>
         </div>

@@ -103,13 +103,14 @@
             (focus)="EndTradeDate.open()"
             placeholder="End Trade Date"
             name="EndTradeDate"
+            [min]="searchCriteria.tradeDateStart"
             [(ngModel)]="searchCriteria.tradeDateEnd"
           />
           <mat-datepicker-toggle
             matSuffix
             [for]="EndTradeDate"
           ></mat-datepicker-toggle>
-          <mat-datepicker #EndTradeDate></mat-datepicker>
+          <mat-datepicker #EndTradeDate [startAt]="searchCriteria.tradeDateStart"></mat-datepicker>
         </mat-form-field>
       </div>
 
@@ -153,13 +154,14 @@
             (focus)="EndMaturityDate.open()"
             placeholder="End Maturity Date"
             name="EndMaturityDate"
+            [min]="searchCriteria.maturityDateStart"
             [(ngModel)]="searchCriteria.maturityDateEnd"
           />
           <mat-datepicker-toggle
             matSuffix
             [for]="EndMaturityDate"
           ></mat-datepicker-toggle>
-          <mat-datepicker #EndMaturityDate></mat-datepicker>
+          <mat-datepicker #EndMaturityDate [startAt]="searchCriteria.maturityDateStart"></mat-datepicker>
         </mat-form-field>
       </div>
       <div class="row">
