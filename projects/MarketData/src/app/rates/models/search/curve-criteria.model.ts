@@ -17,12 +17,14 @@ export class CurveSearchCriteria{
 
   toggleCriteria(dflt : boolean){
     if(dflt){
-      this.SnapDateStart = null
-      this.SnapDateEnd = null
+      this.SnapDateStart = null;
+      this.SnapDateEnd = null;
+      this.TradeDateStart = null;
+      this.TradeDateEnd = null;
     }else{
-      this.TradeDate = null
-      this.DssSnapTime = null
-      this.SnapTime = null
+      this.TradeDate = null;
+      this.DssSnapTime = null;
+      this.SnapTime = null;
     }
   }
 }

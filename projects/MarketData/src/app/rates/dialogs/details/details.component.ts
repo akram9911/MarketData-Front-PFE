@@ -25,13 +25,10 @@ export class DetailsComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    console.log(this.data.element)
     if (this.data.moroccanCurve) {
       this._transactionService.GetById(this.data.element.ID).subscribe(
         res => {
           this.selectedEntity = res;
-          console.log(this.selectedEntity)
-
         },
         err => {
           this.errors = err;

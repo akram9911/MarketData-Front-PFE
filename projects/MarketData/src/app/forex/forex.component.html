@@ -115,41 +115,86 @@
           </div>
         </div>
 
-        <div class="row" *ngIf="snapInterval">
-          <div class="col-6">
-            <mat-form-field>
-              <input
-                matInput
-                [matDatepicker]="SnapDateStart"
-                (focus)="SnapDateStart.open()"
-                placeholder="Snap Date Start"
-                name="SnapDateStart"
-                [(ngModel)]="criteria.SnapDateStart"
-              />
-              <mat-datepicker-toggle
-                matSuffix
-                [for]="SnapDateStart"
-              ></mat-datepicker-toggle>
-              <mat-datepicker #SnapDateStart></mat-datepicker>
-            </mat-form-field>
+        <div *ngIf="snapInterval">
+          <div class="row">
+            <div class="col-6">
+              <mat-form-field>
+                <input
+                  matInput
+                  [matDatepicker]="SnapDateStart"
+                  (focus)="SnapDateStart.open()"
+                  placeholder="Snap Date Start"
+                  name="SnapDateStart"
+                  [(ngModel)]="criteria.SnapDateStart"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="SnapDateStart"
+                ></mat-datepicker-toggle>
+                <mat-datepicker #SnapDateStart></mat-datepicker>
+              </mat-form-field>
+            </div>
+            <div class="col-6">
+              <mat-form-field>
+                <input
+                  matInput
+                  [matDatepicker]="SnapDateEnd"
+                  (focus)="SnapDateEnd.open()"
+                  placeholder="Snap Date End"
+                  name="SnapDateEnd"
+                  [min]="criteria.SnapDateStart"
+                  [(ngModel)]="criteria.SnapDateEnd"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="SnapDateEnd"
+                ></mat-datepicker-toggle>
+                <mat-datepicker
+                  #SnapDateEnd
+                  [startAt]="criteria.SnapDateStart"
+                ></mat-datepicker>
+              </mat-form-field>
+            </div>
           </div>
-          <div class="col-6">
-            <mat-form-field>
-              <input
-                matInput
-                [matDatepicker]="SnapDateEnd"
-                (focus)="SnapDateEnd.open()"
-                placeholder="Snap Date End"
-                name="SnapDateEnd"
-                [min]="criteria.SnapDateStart"
-                [(ngModel)]="criteria.SnapDateEnd"
-              />
-              <mat-datepicker-toggle
-                matSuffix
-                [for]="SnapDateEnd"
-              ></mat-datepicker-toggle>
-              <mat-datepicker #SnapDateEnd [startAt]="criteria.SnapDateStart"></mat-datepicker>
-            </mat-form-field>
+          <div class="row">
+            <div class="col-6">
+              <mat-form-field>
+                <input
+                  matInput
+                  [matDatepicker]="TradeDateStart"
+                  (focus)="TradeDateStart.open()"
+                  placeholder="Trade Date Start"
+                  name="Trade Date Start"
+                  [(ngModel)]="criteria.TradeDateStart"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="TradeDateStart"
+                ></mat-datepicker-toggle>
+                <mat-datepicker #TradeDateStart></mat-datepicker>
+              </mat-form-field>
+            </div>
+            <div class="col-6">
+              <mat-form-field>
+                <input
+                  matInput
+                  [matDatepicker]="TradeDateEnd"
+                  (focus)="TradeDateEnd.open()"
+                  placeholder="Trade Date End"
+                  name="Trade Date End"
+                  [min]="criteria.TradeDateStart"
+                  [(ngModel)]="criteria.TradeDateEnd"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="TradeDateEnd"
+                ></mat-datepicker-toggle>
+                <mat-datepicker
+                  #TradeDateEnd
+                  [startAt]="criteria.TradeDateStart"
+                ></mat-datepicker>
+              </mat-form-field>
+            </div>
           </div>
         </div>
 

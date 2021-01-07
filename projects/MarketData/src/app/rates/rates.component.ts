@@ -294,35 +294,24 @@ export class RatesComponent extends BasicCRUDComponent {
       );
     } else if (this.selectedCurve === InternalCurveType.MoroccanBondCurve) {
       this.displayedColumns = TRANSACTION_COLUMNS;
-      if (
-        this.criteria.TradeDate != null ||
-        this.criteria.TradeDateStart != null ||
-        this.criteria.TradeDateEnd != null ||
-        this.criteria.CreatedOn != null
-      ) {
-        this._rateService.GetTransactionCurves(this.criteria).subscribe(
-          (response) => {
-            this.isEmptyResults = false;
-            this.listData = new MatTableDataSource(
-              response.body.sort((a, b) => (a.CreatedOn > b.CreatedOn ? -1 : 1))
-            );
-            this.generateGraphData(response.body);
-            this.ToggleSeries(false);
-            this.updateLength(response.headers, this._rateService);
+      this._rateService.GetTransactionCurves(this.criteria).subscribe(
+        (response) => {
+          this.isEmptyResults = false;
+          this.listData = new MatTableDataSource(
+            response.body.sort((a, b) => (a.CreatedOn > b.CreatedOn ? -1 : 1))
+          );
+          this.generateGraphData(response.body);
+          this.ToggleSeries(false);
+          this.updateLength(response.headers, this._rateService);
 
-            this.isLoadingResults = false;
-          },
-          (err) => {
-            this.isEmptyResults = true;
-            this.listData.data = [];
-            this.isLoadingResults = false;
-          }
-        );
-      } else {
-        this.isEmptyResults = true;
-        this.isLoadingResults = false;
-        this.listData.data = [];
-      }
+          this.isLoadingResults = false;
+        },
+        (err) => {
+          this.isEmptyResults = true;
+          this.listData.data = [];
+          this.isLoadingResults = false;
+        }
+      );
     } else {
       if (this.criteria.InstrumentTemplate == "IntraDay") {
         this.displayedColumns = INTRADAY_COLUMNS;
