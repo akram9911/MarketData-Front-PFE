@@ -1,4 +1,4 @@
-import { SeedBondsComponent } from './seed/dialogs/seed-bonds/seed-bonds.component';
+import { SeedBondsComponent } from "./seed/dialogs/seed-bonds/seed-bonds.component";
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { SidebarComponent } from "./sidebar/sidebar.component";
@@ -14,8 +14,9 @@ import { RequiredFieldsComponent } from "./configuration/required-fields/require
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { HelpComponent } from "./help/help.component";
 import { ImportComponent } from "./import/import.component";
-import { SeedComponent } from './seed/seed.component';
-import { TechnicalDashboardComponent } from './technical-dashboard/technical-dashboard.component';
+import { SeedComponent } from "./seed/seed.component";
+import { TechnicalDashboardComponent } from "./technical-dashboard/technical-dashboard.component";
+import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 
 const routes: Routes = [
   {
@@ -25,62 +26,74 @@ const routes: Routes = [
   {
     path: "ref-data/home",
     component: HomeComponent,
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "referential", areas: [] },
   },
   {
     path: "ref-data/bonds",
     component: BondsComponent,
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "referential", areas: [] },
   },
   {
     path: "ref-data/actions",
     component: ActionsComponent,
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "referential", areas: [] },
   },
   {
     path: "ref-data/ost",
     component: CorporateActionComponent,
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "referential", areas: [] },
   },
   {
     path: "ref-data/tiers",
     component: EntitiesComponent,
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "referential", areas: [] },
   },
   {
     path: "ref-data/configuration/default-values",
     component: DefaultValuesComponent,
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "referential", areas: [] },
   },
   {
     path: "ref-data/configuration/holidays-rule",
     component: HolidaysRuleComponent,
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "referential", areas: [] },
   },
   {
     path: "ref-data/configuration/required-fields",
     component: RequiredFieldsComponent,
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "referential", areas: [] },
   },
   {
     path: "ref-data/basic/:type",
     component: BasicComponent,
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "referential", areas: [] },
   },
   {
     path: "ref-data/import",
     component: ImportComponent,
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "referential", areas: [] },
   },
   {
     path: "ref-data/seed",
     component: SeedComponent,
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "referential", areas: ["seed", "seedexport"] },
   },
   {
     path: "ref-data/tech-dashboard",
     component: TechnicalDashboardComponent,
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "referential", areas: [] },
   },
   {
     path: "ref-data/help",

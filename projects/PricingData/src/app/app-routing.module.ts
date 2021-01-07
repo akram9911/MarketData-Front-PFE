@@ -10,56 +10,65 @@ import { TenorConfigComponent } from "./tenor-config/tenor-config.component";
 import { HelpComponent } from "./help/help.component";
 import { JobMonitorComponent } from "./job-monitor/job-monitor.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
+import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 
 const routes: Routes = [
   {
     path: "pricing-data/funding-curve",
     component: FundingCurveComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "pricingdata", areas: [] },
   },
   {
     path: "pricing-data/home",
     component: HomeComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "pricingdata", areas: [] },
   },
   {
     path: "pricing-data/fx-forward",
     component: FxForwardComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "pricingdata", areas: [] },
   },
   {
     path: "pricing-data/bam-curve",
     component: BamCurveComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "pricingdata", areas: [] },
   },
   {
     path: "pricing-data/tenor",
     component: TenorComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "pricingdata", areas: [] },
   },
   {
     path: "pricing-data/tenor/config",
     component: TenorConfigComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "pricingdata", areas: ["config"] },
   },
   {
     path: "pricing-data/jobs",
     component: JobMonitorComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "pricingdata", areas: ["config"] },
   },
   {
     path: "pricing-data/help",
     component: HelpComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "pricingdata", areas: [] },
   },
   {
     path: "pricing-data-sidebar",
-    component: SidebarComponent
-  }
+    component: SidebarComponent,
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
 export class AppRoutingModule {}

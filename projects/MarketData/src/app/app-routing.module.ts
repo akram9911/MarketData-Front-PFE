@@ -8,77 +8,89 @@ import { EquityComponent } from "./equity/equity.component";
 import { ForexComponent } from "./forex/forex.component";
 import { BondComponent } from "./bond/bond.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
-import { JobsComponent } from './jobs/jobs.component';
-import { FieldMappingService } from './field-mapping/services/field-mapping.service';
-import { FieldMappingComponent } from './field-mapping/field-mapping.component';
-import { TransactionCurveSourceApiComponent } from './transaction-curve-source-api/transaction-curve-source-api.component';
-import { HelpComponent } from './help/help.component';
+import { JobsComponent } from "./jobs/jobs.component";
+import { FieldMappingService } from "./field-mapping/services/field-mapping.service";
+import { FieldMappingComponent } from "./field-mapping/field-mapping.component";
+import { TransactionCurveSourceApiComponent } from "./transaction-curve-source-api/transaction-curve-source-api.component";
+import { HelpComponent } from "./help/help.component";
 import { BasicComponent } from "./basic/basic.component";
+import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 
 const routes: Routes = [
   {
     path: "market-data/home",
     component: HomeComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "marketdata", areas: [] },
   },
   {
     path: "market-data-sidebar",
-    component: SidebarComponent
+    component: SidebarComponent,
   },
   {
     path: "market-data/configuration",
     component: ConfigurationComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "marketdata", areas: [] },
   },
   {
     path: "market-data/rates/:curveType",
     component: RatesComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "marketdata", areas: [] },
   },
   {
     path: "market-data/equities/:type",
     component: EquityComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "marketdata", areas: [] },
   },
   {
     path: "market-data/forex/:type",
     component: ForexComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "marketdata", areas: [] },
   },
   {
     path: "market-data/bond",
     component: BondComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "marketdata", areas: [] },
   },
   {
     path: "market-data/jobs",
     component: JobsComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "marketdata", areas: [] },
   },
   {
     path: "market-data/dss-fields",
     component: FieldMappingComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "marketdata", areas: [] },
   },
   {
     path: "market-data/transaction-curve-source-api",
     component: TransactionCurveSourceApiComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "marketdata", areas: [] },
   },
   {
     path: "market-data/basic/:type",
     component: BasicComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "marketdata", areas: [] },
   },
   {
     path: "market-data/help",
     component: HelpComponent,
-    canActivate: [AuthGuard]
-  }
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "marketdata", areas: [] },
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
 export class AppRoutingModule {}

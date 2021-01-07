@@ -29,7 +29,7 @@ const routes: Routes = [
   {
     path: "pricing-data",
     loadChildren:
-      () => import('../../projects/PricingData/src/app/app.module').then(m => m.PricingDataSharedModule)
+      () => import('../../projects/PricingData/src/app/app.module').then(m => m.PricingDataSharedModule),
   },
   {
     path: "market-data",

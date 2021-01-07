@@ -1,80 +1,92 @@
-import { SeedComponent } from './seed/seed.component';
+import { SeedComponent } from "./seed/seed.component";
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { HomeComponent } from "./home/home.component";
-import { SidebarComponent } from './sidebar/sidebar.component';
-import { BondsComponent } from './bonds/bonds.component';
-import { AuthGuard } from 'src/app/auth/_helpers/auth.guard';
-import { EquityComponent } from './equity/equity.component';
-import { FxforwardsComponent } from './fxforwards/fxforwards.component';
-import { FxspotsComponent } from './fxspots/fxspots.component';
-import { SwapsComponent } from './swaps/swaps.component';
-import { ReposComponent } from './repos/repos.component';
-import { InterbankComponent } from './interbank/interbank.component';
-import { JobsComponent } from './jobs/jobs.component';
-import { DealsGuard } from 'src/app/auth/_helpers/deals.guard';
-import { HelpComponent } from './help/help.component';
-import { BasicComponent } from './basic/basic.component';
+import { SidebarComponent } from "./sidebar/sidebar.component";
+import { BondsComponent } from "./bonds/bonds.component";
+import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
+import { EquityComponent } from "./equity/equity.component";
+import { FxforwardsComponent } from "./fxforwards/fxforwards.component";
+import { FxspotsComponent } from "./fxspots/fxspots.component";
+import { SwapsComponent } from "./swaps/swaps.component";
+import { ReposComponent } from "./repos/repos.component";
+import { InterbankComponent } from "./interbank/interbank.component";
+import { JobsComponent } from "./jobs/jobs.component";
+import { DealsGuard } from "src/app/auth/_helpers/deals.guard";
+import { HelpComponent } from "./help/help.component";
+import { BasicComponent } from "./basic/basic.component";
+import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 
 const routes: Routes = [
   {
     path: "deals/home",
     component: HomeComponent,
-    canActivate: [AuthGuard,DealsGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "deals", areas: [] },
   },
   {
     path: "deals-sidebar",
-    component: SidebarComponent
+    component: SidebarComponent,
   },
   {
     path: "deals/bonds",
     component: BondsComponent,
-    canActivate : [AuthGuard,DealsGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "deals", areas: [] },
   },
   {
     path: "deals/equity",
     component: EquityComponent,
-    canActivate : [AuthGuard,DealsGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "deals", areas: [] },
   },
   {
     path: "deals/fxforwards",
     component: FxforwardsComponent,
-    canActivate : [AuthGuard,DealsGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "deals", areas: [] },
   },
   {
     path: "deals/fxspots",
     component: FxspotsComponent,
-    canActivate : [AuthGuard,DealsGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "deals", areas: [] },
   },
   {
     path: "deals/swaps",
     component: SwapsComponent,
-    canActivate : [AuthGuard,DealsGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "deals", areas: [] },
   },
   {
     path: "deals/repos",
     component: ReposComponent,
-    canActivate : [AuthGuard,DealsGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "deals", areas: [] },
   },
   {
     path: "deals/iams",
     component: InterbankComponent,
-    canActivate : [AuthGuard,DealsGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "deals", areas: [] },
   },
   {
     path: "deals/jobs",
     component: JobsComponent,
-    canActivate : [AuthGuard,DealsGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "deals", areas: [] },
   },
   {
     path: "deals/seed",
     component: SeedComponent,
-    canActivate : [AuthGuard,DealsGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "deals", areas: [] },
   },
   {
     path: "deals/help",
     component: HelpComponent,
-    canActivate : [AuthGuard,DealsGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "deals", areas: [] },
   },
   {
     path: "deals/basic/:type",
@@ -85,6 +97,6 @@ const routes: Routes = [
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
 export class AppRoutingModule {}
