@@ -12,7 +12,7 @@ import { FundingCurveUSDAuditService } from "../../services/audit/fundingcurveau
 import { FundingCurveGBPAuditService } from "../../services/audit/fundingcurveaudit-gbp.service";
 import { FundingCurveAEDAuditService } from "../../services/audit/fundingcurveaudit-aed.service";
 import { FundingCurveJPYAuditService } from "../../services/audit/fundingcurveaudit-jpy.service";
-import { Currency, CurrencyMap } from "src/app/core/models/enums/currency.enum";
+import { Currency, CurrencyMap } from "../../../common/enums/currency.enum";
 
 @Component({
   selector: "app-audit",

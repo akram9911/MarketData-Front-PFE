@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { TenorService } from "../../services/tenor.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
-import { TenorUnit } from "src/app/core/models/enums/tenor-units.enum";
+import { TenorUnit } from "../../../common/enums/tenor-units.enum";
 
 @Component({
   selector: "app-edit",

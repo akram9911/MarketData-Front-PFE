@@ -17,16 +17,8 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
-
 import * as Titles from "../../../../../src/app/core/common/strings";
-import {
-  DatatableOptions,
-  Column,
-} from "src/app/core/ui/components/cdgc-datatable/cdgc-datatable.component";
-import { Observable } from "rxjs";
-import { ExportType } from "mat-table-exporter";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { BAMCurveSearchCriteria } from "./models/search/bamcurve-search-criteria.model";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { BAMCURVE_FIELDNAMES } from "../common/fieldnames";

@@ -10,7 +10,7 @@ import {
   MatSnackBar,
 } from "@angular/material";
 import { HttpHeaders } from "@angular/common/http";
-import { Currency, CurrencyMap } from "src/app/core/models/enums/currency.enum";
+import { Currency, CurrencyMap } from "../common/enums/currency.enum";
 import { Title } from "@angular/platform-browser";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";

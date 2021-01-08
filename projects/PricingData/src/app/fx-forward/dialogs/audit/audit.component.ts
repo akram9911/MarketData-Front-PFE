@@ -7,8 +7,8 @@ import {
   MatPaginator,
   MatSort
 } from "@angular/material";
-import { CurrencyMap } from "src/app/core/models/enums/currency.enum";
 import { FXForwardAudit } from "../../models/fxforward-audit.model";
+import { CurrencyMap } from "../../../common/enums/currency.enum";
 
 @Component({
   selector: "app-audit",

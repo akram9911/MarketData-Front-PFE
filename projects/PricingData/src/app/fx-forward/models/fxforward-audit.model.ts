@@ -1,6 +1,6 @@
 import { IModelAudit } from "src/app/core/models/model-audit";
 import { AuditOperations } from "src/app/core/models/enums/audit-operations.enum";
-import { Currency } from "src/app/core/models/enums/currency.enum";
+import { Currency } from "../../common/enums/currency.enum";
 
 export class FXForwardAudit implements IModelAudit {
   FXForwardAuditID: number;

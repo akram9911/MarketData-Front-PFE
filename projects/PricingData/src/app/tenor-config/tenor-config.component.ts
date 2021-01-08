@@ -8,8 +8,6 @@ import {
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
-import { CompoundingMap } from "src/app/core/models/enums/compounding.enum";
-import { CurveTableMap } from "src/app/core/models/enums/curve-table.enum";
 import { TenorConfigService } from "./services/tenorconfig.service";
 import { Title } from "@angular/platform-browser";
 import { HttpHeaders } from "@angular/common/http";
@@ -24,6 +22,8 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import * as Titles from "../../../../../src/app/core/common/strings";
+import { CompoundingMap } from "../common/enums/compounding.enum";
+import { CurveTableMap } from "../common/enums/curve-table.enum";
 
 @Component({
   selector: "app-tenor-config",

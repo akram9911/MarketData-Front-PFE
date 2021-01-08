@@ -18,7 +18,6 @@ import { registerLocaleData } from "@angular/common";
 import * as _ from "lodash";
 import * as Titles from "../../../../../src/app/core/common/strings";
 import Localfr from "@angular/common/locales/fr";
-import { Currency, CurrencyMap } from "src/app/core/models/enums/currency.enum";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { FundingCurveSearchCriteria } from "./models/search/fundingcurve-search-criteria.model";
@@ -27,6 +26,7 @@ import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/
 import { FUNDINGCURVE_FIELDNAMES } from "../common/fieldnames";
 import { CurveService } from "./services/curve.service";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
+import { Currency, CurrencyMap } from "../common/enums/currency.enum";
 registerLocaleData(Localfr, "fr");
 
 /**

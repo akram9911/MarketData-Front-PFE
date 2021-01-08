@@ -2,7 +2,7 @@ import { Component, OnInit, Inject } from "@angular/core";
 import { FxforwardService } from "../../services/fxforward.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
 import { FXForward } from "../../models/fxforward.model";
-import { CurrencyMap, Currency } from "src/app/core/models/enums/currency.enum";
+import { CurrencyMap, Currency } from "../../../common/enums/currency.enum";
 
 @Component({
   selector: "app-add",

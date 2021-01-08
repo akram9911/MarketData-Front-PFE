@@ -6,9 +6,9 @@ import { DatePipe } from "@angular/common";
 import { Observable } from "rxjs";
 import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../helpers/routes";
-import { Currency } from "src/app/core/models/enums/currency.enum";
 import { environment } from "src/environments/environment";
 import { FxForwardSearchCriteria } from "../models/search/fxforward-search-criteria.model";
+import { Currency } from "../../common/enums/currency.enum";
 
 @Injectable({
   providedIn: "root"

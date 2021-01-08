@@ -4,27 +4,15 @@ import { FundingCurveEURService } from "../funding-curve/services/fundingcurve-e
 import { FundingCurveUSDService } from "../funding-curve/services/fundingcurve-usd.service";
 import { FundingCurveGBPService } from "../funding-curve/services/fundingcurve-gbp.service";
 import { FundingCurveJPYService } from "../funding-curve/services/fundingcurve-jpy.service";
-import { CurrencyMap, Currency } from "src/app/core/models/enums/currency.enum";
 import { FxforwardService } from "../fx-forward/services/fxforward.service";
 import { Title } from "@angular/platform-browser";
-import {
-  groupBy,
-  mergeMap,
-  toArray,
-  map,
-  count,
-  filter,
-  every
-} from "rxjs/operators";
-import { from, of } from "rxjs";
-import { GridPanelSeriesComponent } from "@swimlane/ngx-charts";
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { FxForwardSearchCriteria } from "../fx-forward/models/search/fxforward-search-criteria.model";
 import { FundingCurveSearchCriteria } from "../funding-curve/models/search/fundingcurve-search-criteria.model";
 import { PricingDataJobHistoryService } from "../job-monitor/services/job-history.service";
 import { PricingDataJobHistory } from "../job-monitor/models/job-history.model";
-import { PricingDataJobHistorySearchCriteria } from "../job-monitor/models/pricing-data-job-history-criteria.model";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
+import { Currency, CurrencyMap } from "../common/enums/currency.enum";
 
 @Component({
   selector: "app-home",

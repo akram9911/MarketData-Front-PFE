@@ -16,10 +16,10 @@ import { AuditComponent } from "./dialogs/audit/audit.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
-import { TenorUnitMap } from "src/app/core/models/enums/tenor-units.enum";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import * as Titles from "../../../../../src/app/core/common/strings";
+import { TenorUnitMap } from "../common/enums/tenor-units.enum";
 
 @Component({
   selector: "app-tenor",

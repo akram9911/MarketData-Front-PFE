@@ -1,4 +1,4 @@
-import { Currency } from "src/app/core/models/enums/currency.enum";
+import { Currency } from "../../../common/enums/currency.enum";
 
 export class FxForwardSearchCriteria {
   tradeDateStart: string;
