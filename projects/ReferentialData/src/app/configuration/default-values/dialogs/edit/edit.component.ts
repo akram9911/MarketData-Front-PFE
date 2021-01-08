@@ -1,10 +1,10 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
-import { TablesMap } from "src/app/core/models/enums/tables.enum";
-import { NavfieldsMap } from "src/app/core/models/enums/nav-fields.enum";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
 import { DefaultValuesService } from "../../services/default-values.service";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import { NavfieldsMap } from "../../../../common/enums/nav-fields.enum";
+import { TablesMap } from "../../../../common/enums/tables.enum";
 
 @Component({
   selector: "app-edit",

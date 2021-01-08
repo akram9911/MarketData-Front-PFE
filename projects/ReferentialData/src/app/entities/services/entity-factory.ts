@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { EntityType } from 'src/app/core/models/enums/entity-type.enum';
 import { DatePipe } from '@angular/common';
 import { IssuerService, GuarantorService, CentralizingAgentService } from './entity.service';
+import { EntityType } from '../../common/enums/entity-type.enum';
 
 @Injectable({
   providedIn: "root"

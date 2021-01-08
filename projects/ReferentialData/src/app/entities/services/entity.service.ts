@@ -12,7 +12,6 @@ import {
   Issuer,
   CentralizingAgent
 } from "../../common/models/common-models.model";
-import { EntityType } from "src/app/core/models/enums/entity-type.enum";
 
 
 export class EntityService<T> extends ApiService<T> {

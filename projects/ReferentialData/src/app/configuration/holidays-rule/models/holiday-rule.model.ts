@@ -1,6 +1,6 @@
 import { IModel } from 'src/app/core/models/model';
 import { Calendar } from '../../../common/models/common-models.model';
-import { HolidayRecurrence } from 'src/app/core/models/enums/holiday-recurrence.enum';
+import { HolidayRecurrence } from 'projects/ReferentialData/src/app/common/enums/holiday-recurrence.enum';
 
 export class HolidayRule implements IModel{
     ID: number;

@@ -24,13 +24,13 @@ import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
-import { EntityType } from "src/app/core/models/enums/entity-type.enum";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { EntitiesFactory } from "./services/entity-factory";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
+import { EntityType } from "../common/enums/entity-type.enum";
 
 @Component({
   selector: "app-entities",

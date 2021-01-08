@@ -16,8 +16,8 @@ import {
   BasicModelAudit,
   BasicModel
 } from "../../../common/models/basic-model.model";
-import { EntityType, EntityTypeMap } from "src/app/core/models/enums/entity-type.enum";
 import { EntitiesAuditFactory } from "../../services/audit/entities-audit-factory";
+import { EntityType, EntityTypeMap } from "../../../common/enums/entity-type.enum";
 
 @Component({
   selector: "app-audit",
