@@ -14,7 +14,6 @@ import { SecurityClaim } from "../../../security-claims/models/security-claim.mo
 import { UserService } from "../../services/user.service";
 import { SecurityClaimService } from "../../../security-claims/services/security-claim.service";
 import { Observable, forkJoin, from } from "rxjs";
-import { groupBy, mergeMap, toArray } from "rxjs/operators";
 
 @Component({
   selector: "app-claims-management",
@@ -64,22 +63,34 @@ export class ClaimsManagementComponent implements OnInit {
   }
 
   filterClaims() {
+    const fullCondition =
+      this.selectedProject.length > 0 &&
+      this.selectedArea.length > 0 ;
+    const partialCondition =
+      this.selectedProject.length > 0 && this.selectedArea.length > 0;
     this.filteredClaims = this.allClaims.filter((c) => {
-      if (
-        this.selectedProject.indexOf(c.ClaimProjectID) != -1 ||
-        this.selectedArea.indexOf(c.ClaimAreaID) != -1 ||
-        this.selectedOperation.indexOf(c.ClaimOperationID) != -1
-      ) {
-        return c;
+      if (fullCondition) {
+        if (
+          this.selectedProject.indexOf(c.ClaimProjectID) != -1 &&
+          this.selectedArea.indexOf(c.ClaimAreaID) != -1
+        ) {
+          return c;
+        }
+      } else {
+        if (
+          this.selectedProject.indexOf(c.ClaimProjectID) != -1 ||
+          this.selectedArea.indexOf(c.ClaimAreaID) != -1 ||
+          this.selectedOperation.indexOf(c.ClaimOperationID) != -1
+        ) {
+          return c;
+        }
       }
     });
   }
 
-  ClaimAffected(cid) : boolean{
-    return this.claims.map(c =>  c.Id).indexOf(cid) != -1 ? true : false
+  ClaimAffected(cid): boolean {
+    return this.claims.map((c) => c.Id).indexOf(cid) != -1 ? true : false;
   }
-
-
 
   fillLists() {
     this._claimService.GetPagedList(1, 999999).subscribe(
@@ -105,7 +116,7 @@ export class ClaimsManagementComponent implements OnInit {
 
     forkJoin(obs).subscribe(
       (res) => {
-        this.selectedClaims = []
+        this.selectedClaims = [];
         this.fillClaims();
       },
       (err) => {
