@@ -258,6 +258,19 @@ export class ApiService<T extends IModel> {
       .pipe(catchError(this.formatErrors));
   }
 
+  protected countPost(
+    path: string,
+    body: object = {},
+    params: HttpParams = new HttpParams()
+  ): Observable<number> {
+    return this.http
+      .post<number>(`${this.api_url}${path}`, JSON.stringify(body), {
+        headers: this.headers,
+        params,
+      })
+      .pipe(catchError(this.formatErrors));
+  }
+
   protected search(
     path: string,
     params: HttpParams = new HttpParams()
@@ -316,14 +329,9 @@ export class ApiService<T extends IModel> {
       );
   }
 
-
-  protected downloadGet(
-    path: string,
-    filename,
-    params = {}
-  ): Observable<any> {
+  protected downloadGet(path: string, filename, params = {}): Observable<any> {
     return this.http
-      .get(`${this.api_url}${path}`,  {
+      .get(`${this.api_url}${path}`, {
         headers: this.headers,
         responseType: "blob" as "json",
         params,

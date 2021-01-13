@@ -6,12 +6,12 @@ import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
 import * as Routes from "src/app/core/common/routes";
-import { RequestDto } from '../models/request-dto.model';
-import { Status } from '../../status/models/status.model';
-import { RequestSearch } from '../models/requestSearch.model';
+import { RequestDto } from "../models/request-dto.model";
+import { Status } from "../../status/models/status.model";
+import { RequestSearch } from "../models/requestSearch.model";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class RequestService extends ApiService<Request> {
   constructor(protected http: HttpClient, protected datePipe: DatePipe) {
@@ -24,7 +24,9 @@ export class RequestService extends ApiService<Request> {
   }
 
   public GetByRequestType(id: number): Observable<Request> {
-    return super.get(Routes.api_requests_prefix + "RequestTypeSearch?TypeId=" + id);
+    return super.get(
+      Routes.api_requests_prefix + "RequestTypeSearch?TypeId=" + id
+    );
   }
 
   public GetAll(): Observable<Request[]> {
@@ -44,33 +46,31 @@ export class RequestService extends ApiService<Request> {
   }
 
   public DeleteRequest(id: number): Observable<any> {
-    return this.delete(Routes.api_requests_prefix + Routes.api_delete_suffix + id);
+    return this.delete(
+      Routes.api_requests_prefix + Routes.api_delete_suffix + id
+    );
   }
 
   public GetPagedList(
     typeID: number,
     pageNo: number,
     pageSize: number,
-    statusToShowID: number[],
+    statusToShowID: number[]
   ): Observable<HttpResponse<Request[]>> {
-    let params = `?page=${pageNo}&pageSize=${pageSize}&typeId=${typeID}`;
-
-    for (let i = 0; i < statusToShowID.length; i++) {
-      params += `&statusIds[${i}]=${statusToShowID[i]}`;
-    }
-
-    return super.getPagedList(
-      Routes.api_requests_types_prefix + params
+    return super.postPagedList(
+      Routes.api_requests_types_prefix + `?page=${pageNo}&pageSize=${pageSize}`,
+      {
+        statusIds: statusToShowID,
+        TypeId: typeID,
+      }
     );
   }
 
   public Count(typeId: number, statusToShowID: number[]): Observable<number> {
-    let params = `?typeId=${typeId}`;
-
-    for (let i = 0; i < statusToShowID.length; i++) {
-      params += `&statusIds[${i}]=${statusToShowID[i]}`;
-    }
-    return super.count(Routes.api_requests_prefix + Routes.api_count_suffix +  params);
+    return super.countPost(
+      Routes.api_requests_prefix + Routes.api_count_suffix,
+      { TypeId: typeId, statusIds: statusToShowID }
+    );
   }
 
   public Search(
@@ -78,11 +78,27 @@ export class RequestService extends ApiService<Request> {
     pageNo: number,
     pageSize: number,
     StartDate: Date,
-    EndDate: Date): Observable<Request[]> {
-    return super.search(Routes.api_requests_prefix + Routes.api_search_suffix + "?title=" + input.Title +
-     "&typeRequestID=" + input.RequestTypeID
-    + "&statusID=" + input.StatusID + "&emergencyLevelID=" + input.EmergencyLevelID + "&direction=" + input.Direction
-    + "&agentID=" + input.AgentID + "&userID=" + input.UserID + "&StartDate=" + this.formatDate(StartDate) + "&EndDate=" + this.formatDate(EndDate) +
-    "&pageNo=" + pageNo + "&pageSize=" + pageSize + "&ticketTypeID=" + input.TicketTypeID);
+    EndDate: Date
+  ): Observable<HttpResponse<Request[]>> {
+    return super.SearchPost(
+      Routes.api_requests_prefix +
+        Routes.api_search_suffix +
+        "?pageNo=" +
+        pageNo +
+        "&pageSize=" +
+        pageSize,
+      {
+        Title: input.Title,
+        RequestTypeID: input.RequestTypeID,
+        StatusID: input.StatusID,
+        EmergencyLevelID: input.EmergencyLevelID,
+        Direction: input.Direction,
+        AgentID: input.AgentID,
+        UserID: input.UserID,
+        StartDate: this.formatDate(StartDate),
+        EndDate: this.formatDate(EndDate),
+        TicketTypeID: input.TicketTypeID,
+      }
+    );
   }
 }

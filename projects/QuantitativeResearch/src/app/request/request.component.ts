@@ -384,7 +384,7 @@ export class RequestComponent implements OnInit {
       )
       .subscribe(
         res => {
-          this.searchResultListData = new MatTableDataSource(res);
+          this.searchResultListData = new MatTableDataSource(res.body);
           this.searchResultListData.sort = this.sort;
 
           this.updateLengthSearch(this.startDate, this.endDate);
@@ -430,7 +430,7 @@ export class RequestComponent implements OnInit {
     this._rService
       .Search(this.searchCriteria, 1, 999999999999, start, end)
       .subscribe(res => {
-        this.lengthResearch = res.length;
+        this.lengthResearch = res.body.length;
       });
   }
 

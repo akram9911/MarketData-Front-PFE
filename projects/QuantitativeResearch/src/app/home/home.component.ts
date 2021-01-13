@@ -162,8 +162,8 @@ export class HomeComponent implements OnInit {
       this.requestOpen.RequestTypeID = null;
       this.requestOpen.Direction = "";
       this._rService.Search(this.requestOpen, 1, 5, null, null).subscribe( result => {
-          this.notAssignedListData = new MatTableDataSource(result);
-          this.length = result.length;
+          this.notAssignedListData = new MatTableDataSource(result.body);
+          this.length = result.body.length;
         },
         err => {
           this.notAssignedListData = new MatTableDataSource([]);
