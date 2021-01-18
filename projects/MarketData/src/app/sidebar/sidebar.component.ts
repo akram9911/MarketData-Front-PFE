@@ -182,6 +182,25 @@ export class SidebarComponent {
       ext : false
     },
     {
+      name: "Configuration Rics",
+      route: "",
+      icon: "build",
+      children: [
+        {
+          name: "Bonds",
+          route: "market-data/config-ric/bonds",
+          icon: "",
+          children: [],
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        },
+      ],
+      active: true,
+      sidebar : "market-data-sidebar",
+      ext : false
+    },
+    {
       name: "Common",
       route: "",
       icon: "build",

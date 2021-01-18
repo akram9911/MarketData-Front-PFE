@@ -36,6 +36,8 @@ import { IndexKpiComponent } from './home/components/index-kpi/index-kpi.compone
 import { StockKpiComponent } from './home/components/stock-kpi/stock-kpi.component';
 import { ForexKpiComponent } from './home/components/forex-kpi/forex-kpi.component';
 import { BasicComponent } from './basic/basic.component';
+import { BondConfigRicComponent } from './configuration-rics/bond-config-ric/bond-config-ric.component';
+import { CurveConfigRicComponent } from './configuration-rics/curve-config-ric/curve-config-ric.component';
 
 @NgModule({
   declarations: [
@@ -67,6 +69,8 @@ import { BasicComponent } from './basic/basic.component';
     StockKpiComponent,
     ForexKpiComponent,
     BasicComponent,
+    BondConfigRicComponent,
+    CurveConfigRicComponent,
   ],
   imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
   entryComponents: [

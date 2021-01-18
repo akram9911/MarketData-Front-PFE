@@ -52,6 +52,8 @@ export class ApiService<T extends IModel> {
     path: string,
     params: HttpParams = new HttpParams()
   ): Observable<T> {
+    console.log(path)
+    console.log(this.api_url)
     return this.http
       .get<T>(`${this.api_url}${path}`, {
         headers: this.headers,

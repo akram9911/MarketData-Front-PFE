@@ -15,6 +15,7 @@ import { TransactionCurveSourceApiComponent } from "./transaction-curve-source-a
 import { HelpComponent } from "./help/help.component";
 import { BasicComponent } from "./basic/basic.component";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
+import { BondConfigRicComponent } from "./configuration-rics/bond-config-ric/bond-config-ric.component";
 
 const routes: Routes = [
   {
@@ -78,6 +79,12 @@ const routes: Routes = [
   {
     path: "market-data/basic/:type",
     component: BasicComponent,
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "marketdata", areas: [] },
+  },
+  {
+    path: "market-data/config-ric/bonds",
+    component: BondConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "marketdata", areas: [] },
   },
