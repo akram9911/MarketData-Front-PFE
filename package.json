@@ -11,7 +11,7 @@
     "compodoc": "compodoc -p tsconfig.json",
     "build-prod": "ng build --prod --baseHref=/PSW/ --namedChunks=true",
     "buildCdgkTest": "ng build --configuration cdgkTest --namedChunks=true",
-    "buildCdgkProd": "ng build --configuration cdgkProd --namedChunks=true",
+    "buildCdgkProd": "standard-version && ng build --configuration cdgkProd --namedChunks=true",
     "upgrade-version": "standard-version && git push --follow-tags"
   },
   "private": true,

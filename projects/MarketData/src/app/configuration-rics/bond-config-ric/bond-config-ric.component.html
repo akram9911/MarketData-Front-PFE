@@ -121,6 +121,7 @@
             <button
               matTooltip="Modifier"
               mat-icon-button
+              (click)="Edit(element)"
             >
               <mat-icon>border_color</mat-icon>
             </button>
@@ -142,21 +143,18 @@
               <button
                 matTooltip="Auditer"
                 mat-icon-button
-                (click)="Audit(element)"
               >
                 <mat-icon>history</mat-icon>
               </button>
               <button
                 matTooltip="Modifier"
                 mat-icon-button
-                (click)="Edit(element)"
               >
                 <mat-icon>border_color</mat-icon>
               </button>
               <button
                 matTooltip="Supprimer"
                 mat-icon-button
-                (click)="Delete(element)"
               >
                 <mat-icon>delete_outline</mat-icon>
               </button>

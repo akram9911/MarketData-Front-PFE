@@ -5,6 +5,9 @@ import { Observable } from "rxjs";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { NOTIFICATION_EDITED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { EditComponent } from "./dialogs/edit/edit.component";
 import { BondConfigRic } from "./models/bond-config-ric.model";
 import { BondConfigRicService } from "./services/bond-config-ric.service";
 
@@ -26,7 +29,7 @@ export class BondConfigRicComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, _title, snackbarService);
     this.title = "Bonds Ric Configuration";
-    this.displayedColumns = [
+    this.displayedColumns = this.columns = [
       "ChainRIC",
       "Ric",
       "Description",
@@ -35,9 +38,21 @@ export class BondConfigRicComponent extends BasicCRUDComponent {
       "IntraDayTemplate",
       "PriceHistoryTemplate",
       "IsActive",
-      "Operations"
+      "Operations",
     ];
   }
 
   ngOnInit(): void {}
+
+  Edit(config: BondConfigRic) {
+    super.Dialog(config, EditComponent, (result) => {
+      if (result.status == DialogResponseStatus.Success) {
+        this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+        this.configs$ = this.bondConfigService.configs$;
+      }
+      if (result.status == DialogResponseStatus.Error) {
+        //this.ShowNotification(result.message)
+      }
+    }, "60%");
+  }
 }

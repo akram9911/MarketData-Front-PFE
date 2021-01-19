@@ -38,6 +38,8 @@ import { ForexKpiComponent } from './home/components/forex-kpi/forex-kpi.compone
 import { BasicComponent } from './basic/basic.component';
 import { BondConfigRicComponent } from './configuration-rics/bond-config-ric/bond-config-ric.component';
 import { CurveConfigRicComponent } from './configuration-rics/curve-config-ric/curve-config-ric.component';
+import { AddComponent } from './configuration-rics/bond-config-ric/dialogs/add/add.component';
+import { EditComponent } from './configuration-rics/bond-config-ric/dialogs/edit/edit.component';
 
 @NgModule({
   declarations: [
@@ -71,6 +73,8 @@ import { CurveConfigRicComponent } from './configuration-rics/curve-config-ric/c
     BasicComponent,
     BondConfigRicComponent,
     CurveConfigRicComponent,
+    AddComponent,
+    EditComponent,
   ],
   imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
   entryComponents: [
