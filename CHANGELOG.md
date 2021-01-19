@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.0.2](https://dev.azure.com///compare/v3.0.1...v3.0.2) (2021-01-19)
+
 ### [3.0.1](https://dev.azure.com///compare/v3.0.0...v3.0.1) (2021-01-04)
 
 ## [3.0.0](https://dev.azure.com///compare/v2.2.1...v3.0.0) (2020-12-27)
