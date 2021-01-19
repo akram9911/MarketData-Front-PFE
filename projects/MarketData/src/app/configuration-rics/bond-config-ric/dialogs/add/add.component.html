@@ -1,1 +1,112 @@
-<p>add works!</p>
+<h1 mat-dialog-title>Add Bond Ric</h1>
+<div class="container-fluid" mat-dialog-content>
+  <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="addForm">
+    <div class="row">
+      <div class="col-6">
+        <mat-form-field color="accent">
+          <mat-label>Ric</mat-label>
+          <input matInput type="text" formControlName="Ric" />
+          <mat-error
+            *ngIf="addForm.controls['Ric'].hasError('ServerValidation')"
+          >
+            <div *ngFor="let err of errors.Ric">- {{ err }}</div>
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="col-6">
+        <mat-form-field color="accent">
+          <mat-label>ChainRIC</mat-label>
+          <input matInput type="text" formControlName="ChainRIC" />
+          <mat-error
+            *ngIf="addForm.controls['ChainRIC'].hasError('ServerValidation')"
+          >
+            <div *ngFor="let err of errors.ChainRIC">- {{ err }}</div>
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <mat-form-field color="accent">
+          <mat-label>Description</mat-label>
+          <input matInput type="text" formControlName="Description" />
+          <mat-error
+            *ngIf="
+              addForm.controls['Description'].hasError('ServerValidation')
+            "
+          >
+            <div *ngFor="let err of errors.Description">- {{ err }}</div>
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <mat-form-field color="accent">
+          <mat-label>SourceApi</mat-label>
+          <input matInput type="text" formControlName="SourceApi" />
+          <mat-error
+            *ngIf="addForm.controls['SourceApi'].hasError('ServerValidation')"
+          >
+            <div *ngFor="let err of errors.SourceApi">- {{ err }}</div>
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-3">
+        <mat-checkbox formControlName="PriceHistoryTemplate"
+          >Price History Template</mat-checkbox
+        >
+        <mat-error
+          *ngIf="
+            addForm.controls['PriceHistoryTemplate'].hasError(
+              'ServerValidation'
+            )
+          "
+        >
+          <div *ngFor="let err of errors.PriceHistoryTemplate">- {{ err }}</div>
+        </mat-error>
+      </div>
+      <div class="col-3">
+        <mat-checkbox formControlName="EndOfDayTemplate"
+          >EndOfDay Template</mat-checkbox
+        >
+        <mat-error
+          *ngIf="
+            addForm.controls['EndOfDayTemplate'].hasError('ServerValidation')
+          "
+        >
+          <div *ngFor="let err of errors.EndOfDayTemplate">- {{ err }}</div>
+        </mat-error>
+      </div>
+      <div class="col-3">
+        <mat-checkbox formControlName="IntraDayTemplate"
+          >IntraDay Template</mat-checkbox
+        >
+        <mat-error
+          *ngIf="
+            addForm.controls['IntraDayTemplate'].hasError('ServerValidation')
+          "
+        >
+          <div *ngFor="let err of errors.IntraDayTemplate">- {{ err }}</div>
+        </mat-error>
+      </div>
+      <div class="col-3">
+        <mat-checkbox formControlName="IsActive">Is Active</mat-checkbox>
+        <mat-error
+          *ngIf="addForm.controls['IsActive'].hasError('ServerValidation')"
+        >
+          <div *ngFor="let err of errors.IsActive">- {{ err }}</div>
+        </mat-error>
+      </div>
+    </div>
+
+    <div mat-dialog-actions align="end">
+      <button mat-button [type]="submit" [disabled]="!addForm.valid">
+        Save
+      </button>
+      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+    </div>
+  </form>
+</div>

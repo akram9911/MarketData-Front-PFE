@@ -67,7 +67,7 @@ export class EditComponent implements OnInit {
         .subscribe(
           (res) => {
             this.dialogRef.close({
-              message: "Config has been successfully !",
+              message: "Config has been successfully edited!",
               status: DialogResponseStatus.Success,
             } as DialogResponse);
           },

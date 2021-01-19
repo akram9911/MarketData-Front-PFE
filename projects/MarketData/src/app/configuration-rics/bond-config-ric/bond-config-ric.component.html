@@ -1,4 +1,9 @@
 <div>
+  <mat-progress-bar
+    mode="indeterminate"
+    *ngIf="isLoadingResults"
+    color="primary"
+  ></mat-progress-bar>
   <mat-toolbar class="head-banner-controls">
     <h3>Bonds Ric Configuration</h3>
     <span class="spacer"></span>
@@ -12,10 +17,12 @@
     <button mat-fab class="add-button" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
-
     &nbsp;
+    <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
+      <mat-icon>add</mat-icon>
+    </button>
   </div>
-  <div class="mat-elevation-z8 table-area" *ngIf="configs$ | async as configs">
+  <div class="mat-elevation-z8 table-area">
     <mat-table
       mat-table
       matTableExporter
@@ -29,7 +36,7 @@
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
           <div>
-            {{ element?.ChainRIC }}
+            {{ element?.ChainRIC ||'-' }}
           </div>
         </mat-cell>
       </ng-container>

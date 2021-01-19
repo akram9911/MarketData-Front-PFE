@@ -21,6 +21,10 @@ export class BondConfigRicService extends ApiService<BondConfigRic> {
     .get(environment.MARKET_API_URL + "/Bonds")
     .pipe(tap(console.table), catchError(this.formatErrors));
 
+    public GetAll(): Observable<BondConfigRic[]> {
+      return this.getAnyList("/Bonds");
+    }
+
   public Add(model: BondconfigRicDto): Observable<BondConfigRic> {
     return this.post("/Bonds", model);
   }
