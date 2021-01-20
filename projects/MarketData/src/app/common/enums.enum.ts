@@ -39,6 +39,12 @@ export enum CurveType {
   CCS
 }
 
+export const CurveTypeMap = new Map<number, string>([
+  [CurveType.Bond, "Bond"],
+  [CurveType.Swap, "Swap"],
+  [CurveType.CCS, "CCS"]
+]);
+
 export enum FieldType {
   String = 1,
   DateTime,

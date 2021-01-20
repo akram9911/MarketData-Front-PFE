@@ -195,6 +195,15 @@ export class SidebarComponent {
           sidebar : "market-data-sidebar",
           ext : false
         },
+        {
+          name: "Curves",
+          route: "market-data/config-ric/curves",
+          icon: "",
+          children: [],
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        },
       ],
       active: true,
       sidebar : "market-data-sidebar",
