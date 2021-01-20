@@ -40,6 +40,8 @@ import { BondConfigRicComponent } from './configuration-rics/bond-config-ric/bon
 import { CurveConfigRicComponent } from './configuration-rics/curve-config-ric/curve-config-ric.component';
 import { AddComponent } from './configuration-rics/bond-config-ric/dialogs/add/add.component';
 import { EditComponent } from './configuration-rics/bond-config-ric/dialogs/edit/edit.component';
+import { AuditComponent as BCRAudit } from "./configuration-rics/bond-config-ric/dialogs/audit/audit.component";
+
 
 @NgModule({
   declarations: [
@@ -75,22 +77,9 @@ import { EditComponent } from './configuration-rics/bond-config-ric/dialogs/edit
     CurveConfigRicComponent,
     AddComponent,
     EditComponent,
+    BCRAudit
   ],
   imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
-  entryComponents: [
-    DetailsComponent,
-    DSSAddComponent,
-    DSSEditComponent,
-    DSSDeleteComponent,
-    JobHistoryComponent,
-    JobDetailsComponent,
-    RescheduleComponent,
-    AuditComponent,
-    TCAddComponent,
-    TCEditComponent,
-    TCDeleteComponent,
-    TCAuditComponent
-  ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [],
   bootstrap: [AppComponent]

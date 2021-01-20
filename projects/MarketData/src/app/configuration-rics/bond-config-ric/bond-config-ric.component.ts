@@ -12,6 +12,7 @@ import {
 } from "src/app/core/ui/helpers/notification-messages";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { AddComponent } from "./dialogs/add/add.component";
+import { AuditComponent } from "./dialogs/audit/audit.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { BondConfigRic } from "./models/bond-config-ric.model";
 import { BondConfigRicService } from "./services/bond-config-ric.service";
@@ -119,6 +120,25 @@ export class BondConfigRicComponent extends BasicCRUDComponent {
         }
       },
       "40%"
+    );
+  }
+
+  Audit(config: BondConfigRic) {
+    super.Dialog(
+      {
+        id : config.ID,
+      },
+      AuditComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(result.message);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "80%"
     );
   }
 }

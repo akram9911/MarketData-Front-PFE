@@ -36,7 +36,7 @@
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
           <div>
-            {{ element?.ChainRIC ||'-' }}
+            {{ element?.ChainRIC || "-" }}
           </div>
         </mat-cell>
       </ng-container>
@@ -122,6 +122,7 @@
             <button
               matTooltip="Auditer"
               mat-icon-button
+              (click)="Audit(element)"
             >
               <mat-icon>history</mat-icon>
             </button>
@@ -148,22 +149,13 @@
             matTooltip="operations"
           >
             <mat-menu #opmenu="matMenu">
-              <button
-                matTooltip="Auditer"
-                mat-icon-button
-              >
+              <button matTooltip="Auditer" mat-icon-button>
                 <mat-icon>history</mat-icon>
               </button>
-              <button
-                matTooltip="Modifier"
-                mat-icon-button
-              >
+              <button matTooltip="Modifier" mat-icon-button>
                 <mat-icon>border_color</mat-icon>
               </button>
-              <button
-                matTooltip="Supprimer"
-                mat-icon-button
-              >
+              <button matTooltip="Supprimer" mat-icon-button>
                 <mat-icon>delete_outline</mat-icon>
               </button>
             </mat-menu>
