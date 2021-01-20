@@ -10,11 +10,16 @@
   </mat-toolbar>
   <div class="head-banner"></div>
   <div class="actions-banner">
-    <button mat-fab class="add-button" matTooltip="Filter">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Filter"
+      (click)="expanded = !expanded"
+    >
       <mat-icon>search</mat-icon>
     </button>
     &nbsp;
-    <button mat-fab class="add-button" matTooltip="Export">
+    <button mat-fab class="add-button" matTooltip="Export" (click)="Export()">
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
@@ -22,11 +27,25 @@
       <mat-icon>add</mat-icon>
     </button>
   </div>
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <mat-form-field class="expansion-filter-field">
+        <input
+          matInput
+          placeholder="Search"
+          type="text"
+          (keyup)="applyFilter($event.target.value)"
+        />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+    </mat-expansion-panel>
+  </mat-accordion>
+
   <div class="mat-elevation-z8 table-area">
     <mat-table
       mat-table
       matTableExporter
-      [dataSource]="configs"
+      [dataSource]="listData"
       class="ptf_table_hover"
       matSort
     >

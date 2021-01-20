@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { MatDialog, MatSnackBar } from "@angular/material";
+import { MatDialog, MatSnackBar, MatTableDataSource } from "@angular/material";
 import { Title } from "@angular/platform-browser";
 import { Observable } from "rxjs";
 import { ExcelService } from "src/app/core/services/excel.service";
@@ -58,7 +58,7 @@ export class BondConfigRicComponent extends BasicCRUDComponent {
     super.getAll();
     this.bondConfigService.GetAll().subscribe(
       (res) => {
-        this.configs = res;
+        this.listData = new MatTableDataSource(res);
       },
       (err) => {
         console.log(err);
@@ -140,5 +140,39 @@ export class BondConfigRicComponent extends BasicCRUDComponent {
       },
       "80%"
     );
+  }
+
+  Export(){
+    this.isLoadingResults = true;
+    this.bondConfigService.GetAll().subscribe(
+      (res) => {
+        this._excelService.exportAsExcelFile(
+          res.map((x) => {
+            return {
+              ID : x.ID,
+              RowVersion : x.RowVersion,
+              CreatedOn: x.CreatedOn,
+              ChainRIC: x.ChainRIC,
+              Description: x.Description,
+              Ric: x.Ric,
+              PriceHistoryTemplate: x.PriceHistoryTemplate,
+              EndOfDayTemplate: x.EndOfDayTemplate,
+              IntraDayTemplate: x.IntraDayTemplate,
+              IsActive: x.IsActive,
+              SourceApi: x.SourceApi,
+
+            };
+          }),
+          this.title
+        );
+      },
+      (err) => {
+        console.log(err);
+      },
+      () => {
+        this.isLoadingResults = false;
+      }
+    );
+
   }
 }
