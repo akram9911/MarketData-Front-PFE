@@ -44,6 +44,7 @@ import { AuditComponent as BCRAudit } from "./configuration-rics/bond-config-ric
 import { AddComponent as CCRAdd } from './configuration-rics/curve-config-ric/dialogs/add/add.component';
 import { EditComponent as CCREdit } from './configuration-rics/curve-config-ric/dialogs/edit/edit.component';
 import { AuditComponent as CCRAudit } from './configuration-rics/curve-config-ric/dialogs/audit/audit.component';
+import { DetailsComponent as CCRDetails } from './configuration-rics/curve-config-ric/dialogs/details/details.component';
 
 
 @NgModule({
@@ -81,7 +82,7 @@ import { AuditComponent as CCRAudit } from './configuration-rics/curve-config-ri
     AddComponent,
     EditComponent,
     BCRAudit,
-    CCRAdd,CCREdit,CCRAudit
+    CCRAdd,CCREdit,CCRAudit,CCRDetails
   ],
   imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

@@ -22,6 +22,10 @@ export class CurveConfigRicService extends ApiService<CurveConfigRic> {
       return this.getAnyList("/Curves");
     }
 
+    public GetById(id : number): Observable<CurveConfigRic> {
+      return this.get(`/Curves/${id}/2`);
+    }
+
   public Add(model: CurveConfigRicDto): Observable<CurveConfigRic> {
     return this.post("/Curves", model);
   }

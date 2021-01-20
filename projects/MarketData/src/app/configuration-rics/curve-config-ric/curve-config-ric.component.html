@@ -65,19 +65,19 @@
           Type
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          <div>
-            {{ element?.Type }}
-          </div>
+          <mat-chip-list>
+            <mat-chip>{{ element?.Type }}</mat-chip>
+          </mat-chip-list>
         </mat-cell>
       </ng-container>
-      <ng-container matColumnDef="Currency">
+      <ng-container matColumnDef="InternalCurveType">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Currency
+          InternalCurveType
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          <div>
-            {{ element?.Currency.ShortName }}
-          </div>
+          <mat-chip-list>
+            <mat-chip>{{ element?.InternalCurveType }}</mat-chip>
+          </mat-chip-list>
         </mat-cell>
       </ng-container>
       <ng-container matColumnDef="IsActive">
@@ -96,6 +96,13 @@
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
           <div class="desktop-operations">
+            <button
+              matTooltip="Details"
+              (click)="Details(element)"
+              mat-icon-button
+            >
+              <mat-icon>dehaze</mat-icon>
+            </button>
             <button
               matTooltip="Auditer"
               mat-icon-button
