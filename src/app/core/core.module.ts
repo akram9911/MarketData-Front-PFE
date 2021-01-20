@@ -26,6 +26,7 @@ import { LineChartComponent } from './ui/components/charts/line-chart/line-chart
 import { ExportDialogComponent } from '../core/ui/components/export-dialog/export-dialog.component';
 import { DndDirective } from "projects/Documentation/src/app/client-documentation/directives/dnd.directive";
 import { ProgressComponent } from "projects/Documentation/src/app/client-documentation/components/progress/progress.component";
+import { DeleteComponent } from '../core/ui/components/crud/delete/delete.component';
 /**
  * This Module Contains all the major shared components and services between the main projects, it serves as a Shared Module.
  * It exports the major UI Modules: Angular Material and Ngx
@@ -46,7 +47,8 @@ import { ProgressComponent } from "projects/Documentation/src/app/client-documen
     LineChartComponent,
     ExportDialogComponent,
     DndDirective,
-    ProgressComponent
+    ProgressComponent,
+    DeleteComponent
   ],
   imports: [
     BrowserModule,

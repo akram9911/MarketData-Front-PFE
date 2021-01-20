@@ -5,6 +5,7 @@ import { Observable } from "rxjs";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import {
   NOTIFICATION_ADDED_ELEMENT,
   NOTIFICATION_EDITED_ELEMENT,
@@ -98,6 +99,26 @@ export class BondConfigRicComponent extends BasicCRUDComponent {
         }
       },
       "60%"
+    );
+  }
+
+  Delete(config: BondConfigRic) {
+    super.Dialog(
+      {
+        id : config.ID,
+        service : this.bondConfigService
+      },
+      DeleteComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(result.message);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
     );
   }
 }

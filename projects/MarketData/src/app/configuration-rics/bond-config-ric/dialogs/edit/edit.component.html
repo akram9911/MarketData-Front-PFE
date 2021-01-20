@@ -43,8 +43,15 @@
     <div class="row">
       <div class="col">
         <mat-form-field color="accent">
-          <mat-label>SourceApi</mat-label>
-          <input matInput type="text" formControlName="SourceApi" />
+          <mat-label>Source Api</mat-label>
+          <mat-select formControlName="SourceApi">
+            <mat-option
+              *ngFor="let e of sourceApiMap | keyvalue"
+              [value]="e.key"
+            >
+              {{ e.value }}
+            </mat-option>
+          </mat-select>
           <mat-error
             *ngIf="editForm.controls['SourceApi'].hasError('ServerValidation')"
           >

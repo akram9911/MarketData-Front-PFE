@@ -1,6 +1,7 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { SourceApiMap } from "projects/MarketData/src/app/common/enums.enum";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 import {
   DialogResponse,
@@ -19,6 +20,9 @@ export class EditComponent implements OnInit {
   editForm: FormGroup;
   config: BondConfigRic;
   errors;
+
+  sourceApiMap = SourceApiMap
+
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
@@ -49,7 +53,7 @@ export class EditComponent implements OnInit {
       ],
       IsActive: [this.config.IsActive, [Validators.required, ServerValidation]],
       SourceApi: [
-        this.config.SourceApi,
+        [...this.sourceApiMap].find(([key, val]) => val == this.config.SourceApi)[0],
         [Validators.required, ServerValidation],
       ],
       ChainRIC: [this.config.ChainRIC, [ ServerValidation]],

@@ -31,9 +31,7 @@
           <mat-label>Description</mat-label>
           <input matInput type="text" formControlName="Description" />
           <mat-error
-            *ngIf="
-              addForm.controls['Description'].hasError('ServerValidation')
-            "
+            *ngIf="addForm.controls['Description'].hasError('ServerValidation')"
           >
             <div *ngFor="let err of errors.Description">- {{ err }}</div>
           </mat-error>
@@ -43,8 +41,15 @@
     <div class="row">
       <div class="col">
         <mat-form-field color="accent">
-          <mat-label>SourceApi</mat-label>
-          <input matInput type="text" formControlName="SourceApi" />
+          <mat-label>Source Api</mat-label>
+          <mat-select formControlName="SourceApi">
+            <mat-option
+              *ngFor="let e of sourceApiMap | keyvalue"
+              [value]="e.key"
+            >
+              {{ e.value }}
+            </mat-option>
+          </mat-select>
           <mat-error
             *ngIf="addForm.controls['SourceApi'].hasError('ServerValidation')"
           >
