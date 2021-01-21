@@ -67,10 +67,10 @@ export class DetailsComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.initTinyEditor();
     this.getItem(this.data.element.id);
     this.getByDocumentId(this.data.element.id);
     this.initForm();
+    this.initTinyEditor();
   }
 
   initTinyEditor(): void {
@@ -81,9 +81,8 @@ export class DetailsComponent implements OnInit {
       height: 500,
       menubar: false,
       readonly : true,
-      plugins: ["export", "fullscreen" ],
-      toolbar:
-        "export | fullscreen",
+      plugins: ["export", "fullscreen" , "quickbars"],
+      toolbar: "export | fullscreen",
       file_picker_types: "file image media",
       automatic_uploads: true,
 

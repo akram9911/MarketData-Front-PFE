@@ -31,7 +31,7 @@
           (ngSubmit)="restoreVersion(documentContentByVersion.Id, documentContentByVersion)" id="detailstForm">
           <div class="row">
             <div [ngClass]="{'col-12': document && document.ParentID == null, 'col-8': document && document.ParentID != null }">
-              <editor initialValue="" apiKey="bmgnlp4rfvflwu15ce4gpie886pgl8v7std367qgrvacjxw7" [init]="tinyConfig"
+              <editor initialValue="" apiKey="aq7s5al5wxcbalrk2cdculydoxl1k5utjws0ouoaxxhzlwl9" [init]="tinyConfig"
                 (onInit)="editorLoading = false" formControlName="content"
                 *ngIf="currentContent && currentContent != null ">
               </editor>
@@ -59,7 +59,7 @@
               </mat-form-field>
               <div class="" *ngIf="documentContentByVersion && documentContentByVersion != null ">
                 <div class="">
-                  <editor initialValue="" apiKey="bmgnlp4rfvflwu15ce4gpie886pgl8v7std367qgrvacjxw7" [init]="tinyConfig"
+                  <editor initialValue="" apiKey="aq7s5al5wxcbalrk2cdculydoxl1k5utjws0ouoaxxhzlwl9" [init]="tinyConfig"
                     (onInit)="editorLoading = false" formControlName="selectedContent">
                   </editor>
                 </div>
