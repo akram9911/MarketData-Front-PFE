@@ -1,0 +1,64 @@
+<h1 mat-dialog-title>Details</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <table class="table table-hover table-stripped" *ngIf="config">
+    <tr>
+      <td><b>Ric</b></td>
+      <td>{{ config?.Ric }}</td>
+    </tr>
+    <tr>
+      <td><b>Description</b></td>
+      <td>{{ config?.Description }}</td>
+    </tr>
+   <tr>
+      <td><b>Currency</b></td>
+      <td>{{ config?.Currency?.ShortName || "-" }}</td>
+    </tr>
+    <tr>
+      <td><b>Currency Dest</b></td>
+      <td>{{ config?.CurrencyDest?.ShortName || "-" }}</td>
+    </tr>
+    <tr>
+      <td><b>Source Api</b></td>
+      <td>{{ config?.SourceApi }}</td>
+    </tr>
+    <tr>
+      <td><b>Type</b></td>
+      <td>{{ config?.Type }}</td>
+    </tr>
+    <tr>
+      <td><b>TenorDescription</b></td>
+      <td>{{ config?.TenorDescription?.ShortName || "-" }}</td>
+    </tr>
+
+    <tr>
+      <td><b>PriceHistoryTemplate</b></td>
+      <td>
+        <mat-icon *ngIf="config.PriceHistoryTemplate">done</mat-icon>
+        <mat-icon *ngIf="!config.PriceHistoryTemplate">clear</mat-icon>
+      </td>
+    </tr>
+    <tr>
+      <td><b>IntraDayTemplate</b></td>
+      <td>
+        <mat-icon *ngIf="config.IntraDayTemplate">done</mat-icon>
+        <mat-icon *ngIf="!config.IntraDayTemplate">clear</mat-icon>
+      </td>
+    </tr>
+
+    <tr>
+      <td><b>EndOfDayTemplate</b></td>
+      <td>
+        <mat-icon *ngIf="config.EndOfDayTemplate">done</mat-icon>
+        <mat-icon *ngIf="!config.EndOfDayTemplate">clear</mat-icon>
+      </td>
+    </tr>
+    <tr>
+      <td><b>IsActive</b></td>
+      <td>
+        <mat-icon *ngIf="config.IsActive">done</mat-icon>
+        <mat-icon *ngIf="!config.IsActive">clear</mat-icon>
+      </td>
+    </tr>
+  </table>
+</div>

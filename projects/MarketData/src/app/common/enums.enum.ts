@@ -24,8 +24,8 @@ export const InternalEquityTypeMap = new Map<number, string>([
 
 export enum InternalForexType {
   Spot = 1,
+  Forward,
   BAMFixing,
-  Forward
 }
 export const InternalForexTypeMap = new Map<number, string>([
   [InternalForexType.Spot, "Spot"],

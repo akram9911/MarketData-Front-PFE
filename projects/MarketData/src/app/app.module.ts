@@ -50,6 +50,11 @@ import { AddComponent as FCRAdd } from './configuration-rics/fixing-config-ric/d
 import { EditComponent as FCREdit } from './configuration-rics/fixing-config-ric/dialogs/edit/edit.component';
 import { AuditComponent as FCRAudit } from './configuration-rics/fixing-config-ric/dialogs/audit/audit.component';
 import { DetailsComponent as FCRDetails } from './configuration-rics/fixing-config-ric/dialogs/details/details.component';
+import { ForexConfigRicComponent } from './configuration-rics/forex-config-ric/forex-config-ric.component';
+import { AddComponent as FoCRAdd } from './configuration-rics/forex-config-ric/dialogs/add/add.component';
+import { EditComponent as FoCREdit } from './configuration-rics/forex-config-ric/dialogs/edit/edit.component';
+import { AuditComponent as FoCRAudit } from './configuration-rics/forex-config-ric/dialogs/audit/audit.component';
+import { DetailsComponent as FoCRDetails } from './configuration-rics/forex-config-ric/dialogs/details/details.component';
 
 
 @NgModule({
@@ -89,7 +94,9 @@ import { DetailsComponent as FCRDetails } from './configuration-rics/fixing-conf
     BCRAudit,
     CCRAdd,CCREdit,CCRAudit,CCRDetails,
     FCRAdd,FCREdit,FCRAudit,FCRDetails,
-    FixingConfigRicComponent
+    FoCRAdd,FoCREdit,FoCRAudit,FoCRDetails,
+    FixingConfigRicComponent,
+    ForexConfigRicComponent
   ],
   imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

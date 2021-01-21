@@ -213,6 +213,15 @@ export class SidebarComponent {
           sidebar : "market-data-sidebar",
           ext : false
         },
+        {
+          name: "Forexes",
+          route: "market-data/config-ric/forexes",
+          icon: "",
+          children: [],
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        },
       ],
       active: true,
       sidebar : "market-data-sidebar",

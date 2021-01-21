@@ -168,6 +168,8 @@ export class BasicCRUDComponent
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
+    }else{
+      this.pageSize = DEFAULT_PAGE_SIZE;
     }
   }
 
