@@ -55,6 +55,11 @@ import { AddComponent as FoCRAdd } from './configuration-rics/forex-config-ric/d
 import { EditComponent as FoCREdit } from './configuration-rics/forex-config-ric/dialogs/edit/edit.component';
 import { AuditComponent as FoCRAudit } from './configuration-rics/forex-config-ric/dialogs/audit/audit.component';
 import { DetailsComponent as FoCRDetails } from './configuration-rics/forex-config-ric/dialogs/details/details.component';
+import { EquityConfigRicComponent } from './configuration-rics/equity-config-ric/equity-config-ric.component';
+import { AddComponent as ECRAdd } from './configuration-rics/equity-config-ric/dialogs/add/add.component';
+import { EditComponent as ECREdit } from './configuration-rics/equity-config-ric/dialogs/edit/edit.component';
+import { AuditComponent as ECRAudit } from './configuration-rics/equity-config-ric/dialogs/audit/audit.component';
+import { DetailsComponent as ECRDetails } from './configuration-rics/equity-config-ric/dialogs/details/details.component';
 
 
 @NgModule({
@@ -95,8 +100,10 @@ import { DetailsComponent as FoCRDetails } from './configuration-rics/forex-conf
     CCRAdd,CCREdit,CCRAudit,CCRDetails,
     FCRAdd,FCREdit,FCRAudit,FCRDetails,
     FoCRAdd,FoCREdit,FoCRAudit,FoCRDetails,
+    ECRAdd,ECREdit,ECRAudit,ECRDetails,
     FixingConfigRicComponent,
-    ForexConfigRicComponent
+    ForexConfigRicComponent,
+    EquityConfigRicComponent
   ],
   imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

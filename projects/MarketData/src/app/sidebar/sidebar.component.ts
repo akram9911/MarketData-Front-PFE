@@ -222,6 +222,15 @@ export class SidebarComponent {
           sidebar : "market-data-sidebar",
           ext : false
         },
+        {
+          name: "Equities",
+          route: "market-data/config-ric/equities",
+          icon: "",
+          children: [],
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        },
       ],
       active: true,
       sidebar : "market-data-sidebar",

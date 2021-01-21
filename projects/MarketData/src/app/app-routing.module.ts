@@ -19,6 +19,7 @@ import { BondConfigRicComponent } from "./configuration-rics/bond-config-ric/bon
 import { CurveConfigRicComponent } from "./configuration-rics/curve-config-ric/curve-config-ric.component";
 import { FixingConfigRicComponent } from "./configuration-rics/fixing-config-ric/fixing-config-ric.component";
 import { ForexConfigRicComponent } from "./configuration-rics/forex-config-ric/forex-config-ric.component";
+import { EquityConfigRicComponent } from "./configuration-rics/equity-config-ric/equity-config-ric.component";
 
 const routes: Routes = [
   {
@@ -106,6 +107,12 @@ const routes: Routes = [
   {
     path: "market-data/config-ric/forexes",
     component: ForexConfigRicComponent,
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "marketdata", areas: [] },
+  },
+  {
+    path: "market-data/config-ric/equities",
+    component: EquityConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "marketdata", areas: [] },
   },
