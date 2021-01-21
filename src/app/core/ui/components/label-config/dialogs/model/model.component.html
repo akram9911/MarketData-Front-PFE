@@ -1,0 +1,37 @@
+<h1 mat-dialog-title>Models Management</h1>
+<div class="container-fluid" mat-dialog-content>
+  <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="addForm">
+    <div class="row">
+      <div class="col-8">
+        <mat-form-field color="accent">
+          <mat-label>Name</mat-label>
+          <input matInput type="text" formControlName="Name" />
+        </mat-form-field>
+      </div>
+      <div class="col-1">
+        <button mat-flat-button [type]="submit" [disabled]="!addForm.valid" color="primary">
+          Save
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="row">
+    <div class="col">
+      <table class="table table-bordered table-hover">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>#</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of models">
+            <td>{{ m.Name }}</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

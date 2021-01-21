@@ -227,6 +227,15 @@ export class SidebarComponent {
       ext: false
     },
     {
+      name: "Labels Configuration",
+      route: "deals/label-config",
+      icon: "attach_money",
+      children: [],
+      active: true,
+      sidebar: this.sidebar,
+      ext: false
+    },
+    {
       name: "FAQ",
       route: "deals/help",
       icon: "help",

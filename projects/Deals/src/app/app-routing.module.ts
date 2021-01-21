@@ -16,6 +16,8 @@ import { DealsGuard } from "src/app/auth/_helpers/deals.guard";
 import { HelpComponent } from "./help/help.component";
 import { BasicComponent } from "./basic/basic.component";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
+import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
+import { environment } from "src/environments/environment";
 
 const routes: Routes = [
   {
@@ -87,6 +89,12 @@ const routes: Routes = [
     component: HelpComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [] },
+  },
+  {
+    path: "deals/label-config",
+    component: LabelConfigComponent,
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { path : environment.DEALS_API_URL + "/Configs" , modelPath : environment.DEALS_API_URL + "/Models" , project: "deals", areas: [] },
   },
   {
     path: "deals/basic/:type",

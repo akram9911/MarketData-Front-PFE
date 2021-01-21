@@ -1,0 +1,28 @@
+import { DatePipe } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { ApiService } from 'src/app/core/services/api.service';
+import { Model } from '../models/label-config.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ModelService extends ApiService<Model>{
+
+  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe);
+  }
+
+  public GetAll(path: string): Observable<Model[]> {
+    return this.getAnyList(path);
+  }
+
+  public Add(path: string, model: Model): Observable<Model> {
+    return this.post(path, model);
+  }
+
+  public Delete(path: string, id: number): Observable<any> {
+    return this.delete(`${path}/${id}`);
+  }
+}

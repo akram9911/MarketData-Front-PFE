@@ -27,6 +27,9 @@ import { ExportDialogComponent } from '../core/ui/components/export-dialog/expor
 import { DndDirective } from "projects/Documentation/src/app/client-documentation/directives/dnd.directive";
 import { ProgressComponent } from "projects/Documentation/src/app/client-documentation/components/progress/progress.component";
 import { DeleteComponent } from '../core/ui/components/crud/delete/delete.component';
+import { LabelConfigComponent } from '../core/ui/components/label-config/label-config.component';
+import { AddComponent } from '../core/ui/components/label-config/dialogs/add/add.component';
+import { ModelComponent } from '../core/ui/components/label-config/dialogs/model/model.component';
 /**
  * This Module Contains all the major shared components and services between the main projects, it serves as a Shared Module.
  * It exports the major UI Modules: Angular Material and Ngx
@@ -48,7 +51,10 @@ import { DeleteComponent } from '../core/ui/components/crud/delete/delete.compon
     ExportDialogComponent,
     DndDirective,
     ProgressComponent,
-    DeleteComponent
+    DeleteComponent,
+    LabelConfigComponent,
+    AddComponent,
+    ModelComponent
   ],
   imports: [
     BrowserModule,
