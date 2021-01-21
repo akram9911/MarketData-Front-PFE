@@ -11,8 +11,18 @@ import {
   NOTIFICATION_EDITED_ELEMENT,
 } from "src/app/core/ui/helpers/notification-messages";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { CountryService, CurrencyService, IssuerService, TenorDescriptionService } from "../../basic/services/basic.service";
-import { Country, Currency, Issuer, TenorDescription } from "../../common/basic.model";
+import {
+  CountryService,
+  CurrencyService,
+  IssuerService,
+  TenorDescriptionService,
+} from "../../basic/services/basic.service";
+import {
+  Country,
+  Currency,
+  Issuer,
+  TenorDescription,
+} from "../../common/basic.model";
 import { AddComponent } from "./dialogs/add/add.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
@@ -58,7 +68,7 @@ export class CurveConfigRicComponent extends BasicCRUDComponent {
   ngOnInit(): void {
     super.ngOnInit();
     this.getAll();
-    this.fillLists()
+    this.fillLists();
   }
 
   getAll(): void {
@@ -95,7 +105,6 @@ export class CurveConfigRicComponent extends BasicCRUDComponent {
     );
   }
 
-
   Edit(config: CurveConfigRic) {
     super.Dialog(
       config,
@@ -114,14 +123,7 @@ export class CurveConfigRicComponent extends BasicCRUDComponent {
   }
 
   Details(config: CurveConfigRic) {
-    super.Dialog(
-      config,
-      DetailsComponent,
-      (result) => {
-      },
-      "60%",
-      "80%"
-    );
+    super.Dialog(config, DetailsComponent, (result) => {}, "60%", "80%");
   }
 
   Add() {
@@ -191,13 +193,31 @@ export class CurveConfigRicComponent extends BasicCRUDComponent {
               RowVersion: x.RowVersion,
               CreatedOn: x.CreatedOn,
               ChainRIC: x.ChainRic,
-              Currency : this.currencies.find(c => c.ID == x.CurrencyID).ShortName || '-',
-              CurrencyDest : this.currencies.find(c => c.ID == x.CurrencyDestID).ShortName  || '-',
-              Country : this.countries.find(c => c.ID == x.CountryID).ShortName  || '-',
-              Issuer : this.issuers.find(c => c.ID == x.IssuerID).ShortName  || '-',
-              TenorDescription : this.tenorDescriptions.find(c => c.ID == x.TenorDescriptionID).ShortName  || '-',
-              InternalCurveType : x.InternalCurveType,
-              Type : x.Type,
+              Currency:
+                x.CurrencyID != null
+                  ? this.currencies.find((c) => c.ID == x.CurrencyID).ShortName
+                  : "-",
+              CurrencyDest:
+                x.CurrencyDestID != null
+                  ? this.currencies.find((c) => c.ID == x.CurrencyDestID)
+                      .ShortName
+                  : "-",
+              Country:
+                x.CountryID != null
+                  ? this.countries.find((c) => c.ID == x.CountryID).ShortName
+                  : "-",
+              Issuer:
+                x.IssuerID != null
+                  ? this.issuers.find((c) => c.ID == x.IssuerID).ShortName
+                  : "-",
+              TenorDescription:
+                x.TenorDescriptionID != null
+                  ? this.tenorDescriptions.find(
+                      (c) => c.ID == x.TenorDescriptionID
+                    ).ShortName
+                  : "-",
+              InternalCurveType: x.InternalCurveType,
+              Type: x.Type,
               PriceHistoryTemplate: x.PriceHistoryTemplate,
               EndOfDayTemplate: x.EndOfDayTemplate,
               IntraDayTemplate: x.IntraDayTemplate,

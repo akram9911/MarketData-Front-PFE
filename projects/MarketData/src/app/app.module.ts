@@ -45,6 +45,11 @@ import { AddComponent as CCRAdd } from './configuration-rics/curve-config-ric/di
 import { EditComponent as CCREdit } from './configuration-rics/curve-config-ric/dialogs/edit/edit.component';
 import { AuditComponent as CCRAudit } from './configuration-rics/curve-config-ric/dialogs/audit/audit.component';
 import { DetailsComponent as CCRDetails } from './configuration-rics/curve-config-ric/dialogs/details/details.component';
+import { FixingConfigRicComponent } from './configuration-rics/fixing-config-ric/fixing-config-ric.component';
+import { AddComponent as FCRAdd } from './configuration-rics/fixing-config-ric/dialogs/add/add.component';
+import { EditComponent as FCREdit } from './configuration-rics/fixing-config-ric/dialogs/edit/edit.component';
+import { AuditComponent as FCRAudit } from './configuration-rics/fixing-config-ric/dialogs/audit/audit.component';
+import { DetailsComponent as FCRDetails } from './configuration-rics/fixing-config-ric/dialogs/details/details.component';
 
 
 @NgModule({
@@ -82,7 +87,9 @@ import { DetailsComponent as CCRDetails } from './configuration-rics/curve-confi
     AddComponent,
     EditComponent,
     BCRAudit,
-    CCRAdd,CCREdit,CCRAudit,CCRDetails
+    CCRAdd,CCREdit,CCRAudit,CCRDetails,
+    FCRAdd,FCREdit,FCRAudit,FCRDetails,
+    FixingConfigRicComponent
   ],
   imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

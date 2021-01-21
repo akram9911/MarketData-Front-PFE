@@ -204,6 +204,15 @@ export class SidebarComponent {
           sidebar : "market-data-sidebar",
           ext : false
         },
+        {
+          name: "Fixings",
+          route: "market-data/config-ric/fixings",
+          icon: "",
+          children: [],
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
+        },
       ],
       active: true,
       sidebar : "market-data-sidebar",
