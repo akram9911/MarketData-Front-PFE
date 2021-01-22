@@ -6,6 +6,17 @@
   ></mat-progress-bar>
   <mat-toolbar class="head-banner-controls">
     <h3>Label Configuration</h3>
+    <mat-select
+      name="selectedEntity"
+      (selectionChange)="filterConfigs($event)"
+      class="mat-select-header"
+    >
+      <mat-option *ngFor="let c of models" [value]="c.ID">
+        {{ c.Name }}
+      </mat-option>
+    </mat-select>
+    &nbsp;&nbsp;
+
     <span class="spacer"></span>
   </mat-toolbar>
   <div class="head-banner"></div>
@@ -24,8 +35,16 @@
     </button>
     &nbsp;
     <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
-      <mat-icon>add</mat-icon>
-    </button>
+      <mat-icon>add</mat-icon></button
+    >&nbsp;
+    <!-- <button
+      mat-fab
+      class="add-button"
+      matTooltip="Add"
+      (click)="LoadLocalFiles()"
+    >
+      <mat-icon>done_all</mat-icon>
+    </button> -->
   </div>
   <mat-accordion>
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
@@ -105,8 +124,11 @@
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
           <div class="desktop-operations">
-
-            <button matTooltip="Supprimer" mat-icon-button (click)="Delete(element)">
+            <button
+              matTooltip="Supprimer"
+              mat-icon-button
+              (click)="Delete(element)"
+            >
               <mat-icon>delete_outline</mat-icon>
             </button>
           </div>

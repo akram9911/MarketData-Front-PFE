@@ -3,6 +3,7 @@ import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { ApiService } from "src/app/core/services/api.service";
+import { LabelConfigDto } from "../models/label-config-dto.config";
 import { LabelConfig } from "../models/label-config.model";
 
 @Injectable({
@@ -17,8 +18,8 @@ export class LabelConfigService extends ApiService<LabelConfig> {
     return this.getAnyList(path);
   }
 
-  public Add(path: string, model: LabelConfig): Observable<LabelConfig> {
-    return this.post(path, [model]);
+  public Add(path: string, model: LabelConfigDto): Observable<LabelConfig> {
+    return this.post(path, model);
   }
 
   public Delete(path: string, id: number): Observable<any> {

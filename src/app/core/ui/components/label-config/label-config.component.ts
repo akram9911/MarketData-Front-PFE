@@ -2,14 +2,20 @@ import { Component, OnInit } from "@angular/core";
 import { MatDialog, MatSnackBar, MatTableDataSource } from "@angular/material";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
+import { BONDS_DEALS_FIELDNAMES, EQUITIES_DEALS_FIELDNAMES, FXFORWARDS_DEALS_FIELDNAMES, FXSPOT_DEALS_FIELDNAMES, INTERBANK_DEALS_FIELDNAMES, REPO_DEALS_FIELDNAMES, SWAPLEG_DEALS_FIELDNAMES, SWAPSCEHDULE_DEALS_FIELDNAMES, SWAP_DEALS_FIELDNAMES } from "projects/Deals/src/app/common/fieldnames";
+import { forkJoin, Observable } from "rxjs";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT } from "../../helpers/notification-messages";
 import { DialogResponseStatus } from "../../models/dialog-response.model";
 import { BasicCRUDComponent } from "../basic-crud/basic-crud.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { ModelComponent } from "./dialogs/model/model.component";
-import { LabelConfig } from "./models/label-config.model";
+import { LabelConfigDto } from "./models/label-config-dto.config";
+import { LabelConfig, Model } from "./models/label-config.model";
 import { LabelConfigService } from "./services/label-config.service";
+import { Observable } from 'rxjs';
+import { ModelService } from "./services/model.service";
+
 
 @Component({
   selector: "app-label-config",
@@ -20,8 +26,11 @@ export class LabelConfigComponent extends BasicCRUDComponent {
   configs: LabelConfig[] = [];
   path: string = "";
   modelPath: string = "";
+  models : Model[] = []
+  allData : LabelConfig[] = []
   constructor(
     private labelService: LabelConfigService,
+    private modelService : ModelService,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
@@ -31,8 +40,8 @@ export class LabelConfigComponent extends BasicCRUDComponent {
     super(dialog, _sss, _title, snackbarService);
     this.title = "Labels Configuration";
     this.displayedColumns = this.columns = [
-      "Name",
       "DisplayName",
+      "Name",
       "Model",
       "Group",
       "IsChecked",
@@ -47,14 +56,26 @@ export class LabelConfigComponent extends BasicCRUDComponent {
       this.path = data.path;
       this.modelPath = data.modelPath;
       this.getAll();
+      this.fillLists()
     });
+  }
+
+  fillLists() : void{
+    this.modelService.GetAll(this.modelPath).subscribe(res => {
+      this.models = res
+    })
+  }
+
+  filterConfigs(value) : void{
+    this.listData.data = this.allData.filter(x => x.ModelId == value.value).sort((a,b) =>  a.ID > b.ID ? 0 : -1)
   }
 
   getAll(): void {
     super.getAll();
     this.labelService.GetAll(this.path).subscribe(
       (res) => {
-        this.listData = new MatTableDataSource(res);
+        this.allData = res
+        this.listData =  new MatTableDataSource(res);
       },
       (err) => {
         console.log(err);
@@ -99,6 +120,117 @@ export class LabelConfigComponent extends BasicCRUDComponent {
       },
       "60%"
     );
+  }
+
+  LoadLocalFiles(){
+    let obs : Observable[] = []
+
+    BONDS_DEALS_FIELDNAMES.map(g => {
+      g.Fields.map(f => {
+        obs.push(this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName : f.Label,
+            IsChecked : f.IsChecked,
+            Group : g.Label,
+            ModelId : 1
+          } as LabelConfigDto))
+      })
+    })
+
+    EQUITIES_DEALS_FIELDNAMES.map(g => {
+      g.Fields.map(f => {
+        obs.push(this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName : f.Label,
+            IsChecked : f.IsChecked,
+            Group : g.Label,
+            ModelId : 2
+          } as LabelConfigDto))
+      })
+    })
+
+    FXFORWARDS_DEALS_FIELDNAMES.map(g => {
+      g.Fields.map(f => {
+        obs.push(this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName : f.Label,
+            IsChecked : f.IsChecked,
+            Group : g.Label,
+            ModelId : 3
+          } as LabelConfigDto))
+      })
+    })
+
+    FXSPOT_DEALS_FIELDNAMES.map(g => {
+      g.Fields.map(f => {
+        obs.push(this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName : f.Label,
+            IsChecked : f.IsChecked,
+            Group : g.Label,
+            ModelId : 4
+          } as LabelConfigDto))
+      })
+    })
+    REPO_DEALS_FIELDNAMES.map(g => {
+      g.Fields.map(f => {
+        obs.push(this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName : f.Label,
+            IsChecked : f.IsChecked,
+            Group : g.Label,
+            ModelId : 5
+          } as LabelConfigDto))
+      })
+    })
+    SWAP_DEALS_FIELDNAMES.map(g => {
+      g.Fields.map(f => {
+        obs.push(this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName : f.Label,
+            IsChecked : f.IsChecked,
+            Group : g.Label,
+            ModelId : 7
+          } as LabelConfigDto))
+      })
+    })
+    SWAPLEG_DEALS_FIELDNAMES.map(g => {
+      g.Fields.map(f => {
+        obs.push(this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName : f.Label,
+            IsChecked : f.IsChecked,
+            Group : g.Label,
+            ModelId : 6
+          } as LabelConfigDto))
+      })
+    })
+    SWAPSCEHDULE_DEALS_FIELDNAMES.map(g => {
+      g.Fields.map(f => {
+        obs.push(this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName : f.Label,
+            IsChecked : f.IsChecked,
+            Group : g.Label,
+            ModelId : 8
+          } as LabelConfigDto))
+      })
+    })
+    INTERBANK_DEALS_FIELDNAMES.map(g => {
+      g.Fields.map(f => {
+        obs.push(this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName : f.Label,
+            IsChecked : f.IsChecked,
+            Group : g.Label,
+            ModelId : 9
+          } as LabelConfigDto))
+      })
+    })
+
+    forkJoin(obs).subscribe(res => {
+      this.ShowNotification(`${res.length} Records created`)
+    })
   }
 
   Delete(config: LabelConfig) {

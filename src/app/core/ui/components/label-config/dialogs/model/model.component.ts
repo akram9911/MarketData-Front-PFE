@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MatSnackBar, MAT_DIALOG_DATA } from '@angular/material';
-import { NOTIFICATION_ADDED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
 import { Model } from '../../models/label-config.model';
 import { ModelService } from '../../services/model.service';
 
@@ -51,6 +51,15 @@ export class ModelComponent implements OnInit {
         this.errors = err
       })
     }
+  }
+
+  Delete(config: Model) {
+    this.modelService.Delete(this.data.path , config.ID).subscribe(res => {
+      this._snackbar.open(NOTIFICATION_DELETED_ELEMENT, "Ok", {
+        duration: 3000,
+      });
+      this.getAll();
+    })
   }
 
 }
