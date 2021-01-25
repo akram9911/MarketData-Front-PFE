@@ -28,6 +28,8 @@ import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/
 import { FXFORWARD_FIELDNAMES } from "../common/fieldnames";
 import { of } from "rxjs";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
+import { ActivatedRoute } from "@angular/router";
+import { LabelConfig } from "src/app/core/ui/components/label-config/models/label-config.model";
 
 @Component({
   selector: "app-fx-forward",
@@ -77,7 +79,6 @@ export class FxForwardComponent extends BasicCRUDComponent {
   xtickformat = GraphHelpers.xTickDateFormat;
 
   advancedSearch: boolean = false;
-
   /**
    * Fx Forward Component constructor
    * @param _fxforwardService
@@ -88,9 +89,10 @@ export class FxForwardComponent extends BasicCRUDComponent {
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private _sss: SidebarStateService
+    private _sss: SidebarStateService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification,route);
     this.title = Titles.fxforwardTitle;
     this.displayedColumns = this.columns = [
       "MaturityDate",
@@ -119,6 +121,8 @@ export class FxForwardComponent extends BasicCRUDComponent {
     super.ngOnInit();
     this.currencyCombo = this.COMBOS[0];
     this.getPagedList(null);
+    console.log("After Super")
+    console.log(this.labels)
   }
 
   getPagedList(event?: PageEvent) {

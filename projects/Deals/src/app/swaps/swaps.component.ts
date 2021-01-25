@@ -33,6 +33,7 @@ import {
   SWAPSCEHDULE_DEALS_FIELDNAMES,
   SWAP_DEALS_FIELDNAMES,
 } from "../common/fieldnames";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-swaps",
@@ -73,9 +74,10 @@ export class SwapsComponent extends BasicCRUDComponent {
     private _sss: SidebarStateService,
     private dialog: MatDialog,
     private titleService: Title,
-    private snackBarNotification: MatSnackBar
+    private snackBarNotification: MatSnackBar,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Swaps";
     this.displayedColumns = this.columns = [
       "KPLUSDealId",

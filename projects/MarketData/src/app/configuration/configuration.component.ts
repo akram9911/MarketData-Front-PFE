@@ -9,6 +9,7 @@ import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-sta
 import { HttpHeaders } from '@angular/common/http';
 import { FixingService } from './services/fixing/fixing.service';
 import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-configuration',
@@ -24,8 +25,9 @@ export class ConfigurationComponent extends BasicCRUDComponent {
     private dialog: MatDialog,
     private _sss : SidebarStateService,
     private snackBarNotification: MatSnackBar,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Configuration";
     this.displayedColumns = this.columns = [
       "ChainRic",

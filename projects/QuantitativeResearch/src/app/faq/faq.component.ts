@@ -22,6 +22,7 @@ import { DetailComponent } from "./dialogs/detail/detail.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-faq",
@@ -37,9 +38,10 @@ export class FaqComponent extends BasicCRUDComponent {
     private snackBarNotification: MatSnackBar,
     private _authService: AuthenticationService,
     private _sss: SidebarStateService,
-    private titleService: Title
+    private titleService: Title,
+    route : ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "FAQ Management";
     this.displayedColumns = this.columns = ["Subject", "ProjectType.TypeName", "Operations"];
   }

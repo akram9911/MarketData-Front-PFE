@@ -2,20 +2,36 @@ import { Component, OnInit } from "@angular/core";
 import { MatDialog, MatSnackBar, MatTableDataSource } from "@angular/material";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
-import { BONDS_DEALS_FIELDNAMES, EQUITIES_DEALS_FIELDNAMES, FXFORWARDS_DEALS_FIELDNAMES, FXSPOT_DEALS_FIELDNAMES, INTERBANK_DEALS_FIELDNAMES, REPO_DEALS_FIELDNAMES, SWAPLEG_DEALS_FIELDNAMES, SWAPSCEHDULE_DEALS_FIELDNAMES, SWAP_DEALS_FIELDNAMES } from "projects/Deals/src/app/common/fieldnames";
+import {
+  BONDS_DEALS_FIELDNAMES,
+  EQUITIES_DEALS_FIELDNAMES,
+  FXFORWARDS_DEALS_FIELDNAMES,
+  FXSPOT_DEALS_FIELDNAMES,
+  INTERBANK_DEALS_FIELDNAMES,
+  REPO_DEALS_FIELDNAMES,
+  SWAPLEG_DEALS_FIELDNAMES,
+  SWAPSCEHDULE_DEALS_FIELDNAMES,
+  SWAP_DEALS_FIELDNAMES,
+} from "projects/Deals/src/app/common/fieldnames";
+import {
+  BAMCURVE_FIELDNAMES,
+  FUNDINGCURVE_FIELDNAMES,
+  FXFORWARD_FIELDNAMES,
+} from "projects/PricingData/src/app/common/fieldnames";
 import { forkJoin, Observable } from "rxjs";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT } from "../../helpers/notification-messages";
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_DELETED_ELEMENT,
+} from "../../helpers/notification-messages";
 import { DialogResponseStatus } from "../../models/dialog-response.model";
 import { BasicCRUDComponent } from "../basic-crud/basic-crud.component";
 import { AddComponent } from "./dialogs/add/add.component";
-import { ModelComponent } from "./dialogs/model/model.component";
+import { BaseModelComponent } from "./dialogs/model/model.component";
 import { LabelConfigDto } from "./models/label-config-dto.config";
-import { LabelConfig, Model } from "./models/label-config.model";
+import { LabelConfig, BaseModel } from "./models/label-config.model";
 import { LabelConfigService } from "./services/label-config.service";
-import { Observable } from 'rxjs';
-import { ModelService } from "./services/model.service";
-
+import { BaseModelService } from "./services/model.service";
 
 @Component({
   selector: "app-label-config",
@@ -26,23 +42,23 @@ export class LabelConfigComponent extends BasicCRUDComponent {
   configs: LabelConfig[] = [];
   path: string = "";
   modelPath: string = "";
-  models : Model[] = []
-  allData : LabelConfig[] = []
+  models: BaseModel[] = [];
+  allData: LabelConfig[] = [];
   constructor(
     private labelService: LabelConfigService,
-    private modelService : ModelService,
+    private modelService: BaseModelService,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
     private snackbarService: MatSnackBar,
-    private route: ActivatedRoute
+     route: ActivatedRoute
   ) {
-    super(dialog, _sss, _title, snackbarService);
+    super(dialog, _sss, _title, snackbarService, route);
     this.title = "Labels Configuration";
     this.displayedColumns = this.columns = [
       "DisplayName",
       "Name",
-      "Model",
+      "BaseModel",
       "Group",
       "IsChecked",
       "Operations",
@@ -56,26 +72,28 @@ export class LabelConfigComponent extends BasicCRUDComponent {
       this.path = data.path;
       this.modelPath = data.modelPath;
       this.getAll();
-      this.fillLists()
+      this.fillLists();
     });
   }
 
-  fillLists() : void{
-    this.modelService.GetAll(this.modelPath).subscribe(res => {
-      this.models = res
-    })
+  fillLists(): void {
+    this.modelService.GetAll(this.modelPath).subscribe((res) => {
+      this.models = res;
+    });
   }
 
-  filterConfigs(value) : void{
-    this.listData.data = this.allData.filter(x => x.ModelId == value.value).sort((a,b) =>  a.ID > b.ID ? 0 : -1)
+  filterConfigs(value): void {
+    this.listData.data = this.allData
+      .filter((x) => x.BaseModelId == value.value)
+      .sort((a, b) => (a.ID > b.ID ? 0 : -1));
   }
 
   getAll(): void {
     super.getAll();
     this.labelService.GetAll(this.path).subscribe(
       (res) => {
-        this.allData = res
-        this.listData =  new MatTableDataSource(res);
+        this.allData = res;
+        this.listData = new MatTableDataSource(res);
       },
       (err) => {
         console.log(err);
@@ -108,7 +126,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
   Model() {
     super.Dialog(
       { path: this.modelPath },
-      ModelComponent,
+      BaseModelComponent,
       (result) => {
         if (result.status == DialogResponseStatus.Success) {
           this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
@@ -122,122 +140,60 @@ export class LabelConfigComponent extends BasicCRUDComponent {
     );
   }
 
-  LoadLocalFiles(){
-    let obs : Observable[] = []
+  LoadLocalFiles() {
+    let obs: Observable<any>[] = [];
+    BAMCURVE_FIELDNAMES.map((g) => {
+      g.Fields.map((f) => {
+        obs.push(
+          this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName: f.Label,
+            IsChecked: f.IsChecked,
+            Group: g.Label,
+            BaseModelId: 1,
+          } as LabelConfigDto)
+        );
+      });
+    });
+    FXFORWARD_FIELDNAMES.map((g) => {
+      g.Fields.map((f) => {
+        obs.push(
+          this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName: f.Label,
+            IsChecked: f.IsChecked,
+            Group: g.Label,
+            BaseModelId: 2,
+          } as LabelConfigDto)
+        );
+      });
+    });
 
-    BONDS_DEALS_FIELDNAMES.map(g => {
-      g.Fields.map(f => {
-        obs.push(this.labelService.Add(this.path, {
-            Name: f.FieldName,
-            DisplayName : f.Label,
-            IsChecked : f.IsChecked,
-            Group : g.Label,
-            ModelId : 1
-          } as LabelConfigDto))
-      })
-    })
+    for (let index = 3; index < 8; index++) {
+      FUNDINGCURVE_FIELDNAMES.map((g) => {
+        g.Fields.map((f) => {
+          obs.push(
+            this.labelService.Add(this.path, {
+              Name: f.FieldName,
+              DisplayName: f.Label,
+              IsChecked: f.IsChecked,
+              Group: g.Label,
+              BaseModelId: index,
+            } as LabelConfigDto)
+          );
+        });
+      });
+    }
 
-    EQUITIES_DEALS_FIELDNAMES.map(g => {
-      g.Fields.map(f => {
-        obs.push(this.labelService.Add(this.path, {
-            Name: f.FieldName,
-            DisplayName : f.Label,
-            IsChecked : f.IsChecked,
-            Group : g.Label,
-            ModelId : 2
-          } as LabelConfigDto))
-      })
-    })
-
-    FXFORWARDS_DEALS_FIELDNAMES.map(g => {
-      g.Fields.map(f => {
-        obs.push(this.labelService.Add(this.path, {
-            Name: f.FieldName,
-            DisplayName : f.Label,
-            IsChecked : f.IsChecked,
-            Group : g.Label,
-            ModelId : 3
-          } as LabelConfigDto))
-      })
-    })
-
-    FXSPOT_DEALS_FIELDNAMES.map(g => {
-      g.Fields.map(f => {
-        obs.push(this.labelService.Add(this.path, {
-            Name: f.FieldName,
-            DisplayName : f.Label,
-            IsChecked : f.IsChecked,
-            Group : g.Label,
-            ModelId : 4
-          } as LabelConfigDto))
-      })
-    })
-    REPO_DEALS_FIELDNAMES.map(g => {
-      g.Fields.map(f => {
-        obs.push(this.labelService.Add(this.path, {
-            Name: f.FieldName,
-            DisplayName : f.Label,
-            IsChecked : f.IsChecked,
-            Group : g.Label,
-            ModelId : 5
-          } as LabelConfigDto))
-      })
-    })
-    SWAP_DEALS_FIELDNAMES.map(g => {
-      g.Fields.map(f => {
-        obs.push(this.labelService.Add(this.path, {
-            Name: f.FieldName,
-            DisplayName : f.Label,
-            IsChecked : f.IsChecked,
-            Group : g.Label,
-            ModelId : 7
-          } as LabelConfigDto))
-      })
-    })
-    SWAPLEG_DEALS_FIELDNAMES.map(g => {
-      g.Fields.map(f => {
-        obs.push(this.labelService.Add(this.path, {
-            Name: f.FieldName,
-            DisplayName : f.Label,
-            IsChecked : f.IsChecked,
-            Group : g.Label,
-            ModelId : 6
-          } as LabelConfigDto))
-      })
-    })
-    SWAPSCEHDULE_DEALS_FIELDNAMES.map(g => {
-      g.Fields.map(f => {
-        obs.push(this.labelService.Add(this.path, {
-            Name: f.FieldName,
-            DisplayName : f.Label,
-            IsChecked : f.IsChecked,
-            Group : g.Label,
-            ModelId : 8
-          } as LabelConfigDto))
-      })
-    })
-    INTERBANK_DEALS_FIELDNAMES.map(g => {
-      g.Fields.map(f => {
-        obs.push(this.labelService.Add(this.path, {
-            Name: f.FieldName,
-            DisplayName : f.Label,
-            IsChecked : f.IsChecked,
-            Group : g.Label,
-            ModelId : 9
-          } as LabelConfigDto))
-      })
-    })
-
-    forkJoin(obs).subscribe(res => {
-      this.ShowNotification(`${res.length} Records created`)
-    })
+    forkJoin(obs).subscribe((res) => {
+      this.ShowNotification(`${res.length} Records created`);
+    });
   }
 
   Delete(config: LabelConfig) {
-    this.labelService.Delete(this.path , config.ID).subscribe(res => {
+    this.labelService.Delete(this.path, config.ID).subscribe((res) => {
       this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
       this.getAll();
-    })
+    });
   }
-
 }

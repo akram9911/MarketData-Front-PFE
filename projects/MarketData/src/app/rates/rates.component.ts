@@ -169,7 +169,7 @@ export class RatesComponent extends BasicCRUDComponent {
     private snackBarNotification: MatSnackBar,
     private titleService: Title
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, _route);
     this.title = "Rates";
     this.displayedColumns =this.columns = INTRADAY_COLUMNS;
     this.criteria = new CurveSearchCriteria();

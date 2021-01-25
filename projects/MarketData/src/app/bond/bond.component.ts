@@ -26,6 +26,7 @@ import { HttpHeaders } from '@angular/common/http';
 import { RateExportService } from "../rates/services/rate-export.service";
 import { ENDOFDAY_FIELDNAMES, INTRADAY_FIELDNAMES } from "../common/fieldnames";
 import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { ActivatedRoute } from "@angular/router";
 
 export const BOND_INTRADAY_COLUMNS = [
   "Ric",
@@ -65,9 +66,10 @@ export class BondComponent extends BasicCRUDComponent {
     private _sss: SidebarStateService,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private titleService: Title
+    private titleService: Title,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Bonds";
     this.displayedColumns = this.columns = BOND_INTRADAY_COLUMNS;
     this.criteria = new CurveSearchCriteria();

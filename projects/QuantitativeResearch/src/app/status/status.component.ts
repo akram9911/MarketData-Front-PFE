@@ -21,6 +21,7 @@ import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { Title } from "@angular/platform-browser";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-status",
@@ -36,9 +37,10 @@ export class StatusComponent extends BasicCRUDComponent {
     private snackBarNotification: MatSnackBar,
     private _authService: AuthenticationService,
     private _sss: SidebarStateService,
-    private titleService: Title
+    private titleService: Title,
+    route : ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Statuses";
     this.displayedColumns = this.columns = ["DisplayName", "Operations"];
   }

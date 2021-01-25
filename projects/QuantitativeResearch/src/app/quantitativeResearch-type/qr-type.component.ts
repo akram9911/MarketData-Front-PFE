@@ -21,6 +21,7 @@ import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-qr-type",
@@ -36,9 +37,10 @@ export class QuantitativeResearchTypeComponent extends BasicCRUDComponent {
     private snackBarNotification: MatSnackBar,
     private _authService: AuthenticationService,
     private _sss: SidebarStateService,
-    private titleService: Title
+    private titleService: Title,
+    route : ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Quantitative Research Types";
     this.displayedColumns = this.columns = ["Label", "Operations"];
   }

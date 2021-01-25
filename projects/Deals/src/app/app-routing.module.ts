@@ -82,7 +82,7 @@ const routes: Routes = [
     path: "deals/seed",
     component: SeedComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "deals", areas: [] },
+    data: { project: "deals", areas: ["seed", "seedexport"] },
   },
   {
     path: "deals/help",
@@ -94,7 +94,12 @@ const routes: Routes = [
     path: "deals/label-config",
     component: LabelConfigComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: {  path : environment.DEALS_API_URL + "/Configs" , modelPath : environment.DEALS_API_URL + "/Models" , project: "deals", areas: [] },
+    data: {
+      path: environment.DEALS_API_URL + "/Configs",
+      modelPath: environment.DEALS_API_URL + "/BaseModels",
+      project: "deals",
+      areas: [],
+    },
   },
   {
     path: "deals/basic/:type",

@@ -13,6 +13,7 @@ import { AddComponent } from './dialogs/add/add.component';
 import { takeUntil } from 'rxjs/operators';
 import { AuthenticationService } from 'src/app/auth/services/authentication.service';
 import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-documentation-tags',
@@ -31,8 +32,9 @@ export class DocumentationTagsComponent extends BasicCRUDComponent {
     private _title: Title,
     private snackbarService: MatSnackBar,
     private _authService: AuthenticationService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, _title, snackbarService);
+    super(dialog, _sss, _title, snackbarService, route);
     this.title = "Documentation Tags";
     this.displayedColumns = this.columns = [ "Name", "Operations"];
   }

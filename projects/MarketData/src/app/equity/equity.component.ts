@@ -88,9 +88,9 @@ export class EquityComponent extends BasicCRUDComponent {
     private _sss: SidebarStateService,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private titleService: Title
+    private titleService: Title,
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, _route);
     this.displayedColumns = this.columns = STOCK_INTRADAY_COLUMNS;
     this.criteria = new CurveSearchCriteria();
     this.expanded = true;

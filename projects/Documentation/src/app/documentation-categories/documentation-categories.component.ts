@@ -18,6 +18,7 @@ import { AuthenticationService } from 'src/app/auth/services/authentication.serv
 import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
 import {DetailsComponent as DetailsCategory} from './dialogs/details/details.component'
 import { from } from "rxjs";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-documentation-categories",
@@ -36,8 +37,9 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
     private _title: Title,
     private snackbarService: MatSnackBar,
     private _authService: AuthenticationService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, _title, snackbarService);
+    super(dialog, _sss, _title, snackbarService , route);
     this.title = "Documentation Categories";
     this.displayedColumns = this.columns = ["Code", "Name", "Operations"];
   }

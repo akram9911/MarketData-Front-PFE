@@ -6,11 +6,11 @@ export interface LabelConfig {
   DisplayName: string;
   IsChecked: boolean;
   Group: string;
-  ModelId: number;
-  Model: Model;
+  BaseModelId: number;
+  BaseModel: BaseModel;
 }
 
-export interface Model{
+export interface BaseModel{
   ID: number;
   RowVersion: number;
   CreatedOn: Date;

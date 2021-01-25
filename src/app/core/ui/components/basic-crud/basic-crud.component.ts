@@ -27,6 +27,9 @@ import {
 import { Subject } from "rxjs";
 import { TerminateComponent } from "../terminate/terminate.component";
 import * as _ from "lodash";
+import { LabelConfigService } from "../label-config/services/label-config.service";
+import { LabelConfig } from "../label-config/models/label-config.model";
+import { ActivatedRoute } from "@angular/router";
 
 /**
  * This is the Generic CRUD Compoenents with the major lifecycle hooks implements accordignly to the needs of PSW.
@@ -107,6 +110,10 @@ export class BasicCRUDComponent
    * Paged component flag for dialog callbacks condition to call wether getPagedList or getAll
    */
   IsPagedComponent: boolean = true;
+  /*
+   * Labels for display & export
+   */
+  labels: LabelConfig[] = [];
   /**
    * Dialog Default Callback
    */
@@ -134,7 +141,8 @@ export class BasicCRUDComponent
     private _dialogService: MatDialog,
     private _ssService: SidebarStateService,
     private _titleService: Title,
-    private _snackbar: MatSnackBar
+    private _snackbar: MatSnackBar,
+    protected route: ActivatedRoute
   ) {
     super();
   }
@@ -144,6 +152,7 @@ export class BasicCRUDComponent
   ngOnInit() {
     this._ssService.setIsNavDisabled(false);
     this._titleService.setTitle(`CDG Capital - ${this.title}`);
+    this.labels = this.route.snapshot.data['labels']
   }
   /**
    * AfterViewInit Implementation
@@ -168,7 +177,7 @@ export class BasicCRUDComponent
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
-    }else{
+    } else {
       this.pageSize = DEFAULT_PAGE_SIZE;
     }
   }
@@ -229,14 +238,21 @@ export class BasicCRUDComponent
     return 1;
   }
 
-  Dialog(data: any, dialog, result_callback, width = "40%", height = null,disableClose = false) {
+  Dialog(
+    data: any,
+    dialog,
+    result_callback,
+    width = "40%",
+    height = null,
+    disableClose = false
+  ) {
     const dialogRef = this._dialogService.open(dialog, {
       data,
       width,
       height,
       autoFocus: false,
       maxHeight: "90vh",
-      disableClose: false
+      disableClose: false,
     });
     dialogRef.afterClosed().subscribe(result_callback || this.DIALOG_CALLBACK);
   }

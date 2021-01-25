@@ -11,6 +11,7 @@ import {
 import { SeedEquityComponent } from "./dialogs/seed-equity/seed-equity.component";
 import { SeedCorpActionComponent } from "./dialogs/seed-corp-action/seed-corp-action.component";
 import { throwError } from "rxjs";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-seed",
@@ -22,9 +23,10 @@ export class SeedComponent extends BasicCRUDComponent {
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
-    private snackbarService: MatSnackBar
+    private snackbarService: MatSnackBar,
+    route : ActivatedRoute
   ) {
-    super(dialog, _sss, _title, snackbarService);
+    super(dialog, _sss, _title, snackbarService, route);
     this.title = "Seed Data";
   }
 

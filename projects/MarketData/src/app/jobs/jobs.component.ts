@@ -22,6 +22,7 @@ import { MarketDataManualQuery } from "./services/models/market-data-manual-quer
 import { RescheduleComponent } from "./dialogs/reschedule/reschedule.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { MarketDataJobHistorySearchCriteria } from "./models/market-data-job-history-criteria.model";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-jobs",
@@ -37,9 +38,10 @@ export class JobsComponent extends BasicCRUDComponent {
     private titleService: Title,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
-    private snackBarNotification: MatSnackBar
+    private snackBarNotification: MatSnackBar,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Market Data Jobs Management";
     this.displayedColumns = this.columns = [
       "Name",

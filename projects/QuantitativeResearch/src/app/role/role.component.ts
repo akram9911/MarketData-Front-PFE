@@ -21,6 +21,7 @@ import { AddComponent } from "./dialogs/add/add.component";
 import { Title } from "@angular/platform-browser";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-role",
@@ -36,9 +37,10 @@ export class RoleComponent extends BasicCRUDComponent {
     private snackBarNotification: MatSnackBar,
     private _authService: AuthenticationService,
     private _sss: SidebarStateService,
-    private titleService: Title
+    private titleService: Title,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Roles";
     this.displayedColumns = this.columns = ["DisplayName", "Operations"];
   }

@@ -23,6 +23,7 @@ import * as Strings from "../_helpers/helpers";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-type-request",
@@ -38,9 +39,10 @@ export class TypeRequestComponent extends BasicCRUDComponent {
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
     private _authService: AuthenticationService,
-    private _sss: SidebarStateService
+    private _sss: SidebarStateService,
+    route : ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Request Types";
     this.displayedColumns = this.columns = ["DisplayName", "Operations"];
   }

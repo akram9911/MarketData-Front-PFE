@@ -23,6 +23,7 @@ import { AuthenticationService } from "src/app/auth/services/authentication.serv
 import * as Strings from "../_helpers/helpers";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-emergency-level",
@@ -38,9 +39,10 @@ export class EmergencyLevelComponent extends BasicCRUDComponent {
     private dialog: MatDialog,
     private _authService: AuthenticationService,
     private snackBarNotification: MatSnackBar,
-    private _sss: SidebarStateService
+    private _sss: SidebarStateService,
+    route : ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Emergency Levels";
     this.displayedColumns = this.columns = ["Label", "Operations"];
   }

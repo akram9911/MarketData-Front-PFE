@@ -2,8 +2,9 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
 import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { LabelConfig, Model } from '../../models/label-config.model';
+import { LabelConfig, BaseModel } from '../../models/label-config.model';
 import { LabelConfigService } from '../../services/label-config.service';
+import { BaseModelService } from '../../services/model.service';
 
 @Component({
   selector: 'app-add',
@@ -15,13 +16,13 @@ export class AddComponent implements OnInit {
   addForm: FormGroup;
   errors;
 
-  models : Model[] = []
+  models : BaseModel[] = []
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private labelService: LabelConfigService,
-    private modelService: LabelConfigService,
+    private modelService: BaseModelService,
     private fb: FormBuilder
   ) {}
 

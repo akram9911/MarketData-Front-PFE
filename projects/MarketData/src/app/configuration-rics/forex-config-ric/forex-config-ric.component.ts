@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog, MatSnackBar, MatTableDataSource } from '@angular/material';
 import { Title } from '@angular/platform-browser';
+import { ActivatedRoute } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { ExcelService } from 'src/app/core/services/excel.service';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
@@ -36,9 +37,10 @@ export class ForexConfigRicComponent extends BasicCRUDComponent {
     private _sss: SidebarStateService,
     private _title: Title,
     private snackbarService: MatSnackBar,
-    private _excelService: ExcelService
+    private _excelService: ExcelService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, _title, snackbarService);
+    super(dialog, _sss, _title, snackbarService, route);
     this.title = "Forexes Ric Configuration";
     this.displayedColumns = this.columns = [
       "Ric",

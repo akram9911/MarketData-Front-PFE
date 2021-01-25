@@ -24,6 +24,7 @@ import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-
 import * as Titles from "../../../../../src/app/core/common/strings";
 import { CompoundingMap } from "../common/enums/compounding.enum";
 import { CurveTableMap } from "../common/enums/curve-table.enum";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-tenor-config",
@@ -40,9 +41,10 @@ export class TenorConfigComponent extends BasicCRUDComponent {
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private _sss: SidebarStateService
+    private _sss: SidebarStateService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.tenorConfigTitle;
     this.displayedColumns = this.columns = [
       "CurveTable",

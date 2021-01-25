@@ -31,6 +31,7 @@ import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-
 import { takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { EntityType } from "../common/enums/entity-type.enum";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-entities",
@@ -48,9 +49,10 @@ export class EntitiesComponent extends BasicCRUDComponent {
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
     private _sss: SidebarStateService,
-    private _excelService: ExcelService
+    private _excelService: ExcelService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.EntitiesTitle;
     this.displayedColumns = this.columns = [
       "ShortName",

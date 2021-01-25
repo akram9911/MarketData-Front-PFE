@@ -85,7 +85,7 @@ export class ForexComponent extends BasicCRUDComponent {
     private snackBarNotification: MatSnackBar,
     private titleService: Title
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, _route);
     this.title = "Forex";
     this.displayedColumns = this.columns = SPOT_INTRADAY_COLUMNS;
     this.criteria = new CurveSearchCriteria();

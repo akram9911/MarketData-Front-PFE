@@ -40,6 +40,7 @@ import {
 import { BONDS_DEALS_FIELDNAMES } from "../common/fieldnames";
 import { DEAL_STATUS_ICONS } from "../common/icons";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-bonds",
@@ -86,9 +87,10 @@ export class BondsComponent extends BasicCRUDComponent {
     private _sss: SidebarStateService,
     private dialog: MatDialog,
     private titleService: Title,
-    private snackBarNotification: MatSnackBar
+    private snackBarNotification: MatSnackBar,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Bonds";
     this.displayedColumns = this.columns = [
       "BondDealKPLUSID",

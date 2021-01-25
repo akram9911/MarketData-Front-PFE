@@ -37,6 +37,7 @@ import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-
 import { takeUntil } from "rxjs/operators";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { OST_FIELDNAMES } from "../common/fieldnames";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-corporate-action",
@@ -68,9 +69,10 @@ export class CorporateActionComponent extends BasicCRUDComponent {
     private _sss: SidebarStateService,
     private _currencyService: CurrenciesService,
     private _corpActionTypeService: CorpActionTypesService,
-    private _swiftCodeService: SwiftCodesService
+    private _swiftCodeService: SwiftCodesService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.CorporateActionsTitle;
     this.displayedColumns = this.columns = [
       "SwiftCode.ShortName",

@@ -7,6 +7,7 @@ import { Title } from '@angular/platform-browser';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { HistoryComponent } from './dialogs/history/history.component';
 import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-jobs',
@@ -21,9 +22,10 @@ export class JobsComponent extends BasicCRUDComponent  {
     private titleService: Title,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
-    private snackBarNotification: MatSnackBar
+    private snackBarNotification: MatSnackBar,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Deals Jobs";
     this.displayedColumns =[
       "Name",

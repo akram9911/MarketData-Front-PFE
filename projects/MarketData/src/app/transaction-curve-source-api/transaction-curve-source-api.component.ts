@@ -12,6 +12,7 @@ import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-sta
 import { HttpHeaders } from '@angular/common/http';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-transaction-curve-source-api',
@@ -25,9 +26,10 @@ export class TransactionCurveSourceApiComponent extends BasicCRUDComponent {
     private dialog: MatDialog,
     private _sss : SidebarStateService,
     private snackBarNotification: MatSnackBar,
-    private titleService: Title
+    private titleService: Title,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Transaction Curve Source API";
     this.displayedColumns = this.columns = [
       "Type",

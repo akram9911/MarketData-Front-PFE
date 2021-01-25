@@ -24,6 +24,7 @@ import { AuthenticationService } from "src/app/auth/services/authentication.serv
 import { takeUntil } from "rxjs/operators";
 import * as _ from 'lodash';
 import { PSWTableDataSource } from 'src/app/core/extensions/PSWTableDataSource';
+import { ActivatedRoute } from "@angular/router";
 
 
 @Component({
@@ -43,9 +44,10 @@ export class UsersComponent extends BasicCRUDComponent {
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
     private _authService: AuthenticationService,
-    private _sss: SidebarStateService
+    private _sss: SidebarStateService,
+    route : ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Users";
     this.displayedColumns = this.columns = [
       "Login",

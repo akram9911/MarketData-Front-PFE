@@ -37,14 +37,14 @@
     <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
       <mat-icon>add</mat-icon></button
     >&nbsp;
-    <!-- <button
+     <button
       mat-fab
       class="add-button"
       matTooltip="Add"
       (click)="LoadLocalFiles()"
     >
       <mat-icon>done_all</mat-icon>
-    </button> -->
+    </button>
   </div>
   <mat-accordion>
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
@@ -98,13 +98,13 @@
           </div>
         </mat-cell>
       </ng-container>
-      <ng-container matColumnDef="Model">
+      <ng-container matColumnDef="BaseModel">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Model
+         Base Model
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
           <div>
-            {{ element?.Model.Name }}
+            {{ element?.BaseModel.Name }}
           </div>
         </mat-cell>
       </ng-container>

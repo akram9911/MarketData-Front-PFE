@@ -11,6 +11,9 @@ import { HelpComponent } from "./help/help.component";
 import { JobMonitorComponent } from "./job-monitor/job-monitor.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
+import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
+import { environment } from "src/environments/environment";
+import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
 
 const routes: Routes = [
   {
@@ -29,7 +32,10 @@ const routes: Routes = [
     path: "pricing-data/fx-forward",
     component: FxForwardComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "pricingdata", areas: [] },
+    data: { project: "pricingdata", areas: [] , envurl : environment.PRICING_URL },
+    resolve: {
+      labels: LabelResolverService
+    }
   },
   {
     path: "pricing-data/bam-curve",
@@ -60,6 +66,17 @@ const routes: Routes = [
     component: HelpComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "pricingdata", areas: [] },
+  },
+  {
+    path: "pricing-data/label-config",
+    component: LabelConfigComponent,
+    canActivate: [AuthGuard, ClaimGuard],
+    data: {
+      path: environment.PRICING_URL + "/Configs",
+      modelPath: environment.PRICING_URL + "/BaseModels",
+      project: "pricingdata",
+      areas: [],
+    },
   },
   {
     path: "pricing-data-sidebar",

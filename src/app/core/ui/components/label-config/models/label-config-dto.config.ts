@@ -3,5 +3,5 @@ export interface LabelConfigDto {
   DisplayName: string;
   IsChecked: boolean;
   Group: string;
-  ModelId: number;
+  BaseModelId: number;
 }

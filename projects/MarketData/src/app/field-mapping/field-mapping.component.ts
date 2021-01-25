@@ -20,6 +20,7 @@ import { AuditComponent } from "./dialogs/audit/audit.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-field-mapping",
@@ -32,9 +33,10 @@ export class FieldMappingComponent extends BasicCRUDComponent {
     private titleService: Title,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
-    private snackBarNotification: MatSnackBar
+    private snackBarNotification: MatSnackBar,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.displayedColumns = this.columns = [
       "DssDescription",
       "FieldName",

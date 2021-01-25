@@ -24,6 +24,7 @@ import { AddComponent } from "./dialogs/add/add.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-default-values",
@@ -47,9 +48,10 @@ export class DefaultValuesComponent extends BasicCRUDComponent {
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private snackBarNotification: MatSnackBar,
-    private _excelService: ExcelService
+    private _excelService: ExcelService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.DefaultValuesConfigurationsTitle;
     this.displayedColumns = this.columns = ["Tables", "Navfields", "DefaultValue", "Operations"];
     this.SEARCH_CONTRAINT = () => {

@@ -14,19 +14,19 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
 import { takeUntil } from "rxjs/operators";
-import { AuthenticationService } from 'src/app/auth/services/authentication.service';
-import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
-
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
+import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
-  selector: 'app-documentation-version',
-  templateUrl: './documentation-version.component.html',
-  styleUrls: ['./documentation-version.component.scss']
+  selector: "app-documentation-version",
+  templateUrl: "./documentation-version.component.html",
+  styleUrls: ["./documentation-version.component.scss"],
 })
 export class DocumentationVersionComponent extends BasicCRUDComponent {
   categories: Version[] = [];
-  isAdmin : SecurityClaim;
-  
+  isAdmin: SecurityClaim;
+
   constructor(
     private _versionService: VersionService,
     private dialog: MatDialog,
@@ -34,8 +34,9 @@ export class DocumentationVersionComponent extends BasicCRUDComponent {
     private _title: Title,
     private snackbarService: MatSnackBar,
     private _authService: AuthenticationService,
+     route: ActivatedRoute
   ) {
-    super(dialog, _sss, _title, snackbarService);
+    super(dialog, _sss, _title, snackbarService, route);
     this.title = "Documentation Versions";
     this.displayedColumns = ["Name", "Operations"];
   }
@@ -48,8 +49,11 @@ export class DocumentationVersionComponent extends BasicCRUDComponent {
   }
 
   getAll() {
-    this.isAdmin = this._authService.currentUserValue.claims
-    .filter( c => c.ClaimProject.Name == "platformdocs" && c.ClaimOperation.Name === "update")[0];
+    this.isAdmin = this._authService.currentUserValue.claims.filter(
+      (c) =>
+        c.ClaimProject.Name == "platformdocs" &&
+        c.ClaimOperation.Name === "update"
+    )[0];
     super.getAll();
     this._versionService
       .GetAll()

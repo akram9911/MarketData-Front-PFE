@@ -53,6 +53,7 @@ import {
 } from "src/app/core/ui/helpers/notification-messages";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { EQUITY_FIELDNAMES } from "../common/fieldnames";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-actions",
@@ -98,9 +99,10 @@ export class ActionsComponent extends BasicCRUDComponent {
     private _sectorService: SectorsService,
     private _equityTypeService: EquityTypesService,
     private _issuerService: IssuerService,
-    private _stockEService: StockExchangeService
+    private _stockEService: StockExchangeService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.EquitiesTitle;
     this.displayedColumns = this.columns = [
       "Isin",

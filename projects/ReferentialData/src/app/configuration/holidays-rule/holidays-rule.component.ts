@@ -24,6 +24,7 @@ import { AuditComponent } from "./dialogs/audit/audit.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-holidays-rule",
@@ -46,9 +47,10 @@ export class HolidaysRuleComponent extends BasicCRUDComponent {
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private snackBarNotification: MatSnackBar,
-    private _excelService: ExcelService
+    private _excelService: ExcelService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.HolidaysRulesConfigurationsTitle;
     this.displayedColumns = this.columns = [
       "Description",

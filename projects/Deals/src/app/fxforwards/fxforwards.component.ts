@@ -40,6 +40,7 @@ import {
   FIELDSNAMELIST_SUFFIX,
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { FXFORWARDS_DEALS_FIELDNAMES } from "../common/fieldnames";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-fxforwards",
@@ -82,9 +83,10 @@ export class FxforwardsComponent extends BasicCRUDComponent {
     private _sss: SidebarStateService,
     private dialog: MatDialog,
     private titleService: Title,
-    private snackBarNotification: MatSnackBar
+    private snackBarNotification: MatSnackBar,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "FxForwards";
     this.displayedColumns = this.columns = [
       "ForwardDealKPLUSID",

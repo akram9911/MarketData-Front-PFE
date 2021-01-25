@@ -23,14 +23,14 @@ export class BasicComponent extends BasicCRUDComponent {
 
   constructor(
     private _serviceFactory: BasicFactoryService,
-    private route: ActivatedRoute,
+     route: ActivatedRoute,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
     private snackbarService: MatSnackBar,
-    private _excelService: ExcelService
+    private _excelService: ExcelService,
   ) {
-    super(dialog, _sss, _title, snackbarService);
+    super(dialog, _sss, _title, snackbarService, route);
     this.title = "Common";
     this.displayedColumns = this.columns = ["KPLUSId","ShortName","Name", "Description"];
   }

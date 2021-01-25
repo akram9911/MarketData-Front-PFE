@@ -69,7 +69,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   advancedSearch: boolean = false;
 
   constructor(
-    private route: ActivatedRoute,
+     route: ActivatedRoute,
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
@@ -80,9 +80,9 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     private _fcserviceaed: FundingCurveAEDService,
     private _fcservicejpy: FundingCurveJPYService,
     private _curveService: CurveService,
-    private _sss: SidebarStateService
+    private _sss: SidebarStateService,
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.fundingCurveTitle;
     this.displayedColumns = this.columns = [
       "MaturityDate",

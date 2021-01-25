@@ -24,6 +24,8 @@ import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-
 import { BAMCURVE_FIELDNAMES } from "../common/fieldnames";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
+import { LabelConfigService } from "src/app/core/ui/components/label-config/services/label-config.service";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-bam-curve",
@@ -64,9 +66,10 @@ export class BamCurveComponent extends BasicCRUDComponent {
     private titleService: Title,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
-    private snackBarNotification: MatSnackBar
+    private snackBarNotification: MatSnackBar,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.bamCurveTitle;
     this.displayedColumns = this.columns = [
       "MaturityDate",

@@ -25,6 +25,7 @@ import { takeUntil } from 'rxjs/operators';
 import {Document} from './models/document.model';
 import { AuthenticationService } from 'src/app/auth/services/authentication.service';
 import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-client-documentation",
@@ -67,8 +68,9 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
     private categoryService: CategoryService,
     private documentService: DocumentService,
     private _authService: AuthenticationService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, _title, snackbarService);
+    super(dialog, _sss, _title, snackbarService, route);
     this.title = "Documentation";
   }
 

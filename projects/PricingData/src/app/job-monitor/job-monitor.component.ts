@@ -17,6 +17,7 @@ import { DetailsComponent } from './dialogs/details/details.component';
 import { PricingDataManualQuery } from './services/models/pricing-data-manual-query.model';
 import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
 import * as Titles from "../../../../../src/app/core/common/strings";
+import { ActivatedRoute } from "@angular/router";
 
 
 @Component({
@@ -34,9 +35,10 @@ export class JobMonitorComponent extends BasicCRUDComponent {
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private snackBarNotification: MatSnackBar,
+    route: ActivatedRoute
 
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.jobsTitle;
     this.displayedColumns = this.columns = [
       "EndUserFriendlyName",

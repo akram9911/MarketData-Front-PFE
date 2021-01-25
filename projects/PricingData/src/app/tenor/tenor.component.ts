@@ -20,6 +20,7 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import * as Titles from "../../../../../src/app/core/common/strings";
 import { TenorUnitMap } from "../common/enums/tenor-units.enum";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-tenor",
@@ -34,9 +35,10 @@ export class TenorComponent extends BasicCRUDComponent {
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private _sss: SidebarStateService
+    private _sss: SidebarStateService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.tenorTitle;
     this.displayedColumns = this.columns = [
       "Name",

@@ -3,22 +3,22 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from 'src/app/core/services/api.service';
-import { Model } from '../models/label-config.model';
+import { BaseModel } from '../models/label-config.model';
 
 @Injectable({
   providedIn: 'root'
 })
-export class ModelService extends ApiService<Model>{
+export class BaseModelService extends ApiService<BaseModel>{
 
   constructor(protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe);
   }
 
-  public GetAll(path: string): Observable<Model[]> {
+  public GetAll(path: string): Observable<BaseModel[]> {
     return this.getAnyList(path);
   }
 
-  public Add(path: string, model: Model): Observable<Model> {
+  public Add(path: string, model: BaseModel): Observable<BaseModel> {
     return this.post(path, model);
   }
 

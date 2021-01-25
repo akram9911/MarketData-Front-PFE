@@ -15,6 +15,7 @@ import { Title } from "@angular/platform-browser";
 import { iamDealCriteria } from "projects/Deals/src/app/interbank/models/iamDealCriteria.model";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-attachments",
@@ -27,9 +28,10 @@ export class AttachmentComponent extends BasicCRUDComponent {
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
     private _sss: SidebarStateService,
-    private titleService: Title
+    private titleService: Title,
+    route : ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Attachments";
     this.displayedColumns = this.columns = [
       "Name",

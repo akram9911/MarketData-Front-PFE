@@ -47,6 +47,7 @@ import {
   BONDEUROPEANOPTIONS_FIELDNAMES,
   BONDS_FIELDNAMES,
 } from "../common/fieldnames";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-bonds",
@@ -81,9 +82,10 @@ export class BondsComponent extends BasicCRUDComponent {
     private _issuerService: IssuerService,
     private _currencyService: CurrenciesService,
     private _bscService: BondSubClassService,
-    private _sss: SidebarStateService
+    private _sss: SidebarStateService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.BondsTitle;
     this.displayedColumns = this.columns = [
       "Isin",

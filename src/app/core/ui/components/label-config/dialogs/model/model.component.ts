@@ -2,21 +2,21 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MatSnackBar, MAT_DIALOG_DATA } from '@angular/material';
 import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
-import { Model } from '../../models/label-config.model';
-import { ModelService } from '../../services/model.service';
+import { BaseModel } from '../../models/label-config.model';
+import { BaseModelService } from '../../services/model.service';
 
 @Component({
   selector: 'app-model',
   templateUrl: './model.component.html',
   styleUrls: ['./model.component.scss']
 })
-export class ModelComponent implements OnInit {
-  models : Model[] = []
+export class BaseModelComponent implements OnInit {
+  models : BaseModel[] = []
   addForm : FormGroup
   errors;
-  constructor( public dialogRef: MatDialogRef<ModelComponent>,
+  constructor( public dialogRef: MatDialogRef<BaseModelComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private modelService: ModelService,
+    private modelService: BaseModelService,
     private fb : FormBuilder,
     private _snackbar : MatSnackBar) { }
 
@@ -53,7 +53,7 @@ export class ModelComponent implements OnInit {
     }
   }
 
-  Delete(config: Model) {
+  Delete(config: BaseModel) {
     this.modelService.Delete(this.data.path , config.ID).subscribe(res => {
       this._snackbar.open(NOTIFICATION_DELETED_ELEMENT, "Ok", {
         duration: 3000,

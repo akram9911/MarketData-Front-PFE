@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog, MatSnackBar, MatTableDataSource } from '@angular/material';
 import { Title } from '@angular/platform-browser';
+import { ActivatedRoute } from '@angular/router';
 import { ExcelService } from 'src/app/core/services/excel.service';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
@@ -21,16 +22,16 @@ import { EquityConfigRicService } from './services/equity-config-ric.service';
 })
 export class EquityConfigRicComponent extends BasicCRUDComponent {
 
-
   constructor(
     private configService: EquityConfigRicService,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
     private snackbarService: MatSnackBar,
-    private _excelService: ExcelService
+    private _excelService: ExcelService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, _title, snackbarService);
+    super(dialog, _sss, _title, snackbarService, route);
     this.title = "Equity Ric Configuration";
     this.displayedColumns = this.columns = [
       "Ric",
