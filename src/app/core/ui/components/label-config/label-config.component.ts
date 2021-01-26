@@ -19,6 +19,7 @@ import {
   FUNDINGCURVE_FIELDNAMES,
   FXFORWARD_FIELDNAMES,
 } from "projects/PricingData/src/app/common/fieldnames";
+import { BONDCASHFLOW_FIELDNAMES, BONDCONVERTIBILITYOPTIONS_FIELDNAMES, BONDEUROPEANOPTIONS_FIELDNAMES, BONDS_FIELDNAMES, EQUITY_FIELDNAMES, OST_FIELDNAMES } from "projects/ReferentialData/src/app/common/fieldnames";
 import { forkJoin, Observable } from "rxjs";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import {
@@ -205,7 +206,74 @@ export class LabelConfigComponent extends BasicCRUDComponent {
       });
     } */
 
-    TRANSACTIONCURVE_FIELDNAMES.map((g) => {
+  BONDS_FIELDNAMES.map((g) => {
+      g.Fields.map((f) => {
+        obs.push(
+          this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName: f.Label,
+            IsChecked: f.IsChecked,
+            Group: g.Label,
+            BaseModelId:1,
+          } as LabelConfigDto)
+        );
+      });
+    });
+
+    BONDCASHFLOW_FIELDNAMES.map((g) => {
+      g.Fields.map((f) => {
+        obs.push(
+          this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName: f.Label,
+            IsChecked: f.IsChecked,
+            Group: g.Label,
+            BaseModelId:4,
+          } as LabelConfigDto)
+        );
+      });
+    });
+
+    BONDCONVERTIBILITYOPTIONS_FIELDNAMES.map((g) => {
+      g.Fields.map((f) => {
+        obs.push(
+          this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName: f.Label,
+            IsChecked: f.IsChecked,
+            Group: g.Label,
+            BaseModelId:5,
+          } as LabelConfigDto)
+        );
+      });
+    });
+    BONDEUROPEANOPTIONS_FIELDNAMES.map((g) => {
+      g.Fields.map((f) => {
+        obs.push(
+          this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName: f.Label,
+            IsChecked: f.IsChecked,
+            Group: g.Label,
+            BaseModelId:6,
+          } as LabelConfigDto)
+        );
+      });
+    });
+    OST_FIELDNAMES.map((g) => {
+      g.Fields.map((f) => {
+        obs.push(
+          this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName: f.Label,
+            IsChecked: f.IsChecked,
+            Group: g.Label,
+            BaseModelId:2,
+          } as LabelConfigDto)
+        );
+      });
+    });
+    EQUITY_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
           this.labelService.Add(this.path, {

@@ -17,6 +17,8 @@ import { ImportComponent } from "./import/import.component";
 import { SeedComponent } from "./seed/seed.component";
 import { TechnicalDashboardComponent } from "./technical-dashboard/technical-dashboard.component";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
+import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
+import { environment } from "src/environments/environment";
 
 const routes: Routes = [
   {
@@ -94,6 +96,17 @@ const routes: Routes = [
     component: TechnicalDashboardComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "referential", areas: [] },
+  },
+  {
+    path: "ref-data/label-config",
+    component: LabelConfigComponent,
+    canActivate: [AuthGuard, ClaimGuard],
+    data: {
+      path: environment.REFERENTIAL_API_URL + "/Configs",
+      modelPath: environment.REFERENTIAL_API_URL + "/BaseModels",
+      project: "referential",
+      areas: [],
+    },
   },
   {
     path: "ref-data/help",

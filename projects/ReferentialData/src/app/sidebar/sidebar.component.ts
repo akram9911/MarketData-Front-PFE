@@ -293,6 +293,15 @@ export class SidebarComponent {
           sidebar: this.sidebar,
           ext: false
         }
+        ,{
+          name: "Label Configuration",
+          route: "ref-data/label-config",
+          icon: "cloud_download",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false
+        }
       ],
       active: true,
       sidebar: this.sidebar,
