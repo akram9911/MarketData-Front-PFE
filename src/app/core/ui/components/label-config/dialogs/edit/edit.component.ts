@@ -29,7 +29,7 @@ export class EditComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.labelConfig = this.data.element as LabelConfig
+    this.labelConfig = {...this.data.element} as LabelConfig
     this.initForm();
     this.fillLists();
   }

@@ -119,7 +119,7 @@ const routes: Routes = [
     data: { project: "marketdata", areas: [] },
   },
   {
-    path: "market/label-config",
+    path: "market-data/label-config",
     component: LabelConfigComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {

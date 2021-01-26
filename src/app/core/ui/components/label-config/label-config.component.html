@@ -104,7 +104,9 @@
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
           <div>
-            {{ element?.BaseModel.Name }}
+            <mat-chip-list>
+              <mat-chip>{{ element?.BaseModel.Name }}</mat-chip>
+            </mat-chip-list>
           </div>
         </mat-cell>
       </ng-container>

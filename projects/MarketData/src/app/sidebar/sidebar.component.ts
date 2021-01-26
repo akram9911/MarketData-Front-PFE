@@ -178,7 +178,7 @@ export class SidebarComponent {
         },
         {
           name: "Label Configuration",
-          route: "market-data/label-configuration",
+          route: "market-data/label-config",
           icon: "cloud_download",
           children: [],
           active: true,

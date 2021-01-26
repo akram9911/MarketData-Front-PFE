@@ -13,6 +13,7 @@ import {
   SWAPSCEHDULE_DEALS_FIELDNAMES,
   SWAP_DEALS_FIELDNAMES,
 } from "projects/Deals/src/app/common/fieldnames";
+import { ENDOFDAY_FIELDNAMES, INTRADAY_FIELDNAMES, TRANSACTIONCURVE_FIELDNAMES } from "projects/MarketData/src/app/common/fieldnames";
 import {
   BAMCURVE_FIELDNAMES,
   FUNDINGCURVE_FIELDNAMES,
@@ -161,7 +162,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
 
   LoadLocalFiles() {
     let obs: Observable<any>[] = [];
-    BAMCURVE_FIELDNAMES.map((g) => {
+   /*  BAMCURVE_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
           this.labelService.Add(this.path, {
@@ -202,7 +203,23 @@ export class LabelConfigComponent extends BasicCRUDComponent {
           );
         });
       });
-    }
+    } */
+
+    TRANSACTIONCURVE_FIELDNAMES.map((g) => {
+      g.Fields.map((f) => {
+        obs.push(
+          this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName: f.Label,
+            IsChecked: f.IsChecked,
+            Group: g.Label,
+            BaseModelId:3,
+          } as LabelConfigDto)
+        );
+      });
+    });
+
+
 
     forkJoin(obs).subscribe((res) => {
       this.ShowNotification(`${res.length} Records created`);
