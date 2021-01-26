@@ -175,6 +175,15 @@ export class SidebarComponent {
           active: true,
           sidebar : "market-data-sidebar",
           ext : false
+        },
+        {
+          name: "Label Configuration",
+          route: "market-data/label-configuration",
+          icon: "cloud_download",
+          children: [],
+          active: true,
+          sidebar : "market-data-sidebar",
+          ext : false
         }
       ],
       active: true,

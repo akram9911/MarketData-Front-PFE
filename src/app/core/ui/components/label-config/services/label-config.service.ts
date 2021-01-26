@@ -22,6 +22,10 @@ export class LabelConfigService extends ApiService<LabelConfig> {
     return this.post(path, model);
   }
 
+  public Edit(id, path: string, model: LabelConfigDto): Observable<LabelConfig> {
+    return this.put( `${path}/${id}`, model);
+  }
+
   public Delete(path: string, id: number): Observable<any> {
     return this.delete(`${path}/${id}`);
   }

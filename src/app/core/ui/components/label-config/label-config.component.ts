@@ -23,10 +23,12 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import {
   NOTIFICATION_ADDED_ELEMENT,
   NOTIFICATION_DELETED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
 } from "../../helpers/notification-messages";
 import { DialogResponseStatus } from "../../models/dialog-response.model";
 import { BasicCRUDComponent } from "../basic-crud/basic-crud.component";
 import { AddComponent } from "./dialogs/add/add.component";
+import { EditComponent } from "./dialogs/edit/edit.component";
 import { BaseModelComponent } from "./dialogs/model/model.component";
 import { LabelConfigDto } from "./models/label-config-dto.config";
 import { LabelConfig, BaseModel } from "./models/label-config.model";
@@ -113,6 +115,23 @@ export class LabelConfigComponent extends BasicCRUDComponent {
       (result) => {
         if (result.status == DialogResponseStatus.Success) {
           this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "60%"
+    );
+  }
+
+  Edit(model : LabelConfig) {
+    super.Dialog(
+      { path: this.path, modelPath: this.modelPath, element : model },
+      EditComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {

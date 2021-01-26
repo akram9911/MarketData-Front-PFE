@@ -37,7 +37,7 @@ export class AddComponent implements OnInit {
       DisplayName: ["", [Validators.required]],
       Group: ["", [Validators.required]],
       IsChecked: [false, [Validators.required]],
-      ModelId: ["", [Validators.required]],
+      BaseModelId: ["", [Validators.required]],
     });
   }
   fillLists() : void{

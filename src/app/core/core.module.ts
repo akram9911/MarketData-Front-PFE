@@ -30,6 +30,7 @@ import { DeleteComponent } from '../core/ui/components/crud/delete/delete.compon
 import { LabelConfigComponent } from '../core/ui/components/label-config/label-config.component';
 import { AddComponent } from '../core/ui/components/label-config/dialogs/add/add.component';
 import { BaseModelComponent } from '../core/ui/components/label-config/dialogs/model/model.component';
+import { EditComponent } from './ui/components/label-config/dialogs/edit/edit.component';
 /**
  * This Module Contains all the major shared components and services between the main projects, it serves as a Shared Module.
  * It exports the major UI Modules: Angular Material and Ngx
@@ -54,7 +55,8 @@ import { BaseModelComponent } from '../core/ui/components/label-config/dialogs/m
     DeleteComponent,
     LabelConfigComponent,
     AddComponent,
-    BaseModelComponent
+    BaseModelComponent,
+    EditComponent
   ],
   imports: [
     BrowserModule,

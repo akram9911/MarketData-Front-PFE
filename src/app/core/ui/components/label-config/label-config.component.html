@@ -37,7 +37,7 @@
     <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
       <mat-icon>add</mat-icon></button
     >&nbsp;
-     <button
+    <button
       mat-fab
       class="add-button"
       matTooltip="Add"
@@ -100,7 +100,7 @@
       </ng-container>
       <ng-container matColumnDef="BaseModel">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
-         Base Model
+          Base Model
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
           <div>
@@ -124,6 +124,9 @@
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
           <div class="desktop-operations">
+            <button matTooltip="Edit" mat-icon-button (click)="Edit(element)">
+              <mat-icon>border_color</mat-icon>
+            </button>
             <button
               matTooltip="Supprimer"
               mat-icon-button

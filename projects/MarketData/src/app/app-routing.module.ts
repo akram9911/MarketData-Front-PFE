@@ -20,6 +20,8 @@ import { CurveConfigRicComponent } from "./configuration-rics/curve-config-ric/c
 import { FixingConfigRicComponent } from "./configuration-rics/fixing-config-ric/fixing-config-ric.component";
 import { ForexConfigRicComponent } from "./configuration-rics/forex-config-ric/forex-config-ric.component";
 import { EquityConfigRicComponent } from "./configuration-rics/equity-config-ric/equity-config-ric.component";
+import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
+import { environment } from "src/environments/environment";
 
 const routes: Routes = [
   {
@@ -115,6 +117,17 @@ const routes: Routes = [
     component: EquityConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "marketdata", areas: [] },
+  },
+  {
+    path: "market/label-config",
+    component: LabelConfigComponent,
+    canActivate: [AuthGuard, ClaimGuard],
+    data: {
+      path: environment.MARKET_API_URL + "/Configs",
+      modelPath: environment.MARKET_API_URL + "/BaseModels",
+      project: "marketdata",
+      areas: [],
+    },
   },
   {
     path: "market-data/help",
