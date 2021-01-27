@@ -37,16 +37,22 @@ export class ClaimGuard implements CanActivate {
         })
         .filter((x) => x != null) || [];
 
-    if (areas.length > 0 && areas.every((a) => currentUserAreas.includes(a))) {
-      // authorised so return true
-      return true;
-    } else if (
-      currentUser.claims.filter((x) => x.ClaimProject.Name == project).length >
-      0
-    ) {
-      return true;
+        console.log(currentUser.claims.filter((x) => x.ClaimProject.Name == project).length)
+        console.log(project)
+        console.log(areas)
+        console.log( areas.every((a) => currentUserAreas.includes(a)))
+    if(currentUser.claims.filter((x) => x.ClaimProject.Name == project).length > 0){
+      if ( areas.every((a) => currentUserAreas.includes(a))) {
+        // authorised so return true
+        return true;
+      }else{
+        this.router.navigate(["/not-authorized"], {
+          queryParams: { returnUrl: state.url },
+        });
+      }
+    }else{
+      return true
     }
-
     // not logged in so redirect to login page with the return url
     //Show snackbar alert
     this.router.navigate(["/not-authorized"], {

@@ -173,7 +173,8 @@ export class BamCurveComponent extends BasicCRUDComponent {
    * in the case of date type the filter method calls searchTradeDateChange
    */
   applySearchCriteria(event?: PageEvent, firstCallIndex = null) {
-    super.applySearchCriteria(event, firstCallIndex);
+    if(this.searchCriteria.tradeDateStart != null){
+      super.applySearchCriteria(event, firstCallIndex);
     this._bamCurveService
       .Search(
         this.searchCriteria.tradeDateStart,
@@ -200,6 +201,7 @@ export class BamCurveComponent extends BasicCRUDComponent {
         }
       );
     return event;
+    }
   }
 
   Export() {

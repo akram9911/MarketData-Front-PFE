@@ -265,8 +265,8 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   }
 
   applySearchCriteria(event?: PageEvent, firstCallIndex = null) {
-    super.applySearchCriteria(event, firstCallIndex);
     if(this.searchCriteria.tradeDateStart != null){
+      super.applySearchCriteria(event, firstCallIndex);
       this.searchCriteria.pageNo = this.pageIndex();
       this.searchCriteria.pageSize = this.pageSize;
       this.searchCriteria.tradeDateEnd =
