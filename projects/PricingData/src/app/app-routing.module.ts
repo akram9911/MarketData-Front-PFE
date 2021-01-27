@@ -20,7 +20,10 @@ const routes: Routes = [
     path: "pricing-data/funding-curve",
     component: FundingCurveComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "pricingdata", areas: [] },
+    data: { project: "pricingdata", areas: [], envurl : environment.PRICING_URL },
+    resolve: {
+      labels: LabelResolverService
+    }
   },
   {
     path: "pricing-data/home",
@@ -41,7 +44,10 @@ const routes: Routes = [
     path: "pricing-data/bam-curve",
     component: BamCurveComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "pricingdata", areas: [] },
+    data: { project: "pricingdata", areas: [], envurl : environment.PRICING_URL },
+    resolve: {
+      labels: LabelResolverService
+    }
   },
   {
     path: "pricing-data/tenor",

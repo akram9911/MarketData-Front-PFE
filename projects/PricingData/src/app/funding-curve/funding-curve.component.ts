@@ -266,29 +266,31 @@ export class FundingCurveComponent extends BasicCRUDComponent {
 
   applySearchCriteria(event?: PageEvent, firstCallIndex = null) {
     super.applySearchCriteria(event, firstCallIndex);
-    this.searchCriteria.pageNo = this.pageIndex();
-    this.searchCriteria.pageSize = this.pageSize;
-    this.searchCriteria.tradeDateEnd =
-      this.searchCriteria.tradeDateEnd || this.searchCriteria.tradeDateStart;
-    this._fundingCurveService.Search(this.searchCriteria).subscribe(
-      (response: HttpResponse<any[]>) => {
-        this.listData.data = response.body;
-        this.data = response.body;
-        this.listData.sort = this.sort;
-        this.isLoadingResults = false;
-        this.isEmptyResults = false;
-        this.updateLength(response.headers, this._fundingCurveService);
+    if(this.searchCriteria.tradeDateStart != null){
+      this.searchCriteria.pageNo = this.pageIndex();
+      this.searchCriteria.pageSize = this.pageSize;
+      this.searchCriteria.tradeDateEnd =
+        this.searchCriteria.tradeDateEnd || this.searchCriteria.tradeDateStart;
+      this._fundingCurveService.Search(this.searchCriteria).subscribe(
+        (response: HttpResponse<any[]>) => {
+          this.listData.data = response.body;
+          this.data = response.body;
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+          this.isEmptyResults = false;
+          this.updateLength(response.headers, this._fundingCurveService);
 
-        this.generateGraphData();
-        this.ToggleSeries(false);
-      },
-      (err) => {
-        this.isLoadingResults = false;
-        this.listData.data = [];
-        this.isEmptyResults = true;
-      }
-    );
-    return event;
+          this.generateGraphData();
+          this.ToggleSeries(false);
+        },
+        (err) => {
+          this.isLoadingResults = false;
+          this.listData.data = [];
+          this.isEmptyResults = true;
+        }
+      );
+      return event;
+    }
   }
 
   Export() {
@@ -299,7 +301,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
           {
             Label: "Funding Curve",
             GroupName: "Fields",
-            SubGroups: FUNDINGCURVE_FIELDNAMES,
+            SubGroups: this.groupLabels("FundingCurveUSD"),
           },
         ],
       },

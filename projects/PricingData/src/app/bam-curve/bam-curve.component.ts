@@ -210,7 +210,7 @@ export class BamCurveComponent extends BasicCRUDComponent {
           {
             Label: "BAM Curve",
             GroupName: "BamCurveFieldsNameList",
-            SubGroups: BAMCURVE_FIELDNAMES,
+            SubGroups: this.groupLabels("BamCurve"),
           },
         ],
       },
