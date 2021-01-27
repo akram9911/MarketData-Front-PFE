@@ -301,7 +301,7 @@ export class FxforwardsComponent extends BasicCRUDComponent {
           {
             Label: "FxForward Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            SubGroups: FXFORWARDS_DEALS_FIELDNAMES,
+            SubGroups: this.groupLabels("FXForward"),
           },
         ],
       },

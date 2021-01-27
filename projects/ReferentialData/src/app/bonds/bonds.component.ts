@@ -304,22 +304,22 @@ export class BondsComponent extends BasicCRUDComponent {
           {
             Label: "Bonds",
             GroupName: "BondFieldsNameList",
-            SubGroups: BONDS_FIELDNAMES,
+            SubGroups: this.groupLabels("Bond"),
           },
           {
             Label: "Bonds European Options",
             GroupName: "BondEuropeanOptionsFieldsNameList",
-            SubGroups: BONDEUROPEANOPTIONS_FIELDNAMES,
+            SubGroups: this.groupLabels("BondEuropeanOption"),
           },
           {
             Label: "Bonds Convertibility Options",
             GroupName: "BondConvertibilityOptionsFieldsNameList",
-            SubGroups: BONDCONVERTIBILITYOPTIONS_FIELDNAMES,
+            SubGroups: this.groupLabels("BondConvertibilityOption"),
           },
           {
             Label: "Bonds Cashflows",
             GroupName: "BondCashFlowFieldsNameList",
-            SubGroups: BONDCASHFLOW_FIELDNAMES,
+            SubGroups: this.groupLabels("BondCashFlow"),
           },
         ],
       },

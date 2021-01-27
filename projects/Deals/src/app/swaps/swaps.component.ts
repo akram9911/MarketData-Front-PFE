@@ -280,17 +280,17 @@ export class SwapsComponent extends BasicCRUDComponent {
           {
             Label: "Swap Deals",
             GroupName: "SwapDealFieldsNameList",
-            SubGroups: SWAP_DEALS_FIELDNAMES,
+            SubGroups: this.groupLabels("SwapDeal"),
           },
           {
             Label: "Swap Legs",
             GroupName: "SwapLegFieldsNameList",
-            SubGroups: SWAPLEG_DEALS_FIELDNAMES,
+            SubGroups: this.groupLabels("SwapLeg"),
           },
           {
             Label: "Swap Schedule",
             GroupName: "SwapScheduleFieldsNameList",
-            SubGroups: SWAPSCEHDULE_DEALS_FIELDNAMES,
+            SubGroups: this.groupLabels("SwapSchedule"),
           },
         ],
       },

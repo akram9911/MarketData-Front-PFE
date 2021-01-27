@@ -232,7 +232,7 @@ export class ReposComponent extends BasicCRUDComponent {
         FieldGroups : [{
           Label : "Repo Deals",
           GroupName : FIELDSNAMELIST_SUFFIX,
-          SubGroups : REPO_DEALS_FIELDNAMES
+          SubGroups : this.groupLabels("RepoDeal")
         }]
       },
       width: "40%",

@@ -306,7 +306,7 @@ export class EquityComponent extends BasicCRUDComponent {
           {
             Label: "Equity Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            SubGroups: EQUITIES_DEALS_FIELDNAMES,
+            SubGroups: this.groupLabels("EquityDeal"),
           },
         ],
       },

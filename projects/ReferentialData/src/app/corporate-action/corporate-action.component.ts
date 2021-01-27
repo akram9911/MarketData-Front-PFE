@@ -266,7 +266,7 @@ export class CorporateActionComponent extends BasicCRUDComponent {
           {
             Label: "Corporate Actions",
             GroupName: "CorporateActionFieldsNameList",
-            SubGroups: OST_FIELDNAMES,
+            SubGroups:  this.groupLabels("CorporateAction"),
           },
         ],
       },

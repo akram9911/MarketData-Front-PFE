@@ -343,7 +343,7 @@ export class ActionsComponent extends BasicCRUDComponent {
           {
             Label: "Equities",
             GroupName: "EquityFieldsNameList",
-            SubGroups: EQUITY_FIELDNAMES,
+            SubGroups: this.groupLabels("Equity"),
           },
         ],
       },

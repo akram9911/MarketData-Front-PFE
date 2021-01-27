@@ -10,7 +10,7 @@
           <mat-checkbox
             color="primary"
             (click)="toggleGroup($event, grp)"
-            [checked]="grp.LastCheckedState"
+            [checked]="!grp.LastCheckedState"
           >
           </mat-checkbox>&nbsp;
           {{ grp.Label }}

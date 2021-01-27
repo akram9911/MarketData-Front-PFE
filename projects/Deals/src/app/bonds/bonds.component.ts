@@ -309,7 +309,7 @@ export class BondsComponent extends BasicCRUDComponent {
           {
             Label: "Bond Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            SubGroups: BONDS_DEALS_FIELDNAMES,
+            SubGroups: this.groupLabels("BondDeal"),
           },
         ],
       },

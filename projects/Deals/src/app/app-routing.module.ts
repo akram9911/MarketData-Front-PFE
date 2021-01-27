@@ -18,6 +18,7 @@ import { BasicComponent } from "./basic/basic.component";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
+import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
 
 const routes: Routes = [
   {
@@ -34,43 +35,64 @@ const routes: Routes = [
     path: "deals/bonds",
     component: BondsComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "deals", areas: [] },
+    data: { project: "deals", areas: [], envurl : environment.DEALS_API_URL },
+    resolve: {
+      labels: LabelResolverService
+    }
   },
   {
     path: "deals/equity",
     component: EquityComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "deals", areas: [] },
+    data: { project: "deals", areas: [] , envurl : environment.DEALS_API_URL},
+    resolve: {
+      labels: LabelResolverService
+    }
   },
   {
     path: "deals/fxforwards",
     component: FxforwardsComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "deals", areas: [] },
+    data: { project: "deals", areas: [] , envurl : environment.DEALS_API_URL},
+    resolve: {
+      labels: LabelResolverService
+    }
   },
   {
     path: "deals/fxspots",
     component: FxspotsComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "deals", areas: [] },
+    data: { project: "deals", areas: [] , envurl : environment.DEALS_API_URL},
+    resolve: {
+      labels: LabelResolverService
+    }
   },
   {
     path: "deals/swaps",
     component: SwapsComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "deals", areas: [] },
+    data: { project: "deals", areas: [] , envurl : environment.DEALS_API_URL},
+    resolve: {
+      labels: LabelResolverService
+    }
   },
   {
     path: "deals/repos",
     component: ReposComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "deals", areas: [] },
+    data: { project: "deals", areas: [] , envurl : environment.DEALS_API_URL},
+    resolve: {
+      labels: LabelResolverService
+    }
   },
   {
     path: "deals/iams",
     component: InterbankComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "deals", areas: [] },
+    data: { project: "deals", areas: [] , envurl : environment.DEALS_API_URL},
+    resolve: {
+      labels: LabelResolverService
+    }
   },
   {
     path: "deals/jobs",

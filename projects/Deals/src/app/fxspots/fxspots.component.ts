@@ -297,7 +297,7 @@ export class FxspotsComponent extends BasicCRUDComponent {
           {
             Label: "FxSopt Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            SubGroups: FXSPOT_DEALS_FIELDNAMES,
+            SubGroups: this.groupLabels("FXSpot"),
           },
         ],
       },

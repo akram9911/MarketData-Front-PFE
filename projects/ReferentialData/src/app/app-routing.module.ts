@@ -19,6 +19,7 @@ import { TechnicalDashboardComponent } from "./technical-dashboard/technical-das
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
+import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
 
 const routes: Routes = [
   {
@@ -35,19 +36,28 @@ const routes: Routes = [
     path: "ref-data/bonds",
     component: BondsComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "referential", areas: [] },
+    data: { project: "referential", areas: [], envurl : environment.REFERENTIAL_API_URL },
+    resolve: {
+      labels: LabelResolverService
+    }
   },
   {
     path: "ref-data/actions",
     component: ActionsComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "referential", areas: [] },
+    data: { project: "referential", areas: [], envurl : environment.REFERENTIAL_API_URL },
+    resolve: {
+      labels: LabelResolverService
+    }
   },
   {
     path: "ref-data/ost",
     component: CorporateActionComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "referential", areas: [] },
+    data: { project: "referential", areas: [], envurl : environment.REFERENTIAL_API_URL },
+    resolve: {
+      labels: LabelResolverService
+    }
   },
   {
     path: "ref-data/tiers",
