@@ -22,6 +22,7 @@ import { ForexConfigRicComponent } from "./configuration-rics/forex-config-ric/f
 import { EquityConfigRicComponent } from "./configuration-rics/equity-config-ric/equity-config-ric.component";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
+import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
 
 const routes: Routes = [
   {
@@ -44,25 +45,37 @@ const routes: Routes = [
     path: "market-data/rates/:curveType",
     component: RatesComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] },
+    data: { project: "marketdata", areas: [] ,envurl : environment.MARKET_API_URL},
+    resolve: {
+      labels: LabelResolverService
+    }
   },
   {
     path: "market-data/equities/:type",
     component: EquityComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] },
+    data: { project: "marketdata", areas: [],envurl : environment.MARKET_API_URL },
+    resolve: {
+      labels: LabelResolverService
+    }
   },
   {
     path: "market-data/forex/:type",
     component: ForexComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] },
+    data: { project: "marketdata", areas: [],envurl : environment.MARKET_API_URL },
+    resolve: {
+      labels: LabelResolverService
+    }
   },
   {
     path: "market-data/bond",
     component: BondComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] },
+    data: { project: "marketdata", areas: [],envurl : environment.MARKET_API_URL },
+    resolve: {
+      labels: LabelResolverService
+    }
   },
   {
     path: "market-data/jobs",
@@ -127,7 +140,7 @@ const routes: Routes = [
       modelPath: environment.MARKET_API_URL + "/BaseModels",
       project: "marketdata",
       areas: [],
-    },
+    }
   },
   {
     path: "market-data/help",

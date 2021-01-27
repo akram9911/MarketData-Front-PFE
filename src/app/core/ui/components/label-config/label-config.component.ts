@@ -13,13 +13,24 @@ import {
   SWAPSCEHDULE_DEALS_FIELDNAMES,
   SWAP_DEALS_FIELDNAMES,
 } from "projects/Deals/src/app/common/fieldnames";
-import { ENDOFDAY_FIELDNAMES, INTRADAY_FIELDNAMES, TRANSACTIONCURVE_FIELDNAMES } from "projects/MarketData/src/app/common/fieldnames";
+import {
+  ENDOFDAY_FIELDNAMES,
+  INTRADAY_FIELDNAMES,
+  TRANSACTIONCURVE_FIELDNAMES,
+} from "projects/MarketData/src/app/common/fieldnames";
 import {
   BAMCURVE_FIELDNAMES,
   FUNDINGCURVE_FIELDNAMES,
   FXFORWARD_FIELDNAMES,
 } from "projects/PricingData/src/app/common/fieldnames";
-import { BONDCASHFLOW_FIELDNAMES, BONDCONVERTIBILITYOPTIONS_FIELDNAMES, BONDEUROPEANOPTIONS_FIELDNAMES, BONDS_FIELDNAMES, EQUITY_FIELDNAMES, OST_FIELDNAMES } from "projects/ReferentialData/src/app/common/fieldnames";
+import {
+  BONDCASHFLOW_FIELDNAMES,
+  BONDCONVERTIBILITYOPTIONS_FIELDNAMES,
+  BONDEUROPEANOPTIONS_FIELDNAMES,
+  BONDS_FIELDNAMES,
+  EQUITY_FIELDNAMES,
+  OST_FIELDNAMES,
+} from "projects/ReferentialData/src/app/common/fieldnames";
 import { forkJoin, Observable } from "rxjs";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import {
@@ -55,7 +66,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
     private _sss: SidebarStateService,
     private _title: Title,
     private snackbarService: MatSnackBar,
-     route: ActivatedRoute
+    route: ActivatedRoute
   ) {
     super(dialog, _sss, _title, snackbarService, route);
     this.title = "Labels Configuration";
@@ -127,9 +138,9 @@ export class LabelConfigComponent extends BasicCRUDComponent {
     );
   }
 
-  Edit(model : LabelConfig) {
+  Edit(model: LabelConfig) {
     super.Dialog(
-      { path: this.path, modelPath: this.modelPath, element : model },
+      { path: this.path, modelPath: this.modelPath, element: model },
       EditComponent,
       (result) => {
         if (result.status == DialogResponseStatus.Success) {
@@ -163,7 +174,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
 
   LoadLocalFiles() {
     let obs: Observable<any>[] = [];
-   /*  BAMCURVE_FIELDNAMES.map((g) => {
+    BONDS_DEALS_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
           this.labelService.Add(this.path, {
@@ -176,7 +187,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
         );
       });
     });
-    FXFORWARD_FIELDNAMES.map((g) => {
+    EQUITIES_DEALS_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
           this.labelService.Add(this.path, {
@@ -190,23 +201,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
       });
     });
 
-    for (let index = 3; index < 8; index++) {
-      FUNDINGCURVE_FIELDNAMES.map((g) => {
-        g.Fields.map((f) => {
-          obs.push(
-            this.labelService.Add(this.path, {
-              Name: f.FieldName,
-              DisplayName: f.Label,
-              IsChecked: f.IsChecked,
-              Group: g.Label,
-              BaseModelId: index,
-            } as LabelConfigDto)
-          );
-        });
-      });
-    } */
-
-  BONDS_FIELDNAMES.map((g) => {
+    FXSPOT_DEALS_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
           this.labelService.Add(this.path, {
@@ -214,13 +209,13 @@ export class LabelConfigComponent extends BasicCRUDComponent {
             DisplayName: f.Label,
             IsChecked: f.IsChecked,
             Group: g.Label,
-            BaseModelId:1,
+            BaseModelId: 3,
           } as LabelConfigDto)
         );
       });
     });
 
-    BONDCASHFLOW_FIELDNAMES.map((g) => {
+    FXFORWARDS_DEALS_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
           this.labelService.Add(this.path, {
@@ -228,13 +223,13 @@ export class LabelConfigComponent extends BasicCRUDComponent {
             DisplayName: f.Label,
             IsChecked: f.IsChecked,
             Group: g.Label,
-            BaseModelId:4,
+            BaseModelId: 4,
           } as LabelConfigDto)
         );
       });
     });
 
-    BONDCONVERTIBILITYOPTIONS_FIELDNAMES.map((g) => {
+    SWAP_DEALS_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
           this.labelService.Add(this.path, {
@@ -242,12 +237,13 @@ export class LabelConfigComponent extends BasicCRUDComponent {
             DisplayName: f.Label,
             IsChecked: f.IsChecked,
             Group: g.Label,
-            BaseModelId:5,
+            BaseModelId: 5,
           } as LabelConfigDto)
         );
       });
     });
-    BONDEUROPEANOPTIONS_FIELDNAMES.map((g) => {
+
+    REPO_DEALS_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
           this.labelService.Add(this.path, {
@@ -255,12 +251,13 @@ export class LabelConfigComponent extends BasicCRUDComponent {
             DisplayName: f.Label,
             IsChecked: f.IsChecked,
             Group: g.Label,
-            BaseModelId:6,
+            BaseModelId: 6,
           } as LabelConfigDto)
         );
       });
     });
-    OST_FIELDNAMES.map((g) => {
+
+    INTERBANK_DEALS_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
           this.labelService.Add(this.path, {
@@ -268,12 +265,13 @@ export class LabelConfigComponent extends BasicCRUDComponent {
             DisplayName: f.Label,
             IsChecked: f.IsChecked,
             Group: g.Label,
-            BaseModelId:2,
+            BaseModelId: 7,
           } as LabelConfigDto)
         );
       });
     });
-    EQUITY_FIELDNAMES.map((g) => {
+
+    SWAPLEG_DEALS_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
           this.labelService.Add(this.path, {
@@ -281,14 +279,25 @@ export class LabelConfigComponent extends BasicCRUDComponent {
             DisplayName: f.Label,
             IsChecked: f.IsChecked,
             Group: g.Label,
-            BaseModelId:3,
+            BaseModelId: 8,
           } as LabelConfigDto)
         );
       });
     });
 
-
-
+    SWAPSCEHDULE_DEALS_FIELDNAMES.map((g) => {
+      g.Fields.map((f) => {
+        obs.push(
+          this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName: f.Label,
+            IsChecked: f.IsChecked,
+            Group: g.Label,
+            BaseModelId: 9,
+          } as LabelConfigDto)
+        );
+      });
+    });
     forkJoin(obs).subscribe((res) => {
       this.ShowNotification(`${res.length} Records created`);
     });

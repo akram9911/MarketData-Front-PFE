@@ -170,8 +170,8 @@ export class ForexComponent extends BasicCRUDComponent {
   Export() {
     const fieldsList =
         this.criteria.InstrumentTemplate == "IntraDay"
-        ? INTRADAY_FIELDNAMES
-        : ENDOFDAY_FIELDNAMES;
+        ? this.groupLabels("IntraDay")
+        : this.groupLabels("EndOfDay");
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: `Export ${InternalForexTypeMap.get(this.selectedForex)}`,
