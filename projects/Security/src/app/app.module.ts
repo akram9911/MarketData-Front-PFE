@@ -40,6 +40,7 @@ import { EditComponent as UserEditComponent} from './users/dialogs/edit/edit.com
 import { EmailConfirmationComponent } from './email-confirmation/email-confirmation.component';
 import { ProfileComponent } from './profile/profile.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
+import { DeploymentEnvironmentComponent } from './deployment-environment/deployment-environment.component';
 
 @NgModule({
   declarations: [
@@ -73,7 +74,8 @@ import { ResetPasswordComponent } from './reset-password/reset-password.componen
     UserEditComponent,
     EmailConfirmationComponent,
     ProfileComponent,
-    ResetPasswordComponent
+    ResetPasswordComponent,
+    DeploymentEnvironmentComponent
   ],
   imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

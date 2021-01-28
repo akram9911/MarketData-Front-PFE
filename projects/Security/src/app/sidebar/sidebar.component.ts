@@ -83,6 +83,15 @@ export class SidebarComponent  {
     active: true,
     ext: false,
     sidebar: this.sidebar
+  },
+  {
+    name: "Deployment Environments",
+    route: "security/envs",
+    icon: "security",
+    children: [],
+    active: true,
+    ext: false,
+    sidebar: this.sidebar
   }
 ];
 

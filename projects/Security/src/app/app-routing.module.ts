@@ -12,6 +12,7 @@ import { EmailConfirmationComponent } from "./email-confirmation/email-confirmat
 import { ProfileComponent } from "./profile/profile.component";
 import { ResetPasswordComponent } from "./reset-password/reset-password.component";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
+import { DeploymentEnvironmentComponent } from "./deployment-environment/deployment-environment.component";
 
 const routes: Routes = [
   {
@@ -29,6 +30,12 @@ const routes: Routes = [
   {
     path: "security/users",
     component: UsersComponent,
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "security", areas: [] },
+  },
+  {
+    path: "security/envs",
+    component: DeploymentEnvironmentComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
   },
