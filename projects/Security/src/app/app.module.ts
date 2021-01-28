@@ -41,6 +41,8 @@ import { EmailConfirmationComponent } from './email-confirmation/email-confirmat
 import { ProfileComponent } from './profile/profile.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { DeploymentEnvironmentComponent } from './deployment-environment/deployment-environment.component';
+import { AddComponent as EnvAdd } from "./deployment-environment/dialogs/add/add.component";
+
 
 @NgModule({
   declarations: [
@@ -75,7 +77,8 @@ import { DeploymentEnvironmentComponent } from './deployment-environment/deploym
     EmailConfirmationComponent,
     ProfileComponent,
     ResetPasswordComponent,
-    DeploymentEnvironmentComponent
+    DeploymentEnvironmentComponent,
+    EnvAdd
   ],
   imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

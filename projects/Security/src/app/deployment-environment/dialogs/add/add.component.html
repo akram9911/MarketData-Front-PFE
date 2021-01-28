@@ -1,1 +1,80 @@
-<p>add works!</p>
+<h1 mat-dialog-title>Add Bond Ric</h1>
+<div class="container-fluid" mat-dialog-content>
+  <form
+    class="mat-dialog-content"
+    (ngSubmit)="submit()"
+    [formGroup]="addForm"
+    id="addForm"
+  >
+    <div class="row">
+      <div class="col">
+        <mat-form-field color="accent">
+          <mat-label>Name</mat-label>
+          <input matInput type="text" formControlName="Name" />
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <mat-form-field color="accent">
+          <mat-label>Short Name</mat-label>
+          <input matInput type="text" formControlName="ShortName" />
+        </mat-form-field>
+      </div>
+    </div>
+    <h4>
+      Endpoints
+      <button
+        mat-fab
+        color="primary"
+        type="button"
+        (click)="addPlatformEndpoint()"
+      >
+        <mat-icon>add</mat-icon>
+      </button>
+    </h4>
+    <div
+      formArrayName="Endpoints"
+      *ngFor="let item of addForm.get('Endpoints')['controls']; let i = index"
+    >
+      <div class="row" [formGroupName]="i">
+        <div class="col-4">
+          <mat-form-field color="accent">
+            <mat-label>Project</mat-label>
+            <mat-select formControlName="ProjectId">
+              <mat-option *ngFor="let c of projects" [value]="c.Id">
+                {{ c.Name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field color="accent">
+            <mat-label>Url Endpoint</mat-label>
+            <input matInput type="text" formControlName="UrlEndPoint" />
+          </mat-form-field>
+        </div>
+        <div class="col-1">
+         <button mat-fab  (click)="DeletePlatforlEndpoint(i)" color="accent" type="button">
+          <mat-icon>delete_outline</mat-icon>
+         </button>
+        </div>
+      </div>
+    </div>
+    <mat-divider></mat-divider>
+    <br>
+    <div mat-dialog-actions align="end">
+      <button
+        mat-flat-button
+        [type]="submit"
+        [disabled]="!addForm.valid"
+        cdkFocusInitial
+        form="addForm"
+        color="primary"
+      >
+        Save
+      </button>
+      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+    </div>
+  </form>
+</div>
