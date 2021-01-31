@@ -37,6 +37,11 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
+    path: "documentation",
+    component: HomeComponent,
+    canActivate: [AuthGuard]
+  },
+  {
     path: "documentation/categories",
     component: DocumentationCategoriesComponent,
     canActivate: [AuthGuard, ClaimGuard],
@@ -53,6 +58,21 @@ const routes: Routes = [
     component: DocumentationVersionComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "platformdocs", areas: [] },
+  },
+  {
+    path: "documentation/addDocument",
+    component: AddComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "documentation/editDocument/:id",
+    component: EditComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "documentation/detailsDocument/:id",
+    component: DetailsComponent,
+    canActivate: [AuthGuard]
   },
   {
     path: "documentation/addDocument",
