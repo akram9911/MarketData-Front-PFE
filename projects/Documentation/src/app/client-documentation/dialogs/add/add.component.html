@@ -1,211 +1,155 @@
-<h1 mat-dialog-title>Add Document</h1>
-
-<div class="container-fluid" mat-dialog-content>
+<mat-toolbar class="head-banner-controls fixHightHeader">
+  <h3>Add Document</h3>
+  <span class="spacer"></span>
+</mat-toolbar>
+<!-- mat-elevation-z8 -->
+<div class="row">
   <mat-spinner *ngIf="editorLoading" class="editor-spinner"></mat-spinner>
-  <form [formGroup]="addForm" (ngSubmit)="submit()" id="addForm">
-    <div class="row">
-      <div class="col-8">
-        <div class="row">
-          <div class="col-12">
-            <editor
-              initialValue="" apiKey="aq7s5al5wxcbalrk2cdculydoxl1k5utjws0ouoaxxhzlwl9"
-              [init]="tinyConfig"
-              (onInit)="editorLoading = false"
-              formControlName="content"
-            >
-            </editor>
-          </div>
+  <form class="col-12 displayCompo" [formGroup]="addForm" (ngSubmit)="submit()" id="addForm">
+    <div class="col-8">
+      <editor initialValue="" apiKey="aq7s5al5wxcbalrk2cdculydoxl1k5utjws0ouoaxxhzlwl9" [init]="tinyConfig"
+        (onInit)="editorLoading = false" formControlName="content">
+      </editor>
+    </div>
+    <div class="col-4" *ngIf="!editorLoading">
+      <div class="row">
+        <div class="col-12">
+          <mat-form-field appearance="outline">
+            <mat-label>Title</mat-label>
+            <input matInput formControlName="title" />
+          </mat-form-field>
+        </div>
+        <div class="col-12">
+          <mat-checkbox formControlName="isDraft" color="primary" class="example-margin">Draft</mat-checkbox>
+        </div>
+        <div class="col-12">
+          <mat-form-field color="primary" appearance="outline">
+            <mat-label>Version</mat-label>
+            <input matInput formControlName="version" />
+            <mat-error *ngIf="
+                    addForm.controls['version'].hasError('ServerValidation')
+                  ">
+              <div *ngFor="let err of errors.version">- {{ err }}</div>
+            </mat-error>
+          </mat-form-field>
         </div>
       </div>
-      <div class="col" *ngIf="!editorLoading">
-        <div class="row">
-          <div class="col-12">
-            <mat-form-field appearance="outline">
-              <mat-label>Title</mat-label>
-              <input matInput formControlName="title" />
-            </mat-form-field>
-          </div>
-          <div class="col-12">
-            <mat-checkbox formControlName="isDraft" color="primary" class="example-margin">Draft</mat-checkbox>
-          </div>
-          <div class="col-12">
-            <mat-form-field color="primary" appearance="outline">
-              <mat-label>Version</mat-label>
-              <input matInput formControlName="version" />
-              <mat-error
-                *ngIf="
-                  addForm.controls['version'].hasError('ServerValidation')
-                "
-              >
-                <div *ngFor="let err of errors.version">- {{ err }}</div>
-              </mat-error>
-            </mat-form-field>
-          </div>
+      <div class="row">
+        <div class="col-8">
+          <mat-form-field color="primary" appearance="outline">
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="CategoryId">
+              <mat-option *ngIf="categories.length === 0"></mat-option>
+              <mat-option *ngFor="let cat of categories" [value]="cat.Id">
+                {{ cat.Name }}
+              </mat-option>
+              <button type="button" class="btn btn-primary buttonAdd" (click)="addCategory()">Add a new
+                Category</button>
+            </mat-select>
+            <mat-error *ngIf=" addForm.controls['CategoryId'].hasError('ServerValidation')">
+              <div *ngFor="let err of errors.CategoryId">- {{ err }}</div>
+            </mat-error>
+          </mat-form-field>
         </div>
-        <div class="row">
-          <div class="col-8">
-            <mat-form-field color="primary" appearance="outline">
-              <mat-label>Category</mat-label>
-              <mat-select formControlName="CategoryId">
-                <mat-option *ngIf="categories.length === 0"></mat-option>
-                <mat-option *ngFor="let cat of categories" [value]="cat.Id">
-                  {{ cat.Name }}
-                </mat-option>
-                <button type="button" class="btn btn-primary buttonAdd" (click)="addCategory()" >Add a new Category</button>
-              </mat-select>
-              <mat-error
-                *ngIf=" addForm.controls['CategoryId'].hasError('ServerValidation')"
-              >
-                <div *ngFor="let err of errors.CategoryId">- {{ err }}</div>
-              </mat-error>
-            </mat-form-field>
-          </div>
-          <div class="col-4">
-            <mat-form-field appearance="outline">
-              <mat-label>Order</mat-label>
-              <input matInput formControlName="order" />
-            </mat-form-field>
-          </div>
-          
-          <div class="col-12">
-            <mat-form-field appearance="outline">
-              <mat-chip-list
-                #chipList
-                aria-label="Tags selection"
-                formControlName="tags"
-              >
-                <mat-chip
-                  *ngFor="let tag of tags"
-                  [selectable]="selectable"
-                  [removable]="removable"
-                  (removed)="remove(tag)"
-                >
-                  {{ tag.Name }}
-                  <mat-icon matChipRemove *ngIf="removable">cancel</mat-icon>
-                </mat-chip>
-    
-                <input
-                  placeholder="New tag..."
-                  #tagInput
-                  [formControl]="tagControl"
-                  [matAutocomplete]="auto"
-                  [matChipInputFor]="chipList"
-                  [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
-                  (matChipInputTokenEnd)="add($event)"
-                />
-              </mat-chip-list>
-              <mat-autocomplete
-                #auto="matAutocomplete"
-                (optionSelected)="selected($event)"
-              >
-                <mat-option
-                  *ngFor="let tag of filteredTags | async"
-                  [value]="tag.Name"
-                >
-                  {{ tag.Name }}
-                </mat-option>
-              </mat-autocomplete>
-              <mat-error
-                *ngIf="addForm.controls['tags'].hasError('ServerValidation')"
-              >
-                <div *ngFor="let err of errors.tags">- {{ err }}</div>
-              </mat-error>
-            </mat-form-field>
-          </div>
+        <div class="col-4">
+          <mat-form-field appearance="outline">
+            <mat-label>Order</mat-label>
+            <input matInput formControlName="order" />
+          </mat-form-field>
         </div>
-        <div class="row">
-          <div class="col">
-            <div class="container" appDnd (fileDropped)="onFileDropped($event)">
-              <input
-                type="file"
-                #File
-                id="File"
-                multiple
-                (change)="fileBrowseHandler($event.target.files)"
-              />
 
-              <h3>Drag and drop file here</h3>
-              <h3>or</h3>
-              <label style="background-color: #8bb937;" for="File">Browse for file</label>
-            </div>
-            <div class="files-list">
-              <div
-                class="single-file"
-                *ngFor="let file of files; let i = index"
-              >
-                <div class="info">
-                  <h4 class="name">
-                    {{ file?.name }}
-                  </h4>
-                  <p class="size">
-                    {{ formatBytes(file?.size, 0) }}
-                  </p>
-                  <app-progress [progress]="file?.progress"></app-progress>
-                </div>
-                <div class="delete" (click)="deleteFile(i)"><mat-icon>clear</mat-icon></div>
+        <div class="col-12">
+          <mat-form-field appearance="outline">
+            <mat-chip-list #chipList aria-label="Tags selection" formControlName="tags">
+              <mat-chip *ngFor="let tag of tags" [selectable]="selectable" [removable]="removable"
+                (removed)="remove(tag)">
+                {{ tag.Name }}
+                <mat-icon matChipRemove *ngIf="removable">cancel</mat-icon>
+              </mat-chip>
+
+              <input placeholder="New tag..." #tagInput [formControl]="tagControl" [matAutocomplete]="auto"
+                [matChipInputFor]="chipList" [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                (matChipInputTokenEnd)="add($event)" />
+            </mat-chip-list>
+            <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selected($event)">
+              <mat-option *ngFor="let tag of filteredTags | async" [value]="tag.Name">
+                {{ tag.Name }}
+              </mat-option>
+            </mat-autocomplete>
+            <mat-error *ngIf="addForm.controls['tags'].hasError('ServerValidation')">
+              <div *ngFor="let err of errors.tags">- {{ err }}</div>
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <div class="container" appDnd (fileDropped)="onFileDropped($event)">
+            <input type="file" #File id="File" multiple (change)="fileBrowseHandler($event.target.files)" />
+
+            <h3>Drag and drop file here</h3>
+            <h3>or</h3>
+            <label style="background-color: #8bb937;" for="File">Browse for file</label>
+          </div>
+          <div class="files-list">
+            <div class="single-file" *ngFor="let file of files; let i = index">
+              <div class="info">
+                <h4 class="name">
+                  {{ file?.name }}
+                </h4>
+                <p class="size">
+                  {{ formatBytes(file?.size, 0) }}
+                </p>
+                <app-progress [progress]="file?.progress"></app-progress>
+              </div>
+              <div class="delete" (click)="deleteFile(i)">
+                <mat-icon>clear</mat-icon>
               </div>
             </div>
           </div>
         </div>
-
-        <div class="row">
-          <div class="col">
-            <label>Parent Document</label>
-            <mat-radio-group formControlName="parentId">
-              <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
-                <!-- This is the tree node template for leaf nodes -->
-                <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
-                  <!-- use a disabled button to provide padding for tree leaf -->
-                  <button mat-icon-button disabled></button>
-                  <mat-radio-button
-                    class="example-radio-button"
-                    [value]="node.id"
-                    >{{ node.name }}</mat-radio-button
-                  >
-                </mat-tree-node>
-                <!-- This is the tree node template for expandable nodes -->
-                <mat-tree-node
-                  *matTreeNodeDef="let node; when: hasChild"
-                  matTreeNodePadding
-                >
-                  <button
-                    mat-icon-button
-                    matTreeNodeToggle
-                    type="button"
-                    [attr.aria-label]="'toggle ' + node.name"
-                  >
-                    <mat-icon class="mat-icon-rtl-mirror">
-                      {{
-                        treeControl.isExpanded(node)
-                          ? "expand_more"
-                          : "chevron_right"
-                      }}
-                    </mat-icon>
-                  </button>
-                  <mat-radio-button
-                    class="example-radio-button"
-                    [value]="node.id"
-                    >{{ node.name }}</mat-radio-button
-                  >
-                </mat-tree-node>
-              </mat-tree>
-            </mat-radio-group>
-          </div>
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <label>Parent Document</label>
+          <mat-radio-group formControlName="parentId">
+            <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
+              <!-- This is the tree node template for leaf nodes -->
+              <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
+                <!-- use a disabled button to provide padding for tree leaf -->
+                <button mat-icon-button disabled></button>
+                <mat-radio-button class="example-radio-button" [value]="node.id">{{ node.name }}</mat-radio-button>
+              </mat-tree-node>
+              <!-- This is the tree node template for expandable nodes -->
+              <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding>
+                <button mat-icon-button matTreeNodeToggle type="button" [attr.aria-label]="'toggle ' + node.name">
+                  <mat-icon class="mat-icon-rtl-mirror">
+                    {{
+                    treeControl.isExpanded(node)
+                    ? "expand_more"
+                    : "chevron_right"
+                    }}
+                  </mat-icon>
+                </button>
+                <mat-radio-button class="example-radio-button" [value]="node.id">{{ node.name }}</mat-radio-button>
+              </mat-tree-node>
+            </mat-tree>
+          </mat-radio-group>
         </div>
       </div>
+      <!-- <div class="row">
+        <div class="col-12" align="end">
+          <button mat-flat-button color="primary" cdkFocusInitial form="addForm" type="submit">
+            Save
+          </button>
+        </div>
+      </div> -->
     </div>
   </form>
 </div>
 <mat-divider class="divider"></mat-divider>
-<div mat-dialog-actions align="end">
-  <button mat-button mat-dialog-close color="primary" (click) = " onNoClick()">Cancel</button>
-  <button
-    mat-flat-button
-    color="primary"
-    cdkFocusInitial
-    form="addForm"
-    type="submit"
-  >
+<div class="col-12" align="end">
+  <button mat-flat-button color="primary" cdkFocusInitial form="addForm" type="submit">
     Save
   </button>
 </div>

@@ -17,7 +17,16 @@ export class SidebarComponent {
   sidebar = "documentation-sidebar";
   TREE_DATA: MenuNode[] = [
     {
-      name: "PlatformDocs",
+      name: "Overfiew",
+      active: true,
+      ext: false,
+      sidebar: this.sidebar,
+      icon: "dashboard",
+      route: "documentation",
+      children: [],
+    },
+    {
+      name: "Client Documentation",
       route: "",
       icon: "description",
       children: [

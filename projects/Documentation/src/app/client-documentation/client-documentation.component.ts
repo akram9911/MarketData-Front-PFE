@@ -26,6 +26,7 @@ import {Document} from './models/document.model';
 import { AuthenticationService } from 'src/app/auth/services/authentication.service';
 import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
 import { ActivatedRoute } from "@angular/router";
+import { Router } from "@angular/router";
 
 @Component({
   selector: "app-client-documentation",
@@ -68,7 +69,8 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
     private categoryService: CategoryService,
     private documentService: DocumentService,
     private _authService: AuthenticationService,
-    route: ActivatedRoute
+    route: ActivatedRoute,
+    private router: Router,
   ) {
     super(dialog, _sss, _title, snackbarService, route);
     this.title = "Documentation";
@@ -119,19 +121,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
   }
 
   Add() {
-    super.Dialog(
-      { title: this.title },
-      AddComponent,
-      (result: DialogResponse) => {
-        if (result && result.status === DialogResponseStatus.Success) {
-          this.getAll();
-          this.selectedCategory = result.resultObject.CategoryID;
-          this.isDraft = result.resultObject.IsDraft;
-          this.isLoadingResults = false;
-        }
-      },
-      "80%"
-    );
+    this.router.navigate(['documentation/addDocument']);
   }
 
   Details(element: any): void {
