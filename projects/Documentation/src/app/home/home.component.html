@@ -5,54 +5,79 @@
     platform (API Documentation, Technical Docs, Excel Addins Docs ...).
     <br />
   </p>
-  <hr class="my-4" />
+
+  <div class="mat-elevation-z8 setBackground">
+    <hr class="my-4" />
+    <div class="header-area">
+      <div class="row kpis">
+        <div class="col-4">
+          <mat-card>
+            <mat-card-header>
+              <mat-card-title>{{categoriesCount}}</mat-card-title>
+              <mat-card-subtitle>Categories</mat-card-subtitle>
+              <div class="icon-wrapper">
+                <mat-icon>dashboard</mat-icon>
+              </div>
+            </mat-card-header>
+          </mat-card>
+        </div>
+
+        <div class="col-4">
+          <mat-card>
+            <mat-card-header>
+              <mat-card-title>{{tagsCount}}</mat-card-title>
+              <mat-card-subtitle>Tags</mat-card-subtitle>
+              <div class="icon-wrapper">
+                <mat-icon>tag</mat-icon>
+              </div>
+            </mat-card-header>
+          </mat-card>
+        </div>
+
+        <div class="col-4">
+          <mat-card>
+            <mat-card-header>
+              <mat-card-title>{{versionsCount}}</mat-card-title>
+              <mat-card-subtitle>Versions</mat-card-subtitle>
+              <div class="icon-wrapper">
+                <mat-icon>restore</mat-icon>
+              </div>
+            </mat-card-header>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+    <hr class="my-4" />
+  </div>
   <div class="features">
     <div class="row" style="margin-bottom: 30px">
-      <div
-        class="col-4 feature"
-        style="text-align: center"
-        [matMenuTriggerFor]="apidocmenu"
-      >
+      <div class="col-4 feature" style="text-align: center" [matMenuTriggerFor]="apidocmenu">
         <i class="fa fa-2x fa-at"></i>
         <h4>API Documentation</h4>
         <p>Provides you with the complete REST API Documentation.</p>
         <mat-menu #apidocmenu>
           <div *ngFor="let api of apis">
-            <button
-              mat-menu-item
-              (click)="_url.GoWithToken(api.url, api.token)"
-            >
+            <button mat-menu-item (click)="_url.GoWithToken(api.url, api.token)">
               <i [class]="api.icon"></i> {{ api.title }}
             </button>
             <mat-divider></mat-divider>
           </div>
         </mat-menu>
       </div>
-      <div
-        class="col-4 feature"
-        style="text-align: center"
-        [matMenuTriggerFor]="techdocmenu"
-      >
+      <div class="col-4 feature" style="text-align: center" [matMenuTriggerFor]="techdocmenu">
         <i class="fa fa-2x fa-code"></i>
         <h4>Technical Documentation</h4>
         <p>Access detailed technical documentation.</p>
         <mat-menu #techdocmenu>
           <div *ngFor="let tech of technicalDocs">
-            <button
-              mat-menu-item
-              (click)="_url.GoWithToken(tech.url, tech.token)"
-            >
+            <button mat-menu-item (click)="_url.GoWithToken(tech.url, tech.token)">
               <i [class]="tech.icon"></i> {{ tech.title }}
             </button>
             <mat-divider></mat-divider>
           </div>
         </mat-menu>
       </div>
-      <div
-        class="col-4 feature"
-        style="text-align: center"
-        [matMenuTriggerFor]="addinmenu"
-      >
+      <div class="col-4 feature" style="text-align: center" [matMenuTriggerFor]="addinmenu">
         <i class="fa fa-2x fa-file-excel"></i>
         <h4>Addin Documentation</h4>
         <p>

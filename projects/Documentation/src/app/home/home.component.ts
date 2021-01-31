@@ -5,6 +5,9 @@ import { MatDialog } from "@angular/material";
 import { UrlRedirectionService } from "src/app/core/services/url-redirection.service";
 import { PdfDialogComponent } from "src/app/core/ui/components/pdf-dialog/pdf-dialog.component";
 import { CONSTS } from "src/environments/environment.consts";
+import { CategoryService } from "../documentation-categories/services/category.service";
+import { TagService } from "../documentation-tags/service/tag.service";
+import { VersionService } from "../documentation-version/service/version.service";
 
 @Component({
   selector: "app-home",
@@ -113,21 +116,42 @@ export class HomeComponent implements OnInit {
     },
   ];
 
+  categoriesCount: number = 0;
+  tagsCount: number = 0;
+  versionsCount: number = 0;
+
+
   constructor(
     private _sss: SidebarStateService,
     private dialog: MatDialog,
-    public _url: UrlRedirectionService
+    public _url: UrlRedirectionService,
+    private _categoryService: CategoryService,
+    private _tagService: TagService,
+    private _versionService: VersionService,
   ) {
     this._sss.setIsNavDisabled(false);
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+    this.count();
+  }
+  count() {
+    this._categoryService.GetAll().subscribe((resultCategories) => {
+      this.categoriesCount = resultCategories.length;
+    });
+    this._tagService.GetAll().subscribe((resutTags) => {
+      this.tagsCount = resutTags.length;
+    });
 
+    this._versionService.GetAll().subscribe((resultVersions) =>{
+      this.versionsCount = resultVersions.length;
+    });
+  }
   UserDoc(filename: string) {
     const dialogRef = this.dialog.open(PdfDialogComponent, {
       data: filename,
       width: "80%",
     });
-    dialogRef.afterClosed().subscribe((result) => {});
+    dialogRef.afterClosed().subscribe((result) => { });
   }
 }
