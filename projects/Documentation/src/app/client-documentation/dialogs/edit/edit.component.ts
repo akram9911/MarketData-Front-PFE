@@ -59,6 +59,7 @@ import {
 } from "file-saver";
 import { AttachmentService } from '../../services/attachment.service';
 import { Resources } from '../../../helpers/resources';
+import { ActivatedRoute } from "@angular/router";
 
 declare let tinymce: any;
 
@@ -67,7 +68,7 @@ declare let tinymce: any;
   templateUrl: "./edit.component.html",
   styleUrls: ["./edit.component.scss"],
 })
-export class EditComponent extends BaseAddDialog implements OnInit {
+export class EditComponent implements OnInit {
   tinyConfig = null;
   editorLoading: boolean = true;
   editForm: FormGroup;
@@ -100,10 +101,12 @@ export class EditComponent extends BaseAddDialog implements OnInit {
   titleVersion = "Documentation Versions";
   titleAttachment = "Documentation Attachments";
   initParentDocumentId: number;
+  sub: any;
+  id: number;
 
   constructor(
-    public dialogRef: MatDialogRef<EditComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    // public dialogRef: MatDialogRef<EditComponent>,
+    // @Inject(MAT_DIALOG_DATA) public data: any,
     private _categoryService: CategoryService,
     private _tagService: TagService,
     private _documentService: DocumentService,
@@ -114,8 +117,13 @@ export class EditComponent extends BaseAddDialog implements OnInit {
     private _sss: SidebarStateService,
     private _title: Title,
     private attachmentService: AttachmentService,
+    private route: ActivatedRoute,
   ) {
-    super(dialog, _sss, _title, _snackBar);
+    this.sub = this.route.params.subscribe(params => {
+      this.id = +params['id'];
+      console.log("iddddd", this.id);
+    });
+    // super(dialog, _sss, _title, _snackBar);
   }
 
   private _transformer = (node: GroupedDocument, level: number) => {
@@ -142,10 +150,11 @@ export class EditComponent extends BaseAddDialog implements OnInit {
   hasChild = (_: number, node: DocumentNode) => node.expandable;
 
   ngOnInit() {
+
     this.initTinyEditor();
     this.initForm();
     this.fillLists();
-    this.patchForm(this.data.element.Id);
+    this.patchForm(this.id);
   }
 
   initTinyEditor(): void {
@@ -153,7 +162,7 @@ export class EditComponent extends BaseAddDialog implements OnInit {
       external_plugins: {
         tiny_mce_wiris: environment.WIRIS_PLUGIN_PATH,
       },
-      height: 500,
+      height: 800,
       menubar: true,
       plugins: [
         "advlist autolink lists link image charmap print image code ",
@@ -323,7 +332,7 @@ export class EditComponent extends BaseAddDialog implements OnInit {
       );
 
     this._documentService
-      .GetByDocumentId(this.data.element.Id)
+      .GetByDocumentId(this.id)
       .subscribe(
         (result) => {
           this.documentContent = result;
@@ -452,18 +461,18 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                                           ).pipe(takeUntil(this._destroyed$))
                                           .subscribe(
                                             (atts) => {
-                                              this.dialogRef.close();
+                                              // this.dialogRef.close();
                                               this.showNotification(Resources.resources.successUpdated);
                                             },
                                             (err) => {
                                               this.errors = err;
-                                              this.dialogRef.close();
+                                              // this.dialogRef.close();
                                               this.showNotification("Error");
                                             });
                                       });
                                     }
                                     else {
-                                      this.dialogRef.close();
+                                      // this.dialogRef.close();
                                       this.showNotification(Resources.resources.successUpdatedWhitoutFile);
                                     }
                                   },
@@ -475,12 +484,12 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                             },
                             (err) => {
                               this.errors = err;
-                              this.dialogRef.close();
+                              // this.dialogRef.close();
                               this.showNotification(Resources.resources.errorWhenUpdatingDocument);
                             }
                           );
                         }
-                        this.dialogRef.close();
+                        // this.dialogRef.close();
                         this.showNotification(Resources.resources.successUpdatedWhitoutFile);
                       },
                       (err) => {
@@ -530,18 +539,18 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                                           ).pipe(takeUntil(this._destroyed$))
                                           .subscribe(
                                             (atts) => {
-                                              this.dialogRef.close();
+                                              // this.dialogRef.close();
                                               this.showNotification(Resources.resources.successUpdated);
                                             },
                                             (err) => {
                                               this.errors = err;
-                                              this.dialogRef.close();
+                                              // this.dialogRef.close();
                                               this.showNotification("Error");
                                             });
                                       });
                                     }
                                     else {
-                                      this.dialogRef.close();
+                                      // this.dialogRef.close();
                                       this.showNotification(Resources.resources.successUpdatedWhitoutFile);
                                     }
                                   },
@@ -553,13 +562,13 @@ export class EditComponent extends BaseAddDialog implements OnInit {
                             },
                             (err) => {
                               this.errors = err;
-                              this.dialogRef.close();
+                              // this.dialogRef.close();
                               this.showNotification(Resources.resources.errorWhenUpdatingDocument);
                             }
                           );
                         }
                         
-                        this.dialogRef.close();
+                        // this.dialogRef.close();
                         this.showNotification(Resources.resources.successUpdatedWhitoutFile);
                       },
                       (err) => {
@@ -595,12 +604,30 @@ export class EditComponent extends BaseAddDialog implements OnInit {
     });
   }
 
+  /**
+   * Dialog Default Callback
+   */
+  DIALOG_CALLBACK = (res: DialogResponse) => {
+    this.showNotification(res.message);
+  };
+
+  Dialog(data: any, dialog, result_callback, width = "40%", height = null) {
+    const dialogRef = this.dialog.open(dialog, {
+      data,
+      width,
+      height,
+      autoFocus: false,
+      maxHeight: "90vh",
+      disableClose: true
+    });
+    dialogRef.afterClosed().subscribe(result_callback || this.DIALOG_CALLBACK);
+  }
   addCategory() {
     this.Dialog(
       { title: this.title },
       CategoryAddComponent,
       (result: DialogResponse) => {
-        if (result.status === DialogResponseStatus.Success) {
+        if (result && result.status === DialogResponseStatus.Success) {
           this.fillLists();
           this.fillDocumentTree(result.id);
         }
@@ -613,7 +640,7 @@ export class EditComponent extends BaseAddDialog implements OnInit {
       { title: this.titleVersion },
       VersionAddComponent,
       (result: DialogResponse) => {
-        if (result.status === DialogResponseStatus.Success) {
+        if (result && result.status === DialogResponseStatus.Success) {
           this.fillLists();
         }
       }
@@ -754,7 +781,7 @@ export class EditComponent extends BaseAddDialog implements OnInit {
   }
 
   onNoClick() {
-    this.dialogRef.close(null);
+    // this.dialogRef.close(null);
   }
 
   showNotification(message) {

@@ -15,6 +15,7 @@ import {
 } from "../../services/document.service";
 import { MatTreeFlattener, MatTreeFlatDataSource } from "@angular/material";
 import { DocumentDto } from "../../models/document-dto.model";
+import { Router } from "@angular/router";
 
 /*
   Component Type : UI Widget
@@ -39,11 +40,13 @@ export class DocumentationSummaryComponent implements OnChanges {
   documentsTree: GroupedDocument;
   emptyResults = false;
   previousValue = undefined;
-  constructor(private documentService: DocumentService) { }
+  constructor(private documentService: DocumentService,
+    private router: Router,) { }
 
   titleClicked(documentId: number): void {
-    this.titleClick.emit(documentId);
-    this.documentContentSelected.emit(documentId);
+    this.router.navigate(['documentation/detailsDocument', documentId]);
+    // this.titleClick.emit(documentId);
+    // this.documentContentSelected.emit(documentId);
   }
 
   ngOnChanges(change: SimpleChanges) {

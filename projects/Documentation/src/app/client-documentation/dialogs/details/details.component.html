@@ -1,7 +1,7 @@
 <mat-spinner *ngIf="document == null" style="margin: 10px auto;"> </mat-spinner>
 
 <div *ngIf="document != null">
-  <div mat-dialog-title>
+  <mat-toolbar class="head-banner-controls fixHightHeader">
     <h1 >
       <button mat-icon-button *ngIf="isAdmin" [matMenuTriggerFor]="documentActions" class="actions-menu">
         <mat-icon>more_vert</mat-icon>
@@ -16,14 +16,11 @@
       </mat-menu>
       {{ documentTitle }}
     </h1>
-
-    <button mat-button class="close-button" (click)="onNoClick()">
-      <mat-icon>close</mat-icon>
-    </button>
-  </div>
+    <span class="spacer"></span>
+  </mat-toolbar>
   <mat-divider></mat-divider>
   <br />
-  <div class="container-fluid content" mat-dialog-content>
+  <div class="container-fluid content" >
     <div class="row">
       <div class="col-12">
         <mat-spinner *ngIf="editorLoading" class="editor-spinner"></mat-spinner>
@@ -31,7 +28,7 @@
           (ngSubmit)="restoreVersion(documentContentByVersion.Id, documentContentByVersion)" id="detailstForm">
           <div class="row">
             <div [ngClass]="{'col-12': document && document.ParentID == null, 'col-8': document && document.ParentID != null }">
-              <editor initialValue="" apiKey="bmgnlp4rfvflwu15ce4gpie886pgl8v7std367qgrvacjxw7" [init]="tinyConfig"
+              <editor initialValue="" apiKey="aq7s5al5wxcbalrk2cdculydoxl1k5utjws0ouoaxxhzlwl9" [init]="tinyConfig"
                 (onInit)="editorLoading = false" formControlName="content"
                 *ngIf="currentContent && currentContent != null ">
               </editor>
@@ -59,7 +56,7 @@
               </mat-form-field>
               <div class="" *ngIf="documentContentByVersion && documentContentByVersion != null ">
                 <div class="">
-                  <editor initialValue="" apiKey="bmgnlp4rfvflwu15ce4gpie886pgl8v7std367qgrvacjxw7" [init]="tinyConfig"
+                  <editor initialValue="" apiKey="aq7s5al5wxcbalrk2cdculydoxl1k5utjws0ouoaxxhzlwl9" [init]="tinyConfig"
                     (onInit)="editorLoading = false" formControlName="selectedContent">
                   </editor>
                 </div>

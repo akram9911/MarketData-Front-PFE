@@ -71,7 +71,7 @@ export interface DocumentNode {
   templateUrl: "./add.component.html",
   styleUrls: ["./add.component.scss"],
 })
-export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
+export class AddComponent implements OnInit {
   tinyConfig = null;
   editorLoading: boolean = true;
   addForm: FormGroup;
@@ -104,8 +104,8 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
   initParentDocumentId: number;
 
   constructor(
-    public dialogRef: MatDialogRef<AddComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    // public dialogRef: MatDialogRef<AddComponent>,
+    // @Inject(MAT_DIALOG_DATA) public data: any,
     private _categoryService: CategoryService,
     private _tagService: TagService,
     private _documentService: DocumentService,
@@ -118,7 +118,7 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
     private _snackBar: MatSnackBar,
     private _authService: AuthenticationService,
   ) {
-    super(dialog, _sss, _title, _snackBar);
+    // super(dialog, _sss, _title, _snackBar);
   }
 
 
@@ -156,7 +156,7 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
       external_plugins: {
         tiny_mce_wiris: environment.WIRIS_PLUGIN_PATH,
       },
-      height: 500,
+      height: 827,
       menubar: true,
       plugins: [
         "advlist autolink lists link image charmap print image code ",
@@ -409,23 +409,23 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
                               ).pipe(takeUntil(this._destroyed$))
                               .subscribe(
                                 (atts) => {
-                                  this.dialogRef.close({
-                                    status: DialogResponseStatus.Success, message: "Elément créé avec succès !",
-                                    id: resAdd.CategoryID, resultObject: resAdd
-                                  });
+                                  // this.dialogRef.close({
+                                  //   status: DialogResponseStatus.Success, message: "Elément créé avec succès !",
+                                  //   id: resAdd.CategoryID, resultObject: resAdd
+                                  // });
                                   this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
                                 },
                                 (err) => {
                                   this.errors = err;
-                                  this.dialogRef.close();
+                                  // this.dialogRef.close();
                                   this.showNotification("Error");
                                 });
                           });
                         }
-                        this.dialogRef.close({
-                          status: DialogResponseStatus.Success, message: "Elément créé avec succès !",
-                          id: resAdd.CategoryID, resultObject: resAdd
-                        });
+                        // this.dialogRef.close({
+                        //   status: DialogResponseStatus.Success, message: "Elément créé avec succès !",
+                        //   id: resAdd.CategoryID, resultObject: resAdd
+                        // });
                         this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
                       },
                       (err) => {
@@ -474,22 +474,23 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
                                   ).pipe(takeUntil(this._destroyed$))
                                   .subscribe(
                                     (atts) => {
-                                      this.dialogRef.close({
-                                        status: DialogResponseStatus.Success, message: "Elément créé avec succès !",
-                                        id: resAdd.CategoryID, resultObject: resAdd
-                                      });
+                                      // this.dialogRef.close({
+                                      //   status: DialogResponseStatus.Success, message: "Elément créé avec succès !",
+                                      //   id: resAdd.CategoryID, resultObject: resAdd
+                                      // });
                                       this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
                                     },
                                     (err) => {
                                       this.errors = err;
-                                      this.dialogRef.close();
+                                      // this.dialogRef.close();
                                       this.showNotification("Error");
                                     });
                               });
-                            } this.dialogRef.close({
-                              status: DialogResponseStatus.Success, message: "Elément créé avec succès !",
-                              id: resAdd.CategoryID, resultObject: resAdd
-                            });
+                            } 
+                            // this.dialogRef.close({
+                            //   status: DialogResponseStatus.Success, message: "Elément créé avec succès !",
+                            //   id: resAdd.CategoryID, resultObject: resAdd
+                            // });
                             this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
                           },
                           (err) => {
@@ -539,7 +540,24 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
       TagIds: tagIds,
     });
   }
+ /**
+   * Dialog Default Callback
+   */
+  DIALOG_CALLBACK = (res: DialogResponse) => {
+    this.showNotification(res.message);
+  };
 
+  Dialog(data: any, dialog, result_callback, width = "40%", height = null) {
+    const dialogRef = this.dialog.open(dialog, {
+      data,
+      width,
+      height,
+      autoFocus: false,
+      maxHeight: "90vh",
+      disableClose: true
+    });
+    dialogRef.afterClosed().subscribe(result_callback || this.DIALOG_CALLBACK);
+  }
   addCategory() {
     this.Dialog(
       { title: this.title },
@@ -664,10 +682,10 @@ export class AddComponent extends BaseAddDialog implements OnInit, OnDestroy {
   }
 
   onNoClick(): void {
-    this.dialogRef.close({
-      status: DialogResponseStatus.Cancel,
-      message: "Dialog Closed",
-    });
+    // this.dialogRef.close({
+    //   status: DialogResponseStatus.Cancel,
+    //   message: "Dialog Closed",
+    // });
   }
 
   showNotification(message) {

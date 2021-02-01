@@ -9,6 +9,9 @@ import { DocumentationVersionComponent } from "./documentation-version/documenta
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { PlatformDocsGuard } from "src/app/auth/_helpers/platform-docs.guard";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
+import { AddComponent} from './client-documentation/dialogs/add/add.component';
+import { EditComponent} from './client-documentation/dialogs/edit/edit.component';
+import { DetailsComponent} from './client-documentation/dialogs/details/details.component';
 
 const routes: Routes = [
   {
@@ -29,6 +32,16 @@ const routes: Routes = [
     data: { project: "platformdocs", areas: [] },
   },
   {
+    path: "documentation",
+    component: HomeComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "documentation",
+    component: HomeComponent,
+    canActivate: [AuthGuard]
+  },
+  {
     path: "documentation/categories",
     component: DocumentationCategoriesComponent,
     canActivate: [AuthGuard, ClaimGuard],
@@ -45,6 +58,36 @@ const routes: Routes = [
     component: DocumentationVersionComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "platformdocs", areas: [] },
+  },
+  {
+    path: "documentation/addDocument",
+    component: AddComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "documentation/editDocument/:id",
+    component: EditComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "documentation/detailsDocument/:id",
+    component: DetailsComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "documentation/addDocument",
+    component: AddComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "documentation/editDocument/:id",
+    component: EditComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "documentation/detailsDocument/:id",
+    component: DetailsComponent,
+    canActivate: [AuthGuard]
   },
 ];
 

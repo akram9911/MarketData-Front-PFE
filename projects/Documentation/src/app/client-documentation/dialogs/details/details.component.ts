@@ -4,7 +4,7 @@ import { DocumentService } from "../../services/document.service";
 import { Document } from "../../models/document.model";
 import { MathContent } from "src/app/modules/math-jax/models/math-content.model";
 import { EditComponent } from "../edit/edit.component";
-import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { DocumentContent } from '../../models/document-content.model';
 import { Version } from '../../../documentation-version/models/version.model';
 import { version } from 'punycode';
@@ -19,6 +19,8 @@ import {
 import { AttachmentService } from '../../services/attachment.service';
 import { AuthenticationService } from 'src/app/auth/services/authentication.service';
 import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
+import { ActivatedRoute, Router } from "@angular/router";
+import { DeleteComponent } from '../delete/delete.component';
 export interface MathContents {
   latex?: string;
   mathmls?: string[];
@@ -54,23 +56,30 @@ export class DetailsComponent implements OnInit {
   currentVersion: string;
   editorLoading: boolean = true;
   isAdmin : SecurityClaim;
+  sub: any;
+  id: number;
   
   constructor(
-    public dialogRef: MatDialogRef<DetailsComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    // public dialogRef: MatDialogRef<DetailsComponent>,
+    // @Inject(MAT_DIALOG_DATA) public data: any,
     private documentService: DocumentService,
     private attachmentService: AttachmentService,
     private _dialogService: MatDialog,
     private fb: FormBuilder,
     private _snackBar: MatSnackBar,
     private _authService: AuthenticationService,
+    private route: ActivatedRoute,
+    private router: Router,
   ) { }
 
   ngOnInit() {
-    this.initTinyEditor();
-    this.getItem(this.data.element.id);
-    this.getByDocumentId(this.data.element.id);
+    this.sub = this.route.params.subscribe(params => {
+      this.id = +params['id'];
+    });
+    this.getItem(this.id);
+    this.getByDocumentId(this.id);
     this.initForm();
+    this.initTinyEditor();
   }
 
   initTinyEditor(): void {
@@ -78,12 +87,11 @@ export class DetailsComponent implements OnInit {
       external_plugins: {
         tiny_mce_wiris: environment.WIRIS_PLUGIN_PATH,
       },
-      height: 500,
+      height: 586,
       menubar: false,
       readonly : true,
-      plugins: ["export", "fullscreen" ],
-      toolbar:
-        "export | fullscreen",
+      plugins: ["export", "fullscreen" , "quickbars"],
+      toolbar: "export | fullscreen",
       file_picker_types: "file image media",
       automatic_uploads: true,
 
@@ -224,25 +232,46 @@ export class DetailsComponent implements OnInit {
         this.showNotification(err.statusText);
       });  
   }
+  
+  /**
+   * Dialog Default Callback
+   */
+  DIALOG_CALLBACK = (res: DialogResponse) => {
+    this.showNotification(res.message);
+  };
+
+  Dialog(data: any, dialog, result_callback, width = "40%", height = null) {
+    const dialogRef = this._dialogService.open(dialog, {
+      data,
+      width,
+      height,
+      autoFocus: false,
+      maxHeight: "90vh",
+      disableClose: true
+    });
+    dialogRef.afterClosed().subscribe(result_callback || this.DIALOG_CALLBACK);
+  }
 
   Edit() {
-    this.dialogRef.close({
-      status: DialogResponseStatus.EditCallback,
-      message: "Edit Signal to Main Component",
-      callbackObject: this.document,
-    });
+    console.log("clicked");
+    this.router.navigate(['documentation/editDocument/'+ this.id]);
   }
 
   Delete() {
-    this.dialogRef.close({
-      status: DialogResponseStatus.DeleteCallback,
-      message: "Edit Signal to Main Component",
-      callbackObject: this.document,
-    });
+
+    this.Dialog(
+      { title:"Delete Document" },
+      DeleteComponent,
+      (result: DialogResponse) => {
+        if (result && result.status === DialogResponseStatus.Success) {
+        this.router.navigate(['documentation/docs']);
+        }
+      }
+    );
   }
 
   onNoClick() {
-    this.dialogRef.close();
+    // this.dialogRef.close();
   }
 
   showNotification(message) {
