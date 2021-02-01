@@ -422,9 +422,7 @@ export class RatesComponent extends BasicCRUDComponent {
   }
 
   Export() {
-    if(this.selectedCurve != InternalCurveType.MoroccanBondCurve){
-      this.criteria.toggleCriteria(!this.snapInterval);
-    }
+    this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.selectedCurve === InternalCurveType.MoroccanBondCurve
         ? this.groupLabels("TransactionCurve")

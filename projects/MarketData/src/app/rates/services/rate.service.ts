@@ -425,6 +425,8 @@ export class RateService extends ApiService<IntraDay> {
       criteria.InstrumentTemplate == "EndOfDay" &&
       (criteria.SnapDateStart != null || criteria.SnapDateEnd != null);
 
+
+
     if (isIntraDaySnapTimeInterval) {
       return this._intradayService.GetIntraDayByInstrument(
         [criteria.ChainRic],
