@@ -422,6 +422,9 @@ export class RatesComponent extends BasicCRUDComponent {
   }
 
   Export() {
+    if(this.selectedCurve != InternalCurveType.MoroccanBondCurve){
+      this.criteria.toggleCriteria(!this.snapInterval);
+    }
     const fieldsList =
       this.selectedCurve === InternalCurveType.MoroccanBondCurve
         ? this.groupLabels("TransactionCurve")
@@ -445,6 +448,7 @@ export class RatesComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
+
         if (this.selectedCurve == InternalCurveType.Fixing) {
           this._rateExportService
             .GetFixingsCurvesExport(

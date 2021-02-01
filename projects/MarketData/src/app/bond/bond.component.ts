@@ -144,6 +144,7 @@ export class BondComponent extends BasicCRUDComponent {
 
 
   Export() {
+    this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
         this.criteria.InstrumentTemplate == "IntraDay"
         ? this.groupLabels("IntraDay")

@@ -1,3 +1,4 @@
+import { DatePipe } from "@angular/common";
 import { Injectable } from "@angular/core";
 import * as moment from "moment";
 import { LONGDATE, SHORTDATE } from "src/app/core/common/helpers/helpers";
@@ -17,8 +18,14 @@ export class RateExportService {
   constructor(
     private _intradayService: IntradayService,
     private _endofdayService: EndOfDayService,
-    private _transactionService: TransactionCurveService
+    private _transactionService: TransactionCurveService,
+    private datePipe : DatePipe
   ) {}
+
+  protected readonly _dateFormat: string = "yyyyMMddTHHmmss";
+  protected formatDate(d: Date): string {
+    return this.datePipe.transform(d, this._dateFormat) || "";
+  }
 
   GetFixingsCurvesExport(
     criteria: CurveSearchCriteria,
@@ -40,8 +47,8 @@ export class RateExportService {
           fieldsNameList,
           tradeDateStart: null,
           tradeDateEnd: null,
-          snapDateStart: criteria.SnapDateStart,
-          snapDateEnd: criteria.SnapDateEnd,
+          snapDateStart: this.formatDate(criteria.SnapDateStart),
+          snapDateEnd: this.formatDate(criteria.SnapDateEnd),
           maturityDateStart: null,
           maturityDateEnd: null,
         },
@@ -54,8 +61,8 @@ export class RateExportService {
           fieldsNameList,
           tradeDateStart: null,
           tradeDateEnd: null,
-          snapDateStart: criteria.SnapDateStart,
-          snapDateEnd: criteria.SnapDateEnd,
+          snapDateStart: this.formatDate(criteria.SnapDateStart),
+          snapDateEnd: this.formatDate(criteria.SnapDateEnd),
           maturityDateStart: null,
           maturityDateEnd: null,
         },
@@ -72,10 +79,10 @@ export class RateExportService {
             {
               rics: [criteria.ChainRic],
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
-              createdOnStart: moment(snapTime, "dd-MM-yyyy").toDate(),
-              createdOnEnd: snapTime.toDate(),
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
+              createdOnStart: this.formatDate(moment(snapTime, "dd-MM-yyyy").toDate()),
+              createdOnEnd: this.formatDate(snapTime.toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },
@@ -86,13 +93,13 @@ export class RateExportService {
             {
               rics: [criteria.ChainRic],
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
-              createdOnStart: criteria.DssSnapTime,
-              createdOnEnd: moment(criteria.DssSnapTime)
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
+              createdOnStart: this.formatDate(criteria.DssSnapTime),
+              createdOnEnd: this.formatDate(moment(criteria.DssSnapTime)
                 .add(1, "days")
                 .add(-1, "seconds")
-                .toDate(),
+                .toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },
@@ -103,8 +110,8 @@ export class RateExportService {
             {
               rics: [criteria.ChainRic],
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
               createdOnStart: null,
               createdOnEnd: null,
               maturityDateStart: null,
@@ -121,8 +128,8 @@ export class RateExportService {
               fieldsNameList,
               tradeDateStart: null,
               tradeDateEnd: null,
-              createdOnStart: moment(snapTime, "dd-MM-yyyy").toDate(),
-              createdOnEnd: snapTime.toDate(),
+              createdOnStart: this.formatDate(moment(snapTime, "dd-MM-yyyy").toDate()),
+              createdOnEnd: this.formatDate(snapTime.toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },
@@ -135,11 +142,11 @@ export class RateExportService {
               fieldsNameList,
               tradeDateStart: null,
               tradeDateEnd: null,
-              createdOnStart: criteria.DssSnapTime,
-              createdOnEnd: moment(criteria.DssSnapTime)
+              createdOnStart: this.formatDate(criteria.DssSnapTime),
+              createdOnEnd: this.formatDate(moment(criteria.DssSnapTime)
                 .add(1, "days")
                 .add(-1, "seconds")
-                .toDate(),
+                .toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },
@@ -150,8 +157,8 @@ export class RateExportService {
             {
               rics: [criteria.ChainRic],
               fieldsNameList,
-              tradeDateStart: moment().toDate(),
-              tradeDateEnd: moment().add(1, "days").toDate(),
+              tradeDateStart: this.formatDate(moment().toDate()),
+              tradeDateEnd: this.formatDate(moment().add(1, "days").toDate()),
               createdOnStart: null,
               createdOnEnd: null,
               maturityDateStart: null,
@@ -169,10 +176,10 @@ export class RateExportService {
             {
               rics: [criteria.ChainRic],
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
-              snapTimeStart: moment(snapTime, "dd-MM-yyyy").toDate(),
-              snapTimeEnd: snapTime.toDate(),
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
+              snapTimeStart: this.formatDate(moment(snapTime, "dd-MM-yyyy").toDate()),
+              snapTimeEnd: this.formatDate(snapTime.toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },
@@ -183,10 +190,10 @@ export class RateExportService {
             {
               rics: [criteria.ChainRic],
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
-              snapTimeStart: criteria.DssSnapTime,
-              snapTimeEnd: moment(criteria.DssSnapTime).add(1, "days").toDate(),
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
+              snapTimeStart: this.formatDate(criteria.DssSnapTime),
+              snapTimeEnd: this.formatDate(moment(criteria.DssSnapTime).add(1, "days").toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },
@@ -197,8 +204,8 @@ export class RateExportService {
             {
               rics: [criteria.ChainRic],
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
               snapTimeStart: null,
               snapTimeEnd: null,
               maturityDateStart: null,
@@ -213,8 +220,8 @@ export class RateExportService {
             {
               rics: [criteria.ChainRic],
               fieldsNameList,
-              snapTimeStart: moment(snapTime, "dd-MM-yyyy").toDate(),
-              snapTimeEnd: snapTime.toDate(),
+              snapTimeStart: this.formatDate(moment(snapTime, "dd-MM-yyyy").toDate()),
+              snapTimeEnd: this.formatDate(snapTime.toDate()),
             },
             filename
           );
@@ -223,11 +230,11 @@ export class RateExportService {
             {
               rics: [criteria.ChainRic],
               fieldsNameList,
-              snapTimeStart: criteria.DssSnapTime,
-              snapTimeEnd: moment(criteria.DssSnapTime)
+              snapTimeStart: this.formatDate(criteria.DssSnapTime),
+              snapTimeEnd: this.formatDate(moment(criteria.DssSnapTime)
                 .add(1, "days")
                 .add(-1, "seconds")
-                .toDate(),
+                .toDate()),
             },
             filename
           );
@@ -265,8 +272,8 @@ export class RateExportService {
           fieldsNameList,
           tradeDateStart: null,
           tradeDateEnd: null,
-          snapTimeStart: criteria.SnapDateStart,
-          snapTimeSEnd: criteria.SnapDateEnd,
+          snapTimeStart: this.formatDate(criteria.SnapDateStart),
+          snapTimeSEnd: this.formatDate(criteria.SnapDateEnd),
           maturityDateStart: null,
           maturityDateEnd: null,
         },
@@ -279,8 +286,8 @@ export class RateExportService {
           fieldsNameList,
           tradeDateStart: null,
           tradeDateEnd: null,
-          createdOnStart: criteria.SnapDateStart,
-          createdOnEnd: criteria.SnapDateEnd,
+          createdOnStart: this.formatDate(criteria.SnapDateStart),
+          createdOnEnd: this.formatDate(criteria.SnapDateEnd),
           maturityDateStart: null,
           maturityDateEnd: null,
         },
@@ -297,10 +304,10 @@ export class RateExportService {
             {
               rics: criteria.ChainRic,
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
-              createdOnStart: moment(snapTime, "dd-MM-yyyy").toDate(),
-              createdOnEnd: snapTime.toDate(),
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
+              createdOnStart: this.formatDate(moment(snapTime, "dd-MM-yyyy").toDate()),
+              createdOnEnd: this.formatDate(snapTime.toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },
@@ -311,13 +318,13 @@ export class RateExportService {
             {
               rics: criteria.ChainRic,
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
-              createdOnStart: criteria.DssSnapTime,
-              createdOnEnd: moment(criteria.DssSnapTime)
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
+              createdOnStart: this.formatDate(criteria.DssSnapTime),
+              createdOnEnd: this.formatDate(moment(criteria.DssSnapTime)
                 .add(1, "days")
                 .add(-1, "seconds")
-                .toDate(),
+                .toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },
@@ -328,8 +335,8 @@ export class RateExportService {
             {
               rics: criteria.ChainRic,
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
               createdOnStart: null,
               createdOnEnd: null,
               maturityDateStart: null,
@@ -346,8 +353,8 @@ export class RateExportService {
               fieldsNameList,
               tradeDateStart: null,
               tradeDateEnd: null,
-              createdOnStart: moment(snapTime, "dd-MM-yyyy").toDate(),
-              createdOnEnd: snapTime.toDate(),
+              createdOnStart: this.formatDate(moment(snapTime, "dd-MM-yyyy").toDate()),
+              createdOnEnd: this.formatDate(snapTime.toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },
@@ -360,11 +367,11 @@ export class RateExportService {
               fieldsNameList,
               tradeDateStart: null,
               tradeDateEnd: null,
-              createdOnStart: criteria.DssSnapTime,
-              createdOnEnd: moment(criteria.DssSnapTime)
+              createdOnStart: this.formatDate(criteria.DssSnapTime),
+              createdOnEnd: this.formatDate(moment(criteria.DssSnapTime)
                 .add(1, "days")
                 .add(-1, "seconds")
-                .toDate(),
+                .toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },
@@ -375,8 +382,8 @@ export class RateExportService {
             {
               rics: criteria.ChainRic,
               fieldsNameList,
-              tradeDateStart: moment().toDate(),
-              tradeDateEnd: moment().add(1, "days").toDate(),
+              tradeDateStart: this.formatDate(moment().toDate()),
+              tradeDateEnd: this.formatDate(moment().add(1, "days").toDate()),
               createdOnStart: null,
               createdOnEnd: null,
               maturityDateStart: null,
@@ -394,10 +401,10 @@ export class RateExportService {
             {
               rics: criteria.ChainRic,
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
-              snapTimeStart: moment(snapTime, "dd-MM-yyyy").toDate(),
-              snapTimeEnd: snapTime.toDate(),
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
+              snapTimeStart: this.formatDate(moment(snapTime, "dd-MM-yyyy").toDate()),
+              snapTimeEnd: this.formatDate(snapTime.toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },
@@ -408,10 +415,10 @@ export class RateExportService {
             {
               rics: criteria.ChainRic,
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
-              snapTimeStart: criteria.DssSnapTime,
-              snapTimeEnd: moment(criteria.DssSnapTime).add(1, "days").toDate(),
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
+              snapTimeStart: this.formatDate(criteria.DssSnapTime),
+              snapTimeEnd: this.formatDate(moment(criteria.DssSnapTime).add(1, "days").toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },
@@ -422,8 +429,8 @@ export class RateExportService {
             {
               rics: criteria.ChainRic,
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
               snapTimeStart: null,
               snapTimeEnd: null,
               maturityDateStart: null,
@@ -438,8 +445,8 @@ export class RateExportService {
             {
               rics: criteria.ChainRic,
               fieldsNameList,
-              snapTimeStart: moment(snapTime, "dd-MM-yyyy").toDate(),
-              snapTimeEnd: snapTime.toDate(),
+              snapTimeStart: this.formatDate(moment(snapTime, "dd-MM-yyyy").toDate()),
+              snapTimeEnd: this.formatDate(snapTime.toDate()),
             },
             filename
           );
@@ -448,11 +455,11 @@ export class RateExportService {
             {
               rics: criteria.ChainRic,
               fieldsNameList,
-              snapTimeStart: criteria.DssSnapTime,
-              snapTimeEnd: moment(criteria.DssSnapTime)
+              snapTimeStart: this.formatDate(criteria.DssSnapTime),
+              snapTimeEnd: this.formatDate(moment(criteria.DssSnapTime)
                 .add(1, "days")
                 .add(-1, "seconds")
-                .toDate(),
+                .toDate()),
             },
             filename
           );
@@ -487,8 +494,8 @@ export class RateExportService {
           fieldsNameList,
           tradeDateStart: null,
           tradeDateEnd: null,
-          SnapDateStart: criteria.SnapDateStart,
-          SnapDateEnd: criteria.SnapDateEnd,
+          SnapDateStart: this.formatDate(criteria.SnapDateStart),
+          SnapDateEnd: this.formatDate(criteria.SnapDateEnd),
           maturityDateStart: null,
           maturityDateEnd: null,
         },filename
@@ -500,8 +507,8 @@ export class RateExportService {
           fieldsNameList,
           tradeDateStart: null,
           tradeDateEnd: null,
-          SnapDateStart: criteria.SnapDateStart,
-          SnapDateEnd: criteria.SnapDateEnd,
+          SnapDateStart: this.formatDate(criteria.SnapDateStart),
+          SnapDateEnd: this.formatDate(criteria.SnapDateEnd),
           maturityDateStart: null,
           maturityDateEnd: null,
         },filename
@@ -516,10 +523,10 @@ export class RateExportService {
             {
               rics : [criteria.ChainRic],
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
-              createdOnStart: moment(snapTime, "dd-MM-yyyy").toDate(),
-              createdOnEnd: snapTime.toDate(),
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
+              createdOnStart: this.formatDate(moment(snapTime, "dd-MM-yyyy").toDate()),
+              createdOnEnd: this.formatDate(snapTime.toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },filename
@@ -529,13 +536,13 @@ export class RateExportService {
             {
               rics : [criteria.ChainRic],
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
-              createdOnStart: criteria.DssSnapTime,
-              createdOnEnd: moment(criteria.DssSnapTime)
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
+              createdOnStart: this.formatDate(criteria.DssSnapTime),
+              createdOnEnd: this.formatDate(moment(criteria.DssSnapTime)
               .add(1, "days")
               .add(-1, "seconds")
-              .toDate(),
+              .toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },filename
@@ -545,8 +552,8 @@ export class RateExportService {
             {
               rics : [criteria.ChainRic],
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
               createdOnStart: null,
               createdOnEnd:null,
               maturityDateStart: null,
@@ -562,8 +569,8 @@ export class RateExportService {
               fieldsNameList,
               tradeDateStart: null,
               tradeDateEnd: null,
-              createdOnStart: moment(snapTime, "dd-MM-yyyy").toDate(),
-              createdOnEnd:snapTime.toDate(),
+              createdOnStart: this.formatDate(moment(snapTime, "dd-MM-yyyy").toDate()),
+              createdOnEnd: this.formatDate(snapTime.toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },filename
@@ -575,11 +582,11 @@ export class RateExportService {
               fieldsNameList,
               tradeDateStart: null,
               tradeDateEnd: null,
-              createdOnStart: criteria.DssSnapTime,
-              createdOnEnd: moment(criteria.DssSnapTime)
+              createdOnStart: this.formatDate(criteria.DssSnapTime),
+              createdOnEnd: this.formatDate(moment(criteria.DssSnapTime)
               .add(1, "days")
               .add(-1, "seconds")
-              .toDate(),
+              .toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },filename
@@ -589,8 +596,8 @@ export class RateExportService {
             {
               rics : [criteria.ChainRic],
               fieldsNameList,
-              tradeDateStart: moment().toDate(),
-              tradeDateEnd: moment().add(1, "days").toDate(),
+              tradeDateStart: this.formatDate(moment().toDate()),
+              tradeDateEnd: this.formatDate(moment().add(1, "days").toDate()),
               createdOnStart: null,
               createdOnEnd: null,
               maturityDateStart: null,
@@ -606,10 +613,10 @@ export class RateExportService {
             {
               rics: [criteria.ChainRic],
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
               SnapDateStart: null,
-              SnapDateEnd: snapTime.toDate(),
+              SnapDateEnd: this.formatDate(snapTime.toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },filename
@@ -619,13 +626,13 @@ export class RateExportService {
             {
               rics: [criteria.ChainRic],
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
-              SnapDateStart: criteria.DssSnapTime,
-              SnapDateEnd: moment(criteria.DssSnapTime)
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
+              SnapDateStart: this.formatDate(criteria.DssSnapTime),
+              SnapDateEnd: this.formatDate(moment(criteria.DssSnapTime)
               .add(1, "days")
               .add(-1, "seconds")
-              .toDate(),
+              .toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },filename
@@ -635,8 +642,8 @@ export class RateExportService {
             {
               rics: [criteria.ChainRic],
               fieldsNameList,
-              tradeDateStart: criteria.TradeDate,
-              tradeDateEnd: criteria.TradeDate,
+              tradeDateStart: this.formatDate(criteria.TradeDate),
+              tradeDateEnd: this.formatDate(criteria.TradeDate),
               SnapDateStart: null,
               SnapDateEnd: null,
               maturityDateStart: null,
@@ -652,8 +659,8 @@ export class RateExportService {
               fieldsNameList,
               tradeDateStart: null,
               tradeDateEnd: null,
-              SnapDateStart: moment(snapTime, "dd-MM-yyyy").toDate(),
-              SnapDateEnd: snapTime.toDate(),
+              SnapDateStart: this.formatDate(moment(snapTime, "dd-MM-yyyy").toDate()),
+              SnapDateEnd: this.formatDate(snapTime.toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },filename
@@ -665,11 +672,11 @@ export class RateExportService {
               fieldsNameList,
               tradeDateStart: null,
               tradeDateEnd: null,
-              SnapDateStart: criteria.DssSnapTime,
-              SnapDateEnd: moment(criteria.DssSnapTime)
+              SnapDateStart: this.formatDate(criteria.DssSnapTime),
+              SnapDateEnd: this.formatDate(moment(criteria.DssSnapTime)
               .add(1, "days")
               .add(-1, "seconds")
-              .toDate(),
+              .toDate()),
               maturityDateStart: null,
               maturityDateEnd: null,
             },filename
@@ -693,8 +700,8 @@ export class RateExportService {
       return this._transactionService.SearchDownload(
         {
           fieldsNameList,
-          tradeDateStart : LONGDATE(criteria.TradeDate),
-          tradeDateEnd : LONGDATE(moment(criteria.TradeDate)
+          tradeDateStart : this.formatDate(criteria.TradeDate),
+          tradeDateEnd : this.formatDate(moment(criteria.TradeDate)
             .add(23, "hours")
             .add(59, "minutes")
             .add(59, "seconds")
@@ -710,8 +717,8 @@ export class RateExportService {
       return this._transactionService.GetLastCreatedDownload(
         {
           fieldsNameList,
-          createdOnStart: LONGDATE(criteria.CreatedOn),
-          createdOnEnd: LONGDATE(moment(criteria.CreatedOn)
+          createdOnStart: this.formatDate(criteria.CreatedOn),
+          createdOnEnd: this.formatDate(moment(criteria.CreatedOn)
           .add(23, "hours")
           .add(59, "minutes")
           .add(59, "seconds")
@@ -726,8 +733,8 @@ export class RateExportService {
       return this._transactionService.SearchDownload(
         {
           fieldsNameList,
-          tradeDateStart :  LONGDATE(criteria.TradeDateStart),
-          tradeDateEnd : LONGDATE(criteria.TradeDateEnd),
+          tradeDateStart :  this.formatDate(criteria.TradeDateStart),
+          tradeDateEnd : this.formatDate(criteria.TradeDateEnd),
           createdOnStart: null,
           createdOnEnd: null,
           maturityDateStart: null,

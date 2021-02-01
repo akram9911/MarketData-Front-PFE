@@ -57,7 +57,7 @@ export class BasicFactoryService {
         return new CurrenciesService(this.http, this.datePipe);
       case BasicTypes.DealStatus:
         return new DealStatusService(this.http, this.datePipe);
-      case BasicTypes.DealStatus:
+      case BasicTypes.DealType:
         return new DealTypeService(this.http, this.datePipe);
       case BasicTypes.FloatingRate:
         return new FloatingRateService(this.http, this.datePipe);
