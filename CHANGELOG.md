@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.1.0](https://dev.azure.com///compare/v3.0.2...v3.1.0) (2021-02-01)
+
+
+### Features
+
+* **pricing:** dynamic labels for export ([6366911](https://dev.azure.com///commit/63669110106c8a636ae519dcf7babb5a11bb1243))
+
 ### [3.0.2](https://dev.azure.com///compare/v3.0.1...v3.0.2) (2021-01-19)
 
 ### [3.0.1](https://dev.azure.com///compare/v3.0.0...v3.0.1) (2021-01-04)
