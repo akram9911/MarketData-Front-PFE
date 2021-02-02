@@ -42,6 +42,8 @@ import { ProfileComponent } from './profile/profile.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { DeploymentEnvironmentComponent } from './deployment-environment/deployment-environment.component';
 import { AddComponent as EnvAdd } from "./deployment-environment/dialogs/add/add.component";
+import { EditComponent } from './deployment-environment/dialogs/edit/edit.component';
+import { DetailsComponent } from './deployment-environment/dialogs/details/details.component';
 
 
 @NgModule({
@@ -78,7 +80,9 @@ import { AddComponent as EnvAdd } from "./deployment-environment/dialogs/add/add
     ProfileComponent,
     ResetPasswordComponent,
     DeploymentEnvironmentComponent,
-    EnvAdd
+    EnvAdd,
+    EditComponent,
+    DetailsComponent
   ],
   imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

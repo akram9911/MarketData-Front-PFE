@@ -2,6 +2,7 @@ import { Component, Inject, OnInit } from "@angular/core";
 import { FormArray, FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import { forkJoin, Observable } from "rxjs";
 import {
   DialogResponse,
   DialogResponseStatus,
@@ -11,8 +12,7 @@ import { ClaimProjectService } from "../../../claims/services/claim.service";
 import { DeploymentEnvironmentService } from "../../services/deployment-environment.service";
 import { PlatformEnvironmentEndpointService } from "../../services/platform-environment-endpoint.service";
 
-
-const URLREGEX = '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?';
+const URLREGEX = "(http?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?";
 
 @Component({
   selector: "app-add",
@@ -35,7 +35,7 @@ export class AddComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.fillLists()
+    this.fillLists();
     this.initForm();
   }
 
@@ -45,8 +45,6 @@ export class AddComponent implements OnInit {
     });
   }
 
-
-
   initForm(): void {
     this.addForm = this.fb.group({
       Name: ["", [Validators.required, ServerValidation]],
@@ -55,28 +53,42 @@ export class AddComponent implements OnInit {
     });
   }
 
-  createPlatformEndpoint( ): any {
+  createPlatformEndpoint(): any {
     return this.fb.group({
-      UrlEndPoint: ["", [Validators.required, Validators.pattern(URLREGEX)]],
+      UrlEndPoint: ["", [Validators.required]],
       ProjectId: [, [Validators.required, ServerValidation]],
     });
   }
 
   addPlatformEndpoint(): void {
-    (this.addForm.get('Endpoints') as FormArray).push(this.createPlatformEndpoint())
+    (this.addForm.get("Endpoints") as FormArray).push(
+      this.createPlatformEndpoint()
+    );
   }
-  DeletePlatforlEndpoint(i){
-    (this.addForm.get('Endpoints') as FormArray).removeAt(i)
+  DeletePlatforlEndpoint(i) {
+    (this.addForm.get("Endpoints") as FormArray).removeAt(i);
   }
 
   submit() {
     if (this.addForm.valid) {
       this.envService.Add(this.addForm.value).subscribe(
         (res) => {
-          this.dialogRef.close({
-            message: "Config has been successfully added !",
-            status: DialogResponseStatus.Success,
-          } as DialogResponse);
+          let obs: Observable<any>[] = [];
+          this.addForm.value.Endpoints.forEach((element) => {
+            obs.push(
+              this.platformService.Add({
+                PlatformEnvironmentId: res.Id,
+                UrlEndPoint: element.UrlEndPoint,
+                ProjectId: element.ProjectId,
+              })
+            );
+          });
+
+          forkJoin(obs).subscribe((res) => {
+            this.dialogRef.close({
+              status: DialogResponseStatus.Success,
+            } as DialogResponse);
+          });
         },
         (err) => {
           this.errors = err;

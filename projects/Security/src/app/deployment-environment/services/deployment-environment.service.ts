@@ -19,6 +19,10 @@ export class DeploymentEnvironmentService extends ApiService<DeploymentEnvironme
     return this.getAnyList("/DeploymentEnvironment");
   }
 
+  public GetById(id) : Observable<DeploymentEnvironment>{
+    return this.get(`/DeploymentEnvironment/${id}/3`)
+  }
+
   public Add(model: any): Observable<DeploymentEnvironment> {
     return this.post("/DeploymentEnvironment", model);
   }
