@@ -37,11 +37,6 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
-    path: "documentation",
-    component: HomeComponent,
-    canActivate: [AuthGuard]
-  },
-  {
     path: "documentation/categories",
     component: DocumentationCategoriesComponent,
     canActivate: [AuthGuard, ClaimGuard],

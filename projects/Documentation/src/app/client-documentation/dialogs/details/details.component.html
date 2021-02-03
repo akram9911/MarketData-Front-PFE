@@ -1,7 +1,10 @@
 <mat-spinner *ngIf="document == null" style="margin: 10px auto;"> </mat-spinner>
-
-<div *ngIf="document != null">
-  <mat-toolbar class="head-banner-controls fixHightHeader">
+<mat-toolbar class="head-banner fixHightHeader">
+  <h3>Details Document</h3>
+  <span class="spacer"></span>
+</mat-toolbar>
+<div *ngIf="document != null" class="mat-elevation-z8 table-area">
+  <mat-toolbar class="fixHightHeader">
     <h1 >
       <button mat-icon-button *ngIf="isAdmin" [matMenuTriggerFor]="documentActions" class="actions-menu">
         <mat-icon>more_vert</mat-icon>
@@ -40,13 +43,18 @@
                     <mat-icon>local_offer</mat-icon> {{ tag.Name }}
                   </button>
                 </p>
-                <p><u> Current Version</u><b> : {{currentVersion}} </b></p>
-                <p><u>Created By</u><b> : {{document.CreatedBy}}</b></p>
-                <p><u>Last updated by</u><b> : {{document.ModifiedBy}}</b> </p>
+                <div class="col-12 labelDisposition">
+                  <div class="col-4">
+                    <p><u> Current Version</u><b> : {{currentVersion}} </b></p></div>
+                  <div class="col-4">
+                    <p><u>Created By</u><b> : {{document.CreatedBy}}</b></p></div>
+                  <div class="col-4">
+                    <p><u>Last updated by</u><b> : {{document.ModifiedBy}}</b> </p></div>
+                </div>
               </div>
             </div>
             <div class="col-4" *ngIf="document && document.ParentID">
-              <mat-form-field color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline" class="elementPositioUp">
                 <mat-label>Select document version :</mat-label>
                 <mat-select>
                   <mat-option *ngFor="let item of versiontList" [value]="item.Id" (click)="getBy(document.Id,item.Id)">

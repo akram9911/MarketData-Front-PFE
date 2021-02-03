@@ -87,7 +87,7 @@ export class DetailsComponent implements OnInit {
       external_plugins: {
         tiny_mce_wiris: environment.WIRIS_PLUGIN_PATH,
       },
-      height: 586,
+      height: 800,
       menubar: false,
       readonly : true,
       plugins: ["export", "fullscreen" , "quickbars"],

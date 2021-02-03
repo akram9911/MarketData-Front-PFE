@@ -59,7 +59,7 @@ import {
 } from "file-saver";
 import { AttachmentService } from '../../services/attachment.service';
 import { Resources } from '../../../helpers/resources';
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 
 declare let tinymce: any;
 
@@ -118,10 +118,10 @@ export class EditComponent implements OnInit {
     private _title: Title,
     private attachmentService: AttachmentService,
     private route: ActivatedRoute,
+    private router: Router,
   ) {
     this.sub = this.route.params.subscribe(params => {
       this.id = +params['id'];
-      console.log("iddddd", this.id);
     });
     // super(dialog, _sss, _title, _snackBar);
   }
@@ -460,20 +460,19 @@ export class EditComponent implements OnInit {
                                           .Add(formData, resultContent.Id
                                           ).pipe(takeUntil(this._destroyed$))
                                           .subscribe(
-                                            (atts) => {
-                                              // this.dialogRef.close();
+                                            (atts) => { 
                                               this.showNotification(Resources.resources.successUpdated);
+                                              this.router.navigate(['documentation/docs']);
                                             },
                                             (err) => {
-                                              this.errors = err;
-                                              // this.dialogRef.close();
+                                              this.errors = err; 
                                               this.showNotification("Error");
                                             });
                                       });
                                     }
-                                    else {
-                                      // this.dialogRef.close();
+                                    else { 
                                       this.showNotification(Resources.resources.successUpdatedWhitoutFile);
+                                      this.router.navigate(['documentation/docs']);
                                     }
                                   },
                                   (err) => {
@@ -483,14 +482,13 @@ export class EditComponent implements OnInit {
                                   });
                             },
                             (err) => {
-                              this.errors = err;
-                              // this.dialogRef.close();
+                              this.errors = err; 
                               this.showNotification(Resources.resources.errorWhenUpdatingDocument);
                             }
                           );
-                        }
-                        // this.dialogRef.close();
+                        } 
                         this.showNotification(Resources.resources.successUpdatedWhitoutFile);
+                        this.router.navigate(['documentation/docs']);
                       },
                       (err) => {
                         console.log(err);
@@ -538,13 +536,12 @@ export class EditComponent implements OnInit {
                                           .Add(formData, resultContent.Id
                                           ).pipe(takeUntil(this._destroyed$))
                                           .subscribe(
-                                            (atts) => {
-                                              // this.dialogRef.close();
+                                            (atts) => { 
                                               this.showNotification(Resources.resources.successUpdated);
+                                              this.router.navigate(['documentation/docs']);
                                             },
                                             (err) => {
-                                              this.errors = err;
-                                              // this.dialogRef.close();
+                                              this.errors = err; 
                                               this.showNotification("Error");
                                             });
                                       });
@@ -552,6 +549,7 @@ export class EditComponent implements OnInit {
                                     else {
                                       // this.dialogRef.close();
                                       this.showNotification(Resources.resources.successUpdatedWhitoutFile);
+                                      this.router.navigate(['documentation/docs']);
                                     }
                                   },
                                   (err) => {
@@ -561,15 +559,14 @@ export class EditComponent implements OnInit {
                                   });
                             },
                             (err) => {
-                              this.errors = err;
-                              // this.dialogRef.close();
+                              this.errors = err; 
                               this.showNotification(Resources.resources.errorWhenUpdatingDocument);
                             }
                           );
                         }
-                        
-                        // this.dialogRef.close();
+                         
                         this.showNotification(Resources.resources.successUpdatedWhitoutFile);
+                        this.router.navigate(['documentation/docs']);
                       },
                       (err) => {
                         console.log(err);

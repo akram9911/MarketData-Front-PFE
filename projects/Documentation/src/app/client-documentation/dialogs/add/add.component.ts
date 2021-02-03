@@ -56,6 +56,7 @@ import { Title } from '@angular/platform-browser';
 import { Resources } from '../../../helpers/resources';
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
+import { Router } from "@angular/router";
 
 declare let tinymce: any;
 
@@ -117,6 +118,7 @@ export class AddComponent implements OnInit {
     private _title: Title,
     private _snackBar: MatSnackBar,
     private _authService: AuthenticationService,
+    private router: Router,
   ) {
     // super(dialog, _sss, _title, _snackBar);
   }
@@ -409,24 +411,17 @@ export class AddComponent implements OnInit {
                               ).pipe(takeUntil(this._destroyed$))
                               .subscribe(
                                 (atts) => {
-                                  // this.dialogRef.close({
-                                  //   status: DialogResponseStatus.Success, message: "Elément créé avec succès !",
-                                  //   id: resAdd.CategoryID, resultObject: resAdd
-                                  // });
                                   this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
+                                  this.router.navigate(['documentation/docs']);
                                 },
                                 (err) => {
                                   this.errors = err;
-                                  // this.dialogRef.close();
                                   this.showNotification("Error");
                                 });
                           });
                         }
-                        // this.dialogRef.close({
-                        //   status: DialogResponseStatus.Success, message: "Elément créé avec succès !",
-                        //   id: resAdd.CategoryID, resultObject: resAdd
-                        // });
                         this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
+                        this.router.navigate(['documentation/docs']);
                       },
                       (err) => {
                         this.errors = err;
@@ -474,24 +469,17 @@ export class AddComponent implements OnInit {
                                   ).pipe(takeUntil(this._destroyed$))
                                   .subscribe(
                                     (atts) => {
-                                      // this.dialogRef.close({
-                                      //   status: DialogResponseStatus.Success, message: "Elément créé avec succès !",
-                                      //   id: resAdd.CategoryID, resultObject: resAdd
-                                      // });
                                       this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
+                                      this.router.navigate(['documentation/docs']);
                                     },
                                     (err) => {
                                       this.errors = err;
-                                      // this.dialogRef.close();
                                       this.showNotification("Error");
                                     });
                               });
                             } 
-                            // this.dialogRef.close({
-                            //   status: DialogResponseStatus.Success, message: "Elément créé avec succès !",
-                            //   id: resAdd.CategoryID, resultObject: resAdd
-                            // });
                             this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
+                            this.router.navigate(['documentation/docs']);
                           },
                           (err) => {
                             this.errors = err;
