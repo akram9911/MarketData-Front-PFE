@@ -9,13 +9,14 @@ import * as Routes from "../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { CorporateActionSearchCriteria } from "../models/search/corporate-action-search-criteria.model";
 import { CorporateActionDto } from "../models/corporate-action-dto.model";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class CorporateActionService extends ApiService<CorporateAction> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.REFERENTIAL_API_URL;
   }
 

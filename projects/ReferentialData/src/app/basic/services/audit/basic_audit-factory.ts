@@ -24,11 +24,12 @@ import {
   OptionStyleAuditService,
   SettlementAuditService,
   QuotationModeAuditService,
-  AssetClassAuditService
+  AssetClassAuditService,
+  StockExchangeAuditService,
 } from "./basic-audit.service";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class BasicAuditServiceFactory {
   constructor(protected http: HttpClient, protected datePipe: DatePipe) {}
@@ -79,6 +80,8 @@ export class BasicAuditServiceFactory {
         return new SettlementAuditService(this.http);
       case BasicTypes.QuotationModes:
         return new QuotationModeAuditService(this.http);
+      case BasicTypes.StockExchange:
+        return new StockExchangeAuditService(this.http);
       default:
         return null;
     }
@@ -89,47 +92,49 @@ export class BasicAuditServiceFactory {
       case BasicTypes.Calendar:
         return "CalendarAuditID";
       case BasicTypes.DateRolling:
-        return "DateRollingAuditID"
+        return "DateRollingAuditID";
       case BasicTypes.DayCount:
-        return "DayCountAuditID"
+        return "DayCountAuditID";
       case BasicTypes.DayType:
-        return "DayTypeAuditID"
+        return "DayTypeAuditID";
       case BasicTypes.Frequency:
-        return "FrequencyAuditID"
+        return "FrequencyAuditID";
       case BasicTypes.AssetClasses:
-        return "AssetClassAuditID"
+        return "AssetClassAuditID";
       case BasicTypes.BondSubClass:
-        return "BondSubClassAuditID"
+        return "BondSubClassAuditID";
       case BasicTypes.Forms:
-        return "FormAuditID"
+        return "FormAuditID";
       case BasicTypes.EquityClasses:
-        return "EquityClassAuditID"
+        return "EquityClassAuditID";
       case BasicTypes.EquityTypes:
-        return "EquityTypeAuditID"
+        return "EquityTypeAuditID";
       case BasicTypes.Countries:
-        return "CountryAuditID"
+        return "CountryAuditID";
       case BasicTypes.Currencies:
-        return "CurrencyAuditID"
+        return "CurrencyAuditID";
       case BasicTypes.Sectors:
-        return "SectorAuditID"
+        return "SectorAuditID";
       case BasicTypes.Seniorities:
-        return "SeniorityAuditID"
+        return "SeniorityAuditID";
       case BasicTypes.Indexations:
-        return "IndexationAuditID"
+        return "IndexationAuditID";
       case BasicTypes.Modes:
-        return "ModeAuditID"
+        return "ModeAuditID";
       case BasicTypes.AmortizationModes:
-        return "AmortizationModeAuditID"
+        return "AmortizationModeAuditID";
       case BasicTypes.CorpActionTypes:
-        return "CorpActionTypeAuditID"
+        return "CorpActionTypeAuditID";
       case BasicTypes.SwiftCodes:
-        return "SwiftCodeAuditID"
+        return "SwiftCodeAuditID";
       case BasicTypes.OptionStyles:
-        return "OptionStyleAuditID"
+        return "OptionStyleAuditID";
       case BasicTypes.Settlements:
-        return "SettlementAuditID"
+        return "SettlementAuditID";
       case BasicTypes.QuotationModes:
-        return "QuotationModeAuditID"
+        return "QuotationModeAuditID";
+      case BasicTypes.StockExchange:
+        return "StockExchangeAuditID";
       default:
         return null;
     }

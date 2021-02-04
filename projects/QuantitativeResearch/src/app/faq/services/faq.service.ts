@@ -6,37 +6,38 @@ import { DatePipe } from '@angular/common';
 import { Observable } from 'rxjs';
 import * as Routes from "src/app/core/common/routes";
 import { Faq } from '../models/faq.model';
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class FaqService extends ApiService<Faq>{
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.QR_API_URL;
   }
 
     public GetById(id: number): Observable<Faq> {
       return super.get(Routes.api_faqs_prefix + id);
     }
-  
+
     public GetAll(): Observable<Faq[]> {
       return super.getList(Routes.api_faqs_prefix);
     }
-  
+
     public Add(element: Faq): Observable<Faq> {
       return this.post(Routes.api_faqs_prefix, element);
     }
-  
+
     public Update(id: number, element: Faq): Observable<any> {
       return this.put(Routes.api_faqs_prefix + id, element);
     }
-  
+
     public Delete(id: number): Observable<any> {
       return this.delete(Routes.api_faqs_prefix + id);
     }
-  
+
     public GetPagedList(
       pageNo: number,
       pageSize: number
@@ -45,7 +46,7 @@ export class FaqService extends ApiService<Faq>{
         Routes.api_faqs_prefix + "?pageNo=" + pageNo + "&pageSize=" + pageSize
       );
     }
-  
+
     public Count(): Observable<number> {
       return super.count(Routes.api_faqs_prefix + Routes.api_count_suffix);
     }

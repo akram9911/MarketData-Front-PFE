@@ -8,13 +8,14 @@ import * as Routes from "../../helpers/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { environment } from 'src/environments/environment';
 import { FundingCurveSearchCriteria } from '../models/search/fundingcurve-search-criteria.model';
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: "root"
 })
 export class FundingCurveAEDService extends ApiService<FundingCurveAED> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.PRICING_URL
 
   }

@@ -13,13 +13,14 @@ import {
   RepoSeedDto,
   SwapSeedDto,
 } from "../models/seed-dto.model";
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: "root",
 })
 export class SeedService extends ApiService<any> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.DEALS_API_URL;
   }
 

@@ -6,13 +6,14 @@ import { ApiService } from "src/app/core/services/api.service";
 import { environment } from "src/environments/environment";
 import { BondPricingSearchCriteria } from "../models/bond-pricer-criteria.model";
 import { BondPricing } from "../models/bond-pricing.model";
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: "root",
 })
 export class PricerService extends ApiService<any> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.QUANTHUB_API_URL;
   }
 

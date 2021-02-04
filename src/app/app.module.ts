@@ -1,7 +1,7 @@
 import { SolutionsSharedModule } from './../../projects/Solutions/src/app/app.module';
 import { AnalyticsSharedModule } from './../../projects/Analytics/src/app/app.module';
 import { BrowserModule } from "@angular/platform-browser";
-import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA, APP_INITIALIZER } from "@angular/core";
 
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
@@ -34,6 +34,7 @@ import { EditorModule } from '@tinymce/tinymce-angular';
 import { DocumentationSharedModule } from 'projects/Documentation/src/app/app.module';
 import { MainModule } from './modules/main/main.module';
 import { AuthModule } from './auth/auth.module';
+import { EnvService } from './core/services/settings/env.service';
 
 
 @NgModule({
@@ -73,6 +74,12 @@ import { AuthModule } from './auth/auth.module';
     {
       provide: HTTP_INTERCEPTORS,
       useClass: ErrorInterceptor,
+      multi: true
+    },
+    {
+      provide : APP_INITIALIZER,
+      useFactory: (setting: EnvService) => function() {return setting.getSetting()},
+      deps: [EnvService],
       multi: true
     },
     { provide: MAT_SNACK_BAR_DATA, useValue: {} },

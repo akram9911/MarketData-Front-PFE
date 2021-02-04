@@ -8,14 +8,15 @@ import { ApiService } from 'src/app/core/services/api.service';
 import { RequiredFields } from '../models/required-fields.model';
 import { Observable } from 'rxjs';
 import { RequiredFieldsDto } from '../models/required-field-dto.model';
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RequiredFieldsService extends ApiService<RequiredFields> {
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.REFERENTIAL_API_URL;
   }
 

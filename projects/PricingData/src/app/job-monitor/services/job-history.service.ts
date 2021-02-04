@@ -8,6 +8,7 @@ import * as Routes from "../../helpers/routes";
 import { Observable } from "rxjs";
 import { PricingDataJobHistorySearchCriteria } from "../models/pricing-data-job-history-criteria.model";
 import { environment } from 'src/environments/environment';
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: "root"
@@ -15,8 +16,8 @@ import { environment } from 'src/environments/environment';
 export class PricingDataJobHistoryService extends ApiService<
   PricingDataJobHistory
 > {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.PRICING_URL;
   }
 

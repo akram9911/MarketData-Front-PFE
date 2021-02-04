@@ -9,14 +9,14 @@ import {  Attachment } from '../models/attachment.model';
 import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../helpers/routes";
 import * as FileSaver from 'file-saver';
-
+import { EnvService } from "src/app/core/services/settings/env.service";
 @Injectable({
   providedIn: 'root'
 })
 export class AttachmentService extends ApiService<Attachment>  {
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.DOCUMENTATION_API_URL;
   }
 

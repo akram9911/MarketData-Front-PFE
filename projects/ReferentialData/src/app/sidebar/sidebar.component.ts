@@ -9,7 +9,7 @@ import { MenuNode } from "src/app/core/ui/models/tree.model";
       [dataSource]="TREE_DATA"
       title="Referential Data"
     ></app-cmd-sidebar>
-  `
+  `,
 })
 export class SidebarComponent {
   sidebar = "ref-data-sidebar";
@@ -21,7 +21,7 @@ export class SidebarComponent {
       children: [],
       active: true,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
     },
     {
       name: "Bonds",
@@ -30,7 +30,7 @@ export class SidebarComponent {
       children: [],
       active: true,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
     },
     {
       name: "Equities",
@@ -39,7 +39,7 @@ export class SidebarComponent {
       children: [],
       active: true,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
     },
     {
       name: "Corporate Actions",
@@ -48,7 +48,7 @@ export class SidebarComponent {
       children: [],
       active: true,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
     },
     {
       name: "Entities",
@@ -57,7 +57,7 @@ export class SidebarComponent {
       children: [],
       active: true,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
     },
     {
       name: "Conventions",
@@ -70,7 +70,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Frequencies",
@@ -78,7 +78,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Date Rollings",
@@ -86,7 +86,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Day Counts",
@@ -94,7 +94,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Day Types",
@@ -102,12 +102,12 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
-        }
+          ext: false,
+        },
       ],
       active: true,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
     },
     {
       name: "Common",
@@ -120,7 +120,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Bond Sub Classes",
@@ -128,7 +128,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Forms",
@@ -136,7 +136,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Equity Classes",
@@ -144,7 +144,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Equity Types",
@@ -152,7 +152,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Countries",
@@ -160,7 +160,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Currencies",
@@ -168,7 +168,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Sectors",
@@ -176,7 +176,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Seniorities",
@@ -184,7 +184,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Indexations",
@@ -192,7 +192,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Modes",
@@ -200,7 +200,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Amortization Modes",
@@ -208,7 +208,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "CorpAction Types",
@@ -216,7 +216,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Swift Codes",
@@ -224,7 +224,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Option Styles",
@@ -232,7 +232,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Settlements",
@@ -240,7 +240,7 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Quotation Modes",
@@ -248,14 +248,21 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
-        }
+          ext: false,
+        },
+        {
+          name: "Stock Exchanges",
+          route: "ref-data/basic/" + BasicTypes.StockExchange,
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+        },
       ],
       active: true,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
     },
-
     {
       name: "Configuration",
       route: "ref-data",
@@ -267,15 +274,26 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
+      ],
+      active: true,
+      sidebar: this.sidebar,
+      ext: false,
+    },
+
+    {
+      name: "Administration",
+      route: "ref-data/import",
+      icon: "cloud_upload",
+      children: [
         {
           name: "Default Values",
           route: "ref-data/configuration/default-values",
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
         },
         {
           name: "Required Fields (CorpActions)",
@@ -283,38 +301,39 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
-        },{
+          ext: false,
+        },
+        {
           name: "Mock Data",
           route: "ref-data/seed",
           icon: "cloud_download",
           children: [],
           active: true,
           sidebar: this.sidebar,
-          ext: false
-        }
-        ,{
+          ext: false,
+        },
+        {
           name: "Label Configuration",
           route: "ref-data/label-config",
           icon: "cloud_download",
           children: [],
           active: true,
           sidebar: this.sidebar,
-          ext: false
-        }
+          ext: false,
+        },
+        {
+          name: "Import Data",
+          route: "ref-data/import",
+          icon: "cloud_upload",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+        },
       ],
       active: true,
       sidebar: this.sidebar,
-      ext: false
-    },
-    {
-      name: "Import Data",
-      route: "ref-data/import",
-      icon: "cloud_upload",
-      children: [],
-      active: true,
-      sidebar: this.sidebar,
-      ext: false
+      ext: false,
     },
     {
       name: "System Dashboard",
@@ -323,7 +342,7 @@ export class SidebarComponent {
       children: [],
       active: true,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
     },
     {
       name: "FAQ",
@@ -332,8 +351,8 @@ export class SidebarComponent {
       children: [],
       active: true,
       sidebar: this.sidebar,
-      ext: false
-    }
+      ext: false,
+    },
   ];
 
   constructor() {}

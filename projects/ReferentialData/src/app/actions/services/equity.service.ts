@@ -9,13 +9,14 @@ import * as Routes from "../../common/routes";
 import * as CommonRoutes from "../../../../../../src/app/core/common/routes";
 import { EquitySearchCriteria } from "../models/search/equity-search-criteria.model";
 import { EquityDto } from "../models/search/equity-dto.model";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class EquityService extends ApiService<Equity> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.REFERENTIAL_API_URL;
   }
 

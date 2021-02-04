@@ -5,14 +5,15 @@ import { ApiService } from 'src/app/core/services/api.service';
 import { environment } from 'src/environments/environment';
 import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../helpers/routes";
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CurveService extends ApiService<any> {
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.PRICING_URL
   }
 

@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from 'src/app/core/services/api.service';
+import { EnvService } from 'src/app/core/services/settings/env.service';
 import { BaseModel } from '../models/label-config.model';
 
 @Injectable({
@@ -10,8 +11,8 @@ import { BaseModel } from '../models/label-config.model';
 })
 export class BaseModelService extends ApiService<BaseModel>{
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
   }
 
   public GetAll(path: string): Observable<BaseModel[]> {

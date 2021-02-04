@@ -26,7 +26,8 @@ import {
   EquityTypeAudit,
   CorpActionTypeAudit,
   SwiftCodeAudit,
-  QuotationModeAudit
+  QuotationModeAudit,
+  StockExchangeAudit
 } from "../../../common/models/common-models.model";
 import { environment } from 'src/environments/environment';
 
@@ -204,5 +205,12 @@ export class QuotationModeAuditService extends BasicAuditService<QuotationModeAu
   constructor(protected http: HttpClient) {
     super(http);
     this.class_endpoint = Routes.api_quotation_modes_prefix;
+  }
+}
+
+export class StockExchangeAuditService extends BasicAuditService<StockExchangeAudit> {
+  constructor(protected http: HttpClient) {
+    super(http);
+    this.class_endpoint = Routes.api_stock_exchange_prefix;
   }
 }

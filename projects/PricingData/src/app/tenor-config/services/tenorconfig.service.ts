@@ -7,13 +7,14 @@ import { ApiService } from "src/app/core/services/api.service";
 import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../helpers/routes";
 import { environment } from 'src/environments/environment';
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: "root"
 })
 export class TenorConfigService extends ApiService<TenorConfig> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.PRICING_URL
 
   }

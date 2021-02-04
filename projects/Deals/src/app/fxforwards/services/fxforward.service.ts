@@ -8,14 +8,15 @@ import { Observable } from 'rxjs';
 import * as Routes from '../../common/routes'
 import * as CommonRoutes from 'src/app/core/common/routes'
 import { fxforwardCriteria } from '../models/fxforwardCriteria.model';
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class FxForwardService extends ApiService<FxForward> {
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.DEALS_API_URL;
   }
 

@@ -6,13 +6,14 @@ import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
 import { HttpResponse, HttpClient } from "@angular/common/http";
 import * as Routes from "src/app/core/common/routes";
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: "root"
 })
 export class StatusService extends ApiService<Status> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.QR_API_URL;
   }
 

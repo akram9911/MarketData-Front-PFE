@@ -12,13 +12,13 @@ import { DocumentContent } from '../models/document-content.model';
 import { VersionDto } from '../../documentation-version/models/version-dto.model';
 import { Version } from '../../documentation-version/models/version.model';
 import { DocumentContentDto } from '../models/document-content-dto.model';
-
+import { EnvService } from "src/app/core/services/settings/env.service";
 @Injectable({
   providedIn: "root",
 })
 export class DocumentService extends ApiService<Document> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.DOCUMENTATION_API_URL;
   }
 

@@ -10,18 +10,19 @@ import { BasicModel } from "../../common/models/basic-model.model";
 import {
   Guarantor,
   Issuer,
-  CentralizingAgent
+  CentralizingAgent,
 } from "../../common/models/common-models.model";
-
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 export class EntityService<T> extends ApiService<T> {
   endpoint: string = "";
   constructor(
+    protected env: EnvService,
     protected http: HttpClient,
     protected datePipe: DatePipe,
     endpoint: string
   ) {
-    super(http, datePipe);
+    super(http, datePipe, env);
     this.api_url = environment.REFERENTIAL_API_URL;
     this.endpoint = endpoint;
   }
@@ -51,47 +52,44 @@ export class EntityService<T> extends ApiService<T> {
     return super.delete(this.endpoint + id);
   }
 
-  public Update(
-    id: number,
-    model: BasicModel,
-  ): Observable<any> {
+  public Update(id: number, model: BasicModel): Observable<any> {
     return super.put(this.endpoint + id, model);
   }
 }
 
-
-
-
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class IssuerService extends EntityService<Issuer> {
   constructor(
     protected http: HttpClient,
-    protected datePipe: DatePipe
+    protected datePipe: DatePipe,
+    protected env: EnvService
   ) {
-    super(http, datePipe,Routes.api_issuer_prefix);
+    super(env, http, datePipe, Routes.api_issuer_prefix);
   }
 }
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class GuarantorService extends EntityService<Guarantor> {
   constructor(
     protected http: HttpClient,
-    protected datePipe: DatePipe
+    protected datePipe: DatePipe,
+    protected env: EnvService
   ) {
-    super(http, datePipe,Routes.api_guarantor_prefix);
+    super(env, http, datePipe, Routes.api_guarantor_prefix);
   }
 }
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class CentralizingAgentService extends EntityService<CentralizingAgent> {
   constructor(
     protected http: HttpClient,
-    protected datePipe: DatePipe
+    protected datePipe: DatePipe,
+    protected env: EnvService
   ) {
-    super(http, datePipe,Routes.api_centralizing_agent_prefix);
+    super(env, http, datePipe, Routes.api_centralizing_agent_prefix);
   }
 }

@@ -27,7 +27,8 @@ export class BaseModelComponent implements OnInit {
 
   initForm() : void{
     this.addForm = this.fb.group({
-      Name : ["", [Validators.required]]
+      Name : ["", [Validators.required]],
+      Description : ["", []],
     })
   }
 

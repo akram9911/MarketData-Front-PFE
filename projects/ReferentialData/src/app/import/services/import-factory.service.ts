@@ -5,13 +5,14 @@ import { ImportEntity } from "../models/entity-import.enum";
 import { Observable } from "rxjs";
 import { ApiService } from "src/app/core/services/api.service";
 import { environment } from "src/environments/environment";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class DataService extends ApiService<any> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.REFERENTIAL_API_URL;
   }
 

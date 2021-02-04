@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from 'src/app/core/services/api.service';
+import { EnvService } from 'src/app/core/services/settings/env.service';
 import { environment } from 'src/environments/environment';
 import { PlatformEnvironmentEndpoint } from '../models/deployment-environment.model';
 
@@ -11,8 +12,8 @@ import { PlatformEnvironmentEndpoint } from '../models/deployment-environment.mo
 })
 export class PlatformEnvironmentEndpointService extends ApiService<PlatformEnvironmentEndpoint>{
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.SECURITY_API_URL;
   }
 

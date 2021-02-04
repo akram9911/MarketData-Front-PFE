@@ -8,13 +8,14 @@ import { Observable } from "rxjs";
 import * as Routes from "../../helpers/routes";
 import { MarketDataManualQuery } from './models/market-data-manual-query.model';
 import { MarketDataReScheduleQuery } from './models/market-data-reschedule-query.model';
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root"
 })
 export class MarketDataJobsService extends ApiService<MarketDataJob> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.MARKET_API_URL;
   }
 

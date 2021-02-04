@@ -8,6 +8,7 @@ import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../../common/routes";
 import { environment } from 'src/environments/environment';
 import { HolidayRuleDto } from '../models/holiday-rule-dto.model';
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 
 
@@ -16,8 +17,8 @@ import { HolidayRuleDto } from '../models/holiday-rule-dto.model';
 })
 export class HolidaysRuleService extends ApiService<HolidayRule> {
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.REFERENTIAL_API_URL;
   }
 

@@ -12,11 +12,10 @@
       class="mat-select-header"
     >
       <mat-option *ngFor="let c of models" [value]="c.ID">
-        {{ c.Name }}
+        {{ c.Name + ' - ' + c.Description }}
       </mat-option>
     </mat-select>
-    &nbsp;&nbsp;
-
+    &nbsp;
     <span class="spacer"></span>
   </mat-toolbar>
   <div class="head-banner"></div>
@@ -37,14 +36,14 @@
     <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
       <mat-icon>add</mat-icon></button
     >&nbsp;
-    <button
+    <!-- <button
       mat-fab
       class="add-button"
       matTooltip="Add"
       (click)="LoadLocalFiles()"
     >
       <mat-icon>done_all</mat-icon>
-    </button>
+    </button> -->
   </div>
   <mat-accordion>
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
@@ -105,7 +104,7 @@
         <mat-cell mat-cell *matCellDef="let element">
           <div>
             <mat-chip-list>
-              <mat-chip>{{ element?.BaseModel.Name }}</mat-chip>
+              <mat-chip>{{ element?.BaseModel.Name  + ' ' + element?.BaseModel.Description}}</mat-chip>
             </mat-chip-list>
           </div>
         </mat-cell>

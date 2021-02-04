@@ -6,14 +6,18 @@ import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
 import * as Routes from "../../helpers/routes";
 import { IntraDay } from "../models/intraday.model";
-
+import { EnvService } from "src/app/core/services/settings/env.service";
 @Injectable({
   providedIn: "root",
 })
 export class IntradayService extends ApiService<IntraDay> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
-    this.api_url = environment.MARKET_API_URL;
+  constructor(
+    protected http: HttpClient,
+    protected datePipe: DatePipe,
+    protected env: EnvService
+  ) {
+    super(http, datePipe,env);
+    super.loadApiUrlDynamically('marketdata');
   }
 
   public GetIntraDayByInstrument(
@@ -203,7 +207,6 @@ export class IntradayService extends ApiService<IntraDay> {
       obj
     );
   }
-
 
   public GetById(id: number): Observable<IntraDay> {
     return super.get(Routes.api_intradays_prefix + id + "/2");

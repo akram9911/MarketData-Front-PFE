@@ -3,6 +3,7 @@ import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { ApiService } from "src/app/core/services/api.service";
+import { EnvService } from "src/app/core/services/settings/env.service";
 import { LabelConfigDto } from "../models/label-config-dto.config";
 import { LabelConfig } from "../models/label-config.model";
 
@@ -10,8 +11,8 @@ import { LabelConfig } from "../models/label-config.model";
   providedIn: "root",
 })
 export class LabelConfigService extends ApiService<LabelConfig> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
   }
 
   public GetAll(path: string): Observable<LabelConfig[]> {

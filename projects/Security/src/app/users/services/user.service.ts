@@ -7,13 +7,14 @@ import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
 import * as Routes from '../../Common/routes'
 import { UserUpdateDto } from "../models/user-update-dto.model";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root"
 })
 export class UserService extends ApiService<User> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.SECURITY_API_URL;
   }
 

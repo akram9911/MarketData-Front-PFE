@@ -6,15 +6,15 @@ import { ApiService } from 'src/app/core/services/api.service';
 import { environment } from 'src/environments/environment';
 import { Version } from '../models/version.model';
 import * as Routes from "../../helpers/routes";
-
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: 'root'
 })
 export class VersionService extends ApiService<Version> {
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.DOCUMENTATION_API_URL;
   }
 

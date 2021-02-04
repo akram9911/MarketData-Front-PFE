@@ -8,6 +8,7 @@ import { Observable } from 'rxjs';
 import * as Routes from "../../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { DefaultValueDto } from '../models/default-value-dto.model';
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 
 @Injectable({
@@ -15,8 +16,8 @@ import { DefaultValueDto } from '../models/default-value-dto.model';
 })
 export class DefaultValuesService extends ApiService<DefaultValuesConfiguration> {
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.REFERENTIAL_API_URL;
   }
   public GetPagedList(

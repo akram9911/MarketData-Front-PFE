@@ -121,8 +121,6 @@ export class FxForwardComponent extends BasicCRUDComponent {
     super.ngOnInit();
     this.currencyCombo = this.COMBOS[0];
     this.getPagedList(null);
-    console.log("After Super")
-    console.log(this.labels)
   }
 
   getPagedList(event?: PageEvent) {

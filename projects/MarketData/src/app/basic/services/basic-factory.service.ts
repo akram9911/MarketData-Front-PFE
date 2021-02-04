@@ -1,6 +1,7 @@
 import { DatePipe } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
+import { EnvService } from "src/app/core/services/settings/env.service";
 import {
   CountryService,
   CurrencyService,
@@ -29,20 +30,20 @@ export const BasicTypesMap = new Map<number, string>([
   providedIn: "root",
 })
 export class BasicFactoryService {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {}
+  constructor(protected http: HttpClient, protected datePipe: DatePipe,protected env: EnvService) {}
 
   Get(t: BasicTypes) {
     switch (t) {
       case BasicTypes.Issuer:
-        return new IssuerService(this.http, this.datePipe);
+        return new IssuerService(this.env,this.http, this.datePipe);
       case BasicTypes.Country:
-        return new CountryService(this.http, this.datePipe);
+        return new CountryService(this.env,this.http, this.datePipe);
       case BasicTypes.Currency:
-        return new CurrencyService(this.http, this.datePipe);
+        return new CurrencyService(this.env,this.http, this.datePipe);
       case BasicTypes.IndexDescription:
-        return new IndexDescriptionService(this.http, this.datePipe);
+        return new IndexDescriptionService(this.env,this.http, this.datePipe);
       case BasicTypes.TenorDescription:
-        return new TenorDescriptionService(this.http, this.datePipe);
+        return new TenorDescriptionService(this.env,this.http, this.datePipe);
       default:
         return null;
     }

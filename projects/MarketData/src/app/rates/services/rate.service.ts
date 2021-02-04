@@ -13,21 +13,24 @@ import { MarketDataHelpers } from "../../helpers/helpers";
 import * as moment from "moment";
 import { EndOfDay } from "../../common/models/endofday.model";
 import { TransactionCurveService } from "./transaction-curve.service";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class RateService extends ApiService<IntraDay> {
   constructor(
+private env: EnvService,
     protected http: HttpClient,
     protected datePipe: DatePipe,
     private _intradayService: IntradayService,
     private _endofdayService: EndOfDayService,
-    private _transactionService: TransactionCurveService
+    private _transactionService: TransactionCurveService,
   ) {
-    super(http, datePipe);
-    this.api_url = environment.MARKET_API_URL;
-  }
+    super(http, datePipe,env);
+
+/*     this.api_url = environment.MARKET_API_URL;
+ */  }
 
   GetFixingsCurves(criteria: CurveSearchCriteria): Observable<any> {
     // SnapTime Interval

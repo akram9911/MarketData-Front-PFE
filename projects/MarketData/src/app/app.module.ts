@@ -60,6 +60,7 @@ import { AddComponent as ECRAdd } from './configuration-rics/equity-config-ric/d
 import { EditComponent as ECREdit } from './configuration-rics/equity-config-ric/dialogs/edit/edit.component';
 import { AuditComponent as ECRAudit } from './configuration-rics/equity-config-ric/dialogs/audit/audit.component';
 import { DetailsComponent as ECRDetails } from './configuration-rics/equity-config-ric/dialogs/details/details.component';
+import { environment } from "src/environments/environment";
 
 
 @NgModule({

@@ -6,37 +6,38 @@ import { DatePipe } from '@angular/common';
 import { Observable } from 'rxjs';
 import * as Routes from "src/app/core/common/routes";
 import { TicketType } from '../models/ticketType.model';
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TicketTypeService extends ApiService<TicketType>{
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.QR_API_URL;
   }
 
     public GetById(id: number): Observable<TicketType> {
       return super.get(Routes.api_tickets_prefix + id);
     }
-  
+
     public GetAll(): Observable<TicketType[]> {
       return super.getList(Routes.api_tickets_prefix);
     }
-  
+
     public Add(element: TicketType): Observable<TicketType> {
       return this.post(Routes.api_tickets_prefix, element);
     }
-  
+
     public Update(id: number, element: TicketType): Observable<any> {
       return this.put(Routes.api_tickets_prefix + id, element);
     }
-  
+
     public Delete(id: number): Observable<any> {
       return this.delete(Routes.api_tickets_prefix + id);
     }
-  
+
     public GetPagedList(
       pageNo: number,
       pageSize: number
@@ -45,7 +46,7 @@ export class TicketTypeService extends ApiService<TicketType>{
         Routes.api_tickets_prefix + "?pageNo=" + pageNo + "&pageSize=" + pageSize
       );
     }
-  
+
     public Count(): Observable<number> {
       return super.count(Routes.api_tickets_prefix + Routes.api_count_suffix);
     }

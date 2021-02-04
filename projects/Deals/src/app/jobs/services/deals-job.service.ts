@@ -6,14 +6,15 @@ import { environment } from 'src/environments/environment';
 import { ApiService } from 'src/app/core/services/api.service';
 import { Observable } from 'rxjs';
 import * as Routes from '../../common/routes'
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class DealsJobService extends ApiService<DealsJob> {
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.DEALS_ETL_API_URL;
   }
 

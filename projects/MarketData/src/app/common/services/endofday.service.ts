@@ -6,13 +6,14 @@ import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
 import * as Routes from "../../helpers/routes";
 import { EndOfDay } from "../models/endofday.model";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class EndOfDayService extends ApiService<EndOfDay> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.MARKET_API_URL;
   }
 

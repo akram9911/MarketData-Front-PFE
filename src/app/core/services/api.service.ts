@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { inject, Injectable } from "@angular/core";
 import {
   HttpHeaders,
   HttpClient,
@@ -14,6 +14,8 @@ import { IModel } from "../models/model";
 import { environment } from "src/environments/environment";
 import { Attachment } from "projects/QuantitativeResearch/src/app/attachment/models/attachment.model";
 import { AnyMxRecord } from "dns";
+import { DeploymentEnvironmentService } from "projects/Security/src/app/deployment-environment/services/deployment-environment.service";
+import { EnvService } from "./settings/env.service";
 
 @Injectable()
 export class ApiService<T extends IModel> {
@@ -22,10 +24,23 @@ export class ApiService<T extends IModel> {
   protected readonly _shortDateFormat: string = "yyyyMMdd";
   public api_url = "";
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
+  constructor(
+    protected http: HttpClient,
+    protected datePipe: DatePipe,
+    protected envService : EnvService
+  ) {
     this.headers = new HttpHeaders()
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");
+  }
+
+  loadApiUrlDynamically(projectName : string): void {
+    this.envService.Deps$.subscribe((res) => {
+      this.api_url = res.PlatformEnvironmentEndPoints.find(
+        (x) => x.Project.Name == projectName
+      ).UrlEndPoint.trimRight();
+      console.log("Loaded Locally")
+    });
   }
 
   protected formatErrors(error: any) {

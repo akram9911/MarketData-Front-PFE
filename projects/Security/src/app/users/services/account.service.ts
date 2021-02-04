@@ -11,13 +11,14 @@ import * as VPSProdEnv from "src/environments/environment.vps.prod";
 import * as VPSTestEnv from "src/environments/environment.vps";
 import * as CDGKProdEnv from "src/environments/environment.cdgk.prod";
 import * as CDGKTestEnv from "src/environments/environment.cdgk";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class AccountService extends ApiService<any> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.SECURITY_API_URL;
   }
 

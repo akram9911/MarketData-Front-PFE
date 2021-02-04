@@ -9,13 +9,14 @@ import * as Routes from "../../helpers/routes";
 import { environment } from "src/environments/environment";
 import { FxForwardSearchCriteria } from "../models/search/fxforward-search-criteria.model";
 import { Currency } from "../../common/enums/currency.enum";
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class FxforwardService extends ApiService<FXForward> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.PRICING_URL;
   }
 
@@ -65,23 +66,39 @@ export class FxforwardService extends ApiService<FXForward> {
       Routes.api_fxforward_prefix +
         CommonRoutes.api_search_suffix +
         "?tradeDateStart=" +
-        this.transform(new Date(criteria.tradeDateStart), this._shortDateFormat) +
+        this.transform(
+          new Date(criteria.tradeDateStart || ""),
+          this._shortDateFormat
+        ) +
         "&tradeDateEnd=" +
         (criteria.tradeDateEnd != null
-          ? this.transform(new Date(criteria.tradeDateEnd), this._shortDateFormat)
-          : this.transform(new Date(criteria.tradeDateStart), this._shortDateFormat)) +
+          ? this.transform(
+              new Date(criteria.tradeDateEnd || ""),
+              this._shortDateFormat
+            )
+          : this.transform(
+              new Date(criteria.tradeDateStart || ""),
+              this._shortDateFormat
+            )) +
         "&ccy1=" +
         criteria.ccy1.toString() +
         "&ccy2=" +
         criteria.ccy2.toString() +
-       "&maturityDateStart=" +
-            this.transform(new Date(criteria.maturityDateStart), this._shortDateFormat)
-           +
-       "&maturityDateEnd=" +
-       (criteria.maturityDateEnd != null
-        ? this.transform(new Date(criteria.maturityDateEnd), this._shortDateFormat)
-        : this.transform(new Date(criteria.maturityDateStart), this._shortDateFormat))
-          +
+        "&maturityDateStart=" +
+        this.transform(
+          new Date(criteria.maturityDateStart || ""),
+          this._shortDateFormat
+        ) +
+        "&maturityDateEnd=" +
+        (criteria.maturityDateEnd != null
+          ? this.transform(
+              new Date(criteria.maturityDateEnd || ""),
+              this._shortDateFormat
+            )
+          : this.transform(
+              new Date(criteria.maturityDateStart || ""),
+              this._shortDateFormat
+            )) +
         (criteria.pageNo != null ? "&pageNo=" + criteria.pageNo : "") +
         (criteria.pageSize != null ? "&pageSize=" + criteria.pageSize : "")
     );
@@ -98,11 +115,11 @@ export class FxforwardService extends ApiService<FXForward> {
     return this.datePipe.transform(date, this._shortDateFormat);
   }
 
-  public Download(obj : any, filename : string){
+  public Download(obj: any, filename: string) {
     return super.download(
       Routes.api_fxforward_prefix + CommonRoutes.api_download_suffix,
       filename,
-      obj,
+      obj
     );
   }
 }

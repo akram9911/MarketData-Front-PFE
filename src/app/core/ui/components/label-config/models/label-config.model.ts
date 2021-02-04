@@ -15,4 +15,5 @@ export interface BaseModel{
   RowVersion: number;
   CreatedOn: Date;
   Name: string;
+  Description : string;
 }

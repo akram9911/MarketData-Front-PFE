@@ -6,13 +6,13 @@ import { ApiService } from "src/app/core/services/api.service";
 import { environment } from "src/environments/environment";
 import { FixingConfigRicDto } from "../models/fixing-config-ric-dto.model";
 import { FixingConfigRic } from "../models/fixing-config-ric.model";
-
+import { EnvService } from "src/app/core/services/settings/env.service";
 @Injectable({
   providedIn: "root",
 })
 export class FixingConfigRicService extends ApiService<FixingConfigRic> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
     this.api_url = environment.MARKET_API_URL;
   }
 
