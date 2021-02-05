@@ -422,6 +422,7 @@ export class RatesComponent extends BasicCRUDComponent {
   }
 
   Export() {
+    this.downloadLoading = true
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.selectedCurve === InternalCurveType.MoroccanBondCurve

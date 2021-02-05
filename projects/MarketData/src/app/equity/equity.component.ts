@@ -26,9 +26,12 @@ import { DetailsComponent } from "../rates/dialogs/details/details.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
-import { HttpHeaders, HttpResponse } from '@angular/common/http';
+import { HttpHeaders, HttpResponse } from "@angular/common/http";
 import { ENDOFDAY_FIELDNAMES, INTRADAY_FIELDNAMES } from "../common/fieldnames";
-import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import {
+  ExportDialogComponent,
+  FIELDSNAMELIST_SUFFIX,
+} from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { RateExportService } from "../rates/services/rate-export.service";
 
 export const STOCK_INTRADAY_COLUMNS = [
@@ -88,7 +91,7 @@ export class EquityComponent extends BasicCRUDComponent {
     private _sss: SidebarStateService,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private titleService: Title,
+    private titleService: Title
   ) {
     super(dialog, _sss, titleService, snackBarNotification, _route);
     this.displayedColumns = this.columns = STOCK_INTRADAY_COLUMNS;
@@ -172,9 +175,10 @@ export class EquityComponent extends BasicCRUDComponent {
   }
 
   Export() {
+    this.downloadLoading = true;
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
-        this.criteria.InstrumentTemplate == "IntraDay"
+      this.criteria.InstrumentTemplate == "IntraDay"
         ? this.groupLabels("IntraDay")
         : this.groupLabels("EndOfDay");
     const dialogRef = this.dialog.open(ExportDialogComponent, {
@@ -195,19 +199,19 @@ export class EquityComponent extends BasicCRUDComponent {
       if (result != null) {
         this.downloadLoading = true;
         this._rateExportService
-        .GetFixingsCurvesExport(
-          this.criteria,
-          InternalEquityTypeMap.get(this.selectedEquity)+".xlsx",
-          result[0][FIELDSNAMELIST_SUFFIX]
-        )
-        .subscribe(
-          (response) => {
-            this.downloadLoading = false;
-          },
-          (err) => {
-            this.snackBarNotification.open(err.Message);
-          }
-        );
+          .GetFixingsCurvesExport(
+            this.criteria,
+            InternalEquityTypeMap.get(this.selectedEquity) + ".xlsx",
+            result[0][FIELDSNAMELIST_SUFFIX]
+          )
+          .subscribe(
+            (response) => {
+              this.downloadLoading = false;
+            },
+            (err) => {
+              this.snackBarNotification.open(err.Message);
+            }
+          );
         this.downloadLoading = false;
       }
     });

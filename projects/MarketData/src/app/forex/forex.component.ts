@@ -26,7 +26,10 @@ import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
 import { HttpHeaders } from "@angular/common/http";
 import { ENDOFDAY_FIELDNAMES, INTRADAY_FIELDNAMES } from "../common/fieldnames";
-import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import {
+  ExportDialogComponent,
+  FIELDSNAMELIST_SUFFIX,
+} from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { RateExportService } from "../rates/services/rate-export.service";
 
 export const SPOT_INTRADAY_COLUMNS = [
@@ -168,9 +171,10 @@ export class ForexComponent extends BasicCRUDComponent {
   }
 
   Export() {
+    this.downloadLoading = true;
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
-        this.criteria.InstrumentTemplate == "IntraDay"
+      this.criteria.InstrumentTemplate == "IntraDay"
         ? this.groupLabels("IntraDay")
         : this.groupLabels("EndOfDay");
     const dialogRef = this.dialog.open(ExportDialogComponent, {
@@ -191,19 +195,19 @@ export class ForexComponent extends BasicCRUDComponent {
       if (result != null) {
         this.downloadLoading = true;
         this._rateExportService
-        .GetFixingsCurvesExport(
-          this.criteria,
-          InternalForexTypeMap.get(this.selectedForex)+".xlsx",
-          result[0][FIELDSNAMELIST_SUFFIX]
-        )
-        .subscribe(
-          (response) => {
-            this.downloadLoading = false;
-          },
-          (err) => {
-            this.snackBarNotification.open(err.Message);
-          }
-        );
+          .GetFixingsCurvesExport(
+            this.criteria,
+            InternalForexTypeMap.get(this.selectedForex) + ".xlsx",
+            result[0][FIELDSNAMELIST_SUFFIX]
+          )
+          .subscribe(
+            (response) => {
+              this.downloadLoading = false;
+            },
+            (err) => {
+              this.snackBarNotification.open(err.Message);
+            }
+          );
         this.downloadLoading = false;
       }
     });

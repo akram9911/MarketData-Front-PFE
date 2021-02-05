@@ -9,7 +9,7 @@ export const BASE_URL = CONSTS.BASE_URL_VPS;
 
 export const environment = {
   production: false,
-  environmentName : '',
+  environmentName : 'Vps',
 
   BASE_URL,
   PRICING_URL: BASE_URL  + CONSTS.PRICING_API_NAME + CONSTS.API_VERSION_SUFFIX,

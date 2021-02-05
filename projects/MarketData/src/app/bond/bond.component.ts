@@ -22,10 +22,13 @@ import { DetailsComponent } from "../rates/dialogs/details/details.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
-import { HttpHeaders } from '@angular/common/http';
+import { HttpHeaders } from "@angular/common/http";
 import { RateExportService } from "../rates/services/rate-export.service";
 import { ENDOFDAY_FIELDNAMES, INTRADAY_FIELDNAMES } from "../common/fieldnames";
-import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import {
+  ExportDialogComponent,
+  FIELDSNAMELIST_SUFFIX,
+} from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { ActivatedRoute } from "@angular/router";
 
 export const BOND_INTRADAY_COLUMNS = [
@@ -130,7 +133,7 @@ export class BondComponent extends BasicCRUDComponent {
           this.listData = new MatTableDataSource(
             response.body.sort((i1, i2) => (i1.ID > i2.ID ? 1 : -1))
           );
-          this.updateLength(response.headers,this._rateService);
+          this.updateLength(response.headers, this._rateService);
           this.isLoadingResults = false;
         },
         (err) => {
@@ -139,14 +142,14 @@ export class BondComponent extends BasicCRUDComponent {
           this.isLoadingResults = false;
         }
       );
-      return event;
+    return event;
   }
 
-
   Export() {
+    this.downloadLoading = true;
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
-        this.criteria.InstrumentTemplate == "IntraDay"
+      this.criteria.InstrumentTemplate == "IntraDay"
         ? this.groupLabels("IntraDay")
         : this.groupLabels("EndOfDay");
     const dialogRef = this.dialog.open(ExportDialogComponent, {
@@ -167,19 +170,19 @@ export class BondComponent extends BasicCRUDComponent {
       if (result != null) {
         this.downloadLoading = true;
         this._rateExportService
-        .GetFixingsCurvesExport(
-          this.criteria,
-          "Bonds.xlsx",
-          result[0][FIELDSNAMELIST_SUFFIX]
-        )
-        .subscribe(
-          (response) => {
-            this.downloadLoading = false;
-          },
-          (err) => {
-            this.snackBarNotification.open(err.Message);
-          }
-        );
+          .GetFixingsCurvesExport(
+            this.criteria,
+            "Bonds.xlsx",
+            result[0][FIELDSNAMELIST_SUFFIX]
+          )
+          .subscribe(
+            (response) => {
+              this.downloadLoading = false;
+            },
+            (err) => {
+              this.snackBarNotification.open(err.Message);
+            }
+          );
         this.downloadLoading = false;
       }
     });
