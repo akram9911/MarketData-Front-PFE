@@ -6,17 +6,20 @@ import { HttpResponse, HttpClient } from "@angular/common/http";
 import { ApiService } from "src/app/core/services/api.service";
 import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../helpers/routes";
-import { environment } from 'src/environments/environment';
-import { EnvService } from 'src/app/core/services/settings/env.service';
+import { environment } from "src/environments/environment";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class TenorConfigService extends ApiService<TenorConfig> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    this.api_url = environment.PRICING_URL
-
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("pricingdata");
   }
 
   public GetById(id: number): Observable<TenorConfig> {
@@ -53,6 +56,8 @@ export class TenorConfigService extends ApiService<TenorConfig> {
   }
 
   public Count(): Observable<number> {
-    return super.count(Routes.api_tenorConfig_prefix + CommonRoutes.api_count_suffix);
+    return super.count(
+      Routes.api_tenorConfig_prefix + CommonRoutes.api_count_suffix
+    );
   }
 }

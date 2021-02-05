@@ -9,15 +9,19 @@ import * as Routes from "../../helpers/routes";
 import { environment } from "src/environments/environment";
 import { PricingDataManualQuery } from "./models/pricing-data-manual-query.model";
 import { PricingDataReScheduleQuery } from "./models/pricing-data-reschedule-query.model";
-import { EnvService } from 'src/app/core/services/settings/env.service';
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class JobService extends ApiService<PricingDataJob> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    this.api_url = environment.PRICING_URL;
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("pricingdata");
   }
 
   public GetById(jobName: string): Observable<PricingDataJob> {

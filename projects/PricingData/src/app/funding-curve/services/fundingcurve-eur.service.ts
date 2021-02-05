@@ -16,7 +16,7 @@ import { EnvService } from 'src/app/core/services/settings/env.service';
 export class FundingCurveEURService extends ApiService<FundingCurveEUR> {
   constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe,env);
-    this.api_url = environment.PRICING_URL;
+    super.loadApiUrlDynamically('pricingdata');
   }
 
   public GetById(id: number): Observable<FundingCurveEUR> {

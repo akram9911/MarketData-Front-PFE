@@ -7,18 +7,20 @@ import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../helpers/routes";
 import { Observable } from "rxjs";
 import { PricingDataJobHistorySearchCriteria } from "../models/pricing-data-job-history-criteria.model";
-import { environment } from 'src/environments/environment';
-import { EnvService } from 'src/app/core/services/settings/env.service';
+import { environment } from "src/environments/environment";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
-export class PricingDataJobHistoryService extends ApiService<
-  PricingDataJobHistory
-> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    this.api_url = environment.PRICING_URL;
+export class PricingDataJobHistoryService extends ApiService<PricingDataJobHistory> {
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("pricingdata");
   }
 
   public GetById(jobName: string): Observable<PricingDataJobHistory> {
@@ -33,7 +35,7 @@ export class PricingDataJobHistoryService extends ApiService<
     criteria: PricingDataJobHistorySearchCriteria
   ): Observable<PricingDataJobHistory[]> {
     return super.getAnyList<PricingDataJobHistory>(
-        `/JobHistories?jobName=${criteria.jobName}&pageNo=${criteria.pageNo}&pageSize=${criteria.pageSize}`
+      `/JobHistories?jobName=${criteria.jobName}&pageNo=${criteria.pageNo}&pageSize=${criteria.pageSize}`
     );
   }
 

@@ -14,7 +14,7 @@ export class CurveService extends ApiService<any> {
 
   constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe,env);
-    this.api_url = environment.PRICING_URL
+    super.loadApiUrlDynamically('pricingdata');
   }
 
   public Download(obj : any, filename : string){

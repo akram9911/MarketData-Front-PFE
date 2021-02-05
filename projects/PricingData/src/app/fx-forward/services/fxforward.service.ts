@@ -9,15 +9,19 @@ import * as Routes from "../../helpers/routes";
 import { environment } from "src/environments/environment";
 import { FxForwardSearchCriteria } from "../models/search/fxforward-search-criteria.model";
 import { Currency } from "../../common/enums/currency.enum";
-import { EnvService } from 'src/app/core/services/settings/env.service';
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class FxforwardService extends ApiService<FXForward> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    this.api_url = environment.PRICING_URL;
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("pricingdata");
   }
 
   public GetById(id: number): Observable<FXForward> {
