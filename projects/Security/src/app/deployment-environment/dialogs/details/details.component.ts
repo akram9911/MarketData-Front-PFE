@@ -17,6 +17,7 @@ export class DetailsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    console.log(this.data)
     this.envService.GetById(this.data.Id).subscribe((res) => {
       this.config = res;
     });

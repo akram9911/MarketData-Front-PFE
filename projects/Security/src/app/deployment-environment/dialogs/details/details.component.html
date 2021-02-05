@@ -6,7 +6,7 @@
 
   <table class="table table-stripped">
     <tbody>
-      <tr *ngFor="let e of config.PlatformEnvironmentEndPoints">
+      <tr *ngFor="let e of config?.PlatformEnvironmentEndPoints">
         <td>{{ e?.Project.Name }}</td>
         <td>
           <i>{{ e?.UrlEndPoint }}</i>

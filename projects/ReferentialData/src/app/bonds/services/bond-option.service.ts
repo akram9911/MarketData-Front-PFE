@@ -16,7 +16,7 @@ export class BondOptionService extends ApiService<BondEuropeanOption> {
 
   constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe,env);
-    this.api_url = environment.REFERENTIAL_API_URL;
+    super.loadApiUrlDynamically('referential');
   }
 
   public GetPagedList(

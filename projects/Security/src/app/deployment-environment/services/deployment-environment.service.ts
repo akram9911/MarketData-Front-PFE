@@ -24,7 +24,7 @@ export class DeploymentEnvironmentService {
 
   public GetById(id): Observable<DeploymentEnvironment> {
     return this.http.get<DeploymentEnvironment>(
-      environment.SECURITY_API_URL + +`/DeploymentEnvironment/${id}/3`,
+      `${environment.SECURITY_API_URL}/DeploymentEnvironment/${id}/3`,
       { headers: this.headers }
     );
   }

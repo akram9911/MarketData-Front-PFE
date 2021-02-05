@@ -17,7 +17,7 @@ export class GeneralInfoErrorService extends ApiService<GeneralInfoError> {
 
   constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe,env);
-    this.api_url = environment.REFERENTIAL_API_URL;
+    super.loadApiUrlDynamically('referential');
   }
 
   GetAll(): Observable<GeneralInfoError[]> {
