@@ -17,7 +17,7 @@ export class SidebarComponent {
   sidebar = "documentation-sidebar";
   TREE_DATA: MenuNode[] = [
     {
-      name: "Overfiew",
+      name: "Overview",
       active: true,
       ext: false,
       sidebar: this.sidebar,

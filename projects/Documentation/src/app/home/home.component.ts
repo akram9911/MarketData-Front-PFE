@@ -8,6 +8,8 @@ import { CdgkProdConsts, CONSTS } from "src/environments/environment.consts";
 import { CategoryService } from "../documentation-categories/services/category.service";
 import { TagService } from "../documentation-tags/service/tag.service";
 import { VersionService } from "../documentation-version/service/version.service";
+import { DocumentService } from "../client-documentation/services/document.service";
+import { Router } from "@angular/router";
 
 @Component({
   selector: "app-home",
@@ -119,6 +121,7 @@ export class HomeComponent implements OnInit {
   categoriesCount: number = 0;
   tagsCount: number = 0;
   versionsCount: number = 0;
+  documentsCount: number = 0;
 
 
   constructor(
@@ -128,6 +131,8 @@ export class HomeComponent implements OnInit {
     private _categoryService: CategoryService,
     private _tagService: TagService,
     private _versionService: VersionService,
+    private _documentService: DocumentService,
+    private router: Router,
   ) {
     this._sss.setIsNavDisabled(false);
   }
@@ -146,6 +151,28 @@ export class HomeComponent implements OnInit {
     this._versionService.GetAll().subscribe((resultVersions) =>{
       this.versionsCount = resultVersions.length;
     });
+
+    this._documentService.GetAll().subscribe((resultDocuments) =>{
+      this.documentsCount = resultDocuments.length;
+    });
+  }
+
+
+  gotToTags(){
+    this.router.navigate(['documentation/tags']);
+  }
+  
+  gotToCategories(){
+    this.router.navigate(['documentation/categories']);
+  }
+  
+  gotToVersions(){
+    this.router.navigate(['documentation/version']);
+  }
+
+  
+  gotToDocuments(){
+    this.router.navigate(['documentation/docs']);
   }
   UserDoc(filename: string) {
     const dialogRef = this.dialog.open(PdfDialogComponent, {

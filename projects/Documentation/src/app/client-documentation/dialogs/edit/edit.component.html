@@ -1,9 +1,9 @@
-<mat-toolbar class="head-banner-controls fixHightHeader">
+<mat-toolbar class="head-banner fixHightHeader">
   <h3>Edit Document</h3>
   <span class="spacer"></span>
 </mat-toolbar>
 <!-- mat-elevation-z8 -->
-<div class="row ">
+<div class="mat-elevation-z8 table-area ">
   <mat-spinner *ngIf="editorLoading" class="editor-spinner"></mat-spinner>
   <form class="col-12 displayCompo" [formGroup]="editForm" (ngSubmit)="submit()" id="editForm">
     <div [ngClass]="{'col-12': selectedDocument && selectedDocument.ParentID == null, 'col-8': selectedDocument && selectedDocument.ParentID != null }">
@@ -161,11 +161,11 @@
       </div>
     </div>
   </form>
-</div>
-<mat-divider class="divider"></mat-divider>
-<div align="end">
-  <!-- <button mat-button color="primary" (click)="onNoClick()">Cancel</button> -->
-  <button mat-flat-button color="primary" cdkFocusInitial form="editForm" type="submit">
-    Save
-  </button>
+  <mat-divider class="divider"></mat-divider>
+  <div align="end">
+    <!-- <button mat-button color="primary" (click)="onNoClick()">Cancel</button> -->
+    <button mat-flat-button color="primary" cdkFocusInitial form="editForm" type="submit">
+      Save
+    </button>
+  </div>
 </div>
