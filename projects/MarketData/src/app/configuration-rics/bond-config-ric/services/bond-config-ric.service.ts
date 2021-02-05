@@ -15,7 +15,7 @@ import { BondConfigRic } from "../models/bond-config-ric.model";
 export class BondConfigRicService extends ApiService<BondConfigRic> {
   constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe,env);
-    this.api_url = environment.MARKET_API_URL;
+    super.loadApiUrlDynamically('marketdata');
   }
 
   configs$ = super

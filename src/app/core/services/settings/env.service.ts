@@ -12,10 +12,16 @@ export class EnvService {
   public Deps$ = new ReplaySubject<DeploymentEnvironment>();
 
   constructor(private depService: DeploymentEnvironmentService) {}
-  public getSetting() {
-    this.depService.GetByShortName("CdgkProd").subscribe((res) => {
-      this.Deps$.next(res);
-      console.log("Environment Loaded")
-    });
+
+  /*
+  *
+  */
+  public async getSetting() {
+    await this.depService.GetByShortName("CdgkProd").toPromise().then( res => {
+      this.Deps$.next(res)
+      console.info("Result sent")
+    }).catch((err: any) => Promise.resolve());
+    console.info("Environment Loaded")
+
   }
 }

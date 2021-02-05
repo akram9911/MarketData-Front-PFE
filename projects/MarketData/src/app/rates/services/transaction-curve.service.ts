@@ -15,7 +15,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
 export class TransactionCurveService extends ApiService<TransactionCurve> {
   constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe,env);
-    this.api_url = environment.MARKET_API_URL;
+    super.loadApiUrlDynamically('marketdata');
   }
 
   public GetPagedList(

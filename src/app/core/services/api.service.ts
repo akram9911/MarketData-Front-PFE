@@ -27,15 +27,16 @@ export class ApiService<T extends IModel> {
   constructor(
     protected http: HttpClient,
     protected datePipe: DatePipe,
-    protected envService : EnvService
+    protected envService : EnvService,
+
   ) {
     this.headers = new HttpHeaders()
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");
   }
 
-  loadApiUrlDynamically(projectName : string): void {
-    this.envService.Deps$.subscribe((res) => {
+  async loadApiUrlDynamically(projectName : string) {
+    await this.envService.Deps$.subscribe((res) => {
       this.api_url = res.PlatformEnvironmentEndPoints.find(
         (x) => x.Project.Name == projectName
       ).UrlEndPoint.trimRight();

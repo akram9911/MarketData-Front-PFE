@@ -20,7 +20,7 @@ export class BasicService extends ApiService<BasicModel> {
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    this.api_url = environment.MARKET_API_URL;
+    super.loadApiUrlDynamically('marketdata');
   }
 
   public getAll(): Observable<BasicModel[]> {

@@ -14,7 +14,7 @@ import { CurveConfigRic } from "../models/curve-config-ric.model";
 export class CurveConfigRicService extends ApiService<CurveConfigRic> {
   constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe,env);
-    this.api_url = environment.MARKET_API_URL;
+    super.loadApiUrlDynamically('marketdata');
   }
 
   public GetAll(): Observable<CurveConfigRic[]> {
