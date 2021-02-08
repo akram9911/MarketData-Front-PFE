@@ -45,7 +45,6 @@ export class ApiService<T extends IModel> {
       this.api_url = res.PlatformEnvironmentEndPoints.find(
         (x) => x.Project.Name == projectName
       ).UrlEndPoint.trimRight();
-      console.log("Loaded Locally in the service")
     });
   }
 

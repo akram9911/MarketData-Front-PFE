@@ -17,7 +17,7 @@ export class FxSpotService extends ApiService<FxSpot> {
 
   constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe,env);
-    this.api_url = environment.DEALS_API_URL;
+    super.loadApiUrlDynamically('deals');
   }
 
   public GetPagedList(

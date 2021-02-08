@@ -19,7 +19,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
 export class DocumentService extends ApiService<Document> {
   constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe,env);
-    this.api_url = environment.DOCUMENTATION_API_URL;
+    super.loadApiUrlDynamically('platformdocs');
   }
 
   public GetAll(): Observable<Document[]> {

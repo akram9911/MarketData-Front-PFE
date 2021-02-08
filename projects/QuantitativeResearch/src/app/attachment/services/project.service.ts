@@ -16,7 +16,7 @@ export class AttachmentService extends ApiService<Attachment> {
 
   constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe,env);
-    this.api_url = environment.QR_API_URL;
+    super.loadApiUrlDynamically('quantitativeresearch');
   }
 
     public GetById(id: number): Observable<Attachment> {
