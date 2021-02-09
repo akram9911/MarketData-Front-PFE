@@ -1,6 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { MatSnackBar } from "@angular/material";
+import { ActivatedRoute, Router } from "@angular/router";
 import { DeploymentEnvironment } from "projects/Security/src/app/deployment-environment/models/deployment-environment.model";
 import { DeploymentEnvironmentService } from "projects/Security/src/app/deployment-environment/services/deployment-environment.service";
 import { BehaviorSubject, Observable, ReplaySubject, Subject } from "rxjs";
@@ -14,7 +15,8 @@ export class EnvService {
 
   constructor(
     private depService: DeploymentEnvironmentService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private route : Router
   ) {}
 
   /*
@@ -33,6 +35,7 @@ export class EnvService {
         this.snackBar.open(
           `Error while loading PSW Environment ! Please contact application administration`
         );
+
       });
   }
 }

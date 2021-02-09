@@ -174,34 +174,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
 
   LoadLocalFiles() {
     let obs: Observable<any>[] = [];
-    BONDS_DEALS_FIELDNAMES.map((g) => {
-      g.Fields.map((f) => {
-        obs.push(
-          this.labelService.Add(this.path, {
-            Name: f.FieldName,
-            DisplayName: f.Label,
-            IsChecked: f.IsChecked,
-            Group: g.Label,
-            BaseModelId: 1,
-          } as LabelConfigDto)
-        );
-      });
-    });
-    EQUITIES_DEALS_FIELDNAMES.map((g) => {
-      g.Fields.map((f) => {
-        obs.push(
-          this.labelService.Add(this.path, {
-            Name: f.FieldName,
-            DisplayName: f.Label,
-            IsChecked: f.IsChecked,
-            Group: g.Label,
-            BaseModelId: 2,
-          } as LabelConfigDto)
-        );
-      });
-    });
-
-    FXSPOT_DEALS_FIELDNAMES.map((g) => {
+    TRANSACTIONCURVE_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
           this.labelService.Add(this.path, {
@@ -214,8 +187,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
         );
       });
     });
-
-    FXFORWARDS_DEALS_FIELDNAMES.map((g) => {
+    INTRADAY_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
           this.labelService.Add(this.path, {
@@ -228,8 +200,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
         );
       });
     });
-
-    SWAP_DEALS_FIELDNAMES.map((g) => {
+    INTRADAY_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
           this.labelService.Add(this.path, {
@@ -242,8 +213,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
         );
       });
     });
-
-    REPO_DEALS_FIELDNAMES.map((g) => {
+    INTRADAY_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
           this.labelService.Add(this.path, {
@@ -256,8 +226,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
         );
       });
     });
-
-    INTERBANK_DEALS_FIELDNAMES.map((g) => {
+    INTRADAY_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
           this.labelService.Add(this.path, {
@@ -270,8 +239,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
         );
       });
     });
-
-    SWAPLEG_DEALS_FIELDNAMES.map((g) => {
+    ENDOFDAY_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
           this.labelService.Add(this.path, {
@@ -284,8 +252,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
         );
       });
     });
-
-    SWAPSCEHDULE_DEALS_FIELDNAMES.map((g) => {
+    ENDOFDAY_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
           this.labelService.Add(this.path, {
@@ -298,6 +265,33 @@ export class LabelConfigComponent extends BasicCRUDComponent {
         );
       });
     });
+    ENDOFDAY_FIELDNAMES.map((g) => {
+      g.Fields.map((f) => {
+        obs.push(
+          this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName: f.Label,
+            IsChecked: f.IsChecked,
+            Group: g.Label,
+            BaseModelId: 10,
+          } as LabelConfigDto)
+        );
+      });
+    });
+    ENDOFDAY_FIELDNAMES.map((g) => {
+      g.Fields.map((f) => {
+        obs.push(
+          this.labelService.Add(this.path, {
+            Name: f.FieldName,
+            DisplayName: f.Label,
+            IsChecked: f.IsChecked,
+            Group: g.Label,
+            BaseModelId: 11,
+          } as LabelConfigDto)
+        );
+      });
+    });
+
     forkJoin(obs).subscribe((res) => {
       this.ShowNotification(`${res.length} Records created`);
     });
