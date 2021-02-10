@@ -1,4 +1,4 @@
-import { Component, ViewChild, ChangeDetectorRef } from "@angular/core";
+import { Component, ViewChild, ChangeDetectorRef, HostListener } from "@angular/core";
 import { MatSidenav, MatDialog, MatSnackBar } from "@angular/material";
 import { Router, RoutesRecognized } from "@angular/router";
 import { filter, pairwise } from "rxjs/operators";
@@ -106,16 +106,12 @@ export class AppComponent {
     this.sss.NavToogle$.next(ev);
   }
 
-  // @HostListener("window:resize", ["$event"])
-  // onResize(event) {
-  //   if (event.target.innerWidth < 768) {
-  //     this.sidenav.fixedTopGap = 55;
-  //     this.opened = false;
-  //   } else {
-  //     this.sidenav.fixedTopGap = 55;
-  //     this.opened = true;
-  //   }
-  // }
+  @HostListener("window:resize", ["$event"])
+  onResize(event) {
+    if (event.target.innerWidth < 768) {
+      this.sidenav.close()
+    }
+  }
 
   isBiggerScreen() {
     const width =

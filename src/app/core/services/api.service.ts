@@ -27,8 +27,7 @@ export class ApiService<T extends IModel> {
   constructor(
     protected http: HttpClient,
     protected datePipe: DatePipe,
-    protected envService : EnvService,
-
+    protected envService: EnvService
   ) {
     this.headers = new HttpHeaders()
       .set("Content-Type", "application/json")
@@ -40,7 +39,7 @@ export class ApiService<T extends IModel> {
    * in every service constructor that extends ApiService
    * @param projectName  : the releated project to load
    */
-  async loadApiUrlDynamically(projectName : string) {
+  async loadApiUrlDynamically(projectName: string) {
     await this.envService.Deps$.subscribe((res) => {
       this.api_url = res.PlatformEnvironmentEndPoints.find(
         (x) => x.Project.Name == projectName
@@ -85,6 +84,7 @@ export class ApiService<T extends IModel> {
       responseType: "blob",
     });
   }
+
   protected getBy(
     path1: string,
     path2: string,
@@ -250,18 +250,6 @@ export class ApiService<T extends IModel> {
         observe: "response",
         headers: this.headers,
         params,
-      })
-      .pipe(catchError(this.formatErrors));
-  }
-
-  protected GetRole(
-    path: string,
-    params: HttpParams = new HttpParams()
-  ): Observable<string[]> {
-    return this.http
-      .get<string[]>(`${this.api_url}${path}`, {
-        headers: this.headers,
-        params: params,
       })
       .pipe(catchError(this.formatErrors));
   }

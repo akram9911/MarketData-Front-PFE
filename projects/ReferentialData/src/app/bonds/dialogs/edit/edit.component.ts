@@ -174,7 +174,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: Bond,
     private _bondService: BondService,
     private _bondOptionservice: BondOptionService,
     private _bondCOptionService: BondConvertibilityOptionService,
