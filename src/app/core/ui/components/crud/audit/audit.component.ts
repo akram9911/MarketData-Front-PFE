@@ -1,0 +1,100 @@
+import { Component, Inject, OnInit, ViewChild } from '@angular/core';
+import { MatDialogRef, MatPaginator, MatSort, MatTableDataSource, MAT_DIALOG_DATA } from '@angular/material';
+import * as moment from 'moment';
+import { takeUntil } from 'rxjs/operators';
+import { DialogResponse, DialogResponseStatus } from '../../../models/dialog-response.model';
+import { TerminateComponent } from '../../terminate/terminate.component';
+
+@Component({
+  selector: 'app-audit',
+  templateUrl: './audit.component.html',
+  styleUrls: ['./audit.component.scss']
+})
+export class AuditComponent extends TerminateComponent {
+  /*
+    data props :
+    - allColumns (string[])
+    - intialColumns (string[])
+    - service (object)
+    - id (number)
+    - auditId (string)
+    - title (string)
+  */
+  displayedColumns ;
+  columnsToBeDisplayed;
+
+  selectAllColumnsToggle = false;
+  query = "";
+
+  dataSource: MatTableDataSource<any>;
+  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
+  @ViewChild(MatSort, { static: true }) sort: MatSort;
+
+  constructor(
+    public dialogRef: MatDialogRef<AuditComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+  ) {
+    super();
+    this.displayedColumns =  this.data.allColumns;
+    this.columnsToBeDisplayed = this.data.initialColumns
+    console.log(this.columnsToBeDisplayed)
+  }
+
+  ngOnInit() {
+
+    this.listAudit();
+  }
+
+  listAudit() {
+    this.data.service
+      .GetAudit(this.data.id)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.dataSource = new MatTableDataSource(res);
+        this.dataSource.paginator = this.paginator;
+        this.dataSource.sort = this.sort;
+      });
+  }
+
+  restore(element) {
+    this.data.service
+      .Restore(this.data.ID, element[this.data.auditId])
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.dialogRef.close({
+            status : DialogResponseStatus.Success,
+          } as DialogResponse);
+        },
+        (err) => {
+          this.dialogRef.close({
+            status : DialogResponseStatus.Error,
+            message : err
+          } as DialogResponse);
+        }
+      );
+  }
+
+  isDate(e) {
+    return (
+      moment(e, "YYYY-MM-DDTHH:mm:ss.SSSSSSS", true).isValid() ||
+      moment(e, "YYYY-MM-DDTHH:mm:ss", true).isValid()
+    );
+  }
+
+  toggleAll() {
+    this.selectAllColumnsToggle = !this.selectAllColumnsToggle;
+    if (this.selectAllColumnsToggle) {
+      this.columnsToBeDisplayed = this.displayedColumns;
+      return;
+    }
+    this.columnsToBeDisplayed =  this.data.initialColumns
+  }
+
+  onNoClick() : void{
+    this.dialogRef.close({
+      status : DialogResponseStatus.Cancel,
+    } as DialogResponse);
+  }
+
+}

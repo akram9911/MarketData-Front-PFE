@@ -12,9 +12,7 @@ import { BAMCurveService } from "./services/bamcurve.service";
 import { Title } from "@angular/platform-browser";
 import { HttpHeaders } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { AuditComponent } from "./dialogs/audit/audit.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 import * as Titles from "../../../../../src/app/core/common/strings";
@@ -26,6 +24,16 @@ import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { LabelConfigService } from "src/app/core/ui/components/label-config/services/label-config.service";
 import { ActivatedRoute } from "@angular/router";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { BAMCurveAuditService } from "./services/audit/bamcurveaudit.service";
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_DELETED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+  NOTIFICATION_RESTORED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-bam-curve",
@@ -63,6 +71,7 @@ export class BamCurveComponent extends BasicCRUDComponent {
    */
   constructor(
     private _bamCurveService: BAMCurveService,
+    private auditService: BAMCurveAuditService,
     private titleService: Title,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
@@ -164,8 +173,10 @@ export class BamCurveComponent extends BasicCRUDComponent {
   onSelect(ev) {
     this.Details(ev.data);
   }
-  updateDates(ev){
-    this.searchCriteria.tradeDateStart = this.searchCriteria.tradeDateEnd = SHORTDATE(ev.value)
+  updateDates(ev) {
+    this.searchCriteria.tradeDateStart = this.searchCriteria.tradeDateEnd = SHORTDATE(
+      ev.value
+    );
   }
 
   /**
@@ -173,41 +184,42 @@ export class BamCurveComponent extends BasicCRUDComponent {
    * in the case of date type the filter method calls searchTradeDateChange
    */
   applySearchCriteria(event?: PageEvent, firstCallIndex = null) {
-    if(this.searchCriteria.tradeDateStart != null){
+    if (this.searchCriteria.tradeDateStart != null) {
       super.applySearchCriteria(event, firstCallIndex);
-    this._bamCurveService
-      .Search(
-        this.searchCriteria.tradeDateStart,
-        this.searchCriteria.tradeDateEnd || this.searchCriteria.tradeDateStart,
-        firstCallIndex || this.pageIndex(),
-        this.pageSize
-      )
-      .subscribe(
-        (res) => {
-          this.isEmptyResults = false;
-          this.listData.data = res.body;
-          this.data = res.body;
-          this.listData.sort = this.sort;
-          this.isLoadingResults = false;
-          this.updateLength(res.headers, this._bamCurveService);
-          this.generateGraphData();
-        },
-        (err) => {
-          this.listData.data = [];
-          this.data = [];
-          this.generateGraphData();
-          this.isEmptyResults = true;
-          this.isLoadingResults = false;
-        }
-      );
-    return event;
+      this._bamCurveService
+        .Search(
+          this.searchCriteria.tradeDateStart,
+          this.searchCriteria.tradeDateEnd ||
+            this.searchCriteria.tradeDateStart,
+          firstCallIndex || this.pageIndex(),
+          this.pageSize
+        )
+        .subscribe(
+          (res) => {
+            this.isEmptyResults = false;
+            this.listData.data = res.body;
+            this.data = res.body;
+            this.listData.sort = this.sort;
+            this.isLoadingResults = false;
+            this.updateLength(res.headers, this._bamCurveService);
+            this.generateGraphData();
+          },
+          (err) => {
+            this.listData.data = [];
+            this.data = [];
+            this.generateGraphData();
+            this.isEmptyResults = true;
+            this.isLoadingResults = false;
+          }
+        );
+      return event;
     }
   }
 
   Export() {
-    const dialogRef = this.dialog.open(ExportDialogComponent, {
-      data: {
-        Title: "Export FxFowards",
+    super.Dialog(
+      {
+        Title: "Export BamCurve",
         FieldGroups: [
           {
             Label: "BAM Curve",
@@ -216,20 +228,20 @@ export class BamCurveComponent extends BasicCRUDComponent {
           },
         ],
       },
-      width: "60%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result != null) {
-        this.downloadLoading = true;
-        let model = Object.assign({}, this.searchCriteria, ...result);
-        this._bamCurveService
-          .Download(model, "BAMCurve.xlsx")
-          .subscribe((res) => {
-            this.downloadLoading = false;
-          });
-      }
-    });
+      ExportDialogComponent,
+      (result) => {
+        if (result != null) {
+          this.downloadLoading = true;
+          let model = Object.assign({}, this.searchCriteria, ...result);
+          this._bamCurveService
+            .Download(model, "BAMCurve.xlsx")
+            .subscribe((res) => {
+              this.downloadLoading = false;
+            });
+        }
+      },
+      "60%"
+    );
   }
 
   /**
@@ -237,19 +249,17 @@ export class BamCurveComponent extends BasicCRUDComponent {
    * @param element
    */
   Details(element: BAMCurve) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
-        columns: this.displayedColumns,
+        columns : this.displayedColumns
       },
-      width: "40%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
+      DetailsComponent,
+      (result) => {
         this.getPagedList(null);
-      }
-    });
+      },
+      "40%"
+    );
   }
 
   /**
@@ -257,19 +267,48 @@ export class BamCurveComponent extends BasicCRUDComponent {
    * @param element
    */
   Audit(element: BAMCurve) {
-    const dialogRef = this.dialog.open(AuditComponent, {
-      data: {
-        element: element,
+    super.Dialog(
+      {
+        allColumns: [
+          "BamCurveAuditID",
+          "ID",
+          "RowVersion",
+          "CreatedOn",
+          "CreatedDate",
+          "AuditOperation",
+          "UserName",
+          "TradeDate",
+          "MaturityDate",
+          "Rate",
+          "Operations",
+        ],
+        initialColumns: [
+          "BamCurveAuditID",
+          "CreatedOn",
+          "AuditOperation",
+          "UserName",
+          "TradeDate",
+          "MaturityDate",
+          "Rate",
+          "Operations",
+        ],
+        service: this.auditService,
+        id: element.ID,
+        auditId: "BamCurveAuditID",
+        title: "BamCurve",
       },
-      width: "80%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-        this.ShowNotification("BAM Curve restored");
-      }
-    });
+      AuditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "90%"
+    );
   }
 
   /**
@@ -277,20 +316,22 @@ export class BamCurveComponent extends BasicCRUDComponent {
    * @param element
    */
   Edit(element: BAMCurve) {
-    const dialogRef = this.dialog.open(EditComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
-        columns: this.displayedColumns,
       },
-      autoFocus: false,
-      width: "40%",
-    });
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-        this.ShowNotification("BAM Curve edited");
-      }
-    });
+      EditComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   /**
@@ -298,37 +339,42 @@ export class BamCurveComponent extends BasicCRUDComponent {
    * @param element
    */
   Delete(element: BAMCurve) {
-    const dialogRef = this.dialog.open(DeleteComponent, {
-      data: {
-        element: element,
+    super.Dialog(
+      {
+        id: element.ID,
+        service: this._bamCurveService,
       },
-      autoFocus: false,
-      width: "40%",
-    });
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-        this.ShowNotification("BAM Curve deleted");
-      }
-    });
+      DeleteComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   /**
    * Add Dialog
    */
   Add() {
-    const dialogRef = this.dialog.open(AddComponent, {
-      data: {
-        columns: this.displayedColumns,
+    super.Dialog(
+      {},
+      AddComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
       },
-      autoFocus: false,
-      width: "40%",
-    });
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      } else if (result == 0) {
-      }
-    });
+      "40%"
+    );
   }
 }

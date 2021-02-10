@@ -32,6 +32,7 @@ import { AddComponent } from '../core/ui/components/label-config/dialogs/add/add
 import { BaseModelComponent } from '../core/ui/components/label-config/dialogs/model/model.component';
 import { EditComponent } from './ui/components/label-config/dialogs/edit/edit.component';
 import { TechnicalErrorComponent } from './errors/pages/technical-error/technical-error.component';
+import { AuditComponent } from './ui/components/crud/audit/audit.component';
 /**
  * This Module Contains all the major shared components and services between the main projects, it serves as a Shared Module.
  * It exports the major UI Modules: Angular Material and Ngx
@@ -58,7 +59,8 @@ import { TechnicalErrorComponent } from './errors/pages/technical-error/technica
     AddComponent,
     BaseModelComponent,
     EditComponent,
-    TechnicalErrorComponent
+    TechnicalErrorComponent,
+    AuditComponent
   ],
   imports: [
     BrowserModule,
