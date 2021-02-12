@@ -38,8 +38,8 @@ export class EquityService extends ApiService<Equity> {
     return super.get(Routes.api_equity_prefix + id + "/2");
   }
 
-  public Search(criteria : equityCriteria) : Observable<Equity[]> {
-    return super.postAny<Equity>(Routes.api_equity_prefix + Routes.api_search_suffix,criteria)
+  public Search(criteria : equityCriteria) : Observable<HttpResponse<Equity[]>> {
+    return super.postPagedList(Routes.api_equity_prefix + Routes.api_search_suffix,criteria)
   }
 
   public GetByKplusId(KplusId : Number) : Observable<Equity>

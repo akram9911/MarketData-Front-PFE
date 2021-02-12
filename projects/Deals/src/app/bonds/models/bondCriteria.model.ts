@@ -11,6 +11,8 @@ export class bondCriteria
     Cpty : string = null;
     ValueDateStart : string;
     ValueDateEnd : string;
+    PageNumber : number;
+    PageSize : number;
 
     constructor() {
     }

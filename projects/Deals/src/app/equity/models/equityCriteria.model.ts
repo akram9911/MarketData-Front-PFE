@@ -11,6 +11,8 @@ export class equityCriteria
     Cpty : string;
     SettlementDateStart : string;
     SettlementDateEnd : string;
+    PageNumber : number;
+    PageSize : number;
 
     constructor() {
     }

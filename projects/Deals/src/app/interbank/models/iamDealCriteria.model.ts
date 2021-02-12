@@ -9,4 +9,6 @@ export class iamDealCriteria{
     ValueDateEnd: string;
     MaturityDateStart: string;
     MaturityDateEnd: string;
+    PageNumber : number;
+    PageSize : number;
 }

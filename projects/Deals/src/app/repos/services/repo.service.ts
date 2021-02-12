@@ -42,8 +42,8 @@ export class RepoService extends ApiService<RepoDeal> {
     return super.count(Routes.api_repoDeal_prefix + Routes.api_count_suffix);
   }
 
-  public Search(criteria : repoCriteria) : Observable<RepoDeal[]> {
-    return super.postAny<RepoDeal>(Routes.api_repoDeal_prefix + Routes.api_search_suffix,criteria);
+  public Search(criteria : repoCriteria) : Observable<HttpResponse<RepoDeal[]>> {
+    return super.postPagedList(Routes.api_repoDeal_prefix + Routes.api_search_suffix,criteria);
   }
 
   public GetByKplusId(KplusId : Number) : Observable<RepoDeal>

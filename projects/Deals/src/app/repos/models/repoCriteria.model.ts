@@ -8,6 +8,8 @@ export class repoCriteria {
     DealStatus: string
     User: string
     Currency: string
+    PageNumber : number;
+    PageSize : number;
 
     constructor() {
     }

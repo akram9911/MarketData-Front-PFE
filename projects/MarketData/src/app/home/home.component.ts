@@ -72,7 +72,7 @@ export class HomeComponent implements OnInit {
   getCurves() {
     this.isLoading = true;
     this.criteria.pageNo = 1;
-    this.criteria.pageNo = 9999;
+    this.criteria.pageSize = 9999;
     this._rateService.GetOtherCurves(this.criteria).subscribe(
       (response: HttpResponse<any>) => {
         this.generateGraphData(response.body.sort((i1, i2) =>

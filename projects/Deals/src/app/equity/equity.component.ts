@@ -236,8 +236,15 @@ export class EquityComponent extends BasicCRUDComponent {
     );
   }
 
-  applySearchCriteria() {
+  applySearchCriteria(event?: PageEvent) {
     this.isLoadingResults = true;
+    if (event != null) {
+      this.pageSize = event.pageSize;
+    }else{
+      this.pageSize = DEFAULT_PAGE_SIZE
+    }
+    this.searchCriteria.PageNumber = this.pageIndex();
+    this.searchCriteria.PageSize = this.pageSize
     if (this.advancedSearch) {
       this._equityService
         .Search(this.searchCriteria)
@@ -245,10 +252,11 @@ export class EquityComponent extends BasicCRUDComponent {
         .subscribe(
           (res) => {
             this.isEmptyResults = false;
-            this.listData.data = res;
+            this.listData.data = res.body;
             this.listData.sort = this.sort;
             this.isLoadingResults = false;
-            this.length = res.length;
+            console.log(res)
+            this.updateLength(res.headers, this._equityService)
           },
           (err) => {
             this.listData.data = [];

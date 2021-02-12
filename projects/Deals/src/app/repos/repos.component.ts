@@ -182,8 +182,15 @@ export class ReposComponent extends BasicCRUDComponent {
     return event;
   }
 
-  applySearchCriteria() {
+  applySearchCriteria(event?: PageEvent) {
     this.isLoadingResults = true;
+    if (event != null) {
+      this.pageSize = event.pageSize;
+    }else{
+      this.pageSize = DEFAULT_PAGE_SIZE
+    }
+    this.searchCriteria.PageNumber = this.pageIndex();
+    this.searchCriteria.PageSize = this.pageSize
     if (this.advancedSearch) {
       this._repoService
         .Search(this.searchCriteria)
@@ -191,10 +198,10 @@ export class ReposComponent extends BasicCRUDComponent {
         .subscribe(
           (res) => {
             this.isEmptyResults = false;
-            this.listData.data = res;
+            this.listData.data = res.body;
             this.listData.sort = this.sort;
             this.isLoadingResults = false;
-            this.length = res.length;
+            this.updateLength(res.headers, this._repoService)
           },
           (err) => {
             this.listData.data = [];

@@ -42,8 +42,8 @@ export class IamDealService extends ApiService<IamDeal> {
     return super.count(Routes.api_iamDeal_prefix + Routes.api_count_suffix);
   }
 
-  public Search(criteria : iamDealCriteria) : Observable<IamDeal[]> {
-    return super.postAny<IamDeal>(Routes.api_iamDeal_prefix + Routes.api_search_suffix,criteria);
+  public Search(criteria : iamDealCriteria) : Observable<HttpResponse<IamDeal[]>> {
+    return super.postPagedList(Routes.api_iamDeal_prefix + Routes.api_search_suffix,criteria);
   }
 
   public GetByKplusId(KplusId : Number) : Observable<IamDeal>

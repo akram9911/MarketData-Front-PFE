@@ -11,7 +11,8 @@ export class fxforwardCriteria {
     DealStatus: string
     User: string
     CounterParty: string
-
+    PageNumber : number;
+    PageSize : number;
 
     constructor() {
     }

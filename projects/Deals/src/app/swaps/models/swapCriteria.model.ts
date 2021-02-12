@@ -8,6 +8,8 @@ export class swapCriteria
     DealStatus: string
     User: string
     CounterParty: string
+    PageNumber : number;
+    PageSize : number;
 
 
     constructor() {

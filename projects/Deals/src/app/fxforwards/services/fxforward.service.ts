@@ -42,8 +42,8 @@ export class FxForwardService extends ApiService<FxForward> {
     return super.count(Routes.api_fxforword_prefix + Routes.api_count_suffix);
   }
 
-  public Search(criteria : fxforwardCriteria) : Observable<FxForward[]> {
-    return super.postAny<FxForward>(Routes.api_fxforword_prefix + Routes.api_search_suffix, criteria)
+  public Search(criteria : fxforwardCriteria) : Observable<HttpResponse<FxForward[]>> {
+    return super.postPagedList(Routes.api_fxforword_prefix + Routes.api_search_suffix, criteria)
   }
 
   public GetByKplusId(KplusId : Number) : Observable<FxForward>

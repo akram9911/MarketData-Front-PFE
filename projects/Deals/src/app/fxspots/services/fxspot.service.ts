@@ -42,8 +42,8 @@ export class FxSpotService extends ApiService<FxSpot> {
     return super.count(Routes.api_fxspot_prefix + Routes.api_count_suffix);
   }
 
-  public Search(criteria : fxspotCriteria) : Observable<FxSpot[]> {
-    return super.postAny<FxSpot>(Routes.api_fxspot_prefix + Routes.api_search_suffix, criteria)
+  public Search(criteria : fxspotCriteria) : Observable<HttpResponse<FxSpot[]>> {
+    return super.postPagedList(Routes.api_fxspot_prefix + Routes.api_search_suffix, criteria)
   }
 
   public GetByKplusId(KplusId : Number) : Observable<FxSpot>
