@@ -150,8 +150,8 @@ export class BondComponent extends BasicCRUDComponent {
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.criteria.InstrumentTemplate == "IntraDay"
-        ? this.groupLabels("IntraDay")
-        : this.groupLabels("EndOfDay");
+        ? this.groupLabels("IntraDay","Bond")
+        : this.groupLabels("EndOfDay","Bond");
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: `Export Bonds`,

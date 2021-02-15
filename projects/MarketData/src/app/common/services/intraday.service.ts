@@ -113,6 +113,24 @@ export class IntradayService extends ApiService<IntraDay> {
     );
   }
 
+  public GetLastSnapIntraDayOne(
+    ric: string,
+    snapTimeStart: Date,
+    snapTimeEnd: Date,
+    pageNo: number,
+    pageSize: number
+  ): Observable<IntraDay> {
+    let params = `?snapTimeStart=${this.formatDate(
+      snapTimeStart
+    )}&snapTimeEnd=${this.formatDate(snapTimeEnd)}&pageNo=${String(
+      pageNo
+    )}&pageSize=${String(pageSize)}&rics=${ric}`;
+
+    return super.get(
+      Routes.api_intradays_prefix + "LastSnapTime" + params
+    );
+  }
+
   public GetFirstSnapIntraDay(
     rics: string[],
     snapTimeStart: Date,

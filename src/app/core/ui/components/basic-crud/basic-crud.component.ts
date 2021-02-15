@@ -240,10 +240,10 @@ export class BasicCRUDComponent
     return 1;
   }
 
-  groupLabels(baseModel: string) {
+  groupLabels(baseModel: string, subModel : string  = null) {
     if (baseModel != "") {
       const groups = this.labels
-        .filter((x) => x.BaseModel.Name == baseModel)
+        .filter((x) => x.BaseModel.Name == baseModel && x.BaseModel.Description === subModel)
         .reduce((groups, curr) => {
           if (!groups[curr.Group]) {
             groups[curr.Group] = {

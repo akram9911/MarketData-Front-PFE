@@ -428,8 +428,8 @@ export class RatesComponent extends BasicCRUDComponent {
       this.selectedCurve === InternalCurveType.MoroccanBondCurve
         ? this.groupLabels("TransactionCurve")
         : this.criteria.InstrumentTemplate == "IntraDay"
-        ? this.groupLabels("IntraDay")
-        : this.groupLabels("EndOfDay");
+        ? this.groupLabels("IntraDay","Fixing")
+        : this.groupLabels("EndOfDay","Fixing");
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: `Export ${InternalCurveTypeMap.get(this.selectedCurve)}`,

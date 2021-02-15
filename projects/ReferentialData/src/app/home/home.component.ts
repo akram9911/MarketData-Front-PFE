@@ -35,8 +35,6 @@ export class HomeComponent extends TerminateComponent implements OnInit {
     private _equityservice: EquityService,
     private _ostService: CorporateActionService,
     private _bondService: BondService,
-    private generalInfoService: GeneralInfoService,
-    private generlaInfoErrorService: GeneralInfoErrorService,
     private dialog: MatDialog
   ) {
     super();
@@ -86,14 +84,12 @@ export class HomeComponent extends TerminateComponent implements OnInit {
     forkJoin([
       this._bondService.GetPagedList(1, 5).pipe(takeUntil(this._destroyed$)),
       this._equityservice.GetPagedList(1, 5).pipe(takeUntil(this._destroyed$)),
-      this.generalInfoService.GetMajorStats(),
     ])
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
           this.lastBonds = new MatTableDataSource(res[0].body);
           this.lastEquities = new MatTableDataSource(res[1].body);
-          this.majorStats = res[2];
         },
         (err) => {
           this.error = err;

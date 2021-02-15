@@ -179,8 +179,8 @@ export class EquityComponent extends BasicCRUDComponent {
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.criteria.InstrumentTemplate == "IntraDay"
-        ? this.groupLabels("IntraDay")
-        : this.groupLabels("EndOfDay");
+        ? this.groupLabels("IntraDay","Equity")
+        : this.groupLabels("EndOfDay","Equity");
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: `Export ${InternalEquityTypeMap.get(this.selectedEquity)}`,

@@ -175,8 +175,8 @@ export class ForexComponent extends BasicCRUDComponent {
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.criteria.InstrumentTemplate == "IntraDay"
-        ? this.groupLabels("IntraDay")
-        : this.groupLabels("EndOfDay");
+        ? this.groupLabels("IntraDay","Forex")
+        : this.groupLabels("EndOfDay","Forex");
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: `Export ${InternalForexTypeMap.get(this.selectedForex)}`,
