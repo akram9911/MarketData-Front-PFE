@@ -6,6 +6,7 @@ import { ServerValidation } from "projects/ReferentialData/src/app/corporate-act
 import { HolidayRecurrence, HolidayRecurrenceMap } from "projects/ReferentialData/src/app/common/enums/holiday-recurrence.enum";
 import { Calendar } from "projects/ReferentialData/src/app/common/models/common-models.model";
 import { CalendarService } from "projects/ReferentialData/src/app/basic/services/basic.service";
+import { SHORTDATE, SORTSTRING } from "src/app/core/common/helpers/helpers";
 
 @Component({
   selector: "app-add",
@@ -51,7 +52,10 @@ export class AddComponent implements OnInit {
   }
 
   submit() {
-    this._holidayRuleService.Add(this._addForm.value).subscribe(
+    let val = {...this._addForm.value}
+    val.StartDate = SHORTDATE(val.StartDate)
+    val.EndDate = SHORTDATE(val.EndDate)
+    this._holidayRuleService.Add(val).subscribe(
       res => {
         this.dialogRef.close(1);
       },

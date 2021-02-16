@@ -7,6 +7,7 @@ import { HolidayRecurrence, HolidayRecurrenceMap } from "projects/ReferentialDat
 import { Calendar } from "projects/ReferentialData/src/app/common/models/common-models.model";
 import { CalendarService } from "projects/ReferentialData/src/app/basic/services/basic.service";
 import { HolidayRule } from '../../models/holiday-rule.model';
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 
 @Component({
   selector: "app-edit",
@@ -68,7 +69,10 @@ export class EditComponent implements OnInit {
   }
 
   submit() {
-    this._holidayRuleService.Update(this.selectedHolidayRule.ID,this._editForm.value).subscribe(
+    let val = {...this._editForm.value}
+    val.StartDate = SHORTDATE(val.StartDate)
+    val.EndDate = SHORTDATE(val.EndDate)
+    this._holidayRuleService.Update(this.selectedHolidayRule.ID,val).subscribe(
       res => {
         this.dialogRef.close(1);
       },

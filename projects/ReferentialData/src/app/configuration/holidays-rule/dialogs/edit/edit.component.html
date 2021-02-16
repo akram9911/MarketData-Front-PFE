@@ -34,8 +34,13 @@
         (focus)="EndDate.open()"
         placeholder="Date Fin"
         formControlName="EndDate"
+        [min]="_editForm.value.StartDate"
       />
-      <mat-datepicker-toggle matSuffix [for]="EndDate"></mat-datepicker-toggle>
+      <mat-datepicker-toggle
+        matSuffix
+        [for]="EndDate"
+        [startAt]="_editForm.value.StartDate"
+      ></mat-datepicker-toggle>
       <mat-datepicker #EndDate></mat-datepicker>
       <mat-error
         *ngIf="_editForm.controls['EndDate'].hasError('ServerValidation')"

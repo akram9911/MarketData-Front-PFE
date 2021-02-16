@@ -1,12 +1,7 @@
 <h1 mat-dialog-title>Add Holiday Rule</h1>
 
 <div class="container-fluid" mat-dialog-content>
-
-  <form
-    class="mat-dialog-content "
-    (ngSubmit)="submit()"
-    [formGroup]="_addForm"
-  >
+  <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="_addForm">
     <mat-form-field color="accent">
       <mat-label>Date Début</mat-label>
       <input
@@ -35,8 +30,13 @@
         (focus)="EndDate.open()"
         placeholder="Date Fin"
         formControlName="EndDate"
+        [min]="_addForm.value.StartDate"
       />
-      <mat-datepicker-toggle matSuffix [for]="EndDate"></mat-datepicker-toggle>
+      <mat-datepicker-toggle
+        matSuffix
+        [for]="EndDate"
+        [startAt]="_addForm.value.StartDate"
+      ></mat-datepicker-toggle>
       <mat-datepicker #EndDate></mat-datepicker>
       <mat-error
         *ngIf="_addForm.controls['EndDate'].hasError('ServerValidation')"
