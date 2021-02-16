@@ -1,1 +1,19 @@
 @import '../app.component.scss';
+.parent-option {
+  font-weight: bold!important;
+  font-style: italic!important;
+}
+
+.child-option {
+  padding-left: 40px!important;
+}
+
+
+.second-curr{
+  position: relative;
+  top: 8px;
+  left: -8px;
+}
+.combo-text{
+  margin-left:  10%
+}

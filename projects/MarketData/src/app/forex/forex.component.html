@@ -1,5 +1,5 @@
 <div>
-    <mat-progress-bar
+  <mat-progress-bar
     mode="indeterminate"
     *ngIf="isLoadingResults"
     color="primary"
@@ -26,12 +26,7 @@
       <mat-icon>search</mat-icon>
     </button>
     &nbsp;
-    <button
-      mat-fab
-      class="add-button"
-      (click)="Export()"
-      matTooltip="Export"
-    >
+    <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
 
@@ -42,13 +37,42 @@
       <br />
       <div>
         <div class="row">
-          <div class="col-6">
+          <div class="col-6" *ngIf="selectedForex == internalForexType.Forward">
             <mat-form-field>
               <mat-select
-                placeholder="Curve Description"
+                placeholder="Instrument Description"
                 [(ngModel)]="criteria.ChainRic"
               >
-                <mat-option *ngFor="let cr of rics" [value]="cr.Ric"
+                <span *ngFor="let group of forwards">
+                  <mat-option class="parent-option" [value]="group.ChainRic"
+                    ><div
+                    class="currency-flag currency-flag-{{
+                      group.Currency.ShortName | lowercase
+                    }}"
+                  ></div>
+                  <div
+                    class="currency-flag currency-flag-{{
+                      group.CurrencyDest.ShortName | lowercase
+                    }} second-curr"
+                  ></div>{{ group.Label }}
+                  </mat-option>
+                  <mat-option
+                    class="child-option"
+                    *ngFor="let cr of group.Children"
+                    [value]="[cr.Ric]"
+                    >{{ cr.Description }}
+                  </mat-option>
+                </span>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col-6"  *ngIf="selectedForex != internalForexType.Forward">
+            <mat-form-field>
+              <mat-select
+                placeholder="Instrument Description"
+                [(ngModel)]="criteria.ChainRic"
+              >
+                <mat-option *ngFor="let cr of rics" [value]="[cr.Ric]"
                   >{{ cr.Description }}
                 </mat-option>
               </mat-select>
@@ -205,7 +229,7 @@
           </div>
         </div>
 
-        <div class="row ">
+        <div class="row">
           <div class="col button-group">
             <button
               mat-flat-button
@@ -318,7 +342,9 @@
         </mat-cell>
       </ng-container>
 
-      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
 
       <mat-row
         *matRowDef="let row; columns: displayedColumns"

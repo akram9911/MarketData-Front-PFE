@@ -25,7 +25,7 @@ export class IndexKpiComponent implements OnInit {
 
   getIndexKpis(){
     const criteria = new CurveSearchCriteria();
-    criteria.ChainRic = this.ric;
+    criteria.ChainRic = [this.ric];
     criteria.TradeDate = new Date();
     criteria.pageNo = 1; criteria.pageSize = 1;
     criteria.InstrumentTemplate = "EndOfDay";

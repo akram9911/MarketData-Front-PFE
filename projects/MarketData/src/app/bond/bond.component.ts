@@ -87,7 +87,7 @@ export class BondComponent extends BasicCRUDComponent {
   initSearchCriteria() {
     //Default values
     this.criteria.InstrumentTemplate = "IntraDay";
-    this.criteria.ChainRic = this.rics[0].Ric;
+    this.criteria.ChainRic = [this.rics[0].Ric];
   }
 
   fillLists() {

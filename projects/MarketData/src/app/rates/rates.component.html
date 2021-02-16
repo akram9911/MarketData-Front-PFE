@@ -66,7 +66,7 @@
               >
                 <mat-option
                   *ngFor="let cr of chainRics"
-                  [value]="cr.ChainRic"
+                  [value]="[cr.ChainRic]"
                   >{{ cr.Description }}</mat-option
                 >
               </mat-select>

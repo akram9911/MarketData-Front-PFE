@@ -71,6 +71,7 @@ export const BAM_ENDOFDAY_COLUMNS = [
 export class ForexComponent extends BasicCRUDComponent {
   selectedForex: number;
   rics: Forex[] = [];
+  internalForexType = InternalForexType
 
   //search
   criteria: CurveSearchCriteria;
@@ -99,6 +100,7 @@ export class ForexComponent extends BasicCRUDComponent {
     super.ngOnInit();
     this._route.params.subscribe((res) => {
       this.selectedForex = +res.type;
+      this.title = InternalForexTypeMap.get(this.selectedForex);
       this.listData.data = [];
       this.fillLists();
     });
@@ -107,7 +109,7 @@ export class ForexComponent extends BasicCRUDComponent {
   initSearchCriteria() {
     //Default values
     this.criteria.InstrumentTemplate = "IntraDay";
-    this.criteria.ChainRic = this.rics[0].Ric;
+    this.criteria.ChainRic = [this.rics[0].Ric];
   }
 
   fillLists() {
@@ -123,6 +125,7 @@ export class ForexComponent extends BasicCRUDComponent {
           );
           if (this.selectedForex == InternalForexType.Forward) {
             this.rics = this.rics.filter((x) => x.IsActive);
+            this.groupByCurrency();
           }
           this.initSearchCriteria();
         },
@@ -170,13 +173,45 @@ export class ForexComponent extends BasicCRUDComponent {
     return event;
   }
 
+  forwards = [];
+  selectedRics = [];
+  groupByCurrency() {
+    const groups = this.rics.reduce((groups, curr) => {
+      const grp = curr.Currency.ShortName + " / " + curr.CurrencyDest.ShortName;
+      //const grp = curr.Description.substr(0,3) + " / " + curr.Description.substr(4,3);
+      if (!groups[grp]) {
+        groups[grp] = {
+          Label: grp,
+          Children: [],
+          ChainRic: [],
+          Currency : curr.Currency,
+          CurrencyDest : curr.CurrencyDest
+        };
+      }
+      groups[grp].Children.push(curr);
+      groups[grp].ChainRic.push(curr.Ric);
+      return groups;
+    }, []);
+    //TODO : order by "Order" in Tenor Description
+    this.forwards = Object.keys(groups).map((group) => {
+      return {
+        Label: group,
+        Children: groups[group].Children,
+        ChainRic: groups[group].ChainRic,
+        Currency : groups[group].Currency,
+        CurrencyDest : groups[group].CurrencyDest
+      };
+    });
+  }
+
+
   Export() {
     this.downloadLoading = true;
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.criteria.InstrumentTemplate == "IntraDay"
-        ? this.groupLabels("IntraDay","Forex")
-        : this.groupLabels("EndOfDay","Forex");
+        ? this.groupLabels("IntraDay", "Forex")
+        : this.groupLabels("EndOfDay", "Forex");
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: `Export ${InternalForexTypeMap.get(this.selectedForex)}`,

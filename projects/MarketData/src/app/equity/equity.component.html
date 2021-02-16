@@ -46,12 +46,12 @@
           <div class="col-6">
             <mat-form-field>
               <mat-select
-                placeholder="Curve Description"
+                placeholder="Instrument Description"
                 [(ngModel)]="criteria.ChainRic"
               >
                 <mat-option
                   *ngFor="let cr of rics"
-                  [value]="cr.Ric"
+                  [value]="[cr.Ric]"
                   >{{ cr.Description }}</mat-option
                 >
               </mat-select>

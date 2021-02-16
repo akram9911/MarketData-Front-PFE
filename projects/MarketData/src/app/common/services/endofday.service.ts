@@ -12,9 +12,13 @@ import { EnvService } from "src/app/core/services/settings/env.service";
   providedIn: "root",
 })
 export class EndOfDayService extends ApiService<EndOfDay> {
-  constructor(protected env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('marketdata');
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("marketdata");
   }
 
   public GetEndOfdayByInstrument(
@@ -56,18 +60,25 @@ export class EndOfDayService extends ApiService<EndOfDay> {
     pageNo: number,
     pageSize: number
   ): Observable<HttpResponse<EndOfDay[]>> {
-    let params = new HttpParams()
-      .append("tradeDateStart", this.formatDate(tradeDateStart))
-      .append("tradeDateEnd", this.formatDate(tradeDateEnd))
-      .append("createdOnStart", this.formatDate(createdOnStart))
-      .append("createdOnEnd", this.formatDate(createdOnEnd))
-      .append("maturityDateStart", this.formatDate(maturityDateStart))
-      .append("maturityDateEnd", this.formatDate(maturityDateEnd))
-      .append("pageNo", String(pageNo))
-      .append("pageSize", String(pageSize))
-      .append("rics[0]", rics[0]);
+    let params = `tradeDateStart=${this.formatDate(
+      tradeDateStart
+    )}&tradeDateEnd=${this.formatDate(
+      tradeDateEnd
+    )}&createdOnStart=${this.formatDate(
+      createdOnStart
+    )}&createdOnEnd=${this.formatDate(
+      createdOnEnd
+    )}&maturityDateStart=${this.formatDate(
+      maturityDateStart
+    )}&maturityDateEnd=${this.formatDate(
+      maturityDateEnd
+    )}&pageNo=${pageNo}&pageSize=${pageSize}`;
 
-    return super.getPagedList(Routes.api_endofday_prefix + "AllTime", params);
+    rics.forEach((ric, idx) => {
+      params += `&rics[${idx}]=${ric}`;
+    });
+
+    return super.getPagedList(Routes.api_endofday_prefix + "AllTime?"+params);
   }
 
   /*Download methods */

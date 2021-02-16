@@ -26,7 +26,7 @@ export class ForexKpiComponent implements OnInit {
   getData() {
     this.loading = true
     if (this.ric != null) {
-      this.criteria.ChainRic = this.ric;
+      this.criteria.ChainRic = [this.ric]
       this.criteria.InstrumentTemplate = "IntraDay";
       this.criteria.pageNo = 1;
       this.criteria.pageSize = 1;

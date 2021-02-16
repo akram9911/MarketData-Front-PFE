@@ -58,9 +58,9 @@ export class HomeComponent implements OnInit {
               : null
           )
           .filter((x) => x != null);
-        this.criteria.ChainRic = this.chainRics.find(
+        this.criteria.ChainRic = [this.chainRics.find(
           (x) => x.Description == "GOV US"
-        ).ChainRic;
+        ).ChainRic];
 
         this.criteria.InstrumentTemplate = "IntraDay";
         this.getCurves();

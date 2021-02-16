@@ -219,7 +219,6 @@ export class BasicCRUDComponent
    * @param headers
    */
   protected updateLength(headers: HttpHeaders, service) {
-    console.log(headers)
     if (headers.has("X-Total-Count-Found")) {
       this.length = Number(headers.get("X-Total-Count-Found"));
       this.pageSizeOptions.concat(this.length);

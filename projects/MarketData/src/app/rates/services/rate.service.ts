@@ -31,7 +31,7 @@ export class RateService {
       (criteria.SnapDateStart != null || criteria.SnapDateEnd != null);
     if (isIntraDaySnapTimeInterval) {
       return this._intradayService.GetAllSnapIntraDay(
-        [criteria.ChainRic],
+        criteria.ChainRic,
         null,
         null,
         criteria.SnapDateStart,
@@ -43,7 +43,7 @@ export class RateService {
       );
     } else if (isEndOfDaySnapTimeInterval) {
       return this._endofdayService.GetEndOfday(
-        [criteria.ChainRic],
+        criteria.ChainRic,
         null,
         null,
         criteria.SnapDateStart,
@@ -61,7 +61,7 @@ export class RateService {
       if (criteria.TradeDate != null || criteria.TradeDateStart != null) {
         if (snapTime != null) {
           return this._endofdayService.GetEndOfday(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             criteria.TradeDate || criteria.TradeDateStart,
             criteria.TradeDate || criteria.TradeDateEnd,
             moment(snapTime, "dd-MM-yyyy").toDate(),
@@ -73,7 +73,7 @@ export class RateService {
           );
         } else if (criteria.DssSnapTime != null) {
           return this._endofdayService.GetEndOfday(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             criteria.TradeDate || criteria.TradeDateStart,
             criteria.TradeDate || criteria.TradeDateEnd,
             criteria.DssSnapTime,
@@ -88,7 +88,7 @@ export class RateService {
           );
         } else {
           return this._endofdayService.GetEndOfday(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             criteria.TradeDate || criteria.TradeDateStart,
             criteria.TradeDate || criteria.TradeDateEnd,
             null,
@@ -102,7 +102,7 @@ export class RateService {
       } else {
         if (snapTime != null) {
           return this._endofdayService.GetEndOfday(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             null,
             null,
             moment(snapTime, "dd-MM-yyyy").toDate(),
@@ -114,7 +114,7 @@ export class RateService {
           );
         } else if (criteria.DssSnapTime != null) {
           return this._endofdayService.GetEndOfday(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             null,
             null,
             criteria.DssSnapTime,
@@ -129,7 +129,7 @@ export class RateService {
           );
         } else {
           return this._endofdayService.GetEndOfday(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             moment().toDate(),
             moment().add(1, "days").toDate(),
             null,
@@ -146,7 +146,7 @@ export class RateService {
       if (criteria.TradeDate != null || criteria.TradeDateStart != null) {
         if (snapTime != null) {
           return this._intradayService.GetAllSnapIntraDay(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             criteria.TradeDate || criteria.TradeDateStart,
             criteria.TradeDate || criteria.TradeDateEnd,
             moment(snapTime, "dd-MM-yyyy").toDate(),
@@ -158,7 +158,7 @@ export class RateService {
           );
         } else if (criteria.DssSnapTime != null) {
           return this._intradayService.GetAllSnapIntraDay(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             criteria.TradeDate || criteria.TradeDateStart,
             criteria.TradeDate || criteria.TradeDateEnd,
             criteria.DssSnapTime,
@@ -170,7 +170,7 @@ export class RateService {
           );
         } else {
           return this._intradayService.GetAllSnapIntraDay(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             criteria.TradeDate || criteria.TradeDateStart,
             criteria.TradeDate || criteria.TradeDateEnd,
             null,
@@ -184,7 +184,7 @@ export class RateService {
       } else {
         if (snapTime != null) {
           return this._intradayService.GetFirstSnapIntraDay(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             moment(snapTime, "dd-MM-yyyy").toDate(),
             snapTime.toDate(),
             criteria.pageNo,
@@ -192,7 +192,7 @@ export class RateService {
           );
         } else if (criteria.DssSnapTime != null) {
           return this._intradayService.GetLastSnapIntraDay(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             criteria.DssSnapTime,
             moment(criteria.DssSnapTime)
               .add(1, "days")
@@ -203,7 +203,7 @@ export class RateService {
           );
         } else {
           return this._intradayService.GetLastSnapIntraDay(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             null,
             null,
             criteria.pageNo,
@@ -418,7 +418,7 @@ export class RateService {
 
     if (isIntraDaySnapTimeInterval) {
       return this._intradayService.GetIntraDayByInstrument(
-        [criteria.ChainRic],
+        criteria.ChainRic,
         null,
         null,
         criteria.SnapDateStart,
@@ -430,7 +430,7 @@ export class RateService {
       );
     } else if (isEndOfDaySnapTimeInterval) {
       return this._endofdayService.GetEndOfdayByInstrument(
-        [criteria.ChainRic],
+        criteria.ChainRic,
         null,
         null,
         criteria.SnapDateStart,
@@ -447,7 +447,7 @@ export class RateService {
       if (criteria.TradeDate != null || criteria.TradeDateStart != null) {
         if (snapTime != null) {
           return this._endofdayService.GetEndOfdayByInstrument(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             criteria.TradeDate || criteria.TradeDateStart,
             criteria.TradeDate || criteria.TradeDateEnd,
             moment(snapTime, "dd-MM-yyyy").toDate(),
@@ -459,7 +459,7 @@ export class RateService {
           );
         } else if (criteria.DssSnapTime != null) {
           return this._endofdayService.GetEndOfdayByInstrument(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             criteria.TradeDate || criteria.TradeDateStart,
             criteria.TradeDate || criteria.TradeDateEnd,
             criteria.DssSnapTime,
@@ -474,7 +474,7 @@ export class RateService {
           );
         } else {
           return this._endofdayService.GetEndOfdayByInstrument(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             criteria.TradeDate || criteria.TradeDateStart,
             criteria.TradeDate || criteria.TradeDateEnd,
             null,
@@ -488,7 +488,7 @@ export class RateService {
       } else {
         if (snapTime != null) {
           return this._endofdayService.GetEndOfdayByInstrument(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             null,
             null,
             moment(snapTime, "dd-MM-yyyy").toDate(),
@@ -500,7 +500,7 @@ export class RateService {
           );
         } else if (criteria.DssSnapTime != null) {
           return this._endofdayService.GetEndOfdayByInstrument(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             null,
             null,
             criteria.DssSnapTime,
@@ -515,7 +515,7 @@ export class RateService {
           );
         } else {
           return this._endofdayService.GetEndOfdayByInstrument(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             moment().toDate(),
             moment().add(1, "days").toDate(),
             null,
@@ -531,7 +531,7 @@ export class RateService {
       if (criteria.TradeDate != null || criteria.TradeDateStart != null) {
         if (snapTime != null) {
           return this._intradayService.GetIntraDayByInstrument(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             criteria.TradeDate || criteria.TradeDateStart,
             criteria.TradeDate || criteria.TradeDateEnd,
             null,
@@ -543,7 +543,7 @@ export class RateService {
           );
         } else if (criteria.DssSnapTime != null) {
           return this._intradayService.GetIntraDayByInstrument(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             criteria.TradeDate || criteria.TradeDateStart,
             criteria.TradeDate || criteria.TradeDateEnd,
             criteria.DssSnapTime,
@@ -558,7 +558,7 @@ export class RateService {
           );
         } else {
           return this._intradayService.GetIntraDayByInstrument(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             criteria.TradeDate || criteria.TradeDateStart,
             criteria.TradeDate || criteria.TradeDateEnd,
             null,
@@ -572,7 +572,7 @@ export class RateService {
       } else {
         if (snapTime != null) {
           return this._intradayService.GetIntraDayByInstrument(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             null,
             null,
             moment(snapTime, "dd-MM-yyyy").toDate(),
@@ -584,7 +584,7 @@ export class RateService {
           );
         } else if (criteria.DssSnapTime != null) {
           return this._intradayService.GetIntraDayByInstrument(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             null,
             null,
             criteria.DssSnapTime,
@@ -599,7 +599,7 @@ export class RateService {
           );
         } else {
           return this._intradayService.GetLastSnapIntraDayByInstrument(
-            [criteria.ChainRic],
+            criteria.ChainRic,
             null,
             null,
             criteria.pageNo,

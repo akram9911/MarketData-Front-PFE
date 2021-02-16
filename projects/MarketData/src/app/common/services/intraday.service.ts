@@ -16,8 +16,8 @@ export class IntradayService extends ApiService<IntraDay> {
     protected datePipe: DatePipe,
     protected env: EnvService
   ) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('marketdata');
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("marketdata");
   }
 
   public GetIntraDayByInstrument(
@@ -104,7 +104,6 @@ export class IntradayService extends ApiService<IntraDay> {
     )}&snapTimeEnd=${this.formatDate(snapTimeEnd)}&pageNo=${String(
       pageNo
     )}&pageSize=${String(pageSize)}`;
-
     rics.forEach((ric, idx) => {
       params += `&rics[${idx}]=${ric}`;
     });
@@ -126,8 +125,11 @@ export class IntradayService extends ApiService<IntraDay> {
       pageNo
     )}&pageSize=${String(pageSize)}&ric=${ric}`;
 
-    return this.http.get<IntraDay>("http://151.106.35.191/ModelCommunTest/marketdataconnector/api/v1/" +
-      Routes.api_intradays_prefix + "LastSnapTime" + params
+    return this.http.get<IntraDay>(
+      "http://151.106.35.191/ModelCommunTest/marketdataconnector/api/v1/" +
+        Routes.api_intradays_prefix +
+        "LastSnapTime" +
+        params
     );
   }
 
@@ -138,12 +140,15 @@ export class IntradayService extends ApiService<IntraDay> {
     pageNo: number,
     pageSize: number
   ): Observable<HttpResponse<IntraDay[]>> {
-    let params = new HttpParams()
-      .append("snapTimeStart", this.formatDate(snapTimeStart))
-      .append("snapTimeEnd", this.formatDate(snapTimeEnd))
-      .append("pageNo", String(pageNo))
-      .append("pageSize", String(pageSize))
-      .append("rics[0]", rics[0]);
+    let params = `snapTimeStart=${this.formatDate(
+      snapTimeStart
+    )}&snapTimeEnd=${this.formatDate(
+      snapTimeEnd
+    )}&pageNo=${pageNo}&pageSize=${pageSize}`;
+
+    rics.forEach((ric, idx) => {
+      params += `&rics[${idx}]=${ric}`;
+    });
     return super.getPagedList(
       Routes.api_intradays_prefix + "FirstSnapTime",
       params
@@ -161,19 +166,26 @@ export class IntradayService extends ApiService<IntraDay> {
     pageNo: number,
     pageSize: number
   ): Observable<HttpResponse<IntraDay[]>> {
-    let params = new HttpParams()
-      .append("tradeDateStart", this.formatDate(tradeDateStart))
-      .append("tradeDateEnd", this.formatDate(tradeDateEnd))
-      .append("snapTimeStart", this.formatDate(snapTimeStart))
-      .append("snapTimeEnd", this.formatDate(snapTimeEnd))
-      .append("maturityDateStart", this.formatDate(maturityDateStart))
-      .append("maturityDateEnd", this.formatDate(maturityDateEnd))
-      .append("pageNo", String(pageNo))
-      .append("pageSize", String(pageSize))
-      .append("rics[0]", rics[0]);
+    let params = `tradeDateStart=${this.formatDate(
+      tradeDateStart
+    )}&tradeDateEnd=${this.formatDate(
+      tradeDateEnd
+    )}&snapTimeStart=${this.formatDate(
+      snapTimeStart
+    )}&snapTimeEnd=${this.formatDate(
+      snapTimeEnd
+    )}&maturityDateStart=${this.formatDate(
+      maturityDateStart
+    )}&maturityDateEnd=${this.formatDate(
+      maturityDateEnd
+    )}&pageNo=${pageNo}&pageSize=${pageSize}`;
+
+    rics.forEach((ric, idx) => {
+      params += `&rics[${idx}]=${ric}`;
+    });
+
     return super.getPagedList(
-      Routes.api_intradays_prefix + "AllSnapTime",
-      params
+      Routes.api_intradays_prefix + "AllSnapTime?" + params
     );
   }
 

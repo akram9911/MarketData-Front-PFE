@@ -1,7 +1,7 @@
 import { Time } from '@angular/common'
 
 export class CurveSearchCriteria{
-  ChainRic : string
+  ChainRic : string[] = []
   InstrumentTemplate : string
   TradeDate : Date
   SnapDateStart : Date

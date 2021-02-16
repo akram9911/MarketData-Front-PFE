@@ -171,7 +171,7 @@ export class RatesComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification, _route);
     this.title = "Rates";
-    this.displayedColumns =this.columns = INTRADAY_COLUMNS;
+    this.displayedColumns = this.columns = INTRADAY_COLUMNS;
     this.criteria = new CurveSearchCriteria();
   }
 
@@ -179,6 +179,7 @@ export class RatesComponent extends BasicCRUDComponent {
     super.ngOnInit();
     this._route.params.subscribe((res) => {
       this.selectedCurve = +res.curveType;
+      this.title = InternalCurveTypeMap.get(this.selectedCurve);
       this.listData.data = [];
       this.series = [];
       this.graphExpanded = false;
@@ -192,29 +193,29 @@ export class RatesComponent extends BasicCRUDComponent {
     this.SeriesDisabled = false;
     switch (this.selectedCurve) {
       case InternalCurveType.BondCurve:
-        this.criteria.ChainRic = this.chainRics.find(
+        this.criteria.ChainRic = [this.chainRics.find(
           (x) => x.Description == "GOV US"
-        ).ChainRic;
+        ).ChainRic];
 
         break;
       case InternalCurveType.SwapCurve:
-        this.criteria.ChainRic = this.chainRics.find(
+        this.criteria.ChainRic = [this.chainRics.find(
           (x) => x.Description == "EUR OIS"
-        ).ChainRic;
+        ).ChainRic];
         break;
       case InternalCurveType.CurrencyBasisCurve:
-        this.criteria.ChainRic = this.chainRics.find(
+        this.criteria.ChainRic =[ this.chainRics.find(
           (x) => x.Description == "EUR USD OIS"
-        ).ChainRic;
+        ).ChainRic];
         break;
       case InternalCurveType.MoroccanBondCurve:
         this.displayedColumns = TRANSACTION_COLUMNS;
         this.SeriesDisabled = true;
         break;
       case InternalCurveType.Fixing:
-        this.criteria.ChainRic = this.fixings.find(
+        this.criteria.ChainRic = [this.fixings.find(
           (x) => x.Description == "EONIA"
-        ).Ric;
+        ).Ric]
         break;
     }
   }
@@ -345,8 +346,8 @@ export class RatesComponent extends BasicCRUDComponent {
 
   getRicDescription(): Curve | Fixing {
     return (
-      this.chainRics.find((x) => x.ChainRic == this.criteria.ChainRic) ||
-      this.fixings.find((x) => x.Ric == this.criteria.ChainRic)
+      this.chainRics.find((x) => x.ChainRic == this.criteria.ChainRic[0]) ||
+      this.fixings.find((x) => x.Ric == this.criteria.ChainRic[0])
     );
   }
 
