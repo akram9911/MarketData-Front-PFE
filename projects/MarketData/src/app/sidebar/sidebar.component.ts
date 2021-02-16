@@ -128,7 +128,7 @@ export class SidebarComponent {
           name: "Forwards",
           route: "market-data/forex/" + InternalForexType.Forward,
           icon: "",
-          active: false,
+          active: true,
           sidebar : "market-data-sidebar",
           ext : false
         }

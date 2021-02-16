@@ -124,9 +124,9 @@ export class IntradayService extends ApiService<IntraDay> {
       snapTimeStart
     )}&snapTimeEnd=${this.formatDate(snapTimeEnd)}&pageNo=${String(
       pageNo
-    )}&pageSize=${String(pageSize)}&rics=${ric}`;
+    )}&pageSize=${String(pageSize)}&ric=${ric}`;
 
-    return super.get(
+    return this.http.get<IntraDay>("http://151.106.35.191/ModelCommunTest/marketdataconnector/api/v1/" +
       Routes.api_intradays_prefix + "LastSnapTime" + params
     );
   }

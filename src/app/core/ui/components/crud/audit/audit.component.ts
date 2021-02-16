@@ -45,6 +45,14 @@ export class AuditComponent extends TerminateComponent {
     this.listAudit();
   }
 
+  readColumn(obj , path : string){
+    const parts = path.split('.')
+    if(parts.length > 1 ){
+      return obj[parts[0]][parts[1]];
+    }
+    return obj[path]
+  }
+
   listAudit() {
     this.data.service
       .GetAudit(this.data.id)
