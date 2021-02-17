@@ -78,7 +78,7 @@
                 placeholder="Instrument Description"
                 [(ngModel)]="criteria.ChainRic"
               >
-                <mat-option *ngFor="let cr of fixings" [value]="cr.Ric">{{
+                <mat-option *ngFor="let cr of fixings" [value]="[cr.Ric]">{{
                   cr.Description
                 }}</mat-option>
               </mat-select>

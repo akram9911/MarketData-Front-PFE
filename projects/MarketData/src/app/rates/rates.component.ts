@@ -193,29 +193,29 @@ export class RatesComponent extends BasicCRUDComponent {
     this.SeriesDisabled = false;
     switch (this.selectedCurve) {
       case InternalCurveType.BondCurve:
-        this.criteria.ChainRic = [this.chainRics.find(
-          (x) => x.Description == "GOV US"
-        ).ChainRic];
+        this.criteria.ChainRic = [
+          this.chainRics.find((x) => x.Description == "GOV US").ChainRic,
+        ];
 
         break;
       case InternalCurveType.SwapCurve:
-        this.criteria.ChainRic = [this.chainRics.find(
-          (x) => x.Description == "EUR OIS"
-        ).ChainRic];
+        this.criteria.ChainRic = [
+          this.chainRics.find((x) => x.Description == "EUR OIS").ChainRic,
+        ];
         break;
       case InternalCurveType.CurrencyBasisCurve:
-        this.criteria.ChainRic =[ this.chainRics.find(
-          (x) => x.Description == "EUR USD OIS"
-        ).ChainRic];
+        this.criteria.ChainRic = [
+          this.chainRics.find((x) => x.Description == "EUR USD OIS").ChainRic,
+        ];
         break;
       case InternalCurveType.MoroccanBondCurve:
         this.displayedColumns = TRANSACTION_COLUMNS;
         this.SeriesDisabled = true;
         break;
       case InternalCurveType.Fixing:
-        this.criteria.ChainRic = [this.fixings.find(
-          (x) => x.Description == "EONIA"
-        ).Ric]
+        this.criteria.ChainRic = [
+          this.fixings.find((x) => x.Description == "EONIA").Ric,
+        ];
         break;
     }
   }
@@ -263,7 +263,7 @@ export class RatesComponent extends BasicCRUDComponent {
       this.criteria.pageSize = DEFAULT_PAGE_SIZE;
     }
     //Cancel inactive criteria interface
-    if(this.selectedCurve != InternalCurveType.MoroccanBondCurve){
+    if (this.selectedCurve != InternalCurveType.MoroccanBondCurve) {
       this.criteria.toggleCriteria(!this.snapInterval);
     }
 
@@ -281,7 +281,11 @@ export class RatesComponent extends BasicCRUDComponent {
               i1.MaturityDate > i2.MaturityDate ? 1 : -1
             )
           );
-          this.generateGraphData(response);
+          this.generateGraphData(
+            response.body.sort((i1, i2) =>
+              i1.MaturityDate > i2.MaturityDate ? 1 : -1
+            )
+          );
           this.ToggleSeries(false);
           this.updateLength(response.headers, this._rateService);
 
@@ -301,7 +305,11 @@ export class RatesComponent extends BasicCRUDComponent {
           this.listData = new MatTableDataSource(
             response.body.sort((a, b) => (a.CreatedOn > b.CreatedOn ? -1 : 1))
           );
-          this.generateGraphData(response.body);
+          this.generateGraphData(
+            response.body.sort((i1, i2) =>
+              i1.CreatedOn > i2.CreatedOn ? 1 : -1
+            )
+          );
           this.ToggleSeries(false);
           this.updateLength(response.headers, this._rateService);
 
@@ -331,7 +339,11 @@ export class RatesComponent extends BasicCRUDComponent {
           this.listData.sort = this.sort;
           this.updateLength(response.headers, this._rateService);
 
-          this.generateGraphData(response.body);
+          this.generateGraphData(
+            response.body.sort((i1, i2) =>
+              i1.MaturityDate > i2.MaturityDate ? 1 : -1
+            )
+          );
           this.ToggleSeries(false);
         },
         (err) => {
@@ -423,14 +435,14 @@ export class RatesComponent extends BasicCRUDComponent {
   }
 
   Export() {
-    this.downloadLoading = true
+    this.downloadLoading = true;
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.selectedCurve === InternalCurveType.MoroccanBondCurve
         ? this.groupLabels("TransactionCurve")
         : this.criteria.InstrumentTemplate == "IntraDay"
-        ? this.groupLabels("IntraDay","Fixing")
-        : this.groupLabels("EndOfDay","Fixing");
+        ? this.groupLabels("IntraDay", "Fixing")
+        : this.groupLabels("EndOfDay", "Fixing");
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: `Export ${InternalCurveTypeMap.get(this.selectedCurve)}`,
