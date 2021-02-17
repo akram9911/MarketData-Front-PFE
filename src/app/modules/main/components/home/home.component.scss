@@ -129,9 +129,10 @@
 }
 
 .home-layout {
-  background-image: url("/assets/imgs/bg7.jpg");
+  background-image: url("~/assets/imgs/bg7.jpg");
   //background-color: grey;
   height: 100%;
+
   background-size: cover;
   background-position: center center;
   overflow: scroll;
@@ -144,8 +145,6 @@
   width: 100% !important;
   padding: 20px !important;
 }
-
-
 
 .example-card {
   border-radius: 15px;
@@ -164,7 +163,6 @@
   background-size: cover;
 
 }
-
 
 .download-btn{
   background-color: #60861C;
