@@ -11,7 +11,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
 @Injectable({
   providedIn: "root",
 })
-export class BasicService extends ApiService<BasicModel> {
+export class BasicService extends ApiService<any> {
   class_endpoint: string = "";
 
   constructor(
@@ -23,7 +23,7 @@ export class BasicService extends ApiService<BasicModel> {
     super.loadApiUrlDynamically('marketdata');
   }
 
-  public getAll(): Observable<BasicModel[]> {
+  public getAll(): Observable<any[]> {
     return super.getList(this.class_endpoint);
   }
 }

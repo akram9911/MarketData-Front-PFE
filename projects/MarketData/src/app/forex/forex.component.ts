@@ -192,11 +192,10 @@ export class ForexComponent extends BasicCRUDComponent {
       groups[grp].ChainRic.push(curr.Ric);
       return groups;
     }, []);
-    //TODO : order by "Order" in Tenor Description
     this.forwards = Object.keys(groups).map((group) => {
       return {
         Label: group,
-        Children: groups[group].Children,
+        Children: groups[group].Children.sort((a,b) => a.TenorDescription.Order < b.TenorDescription.Order ? -1 : 1),
         ChainRic: groups[group].ChainRic,
         Currency : groups[group].Currency,
         CurrencyDest : groups[group].CurrencyDest
