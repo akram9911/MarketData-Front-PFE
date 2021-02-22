@@ -29,7 +29,9 @@ import { FundingCurveAuditServiceFactory } from "./services/audit/funding-curve-
 import { FundingCurveServiceFactory } from "./services/funding-curve-factory";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import {
+  NOTIFICATION_ADDED_ELEMENT,
   NOTIFICATION_DELETED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
   NOTIFICATION_RESTORED_ELEMENT,
 } from "src/app/core/ui/helpers/notification-messages";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
@@ -326,20 +328,18 @@ export class FundingCurveComponent extends BasicCRUDComponent {
 
   //CRUD Dialog injections
   Details(element: any) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
         currency: this.currency,
         columns: this.displayedColumns,
       },
-      width: "40%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
+      DetailsComponent,
+      (result) => {
         this.getPagedList(null);
-      }
-    });
+      },
+      "40%"
+    );
   }
 
   Audit(element: any) {
@@ -366,8 +366,8 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   }
 
   Edit(element: any) {
-    const dialogRef = this.dialog.open(EditComponent, {
-      data: {
+    super.Dialog(
+      {
         element: {
           ID: element.ID,
           DiscountFactor: element.DiscountFactor,
@@ -378,15 +378,18 @@ export class FundingCurveComponent extends BasicCRUDComponent {
         currency: this.currency,
         columns: this.displayedColumns,
       },
-      autoFocus: false,
-      width: "40%",
-    });
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-        this.ShowNotification("Funding Curve edited");
-      }
-    });
+      EditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   Delete(element: any) {
@@ -399,7 +402,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
       (result) => {
         if (result.status == DialogResponseStatus.Success) {
           this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
-          this.getAll();
+          this.getPagedList(null);
         }
         if (result.status == DialogResponseStatus.Error) {
           //this.ShowNotification(result.message)
@@ -410,20 +413,22 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   }
 
   Add() {
-    const dialogRef = this.dialog.open(AddComponent, {
-      data: {
+    super.Dialog(
+      {
         currency: this.currency,
         columns: this.displayedColumns,
       },
-      autoFocus: false,
-      width: "40%",
-    });
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-        this.ShowNotification("Funding Curve added");
-      } else if (result == 0) {
-      }
-    });
+      AddComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 }

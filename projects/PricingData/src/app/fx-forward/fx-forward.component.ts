@@ -31,7 +31,12 @@ import { LabelConfig } from "src/app/core/ui/components/label-config/models/labe
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { FxForwardAuditService } from "./services/audit/fxforwardaudit.service";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_DELETED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+  NOTIFICATION_RESTORED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 
 @Component({
@@ -89,14 +94,14 @@ export class FxForwardComponent extends BasicCRUDComponent {
    */
   constructor(
     private _fxforwardService: FxforwardService,
-    private _fxforwardAuditService : FxForwardAuditService,
+    private _fxforwardAuditService: FxForwardAuditService,
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
     private _sss: SidebarStateService,
     route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification,route);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.fxforwardTitle;
     this.displayedColumns = this.columns = [
       "MaturityDate",
@@ -214,8 +219,10 @@ export class FxForwardComponent extends BasicCRUDComponent {
     this.Details(ev.data);
   }
 
-  updateDates(ev){
-    this.searchCriteria.tradeDateStart = this.searchCriteria.tradeDateEnd = SHORTDATE(ev.value)
+  updateDates(ev) {
+    this.searchCriteria.tradeDateStart = this.searchCriteria.tradeDateEnd = SHORTDATE(
+      ev.value
+    );
   }
 
   Export() {
@@ -247,27 +254,25 @@ export class FxForwardComponent extends BasicCRUDComponent {
   }
 
   Details(element: FXForward) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
         currency: this.currencyCombo,
         columns: this.displayedColumns,
       },
-      width: "40%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
+      DetailsComponent,
+      (result) => {
         this.getPagedList(null);
-      }
-    });
+      },
+      "40%"
+    );
   }
 
   Audit(element: FXForward) {
     super.Dialog(
       {
         allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0,4),
+        initialColumns: this.auditLabels.slice(0, 4),
         service: this._fxforwardAuditService,
         id: element.ID,
         title: "Fx Forward",
@@ -284,25 +289,27 @@ export class FxForwardComponent extends BasicCRUDComponent {
       },
       "90%"
     );
-
   }
 
   Edit(element: FXForward) {
-    const dialogRef = this.dialog.open(EditComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
         currency: this.currencyCombo,
         columns: this.displayedColumns,
       },
-      autoFocus: false,
-      width: "40%",
-    });
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-        this.ShowNotification("Fx Forward edited");
-      }
-    });
+      EditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   Delete(element: FXForward) {
@@ -326,20 +333,22 @@ export class FxForwardComponent extends BasicCRUDComponent {
   }
 
   Add() {
-    const dialogRef = this.dialog.open(AddComponent, {
-      data: {
+    super.Dialog(
+      {
         currency: this.currencyCombo,
         columns: this.displayedColumns,
       },
-      autoFocus: false,
-      width: "40%",
-    });
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-        this.ShowNotification("Fx Forward added");
-      } else if (result == 0) {
-      }
-    });
+      AddComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 }

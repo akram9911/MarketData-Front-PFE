@@ -53,7 +53,9 @@ export class AuditComponent extends TerminateComponent {
 
   ngOnInit() {
     this.listAudit();
-    this.auditId = this.data.allColumns.find((x) => x.indexOf("AuditID"));
+    this.auditId = (this.data.allColumns as string[]).find((x) => {
+      return  x.indexOf("AuditID") !== -1
+    });
   }
 
   readColumn(obj, path: string) {
@@ -77,7 +79,7 @@ export class AuditComponent extends TerminateComponent {
 
   restore(element) {
     this.data.service
-      .Restore(this.data.ID, element[this.auditId])
+      .Restore(this.data.id, element[this.auditId])
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {

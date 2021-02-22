@@ -70,13 +70,29 @@ const routes: Routes = [
     path: "pricing-data/tenor",
     component: TenorComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "pricingdata", areas: [] },
+    data: {
+      project: "pricingdata",
+      areas: [],
+      entity: "TenorAudit",
+      envurl: environment.PRICING_URL,
+    },
+    resolve: {
+      auditLabels: AuditLabelsResolver,
+    },
   },
   {
     path: "pricing-data/tenor/config",
     component: TenorConfigComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "pricingdata", areas: ["config"] },
+    data: {
+      project: "pricingdata",
+      areas: ["config"],
+      entity: "TenorConfigAudit",
+      envurl: environment.PRICING_URL,
+    },
+    resolve: {
+      auditLabels: AuditLabelsResolver,
+    },
   },
   {
     path: "pricing-data/jobs",

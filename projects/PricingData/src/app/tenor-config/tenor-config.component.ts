@@ -12,9 +12,7 @@ import { TenorConfigService } from "./services/tenorconfig.service";
 import { Title } from "@angular/platform-browser";
 import { HttpHeaders } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { AuditComponent } from "./dialogs/audit/audit.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { filter } from "rxjs/operators";
 import { ExportType } from "mat-table-exporter";
@@ -25,6 +23,11 @@ import * as Titles from "../../../../../src/app/core/common/strings";
 import { CompoundingMap } from "../common/enums/compounding.enum";
 import { CurveTableMap } from "../common/enums/curve-table.enum";
 import { ActivatedRoute } from "@angular/router";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import { TenorConfigAuditService } from "./services/audit/tenorconfig-audit.service";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 
 @Component({
   selector: "app-tenor-config",
@@ -38,6 +41,7 @@ export class TenorConfigComponent extends BasicCRUDComponent {
 
   constructor(
     private _tcService: TenorConfigService,
+    private _tcAuditService :TenorConfigAuditService,
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
@@ -107,68 +111,84 @@ export class TenorConfigComponent extends BasicCRUDComponent {
   }
 
   Audit(element: TenorConfig) {
-    const dialogRef = this.dialog.open(AuditComponent, {
-      data: {
-        element: element,
+    super.Dialog(
+      {
+        allColumns: this.auditLabels,
+        initialColumns: this.auditLabels.slice(0, 4),
+        service: this._tcAuditService,
+        id: element.ID,
+        title: "Tenor Configuration",
       },
-      width: "80%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-        this.ShowNotification("Tenor Configuration restored");
-      }
-    });
+      AuditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "80%"
+    );
   }
 
   Edit(element: TenorConfig) {
-    const dialogRef = this.dialog.open(EditComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
         columns: this.displayedColumns,
       },
-      autoFocus: false,
-      width: "40%",
-    });
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-        this.ShowNotification("Tenor Configuration edited");
-      }
-    });
+      EditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   Delete(element: TenorConfig) {
-    const dialogRef = this.dialog.open(DeleteComponent, {
-      data: {
-        element: element,
+    super.Dialog(
+      {
+        id: element.ID,
+        service: this._tcService,
       },
-      autoFocus: false,
-      width: "40%",
-    });
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-        this.ShowNotification("Tenor Configuration deleted");
-      }
-    });
+      DeleteComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+          this.getPagedList(null);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   Add() {
-    const dialogRef = this.dialog.open(AddComponent, {
-      data: {
+    super.Dialog(
+      {
         columns: this.displayedColumns,
       },
-      autoFocus: false,
-      width: "40%",
-    });
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-        this.ShowNotification("Tenor Configuration added");
-      } else if (result == 0) {
-      }
-    });
+      AddComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 }
