@@ -9,9 +9,7 @@ import { FundingCurveJPYService } from "./services/fundingcurve-jpy.service";
 import { PageEvent, MatDialog, MatSnackBar } from "@angular/material";
 import { HttpResponse } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { AuditComponent } from "./dialogs/audit/audit.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { Title } from "@angular/platform-browser";
 import { registerLocaleData } from "@angular/common";
@@ -27,6 +25,16 @@ import { FUNDINGCURVE_FIELDNAMES } from "../common/fieldnames";
 import { CurveService } from "./services/curve.service";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { Currency, CurrencyMap } from "../common/enums/currency.enum";
+import { FundingCurveAuditServiceFactory } from "./services/audit/funding-curve-audit-factory";
+import { FundingCurveServiceFactory } from "./services/funding-curve-factory";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import {
+  NOTIFICATION_DELETED_ELEMENT,
+  NOTIFICATION_RESTORED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { AuditLabelService } from "src/app/core/resolvers/audit-resolver.resolver";
 registerLocaleData(Localfr, "fr");
 
 /**
@@ -42,6 +50,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   currencies = Currency;
   currenciesMap = CurrencyMap;
   _fundingCurveService;
+  _fundingCurveAuditService;
 
   data: any[] = [];
 
@@ -69,18 +78,15 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   advancedSearch: boolean = false;
 
   constructor(
-     route: ActivatedRoute,
+    route: ActivatedRoute,
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private _fcservicemad: FundingCurveMADService,
-    private _fcserviceeur: FundingCurveEURService,
-    private _fcserviceusd: FundingCurveUSDService,
-    private _fcservicegbp: FundingCurveGBPService,
-    private _fcserviceaed: FundingCurveAEDService,
-    private _fcservicejpy: FundingCurveJPYService,
     private _curveService: CurveService,
-    private _sss: SidebarStateService,
+    private factory: FundingCurveServiceFactory,
+    private auditFactory: FundingCurveAuditServiceFactory,
+    private auditLabelService: AuditLabelService,
+    private _sss: SidebarStateService
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.fundingCurveTitle;
@@ -109,6 +115,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   ngOnInit() {
     super.ngOnInit();
     this.getFundingService();
+    this.getAuditLabels();
     this.getPagedList(null);
   }
 
@@ -122,48 +129,30 @@ export class FundingCurveComponent extends BasicCRUDComponent {
       "Operations",
     ];
     this.SeriesDisabled = false;
+    this._fundingCurveService = this.factory.Get(this.currency);
+    this._fundingCurveAuditService = this.auditFactory.Get(this.currency);
+    if (this.currency == Currency.MAD)
+      this.displayedColumns = this.columns = [
+        "MaturityDate",
+        "Rate",
+        "TradeDate",
+        "CreatedOn",
+        "Operations",
+      ];
+  }
 
-    switch (this.currency) {
-      case Currency.MAD:
-        this._fundingCurveService = this._fcservicemad;
-        this.displayedColumns = this.columns = [
-          "MaturityDate",
-          "Rate",
-          "TradeDate",
-          "CreatedOn",
-          "Operations",
-        ];
-        this.SeriesDisabled = true;
-        break;
-      case Currency.EUR:
-        this._fundingCurveService = this._fcserviceeur;
-        break;
-      case Currency.USD:
-        this._fundingCurveService = this._fcserviceusd;
-        break;
-      case Currency.GBP:
-        this._fundingCurveService = this._fcservicegbp;
-        break;
-      case Currency.JPY:
-        this._fundingCurveService = this._fcservicejpy;
-        break;
-      case Currency.AED:
-        this._fundingCurveService = this._fcserviceaed;
-        break;
-      default:
-        console.log("Default Action");
-        this._fundingCurveService = null;
-        this.listData.data = [];
-        this.data = [];
-        this.generateGraphData();
-        this.series = [];
-        this.isEmptyResults = true;
-        break;
-    }
+  getAuditLabels() {
+    this.route.data.subscribe((v) => {
+      const entity = "FundingCurve" + CurrencyMap.get(this.currency) + "Audit";
+      this.auditLabelService
+        .GetAll(v["envurl"] + "/Configs/Properties?entity=" + entity)
+        .subscribe((res) => (this.auditLabels = res));
+    });
   }
 
   changeCurrencySelection() {
     this.getFundingService();
+    this.getAuditLabels();
     if (this._fundingCurveService != null) {
       this.pagination(this.pageEvent);
     } else {
@@ -265,7 +254,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   }
 
   applySearchCriteria(event?: PageEvent, firstCallIndex = null) {
-    if(this.searchCriteria.tradeDateStart != null){
+    if (this.searchCriteria.tradeDateStart != null) {
       super.applySearchCriteria(event, firstCallIndex);
       this.searchCriteria.pageNo = this.pageIndex();
       this.searchCriteria.pageSize = this.pageSize;
@@ -322,7 +311,6 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   }
 
   transformFieldsResult(fields) {
-    console.log(this.searchCriteria)
     return {
       CurrencyIdList: [this.currency],
       tradeDateStart: SHORTDATE(this.searchCriteria.tradeDateStart),
@@ -355,20 +343,26 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   }
 
   Audit(element: any) {
-    const dialogRef = this.dialog.open(AuditComponent, {
-      data: {
-        element: element,
-        currency: this.currency,
+    super.Dialog(
+      {
+        allColumns: this.auditLabels,
+        initialColumns: this.auditLabels.slice(0, 4),
+        service: this._fundingCurveAuditService,
+        id: element.ID,
+        title: "FundingCurve",
       },
-      width: "80%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-        this.ShowNotification("Funding Curve restored");
-      }
-    });
+      AuditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "80%"
+    );
   }
 
   Edit(element: any) {
@@ -396,20 +390,23 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   }
 
   Delete(element: any) {
-    const dialogRef = this.dialog.open(DeleteComponent, {
-      data: {
-        element: element,
-        currency: this.currency,
+    super.Dialog(
+      {
+        id: element.ID,
+        service: this._fundingCurveAuditService,
       },
-      autoFocus: false,
-      width: "40%",
-    });
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-        this.ShowNotification("Funding Curve deleted");
-      }
-    });
+      DeleteComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   Add() {

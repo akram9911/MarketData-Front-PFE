@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject, ViewChild } from "@angular/core";
-import { FxforwardauditService } from "../../services/audit/fxforwardaudit.service";
+import { FxForwardAuditService } from "../../services/audit/fxforwardaudit.service";
 import {
   MatDialogRef,
   MAT_DIALOG_DATA,
@@ -26,11 +26,10 @@ export class AuditComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<AuditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private _ffaservice: FxforwardauditService
+    private _ffaservice: FxForwardAuditService
   ) {}
 
   ngOnInit() {
-    console.log(this.data.currency);
     this.displayedColumns = [
       "AuditID",
       "ID",

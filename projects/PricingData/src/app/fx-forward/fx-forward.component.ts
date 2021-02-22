@@ -13,9 +13,7 @@ import { HttpHeaders } from "@angular/common/http";
 import { Currency, CurrencyMap } from "../common/enums/currency.enum";
 import { Title } from "@angular/platform-browser";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { AuditComponent } from "./dialogs/audit/audit.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 import { ExportType } from "mat-table-exporter";
@@ -30,6 +28,11 @@ import { of } from "rxjs";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { ActivatedRoute } from "@angular/router";
 import { LabelConfig } from "src/app/core/ui/components/label-config/models/label-config.model";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { FxForwardAuditService } from "./services/audit/fxforwardaudit.service";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 
 @Component({
   selector: "app-fx-forward",
@@ -86,6 +89,7 @@ export class FxForwardComponent extends BasicCRUDComponent {
    */
   constructor(
     private _fxforwardService: FxforwardService,
+    private _fxforwardAuditService : FxForwardAuditService,
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
@@ -260,20 +264,27 @@ export class FxForwardComponent extends BasicCRUDComponent {
   }
 
   Audit(element: FXForward) {
-    const dialogRef = this.dialog.open(AuditComponent, {
-      data: {
-        element: element,
-        currency: this.currencyCombo,
+    super.Dialog(
+      {
+        allColumns: this.auditLabels,
+        initialColumns: this.auditLabels.slice(0,4),
+        service: this._fxforwardAuditService,
+        id: element.ID,
+        title: "Fx Forward",
       },
-      width: "80%",
-    });
+      AuditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "90%"
+    );
 
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-        this.ShowNotification("Fx Forward restored");
-      }
-    });
   }
 
   Edit(element: FXForward) {
@@ -295,20 +306,23 @@ export class FxForwardComponent extends BasicCRUDComponent {
   }
 
   Delete(element: FXForward) {
-    const dialogRef = this.dialog.open(DeleteComponent, {
-      data: {
-        element: element,
-        currency: this.currencyCombo,
+    super.Dialog(
+      {
+        id: element.ID,
+        service: this._fxforwardService,
       },
-      autoFocus: false,
-      width: "40%",
-    });
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-        this.ShowNotification("Fx Forward deleted");
-      }
-    });
+      DeleteComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   Add() {

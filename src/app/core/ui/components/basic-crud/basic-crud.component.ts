@@ -115,6 +115,7 @@ export class BasicCRUDComponent
    * Labels for display & export
    */
   labels: LabelConfig[] = [];
+  auditLabels : string[] = []
   /**
    * Dialog Default Callback
    */
@@ -154,6 +155,7 @@ export class BasicCRUDComponent
     this._ssService.setIsNavDisabled(false);
     this._titleService.setTitle(`CDG Capital - ${this.title}`);
     this.labels = this.route.snapshot.data["labels"];
+    this.auditLabels = this.route.snapshot.data["auditLabels"];
   }
   /**
    * AfterViewInit Implementation

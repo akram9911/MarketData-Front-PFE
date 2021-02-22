@@ -1,14 +1,23 @@
-import { Component, Inject, OnInit, ViewChild } from '@angular/core';
-import { MatDialogRef, MatPaginator, MatSort, MatTableDataSource, MAT_DIALOG_DATA } from '@angular/material';
-import * as moment from 'moment';
-import { takeUntil } from 'rxjs/operators';
-import { DialogResponse, DialogResponseStatus } from '../../../models/dialog-response.model';
-import { TerminateComponent } from '../../terminate/terminate.component';
+import { Component, Inject, OnInit, ViewChild } from "@angular/core";
+import {
+  MatDialogRef,
+  MatPaginator,
+  MatSort,
+  MatTableDataSource,
+  MAT_DIALOG_DATA,
+} from "@angular/material";
+import * as moment from "moment";
+import { takeUntil } from "rxjs/operators";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "../../../models/dialog-response.model";
+import { TerminateComponent } from "../../terminate/terminate.component";
 
 @Component({
-  selector: 'app-audit',
-  templateUrl: './audit.component.html',
-  styleUrls: ['./audit.component.scss']
+  selector: "app-audit",
+  templateUrl: "./audit.component.html",
+  styleUrls: ["./audit.component.scss"],
 })
 export class AuditComponent extends TerminateComponent {
   /*
@@ -20,8 +29,9 @@ export class AuditComponent extends TerminateComponent {
     - auditId (string)
     - title (string)
   */
-  displayedColumns ;
+  displayedColumns;
   columnsToBeDisplayed;
+  auditId;
 
   selectAllColumnsToggle = false;
   query = "";
@@ -32,25 +42,26 @@ export class AuditComponent extends TerminateComponent {
 
   constructor(
     public dialogRef: MatDialogRef<AuditComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     super();
-    this.displayedColumns =  this.data.allColumns;
-    this.columnsToBeDisplayed = this.data.initialColumns
-    console.log(this.columnsToBeDisplayed)
+    this.displayedColumns = this.data.allColumns;
+    this.columnsToBeDisplayed = this.data.initialColumns;
+    this.displayedColumns.push("Operations");
+    this.columnsToBeDisplayed.push("Operations");
   }
 
   ngOnInit() {
-
     this.listAudit();
+    this.auditId = this.data.allColumns.find((x) => x.indexOf("AuditID"));
   }
 
-  readColumn(obj , path : string){
-    const parts = path.split('.')
-    if(parts.length > 1 ){
+  readColumn(obj, path: string) {
+    const parts = path.split(".");
+    if (parts.length > 1) {
       return obj[parts[0]][parts[1]];
     }
-    return obj[path]
+    return obj[path];
   }
 
   listAudit() {
@@ -66,18 +77,18 @@ export class AuditComponent extends TerminateComponent {
 
   restore(element) {
     this.data.service
-      .Restore(this.data.ID, element[this.data.auditId])
+      .Restore(this.data.ID, element[this.auditId])
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
           this.dialogRef.close({
-            status : DialogResponseStatus.Success,
+            status: DialogResponseStatus.Success,
           } as DialogResponse);
         },
         (err) => {
           this.dialogRef.close({
-            status : DialogResponseStatus.Error,
-            message : err
+            status: DialogResponseStatus.Error,
+            message: err,
           } as DialogResponse);
         }
       );
@@ -96,13 +107,12 @@ export class AuditComponent extends TerminateComponent {
       this.columnsToBeDisplayed = this.displayedColumns;
       return;
     }
-    this.columnsToBeDisplayed =  this.data.initialColumns
+    this.columnsToBeDisplayed = this.data.initialColumns;
   }
 
-  onNoClick() : void{
+  onNoClick(): void {
     this.dialogRef.close({
-      status : DialogResponseStatus.Cancel,
+      status: DialogResponseStatus.Cancel,
     } as DialogResponse);
   }
-
 }

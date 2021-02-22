@@ -14,16 +14,21 @@ import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
 import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
+import { AuditLabelsResolver } from "src/app/core/resolvers/audit-resolver.resolver";
 
 const routes: Routes = [
   {
     path: "pricing-data/funding-curve",
     component: FundingCurveComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "pricingdata", areas: [], envurl : environment.PRICING_URL },
+    data: {
+      project: "pricingdata",
+      areas: [],
+      envurl: environment.PRICING_URL,
+    },
     resolve: {
-      labels: LabelResolverService
-    }
+      labels: LabelResolverService,
+    },
   },
   {
     path: "pricing-data/home",
@@ -35,19 +40,31 @@ const routes: Routes = [
     path: "pricing-data/fx-forward",
     component: FxForwardComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "pricingdata", areas: [] , envurl : environment.PRICING_URL },
+    data: {
+      project: "pricingdata",
+      areas: [],
+      envurl: environment.PRICING_URL,
+      entity: "FXForwardAudit",
+    },
     resolve: {
-      labels: LabelResolverService
-    }
+      labels: LabelResolverService,
+      auditLabels: AuditLabelsResolver,
+    },
   },
   {
     path: "pricing-data/bam-curve",
     component: BamCurveComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "pricingdata", areas: [], envurl : environment.PRICING_URL },
+    data: {
+      project: "pricingdata",
+      areas: [],
+      envurl: environment.PRICING_URL,
+      entity: "BamCurveAudit",
+    },
     resolve: {
-      labels: LabelResolverService
-    }
+      labels: LabelResolverService,
+      auditLabels: AuditLabelsResolver,
+    },
   },
   {
     path: "pricing-data/tenor",
