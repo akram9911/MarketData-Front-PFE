@@ -17,14 +17,22 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { HttpHeaders } from "@angular/common/http";
 import { HolidayRecurrenceMap } from "projects/ReferentialData/src/app/common/enums/holiday-recurrence.enum";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { AuditComponent } from "./dialogs/audit/audit.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { ActivatedRoute } from "@angular/router";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { HolidayRuleAuditService } from "./services/audit/holiday-rule-audit.service";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_DELETED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+  NOTIFICATION_RESTORED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 
 @Component({
   selector: "app-holidays-rule",
@@ -43,6 +51,7 @@ export class HolidaysRuleComponent extends BasicCRUDComponent {
    */
   constructor(
     private _holidayRuleService: HolidaysRuleService,
+    private _holidayRuleAuditService: HolidayRuleAuditService,
     private titleService: Title,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
@@ -104,7 +113,7 @@ export class HolidaysRuleComponent extends BasicCRUDComponent {
   }
 
   Export() {
-    this._holidayRuleService.GetPagedList(1,999).subscribe((res) => {
+    this._holidayRuleService.GetPagedList(1, 999).subscribe((res) => {
       this._excelService.exportAsExcelFile(
         res.body.map((x) => {
           return {
@@ -112,11 +121,11 @@ export class HolidaysRuleComponent extends BasicCRUDComponent {
             Description: x.Description,
             Calendar: x.Calendar.ShortName,
             HolidayRecurrence: x.HolidayRecurrence,
-            StartDate : x.StartDate,
-            EndDate : x.EndDate
+            StartDate: x.StartDate,
+            EndDate: x.EndDate,
           };
         }),
-        'Holiday_rules'
+        "Holiday_rules"
       );
     });
   }
@@ -126,16 +135,20 @@ export class HolidaysRuleComponent extends BasicCRUDComponent {
    * @param element
    */
   Details(element: HolidayRule) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: element,
-      width: "40%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+    super.Dialog(
+      element,
+      DetailsComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%",
+    );
   }
 
   /**
@@ -143,16 +156,26 @@ export class HolidaysRuleComponent extends BasicCRUDComponent {
    * @param element
    */
   Audit(element: HolidayRule) {
-    const dialogRef = this.dialog.open(AuditComponent, {
-      data: element,
-      width: "80%",height : "80%"
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+    super.Dialog(
+      {
+        allColumns: this.auditLabels,
+        initialColumns: this.auditLabels.slice(0, 6),
+        service: this._holidayRuleAuditService,
+        id: element.ID,
+        title: this.title,
+      },
+      AuditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "90%"
+    );
   }
 
   /**
@@ -160,16 +183,20 @@ export class HolidaysRuleComponent extends BasicCRUDComponent {
    * @param element
    */
   Edit(element: HolidayRule) {
-    const dialogRef = this.dialog.open(EditComponent, {
-      data: element,
-      width: "40%",height : "80%"
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+    super.Dialog(
+      element,
+      EditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%",
+    );
   }
 
   /**
@@ -177,30 +204,42 @@ export class HolidaysRuleComponent extends BasicCRUDComponent {
    * @param element
    */
   Delete(element: HolidayRule) {
-    const dialogRef = this.dialog.open(DeleteComponent, {
-      data: element,
-      width: "40%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+    super.Dialog(
+      {
+        id: element.ID,
+        service: this._holidayRuleService,
+      },
+      DeleteComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   /**
    * Add Dialog
    */
   Add() {
-    const dialogRef = this.dialog.open(AddComponent, {
-      width: "40%",height : "80%"
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+    super.Dialog(
+      {},
+      AddComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%",
+    );
   }
 }

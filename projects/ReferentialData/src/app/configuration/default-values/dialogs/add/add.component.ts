@@ -5,6 +5,7 @@ import { DefaultValuesService } from '../../services/default-values.service';
 import { ServerValidation } from 'projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component';
 import { NavfieldsMap } from 'projects/ReferentialData/src/app/common/enums/nav-fields.enum';
 import { TablesMap } from 'projects/ReferentialData/src/app/common/enums/tables.enum';
+import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 
 @Component({
   selector: 'app-add',
@@ -45,7 +46,9 @@ export class AddComponent implements OnInit {
   submit() {
     this._defaultValueService.Add(this._addForm.value).subscribe(
       res => {
-        this.dialogRef.close(1);
+        this.dialogRef.close({
+          status : DialogResponseStatus.Success
+        } as DialogResponse);
       },
       err => {
         this.errors = err;

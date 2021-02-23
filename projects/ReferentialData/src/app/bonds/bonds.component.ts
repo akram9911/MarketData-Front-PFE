@@ -28,10 +28,8 @@ import {
   BondSubClassService,
 } from "../basic/services/basic.service";
 import { BondSearchCriteria } from "../entities/models/bond-search-criteria.model";
-import { AuditComponent } from "./dialogs/audit/audit.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
@@ -48,6 +46,11 @@ import {
   BONDS_FIELDNAMES,
 } from "../common/fieldnames";
 import { ActivatedRoute } from "@angular/router";
+import { BondAuditService } from "./services/audit/bond-audit.service";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { DeleteComponent } from "./dialogs/delete/delete.component";
 
 @Component({
   selector: "app-bonds",
@@ -76,6 +79,7 @@ export class BondsComponent extends BasicCRUDComponent {
    */
   constructor(
     private _bondService: BondService,
+    private _bondAuditService: BondAuditService,
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
@@ -219,9 +223,7 @@ export class BondsComponent extends BasicCRUDComponent {
       element,
       DetailsComponent,
       (result) => {
-        if (result === 1) {
-          this.getPagedList(null);
-        }
+        //
       },
       "80%",
       "80%"
@@ -234,14 +236,24 @@ export class BondsComponent extends BasicCRUDComponent {
    */
   Audit(element: Bond) {
     super.Dialog(
-      element,
+      {
+        allColumns: this.auditLabels,
+        initialColumns: this.auditLabels.slice(0, 6),
+        service: this._bondAuditService,
+        id: element.ID,
+        title: this.title,
+      },
       AuditComponent,
       (result) => {
-        if (result === 1) {
+        if (result.status === DialogResponseStatus.Success) {
           this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
         }
       },
-      "80%"
+      "90%"
     );
   }
 
@@ -254,8 +266,12 @@ export class BondsComponent extends BasicCRUDComponent {
       element,
       EditComponent,
       (result) => {
-        if (result === 1) {
+        if (result.status === DialogResponseStatus.Success) {
           this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
         }
       },
       "80%",
@@ -272,8 +288,12 @@ export class BondsComponent extends BasicCRUDComponent {
       element,
       DeleteComponent,
       (result) => {
-        if (result === 1) {
+        if (result.status === DialogResponseStatus.Success) {
           this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -288,8 +308,12 @@ export class BondsComponent extends BasicCRUDComponent {
       {},
       AddComponent,
       (result) => {
-        if (result === 1) {
+        if (result.status === DialogResponseStatus.Success) {
           this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
         }
       },
       "80%"

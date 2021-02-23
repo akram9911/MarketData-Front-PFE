@@ -41,9 +41,11 @@ const routes: Routes = [
       project: "referential",
       areas: [],
       envurl: environment.REFERENTIAL_API_URL,
+      entity: "BondAudit",
     },
     resolve: {
       labels: LabelResolverService,
+      auditLabels: AuditLabelsResolver,
     },
   },
   {
@@ -69,9 +71,11 @@ const routes: Routes = [
       project: "referential",
       areas: [],
       envurl: environment.REFERENTIAL_API_URL,
+      entity : "CorporateActionAudit"
     },
     resolve: {
       labels: LabelResolverService,
+      auditLabels: AuditLabelsResolver,
     },
   },
   {
@@ -84,25 +88,53 @@ const routes: Routes = [
     path: "ref-data/configuration/default-values",
     component: DefaultValuesComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "referential", areas: [] },
+    data: {
+      project: "referential",
+      areas: [],
+      envurl: environment.REFERENTIAL_API_URL,
+      entity: "DefaultValuesConfigurationAudit",
+    },
+    resolve: {
+      auditLabels: AuditLabelsResolver,
+    },
   },
   {
     path: "ref-data/configuration/holidays-rule",
     component: HolidaysRuleComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "referential", areas: [] },
+    data: {
+      project: "referential",
+      areas: [],
+      envurl: environment.REFERENTIAL_API_URL,
+      entity: "HolidaysRuleAudit",
+    },
+    resolve: {
+      auditLabels: AuditLabelsResolver,
+    },
   },
   {
     path: "ref-data/configuration/required-fields",
     component: RequiredFieldsComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "referential", areas: [] },
+    data: {
+      project: "referential",
+      areas: [],
+      envurl: environment.REFERENTIAL_API_URL,
+      entity: "CaRequiredFieldAudit",
+    },
+    resolve: {
+      auditLabels: AuditLabelsResolver,
+    },
   },
   {
     path: "ref-data/basic/:type",
     component: BasicComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "referential", areas: [] },
+    data: {
+      project: "referential",
+      areas: [],
+      envurl: environment.REFERENTIAL_API_URL,
+    },
   },
   {
     path: "ref-data/import",

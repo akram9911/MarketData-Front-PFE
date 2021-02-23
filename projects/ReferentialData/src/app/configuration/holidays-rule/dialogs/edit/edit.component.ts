@@ -8,6 +8,7 @@ import { Calendar } from "projects/ReferentialData/src/app/common/models/common-
 import { CalendarService } from "projects/ReferentialData/src/app/basic/services/basic.service";
 import { HolidayRule } from '../../models/holiday-rule.model';
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
+import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-edit",
@@ -74,7 +75,9 @@ export class EditComponent implements OnInit {
     val.EndDate = SHORTDATE(val.EndDate)
     this._holidayRuleService.Update(this.selectedHolidayRule.ID,val).subscribe(
       res => {
-        this.dialogRef.close(1);
+        this.dialogRef.close({
+          status : DialogResponseStatus.Success
+        } as DialogResponse);
       },
       err => {
         this.errors = err;

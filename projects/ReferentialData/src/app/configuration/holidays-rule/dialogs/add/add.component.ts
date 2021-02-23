@@ -7,6 +7,7 @@ import { HolidayRecurrence, HolidayRecurrenceMap } from "projects/ReferentialDat
 import { Calendar } from "projects/ReferentialData/src/app/common/models/common-models.model";
 import { CalendarService } from "projects/ReferentialData/src/app/basic/services/basic.service";
 import { SHORTDATE, SORTSTRING } from "src/app/core/common/helpers/helpers";
+import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-add",
@@ -57,7 +58,9 @@ export class AddComponent implements OnInit {
     val.EndDate = SHORTDATE(val.EndDate)
     this._holidayRuleService.Add(val).subscribe(
       res => {
-        this.dialogRef.close(1);
+        this.dialogRef.close({
+          status : DialogResponseStatus.Success
+        } as DialogResponse);
       },
       err => {
         this.errors = err;

@@ -5,6 +5,7 @@ import { ServerValidation } from "projects/ReferentialData/src/app/corporate-act
 import { SwiftCode } from "projects/ReferentialData/src/app/common/models/common-models.model";
 import { RequiredFieldsService } from "../../services/required-fields.service";
 import { SwiftCodesService } from "projects/ReferentialData/src/app/basic/services/basic.service";
+import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 @Component({
   selector: "app-add",
   templateUrl: "./add.component.html",
@@ -55,7 +56,9 @@ export class AddComponent implements OnInit {
   submit() {
     this._requiredFieldService.Add(this._addForm.value).subscribe(
       res => {
-        this.dialogRef.close(1);
+        this.dialogRef.close({
+          status : DialogResponseStatus.Success
+        } as DialogResponse);
       },
       err => {
         this.errors = err;
