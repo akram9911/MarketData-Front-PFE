@@ -1,20 +1,14 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import * as Titles from "../../../../../src/app/core/common/strings";
 import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
 import { Equity } from "./models/equity.model";
-import { ExportType } from "mat-table-exporter";
 import { EquityService } from "./services/equity.service";
 import { Title } from "@angular/platform-browser";
-import { HttpHeaders } from "@angular/common/http";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { EquitySearchCriteria } from "./models/search/equity-search-criteria.model";
 import {
   EquityClassesService,
@@ -37,9 +31,7 @@ import {
 } from "../common/models/common-models.model";
 import { AddComponent } from "./dialogs/add/add.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { AuditComponent } from "./dialogs/audit/audit.component";
 import { FormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
@@ -52,8 +44,11 @@ import {
   NOTIFICATION_RESTORED_ELEMENT,
 } from "src/app/core/ui/helpers/notification-messages";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
-import { EQUITY_FIELDNAMES } from "../common/fieldnames";
 import { ActivatedRoute } from "@angular/router";
+import { EquityAuditService } from "./services/audit/equity-audit.service";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 
 @Component({
   selector: "app-actions",
@@ -90,6 +85,7 @@ export class ActionsComponent extends BasicCRUDComponent {
    */
   constructor(
     private _equityService: EquityService,
+    private _equityAuditService: EquityAuditService,
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
@@ -116,7 +112,7 @@ export class ActionsComponent extends BasicCRUDComponent {
     ];
     this.searchCriteria = new EquitySearchCriteria();
     this.SEARCH_CONTRAINT = () => {
-      return this.searchCriteria.isTouched()
+      return this.searchCriteria.isTouched();
     };
   }
 
@@ -244,19 +240,16 @@ export class ActionsComponent extends BasicCRUDComponent {
    * @param element
    */
   Details(element: Equity) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
       },
-      width: "80%",
-      height: "80%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+      DetailsComponent,
+      (result) => {
+      },
+      "80%",
+      "80%"
+    );
   }
 
   /**
@@ -264,17 +257,26 @@ export class ActionsComponent extends BasicCRUDComponent {
    * @param element
    */
   Audit(element: Equity) {
-    const dialogRef = this.dialog.open(AuditComponent, {
-      data: element,
-      width: "80%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
-        this.getPagedList(null);
-      }
-    });
+    super.Dialog(
+      {
+        allColumns: this.auditLabels,
+        initialColumns: this.auditLabels.slice(0, 6),
+        service: this._equityAuditService,
+        id: element.ID,
+        title: "Equity",
+      },
+      AuditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "80%"
+    );
   }
 
   /**
@@ -282,20 +284,23 @@ export class ActionsComponent extends BasicCRUDComponent {
    * @param element
    */
   Edit(element: Equity) {
-    const dialogRef = this.dialog.open(EditComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
       },
-      width: "80%",
-      height: "80%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
-        this.getPagedList(null);
-      }
-    });
+      EditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "80%",
+      "80%"
+    );
   }
 
   /**
@@ -303,36 +308,43 @@ export class ActionsComponent extends BasicCRUDComponent {
    * @param element
    */
   Delete(element: Equity) {
-    const dialogRef = this.dialog.open(DeleteComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
       },
-      width: "40%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
-        this.getPagedList(null);
-      }
-    });
+      DeleteComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   /**
    * Add Dialog
    */
   Add() {
-    const dialogRef = this.dialog.open(AddComponent, {
-      width: "80%",
-      height: "80%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
-        this.getPagedList(null);
-      }
-    });
+    super.Dialog(
+      {},
+      AddComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "80%",
+      "80%"
+    );
   }
 
   Export() {
