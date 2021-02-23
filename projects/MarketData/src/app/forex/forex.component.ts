@@ -71,7 +71,7 @@ export const BAM_ENDOFDAY_COLUMNS = [
 export class ForexComponent extends BasicCRUDComponent {
   selectedForex: number;
   rics: Forex[] = [];
-  internalForexType = InternalForexType
+  internalForexType = InternalForexType;
 
   //search
   criteria: CurveSearchCriteria;
@@ -184,8 +184,8 @@ export class ForexComponent extends BasicCRUDComponent {
           Label: grp,
           Children: [],
           ChainRic: [],
-          Currency : curr.Currency,
-          CurrencyDest : curr.CurrencyDest
+          Currency: curr.Currency,
+          CurrencyDest: curr.CurrencyDest,
         };
       }
       groups[grp].Children.push(curr);
@@ -195,14 +195,15 @@ export class ForexComponent extends BasicCRUDComponent {
     this.forwards = Object.keys(groups).map((group) => {
       return {
         Label: group,
-        Children: groups[group].Children.sort((a,b) => a.TenorDescription.Order < b.TenorDescription.Order ? -1 : 1),
+        Children: groups[group].Children.sort((a, b) =>
+          a.TenorDescription.Order < b.TenorDescription.Order ? -1 : 1
+        ),
         ChainRic: groups[group].ChainRic,
-        Currency : groups[group].Currency,
-        CurrencyDest : groups[group].CurrencyDest
+        Currency: groups[group].Currency,
+        CurrencyDest: groups[group].CurrencyDest,
       };
     });
   }
-
 
   Export() {
     this.downloadLoading = true;
@@ -251,21 +252,19 @@ export class ForexComponent extends BasicCRUDComponent {
    * @param element
    */
   Details(element: IntraDay | EndOfDay) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
         moroccanCurve: false,
       },
-      width: "60%",
-      height: "70%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getCurves();
-      }
-    });
+      DetailsComponent,
+      (result) => {
+        //
+      },
+      "60%",
+      "70%"
+    );
   }
 
   /**

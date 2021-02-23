@@ -23,6 +23,7 @@ import { EquityConfigRicComponent } from "./configuration-rics/equity-config-ric
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
 import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
+import { AuditLabelsResolver } from "src/app/core/resolvers/audit-resolver.resolver";
 
 const routes: Routes = [
   {
@@ -45,37 +46,53 @@ const routes: Routes = [
     path: "market-data/rates/:curveType",
     component: RatesComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] ,envurl : environment.MARKET_API_URL},
+    data: {
+      project: "marketdata",
+      areas: [],
+      envurl: environment.MARKET_API_URL,
+    },
     resolve: {
-      labels: LabelResolverService
-    }
+      labels: LabelResolverService,
+    },
   },
   {
     path: "market-data/equities/:type",
     component: EquityComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [],envurl : environment.MARKET_API_URL },
+    data: {
+      project: "marketdata",
+      areas: [],
+      envurl: environment.MARKET_API_URL,
+    },
     resolve: {
-      labels: LabelResolverService
-    }
+      labels: LabelResolverService,
+    },
   },
   {
     path: "market-data/forex/:type",
     component: ForexComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [],envurl : environment.MARKET_API_URL },
+    data: {
+      project: "marketdata",
+      areas: [],
+      envurl: environment.MARKET_API_URL,
+    },
     resolve: {
-      labels: LabelResolverService
-    }
+      labels: LabelResolverService,
+    },
   },
   {
     path: "market-data/bond",
     component: BondComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [],envurl : environment.MARKET_API_URL },
+    data: {
+      project: "marketdata",
+      areas: [],
+      envurl: environment.MARKET_API_URL,
+    },
     resolve: {
-      labels: LabelResolverService
-    }
+      labels: LabelResolverService,
+    },
   },
   {
     path: "market-data/jobs",
@@ -87,13 +104,29 @@ const routes: Routes = [
     path: "market-data/dss-fields",
     component: FieldMappingComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] },
+    data: {
+      project: "marketdata",
+      areas: [],
+      envurl: environment.MARKET_API_URL,
+      entity: "DssFieldAudit",
+    },
+    resolve: {
+      auditLabels: AuditLabelsResolver,
+    },
   },
   {
     path: "market-data/transaction-curve-source-api",
     component: TransactionCurveSourceApiComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] },
+    data: {
+      project: "marketdata",
+      areas: [],
+      envurl: environment.MARKET_API_URL,
+      entity: "TransactionCurveAudit",
+    },
+    resolve: {
+      auditLabels: AuditLabelsResolver,
+    },
   },
   {
     path: "market-data/basic/:type",
@@ -105,31 +138,71 @@ const routes: Routes = [
     path: "market-data/config-ric/bonds",
     component: BondConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] },
+    data: {
+      project: "marketdata",
+      areas: [],
+      envurl: environment.MARKET_API_URL,
+      entity: "BondAudit",
+    },
+    resolve: {
+      auditLabels: AuditLabelsResolver,
+    },
   },
   {
     path: "market-data/config-ric/curves",
     component: CurveConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] },
+    data: {
+      project: "marketdata",
+      areas: [],
+      envurl: environment.MARKET_API_URL,
+      entity: "CurveAudit",
+    },
+    resolve: {
+      auditLabels: AuditLabelsResolver,
+    },
   },
   {
     path: "market-data/config-ric/fixings",
     component: FixingConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] },
+    data: {
+      project: "marketdata",
+      areas: [],
+      envurl: environment.MARKET_API_URL,
+      entity: "FixingAudit",
+    },
+    resolve: {
+      auditLabels: AuditLabelsResolver,
+    },
   },
   {
     path: "market-data/config-ric/forexes",
     component: ForexConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] },
+    data: {
+      project: "marketdata",
+      areas: [],
+      envurl: environment.MARKET_API_URL,
+      entity: "ForexAudit",
+    },
+    resolve: {
+      auditLabels: AuditLabelsResolver,
+    },
   },
   {
     path: "market-data/config-ric/equities",
     component: EquityConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] },
+    data: {
+      project: "marketdata",
+      areas: [],
+      envurl: environment.MARKET_API_URL,
+      entity: "EquityAudit",
+    },
+    resolve: {
+      auditLabels: AuditLabelsResolver,
+    },
   },
   {
     path: "market-data/label-config",
@@ -140,7 +213,7 @@ const routes: Routes = [
       modelPath: environment.MARKET_API_URL + "/BaseModels",
       project: "marketdata",
       areas: [],
-    }
+    },
   },
   {
     path: "market-data/help",

@@ -150,8 +150,8 @@ export class BondComponent extends BasicCRUDComponent {
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.criteria.InstrumentTemplate == "IntraDay"
-        ? this.groupLabels("IntraDay","Bond")
-        : this.groupLabels("EndOfDay","Bond");
+        ? this.groupLabels("IntraDay", "Bond")
+        : this.groupLabels("EndOfDay", "Bond");
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: `Export Bonds`,
@@ -193,21 +193,19 @@ export class BondComponent extends BasicCRUDComponent {
    * @param element
    */
   Details(element: IntraDay | EndOfDay) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
         moroccanCurve: false,
       },
-      width: "60%",
-      height: "70%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getCurves();
-      }
-    });
+      DetailsComponent,
+      (result) => {
+        //
+      },
+      "60%",
+      "70%"
+    );
   }
 
   /**

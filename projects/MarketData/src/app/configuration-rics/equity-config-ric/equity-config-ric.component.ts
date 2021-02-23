@@ -5,14 +5,15 @@ import { ActivatedRoute } from '@angular/router';
 import { ExcelService } from 'src/app/core/services/excel.service';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
+import { AuditComponent } from 'src/app/core/ui/components/crud/audit/audit.component';
 import { DeleteComponent } from 'src/app/core/ui/components/crud/delete/delete.component';
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_EDITED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { AddComponent } from './dialogs/add/add.component';
-import { AuditComponent } from './dialogs/audit/audit.component';
 import { DetailsComponent } from './dialogs/details/details.component';
 import { EditComponent } from './dialogs/edit/edit.component';
 import { EquityConfigRic } from './models/equity-config-ric.model';
+import { EquityConfigRicAuditService } from './services/audit/equity-config-ric-audit.service';
 import { EquityConfigRicService } from './services/equity-config-ric.service';
 
 @Component({
@@ -24,6 +25,7 @@ export class EquityConfigRicComponent extends BasicCRUDComponent {
 
   constructor(
     private configService: EquityConfigRicService,
+    private configAuditService: EquityConfigRicAuditService,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
@@ -125,19 +127,23 @@ export class EquityConfigRicComponent extends BasicCRUDComponent {
   Audit(config: EquityConfigRic) {
     super.Dialog(
       {
+        allColumns: this.auditLabels,
+        initialColumns: this.auditLabels.slice(0, 4),
+        service: this.configAuditService,
         id: config.ID,
+        title: "Equity Configuration",
       },
       AuditComponent,
       (result) => {
-        if (result.status == DialogResponseStatus.Success) {
-          this.ShowNotification(result.message);
-          this.getAll();
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
           //this.ShowNotification(result.message)
         }
       },
-      "80%"
+      "90%"
     );
   }
 

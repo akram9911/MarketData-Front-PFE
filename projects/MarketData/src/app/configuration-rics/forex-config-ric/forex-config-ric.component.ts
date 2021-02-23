@@ -6,16 +6,17 @@ import { forkJoin } from 'rxjs';
 import { ExcelService } from 'src/app/core/services/excel.service';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
+import { AuditComponent } from 'src/app/core/ui/components/crud/audit/audit.component';
 import { DeleteComponent } from 'src/app/core/ui/components/crud/delete/delete.component';
-import { NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_ADDED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
+import { NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { CurrencyService, TenorDescriptionService } from '../../basic/services/basic.service';
 import { Currency, TenorDescription } from '../../common/basic.model';
 import { CurveConfigRic } from '../curve-config-ric/models/curve-config-ric.model';
 import { AddComponent } from './dialogs/add/add.component';
-import { AuditComponent } from './dialogs/audit/audit.component';
 import { DetailsComponent } from './dialogs/details/details.component';
 import { EditComponent } from './dialogs/edit/edit.component';
+import { ForexConfigRicAuditService } from './services/audit/forex-config-ric-audit.service';
 import { ForexConfigRicService } from './services/forex-config-ric.service';
 
 @Component({
@@ -31,6 +32,7 @@ export class ForexConfigRicComponent extends BasicCRUDComponent {
 
   constructor(
     private forexConfigService: ForexConfigRicService,
+    private forexConfigAuditService: ForexConfigRicAuditService,
     private currencyService: CurrencyService,
     private tenorService: TenorDescriptionService,
     private dialog: MatDialog,
@@ -149,19 +151,23 @@ export class ForexConfigRicComponent extends BasicCRUDComponent {
   Audit(config: CurveConfigRic) {
     super.Dialog(
       {
+        allColumns: this.auditLabels,
+        initialColumns: this.auditLabels.slice(0, 4),
+        service: this.forexConfigAuditService,
         id: config.ID,
+        title: "Forex Configuration",
       },
       AuditComponent,
       (result) => {
-        if (result.status == DialogResponseStatus.Success) {
-          this.ShowNotification(result.message);
-          this.getAll();
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
           //this.ShowNotification(result.message)
         }
       },
-      "80%"
+      "90%"
     );
   }
 

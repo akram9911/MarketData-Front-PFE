@@ -179,8 +179,8 @@ export class EquityComponent extends BasicCRUDComponent {
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.criteria.InstrumentTemplate == "IntraDay"
-        ? this.groupLabels("IntraDay","Equity")
-        : this.groupLabels("EndOfDay","Equity");
+        ? this.groupLabels("IntraDay", "Equity")
+        : this.groupLabels("EndOfDay", "Equity");
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: `Export ${InternalEquityTypeMap.get(this.selectedEquity)}`,
@@ -222,21 +222,19 @@ export class EquityComponent extends BasicCRUDComponent {
    * @param element
    */
   Details(element: IntraDay | EndOfDay) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
         moroccanCurve: false,
       },
-      width: "60%",
-      height: "70%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getCurves();
-      }
-    });
+      DetailsComponent,
+      (result) => {
+        //
+      },
+      "60%",
+      "70%"
+    );
   }
 
   /**

@@ -526,8 +526,8 @@ export class RatesComponent extends BasicCRUDComponent {
    * @param element
    */
   Details(element: Curve) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
         moroccanCurve:
@@ -535,15 +535,13 @@ export class RatesComponent extends BasicCRUDComponent {
             ? true
             : false,
       },
-      width: "60%",
-      height: "70%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getCurves();
-      }
-    });
+      DetailsComponent,
+      (result) => {
+        //
+      },
+      "60%",
+      "70%"
+    );
   }
 
   /**

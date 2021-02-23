@@ -12,15 +12,16 @@ import { ExportType } from "mat-table-exporter";
 import { FieldMappingService } from "./services/field-mapping.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { HttpHeaders } from "@angular/common/http";
 import { AddComponent } from "./dialogs/add/add.component";
-import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { AuditComponent } from "./dialogs/audit/audit.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ActivatedRoute } from "@angular/router";
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { FieldMappingAuditService } from "./services/audit/field-mapping-audit.service";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 
 @Component({
   selector: "app-field-mapping",
@@ -30,6 +31,7 @@ import { ActivatedRoute } from "@angular/router";
 export class FieldMappingComponent extends BasicCRUDComponent {
   constructor(
     private _dssService: FieldMappingService,
+    private _dssAuditService: FieldMappingAuditService,
     private titleService: Title,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
@@ -83,61 +85,81 @@ export class FieldMappingComponent extends BasicCRUDComponent {
   }
 
   Add() {
-    const dialogRef = this.dialog.open(AddComponent, {
-      width: "40%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+    super.Dialog(
+      {},
+      AddComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   Delete(element: DssField) {
-    const dialogRef = this.dialog.open(DeleteComponent, {
-      data: {
-        element: element,
+    super.Dialog(
+      {
+        id: element.ID,
+        service: this._dssService,
       },
-      width: "40%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+      DeleteComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   Edit(element: DssField) {
-    const dialogRef = this.dialog.open(EditComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
       },
-      width: "40%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+      EditComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   Audit(element: DssField) {
-    const dialogRef = this.dialog.open(AuditComponent, {
-      data: {
-        element: element,
+    super.Dialog(
+      {
+        allColumns: this.auditLabels,
+        initialColumns: this.auditLabels.slice(0,4),
+        service: this._dssAuditService,
+        id: element.ID,
+        title: "DSS Field Mapping",
       },
-      width: "80%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result.status == DialogResponseStatus.Success) {
-        this.getPagedList(null);
-      } else {
-        //Notification
-      }
-    });
+      AuditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "90%"
+    );
   }
 }
