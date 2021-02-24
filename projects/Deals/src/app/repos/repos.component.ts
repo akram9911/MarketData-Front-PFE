@@ -305,18 +305,15 @@ export class ReposComponent extends BasicCRUDComponent {
    * @param element
    */
   Details(element: RepoDeal) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
       },
-      width: "40%",
-      height: "80%",
-    });
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+      DetailsComponent,
+      (result) => {
+      },
+      "40%","80%"
+    );
   }
 
   /**

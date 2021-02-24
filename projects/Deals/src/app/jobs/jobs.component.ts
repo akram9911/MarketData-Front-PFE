@@ -81,18 +81,15 @@ export class JobsComponent extends BasicCRUDComponent  {
   }
 
   History(element : DealsJob){
-     const dialogRef = this.dialog.open(HistoryComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
       },
-      width: "80%"
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.getAll();
-      }
-    });
+      HistoryComponent,
+      (result) => {
+      },
+      "80%"
+    );
   }
 
   RunManually(element : DealsJob){

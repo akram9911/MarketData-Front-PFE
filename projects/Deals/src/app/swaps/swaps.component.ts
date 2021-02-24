@@ -264,19 +264,15 @@ export class SwapsComponent extends BasicCRUDComponent {
    * @param element
    */
   Details(element: SwapDeal) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
       },
-      width: "90%",
-      height: "70%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+      DetailsComponent,
+      (result) => {
+      },
+      "90%","70%"
+    );
   }
 
   Export() {
