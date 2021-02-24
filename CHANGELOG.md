@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.1.3](https://dev.azure.com///compare/v3.1.2...v3.1.3) (2021-02-24)
+
+
+### Bug Fixes
+
+* **homepage:** fix relative path for bg ([9dba5c8](https://dev.azure.com///commit/9dba5c886b85d7bdb6088d64820e411b155b4e31))
+
 ### [3.1.2](https://dev.azure.com///compare/v3.1.1...v3.1.2) (2021-02-16)
 
 ### [3.1.1](https://dev.azure.com///compare/v3.1.0...v3.1.1) (2021-02-15)
