@@ -6,6 +6,8 @@ export const BASE_URL = CONSTS.BASE_URL_CDGC_PROD;
 export const environment = {
   production: true,
   environmentName: 'cdgkProd',
+  REALTIME_NOTIFICATIONS : false,
+
 
   BASE_URL,
   PRICING_URL: `${BASE_URL}:1107/${CONSTS.API_VERSION_SUFFIX}`,

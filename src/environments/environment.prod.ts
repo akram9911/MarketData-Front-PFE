@@ -7,6 +7,8 @@ export const environment = {
   production: true,
   BASE_URL,
   environmentName : 'Vps',
+  REALTIME_NOTIFICATIONS : false,
+
 
   PRICING_URL: BASE_URL  + CONSTS.PRICING_API_NAME + CONSTS.API_VERSION_SUFFIX,
   QR_API_URL: BASE_URL + CONSTS.QR_API_NAME + CONSTS.API_VERSION_SUFFIX,

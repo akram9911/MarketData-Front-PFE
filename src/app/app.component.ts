@@ -1,4 +1,9 @@
-import { Component, ViewChild, ChangeDetectorRef, HostListener } from "@angular/core";
+import {
+  Component,
+  ViewChild,
+  ChangeDetectorRef,
+  HostListener,
+} from "@angular/core";
 import { MatSidenav, MatDialog, MatSnackBar } from "@angular/material";
 import { Router, RoutesRecognized } from "@angular/router";
 import { filter, pairwise } from "rxjs/operators";
@@ -9,6 +14,7 @@ import { ProfilInfoComponent } from "./auth/components/profil-info/profil-info.c
 import { LoginComponent } from "./auth/components/login/login.component";
 import { SidebarStateService } from "./core/services/singelton/sidebar-state.service";
 import { environment } from "src/environments/environment";
+import { SignalrService } from "./core/services/signalr/signalr.service";
 
 @Component({
   selector: "app-root",
@@ -43,8 +49,13 @@ export class AppComponent {
       this.cd.detectChanges();
     });
 
-    if(this.currentUser != null){
-      this.debug = this.currentUser.debug
+    if (this.currentUser != null) {
+      this.debug = this.currentUser.debug;
+    }
+
+    if (environment.REALTIME_NOTIFICATIONS) {
+      this.signalrService.startConnection();
+      this.signalrService.startNotificationListener();
     }
   }
 
@@ -72,14 +83,12 @@ export class AppComponent {
     private dialog: MatDialog,
     private authenticationService: AuthenticationService,
     private notification: MatSnackBar,
-    private sss: SidebarStateService
+    private sss: SidebarStateService,
+    private signalrService: SignalrService
   ) {
     this.authenticationService.currentUser.subscribe((x) => {
       this.currentUser = x;
-
     });
-
-
 
     _router.events
       .pipe(
@@ -109,7 +118,7 @@ export class AppComponent {
   @HostListener("window:resize", ["$event"])
   onResize(event) {
     if (event.target.innerWidth < 768) {
-      this.sidenav.close()
+      this.sidenav.close();
     }
   }
 
