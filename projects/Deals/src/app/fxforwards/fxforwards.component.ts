@@ -41,6 +41,7 @@ import {
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { FXFORWARDS_DEALS_FIELDNAMES } from "../common/fieldnames";
 import { ActivatedRoute } from "@angular/router";
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 
 @Component({
   selector: "app-fxforwards",
@@ -207,8 +208,8 @@ export class FxforwardsComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
-    }else{
-      this.pageSize = DEFAULT_PAGE_SIZE
+    } else {
+      this.pageSize = DEFAULT_PAGE_SIZE;
     }
     this._fxforwardService
       .GetPagedList(this.pageIndex(), this.pageSize)
@@ -231,18 +232,31 @@ export class FxforwardsComponent extends BasicCRUDComponent {
     return event;
   }
 
-  applySearchCriteria(event ?: PageEvent) {
+  applySearchCriteria(event?: PageEvent) {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
-    }else{
-      this.pageSize = DEFAULT_PAGE_SIZE
+    } else {
+      this.pageSize = DEFAULT_PAGE_SIZE;
     }
-    this.searchCriteria.PageNumber = this.pageIndex();
-    this.searchCriteria.PageSize = this.pageSize
+    let criteria = { ...this.searchCriteria };
+    criteria.PageNumber = this.pageIndex();
+    criteria.PageSize = this.pageSize;
+    criteria.TradeDateStart = SHORTDATE(criteria.TradeDateStart);
+    criteria.TradeDateEnd = SHORTDATE(
+      criteria.TradeDateEnd || criteria.TradeDateStart
+    );
+    criteria.ValueDateStart = SHORTDATE(criteria.ValueDateStart);
+    criteria.ValueDateEnd = SHORTDATE(
+      criteria.ValueDateEnd || criteria.ValueDateStart
+    );
+    criteria.MaturityDateStart = SHORTDATE(criteria.MaturityDateStart);
+    criteria.MaturityDateEnd = SHORTDATE(
+      criteria.MaturityDateEnd || criteria.MaturityDateStart
+    );
     if (this.advancedSearch) {
       this._fxforwardService
-        .Search(this.searchCriteria)
+        .Search(criteria)
         .pipe(takeUntil(this._destroyed$))
         .subscribe(
           (res) => {
@@ -250,7 +264,7 @@ export class FxforwardsComponent extends BasicCRUDComponent {
             this.listData.data = res.body;
             this.listData.sort = this.sort;
             this.isLoadingResults = false;
-            this.updateLength(res.headers, this._fxforwardService)
+            this.updateLength(res.headers, this._fxforwardService);
           },
           (err) => {
             this.listData.data = [];
@@ -290,9 +304,9 @@ export class FxforwardsComponent extends BasicCRUDComponent {
         element: element,
       },
       DetailsComponent,
-      (result) => {
-      },
-      "40%","80%"
+      (result) => {},
+      "40%",
+      "80%"
     );
   }
 
@@ -315,10 +329,7 @@ export class FxforwardsComponent extends BasicCRUDComponent {
       if (result != null) {
         this.downloadLoading = true;
         let model = Object.assign({}, this.transformCriteria(), ...result);
-        this._fxforwardService.Download(
-          model,
-          "FxForwards.xlsx"
-        ).subscribe(
+        this._fxforwardService.Download(model, "FxForwards.xlsx").subscribe(
           (response) => {
             this.downloadLoading = false;
           },
@@ -377,12 +388,19 @@ export class FxforwardsComponent extends BasicCRUDComponent {
               )[0].ID,
             ]
           : null,
-      ValueDateStart: this.searchCriteria.ValueDateStart,
-      ValueDateEnd: this.searchCriteria.ValueDateEnd,
-      TradeDateStart: this.searchCriteria.TradeDateStart,
-      TradeDateEnd: this.searchCriteria.TradeDateEnd,
-      MaturityDateStart: this.searchCriteria.MaturityDateStart,
-      MaturityDateEnd: this.searchCriteria.MaturityDateEnd,
+      ValueDateStart: SHORTDATE(this.searchCriteria.ValueDateStart),
+      ValueDateEnd: SHORTDATE(
+        this.searchCriteria.ValueDateEnd || this.searchCriteria.ValueDateStart
+      ),
+      TradeDateStart: SHORTDATE(this.searchCriteria.TradeDateStart),
+      TradeDateEnd: SHORTDATE(
+        this.searchCriteria.TradeDateEnd || this.searchCriteria.TradeDateStart
+      ),
+      MaturityDateStart: SHORTDATE(this.searchCriteria.MaturityDateStart),
+      MaturityDateEnd: SHORTDATE(
+        this.searchCriteria.MaturityDateEnd ||
+          this.searchCriteria.MaturityDateStart
+      ),
     };
   }
 

@@ -43,6 +43,7 @@ import {
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { EQUITIES_DEALS_FIELDNAMES } from "../common/fieldnames";
 import { ActivatedRoute } from "@angular/router";
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 @Component({
   selector: "app-equity",
   templateUrl: "./equity.component.html",
@@ -195,8 +196,8 @@ export class EquityComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
-    }else{
-      this.pageSize = DEFAULT_PAGE_SIZE
+    } else {
+      this.pageSize = DEFAULT_PAGE_SIZE;
     }
     this._equityService
       .GetPagedList(this.pageIndex(), this.pageSize)
@@ -240,14 +241,23 @@ export class EquityComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
-    }else{
-      this.pageSize = DEFAULT_PAGE_SIZE
+    } else {
+      this.pageSize = DEFAULT_PAGE_SIZE;
     }
-    this.searchCriteria.PageNumber = this.pageIndex();
-    this.searchCriteria.PageSize = this.pageSize
+    let criteria = { ...this.searchCriteria };
+    criteria.PageNumber = this.pageIndex();
+    criteria.PageSize = this.pageSize;
+    criteria.TradeDateStart = SHORTDATE(criteria.TradeDateStart);
+    criteria.TradeDateEnd = SHORTDATE(
+      criteria.TradeDateEnd || criteria.TradeDateStart
+    );
+    criteria.SettlementDateStart = SHORTDATE(criteria.SettlementDateStart);
+    criteria.SettlementDateEnd = SHORTDATE(
+      criteria.SettlementDateEnd || criteria.SettlementDateStart
+    );
     if (this.advancedSearch) {
       this._equityService
-        .Search(this.searchCriteria)
+        .Search(criteria)
         .pipe(takeUntil(this._destroyed$))
         .subscribe(
           (res) => {
@@ -255,8 +265,8 @@ export class EquityComponent extends BasicCRUDComponent {
             this.listData.data = res.body;
             this.listData.sort = this.sort;
             this.isLoadingResults = false;
-            console.log(res)
-            this.updateLength(res.headers, this._equityService)
+            console.log(res);
+            this.updateLength(res.headers, this._equityService);
           },
           (err) => {
             this.listData.data = [];
@@ -296,9 +306,9 @@ export class EquityComponent extends BasicCRUDComponent {
         element: element,
       },
       DetailsComponent,
-      (result) => {
-      },
-      "40%","80%"
+      (result) => {},
+      "40%",
+      "80%"
     );
   }
 
@@ -321,10 +331,7 @@ export class EquityComponent extends BasicCRUDComponent {
       if (result != null) {
         this.downloadLoading = true;
         let model = Object.assign({}, this.transformCriteria(), ...result);
-        this._equityService.Download(
-          model,
-          "Equities.xlsx"
-        ).subscribe(
+        this._equityService.Download(model, "Equities.xlsx").subscribe(
           (response) => {
             this.downloadLoading = false;
           },
@@ -385,10 +392,15 @@ export class EquityComponent extends BasicCRUDComponent {
               )[0].ID,
             ]
           : null,
-      ValueDateStart: this.searchCriteria.SettlementDateStart,
-      ValueDateEnd: this.searchCriteria.SettlementDateEnd,
-      TradeDateStart: this.searchCriteria.TradeDateStart,
-      TradeDateEnd: this.searchCriteria.TradeDateEnd,
+      ValueDateStart: SHORTDATE(this.searchCriteria.SettlementDateStart),
+      ValueDateEnd: SHORTDATE(
+        this.searchCriteria.SettlementDateEnd ||
+          this.searchCriteria.SettlementDateStart
+      ),
+      TradeDateStart: SHORTDATE(this.searchCriteria.TradeDateStart),
+      TradeDateEnd: SHORTDATE(
+        this.searchCriteria.TradeDateEnd || this.searchCriteria.TradeDateStart
+      ),
     };
   }
 

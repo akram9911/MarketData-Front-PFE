@@ -34,6 +34,7 @@ import {
   SWAP_DEALS_FIELDNAMES,
 } from "../common/fieldnames";
 import { ActivatedRoute } from "@angular/router";
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 
 @Component({
   selector: "app-swaps",
@@ -188,8 +189,8 @@ export class SwapsComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
-    }else{
-      this.pageSize = DEFAULT_PAGE_SIZE
+    } else {
+      this.pageSize = DEFAULT_PAGE_SIZE;
     }
     this._swapDealService
       .GetPagedList(this.pageIndex(), this.pageSize)
@@ -214,14 +215,23 @@ export class SwapsComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
-    }else{
-      this.pageSize = DEFAULT_PAGE_SIZE
+    } else {
+      this.pageSize = DEFAULT_PAGE_SIZE;
     }
-    this.searchCriteria.PageNumber = this.pageIndex();
-    this.searchCriteria.PageSize = this.pageSize
+    let criteria = { ...this.searchCriteria };
+    criteria.PageNumber = this.pageIndex();
+    criteria.PageSize = this.pageSize;
+    criteria.TradeDateStart = SHORTDATE(criteria.TradeDateStart);
+    criteria.TradeDateEnd = SHORTDATE(
+      criteria.TradeDateEnd || criteria.TradeDateStart
+    );
+    criteria.MaturityDateStart = SHORTDATE(criteria.MaturityDateStart);
+    criteria.MaturityDateEnd = SHORTDATE(
+      criteria.MaturityDateEnd || criteria.MaturityDateStart
+    );
     if (this.advancedSearch) {
       this._swapDealService
-        .Search(this.searchCriteria)
+        .Search(criteria)
         .pipe(takeUntil(this._destroyed$))
         .subscribe(
           (res) => {
@@ -229,7 +239,7 @@ export class SwapsComponent extends BasicCRUDComponent {
             this.listData.data = res.body;
             this.listData.sort = this.sort;
             this.isLoadingResults = false;
-            this.updateLength(res.headers, this._swapDealService)
+            this.updateLength(res.headers, this._swapDealService);
           },
           (err) => {
             this.listData.data = [];
@@ -269,9 +279,9 @@ export class SwapsComponent extends BasicCRUDComponent {
         element: element,
       },
       DetailsComponent,
-      (result) => {
-      },
-      "90%","70%"
+      (result) => {},
+      "90%",
+      "70%"
     );
   }
 
@@ -299,17 +309,14 @@ export class SwapsComponent extends BasicCRUDComponent {
       },
       width: "60%",
       autoFocus: false,
-      maxHeight: '90vh'
+      maxHeight: "90vh",
     });
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         let model = Object.assign({}, this.transformCriteria(), ...result);
         this.downloadLoading = true;
-        this._swapDealService.Download(
-          model,
-          "Swaps.xlsx"
-        ).subscribe(
+        this._swapDealService.Download(model, "Swaps.xlsx").subscribe(
           (response) => {
             this.downloadLoading = false;
           },
@@ -352,10 +359,15 @@ export class SwapsComponent extends BasicCRUDComponent {
               )[0].ID,
             ]
           : null,
-      MaturityDateStart: this.searchCriteria.MaturityDateStart,
-      MaturityDateEnd: this.searchCriteria.MaturityDateEnd,
-      TradeDateStart: this.searchCriteria.TradeDateStart,
-      TradeDateEnd: this.searchCriteria.TradeDateEnd,
+      MaturityDateStart: SHORTDATE(this.searchCriteria.MaturityDateStart),
+      MaturityDateEnd: SHORTDATE(
+        this.searchCriteria.MaturityDateEnd ||
+          this.searchCriteria.MaturityDateStart
+      ),
+      TradeDateStart: SHORTDATE(this.searchCriteria.TradeDateStart),
+      TradeDateEnd: SHORTDATE(
+        this.searchCriteria.TradeDateEnd || this.searchCriteria.TradeDateStart
+      ),
     };
   }
 

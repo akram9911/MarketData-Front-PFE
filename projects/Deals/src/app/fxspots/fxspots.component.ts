@@ -40,6 +40,7 @@ import {
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { FXSPOT_DEALS_FIELDNAMES } from "../common/fieldnames";
 import { ActivatedRoute } from "@angular/router";
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 
 @Component({
   selector: "app-fxspots",
@@ -234,11 +235,20 @@ export class FxspotsComponent extends BasicCRUDComponent {
     }else{
       this.pageSize = DEFAULT_PAGE_SIZE
     }
-    this.searchCriteria.PageNumber = this.pageIndex();
-    this.searchCriteria.PageSize = this.pageSize;
+    let criteria = { ...this.searchCriteria };
+    criteria.PageNumber = this.pageIndex();
+    criteria.PageSize = this.pageSize;
+    criteria.TradeDateStart = SHORTDATE(criteria.TradeDateStart);
+    criteria.TradeDateEnd = SHORTDATE(
+      criteria.TradeDateEnd || criteria.TradeDateStart
+    );
+    criteria.ValueDateStart = SHORTDATE(criteria.ValueDateStart);
+    criteria.ValueDateEnd = SHORTDATE(
+      criteria.ValueDateEnd || criteria.ValueDateStart
+    );
     if (this.advancedSearch) {
       this._fxSpotService
-        .Search(this.searchCriteria)
+        .Search(criteria)
         .pipe(takeUntil(this._destroyed$))
         .subscribe(
           (res) => {
@@ -373,10 +383,10 @@ export class FxspotsComponent extends BasicCRUDComponent {
               )[0].ID,
             ]
           : null,
-      ValueDateStart: this.searchCriteria.ValueDateStart,
-      ValueDateEnd: this.searchCriteria.ValueDateEnd,
-      TradeDateStart: this.searchCriteria.TradeDateStart,
-      TradeDateEnd: this.searchCriteria.TradeDateEnd,
+      ValueDateStart: SHORTDATE(this.searchCriteria.ValueDateStart),
+      ValueDateEnd: SHORTDATE(this.searchCriteria.ValueDateEnd || this.searchCriteria.ValueDateStart),
+      TradeDateStart: SHORTDATE(this.searchCriteria.TradeDateStart),
+      TradeDateEnd: SHORTDATE(this.searchCriteria.TradeDateEnd || this.searchCriteria.TradeDateStart),
     };
   }
 

@@ -27,9 +27,13 @@ import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
-import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import {
+  ExportDialogComponent,
+  FIELDSNAMELIST_SUFFIX,
+} from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { REPO_DEALS_FIELDNAMES } from "../common/fieldnames";
 import { ActivatedRoute } from "@angular/router";
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 
 @Component({
   selector: "app-repos",
@@ -68,7 +72,7 @@ export class ReposComponent extends BasicCRUDComponent {
     private dialog: MatDialog,
     private titleService: Title,
     private snackBarNotification: MatSnackBar,
-    route :ActivatedRoute
+    route: ActivatedRoute
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Repos";
@@ -162,8 +166,8 @@ export class ReposComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
-    }else{
-      this.pageSize = DEFAULT_PAGE_SIZE
+    } else {
+      this.pageSize = DEFAULT_PAGE_SIZE;
     }
     this._repoService.GetPagedList(this.pageIndex(), this.pageSize).subscribe(
       (response) => {
@@ -186,14 +190,23 @@ export class ReposComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
-    }else{
-      this.pageSize = DEFAULT_PAGE_SIZE
+    } else {
+      this.pageSize = DEFAULT_PAGE_SIZE;
     }
-    this.searchCriteria.PageNumber = this.pageIndex();
-    this.searchCriteria.PageSize = this.pageSize
+    let criteria = { ...this.searchCriteria };
+    criteria.PageNumber = this.pageIndex();
+    criteria.PageSize = this.pageSize;
+    criteria.TradeDateStart = SHORTDATE(criteria.TradeDateStart);
+    criteria.TradeDateEnd = SHORTDATE(
+      criteria.TradeDateEnd || criteria.TradeDateStart
+    );
+    criteria.ValueDateStart = SHORTDATE(criteria.ValueDateStart);
+    criteria.ValueDateEnd = SHORTDATE(
+      criteria.ValueDateEnd || criteria.ValueDateStart
+    );
     if (this.advancedSearch) {
       this._repoService
-        .Search(this.searchCriteria)
+        .Search(criteria)
         .pipe(takeUntil(this._destroyed$))
         .subscribe(
           (res) => {
@@ -201,7 +214,7 @@ export class ReposComponent extends BasicCRUDComponent {
             this.listData.data = res.body;
             this.listData.sort = this.sort;
             this.isLoadingResults = false;
-            this.updateLength(res.headers, this._repoService)
+            this.updateLength(res.headers, this._repoService);
           },
           (err) => {
             this.listData.data = [];
@@ -231,16 +244,17 @@ export class ReposComponent extends BasicCRUDComponent {
     }
   }
 
-
   Export() {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Repo Deals",
-        FieldGroups : [{
-          Label : "Repo Deals",
-          GroupName : FIELDSNAMELIST_SUFFIX,
-          SubGroups : this.groupLabels("RepoDeal")
-        }]
+        FieldGroups: [
+          {
+            Label: "Repo Deals",
+            GroupName: FIELDSNAMELIST_SUFFIX,
+            SubGroups: this.groupLabels("RepoDeal"),
+          },
+        ],
       },
       width: "40%",
     });
@@ -248,7 +262,7 @@ export class ReposComponent extends BasicCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.transformCriteria(), ...result)
+        let model = Object.assign({}, this.transformCriteria(), ...result);
         this._repoService.Download(model, "Repos.xlsx").subscribe(
           (response) => {
             this.downloadLoading = false;
@@ -264,7 +278,8 @@ export class ReposComponent extends BasicCRUDComponent {
   transformCriteria() {
     return {
       RepoDealKPLUSId: this.KplusId != null ? [this.KplusId] : null,
-      Isin: this.searchCriteria.Isin != null ? [this.searchCriteria.Isin] : null,
+      Isin:
+        this.searchCriteria.Isin != null ? [this.searchCriteria.Isin] : null,
       FolderId:
         this.searchCriteria.Folder != null
           ? [
@@ -293,10 +308,14 @@ export class ReposComponent extends BasicCRUDComponent {
               )[0].ID,
             ]
           : null,
-      ValueDateStart: this.searchCriteria.ValueDateStart,
-      ValueDateEnd: this.searchCriteria.ValueDateEnd,
-      TradeDateStart: this.searchCriteria.TradeDateStart,
-      TradeDateEnd: this.searchCriteria.TradeDateEnd,
+      ValueDateStart: SHORTDATE(this.searchCriteria.ValueDateStart),
+      ValueDateEnd: SHORTDATE(
+        this.searchCriteria.ValueDateEnd || this.searchCriteria.ValueDateStart
+      ),
+      TradeDateStart: SHORTDATE(this.searchCriteria.TradeDateStart),
+      TradeDateEnd: SHORTDATE(
+        this.searchCriteria.TradeDateEnd || this.searchCriteria.TradeDateStart
+      ),
     };
   }
 
@@ -310,9 +329,9 @@ export class ReposComponent extends BasicCRUDComponent {
         element: element,
       },
       DetailsComponent,
-      (result) => {
-      },
-      "40%","80%"
+      (result) => {},
+      "40%",
+      "80%"
     );
   }
 

@@ -41,6 +41,7 @@ import { BONDS_DEALS_FIELDNAMES } from "../common/fieldnames";
 import { DEAL_STATUS_ICONS } from "../common/icons";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { ActivatedRoute } from "@angular/router";
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 
 @Component({
   selector: "app-bonds",
@@ -216,8 +217,8 @@ export class BondsComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
-    }else{
-      this.pageSize = DEFAULT_PAGE_SIZE
+    } else {
+      this.pageSize = DEFAULT_PAGE_SIZE;
     }
     this._bondService
       .GetPagedList(this.pageIndex(), this.pageSize)
@@ -243,14 +244,23 @@ export class BondsComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
-    }else{
-      this.pageSize = DEFAULT_PAGE_SIZE
+    } else {
+      this.pageSize = DEFAULT_PAGE_SIZE;
     }
-    this.searchCriteria.PageNumber = this.pageIndex();
-    this.searchCriteria.PageSize = this.pageSize;
+    let criteria = { ...this.searchCriteria };
+    criteria.PageNumber = this.pageIndex();
+    criteria.PageSize = this.pageSize;
+    criteria.TradeDateStart = SHORTDATE(criteria.TradeDateStart);
+    criteria.TradeDateEnd = SHORTDATE(
+      criteria.TradeDateEnd || criteria.TradeDateStart
+    );
+    criteria.ValueDateStart = SHORTDATE(criteria.ValueDateStart);
+    criteria.ValueDateEnd = SHORTDATE(
+      criteria.ValueDateEnd || criteria.ValueDateStart
+    );
     if (this.advancedSearch) {
       this._bondService
-        .Search(this.searchCriteria)
+        .Search(criteria)
         .pipe(takeUntil(this._destroyed$))
         .subscribe(
           (res) => {
@@ -258,7 +268,7 @@ export class BondsComponent extends BasicCRUDComponent {
             this.listData.data = res.body;
             this.listData.sort = this.sort;
             this.isLoadingResults = false;
-            this.updateLength(res.headers, this._bondService)
+            this.updateLength(res.headers, this._bondService);
           },
           (err) => {
             this.listData.data = [];
@@ -298,9 +308,9 @@ export class BondsComponent extends BasicCRUDComponent {
         element: element,
       },
       DetailsComponent,
-      (result) => {
-      },
-      "40%","80%"
+      (result) => {},
+      "40%",
+      "80%"
     );
   }
 
@@ -330,7 +340,7 @@ export class BondsComponent extends BasicCRUDComponent {
           (err) => {
             this.snackBarNotification.open(err.Message);
           }
-        );;
+        );
       }
     });
   }
@@ -386,10 +396,14 @@ export class BondsComponent extends BasicCRUDComponent {
               )[0].ID,
             ]
           : null,
-      ValueDateStart: this.searchCriteria.ValueDateStart,
-      ValueDateEnd: this.searchCriteria.ValueDateEnd,
-      TradeDateStart: this.searchCriteria.TradeDateStart,
-      TradeDateEnd: this.searchCriteria.TradeDateEnd,
+      ValueDateStart: SHORTDATE(this.searchCriteria.ValueDateStart),
+      ValueDateEnd: SHORTDATE(
+        this.searchCriteria.ValueDateEnd || this.searchCriteria.ValueDateStart
+      ),
+      TradeDateStart: SHORTDATE(this.searchCriteria.TradeDateStart),
+      TradeDateEnd: SHORTDATE(
+        this.searchCriteria.TradeDateEnd || this.searchCriteria.TradeDateStart
+      ),
     };
   }
 
