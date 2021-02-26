@@ -76,11 +76,11 @@
       <td><b>Mid Price</b></td>
       <td>{{ selectedEntity?.MidPrice | number : '.8' }}</td>
     </tr>
-    <tr>
+    <tr *ngIf="data.title == 'Rates'">
       <td><b>Rate</b></td>
       <td>{{ selectedEntity?.Yield || selectedEntity?.PrimaryActivity  | number : '.8' }}</td>
     </tr>
-    <tr>
+    <tr *ngIf="data.title == 'Rates'">
       <td><b>Discount Factor</b></td>
       <td>
         {{ selectedEntity?.ClosePrice || selectedEntity?.SecondaryActivity   | number : '.8'}}

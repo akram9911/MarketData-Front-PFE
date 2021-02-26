@@ -227,6 +227,7 @@ export class EquityComponent extends BasicCRUDComponent {
         element: element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
         moroccanCurve: false,
+        title : this.title
       },
       DetailsComponent,
       (result) => {

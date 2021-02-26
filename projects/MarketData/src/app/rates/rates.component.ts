@@ -534,6 +534,7 @@ export class RatesComponent extends BasicCRUDComponent {
           this.selectedCurve == InternalCurveType.MoroccanBondCurve
             ? true
             : false,
+        title : 'Rates'
       },
       DetailsComponent,
       (result) => {
