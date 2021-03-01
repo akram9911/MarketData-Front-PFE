@@ -1,10 +1,8 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component } from "@angular/core";
 import { CurveSearchCriteria } from "../rates/models/search/curve-criteria.model";
 import { SNAP_TIME_VALUES } from "../rates/rates.component";
 import {
   MatTableDataSource,
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatDialog,
   MatSnackBar,
@@ -12,7 +10,6 @@ import {
 import { IntraDay } from "../common/models/intraday.model";
 import { EndOfDay } from "../common/models/endofday.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-import { ExportType } from "cdk-table-exporter";
 import { ActivatedRoute } from "@angular/router";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { InternalForexTypeMap, InternalForexType } from "../common/enums.enum";
@@ -20,17 +17,15 @@ import { Equity } from "../configuration/models/equity/equity.model";
 import { RateService } from "../rates/services/rate.service";
 import { Forex } from "../configuration/models/forex/forex.model";
 import { ForexConfigurationService } from "../configuration/services/forex/forex-configuration.service";
-import { DetailsComponent } from "../rates/dialogs/details/details.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
-import { HttpHeaders } from "@angular/common/http";
-import { ENDOFDAY_FIELDNAMES, INTRADAY_FIELDNAMES } from "../common/fieldnames";
 import {
   ExportDialogComponent,
   FIELDSNAMELIST_SUFFIX,
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { RateExportService } from "../rates/services/rate-export.service";
+import { DetailsComponent } from "./dialogs/details/details.component";
 
 export const SPOT_INTRADAY_COLUMNS = [
   "Ric",
@@ -256,8 +251,7 @@ export class ForexComponent extends BasicCRUDComponent {
       {
         element: element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
-        moroccanCurve: false,
-        title : this.title
+        selectedForex : this.selectedForex
       },
       DetailsComponent,
       (result) => {

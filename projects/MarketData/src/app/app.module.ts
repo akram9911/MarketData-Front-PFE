@@ -60,6 +60,9 @@ import { AddComponent as ECRAdd } from './configuration-rics/equity-config-ric/d
 import { EditComponent as ECREdit } from './configuration-rics/equity-config-ric/dialogs/edit/edit.component';
 import { AuditComponent as ECRAudit } from './configuration-rics/equity-config-ric/dialogs/audit/audit.component';
 import { DetailsComponent as ECRDetails } from './configuration-rics/equity-config-ric/dialogs/details/details.component';
+import { DetailsComponent as BondDetails } from './bond/dialogs/details/details.component';
+import { DetailsComponent as EquityDetails } from './equity/dialogs/details/details.component';
+import { DetailsComponent as ForexDetails } from './forex/dialogs/details/details.component';
 import { environment } from "src/environments/environment";
 
 
@@ -104,7 +107,8 @@ import { environment } from "src/environments/environment";
     ECRAdd,ECREdit,ECRAudit,ECRDetails,
     FixingConfigRicComponent,
     ForexConfigRicComponent,
-    EquityConfigRicComponent
+    EquityConfigRicComponent,
+    BondDetails,EquityDetails,ForexDetails
   ],
   imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

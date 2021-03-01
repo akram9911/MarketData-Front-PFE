@@ -22,7 +22,6 @@ import {
 } from "../common/enums.enum";
 import { Equity } from "../configuration/models/equity/equity.model";
 import { RateService } from "../rates/services/rate.service";
-import { DetailsComponent } from "../rates/dialogs/details/details.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
@@ -33,6 +32,7 @@ import {
   FIELDSNAMELIST_SUFFIX,
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { RateExportService } from "../rates/services/rate-export.service";
+import { DetailsComponent } from "./dialogs/details/details.component";
 
 export const STOCK_INTRADAY_COLUMNS = [
   "Ric",
@@ -226,8 +226,6 @@ export class EquityComponent extends BasicCRUDComponent {
       {
         element: element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
-        moroccanCurve: false,
-        title : this.title
       },
       DetailsComponent,
       (result) => {

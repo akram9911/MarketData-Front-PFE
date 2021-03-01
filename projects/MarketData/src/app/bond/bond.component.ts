@@ -18,7 +18,6 @@ import { Equity } from "../configuration/models/equity/equity.model";
 import { RateService } from "../rates/services/rate.service";
 import { Bond } from "../configuration/models/bond/bond.model";
 import { BondConfigurationService } from "../configuration/services/bond/bond-configuration.service";
-import { DetailsComponent } from "../rates/dialogs/details/details.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
@@ -30,6 +29,7 @@ import {
   FIELDSNAMELIST_SUFFIX,
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { ActivatedRoute } from "@angular/router";
+import { DetailsComponent } from "./dialogs/details/details.component";
 
 export const BOND_INTRADAY_COLUMNS = [
   "Ric",
@@ -197,8 +197,6 @@ export class BondComponent extends BasicCRUDComponent {
       {
         element: element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
-        moroccanCurve: false,
-        title : this.title
       },
       DetailsComponent,
       (result) => {
