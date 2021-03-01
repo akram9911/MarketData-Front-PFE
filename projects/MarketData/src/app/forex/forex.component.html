@@ -286,6 +286,14 @@
           {{ element.MidPrice | number: ".8" }}
         </mat-cell>
       </ng-container>
+      <ng-container matColumnDef="ClosePrice">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Close Price
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.ClosePrice | number: ".8" }}
+        </mat-cell>
+      </ng-container>
 
       <ng-container matColumnDef="Rate">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
@@ -304,6 +312,14 @@
           {{ element.TradeDate | date: "dd/MM/yyyy" }}
         </mat-cell>
       </ng-container>
+      <ng-container matColumnDef="MaturityDate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Maturity Date
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.MaturityDate | date: "dd/MM/yyyy" }}
+        </mat-cell>
+      </ng-container>
 
       <ng-container matColumnDef="DssSnapTime">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
@@ -318,7 +334,7 @@
           ValueDate
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          {{ element.ValueDate | date: "dd/MM/yyyy HH:mm:ss" }}
+          {{ (element.ValueDate || element.StartDate) | date: "dd/MM/yyyy" }}
         </mat-cell>
       </ng-container>
       <ng-container matColumnDef="CreatedOn">

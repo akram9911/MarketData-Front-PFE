@@ -127,14 +127,14 @@ export const TRANSACTION_COLUMNS = [
 ];
 export const FIXING_INTRADAY_COLUMNS = [
   "Ric",
-  "Rate",
+  "RatePrimary",
   "TradeDate",
   "DssSnapTime",
   "Operations",
 ];
 export const FIXING_ENDOFDAY_COLUMNS = [
   "Ric",
-  "ClosePrice",
+  "RateClose",
   "TradeDate",
   "CreatedOn",
   "Operations",
@@ -179,6 +179,7 @@ export class RatesComponent extends BasicCRUDComponent {
     super.ngOnInit();
     this._route.params.subscribe((res) => {
       this.selectedCurve = +res.curveType;
+      this.toggleDisplayedColumns();
       this.title = InternalCurveTypeMap.get(this.selectedCurve);
       this.listData.data = [];
       this.series = [];
@@ -216,6 +217,26 @@ export class RatesComponent extends BasicCRUDComponent {
         this.criteria.ChainRic = [
           this.fixings.find((x) => x.Description == "EONIA").Ric,
         ];
+        break;
+    }
+  }
+
+  toggleDisplayedColumns(): void {
+    switch (this.selectedCurve) {
+      case InternalCurveType.Fixing:
+        this.displayedColumns = this.columns =
+          this.criteria.InstrumentTemplate == "IntraDay"
+            ? FIXING_INTRADAY_COLUMNS
+            : FIXING_ENDOFDAY_COLUMNS;
+        break;
+      case InternalCurveType.MoroccanBondCurve:
+        this.displayedColumns = this.columns = TRANSACTION_COLUMNS;
+        break;
+      default:
+        this.displayedColumns = this.columns =
+          this.criteria.InstrumentTemplate == "IntraDay"
+            ? INTRADAY_COLUMNS
+            : ENDOFDAY_COLUMNS;
         break;
     }
   }
@@ -269,9 +290,9 @@ export class RatesComponent extends BasicCRUDComponent {
 
     if (this.selectedCurve == InternalCurveType.Fixing) {
       if (this.criteria.InstrumentTemplate == "IntraDay") {
-        this.displayedColumns = FIXING_INTRADAY_COLUMNS;
+        this.displayedColumns = this.columns = FIXING_INTRADAY_COLUMNS;
       } else {
-        this.displayedColumns = FIXING_ENDOFDAY_COLUMNS;
+        this.displayedColumns = this.columns = FIXING_ENDOFDAY_COLUMNS;
       }
       this._rateService.GetFixingsCurves(this.criteria).subscribe(
         (response) => {
@@ -323,9 +344,9 @@ export class RatesComponent extends BasicCRUDComponent {
       );
     } else {
       if (this.criteria.InstrumentTemplate == "IntraDay") {
-        this.displayedColumns = INTRADAY_COLUMNS;
+        this.displayedColumns = this.columns = INTRADAY_COLUMNS;
       } else {
-        this.displayedColumns = ENDOFDAY_COLUMNS;
+        this.displayedColumns = this.columns = ENDOFDAY_COLUMNS;
       }
       this._rateService.GetOtherCurves(this.criteria).subscribe(
         (response: HttpResponse<any>) => {
@@ -534,7 +555,7 @@ export class RatesComponent extends BasicCRUDComponent {
           this.selectedCurve == InternalCurveType.MoroccanBondCurve
             ? true
             : false,
-        title : 'Rates'
+        selectedCurve: this.selectedCurve,
       },
       DetailsComponent,
       (result) => {

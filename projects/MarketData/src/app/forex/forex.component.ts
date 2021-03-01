@@ -57,7 +57,23 @@ export const BAM_ENDOFDAY_COLUMNS = [
   "CreatedOn",
   "Operations",
 ];
-
+export const FORWARD_INTRADAY_COLUMNS = [
+  "Ric",
+  "MidPrice",
+  "ValueDate",
+  "TradeDate",
+  "MaturityDate",
+  "DssSnapTime",
+  "Operations",
+];
+export const FORWARD_ENDOFDAY_COLUMNS = [
+  "Ric",
+  "MidPrice",
+  "TradeDate",
+  "MaturityDate",
+  "CreatedOn",
+  "Operations",
+];
 @Component({
   selector: "app-forex",
   templateUrl: "./forex.component.html",
@@ -86,7 +102,7 @@ export class ForexComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, titleService, snackBarNotification, _route);
     this.title = "Forex";
-    this.displayedColumns = this.columns = SPOT_INTRADAY_COLUMNS;
+    //this.displayedColumns = this.columns = SPOT_INTRADAY_COLUMNS;
     this.criteria = new CurveSearchCriteria();
     this.expanded = true;
   }
@@ -96,6 +112,8 @@ export class ForexComponent extends BasicCRUDComponent {
     this._route.params.subscribe((res) => {
       this.selectedForex = +res.type;
       this.title = InternalForexTypeMap.get(this.selectedForex);
+      this.initSearchCriteria();
+      this.toggleDisplayedColumns();
       this.listData.data = [];
       this.fillLists();
     });
@@ -104,7 +122,6 @@ export class ForexComponent extends BasicCRUDComponent {
   initSearchCriteria() {
     //Default values
     this.criteria.InstrumentTemplate = "IntraDay";
-    this.criteria.ChainRic = [this.rics[0].Ric];
   }
 
   fillLists() {
@@ -122,12 +139,36 @@ export class ForexComponent extends BasicCRUDComponent {
             this.rics = this.rics.filter((x) => x.IsActive);
             this.groupByCurrency();
           }
+          this.criteria.ChainRic = [this.rics[0].Ric];
           this.initSearchCriteria();
         },
         (err) => {
           this.isLoadingResults = false;
         }
       );
+  }
+
+  toggleDisplayedColumns(): void {
+    switch (this.selectedForex) {
+      case InternalForexType.Spot:
+        this.displayedColumns = this.columns =
+          this.criteria.InstrumentTemplate == "IntraDay"
+            ? SPOT_INTRADAY_COLUMNS
+            : SPOT_ENDOFDAY_COLUMNS;
+        break;
+      case InternalForexType.BAMFixing:
+        this.displayedColumns = this.columns =
+          this.criteria.InstrumentTemplate == "IntraDay"
+            ? BAM_INTRADAY_COLUMNS
+            : BAM_ENDOFDAY_COLUMNS;
+        break;
+      case InternalForexType.Forward:
+        this.displayedColumns = this.columns =
+          this.criteria.InstrumentTemplate == "IntraDay"
+            ? FORWARD_INTRADAY_COLUMNS
+            : FORWARD_ENDOFDAY_COLUMNS;
+        break;
+    }
   }
 
   getCurves(event?: PageEvent) {
@@ -139,14 +180,7 @@ export class ForexComponent extends BasicCRUDComponent {
       this.criteria.pageSize = DEFAULT_PAGE_SIZE;
     }
     this.criteria.toggleCriteria(!this.snapInterval);
-    this.displayedColumns =
-      this.selectedForex == InternalForexType.Spot
-        ? this.criteria.InstrumentTemplate == "IntraDay"
-          ? SPOT_INTRADAY_COLUMNS
-          : SPOT_ENDOFDAY_COLUMNS
-        : this.criteria.InstrumentTemplate == "IntraDay"
-        ? BAM_INTRADAY_COLUMNS
-        : BAM_ENDOFDAY_COLUMNS;
+    this.toggleDisplayedColumns();
     this._rateService
       .GetFixingsCurves(this.criteria)
       .pipe(takeUntil(this._destroyed$))
@@ -251,7 +285,7 @@ export class ForexComponent extends BasicCRUDComponent {
       {
         element: element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
-        selectedForex : this.selectedForex
+        selectedForex: this.selectedForex,
       },
       DetailsComponent,
       (result) => {

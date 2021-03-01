@@ -6,6 +6,7 @@ import { EndOfDay } from "../../../common/models/endofday.model";
 import { TransactionCurve } from "../../models/transactional-curve.model";
 import { IntradayService } from "../../../common/services/intraday.service";
 import { EndOfDayService } from "../../../common/services/endofday.service";
+import { InternalCurveType, InternalCurveTypeMap } from "../../../common/enums.enum";
 
 @Component({
   selector: "app-details",
@@ -15,6 +16,8 @@ import { EndOfDayService } from "../../../common/services/endofday.service";
 export class DetailsComponent implements OnInit {
   selectedEntity: any
   errors;
+
+  internalCurve = InternalCurveType
 
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,

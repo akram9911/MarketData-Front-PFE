@@ -423,6 +423,22 @@
           {{ element.PrimaryActivity || element.Rate | number: ".8" }}
         </mat-cell>
       </ng-container>
+      <ng-container matColumnDef="RateClose">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Rate
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.ClosePrice | number: ".8" }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="RatePrimary">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Rate
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.PrimaryActivity | number: ".8" }}
+        </mat-cell>
+      </ng-container>
       <ng-container matColumnDef="Volume">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Volume

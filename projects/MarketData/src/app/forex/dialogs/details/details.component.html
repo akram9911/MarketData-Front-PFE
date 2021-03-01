@@ -39,7 +39,7 @@
       <td>{{ selectedEntity?.AssetStatus }}</td>
     </tr>
     <tr *ngIf="data.instrumentTemplate == 'EndOfDay'">
-      <td><b>Bid Price</b></td>
+      <td><b>Rate</b></td>
       <td>{{ selectedEntity?.BidPrice | number: ".8" }}</td>
     </tr>
 
@@ -150,11 +150,6 @@
       <td>{{ selectedEntity?.PreviousClosePrice | number: ".8" }}</td>
     </tr>
 
-    <tr *ngIf="data.instrumentTemplate == 'IntraDay'">
-      <td><b>Rate</b></td>
-      <td>{{ selectedEntity?.PrimaryActivity | number: ".8" }}</td>
-    </tr>
-
     <tr>
       <td><b>Trade Date</b></td>
       <td>{{ selectedEntity?.TradeDate | date: "dd/MM/yyyy" }}</td>
@@ -261,6 +256,10 @@
     <tr>
       <td><b>Trade Date</b></td>
       <td>{{ selectedEntity?.TradeDate | date: "dd/MM/yyyy" }}</td>
+    </tr>
+    <tr>
+      <td><b>Maturity Date</b></td>
+      <td>{{ selectedEntity?.MaturityDate | date: "dd/MM/yyyy" }}</td>
     </tr>
     <tr>
       <td><b>CreatedOn Date</b></td>
