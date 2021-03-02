@@ -124,7 +124,7 @@
       "
     >
       <td><b>Start Date</b></td>
-      <td>{{ selectedEntity?.StartDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+      <td>{{ selectedEntity?.StartDate | date: "dd/MM/yyyy" }}</td>
     </tr>
     <tr
       *ngIf="
@@ -144,7 +144,7 @@
       "
     >
       <td><b>Value Date</b></td>
-      <td>{{ selectedEntity?.ValueDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+      <td>{{ selectedEntity?.ValueDate | date: "dd/MM/yyyy" }}</td>
     </tr>
     <tr
       *ngIf="
@@ -153,7 +153,7 @@
       "
     >
       <td><b>Value Date</b></td>
-      <td>{{ selectedEntity?.StartDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+      <td>{{ selectedEntity?.StartDate | date: "dd/MM/yyyy" }}</td>
     </tr>
   </table>
 
@@ -169,17 +169,19 @@
     <tr>
       <td><b>Transaction Date</b></td>
       <td>
-        {{ selectedEntity?.TransactionDate | date: "dd/MM/yyyy HH:mm:ss" }}
+        {{ selectedEntity?.TransactionDate | date: "dd/MM/yyyy " }}
       </td>
     </tr>
     <tr>
-      <td><b> Maturity Date</b></td>
-      <td>{{ selectedEntity?.MaturityDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
-    </tr>
-    <tr>
       <td><b>Trade Date</b></td>
-      <td>{{ selectedEntity?.TradeDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+      <td>{{ selectedEntity?.TradeDate | date: "dd/MM/yyyy " }}</td>
     </tr>
+
+    <tr>
+      <td><b> Maturity Date</b></td>
+      <td>{{ selectedEntity?.MaturityDate | date: "dd/MM/yyyy " }}</td>
+    </tr>
+
     <tr>
       <td><b>Contibutor </b></td>
       <td>

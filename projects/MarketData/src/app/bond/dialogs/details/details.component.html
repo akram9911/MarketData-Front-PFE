@@ -1,13 +1,12 @@
 <h1 mat-dialog-title>Details</h1>
 
 <div class="container-fluid" mat-dialog-content>
-
   <table class="table table-hover table-stripped" *ngIf="!data.moroccanCurve">
     <tr>
       <td><b>ISIN</b></td>
       <td>{{ selectedEntity?.Isin }}</td>
     </tr>
-    <tr *ngIf="selectedEntity?.Ticker != null ">
+    <tr *ngIf="selectedEntity?.Ticker != null">
       <td><b>Ticker</b></td>
       <td>
         <mat-chip-list>
@@ -54,35 +53,35 @@
     </tr>
     <tr>
       <td><b>Open Price</b></td>
-      <td>{{ selectedEntity?.OpenPrice  | number : '.8'}}</td>
+      <td>{{ selectedEntity?.OpenPrice | number: ".8" }}</td>
     </tr>
     <tr>
       <td><b>Low Price</b></td>
-      <td>{{ selectedEntity?.LowPrice  | number : '.8'}}</td>
+      <td>{{ selectedEntity?.LowPrice | number: ".8" }}</td>
     </tr>
     <tr>
       <td><b>High Price</b></td>
-      <td>{{ selectedEntity?.HighPrice | number : '.8' }}</td>
+      <td>{{ selectedEntity?.HighPrice | number: ".8" }}</td>
     </tr>
     <tr>
       <td><b>Ask Price</b></td>
-      <td>{{ selectedEntity?.AskPrice | number : '.8' }}</td>
+      <td>{{ selectedEntity?.AskPrice | number: ".8" }}</td>
     </tr>
     <tr>
       <td><b>Bid Price</b></td>
-      <td>{{ selectedEntity?.BidPrice | number : '.8' }}</td>
+      <td>{{ selectedEntity?.BidPrice | number: ".8" }}</td>
     </tr>
     <tr>
       <td><b>Mid Price</b></td>
-      <td>{{ selectedEntity?.MidPrice | number : '.8' }}</td>
+      <td>{{ selectedEntity?.MidPrice | number: ".8" }}</td>
     </tr>
     <tr *ngIf="data.instrumentTemplate == 'EndOfDay'">
       <td><b>Close Price</b></td>
-      <td>{{ selectedEntity?.ClosePrice | number : '.8' }}</td>
+      <td>{{ selectedEntity?.ClosePrice | number: ".8" }}</td>
     </tr>
     <tr>
       <td><b>Previous Close Price</b></td>
-      <td>{{ selectedEntity?.PreviousClosePrice  | number : '.8'}}</td>
+      <td>{{ selectedEntity?.PreviousClosePrice | number: ".8" }}</td>
     </tr>
     <tr>
       <td><b>Trade Date</b></td>
@@ -100,24 +99,38 @@
       <td><b>Asset Status</b></td>
       <td>{{ selectedEntity?.AssetStatus }}</td>
     </tr>
-    <tr *ngIf="data.instrumentTemplate == 'EndOfDay' && selectedEntity?.StartDate != null">
+    <tr
+      *ngIf="
+        data.instrumentTemplate == 'EndOfDay' &&
+        selectedEntity?.StartDate != null
+      "
+    >
       <td><b>Start Date</b></td>
-      <td>{{ selectedEntity?.StartDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+      <td>{{ selectedEntity?.StartDate | date: "dd/MM/yyyy" }}</td>
     </tr>
     <tr *ngIf="data.instrumentTemplate == 'EndOfDay'">
       <td><b>CreatedOn Date</b></td>
       <td>{{ selectedEntity?.CreatedOn | date: "dd/MM/yyyy HH:mm:ss" }}</td>
     </tr>
-    <tr *ngIf="data.instrumentTemplate == 'IntraDay' && selectedEntity?.DssLastUpdateTime  != null">
+    <tr
+      *ngIf="
+        data.instrumentTemplate == 'IntraDay' &&
+        selectedEntity?.DssLastUpdateTime != null
+      "
+    >
       <td><b>Dss Last Update Time</b></td>
       <td>
         {{ selectedEntity?.DssLastUpdateTime | date: "dd/MM/yyyy HH:mm:ss" }}
       </td>
     </tr>
-    <tr *ngIf="data.instrumentTemplate == 'IntraDay' && selectedEntity?.ValueDate != null">
+    <tr
+      *ngIf="
+        data.instrumentTemplate == 'IntraDay' &&
+        selectedEntity?.ValueDate != null
+      "
+    >
       <td><b>Value Date</b></td>
-      <td>{{ selectedEntity?.ValueDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+      <td>{{ selectedEntity?.ValueDate | date: "dd/MM/yyyy " }}</td>
     </tr>
   </table>
-
 </div>

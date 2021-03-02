@@ -42,7 +42,6 @@
       <td><b>Rate</b></td>
       <td>{{ selectedEntity?.BidPrice | number: ".8" }}</td>
     </tr>
-
     <tr *ngIf="data.instrumentTemplate == 'IntraDay'">
       <td><b>Rate</b></td>
       <td>{{ selectedEntity?.PrimaryActivity | number: ".8" }}</td>
@@ -74,6 +73,10 @@
     >
       <td><b>Value Date</b></td>
       <td>{{ selectedEntity?.ValueDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+    </tr>
+    <tr *ngIf="data.instrumentTemplate == 'EndOfDay'">
+      <td><b>CreatedOn </b></td>
+      <td>{{ selectedEntity?.CreatedOnDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
     </tr>
   </table>
   <table
@@ -263,7 +266,7 @@
     </tr>
     <tr>
       <td><b>CreatedOn Date</b></td>
-      <td>{{ selectedEntity?.CreatedOn | date: "dd/MM/yyyy" }}</td>
+      <td>{{ selectedEntity?.CreatedOn | date: "dd/MM/yyyy HH:mm:ss" }}</td>
     </tr>
     <tr
       *ngIf="
@@ -281,7 +284,7 @@
       "
     >
       <td><b>Value Date</b></td>
-      <td>{{ selectedEntity?.ValueDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+      <td>{{ selectedEntity?.ValueDate | date: "dd/MM/yyyy " }}</td>
     </tr>
     <tr
       *ngIf="

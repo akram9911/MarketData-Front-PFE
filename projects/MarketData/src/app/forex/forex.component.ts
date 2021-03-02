@@ -60,8 +60,8 @@ export const BAM_ENDOFDAY_COLUMNS = [
 export const FORWARD_INTRADAY_COLUMNS = [
   "Ric",
   "MidPrice",
-  "ValueDate",
   "TradeDate",
+  "ValueDate",
   "MaturityDate",
   "DssSnapTime",
   "Operations",
@@ -70,6 +70,7 @@ export const FORWARD_ENDOFDAY_COLUMNS = [
   "Ric",
   "MidPrice",
   "TradeDate",
+  "ValueDate",
   "MaturityDate",
   "CreatedOn",
   "Operations",
