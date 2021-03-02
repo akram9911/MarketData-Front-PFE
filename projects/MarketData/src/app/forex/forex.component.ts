@@ -19,13 +19,14 @@ import { Forex } from "../configuration/models/forex/forex.model";
 import { ForexConfigurationService } from "../configuration/services/forex/forex-configuration.service";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
-import { takeUntil } from "rxjs/operators";
+import { map, startWith, takeUntil } from "rxjs/operators";
 import {
   ExportDialogComponent,
   FIELDSNAMELIST_SUFFIX,
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { RateExportService } from "../rates/services/rate-export.service";
 import { DetailsComponent } from "./dialogs/details/details.component";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 
 export const SPOT_INTRADAY_COLUMNS = [
   "Ric",
@@ -91,6 +92,12 @@ export class ForexComponent extends BasicCRUDComponent {
   snapTimeValues = SNAP_TIME_VALUES;
   snapInterval = false;
 
+  searchForm: FormGroup;
+
+  /*Ric Autocomplete */
+  searchRicControl  = new FormControl("");;
+  filteredRics;
+
   constructor(
     private _route: ActivatedRoute,
     private _forexService: ForexConfigurationService,
@@ -99,11 +106,11 @@ export class ForexComponent extends BasicCRUDComponent {
     private _sss: SidebarStateService,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private titleService: Title
+    private titleService: Title,
+    private fb: FormBuilder
   ) {
     super(dialog, _sss, titleService, snackBarNotification, _route);
     this.title = "Forex";
-    //this.displayedColumns = this.columns = SPOT_INTRADAY_COLUMNS;
     this.criteria = new CurveSearchCriteria();
     this.expanded = true;
   }
@@ -113,16 +120,50 @@ export class ForexComponent extends BasicCRUDComponent {
     this._route.params.subscribe((res) => {
       this.selectedForex = +res.type;
       this.title = InternalForexTypeMap.get(this.selectedForex);
-      this.initSearchCriteria();
+      this.resetRics();
+      this.initSearchForm();
       this.toggleDisplayedColumns();
       this.listData.data = [];
+      this.isEmptyResults = false
       this.fillLists();
     });
   }
 
-  initSearchCriteria() {
-    //Default values
-    this.criteria.InstrumentTemplate = "IntraDay";
+  initSearchForm(): void {
+    this.searchForm = this.fb.group({
+      ChainRic: [],
+      InstrumentTemplate: ['IntraDay'],
+      DssSnapTime: [],
+      TradeDate: [],
+      SnapTime: [],
+      SnapDateStart: [],
+      SnapDateEnd: [],
+      TradeDateStart: [],
+      TradeDateEnd: [],
+    });
+  }
+
+  //Autocomplete filtering method
+  private _filterRics(value: string ): Forex[] {
+    if (typeof value == "string") {
+      const filterValue = value.toLowerCase();
+        return this.rics.filter((x) =>
+        x.Description.toLowerCase().includes(filterValue)
+      );
+    } else {
+      this.searchForm.patchValue({
+        ChainRic: value,
+      });
+    }
+  }
+
+  resetRics() {
+    this.searchRicControl.patchValue("");
+  }
+
+  //display function for autocomplete label
+  displayFn(e: Forex): string | undefined {
+    return e.Description;
   }
 
   fillLists() {
@@ -137,11 +178,15 @@ export class ForexComponent extends BasicCRUDComponent {
             (x) => x.Type == InternalForexTypeMap.get(this.selectedForex)
           );
           if (this.selectedForex == InternalForexType.Forward) {
-            this.rics = this.rics.filter((x) => x.IsActive);
             this.groupByCurrency();
+            this.rics = this.rics.filter((x) => x.IsActive);
           }
-          this.criteria.ChainRic = [this.rics[0].Ric];
-          this.initSearchCriteria();
+          //this.criteria.ChainRic = [this.rics[0].Ric];
+
+          this.filteredRics = this.searchRicControl.valueChanges.pipe(
+            startWith(""),
+            map((value) => this._filterRics(value))
+          );
         },
         (err) => {
           this.isLoadingResults = false;
@@ -174,6 +219,7 @@ export class ForexComponent extends BasicCRUDComponent {
 
   getCurves(event?: PageEvent) {
     this.isLoadingResults = true;
+    this.criteria = this.transformCriteria()
     this.criteria.pageNo = this.pageIndex();
     if (event != null) {
       this.criteria.pageSize = event.pageSize;
@@ -203,12 +249,20 @@ export class ForexComponent extends BasicCRUDComponent {
     return event;
   }
 
+  transformCriteria(): CurveSearchCriteria {
+    let formValue = { ...this.searchForm.value };
+    formValue.ChainRic = Array.isArray(this.searchRicControl.value.Ric)
+      ? this.searchRicControl.value.Ric
+      : [this.searchRicControl.value.Ric];
+    return new CurveSearchCriteria(formValue);
+  }
+
   forwards = [];
+  forwardForexes = []
   selectedRics = [];
   groupByCurrency() {
     const groups = this.rics.reduce((groups, curr) => {
       const grp = curr.Currency.ShortName + " / " + curr.CurrencyDest.ShortName;
-      //const grp = curr.Description.substr(0,3) + " / " + curr.Description.substr(4,3);
       if (!groups[grp]) {
         groups[grp] = {
           Label: grp,
@@ -222,7 +276,21 @@ export class ForexComponent extends BasicCRUDComponent {
       groups[grp].ChainRic.push(curr.Ric);
       return groups;
     }, []);
+    this.rics = []
     this.forwards = Object.keys(groups).map((group) => {
+      this.rics.push({
+        ID : null,
+        IsActive : groups[group].Children.filter(x => x.IsActive).length > 0,
+        Currency: groups[group].Currency,
+        CurrencyDest: groups[group].CurrencyDest,
+        Ric  : groups[group].ChainRic,
+        Description  : group
+      } as Forex);
+      groups[group].Children.sort((a, b) =>
+          a.TenorDescription.Order < b.TenorDescription.Order ? -1 : 1
+        ).forEach(element => {
+            this.rics.push(element)
+        });
       return {
         Label: group,
         Children: groups[group].Children.sort((a, b) =>
@@ -233,10 +301,12 @@ export class ForexComponent extends BasicCRUDComponent {
         CurrencyDest: groups[group].CurrencyDest,
       };
     });
+    //TODO : Init the search Form with first rics Group Label
   }
 
   Export() {
     this.downloadLoading = true;
+    this.criteria = this.transformCriteria()
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.criteria.InstrumentTemplate == "IntraDay"
