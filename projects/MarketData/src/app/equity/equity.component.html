@@ -1,5 +1,5 @@
 <div>
-    <mat-progress-bar
+  <mat-progress-bar
     mode="indeterminate"
     *ngIf="isLoadingResults"
     color="primary"
@@ -26,42 +26,49 @@
       <mat-icon>search</mat-icon>
     </button>
     &nbsp;
-    <button
-      mat-fab
-      class="add-button"
-      (click)="Export()"
-      matTooltip="Export"
-    >
+    <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
 
     &nbsp;
   </div>
   <mat-accordion>
-    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+    <mat-expansion-panel
+      [(expanded)]="expanded"
+      class="expansion-area"
+      *ngIf="searchForm"
+    >
       <br />
-      <div
-      >
+      <form [formGroup]="searchForm" (ngSubmit)="getCurves(null)">
         <div class="row">
           <div class="col-6">
             <mat-form-field>
-              <mat-select
+              <input
+                type="text"
                 placeholder="Instrument Description"
-                [(ngModel)]="criteria.ChainRic"
+                matInput
+                [formControl]="searchRicControl"
+                [matAutocomplete]="autocompleteRic"
+              />
+              <mat-autocomplete
+                #autocompleteRic="matAutocomplete"
+                [displayWith]="displayFn"
               >
                 <mat-option
-                  *ngFor="let cr of rics"
-                  [value]="[cr.Ric]"
-                  >{{ cr.Description }}</mat-option
+                  *ngFor="let e of filteredRics | async"
+                  [value]="e"
+                  class="autocomplete-option"
+                  >{{ e.Description }}</mat-option
                 >
-              </mat-select>
+              </mat-autocomplete>
+              <mat-icon matSuffix (click)="resetRics()">clear</mat-icon>
             </mat-form-field>
           </div>
           <div class="col-6">
             <mat-form-field>
               <mat-select
                 placeholder="Insturment Template"
-                [(ngModel)]="criteria.InstrumentTemplate"
+                formControlName="InstrumentTemplate"
               >
                 <mat-option value="IntraDay">IntraDay</mat-option>
                 <mat-option value="EndOfDay">EndOfDay</mat-option>
@@ -69,7 +76,6 @@
             </mat-form-field>
           </div>
         </div>
-
         <div *ngIf="!snapInterval">
           <div class="row">
             <div class="col-6">
@@ -80,7 +86,7 @@
                   (focus)="DssSnapTime.open()"
                   placeholder="Snap Date"
                   name="DssSnapTime"
-                  [(ngModel)]="criteria.DssSnapTime"
+                  formControlName="DssSnapTime"
                 />
                 <mat-datepicker-toggle
                   matSuffix
@@ -98,7 +104,7 @@
                   (focus)="TradeDate.open()"
                   placeholder="Trade Date"
                   name="TradeDate"
-                  [(ngModel)]="criteria.TradeDate"
+                  formControlName="TradeDate"
                 />
                 <mat-datepicker-toggle
                   matSuffix
@@ -112,10 +118,7 @@
           <div class="row">
             <div class="col-6">
               <mat-form-field>
-                <mat-select
-                  placeholder="Snap Time"
-                  [(ngModel)]="criteria.SnapTime"
-                >
+                <mat-select placeholder="Snap Time" formControlName="SnapTime">
                   <mat-option *ngFor="let e of snapTimeValues" [value]="e">{{
                     e
                   }}</mat-option>
@@ -124,7 +127,6 @@
             </div>
           </div>
         </div>
-
         <div *ngIf="snapInterval">
           <div class="row">
             <div class="col-6">
@@ -135,7 +137,7 @@
                   (focus)="SnapDateStart.open()"
                   placeholder="Snap Date Start"
                   name="SnapDateStart"
-                  [(ngModel)]="criteria.SnapDateStart"
+                  formControlName="SnapDateStart"
                 />
                 <mat-datepicker-toggle
                   matSuffix
@@ -153,7 +155,7 @@
                   placeholder="Snap Date End"
                   name="SnapDateEnd"
                   [min]="criteria.SnapDateStart"
-                  [(ngModel)]="criteria.SnapDateEnd"
+                  formControlName="SnapDateEnd"
                 />
                 <mat-datepicker-toggle
                   matSuffix
@@ -175,7 +177,7 @@
                   (focus)="TradeDateStart.open()"
                   placeholder="Trade Date Start"
                   name="Trade Date Start"
-                  [(ngModel)]="criteria.TradeDateStart"
+                  formControlName="TradeDateStart"
                 />
                 <mat-datepicker-toggle
                   matSuffix
@@ -193,7 +195,7 @@
                   placeholder="Trade Date End"
                   name="Trade Date End"
                   [min]="criteria.TradeDateStart"
-                  [(ngModel)]="criteria.TradeDateEnd"
+                  formControlName="TradeDateEnd"
                 />
                 <mat-datepicker-toggle
                   matSuffix
@@ -207,13 +209,13 @@
             </div>
           </div>
         </div>
-        <div class="row ">
+        <div class="row">
           <div class="col button-group">
             <button
               mat-flat-button
               class="float-right"
               color="primary"
-              (click)="getCurves()"
+              type="submit"
             >
               <mat-icon>search</mat-icon> Search
             </button>
@@ -222,6 +224,7 @@
               color="primary"
               class="float-right"
               (click)="snapInterval = !snapInterval"
+              type="button"
             >
               <mat-icon *ngIf="!snapInterval">add</mat-icon>
               <span *ngIf="!snapInterval">Snap Time Interval</span>
@@ -230,9 +233,7 @@
             </button>
           </div>
         </div>
-      </div>
-
-
+      </form>
     </mat-expansion-panel>
   </mat-accordion>
   <div class="mat-elevation-z8 table-area">
@@ -263,7 +264,7 @@
           Mid Price
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          {{ element.MidPrice | number: ".8"}}
+          {{ element.MidPrice | number: ".8" }}
         </mat-cell>
       </ng-container>
 
@@ -272,7 +273,7 @@
           Open Price
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          {{ element.OpenPrice | number: ".8"}}
+          {{ element.OpenPrice | number: ".8" }}
         </mat-cell>
       </ng-container>
       <ng-container matColumnDef="HighPrice">
@@ -280,7 +281,7 @@
           High Price
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          {{ element.HighPrice | number: ".8"}}
+          {{ element.HighPrice | number: ".8" }}
         </mat-cell>
       </ng-container>
       <ng-container matColumnDef="LowPrice">
@@ -288,7 +289,7 @@
           Low Price
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          {{ element.LowPrice | number: ".8"}}
+          {{ element.LowPrice | number: ".8" }}
         </mat-cell>
       </ng-container>
       <ng-container matColumnDef="ClosePrice">
@@ -296,18 +297,18 @@
           Close Price
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          {{ element.ClosePrice | number: ".8"}}
+          {{ element.ClosePrice | number: ".8" }}
         </mat-cell>
       </ng-container>
 
       <ng-container matColumnDef="Volume">
-          <mat-header-cell *matHeaderCellDef mat-sort-header>
-            Volume
-          </mat-header-cell>
-          <mat-cell mat-cell *matCellDef="let element">
-            {{  element.Volume | number: ".8"}}
-          </mat-cell>
-        </ng-container>
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Volume
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.Volume | number: ".8" }}
+        </mat-cell>
+      </ng-container>
       <ng-container matColumnDef="TradeDate">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Trade Date
@@ -346,7 +347,9 @@
         </mat-cell>
       </ng-container>
 
-      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
 
       <mat-row
         *matRowDef="let row; columns: displayedColumns"

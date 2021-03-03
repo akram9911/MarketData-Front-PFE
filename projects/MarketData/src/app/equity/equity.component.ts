@@ -24,7 +24,7 @@ import { Equity } from "../configuration/models/equity/equity.model";
 import { RateService } from "../rates/services/rate.service";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
-import { takeUntil } from "rxjs/operators";
+import { map, startWith, takeUntil } from "rxjs/operators";
 import { HttpHeaders, HttpResponse } from "@angular/common/http";
 import { ENDOFDAY_FIELDNAMES, INTRADAY_FIELDNAMES } from "../common/fieldnames";
 import {
@@ -33,6 +33,7 @@ import {
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { RateExportService } from "../rates/services/rate-export.service";
 import { DetailsComponent } from "./dialogs/details/details.component";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 
 export const STOCK_INTRADAY_COLUMNS = [
   "Ric",
@@ -82,6 +83,11 @@ export class EquityComponent extends BasicCRUDComponent {
   snapTimeValues = SNAP_TIME_VALUES;
   snapInterval = false;
 
+  searchForm: FormGroup;
+  /*Ric Autocomplete */
+  searchRicControl = new FormControl("");
+  filteredRics;
+
   constructor(
     private _route: ActivatedRoute,
     private _equitiesService: EquityConfigurationService,
@@ -90,7 +96,8 @@ export class EquityComponent extends BasicCRUDComponent {
     private _sss: SidebarStateService,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private titleService: Title
+    private titleService: Title,
+    private fb: FormBuilder
   ) {
     super(dialog, _sss, titleService, snackBarNotification, _route);
     this.displayedColumns = this.columns = STOCK_INTRADAY_COLUMNS;
@@ -104,15 +111,47 @@ export class EquityComponent extends BasicCRUDComponent {
       this.selectedEquity = +res.type;
       this.title =
         "Equities - " + InternalEquityTypeMap.get(this.selectedEquity);
+      this.resetRics();
+      this.initSearchForm();
       this.listData.data = [];
+      this.isEmptyResults = false;
       this.fillLists();
     });
   }
 
-  initSearchCriteria() {
-    //Default values
-    this.criteria.InstrumentTemplate = "IntraDay";
-    this.criteria.ChainRic = [this.rics[0].Ric];
+  initSearchForm(): void {
+    this.searchForm = this.fb.group({
+      ChainRic: [],
+      InstrumentTemplate: ["IntraDay"],
+      DssSnapTime: [],
+      TradeDate: [],
+      SnapTime: [],
+      SnapDateStart: [],
+      SnapDateEnd: [],
+      TradeDateStart: [],
+      TradeDateEnd: [],
+    });
+  }
+
+  //Autocomplete filtering method
+  private _filterRics(value: string): Equity[] {
+    if (typeof value == "string") {
+      const filterValue = value.toLowerCase();
+      return this.rics.filter((x) =>
+        x.Description.toLowerCase().includes(filterValue)
+      );
+    } else {
+      this.searchForm.patchValue({
+        ChainRic: value,
+      });
+    }
+  }
+  resetRics() {
+    this.searchRicControl.patchValue("");
+  }
+  //display function for autocomplete label
+  displayFn(e: Equity): string | undefined {
+    return e.Description;
   }
 
   fillLists() {
@@ -127,7 +166,10 @@ export class EquityComponent extends BasicCRUDComponent {
           this.rics = res.filter(
             (x) => x.Type == InternalEquityTypeMap.get(this.selectedEquity)
           );
-          this.initSearchCriteria();
+          this.filteredRics = this.searchRicControl.valueChanges.pipe(
+            startWith(""),
+            map((value) => this._filterRics(value))
+          );
         },
         (err) => {
           this.isLoadingResults = false;
@@ -137,6 +179,7 @@ export class EquityComponent extends BasicCRUDComponent {
 
   getCurves(event?: PageEvent) {
     this.isLoadingResults = true;
+    this.criteria = this.transformCriteria();
     this.criteria.pageNo = this.pageIndex();
     if (event != null) {
       this.criteria.pageSize = event.pageSize;
@@ -173,8 +216,17 @@ export class EquityComponent extends BasicCRUDComponent {
     return event;
   }
 
+  transformCriteria(): CurveSearchCriteria {
+    let formValue = { ...this.searchForm.value };
+    formValue.ChainRic = Array.isArray(this.searchRicControl.value.Ric)
+      ? this.searchRicControl.value.Ric
+      : [this.searchRicControl.value.Ric];
+    return new CurveSearchCriteria(formValue);
+  }
+
   Export() {
     this.downloadLoading = true;
+    this.criteria = this.transformCriteria();
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.criteria.InstrumentTemplate == "IntraDay"
@@ -234,27 +286,4 @@ export class EquityComponent extends BasicCRUDComponent {
       "70%"
     );
   }
-
-  /**
-   * Audit Dialog
-   * @param element
-   */
-  Audit(element: Equity) {}
-
-  /**
-   * Edit Dialog
-   * @param element
-   */
-  Edit(element: Equity) {}
-
-  /**
-   * Delete Dialog
-   * @param element
-   */
-  Delete(element: Equity) {}
-
-  /**
-   * Add Dialog
-   */
-  Add() {}
 }

@@ -20,7 +20,7 @@ import { Bond } from "../configuration/models/bond/bond.model";
 import { BondConfigurationService } from "../configuration/services/bond/bond-configuration.service";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
-import { takeUntil } from "rxjs/operators";
+import { map, startWith, takeUntil } from "rxjs/operators";
 import { HttpHeaders } from "@angular/common/http";
 import { RateExportService } from "../rates/services/rate-export.service";
 import { ENDOFDAY_FIELDNAMES, INTRADAY_FIELDNAMES } from "../common/fieldnames";
@@ -30,6 +30,7 @@ import {
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { ActivatedRoute } from "@angular/router";
 import { DetailsComponent } from "./dialogs/details/details.component";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 
 export const BOND_INTRADAY_COLUMNS = [
   "Ric",
@@ -62,6 +63,11 @@ export class BondComponent extends BasicCRUDComponent {
   snapTimeValues = SNAP_TIME_VALUES;
   snapInterval = false;
 
+  searchForm: FormGroup;
+  /*Ric Autocomplete */
+  searchRicControl = new FormControl("");
+  filteredRics;
+
   constructor(
     private _bondService: BondConfigurationService,
     private _rateService: RateService,
@@ -70,7 +76,8 @@ export class BondComponent extends BasicCRUDComponent {
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
     private titleService: Title,
-    route: ActivatedRoute
+    route: ActivatedRoute,
+    private fb : FormBuilder
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Bonds";
@@ -81,14 +88,46 @@ export class BondComponent extends BasicCRUDComponent {
 
   ngOnInit() {
     super.ngOnInit();
+    this.resetRics();
+    this.initSearchForm();
     this.fillLists();
   }
 
-  initSearchCriteria() {
-    //Default values
-    this.criteria.InstrumentTemplate = "IntraDay";
-    this.criteria.ChainRic = [this.rics[0].Ric];
+  initSearchForm(): void {
+    this.searchForm = this.fb.group({
+      ChainRic: [],
+      InstrumentTemplate: ["IntraDay"],
+      DssSnapTime: [],
+      TradeDate: [],
+      SnapTime: [],
+      SnapDateStart: [],
+      SnapDateEnd: [],
+      TradeDateStart: [],
+      TradeDateEnd: [],
+    });
   }
+
+  //Autocomplete filtering method
+  private _filterRics(value: string): Bond[] {
+    if (typeof value == "string") {
+      const filterValue = value.toLowerCase();
+      return this.rics.filter((x) =>
+        x.Description.toLowerCase().includes(filterValue)
+      );
+    } else {
+      this.searchForm.patchValue({
+        ChainRic: value,
+      });
+    }
+  }
+  resetRics() {
+    this.searchRicControl.patchValue("");
+  }
+  //display function for autocomplete label
+  displayFn(e: Bond): string | undefined {
+    return e.Description;
+  }
+
 
   fillLists() {
     //depth issues
@@ -99,9 +138,11 @@ export class BondComponent extends BasicCRUDComponent {
         (res) => {
           this.isEmptyResults = false;
           this.isLoadingResults = false;
-
           this.rics = res;
-          this.initSearchCriteria();
+          this.filteredRics = this.searchRicControl.valueChanges.pipe(
+            startWith(""),
+            map((value) => this._filterRics(value))
+          );
         },
         (err) => {
           this.isEmptyResults = true;
@@ -112,6 +153,7 @@ export class BondComponent extends BasicCRUDComponent {
 
   getCurves(event?: PageEvent) {
     this.isLoadingResults = true;
+    this.criteria = this.transformCriteria();
     this.criteria.pageNo = this.pageIndex();
     if (event != null) {
       this.criteria.pageSize = event.pageSize;
@@ -145,8 +187,17 @@ export class BondComponent extends BasicCRUDComponent {
     return event;
   }
 
+  transformCriteria(): CurveSearchCriteria {
+    let formValue = { ...this.searchForm.value };
+    formValue.ChainRic = Array.isArray(this.searchRicControl.value.Ric)
+      ? this.searchRicControl.value.Ric
+      : [this.searchRicControl.value.Ric];
+    return new CurveSearchCriteria(formValue);
+  }
+
   Export() {
     this.downloadLoading = true;
+    this.criteria = this.transformCriteria();
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.criteria.InstrumentTemplate == "IntraDay"

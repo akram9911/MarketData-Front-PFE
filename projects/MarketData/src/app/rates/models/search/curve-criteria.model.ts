@@ -14,6 +14,10 @@ export class CurveSearchCriteria{
   pageNo : number
   pageSize : number
 
+  public constructor(init?: Partial<CurveSearchCriteria>) {
+    Object.assign(this, init);
+  }
+
 
   toggleCriteria(dflt : boolean){
     if(dflt){
