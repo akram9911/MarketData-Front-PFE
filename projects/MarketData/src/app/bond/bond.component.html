@@ -12,7 +12,9 @@
     <b>Download in progress ...</b>
   </div>
   <mat-toolbar class="head-banner-controls">
-    <h3>{{ title }}</h3>
+    <h3>
+      {{ title }} <span>[{{ searchRicControl.value.Description }}]</span>
+    </h3>
     <span class="spacer"></span>
   </mat-toolbar>
 
@@ -27,13 +29,7 @@
       <mat-icon>search</mat-icon>
     </button>
     &nbsp;
-    <button
-      mat-fab
-      class="add-button"
-      (click)="Export()"
-      matTooltip="Export"
-    >
-
+    <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
 

@@ -294,8 +294,10 @@ export class RatesComponent extends BasicCRUDComponent {
 
   getCurves(event?: PageEvent) {
     this.isLoadingResults = true;
+    this.listData.data = []
     this.criteria = this.transformCriteria();
     this.criteria.pageNo = this.pageIndex();
+
     if (event != null) {
       this.criteria.pageSize = event.pageSize;
     } else {
@@ -319,7 +321,6 @@ export class RatesComponent extends BasicCRUDComponent {
           this.generateGraphData(response.body);
           this.ToggleSeries(false);
           this.updateLength(response.headers, this._rateService);
-
           this.isLoadingResults = false;
         },
         (err) => {

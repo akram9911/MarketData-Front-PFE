@@ -1,20 +1,20 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CmdSidebarComponent } from './cmd-sidebar.component';
+import { CMDSidebarComponent } from './cmd-sidebar.component';
 
-describe('CmdSidebarComponent', () => {
-  let component: CmdSidebarComponent;
-  let fixture: ComponentFixture<CmdSidebarComponent>;
+describe('CMDSidebarComponent', () => {
+  let component: CMDSidebarComponent;
+  let fixture: ComponentFixture<CMDSidebarComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ CmdSidebarComponent ]
+      declarations: [ CMDSidebarComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(CmdSidebarComponent);
+    fixture = TestBed.createComponent(CMDSidebarComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -15,7 +15,7 @@
     <h3>
       {{ title }}
       <span *ngIf="selectedCurve != CURVES.MoroccanBondCurve"
-        >[{{ getRicDescription()?.Description }}]</span
+        >[{{ searchRicControl.value.Description }}]</span
       >
     </h3>
     <span class="spacer"></span>
