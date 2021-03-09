@@ -463,7 +463,6 @@ export class RatesComponent extends BasicCRUDComponent {
   }
 
   Export() {
-    this.downloadLoading = true;
     this.criteria = this.transformCriteria();
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =

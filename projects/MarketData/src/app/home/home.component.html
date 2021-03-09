@@ -33,7 +33,7 @@
               (selectionChange)="getCurves()"
               [disabled]="isLoading"
             >
-              <mat-option *ngFor="let cr of chainRics" [value]="cr.ChainRic">{{
+              <mat-option *ngFor="let cr of chainRics" [value]="[cr.ChainRic]">{{
                 cr.Description
               }}</mat-option>
             </mat-select>
