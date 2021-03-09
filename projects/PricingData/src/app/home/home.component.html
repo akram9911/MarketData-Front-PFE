@@ -66,7 +66,16 @@
           </mat-select>
         </mat-card-header>
         <mat-card-content>
-          <div class="no-data-info" *ngIf="series.length == 0">
+          <div class="kpi-spinner" *ngIf="loadingFunding">
+            <mat-progress-spinner
+              mode="indeterminate"
+              diameter="30"
+              color="primary"
+            >
+            </mat-progress-spinner>
+            <p>Gathering data ...</p>
+          </div>
+          <div class="no-data-info" *ngIf="emptyFunding">
             <br />
             <mat-icon>info</mat-icon>
             <h3>No data</h3>
@@ -133,7 +142,16 @@
         </mat-card-header>
 
         <mat-card-content>
-          <div class="no-data-info" *ngIf="fxfseries.length == 0">
+          <div class="kpi-spinner" *ngIf="loadingFx">
+            <mat-progress-spinner
+              mode="indeterminate"
+              diameter="30"
+              color="primary"
+            >
+            </mat-progress-spinner>
+            <p>Gathering data ...</p>
+          </div>
+          <div class="no-data-info" *ngIf="emptyFx">
             <br />
             <mat-icon>info</mat-icon>
             <h3>No data</h3>

@@ -326,7 +326,7 @@ export class BondsComponent extends BasicCRUDComponent {
           },
         ],
       },
-      width: "60%",
+      width: "70%",
     });
 
     dialogRef.afterClosed().subscribe((result) => {

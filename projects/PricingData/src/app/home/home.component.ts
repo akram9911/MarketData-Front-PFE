@@ -6,7 +6,7 @@ import { FundingCurveGBPService } from "../funding-curve/services/fundingcurve-g
 import { FundingCurveJPYService } from "../funding-curve/services/fundingcurve-jpy.service";
 import { FxforwardService } from "../fx-forward/services/fxforward.service";
 import { Title } from "@angular/platform-browser";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { FxForwardSearchCriteria } from "../fx-forward/models/search/fxforward-search-criteria.model";
 import { FundingCurveSearchCriteria } from "../funding-curve/models/search/fundingcurve-search-criteria.model";
 import { PricingDataJobHistoryService } from "../job-monitor/services/job-history.service";
@@ -17,7 +17,7 @@ import { Currency, CurrencyMap } from "../common/enums/currency.enum";
 @Component({
   selector: "app-home",
   templateUrl: "./home.component.html",
-  styleUrls: ["./home.component.scss"]
+  styleUrls: ["./home.component.scss"],
 })
 export class HomeComponent implements OnInit {
   constructor(
@@ -43,25 +43,29 @@ export class HomeComponent implements OnInit {
   COMBOS = [
     {
       CC1: Currency.EUR,
-      CC2: Currency.USD
+      CC2: Currency.USD,
     },
     {
       CC1: Currency.USD,
-      CC2: Currency.GBP
+      CC2: Currency.GBP,
     },
     {
       CC1: Currency.USD,
-      CC2: Currency.JPY
-    }
+      CC2: Currency.JPY,
+    },
   ];
   currencyCombo;
   fxfRateData = [];
   fxfseries: any[] = [];
   fxfcolorScheme = {
-    domain: ["#6d101d"]
+    domain: ["#6d101d"],
   };
 
+  loadingFunding = false;
+  loadingFx = false;
 
+  emptyFunding = false;
+  emptyFx = false;
 
   SelectedSeries = "Rate";
   series: any[] = [];
@@ -79,31 +83,31 @@ export class HomeComponent implements OnInit {
   view: any[] = [800, 300];
   mini_view: any[] = [200, 75];
   colorScheme = {
-    domain: ["#106d60"]
+    domain: ["#106d60"],
   };
   xAxisValues = [];
   no = false;
   kpi_colorScheme = {
-    domain: ["#fafafa"]
+    domain: ["#fafafa"],
   };
 
   failedJobs_series = [
     {
       name: "15/09/2019",
-      value: 12
+      value: 12,
     },
     {
       name: "16/09/2019",
-      value: 7
+      value: 7,
     },
     {
       name: "17/09/2019",
-      value: 21
+      value: 21,
     },
     {
       name: "18/09/2019",
-      value: 3
-    }
+      value: 3,
+    },
   ];
 
   ngOnInit() {
@@ -124,25 +128,25 @@ export class HomeComponent implements OnInit {
       this.series = [
         {
           name: this.SelectedSeries,
-          series: this.rateData
-        }
+          series: this.rateData,
+        },
       ];
     } else {
       this.series = [
         {
           name: this.SelectedSeries,
-          series: this.discountFactorData
-        }
+          series: this.discountFactorData,
+        },
       ];
     }
   }
 
   groupByDate(res) {
     let grps = [];
-    res.forEach(e => {
+    res.forEach((e) => {
       let obj = {
         name: e.CreatedOn,
-        value: 1
+        value: 1,
       };
 
       if (grps.indexOf({ name: obj.name, value: 1 }) != -1) {
@@ -157,32 +161,35 @@ export class HomeComponent implements OnInit {
   populateFundingCurveData() {
     this.rateData = [];
     this.discountFactorData = [];
+    this.loadingFunding = true;
     switch (this.currency) {
       case "MAD":
         //MAD Data
         this.SeriesDisabled = true;
         this._fcServiceMAD.GetPagedList(1, 1).subscribe(
-          data => {
+          (data) => {
             this.fundingCurveTradeDate = data.body[0].TradeDate;
             let criteria = new FundingCurveSearchCriteria();
             criteria.tradeDateStart = criteria.tradeDateEnd = this.fundingCurveTradeDate;
-            this._fcServiceMAD.Search(criteria).subscribe(res => {
-              res.body.forEach(element => {
+            this._fcServiceMAD.Search(criteria).subscribe((res) => {
+              res.body.forEach((element) => {
                 this.rateData.push({
                   name: element.MaturityDate,
-                  value: element.Rate
+                  value: element.Rate,
                 });
               });
               this.series = [
                 {
                   name: "Rate",
-                  series: this.rateData
-                }
+                  series: this.rateData,
+                },
               ];
             });
+            this.loadingFunding = false;
           },
-          err => {
+          (err) => {
             console.log(err);
+            this.emptyFunding = true;
           }
         );
         break;
@@ -190,31 +197,33 @@ export class HomeComponent implements OnInit {
         //EUR Data
         this.SeriesDisabled = false;
         this._fcServiceEUR.GetPagedList(1, 1).subscribe(
-          data => {
+          (data) => {
             this.fundingCurveTradeDate = data.body[0].TradeDate;
             let criteria = new FundingCurveSearchCriteria();
             criteria.tradeDateStart = criteria.tradeDateEnd = this.fundingCurveTradeDate;
-            this._fcServiceEUR.Search(criteria).subscribe(res => {
-              res.body.forEach(element => {
+            this._fcServiceEUR.Search(criteria).subscribe((res) => {
+              res.body.forEach((element) => {
                 this.rateData.push({
                   name: element.MaturityDate,
-                  value: element.Rate
+                  value: element.Rate,
                 });
                 this.discountFactorData.push({
                   name: element.MaturityDate,
-                  value: element.DiscountFactor
+                  value: element.DiscountFactor,
                 });
               });
               this.series = [
                 {
                   name: "Rate",
-                  series: this.rateData
-                }
+                  series: this.rateData,
+                },
               ];
             });
+            this.loadingFunding = false;
           },
-          err => {
+          (err) => {
             console.log(err);
+            this.emptyFunding = true;
           }
         );
         break;
@@ -222,31 +231,33 @@ export class HomeComponent implements OnInit {
         this.SeriesDisabled = false;
         //USD Data
         this._fcServiceUSD.GetPagedList(1, 1).subscribe(
-          data => {
+          (data) => {
             this.fundingCurveTradeDate = data.body[0].TradeDate;
             let criteria = new FundingCurveSearchCriteria();
             criteria.tradeDateStart = criteria.tradeDateEnd = this.fundingCurveTradeDate;
-            this._fcServiceUSD.Search(criteria).subscribe(res => {
-              res.body.forEach(element => {
+            this._fcServiceUSD.Search(criteria).subscribe((res) => {
+              res.body.forEach((element) => {
                 this.rateData.push({
                   name: element.MaturityDate,
-                  value: element.Rate
+                  value: element.Rate,
                 });
                 this.discountFactorData.push({
                   name: element.MaturityDate,
-                  value: element.DiscountFactor
+                  value: element.DiscountFactor,
                 });
               });
               this.series = [
                 {
                   name: "Rate",
-                  series: this.rateData
-                }
+                  series: this.rateData,
+                },
               ];
             });
+            this.loadingFunding = false;
           },
-          err => {
+          (err) => {
             console.log(err);
+            this.emptyFunding = true;
           }
         );
         break;
@@ -254,46 +265,52 @@ export class HomeComponent implements OnInit {
   }
 
   populateFxForwardData() {
+    this.loadingFx = true;
     this.fxfRateData = [];
     this._fxService
-      .GetPagedList(
-        1,
-        1,
-        this.currencyCombo.CC1,
-        this.currencyCombo.CC2
-      )
-      .subscribe(data => {
-        this.fxForwardTradedate = data.body[0].TradeDate;
-        let searchCriteria = new FxForwardSearchCriteria();
-        searchCriteria.ccy1 = this.currencyCombo.CC1;
-        searchCriteria.ccy2 = this.currencyCombo.CC2;
-        searchCriteria.tradeDateStart = SHORTDATE(this.fxForwardTradedate);
-        searchCriteria.tradeDateEnd = SHORTDATE(this.fxForwardTradedate);
-        searchCriteria.maturityDateEnd = "3000-01-01";
-        searchCriteria.maturityDateStart = "1990-01-01";
+      .GetPagedList(1, 1, this.currencyCombo.CC1, this.currencyCombo.CC2)
+      .subscribe(
+        (data) => {
+          this.fxForwardTradedate = data.body[0].TradeDate;
+          let searchCriteria = new FxForwardSearchCriteria();
+          searchCriteria.ccy1 = this.currencyCombo.CC1;
+          searchCriteria.ccy2 = this.currencyCombo.CC2;
+          searchCriteria.tradeDateStart = SHORTDATE(this.fxForwardTradedate);
+          searchCriteria.tradeDateEnd = SHORTDATE(this.fxForwardTradedate);
+          searchCriteria.maturityDateEnd = "3000-01-01";
+          searchCriteria.maturityDateStart = "1990-01-01";
 
-
-        this._fxService.SearchCurrency(searchCriteria).subscribe(res => {
-          res.body.forEach(element => {
-            this.fxfRateData.push({
-              name: element.MaturityDate,
-              value: element.Rate
-            });
-          });
-          this.fxfseries = [
-            {
-              name: "Rate",
-              series: this.fxfRateData
+          this._fxService.SearchCurrency(searchCriteria).subscribe(
+            (res) => {
+              res.body.forEach((element) => {
+                this.fxfRateData.push({
+                  name: element.MaturityDate,
+                  value: element.Rate,
+                });
+              });
+              this.fxfseries = [
+                {
+                  name: "Rate",
+                  series: this.fxfRateData,
+                },
+              ];
+              this.loadingFx = false;
+            },
+            (err) => {
+              this.emptyFx = true;
             }
-          ];
-        });
-      });
+          );
+        },
+        (err) => {
+          this.emptyFx = true;
+        }
+      );
   }
 
   getKpis() {
-    this._jobService.GetAll().subscribe(res => {
-      this.failedJobs = res.filter(x => x.ExceptionOccured != null);
-      this.successfulJobs = res.filter(x => x.ExceptionOccured == null);
+    this._jobService.GetAll().subscribe((res) => {
+      this.failedJobs = res.filter((x) => x.ExceptionOccured != null);
+      this.successfulJobs = res.filter((x) => x.ExceptionOccured == null);
     });
   }
 }

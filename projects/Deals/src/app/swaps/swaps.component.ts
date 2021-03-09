@@ -307,7 +307,7 @@ export class SwapsComponent extends BasicCRUDComponent {
           },
         ],
       },
-      width: "60%",
+      width: "70%",
       autoFocus: false,
       maxHeight: "90vh",
     });

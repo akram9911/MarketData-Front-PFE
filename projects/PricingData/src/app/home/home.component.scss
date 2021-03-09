@@ -129,3 +129,16 @@ mat-card {
 .red {
   background-color: #c32e1b !important;
 }
+
+
+.kpi-spinner{
+  width: fit-content;
+  margin: auto;
+  p{
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .mat-progress-spinner{
+    margin: auto;
+  }
+}

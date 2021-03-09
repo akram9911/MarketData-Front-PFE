@@ -284,7 +284,7 @@ export class InterbankComponent extends BasicCRUDComponent {
           },
         ],
       },
-      width: "40%",
+      width: "70%",
     });
 
     dialogRef.afterClosed().subscribe((result) => {

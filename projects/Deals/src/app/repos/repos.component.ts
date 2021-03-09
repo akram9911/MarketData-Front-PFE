@@ -256,7 +256,7 @@ export class ReposComponent extends BasicCRUDComponent {
           },
         ],
       },
-      width: "40%",
+      width: "70%",
     });
 
     dialogRef.afterClosed().subscribe((result) => {
