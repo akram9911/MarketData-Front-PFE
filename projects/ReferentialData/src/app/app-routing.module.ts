@@ -90,7 +90,7 @@ const routes: Routes = [
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: "referential",
-      areas: [],
+      areas: ['administration'],
       envurl: environment.REFERENTIAL_API_URL,
       entity: "DefaultValuesConfigurationAudit",
     },
@@ -104,7 +104,7 @@ const routes: Routes = [
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: "referential",
-      areas: [],
+      areas: ['config'],
       envurl: environment.REFERENTIAL_API_URL,
       entity: "HolidaysRuleAudit",
     },
@@ -118,7 +118,7 @@ const routes: Routes = [
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: "referential",
-      areas: [],
+      areas: ['administration'],
       envurl: environment.REFERENTIAL_API_URL,
       entity: "CaRequiredFieldAudit",
     },
@@ -140,7 +140,7 @@ const routes: Routes = [
     path: "ref-data/import",
     component: ImportComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "referential", areas: [] },
+    data: { project: "referential", areas: ['administration'] },
   },
   {
     path: "ref-data/seed",
@@ -152,7 +152,7 @@ const routes: Routes = [
     path: "ref-data/tech-dashboard",
     component: TechnicalDashboardComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "referential", areas: [] },
+    data: { project: "referential", areas: ['administration'] },
   },
   {
     path: "ref-data/label-config",
@@ -162,7 +162,7 @@ const routes: Routes = [
       path: environment.REFERENTIAL_API_URL + "/Configs",
       modelPath: environment.REFERENTIAL_API_URL + "/BaseModels",
       project: "referential",
-      areas: [],
+      areas: ['administration'],
     },
   },
   {

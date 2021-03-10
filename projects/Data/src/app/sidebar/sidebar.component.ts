@@ -1,6 +1,7 @@
 import { Component } from "@angular/core";
 import { MenuNode } from "src/app/core/ui/models/tree.model";
 import { InternalCurveType } from 'projects/MarketData/src/app/common/enums.enum';
+import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
 
 @Component({
   selector: "app-sidebar",
@@ -14,7 +15,8 @@ import { InternalCurveType } from 'projects/MarketData/src/app/common/enums.enum
   `
 })
 export class SidebarComponent {
-  constructor() {}
+  constructor(private claimVerifier : ClaimVerifier) {
+  }
 
   TREE_DATA: MenuNode[] = [
     {
@@ -24,7 +26,7 @@ export class SidebarComponent {
       icon: "fa-lg fa fa-file-invoice-dollar",
       ext: false,
       children: [],
-      active: true,
+      active: this.claimVerifier.Verifiy(['referential']),
     },
     {
       name: "Market Data",
@@ -33,7 +35,7 @@ export class SidebarComponent {
       icon: "fa-lg fa fa-landmark",
       ext: false,
       children: [],
-      active: true
+      active: this.claimVerifier.Verifiy(['marketdata']),
     },
     {
       name: "Pricing Data",
@@ -42,7 +44,8 @@ export class SidebarComponent {
       icon: "fa-lg fa fa-chart-line",
       ext: false,
       children: [],
-      active: true
+      active: this.claimVerifier.Verifiy(['pricingdata']),
+
     },
     {
       name: "Deals",
@@ -51,7 +54,7 @@ export class SidebarComponent {
       icon: "fa-lg fa fa-handshake",
       ext: false,
       children: [],
-      active: true
+      active: this.claimVerifier.Verifiy(['deals']),
     }
   ];
 }

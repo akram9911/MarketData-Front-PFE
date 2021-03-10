@@ -1,0 +1,7 @@
+.header-btn:disabled {
+  color: grey !important;
+  cursor: not-allowed;
+  .fas {
+    color: grey !important;
+  }
+}

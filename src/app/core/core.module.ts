@@ -34,6 +34,9 @@ import { EditComponent } from './ui/components/label-config/dialogs/edit/edit.co
 import { TechnicalErrorComponent } from './errors/pages/technical-error/technical-error.component';
 import { AuditComponent } from './ui/components/crud/audit/audit.component';
 
+
+
+
 /**
  * This Module Contains all the major shared components and services between the main projects, it serves as a Shared Module.
  * It exports the major UI Modules: Angular Material and Ngx

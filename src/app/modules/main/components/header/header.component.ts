@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ClaimVerifier } from 'src/app/auth/_helpers/claim-verifier.service';
 
 @Component({
   selector: 'app-header',
@@ -7,7 +8,11 @@ import { Component, OnInit } from '@angular/core';
 })
 export class HeaderComponent implements OnInit {
 
-  constructor() { }
+  constructor(private claimVerifier : ClaimVerifier) { }
+
+  Verifiy(projs : string[]) : boolean{
+    return this.claimVerifier.Verifiy(projs)
+  }
 
   ngOnInit() {
   }

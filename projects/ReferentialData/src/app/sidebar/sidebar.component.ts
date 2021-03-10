@@ -1,6 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { BasicTypes } from "../basic/services/basic-factory";
 import { MenuNode } from "src/app/core/ui/models/tree.model";
+import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
 
 @Component({
   selector: "app-sidebar",
@@ -12,6 +13,7 @@ import { MenuNode } from "src/app/core/ui/models/tree.model";
   `,
 })
 export class SidebarComponent {
+  constructor(private claimVerifier: ClaimVerifier) {}
   sidebar = "ref-data-sidebar";
   TREE_DATA: MenuNode[] = [
     {
@@ -19,7 +21,7 @@ export class SidebarComponent {
       route: "ref-data/home",
       icon: "dashboard",
       children: [],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea("referential", null),
       sidebar: this.sidebar,
       ext: false,
     },
@@ -28,7 +30,7 @@ export class SidebarComponent {
       route: "ref-data/bonds",
       icon: "folder",
       children: [],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea("referential", null),
       sidebar: this.sidebar,
       ext: false,
     },
@@ -37,7 +39,7 @@ export class SidebarComponent {
       route: "ref-data/actions",
       icon: "attach_money",
       children: [],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea("referential", null),
       sidebar: this.sidebar,
       ext: false,
     },
@@ -46,7 +48,7 @@ export class SidebarComponent {
       route: "ref-data/ost",
       icon: "visibility",
       children: [],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea("referential", null),
       sidebar: this.sidebar,
       ext: false,
     },
@@ -55,7 +57,7 @@ export class SidebarComponent {
       route: "ref-data/tiers",
       icon: "people",
       children: [],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea("referential", null),
       sidebar: this.sidebar,
       ext: false,
     },
@@ -105,7 +107,7 @@ export class SidebarComponent {
           ext: false,
         },
       ],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea("referential", null),
       sidebar: this.sidebar,
       ext: false,
     },
@@ -259,7 +261,7 @@ export class SidebarComponent {
           ext: false,
         },
       ],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea("referential", null),
       sidebar: this.sidebar,
       ext: false,
     },
@@ -277,7 +279,7 @@ export class SidebarComponent {
           ext: false,
         },
       ],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea("referential", ["config"]),
       sidebar: this.sidebar,
       ext: false,
     },
@@ -331,7 +333,9 @@ export class SidebarComponent {
           ext: false,
         },
       ],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea("referential", [
+        "administration",
+      ]),
       sidebar: this.sidebar,
       ext: false,
     },
@@ -340,7 +344,9 @@ export class SidebarComponent {
       route: "ref-data/tech-dashboard",
       icon: "dns",
       children: [],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea("referential", [
+        "administration",
+      ]),
       sidebar: this.sidebar,
       ext: false,
     },
@@ -354,6 +360,4 @@ export class SidebarComponent {
       ext: false,
     },
   ];
-
-  constructor() {}
 }

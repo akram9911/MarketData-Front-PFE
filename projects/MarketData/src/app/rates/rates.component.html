@@ -365,7 +365,7 @@
                 >{{ SelectedSeries }}</mat-slide-toggle
               >
             </h4>
-            <ngx-charts-line-chart
+            <ngx-charts-area-chart
               [results]="series"
               [gradient]="gradient"
               [xAxis]="xAxis"
@@ -380,7 +380,7 @@
                 </p>
                 <b>{{ model.value }}</b>
               </ng-template>
-            </ngx-charts-line-chart>
+            </ngx-charts-area-chart>
           </div>
           <div class="no-data-info" *ngIf="series.length == 0">
             <br />

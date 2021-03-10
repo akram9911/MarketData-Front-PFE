@@ -1,4 +1,4 @@
-import { SolutionsSharedModule } from './../../projects/Solutions/src/app/app.module';
+import { SolutionsSharedModule } from "./../../projects/Solutions/src/app/app.module";
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { PricingDataSharedModule } from "projects/PricingData/src/app/app.module";
@@ -15,146 +15,201 @@ import { SidebarComponent as AnalyticsSidebarComponent } from "projects/Analytic
 import { SidebarComponent as SolutionsSidebarComponent } from "projects/Solutions/src/app/sidebar/sidebar.component";
 import { DataSharedModule } from "projects/Data/src/app/app.module";
 import { ReferentialDataSharedModule } from "projects/ReferentialData/src/app/app.module";
-import { NotAuthorizedComponent } from './auth/components/not-authorized/not-authorized.component';
-import { MarketDataSharedModule } from 'projects/MarketData/src/app/app.module';
-import { DealsSharedModule } from 'projects/Deals/src/app/app.module';
-import { SecuritySharedModule } from 'projects/Security/src/app/app.module';
-import { NotFoundComponent } from './core/ui/components/not-found/not-found.component';
-import { DocumentationSharedModule } from 'projects/Documentation/src/app/app.module';
-import { HomeComponent } from './modules/main/components/home/home.component';
-import { LoginComponent } from './auth/components/login/login.component';
-import { AnalyticsSharedModule } from 'projects/Analytics/src/app/app.module';
+import { NotAuthorizedComponent } from "./auth/components/not-authorized/not-authorized.component";
+import { MarketDataSharedModule } from "projects/MarketData/src/app/app.module";
+import { DealsSharedModule } from "projects/Deals/src/app/app.module";
+import { SecuritySharedModule } from "projects/Security/src/app/app.module";
+import { NotFoundComponent } from "./core/ui/components/not-found/not-found.component";
+import { DocumentationSharedModule } from "projects/Documentation/src/app/app.module";
+import { HomeComponent } from "./modules/main/components/home/home.component";
+import { LoginComponent } from "./auth/components/login/login.component";
+import { AnalyticsSharedModule } from "projects/Analytics/src/app/app.module";
+import { AuthGuard } from "./auth/_helpers/auth.guard";
+import { ClaimGuard } from "./auth/_helpers/claim.guard";
 
 const routes: Routes = [
   {
     path: "pricing-data",
-    loadChildren:
-      () => import('../../projects/PricingData/src/app/app.module').then(m => m.PricingDataSharedModule),
+    loadChildren: () =>
+      import("../../projects/PricingData/src/app/app.module").then(
+        (m) => m.PricingDataSharedModule
+      ),
   },
   {
     path: "market-data",
-    loadChildren:
-      () => import('../../projects/MarketData/src/app/app.module').then(m => m.MarketDataSharedModule)
+    loadChildren: () =>
+      import("../../projects/MarketData/src/app/app.module").then(
+        (m) => m.MarketDataSharedModule
+      ),
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "marketdata", areas: [] },
   },
   {
     path: "support",
-    loadChildren:
-      () => import('../../projects/QuantitativeResearch/src/app/app.module').then(m => m.QuantitativeResearchSharedModule)
+    loadChildren: () =>
+      import("../../projects/QuantitativeResearch/src/app/app.module").then(
+        (m) => m.QuantitativeResearchSharedModule
+      ),
   },
   {
     path: "solutions",
-    loadChildren: () => import('../../projects/Solutions/src/app/app.module').then(m => m.SolutionsSharedModule)
+    loadChildren: () =>
+      import("../../projects/Solutions/src/app/app.module").then(
+        (m) => m.SolutionsSharedModule
+      ),
   },
   {
     path: "analytics",
-    loadChildren: () => import('../../projects/Analytics/src/app/app.module').then(m => m.AnalyticsSharedModule)
+    loadChildren: () =>
+      import("../../projects/Analytics/src/app/app.module").then(
+        (m) => m.AnalyticsSharedModule
+      ),
   },
   {
     path: "data",
-    loadChildren: () => import('../../projects/Data/src/app/app.module').then(m => m.DataSharedModule)
+    loadChildren: () =>
+      import("../../projects/Data/src/app/app.module").then(
+        (m) => m.DataSharedModule
+      ),
   },
   {
     path: "ref-data",
-    loadChildren:
-      () => import('../../projects/ReferentialData/src/app/app.module').then(m => m.ReferentialDataSharedModule)
+    loadChildren: () =>
+      import("../../projects/ReferentialData/src/app/app.module").then(
+        (m) => m.ReferentialDataSharedModule
+      ),
   },
   {
     path: "deals",
-    loadChildren:
-      () => import('../../projects/Deals/src/app/app.module').then(m => m.DealsSharedModule)
+    loadChildren: () =>
+      import("../../projects/Deals/src/app/app.module").then(
+        (m) => m.DealsSharedModule
+      ),
   },
   {
-    path : "security",
-    loadChildren:
-      () => import('../../projects/Security/src/app/app.module').then(m => m.SecuritySharedModule)
-  }, {
-    path : "documentation",
-    loadChildren:
-      () => import('../../projects/Documentation/src/app/app.module').then(m => m.DocumentationSharedModule)
+    path: "security",
+    loadChildren: () =>
+      import("../../projects/Security/src/app/app.module").then(
+        (m) => m.SecuritySharedModule
+      ),
+  },
+  {
+    path: "documentation",
+    loadChildren: () =>
+      import("../../projects/Documentation/src/app/app.module").then(
+        (m) => m.DocumentationSharedModule
+      ),
   },
   {
     path: "ref-data-sidebar",
-    loadChildren:
-      () => import('../../projects/ReferentialData/src/app/app.module').then(m => m.ReferentialDataSharedModule),
+    loadChildren: () =>
+      import("../../projects/ReferentialData/src/app/app.module").then(
+        (m) => m.ReferentialDataSharedModule
+      ),
     component: RSidebar,
-    outlet: "sidebar"
+    outlet: "sidebar",
   },
   {
     path: "pricing-data-sidebar",
-    loadChildren:
-      () => import('../../projects/PricingData/src/app/app.module').then(m => m.PricingDataSharedModule),
+    loadChildren: () =>
+      import("../../projects/PricingData/src/app/app.module").then(
+        (m) => m.PricingDataSharedModule
+      ),
     component: PDSidebar,
-    outlet: "sidebar"
+    outlet: "sidebar",
   },
   {
     path: "support-sidebar",
-    loadChildren:
-      () => import('../../projects/QuantitativeResearch/src/app/app.module').then(m => m.QuantitativeResearchSharedModule),
+    loadChildren: () =>
+      import("../../projects/QuantitativeResearch/src/app/app.module").then(
+        (m) => m.QuantitativeResearchSharedModule
+      ),
     component: QRSidebar,
-    outlet: "sidebar"
+    outlet: "sidebar",
   },
   {
     path: "analytics-sidebar",
-    loadChildren: () => import('../../projects/Analytics/src/app/app.module').then(m => m.AnalyticsSharedModule),
+    loadChildren: () =>
+      import("../../projects/Analytics/src/app/app.module").then(
+        (m) => m.AnalyticsSharedModule
+      ),
     component: AnalyticsSidebarComponent,
-    outlet: "sidebar"
+    outlet: "sidebar",
   },
   {
     path: "solutions-sidebar",
-    loadChildren: () => import('../../projects/Solutions/src/app/app.module').then(m => m.SolutionsSharedModule),
+    loadChildren: () =>
+      import("../../projects/Solutions/src/app/app.module").then(
+        (m) => m.SolutionsSharedModule
+      ),
     component: SolutionsSidebarComponent,
-    outlet: "sidebar"
+    outlet: "sidebar",
   },
   {
     path: "market-data-sidebar",
-    loadChildren: () => import('../../projects/MarketData/src/app/app.module').then(m => m.MarketDataSharedModule),
+    loadChildren: () =>
+      import("../../projects/MarketData/src/app/app.module").then(
+        (m) => m.MarketDataSharedModule
+      ),
     component: MDSidebar,
-    outlet: "sidebar"
+    outlet: "sidebar",
   },
   {
     path: "deals-sidebar",
-    loadChildren: () => import('../../projects/Deals/src/app/app.module').then(m => m.DealsSharedModule),
+    loadChildren: () =>
+      import("../../projects/Deals/src/app/app.module").then(
+        (m) => m.DealsSharedModule
+      ),
     component: DealsSidebar,
-    outlet: "sidebar"
+    outlet: "sidebar",
   },
   {
     path: "security-sidebar",
-    loadChildren: () => import('../../projects/Security/src/app/app.module').then(m => m.SecuritySharedModule),
+    loadChildren: () =>
+      import("../../projects/Security/src/app/app.module").then(
+        (m) => m.SecuritySharedModule
+      ),
     component: SecuritySidebar,
-    outlet: "sidebar"
+    outlet: "sidebar",
   },
   {
     path: "documentation-sidebar",
-    loadChildren: () => import('../../projects/Documentation/src/app/app.module').then(m => m.DocumentationSharedModule),
+    loadChildren: () =>
+      import("../../projects/Documentation/src/app/app.module").then(
+        (m) => m.DocumentationSharedModule
+      ),
     component: DocumentationSidebar,
-    outlet: "sidebar"
+    outlet: "sidebar",
   },
   {
     path: "home",
-    component: HomeComponent
+    component: HomeComponent,
   },
   {
     path: "login",
-    component: LoginComponent
+    component: LoginComponent,
   },
   {
     path: "",
-    component: HomeComponent
+    component: HomeComponent,
   },
   {
     path: "not-authorized",
-    component: NotAuthorizedComponent
+    component: NotAuthorizedComponent,
   },
   {
     path: "data-sidebar",
-    loadChildren: () => import('../../projects/Data/src/app/app.module').then(m => m.DataSharedModule),
+    loadChildren: () =>
+      import("../../projects/Data/src/app/app.module").then(
+        (m) => m.DataSharedModule
+      ),
     component: DSidebar,
-    outlet: "sidebar"
+    outlet: "sidebar",
   },
   {
-    path: '**',
-    component : NotFoundComponent
-  }
+    path: "**",
+    component: NotFoundComponent,
+  },
 ];
 
 @NgModule({
@@ -169,8 +224,8 @@ const routes: Routes = [
     DealsSharedModule.forRoot(),
     SecuritySharedModule.forRoot(),
     DocumentationSharedModule.forRoot(),
-    AnalyticsSharedModule.forRoot()
+    AnalyticsSharedModule.forRoot(),
   ],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
 export class AppRoutingModule {}

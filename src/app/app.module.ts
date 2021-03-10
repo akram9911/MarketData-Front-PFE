@@ -36,7 +36,6 @@ import { MainModule } from './modules/main/main.module';
 import { AuthModule } from './auth/auth.module';
 import { EnvService } from './core/services/settings/env.service';
 
-
 @NgModule({
   declarations: [
     AppComponent,
@@ -62,7 +61,8 @@ import { EnvService } from './core/services/settings/env.service';
     SolutionsSharedModule,
     DocumentationSharedModule,
     DataSharedModule,
-    AnalyticsSharedModule
+    AnalyticsSharedModule,
+
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [

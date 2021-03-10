@@ -49,7 +49,10 @@ export class ClaimGuard implements CanActivate {
         });
       }
     } else {
-      return true;
+      this.router.navigate(["/not-authorized"], {
+        queryParams: { returnUrl: state.url },
+      });
+      return false;
     }
     // not logged in so redirect to login page with the return url
     //Show snackbar alert

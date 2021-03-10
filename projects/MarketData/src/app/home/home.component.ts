@@ -9,9 +9,6 @@ import { Curve } from "../configuration/models/curve/curve.model";
 import { CurveService } from "../configuration/services/curve/curve.service";
 import { FixingService } from "../configuration/services/fixing/fixing.service";
 import { HttpResponse } from "@angular/common/http";
-import { last } from 'rxjs/operators';
-import { environment } from "src/environments/environment";
-
 @Component({
   selector: "app-home",
   templateUrl: "./home.component.html",
