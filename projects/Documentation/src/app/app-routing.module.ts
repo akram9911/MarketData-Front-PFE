@@ -12,6 +12,7 @@ import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { AddComponent} from './client-documentation/dialogs/add/add.component';
 import { EditComponent} from './client-documentation/dialogs/edit/edit.component';
 import { DetailsComponent} from './client-documentation/dialogs/details/details.component';
+import { CONSTS } from "src/environments/environment.consts";
 
 const routes: Routes = [
   {
@@ -23,13 +24,13 @@ const routes: Routes = [
     path: "documentation-sidebar",
     component: SidebarComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "platformdocs", areas: [] },
+    data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
   },
   {
     path: "documentation/docs",
     component: ClientDocumentationComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "platformdocs", areas: [] },
+    data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
   },
   {
     path: "documentation",
@@ -40,19 +41,19 @@ const routes: Routes = [
     path: "documentation/categories",
     component: DocumentationCategoriesComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "platformdocs", areas: [] },
+    data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
   },
   {
     path: "documentation/tags",
     component: DocumentationTagsComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "platformdocs", areas: [] },
+    data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
   },
   {
     path: "documentation/version",
     component: DocumentationVersionComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "platformdocs", areas: [] },
+    data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
   },
   {
     path: "documentation/addDocument",

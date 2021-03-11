@@ -24,13 +24,14 @@ import { LabelConfigComponent } from "src/app/core/ui/components/label-config/la
 import { environment } from "src/environments/environment";
 import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
 import { AuditLabelsResolver } from "src/app/core/resolvers/audit-resolver.resolver";
+import { CONSTS } from "src/environments/environment.consts";
 
 const routes: Routes = [
   {
     path: "market-data/home",
     component: HomeComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] },
+    data: { project: CONSTS.MARKET_PROJECT_NAME, areas: [] },
   },
   {
     path: "market-data-sidebar",
@@ -40,14 +41,14 @@ const routes: Routes = [
     path: "market-data/configuration",
     component: ConfigurationComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] },
+    data: { project: CONSTS.MARKET_PROJECT_NAME, areas: ['config'] },
   },
   {
     path: "market-data/rates/:curveType",
     component: RatesComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "marketdata",
+      project: CONSTS.MARKET_PROJECT_NAME,
       areas: [],
       envurl: environment.MARKET_API_URL,
     },
@@ -60,7 +61,7 @@ const routes: Routes = [
     component: EquityComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "marketdata",
+      project: CONSTS.MARKET_PROJECT_NAME,
       areas: [],
       envurl: environment.MARKET_API_URL,
     },
@@ -73,7 +74,7 @@ const routes: Routes = [
     component: ForexComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "marketdata",
+      project: CONSTS.MARKET_PROJECT_NAME,
       areas: [],
       envurl: environment.MARKET_API_URL,
     },
@@ -86,7 +87,7 @@ const routes: Routes = [
     component: BondComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "marketdata",
+      project: CONSTS.MARKET_PROJECT_NAME,
       areas: [],
       envurl: environment.MARKET_API_URL,
     },
@@ -98,15 +99,15 @@ const routes: Routes = [
     path: "market-data/jobs",
     component: JobsComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] },
+    data: { project: CONSTS.MARKET_PROJECT_NAME, areas: ['config'] },
   },
   {
     path: "market-data/dss-fields",
     component: FieldMappingComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "marketdata",
-      areas: [],
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: ['config'],
       envurl: environment.MARKET_API_URL,
       entity: "DssFieldAudit",
     },
@@ -119,8 +120,8 @@ const routes: Routes = [
     component: TransactionCurveSourceApiComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "marketdata",
-      areas: [],
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: ['config'],
       envurl: environment.MARKET_API_URL,
       entity: "TransactionCurveAudit",
     },
@@ -132,15 +133,15 @@ const routes: Routes = [
     path: "market-data/basic/:type",
     component: BasicComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] },
+    data: { project: CONSTS.MARKET_PROJECT_NAME, areas: [] },
   },
   {
     path: "market-data/config-ric/bonds",
     component: BondConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "marketdata",
-      areas: [],
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: ['config'],
       envurl: environment.MARKET_API_URL,
       entity: "BondAudit",
     },
@@ -153,8 +154,8 @@ const routes: Routes = [
     component: CurveConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "marketdata",
-      areas: [],
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: ['config'],
       envurl: environment.MARKET_API_URL,
       entity: "CurveAudit",
     },
@@ -167,8 +168,8 @@ const routes: Routes = [
     component: FixingConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "marketdata",
-      areas: [],
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: ['config'],
       envurl: environment.MARKET_API_URL,
       entity: "FixingAudit",
     },
@@ -181,8 +182,8 @@ const routes: Routes = [
     component: ForexConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "marketdata",
-      areas: [],
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: ['config'],
       envurl: environment.MARKET_API_URL,
       entity: "ForexAudit",
     },
@@ -195,8 +196,8 @@ const routes: Routes = [
     component: EquityConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "marketdata",
-      areas: [],
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: ['config'],
       envurl: environment.MARKET_API_URL,
       entity: "EquityAudit",
     },
@@ -211,15 +212,15 @@ const routes: Routes = [
     data: {
       path: environment.MARKET_API_URL + "/Configs",
       modelPath: environment.MARKET_API_URL + "/BaseModels",
-      project: "marketdata",
-      areas: [],
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: ['config'],
     },
   },
   {
     path: "market-data/help",
     component: HelpComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] },
+    data: { project: CONSTS.MARKET_PROJECT_NAME, areas: [] },
   },
 ];
 

@@ -17,6 +17,17 @@ export const CONSTS = {
   DEALS_ETL_API_NAME : "/deals-etl/",
   PLATFORMDOCS_API_NAME : "/platform-docs/",
   QUANTHUB_API_NAME : "/quant-hub/",
+
+
+  PRICING_PROJECT_NAME : "pricingdata",
+  QR_PROJECT_NAME : "quantitativeresearch",
+  REFERENTIAL_PROJECT_NAME : "referential",
+  MARKET_PROJECT_NAME : "marketdata",
+  SECURITY_PROJECT_NAME : "security",
+  DEALS_PROJECT_NAME : "deals",
+  DEALS_ETL_PROJECT_NAME : "dealsetl",
+  PLATFORMDOCS_PROJECT_NAME : "platformdocs",
+  QUANTHUB_PROJECT_NAME : "quanthub"
 }
 
 export const CdgkProdConsts = {

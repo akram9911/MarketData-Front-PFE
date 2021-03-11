@@ -15,6 +15,7 @@ import { LabelConfigComponent } from "src/app/core/ui/components/label-config/la
 import { environment } from "src/environments/environment";
 import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
 import { AuditLabelsResolver } from "src/app/core/resolvers/audit-resolver.resolver";
+import { CONSTS } from "src/environments/environment.consts";
 
 const routes: Routes = [
   {
@@ -22,7 +23,7 @@ const routes: Routes = [
     component: FundingCurveComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "pricingdata",
+      project: CONSTS.PRICING_PROJECT_NAME,
       areas: [],
       envurl: environment.PRICING_URL,
     },
@@ -34,14 +35,14 @@ const routes: Routes = [
     path: "pricing-data/home",
     component: HomeComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "pricingdata", areas: [] },
+    data: { project: CONSTS.PRICING_PROJECT_NAME, areas: [] },
   },
   {
     path: "pricing-data/fx-forward",
     component: FxForwardComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "pricingdata",
+      project: CONSTS.PRICING_PROJECT_NAME,
       areas: [],
       envurl: environment.PRICING_URL,
       entity: "FXForwardAudit",
@@ -56,7 +57,7 @@ const routes: Routes = [
     component: BamCurveComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "pricingdata",
+      project: CONSTS.PRICING_PROJECT_NAME,
       areas: [],
       envurl: environment.PRICING_URL,
       entity: "BamCurveAudit",
@@ -71,8 +72,8 @@ const routes: Routes = [
     component: TenorComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "pricingdata",
-      areas: [],
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: ['config'],
       entity: "TenorAudit",
       envurl: environment.PRICING_URL,
     },
@@ -85,7 +86,7 @@ const routes: Routes = [
     component: TenorConfigComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "pricingdata",
+      project: CONSTS.PRICING_PROJECT_NAME,
       areas: ["config"],
       entity: "TenorConfigAudit",
       envurl: environment.PRICING_URL,
@@ -98,13 +99,13 @@ const routes: Routes = [
     path: "pricing-data/jobs",
     component: JobMonitorComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "pricingdata", areas: ["config"] },
+    data: { project: CONSTS.PRICING_PROJECT_NAME, areas: ["config"] },
   },
   {
     path: "pricing-data/help",
     component: HelpComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "pricingdata", areas: [] },
+    data: { project: CONSTS.PRICING_PROJECT_NAME, areas: [] },
   },
   {
     path: "pricing-data/label-config",
@@ -113,8 +114,8 @@ const routes: Routes = [
     data: {
       path: environment.PRICING_URL + "/Configs",
       modelPath: environment.PRICING_URL + "/BaseModels",
-      project: "pricingdata",
-      areas: [],
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: ['config'],
     },
   },
   {

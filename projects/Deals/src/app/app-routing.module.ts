@@ -98,7 +98,7 @@ const routes: Routes = [
     path: "deals/jobs",
     component: JobsComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "deals", areas: [] },
+    data: { project: "deals", areas: ['config'] },
   },
   {
     path: "deals/seed",
@@ -120,7 +120,7 @@ const routes: Routes = [
       path: environment.DEALS_API_URL + "/Configs",
       modelPath: environment.DEALS_API_URL + "/BaseModels",
       project: "deals",
-      areas: [],
+      areas: ['config'],
     },
   },
   {

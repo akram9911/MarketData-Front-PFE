@@ -1,5 +1,7 @@
 import { Component } from "@angular/core";
+import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
 import { MenuNode, FlatNode } from "src/app/core/ui/models/tree.model";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-sidebar",
@@ -11,7 +13,7 @@ import { MenuNode, FlatNode } from "src/app/core/ui/models/tree.model";
   `
 })
 export class SidebarComponent {
-  constructor() {}
+  constructor(private claimVerifier : ClaimVerifier) {}
   sidebar = "pricing-data-sidebar";
   TREE_DATA: MenuNode[] = [
     {
@@ -19,7 +21,7 @@ export class SidebarComponent {
       route: "pricing-data/home",
       icon: "dashboard",
       children: [],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME, null),
       sidebar: this.sidebar,
       ext: false
     },
@@ -28,7 +30,7 @@ export class SidebarComponent {
       route: "pricing-data/funding-curve",
       icon: "account_balance",
       children: [],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME, null),
       sidebar: this.sidebar,
       ext: false
     },
@@ -37,7 +39,7 @@ export class SidebarComponent {
       route: "pricing-data/fx-forward",
       icon: "attach_money",
       children: [],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME, null),
       sidebar: this.sidebar,
       ext: false
     },
@@ -46,7 +48,7 @@ export class SidebarComponent {
       route: "pricing-data/bam-curve",
       icon: "attach_money",
       children: [],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME, null),
       sidebar: this.sidebar,
       ext: false
     },
@@ -72,7 +74,7 @@ export class SidebarComponent {
           ext: false
         }
       ],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME, ['config']),
       sidebar: this.sidebar,
       ext: false
     },
@@ -81,7 +83,7 @@ export class SidebarComponent {
       route: "pricing-data/jobs",
       icon: "schedule",
       children: [],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME, ['config']),
       sidebar: this.sidebar,
       ext: false
     },
@@ -90,7 +92,7 @@ export class SidebarComponent {
       route: "pricing-data/label-config",
       icon: "schedule",
       children: [],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME, ['config']),
       sidebar: this.sidebar,
       ext: false
     },
@@ -99,7 +101,7 @@ export class SidebarComponent {
       route: "pricing-data/help",
       icon: "help",
       children: [],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME, null),
       sidebar: this.sidebar,
       ext: false
     }

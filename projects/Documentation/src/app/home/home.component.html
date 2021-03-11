@@ -69,7 +69,7 @@
         <p>Provides you with the complete REST API Documentation.</p>
         <mat-menu #apidocmenu>
           <div *ngFor="let api of apis">
-            <button mat-menu-item (click)="_url.GoWithToken(api.url, api.token)">
+            <button mat-menu-item (click)="_url.GoWithToken(api.url, api.token)" [disabled]="!api.active">
               <i [class]="api.icon"></i> {{ api.title }}
             </button>
             <mat-divider></mat-divider>
@@ -82,7 +82,7 @@
         <p>Access detailed technical documentation.</p>
         <mat-menu #techdocmenu>
           <div *ngFor="let tech of technicalDocs">
-            <button mat-menu-item (click)="_url.GoWithToken(tech.url, tech.token)">
+            <button mat-menu-item (click)="_url.GoWithToken(tech.url, tech.token)" [disabled]="!tech.active">
               <i [class]="tech.icon"></i> {{ tech.title }}
             </button>
             <mat-divider></mat-divider>

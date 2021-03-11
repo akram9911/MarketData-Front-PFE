@@ -1,5 +1,7 @@
 import { Component } from "@angular/core";
+import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
 import { MenuNode } from "src/app/core/ui/models/tree.model";
+import { CONSTS } from "src/environments/environment.consts";
 import { BasicTypes } from "../basic/services/basic-factory.service";
 import {
   InternalCurveType,
@@ -17,13 +19,14 @@ import {
   `
 })
 export class SidebarComponent {
+  constructor(private claimVerifier : ClaimVerifier) {}
   TREE_DATA: MenuNode[] = [
     {
       name: "Dashboard",
       route: "market-data/home",
       icon: "dashboard",
       children: [],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, null),
       sidebar : "market-data-sidebar",
       ext : false
     },
@@ -73,7 +76,7 @@ export class SidebarComponent {
           ext : false
         }
       ],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, null),
       sidebar : "market-data-sidebar",
       ext : false
     },
@@ -99,7 +102,7 @@ export class SidebarComponent {
           ext : false
         }
       ],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, null),
       sidebar : "market-data-sidebar",
       ext : false
     },
@@ -133,7 +136,7 @@ export class SidebarComponent {
           ext : false
         }
       ],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, null),
       sidebar : "market-data-sidebar",
       ext : false
     },
@@ -142,7 +145,7 @@ export class SidebarComponent {
       route: "market-data/bond",
       icon: "attach_money",
       children: [],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, null),
       sidebar : "market-data-sidebar",
       ext : false
     },
@@ -186,7 +189,7 @@ export class SidebarComponent {
           ext : false
         }
       ],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, ['config']),
       sidebar : "market-data-sidebar",
       ext : false
     },
@@ -241,7 +244,7 @@ export class SidebarComponent {
           ext : false
         },
       ],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, ['config']),
       sidebar : "market-data-sidebar",
       ext : false
     },
@@ -296,7 +299,7 @@ export class SidebarComponent {
           ext : false
         },
       ],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, null),
       sidebar : "market-data-sidebar",
       ext : false
     },
@@ -305,10 +308,10 @@ export class SidebarComponent {
       route: "market-data/help",
       icon: "help",
       children: [],
-      active: true,
+      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, null),
       sidebar : "market-data-sidebar",
       ext : false
     }
   ];
-  constructor() {}
+
 }

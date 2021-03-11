@@ -21,6 +21,7 @@ import { LabelConfigComponent } from "src/app/core/ui/components/label-config/la
 import { environment } from "src/environments/environment";
 import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
 import { AuditLabelsResolver } from "src/app/core/resolvers/audit-resolver.resolver";
+import { CONSTS } from "src/environments/environment.consts";
 
 const routes: Routes = [
   {
@@ -31,14 +32,14 @@ const routes: Routes = [
     path: "ref-data/home",
     component: HomeComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "referential", areas: [] },
+    data: { project: CONSTS.REFERENTIAL_PROJECT_NAME, areas: [] },
   },
   {
     path: "ref-data/bonds",
     component: BondsComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "referential",
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
       areas: [],
       envurl: environment.REFERENTIAL_API_URL,
       entity: "BondAudit",
@@ -53,7 +54,7 @@ const routes: Routes = [
     component: ActionsComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "referential",
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
       areas: [],
       envurl: environment.REFERENTIAL_API_URL,
       entity: "EquityAudit",
@@ -68,10 +69,10 @@ const routes: Routes = [
     component: CorporateActionComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "referential",
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
       areas: [],
       envurl: environment.REFERENTIAL_API_URL,
-      entity : "CorporateActionAudit"
+      entity: "CorporateActionAudit",
     },
     resolve: {
       labels: LabelResolverService,
@@ -82,15 +83,15 @@ const routes: Routes = [
     path: "ref-data/tiers",
     component: EntitiesComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "referential", areas: [] },
+    data: { project: CONSTS.REFERENTIAL_PROJECT_NAME, areas: [] },
   },
   {
     path: "ref-data/configuration/default-values",
     component: DefaultValuesComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "referential",
-      areas: ['administration'],
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: ["administration"],
       envurl: environment.REFERENTIAL_API_URL,
       entity: "DefaultValuesConfigurationAudit",
     },
@@ -103,8 +104,8 @@ const routes: Routes = [
     component: HolidaysRuleComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "referential",
-      areas: ['config'],
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: ["config"],
       envurl: environment.REFERENTIAL_API_URL,
       entity: "HolidaysRuleAudit",
     },
@@ -117,8 +118,8 @@ const routes: Routes = [
     component: RequiredFieldsComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "referential",
-      areas: ['administration'],
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: ["administration"],
       envurl: environment.REFERENTIAL_API_URL,
       entity: "CaRequiredFieldAudit",
     },
@@ -131,7 +132,7 @@ const routes: Routes = [
     component: BasicComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
-      project: "referential",
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
       areas: [],
       envurl: environment.REFERENTIAL_API_URL,
     },
@@ -140,19 +141,25 @@ const routes: Routes = [
     path: "ref-data/import",
     component: ImportComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "referential", areas: ['administration'] },
+    data: {
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: ["administration"],
+    },
   },
   {
     path: "ref-data/seed",
     component: SeedComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "referential", areas: ["seed", "seedexport"] },
+    data: { project: CONSTS.REFERENTIAL_PROJECT_NAME, areas: ["seed"] },
   },
   {
     path: "ref-data/tech-dashboard",
     component: TechnicalDashboardComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "referential", areas: ['administration'] },
+    data: {
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: ["administration"],
+    },
   },
   {
     path: "ref-data/label-config",
@@ -161,8 +168,8 @@ const routes: Routes = [
     data: {
       path: environment.REFERENTIAL_API_URL + "/Configs",
       modelPath: environment.REFERENTIAL_API_URL + "/BaseModels",
-      project: "referential",
-      areas: ['administration'],
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: ["administration"],
     },
   },
   {
