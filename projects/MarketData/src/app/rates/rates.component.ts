@@ -374,14 +374,14 @@ export class RatesComponent extends BasicCRUDComponent {
 
   transformCriteria(): CurveSearchCriteria {
     let formValue = { ...this.searchForm.value };
-    if (this.selectedCurve != InternalCurveType.MoroccanBondCurve) {
-      formValue.ChainRic = Array.isArray(this.searchRicControl.value.ChainRic)
-        ? this.searchRicControl.value.ChainRic
-        : [this.searchRicControl.value.ChainRic];
-    } else {
+     if (this.selectedCurve === InternalCurveType.Fixing) {
       formValue.ChainRic = Array.isArray(this.searchRicControl.value.Ric)
         ? this.searchRicControl.value.Ric
         : [this.searchRicControl.value.Ric];
+    } else  {
+      formValue.ChainRic = Array.isArray(this.searchRicControl.value.ChainRic)
+        ? this.searchRicControl.value.ChainRic
+        : [this.searchRicControl.value.ChainRic];
     }
 
     return new CurveSearchCriteria(formValue);
