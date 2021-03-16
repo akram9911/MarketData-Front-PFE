@@ -35,6 +35,7 @@ export class HomeComponent extends TerminateComponent implements OnInit {
     private _equityservice: EquityService,
     private _ostService: CorporateActionService,
     private _bondService: BondService,
+    private _generalInfoService : GeneralInfoService,
     private dialog: MatDialog
   ) {
     super();
@@ -121,6 +122,7 @@ export class HomeComponent extends TerminateComponent implements OnInit {
       this._bondService.Count(),
       this._equityservice.Count(),
       this._ostService.Count(),
+      this._generalInfoService.GetMajorStats()
     ])
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
@@ -128,6 +130,7 @@ export class HomeComponent extends TerminateComponent implements OnInit {
           this.bondCount = res[0];
           this.equityCount = res[1];
           this.ostCount = res[2];
+          this.majorStats = res[3];
         },
         (err) => {
           this.error = err;

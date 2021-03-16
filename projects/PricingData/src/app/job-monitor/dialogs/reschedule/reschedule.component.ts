@@ -32,7 +32,9 @@ export class RescheduleComponent implements OnInit {
   }
 
   submit() {
-    this._jobService.ReSchedule(this._rescheduleForm.value).subscribe(res => {
+    let value = {...this._rescheduleForm.value}
+    value.jobName = this.data.element.EndUserFriendlyName
+    this._jobService.ReSchedule(value).subscribe(res => {
       this.dialogRef.close(1)
     }, err => {
         this.errors = err
