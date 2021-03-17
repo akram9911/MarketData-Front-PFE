@@ -12,12 +12,12 @@ export class ClaimVerifier {
   constructor(private authenticationService: AuthenticationService) {
     this.authenticationService.currentUser.subscribe((res) => {
       this.currentUserClaims = res.claims;
-      this.projects = this.extractProjects();
+      this.projects = this.extractProjects(this.currentUserClaims);
     });
   }
 
-  extractProjects(): string[] {
-    return this.currentUserClaims.map((x) => x.ClaimProject.Name);
+  extractProjects(claims): string[] {
+    return claims.map((x) => x.ClaimProject.Name);
   }
 
   extractAreas(project: string): string[] {
@@ -26,7 +26,8 @@ export class ClaimVerifier {
       .map((x) => x.ClaimArea.Name);
   }
 
-  Verifiy(projects: string[]): boolean {
+  Verifiy(projects: string[], claims = []): boolean {
+    this.projects = this.extractProjects(claims);
     if (projects.length > 0) {
       return projects.some((p) => this.projects.includes(p));
     } else {
@@ -34,13 +35,14 @@ export class ClaimVerifier {
     }
   }
 
-  VerifiyWithArea(project: string, areas: string[]): boolean {
+  VerifiyWithArea(project: string, areas: string[] , claims = []): boolean {
+    this.projects = this.extractProjects(claims);
     if (project != null) {
       if (this.projects.includes(project)) {
         if (areas == null) {
           return true;
         } else {
-          return this.currentUserClaims
+          return claims
             .filter((c) => c.ClaimProject.Name === project)
             .some((p) => areas.includes(p.ClaimArea != null ? p.ClaimArea.Name : ''));
         }

@@ -1,5 +1,9 @@
-import { Component, OnInit } from '@angular/core';
-import { MenuNode } from 'src/app/core/ui/models/tree.model';
+import { Component, OnInit } from "@angular/core";
+import { ClaimService } from "projects/Security/src/app/claims/services/claim.service";
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
+import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
+import { MenuNode } from "src/app/core/ui/models/tree.model";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-sidebar",
@@ -8,47 +12,56 @@ import { MenuNode } from 'src/app/core/ui/models/tree.model';
       [dataSource]="TREE_DATA"
       title="Analytics"
     ></app-cmd-sidebar>
-  `
+  `,
 })
-export class SidebarComponent  {
-
+export class SidebarComponent implements OnInit {
+  errorMessage;
   sidebar = "analytics-sidebar";
   TREE_DATA: MenuNode[] = [
-
     {
       name: "Pricing",
       route: "",
       icon: "corporate_fare",
-      children: [{
-        name: "Bond Pricer",
-        route: "analytics/bond-pricer",
-        icon: "corporate_fare",
-        children: [],
-        active: true,
-        sidebar: this.sidebar,
-        ext: false,
-
-      },{
-        name: "Bond Price Evolution",
-        route: "analytics/bond-price-evolution",
-        icon: "corporate_fare",
-        children: [],
-        active: true,
-        sidebar: this.sidebar,
-        ext: false
-      },
-      {
-      name: "Swap Pricer",
-        route: "analytics/swap-pricer",
-        icon: "corporate_fare",
-        children: [],
-        active: true,
-        sidebar: this.sidebar,
-        ext: false
-      }],
+      children: [
+        {
+          name: "Bond Pricer",
+          route: "analytics/bond-pricer",
+          icon: "corporate_fare",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.QUANTHUB_PROJECT_NAME,
+          areas: null,
+        },
+        {
+          name: "Bond Price Evolution",
+          route: "analytics/bond-price-evolution",
+          icon: "corporate_fare",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.QUANTHUB_PROJECT_NAME,
+          areas: null,
+        },
+        {
+          name: "Swap Pricer",
+          route: "analytics/swap-pricer",
+          icon: "corporate_fare",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.QUANTHUB_PROJECT_NAME,
+          areas: null,
+        },
+      ],
       active: true,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project: CONSTS.QUANTHUB_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "PNL Analysis",
@@ -57,7 +70,9 @@ export class SidebarComponent  {
       children: [],
       active: true,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project: CONSTS.QUANTHUB_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "PNL Simulation",
@@ -66,9 +81,30 @@ export class SidebarComponent  {
       children: [],
       active: true,
       sidebar: this.sidebar,
-      ext: false
-    }
+      ext: false,
+      project: CONSTS.QUANTHUB_PROJECT_NAME,
+      areas: null,
+    },
   ];
-
-  constructor() {}
+  constructor(
+    private claimVerifier: ClaimVerifier,
+    private authService: AuthenticationService
+  ) {}
+  ngOnInit(): void {
+    this.authService.currentUser.subscribe(
+      (user) => {
+        if (user != null) {
+          this.verifyMenus(user.claims);
+        }
+      },
+      (err) => {
+        this.errorMessage = "Error Loading Claims !";
+      }
+    );
+  }
+  verifyMenus(claims): void {
+    this.TREE_DATA.forEach((menu) => {
+      menu.active = this.claimVerifier.Verifiy([menu.project], claims);
+    });
+  }
 }

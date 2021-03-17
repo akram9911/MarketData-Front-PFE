@@ -1,110 +1,15 @@
 <div class="header-main-navigation">
   <button
     mat-button
-    [routerLink]="[
-      {
-        outlets: {
-          sidebar: 'data-sidebar',
-          primary: 'data/home'
-        }
-      }
-    ]"
+    [routerLink]="menu.routerLink"
     [routerLinkActive]="['active-link']"
     class="header-btn"
-    [disabled]="!Verifiy(['referential','marketdata','pricingdata','deals'])"
+    [disabled]="!menu.active"
+    *ngFor="let menu of menus"
   >
-    <i class="fas fa-database" style="color: white"></i>&nbsp;Data
-    <a [routerLink]="['/ref-data']" style="display: none"></a>
-    <a [routerLink]="['/pricing-data']" style="display: none"></a>
-    <a [routerLink]="['/market-data']" style="display: none"></a>
-    <a [routerLink]="['/deals']" style="display: none"></a>
-  </button>
-  <button
-    mat-button
-    [routerLink]="[
-      {
-        outlets: {
-          sidebar: 'analytics-sidebar',
-          primary: 'analytics/home'
-        }
-      }
-    ]"
-    [routerLinkActive]="['active-link']"
-    [routerLinkActiveOptions]="{ exact: true }"
-    class="header-btn"
-    [disabled]="!Verifiy(['quanthub'])"
-  >
-    <i class="fas fa-cog"></i>&nbsp;Analytics
-    <a [routerLink]="['/apps']" style="display: none"></a>
-  </button>
-
-  <button
-    mat-button
-    [routerLink]="[
-      {
-        outlets: {
-          sidebar: 'solutions-sidebar',
-          primary: 'solutions/home'
-        }
-      }
-    ]"
-    [routerLinkActive]="['active-link']"
-    [routerLinkActiveOptions]="{ exact: true }"
-    class="header-btn"
-    [disabled]="!Verifiy(['dealcheck'])"
-  >
-    <i class="fas fa-chart-line"></i>&nbsp;Solutions
-  </button>
-  <button
-    mat-button
-    [routerLink]="[
-      {
-        outlets: {
-          sidebar: 'documentation-sidebar',
-          primary: 'documentation'
-        }
-      }
-    ]"
-    [routerLinkActive]="['active-link']"
-    [routerLinkActiveOptions]="{ exact: true }"
-    class="header-btn"
-    [disabled]="!Verifiy(['platformdocs'])"
-  >
-    <i class="fas fa-book"></i>&nbsp;Documentation
-  </button>
-  <button
-    mat-button
-    [routerLink]="[
-      {
-        outlets: {
-          sidebar: 'security-sidebar',
-          primary: 'security/home'
-        }
-      }
-    ]"
-    [routerLinkActive]="['active-link']"
-    [routerLinkActiveOptions]="{ exact: true }"
-    class="header-btn"
-    [disabled]="!Verifiy(['security'])"
-
-  >
-    <i class="fas fa-user-lock"></i>&nbsp;Security
-  </button>
-  <button
-    mat-button
-    [routerLink]="[
-      {
-        outlets: {
-          sidebar: 'support-sidebar',
-          primary: 'support'
-        }
-      }
-    ]"
-    [routerLinkActive]="['active-link']"
-    class="header-btn"
-    [disabled]="!Verifiy(['quantitativeresearch'])"
-
-  >
-    <i class="fas fa-info-circle"></i>&nbsp;Support
+    <i [class]="menu.icon" style="color: white"></i>&nbsp;{{menu.name}}
+    <div *ngFor="let child of menu.childrenRoutes">
+      <a [routerLink]="child.routerLink" style="display: none" ></a>
+    </div>
   </button>
 </div>

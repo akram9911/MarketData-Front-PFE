@@ -1,4 +1,5 @@
-import { Component } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
 import { MenuNode, FlatNode } from "src/app/core/ui/models/tree.model";
 import { CONSTS } from "src/environments/environment.consts";
@@ -10,10 +11,35 @@ import { CONSTS } from "src/environments/environment.consts";
       [dataSource]="TREE_DATA"
       title="Pricing Data"
     ></app-cmd-sidebar>
-  `
+  `,
 })
-export class SidebarComponent {
-  constructor(private claimVerifier : ClaimVerifier) {}
+export class SidebarComponent implements OnInit{
+  errorMessage;
+  constructor(
+    private claimVerifier: ClaimVerifier,
+    private authService: AuthenticationService
+  ) {}
+  ngOnInit(): void {
+    this.authService.currentUser.subscribe(
+      (user) => {
+        if (user != null) {
+          this.verifyMenus(user.claims);
+        }
+      },
+      (err) => {
+        this.errorMessage = "Error Loading Claims !";
+      }
+    );
+  }
+  verifyMenus(claims): void {
+    this.TREE_DATA.forEach((menu) => {
+      menu.active = this.claimVerifier.VerifiyWithArea(
+        menu.project,
+        menu.areas,
+        claims
+      );
+    });
+  }
   sidebar = "pricing-data-sidebar";
   TREE_DATA: MenuNode[] = [
     {
@@ -21,36 +47,44 @@ export class SidebarComponent {
       route: "pricing-data/home",
       icon: "dashboard",
       children: [],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME, null),
+      active: false,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Funding Curve",
       route: "pricing-data/funding-curve",
       icon: "account_balance",
       children: [],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME, null),
+      active: false,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "FX Forward",
       route: "pricing-data/fx-forward",
       icon: "attach_money",
       children: [],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME, null),
+      active: false,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "BAM Curve",
       route: "pricing-data/bam-curve",
       icon: "attach_money",
       children: [],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME, null),
+      active: false,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Tenor",
@@ -63,7 +97,9 @@ export class SidebarComponent {
           icon: "content_paste",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project: CONSTS.PRICING_PROJECT_NAME,
+          areas: ["config"],
         },
         {
           name: "Configuration",
@@ -71,39 +107,49 @@ export class SidebarComponent {
           icon: "build",
           active: true,
           sidebar: this.sidebar,
-          ext: false
-        }
+          ext: false,
+          project: CONSTS.PRICING_PROJECT_NAME,
+          areas: ["config"],
+        },
       ],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME, ['config']),
+      active: false,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: ["config"],
     },
     {
       name: "Jobs Management",
       route: "pricing-data/jobs",
       icon: "schedule",
       children: [],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME, ['config']),
+      active: false,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: ["config"],
     },
     {
       name: "Labels Configuration",
       route: "pricing-data/label-config",
       icon: "schedule",
       children: [],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME, ['config']),
+      active: false,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: ["config"],
     },
     {
       name: "FAQ",
       route: "pricing-data/help",
       icon: "help",
       children: [],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME, null),
+      active: false,
       sidebar: this.sidebar,
-      ext: false
-    }
+      ext: false,
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: null,
+    },
   ];
 }

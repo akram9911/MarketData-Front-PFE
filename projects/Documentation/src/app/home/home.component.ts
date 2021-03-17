@@ -11,6 +11,7 @@ import { VersionService } from "../documentation-version/service/version.service
 import { DocumentService } from "../client-documentation/services/document.service";
 import { Router } from "@angular/router";
 import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
 
 @Component({
   selector: "app-home",
@@ -44,45 +45,81 @@ export class HomeComponent implements OnInit {
   apis = [
     {
       token: true,
-      url: environment.BASE_URL + (environment.environmentName == 'cdgkProd' ? CdgkProdConsts.REFERENTIAL_API_NAME : CONSTS.REFERENTIAL_API_NAME),
+      url:
+        environment.BASE_URL +
+        (environment.environmentName == "cdgkProd"
+          ? CdgkProdConsts.REFERENTIAL_API_NAME
+          : CONSTS.REFERENTIAL_API_NAME),
       title: "Referential Data API",
       icon: "fa-lg fa fa-file-invoice-dollar",
-      active : this.claimVerifier.VerifiyWithArea(CONSTS.REFERENTIAL_PROJECT_NAME,['doc'])
+      active: false,
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: ["doc"],
     },
     {
       token: true,
-      url: environment.BASE_URL + (environment.environmentName == 'cdgkProd' ? CdgkProdConsts.MARKET_API_NAME : CONSTS.MARKET_API_NAME),
+      url:
+        environment.BASE_URL +
+        (environment.environmentName == "cdgkProd"
+          ? CdgkProdConsts.MARKET_API_NAME
+          : CONSTS.MARKET_API_NAME),
       title: "Market Data API",
       icon: "fa-lg fa fa-landmark",
-      active : this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME,['doc'])
+      active: false,
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: ["doc"],
     },
     {
       token: true,
-      url: environment.BASE_URL + (environment.environmentName == 'cdgkProd' ? CdgkProdConsts.PRICING_API_NAME : CONSTS.PRICING_API_NAME),
+      url:
+        environment.BASE_URL +
+        (environment.environmentName == "cdgkProd"
+          ? CdgkProdConsts.PRICING_API_NAME
+          : CONSTS.PRICING_API_NAME),
       title: "Pricing Data API",
       icon: "fa-lg fa fa-chart-line",
-      active : this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME,['doc'])
+      active: false,
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: ["doc"],
     },
     {
       token: true,
-      url: environment.BASE_URL + (environment.environmentName == 'cdgkProd' ? CdgkProdConsts.DEALS_API_NAME : CONSTS.DEALS_API_NAME),
+      url:
+        environment.BASE_URL +
+        (environment.environmentName == "cdgkProd"
+          ? CdgkProdConsts.DEALS_API_NAME
+          : CONSTS.DEALS_API_NAME),
       title: "Deals Data API",
       icon: "fa-lg fa fa-handshake",
-      active : this.claimVerifier.VerifiyWithArea(CONSTS.DEALS_PROJECT_NAME,['doc'])
+      active: false,
+      project: CONSTS.DEALS_PROJECT_NAME,
+      areas: ["doc"],
     },
     {
       token: true,
-      url: environment.BASE_URL + (environment.environmentName == 'cdgkProd' ? CdgkProdConsts.SECURITY_API_NAME : CONSTS.SECURITY_API_NAME),
+      url:
+        environment.BASE_URL +
+        (environment.environmentName == "cdgkProd"
+          ? CdgkProdConsts.SECURITY_API_NAME
+          : CONSTS.SECURITY_API_NAME),
       title: "Security API",
       icon: "fa-lg fa fa-user-shield",
-      active : this.claimVerifier.VerifiyWithArea(CONSTS.SECURITY_PROJECT_NAME,['doc'])
+      active: false,
+      project: CONSTS.SECURITY_PROJECT_NAME,
+      areas: ["doc"],
     },
     {
       token: true,
-      url: environment.BASE_URL + (environment.environmentName == 'cdgkProd' ? CdgkProdConsts.QR_API_NAME : CONSTS.QR_API_NAME),
+      url:
+        environment.BASE_URL +
+        (environment.environmentName == "cdgkProd"
+          ? CdgkProdConsts.QR_API_NAME
+          : CONSTS.QR_API_NAME),
       title: "Support API",
       icon: "fa-lg fa fa-question-circle",
-      active : this.claimVerifier.VerifiyWithArea(CONSTS.QR_PROJECT_NAME,['doc'])
+      active: false,
+      project: CONSTS.QR_PROJECT_NAME,
+      areas: ["doc"],
     },
   ];
 
@@ -92,42 +129,54 @@ export class HomeComponent implements OnInit {
       url: environment.BASE_URL + "/doctech/referenceData/index.html",
       title: "Referential Data Technical Documentation",
       icon: "fa-lg fa fa-file-invoice-dollar",
-      active : this.claimVerifier.VerifiyWithArea(CONSTS.REFERENTIAL_PROJECT_NAME,['doc'])
+      active: false,
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: ["doc"],
     },
     {
       token: false,
       url: environment.BASE_URL + "/doctech/MarketDataConnector/index.html",
       title: "Market Data Technical Documentation",
       icon: "fa-lg fa fa-landmark",
-      active : this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME,['doc'])
+      active: false,
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: ["doc"],
     },
     {
       token: false,
       url: environment.BASE_URL + "/doctech/PricingData/index.html",
       title: "Pricing Data Technical Documentation",
       icon: "fa-lg fa fa-chart-line",
-      active : this.claimVerifier.VerifiyWithArea(CONSTS.PRICING_PROJECT_NAME,['doc'])
+      active: false,
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: ["doc"],
     },
     {
       token: false,
       url: environment.BASE_URL + "/doctech/DealsData/index.html",
       title: "Deals Technical Documentation",
       icon: "fa-lg fa fa-handshake",
-      active : this.claimVerifier.VerifiyWithArea(CONSTS.DEALS_PROJECT_NAME,['doc'])
+      active: false,
+      project: CONSTS.DEALS_PROJECT_NAME,
+      areas: ["doc"],
     },
     {
       token: false,
       url: environment.BASE_URL + "/doctech/Security/index.html",
       title: "Security Technical Documentation",
       icon: "fa-lg fa fa-user-shield",
-      active : this.claimVerifier.VerifiyWithArea(CONSTS.SECURITY_PROJECT_NAME,['doc'])
+      active: false,
+      project: CONSTS.SECURITY_PROJECT_NAME,
+      areas: ["doc"],
     },
     {
       token: false,
       url: environment.BASE_URL + "/doctech/qr/index.html",
       title: "Support Technical API",
       icon: "fa-lg fa fa-question-circle",
-      active : this.claimVerifier.VerifiyWithArea(CONSTS.QR_PROJECT_NAME,['doc'])
+      active: false,
+      project: CONSTS.QR_PROJECT_NAME,
+      areas: ["doc"],
     },
   ];
 
@@ -136,6 +185,7 @@ export class HomeComponent implements OnInit {
   versionsCount: number = 0;
   documentsCount: number = 0;
 
+  errorMessage;
 
   constructor(
     private _sss: SidebarStateService,
@@ -146,13 +196,38 @@ export class HomeComponent implements OnInit {
     private _versionService: VersionService,
     private _documentService: DocumentService,
     private router: Router,
-    private claimVerifier : ClaimVerifier
+    private claimVerifier: ClaimVerifier,
+    private authService: AuthenticationService
   ) {
     this._sss.setIsNavDisabled(false);
   }
 
   ngOnInit() {
     this.count();
+    this.authService.currentUser.subscribe(
+      (user) => {
+        this.verifyMenus(user.claims);
+      },
+      (err) => {
+        this.errorMessage = "Error Loading Claims !";
+      }
+    );
+  }
+  verifyMenus(claims): void {
+    this.apis.forEach((menu) => {
+      menu.active = this.claimVerifier.VerifiyWithArea(
+        menu.project,
+        menu.areas,
+        claims
+      );
+    });
+    this.technicalDocs.forEach((menu) => {
+      menu.active = this.claimVerifier.VerifiyWithArea(
+        menu.project,
+        menu.areas,
+        claims
+      );
+    });
   }
   count() {
     this._categoryService.GetAll().subscribe((resultCategories) => {
@@ -162,38 +237,36 @@ export class HomeComponent implements OnInit {
       this.tagsCount = resutTags.length;
     });
 
-    this._versionService.GetAll().subscribe((resultVersions) =>{
+    this._versionService.GetAll().subscribe((resultVersions) => {
       this.versionsCount = resultVersions.length;
     });
 
-    this._documentService.GetAll().subscribe((resultDocuments) =>{
+    this._documentService.GetAll().subscribe((resultDocuments) => {
       this.documentsCount = resultDocuments.length;
     });
   }
 
-
-  gotToTags(){
-    this.router.navigate(['documentation/tags']);
+  gotToTags() {
+    this.router.navigate(["documentation/tags"]);
   }
 
-  gotToCategories(){
-    this.router.navigate(['documentation/categories']);
+  gotToCategories() {
+    this.router.navigate(["documentation/categories"]);
   }
 
-  gotToVersions(){
-    this.router.navigate(['documentation/version']);
+  gotToVersions() {
+    this.router.navigate(["documentation/version"]);
   }
 
-
-  gotToDocuments(){
-    this.router.navigate(['documentation/docs']);
+  gotToDocuments() {
+    this.router.navigate(["documentation/docs"]);
   }
   UserDoc(filename: string) {
     const dialogRef = this.dialog.open(PdfDialogComponent, {
       data: filename,
       width: "80%",
-      height : "90%"
+      height: "90%",
     });
-    dialogRef.afterClosed().subscribe((result) => { });
+    dialogRef.afterClosed().subscribe((result) => {});
   }
 }

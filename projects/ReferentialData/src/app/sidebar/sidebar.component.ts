@@ -3,6 +3,7 @@ import { BasicTypes } from "../basic/services/basic-factory";
 import { MenuNode } from "src/app/core/ui/models/tree.model";
 import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
 import { CONSTS } from "src/environments/environment.consts";
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
 
 @Component({
   selector: "app-sidebar",
@@ -13,8 +14,23 @@ import { CONSTS } from "src/environments/environment.consts";
     ></app-cmd-sidebar>
   `,
 })
-export class SidebarComponent {
-  constructor(private claimVerifier: ClaimVerifier) {}
+export class SidebarComponent implements OnInit {
+  errorMessage;
+  constructor(private claimVerifier: ClaimVerifier, private authService : AuthenticationService) {}
+  ngOnInit(): void {
+    this.authService.currentUser.subscribe(user => {
+      if(user != null){
+        this.verifyMenus(user.claims);
+      }
+    }, err => {
+      this.errorMessage = 'Error Loading Claims !';
+    })
+  }
+  verifyMenus(claims): void {
+    this.TREE_DATA.forEach((menu) => {
+      menu.active = this.claimVerifier.VerifiyWithArea(menu.project, menu.areas , claims);
+    });
+  }
   sidebar = "ref-data-sidebar";
   TREE_DATA: MenuNode[] = [
     {
@@ -22,45 +38,55 @@ export class SidebarComponent {
       route: "ref-data/home",
       icon: "dashboard",
       children: [],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.REFERENTIAL_PROJECT_NAME, null),
+      active: false,
       sidebar: this.sidebar,
       ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
     },
     {
       name: "Bonds",
       route: "ref-data/bonds",
       icon: "folder",
       children: [],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.REFERENTIAL_PROJECT_NAME, null),
+      active: false,
       sidebar: this.sidebar,
       ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
     },
     {
       name: "Equities",
       route: "ref-data/actions",
       icon: "attach_money",
       children: [],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.REFERENTIAL_PROJECT_NAME, null),
+      active: false,
       sidebar: this.sidebar,
       ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
     },
     {
       name: "Corporate Actions",
       route: "ref-data/ost",
       icon: "visibility",
       children: [],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.REFERENTIAL_PROJECT_NAME, null),
+      active: false,
       sidebar: this.sidebar,
       ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
     },
     {
       name: "Entities",
       route: "ref-data/tiers",
       icon: "people",
       children: [],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.REFERENTIAL_PROJECT_NAME, null),
+      active: false,
       sidebar: this.sidebar,
       ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
     },
     {
       name: "Conventions",
@@ -74,6 +100,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Frequencies",
@@ -82,6 +110,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Date Rollings",
@@ -90,6 +120,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Day Counts",
@@ -98,6 +130,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Day Types",
@@ -106,11 +140,15 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
       ],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.REFERENTIAL_PROJECT_NAME, null),
+      active: false,
       sidebar: this.sidebar,
       ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
     },
     {
       name: "Common",
@@ -124,6 +162,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Bond Sub Classes",
@@ -132,6 +172,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Forms",
@@ -140,6 +182,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Equity Classes",
@@ -148,6 +192,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Equity Types",
@@ -156,6 +202,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Countries",
@@ -164,6 +212,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Currencies",
@@ -172,6 +222,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Sectors",
@@ -180,6 +232,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Seniorities",
@@ -188,6 +242,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Indexations",
@@ -196,6 +252,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Modes",
@@ -204,6 +262,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Amortization Modes",
@@ -212,6 +272,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "CorpAction Types",
@@ -220,6 +282,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Swift Codes",
@@ -228,6 +292,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Option Styles",
@@ -236,6 +302,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Settlements",
@@ -244,6 +312,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Quotation Modes",
@@ -252,6 +322,8 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Stock Exchanges",
@@ -260,11 +332,15 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
       ],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.REFERENTIAL_PROJECT_NAME, null),
+      active: false,
       sidebar: this.sidebar,
       ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
     },
     {
       name: "Configuration",
@@ -278,11 +354,15 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["config"]
         },
       ],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.REFERENTIAL_PROJECT_NAME, ["config"]),
+      active: false,
       sidebar: this.sidebar,
       ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["config"]
     },
 
     {
@@ -294,62 +374,73 @@ export class SidebarComponent {
           name: "Default Values",
           route: "ref-data/configuration/default-values",
           icon: "keyboard_arrow_right",
-          active: this.claimVerifier.VerifiyWithArea(CONSTS.REFERENTIAL_PROJECT_NAME, ['administration']),
+          active: false,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["administration"]
+
         },
         {
           name: "Required Fields (CorpActions)",
           route: "ref-data/configuration/required-fields",
           icon: "keyboard_arrow_right",
-          active: this.claimVerifier.VerifiyWithArea(CONSTS.REFERENTIAL_PROJECT_NAME, ['administration']),
+          active: false,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["administration"]
         },
         {
           name: "Mock Data",
           route: "ref-data/seed",
           icon: "cloud_download",
           children: [],
-          active: this.claimVerifier.VerifiyWithArea(CONSTS.REFERENTIAL_PROJECT_NAME, ['seed']),
+          active: false,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["seed"]
         },
         {
           name: "Label Configuration",
           route: "ref-data/label-config",
           icon: "cloud_download",
           children: [],
-          active: this.claimVerifier.VerifiyWithArea(CONSTS.REFERENTIAL_PROJECT_NAME, ['administration']),
+          active: false,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["administration"]
         },
         {
           name: "Import Data",
           route: "ref-data/import",
           icon: "cloud_upload",
           children: [],
-          active: this.claimVerifier.VerifiyWithArea(CONSTS.REFERENTIAL_PROJECT_NAME, ['administration']),
+          active: false,
           sidebar: this.sidebar,
           ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["administration"]
         },
       ],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.REFERENTIAL_PROJECT_NAME, [
-        "administration",
-      ]),
+      active: false,
       sidebar: this.sidebar,
       ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["administration"]
     },
     {
       name: "System Dashboard",
       route: "ref-data/tech-dashboard",
       icon: "dns",
       children: [],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.REFERENTIAL_PROJECT_NAME, [
-        "administration",
-      ]),
+      active: false,
       sidebar: this.sidebar,
       ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["administration"]
     },
     {
       name: "FAQ",
@@ -359,6 +450,10 @@ export class SidebarComponent {
       active: true,
       sidebar: this.sidebar,
       ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
     },
   ];
+
+
 }

@@ -1,4 +1,5 @@
-import { Component } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
 import { MenuNode } from "src/app/core/ui/models/tree.model";
 import { CONSTS } from "src/environments/environment.consts";
@@ -6,7 +7,7 @@ import { BasicTypes } from "../basic/services/basic-factory.service";
 import {
   InternalCurveType,
   InternalEquityType,
-  InternalForexType
+  InternalForexType,
 } from "../common/enums.enum";
 
 @Component({
@@ -16,19 +17,46 @@ import {
       [dataSource]="TREE_DATA"
       title="Market Data"
     ></app-cmd-sidebar>
-  `
+  `,
 })
-export class SidebarComponent {
-  constructor(private claimVerifier : ClaimVerifier) {}
+export class SidebarComponent implements OnInit {
+  errorMessage;
+  constructor(
+    private claimVerifier: ClaimVerifier,
+    private authService: AuthenticationService
+  ) {}
+  ngOnInit(): void {
+    this.authService.currentUser.subscribe(
+      (user) => {
+        if (user != null) {
+          this.verifyMenus(user.claims);
+        }
+      },
+      (err) => {
+        this.errorMessage = "Error Loading Claims !";
+      }
+    );
+  }
+  verifyMenus(claims): void {
+    this.TREE_DATA.forEach((menu) => {
+      menu.active = this.claimVerifier.VerifiyWithArea(
+        menu.project,
+        menu.areas,
+        claims
+      );
+    });
+  }
   TREE_DATA: MenuNode[] = [
     {
       name: "Dashboard",
       route: "market-data/home",
       icon: "dashboard",
       children: [],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, null),
-      sidebar : "market-data-sidebar",
-      ext : false
+      active: false,
+      sidebar: "market-data-sidebar",
+      ext: false,
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Rates",
@@ -40,45 +68,57 @@ export class SidebarComponent {
           route: "market-data/rates/" + InternalCurveType.BondCurve,
           icon: "",
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Swap Curves",
           route: "market-data/rates/" + InternalCurveType.SwapCurve,
           icon: "",
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Currency Basis Curves",
           route: "market-data/rates/" + InternalCurveType.CurrencyBasisCurve,
           icon: "",
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Moroccan Curve",
           route: "market-data/rates/" + InternalCurveType.MoroccanBondCurve,
           icon: "",
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Fixings",
           route: "market-data/rates/" + InternalCurveType.Fixing,
           icon: "",
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
-        }
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: null,
+        },
       ],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, null),
-      sidebar : "market-data-sidebar",
-      ext : false
+      active: false,
+      sidebar: "market-data-sidebar",
+      ext: false,
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Equities",
@@ -90,21 +130,27 @@ export class SidebarComponent {
           route: "market-data/equities/" + InternalEquityType.Stock,
           icon: "",
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Indices",
           route: "market-data/equities/" + InternalEquityType.Index,
           icon: "",
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
-        }
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: null,
+        },
       ],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, null),
-      sidebar : "market-data-sidebar",
-      ext : false
+      active: false,
+      sidebar: "market-data-sidebar",
+      ext: false,
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Forex",
@@ -116,38 +162,48 @@ export class SidebarComponent {
           route: "market-data/forex/" + InternalForexType.Spot,
           icon: "",
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "BAM MAD Fixings",
           route: "market-data/forex/" + InternalForexType.BAMFixing,
           icon: "",
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Forwards",
           route: "market-data/forex/" + InternalForexType.Forward,
           icon: "",
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
-        }
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: null,
+        },
       ],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, null),
-      sidebar : "market-data-sidebar",
-      ext : false
+      active: false,
+      sidebar: "market-data-sidebar",
+      ext: false,
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Bonds",
       route: "market-data/bond",
       icon: "attach_money",
       children: [],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, null),
-      sidebar : "market-data-sidebar",
-      ext : false
+      active: false,
+      sidebar: "market-data-sidebar",
+      ext: false,
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Configuration",
@@ -160,24 +216,32 @@ export class SidebarComponent {
           icon: "schedule",
           children: [],
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
-        }, {
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: ["config"],
+        },
+        {
           name: "Field Mapping",
           route: "market-data/dss-fields",
           icon: "list",
           children: [],
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
-        }, {
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: ["config"],
+        },
+        {
           name: "Transaction Curve Source",
           route: "market-data/transaction-curve-source-api",
           icon: "cloud_download",
           children: [],
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: ["config"],
         },
         {
           name: "Label Configuration",
@@ -185,13 +249,17 @@ export class SidebarComponent {
           icon: "cloud_download",
           children: [],
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
-        }
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: ["config"],
+        },
       ],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, ['config']),
-      sidebar : "market-data-sidebar",
-      ext : false
+      active: false,
+      sidebar: "market-data-sidebar",
+      ext: false,
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: ["config"],
     },
     {
       name: "Configuration Rics",
@@ -204,8 +272,10 @@ export class SidebarComponent {
           icon: "",
           children: [],
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: ["config"],
         },
         {
           name: "Curves",
@@ -213,8 +283,10 @@ export class SidebarComponent {
           icon: "",
           children: [],
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: ["config"],
         },
         {
           name: "Fixings",
@@ -222,8 +294,10 @@ export class SidebarComponent {
           icon: "",
           children: [],
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: ["config"],
         },
         {
           name: "Forexes",
@@ -231,8 +305,10 @@ export class SidebarComponent {
           icon: "",
           children: [],
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: ["config"],
         },
         {
           name: "Equities",
@@ -240,13 +316,17 @@ export class SidebarComponent {
           icon: "",
           children: [],
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: ["config"],
         },
       ],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, ['config']),
-      sidebar : "market-data-sidebar",
-      ext : false
+      active: false,
+      sidebar: "market-data-sidebar",
+      ext: false,
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: ["config"],
     },
     {
       name: "Common",
@@ -259,8 +339,10 @@ export class SidebarComponent {
           icon: "",
           children: [],
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Countries",
@@ -268,8 +350,10 @@ export class SidebarComponent {
           icon: "",
           children: [],
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Currencies",
@@ -277,8 +361,10 @@ export class SidebarComponent {
           icon: "",
           children: [],
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Index Descriptions",
@@ -286,8 +372,10 @@ export class SidebarComponent {
           icon: "",
           children: [],
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Tenor Descriptions",
@@ -295,23 +383,28 @@ export class SidebarComponent {
           icon: "",
           children: [],
           active: true,
-          sidebar : "market-data-sidebar",
-          ext : false
+          sidebar: "market-data-sidebar",
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: null,
         },
       ],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, null),
-      sidebar : "market-data-sidebar",
-      ext : false
+      active: false,
+      sidebar: "market-data-sidebar",
+      ext: false,
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "FAQ",
       route: "market-data/help",
       icon: "help",
       children: [],
-      active: this.claimVerifier.VerifiyWithArea(CONSTS.MARKET_PROJECT_NAME, null),
-      sidebar : "market-data-sidebar",
-      ext : false
-    }
+      active: false,
+      sidebar: "market-data-sidebar",
+      ext: false,
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: null,
+    },
   ];
-
 }

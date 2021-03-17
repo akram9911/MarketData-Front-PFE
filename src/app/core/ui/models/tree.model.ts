@@ -6,6 +6,8 @@ export class MenuNode {
   children?: MenuNode[];
   active : boolean
   ext : boolean
+  project : string
+  areas : string[]
 }
 export interface FlatNode {
   expandable: boolean;

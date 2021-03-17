@@ -70,7 +70,7 @@ const routes: Routes = [
   {
     path: "my-profile",
     component: ProfileComponent,
-    canActivate: [AuthGuard, ClaimGuard],
+    canActivate: [AuthGuard],
     data: { project: "security", areas: [] },
   },
   {
