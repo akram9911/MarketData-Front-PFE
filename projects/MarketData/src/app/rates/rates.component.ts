@@ -161,6 +161,8 @@ export class RatesComponent extends BasicCRUDComponent {
   searchRicControl = new FormControl("");
   filteredRics;
 
+  tableExpanded = false
+
   constructor(
     private _route: ActivatedRoute,
     private _curveService: CurveService,

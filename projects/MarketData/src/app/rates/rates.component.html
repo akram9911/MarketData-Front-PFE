@@ -14,7 +14,7 @@
   <mat-toolbar class="head-banner-controls">
     <h3>
       {{ title }}
-      <span *ngIf="selectedCurve != CURVES.MoroccanBondCurve"
+      <span *ngIf="selectedCurve != CURVES.MoroccanBondCurve && searchRicControl.value.Description != null"
         >[{{ searchRicControl.value.Description }}]</span
       >
     </h3>
@@ -22,6 +22,15 @@
   </mat-toolbar>
   <div class="head-banner"></div>
   <div class="actions-banner">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Filter"
+      (click)="tableExpanded = !tableExpanded"
+    >
+      <mat-icon>open_in_full</mat-icon>
+    </button>
+    &nbsp;
     <button
       mat-fab
       class="add-button"
@@ -399,6 +408,7 @@
       class="ptf_table_hover"
       #exporter="matTableExporter"
       matSort
+      [ngClass]="{'expanded-table' : tableExpanded}"
     >
       <!-- hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}" -->
       <div class="ptf-loading-shade" *ngIf="isLoadingResults">

@@ -13,7 +13,7 @@
   </div>
   <mat-toolbar class="head-banner-controls">
     <h3>
-      {{ title }} <span>[{{ searchRicControl.value.Description }}]</span>
+      {{ title }} <span *ngIf="searchRicControl.value.Description != null">[{{ searchRicControl.value.Description }}]</span>
     </h3>
     <span class="spacer"></span>
   </mat-toolbar>
