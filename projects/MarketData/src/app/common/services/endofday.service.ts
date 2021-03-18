@@ -81,6 +81,69 @@ export class EndOfDayService extends ApiService<EndOfDay> {
     return super.getPagedList(Routes.api_endofday_prefix + "AllTime?"+params);
   }
 
+  public LastCreatedOn(
+    rics: string[],
+    tradeDateStart: Date,
+    tradeDateEnd: Date,
+    createdOnStart: Date,
+    createdOnEnd: Date,
+    maturityDateStart: Date,
+    maturityDateEnd: Date,
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<EndOfDay[]>> {
+    let params = `tradeDateStart=${this.formatDate(
+      tradeDateStart
+    )}&tradeDateEnd=${this.formatDate(
+      tradeDateEnd
+    )}&createdOnStart=${this.formatDate(
+      createdOnStart
+    )}&createdOnEnd=${this.formatDate(
+      createdOnEnd
+    )}&maturityDateStart=${this.formatDate(
+      maturityDateStart
+    )}&maturityDateEnd=${this.formatDate(
+      maturityDateEnd
+    )}&pageNo=${pageNo}&pageSize=${pageSize}`;
+
+    rics.forEach((ric, idx) => {
+      params += `&rics[${idx}]=${ric}`;
+    });
+
+    return super.getPagedList(Routes.api_endofday_prefix + "LastCreatedOn?"+params);
+  }
+
+  public LastCreatedOnByInstrument(
+    chainRics: string[],
+    tradeDateStart: Date,
+    tradeDateEnd: Date,
+    createdOnStart: Date,
+    createdOnEnd: Date,
+    maturityDateStart: Date,
+    maturityDateEnd: Date,
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<EndOfDay[]>> {
+    let params = new HttpParams()
+      .append("tradeDateStart", this.formatDate(tradeDateStart))
+      .append("tradeDateEnd", this.formatDate(tradeDateEnd))
+      .append("createdOnStart", this.formatDate(createdOnStart))
+      .append("createdOnEnd", this.formatDate(createdOnEnd))
+      .append("maturityDateStart", this.formatDate(maturityDateStart))
+      .append("maturityDateEnd", this.formatDate(maturityDateEnd))
+      .append("pageNo", String(pageNo))
+      .append("pageSize", String(pageSize));
+
+    return super.postPagedList(
+      Routes.api_endofday_prefix + "LastCreatedOn/InstrumentId",
+      chainRics,
+      params
+    );
+  }
+
+
+
+
   /*Download methods */
   public GetEndOfdayByInstrumentDownload(obj: any, filename: string) {
     return super.download(
@@ -93,6 +156,22 @@ export class EndOfDayService extends ApiService<EndOfDay> {
   public GetEndOfdayDownload(obj: any, filename: string) {
     return super.download(
       Routes.api_endofday_prefix + "AllTimeDownload",
+      filename,
+      obj
+    );
+  }
+
+  public LastCreatedOnDownload(obj: any, filename: string) {
+    return super.download(
+      Routes.api_endofday_prefix + "LastCreatedOnDownload",
+      filename,
+      obj
+    );
+  }
+
+  public LastCreatedOnByInstrumentDownload(obj: any, filename: string) {
+    return super.download(
+      Routes.api_endofday_prefix + "LastCreatedOnDownload/InstrumentId",
       filename,
       obj
     );

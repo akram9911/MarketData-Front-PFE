@@ -128,10 +128,10 @@ export class RateService {
             criteria.pageSize
           );
         } else {
-          return this._endofdayService.GetEndOfday(
+          return this._endofdayService.LastCreatedOnByInstrument(
             criteria.ChainRic,
-            moment().toDate(),
-            moment().add(1, "days").toDate(),
+            null,
+            null,
             null,
             null,
             null,
@@ -321,10 +321,10 @@ export class RateService {
             criteria.pageSize
           );
         } else {
-          return this._endofdayService.GetEndOfday(
+          return this._endofdayService.LastCreatedOnByInstrument(
             criteria.ChainRic,
-            moment().toDate(),
-            moment().add(1, "days").toDate(),
+            null,
+            null,
             null,
             null,
             null,
@@ -514,10 +514,10 @@ export class RateService {
             criteria.pageSize
           );
         } else {
-          return this._endofdayService.GetEndOfdayByInstrument(
+          return this._endofdayService.LastCreatedOnByInstrument(
             criteria.ChainRic,
-            moment().toDate(),
-            moment().add(1, "days").toDate(),
+            null,
+            null,
             null,
             null,
             null,

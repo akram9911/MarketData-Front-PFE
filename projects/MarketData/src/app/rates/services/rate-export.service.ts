@@ -43,7 +43,7 @@ export class RateExportService {
     if (isIntraDaySnapTimeInterval) {
       return this._intradayService.GetAllSnapIntraDayDownload(
         {
-          rics: [criteria.ChainRic],
+          rics: criteria.ChainRic,
           fieldsNameList,
           tradeDateStart: null,
           tradeDateEnd: null,
@@ -57,7 +57,7 @@ export class RateExportService {
     } else if (isEndOfDaySnapTimeInterval) {
       return this._endofdayService.GetEndOfdayDownload(
         {
-          rics: [criteria.ChainRic],
+          rics: criteria.ChainRic,
           fieldsNameList,
           tradeDateStart: null,
           tradeDateEnd: null,
@@ -77,7 +77,7 @@ export class RateExportService {
         if (snapTime != null) {
           return this._endofdayService.GetEndOfdayDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: this.formatDate(
                 criteria.TradeDate || criteria.TradeDateStart
@@ -97,7 +97,7 @@ export class RateExportService {
         } else if (criteria.DssSnapTime != null) {
           return this._endofdayService.GetEndOfdayDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: this.formatDate(
                 criteria.TradeDate || criteria.TradeDateStart
@@ -120,7 +120,7 @@ export class RateExportService {
         } else {
           return this._endofdayService.GetEndOfdayDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: this.formatDate(
                 criteria.TradeDate || criteria.TradeDateStart
@@ -140,7 +140,7 @@ export class RateExportService {
         if (snapTime != null) {
           return this._endofdayService.GetEndOfdayDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: null,
               tradeDateEnd: null,
@@ -156,7 +156,7 @@ export class RateExportService {
         } else if (criteria.DssSnapTime != null) {
           return this._endofdayService.GetEndOfdayDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: null,
               tradeDateEnd: null,
@@ -173,12 +173,12 @@ export class RateExportService {
             filename
           );
         } else {
-          return this._endofdayService.GetEndOfdayDownload(
+          return this._endofdayService.LastCreatedOnByInstrumentDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
-              tradeDateStart: this.formatDate(moment().toDate()),
-              tradeDateEnd: this.formatDate(moment().add(1, "days").toDate()),
+              tradeDateStart: null,
+              tradeDateEnd: null,
               createdOnStart: null,
               createdOnEnd: null,
               maturityDateStart: null,
@@ -194,7 +194,7 @@ export class RateExportService {
         if (snapTime != null) {
           return this._intradayService.GetAllSnapIntraDayDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: this.formatDate(
                 criteria.TradeDate || criteria.TradeDateStart
@@ -214,7 +214,7 @@ export class RateExportService {
         } else if (criteria.DssSnapTime != null) {
           return this._intradayService.GetAllSnapIntraDayDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: this.formatDate(
                 criteria.TradeDate || criteria.TradeDateStart
@@ -234,7 +234,7 @@ export class RateExportService {
         } else {
           return this._intradayService.GetAllSnapIntraDayDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: this.formatDate(
                 criteria.TradeDate || criteria.TradeDateStart
@@ -254,7 +254,7 @@ export class RateExportService {
         if (snapTime != null) {
           return this._intradayService.GetFirstSnapIntraDayDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               snapTimeStart: this.formatDate(
                 moment(snapTime, "dd-MM-yyyy").toDate()
@@ -266,7 +266,7 @@ export class RateExportService {
         } else if (criteria.DssSnapTime != null) {
           return this._intradayService.GetLastSnapIntraDayDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               snapTimeStart: this.formatDate(criteria.DssSnapTime),
               snapTimeEnd: this.formatDate(
@@ -281,7 +281,7 @@ export class RateExportService {
         } else {
           return this._intradayService.GetLastSnapIntraDayDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               snapTimeStart: null,
               snapTimeEnd: null,
@@ -438,12 +438,12 @@ export class RateExportService {
             filename
           );
         } else {
-          return this._endofdayService.GetEndOfdayDownload(
+          return this._endofdayService.LastCreatedOnByInstrumentDownload(
             {
               rics: criteria.ChainRic,
               fieldsNameList,
-              tradeDateStart: this.formatDate(moment().toDate()),
-              tradeDateEnd: this.formatDate(moment().add(1, "days").toDate()),
+              tradeDateStart: null,
+              tradeDateEnd: null,
               createdOnStart: null,
               createdOnEnd: null,
               maturityDateStart: null,
@@ -573,7 +573,7 @@ export class RateExportService {
     if (isIntraDaySnapTimeInterval) {
       return this._intradayService.GetIntraDayByInstrumentDownload(
         {
-          rics: [criteria.ChainRic],
+          rics: criteria.ChainRic,
           fieldsNameList,
           tradeDateStart: null,
           tradeDateEnd: null,
@@ -587,7 +587,7 @@ export class RateExportService {
     } else if (isEndOfDaySnapTimeInterval) {
       return this._endofdayService.GetEndOfdayByInstrumentDownload(
         {
-          rics: [criteria.ChainRic],
+          rics: criteria.ChainRic,
           fieldsNameList,
           tradeDateStart: null,
           tradeDateEnd: null,
@@ -606,7 +606,7 @@ export class RateExportService {
         if (snapTime != null) {
           return this._endofdayService.GetEndOfdayByInstrumentDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: this.formatDate(
                 criteria.TradeDate || criteria.TradeDateStart
@@ -626,7 +626,7 @@ export class RateExportService {
         } else if (criteria.DssSnapTime != null) {
           return this._endofdayService.GetEndOfdayByInstrumentDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: this.formatDate(
                 criteria.TradeDate || criteria.TradeDateStart
@@ -649,7 +649,7 @@ export class RateExportService {
         } else {
           return this._endofdayService.GetEndOfdayByInstrumentDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: this.formatDate(
                 criteria.TradeDate || criteria.TradeDateStart
@@ -669,7 +669,7 @@ export class RateExportService {
         if (snapTime != null) {
           return this._endofdayService.GetEndOfdayByInstrumentDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: null,
               tradeDateEnd: null,
@@ -685,7 +685,7 @@ export class RateExportService {
         } else if (criteria.DssSnapTime != null) {
           return this._endofdayService.GetEndOfdayByInstrumentDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: null,
               tradeDateEnd: null,
@@ -702,12 +702,12 @@ export class RateExportService {
             filename
           );
         } else {
-          return this._endofdayService.GetEndOfdayByInstrumentDownload(
+          return this._endofdayService.LastCreatedOnByInstrumentDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
-              tradeDateStart: this.formatDate(moment().toDate()),
-              tradeDateEnd: this.formatDate(moment().add(1, "days").toDate()),
+              tradeDateStart: null,
+              tradeDateEnd: null,
               createdOnStart: null,
               createdOnEnd: null,
               maturityDateStart: null,
@@ -722,7 +722,7 @@ export class RateExportService {
         if (snapTime != null) {
           return this._intradayService.GetIntraDayByInstrumentDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: this.formatDate(
                 criteria.TradeDate || criteria.TradeDateStart
@@ -740,7 +740,7 @@ export class RateExportService {
         } else if (criteria.DssSnapTime != null) {
           return this._intradayService.GetIntraDayByInstrumentDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: this.formatDate(
                 criteria.TradeDate || criteria.TradeDateStart
@@ -763,7 +763,7 @@ export class RateExportService {
         } else {
           return this._intradayService.GetIntraDayByInstrumentDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: this.formatDate(
                 criteria.TradeDate || criteria.TradeDateStart
@@ -783,7 +783,7 @@ export class RateExportService {
         if (snapTime != null) {
           return this._intradayService.GetIntraDayByInstrumentDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: null,
               tradeDateEnd: null,
@@ -799,7 +799,7 @@ export class RateExportService {
         } else if (criteria.DssSnapTime != null) {
           return this._intradayService.GetIntraDayByInstrumentDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               tradeDateStart: null,
               tradeDateEnd: null,
@@ -818,7 +818,7 @@ export class RateExportService {
         } else {
           return this._intradayService.GetLastSnapIntraDayByInstrumentDownload(
             {
-              rics: [criteria.ChainRic],
+              rics: criteria.ChainRic,
               fieldsNameList,
               SnapDateStart: null,
               SnapDateEnd: null,

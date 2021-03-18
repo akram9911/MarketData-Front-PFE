@@ -166,7 +166,7 @@ export class HomeComponent extends TerminateComponent implements OnInit {
   AuditBond(element: Bond) {
     const dialogRef = this.dialog.open(AuditComponent, {
       data: element,
-      width: "60%",
+      width: "80%",
       height : "80%"
     });
 
@@ -222,6 +222,8 @@ export class HomeComponent extends TerminateComponent implements OnInit {
         element: element,
       },
       width: "60%",
+      height : "80%"
+
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -239,6 +241,8 @@ export class HomeComponent extends TerminateComponent implements OnInit {
     const dialogRef = this.dialog.open(ActionAuditComponent, {
       data: element,
       width: "80%",
+      height : "80%"
+
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -258,6 +262,8 @@ export class HomeComponent extends TerminateComponent implements OnInit {
         element: element,
       },
       width: "80%",
+      height : "80%"
+
     });
 
     dialogRef.afterClosed().subscribe((result) => {
