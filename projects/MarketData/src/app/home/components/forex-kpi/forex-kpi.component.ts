@@ -2,6 +2,7 @@ import { IntraDay } from "./../../../common/models/intraday.model";
 import { RateService } from "projects/MarketData/src/app/rates/services/rate.service";
 import { Component, Input, OnInit } from "@angular/core";
 import { CurveSearchCriteria } from "../../../rates/models/search/curve-criteria.model";
+import { IntradayService } from "../../../common/services/intraday.service";
 
 @Component({
   selector: "app-forex-kpi",
@@ -16,7 +17,7 @@ export class ForexKpiComponent implements OnInit {
   errors;
   loading = false
 
-  constructor(private _rateService: RateService) {}
+  constructor(private intradayService: IntradayService) {}
 
   ngOnInit(): void {
     this.criteria = new CurveSearchCriteria();
@@ -30,9 +31,9 @@ export class ForexKpiComponent implements OnInit {
       this.criteria.InstrumentTemplate = "IntraDay";
       this.criteria.pageNo = 1;
       this.criteria.pageSize = 1;
-      this._rateService.GetFixingsCurves(this.criteria).subscribe(
+      this.intradayService.GetLastSnapIntraDayOne(this.criteria.ChainRic[0],null,null).subscribe(
         (res) => {
-          this.result = res.body[0];
+          this.result = res;
           this.variance = (this.result.MidPrice - this.result.PreviousClosePrice)/ this.result.PreviousClosePrice
           this.loading = false
         },

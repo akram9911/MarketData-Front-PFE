@@ -115,21 +115,13 @@ export class IntradayService extends ApiService<IntraDay> {
   public GetLastSnapIntraDayOne(
     ric: string,
     snapTimeStart: Date,
-    snapTimeEnd: Date,
-    pageNo: number,
-    pageSize: number
+    snapTimeEnd: Date
   ): Observable<IntraDay> {
     let params = `?snapTimeStart=${this.formatDate(
       snapTimeStart
-    )}&snapTimeEnd=${this.formatDate(snapTimeEnd)}&pageNo=${String(
-      pageNo
-    )}&pageSize=${String(pageSize)}&ric=${ric}`;
-
-    return this.http.get<IntraDay>(
-      "http://151.106.35.191/ModelCommunTest/marketdataconnector/api/v1/" +
-        Routes.api_intradays_prefix +
-        "LastSnapTime" +
-        params
+    )}&snapTimeEnd=${this.formatDate(snapTimeEnd)}&ric=${ric}`;
+    return super.get(
+      Routes.api_intradays_prefix + "LastSnapTime" + params
     );
   }
 
