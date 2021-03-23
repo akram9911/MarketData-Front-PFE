@@ -9,6 +9,18 @@
     <span class="spacer"></span>
   </mat-toolbar>
   <div class="head-banner"></div>
+  <div class="actions-banner">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Bond Price Evolution"
+      (click)="navigateToEvolution()"
+    >
+      <i class="fas fa-chart-line"></i>
+    </button>
+
+    &nbsp;
+  </div>
   <mat-accordion>
     <mat-expansion-panel
       [(expanded)]="expanded"
@@ -84,7 +96,7 @@
             color="primary"
             (click)="getPrices()"
           >
-            <i class="fas fa-chart-line"></i> Price
+            <i class="fas fa-dollar-sign"></i> Price
           </button>
         </div>
       </div>

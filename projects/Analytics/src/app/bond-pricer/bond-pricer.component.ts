@@ -1,5 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { MatTableDataSource } from "@angular/material";
+import { Router } from "@angular/router";
 import { BondCashFlows } from "projects/ReferentialData/src/app/bonds/models/bond-cashflow.model";
 import { Bond } from "projects/ReferentialData/src/app/bonds/models/bond.model";
 import { BondService } from "projects/ReferentialData/src/app/bonds/services/bond.service";
@@ -65,7 +66,8 @@ export class BondPricerComponent implements OnInit {
   constructor(
     private bondService: BondService,
     private pricingService: PricerService,
-    private sss: SidebarStateService
+    private sss: SidebarStateService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -164,7 +166,7 @@ export class BondPricerComponent implements OnInit {
 
   generateGraphData(data, time) {
     let sensibilitiesData = [];
-    if(data.length > 0){
+    if (data.length > 0) {
       data.forEach((item) => {
         sensibilitiesData.push({
           name: item.Tenor,
@@ -209,4 +211,15 @@ export class BondPricerComponent implements OnInit {
   };
 
   xtickformat = GraphHelpers.xTickDateFormat;
+
+  navigateToEvolution(): void {
+    this.router.navigate([
+      {
+        outlets: {
+          sidebar: "analytics-sidebar",
+          primary: "analytics/bond-price-evolution",
+        },
+      },
+    ]);
+  }
 }

@@ -34,17 +34,7 @@ export class SidebarComponent implements OnInit {
           project: CONSTS.QUANTHUB_PROJECT_NAME,
           areas: null,
         },
-        {
-          name: "Bond Price Evolution",
-          route: "analytics/bond-price-evolution",
-          icon: "corporate_fare",
-          children: [],
-          active: true,
-          sidebar: this.sidebar,
-          ext: false,
-          project: CONSTS.QUANTHUB_PROJECT_NAME,
-          areas: null,
-        },
+
         {
           name: "Swap Pricer",
           route: "analytics/swap-pricer",

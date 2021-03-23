@@ -1,4 +1,5 @@
 import { Component, OnInit } from "@angular/core";
+import { Router } from "@angular/router";
 import { BondCashFlows } from "projects/ReferentialData/src/app/bonds/models/bond-cashflow.model";
 import { Bond } from "projects/ReferentialData/src/app/bonds/models/bond.model";
 import { BondService } from "projects/ReferentialData/src/app/bonds/services/bond.service";
@@ -61,7 +62,8 @@ export class BondPriceEvolutionComponent implements OnInit {
   constructor(
     private bondService: BondService,
     private pricingService: PricerService,
-    private sss: SidebarStateService
+    private sss: SidebarStateService,
+    private router : Router
   ) {}
 
   ngOnInit(): void {
@@ -175,4 +177,15 @@ export class BondPriceEvolutionComponent implements OnInit {
   series: any[] = [];
 
   xtickformat = GraphHelpers.xTickDateFormat;
+
+  navigateToPrice() : void{
+    this.router.navigate([
+      {
+        outlets: {
+          sidebar: "analytics-sidebar",
+          primary: "analytics/bond-pricer",
+        },
+      },
+    ]);
+  }
 }
