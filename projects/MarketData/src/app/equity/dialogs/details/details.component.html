@@ -87,9 +87,17 @@
       <td><b>Close Price</b></td>
       <td>{{ selectedEntity?.ClosePrice | number: ".8" }}</td>
     </tr>
+    <tr *ngIf="data.instrumentTemplate == 'EndOfDay'">
+      <td><b>Last Updated Close Price</b></td>
+      <td>{{ selectedEntity?.LastUpdatedClosePrice | number: ".8" }}</td>
+    </tr>
     <tr>
       <td><b>Trade Date</b></td>
       <td>{{ selectedEntity?.TradeDate | date: "dd/MM/yyyy" }}</td>
+    </tr>
+    <tr *ngIf="data.instrumentTemplate == 'EndOfDay'">
+      <td><b>Last Updated Close Price Date</b></td>
+      <td>{{ selectedEntity?.LastUpdatedClosePriceDate | date: "dd/MM/yyyy" }}</td>
     </tr>
     <tr *ngIf="data.instrumentTemplate == 'IntraDay'">
       <td><b>Dss Snap Time</b></td>

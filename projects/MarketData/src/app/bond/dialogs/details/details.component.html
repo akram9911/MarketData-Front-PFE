@@ -83,6 +83,22 @@
       <td><b>Previous Close Price</b></td>
       <td>{{ selectedEntity?.PreviousClosePrice | number: ".8" }}</td>
     </tr>
+    <tr *ngIf="data.instrumentTemplate == 'IntraDay'">
+      <td><b>Basis Point Value</b></td>
+      <td>{{ selectedEntity?.BasisPointValue | number: ".8" }}</td>
+    </tr>
+    <tr *ngIf="data.instrumentTemplate == 'IntraDay'">
+      <td><b>Duration</b></td>
+      <td>{{ selectedEntity?.Duration | number: ".8" }}</td>
+    </tr>
+    <tr *ngIf="data.instrumentTemplate == 'IntraDay'">
+      <td><b>Modified Duration</b></td>
+      <td>{{ selectedEntity?.ModifiedDuration | number: ".8" }}</td>
+    </tr>
+    <tr>
+      <td><b>Accrued Interest</b></td>
+      <td>{{ selectedEntity?.AccruedInterest | number: ".8" }}</td>
+    </tr>
     <tr>
       <td><b>Trade Date</b></td>
       <td>{{ selectedEntity?.TradeDate | date: "dd/MM/yyyy" }}</td>

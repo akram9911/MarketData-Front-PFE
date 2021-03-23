@@ -30,4 +30,6 @@ export class EndOfDay implements IModel {
   InstrumentID: string;
   Volume: number;
   AccruedInterest: number;
+  LastUpdatedClosePrice: number;
+  LastUpdatedClosePriceDate: Date;
 }
