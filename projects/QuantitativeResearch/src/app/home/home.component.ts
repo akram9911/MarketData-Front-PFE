@@ -83,7 +83,6 @@ export class HomeComponent implements OnInit {
           x.Datas.forEach(d => {
 
             if ( d.Key === Strings.Role && d.Value === Strings.Admin ) {
-              console.log("Found")
               this.Role=  'Admin'
             }
           })

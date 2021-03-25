@@ -10,13 +10,33 @@ const routes: Routes = [
 
   {
     path: "solutions/deal-checker",
-    component: DealCheckComponent,
     canActivate: [AuthGuard],
+    children : [
+      {
+        path : '',
+        component : DealCheckComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
 
   {
     path: "solutions/home",
-    component: HomeComponent,
+    children : [
+      {
+        path : '',
+        component : HomeComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
     path: "solutions-sidebar",

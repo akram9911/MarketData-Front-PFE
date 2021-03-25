@@ -159,7 +159,7 @@ export class SidebarComponent implements OnInit {
           project: CONSTS.QR_PROJECT_NAME,
           areas: null,
         },
-        ,
+
         {
           name: "Attachments",
           route: ROUTING_PREFIX + "Attachments",
@@ -235,6 +235,7 @@ export class SidebarComponent implements OnInit {
             ).active = false;
           }
         }
+
       },
       (err) => {
         this.errorMessage = "Error Loading Claims !";

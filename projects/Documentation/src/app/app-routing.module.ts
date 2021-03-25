@@ -17,8 +17,18 @@ import { CONSTS } from "src/environments/environment.consts";
 const routes: Routes = [
   {
     path: "documentation",
-    component: HomeComponent,
     canActivate: [AuthGuard],
+    children : [
+      {
+        path : '',
+        component : HomeComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
     path: "documentation-sidebar",
@@ -28,62 +38,113 @@ const routes: Routes = [
   },
   {
     path: "documentation/docs",
-    component: ClientDocumentationComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
-  },
-  {
-    path: "documentation",
-    component: HomeComponent,
-    canActivate: [AuthGuard]
+    children : [
+      {
+        path : '',
+        component : ClientDocumentationComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
     path: "documentation/categories",
-    component: DocumentationCategoriesComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
+    children : [
+      {
+        path : '',
+        component : DocumentationCategoriesComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
+
   },
   {
     path: "documentation/tags",
-    component: DocumentationTagsComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
+    children : [
+      {
+        path : '',
+        component : DocumentationTagsComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
     path: "documentation/version",
-    component: DocumentationVersionComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
+    children : [
+      {
+        path : '',
+        component : DocumentationVersionComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
     path: "documentation/addDocument",
-    component: AddComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard],
+    children : [
+      {
+        path : '',
+        component : AddComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
     path: "documentation/editDocument/:id",
-    component: EditComponent,
+    children : [
+      {
+        path : '',
+        component : EditComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ],
     canActivate: [AuthGuard]
   },
   {
     path: "documentation/detailsDocument/:id",
-    component: DetailsComponent,
-    canActivate: [AuthGuard]
-  },
-  {
-    path: "documentation/addDocument",
-    component: AddComponent,
-    canActivate: [AuthGuard]
-  },
-  {
-    path: "documentation/editDocument/:id",
-    component: EditComponent,
-    canActivate: [AuthGuard]
-  },
-  {
-    path: "documentation/detailsDocument/:id",
-    component: DetailsComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard],
+    children : [
+      {
+        path : '',
+        component : DetailsComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
 ];
 

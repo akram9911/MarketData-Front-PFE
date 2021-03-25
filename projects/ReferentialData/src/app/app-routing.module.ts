@@ -30,13 +30,33 @@ const routes: Routes = [
   },
   {
     path: "ref-data/home",
-    component: HomeComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.REFERENTIAL_PROJECT_NAME, areas: [] },
+    children : [
+      {
+        path : '',
+        component : HomeComponent,
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
     path: "ref-data/bonds",
-    component: BondsComponent,
+    children : [
+      {
+        path : '',
+        component : BondsComponent,
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ],
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.REFERENTIAL_PROJECT_NAME,
@@ -51,7 +71,17 @@ const routes: Routes = [
   },
   {
     path: "ref-data/actions",
-    component: ActionsComponent,
+    children : [
+      {
+        path : '',
+        component : ActionsComponent,
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ],
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.REFERENTIAL_PROJECT_NAME,
@@ -66,7 +96,17 @@ const routes: Routes = [
   },
   {
     path: "ref-data/ost",
-    component: CorporateActionComponent,
+    children : [
+      {
+        path : '',
+        component : CorporateActionComponent,
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ],
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.REFERENTIAL_PROJECT_NAME,
@@ -81,13 +121,33 @@ const routes: Routes = [
   },
   {
     path: "ref-data/tiers",
-    component: EntitiesComponent,
+    children : [
+      {
+        path : '',
+        component : EntitiesComponent,
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ],
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.REFERENTIAL_PROJECT_NAME, areas: [] },
   },
   {
     path: "ref-data/configuration/default-values",
-    component: DefaultValuesComponent,
+    children : [
+      {
+        path : '',
+        component : DefaultValuesComponent,
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ],
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.REFERENTIAL_PROJECT_NAME,
@@ -101,7 +161,17 @@ const routes: Routes = [
   },
   {
     path: "ref-data/configuration/holidays-rule",
-    component: HolidaysRuleComponent,
+    children : [
+      {
+        path : '',
+        component : HolidaysRuleComponent,
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ],
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.REFERENTIAL_PROJECT_NAME,
@@ -115,7 +185,17 @@ const routes: Routes = [
   },
   {
     path: "ref-data/configuration/required-fields",
-    component: RequiredFieldsComponent,
+    children : [
+      {
+        path : '',
+        component : RequiredFieldsComponent,
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ],
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.REFERENTIAL_PROJECT_NAME,
@@ -129,7 +209,17 @@ const routes: Routes = [
   },
   {
     path: "ref-data/basic/:type",
-    component: BasicComponent,
+    children : [
+      {
+        path : '',
+        component : BasicComponent,
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ],
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.REFERENTIAL_PROJECT_NAME,
@@ -139,7 +229,17 @@ const routes: Routes = [
   },
   {
     path: "ref-data/import",
-    component: ImportComponent,
+    children : [
+      {
+        path : '',
+        component : ImportComponent,
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ],
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.REFERENTIAL_PROJECT_NAME,
@@ -148,13 +248,33 @@ const routes: Routes = [
   },
   {
     path: "ref-data/seed",
-    component: SeedComponent,
+    children : [
+      {
+        path : '',
+        component : SeedComponent,
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ],
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.REFERENTIAL_PROJECT_NAME, areas: ["seed"] },
   },
   {
     path: "ref-data/tech-dashboard",
-    component: TechnicalDashboardComponent,
+    children : [
+      {
+        path : '',
+        component : TechnicalDashboardComponent,
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ],
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.REFERENTIAL_PROJECT_NAME,
@@ -163,7 +283,17 @@ const routes: Routes = [
   },
   {
     path: "ref-data/label-config",
-    component: LabelConfigComponent,
+    children : [
+      {
+        path : '',
+        component : LabelConfigComponent,
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ],
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       path: environment.REFERENTIAL_API_URL + "/Configs",
@@ -174,7 +304,17 @@ const routes: Routes = [
   },
   {
     path: "ref-data/help",
-    component: HelpComponent,
+    children : [
+      {
+        path : '',
+        component : HelpComponent,
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ],
     canActivate: [AuthGuard],
   },
 ];

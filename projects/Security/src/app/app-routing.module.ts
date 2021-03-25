@@ -17,9 +17,19 @@ import { DeploymentEnvironmentComponent } from "./deployment-environment/deploym
 const routes: Routes = [
   {
     path: "security/home",
-    component: HomeComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
+    children : [
+      {
+        path : '',
+        component : HomeComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
     path: "security-sidebar",
@@ -29,39 +39,99 @@ const routes: Routes = [
   },
   {
     path: "security/users",
-    component: UsersComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
+    children : [
+      {
+        path : '',
+        component : UsersComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
     path: "security/envs",
-    component: DeploymentEnvironmentComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
+    children : [
+      {
+        path : '',
+        component : DeploymentEnvironmentComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
     path: "security/addins",
-    component: AddinsComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
+    children : [
+      {
+        path : '',
+        component : AddinsComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
     path: "security/claims/:category",
-    component: ClaimsComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
+    children : [
+      {
+        path : '',
+        component : ClaimsComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
     path: "security/roles",
-    component: RolesComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
+    children : [
+      {
+        path : '',
+        component : RolesComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
     path: "security/security-claims",
-    component: SecurityClaimsComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
+    children : [
+      {
+        path : '',
+        component : SecurityClaimsComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
     path: "security/confirm-email/:user/:token",
@@ -69,9 +139,19 @@ const routes: Routes = [
   },
   {
     path: "my-profile",
-    component: ProfileComponent,
     canActivate: [AuthGuard],
     data: { project: "security", areas: [] },
+    children : [
+      {
+        path : '',
+        component : ProfileComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
     path: "security/reset-password",

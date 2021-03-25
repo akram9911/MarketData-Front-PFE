@@ -29,9 +29,19 @@ import { CONSTS } from "src/environments/environment.consts";
 const routes: Routes = [
   {
     path: "market-data/home",
-    component: HomeComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.MARKET_PROJECT_NAME, areas: [] },
+    children: [
+      {
+        path: "",
+        component: HomeComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "market-data-sidebar",
@@ -39,13 +49,22 @@ const routes: Routes = [
   },
   {
     path: "market-data/configuration",
-    component: ConfigurationComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: CONSTS.MARKET_PROJECT_NAME, areas: ['config'] },
+    data: { project: CONSTS.MARKET_PROJECT_NAME, areas: ["config"] },
+    children: [
+      {
+        path: "",
+        component: ConfigurationComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "market-data/rates/:curveType",
-    component: RatesComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.MARKET_PROJECT_NAME,
@@ -55,10 +74,20 @@ const routes: Routes = [
     resolve: {
       labels: LabelResolverService,
     },
+    children: [
+      {
+        path: "",
+        component: RatesComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "market-data/equities/:type",
-    component: EquityComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.MARKET_PROJECT_NAME,
@@ -68,10 +97,20 @@ const routes: Routes = [
     resolve: {
       labels: LabelResolverService,
     },
+    children: [
+      {
+        path: "",
+        component: EquityComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "market-data/forex/:type",
-    component: ForexComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.MARKET_PROJECT_NAME,
@@ -81,10 +120,20 @@ const routes: Routes = [
     resolve: {
       labels: LabelResolverService,
     },
+    children: [
+      {
+        path: "",
+        component: ForexComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "market-data/bond",
-    component: BondComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.MARKET_PROJECT_NAME,
@@ -94,133 +143,254 @@ const routes: Routes = [
     resolve: {
       labels: LabelResolverService,
     },
+    children: [
+      {
+        path: "",
+        component: BondComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "market-data/jobs",
-    component: JobsComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: CONSTS.MARKET_PROJECT_NAME, areas: ['config'] },
+    data: { project: CONSTS.MARKET_PROJECT_NAME, areas: ["config"] },
+    children: [
+      {
+        path: "",
+        component: JobsComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "market-data/dss-fields",
-    component: FieldMappingComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ['config'],
+      areas: ["config"],
       envurl: environment.MARKET_API_URL,
       entity: "DssFieldAudit",
     },
     resolve: {
       auditLabels: AuditLabelsResolver,
     },
+    children: [
+      {
+        path: "",
+        component: FieldMappingComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "market-data/transaction-curve-source-api",
-    component: TransactionCurveSourceApiComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ['config'],
+      areas: ["config"],
       envurl: environment.MARKET_API_URL,
       entity: "TransactionCurveAudit",
     },
     resolve: {
       auditLabels: AuditLabelsResolver,
     },
+    children: [
+      {
+        path: "",
+        component: TransactionCurveSourceApiComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "market-data/basic/:type",
-    component: BasicComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.MARKET_PROJECT_NAME, areas: [] },
+    children: [
+      {
+        path: "",
+        component: BasicComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "market-data/config-ric/bonds",
-    component: BondConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ['config'],
+      areas: ["config"],
       envurl: environment.MARKET_API_URL,
       entity: "BondAudit",
     },
     resolve: {
       auditLabels: AuditLabelsResolver,
     },
+    children: [
+      {
+        path: "",
+        component: BondConfigRicComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "market-data/config-ric/curves",
-    component: CurveConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ['config'],
+      areas: ["config"],
       envurl: environment.MARKET_API_URL,
       entity: "CurveAudit",
     },
     resolve: {
       auditLabels: AuditLabelsResolver,
     },
+    children: [
+      {
+        path: "",
+        component: CurveConfigRicComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "market-data/config-ric/fixings",
-    component: FixingConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ['config'],
+      areas: ["config"],
       envurl: environment.MARKET_API_URL,
       entity: "FixingAudit",
     },
     resolve: {
       auditLabels: AuditLabelsResolver,
     },
+    children: [
+      {
+        path: "",
+        component: FixingConfigRicComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "market-data/config-ric/forexes",
-    component: ForexConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ['config'],
+      areas: ["config"],
       envurl: environment.MARKET_API_URL,
       entity: "ForexAudit",
     },
     resolve: {
       auditLabels: AuditLabelsResolver,
     },
+    children: [
+      {
+        path: "",
+        component: ForexConfigRicComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "market-data/config-ric/equities",
-    component: EquityConfigRicComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ['config'],
+      areas: ["config"],
       envurl: environment.MARKET_API_URL,
       entity: "EquityAudit",
     },
     resolve: {
       auditLabels: AuditLabelsResolver,
     },
+    children: [
+      {
+        path: "",
+        component: EquityConfigRicComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "market-data/label-config",
-    component: LabelConfigComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       path: environment.MARKET_API_URL + "/Configs",
       modelPath: environment.MARKET_API_URL + "/BaseModels",
       project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ['config'],
+      areas: ["config"],
     },
+    children: [
+      {
+        path: "",
+        component: LabelConfigComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "market-data/help",
-    component: HelpComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.MARKET_PROJECT_NAME, areas: [] },
+    children: [
+      {
+        path: "",
+        component: HelpComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
 ];
 

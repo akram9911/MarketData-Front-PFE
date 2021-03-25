@@ -16,14 +16,7 @@ export class HeaderComponent implements OnInit {
 
   menus = [
     {
-      routerLink: [
-        {
-          outlets: {
-            sidebar: "data-sidebar",
-            primary: "data/home",
-          },
-        },
-      ],
+      routerLink: "/data/home",
       name: "Data",
       icon: "fas fa-database",
       childrenRoutes: [
@@ -44,14 +37,7 @@ export class HeaderComponent implements OnInit {
       active: false,
     },
     {
-      routerLink: [
-        {
-          outlets: {
-            sidebar: "analytics-sidebar",
-            primary: "analytics/home",
-          },
-        },
-      ],
+      routerLink: "/analytics/home",
       name: "Analytics",
       icon: "fas fa-cog",
       childrenRoutes: [
@@ -63,14 +49,7 @@ export class HeaderComponent implements OnInit {
       active: false,
     },
     {
-      routerLink: [
-        {
-          outlets: {
-            sidebar: "solutions-sidebar",
-            primary: "solutions/home",
-          },
-        },
-      ],
+      routerLink: "/solutions/home",
       name: "Solutions",
       icon: "fas fa-chart-line",
       childrenRoutes: [],
@@ -78,14 +57,7 @@ export class HeaderComponent implements OnInit {
       active: false,
     },
     {
-      routerLink: [
-        {
-          outlets: {
-            sidebar: "documentation-sidebar",
-            primary: "documentation",
-          },
-        },
-      ],
+      routerLink: "/documentation",
       name: "Documentation",
       icon: "fas fa-book",
       childrenRoutes: [],
@@ -93,14 +65,7 @@ export class HeaderComponent implements OnInit {
       active: true,
     },
     {
-      routerLink: [
-        {
-          outlets: {
-            sidebar: "security-sidebar",
-            primary: "security/home",
-          },
-        },
-      ],
+      routerLink: "/security/home",
       name: "Security",
       icon: "fas fa-user-lock",
       childrenRoutes: [],
@@ -108,14 +73,7 @@ export class HeaderComponent implements OnInit {
       active: false,
     },
     {
-      routerLink: [
-        {
-          outlets: {
-            sidebar: "support-sidebar",
-            primary: "support",
-          },
-        },
-      ],
+      routerLink: "/support",
       name: "Support",
       icon: "fas fa-info-circle",
       childrenRoutes: [],

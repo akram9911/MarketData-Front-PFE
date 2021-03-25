@@ -8,7 +8,17 @@ import { SidebarComponent } from "./sidebar/sidebar.component";
 const routes: Routes = [
   {
     path: "analytics/home",
-    component: HomeComponent,
+    children : [
+      {
+        path : '',
+        component : HomeComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
     path: "analytics/sidebar",
@@ -16,10 +26,30 @@ const routes: Routes = [
   }
   ,{
     path: "analytics/bond-pricer",
-    component: BondPricerComponent,
+    children : [
+      {
+        path : '',
+        component : BondPricerComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },{
     path: "analytics/bond-price-evolution",
-    component: BondPriceEvolutionComponent,
+    children : [
+      {
+        path : '',
+        component : BondPriceEvolutionComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
 ];
 

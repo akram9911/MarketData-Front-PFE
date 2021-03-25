@@ -12,7 +12,6 @@ import { SwapsComponent } from "./swaps/swaps.component";
 import { ReposComponent } from "./repos/repos.component";
 import { InterbankComponent } from "./interbank/interbank.component";
 import { JobsComponent } from "./jobs/jobs.component";
-import { DealsGuard } from "src/app/auth/_helpers/deals.guard";
 import { HelpComponent } from "./help/help.component";
 import { BasicComponent } from "./basic/basic.component";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
@@ -23,9 +22,19 @@ import { LabelResolverService } from "src/app/core/resolvers/label-resolver.serv
 const routes: Routes = [
   {
     path: "deals/home",
-    component: HomeComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [] },
+    children: [
+      {
+        path: "",
+        component: HomeComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "deals-sidebar",
@@ -33,100 +42,220 @@ const routes: Routes = [
   },
   {
     path: "deals/bonds",
-    component: BondsComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "deals", areas: [], envurl : environment.DEALS_API_URL },
+    data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
     resolve: {
-      labels: LabelResolverService
-    }
+      labels: LabelResolverService,
+    },
+    children: [
+      {
+        path: "",
+        component: BondsComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "deals/equity",
-    component: EquityComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "deals", areas: [] , envurl : environment.DEALS_API_URL},
+    data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
     resolve: {
-      labels: LabelResolverService
-    }
+      labels: LabelResolverService,
+    },
+    children: [
+      {
+        path: "",
+        component: EquityComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "deals/fxforwards",
-    component: FxforwardsComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "deals", areas: [] , envurl : environment.DEALS_API_URL},
+    data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
     resolve: {
-      labels: LabelResolverService
-    }
+      labels: LabelResolverService,
+    },
+    children: [
+      {
+        path: "",
+        component: FxforwardsComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "deals/fxspots",
-    component: FxspotsComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "deals", areas: [] , envurl : environment.DEALS_API_URL},
+    data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
     resolve: {
-      labels: LabelResolverService
-    }
+      labels: LabelResolverService,
+    },
+    children: [
+      {
+        path: "",
+        component: FxspotsComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "deals/swaps",
-    component: SwapsComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "deals", areas: [] , envurl : environment.DEALS_API_URL},
+    data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
     resolve: {
-      labels: LabelResolverService
-    }
+      labels: LabelResolverService,
+    },
+    children: [
+      {
+        path: "",
+        component: SwapsComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "deals/repos",
-    component: ReposComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "deals", areas: [] , envurl : environment.DEALS_API_URL},
+    data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
     resolve: {
-      labels: LabelResolverService
-    }
+      labels: LabelResolverService,
+    },
+    children: [
+      {
+        path: "",
+        component: ReposComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "deals/iams",
-    component: InterbankComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "deals", areas: [] , envurl : environment.DEALS_API_URL},
+    data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
     resolve: {
-      labels: LabelResolverService
-    }
+      labels: LabelResolverService,
+    },
+    children: [
+      {
+        path: "",
+        component: InterbankComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "deals/jobs",
-    component: JobsComponent,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "deals", areas: ['config'] },
+    data: { project: "deals", areas: ["config"] },
+    children: [
+      {
+        path: "",
+        component: JobsComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "deals/seed",
-    component: SeedComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: ["seed", "seedexport"] },
+    children: [
+      {
+        path: "",
+        component: SeedComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "deals/help",
-    component: HelpComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [] },
+    children: [
+      {
+        path: "",
+        component: HelpComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "deals/label-config",
-    component: LabelConfigComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       path: environment.DEALS_API_URL + "/Configs",
       modelPath: environment.DEALS_API_URL + "/BaseModels",
       project: "deals",
-      areas: ['config'],
+      areas: ["config"],
     },
+    children: [
+      {
+        path: "",
+        component: LabelConfigComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "deals/basic/:type",
-    component: BasicComponent,
     canActivate: [AuthGuard],
+    children: [
+      {
+        path: "",
+        component: BasicComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
 ];
 
