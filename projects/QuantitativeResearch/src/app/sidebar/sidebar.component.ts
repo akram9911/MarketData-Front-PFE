@@ -235,7 +235,6 @@ export class SidebarComponent implements OnInit {
             ).active = false;
           }
         }
-
       },
       (err) => {
         this.errorMessage = "Error Loading Claims !";
