@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 import { environment } from 'src/environments/environment';
 import { Observable } from 'rxjs';
-import * as Routes from '../../Common/routes'
+import * as Routes from '../../common/routes'
 import { AddinDto } from '../models/addin-dto.model';
 import { AffectedAddin } from '../models/affected-addin.model';
 import { EnvService } from 'src/app/core/services/settings/env.service';

@@ -2,8 +2,8 @@ import { Component, OnInit, Inject } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
 import { Faq } from '../../models/faq.model';
 import { FaqService } from '../../services/faq.service';
-import { ProjectTypeService } from '../../../project/services/projectType.service';
-import { ProjectType } from '../../../project/models/projectType.model';
+import { ProjectTypeService } from '../../../Project/services/projectType.service';
+import { ProjectType } from '../../../Project/models/projectType.model';
 @Component({
   selector: 'app-add',
   templateUrl: './add.component.html',

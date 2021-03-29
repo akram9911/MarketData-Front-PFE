@@ -10,12 +10,9 @@ import { RequestTypeService } from '../../../type-request/services/requestType.s
 import { RequestService } from '../../services/request.service';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
 import { Request } from '../../models/request.model';
-import { empty } from 'rxjs';
 import { RequestDto, Action } from '../../models/request-dto.model';
 import * as Strings from '../../../_helpers/helpers';
-import { ProjectType } from '../../../project/models/projectType.model';
-import { ProjectService } from '../../../category/services/project.service';
-import { ProjectTypeService } from '../../../project/services/projectType.service';
+import { ProjectType } from '../../../Project/models/projectType.model';
 import { TicketTypeService } from '../../../ticket-type/services/ticketType.service';
 import { TicketType } from '../../../ticket-type/models/ticketType.model';
 
@@ -116,7 +113,7 @@ export class EditComponent implements OnInit {
         let arr = new Uint8Array(reader.result as ArrayBuffer);
         for (let index = 0; index < arr.length; index++) {
           bytearr.push(arr[index])
-          
+
         }
         this.newAttachement.File = bytearr;
         this.r.Attachments.push(this.newAttachement);

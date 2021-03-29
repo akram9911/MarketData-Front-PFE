@@ -3,7 +3,7 @@ import { ApiService } from "src/app/core/services/api.service";
 import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { BASE_URL, environment } from "src/environments/environment";
-import * as Routes from "../../Common/routes";
+import * as Routes from "../../common/routes";
 import { Observable } from "rxjs";
 import { RegisterDto } from "../models/register-dto.model";
 import { SecurityClaim } from "../../security-claims/models/security-claim.model";

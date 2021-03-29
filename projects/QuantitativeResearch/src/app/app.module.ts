@@ -58,10 +58,10 @@ import { AddComponent  as ProjectAddComponent} from './category/dialogs/add/add.
 import { DeleteComponent as ProjectDeleteComponent} from './category/dialogs/delete/delete.component';
 import { EditComponent as ProjectEditComponent} from './category/dialogs/edit/edit.component';
 
-import { ProjectComponent } from './project/project.component';
-import { AddComponent  as ProjectTypeAddComponent} from './project/dialogs/add/add.component';
-import { EditComponent  as ProjectTypeEditComponent} from './project/dialogs/edit/edit.component';
-import { DeleteComponent  as ProjectTypeDeleteComponent} from './project/dialogs/delete/delete.component';
+import { ProjectComponent } from './Project/project.component';
+import { AddComponent  as ProjectTypeAddComponent} from './Project/dialogs/add/add.component';
+import { EditComponent  as ProjectTypeEditComponent} from './Project/dialogs/edit/edit.component';
+import { DeleteComponent  as ProjectTypeDeleteComponent} from './Project/dialogs/delete/delete.component';
 
 
 import { AttachmentComponent } from './attachment/attachments.component';

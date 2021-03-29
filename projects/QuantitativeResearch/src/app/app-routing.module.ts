@@ -5,7 +5,7 @@ import { EmergencyLevelComponent } from "./emergency-level/emergency-level.compo
 import { UsersComponent } from "./users/users.component";
 import { RequestComponent } from "./request/request.component";
 import { CategoryComponent } from "./category/category.component";
-import { ProjectComponent } from "./project/project.component";
+import { ProjectComponent } from "./Project/project.component";
 import { HelpComponent } from "./help/help.component";
 import { HomeComponent } from "./home/home.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";

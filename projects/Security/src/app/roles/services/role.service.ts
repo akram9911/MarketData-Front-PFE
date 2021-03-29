@@ -5,7 +5,7 @@ import { ApiService } from 'src/app/core/services/api.service';
 import { Role } from '../models/role.model';
 import { environment } from 'src/environments/environment';
 import { Observable } from 'rxjs';
-import * as Routes from '../../Common/routes'
+import * as Routes from '../../common/routes'
 import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
