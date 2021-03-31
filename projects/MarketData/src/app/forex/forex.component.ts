@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, ViewChild } from "@angular/core";
 import { CurveSearchCriteria } from "../rates/models/search/curve-criteria.model";
 import { SNAP_TIME_VALUES } from "../rates/rates.component";
 import {
@@ -27,6 +27,10 @@ import {
 import { RateExportService } from "../rates/services/rate-export.service";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { ChartComponent } from "ng-apexcharts";
+import { ChartOptions } from "src/app/apex/example/example.component";
+import * as moment from "moment";
+import * as ApexCharts from "apexcharts";
 
 export const SPOT_INTRADAY_COLUMNS = [
   "Ric",
@@ -98,6 +102,10 @@ export class ForexComponent extends BasicCRUDComponent {
   searchRicControl  = new FormControl("");;
   filteredRics;
 
+  //Apex props
+  @ViewChild("chart", {static: false}) chart: ChartComponent;
+  public chartOptions: Partial<ChartOptions>;
+
   constructor(
     private _route: ActivatedRoute,
     private _forexService: ForexConfigurationService,
@@ -113,6 +121,7 @@ export class ForexComponent extends BasicCRUDComponent {
     this.title = "Forex";
     this.criteria = new CurveSearchCriteria();
     this.expanded = true;
+
   }
 
   ngOnInit() {
@@ -126,6 +135,10 @@ export class ForexComponent extends BasicCRUDComponent {
       this.listData.data = [];
       this.isEmptyResults = false
       this.fillLists();
+
+
+
+
     });
   }
 
@@ -238,6 +251,7 @@ export class ForexComponent extends BasicCRUDComponent {
             response.body.sort((i1, i2) => (i1.ID > i2.ID ? 1 : -1))
           );
           this.updateLength(response.headers, this._rateService);
+          this.generateChartData(response.body)
           this.isLoadingResults = false;
         },
         (err) => {
@@ -247,6 +261,31 @@ export class ForexComponent extends BasicCRUDComponent {
         }
       );
     return event;
+  }
+
+  generateChartData(values : any[]) : void {
+    //[[Timestamp], [O, H, L, C]]
+    const chartdata  = values.map(x => {
+      return {x : moment(x.TradeDate).unix() , y : [x.OpenPrice, x.HighPrice, x.LowPrice, x.MidPrice]}
+    })
+    this.chartOptions = {
+      chart: {
+        height: 350,
+        type: "candlestick"
+      },
+      title: {
+        text: this.title + ' [' + this.searchRicControl.value.Description + ']'
+      },
+      series : [{
+        name : "Forex Data",
+       data : chartdata,
+     }]
+    };
+
+    const chart = new ApexCharts(document.querySelector("#chart"), this.chartOptions);
+chart.render();
+
+
   }
 
   transformCriteria(): CurveSearchCriteria {

@@ -35,11 +35,14 @@ import { DocumentationSharedModule } from 'projects/Documentation/src/app/app.mo
 import { MainModule } from './modules/main/main.module';
 import { AuthModule } from './auth/auth.module';
 import { EnvService } from './core/services/settings/env.service';
+import { NgApexchartsModule } from 'ng-apexcharts';
+import { ExampleComponent } from './apex/example/example.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     BasicCRUDComponent,
+    ExampleComponent,
   ],
   imports: [
     BrowserModule,
@@ -62,6 +65,7 @@ import { EnvService } from './core/services/settings/env.service';
     DocumentationSharedModule,
     DataSharedModule,
     AnalyticsSharedModule,
+    NgApexchartsModule,
 
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
