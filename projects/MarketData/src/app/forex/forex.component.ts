@@ -99,11 +99,11 @@ export class ForexComponent extends BasicCRUDComponent {
   searchForm: FormGroup;
 
   /*Ric Autocomplete */
-  searchRicControl  = new FormControl("");;
+  searchRicControl = new FormControl("");
   filteredRics;
 
   //Apex props
-  @ViewChild("chart", {static: false}) chart: ChartComponent;
+  @ViewChild("chart", { static: false }) chart: ChartComponent;
   public chartOptions: Partial<ChartOptions>;
 
   constructor(
@@ -121,7 +121,16 @@ export class ForexComponent extends BasicCRUDComponent {
     this.title = "Forex";
     this.criteria = new CurveSearchCriteria();
     this.expanded = true;
-
+    this.chartOptions = {
+      chart: {
+        height: 350,
+        type: "candlestick",
+      },
+      title: {
+        text: this.title + " [" + this.searchRicControl.value.Description + "]",
+      },
+      series: [],
+    };
   }
 
   ngOnInit() {
@@ -133,19 +142,15 @@ export class ForexComponent extends BasicCRUDComponent {
       this.initSearchForm();
       this.toggleDisplayedColumns();
       this.listData.data = [];
-      this.isEmptyResults = false
+      this.isEmptyResults = false;
       this.fillLists();
-
-
-
-
     });
   }
 
   initSearchForm(): void {
     this.searchForm = this.fb.group({
       ChainRic: [],
-      InstrumentTemplate: ['IntraDay'],
+      InstrumentTemplate: ["IntraDay"],
       DssSnapTime: [],
       TradeDate: [],
       SnapTime: [],
@@ -157,10 +162,10 @@ export class ForexComponent extends BasicCRUDComponent {
   }
 
   //Autocomplete filtering method
-  private _filterRics(value: string ): Forex[] {
+  private _filterRics(value: string): Forex[] {
     if (typeof value == "string") {
       const filterValue = value.toLowerCase();
-        return this.rics.filter((x) =>
+      return this.rics.filter((x) =>
         x.Description.toLowerCase().includes(filterValue)
       );
     } else {
@@ -232,7 +237,7 @@ export class ForexComponent extends BasicCRUDComponent {
 
   getCurves(event?: PageEvent) {
     this.isLoadingResults = true;
-    this.criteria = this.transformCriteria()
+    this.criteria = this.transformCriteria();
     this.criteria.pageNo = this.pageIndex();
     if (event != null) {
       this.criteria.pageSize = event.pageSize;
@@ -251,7 +256,7 @@ export class ForexComponent extends BasicCRUDComponent {
             response.body.sort((i1, i2) => (i1.ID > i2.ID ? 1 : -1))
           );
           this.updateLength(response.headers, this._rateService);
-          this.generateChartData(response.body)
+          this.generateChartData(response.body);
           this.isLoadingResults = false;
         },
         (err) => {
@@ -263,28 +268,21 @@ export class ForexComponent extends BasicCRUDComponent {
     return event;
   }
 
-  generateChartData(values : any[]) : void {
+  generateChartData(values: any[]): void {
     //[[Timestamp], [O, H, L, C]]
-    const chartdata  = values.map(x => {
-      return {x : moment(x.TradeDate).unix() , y : [x.OpenPrice, x.HighPrice, x.LowPrice, x.MidPrice]}
-    })
-    this.chartOptions = {
-      chart: {
-        height: 350,
-        type: "candlestick"
-      },
-      title: {
-        text: this.title + ' [' + this.searchRicControl.value.Description + ']'
-      },
-      series : [{
-        name : "Forex Data",
-       data : chartdata,
-     }]
-    };
+    const chartdata = values.filter(x => x.OpenPrice != null).map((x) => {
+      return  {
+        x: x.TradeDate,
+        y: [x.OpenPrice, x.HighPrice, x.LowPrice, x.MidPrice],
+      };
+    });
 
-    const chart = new ApexCharts(document.querySelector("#chart"), this.chartOptions);
-chart.render();
-
+    this.chartOptions.series = [
+      {
+        name: "Forex Data",
+        data: chartdata,
+      }
+    ]
 
   }
 
@@ -297,7 +295,7 @@ chart.render();
   }
 
   forwards = [];
-  forwardForexes = []
+  forwardForexes = [];
   selectedRics = [];
   groupByCurrency() {
     const groups = this.rics.reduce((groups, curr) => {
@@ -315,21 +313,21 @@ chart.render();
       groups[grp].ChainRic.push(curr.Ric);
       return groups;
     }, []);
-    this.rics = []
+    this.rics = [];
     this.forwards = Object.keys(groups).map((group) => {
       this.rics.push({
-        ID : null,
-        IsActive : groups[group].Children.filter(x => x.IsActive).length > 0,
+        ID: null,
+        IsActive: groups[group].Children.filter((x) => x.IsActive).length > 0,
         Currency: groups[group].Currency,
         CurrencyDest: groups[group].CurrencyDest,
-        Ric  : groups[group].ChainRic,
-        Description  : group
+        Ric: groups[group].ChainRic,
+        Description: group,
       } as Forex);
       groups[group].Children.sort((a, b) =>
-          a.TenorDescription.Order < b.TenorDescription.Order ? -1 : 1
-        ).forEach(element => {
-            this.rics.push(element)
-        });
+        a.TenorDescription.Order < b.TenorDescription.Order ? -1 : 1
+      ).forEach((element) => {
+        this.rics.push(element);
+      });
       return {
         Label: group,
         Children: groups[group].Children.sort((a, b) =>
@@ -344,7 +342,7 @@ chart.render();
   }
 
   Export() {
-    this.criteria = this.transformCriteria()
+    this.criteria = this.transformCriteria();
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.criteria.InstrumentTemplate == "IntraDay"

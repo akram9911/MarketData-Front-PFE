@@ -64,6 +64,8 @@ import { DetailsComponent as BondDetails } from './bond/dialogs/details/details.
 import { DetailsComponent as EquityDetails } from './equity/dialogs/details/details.component';
 import { DetailsComponent as ForexDetails } from './forex/dialogs/details/details.component';
 import { environment } from "src/environments/environment";
+import { NgApexchartsModule } from "ng-apexcharts";
+import { IndexChartComponent } from './charts/index-chart/index-chart.component';
 
 
 @NgModule({
@@ -108,9 +110,9 @@ import { environment } from "src/environments/environment";
     FixingConfigRicComponent,
     ForexConfigRicComponent,
     EquityConfigRicComponent,
-    BondDetails,EquityDetails,ForexDetails
+    BondDetails,EquityDetails,ForexDetails, IndexChartComponent
   ],
-  imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
+  imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule,NgApexchartsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [],
   bootstrap: [AppComponent]

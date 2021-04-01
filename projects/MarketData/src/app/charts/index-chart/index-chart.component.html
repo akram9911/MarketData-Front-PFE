@@ -1,0 +1,26 @@
+<div class="index-container">
+  <div class="index-chart-actions">
+    <div class="chart-selection-list">
+      <span class="chart-selection">
+        <i class="fa fa-chart-line"></i>
+      </span>
+      <span class="chart-selection">
+        <i class="fa fa-chart-bar"></i>
+      </span>
+      <span></span>
+    </div>
+  </div>
+  <div class="index-chart">
+    <span class="highcharts-title" zindex="4" transform="translate(0,0)"
+      ><span id="chart-info-symbol">Moroccan All Shares</span>
+    </span>
+
+    <apx-chart
+          id ="chart"
+            [series]="chartOptions.series"
+            [chart]="chartOptions.chart"
+            [xaxis]="chartOptions.xaxis"
+            [title]="chartOptions.title"
+          ></apx-chart>
+  </div>
+</div>
