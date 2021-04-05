@@ -4,7 +4,7 @@ FROM node:lts-alpine3.13 AS compile-image
 WORKDIR /opt/ng
 COPY package.json ./
 #install git on the compile-image (for some of the packages used in PSW fetch the code using git instead of npm [currency flags])
-RUN apk add --no-cache git
+RUN apk add git
 #install dependencies
 RUN npm install
 

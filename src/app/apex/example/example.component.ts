@@ -13,7 +13,11 @@ export type ChartOptions = {
   chart: ApexChart;
   xaxis: ApexXAxis;
   title: ApexTitleSubtitle;
-  yaxis : ApexYAxis
+  yaxis : ApexYAxis,
+  plotOptions : ApexPlotOptions,
+  dataLabels: ApexDataLabels;
+  stroke: ApexStroke;
+  tooltip : ApexTooltip
 };
 
 @Component({

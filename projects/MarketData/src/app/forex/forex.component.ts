@@ -121,16 +121,6 @@ export class ForexComponent extends BasicCRUDComponent {
     this.title = "Forex";
     this.criteria = new CurveSearchCriteria();
     this.expanded = true;
-    this.chartOptions = {
-      chart: {
-        height: 350,
-        type: "candlestick",
-      },
-      title: {
-        text: this.title + " [" + this.searchRicControl.value.Description + "]",
-      },
-      series: [],
-    };
   }
 
   ngOnInit() {
@@ -144,6 +134,7 @@ export class ForexComponent extends BasicCRUDComponent {
       this.listData.data = [];
       this.isEmptyResults = false;
       this.fillLists();
+      this.initChartOptions();
     });
   }
 
@@ -256,7 +247,7 @@ export class ForexComponent extends BasicCRUDComponent {
             response.body.sort((i1, i2) => (i1.ID > i2.ID ? 1 : -1))
           );
           this.updateLength(response.headers, this._rateService);
-          this.generateChartData(response.body);
+          this.generateChartData();
           this.isLoadingResults = false;
         },
         (err) => {
@@ -268,22 +259,100 @@ export class ForexComponent extends BasicCRUDComponent {
     return event;
   }
 
-  generateChartData(values: any[]): void {
+  generateChartData(): void {
+    this.isLoadingResults = true
     //[[Timestamp], [O, H, L, C]]
-    const chartdata = values.filter(x => x.OpenPrice != null).map((x) => {
-      return  {
-        x: x.TradeDate,
-        y: [x.OpenPrice, x.HighPrice, x.LowPrice, x.MidPrice],
-      };
-    });
+    this.criteria.pageSize = 9999
+    this._rateService
+    .GetFixingsCurves(this.criteria)
+    .pipe(takeUntil(this._destroyed$))
+    .subscribe(res => {
+      const chartData = res.body.filter(x => x.OpenPrice != null).map((x) => {
 
-    this.chartOptions.series = [
-      {
-        name: "Forex Data",
-        data: chartdata,
-      }
-    ]
+        return  {
+          x: new Date(this.criteria.InstrumentTemplate == 'IntraDay' ?  x.DssSnapTime : x.CreatedOn),
+          y: [x.OpenPrice, x.HighPrice, x.LowPrice, x.MidPrice],
+        };
+      });
 
+      const lineData =  res.body.filter(x => x.OpenPrice != null).map((x) => {
+        return  {
+          x: new Date(this.criteria.InstrumentTemplate == 'IntraDay' ?  x.DssSnapTime : x.CreatedOn),
+          y:  x.MidPrice,
+        };
+      });
+
+      this.chartOptions.series = [
+        {
+          name: this.searchRicControl.value.Description,
+          data: chartData,
+          type : 'candlestick',
+          color :'#648B1B'
+        },
+        {
+          name : this.searchRicControl.value.Description + ' evolution',
+          data: lineData,
+          type : 'line',
+          color : '#008FFB'
+        },
+
+      ]
+
+      this.isLoadingResults = false;
+    })
+  }
+  initChartOptions() : void {
+    this.chartOptions = {
+      chart: {
+        height: 350,
+        type: "candlestick",
+      },
+      title: {
+        text: this.title ,
+      },
+      series: [],
+      xaxis : {
+        type : 'datetime',
+        labels: {
+          format: 'MMM dd',
+        }
+      },
+      yaxis: {
+        tooltip: {
+          enabled: true
+        }
+      },
+      plotOptions: {
+        candlestick: {
+          colors: {
+            upward: '#32EA32',
+            downward: '#FE3232'
+          },
+          wick: {
+            useFillColor: true,
+          },
+
+        }
+      },
+      stroke: {
+        curve :'smooth',
+        width : [3,1]
+      },/*
+      tooltip: {
+        shared: true,
+        custom: [function({seriesIndex, dataPointIndex, w}) {
+          return w.globals.series[seriesIndex][dataPointIndex]
+        }, function({ seriesIndex, dataPointIndex, w }) {
+          var o = w.globals.seriesCandleO[seriesIndex][dataPointIndex]
+          var h = w.globals.seriesCandleH[seriesIndex][dataPointIndex]
+          var l = w.globals.seriesCandleL[seriesIndex][dataPointIndex]
+          var c = w.globals.seriesCandleC[seriesIndex][dataPointIndex]
+          return (
+            ''
+          )
+        }]
+      } */
+    };
   }
 
   transformCriteria(): CurveSearchCriteria {

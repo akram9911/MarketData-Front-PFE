@@ -13,7 +13,10 @@
   </div>
   <mat-toolbar class="head-banner-controls">
     <h3>
-      {{ title }} <span *ngIf="searchRicControl.value.Description != null">[{{ searchRicControl.value.Description }}]</span>
+      {{ title }}
+      <span *ngIf="searchRicControl.value.Description != null"
+        >[{{ searchRicControl.value.Description }}]</span
+      >
     </h3>
     <span class="spacer"></span>
   </mat-toolbar>
@@ -298,33 +301,32 @@
       [(expanded)]="graphExpanded"
       class="expansion-area expansion-area-graph"
     >
-      <div class="row justify-content-md-center" *ngIf="chartOptions != null">
+      <div
+        class="row justify-content-md-center"
+        *ngIf="chartOptions != null"
+        style="margin-top: 30px"
+      >
         <div class="col">
-            <apx-chart
-            id ="chart"
-              [series]="chartOptions.series"
-              [chart]="chartOptions.chart"
-              [xaxis]="chartOptions.xaxis"
-              [title]="chartOptions.title"
-            ></apx-chart>
-
-        </div>
-      </div>
-    </mat-expansion-panel>
-  </mat-accordion>
-  <div class="mat-elevation-z8 table-area">
-    <div class="row justify-content-md-center" *ngIf="chartOptions != null">
-      <div class="col">
+          <div *ngIf="chartOptions.series.length == 0">
+            <div class="no-data-info">
+              <br />
+              <mat-icon>info</mat-icon>
+              <h5>No data</h5>
+            </div>
+          </div>
           <apx-chart
-          id ="chart"
+            *ngIf="chartOptions.series.length > 0"
+            id="chart"
             [series]="chartOptions.series"
             [chart]="chartOptions.chart"
             [xaxis]="chartOptions.xaxis"
             [title]="chartOptions.title"
           ></apx-chart>
-
+        </div>
       </div>
-    </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+  <div class="mat-elevation-z8 table-area">
     <mat-table
       mat-table
       matTableExporter
