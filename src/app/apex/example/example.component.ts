@@ -17,7 +17,8 @@ export type ChartOptions = {
   plotOptions : ApexPlotOptions,
   dataLabels: ApexDataLabels;
   stroke: ApexStroke;
-  tooltip : ApexTooltip
+  tooltip : ApexTooltip;
+  markers : ApexMarkers
 };
 
 @Component({

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { InternalCurveType, InternalCurveTypeMap } from "../common/enums.enum";
 import { Curve } from "../configuration/models/curve/curve.model";
@@ -6,28 +6,16 @@ import { CurveService } from "../configuration/services/curve/curve.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import {
   MatTableDataSource,
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-import { ExportType } from "mat-table-exporter";
-import { HttpHeaders, HttpResponse } from "@angular/common/http";
+import { HttpResponse } from "@angular/common/http";
 import { RateService } from "./services/rate.service";
-import { IntraDay } from "../common/models/intraday.model";
 import { CurveSearchCriteria } from "./models/search/curve-criteria.model";
-import * as moment from "moment";
-import { TransactionCurveService } from "./services/transaction-curve.service";
-import { TransactionCurve } from "./models/transactional-curve.model";
 import { FixingService } from "../configuration/services/fixing/fixing.service";
 import { Fixing } from "../configuration/models/fixing/fixing.model";
-import { interval } from "rxjs";
-import { IntradayService } from "../common/services/intraday.service";
-import { EndOfDayService } from "../common/services/endofday.service";
-import { EndOfDay } from "../common/models/endofday.model";
-import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
@@ -35,108 +23,18 @@ import {
   ExportDialogComponent,
   FIELDSNAMELIST_SUFFIX,
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
-
 import { RateExportService } from "./services/rate-export.service";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { map, startWith } from "rxjs/operators";
-
-export const SNAP_TIME_VALUES = [
-  "00:00:00",
-  "00:30:00",
-  "01:00:00",
-  "01:30:00",
-  "02:00:00",
-  "02:30:00",
-  "03:00:00",
-  "03:30:00",
-  "04:00:00",
-  "04:30:00",
-  "05:00:00",
-  "05:30:00",
-  "06:00:00",
-  "06:30:00",
-  "07:00:00",
-  "07:30:00",
-  "08:00:00",
-  "08:30:00",
-  "09:00:00",
-  "09:30:00",
-  "10:00:00",
-  "10:30:00",
-  "11:00:00",
-  "11:30:00",
-  "12:00:00",
-  "12:30:00",
-  "13:00:00",
-  "13:30:00",
-  "14:00:00",
-  "14:30:00",
-  "15:00:00",
-  "15:30:00",
-  "16:00:00",
-  "16:30:00",
-  "17:00:00",
-  "17:30:00",
-  "18:00:00",
-  "18:30:00",
-  "19:00:00",
-  "19:30:00",
-  "20:00:00",
-  "20:30:00",
-  "21:00:00",
-  "21:30:00",
-  "22:00:00",
-  "22:30:00",
-  "23:00:00",
-  "23:30:00",
-];
-
-export const INTRADAY_COLUMNS = [
-  "Ric",
-  "Rate",
-  "Discount",
-  "TradeDate",
-  "ValueDate",
-  "MaturityDate",
-  "DssSnapTime",
-  "Operations",
-];
-
-export const ENDOFDAY_COLUMNS = [
-  "Ric",
-  "Yield",
-  "ClosePrice",
-  "TradeDate",
-  "StartDate",
-  "MaturityDate",
-  "CreatedOn",
-  "Operations",
-];
-
-export const TRANSACTION_COLUMNS = [
-  "Rate",
-  "Volume",
-  "Contributor",
-  "TransactionDate",
-  "TradeDate",
-  "MaturityDate",
-  "CreatedOn",
-  "Operations",
-];
-export const FIXING_INTRADAY_COLUMNS = [
-  "Ric",
-  "RatePrimary",
-  "TradeDate",
-  "DssSnapTime",
-  "Operations",
-];
-export const FIXING_ENDOFDAY_COLUMNS = [
-  "Ric",
-  "RateClose",
-  "TradeDate",
-  "CreatedOn",
-  "Operations",
-];
+import { ChartOptions } from "src/app/apex/example/example.component";
+import { SNAP_TIME_VALUES } from "../helpers/consts";
+import {
+  ENDOFDAY_COLUMNS,
+  FIXING_ENDOFDAY_COLUMNS,
+  FIXING_INTRADAY_COLUMNS,
+  INTRADAY_COLUMNS,
+  TRANSACTION_COLUMNS,
+} from "./columns";
 
 @Component({
   selector: "app-rates",
@@ -161,7 +59,10 @@ export class RatesComponent extends BasicCRUDComponent {
   searchRicControl = new FormControl("");
   filteredRics;
 
-  tableExpanded = false
+  tableExpanded = false;
+
+  //Apex charts
+  public chartOptions: Partial<ChartOptions>;
 
   constructor(
     private _route: ActivatedRoute,
@@ -181,6 +82,9 @@ export class RatesComponent extends BasicCRUDComponent {
     this.criteria = new CurveSearchCriteria();
   }
 
+  /**
+   * OnInit implementation using the base super call
+   */
   ngOnInit(): void {
     super.ngOnInit();
     this._route.params.subscribe((res) => {
@@ -191,13 +95,16 @@ export class RatesComponent extends BasicCRUDComponent {
       this.initSearchForm();
       this.listData.data = [];
       this.isEmptyResults = false;
-      this.series = [];
       this.graphExpanded = false;
       this.expanded = true;
       this.fillLists();
+      this.initChartOptions();
     });
   }
 
+  /**
+   * init search form controls
+   */
   initSearchForm(): void {
     this.searchForm = this.fb.group({
       ChainRic: [],
@@ -213,7 +120,61 @@ export class RatesComponent extends BasicCRUDComponent {
     });
   }
 
-  //Autocomplete filtering method
+  /**
+   * init Apex Chart options
+   */
+  initChartOptions(): void {
+    this.chartOptions = {
+      chart: {
+        height: 350,
+        type: "line",
+      },
+      series: [],
+      xaxis: {
+        type: "datetime",
+        labels: {
+          format: "MMM yyyy",
+        },
+      },
+      yaxis: {
+        tooltip: {
+          enabled: true,
+        },
+      },
+      stroke: {
+        curve: "straight",
+      },
+      markers: {
+        size: [4, 7],
+        hover: {
+          size: 10,
+        },
+      },
+      tooltip: {
+        followCursor: false,
+        theme: "dark",
+        x: {
+          show: false,
+        },
+        marker: {
+          show: false,
+        },
+        y: {
+          title: {
+            formatter: function () {
+              return "";
+            },
+          },
+        },
+      },
+    };
+  }
+
+  /**
+   * autocomplete filtering method
+   * @param value : string
+   * @returns Curve[]
+   */
   private _filterRics(value: string): Curve[] {
     if (typeof value == "string") {
       const filterValue = value.toLowerCase();
@@ -226,14 +187,26 @@ export class RatesComponent extends BasicCRUDComponent {
       });
     }
   }
+
+  /**
+   * reset autocomplete control
+   */
   resetRics() {
     this.searchRicControl.patchValue("");
   }
-  //display function for autocomplete label
+
+  /**
+   * display function for autocomplete label
+   * @param e : Curve
+   * @returns string
+   */
   displayFn(e: Curve): string | undefined {
     return e.Description;
   }
 
+  /**
+   * toggle display columns in datatable according to insturment template
+   */
   toggleDisplayedColumns(): void {
     switch (this.selectedCurve) {
       case InternalCurveType.Fixing:
@@ -254,6 +227,9 @@ export class RatesComponent extends BasicCRUDComponent {
     }
   }
 
+  /**
+   * init search form lists
+   */
   fillLists() {
     //depth issues
     if (this.selectedCurve == InternalCurveType.Fixing) {
@@ -294,9 +270,14 @@ export class RatesComponent extends BasicCRUDComponent {
     }
   }
 
+  /**
+   * get Rates Data using 3 service calls (fixing, moroccan, other)
+   * @param event : PageEvent object for pagination
+   * @returns
+   */
   getCurves(event?: PageEvent) {
     this.isLoadingResults = true;
-    this.listData.data = []
+    this.listData.data = [];
     this.criteria = this.transformCriteria();
     this.criteria.pageNo = this.pageIndex();
 
@@ -320,8 +301,7 @@ export class RatesComponent extends BasicCRUDComponent {
         (response) => {
           this.isEmptyResults = false;
           this.listData = new MatTableDataSource(response.body);
-          this.generateGraphData(response.body);
-          this.ToggleSeries(false);
+          this.generateChartData();
           this.updateLength(response.headers, this._rateService);
           this.isLoadingResults = false;
         },
@@ -336,8 +316,7 @@ export class RatesComponent extends BasicCRUDComponent {
       this._rateService.GetTransactionCurves(this.criteria).subscribe(
         (response) => {
           this.listData = new MatTableDataSource(response.body);
-          this.generateGraphData(response.body);
-          this.ToggleSeries(false);
+          this.generateChartData();
           this.updateLength(response.headers, this._rateService);
           this.isEmptyResults = false;
           this.isLoadingResults = false;
@@ -359,8 +338,7 @@ export class RatesComponent extends BasicCRUDComponent {
           this.listData = new MatTableDataSource(response.body);
           this.listData.sort = this.sort;
           this.updateLength(response.headers, this._rateService);
-          this.generateGraphData(response.body);
-          this.ToggleSeries(false);
+          this.generateChartData();
           this.isLoadingResults = false;
           this.isEmptyResults = false;
         },
@@ -374,13 +352,17 @@ export class RatesComponent extends BasicCRUDComponent {
     return event;
   }
 
+  /**
+   * transform CurveCriteria to add autocomplete control value (rics control)
+   * @returns CurveSearchCriteria
+   */
   transformCriteria(): CurveSearchCriteria {
     let formValue = { ...this.searchForm.value };
-     if (this.selectedCurve === InternalCurveType.Fixing) {
+    if (this.selectedCurve === InternalCurveType.Fixing) {
       formValue.ChainRic = Array.isArray(this.searchRicControl.value.Ric)
         ? this.searchRicControl.value.Ric
         : [this.searchRicControl.value.Ric];
-    } else  {
+    } else {
       formValue.ChainRic = Array.isArray(this.searchRicControl.value.ChainRic)
         ? this.searchRicControl.value.ChainRic
         : [this.searchRicControl.value.ChainRic];
@@ -389,81 +371,137 @@ export class RatesComponent extends BasicCRUDComponent {
     return new CurveSearchCriteria(formValue);
   }
 
-  getRicDescription(): Curve | Fixing {
-    return this.rics.find((x) => x.ChainRic == this.criteria.ChainRic[0]);
-  }
+  /**
+   * generate series for Apex Charts
+   */
+  generateChartData(): void {
+    this.isLoadingResults = true;
+    this.criteria.pageSize = 99999;
+    if (this.selectedCurve == InternalCurveType.Fixing) {
+      this._rateService.GetFixingsCurves(this.criteria).subscribe(
+        (response) => {
+          const rateData = response.body.map((x) => {
+            return {
+              x: new Date(x.MaturityDate),
+              y:
+                this.selectedCurve == InternalCurveType.MoroccanBondCurve
+                  ? x.Rate
+                  : this.criteria.InstrumentTemplate == "IntraDay"
+                  ? x.PrimaryActivity
+                  : x.Yield,
+            };
+          });
 
-  // NGX Graph options
-  gradient = true;
-  xAxis = true;
-  yAxis = true;
-  grdient = true;
-  timeline = false;
-  view: any[] = [1300, 300];
-  colorScheme = {
-    domain: ["#106d60"],
-  };
-  xAxisTicks = [];
-  series: any[] = [];
-  SelectedSeries = "Rate";
-  rateData = [];
-  discountFactorData = [];
-  SeriesDisabled = false;
-  rateChecked = true;
+          const discountData = response.body
+            .sort((a, b) => (a.MaturityDate > b.MaturityDate ? 1 : -1))
+            .map((x) => {
+              return {
+                x: new Date(x.MaturityDate),
+                y:
+                  this.criteria.InstrumentTemplate == "IntraDay"
+                    ? x.SecondaryActivity
+                    : x.ClosePrice,
+              };
+            });
 
-  xtickformat = GraphHelpers.xTickDateFormat;
+          this.chartOptions.series = [
+            {
+              name: this.searchRicControl.value.Description + " Rate",
+              data: rateData,
+              type: "line",
+              color: "#008FFB",
+            },
+            {
+              name:
+                this.searchRicControl.value.Description + " Discount Factor",
+              data: discountData,
+              type: "line",
+              color: "#546E7A",
+            },
+          ];
 
-  generateGraphData(data: any[]) {
-    this.rateData = [];
-    this.discountFactorData = [];
-    this.xAxisTicks = GraphHelpers.generateXAxisTicks(data, 10, "MaturityDate");
-    data.forEach((element) => {
-      this.rateData.push({
-        //name : formatDate(element.MaturityDate,'short','fr'),
-        name: element.MaturityDate,
-        value:
-          this.selectedCurve == InternalCurveType.MoroccanBondCurve
-            ? element.Rate
-            : this.criteria.InstrumentTemplate == "IntraDay"
-            ? element.PrimaryActivity
-            : element.Yield,
-        data: element,
-      });
-
-      this.discountFactorData.push({
-        //name : formatDate(element.MaturityDate,'short','fr'),
-        name: element.MaturityDate,
-        value:
-          this.criteria.InstrumentTemplate == "IntraDay"
-            ? element.SecondaryActivity
-            : element.ClosePrice,
-        data: element,
-      });
-    });
-  }
-
-  ToggleSeries(toggle: boolean = true) {
-    if (toggle) {
-      this.SelectedSeries =
-        this.SelectedSeries == "Rate" ? "DiscountFactor" : "Rate";
-    }
-    if (this.SelectedSeries == "Rate") {
-      this.series = [
-        {
-          name: this.SelectedSeries,
-          series: this.rateData,
+          this.isLoadingResults = false;
         },
-      ];
+        (err) => {
+          this.isLoadingResults = false;
+        }
+      );
+    } else if (this.selectedCurve === InternalCurveType.MoroccanBondCurve) {
+      this._rateService.GetTransactionCurves(this.criteria).subscribe(
+        (response) => {
+          const rateData = response.body.map((x) => {
+            return {
+              x: new Date(x.MaturityDate),
+              y: x.Rate,
+            };
+          });
+
+          this.chartOptions.series = [
+            {
+              name: this.searchRicControl.value.Description + " Rate",
+              data: rateData,
+              type: "line",
+              color: "#008FFB",
+            },
+          ];
+
+          this.isLoadingResults = false;
+        },
+        (err) => {
+          this.isLoadingResults = false;
+        }
+      );
     } else {
-      this.series = [
-        {
-          name: this.SelectedSeries,
-          series: this.discountFactorData,
+      this._rateService.GetOtherCurves(this.criteria).subscribe(
+        (response: HttpResponse<any>) => {
+          const rateData = response.body.map((x) => {
+            return {
+              x: new Date(x.MaturityDate),
+              y:
+                this.selectedCurve == InternalCurveType.MoroccanBondCurve
+                  ? x.Rate
+                  : this.criteria.InstrumentTemplate == "IntraDay"
+                  ? x.PrimaryActivity
+                  : x.Yield,
+            };
+          });
+
+          const discountData = response.body.map((x) => {
+            return {
+              x: new Date(x.MaturityDate),
+              y:
+                this.criteria.InstrumentTemplate == "IntraDay"
+                  ? x.SecondaryActivity
+                  : x.ClosePrice,
+            };
+          });
+
+          this.chartOptions.series = [
+            {
+              name: this.searchRicControl.value.Description + " Rate",
+              data: rateData,
+              type: "line",
+              color: "#008FFB",
+            },
+            {
+              name:
+                this.searchRicControl.value.Description + " Discount Factor",
+              data: discountData,
+              type: "line",
+              color: "#546E7A",
+            },
+          ];
         },
-      ];
+        (err) => {
+          this.isLoadingResults = false;
+        }
+      );
     }
   }
 
+  /**
+   * Export data using the generic export dialog implementation
+   */
   Export() {
     this.criteria = this.transformCriteria();
     this.criteria.toggleCriteria(!this.snapInterval);
@@ -553,7 +591,7 @@ export class RatesComponent extends BasicCRUDComponent {
 
   /**
    * Details Dialog
-   * @param element
+   * @param element : Curve
    */
   Details(element: Curve) {
     super.Dialog(
@@ -574,27 +612,4 @@ export class RatesComponent extends BasicCRUDComponent {
       "70%"
     );
   }
-
-  /**
-   * Audit Dialog
-   * @param element
-   */
-  Audit(element: Curve) {}
-
-  /**
-   * Edit Dialog
-   * @param element
-   */
-  Edit(element: Curve) {}
-
-  /**
-   * Delete Dialog
-   * @param element
-   */
-  Delete(element: Curve) {}
-
-  /**
-   * Add Dialog
-   */
-  Add() {}
 }

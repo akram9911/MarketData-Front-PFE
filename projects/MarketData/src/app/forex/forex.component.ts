@@ -1,6 +1,5 @@
 import { Component, ViewChild } from "@angular/core";
 import { CurveSearchCriteria } from "../rates/models/search/curve-criteria.model";
-import { SNAP_TIME_VALUES } from "../rates/rates.component";
 import {
   MatTableDataSource,
   PageEvent,
@@ -31,6 +30,7 @@ import { ChartComponent } from "ng-apexcharts";
 import { ChartOptions } from "src/app/apex/example/example.component";
 import * as moment from "moment";
 import * as ApexCharts from "apexcharts";
+import { SNAP_TIME_VALUES } from "../helpers/consts";
 
 export const SPOT_INTRADAY_COLUMNS = [
   "Ric",
@@ -301,6 +301,7 @@ export class ForexComponent extends BasicCRUDComponent {
       this.isLoadingResults = false;
     })
   }
+
   initChartOptions() : void {
     this.chartOptions = {
       chart: {

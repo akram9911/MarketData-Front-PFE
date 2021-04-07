@@ -1,6 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { CurveSearchCriteria } from "../rates/models/search/curve-criteria.model";
-import { SNAP_TIME_VALUES } from "../rates/rates.component";
 import {
   MatTableDataSource,
   MatPaginator,
@@ -34,6 +33,7 @@ import {
 import { RateExportService } from "../rates/services/rate-export.service";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { SNAP_TIME_VALUES } from "../helpers/consts";
 
 export const STOCK_INTRADAY_COLUMNS = [
   "Ric",

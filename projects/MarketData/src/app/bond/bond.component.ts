@@ -1,10 +1,7 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component } from "@angular/core";
 import { CurveSearchCriteria } from "../rates/models/search/curve-criteria.model";
-import { SNAP_TIME_VALUES } from "../rates/rates.component";
 import {
   MatTableDataSource,
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatDialog,
   MatSnackBar,
@@ -12,7 +9,6 @@ import {
 import { IntraDay } from "../common/models/intraday.model";
 import { EndOfDay } from "../common/models/endofday.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-import { ExportType } from "cdk-table-exporter";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Equity } from "../configuration/models/equity/equity.model";
 import { RateService } from "../rates/services/rate.service";
@@ -21,9 +17,7 @@ import { BondConfigurationService } from "../configuration/services/bond/bond-co
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
 import { map, startWith, takeUntil } from "rxjs/operators";
-import { HttpHeaders } from "@angular/common/http";
 import { RateExportService } from "../rates/services/rate-export.service";
-import { ENDOFDAY_FIELDNAMES, INTRADAY_FIELDNAMES } from "../common/fieldnames";
 import {
   ExportDialogComponent,
   FIELDSNAMELIST_SUFFIX,
@@ -31,6 +25,7 @@ import {
 import { ActivatedRoute } from "@angular/router";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { SNAP_TIME_VALUES } from "../helpers/consts";
 
 export const BOND_INTRADAY_COLUMNS = [
   "Ric",

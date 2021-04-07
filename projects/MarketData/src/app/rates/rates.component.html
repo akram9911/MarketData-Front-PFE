@@ -362,7 +362,7 @@
       [(expanded)]="graphExpanded"
       class="expansion-area expansion-area-graph"
     >
-      <div class="row justify-content-md-center">
+     <!--  <div class="row justify-content-md-center">
         <div class="col">
           <div *ngIf="series.length > 0" style="height: 100%">
             <h4 class="chart-header">
@@ -397,7 +397,31 @@
             <h5>No data</h5>
           </div>
         </div>
+      </div> -->
+
+      <div
+      class="row justify-content-md-center"
+      *ngIf="chartOptions != null"
+      style="margin-top: 30px"
+    >
+      <div class="col">
+        <div *ngIf="chartOptions.series.length == 0">
+          <div class="no-data-info">
+            <br />
+            <mat-icon>info</mat-icon>
+            <h5>No data</h5>
+          </div>
+        </div>
+        <apx-chart
+          *ngIf="chartOptions.series.length > 0"
+          id="chart"
+          [series]="chartOptions.series"
+          [chart]="chartOptions.chart"
+          [xaxis]="chartOptions.xaxis"
+          [title]="chartOptions.title"
+        ></apx-chart>
       </div>
+    </div>
     </mat-expansion-panel>
   </mat-accordion>
   <div class="mat-elevation-z8 table-area">
@@ -410,6 +434,30 @@
       matSort
       [ngClass]="{'expanded-table' : tableExpanded}"
     >
+
+    <div
+    class="row justify-content-md-center"
+    *ngIf="chartOptions != null"
+    style="margin-top: 30px"
+  >
+    <div class="col">
+      <div *ngIf="chartOptions.series.length == 0">
+        <div class="no-data-info">
+          <br />
+          <mat-icon>info</mat-icon>
+          <h5>No data</h5>
+        </div>
+      </div>
+      <apx-chart
+        *ngIf="chartOptions.series.length > 0"
+        id="chart"
+        [series]="chartOptions.series"
+        [chart]="chartOptions.chart"
+        [xaxis]="chartOptions.xaxis"
+        [title]="chartOptions.title"
+      ></apx-chart>
+    </div>
+  </div>
       <!-- hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}" -->
       <div class="ptf-loading-shade" *ngIf="isLoadingResults">
         <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
