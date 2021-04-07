@@ -2,8 +2,8 @@
 
 
 export const CONSTS = {
-  //BASE_URL_VPS : "http://151.106.35.191",
-  BASE_URL_VPS : "security-api:5000",
+  BASE_URL_VPS : "http://151.106.35.191",
+  //BASE_URL_VPS : "security-api:5000",
   BASE_URL_CDGC_PROD : "http://172.23.23.238",
   BASE_URL_CDGK_TEST : "http://172.23.23.239",
 
