@@ -332,10 +332,8 @@
       matTableExporter
       [dataSource]="listData"
       class="ptf_table_hover"
-      #exporter="matTableExporter"
       matSort
     >
-      <!-- hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}" -->
       <div class="ptf-loading-shade" *ngIf="isLoadingResults">
         <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
       </div>

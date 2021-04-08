@@ -13,7 +13,10 @@
   </div>
   <mat-toolbar class="head-banner-controls">
     <h3>
-      {{ title }} <span *ngIf="searchRicControl.value.Description != null">[{{ searchRicControl.value.Description }}]</span>
+      {{ title }}
+      <span *ngIf="searchRicControl.value.Description != null"
+        >[{{ searchRicControl.value.Description }}]</span
+      >
     </h3>
     <span class="spacer"></span>
   </mat-toolbar>
@@ -31,7 +34,15 @@
     <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
-
+    &nbsp;
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Analytics"
+      (click)="graphExpanded = !graphExpanded"
+    >
+      <mat-icon>timeline</mat-icon>
+    </button>
     &nbsp;
   </div>
   <mat-accordion>
@@ -237,22 +248,43 @@
         </div>
       </form>
     </mat-expansion-panel>
+    <mat-expansion-panel
+      [(expanded)]="graphExpanded"
+      class="expansion-area expansion-area-graph"
+    >
+      <div
+        class="row justify-content-md-center"
+        *ngIf="chartOptions != null"
+        style="margin-top: 30px"
+      >
+        <div class="col">
+          <div *ngIf="chartOptions.series.length == 0">
+            <div class="no-data-info">
+              <br />
+              <mat-icon>info</mat-icon>
+              <h5>No data</h5>
+            </div>
+          </div>
+          <apx-chart
+            *ngIf="chartOptions.series.length > 0"
+            id="chart"
+            [series]="chartOptions.series"
+            [chart]="chartOptions.chart"
+            [xaxis]="chartOptions.xaxis"
+            [title]="chartOptions.title"
+          ></apx-chart>
+        </div>
+      </div>
+    </mat-expansion-panel>
   </mat-accordion>
   <div class="mat-elevation-z8 table-area">
-    <div class="row">
-      <div class="col">
-        <app-index-chart></app-index-chart>
-      </div>
-    </div>
     <mat-table
       mat-table
       matTableExporter
       [dataSource]="listData"
       class="ptf_table_hover"
-      #exporter="matTableExporter"
       matSort
     >
-      <!-- hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}" -->
       <div class="ptf-loading-shade" *ngIf="isLoadingResults">
         <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
       </div>

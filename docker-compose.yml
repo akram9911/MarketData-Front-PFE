@@ -10,8 +10,8 @@ services:
     security-api:
       platform: windows
       build:
-        context: .
-        dockerfile: ../Platform.Security/Dockerfile
+        context: ..
+        dockerfile: .\Platform.Security\Dockerfile
       ports:
         - 5000:80
       links:

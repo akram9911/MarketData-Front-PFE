@@ -1,12 +1,12 @@
 import { TestBed } from "@angular/core/testing";
 
-import { FxforwardauditService } from "./fxforwardaudit.service";
+import { FxForwardAuditService } from "./fxforwardaudit.service";
 
-describe("FxforwardauditService", () => {
+describe("FxForwardAuditService", () => {
   beforeEach(() => TestBed.configureTestingModule({}));
 
   it("should be created", () => {
-    const service: FxforwardauditService = TestBed.get(FxforwardauditService);
+    const service: FxForwardAuditService = TestBed.get(FxForwardAuditService);
     expect(service).toBeTruthy();
   });
 });

@@ -9,6 +9,7 @@ import { Curve } from "../configuration/models/curve/curve.model";
 import { CurveService } from "../configuration/services/curve/curve.service";
 import { FixingService } from "../configuration/services/fixing/fixing.service";
 import { HttpResponse } from "@angular/common/http";
+import { ChartOptions } from "src/app/apex/example/example.component";
 @Component({
   selector: "app-home",
   templateUrl: "./home.component.html",
@@ -38,6 +39,7 @@ export class HomeComponent implements OnInit {
     this._sss.setIsNavDisabled(false);
     this.title.setTitle("CDG Capital - Market Data Dashboard");
     this.fillLists();
+    this.initChartOptions()
     this._sss.NavToogle$.asObservable().subscribe(res => {
       this.refreshData()
     })
@@ -108,33 +110,65 @@ export class HomeComponent implements OnInit {
 
   xtickformat = GraphHelpers.xTickDateFormat;
 
+  public chartOptions: Partial<ChartOptions>;
   generateGraphData(data: any[]) {
     this.rateData = [];
     this.discountFactorData = [];
-    this.xAxisTicks = GraphHelpers.generateXAxisTicks(data, 10, "MaturityDate");
     data.forEach((element) => {
       this.rateData.push({
-        //name : formatDate(element.MaturityDate,'short','fr'),
-        name: element.MaturityDate,
-        value:
+        x: new Date(element.MaturityDate),
+        y:
           this.selectedCurve == InternalCurveType.MoroccanBondCurve
             ? element.Rate
             : this.criteria.InstrumentTemplate == "IntraDay"
             ? element.PrimaryActivity
             : element.Yield,
-        data: element,
       });
 
       this.discountFactorData.push({
-        //name : formatDate(element.MaturityDate,'short','fr'),
-        name: element.MaturityDate,
-        value:
+        x: new Date(element.MaturityDate),
+        y:
           this.criteria.InstrumentTemplate == "IntraDay"
             ? element.SecondaryActivity
             : element.ClosePrice,
-        data: element,
       });
+
+      this.chartOptions.series = [
+        {
+          name : 'Discount Factor',
+          data : this.discountFactorData
+        },
+        {
+          name : 'Rate',
+          data : this.rateData
+        }
+      ]
     });
+  }
+
+  initChartOptions() : void {
+    this.chartOptions = {
+      chart: {
+        height: 200,
+        type: "line",
+      },
+      series: [],
+      xaxis : {
+        type : 'datetime',
+        labels: {
+          format: 'MMM dd',
+        }
+      },
+      yaxis: {
+        tooltip: {
+          enabled: true
+        }
+      },
+      stroke: {
+        curve :'smooth',
+        width : [3,1]
+      }
+    };
   }
 
   ToggleSeries(toggle: boolean = true) {

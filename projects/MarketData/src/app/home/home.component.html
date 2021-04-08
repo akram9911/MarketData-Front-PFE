@@ -38,14 +38,14 @@
               }}</mat-option>
             </mat-select>
           </mat-form-field>
-          <mat-slide-toggle
+         <!--  <mat-slide-toggle
             color="primary"
             (change)="ToggleSeries()"
             [disabled]="SeriesDisabled"
             [checked]="rateChecked"
             [disabled]="isLoading"
             >{{ SelectedSeries }}</mat-slide-toggle
-          >
+          > -->
         </div>
       </div>
       <div class="graph-spinner" *ngIf="isLoading">
@@ -53,7 +53,22 @@
         </mat-progress-spinner>
         <p>Gathering data ...</p>
       </div>
-      <div class="row" *ngIf="series.length > 0 && !isLoading">
+      <div
+        class="row justify-content-md-center"
+        *ngIf="chartOptions != null"
+      >
+        <div class="col">
+          <apx-chart
+            *ngIf="chartOptions.series.length > 0"
+            id="chart"
+            [series]="chartOptions.series"
+            [chart]="chartOptions.chart"
+            [xaxis]="chartOptions.xaxis"
+            [title]="chartOptions.title"
+          ></apx-chart>
+        </div>
+      </div>
+      <!-- <div class="row" *ngIf="series.length > 0 && !isLoading">
         <div class="col-11">
           <ngx-charts-line-chart
             [results]="series"
@@ -75,7 +90,7 @@
             <h5>No data</h5>
           </div>
         </div>
-      </div>
+      </div> -->
     </mat-card>
   </div>
 </div>

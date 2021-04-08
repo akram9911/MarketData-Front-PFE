@@ -34,6 +34,7 @@ import { RateExportService } from "../rates/services/rate-export.service";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { SNAP_TIME_VALUES } from "../helpers/consts";
+import { ChartOptions } from "src/app/apex/example/example.component";
 
 export const STOCK_INTRADAY_COLUMNS = [
   "Ric",
@@ -88,6 +89,9 @@ export class EquityComponent extends BasicCRUDComponent {
   searchRicControl = new FormControl("");
   filteredRics;
 
+  public chartOptions: Partial<ChartOptions>;
+
+
   constructor(
     private _route: ActivatedRoute,
     private _equitiesService: EquityConfigurationService,
@@ -103,6 +107,7 @@ export class EquityComponent extends BasicCRUDComponent {
     this.displayedColumns = this.columns = STOCK_INTRADAY_COLUMNS;
     this.criteria = new CurveSearchCriteria();
     this.expanded = true;
+    this.graphExpanded = false
   }
 
   ngOnInit(): void {
@@ -116,6 +121,7 @@ export class EquityComponent extends BasicCRUDComponent {
       this.listData.data = [];
       this.isEmptyResults = false;
       this.fillLists();
+      this.initChartOptions();
     });
   }
 
@@ -132,6 +138,47 @@ export class EquityComponent extends BasicCRUDComponent {
       TradeDateEnd: [],
     });
   }
+
+  initChartOptions() : void {
+    this.chartOptions = {
+      chart: {
+        height: 350,
+        type: "candlestick",
+      },
+      title: {
+        text: this.title ,
+      },
+      series: [],
+      xaxis : {
+        type : 'datetime',
+        labels: {
+          format: 'MMM dd',
+        }
+      },
+      yaxis: {
+        tooltip: {
+          enabled: true
+        }
+      },
+      plotOptions: {
+        candlestick: {
+          colors: {
+            upward: '#32EA32',
+            downward: '#FE3232'
+          },
+          wick: {
+            useFillColor: true,
+          },
+
+        }
+      },
+      stroke: {
+        curve :'smooth',
+        width : [3,1]
+      },
+    };
+  }
+
 
   //Autocomplete filtering method
   private _filterRics(value: string): Equity[] {
@@ -205,6 +252,7 @@ export class EquityComponent extends BasicCRUDComponent {
             response.body.sort((i1, i2) => (i1.ID > i2.ID ? 1 : -1))
           );
           this.updateLength(response.headers, this._rateService);
+          this.generateChartData();
           this.isLoadingResults = false;
         },
         (err) => {
@@ -222,6 +270,36 @@ export class EquityComponent extends BasicCRUDComponent {
       ? this.searchRicControl.value.Ric
       : [this.searchRicControl.value.Ric];
     return new CurveSearchCriteria(formValue);
+  }
+
+  generateChartData(): void {
+    this.isLoadingResults = true
+    this.chartOptions.series = []
+    //[[Timestamp], [O, H, L, C]]
+    this.criteria.pageSize = 9999
+    this._rateService
+    .GetFixingsCurves(this.criteria)
+    .pipe(takeUntil(this._destroyed$))
+    .subscribe(res => {
+      const chartData = res.body.filter(x => x.OpenPrice != null).map((x) => {
+
+        return  {
+          x: new Date(this.criteria.InstrumentTemplate == 'IntraDay' ?  x.DssSnapTime : x.CreatedOn),
+          y: [x.OpenPrice, x.HighPrice, x.LowPrice, x.ClosePrice || x.MidPrice],
+        };
+      });
+
+      this.chartOptions.series = [
+        {
+          name: this.searchRicControl.value.Description,
+          data: chartData,
+          type : 'candlestick',
+          color :'#648B1B'
+        },
+
+      ]
+      this.isLoadingResults = false;
+    })
   }
 
   Export() {

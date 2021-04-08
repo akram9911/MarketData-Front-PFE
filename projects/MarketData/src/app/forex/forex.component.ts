@@ -31,55 +31,9 @@ import { ChartOptions } from "src/app/apex/example/example.component";
 import * as moment from "moment";
 import * as ApexCharts from "apexcharts";
 import { SNAP_TIME_VALUES } from "../helpers/consts";
+import { BAM_ENDOFDAY_COLUMNS, BAM_INTRADAY_COLUMNS, FORWARD_ENDOFDAY_COLUMNS, FORWARD_INTRADAY_COLUMNS, SPOT_ENDOFDAY_COLUMNS, SPOT_INTRADAY_COLUMNS } from "./columns";
 
-export const SPOT_INTRADAY_COLUMNS = [
-  "Ric",
-  "MidPrice",
-  "ValueDate",
-  "TradeDate",
-  "DssSnapTime",
-  "Operations",
-];
-export const SPOT_ENDOFDAY_COLUMNS = [
-  "Ric",
-  "MidPrice",
-  "TradeDate",
-  "CreatedOn",
-  "Operations",
-];
-export const BAM_INTRADAY_COLUMNS = [
-  "Ric",
-  "Rate",
-  "ValueDate",
-  "TradeDate",
-  "DssSnapTime",
-  "Operations",
-];
-export const BAM_ENDOFDAY_COLUMNS = [
-  "Ric",
-  "Rate",
-  "TradeDate",
-  "CreatedOn",
-  "Operations",
-];
-export const FORWARD_INTRADAY_COLUMNS = [
-  "Ric",
-  "MidPrice",
-  "TradeDate",
-  "ValueDate",
-  "MaturityDate",
-  "DssSnapTime",
-  "Operations",
-];
-export const FORWARD_ENDOFDAY_COLUMNS = [
-  "Ric",
-  "MidPrice",
-  "TradeDate",
-  "ValueDate",
-  "MaturityDate",
-  "CreatedOn",
-  "Operations",
-];
+
 @Component({
   selector: "app-forex",
   templateUrl: "./forex.component.html",
@@ -261,6 +215,7 @@ export class ForexComponent extends BasicCRUDComponent {
 
   generateChartData(): void {
     this.isLoadingResults = true
+    this.chartOptions.series = []
     //[[Timestamp], [O, H, L, C]]
     this.criteria.pageSize = 9999
     this._rateService
@@ -268,7 +223,6 @@ export class ForexComponent extends BasicCRUDComponent {
     .pipe(takeUntil(this._destroyed$))
     .subscribe(res => {
       const chartData = res.body.filter(x => x.OpenPrice != null).map((x) => {
-
         return  {
           x: new Date(this.criteria.InstrumentTemplate == 'IntraDay' ?  x.DssSnapTime : x.CreatedOn),
           y: [x.OpenPrice, x.HighPrice, x.LowPrice, x.MidPrice],
@@ -299,6 +253,8 @@ export class ForexComponent extends BasicCRUDComponent {
       ]
 
       this.isLoadingResults = false;
+    }, err => {
+      this.chartOptions.series = []
     })
   }
 
