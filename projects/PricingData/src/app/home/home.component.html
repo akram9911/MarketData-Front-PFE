@@ -80,7 +80,19 @@
             <mat-icon>info</mat-icon>
             <h3>No data</h3>
           </div>
-          <ngx-charts-area-chart
+
+          <div class="row">
+            <div class="col" *ngIf="FundingCurveChartOptions != null">
+              <apx-chart
+                *ngIf="FundingCurveChartOptions.series.length > 0"
+                [series]="FundingCurveChartOptions.series"
+                [chart]="FundingCurveChartOptions.chart"
+                [xaxis]="FundingCurveChartOptions.xaxis"
+                [title]="FundingCurveChartOptions.title"
+              ></apx-chart>
+            </div>
+          </div>
+          <!--    <ngx-charts-area-chart
             [results]="series"
             [gradient]="gradient"
             [xAxis]="xAxis"
@@ -94,7 +106,7 @@
               <p>{{ model.series }} ● {{ model.name | date: "dd/MM/yyyy" }}</p>
               <b>{{ model.value }}</b>
             </ng-template>
-          </ngx-charts-area-chart>
+          </ngx-charts-area-chart> -->
         </mat-card-content>
       </mat-card>
     </div>
@@ -156,7 +168,19 @@
             <mat-icon>info</mat-icon>
             <h3>No data</h3>
           </div>
-          <ngx-charts-area-chart
+
+          <div class="row">
+            <div class="col" *ngIf="FxForwardChartOptions != null">
+              <apx-chart
+                *ngIf="FxForwardChartOptions.series.length > 0"
+                [series]="FxForwardChartOptions.series"
+                [chart]="FxForwardChartOptions.chart"
+                [xaxis]="FxForwardChartOptions.xaxis"
+                [title]="FxForwardChartOptions.title"
+              ></apx-chart>
+            </div>
+          </div>
+          <!-- <ngx-charts-area-chart
             [results]="fxfseries"
             [gradient]="gradient"
             [xAxis]="xAxis"
@@ -170,7 +194,7 @@
               <p>{{ model.series }} ● {{ model.name | date: "dd/MM/yyyy" }}</p>
               <b>{{ model.value }}</b>
             </ng-template>
-          </ngx-charts-area-chart>
+          </ngx-charts-area-chart> -->
         </mat-card-content>
       </mat-card>
     </div>

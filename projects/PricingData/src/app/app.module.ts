@@ -70,6 +70,7 @@ import { JobMonitorComponent } from "./job-monitor/job-monitor.component";
 import { HistoryComponent } from "./job-monitor/dialogs/history/history.component";
 import { RescheduleComponent } from './job-monitor/dialogs/reschedule/reschedule.component';
 import { DetailsComponent as JobDetailsComponent} from './job-monitor/dialogs/details/details.component';
+import { NgApexchartsModule } from "ng-apexcharts";
 
 @NgModule({
   declarations: [
@@ -116,7 +117,8 @@ import { DetailsComponent as JobDetailsComponent} from './job-monitor/dialogs/de
     BrowserModule,
     HttpClientModule,
     AppRoutingModule,
-    CoreModule
+    CoreModule,
+    NgApexchartsModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
@@ -136,36 +138,7 @@ import { DetailsComponent as JobDetailsComponent} from './job-monitor/dialogs/de
     FundingCurveEURAuditService
   ],
   bootstrap: [AppComponent],
-  entryComponents: [
-    FundingCurveDetailsComponet,
-    FundingCurveAuditComponent,
-    FundingCurveEditComponent,
-    FundingCurveDeleteComponent,
-    FundingCurveAddComponent,
-    FxForwardAddComponent,
-    FxForwardEditComponent,
-    FxForwardDeleteComponent,
-    FxForwardAuditComponent,
-    FxForwardDetailsComponent,
-    BAMCurveDetailsComponent,
-    BAMCurveEditComponent,
-    BAMCurveAddComponent,
-    BAMCurveDeleteComponent,
-    BAMCurveAuditComponent,
-    TenorAddComponent,
-    TenorDeleteComponent,
-    TenorEditComponent,
-    TenorAuditComponent,
-    TenorDetailsComponent,
-    TenorConfigDetailsComponent,
-    TenorConfigAddComponent,
-    TenorConfigEditComponent,
-    TenorConfigAuditComponent,
-    TenorConfigDeleteComponent,
-    HistoryComponent,
-    RescheduleComponent,
-    JobDetailsComponent
-  ]
+
 })
 export class AppModule {}
 

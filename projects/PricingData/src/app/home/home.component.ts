@@ -13,6 +13,7 @@ import { PricingDataJobHistoryService } from "../job-monitor/services/job-histor
 import { PricingDataJobHistory } from "../job-monitor/models/job-history.model";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { Currency, CurrencyMap } from "../common/enums/currency.enum";
+import { ChartOptions } from "src/app/apex/example/example.component";
 
 @Component({
   selector: "app-home",
@@ -110,13 +111,76 @@ export class HomeComponent implements OnInit {
     },
   ];
 
+  public FundingCurveChartOptions: Partial<ChartOptions>;
+  public FxForwardChartOptions: Partial<ChartOptions>;
+
   ngOnInit() {
     this._sss.setIsNavDisabled(false);
     this._titleService.setTitle("CDG Capital - Pricing Data");
     this.currencyCombo = this.COMBOS[0];
+
+    this.getKpis();
+    this.initChartOptions();
+
     this.populateFundingCurveData();
     this.populateFxForwardData();
-    this.getKpis();
+  }
+
+  initChartOptions(): void {
+    this.FundingCurveChartOptions = {
+      chart: {
+        height: 400,
+        type: "area",
+        toolbar : {
+          show : false
+        }
+      },
+      series: [],
+      xaxis: {
+        type: "datetime",
+        labels: {
+          format: "MMM dd",
+        },
+      },
+      yaxis: {
+        tooltip: {
+          enabled: true,
+        },
+      },
+      stroke: {
+        curve: "smooth",
+        width: 1,
+      },
+    };
+
+    this.FxForwardChartOptions = {
+      chart: {
+        height: 400,
+        type: "area",
+        toolbar : {
+          show : false
+        }
+      },
+      series: [],
+      xaxis: {
+
+        type: "datetime",
+        labels: {
+          format: "MMM dd",
+        },
+      },
+      yaxis: {
+        tooltip: {
+          enabled: false,
+
+        },
+
+      },
+      stroke: {
+        curve: "smooth",
+        width: 1,
+      }
+    };
   }
 
   ToggleSeries(toggle: boolean = true) {
@@ -174,14 +238,14 @@ export class HomeComponent implements OnInit {
             this._fcServiceMAD.Search(criteria).subscribe((res) => {
               res.body.forEach((element) => {
                 this.rateData.push({
-                  name: element.MaturityDate,
-                  value: element.Rate,
+                  x: new Date(element.MaturityDate),
+                  y: element.Rate,
                 });
               });
-              this.series = [
+              this.FundingCurveChartOptions.series = [
                 {
                   name: "Rate",
-                  series: this.rateData,
+                  data: this.rateData,
                 },
               ];
             });
@@ -190,6 +254,7 @@ export class HomeComponent implements OnInit {
           (err) => {
             console.log(err);
             this.emptyFunding = true;
+            this.loadingFunding = false;
           }
         );
         break;
@@ -204,18 +269,22 @@ export class HomeComponent implements OnInit {
             this._fcServiceEUR.Search(criteria).subscribe((res) => {
               res.body.forEach((element) => {
                 this.rateData.push({
-                  name: element.MaturityDate,
-                  value: element.Rate,
+                  x: new Date(element.MaturityDate),
+                  y: element.Rate,
                 });
                 this.discountFactorData.push({
-                  name: element.MaturityDate,
-                  value: element.DiscountFactor,
+                  x: new Date(element.MaturityDate),
+                  y: element.DiscountFactor,
                 });
               });
-              this.series = [
+              this.FundingCurveChartOptions.series = [
                 {
                   name: "Rate",
-                  series: this.rateData,
+                  data: this.rateData,
+                },
+                {
+                  name: "Discount Factor",
+                  data: this.discountFactorData,
                 },
               ];
             });
@@ -238,18 +307,22 @@ export class HomeComponent implements OnInit {
             this._fcServiceUSD.Search(criteria).subscribe((res) => {
               res.body.forEach((element) => {
                 this.rateData.push({
-                  name: element.MaturityDate,
-                  value: element.Rate,
+                  x: new Date(element.MaturityDate),
+                  y: element.Rate,
                 });
                 this.discountFactorData.push({
-                  name: element.MaturityDate,
-                  value: element.DiscountFactor,
+                  x: new Date(element.MaturityDate),
+                  y: element.DiscountFactor,
                 });
               });
-              this.series = [
+              this.FundingCurveChartOptions.series = [
                 {
                   name: "Rate",
-                  series: this.rateData,
+                  data: this.rateData,
+                },
+                {
+                  name: "Discount Factor",
+                  data: this.discountFactorData,
                 },
               ];
             });
@@ -284,14 +357,15 @@ export class HomeComponent implements OnInit {
             (res) => {
               res.body.forEach((element) => {
                 this.fxfRateData.push({
-                  name: element.MaturityDate,
-                  value: element.Rate,
+                  x: new Date(element.MaturityDate),
+                  y: element.Rate,
                 });
               });
-              this.fxfseries = [
+              this.FxForwardChartOptions.series = [
                 {
                   name: "Rate",
-                  series: this.fxfRateData,
+                  data: this.fxfRateData,
+                  color: "#6d101d",
                 },
               ];
               this.loadingFx = false;
