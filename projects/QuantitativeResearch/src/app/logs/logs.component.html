@@ -1,0 +1,201 @@
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <div class="download-spinner" *ngIf="downloadLoading">
+    <mat-progress-spinner
+      mode="indeterminate"
+      color="primary"
+    ></mat-progress-spinner>
+    <b>Download in progress ...</b>
+  </div>
+  <mat-toolbar class="head-banner-controls">
+    <h3>{{ title }}</h3>
+    <span class="spacer"></span>
+    &nbsp;
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <div class="actions-banner">
+    <button mat-fab class="add-button" matTooltip="Export">
+      <mat-icon>cloud_download</mat-icon>
+    </button>
+    &nbsp;
+  </div>
+
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <br />
+      <form [formGroup]="searchForm" (ngSubmit)="search()">
+        <div class="row">
+          <mat-form-field class="col-8">
+            <mat-select
+              formControlName="ProjectName"
+              placeholder="Project Name"
+            >
+              <mat-option value="" selected>None</mat-option>
+              <mat-option *ngFor="let project of projects" [value]="project">{{
+                project
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field class="col-4">
+            <mat-select formControlName="Level" placeholder="Level">
+              <mat-option value="" selected>None</mat-option>
+              <mat-option *ngFor="let level of levels" [value]="level">{{
+                level
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="row">
+          <mat-form-field class="col-6">
+            <input
+              matInput
+              [matDatepicker]="StartDate"
+              (focus)="StartDate.open()"
+              name="Start Date"
+              formControlName="StartDate"
+              placeholder="Start Date"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="StartDate"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #StartDate></mat-datepicker>
+          </mat-form-field>
+          <mat-form-field class="col-6">
+            <input
+              matInput
+              [matDatepicker]="EndDate"
+              (focus)="EndDate.open()"
+              name="EndDate"
+              [min]="searchForm.value.StartDate"
+              placeholder="EndDate"
+              formControlName="EndDate"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="EndDate"
+            ></mat-datepicker-toggle>
+            <mat-datepicker
+              #EndDate
+              [startAt]="searchForm.value.StartDate"
+            ></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <div class="row">
+          <div class="col">
+            <button
+              mat-flat-button
+              class="float-right"
+              color="primary"
+              type="submit"
+            >
+              <mat-icon>search</mat-icon> Search
+            </button>
+          </div>
+        </div>
+      </form>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <div class="mat-elevation-z8 table-area">
+    <mat-table
+      mat-table
+      [dataSource]="listData"
+      class="ptf_table_hover"
+      matSort
+    >
+      <div class="ptf-loading-shade" *ngIf="isLoadingResults">
+        <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+      </div>
+
+      <ng-container matColumnDef="Date">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Date
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.Date | date: "dd/MM/yyyy" }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Level">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Level
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <mat-chip-list>
+            <mat-chip>
+              {{ element?.Level }}
+            </mat-chip>
+          </mat-chip-list>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="Message">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Message
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <i>{{ element.Message }}</i></mat-cell
+        >
+      </ng-container>
+      <ng-container matColumnDef="Username">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Username
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{ element.Username }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Operations">
+        <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <div class="desktop-operations">
+            <button matTooltip="Détails" mat-icon-button>
+              <mat-icon>dehaze</mat-icon>
+            </button>
+          </div>
+
+          <button
+            mat-icon-button
+            id="responsive-operations"
+            [matMenuTriggerFor]="opmenu"
+            matTooltip="operations"
+          >
+            <mat-menu #opmenu="matMenu">
+              <button matTooltip="Détails" mat-icon-button>
+                <mat-icon>dehaze</mat-icon>
+              </button>
+            </mat-menu>
+            <mat-icon>more_vert</mat-icon>
+          </button>
+        </mat-cell>
+      </ng-container>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
+
+      <mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        class="hover-element-row"
+        [ngClass]="{ 'simulated-row': row.DataSourceType === 'Simulation' }"
+      >
+      </mat-row>
+    </mat-table>
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h3>No records</h3>
+      </div>
+    </ng-container>
+    <mat-paginator
+      [length]="length"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="pageEvent = pagination($event)"
+      showFirstLastButtons
+    ></mat-paginator>
+  </div>
+</div>

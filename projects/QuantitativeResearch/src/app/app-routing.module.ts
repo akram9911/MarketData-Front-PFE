@@ -20,6 +20,7 @@ import { TicketTypeComponent } from "./ticket-type/ticket-type.component";
 import { OverviewComponent } from "./overview/overview.component";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { SidebarComponent } from "./sidebar/sidebar.component";
+import { LogsComponent } from "./logs/logs.component";
 
 const routes: Routes = [
   {
@@ -238,6 +239,22 @@ const routes: Routes = [
       {
         path : '',
         component : FaqComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
+  },
+  {
+    path: "support/logs",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "quantitativeresearch", areas: [] },
+    children : [
+      {
+        path : '',
+        component : LogsComponent
       },
       {
         path : '',

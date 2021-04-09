@@ -188,6 +188,17 @@ export class SidebarComponent implements OnInit {
       areas: null,
     },
     {
+      name: "logs",
+      route: ROUTING_PREFIX + "logs",
+      icon: "help",
+      children: [],
+      active: true,
+      ext: false,
+      sidebar: this.sidebar,
+      project: CONSTS.QR_PROJECT_NAME,
+      areas: null,
+    },
+    {
       name: "FAQ",
       route: ROUTING_PREFIX + "help",
       icon: "help",
