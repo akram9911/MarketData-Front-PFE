@@ -49,6 +49,10 @@ export class AppComponent {
       this.cd.detectChanges();
     });
 
+    this._sidebarState.NavToogle$.asObservable().subscribe(res => {
+      console.log("Subscribe from app comp",res)
+    })
+
     if (this.currentUser != null) {
       this.debug = this.currentUser.debug;
     }
@@ -112,6 +116,7 @@ export class AppComponent {
   }
 
   toggleNavIsDisabled(ev) {
+    console.log("toggling sidenav")
     this.sss.NavToogle$.next(ev);
   }
 
@@ -147,5 +152,9 @@ export class AppComponent {
     });
 
     dialogRef.afterClosed().subscribe((result) => {});
+  }
+
+  toggleSidebar() : void{
+    this.sidenav.toggle();
   }
 }

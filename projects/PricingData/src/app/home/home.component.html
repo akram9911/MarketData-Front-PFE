@@ -82,9 +82,9 @@
           </div>
 
           <div class="row">
-            <div class="col" *ngIf="FundingCurveChartOptions != null">
+            <div class="col" *ngIf="FundingCurveChartOptions != null && FundingCurveChartOptions.series.length > 0">
               <apx-chart
-                *ngIf="FundingCurveChartOptions.series.length > 0"
+              #FundingCurveChart
                 [series]="FundingCurveChartOptions.series"
                 [chart]="FundingCurveChartOptions.chart"
                 [xaxis]="FundingCurveChartOptions.xaxis"
@@ -92,21 +92,6 @@
               ></apx-chart>
             </div>
           </div>
-          <!--    <ngx-charts-area-chart
-            [results]="series"
-            [gradient]="gradient"
-            [xAxis]="xAxis"
-            [yAxis]="yAxis"
-            [scheme]="colorScheme"
-            [xAxisTicks]="[]"
-            *ngIf="series.length != 0"
-            [autoScale]="scale"
-          >
-            <ng-template #tooltipTemplate let-model="model">
-              <p>{{ model.series }} ● {{ model.name | date: "dd/MM/yyyy" }}</p>
-              <b>{{ model.value }}</b>
-            </ng-template>
-          </ngx-charts-area-chart> -->
         </mat-card-content>
       </mat-card>
     </div>
@@ -180,21 +165,6 @@
               ></apx-chart>
             </div>
           </div>
-          <!-- <ngx-charts-area-chart
-            [results]="fxfseries"
-            [gradient]="gradient"
-            [xAxis]="xAxis"
-            [yAxis]="yAxis"
-            [scheme]="fxfcolorScheme"
-            [xAxisTicks]="xAxisValues"
-            [autoScale]="scale"
-            *ngIf="fxfseries.length != 0"
-          >
-            <ng-template #tooltipTemplate let-model="model">
-              <p>{{ model.series }} ● {{ model.name | date: "dd/MM/yyyy" }}</p>
-              <b>{{ model.value }}</b>
-            </ng-template>
-          </ngx-charts-area-chart> -->
         </mat-card-content>
       </mat-card>
     </div>

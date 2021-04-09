@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ViewChild } from "@angular/core";
 import { FundingCurveMADService } from "../funding-curve/services/fundingcurve-mad.service";
 import { FundingCurveEURService } from "../funding-curve/services/fundingcurve-eur.service";
 import { FundingCurveUSDService } from "../funding-curve/services/fundingcurve-usd.service";
@@ -14,6 +14,7 @@ import { PricingDataJobHistory } from "../job-monitor/models/job-history.model";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { Currency, CurrencyMap } from "../common/enums/currency.enum";
 import { ChartOptions } from "src/app/apex/example/example.component";
+import { ChartComponent } from "ng-apexcharts";
 
 @Component({
   selector: "app-home",
@@ -26,15 +27,15 @@ export class HomeComponent implements OnInit {
     private _fcServiceMAD: FundingCurveMADService,
     private _fcServiceEUR: FundingCurveEURService,
     private _fcServiceUSD: FundingCurveUSDService,
-    private _fcServiceGBP: FundingCurveGBPService,
-    private _fcServiceJPY: FundingCurveJPYService,
     private _fxService: FxforwardService,
-    private _jobService: PricingDataJobHistoryService,
     private _sss: SidebarStateService
-  ) {}
+  ) {
+    this._sss.NavToogle$.asObservable().subscribe(res => {
+      this.FundingCurveChartOptions.series = [...this.FundingCurveChartOptions.series]
+      this.FxForwardChartOptions.series = [...this.FxForwardChartOptions.series]
+    })
+  }
 
-  failedJobs: PricingDataJobHistory[] = [];
-  successfulJobs: PricingDataJobHistory[] = [];
 
   fundingCurveTradeDate: Date;
   currency = "MAD";
@@ -57,10 +58,6 @@ export class HomeComponent implements OnInit {
   ];
   currencyCombo;
   fxfRateData = [];
-  fxfseries: any[] = [];
-  fxfcolorScheme = {
-    domain: ["#6d101d"],
-  };
 
   loadingFunding = false;
   loadingFx = false;
@@ -68,62 +65,25 @@ export class HomeComponent implements OnInit {
   emptyFunding = false;
   emptyFx = false;
 
-  SelectedSeries = "Rate";
-  series: any[] = [];
-  rateData: any[] = [];
+  rateData : any[] = []
   discountFactorData: any[] = [];
   SeriesDisabled: boolean = true;
 
-  // NGX Graph options
-  gradient = true;
-  xAxis = true;
-  yAxis = true;
-  grdient = true;
-  timeline = true;
-  scale = true;
-  view: any[] = [800, 300];
-  mini_view: any[] = [200, 75];
-  colorScheme = {
-    domain: ["#106d60"],
-  };
-  xAxisValues = [];
-  no = false;
-  kpi_colorScheme = {
-    domain: ["#fafafa"],
-  };
-
-  failedJobs_series = [
-    {
-      name: "15/09/2019",
-      value: 12,
-    },
-    {
-      name: "16/09/2019",
-      value: 7,
-    },
-    {
-      name: "17/09/2019",
-      value: 21,
-    },
-    {
-      name: "18/09/2019",
-      value: 3,
-    },
-  ];
 
   public FundingCurveChartOptions: Partial<ChartOptions>;
   public FxForwardChartOptions: Partial<ChartOptions>;
+
+  @ViewChild("FundingCurveChart") FundingCurveChart: ChartComponent;
+
 
   ngOnInit() {
     this._sss.setIsNavDisabled(false);
     this._titleService.setTitle("CDG Capital - Pricing Data");
     this.currencyCombo = this.COMBOS[0];
-
-    this.getKpis();
     this.initChartOptions();
-
     this.populateFundingCurveData();
     this.populateFxForwardData();
+
   }
 
   initChartOptions(): void {
@@ -133,7 +93,9 @@ export class HomeComponent implements OnInit {
         type: "area",
         toolbar : {
           show : false
-        }
+        },
+        redrawOnWindowResize : true,
+        redrawOnParentResize : true
       },
       series: [],
       xaxis: {
@@ -181,45 +143,6 @@ export class HomeComponent implements OnInit {
         width: 1,
       }
     };
-  }
-
-  ToggleSeries(toggle: boolean = true) {
-    if (toggle) {
-      this.SelectedSeries =
-        this.SelectedSeries == "Rate" ? "DiscountFactor" : "Rate";
-    }
-    if (this.SelectedSeries == "Rate") {
-      this.series = [
-        {
-          name: this.SelectedSeries,
-          series: this.rateData,
-        },
-      ];
-    } else {
-      this.series = [
-        {
-          name: this.SelectedSeries,
-          series: this.discountFactorData,
-        },
-      ];
-    }
-  }
-
-  groupByDate(res) {
-    let grps = [];
-    res.forEach((e) => {
-      let obj = {
-        name: e.CreatedOn,
-        value: 1,
-      };
-
-      if (grps.indexOf({ name: obj.name, value: 1 }) != -1) {
-        grps[grps.indexOf(obj)].value += 1;
-      } else {
-        grps.push(obj);
-      }
-    });
-    return grps;
   }
 
   populateFundingCurveData() {
@@ -379,12 +302,5 @@ export class HomeComponent implements OnInit {
           this.emptyFx = true;
         }
       );
-  }
-
-  getKpis() {
-    this._jobService.GetAll().subscribe((res) => {
-      this.failedJobs = res.filter((x) => x.ExceptionOccured != null);
-      this.successfulJobs = res.filter((x) => x.ExceptionOccured == null);
-    });
   }
 }
