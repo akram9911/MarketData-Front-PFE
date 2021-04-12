@@ -188,9 +188,9 @@ export class SidebarComponent implements OnInit {
       areas: null,
     },
     {
-      name: "logs",
+      name: "Logs",
       route: ROUTING_PREFIX + "logs",
-      icon: "help",
+      icon: "text_snippet",
       children: [],
       active: true,
       ext: false,

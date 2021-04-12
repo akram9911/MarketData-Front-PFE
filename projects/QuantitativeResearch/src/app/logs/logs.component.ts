@@ -1,12 +1,19 @@
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { MatDialog, MatSnackBar, MatTableDataSource } from "@angular/material";
+import {
+  MatDialog,
+  MatSnackBar,
+  MatTableDataSource,
+  PageEvent,
+} from "@angular/material";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
 import { takeUntil } from "rxjs/operators";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { DetailsComponent } from "./dialogs/details/details.component";
 import { LogEntrySearchCriteria } from "./models/log-entry-search-criteria.model";
+import { LogEntry } from "./models/log-entry.model";
 import { LogService } from "./services/log.service";
 
 @Component({
@@ -42,6 +49,7 @@ export class LogsComponent extends BasicCRUDComponent {
     this.title = "Logs";
     this.displayedColumns = this.columns = [
       "Date",
+      "ProjectName",
       "Level",
       "Message",
       "Username",
@@ -51,12 +59,12 @@ export class LogsComponent extends BasicCRUDComponent {
     this.SEARCH_CONTRAINT = () => {
       return true;
     };
-    this.expanded = true
+    this.expanded = true;
   }
 
   ngOnInit(): void {
     super.ngOnInit();
-    this.isLoadingResults = false
+    this.isLoadingResults = false;
     this.initSearchForm();
   }
 
@@ -72,7 +80,11 @@ export class LogsComponent extends BasicCRUDComponent {
     });
   }
 
-  search(): void {
+  search(event?: PageEvent) {
+    this.isLoadingResults = true;
+    if (event != null) {
+      this.pageSize = event.pageSize;
+    }
     this.isLoadingResults = true;
     this._logService
       .Search(this.searchForm.value, this.pageIndex(), this.pageSize)
@@ -88,5 +100,18 @@ export class LogsComponent extends BasicCRUDComponent {
           this.isLoadingResults = false;
         }
       );
+    return event;
+  }
+
+  Details(element: LogEntry): void {
+    super.Dialog(
+      element,
+      DetailsComponent,
+      (result) => {
+        //
+      },
+      "80%",
+      "80%"
+    );
   }
 }

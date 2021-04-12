@@ -93,6 +93,7 @@ import { EditComponent  as TicketTypeEditComponent} from './ticket-type/dialogs/
 import { DeleteComponent  as TicketTypeDeleteComponent} from './ticket-type/dialogs/delete/delete.component';
 import { OverviewComponent } from './overview/overview.component';
 import { LogsComponent } from './logs/logs.component';
+import { DetailsComponent } from './logs/dialogs/details/details.component';
 
 
 @NgModule({
@@ -165,7 +166,8 @@ import { LogsComponent } from './logs/logs.component';
     TicketTypeEditComponent,
     TicketTypeDeleteComponent,
     OverviewComponent,
-    LogsComponent
+    LogsComponent,
+    DetailsComponent
   ],
   imports: [
     BrowserModule,

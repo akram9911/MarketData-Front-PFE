@@ -27,7 +27,7 @@
   <mat-accordion>
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
       <br />
-      <form [formGroup]="searchForm" (ngSubmit)="search()">
+      <form [formGroup]="searchForm" (ngSubmit)="search(null)" *ngIf="searchForm != null">
         <div class="row">
           <mat-form-field class="col-8">
             <mat-select
@@ -86,6 +86,28 @@
           </mat-form-field>
         </div>
         <div class="row">
+          <div class="col-6">
+            <mat-form-field>
+              <input
+                type="text"
+                placeholder="Username"
+                matInput
+                formControlName="UserName"
+              />
+            </mat-form-field>
+          </div>
+          <div class="col-6">
+            <mat-form-field>
+              <input
+                type="text"
+                placeholder="Message"
+                matInput
+                formControlName="Message"
+              />
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="row">
           <div class="col">
             <button
               mat-flat-button
@@ -117,7 +139,15 @@
           Date
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          {{ element.Date | date: "dd/MM/yyyy" }}
+          {{ element.Date | date: "dd/MM/yyyy HH:mm:ss" }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="ProjectName">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Project
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.ProjectName }}
         </mat-cell>
       </ng-container>
 
@@ -152,7 +182,11 @@
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
           <div class="desktop-operations">
-            <button matTooltip="Détails" mat-icon-button>
+            <button
+              matTooltip="Détails"
+              mat-icon-button
+              (click)="Details(element)"
+            >
               <mat-icon>dehaze</mat-icon>
             </button>
           </div>
@@ -164,7 +198,11 @@
             matTooltip="operations"
           >
             <mat-menu #opmenu="matMenu">
-              <button matTooltip="Détails" mat-icon-button>
+              <button
+                matTooltip="Détails"
+                mat-icon-button
+                (click)="Details(element)"
+              >
                 <mat-icon>dehaze</mat-icon>
               </button>
             </mat-menu>
@@ -194,7 +232,7 @@
       [length]="length"
       [pageSize]="pageSize"
       [pageSizeOptions]="pageSizeOptions"
-      (page)="pageEvent = pagination($event)"
+      (page)="pageEvent = search($event)"
       showFirstLastButtons
     ></mat-paginator>
   </div>
