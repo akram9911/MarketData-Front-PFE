@@ -19,6 +19,7 @@ export type ChartOptions = {
   stroke: ApexStroke;
   tooltip : ApexTooltip;
   markers : ApexMarkers;
+  annotations : ApexAnnotations
 };
 
 @Component({

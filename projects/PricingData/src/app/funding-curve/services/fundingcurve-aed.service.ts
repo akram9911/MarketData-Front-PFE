@@ -72,19 +72,21 @@ export class FundingCurveAEDService extends ApiService<FundingCurveAED> {
         this.datePipe.transform(
           criteria.tradeDateStart,
           this._shortDateFormat
-        ) +
-        "&tradeDateEnd=" +
-        (criteria.tradeDateEnd != null
-          ? this.datePipe.transform(
-              criteria.tradeDateEnd,
-              this._shortDateFormat
-            )
-          : this.datePipe.transform(
-              criteria.tradeDateStart,
-              this._shortDateFormat
-            )) +
-        (criteria.pageNo != null ? "&pageNo=" + criteria.pageNo : "") +
-        (criteria.pageSize != null ? "&pageSize=" + criteria.pageSize : "")
+        ) ||
+        "" +
+          "&tradeDateEnd=" +
+          (criteria.tradeDateEnd != null
+            ? this.datePipe.transform(
+                criteria.tradeDateEnd,
+                this._shortDateFormat
+              )
+            : this.datePipe.transform(
+                criteria.tradeDateStart,
+                this._shortDateFormat
+              )) ||
+        "" +
+          (criteria.pageNo != null ? "&pageNo=" + criteria.pageNo : "") +
+          (criteria.pageSize != null ? "&pageSize=" + criteria.pageSize : "")
     );
   }
 }

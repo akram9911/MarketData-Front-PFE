@@ -37,6 +37,8 @@ import {
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { AuditLabelService } from "src/app/core/resolvers/audit-resolver.resolver";
+import { ChartOptions } from "src/app/apex/example/example.component";
+import * as moment from "moment";
 registerLocaleData(Localfr, "fr");
 
 /**
@@ -79,6 +81,8 @@ export class FundingCurveComponent extends BasicCRUDComponent {
 
   advancedSearch: boolean = false;
 
+  public chartOptions: Partial<ChartOptions>;
+
   constructor(
     route: ActivatedRoute,
     private titleService: Title,
@@ -119,6 +123,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     this.getFundingService();
     this.getAuditLabels();
     this.getPagedList(null);
+    this.initChartOptions();
   }
 
   getFundingService() {
@@ -141,6 +146,54 @@ export class FundingCurveComponent extends BasicCRUDComponent {
         "CreatedOn",
         "Operations",
       ];
+  }
+
+  initChartOptions(): void {
+    this.chartOptions = {
+      title : {
+        text : 'Funding Curve Analysis'
+      },
+      chart: {
+        height: 250,
+        type: "line",
+        toolbar: {
+          show: true,
+        },
+        redrawOnWindowResize: true,
+        redrawOnParentResize: true,
+
+      },
+      series: [],
+      xaxis: {
+        type: "datetime",
+        labels: {
+          format: "MMM dd yyyy",
+        },
+        tooltip: {
+          enabled: false,
+        },
+      },
+      yaxis: {
+        tooltip: {
+          enabled: false,
+        },
+        labels: {
+          formatter: function (value: number) {
+            return value.toFixed(2);
+          },
+        },
+      },
+      stroke: {
+        curve: "smooth",
+        width: 1,
+      },
+      dataLabels: {
+        enabled: true,
+        formatter: function (value: number) {
+          return value.toFixed(2);
+        },
+      },
+    };
   }
 
   getAuditLabels() {
@@ -171,13 +224,12 @@ export class FundingCurveComponent extends BasicCRUDComponent {
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
-
           this.listData.data = response.body;
           this.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.updateLength(response.headers, this._fundingCurveService);
-          this.generateGraphData();
+          this.populateChartSeries(this.data[0].TradeDate);
           this.ToggleSeries(false);
         },
         (err) => {
@@ -221,6 +273,56 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     }
   }
 
+  populateChartSeries(start : Date = null ,end : Date = null): void {
+    this.searchCriteria.pageNo = 1;
+    this.searchCriteria.pageSize = 999999;
+    this.searchCriteria.tradeDateStart = start
+    this.searchCriteria.tradeDateEnd =
+      end || this.searchCriteria.tradeDateStart;
+    this._fundingCurveService.Search(this.searchCriteria).subscribe(
+      (response: HttpResponse<any[]>) => {
+
+        const seriesByTradeDate = response.body.reduce((groups, curr) => {
+          const grp = curr.TradeDate;
+          if (!groups[grp]) {
+            groups[grp] = {
+              series: [],
+            };
+          }
+          groups[grp].series.push({
+            x : new Date(curr.MaturityDate),
+            y : curr.Rate
+          });
+          return groups;
+        }, []);
+
+        this.chartOptions.series = Object.keys(seriesByTradeDate).map((group) => {
+          return {
+            name : `Rate [${moment(group).format('D/M/YYYY')}]`,
+            data : seriesByTradeDate[group].series
+          }
+        })/*
+        this.rateData = response.body.map((element) => {
+          return {
+            x: new Date(element.MaturityDate),
+            y: element.Rate,
+          };
+        });
+
+        this.chartOptions.series = [
+          {
+            name: "Rate ["+ start +"]",
+            data: this.rateData,
+          },
+        ]; */
+      },
+      (err) => {
+        this.rateData = [];
+        this.chartOptions.series = [];
+      }
+    );
+  }
+
   //Graph population
   generateGraphData() {
     this.rateData = [];
@@ -232,15 +334,8 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     );
     this.data.forEach((element) => {
       this.rateData.push({
-        //name : formatDate(element.MaturityDate,'short','fr'),
         name: Date.parse(element.MaturityDate),
         value: element.Rate,
-        data: element,
-      });
-      this.discountFactorData.push({
-        //name : formatDate(element.MaturityDate,'short','fr'),
-        name: Date.parse(element.MaturityDate),
-        value: element.DiscountFactor,
         data: element,
       });
     });
@@ -270,8 +365,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
           this.isLoadingResults = false;
           this.isEmptyResults = false;
           this.updateLength(response.headers, this._fundingCurveService);
-
-          this.generateGraphData();
+          this.populateChartSeries(this.searchCriteria.tradeDateStart,this.searchCriteria.tradeDateEnd);
           this.ToggleSeries(false);
         },
         (err) => {

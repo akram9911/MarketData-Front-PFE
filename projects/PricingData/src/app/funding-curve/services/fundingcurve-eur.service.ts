@@ -8,15 +8,19 @@ import * as Routes from "../../helpers/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { environment } from "src/environments/environment";
 import { FundingCurveSearchCriteria } from "../models/search/fundingcurve-search-criteria.model";
-import { EnvService } from 'src/app/core/services/settings/env.service';
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class FundingCurveEURService extends ApiService<FundingCurveEUR> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('pricingdata');
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("pricingdata");
   }
 
   public GetById(id: number): Observable<FundingCurveEUR> {
@@ -65,14 +69,24 @@ export class FundingCurveEURService extends ApiService<FundingCurveEUR> {
       Routes.api_fundingCurveEUR_prefix +
         CommonRoutes.api_search_suffix +
         "?tradeDateStart=" +
-        this.datePipe.transform(
+      (  this.datePipe.transform(
           criteria.tradeDateStart,
           this._shortDateFormat
-        ) +
-        "&tradeDateEnd=" +
-        (criteria.tradeDateEnd != null ? this.datePipe.transform(criteria.tradeDateEnd, this._shortDateFormat) : this.datePipe.transform(criteria.tradeDateStart, this._shortDateFormat)) +
-        (criteria.pageNo != null ? "&pageNo=" + criteria.pageNo : '' ) +
-        (criteria.pageSize != null ? "&pageSize=" + criteria.pageSize : '' )
+        ) ||
+        "" )+
+          "&tradeDateEnd=" +
+          ((criteria.tradeDateEnd != null
+            ? this.datePipe.transform(
+                criteria.tradeDateEnd,
+                this._shortDateFormat
+              )
+            : this.datePipe.transform(
+                criteria.tradeDateStart,
+                this._shortDateFormat
+              )) ||
+        "" )+
+          (criteria.pageNo != null ? "&pageNo=" + criteria.pageNo : "") +
+          (criteria.pageSize != null ? "&pageSize=" + criteria.pageSize : "")
     );
   }
 }

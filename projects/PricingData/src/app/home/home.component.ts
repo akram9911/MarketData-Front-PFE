@@ -95,23 +95,38 @@ export class HomeComponent implements OnInit {
           show : false
         },
         redrawOnWindowResize : true,
-        redrawOnParentResize : true
+        redrawOnParentResize : true,
       },
       series: [],
       xaxis: {
         type: "datetime",
         labels: {
-          format: "MMM dd",
+          format: "MMM dd yyyy",
         },
+        tooltip : {
+          enabled : false
+        }
       },
       yaxis: {
         tooltip: {
           enabled: false,
         },
+        labels : {
+          formatter : function (value : number) {
+            return value.toFixed(2)
+          }
+        }
+
       },
       stroke: {
         curve: "smooth",
         width: 1,
+      },
+      dataLabels: {
+        enabled: false,
+        formatter : function(value : number) {
+          return value.toFixed(2)
+        },
       },
     };
 
@@ -121,27 +136,25 @@ export class HomeComponent implements OnInit {
         type: "area",
         toolbar : {
           show : false
-        }
+        },
       },
       series: [],
       xaxis: {
-
-        type: "datetime",
+        type :'datetime',
         labels: {
-          format: "MMM dd",
+          format: "MMM dd yyyy",
         },
       },
       yaxis: {
-        tooltip: {
-          enabled: false,
-
-        },
-
+        labels : {
+          formatter : function (value : number) {
+            return value.toFixed(2)
+          }
+        }
       },
-      stroke: {
-        curve: "smooth",
-        width: 1,
-      }
+      dataLabels: {
+        enabled: false,
+      },
     };
   }
 
