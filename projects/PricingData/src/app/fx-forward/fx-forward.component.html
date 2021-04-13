@@ -110,7 +110,10 @@
             matSuffix
             [for]="EndTradeDate"
           ></mat-datepicker-toggle>
-          <mat-datepicker #EndTradeDate [startAt]="searchCriteria.tradeDateStart"></mat-datepicker>
+          <mat-datepicker
+            #EndTradeDate
+            [startAt]="searchCriteria.tradeDateStart"
+          ></mat-datepicker>
         </mat-form-field>
       </div>
 
@@ -161,7 +164,10 @@
             matSuffix
             [for]="EndMaturityDate"
           ></mat-datepicker-toggle>
-          <mat-datepicker #EndMaturityDate [startAt]="searchCriteria.maturityDateStart"></mat-datepicker>
+          <mat-datepicker
+            #EndMaturityDate
+            [startAt]="searchCriteria.maturityDateStart"
+          ></mat-datepicker>
         </mat-form-field>
       </div>
       <div class="row">
@@ -185,39 +191,20 @@
         </div>
       </div>
     </mat-expansion-panel>
-  </mat-accordion>
-
-  <mat-accordion>
     <mat-expansion-panel [(expanded)]="graphExpanded" class="expansion-area">
-      <div class="row justify-content-md-center">
-        <div class="col col-10">
-          <div *ngIf="series.length > 0" style="height: 100%">
-            <h4 class="chart-header">Fx Forward Analysis</h4>
-            <ngx-charts-line-chart
-              [results]="series"
-              [gradient]="gradient"
-              [xAxis]="xAxis"
-              [yAxis]="yAxis"
-              (select)="onSelect($event)"
-              [scheme]="colorScheme"
-              [autoScale]="gradient"
-              [xAxisTicks]="xAxisTicks"
-              [timeline]="timeline"
-              [xAxisTickFormatting]="xtickformat"
-            >
-              <ng-template #tooltipTemplate let-model="model">
-                <p>
-                  {{ model.series }} ● {{ model.name | date: "dd/MM/yyyy" }}
-                </p>
-                <b>{{ model.value }}</b>
-              </ng-template>
-            </ngx-charts-line-chart>
-          </div>
-          <div class="no-data-info" *ngIf="series.length == 0">
-            <br />
-            <mat-icon>info</mat-icon>
-            <h5>No data</h5>
-          </div>
+      <div class="row">
+        <div
+          class="col"
+          *ngIf="chartOptions != null && chartOptions.series.length > 0"
+          style="margin-top: 20px"
+        >
+          <apx-chart
+            #FundingCurveChart
+            [series]="chartOptions.series"
+            [chart]="chartOptions.chart"
+            [xaxis]="chartOptions.xaxis"
+            [title]="chartOptions.title"
+          ></apx-chart>
         </div>
       </div>
     </mat-expansion-panel>

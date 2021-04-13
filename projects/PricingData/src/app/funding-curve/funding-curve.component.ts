@@ -56,28 +56,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   _fundingCurveService;
   _fundingCurveAuditService;
 
-  data: any[] = [];
-
   searchCriteria: FundingCurveSearchCriteria;
-
-  // NGX Graph options
-  gradient = true;
-  xAxis = true;
-  yAxis = true;
-  grdient = true;
-  timeline = true;
-  colorScheme = {
-    domain: ["#106d60"],
-  };
-  xAxisTicks = [];
-  series: any[] = [];
-  SelectedSeries = "Rate";
-  rateData = [];
-  discountFactorData = [];
-  SeriesDisabled = false;
-  rateChecked = true;
-
-  xtickformat = GraphHelpers.xTickDateFormat;
 
   advancedSearch: boolean = false;
 
@@ -135,7 +114,6 @@ export class FundingCurveComponent extends BasicCRUDComponent {
       "CreatedOn",
       "Operations",
     ];
-    this.SeriesDisabled = false;
     this._fundingCurveService = this.factory.Get(this.currency);
     this._fundingCurveAuditService = this.auditFactory.Get(this.currency);
     if (this.currency == Currency.MAD)
@@ -161,7 +139,6 @@ export class FundingCurveComponent extends BasicCRUDComponent {
         },
         redrawOnWindowResize: true,
         redrawOnParentResize: true,
-
       },
       series: [],
       xaxis: {
@@ -225,12 +202,10 @@ export class FundingCurveComponent extends BasicCRUDComponent {
         (response) => {
           this.isEmptyResults = false;
           this.listData.data = response.body;
-          this.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.updateLength(response.headers, this._fundingCurveService);
-          this.populateChartSeries(this.data[0].TradeDate);
-          this.ToggleSeries(false);
+          this.populateChartSeries(response.body[0].TradeDate);
         },
         (err) => {
           this.listData.data = [];
@@ -239,38 +214,6 @@ export class FundingCurveComponent extends BasicCRUDComponent {
         }
       );
     return event;
-  }
-
-  ToggleSeries(toggle: boolean = true) {
-    if (toggle) {
-      this.SelectedSeries =
-        this.SelectedSeries == "Rate" ? "DiscountFactor" : "Rate";
-    }
-    if (this.currency == Currency.MAD) {
-      this.SelectedSeries = "Rate";
-      this.series = [
-        {
-          name: this.SelectedSeries,
-          series: this.rateData,
-        },
-      ];
-      return;
-    }
-    if (this.SelectedSeries == "Rate") {
-      this.series = [
-        {
-          name: this.SelectedSeries,
-          series: this.rateData,
-        },
-      ];
-    } else {
-      this.series = [
-        {
-          name: this.SelectedSeries,
-          series: this.discountFactorData,
-        },
-      ];
-    }
   }
 
   populateChartSeries(start : Date = null ,end : Date = null): void {
@@ -301,46 +244,13 @@ export class FundingCurveComponent extends BasicCRUDComponent {
             name : `Rate [${moment(group).format('D/M/YYYY')}]`,
             data : seriesByTradeDate[group].series
           }
-        })/*
-        this.rateData = response.body.map((element) => {
-          return {
-            x: new Date(element.MaturityDate),
-            y: element.Rate,
-          };
-        });
-
-        this.chartOptions.series = [
-          {
-            name: "Rate ["+ start +"]",
-            data: this.rateData,
-          },
-        ]; */
+        })
       },
       (err) => {
-        this.rateData = [];
         this.chartOptions.series = [];
       }
     );
   }
-
-  //Graph population
-  generateGraphData() {
-    this.rateData = [];
-    this.discountFactorData = [];
-    this.xAxisTicks = GraphHelpers.generateXAxisTicks(
-      this.data,
-      10,
-      "MaturityDate"
-    );
-    this.data.forEach((element) => {
-      this.rateData.push({
-        name: Date.parse(element.MaturityDate),
-        value: element.Rate,
-        data: element,
-      });
-    });
-  }
-
   onSelect(ev) {
     this.Details(ev.data);
   }
@@ -360,13 +270,11 @@ export class FundingCurveComponent extends BasicCRUDComponent {
       this._fundingCurveService.Search(this.searchCriteria).subscribe(
         (response: HttpResponse<any[]>) => {
           this.listData.data = response.body;
-          this.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.isEmptyResults = false;
           this.updateLength(response.headers, this._fundingCurveService);
           this.populateChartSeries(this.searchCriteria.tradeDateStart,this.searchCriteria.tradeDateEnd);
-          this.ToggleSeries(false);
         },
         (err) => {
           this.isLoadingResults = false;

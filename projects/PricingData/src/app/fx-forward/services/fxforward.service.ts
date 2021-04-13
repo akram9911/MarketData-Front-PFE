@@ -70,39 +70,47 @@ export class FxforwardService extends ApiService<FXForward> {
       Routes.api_fxforward_prefix +
         CommonRoutes.api_search_suffix +
         "?tradeDateStart=" +
-        this.transform(
-          new Date(criteria.tradeDateStart || ""),
-          this._shortDateFormat
-        ) +
+        (criteria.tradeDateStart != null
+          ? this.transform(
+              new Date(criteria.tradeDateStart || ""),
+              this._shortDateFormat
+            )
+          : "") +
         "&tradeDateEnd=" +
         (criteria.tradeDateEnd != null
           ? this.transform(
               new Date(criteria.tradeDateEnd || ""),
               this._shortDateFormat
             )
-          : this.transform(
+          : criteria.tradeDateStart != null
+          ? this.transform(
               new Date(criteria.tradeDateStart || ""),
               this._shortDateFormat
-            )) +
+            )
+          : "") +
         "&ccy1=" +
         criteria.ccy1.toString() +
         "&ccy2=" +
         criteria.ccy2.toString() +
         "&maturityDateStart=" +
-        this.transform(
-          new Date(criteria.maturityDateStart || ""),
-          this._shortDateFormat
-        ) +
+        (criteria.maturityDateStart != null
+          ? this.transform(
+              new Date(criteria.maturityDateStart || ""),
+              this._shortDateFormat
+            )
+          : "") +
         "&maturityDateEnd=" +
         (criteria.maturityDateEnd != null
           ? this.transform(
               new Date(criteria.maturityDateEnd || ""),
               this._shortDateFormat
             )
-          : this.transform(
+          : criteria.maturityDateStart != null
+          ? this.transform(
               new Date(criteria.maturityDateStart || ""),
               this._shortDateFormat
-            )) +
+            )
+          : "") +
         (criteria.pageNo != null ? "&pageNo=" + criteria.pageNo : "") +
         (criteria.pageSize != null ? "&pageSize=" + criteria.pageSize : "")
     );

@@ -9,7 +9,7 @@ import {
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
-import { HttpHeaders } from "@angular/common/http";
+import { HttpHeaders, HttpResponse } from "@angular/common/http";
 import { Currency, CurrencyMap } from "../common/enums/currency.enum";
 import { Title } from "@angular/platform-browser";
 import { DetailsComponent } from "./dialogs/details/details.component";
@@ -38,6 +38,8 @@ import {
   NOTIFICATION_RESTORED_ELEMENT,
 } from "src/app/core/ui/helpers/notification-messages";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { ChartOptions } from "src/app/apex/example/example.component";
+import * as moment from "moment";
 
 @Component({
   selector: "app-fx-forward",
@@ -70,21 +72,13 @@ export class FxForwardComponent extends BasicCRUDComponent {
 
   searchCriteria: FxForwardSearchCriteria;
 
-  //Graph Props
-  gradient = true;
-  xAxis = true;
-  yAxis = true;
-  grdient = true;
-  timeline = true;
-  view: any[] = [1300, 300];
-  colorScheme = {
-    domain: ["#106d60"],
-  };
-  xAxisTicks = [];
-  series: any[] = [];
-  rateData: any;
+  sortFunction = (a, b) => {
+    return (a.TradeDate > b.TradeDate || a.MaturityDate > b.MaturityDate) ? 1 : -1
+  }
 
-  xtickformat = GraphHelpers.xTickDateFormat;
+
+
+  public chartOptions: Partial<ChartOptions>;
 
   advancedSearch: boolean = false;
   /**
@@ -130,6 +124,54 @@ export class FxForwardComponent extends BasicCRUDComponent {
     super.ngOnInit();
     this.currencyCombo = this.COMBOS[0];
     this.getPagedList(null);
+    this.initChartOptions();
+  }
+
+  initChartOptions(): void {
+    this.chartOptions = {
+      title : {
+        text : 'Fx Forward Analysis'
+      },
+      chart: {
+        height: 250,
+        type: "line",
+        toolbar: {
+          show: true,
+        },
+        redrawOnWindowResize: true,
+        redrawOnParentResize: true,
+      },
+      series: [],
+      xaxis: {
+        type: "datetime",
+        labels: {
+          format: "MMM dd yyyy",
+        },
+        tooltip: {
+          enabled: false,
+        },
+      },
+      yaxis: {
+        tooltip: {
+          enabled: false,
+        },
+        labels: {
+          formatter: function (value: number) {
+            return value.toFixed(2);
+          },
+        },
+      },
+      stroke: {
+        curve: "smooth",
+        width: 1,
+      },
+      dataLabels: {
+        enabled: true,
+        formatter: function (value: number) {
+          return value.toFixed(2);
+        },
+      },
+    };
   }
 
   getPagedList(event?: PageEvent) {
@@ -144,12 +186,12 @@ export class FxForwardComponent extends BasicCRUDComponent {
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
-          this.listData.data = response.body;
-          this.data = response.body;
+          this.listData.data = response.body.sort(this.sortFunction);
+
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.updateLength(response.headers, this._fxforwardService);
-          this.generateGraphData();
+          this.populateChartSeries(response.body[0].TradeDate);
         },
         (err) => {
           this.listData.data = [];
@@ -163,30 +205,41 @@ export class FxForwardComponent extends BasicCRUDComponent {
   /**
    * Generate graph series from the result data
    */
-  generateGraphData() {
-    this.rateData = [];
-    this.series = [];
-    this.xAxisTicks = GraphHelpers.generateXAxisTicks(
-      this.data,
-      10,
-      "MaturityDate"
+   populateChartSeries(start  = null ,end = null): void {
+    this.searchCriteria.pageNo = 1;
+    this.searchCriteria.pageSize = 999999;
+    this.searchCriteria.ccy1 = this.currencyCombo.CC1;
+    this.searchCriteria.ccy2 = this.currencyCombo.CC2;
+    this.searchCriteria.tradeDateStart = start
+    this.searchCriteria.tradeDateEnd =
+      end || this.searchCriteria.tradeDateStart;
+    this._fxforwardService.SearchCurrency(this.searchCriteria).subscribe(
+      (response: HttpResponse<any[]>) => {
+        const seriesByTradeDate = response.body.reduce((groups, curr) => {
+          const grp = curr.TradeDate;
+          if (!groups[grp]) {
+            groups[grp] = {
+              series: [],
+            };
+          }
+          groups[grp].series.push({
+            x : new Date(curr.MaturityDate),
+            y : curr.Rate
+          });
+          return groups;
+        }, []);
+
+        this.chartOptions.series = Object.keys(seriesByTradeDate).map((group) => {
+          return {
+            name : `Rate [${moment(group).format('D/M/YYYY')}]`,
+            data : seriesByTradeDate[group].series
+          }
+        })
+      },
+      (err) => {
+        this.chartOptions.series = [];
+      }
     );
-    if (this.data.length > 0) {
-      this.data.sort((a, b) => (a.MaturityDate > b.MaturityDate ? 1 : -1));
-      this.data.forEach((element) => {
-        this.rateData.push({
-          name: new Date(element.MaturityDate.toString()).getTime(),
-          value: element.Rate,
-          data: element,
-        });
-      });
-      this.series = [
-        {
-          name: "Rate",
-          series: this.rateData,
-        },
-      ];
-    }
   }
 
   applySearchCriteria(event?: PageEvent, firstCallIndex = null) {
@@ -198,25 +251,19 @@ export class FxForwardComponent extends BasicCRUDComponent {
     this._fxforwardService.SearchCurrency(this.searchCriteria).subscribe(
       (response) => {
         this.isEmptyResults = false;
-        this.listData.data = response.body;
-        this.data = response.body;
+        this.listData.data = response.body.sort(this.sortFunction);
         this.listData.sort = this.sort;
         this.isLoadingResults = false;
         this.updateLength(response.headers, this._fxforwardService);
-        this.generateGraphData();
+        this.populateChartSeries(this.searchCriteria.tradeDateStart, this.searchCriteria.tradeDateEnd);
       },
       (err) => {
         this.listData.data = [];
         this.data = [];
-        this.generateGraphData();
         this.isEmptyResults = true;
         this.isLoadingResults = false;
       }
     );
-  }
-
-  onSelect(ev) {
-    this.Details(ev.data);
   }
 
   updateDates(ev) {
