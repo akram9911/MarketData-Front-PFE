@@ -106,7 +106,7 @@ export class HomeComponent implements OnInit {
       },
       yaxis: {
         tooltip: {
-          enabled: true,
+          enabled: false,
         },
       },
       stroke: {
@@ -205,10 +205,10 @@ export class HomeComponent implements OnInit {
                   name: "Rate",
                   data: this.rateData,
                 },
-                {
+                /* {
                   name: "Discount Factor",
                   data: this.discountFactorData,
-                },
+                }, */
               ];
             });
             this.loadingFunding = false;
@@ -243,10 +243,10 @@ export class HomeComponent implements OnInit {
                   name: "Rate",
                   data: this.rateData,
                 },
-                {
+               /*  {
                   name: "Discount Factor",
                   data: this.discountFactorData,
-                },
+                }, */
               ];
             });
             this.loadingFunding = false;

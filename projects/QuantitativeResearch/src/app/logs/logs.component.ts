@@ -31,6 +31,7 @@ export class LogsComponent extends BasicCRUDComponent {
     "MarketDataConnector",
     "MarketData",
     "PricingDataApi",
+    "DealApi",
     "Support",
   ];
 
