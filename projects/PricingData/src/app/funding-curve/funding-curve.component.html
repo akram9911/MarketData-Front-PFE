@@ -179,13 +179,16 @@
         <div
           class="col"
           *ngIf="chartOptions != null && chartOptions.series.length > 0"
-          style="margin-top: 20px;"
+          style="margin-top: 20px"
         >
           <apx-chart
             #FundingCurveChart
             [series]="chartOptions.series"
             [chart]="chartOptions.chart"
             [xaxis]="chartOptions.xaxis"
+            [yaxis]="chartOptions.yaxis"
+            [noData]="chartOptions.noData"
+            [stroke]="chartOptions.stroke"
             [title]="chartOptions.title"
           ></apx-chart>
         </div>

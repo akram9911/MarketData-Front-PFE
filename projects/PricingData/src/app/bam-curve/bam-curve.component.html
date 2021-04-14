@@ -139,10 +139,13 @@
           style="margin-top: 20px"
         >
           <apx-chart
-            #FundingCurveChart
+            #BamCurveChart
             [series]="chartOptions.series"
             [chart]="chartOptions.chart"
             [xaxis]="chartOptions.xaxis"
+            [yaxis]="chartOptions.yaxis"
+            [noData]="chartOptions.noData"
+            [stroke]="chartOptions.stroke"
             [title]="chartOptions.title"
           ></apx-chart>
         </div>

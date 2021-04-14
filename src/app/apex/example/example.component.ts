@@ -12,14 +12,15 @@ export type ChartOptions = {
   series: ApexAxisChartSeries;
   chart: ApexChart;
   xaxis: ApexXAxis;
-  title: ApexTitleSubtitle;
   yaxis : ApexYAxis,
+  title: ApexTitleSubtitle;
   plotOptions : ApexPlotOptions,
   dataLabels: ApexDataLabels;
   stroke: ApexStroke;
   tooltip : ApexTooltip;
   markers : ApexMarkers;
-  annotations : ApexAnnotations
+  annotations : ApexAnnotations;
+  noData : ApexNoData;
 };
 
 @Component({

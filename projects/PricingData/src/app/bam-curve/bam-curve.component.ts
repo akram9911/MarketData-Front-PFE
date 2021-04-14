@@ -116,23 +116,37 @@ export class BamCurveComponent extends BasicCRUDComponent {
       },
       yaxis: {
         labels: {
-          show : true,
-          maxWidth:5,
+          show: true,
           formatter: function (value: number) {
             return value.toFixed(2);
           },
         },
-      }
+      },
+      stroke :  {
+        width : 3
+      },
+      noData: {
+        text: "No Data",
+        align: "center",
+        verticalAlign: "middle",
+        offsetX: 0,
+        offsetY: 0,
+        style: {
+          color: "#202E33",
+          fontSize: "20px",
+          fontFamily: "Roboto",
+        },
+      },
     };
   }
 
   /**
    * Refresh the series when the sidebar toggles so the chart views triggers the redraw
    */
-  refreshSeries() : void {
-    this._sss.NavToogle$.asObservable().subscribe(res => {
-      this.chartOptions.series = [...this.chartOptions.series]
-    })
+  refreshSeries(): void {
+    this._sss.NavToogle$.asObservable().subscribe((res) => {
+      this.chartOptions.series = [...this.chartOptions.series];
+    });
   }
 
   /**
@@ -160,6 +174,10 @@ export class BamCurveComponent extends BasicCRUDComponent {
           this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
+          this.chartOptions.series = [{
+            name : 'Rate',
+            data : []
+          }]
         }
       );
     return event;
@@ -200,7 +218,6 @@ export class BamCurveComponent extends BasicCRUDComponent {
               return {
                 name: `Rate [${moment(group).format("D/M/YYYY")}]`,
                 data: seriesByTradeDate[group].series,
-
               };
             }
           );
@@ -255,6 +272,9 @@ export class BamCurveComponent extends BasicCRUDComponent {
             this.data = [];
             this.isEmptyResults = true;
             this.isLoadingResults = false;
+            this.chartOptions.series = [{
+              name : 'Rate',data : []
+            }]
           }
         );
       return event;

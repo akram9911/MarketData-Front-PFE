@@ -65,17 +65,18 @@ export class FundingCurveMADService extends ApiService<FundingCurveMAD> {
   public Search(
     criteria: FundingCurveSearchCriteria
   ): Observable<HttpResponse<FundingCurveMAD[]>> {
+    console.log(criteria)
     return super.getPagedList(
       Routes.api_fundingCurveMAD_prefix +
         CommonRoutes.api_search_suffix +
         "?tradeDateStart=" +
-        this.datePipe.transform(
+       ( this.datePipe.transform(
           criteria.tradeDateStart,
           this._shortDateFormat
         ) ||
-        "" +
+        "") +
           "&tradeDateEnd=" +
-          (criteria.tradeDateEnd != null
+          ((criteria.tradeDateEnd != null
             ? this.datePipe.transform(
                 criteria.tradeDateEnd,
                 this._shortDateFormat
@@ -84,7 +85,7 @@ export class FundingCurveMADService extends ApiService<FundingCurveMAD> {
                 criteria.tradeDateStart,
                 this._shortDateFormat
               )) ||
-        "" +
+        "" )+
           (criteria.pageNo != null ? "&pageNo=" + criteria.pageNo : "") +
           (criteria.pageSize != null ? "&pageSize=" + criteria.pageSize : "")
     );

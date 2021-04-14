@@ -108,6 +108,7 @@ export class HomeComponent implements OnInit {
         }
       },
       yaxis: {
+        tickAmount : 8,
         tooltip: {
           enabled: false,
         },
@@ -123,7 +124,7 @@ export class HomeComponent implements OnInit {
         width: 1,
       },
       dataLabels: {
-        enabled: false,
+        enabled: true,
         formatter : function(value : number) {
           return value.toFixed(2)
         },
@@ -146,6 +147,7 @@ export class HomeComponent implements OnInit {
         },
       },
       yaxis: {
+        tickAmount : 8,
         labels : {
           formatter : function (value : number) {
             return value.toFixed(2)
@@ -153,7 +155,10 @@ export class HomeComponent implements OnInit {
         }
       },
       dataLabels: {
-        enabled: false,
+        enabled: true,
+        formatter : function (value : number) {
+          return value.toFixed(2)
+        }
       },
     };
   }
@@ -170,7 +175,8 @@ export class HomeComponent implements OnInit {
           (data) => {
             this.fundingCurveTradeDate = data.body[0].TradeDate;
             let criteria = new FundingCurveSearchCriteria();
-            criteria.tradeDateStart = criteria.tradeDateEnd = this.fundingCurveTradeDate;
+            criteria.tradeDateStart = this.fundingCurveTradeDate;
+            criteria.tradeDateEnd = this.fundingCurveTradeDate;
             this._fcServiceMAD.Search(criteria).subscribe((res) => {
               res.body.forEach((element) => {
                 this.rateData.push({

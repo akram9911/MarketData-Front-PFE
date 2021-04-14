@@ -136,11 +136,6 @@ export class FxForwardComponent extends BasicCRUDComponent {
       chart: {
         height: 250,
         type: "line",
-        toolbar: {
-          show: true,
-        },
-        redrawOnWindowResize: true,
-        redrawOnParentResize: true,
       },
       series: [],
       xaxis: {
@@ -153,23 +148,26 @@ export class FxForwardComponent extends BasicCRUDComponent {
         },
       },
       yaxis: {
-        tooltip: {
-          enabled: false,
-        },
         labels: {
+          show: true,
           formatter: function (value: number) {
             return value.toFixed(2);
           },
         },
       },
-      stroke: {
-        curve: "smooth",
-        width: 1,
+      stroke :  {
+        width : 3
       },
-      dataLabels: {
-        enabled: true,
-        formatter: function (value: number) {
-          return value.toFixed(2);
+      noData: {
+        text: "No Data",
+        align: "center",
+        verticalAlign: "middle",
+        offsetX: 0,
+        offsetY: 0,
+        style: {
+          color: "#202E33",
+          fontSize: "20px",
+          fontFamily: "Roboto",
         },
       },
     };
