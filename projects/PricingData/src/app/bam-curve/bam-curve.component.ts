@@ -10,7 +10,7 @@ import {
 } from "@angular/material";
 import { BAMCurveService } from "./services/bamcurve.service";
 import { Title } from "@angular/platform-browser";
-import { HttpHeaders } from "@angular/common/http";
+import { HttpHeaders, HttpResponse } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";
@@ -34,6 +34,8 @@ import {
   NOTIFICATION_RESTORED_ELEMENT,
 } from "src/app/core/ui/helpers/notification-messages";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { ChartOptions } from "src/app/apex/example/example.component";
+import * as moment from "moment";
 
 @Component({
   selector: "app-bam-curve",
@@ -47,24 +49,9 @@ export class BamCurveComponent extends BasicCRUDComponent {
   data: BAMCurve[] = [];
 
   searchCriteria: BAMCurveSearchCriteria;
-
-  //Graph Props
-  gradient = true;
-  xAxis = true;
-  yAxis = true;
-  xAxisTicks = [];
-  grdient = true;
-  timeline = true;
-  view: any[] = [1300, 300];
-  colorScheme = {
-    domain: ["#106d60"],
-  };
-  xtickformat = GraphHelpers.xTickDateFormat;
-
-  series: any[] = [];
-  rateData: any;
-
   advancedSearch: boolean = false;
+
+  public chartOptions: Partial<ChartOptions>;
 
   /**
    * Bam Forward Component constructor*
@@ -81,9 +68,9 @@ export class BamCurveComponent extends BasicCRUDComponent {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.bamCurveTitle;
     this.displayedColumns = this.columns = [
-      "MaturityDate",
       "Rate",
       "TradeDate",
+      "MaturityDate",
       "CreatedOn",
       "Operations",
     ];
@@ -104,6 +91,48 @@ export class BamCurveComponent extends BasicCRUDComponent {
   ngOnInit() {
     super.ngOnInit();
     this.getPagedList(null);
+    this.initChartOptions();
+    this.refreshSeries();
+  }
+
+  initChartOptions(): void {
+    this.chartOptions = {
+      title: {
+        text: "BAM Curve Analysis",
+      },
+      chart: {
+        height: 250,
+        type: "line",
+      },
+      series: [],
+      xaxis: {
+        type: "datetime",
+        labels: {
+          format: "MMM dd yyyy",
+        },
+        tooltip: {
+          enabled: false,
+        },
+      },
+      yaxis: {
+        labels: {
+          show : true,
+          maxWidth:5,
+          formatter: function (value: number) {
+            return value.toFixed(2);
+          },
+        },
+      }
+    };
+  }
+
+  /**
+   * Refresh the series when the sidebar toggles so the chart views triggers the redraw
+   */
+  refreshSeries() : void {
+    this._sss.NavToogle$.asObservable().subscribe(res => {
+      this.chartOptions.series = [...this.chartOptions.series]
+    })
   }
 
   /**
@@ -125,12 +154,10 @@ export class BamCurveComponent extends BasicCRUDComponent {
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.updateLength(response.headers, this._bamCurveService);
-          this.generateGraphData();
+          this.populateChartSeries(response.body[0].TradeDate);
         },
         (err) => {
           this.listData.data = [];
-          this.data = [];
-          this.generateGraphData();
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
@@ -141,30 +168,47 @@ export class BamCurveComponent extends BasicCRUDComponent {
   /**
    * Generate graph series from the result data
    */
-  generateGraphData() {
-    this.rateData = [];
-    this.series = [];
-    this.xAxisTicks = GraphHelpers.generateXAxisTicks(
-      this.data,
-      10,
-      "MaturityDate"
-    );
-    if (this.data.length > 0) {
-      this.data.sort((a, b) => (a.MaturityDate > b.MaturityDate ? 1 : -1));
-      this.data.forEach((element) => {
-        this.rateData.push({
-          name: new Date(element.MaturityDate.toString()).getTime(),
-          value: element.Rate,
-          data: element,
-        });
-      });
-      this.series = [
-        {
-          name: "Rate",
-          series: this.rateData,
+  populateChartSeries(start = null, end = null): void {
+    this.searchCriteria.tradeDateStart = start;
+    this.searchCriteria.tradeDateEnd =
+      end || this.searchCriteria.tradeDateStart;
+    this._bamCurveService
+      .Search(
+        this.searchCriteria.tradeDateStart,
+        this.searchCriteria.tradeDateEnd,
+        1,
+        9999
+      )
+      .subscribe(
+        (response: HttpResponse<any[]>) => {
+          const seriesByTradeDate = response.body.reduce((groups, curr) => {
+            const grp = curr.TradeDate;
+            if (!groups[grp]) {
+              groups[grp] = {
+                series: [],
+              };
+            }
+            groups[grp].series.push({
+              x: new Date(curr.MaturityDate),
+              y: curr.Rate,
+            });
+            return groups;
+          }, []);
+
+          this.chartOptions.series = Object.keys(seriesByTradeDate).map(
+            (group) => {
+              return {
+                name: `Rate [${moment(group).format("D/M/YYYY")}]`,
+                data: seriesByTradeDate[group].series,
+
+              };
+            }
+          );
         },
-      ];
-    }
+        (err) => {
+          this.chartOptions.series = [];
+        }
+      );
   }
 
   /**
@@ -198,16 +242,17 @@ export class BamCurveComponent extends BasicCRUDComponent {
           (res) => {
             this.isEmptyResults = false;
             this.listData.data = res.body;
-            this.data = res.body;
             this.listData.sort = this.sort;
             this.isLoadingResults = false;
             this.updateLength(res.headers, this._bamCurveService);
-            this.generateGraphData();
+            this.populateChartSeries(
+              this.searchCriteria.tradeDateStart,
+              this.searchCriteria.tradeDateEnd
+            );
           },
           (err) => {
             this.listData.data = [];
             this.data = [];
-            this.generateGraphData();
             this.isEmptyResults = true;
             this.isLoadingResults = false;
           }
@@ -252,7 +297,7 @@ export class BamCurveComponent extends BasicCRUDComponent {
     super.Dialog(
       {
         element: element,
-        columns : this.displayedColumns
+        columns: this.displayedColumns,
       },
       DetailsComponent,
       (result) => {
@@ -270,7 +315,7 @@ export class BamCurveComponent extends BasicCRUDComponent {
     super.Dialog(
       {
         allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0,4),
+        initialColumns: this.auditLabels.slice(0, 4),
         service: this.auditService,
         id: element.ID,
         title: "BamCurve",

@@ -195,12 +195,9 @@
   <div class="mat-elevation-z8 table-area">
     <mat-table
       mat-table
-      matTableExporter
       [dataSource]="listData"
-      #exporter="matTableExporter"
       class="ptf_table_hover"
       matSort
-      hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
     >
       <div class="ptf-loading-shade" *ngIf="isLoadingResults">
         <mat-spinner *ngIf="isLoadingResults"></mat-spinner>

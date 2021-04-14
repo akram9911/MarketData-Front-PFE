@@ -76,10 +76,10 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.fundingCurveTitle;
     this.displayedColumns = this.columns = [
-      "MaturityDate",
       "Rate",
       "DiscountFactor",
       "TradeDate",
+      "MaturityDate",
       "CreatedOn",
       "Operations",
     ];
@@ -103,6 +103,16 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     this.getAuditLabels();
     this.getPagedList(null);
     this.initChartOptions();
+    this.refreshSeries();
+  }
+
+  /**
+   * Refresh the series when the sidebar toggles so the chart views triggers the redraw
+   */
+  refreshSeries(): void {
+    this._sss.NavToogle$.asObservable().subscribe((res) => {
+      this.chartOptions.series = [...this.chartOptions.series];
+    });
   }
 
   getFundingService() {
@@ -128,8 +138,8 @@ export class FundingCurveComponent extends BasicCRUDComponent {
 
   initChartOptions(): void {
     this.chartOptions = {
-      title : {
-        text : 'Funding Curve Analysis'
+      title: {
+        text: "Funding Curve Analysis",
       },
       chart: {
         height: 250,
@@ -216,15 +226,14 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     return event;
   }
 
-  populateChartSeries(start : Date = null ,end : Date = null): void {
+  populateChartSeries(start: Date = null, end: Date = null): void {
     this.searchCriteria.pageNo = 1;
     this.searchCriteria.pageSize = 999999;
-    this.searchCriteria.tradeDateStart = start
+    this.searchCriteria.tradeDateStart = start;
     this.searchCriteria.tradeDateEnd =
       end || this.searchCriteria.tradeDateStart;
     this._fundingCurveService.Search(this.searchCriteria).subscribe(
       (response: HttpResponse<any[]>) => {
-
         const seriesByTradeDate = response.body.reduce((groups, curr) => {
           const grp = curr.TradeDate;
           if (!groups[grp]) {
@@ -233,18 +242,20 @@ export class FundingCurveComponent extends BasicCRUDComponent {
             };
           }
           groups[grp].series.push({
-            x : new Date(curr.MaturityDate),
-            y : curr.Rate
+            x: new Date(curr.MaturityDate),
+            y: curr.Rate,
           });
           return groups;
         }, []);
 
-        this.chartOptions.series = Object.keys(seriesByTradeDate).map((group) => {
-          return {
-            name : `Rate [${moment(group).format('D/M/YYYY')}]`,
-            data : seriesByTradeDate[group].series
+        this.chartOptions.series = Object.keys(seriesByTradeDate).map(
+          (group) => {
+            return {
+              name: `Rate [${moment(group).format("D/M/YYYY")}]`,
+              data: seriesByTradeDate[group].series,
+            };
           }
-        })
+        );
       },
       (err) => {
         this.chartOptions.series = [];
@@ -274,7 +285,10 @@ export class FundingCurveComponent extends BasicCRUDComponent {
           this.isLoadingResults = false;
           this.isEmptyResults = false;
           this.updateLength(response.headers, this._fundingCurveService);
-          this.populateChartSeries(this.searchCriteria.tradeDateStart,this.searchCriteria.tradeDateEnd);
+          this.populateChartSeries(
+            this.searchCriteria.tradeDateStart,
+            this.searchCriteria.tradeDateEnd
+          );
         },
         (err) => {
           this.isLoadingResults = false;

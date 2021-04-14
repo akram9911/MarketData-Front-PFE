@@ -98,9 +98,9 @@ export class FxForwardComponent extends BasicCRUDComponent {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.fxforwardTitle;
     this.displayedColumns = this.columns = [
-      "MaturityDate",
       "Rate",
       "TradeDate",
+      "MaturityDate",
       "CreatedOn",
       "Operations",
     ];
@@ -125,6 +125,7 @@ export class FxForwardComponent extends BasicCRUDComponent {
     this.currencyCombo = this.COMBOS[0];
     this.getPagedList(null);
     this.initChartOptions();
+    this.refreshSeries();
   }
 
   initChartOptions(): void {
@@ -172,6 +173,15 @@ export class FxForwardComponent extends BasicCRUDComponent {
         },
       },
     };
+  }
+
+  /**
+   * Refresh the series when the sidebar toggles so the chart views triggers the redraw
+   */
+   refreshSeries() : void {
+    this._sss.NavToogle$.asObservable().subscribe(res => {
+      this.chartOptions.series = [...this.chartOptions.series]
+    })
   }
 
   getPagedList(event?: PageEvent) {
