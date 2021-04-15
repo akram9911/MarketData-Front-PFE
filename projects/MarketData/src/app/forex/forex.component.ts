@@ -283,18 +283,20 @@ export class ForexComponent extends BasicCRUDComponent {
         candlestick: {
           colors: {
             upward: '#32EA32',
-            downward: '#FE3232'
+            downward: '#FE3232',
           },
           wick: {
             useFillColor: true,
           },
 
+
         }
       },
       stroke: {
-        curve :'smooth',
-        width : [3,1]
-      },/*
+        curve :['smooth','smooth'],
+        width : [1,1],
+        colors : ['#000000','#000000']
+      },
       tooltip: {
         shared: true,
         custom: [function({seriesIndex, dataPointIndex, w}) {
@@ -308,7 +310,7 @@ export class ForexComponent extends BasicCRUDComponent {
             ''
           )
         }]
-      } */
+      }
     };
   }
 

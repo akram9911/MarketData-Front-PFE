@@ -142,7 +142,7 @@ export class RatesComponent extends BasicCRUDComponent {
         },
       },
       stroke: {
-        curve: "straight",
+        curve: "smooth",
       },
       markers: {
         size: [4, 7],
@@ -392,17 +392,7 @@ export class RatesComponent extends BasicCRUDComponent {
             };
           });
 
-          const discountData = response.body
-            .sort((a, b) => (a.MaturityDate > b.MaturityDate ? 1 : -1))
-            .map((x) => {
-              return {
-                x: new Date(x.MaturityDate),
-                y:
-                  this.criteria.InstrumentTemplate == "IntraDay"
-                    ? x.SecondaryActivity
-                    : x.ClosePrice,
-              };
-            });
+
 
           this.chartOptions.series = [
             {
@@ -410,14 +400,7 @@ export class RatesComponent extends BasicCRUDComponent {
               data: rateData,
               type: "line",
               color: "#008FFB",
-            },
-            {
-              name:
-                this.searchRicControl.value.Description + " Discount Factor",
-              data: discountData,
-              type: "line",
-              color: "#546E7A",
-            },
+            }
           ];
 
           this.isLoadingResults = false;
@@ -466,16 +449,6 @@ export class RatesComponent extends BasicCRUDComponent {
             };
           });
 
-          const discountData = response.body.map((x) => {
-            return {
-              x: new Date(x.MaturityDate),
-              y:
-                this.criteria.InstrumentTemplate == "IntraDay"
-                  ? x.SecondaryActivity
-                  : x.ClosePrice,
-            };
-          });
-
           this.chartOptions.series = [
             {
               name: this.searchRicControl.value.Description + " Rate",
@@ -483,13 +456,7 @@ export class RatesComponent extends BasicCRUDComponent {
               type: "line",
               color: "#008FFB",
             },
-            {
-              name:
-                this.searchRicControl.value.Description + " Discount Factor",
-              data: discountData,
-              type: "line",
-              color: "#546E7A",
-            },
+
           ];
         },
         (err) => {
