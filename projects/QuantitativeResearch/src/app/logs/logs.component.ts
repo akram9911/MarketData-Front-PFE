@@ -1,6 +1,15 @@
-import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { COMMA, ENTER } from "@angular/cdk/keycodes";
+import { Component, ElementRef, OnInit, ViewChild } from "@angular/core";
 import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
+import {
+  MatAutocomplete,
+  MatAutocompleteSelectedEvent,
+  MatChipInputEvent,
   MatDialog,
   MatSnackBar,
   MatTableDataSource,
@@ -8,12 +17,14 @@ import {
 } from "@angular/material";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
-import { takeUntil } from "rxjs/operators";
+import { Observable } from "rxjs";
+import { map, startWith, takeUntil } from "rxjs/operators";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { LogEntrySearchCriteria } from "./models/log-entry-search-criteria.model";
 import { LogEntry } from "./models/log-entry.model";
+import { LogTag } from "./models/tag.model";
 import { LogService } from "./services/log.service";
 
 @Component({
@@ -36,6 +47,13 @@ export class LogsComponent extends BasicCRUDComponent {
   ];
 
   levels = ["Trace", "Debug", "Info", "Warn", "Error", "Fatal"];
+
+  allTags: string[] = [
+    "Job",
+    "Email Request",
+    "Database Interaction",
+    "CRUD OP",
+  ];
 
   constructor(
     private titleService: Title,
@@ -79,6 +97,58 @@ export class LogsComponent extends BasicCRUDComponent {
       Message: [],
       TagList: [],
     });
+    this.filteredTags = this.tagCtrl.valueChanges.pipe(
+      startWith(null),
+      map((t: string | null) => (t ? this._filter(t) : this.allTags.slice()))
+    );
+  }
+
+  visible = true;
+  selectable = true;
+  removable = true;
+  separatorKeysCodes: number[] = [ENTER, COMMA];
+  tagCtrl = new FormControl();
+  filteredTags: Observable<string[]>;
+  tags: string[] = [];
+
+  @ViewChild("tagInput") tagInput: ElementRef<HTMLInputElement>;
+  @ViewChild("auto") matAutocomplete: MatAutocomplete;
+  add(event: MatChipInputEvent): void {
+    const input = event.input;
+    const value = event.value;
+
+    if ((value || "").trim()) {
+      this.tags.push(value.trim());
+    }
+
+    // Reset the input value
+    if (input) {
+      input.value = "";
+    }
+
+    this.tagCtrl.setValue(null);
+  }
+
+  remove(tag: string): void {
+    const index = this.tags.indexOf(tag);
+
+    if (index >= 0) {
+      this.tags.splice(index, 1);
+    }
+  }
+
+  selected(event: MatAutocompleteSelectedEvent): void {
+    this.tags.push(event.option.viewValue);
+    this.tagInput.nativeElement.value = "";
+    this.tagCtrl.setValue(null);
+  }
+
+  private _filter(value: string): string[] {
+    const filterValue = value.toLowerCase();
+
+    return this.allTags.filter(
+      (fruit) => fruit.toLowerCase().indexOf(filterValue) === 0
+    );
   }
 
   search(event?: PageEvent) {
@@ -87,8 +157,10 @@ export class LogsComponent extends BasicCRUDComponent {
       this.pageSize = event.pageSize;
     }
     this.isLoadingResults = true;
+    this.searchCriteria = {...this.searchForm.value}
+    this.searchCriteria.TagList = this.tags
     this._logService
-      .Search(this.searchForm.value, this.pageIndex(), this.pageSize)
+      .Search(this.searchCriteria, this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {

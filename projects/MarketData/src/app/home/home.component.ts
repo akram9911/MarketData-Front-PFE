@@ -22,15 +22,14 @@ export class HomeComponent implements OnInit {
   criteria: CurveSearchCriteria;
   CURVES = InternalCurveType;
 
-  isLoading = false
+  isLoading = false;
 
   constructor(
     private _sss: SidebarStateService,
     private title: Title,
     private _curveService: CurveService,
     private _fixingService: FixingService,
-    private _rateService: RateService,
-
+    private _rateService: RateService
   ) {
     this.criteria = new CurveSearchCriteria();
   }
@@ -39,10 +38,10 @@ export class HomeComponent implements OnInit {
     this._sss.setIsNavDisabled(false);
     this.title.setTitle("CDG Capital - Market Data Dashboard");
     this.fillLists();
-    this.initChartOptions()
-    this._sss.NavToogle$.asObservable().subscribe(res => {
-      this.refreshData()
-    })
+    this.initChartOptions();
+    this._sss.NavToogle$.asObservable().subscribe((res) => {
+      this.refreshData();
+    });
   }
 
   fillLists() {
@@ -52,14 +51,12 @@ export class HomeComponent implements OnInit {
       (res) => {
         this.chainRics = res.body
           .map((x) =>
-            x.InternalCurveType == "BondCurve"
-              ? new Curve(x)
-              : null
+            x.InternalCurveType == "BondCurve" ? new Curve(x) : null
           )
           .filter((x) => x != null);
-        this.criteria.ChainRic = [this.chainRics.find(
-          (x) => x.Description == "GOV US"
-        ).ChainRic];
+        this.criteria.ChainRic = [
+          this.chainRics.find((x) => x.Description == "GOV US").ChainRic,
+        ];
 
         this.criteria.InstrumentTemplate = "IntraDay";
         this.getCurves();
@@ -74,46 +71,33 @@ export class HomeComponent implements OnInit {
     this.criteria.pageSize = 9999;
     this._rateService.GetOtherCurves(this.criteria).subscribe(
       (response: HttpResponse<any>) => {
-        this.generateGraphData(response.body.sort((i1, i2) =>
-        i1.MaturityDate > i2.MaturityDate ? 1 : -1
-      ));
-        this.ToggleSeries(false);
+        this.generateGraphData(
+          response.body.sort((i1, i2) =>
+            i1.MaturityDate > i2.MaturityDate ? 1 : -1
+          )
+        );
         this.isLoading = false;
       },
-      (err) => {}
+      (err) => {
+        this.isLoading = false;
+        this.chartOptions.series = [];
+      }
     );
   }
 
   refreshData() {
-    this.series = [...this.series];
+    this.chartOptions.series = [...this.chartOptions.series];
   }
 
-
-
-  // NGX Graph options
-  gradient = true;
-  xAxis = true;
-  yAxis = true;
-  grdient = true;
-  timeline = false;
-  view: any[] = [1300, 300];
-  colorScheme = {
-    domain: ["#106d60"],
-  };
-  xAxisTicks = [];
-  series: any[] = [];
-  SelectedSeries = "Rate";
   rateData = [];
   discountFactorData = [];
   SeriesDisabled = false;
   rateChecked = true;
 
-  xtickformat = GraphHelpers.xTickDateFormat;
-
   public chartOptions: Partial<ChartOptions>;
+
   generateGraphData(data: any[]) {
     this.rateData = [];
-    this.discountFactorData = [];
     data.forEach((element) => {
       this.rateData.push({
         x: new Date(element.MaturityDate),
@@ -125,71 +109,37 @@ export class HomeComponent implements OnInit {
             : element.Yield,
       });
 
-      this.discountFactorData.push({
-        x: new Date(element.MaturityDate),
-        y:
-          this.criteria.InstrumentTemplate == "IntraDay"
-            ? element.SecondaryActivity
-            : element.ClosePrice,
-      });
-
       this.chartOptions.series = [
         {
-          name : 'Discount Factor',
-          data : this.discountFactorData
+          name: "Rate",
+          data: this.rateData,
         },
-        {
-          name : 'Rate',
-          data : this.rateData
-        }
-      ]
+      ];
     });
   }
 
-  initChartOptions() : void {
+  initChartOptions(): void {
     this.chartOptions = {
       chart: {
         height: 200,
-        type: "line",
+        type: "area",
       },
       series: [],
-      xaxis : {
-        type : 'datetime',
+      xaxis: {
+        type: "datetime",
         labels: {
-          format: 'MMM dd',
-        }
+          show : false,
+          format: "MMM dd yyyy",
+        },
       },
       yaxis: {
         tooltip: {
-          enabled: true
-        }
+          enabled: true,
+        },
       },
-      stroke: {
-        curve :'smooth',
-        width : [3,1]
+      dataLabels: {
+        enabled: false,
       }
     };
-  }
-
-  ToggleSeries(toggle: boolean = true) {
-    if (toggle) {
-      this.SelectedSeries =
-        this.SelectedSeries == "Rate" ? "DiscountFactor" : "Rate";
-    }
-    if (this.SelectedSeries == "Rate") {
-      this.series = [
-        {
-          name: this.SelectedSeries,
-          series: this.rateData,
-        },
-      ];
-    } else {
-      this.series = [
-        {
-          name: this.SelectedSeries,
-          series: this.discountFactorData,
-        },
-      ];
-    }
   }
 }

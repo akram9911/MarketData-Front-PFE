@@ -27,7 +27,11 @@
   <mat-accordion>
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
       <br />
-      <form [formGroup]="searchForm" (ngSubmit)="search(null)" *ngIf="searchForm != null">
+      <form
+        [formGroup]="searchForm"
+        (ngSubmit)="search(null)"
+        *ngIf="searchForm != null"
+      >
         <div class="row">
           <mat-form-field class="col-8">
             <mat-select
@@ -106,6 +110,39 @@
               />
             </mat-form-field>
           </div>
+        </div>
+        <div class="row">
+          <mat-form-field class="col">
+            <mat-label>Tags</mat-label>
+            <mat-chip-list #chipList aria-label="Tag selection">
+              <mat-chip
+                *ngFor="let t of tags"
+                [selectable]="selectable"
+                [removable]="removable"
+                (removed)="remove(t)"
+              >
+                {{ t }}
+                <mat-icon matChipRemove *ngIf="removable">cancel</mat-icon>
+              </mat-chip>
+              <input
+                placeholder="New tag..."
+                #tagInput
+                [formControl]="tagCtrl"
+                [matAutocomplete]="auto"
+                [matChipInputFor]="chipList"
+                [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                (matChipInputTokenEnd)="add($event)"
+              />
+            </mat-chip-list>
+            <mat-autocomplete
+              #auto="matAutocomplete"
+              (optionSelected)="selected($event)"
+            >
+              <mat-option *ngFor="let t of filteredTags | async" [value]="t">
+                {{ t }}
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
         </div>
         <div class="row">
           <div class="col">

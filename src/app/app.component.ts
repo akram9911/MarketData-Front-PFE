@@ -50,7 +50,6 @@ export class AppComponent {
     });
 
     this._sidebarState.NavToogle$.asObservable().subscribe(res => {
-      console.log("Subscribe from app comp",res)
     })
 
     if (this.currentUser != null) {
@@ -116,7 +115,6 @@ export class AppComponent {
   }
 
   toggleNavIsDisabled(ev) {
-    console.log("toggling sidenav")
     this.sss.NavToogle$.next(ev);
   }
 
