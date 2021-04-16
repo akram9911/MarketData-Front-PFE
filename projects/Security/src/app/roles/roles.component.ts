@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { ExportType } from 'mat-table-exporter';
 import { MatTableDataSource, MatDialog } from '@angular/material';
 import { Role } from './models/role.model';
 import { RoleService } from './services/role.service';
@@ -16,7 +15,6 @@ import { DeleteComponent } from './dialogs/delete/delete.component';
 })
 export class RolesComponent implements OnInit {
   title = "Roles"
-  exportTypes = ExportType
 
   //Data Table Props
   listData: MatTableDataSource<Role>;

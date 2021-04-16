@@ -1,6 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { MatTableDataSource, MatSort } from "@angular/material";
-import { ExportType } from "mat-table-exporter";
 import {
   trigger,
   state,
@@ -74,7 +73,6 @@ export class DealCheckComponent implements OnInit {
   ];
 
   data: DealCheck[] = [];
-  exportTypes = ExportType;
   expandedElement: any | null;
   expandedElementFlag = false
 

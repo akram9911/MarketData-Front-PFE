@@ -1,16 +1,10 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { ExportType } from "mat-table-exporter";
 import { TicketType } from "./models/ticketType.model";
 import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
-import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
-import { SecurityClaimData } from "projects/Security/src/app/security-claims/models/security-claim-data.model";
 import { TicketTypeService } from "./services/ticketType.service";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
@@ -22,7 +16,6 @@ import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from 'rxjs/operators';
 import { ActivatedRoute } from "@angular/router";
-
 @Component({
   selector: "app-ticket-type",
   templateUrl: "./ticket-type.component.html",

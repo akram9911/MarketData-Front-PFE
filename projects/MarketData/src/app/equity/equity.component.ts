@@ -2,8 +2,6 @@ import { Component, OnInit, ViewChild } from "@angular/core";
 import { CurveSearchCriteria } from "../rates/models/search/curve-criteria.model";
 import {
   MatTableDataSource,
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatDialog,
   MatSnackBar,
@@ -11,7 +9,6 @@ import {
 import { IntraDay } from "../common/models/intraday.model";
 import { EndOfDay } from "../common/models/endofday.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-import { ExportType } from "cdk-table-exporter";
 import { ActivatedRoute } from "@angular/router";
 import { EquityConfigurationService } from "../configuration/services/equity/equity-configuration.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
@@ -24,8 +21,6 @@ import { RateService } from "../rates/services/rate.service";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
 import { map, startWith, takeUntil } from "rxjs/operators";
-import { HttpHeaders, HttpResponse } from "@angular/common/http";
-import { ENDOFDAY_FIELDNAMES, INTRADAY_FIELDNAMES } from "../common/fieldnames";
 import {
   ExportDialogComponent,
   FIELDSNAMELIST_SUFFIX,

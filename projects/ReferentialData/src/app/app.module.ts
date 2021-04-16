@@ -8,9 +8,6 @@ import {
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { CoreModule } from "src/app/core/core.module";
-import { AngularMaterialModule } from "src/app/modules/angular-material/angular-material.module";
-import { MatTableExporterModule } from "mat-table-exporter";
-import { NgxChartsModule } from "@swimlane/ngx-charts";
 import { HomeComponent } from "./home/home.component";
 import { SidebarComponent } from "./sidebar/sidebar.component";
 

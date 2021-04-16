@@ -1,18 +1,13 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
 import { SwapDeal } from "./models/swap.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-import { ExportType } from "mat-table-exporter";
 import { SwapDealService } from "./services/swap.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { HttpHeaders } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { swapCriteria } from "./models/swapCriteria.model";
 import { DealStatus, Folder, User, CounterParty } from "../common/basic.model";
@@ -28,11 +23,6 @@ import { startWith, map, takeUntil } from "rxjs/operators";
 import { Title } from "@angular/platform-browser";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
-import {
-  SWAPLEG_DEALS_FIELDNAMES,
-  SWAPSCEHDULE_DEALS_FIELDNAMES,
-  SWAP_DEALS_FIELDNAMES,
-} from "../common/fieldnames";
 import { ActivatedRoute } from "@angular/router";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 

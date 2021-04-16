@@ -65,7 +65,6 @@ export class FundingCurveMADService extends ApiService<FundingCurveMAD> {
   public Search(
     criteria: FundingCurveSearchCriteria
   ): Observable<HttpResponse<FundingCurveMAD[]>> {
-    console.log(criteria)
     return super.getPagedList(
       Routes.api_fundingCurveMAD_prefix +
         CommonRoutes.api_search_suffix +

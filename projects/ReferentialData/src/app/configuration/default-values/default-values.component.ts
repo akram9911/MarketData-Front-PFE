@@ -1,20 +1,14 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
 import { DefaultValuesConfiguration } from "./models/defualt-value-configuration.model";
 import * as Titles from "src/app/core/common/strings";
-import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-import { ExportType } from "mat-table-exporter";
 import { DefaultValuesService } from "./services/default-values.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { HttpHeaders } from "@angular/common/http";
 import { TablesMap } from "projects/ReferentialData/src/app/common/enums/tables.enum";
 import { NavfieldsMap } from "projects/ReferentialData/src/app/common/enums/nav-fields.enum";
 import { EditComponent } from "./dialogs/edit/edit.component";

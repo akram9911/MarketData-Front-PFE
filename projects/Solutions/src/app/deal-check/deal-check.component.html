@@ -27,27 +27,8 @@
     <button
       mat-fab
       class="add-button"
-      [matMenuTriggerFor]="menu"
       matTooltip="Export"
     >
-      <mat-menu #menu="matMenu">
-        <button
-          mat-menu-item
-          (click)="
-            exporter.exportTable(exportTypes.XLSX, { fileName: 'Deal_Checker' })
-          "
-        >
-          <i class="fa fa-file-excel"></i> Excel
-        </button>
-        <button
-          mat-menu-item
-          (click)="
-            exporter.exportTable(exportTypes.CSV, { fileName: 'Deal_Checker' })
-          "
-        >
-          <i class="fa fa-file-csv"></i> CSV
-        </button>
-      </mat-menu>
       <mat-icon>cloud_download</mat-icon>
     </button>
   </div>
@@ -82,10 +63,7 @@
       class="ptf_table_hover"
       matSort
       matSortDisableClear
-      matTableExporter
-      #exporter="matTableExporter"
       multiTemplateDataRows
-      hiddenColumns="['expandedDetail']"
     >
       <ng-container matColumnDef="Position_ISIN">
         <th

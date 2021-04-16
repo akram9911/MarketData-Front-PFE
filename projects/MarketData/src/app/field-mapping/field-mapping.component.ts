@@ -1,14 +1,10 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { DssField } from "./models/field-mapping.model";
 import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
-import { ExportType } from "mat-table-exporter";
 import { FieldMappingService } from "./services/field-mapping.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";

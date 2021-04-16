@@ -1,5 +1,4 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { ExportType } from "mat-table-exporter";
 import { MatTableDataSource, MatDialog, PageEvent, MatPaginator, MatSort } from "@angular/material";
 import { SecurityClaim } from "./models/security-claim.model";
 import { SecurityClaimService } from "./services/security-claim.service";
@@ -29,7 +28,6 @@ import { DataComponent } from './dialogs/data/data.component';
   styleUrls: ["./security-claims.component.scss"]
 })
 export class SecurityClaimsComponent implements OnInit {
-  exportTypes = ExportType;
 
   //Data Table Props
   listData: MatTableDataSource<SecurityClaim>;

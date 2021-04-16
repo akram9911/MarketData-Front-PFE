@@ -17,7 +17,6 @@ import { Title } from "@angular/platform-browser";
 import { RequestService } from "./services/request.service";
 import { RequestStatusMap } from "src/app/core/models/enums/request-status.enum";
 import { Request } from "./models/request.model";
-import { ExportType } from "mat-table-exporter";
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { HttpHeaders } from "@angular/common/http";
 import * as Consts from "src/app/core/common/consts";
@@ -53,7 +52,6 @@ import { TicketType } from '../ticket-type/models/ticketType.model';
   styleUrls: ["./request.component.scss"]
 })
 export class RequestComponent implements OnInit {
-  exportTypes = ExportType;
 
   // Data Table Props
   notAssignedListData: MatTableDataSource<Request>;

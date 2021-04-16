@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component } from "@angular/core";
 import { AddComponent } from "./dialogs/add/add.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { RequestType } from "./models/requestType.model";
@@ -6,19 +6,13 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import {
-  MatTableDataSource,
   PageEvent,
   MatDialog,
   MatSnackBar,
-  MatPaginator,
-  MatSort,
 } from "@angular/material";
 import { RequestTypeService } from "./services/requestType.service";
 import { Title } from "@angular/platform-browser";
-import { ExportType } from "mat-table-exporter";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
-import { SecurityClaimData } from "projects/Security/src/app/security-claims/models/security-claim-data.model";
 import * as Strings from "../_helpers/helpers";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";

@@ -1,18 +1,13 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
 import { RepoDeal } from "./models/repo.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-import { ExportType } from "mat-table-exporter";
 import { RepoService } from "./services/repo.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { HttpHeaders } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { repoCriteria } from "./models/repoCriteria.model";
 import { Currency, DealStatus, Folder, User } from "../common/basic.model";
@@ -31,7 +26,6 @@ import {
   ExportDialogComponent,
   FIELDSNAMELIST_SUFFIX,
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
-import { REPO_DEALS_FIELDNAMES } from "../common/fieldnames";
 import { ActivatedRoute } from "@angular/router";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 

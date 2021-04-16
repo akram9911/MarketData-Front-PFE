@@ -1,18 +1,13 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
 import { Equity } from "./models/equity.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-import { ExportType } from "mat-table-exporter";
 import { EquityService } from "./services/equity.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { HttpHeaders } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { equityCriteria } from "./models/equityCriteria.model";
 import {
@@ -36,12 +31,10 @@ import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
-import { bondCriteria } from "../bonds/models/bondCriteria.model";
 import {
   ExportDialogComponent,
   FIELDSNAMELIST_SUFFIX,
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
-import { EQUITIES_DEALS_FIELDNAMES } from "../common/fieldnames";
 import { ActivatedRoute } from "@angular/router";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 @Component({

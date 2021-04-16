@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { ExportType } from 'mat-table-exporter';
 import { User, ApplicationTypeMap } from './models/user.model';
 import { MatTableDataSource, MatDialog } from '@angular/material';
 import { UserService } from './services/user.service';
@@ -17,9 +16,6 @@ import { EditComponent } from './dialogs/edit/edit.component';
   styleUrls: ['./users.component.scss']
 })
 export class UsersComponent implements OnInit {
-
-  exportTypes = ExportType
-
   //Data Table Props
   listData: MatTableDataSource<User>;
   isLoadingResults: boolean = true;

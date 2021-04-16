@@ -13,10 +13,7 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { AddComponent } from "./dialogs/add/add.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { ExportType } from "mat-table-exporter";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
-import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
-import { SecurityClaimData } from "projects/Security/src/app/security-claims/models/security-claim-data.model";
 import * as Strings from "../_helpers/helpers";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";

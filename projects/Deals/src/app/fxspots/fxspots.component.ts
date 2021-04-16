@@ -1,18 +1,13 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { FxSpot } from "./models/fxspot.model";
 import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-import { ExportType } from "mat-table-exporter";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { FxSpotService } from "./services/fxspot.service";
-import { HttpHeaders } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import {
   CurrenciesService,
@@ -38,7 +33,6 @@ import {
   ExportDialogComponent,
   FIELDSNAMELIST_SUFFIX,
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
-import { FXSPOT_DEALS_FIELDNAMES } from "../common/fieldnames";
 import { ActivatedRoute } from "@angular/router";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 

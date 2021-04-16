@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { ExportType } from 'mat-table-exporter';
 import { ClaimFactory } from './services/claim.service';
 import { ActivatedRoute } from '@angular/router';
 import { MatDialog, MatTableDataSource } from '@angular/material';
@@ -38,10 +37,6 @@ export class ClaimsComponent implements OnInit {
 
 
   expanded: boolean = false;
-  /**
-   * Exporter Enum --PROD ISSUE
-   */
-  exportTypes = ExportType;
 
   _claimService: any;
   _claimCategory: ClaimCategory;

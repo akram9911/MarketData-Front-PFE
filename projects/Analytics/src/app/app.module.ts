@@ -6,7 +6,6 @@ import { AppComponent } from './app.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { MatTableExporterModule } from 'mat-table-exporter';
 import { CoreModule } from 'src/app/core/core.module';
 import { BondPriceEvolutionComponent } from './bond-price-evolution/bond-price-evolution.component';
 import { BondPricerComponent } from './bond-pricer/bond-pricer.component';
@@ -27,7 +26,6 @@ import { HomeComponent } from './home/home.component';
     CoreModule,
     BrowserAnimationsModule,
     CommonModule,
-    MatTableExporterModule,
     FormsModule
   ],
   providers: [],

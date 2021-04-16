@@ -2,9 +2,7 @@ import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { EnumToArrayPipe, ENumAsStringPipe } from "./common/pipes";
 import { CDGCDatatableComponent } from "./ui/components/cdgc-datatable/cdgc-datatable.component";
-import { MatTableExporterModule } from "mat-table-exporter";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { NgxChartsModule } from "@swimlane/ngx-charts";
 import { BrowserModule } from "@angular/platform-browser";
 import { HttpClientModule } from "@angular/common/http";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
@@ -20,7 +18,6 @@ import { NgxExtendedPdfViewerModule } from "ngx-extended-pdf-viewer";
 import { SidebarStateService } from "./services/singelton/sidebar-state.service";
 import { TerminateComponent } from "../core/ui/components/terminate/terminate.component";
 import { ErrorDialogComponent } from "./errors/error-dialog/error-dialog.component";
-import { MAT_SNACK_BAR_DATA } from "@angular/material";
 import { MinifyPipe } from './pipes/minify.pipe';
 import { LineChartComponent } from './ui/components/charts/line-chart/line-chart.component';
 import { ExportDialogComponent } from '../core/ui/components/export-dialog/export-dialog.component';
@@ -71,10 +68,8 @@ import { AuditComponent } from './ui/components/crud/audit/audit.component';
     HttpClientModule,
     CommonModule,
     AngularMaterialModule,
-    MatTableExporterModule,
     FormsModule,
     ReactiveFormsModule,
-    NgxChartsModule,
     NgbModule,
     RouterModule,
     NgxExtendedPdfViewerModule,
@@ -85,8 +80,6 @@ import { AuditComponent } from './ui/components/crud/audit/audit.component';
     CDGCDatatableComponent,
     FormsModule,
     ReactiveFormsModule,
-    NgxChartsModule,
-    MatTableExporterModule,
     AngularMaterialModule,
     CommonModule,
     NgbModule,

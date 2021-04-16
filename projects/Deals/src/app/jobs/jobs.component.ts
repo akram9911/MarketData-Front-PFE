@@ -1,7 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { DealsJob } from './models/deals-job.model';
-import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog, MatSnackBar } from '@angular/material';
-import { ExportType } from 'mat-table-exporter';
+import { MatDialog, MatSnackBar } from '@angular/material';
 import { DealsJobService } from './services/deals-job.service';
 import { Title } from '@angular/platform-browser';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';

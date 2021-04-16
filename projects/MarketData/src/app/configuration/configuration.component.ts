@@ -1,12 +1,9 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatTableDataSource, MatPaginator, MatSort, PageEvent, MatDialog, MatSnackBar } from '@angular/material';
+import { Component } from '@angular/core';
+import {  PageEvent, MatDialog, MatSnackBar } from '@angular/material';
 import { Curve } from './models/curve/curve.model';
-import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
-import { ExportType } from 'mat-table-exporter';
 import { CurveService } from './services/curve/curve.service';
 import { Title } from '@angular/platform-browser';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { HttpHeaders } from '@angular/common/http';
 import { FixingService } from './services/fixing/fixing.service';
 import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
 import { ActivatedRoute } from '@angular/router';

@@ -1,18 +1,13 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { FxForward } from "./models/fxforward.model";
 import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-import { ExportType } from "mat-table-exporter";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { FxForwardService } from "./services/fxforward.service";
-import { HttpHeaders } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { fxforwardCriteria } from "./models/fxforwardCriteria.model";
 import {
@@ -216,7 +211,6 @@ export class FxforwardsComponent extends BasicCRUDComponent {
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (response) => {
-          console.log(response);
           this.isEmptyResults = false;
           this.listData.data = response.body;
           this.listData.sort = this.sort;

@@ -9,25 +9,20 @@ import {
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
-import { HttpHeaders, HttpResponse } from "@angular/common/http";
+import {  HttpResponse } from "@angular/common/http";
 import { Currency, CurrencyMap } from "../common/enums/currency.enum";
 import { Title } from "@angular/platform-browser";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";
-import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
-import { ExportType } from "mat-table-exporter";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { FxForwardSearchCriteria } from "./models/search/fxforward-search-criteria.model";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import * as Titles from "../../../../../src/app/core/common/strings";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
-import { FXFORWARD_FIELDNAMES } from "../common/fieldnames";
-import { of } from "rxjs";
+
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { ActivatedRoute } from "@angular/router";
-import { LabelConfig } from "src/app/core/ui/components/label-config/models/label-config.model";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { FxForwardAuditService } from "./services/audit/fxforwardaudit.service";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";

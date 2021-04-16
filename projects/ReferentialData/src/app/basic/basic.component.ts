@@ -7,19 +7,14 @@ import {
 } from "./services/basic-factory";
 import { ActivatedRoute } from "@angular/router";
 import {
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatTableDataSource,
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
-import { ExportType } from "mat-table-exporter";
 import { BasicModel } from "../common/models/basic-model.model";
-import { HttpHeaders } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
@@ -35,7 +30,6 @@ import {
 import { ExcelService } from "src/app/core/services/excel.service";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
-import { BasicAuditService } from "./services/audit/basic-audit.service";
 import { BasicAuditServiceFactory } from "./services/audit/basic_audit-factory";
 import { AuditLabelService } from "src/app/core/resolvers/audit-resolver.resolver";
 import { environment } from "src/environments/environment";

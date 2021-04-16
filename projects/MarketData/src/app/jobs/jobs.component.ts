@@ -1,17 +1,11 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import {
   MatTableDataSource,
-  MatSort,
   MatDialog,
-  PageEvent,
-  MatPaginator,
   MatSnackBar,
 } from "@angular/material";
-import { ExportType } from "mat-table-exporter";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Title } from "@angular/platform-browser";
-import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-import { HttpHeaders } from "@angular/common/http";
 import { MarketDataJobHistory } from "./models/market-data-job-history.model";
 import { MarketDataJobsHistoryService } from "./services/market-data-jobs-history.service";
 import { MarketDataJobsService } from "./services/market-data-jobs.service";
@@ -66,7 +60,6 @@ export class JobsComponent extends BasicCRUDComponent {
    */
   getAll() {
     this.isLoadingResults = true;
-
     this._jobService.GetAll().subscribe(
       (response) => {
         this.isEmptyResults = false;

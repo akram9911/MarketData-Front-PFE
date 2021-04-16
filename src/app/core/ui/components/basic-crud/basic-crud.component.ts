@@ -17,7 +17,6 @@ import {
 } from "@angular/material";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-import { ExportType } from "mat-table-exporter";
 import { Title } from "@angular/platform-browser";
 import { HttpHeaders } from "@angular/common/http";
 import {
@@ -103,10 +102,6 @@ export class BasicCRUDComponent
    * Graph accordion expanded flag
    */
   graphExpanded: boolean = false;
-  /**
-   * Exporter Enum --PROD ISSUE
-   */
-  exportTypes = ExportType;
   /**
    * Paged component flag for dialog callbacks condition to call wether getPagedList or getAll
    */

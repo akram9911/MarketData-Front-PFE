@@ -21,7 +21,6 @@ import { HttpClientModule } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { MAT_DATE_FORMATS } from "@angular/material";
 import { CUSTOM_DATE_FORMATS } from "src/app/core/common/consts";
-import { MatTableExporterModule } from "mat-table-exporter";
 
 import { DetailsComponent as FundingCurveDetailsComponet } from "./funding-curve/dialogs/details/details.component";
 import { AuditComponent as FundingCurveAuditComponent } from "./funding-curve/dialogs/audit/audit.component";
@@ -41,7 +40,6 @@ import { EditComponent as FxForwardEditComponent } from "./fx-forward/dialogs/ed
 import { DeleteComponent as FxForwardDeleteComponent } from "./fx-forward/dialogs/delete/delete.component";
 import { AuditComponent as FxForwardAuditComponent } from "./fx-forward/dialogs/audit/audit.component";
 import { DetailsComponent as FxForwardDetailsComponent } from "./fx-forward/dialogs/details/details.component";
-import { NgxChartsModule } from "@swimlane/ngx-charts";
 import { CoreModule } from "src/app/core/core.module";
 
 import { BamCurveComponent } from "./bam-curve/bam-curve.component";

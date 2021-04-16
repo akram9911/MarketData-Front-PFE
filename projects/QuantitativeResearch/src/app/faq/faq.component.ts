@@ -1,16 +1,10 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { ExportType } from "mat-table-exporter";
 import { Faq } from "./models/faq.model";
 import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
-import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
-import { SecurityClaimData } from "projects/Security/src/app/security-claims/models/security-claim-data.model";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import * as Strings from "../_helpers/helpers";

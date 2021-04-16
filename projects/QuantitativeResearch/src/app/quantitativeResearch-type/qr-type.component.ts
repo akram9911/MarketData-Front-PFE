@@ -1,9 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { ExportType } from "mat-table-exporter";
 import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatDialog,
   MatSnackBar,
@@ -12,8 +8,6 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { QuantitativeResearchType } from "./models/quantitativeResearchType.model";
 import { QuantitativeResearchTypeService } from "./services/quantitativeResearchType.service";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
-import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
-import { SecurityClaimData } from "projects/Security/src/app/security-claims/models/security-claim-data.model";
 import * as Strings from "../_helpers/helpers";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";

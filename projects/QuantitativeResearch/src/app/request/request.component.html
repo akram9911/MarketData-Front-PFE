@@ -195,13 +195,8 @@
       <div class="mat-elevation-z8">
         <mat-table
           mat-table
-          matTableExporter
           [dataSource]="notAssignedListData"
           class="ptf_table_hover"
-          #exporter="matTableExporter"
-          hiddenColumns="{{
-            '[' + (requestNotAssignedColumns?.length - 1) + ']'
-          }}"
           matSort
         >
           <div class="ptf-loading-shade" *ngIf="isLoadingResults">
@@ -422,12 +417,9 @@
       <div class="mat-elevation-z8">
         <mat-table
           mat-table
-          matTableExporter
           [dataSource]="assignedListData"
           class="ptf_table_hover"
-          #exporter="matTableExporter"
-          hiddenColumns="{{ '[' + (requestAssignedColumns?.length - 1) + ']' }}"
-          matSort
+        matSort
         >
           <div class="ptf-loading-shade" *ngIf="isLoadingResults">
             <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
@@ -642,11 +634,8 @@
       <div class="mat-elevation-z8 ">
         <mat-table
           mat-table
-          matTableExporter
           [dataSource]="finishedListData"
           class="ptf_table_hover"
-          #exporter="matTableExporter"
-          hiddenColumns="{{ '[' + (resolvedRequestColumns?.length - 1) + ']' }}"
           matSort
         >
           <div class="ptf-loading-shade" *ngIf="isLoadingResults">
@@ -809,11 +798,8 @@
       <div class="mat-elevation-z8">
         <mat-table
           mat-table
-          matTableExporter
           [dataSource]="searchResultListData"
           class="ptf_table_hover"
-          #exporter="matTableExporter"
-          hiddenColumns="{{ '[' + (searchResultColumns?.length - 1) + ']' }}"
           matSort
         >
           <div class="ptf-loading-shade" *ngIf="isLoadingResults">

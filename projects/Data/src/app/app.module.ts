@@ -7,7 +7,6 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { HttpClientModule } from '@angular/common/http';
 import { CoreModule } from 'src/app/core/core.module';
-import { MatCarouselModule } from '@ngmodule/material-carousel';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 
 @NgModule({
@@ -22,7 +21,6 @@ import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-sta
     BrowserModule,
     HttpClientModule,
     CoreModule,
-    MatCarouselModule 
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [SidebarStateService],

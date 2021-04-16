@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { ExportType } from 'mat-table-exporter';
 import { MatTableDataSource, MatDialog } from '@angular/material';
 import { Addin } from './models/addin.model';
 import { AddinService } from './services/addin.service';
@@ -15,9 +14,6 @@ import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-sta
   styleUrls: ['./addins.component.scss']
 })
 export class AddinsComponent implements OnInit {
-
-  exportTypes = ExportType
-
   //Data Table Props
   listData: MatTableDataSource<Addin>;
   isLoadingResults: boolean = true;

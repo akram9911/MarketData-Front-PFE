@@ -1,6 +1,4 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { ExportType } from "mat-table-exporter";
-import { Attachment } from "./models/attachment.model";
 import {
   MatTableDataSource,
   MatPaginator,
@@ -12,7 +10,6 @@ import {
 import { AttachmentService } from "./services/project.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Title } from "@angular/platform-browser";
-import { iamDealCriteria } from "projects/Deals/src/app/interbank/models/iamDealCriteria.model";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ActivatedRoute } from "@angular/router";

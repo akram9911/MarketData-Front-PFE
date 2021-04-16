@@ -1,18 +1,13 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import * as Titles from "../../../../../src/app/core/common/strings";
 import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
 import { Bond } from "./models/bond.model";
-import { ExportType } from "mat-table-exporter";
 import { BondService } from "./services/bond.service";
 import { Title } from "@angular/platform-browser";
-import { HttpHeaders } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import {
   Issuer,
@@ -20,7 +15,6 @@ import {
   Currency,
 } from "../common/models/common-models.model";
 import {
-  EntityService,
   IssuerService,
 } from "../entities/services/entity.service";
 import {
@@ -29,7 +23,6 @@ import {
 } from "../basic/services/basic.service";
 import { BondSearchCriteria } from "../entities/models/bond-search-criteria.model";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { AddComponent } from "./dialogs/add/add.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
@@ -37,14 +30,7 @@ import { Observable, of } from "rxjs";
 import { FormControl } from "@angular/forms";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
-import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
-import {
-  BONDCASHFLOW_FIELDNAMES,
-  BONDCONVERTIBILITYOPTIONS_FIELDNAMES,
-  BONDEUROPEANOPTIONS_FIELDNAMES,
-  BONDS_FIELDNAMES,
-} from "../common/fieldnames";
 import { ActivatedRoute } from "@angular/router";
 import { BondAuditService } from "./services/audit/bond-audit.service";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";

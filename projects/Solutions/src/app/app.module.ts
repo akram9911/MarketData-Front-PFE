@@ -9,7 +9,6 @@ import { AngularMaterialModule } from 'src/app/modules/angular-material/angular-
 import { CoreModule } from 'src/app/core/core.module';
 import { CommonModule } from '@angular/common';
 import { SidebarComponent } from './sidebar/sidebar.component';
-import { MatTableExporterModule } from 'mat-table-exporter';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule } from '@angular/forms';
 
@@ -28,7 +27,6 @@ import { FormsModule } from '@angular/forms';
     CoreModule,
     BrowserAnimationsModule,
     CommonModule,
-    MatTableExporterModule,
     FormsModule
   ],
   providers: [],

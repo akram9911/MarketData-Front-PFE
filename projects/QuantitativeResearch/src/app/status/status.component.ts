@@ -2,16 +2,10 @@ import { takeUntil } from "rxjs/operators";
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { Status } from "./models/status.model";
 import {
-  MatTableDataSource,
-  MatPaginator,
-  MatSort,
   PageEvent,
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
-import { ExportType } from "mat-table-exporter";
-import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
-import { SecurityClaimData } from "projects/Security/src/app/security-claims/models/security-claim-data.model";
 import { StatusService } from "./services/status.service";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
