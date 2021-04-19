@@ -11,7 +11,9 @@ export class ErrorDialogComponent {
   constructor(
     public snackBarRef: MatSnackBarRef<ErrorDialogComponent>,
     @Inject(MAT_SNACK_BAR_DATA) public data: any
-  ) { }
+  ) {
+    console.log(this.data)
+  }
 
-  
+
 }

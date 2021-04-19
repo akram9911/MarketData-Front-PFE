@@ -4,27 +4,49 @@ import { TenorConfig } from "../../models/tenorconfig.model";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
 import { Compounding } from "../../../common/enums/compounding.enum";
 import { CurveTable } from "../../../common/enums/curve-table.enum";
-import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
+import { TenorService } from "../../../tenor/services/tenor.service";
+import { Tenor } from "../../../tenor/models/tenor.model";
 
 @Component({
   selector: "app-add",
   templateUrl: "./add.component.html",
-  styleUrls: ["./add.component.scss"]
+  styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
   //the new model to be added
   t: TenorConfig = null;
   compounding = Compounding;
   curveTable = CurveTable;
+  errors;
+
+  tenors: Tenor[] = [];
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private _tenorService: TenorConfigService
+    private _tenorConfigService: TenorConfigService,
+    private _tenorService: TenorService
   ) {}
 
   ngOnInit() {
     this.t = new TenorConfig();
+    this.fillLists();
+  }
+
+  fillLists(): void {
+    this._tenorService.GetAll().subscribe(
+      (res) => {
+        this.tenors = res;
+      },
+      (err) => {
+        this.tenors = [];
+        this.errors = err;
+      }
+    );
   }
 
   onNoClick() {
@@ -32,16 +54,14 @@ export class AddComponent implements OnInit {
   }
 
   submit() {
-    this._tenorService.Add(this.t).subscribe(
-      res => {
+    this._tenorConfigService.Add(this.t).subscribe(
+      (res) => {
         this.dialogRef.close({
           status: DialogResponseStatus.Success,
         } as DialogResponse);
       },
-      err => {
-        this.dialogRef.close({
-          status: DialogResponseStatus.Error,
-        } as DialogResponse);
+      (err) => {
+        this.errors = err;
       }
     );
   }

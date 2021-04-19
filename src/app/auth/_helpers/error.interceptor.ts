@@ -67,8 +67,8 @@ export class ErrorInterceptor implements HttpInterceptor {
           return throwError(err);
         } else {
           const error =
-            err.error.message || err.error.Message || err.statusText;
-          this.toast.Open(err.status, error ?? JSON.stringify(err));
+            err.error.message || err.error.Message
+          this.toast.Open(err.status, err.error );
           return throwError(err);
         }
       })

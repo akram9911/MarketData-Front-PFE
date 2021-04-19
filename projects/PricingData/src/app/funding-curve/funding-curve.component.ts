@@ -117,10 +117,10 @@ export class FundingCurveComponent extends BasicCRUDComponent {
 
   getFundingService() {
     this.displayedColumns = this.columns = [
-      "MaturityDate",
       "Rate",
       "DiscountFactor",
       "TradeDate",
+      "MaturityDate",
       "CreatedOn",
       "Operations",
     ];
@@ -128,9 +128,9 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     this._fundingCurveAuditService = this.auditFactory.Get(this.currency);
     if (this.currency == Currency.MAD)
       this.displayedColumns = this.columns = [
-        "MaturityDate",
         "Rate",
         "TradeDate",
+        "MaturityDate",
         "CreatedOn",
         "Operations",
       ];
@@ -163,8 +163,8 @@ export class FundingCurveComponent extends BasicCRUDComponent {
           },
         },
       },
-      stroke :  {
-        width : 3
+      stroke: {
+        width: 3,
       },
       noData: {
         text: "No Data",
@@ -219,18 +219,25 @@ export class FundingCurveComponent extends BasicCRUDComponent {
           this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
+          this.chartOptions.series = [
+            {
+              name: "Rate",
+              data: [],
+            },
+          ];
         }
       );
     return event;
   }
 
   populateChartSeries(start: Date = null, end: Date = null): void {
-    this.searchCriteria.pageNo = 1;
-    this.searchCriteria.pageSize = 999999;
-    this.searchCriteria.tradeDateStart = start;
-    this.searchCriteria.tradeDateEnd =
-      end || this.searchCriteria.tradeDateStart;
-    this._fundingCurveService.Search(this.searchCriteria).subscribe(
+    let criteria = new FundingCurveSearchCriteria()
+    criteria.pageNo = 1;
+    criteria.pageSize = 999999;
+    criteria.tradeDateStart = start;
+    criteria.tradeDateEnd =
+      end || criteria.tradeDateStart;
+    this._fundingCurveService.Search(criteria).subscribe(
       (response: HttpResponse<any[]>) => {
         const seriesByTradeDate = response.body.reduce((groups, curr) => {
           const grp = curr.TradeDate;
@@ -256,7 +263,12 @@ export class FundingCurveComponent extends BasicCRUDComponent {
         );
       },
       (err) => {
-        this.chartOptions.series = [];
+        this.chartOptions.series = [
+          {
+            name: "Rate",
+            data: [],
+          },
+        ];
       }
     );
   }
@@ -292,6 +304,12 @@ export class FundingCurveComponent extends BasicCRUDComponent {
           this.isLoadingResults = false;
           this.listData.data = [];
           this.isEmptyResults = true;
+          this.chartOptions.series = [
+            {
+              name: "Rate",
+              data: [],
+            },
+          ];
         }
       );
       return event;

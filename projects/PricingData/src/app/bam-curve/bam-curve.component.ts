@@ -122,8 +122,8 @@ export class BamCurveComponent extends BasicCRUDComponent {
           },
         },
       },
-      stroke :  {
-        width : 3
+      stroke: {
+        width: 3,
       },
       noData: {
         text: "No Data",
@@ -174,10 +174,12 @@ export class BamCurveComponent extends BasicCRUDComponent {
           this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
-          this.chartOptions.series = [{
-            name : 'Rate',
-            data : []
-          }]
+          this.chartOptions.series = [
+            {
+              name: "Rate",
+              data: [],
+            },
+          ];
         }
       );
     return event;
@@ -187,16 +189,11 @@ export class BamCurveComponent extends BasicCRUDComponent {
    * Generate graph series from the result data
    */
   populateChartSeries(start = null, end = null): void {
-    this.searchCriteria.tradeDateStart = start;
-    this.searchCriteria.tradeDateEnd =
-      end || this.searchCriteria.tradeDateStart;
+    let criteria = new BAMCurveSearchCriteria();
+    criteria.tradeDateStart = start;
+    criteria.tradeDateEnd = end || criteria.tradeDateStart;
     this._bamCurveService
-      .Search(
-        this.searchCriteria.tradeDateStart,
-        this.searchCriteria.tradeDateEnd,
-        1,
-        9999
-      )
+      .Search(criteria.tradeDateStart, criteria.tradeDateEnd, 1, 9999)
       .subscribe(
         (response: HttpResponse<any[]>) => {
           const seriesByTradeDate = response.body.reduce((groups, curr) => {
@@ -272,9 +269,12 @@ export class BamCurveComponent extends BasicCRUDComponent {
             this.data = [];
             this.isEmptyResults = true;
             this.isLoadingResults = false;
-            this.chartOptions.series = [{
-              name : 'Rate',data : []
-            }]
+            this.chartOptions.series = [
+              {
+                name: "Rate",
+                data: [],
+              },
+            ];
           }
         );
       return event;

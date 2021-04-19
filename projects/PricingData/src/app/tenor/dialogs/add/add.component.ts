@@ -18,6 +18,7 @@ export class AddComponent implements OnInit {
   t: Tenor = new Tenor();
 
   tenorUnits = TenorUnit;
+  errors;
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
@@ -39,9 +40,7 @@ export class AddComponent implements OnInit {
         } as DialogResponse);
       },
       (err) => {
-        this.dialogRef.close({
-          status: DialogResponseStatus.Error,
-        } as DialogResponse);
+        this.errors = err
       }
     );
   }

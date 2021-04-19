@@ -9,7 +9,7 @@ import {
   MatDialog,
   MatSnackBar,
 } from "@angular/material";
-import {  HttpResponse } from "@angular/common/http";
+import { HttpResponse } from "@angular/common/http";
 import { Currency, CurrencyMap } from "../common/enums/currency.enum";
 import { Title } from "@angular/platform-browser";
 import { DetailsComponent } from "./dialogs/details/details.component";
@@ -68,10 +68,10 @@ export class FxForwardComponent extends BasicCRUDComponent {
   searchCriteria: FxForwardSearchCriteria;
 
   sortFunction = (a, b) => {
-    return (a.TradeDate > b.TradeDate || a.MaturityDate > b.MaturityDate) ? 1 : -1
-  }
-
-
+    return a.TradeDate > b.TradeDate || a.MaturityDate > b.MaturityDate
+      ? 1
+      : -1;
+  };
 
   public chartOptions: Partial<ChartOptions>;
 
@@ -125,8 +125,8 @@ export class FxForwardComponent extends BasicCRUDComponent {
 
   initChartOptions(): void {
     this.chartOptions = {
-      title : {
-        text : 'Fx Forward Analysis'
+      title: {
+        text: "Fx Forward Analysis",
       },
       chart: {
         height: 250,
@@ -150,8 +150,8 @@ export class FxForwardComponent extends BasicCRUDComponent {
           },
         },
       },
-      stroke :  {
-        width : 3
+      stroke: {
+        width: 3,
       },
       noData: {
         text: "No Data",
@@ -171,10 +171,10 @@ export class FxForwardComponent extends BasicCRUDComponent {
   /**
    * Refresh the series when the sidebar toggles so the chart views triggers the redraw
    */
-   refreshSeries() : void {
-    this._sss.NavToogle$.asObservable().subscribe(res => {
-      this.chartOptions.series = [...this.chartOptions.series]
-    })
+  refreshSeries(): void {
+    this._sss.NavToogle$.asObservable().subscribe((res) => {
+      this.chartOptions.series = [...this.chartOptions.series];
+    });
   }
 
   getPagedList(event?: PageEvent) {
@@ -200,6 +200,12 @@ export class FxForwardComponent extends BasicCRUDComponent {
           this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
+          this.chartOptions.series = [
+            {
+              name: "Rate",
+              data: [],
+            },
+          ];
         }
       );
     return event;
@@ -208,15 +214,15 @@ export class FxForwardComponent extends BasicCRUDComponent {
   /**
    * Generate graph series from the result data
    */
-   populateChartSeries(start  = null ,end = null): void {
-    this.searchCriteria.pageNo = 1;
-    this.searchCriteria.pageSize = 999999;
-    this.searchCriteria.ccy1 = this.currencyCombo.CC1;
-    this.searchCriteria.ccy2 = this.currencyCombo.CC2;
-    this.searchCriteria.tradeDateStart = start
-    this.searchCriteria.tradeDateEnd =
-      end || this.searchCriteria.tradeDateStart;
-    this._fxforwardService.SearchCurrency(this.searchCriteria).subscribe(
+  populateChartSeries(start = null, end = null): void {
+    let criteria = { ...this.searchCriteria };
+    criteria.pageNo = 1;
+    criteria.pageSize = 999999;
+    criteria.ccy1 = this.currencyCombo.CC1;
+    criteria.ccy2 = this.currencyCombo.CC2;
+    criteria.tradeDateStart = start;
+    criteria.tradeDateEnd = end || criteria.tradeDateStart;
+    this._fxforwardService.SearchCurrency(criteria).subscribe(
       (response: HttpResponse<any[]>) => {
         const seriesByTradeDate = response.body.reduce((groups, curr) => {
           const grp = curr.TradeDate;
@@ -226,21 +232,28 @@ export class FxForwardComponent extends BasicCRUDComponent {
             };
           }
           groups[grp].series.push({
-            x : new Date(curr.MaturityDate),
-            y : curr.Rate
+            x: new Date(curr.MaturityDate),
+            y: curr.Rate,
           });
           return groups;
         }, []);
 
-        this.chartOptions.series = Object.keys(seriesByTradeDate).map((group) => {
-          return {
-            name : `Rate [${moment(group).format('D/M/YYYY')}]`,
-            data : seriesByTradeDate[group].series
+        this.chartOptions.series = Object.keys(seriesByTradeDate).map(
+          (group) => {
+            return {
+              name: `Rate [${moment(group).format("D/M/YYYY")}]`,
+              data: seriesByTradeDate[group].series,
+            };
           }
-        })
+        );
       },
       (err) => {
-        this.chartOptions.series = [];
+        this.chartOptions.series = [
+          {
+            name: "Rate",
+            data: [],
+          },
+        ];
       }
     );
   }
@@ -258,13 +271,22 @@ export class FxForwardComponent extends BasicCRUDComponent {
         this.listData.sort = this.sort;
         this.isLoadingResults = false;
         this.updateLength(response.headers, this._fxforwardService);
-        this.populateChartSeries(this.searchCriteria.tradeDateStart, this.searchCriteria.tradeDateEnd);
+        this.populateChartSeries(
+          this.searchCriteria.tradeDateStart,
+          this.searchCriteria.tradeDateEnd
+        );
       },
       (err) => {
         this.listData.data = [];
         this.data = [];
         this.isEmptyResults = true;
         this.isLoadingResults = false;
+        this.chartOptions.series = [
+          {
+            name: "Rate",
+            data: [],
+          },
+        ];
       }
     );
   }

@@ -87,7 +87,7 @@ export class HomeComponent implements OnInit {
   }
 
   initChartOptions(): void {
-    this.FundingCurveChartOptions = {
+    this.FundingCurveChartOptions =  {
       chart: {
         height: 400,
         type: "area",
@@ -101,16 +101,17 @@ export class HomeComponent implements OnInit {
       xaxis: {
         type: "datetime",
         labels: {
-          format: "MMM dd yyyy",
+          format: "MMM yyyy",
         },
         tooltip : {
-          enabled : false
-        }
+          enabled : true
+        },
+        tickAmount : 5
       },
       yaxis: {
         tickAmount : 8,
         tooltip: {
-          enabled: false,
+          enabled: true,
         },
         labels : {
           formatter : function (value : number) {
@@ -118,6 +119,13 @@ export class HomeComponent implements OnInit {
           }
         }
 
+      },
+      tooltip :{
+        x : {
+          format : "dd MMM yyyy"
+        },
+        followCursor : true,
+        enabled : true,
       },
       stroke: {
         curve: "smooth",
@@ -143,10 +151,16 @@ export class HomeComponent implements OnInit {
       xaxis: {
         type :'datetime',
         labels: {
-          format: "MMM dd yyyy",
+          format: "MMM yyyy",
+        },
+        tooltip : {
+          enabled : true
         },
       },
       yaxis: {
+        tooltip : {
+          enabled : true
+        },
         tickAmount : 8,
         labels : {
           formatter : function (value : number) {
@@ -159,6 +173,10 @@ export class HomeComponent implements OnInit {
         formatter : function (value : number) {
           return value.toFixed(2)
         }
+      },
+      stroke: {
+        curve: "smooth",
+        width: 1,
       },
     };
   }

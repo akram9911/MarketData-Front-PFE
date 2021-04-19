@@ -14,6 +14,8 @@ export class EditComponent implements OnInit {
   compounding = Compounding;
   curveTable = CurveTable;
 
+  errors;
+
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -32,9 +34,7 @@ export class EditComponent implements OnInit {
         status: DialogResponseStatus.Success,
       } as DialogResponse);
     }, err => {
-      this.dialogRef.close({
-        status: DialogResponseStatus.Error,
-      } as DialogResponse);
+     this.errors = err
     });
   }
 }

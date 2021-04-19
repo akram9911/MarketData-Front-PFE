@@ -11,12 +11,14 @@ import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dia
 })
 export class EditComponent implements OnInit {
   tenorUnits = TenorUnit;
+  errors
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _tenorService: TenorService
-  ) {}
+  ) {
+  }
 
   ngOnInit() {}
 
@@ -29,6 +31,8 @@ export class EditComponent implements OnInit {
       this.dialogRef.close({
         status : DialogResponseStatus.Success
       } as DialogResponse)
+    },err => {
+      this.errors = err
     });
   }
 }
