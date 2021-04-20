@@ -19,6 +19,7 @@ import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
 import { Observable } from "rxjs";
 import { map, startWith, takeUntil } from "rxjs/operators";
+import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
@@ -62,7 +63,8 @@ export class LogsComponent extends BasicCRUDComponent {
     private _sss: SidebarStateService,
     route: ActivatedRoute,
     private _logService: LogService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private excelService : ExcelService
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Logs";
@@ -186,5 +188,13 @@ export class LogsComponent extends BasicCRUDComponent {
       "80%",
       "80%"
     );
+  }
+
+  Export() : void {
+      this.excelService.exportAsExcelFile(
+        this.listData.data,
+        "Logs"
+      );
+
   }
 }
