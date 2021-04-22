@@ -132,7 +132,7 @@ export class PurposeService extends BasicService
 {
   constructor(protected env: EnvService,protected http: HttpClient, protected datePipe: DatePipe ) {
       super(env, http, datePipe);
-      this.class_endpoint = Routes.api_floatingrate_prefix;
+      this.class_endpoint = Routes.api_purpose_prefix;
     }
 }
 
@@ -155,7 +155,7 @@ export class SellerService extends BasicService
 {
   constructor(protected env: EnvService,protected http: HttpClient, protected datePipe: DatePipe ) {
       super(env, http, datePipe);
-      this.class_endpoint = Routes.api_inputmode_prefix;
+      this.class_endpoint = Routes.api_seller_prefix;
     }
 }
 
