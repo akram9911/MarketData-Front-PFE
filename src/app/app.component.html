@@ -45,14 +45,7 @@
     </button> -->
     <button
       mat-icon-button
-      [routerLink]="[
-        {
-          outlets: {
-            sidebar: 'security-sidebar',
-            primary: 'my-profile'
-          }
-        }
-      ]"
+      routerLink="/my-profile"
       *ngIf="currentUser"
       class="profile-btn"
     >

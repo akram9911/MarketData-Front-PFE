@@ -9,6 +9,7 @@ import { ClaimOperation, ClaimArea } from "../claims/models/claim.model";
 import { ClaimOperationService } from "../claims/services/claim.service";
 import { SecurityClaim } from "../security-claims/models/security-claim.model";
 import Swal from 'sweetalert2';
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 
 @Component({
   selector: "app-profile",
@@ -26,10 +27,12 @@ export class ProfileComponent implements OnInit {
   constructor(
     private _authService: AuthenticationService,
     private _coService: ClaimOperationService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private _sss : SidebarStateService
   ) {}
 
   ngOnInit() {
+    this._sss.setIsNavDisabled(true);
     this._coService.getAll().subscribe((res) => {
       this.claimOps = res.sort((a, b) => (a.Id > b.Id ? -1 : 1));
     });
