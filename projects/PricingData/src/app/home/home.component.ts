@@ -13,8 +13,8 @@ import { PricingDataJobHistoryService } from "../job-monitor/services/job-histor
 import { PricingDataJobHistory } from "../job-monitor/models/job-history.model";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { Currency, CurrencyMap } from "../common/enums/currency.enum";
-import { ChartOptions } from "src/app/apex/example/example.component";
 import { ChartComponent } from "ng-apexcharts";
+import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 
 @Component({
   selector: "app-home",
@@ -70,8 +70,8 @@ export class HomeComponent implements OnInit {
   SeriesDisabled: boolean = true;
 
 
-  public FundingCurveChartOptions: Partial<ChartOptions>;
-  public FxForwardChartOptions: Partial<ChartOptions>;
+  public FundingCurveChartOptions: Partial<ApexChartOptions>;
+  public FxForwardChartOptions: Partial<ApexChartOptions>;
 
   @ViewChild("FundingCurveChart") FundingCurveChart: ChartComponent;
 

@@ -29,7 +29,7 @@ import { RateExportService } from "../rates/services/rate-export.service";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { SNAP_TIME_VALUES } from "../helpers/consts";
-import { ChartOptions } from "src/app/apex/example/example.component";
+import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 
 export const STOCK_INTRADAY_COLUMNS = [
   "Ric",
@@ -84,7 +84,7 @@ export class EquityComponent extends BasicCRUDComponent {
   searchRicControl = new FormControl("");
   filteredRics;
 
-  public chartOptions: Partial<ChartOptions>;
+  public chartOptions: Partial<ApexChartOptions>;
 
 
   constructor(

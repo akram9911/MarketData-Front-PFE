@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ChartType } from 'ng-apexcharts';
-import { ChartOptions } from 'src/app/apex/example/example.component';
+import { ApexChartOptions } from 'src/app/modules/apex/models/apex-chart-options.model';
 
 @Component({
   selector: 'app-index-chart',
@@ -11,7 +11,7 @@ export class IndexChartComponent implements OnInit {
 
   chartType : ChartType = 'candlestick'
   title
-  public chartOptions: Partial<ChartOptions>;
+  public chartOptions: Partial<ApexChartOptions>;
 
 
 

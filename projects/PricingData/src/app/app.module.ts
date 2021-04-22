@@ -69,6 +69,7 @@ import { HistoryComponent } from "./job-monitor/dialogs/history/history.componen
 import { RescheduleComponent } from './job-monitor/dialogs/reschedule/reschedule.component';
 import { DetailsComponent as JobDetailsComponent} from './job-monitor/dialogs/details/details.component';
 import { NgApexchartsModule } from "ng-apexcharts";
+import { ApexModule } from "src/app/modules/apex/apex.module";
 
 @NgModule({
   declarations: [
@@ -116,7 +117,9 @@ import { NgApexchartsModule } from "ng-apexcharts";
     HttpClientModule,
     AppRoutingModule,
     CoreModule,
-    NgApexchartsModule
+    NgApexchartsModule,
+
+
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [

@@ -9,7 +9,7 @@ import { Curve } from "../configuration/models/curve/curve.model";
 import { CurveService } from "../configuration/services/curve/curve.service";
 import { FixingService } from "../configuration/services/fixing/fixing.service";
 import { HttpResponse } from "@angular/common/http";
-import { ChartOptions } from "src/app/apex/example/example.component";
+import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 @Component({
   selector: "app-home",
   templateUrl: "./home.component.html",
@@ -94,7 +94,7 @@ export class HomeComponent implements OnInit {
   SeriesDisabled = false;
   rateChecked = true;
 
-  public chartOptions: Partial<ChartOptions>;
+  public chartOptions: Partial<ApexChartOptions>;
 
   generateGraphData(data: any[]) {
     this.rateData = [];

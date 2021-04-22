@@ -29,11 +29,10 @@ import { MainModule } from "./modules/main/main.module";
 import { AuthModule } from "./auth/auth.module";
 import { EnvService } from "./core/services/settings/env.service";
 import { NgApexchartsModule } from "ng-apexcharts";
-import { ExampleComponent } from "./apex/example/example.component";
 import { CoreModule } from "./core/core.module";
 
 @NgModule({
-  declarations: [AppComponent, BasicCRUDComponent, ExampleComponent],
+  declarations: [AppComponent, BasicCRUDComponent],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
@@ -44,6 +43,9 @@ import { CoreModule } from "./core/core.module";
     AuthModule,
     NgbModule,
     EditorModule,
+    NgApexchartsModule,
+
+
     // Shared Project Modules
     PricingDataSharedModule,
     QuantitativeResearchSharedModule,
@@ -55,7 +57,6 @@ import { CoreModule } from "./core/core.module";
     DocumentationSharedModule,
     DataSharedModule,
     AnalyticsSharedModule,
-    NgApexchartsModule,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [

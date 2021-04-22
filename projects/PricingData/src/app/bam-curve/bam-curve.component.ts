@@ -34,8 +34,8 @@ import {
   NOTIFICATION_RESTORED_ELEMENT,
 } from "src/app/core/ui/helpers/notification-messages";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { ChartOptions } from "src/app/apex/example/example.component";
 import * as moment from "moment";
+import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 
 @Component({
   selector: "app-bam-curve",
@@ -51,7 +51,7 @@ export class BamCurveComponent extends BasicCRUDComponent {
   searchCriteria: BAMCurveSearchCriteria;
   advancedSearch: boolean = false;
 
-  public chartOptions: Partial<ChartOptions>;
+  public chartOptions: Partial<ApexChartOptions>;
 
   /**
    * Bam Forward Component constructor*

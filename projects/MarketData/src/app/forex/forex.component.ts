@@ -27,11 +27,11 @@ import { RateExportService } from "../rates/services/rate-export.service";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { ChartComponent } from "ng-apexcharts";
-import { ChartOptions } from "src/app/apex/example/example.component";
 import * as moment from "moment";
 import * as ApexCharts from "apexcharts";
 import { SNAP_TIME_VALUES } from "../helpers/consts";
 import { BAM_ENDOFDAY_COLUMNS, BAM_INTRADAY_COLUMNS, FORWARD_ENDOFDAY_COLUMNS, FORWARD_INTRADAY_COLUMNS, SPOT_ENDOFDAY_COLUMNS, SPOT_INTRADAY_COLUMNS } from "./columns";
+import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 
 
 @Component({
@@ -58,7 +58,7 @@ export class ForexComponent extends BasicCRUDComponent {
 
   //Apex props
   @ViewChild("chart", { static: false }) chart: ChartComponent;
-  public chartOptions: Partial<ChartOptions>;
+  public chartOptions: Partial<ApexChartOptions>;
 
   constructor(
     private _route: ActivatedRoute,

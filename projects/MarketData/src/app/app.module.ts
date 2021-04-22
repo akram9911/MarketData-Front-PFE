@@ -112,7 +112,7 @@ import { IndexChartComponent } from './charts/index-chart/index-chart.component'
     EquityConfigRicComponent,
     BondDetails,EquityDetails,ForexDetails, IndexChartComponent
   ],
-  imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule,NgApexchartsModule],
+  imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [],
   bootstrap: [AppComponent]

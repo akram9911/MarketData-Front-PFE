@@ -26,7 +26,6 @@ import { LoginComponent } from "./auth/components/login/login.component";
 import { AnalyticsSharedModule } from "projects/Analytics/src/app/app.module";
 import { AuthGuard } from "./auth/_helpers/auth.guard";
 import { ClaimGuard } from "./auth/_helpers/claim.guard";
-import { ExampleComponent } from "./apex/example/example.component";
 
 const routes: Routes = [
   {
@@ -197,10 +196,6 @@ const routes: Routes = [
   {
     path: "not-authorized",
     component: NotAuthorizedComponent,
-  },
-  {
-    path: "apex",
-    component: ExampleComponent,
   },
   {
     path: "data-sidebar",

@@ -26,7 +26,6 @@ import {
 import { RateExportService } from "./services/rate-export.service";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { map, startWith } from "rxjs/operators";
-import { ChartOptions } from "src/app/apex/example/example.component";
 import { SNAP_TIME_VALUES } from "../helpers/consts";
 import {
   ENDOFDAY_COLUMNS,
@@ -35,6 +34,7 @@ import {
   INTRADAY_COLUMNS,
   TRANSACTION_COLUMNS,
 } from "./columns";
+import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 
 @Component({
   selector: "app-rates",
@@ -62,7 +62,7 @@ export class RatesComponent extends BasicCRUDComponent {
   tableExpanded = false;
 
   //Apex charts
-  public chartOptions: Partial<ChartOptions>;
+  public chartOptions: Partial<ApexChartOptions>;
 
   constructor(
     private _route: ActivatedRoute,

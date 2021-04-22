@@ -33,8 +33,8 @@ import {
   NOTIFICATION_RESTORED_ELEMENT,
 } from "src/app/core/ui/helpers/notification-messages";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
-import { ChartOptions } from "src/app/apex/example/example.component";
 import * as moment from "moment";
+import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 
 @Component({
   selector: "app-fx-forward",
@@ -73,7 +73,7 @@ export class FxForwardComponent extends BasicCRUDComponent {
       : -1;
   };
 
-  public chartOptions: Partial<ChartOptions>;
+  public chartOptions: Partial<ApexChartOptions>;
 
   advancedSearch: boolean = false;
   /**

@@ -30,6 +30,7 @@ import { BaseModelComponent } from '../core/ui/components/label-config/dialogs/m
 import { EditComponent } from './ui/components/label-config/dialogs/edit/edit.component';
 import { TechnicalErrorComponent } from './errors/pages/technical-error/technical-error.component';
 import { AuditComponent } from './ui/components/crud/audit/audit.component';
+import { ApexModule } from "../modules/apex/apex.module";
 
 
 
@@ -73,21 +74,30 @@ import { AuditComponent } from './ui/components/crud/audit/audit.component';
     NgbModule,
     RouterModule,
     NgxExtendedPdfViewerModule,
+    ApexModule
   ],
   exports: [
+    //Pipes
     EnumToArrayPipe,
     ENumAsStringPipe,
+    MinifyPipe,
+
+    //Components
     CDGCDatatableComponent,
+    CMDSidebarComponent,
+    CmdFaqComponent,
+    ProgressComponent,
+
+    //Modules
     FormsModule,
     ReactiveFormsModule,
     AngularMaterialModule,
     CommonModule,
     NgbModule,
-    CMDSidebarComponent,
-    CmdFaqComponent,
-    MinifyPipe,
+    ApexModule,
+
+    //Directives
     DndDirective,
-    ProgressComponent
   ],
   providers: [
     SidebarStateService,

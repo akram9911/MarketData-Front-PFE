@@ -37,8 +37,8 @@ import {
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { AuditLabelService } from "src/app/core/resolvers/audit-resolver.resolver";
-import { ChartOptions } from "src/app/apex/example/example.component";
 import * as moment from "moment";
+import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 registerLocaleData(Localfr, "fr");
 
 /**
@@ -60,7 +60,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
 
   advancedSearch: boolean = false;
 
-  public chartOptions: Partial<ChartOptions>;
+  public chartOptions: Partial<ApexChartOptions>;
 
   constructor(
     route: ActivatedRoute,
