@@ -91,6 +91,7 @@ import { DeleteComponent  as TicketTypeDeleteComponent} from './ticket-type/dial
 import { OverviewComponent } from './overview/overview.component';
 import { LogsComponent } from './logs/logs.component';
 import { DetailsComponent } from './logs/dialogs/details/details.component';
+import { NgApexchartsModule } from "ng-apexcharts";
 
 
 @NgModule({
@@ -171,7 +172,8 @@ import { DetailsComponent } from './logs/dialogs/details/details.component';
     EditorModule,
     AppRoutingModule,
     CoreModule,
-    MatInputModule
+    MatInputModule,
+    NgApexchartsModule
   ],
   providers: [],
   bootstrap: [AppComponent],

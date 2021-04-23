@@ -11,4 +11,7 @@ export type ApexChartOptions = {
   markers : ApexMarkers;
   annotations : ApexAnnotations;
   noData : ApexNoData;
+  grid : ApexGrid;
+  fill : ApexFill;
+  subtitle : ApexTitleSubtitle;
 };
