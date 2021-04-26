@@ -17,7 +17,6 @@ import {
 } from "@angular/material";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
-import * as moment from "moment";
 import { Observable } from "rxjs";
 import { map, startWith, takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
@@ -29,6 +28,10 @@ import { LogEntrySearchCriteria } from "./models/log-entry-search-criteria.model
 import { LogEntry } from "./models/log-entry.model";
 import { LogTag } from "./models/tag.model";
 import { LogService } from "./services/log.service";
+import { extendMoment } from 'moment-range';
+import * as moment from "moment";
+
+const extendedMoment = extendMoment(moment);
 
 @Component({
   selector: "app-logs",
@@ -90,12 +93,17 @@ export class LogsComponent extends BasicCRUDComponent {
     this.isLoadingResults = false;
     this.initSearchForm();
     this.initChartOptions();
-    //this.getErrorStats();
+    this.getErrorStats();
 
     this._sss.NavToogle$.subscribe(res => {
       this.chartOptions.series = [...this.chartOptions.series];
     })
   }
+
+  scroll(id : string) {
+    let el = document.getElementById(id);
+    el.scrollIntoView({behavior: "smooth", block: "start", inline: "nearest"});
+}
 
   testSeries = [
     {
@@ -171,11 +179,11 @@ export class LogsComponent extends BasicCRUDComponent {
       fill: {
         opacity: 1,
       },
-      series: [{
+      series: [/* {
         name : "Error Count",
         data : this.testSeries,
         color : '#ff0808'
-      }],
+      } */],
       xaxis : {
         type : 'datetime',
         labels: {
@@ -257,6 +265,7 @@ export class LogsComponent extends BasicCRUDComponent {
           this.listData = new MatTableDataSource(res.body);
           this.updateLength(res.headers, this._logService);
           this.isLoadingResults = false;
+          this.scroll("datatable")
         },
         (err) => {
           this.listData.data = [];
@@ -267,22 +276,38 @@ export class LogsComponent extends BasicCRUDComponent {
   }
 
   public chartOptions: Partial<ApexChartOptions>;
+  fatalCount = 0
   getErrorStats(): void {
     const criteria = new LogEntrySearchCriteria();
     criteria.StartDate = moment().subtract(7, "days").toString();
     criteria.EndDate = moment().toString();
     criteria.Level = "Error";
     this._logService.Search(criteria, 1, 999999).subscribe(
-      (res) => {},
+      (res) => {
+        this.groupErrorStats(res.body)
+      },
       (err) => {
         this.chartOptions.series = [];
       }
     );
+    criteria.Level = "Fatal";
+    criteria.StartDate = moment().toString();
+    criteria.EndDate = moment().toString();
+
+    this._logService.Search(criteria, 1, 999999).subscribe(
+      (res) => {
+        this.fatalCount = res.body.length
+      },
+      (err) => {
+        this.fatalCount = 0
+      }
+    );
   }
+
 
   groupErrorStats(data: LogEntry[]): void {
     const groups = data.reduce((groups, curr) => {
-      const grp = curr.Date.toString()
+      const grp = moment(curr.Date).format("D-M-YYYY")
       if (!groups[grp]) {
         groups[grp] = 0;
       }
@@ -290,17 +315,38 @@ export class LogsComponent extends BasicCRUDComponent {
       return groups;
     }, []);
 
+
+    //Get a dates range to fill null series
+    const range = extendedMoment.range(moment().subtract(7,'days'),moment())
+
+
+    let errorData = []
+    for( let day of range.by('day')){
+      if(groups[day.format('D-M-YYYY')] != null){
+        console.log(groups)
+        console.log(day.format('D-M-YYYY'))
+        errorData.push({
+          y : groups[day.format('D-M-YYYY')],
+          x : moment(day.format('D-M-YYYY'), 'D-M-YYYY').toDate()
+        })
+      }else{
+        errorData.push({
+          y : 0,
+          x : moment(day.format('D-M-YYYY'), 'D-M-YYYY').toDate()
+        })
+      }
+    }
+
+
     this.chartOptions.series = [
       {
         name: "Error count",
-        data: Object.keys(groups).map((group) => {
-          return {
-            x: new Date(group),
-            y: groups[group],
-          };
-        }),
+        data: errorData,
+        color : '#ff0808'
       },
     ];
+
+    console.log(errorData)
   }
 
   Details(element: LogEntry): void {
