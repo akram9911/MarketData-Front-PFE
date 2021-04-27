@@ -13,6 +13,11 @@
             *ngIf="chartOptions != null"
           >
             <div class="col">
+              <div class="kpi-spinner" *ngIf="loadingChart">
+                <mat-progress-spinner mode="indeterminate" diameter="30" color="primary">
+                </mat-progress-spinner>
+                <p>Gathering data ...</p>
+              </div>
               <apx-chart
                 *ngIf="chartOptions.series.length > 0"
                 [series]="chartOptions.series"

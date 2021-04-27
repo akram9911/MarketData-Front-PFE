@@ -61,6 +61,23 @@ export class LogsComponent extends BasicCRUDComponent {
     "CRUD OP",
   ];
 
+
+
+  visible = true;
+  selectable = true;
+  removable = true;
+  separatorKeysCodes: number[] = [ENTER, COMMA];
+  tagCtrl = new FormControl();
+  filteredTags: Observable<string[]>;
+  tags: string[] = [];
+
+  @ViewChild("tagInput") tagInput: ElementRef<HTMLInputElement>;
+  @ViewChild("auto") matAutocomplete: MatAutocomplete;
+
+  public chartOptions: Partial<ApexChartOptions>;
+  loadingChart  = true
+  fatalCount = 0
+
   constructor(
     private titleService: Title,
     private dialog: MatDialog,
@@ -105,36 +122,6 @@ export class LogsComponent extends BasicCRUDComponent {
     el.scrollIntoView({behavior: "smooth", block: "start", inline: "nearest"});
 }
 
-  testSeries = [
-    {
-      x : new Date(2021,4,16),
-      y : 18
-    },
-    {
-      x : new Date(2021,4,17),
-      y : 9
-    },
-    {
-      x : new Date(2021,4,18),
-      y : 11
-    },
-    {
-      x : new Date(2021,4,19),
-      y : 4
-    },
-    {
-      x : new Date(2021,4,20),
-      y : 9
-    },
-    {
-      x : new Date(2021,4,21),
-      y : 5
-    },
-    {
-      x : new Date(2021,4,22),
-      y : 2
-    }
-  ]
 
   initSearchForm(): void {
     this.searchForm = this.fb.group({
@@ -201,16 +188,6 @@ export class LogsComponent extends BasicCRUDComponent {
     };
   }
 
-  visible = true;
-  selectable = true;
-  removable = true;
-  separatorKeysCodes: number[] = [ENTER, COMMA];
-  tagCtrl = new FormControl();
-  filteredTags: Observable<string[]>;
-  tags: string[] = [];
-
-  @ViewChild("tagInput") tagInput: ElementRef<HTMLInputElement>;
-  @ViewChild("auto") matAutocomplete: MatAutocomplete;
   add(event: MatChipInputEvent): void {
     const input = event.input;
     const value = event.value;
@@ -275,8 +252,7 @@ export class LogsComponent extends BasicCRUDComponent {
     return event;
   }
 
-  public chartOptions: Partial<ApexChartOptions>;
-  fatalCount = 0
+
   getErrorStats(): void {
     const criteria = new LogEntrySearchCriteria();
     criteria.StartDate = moment().subtract(7, "days").toString();
@@ -285,9 +261,14 @@ export class LogsComponent extends BasicCRUDComponent {
     this._logService.Search(criteria, 1, 999999).subscribe(
       (res) => {
         this.groupErrorStats(res.body)
+        this.loadingChart = false
       },
       (err) => {
-        this.chartOptions.series = [];
+        this.chartOptions.series = [{
+          name : "Error count",
+          data : []
+        }];
+        this.loadingChart = false
       }
     );
     criteria.Level = "Fatal";
