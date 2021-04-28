@@ -30,6 +30,7 @@ import { LogTag } from "./models/tag.model";
 import { LogService } from "./services/log.service";
 import { extendMoment } from 'moment-range';
 import * as moment from "moment";
+import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 
 const extendedMoment = extendMoment(moment);
 
@@ -60,8 +61,6 @@ export class LogsComponent extends BasicCRUDComponent {
     "Database Interaction",
     "CRUD OP",
   ];
-
-
 
   visible = true;
   selectable = true;
@@ -230,6 +229,9 @@ export class LogsComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
+    }else{
+      this.paginator.pageIndex = 0
+      this.pageSize = DEFAULT_PAGE_SIZE
     }
     this.isLoadingResults = true;
     this.searchCriteria = { ...this.searchForm.value };

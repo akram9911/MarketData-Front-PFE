@@ -276,16 +276,11 @@ export class RatesComponent extends BasicCRUDComponent {
    * @returns
    */
   getCurves(event?: PageEvent) {
-    this.isLoadingResults = true;
+    super.applySearchCriteria(event);
     this.listData.data = [];
     this.criteria = this.transformCriteria();
     this.criteria.pageNo = this.pageIndex();
-
-    if (event != null) {
-      this.criteria.pageSize = event.pageSize;
-    } else {
-      this.criteria.pageSize = DEFAULT_PAGE_SIZE;
-    }
+    this.criteria.pageSize = this.pageSize;
     //Cancel inactive criteria interface
     if (this.selectedCurve != InternalCurveType.MoroccanBondCurve) {
       this.criteria.toggleCriteria(!this.snapInterval);
@@ -392,15 +387,13 @@ export class RatesComponent extends BasicCRUDComponent {
             };
           });
 
-
-
           this.chartOptions.series = [
             {
               name: this.searchRicControl.value.Description + " Rate",
               data: rateData,
               type: "line",
               color: "#008FFB",
-            }
+            },
           ];
 
           this.isLoadingResults = false;
@@ -456,7 +449,6 @@ export class RatesComponent extends BasicCRUDComponent {
               type: "line",
               color: "#008FFB",
             },
-
           ];
         },
         (err) => {

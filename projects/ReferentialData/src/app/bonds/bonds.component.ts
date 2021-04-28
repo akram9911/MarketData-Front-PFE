@@ -154,11 +154,7 @@ export class BondsComponent extends BasicCRUDComponent {
   }
 
   applySearchCriteria(event?: PageEvent) {
-    this.isLoadingResults = true;
-    if (event != null) {
-      this.pageSize = event.pageSize;
-    }
-    this.isLoadingResults = true;
+    super.applySearchCriteria(event);
     this.searchCriteria.Bond.IssuerID = this.searchIssuerControl.value.ID;
     this.searchCriteria.Bond.Isin = this.searchIsinControl.value;
     this._bondService

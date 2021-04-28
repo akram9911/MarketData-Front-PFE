@@ -220,14 +220,10 @@ export class EquityComponent extends BasicCRUDComponent {
   }
 
   getCurves(event?: PageEvent) {
-    this.isLoadingResults = true;
+    super.applySearchCriteria(event);
     this.criteria = this.transformCriteria();
     this.criteria.pageNo = this.pageIndex();
-    if (event != null) {
-      this.criteria.pageSize = event.pageSize;
-    } else {
-      this.criteria.pageSize = DEFAULT_PAGE_SIZE;
-    }
+    this.criteria.pageSize = this.pageSize;
     this.criteria.toggleCriteria(!this.snapInterval);
     this.displayedColumns =
       this.selectedEquity === InternalEquityType.Stock

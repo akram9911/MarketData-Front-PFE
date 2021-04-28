@@ -49,6 +49,7 @@ import { EquityAuditService } from "./services/audit/equity-audit.service";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 
 @Component({
   selector: "app-actions",

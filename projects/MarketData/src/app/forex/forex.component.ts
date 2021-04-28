@@ -30,9 +30,15 @@ import { ChartComponent } from "ng-apexcharts";
 import * as moment from "moment";
 import * as ApexCharts from "apexcharts";
 import { SNAP_TIME_VALUES } from "../helpers/consts";
-import { BAM_ENDOFDAY_COLUMNS, BAM_INTRADAY_COLUMNS, FORWARD_ENDOFDAY_COLUMNS, FORWARD_INTRADAY_COLUMNS, SPOT_ENDOFDAY_COLUMNS, SPOT_INTRADAY_COLUMNS } from "./columns";
+import {
+  BAM_ENDOFDAY_COLUMNS,
+  BAM_INTRADAY_COLUMNS,
+  FORWARD_ENDOFDAY_COLUMNS,
+  FORWARD_INTRADAY_COLUMNS,
+  SPOT_ENDOFDAY_COLUMNS,
+  SPOT_INTRADAY_COLUMNS,
+} from "./columns";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
-
 
 @Component({
   selector: "app-forex",
@@ -181,14 +187,10 @@ export class ForexComponent extends BasicCRUDComponent {
   }
 
   getCurves(event?: PageEvent) {
-    this.isLoadingResults = true;
+    super.applySearchCriteria(event);
     this.criteria = this.transformCriteria();
     this.criteria.pageNo = this.pageIndex();
-    if (event != null) {
-      this.criteria.pageSize = event.pageSize;
-    } else {
-      this.criteria.pageSize = DEFAULT_PAGE_SIZE;
-    }
+    this.criteria.pageSize = this.pageSize;
     this.criteria.toggleCriteria(!this.snapInterval);
     this.toggleDisplayedColumns();
     this._rateService
@@ -214,103 +216,116 @@ export class ForexComponent extends BasicCRUDComponent {
   }
 
   generateChartData(): void {
-    this.isLoadingResults = true
-    this.chartOptions.series = []
+    this.isLoadingResults = true;
+    this.chartOptions.series = [];
     //[[Timestamp], [O, H, L, C]]
-    this.criteria.pageSize = 9999
+    this.criteria.pageSize = 9999;
     this._rateService
-    .GetFixingsCurves(this.criteria)
-    .pipe(takeUntil(this._destroyed$))
-    .subscribe(res => {
-      const chartData = res.body.filter(x => x.OpenPrice != null).map((x) => {
-        return  {
-          x: new Date(this.criteria.InstrumentTemplate == 'IntraDay' ?  x.DssSnapTime : x.CreatedOn),
-          y: [x.OpenPrice, x.HighPrice, x.LowPrice, x.MidPrice],
-        };
-      });
+      .GetFixingsCurves(this.criteria)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          const chartData = res.body
+            .filter((x) => x.OpenPrice != null)
+            .map((x) => {
+              return {
+                x: new Date(
+                  this.criteria.InstrumentTemplate == "IntraDay"
+                    ? x.DssSnapTime
+                    : x.CreatedOn
+                ),
+                y: [x.OpenPrice, x.HighPrice, x.LowPrice, x.MidPrice],
+              };
+            });
 
-      const lineData =  res.body.filter(x => x.OpenPrice != null).map((x) => {
-        return  {
-          x: new Date(this.criteria.InstrumentTemplate == 'IntraDay' ?  x.DssSnapTime : x.CreatedOn),
-          y:  x.MidPrice,
-        };
-      });
+          const lineData = res.body
+            .filter((x) => x.OpenPrice != null)
+            .map((x) => {
+              return {
+                x: new Date(
+                  this.criteria.InstrumentTemplate == "IntraDay"
+                    ? x.DssSnapTime
+                    : x.CreatedOn
+                ),
+                y: x.MidPrice,
+              };
+            });
 
-      this.chartOptions.series = [
-        {
-          name: this.searchRicControl.value.Description,
-          data: chartData,
-          type : 'candlestick',
-          color :'#648B1B'
+          this.chartOptions.series = [
+            {
+              name: this.searchRicControl.value.Description,
+              data: chartData,
+              type: "candlestick",
+              color: "#648B1B",
+            },
+            {
+              name: this.searchRicControl.value.Description + " evolution",
+              data: lineData,
+              type: "line",
+              color: "#008FFB",
+            },
+          ];
+
+          this.isLoadingResults = false;
         },
-        {
-          name : this.searchRicControl.value.Description + ' evolution',
-          data: lineData,
-          type : 'line',
-          color : '#008FFB'
-        },
-
-      ]
-
-      this.isLoadingResults = false;
-    }, err => {
-      this.chartOptions.series = []
-    })
+        (err) => {
+          this.chartOptions.series = [];
+        }
+      );
   }
 
-  initChartOptions() : void {
+  initChartOptions(): void {
     this.chartOptions = {
       chart: {
         height: 350,
         type: "candlestick",
       },
       title: {
-        text: this.title ,
+        text: this.title,
       },
       series: [],
-      xaxis : {
-        type : 'datetime',
+      xaxis: {
+        type: "datetime",
         labels: {
-          format: 'MMM dd',
-        }
+          format: "MMM dd",
+        },
       },
       yaxis: {
         tooltip: {
-          enabled: true
-        }
+          enabled: true,
+        },
       },
       plotOptions: {
         candlestick: {
           colors: {
-            upward: '#32EA32',
-            downward: '#FE3232',
+            upward: "#32EA32",
+            downward: "#FE3232",
           },
           wick: {
             useFillColor: true,
           },
-
-
-        }
+        },
       },
       stroke: {
-        curve :['smooth','smooth'],
-        width : [1,1],
-        colors : ['#000000','#000000']
+        curve: ["smooth", "smooth"],
+        width: [1, 1],
+        colors: ["#000000", "#000000"],
       },
       tooltip: {
         shared: true,
-        custom: [function({seriesIndex, dataPointIndex, w}) {
-          return w.globals.series[seriesIndex][dataPointIndex]
-        }, function({ seriesIndex, dataPointIndex, w }) {
-          var o = w.globals.seriesCandleO[seriesIndex][dataPointIndex]
-          var h = w.globals.seriesCandleH[seriesIndex][dataPointIndex]
-          var l = w.globals.seriesCandleL[seriesIndex][dataPointIndex]
-          var c = w.globals.seriesCandleC[seriesIndex][dataPointIndex]
-          return (
-            ''
-          )
-        }]
-      }
+        custom: [
+          function ({ seriesIndex, dataPointIndex, w }) {
+            return w.globals.series[seriesIndex][dataPointIndex];
+          },
+          function ({ seriesIndex, dataPointIndex, w }) {
+            var o = w.globals.seriesCandleO[seriesIndex][dataPointIndex];
+            var h = w.globals.seriesCandleH[seriesIndex][dataPointIndex];
+            var l = w.globals.seriesCandleL[seriesIndex][dataPointIndex];
+            var c = w.globals.seriesCandleC[seriesIndex][dataPointIndex];
+            return "";
+          },
+        ],
+      },
     };
   }
 

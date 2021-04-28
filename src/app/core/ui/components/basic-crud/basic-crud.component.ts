@@ -186,11 +186,11 @@ export class BasicCRUDComponent
 
   applySearchCriteria(event?: PageEvent, firstCallIndex = null) {
     this.isLoadingResults = true;
-    if (firstCallIndex != null) {
-      this.paginator.pageIndex = 0;
-    }
     if (event != null) {
       this.pageSize = event.pageSize;
+    }else{
+      this.paginator.pageIndex = 0
+      this.pageSize = DEFAULT_PAGE_SIZE
     }
   }
 

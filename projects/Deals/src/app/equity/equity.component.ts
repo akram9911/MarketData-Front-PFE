@@ -231,12 +231,7 @@ export class EquityComponent extends BasicCRUDComponent {
   }
 
   applySearchCriteria(event?: PageEvent) {
-    this.isLoadingResults = true;
-    if (event != null) {
-      this.pageSize = event.pageSize;
-    } else {
-      this.pageSize = DEFAULT_PAGE_SIZE;
-    }
+    super.applySearchCriteria(event);
     let criteria = { ...this.searchCriteria };
     criteria.PageNumber = this.pageIndex();
     criteria.PageSize = this.pageSize;
