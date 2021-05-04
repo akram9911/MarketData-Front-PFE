@@ -4,7 +4,7 @@
   <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="_addForm">
     <mat-horizontal-stepper #stepper>
       <!--General Step -->
-      <mat-step [stepControl]="" errorMessage="">
+      <mat-step [stepControl]="" errorMessage="" class="step-layout">
         <ng-template matStepLabel>Général</ng-template>
 
         <mat-form-field color="accent">
@@ -93,48 +93,43 @@
             <div *ngFor="let err of errors.Description">- {{ err }}</div>
           </mat-error>
         </mat-form-field>
+
+        <div class="spacer"></div>
+
+        <mat-action-row>
+          <button mat-raised-button matStepperPrevious type="button" color="warn">
+            Previous
+          </button>
+          <button mat-raised-button matStepperNext color="primary" type="button">
+            Next
+          </button>
+        </mat-action-row>
       </mat-step>
 
+      <!-- Holiday List Step -->
       <mat-step>
         <ng-template matStepLabel>Holiday List</ng-template>
-        <button (click)="addHoliday()" mat-flat-button color="primary" type="button"
-          ><mat-icon>add</mat-icon> Add Holiday</button
+        <button
+          (click)="addHoliday()"
+          mat-flat-button
+          color="primary"
+          type="button"
         >
+          <mat-icon>add</mat-icon> Add Holiday
+        </button>
         <div
           class="row"
           *ngFor="let holiday of HolidaysListArray.controls; let i = index"
         >
-          <div class="col-5">
-            <mat-form-field>
-              <input
-                matInput
-                [matDatepicker]="HolidayYear"
-                placeholder="From"
-                [formControl]="HolidaysListArray.controls[i]['controls'].Year"
-
-              />
-              <mat-datepicker-toggle
-                matSuffix
-                [for]="HolidayYear"
-              ></mat-datepicker-toggle>
-              <mat-datepicker
-                startView="multi-year"
-                (yearSelected)="closeDatePicker(HolidayYear)"
-                #HolidayYear
-              ></mat-datepicker>
-            </mat-form-field>
-          </div>
-          <div class="col-5">
+          <div class="col-10">
             <mat-form-field color="accent">
               <mat-label>Date </mat-label>
               <input
                 matInput
                 [matDatepicker]="HolidayDate"
                 (focus)="HolidayDate.open()"
-                placeholder="Holiday Date"
-                [formControl]="
-                  HolidaysListArray.controls[i]['controls'].HolidayDate
-                "
+                placeholder="Date "
+                formControlName="HolidayDate"
               />
               <mat-datepicker-toggle
                 matSuffix
@@ -149,24 +144,98 @@
             </button>
           </div>
         </div>
+
+        <div class="spacer"></div>
+
+
+        <mat-action-row>
+          <button mat-raised-button matStepperPrevious type="button" color="warn">
+            Previous
+          </button>
+          <button mat-raised-button matStepperNext color="primary" type="button">
+            Next
+          </button>
+        </mat-action-row>
       </mat-step>
 
+      <!-- Day Of Year Selector Step -->
       <mat-step>
         <ng-template matStepLabel>Day Of Year Selector</ng-template>
+        <div [formGroup]="dayOfYearSelectorForm">
+          <div class="row">
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Day</mat-label>
+                <mat-select formControlName="Day">
+                  <mat-option *ngFor="let m of days" [value]="m">
+                    {{ m }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Month</mat-label>
+                <mat-select formControlName="Month">
+                  <mat-option
+                    *ngFor="let m of months | keyvalue"
+                    [value]="m.key"
+                  >
+                    {{ m.value }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Year</mat-label>
+                <mat-select formControlName="Year">
+                  <mat-option *ngFor="let y of years" [value]="y">
+                    {{ y }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-10">
+              <mat-form-field color="accent">
+                <mat-label>Day of the week</mat-label>
+                <mat-select formControlName="DayOfWeek">
+                  <mat-option
+                    *ngFor="let dow of dayOfWeek | keyvalue"
+                    [value]="dow.key"
+                  >
+                    {{ dow.value }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col-2">
+              <mat-form-field>
+                <mat-label>Day Order</mat-label>
+                <input matInput type="text" formControlName="DayOrder" />
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
 
-
+        <mat-action-row>
+          <button mat-raised-button matStepperPrevious type="button" color="warn">
+            Previous
+          </button>
+          <button mat-raised-button matStepperNext color="primary" type="button">
+            Next
+          </button>
+        </mat-action-row>
       </mat-step>
 
+      <!-- Recap step -->
       <mat-step [stepControl]="" errorMessage="">
         <ng-template matStepLabel>Récap</ng-template>
 
         <mat-action-row>
-          <button
-            mat-flat-button
-            type="submit"
-            color="primary"
-
-          >
+          <button mat-flat-button type="submit" color="primary">
             <mat-icon>add</mat-icon> Ajouter
           </button>
         </mat-action-row>

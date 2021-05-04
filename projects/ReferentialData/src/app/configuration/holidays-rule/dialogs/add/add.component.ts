@@ -1,25 +1,43 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
 import { FormGroup, FormBuilder, Validators, FormArray } from "@angular/forms";
-import { MatDatepicker, MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import {
+  MatDatepicker,
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+} from "@angular/material";
 import { HolidaysRuleService } from "../../services/holidays-rule.service";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
-import { HolidayRecurrence, HolidayRecurrenceMap } from "projects/ReferentialData/src/app/common/enums/holiday-recurrence.enum";
+import {
+  HolidayRecurrence,
+  HolidayRecurrenceMap,
+} from "projects/ReferentialData/src/app/common/enums/holiday-recurrence.enum";
 import { Calendar } from "projects/ReferentialData/src/app/common/models/common-models.model";
 import { CalendarService } from "projects/ReferentialData/src/app/basic/services/basic.service";
 import { SHORTDATE, SORTSTRING } from "src/app/core/common/helpers/helpers";
-import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
+import { MONTHS } from "src/app/core/common/consts";
+import { MonthMap } from "projects/ReferentialData/src/app/common/enums/month.enum";
+import { DayOfWeekMap } from "projects/ReferentialData/src/app/common/enums/day-of-week.enum";
 
 @Component({
   selector: "app-add",
   templateUrl: "./add.component.html",
-  styleUrls: ["./add.component.scss"]
+  styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
   _addForm: FormGroup;
-  dayOfYearSelectorForm : FormGroup;
+  dayOfYearSelectorForm: FormGroup;
 
   holidayRecurrences = HolidayRecurrenceMap;
   calendars: Calendar[] = [];
+
+  months = MonthMap;
+  days = [...Array(31)].map((_, i) => 1 + i);
+  years = [...Array(100)].map((_, i) => 1960 + i);
+  dayOfWeek = DayOfWeekMap;
 
   errors;
 
@@ -39,12 +57,12 @@ export class AddComponent implements OnInit {
 
   initForm() {
     this.dayOfYearSelectorForm = this._fb.group({
-      Day : [],
-      Month :  [],
+      Day: [],
+      Month: [],
       Year: [],
-      DayOrder:[],
-      DayOfWeek: []
-    })
+      DayOrder: [],
+      DayOfWeek: [],
+    });
     this._addForm = this._fb.group({
       StartDate: ["", [Validators.required, ServerValidation]],
       EndDate: ["", [Validators.required, ServerValidation]],
@@ -52,19 +70,18 @@ export class AddComponent implements OnInit {
       Description: ["", [Validators.required, ServerValidation]],
       CalendarID: ["", [Validators.required, ServerValidation]],
       HolidaysList: this._fb.array([]),
-      DayOfYearSelector : this.dayOfYearSelectorForm
+      DayOfYearSelector: this.dayOfYearSelectorForm,
     });
   }
 
   //Holiday list dynamic form array functions
   get HolidaysListArray() {
-    return this._addForm.controls['HolidaysList'] as FormArray;
+    return this._addForm.controls["HolidaysList"] as FormArray;
   }
   addHoliday() {
     this.HolidaysListArray.push(
       this._fb.group({
-        Year : [,[Validators.required]],
-        HolidayDate : [,[Validators.required]]
+        HolidayDate: [, [Validators.required]],
       })
     );
   }
@@ -78,14 +95,14 @@ export class AddComponent implements OnInit {
   }
 
   fillLists() {
-    this._calendarService.getAll().subscribe(res => {
+    this._calendarService.getAll().subscribe((res) => {
       this.calendars = res;
     });
   }
 
   submit() {
-    console.log(this._addForm.value)
-   /*  let val = {...this._addForm.value}
+    console.log(this._addForm.value);
+    /*  let val = {...this._addForm.value}
     val.StartDate = SHORTDATE(val.StartDate)
     val.EndDate = SHORTDATE(val.EndDate)
     this._holidayRuleService.Add(val).subscribe(
@@ -102,10 +119,10 @@ export class AddComponent implements OnInit {
   }
 
   matchErrorsWithFormControls() {
-    Object.keys(this.errors).map(key => {
+    Object.keys(this.errors).map((key) => {
       this._addForm.controls[key].setErrors({
-        ServerValidation: true
-      })
+        ServerValidation: true,
+      });
     });
     this._cdr.detectChanges();
   }
