@@ -53,4 +53,5 @@ export const api_corporate_action_prefix:string = "/CorporateActions/"
 //Configuration
 export const api_default_values_prefix:string = "/DefaultValuesConfigurations/"
 export const api_holidays_rule_prefix:string = "/HolidaysRules/"
+export const api_holidays_prefix:string = "/Holidays/"
 export const api_required_fields_prefix:string = "/CaRequiredFields/"

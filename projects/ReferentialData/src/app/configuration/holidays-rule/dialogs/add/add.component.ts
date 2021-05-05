@@ -21,7 +21,8 @@ import {
 import { MONTHS } from "src/app/core/common/consts";
 import { MonthMap } from "projects/ReferentialData/src/app/common/enums/month.enum";
 import { DayOfWeekMap } from "projects/ReferentialData/src/app/common/enums/day-of-week.enum";
-import { HolidaysRuleDto } from "../../models/holiday-rule.model";
+import { HolidayDto, HolidaysRuleDto } from "../../models/holiday-rule.model";
+import { HolidayService } from "../../services/holiday.service";
 
 @Component({
   selector: "app-add",
@@ -40,7 +41,7 @@ export class AddComponent implements OnInit {
   days = [...Array(31)].map((_, i) => 1 + i);
   years = [...Array(100)].map((_, i) => 1960 + i);
   dayOfWeek = DayOfWeekMap;
-  dayOrder = [...Array(7)].map((_, i) =>  i);
+  dayOrder = [...Array(7)].map((_, i) => i);
 
   errors;
 
@@ -48,6 +49,7 @@ export class AddComponent implements OnInit {
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _holidayRuleService: HolidaysRuleService,
+    private _holidayService: HolidayService,
     private _calendarService: CalendarService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
@@ -97,40 +99,63 @@ export class AddComponent implements OnInit {
     this.HolidaysListArray.removeAt(i);
   }
 
-  closeDatePicker(elem: MatDatepicker<any>) {
-    elem.close();
-  }
-
   fillLists() {
     this._calendarService.getAll().subscribe((res) => {
       this.calendars = res;
     });
   }
 
+  holidayListOn = false
+  changeStepFlag() {
+    this.holidayListOn = this.generalFormGroup.value.HolidayRecurrence ===  HolidayRecurrence.HolidaysList ? true : false
+  }
+
+
+  getLabelFromCalendar(id: number) : Calendar {
+    return this.calendars.find((x) => x.ID == id);
+  }
+
   submit() {
-    let val = this.getHolidayRuleFromForm()
-    val.StartDate = SHORTDATE(val.StartDate)
-    val.EndDate = SHORTDATE(val.EndDate)
+    let val = this.getHolidayRuleFromForm();
+    val.StartDate = SHORTDATE(val.StartDate);
+    val.EndDate = SHORTDATE(val.EndDate);
     this._holidayRuleService.Add(val).subscribe(
-      res => {
-        this.dialogRef.close({
-          status : DialogResponseStatus.Success
-        } as DialogResponse);
+      (res) => {
+        this._holidayService.AddItems(this.getHolidayList(res.ID)).subscribe(
+          (res) => {
+            this.dialogRef.close({
+              status: DialogResponseStatus.Success,
+            } as DialogResponse);
+          },
+          (err) => {
+            this.errors = err;
+          }
+        );
       },
-      err => {
+      (err) => {
         this.errors = err;
         this.matchErrorsWithFormControls();
       }
     );
   }
 
-  getHolidayRuleFromForm() : HolidaysRuleDto{
+  getHolidayRuleFromForm(): HolidaysRuleDto {
     return new HolidaysRuleDto(
       Object.assign(
         {},
-        {...this.generalFormGroup.value},
-        {...this.dayOfYearSelectorFormGroup.value}
+        { ...this.generalFormGroup.value },
+        { ...this.dayOfYearSelectorFormGroup.value }
       )
+    );
+  }
+
+  getHolidayList(holidayRuleId: number): HolidayDto[] {
+    return this.HolidaysListArray.value.map(
+      (x) =>
+        new HolidayDto({
+          Date: SHORTDATE(x.HolidayDate),
+          HolidaysRuleID: holidayRuleId,
+        })
     );
   }
 

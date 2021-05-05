@@ -16,8 +16,12 @@ export class Holiday implements IModel {
 }
 
 export class HolidayDto {
-  Date: Date;
+  Date: string;
   HolidaysRuleID: number;
+
+  public constructor(init?: Partial<HolidayDto>) {
+    Object.assign(this, init);
+  }
 }
 
 export class HolidaysRule {
@@ -54,7 +58,9 @@ export class HolidaysRuleDto {
 
   public constructor(init?: Partial<HolidaysRuleDto | HolidaysRule>) {
     Object.assign(this, init);
-  }}
+  }
+
+}
 
 
 
