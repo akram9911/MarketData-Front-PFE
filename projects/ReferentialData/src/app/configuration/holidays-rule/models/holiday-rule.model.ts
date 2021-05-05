@@ -15,6 +15,11 @@ export class Holiday implements IModel {
   HolidaysRule: HolidaysRule;
 }
 
+export class HolidayDto {
+  Date: Date;
+  HolidaysRuleID: number;
+}
+
 export class HolidaysRule {
   ID: number;
   RowVersion: number;
@@ -34,6 +39,26 @@ export class HolidaysRule {
   CalendarID: number;
   Calendar: Calendar;
 }
+
+export class HolidaysRuleDto {
+  StartDate: string;
+  EndDate: string;
+  HolidayRecurrence: HolidayRecurrence;
+  Description: string;
+  Day: number;
+  Month: Month;
+  Year: number;
+  DayOrder: number;
+  DayOfWeek: DayOfWeek;
+  CalendarID: number;
+
+  public constructor(init?: Partial<HolidaysRuleDto | HolidaysRule>) {
+    Object.assign(this, init);
+  }}
+
+
+
+
 export class HolidayRule implements IModel {
   ID: number;
   RowVersion: number;

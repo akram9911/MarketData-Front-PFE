@@ -21,6 +21,7 @@ import {
 import { MONTHS } from "src/app/core/common/consts";
 import { MonthMap } from "projects/ReferentialData/src/app/common/enums/month.enum";
 import { DayOfWeekMap } from "projects/ReferentialData/src/app/common/enums/day-of-week.enum";
+import { HolidaysRuleDto } from "../../models/holiday-rule.model";
 
 @Component({
   selector: "app-add",
@@ -29,7 +30,8 @@ import { DayOfWeekMap } from "projects/ReferentialData/src/app/common/enums/day-
 })
 export class AddComponent implements OnInit {
   _addForm: FormGroup;
-  dayOfYearSelectorForm: FormGroup;
+  dayOfYearSelectorFormGroup: FormGroup;
+  generalFormGroup: FormGroup;
 
   holidayRecurrences = HolidayRecurrenceMap;
   calendars: Calendar[] = [];
@@ -38,6 +40,7 @@ export class AddComponent implements OnInit {
   days = [...Array(31)].map((_, i) => 1 + i);
   years = [...Array(100)].map((_, i) => 1960 + i);
   dayOfWeek = DayOfWeekMap;
+  dayOrder = [...Array(7)].map((_, i) =>  i);
 
   errors;
 
@@ -56,21 +59,25 @@ export class AddComponent implements OnInit {
   }
 
   initForm() {
-    this.dayOfYearSelectorForm = this._fb.group({
+    this.dayOfYearSelectorFormGroup = this._fb.group({
       Day: [],
       Month: [],
       Year: [],
       DayOrder: [],
       DayOfWeek: [],
     });
-    this._addForm = this._fb.group({
+
+    this.generalFormGroup = this._fb.group({
       StartDate: ["", [Validators.required, ServerValidation]],
       EndDate: ["", [Validators.required, ServerValidation]],
       HolidayRecurrence: ["", [ServerValidation]],
       Description: ["", [Validators.required, ServerValidation]],
       CalendarID: ["", [Validators.required, ServerValidation]],
+    });
+    this._addForm = this._fb.group({
+      GeneralGroup: this.generalFormGroup,
       HolidaysList: this._fb.array([]),
-      DayOfYearSelector: this.dayOfYearSelectorForm,
+      DayOfYearSelectorGroup: this.dayOfYearSelectorFormGroup,
     });
   }
 
@@ -101,8 +108,7 @@ export class AddComponent implements OnInit {
   }
 
   submit() {
-    console.log(this._addForm.value);
-    /*  let val = {...this._addForm.value}
+    let val = this.getHolidayRuleFromForm()
     val.StartDate = SHORTDATE(val.StartDate)
     val.EndDate = SHORTDATE(val.EndDate)
     this._holidayRuleService.Add(val).subscribe(
@@ -115,7 +121,17 @@ export class AddComponent implements OnInit {
         this.errors = err;
         this.matchErrorsWithFormControls();
       }
-    ); */
+    );
+  }
+
+  getHolidayRuleFromForm() : HolidaysRuleDto{
+    return new HolidaysRuleDto(
+      Object.assign(
+        {},
+        {...this.generalFormGroup.value},
+        {...this.dayOfYearSelectorFormGroup.value}
+      )
+    );
   }
 
   matchErrorsWithFormControls() {

@@ -5,102 +5,130 @@
     <mat-horizontal-stepper #stepper>
       <!--General Step -->
       <mat-step [stepControl]="" errorMessage="" class="step-layout">
-        <ng-template matStepLabel>Général</ng-template>
+        <ng-template matStepLabel>General</ng-template>
 
-        <mat-form-field color="accent">
-          <mat-label>Date Début</mat-label>
-          <input
-            matInput
-            [matDatepicker]="StartDate"
-            (focus)="StartDate.open()"
-            placeholder="Date Début"
-            formControlName="StartDate"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="StartDate"
-          ></mat-datepicker-toggle>
-          <mat-datepicker #StartDate></mat-datepicker>
-          <mat-error
-            *ngIf="_addForm.controls['StartDate'].hasError('ServerValidation')"
-          >
-            <div *ngFor="let err of errors.StartDate">- {{ err }}</div>
-          </mat-error>
-        </mat-form-field>
-        <mat-form-field color="accent">
-          <mat-label>Date Fin</mat-label>
-          <input
-            matInput
-            [matDatepicker]="EndDate"
-            (focus)="EndDate.open()"
-            placeholder="Date Fin"
-            formControlName="EndDate"
-            [min]="_addForm.value.StartDate"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="EndDate"
-            [startAt]="_addForm.value.StartDate"
-          ></mat-datepicker-toggle>
-          <mat-datepicker #EndDate></mat-datepicker>
-          <mat-error
-            *ngIf="_addForm.controls['EndDate'].hasError('ServerValidation')"
-          >
-            <div *ngFor="let err of errors.EndDate">- {{ err }}</div>
-          </mat-error>
-        </mat-form-field>
-        <mat-form-field color="accent">
-          <mat-label>Récurrence</mat-label>
-          <mat-select formControlName="HolidayRecurrence">
-            <mat-option
-              *ngFor="let e of holidayRecurrences | keyvalue"
-              [value]="e.key"
+        <div [formGroup]="generalFormGroup">
+          <mat-form-field color="accent">
+            <mat-label>Start Date</mat-label>
+            <input
+              matInput
+              [matDatepicker]="StartDate"
+              (focus)="StartDate.open()"
+              placeholder="Start Date"
+              formControlName="StartDate"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="StartDate"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #StartDate></mat-datepicker>
+            <mat-error
+              *ngIf="
+                generalFormGroup.controls['StartDate'].hasError(
+                  'ServerValidation'
+                )
+              "
             >
-              {{ e.value }}
-            </mat-option>
-          </mat-select>
-          <mat-error
-            *ngIf="
-              _addForm.controls['HolidayRecurrence'].hasError(
-                'ServerValidation'
-              )
-            "
-          >
-            <div *ngFor="let err of errors.HolidayRecurrence">- {{ err }}</div>
-          </mat-error>
-        </mat-form-field>
-        <mat-form-field color="accent">
-          <mat-label>Calendrier</mat-label>
-          <mat-select formControlName="CalendarID">
-            <mat-option *ngFor="let e of calendars" [value]="e.ID">
-              {{ e.ShortName }}
-            </mat-option>
-          </mat-select>
-          <mat-error
-            *ngIf="_addForm.controls['CalendarID'].hasError('ServerValidation')"
-          >
-            <div *ngFor="let err of errors.CalendarID">- {{ err }}</div>
-          </mat-error>
-        </mat-form-field>
-        <mat-form-field color="accent">
-          <mat-label>Description</mat-label>
-          <input matInput type="text" formControlName="Description" />
-          <mat-error
-            *ngIf="
-              _addForm.controls['Description'].hasError('ServerValidation')
-            "
-          >
-            <div *ngFor="let err of errors.Description">- {{ err }}</div>
-          </mat-error>
-        </mat-form-field>
+              <div *ngFor="let err of errors.StartDate">- {{ err }}</div>
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field color="accent">
+            <mat-label>End Date</mat-label>
+            <input
+              matInput
+              [matDatepicker]="EndDate"
+              (focus)="EndDate.open()"
+              placeholder="End Date"
+              formControlName="EndDate"
+              [min]="generalFormGroup.value.StartDate"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="EndDate"
+              [startAt]="generalFormGroup.value.StartDate"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #EndDate></mat-datepicker>
+            <mat-error
+              *ngIf="
+                generalFormGroup.controls['EndDate'].hasError(
+                  'ServerValidation'
+                )
+              "
+            >
+              <div *ngFor="let err of errors.EndDate">- {{ err }}</div>
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field color="accent">
+            <mat-label>Holiday Recurrence</mat-label>
+            <mat-select formControlName="HolidayRecurrence">
+              <mat-option
+                *ngFor="let e of holidayRecurrences | keyvalue"
+                [value]="e.key"
+              >
+                {{ e.value }}
+              </mat-option>
+            </mat-select>
+            <mat-error
+              *ngIf="
+                generalFormGroup.controls['HolidayRecurrence'].hasError(
+                  'ServerValidation'
+                )
+              "
+            >
+              <div *ngFor="let err of errors.HolidayRecurrence">
+                - {{ err }}
+              </div>
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field color="accent">
+            <mat-label>Calendar</mat-label>
+            <mat-select formControlName="CalendarID">
+              <mat-option *ngFor="let e of calendars" [value]="e.ID">
+                {{ e.ShortName }}
+              </mat-option>
+            </mat-select>
+            <mat-error
+              *ngIf="
+                generalFormGroup.controls['CalendarID'].hasError(
+                  'ServerValidation'
+                )
+              "
+            >
+              <div *ngFor="let err of errors.CalendarID">- {{ err }}</div>
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field color="accent">
+            <mat-label>Description</mat-label>
+            <input matInput type="text" formControlName="Description" />
+            <mat-error
+              *ngIf="
+                generalFormGroup.controls['Description'].hasError(
+                  'ServerValidation'
+                )
+              "
+            >
+              <div *ngFor="let err of errors.Description">- {{ err }}</div>
+            </mat-error>
+          </mat-form-field>
+        </div>
 
         <div class="spacer"></div>
 
         <mat-action-row>
-          <button mat-raised-button matStepperPrevious type="button" color="warn">
+          <button
+            mat-raised-button
+            matStepperPrevious
+            type="button"
+            color="warn"
+          >
             Previous
           </button>
-          <button mat-raised-button matStepperNext color="primary" type="button">
+          <button
+            mat-raised-button
+            matStepperNext
+            color="primary"
+            type="button"
+          >
             Next
           </button>
         </mat-action-row>
@@ -119,9 +147,10 @@
         </button>
         <div
           class="row"
+          formArrayName="HolidaysList"
           *ngFor="let holiday of HolidaysListArray.controls; let i = index"
         >
-          <div class="col-10">
+          <div class="col-10" [formGroupName]="i">
             <mat-form-field color="accent">
               <mat-label>Date </mat-label>
               <input
@@ -145,14 +174,23 @@
           </div>
         </div>
 
-        <div class="spacer"></div>
-
+        <br><br>
 
         <mat-action-row>
-          <button mat-raised-button matStepperPrevious type="button" color="warn">
+          <button
+            mat-raised-button
+            matStepperPrevious
+            type="button"
+            color="warn"
+          >
             Previous
           </button>
-          <button mat-raised-button matStepperNext color="primary" type="button">
+          <button
+            mat-raised-button
+            matStepperNext
+            color="primary"
+            type="button"
+          >
             Next
           </button>
         </mat-action-row>
@@ -161,7 +199,7 @@
       <!-- Day Of Year Selector Step -->
       <mat-step>
         <ng-template matStepLabel>Day Of Year Selector</ng-template>
-        <div [formGroup]="dayOfYearSelectorForm">
+        <div [formGroup]="dayOfYearSelectorFormGroup">
           <div class="row">
             <div class="col">
               <mat-form-field color="accent">
@@ -198,7 +236,7 @@
             </div>
           </div>
           <div class="row">
-            <div class="col-10">
+            <div class="col-8">
               <mat-form-field color="accent">
                 <mat-label>Day of the week</mat-label>
                 <mat-select formControlName="DayOfWeek">
@@ -211,35 +249,35 @@
                 </mat-select>
               </mat-form-field>
             </div>
-            <div class="col-2">
+            <div class="col-4">
               <mat-form-field>
                 <mat-label>Day Order</mat-label>
-                <input matInput type="text" formControlName="DayOrder" />
+                <mat-select formControlName="DayOrder">
+                  <mat-option *ngFor="let dow of dayOrder" [value]="dow">
+                    {{ dow }}
+                  </mat-option>
+                </mat-select>
               </mat-form-field>
             </div>
           </div>
         </div>
 
         <mat-action-row>
-          <button mat-raised-button matStepperPrevious type="button" color="warn">
+          <button
+            mat-raised-button
+            matStepperPrevious
+            type="button"
+            color="warn"
+          >
             Previous
           </button>
-          <button mat-raised-button matStepperNext color="primary" type="button">
-            Next
-          </button>
-        </mat-action-row>
-      </mat-step>
-
-      <!-- Recap step -->
-      <mat-step [stepControl]="" errorMessage="">
-        <ng-template matStepLabel>Récap</ng-template>
-
-        <mat-action-row>
           <button mat-flat-button type="submit" color="primary">
-            <mat-icon>add</mat-icon> Ajouter
+            <mat-icon>add</mat-icon> Save Holiday Rule
           </button>
         </mat-action-row>
       </mat-step>
+
+
     </mat-horizontal-stepper>
   </form>
 </div>

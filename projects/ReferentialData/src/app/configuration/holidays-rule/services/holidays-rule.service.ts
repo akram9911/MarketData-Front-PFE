@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from 'src/app/core/services/api.service';
-import { HolidayRule } from '../models/holiday-rule.model';
+import { HolidayRule, HolidaysRuleDto } from '../models/holiday-rule.model';
 import { HttpResponse, HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { DatePipe } from '@angular/common';
@@ -43,7 +43,7 @@ export class HolidaysRuleService extends ApiService<HolidayRule> {
     return super.delete(Routes.api_holidays_rule_prefix + id)
   }
 
-  public Add(model : HolidayRuleDto) : Observable<HolidayRule>{
+  public Add(model : HolidaysRuleDto) : Observable<HolidayRule>{
     return super.post(Routes.api_holidays_rule_prefix, model)
   }
 
