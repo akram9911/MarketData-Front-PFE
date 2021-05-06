@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from 'src/app/core/services/api.service';
-import { HolidayRule, HolidaysRuleDto } from '../models/holiday-rule.model';
+import { HolidayRule, HolidaysRule, HolidaysRuleDto } from '../models/holiday-rule.model';
 import { HttpResponse, HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { DatePipe } from '@angular/common';
@@ -15,7 +15,7 @@ import { EnvService } from 'src/app/core/services/settings/env.service';
 @Injectable({
   providedIn: 'root'
 })
-export class HolidaysRuleService extends ApiService<HolidayRule> {
+export class HolidaysRuleService extends ApiService<HolidaysRule> {
 
   constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
     super(http, datePipe,env);
@@ -25,7 +25,7 @@ export class HolidaysRuleService extends ApiService<HolidayRule> {
   public GetPagedList(
     pageNo: number,
     pageSize: number
-  ): Observable<HttpResponse<HolidayRule[]>> {
+  ): Observable<HttpResponse<HolidaysRule[]>> {
     return super.getPagedList(
       Routes.api_holidays_rule_prefix + "?pageNo=" + pageNo + "&pageSize=" + pageSize
     );
@@ -35,19 +35,19 @@ export class HolidaysRuleService extends ApiService<HolidayRule> {
     return super.count(Routes.api_holidays_rule_prefix + CommonRoutes.api_count_suffix);
   }
 
-  public GetById(id: number): Observable<HolidayRule> {
-    return super.get(Routes.api_holidays_rule_prefix + id + "/2");
+  public GetById(id: number): Observable<HolidaysRule> {
+    return super.get(Routes.api_holidays_rule_prefix + id );
   }
 
   public Delete(id : number ) : Observable<any>{
     return super.delete(Routes.api_holidays_rule_prefix + id)
   }
 
-  public Add(model : HolidaysRuleDto) : Observable<HolidayRule>{
+  public Add(model : HolidaysRuleDto) : Observable<HolidaysRule>{
     return super.post(Routes.api_holidays_rule_prefix, model)
   }
 
-  public Update(id : number, model : HolidayRuleDto) : Observable<HolidayRule>{
+  public Update(id : number, model : HolidaysRuleDto) : Observable<HolidaysRule>{
     return super.put(Routes.api_holidays_rule_prefix + id, model)
   }
 }

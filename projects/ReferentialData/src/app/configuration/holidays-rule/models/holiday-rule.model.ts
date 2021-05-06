@@ -42,6 +42,8 @@ export class HolidaysRule {
 
   CalendarID: number;
   Calendar: Calendar;
+
+  Holidays: Holiday[]
 }
 
 export class HolidaysRuleDto {

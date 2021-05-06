@@ -189,7 +189,7 @@ export class HolidaysRuleComponent extends BasicCRUDComponent {
           //this.ShowNotification(result.message)
         }
       },
-      "40%",
+      "70%",
     );
   }
 
