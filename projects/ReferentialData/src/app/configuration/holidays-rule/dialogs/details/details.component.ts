@@ -1,6 +1,7 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
-import { HolidayRule } from '../../models/holiday-rule.model';
+import { HolidayRecurrence } from 'projects/ReferentialData/src/app/common/enums/holiday-recurrence.enum';
+import { HolidayRule, HolidaysRule } from '../../models/holiday-rule.model';
 import { HolidaysRuleService } from '../../services/holidays-rule.service';
 
 @Component({
@@ -10,7 +11,9 @@ import { HolidaysRuleService } from '../../services/holidays-rule.service';
 })
 export class DetailsComponent implements OnInit {
 
-  holidayRule : HolidayRule
+  holidayRule : HolidaysRule
+
+  hc = HolidayRecurrence
   constructor( public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _holidayRuleService : HolidaysRuleService) { }
