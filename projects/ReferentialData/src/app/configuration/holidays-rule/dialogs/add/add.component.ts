@@ -23,11 +23,18 @@ import { MonthMap } from "projects/ReferentialData/src/app/common/enums/month.en
 import { DayOfWeekMap } from "projects/ReferentialData/src/app/common/enums/day-of-week.enum";
 import { HolidayDto, HolidaysRuleDto } from "../../models/holiday-rule.model";
 import { HolidayService } from "../../services/holiday.service";
+import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 
 @Component({
   selector: "app-add",
   templateUrl: "./add.component.html",
   styleUrls: ["./add.component.scss"],
+  providers: [
+    {
+      provide: STEPPER_GLOBAL_OPTIONS,
+      useValue: { showError: true },
+    },
+  ],
 })
 export class AddComponent implements OnInit {
   _addForm: FormGroup;
@@ -62,11 +69,11 @@ export class AddComponent implements OnInit {
 
   initForm() {
     this.dayOfYearSelectorFormGroup = this._fb.group({
-      Day: [],
-      Month: [],
-      Year: [],
-      DayOrder: [],
-      DayOfWeek: [],
+      Day: [, [ServerValidation]],
+      Month: [, [ServerValidation]],
+      Year: [, [ServerValidation]],
+      DayOrder: [, [ServerValidation]],
+      DayOfWeek: [, [ServerValidation]],
     });
 
     this.generalFormGroup = this._fb.group({
@@ -105,13 +112,16 @@ export class AddComponent implements OnInit {
     });
   }
 
-  holidayListOn = false
+  holidayListOn = false;
   changeStepFlag() {
-    this.holidayListOn = this.generalFormGroup.value.HolidayRecurrence ===  HolidayRecurrence.HolidaysList ? true : false
+    this.holidayListOn =
+      this.generalFormGroup.value.HolidayRecurrence ===
+      HolidayRecurrence.HolidaysList
+        ? true
+        : false;
   }
 
-
-  getLabelFromCalendar(id: number) : Calendar {
+  getLabelFromCalendar(id: number): Calendar {
     return this.calendars.find((x) => x.ID == id);
   }
 
@@ -121,16 +131,22 @@ export class AddComponent implements OnInit {
     val.EndDate = SHORTDATE(val.EndDate);
     this._holidayRuleService.Add(val).subscribe(
       (res) => {
-        this._holidayService.AddItems(this.getHolidayList(res.ID)).subscribe(
-          (res) => {
-            this.dialogRef.close({
-              status: DialogResponseStatus.Success,
-            } as DialogResponse);
-          },
-          (err) => {
-            this.errors = err;
-          }
-        );
+        if (this.holidayListOn && this.getHolidayList(res.ID).length > 0) {
+          this._holidayService.AddItems(this.getHolidayList(res.ID)).subscribe(
+            (res) => {
+              this.dialogRef.close({
+                status: DialogResponseStatus.Success,
+              } as DialogResponse);
+            },
+            (err) => {
+              this.errors = err;
+            }
+          );
+        } else {
+          this.dialogRef.close({
+            status: DialogResponseStatus.Success,
+          } as DialogResponse);
+        }
       },
       (err) => {
         this.errors = err;
@@ -161,10 +177,26 @@ export class AddComponent implements OnInit {
 
   matchErrorsWithFormControls() {
     Object.keys(this.errors).map((key) => {
-      this._addForm.controls[key].setErrors({
-        ServerValidation: true,
-      });
+      if (
+        [
+          "StartDate",
+          "EndDate",
+          "HolidayRecurrence",
+          "Description",
+          "CalendarID",
+        ].includes(key)
+      ) {
+        this.generalFormGroup.controls[key].setErrors({
+          ServerValidation: true,
+        });
+      } else if (
+        ["Day", "Month", "Year", "DayOrder", "DayOfWeek"].includes(key)
+      ) {
+        this.dayOfYearSelectorFormGroup.controls[key].setErrors({
+          ServerValidation: true,
+        });
+      }
     });
-    this._cdr.detectChanges();
+    //this._cdr.detectChanges();
   }
 }

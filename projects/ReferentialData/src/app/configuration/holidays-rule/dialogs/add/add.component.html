@@ -2,11 +2,15 @@
 
 <div class="container-fluid" mat-dialog-content>
   <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="_addForm">
-    <mat-horizontal-stepper #stepper>
+    <mat-horizontal-stepper #stepper linear>
       <!--General Step -->
-      <mat-step [stepControl]="" errorMessage="" class="step-layout">
+      <mat-step
+        [stepControl]="generalFormGroup"
+        errorMessage="One or multiple errors occured in this step"
+        [completed]="generalFormGroup.valid"
+      >
         <ng-template matStepLabel>General</ng-template>
-        <div [formGroup]="generalFormGroup">
+        <div formGroupName="GeneralGroup">
           <mat-form-field color="accent">
             <mat-label>Start Date</mat-label>
             <input
@@ -137,7 +141,11 @@
       </mat-step>
 
       <!-- Holiday List Step -->
-      <mat-step>
+      <mat-step
+        [stepControl]="HolidaysListArray"
+        errorMessage="One or multiple errors occured in this step"
+        [optional]="true"
+      >
         <ng-template matStepLabel>Holiday List</ng-template>
         <div *ngIf="holidayListOn">
           <button
@@ -208,7 +216,11 @@
       </mat-step>
 
       <!-- Day Of Year Selector Step -->
-      <mat-step>
+      <mat-step
+        [stepControl]="dayOfYearSelectorFormGroup"
+        errorMessage="One or multiple errors occured in this step"
+        [hasError]="!dayOfYearSelectorFormGroup.valid"
+      >
         <ng-template matStepLabel>Day Of Year Selector</ng-template>
         <div *ngIf="!holidayListOn">
           <div [formGroup]="dayOfYearSelectorFormGroup">
@@ -217,16 +229,27 @@
                 <mat-form-field color="accent">
                   <mat-label>Day</mat-label>
                   <mat-select formControlName="Day">
+                    <mat-option [value]="null">None</mat-option>
                     <mat-option *ngFor="let m of days" [value]="m">
                       {{ m }}
                     </mat-option>
                   </mat-select>
+                  <mat-error
+                    *ngIf="
+                      dayOfYearSelectorFormGroup.controls['Day'].hasError(
+                        'ServerValidation'
+                      )
+                    "
+                  >
+                    <div *ngFor="let err of errors.Day">- {{ err }}</div>
+                  </mat-error>
                 </mat-form-field>
               </div>
               <div class="col">
                 <mat-form-field color="accent">
                   <mat-label>Month</mat-label>
                   <mat-select formControlName="Month">
+                    <mat-option [value]="null">None</mat-option>
                     <mat-option
                       *ngFor="let m of months | keyvalue"
                       [value]="m.key"
@@ -234,16 +257,35 @@
                       {{ m.value }}
                     </mat-option>
                   </mat-select>
+                  <mat-error
+                    *ngIf="
+                      dayOfYearSelectorFormGroup.controls['Month'].hasError(
+                        'ServerValidation'
+                      )
+                    "
+                  >
+                    <div *ngFor="let err of errors.Month">- {{ err }}</div>
+                  </mat-error>
                 </mat-form-field>
               </div>
               <div class="col">
                 <mat-form-field color="accent">
                   <mat-label>Year</mat-label>
                   <mat-select formControlName="Year">
+                    <mat-option [value]="null">None</mat-option>
                     <mat-option *ngFor="let y of years" [value]="y">
                       {{ y }}
                     </mat-option>
                   </mat-select>
+                  <mat-error
+                    *ngIf="
+                      dayOfYearSelectorFormGroup.controls['Year'].hasError(
+                        'ServerValidation'
+                      )
+                    "
+                  >
+                    <div *ngFor="let err of errors.Year">- {{ err }}</div>
+                  </mat-error>
                 </mat-form-field>
               </div>
             </div>
@@ -252,6 +294,7 @@
                 <mat-form-field color="accent">
                   <mat-label>Day of the week</mat-label>
                   <mat-select formControlName="DayOfWeek">
+                    <mat-option [value]="null">None</mat-option>
                     <mat-option
                       *ngFor="let dow of dayOfWeek | keyvalue"
                       [value]="dow.key"
@@ -259,16 +302,35 @@
                       {{ dow.value }}
                     </mat-option>
                   </mat-select>
+                  <mat-error
+                    *ngIf="
+                      dayOfYearSelectorFormGroup.controls['DayOfWeek'].hasError(
+                        'ServerValidation'
+                      )
+                    "
+                  >
+                    <div *ngFor="let err of errors.DayOfWeek">- {{ err }}</div>
+                  </mat-error>
                 </mat-form-field>
               </div>
               <div class="col-4">
                 <mat-form-field>
                   <mat-label>Day Order</mat-label>
                   <mat-select formControlName="DayOrder">
+                    <mat-option [value]="null">None</mat-option>
                     <mat-option *ngFor="let dow of dayOrder" [value]="dow">
                       {{ dow }}
                     </mat-option>
                   </mat-select>
+                  <mat-error
+                    *ngIf="
+                      dayOfYearSelectorFormGroup.controls['DayOrder'].hasError(
+                        'ServerValidation'
+                      )
+                    "
+                  >
+                    <div *ngFor="let err of errors.DayOrder">- {{ err }}</div>
+                  </mat-error>
                 </mat-form-field>
               </div>
             </div>
@@ -309,13 +371,18 @@
         <div class="bd-callout bd-callout-warning">
           <ul class="list-group">
             <li class="list-group-item">
-              Description : {{ generalFormGroup.value.Description}}
+              Description : {{ generalFormGroup.value.Description }}
             </li>
             <li class="list-group-item">
-              Recurrence : {{ holidayRecurrences.get(generalFormGroup.value.Recurrence) }}
+              Recurrence :
+              {{ holidayRecurrences.get(generalFormGroup.value.HolidayRecurrence) }}
             </li>
             <li class="list-group-item">
-              Callendar : {{ getLabelFromCalendar(generalFormGroup.value.CalendarID)?.ShortName }}
+              Callendar :
+              {{
+                getLabelFromCalendar(generalFormGroup.value.CalendarID)
+                  ?.ShortName
+              }}
             </li>
           </ul>
         </div>
