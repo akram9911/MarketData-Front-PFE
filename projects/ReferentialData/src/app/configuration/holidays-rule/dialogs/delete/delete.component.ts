@@ -5,6 +5,7 @@ import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
+import { HolidaysRule } from "../../models/holiday-rule.model";
 import { HolidayService } from "../../services/holiday.service";
 import { HolidaysRuleService } from "../../services/holidays-rule.service";
 
@@ -14,6 +15,8 @@ import { HolidaysRuleService } from "../../services/holidays-rule.service";
   styleUrls: ["./delete.component.scss"],
 })
 export class DeleteComponent implements OnInit {
+  holidayRule : HolidaysRule
+  loading = true
   errors;
   constructor(
     public dialogRef: MatDialogRef<DeleteComponent>,
@@ -22,11 +25,19 @@ export class DeleteComponent implements OnInit {
     private _holidayService: HolidayService
   ) {}
 
-  ngOnInit() {}
+  ngOnInit() {
+    this._holidayRuleService.GetById(this.data.ID).subscribe(res => {
+      this.holidayRule = res
+      this.loading = false
+    }, err => {
+      this.loading = false
+      this.errors = err
+    })
+  }
 
   delete() {
     let obs = [];
-    this.data.Holidays.map((x) => {
+    this.holidayRule.Holidays.map((x) => {
       obs.push(this._holidayService.Delete(x.ID));
     });
     forkJoin(obs).subscribe(

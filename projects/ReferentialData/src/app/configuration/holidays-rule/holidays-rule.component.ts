@@ -26,7 +26,7 @@ import {
   NOTIFICATION_EDITED_ELEMENT,
   NOTIFICATION_RESTORED_ELEMENT,
 } from "src/app/core/ui/helpers/notification-messages";
-import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { DeleteComponent } from "./dialogs/delete/delete.component";
 
 @Component({
   selector: "app-holidays-rule",
@@ -199,10 +199,7 @@ export class HolidaysRuleComponent extends BasicCRUDComponent {
    */
   Delete(element: HolidayRule) {
     super.Dialog(
-      {
-        id: element.ID,
-        service: this._holidayRuleService,
-      },
+      element,
       DeleteComponent,
       (result) => {
         if (result.status === DialogResponseStatus.Success) {
