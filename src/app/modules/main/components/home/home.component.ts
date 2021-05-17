@@ -7,6 +7,8 @@ import { AuthenticationService } from "src/app/auth/services/authentication.serv
 import { environment } from "src/environments/environment";
 import { UrlRedirectionService } from "src/app/core/services/url-redirection.service";
 
+declare const ParticleNetwork: any;
+
 @Component({
   selector: "app-home",
   templateUrl: "./home.component.html",
@@ -20,7 +22,6 @@ export class HomeComponent implements OnInit {
     private _sss: SidebarStateService,
     private authService: AuthenticationService,
     public _url: UrlRedirectionService
-
   ) {}
 
   ngOnInit() {
@@ -29,11 +30,19 @@ export class HomeComponent implements OnInit {
       this.currentUser = res;
     });
 
-    this.circularSlideJqueryCode();
+    var canvasDiv = document.getElementById("particle-canvas");
+    var options = {
+      particleColor: "#fff",
+      background: "assets/imgs/backgrounds/bg4.jpg",
+      interactive: true,
+      speed: "medium",
+      density: "high",
+    };
+    var particleCanvas = new ParticleNetwork(canvasDiv, options);
   }
 
-  downloadAddin(){
-    this._url.GoWithToken(environment.ADDIN_URL,false);
+  downloadAddin() {
+    this._url.GoWithToken(environment.ADDIN_URL, false);
   }
 
   circularSlideJqueryCode(): void {
