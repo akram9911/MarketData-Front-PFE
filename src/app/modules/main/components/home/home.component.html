@@ -7,4 +7,69 @@
     analytics solutions tailored for your business needs in an intuitive web
     portal.
   </p>
+
+  <ngb-carousel *ngIf="images">
+    <ng-template ngbSlide>
+      <div class="feature-description">
+        <span class="feature-icon"><i class="fa fa-cog"></i></span>
+        <h2 class="title"><span>Analytics </span></h2>
+        <p>
+          Gives access to computing infrastructure and quantitative tools
+          (Pricers, PNL Analysis, Business Models, HPC ...)
+        </p>
+      </div>
+    </ng-template>
+    <ng-template ngbSlide>
+      <div class="feature-description">
+        <span class="feature-icon"><i class="fa fa-database"></i></span>
+        <h2 class="title"><span>Data</span></h2>
+        <p>
+          Serves as central repositories and shared infrastructure for all
+          market-related activities. Includes Reference Data, Market Data, Deals
+          ...
+        </p>
+      </div>
+    </ng-template>
+    <ng-template ngbSlide>
+      <div class="feature-description">
+        <span class="feature-icon"><i class="fa fa-chart-line"></i></span>
+        <h2 class="title"><span>Solutions</span></h2>
+        <p>
+          Provides Business Lines and their clients with a wide range of
+          tailored solutions (Reportings, Analysis Tools ...).
+        </p>
+      </div>
+    </ng-template>
+    <ng-template ngbSlide>
+      <div class="feature-description">
+        <span class="feature-icon"><i class="fa fa-user-lock"></i></span>
+        <h2 class="title"><span>Security</span></h2>
+        <p>
+          Manages user profiles and access rights to every section of the
+          platform (Security Claims, Permissions ...).
+        </p>
+      </div>
+    </ng-template>
+    <ng-template ngbSlide>
+      <div class="feature-description">
+        <span class="feature-icon"><i class="fa fa-book"></i></span>
+        <h2 class="title"><span>Documentation</span></h2>
+        <p>
+          Gives access to a broad range of documentations on every section of
+          the platform (API Documentation, Technical Docs, Excel Addins Docs
+          ...).
+        </p>
+      </div>
+    </ng-template>
+    <ng-template ngbSlide>
+      <div class="feature-description">
+        <span class="feature-icon"><i class="fa fa-info-circle"></i></span>
+        <h2 class="title"><span>Support</span></h2>
+        <p>
+          Helps users and system admins to use and connect platform tools as
+          well as submit quantitative research <br />issues.
+        </p>
+      </div>
+    </ng-template>
+  </ngb-carousel>
 </div>

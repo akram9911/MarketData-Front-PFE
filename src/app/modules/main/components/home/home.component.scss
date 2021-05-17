@@ -1,13 +1,10 @@
-
 .mini {
   // min-height: 215px;
   position: relative;
   padding-top: 90px;
   padding-bottom: 90px;
   height: 100%;
-  overflow: hidden
-
-
+  overflow: hidden;
 }
 
 .mini:before {
@@ -137,7 +134,7 @@
   background-position: center center;
   overflow: scroll;
   display: table;
-  margin-bottom: -50px!important;
+  margin-bottom: -50px !important;
 }
 
 .carousel {
@@ -148,25 +145,24 @@
 
 .example-card {
   border-radius: 15px;
-  opacity:0.8;
-  color:black!important;
+  opacity: 0.8;
+  color: black !important;
 }
 
-.card-img{
+.card-img {
   //transform: scale(0.8);
   width: 100px;
   height: 100px;
 }
 
 .example-header-image {
-  background-image: url('../../../../../assets/imgs/icons/excel_logo.png');
+  background-image: url("../../../../../assets/imgs/icons/excel_logo.png");
   background-size: cover;
-
 }
 
-.download-btn{
-  background-color: #60861C;
-    color: white;
+.download-btn {
+  background-color: #60861c;
+  color: white;
 }
 
 /*******************************************************/
@@ -196,7 +192,7 @@
   height: 80px;
   position: absolute;
   background: #ffffff;
-  color: #26343A;
+  color: #26343a;
   border-radius: 20px;
   text-align: center;
   line-height: 80px;
@@ -219,7 +215,7 @@
   content: "";
   width: 5px;
   height: 5px;
-  border: 3px solid #26343A;
+  border: 3px solid #26343a;
   bottom: -31px;
   left: -14px;
   filter: blur(1px);
@@ -234,7 +230,7 @@
   top: -15px;
   position: absolute;
   transform: rotate(-45deg);
-  border: 6px solid #4A691F;
+  border: 6px solid #4a691f;
   right: -39px;
 }
 .dotCircle .itemDot.active .forActive {
@@ -254,21 +250,21 @@
 .dotCircle .itemDot.active {
   color: #ffffff;
   transition: 0.5s; /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#26343A+0,4A691F+100 */
-  background: #26343A; /* Old browsers */
+  background: #26343a; /* Old browsers */
   background: -moz-linear-gradient(
     left,
-    #26343A 0%,
-    #4A691F 100%
+    #26343a 0%,
+    #4a691f 100%
   ); /* FF3.6-15 */
   background: -webkit-linear-gradient(
     left,
-    #26343A 0%,
-    #4A691F 100%
+    #26343a 0%,
+    #4a691f 100%
   ); /* Chrome10-25,Safari5.1-6 */
   background: linear-gradient(
     to right,
-    #26343A 0%,
-    #4A691F 100%
+    #26343a 0%,
+    #4a691f 100%
   ); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
   filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#26343A', endColorstr='#4A691F', GradientType=1); /* IE6-9 */
   border: 2px solid #ffffff;
@@ -307,10 +303,10 @@
   line-height: 250px;
 }
 .CirItem.active {
-  z-index: 1!important;;
-  opacity: 1!important;
-  transform: scale(1)!important;;
-  transition: 0.5s!important;;
+  z-index: 1 !important;
+  opacity: 1 !important;
+  transform: scale(1) !important;
+  transition: 0.5s !important;
 }
 .contentCircle .CirItem i {
   font-size: 180px;
@@ -318,7 +314,7 @@
   top: 0;
   left: 50%;
   margin-left: -90px;
-  color: #333F48;
+  color: #333f48;
   opacity: 0.4;
   z-index: -99999999;
 }
@@ -366,44 +362,38 @@
   color: #fff;
 }
 
-
-
 @media only screen and (max-width: 768px) {
-  .slider{
+  .slider {
     display: none;
   }
 }
 
-
-.excel-card{
+.excel-card {
   background-color: lightgrey;
-    opacity: 0.9;
-    color: #333F48;
-    padding: 20px;
-    border-radius: 20px;
-    text-align: center;
-    font-weight: 200;
-    font-size: 19px;
+  opacity: 0.9;
+  color: #333f48;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  font-weight: 200;
+  font-size: 19px;
 
+  .excel-card-img {
+    width: 120px;
+    height: 100px;
+    float: left;
+    margin-top: 20px;
+  }
 
-    .excel-card-img{
-      width: 120px;
-      height: 100px;
-      float: left;
-      margin-top: 20px;
-    }
-
-    .excel-card-title{
-      font-size: 21px;
-      font-weight: bold;
-    }
+  .excel-card-title {
+    font-size: 21px;
+    font-weight: bold;
+  }
 }
 
-hr{
+hr {
   border-top: 2px solid #fff;
 }
-
-
 
 #particle-canvas {
   width: 100%;
@@ -426,11 +416,29 @@ hr{
   font-family: "Jura", sans-serif;
 }
 
-.pswtitle-description{
-  font-family: 'Roboto', sans-serif;
+.pswtitle-description {
+  font-family: "Roboto", sans-serif;
   font-size: 1.2rem;
   width: 47%;
   overflow-wrap: break-word;
 }
 
+.feature-description {
+  text-align: center;
+  vertical-align: middle;
+  p {
+    overflow-wrap: break-word;
+    width: 70%;
+    margin-left: 15%;
+  }
+}
 
+.feature-icon {
+  background-color: #fff;
+  width: 110px;
+  height: 110px;
+  i {
+    font-size: 25px !important;
+    color: #26333a;
+  }
+}

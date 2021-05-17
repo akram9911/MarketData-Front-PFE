@@ -15,7 +15,6 @@ declare const ParticleNetwork: any;
   styleUrls: ["./home.component.scss"],
 })
 export class HomeComponent implements OnInit {
-  images = [944, 1011, 984].map((n) => `https://picsum.photos/id/${n}/900/500`);
 
   currentUser: LocalUser;
   constructor(
@@ -44,6 +43,8 @@ export class HomeComponent implements OnInit {
   downloadAddin() {
     this._url.GoWithToken(environment.ADDIN_URL, false);
   }
+
+
 
   circularSlideJqueryCode(): void {
     let i = 2;
