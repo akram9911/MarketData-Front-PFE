@@ -16,11 +16,13 @@ h4{
 }
 
 .feature:hover{
-  background-color: $color-primary-dark;
+  background-color: $color-primary;
   color: white;
 
 }
 .feature{
   cursor: pointer;
   padding: 15px;
+  border-radius: 35px;
+
 }

@@ -32,7 +32,7 @@ export class HomeComponent implements OnInit {
     var canvasDiv = document.getElementById("particle-canvas");
     var options = {
       particleColor: "#fff",
-      background: "assets/imgs/backgrounds/bg8.png",
+      background: "assets/imgs/backgrounds/bg10.png",
       interactive: true,
       speed: "medium",
       density: "high",

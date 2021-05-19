@@ -11,8 +11,13 @@ export class ClaimVerifier {
 
   constructor(private authenticationService: AuthenticationService) {
     this.authenticationService.currentUser.subscribe((res) => {
-      this.currentUserClaims = res.claims;
-      this.projects = this.extractProjects(this.currentUserClaims);
+      if (res != null) {
+        this.currentUserClaims = {...res.claims};
+        this.projects = this.extractProjects(this.currentUserClaims);
+      } else {
+        this.currentUserClaims = null;
+        this.projects = [];
+      }
     });
   }
 
@@ -35,7 +40,7 @@ export class ClaimVerifier {
     }
   }
 
-  VerifiyWithArea(project: string, areas: string[] , claims = []): boolean {
+  VerifiyWithArea(project: string, areas: string[], claims = []): boolean {
     this.projects = this.extractProjects(claims);
     if (project != null) {
       if (this.projects.includes(project)) {
@@ -44,7 +49,9 @@ export class ClaimVerifier {
         } else {
           return claims
             .filter((c) => c.ClaimProject.Name === project)
-            .some((p) => areas.includes(p.ClaimArea != null ? p.ClaimArea.Name : ''));
+            .some((p) =>
+              areas.includes(p.ClaimArea != null ? p.ClaimArea.Name : "")
+            );
         }
       } else {
         return false;

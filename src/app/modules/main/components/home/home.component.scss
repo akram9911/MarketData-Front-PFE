@@ -401,11 +401,14 @@ hr {
 }
 
 .pswtitle {
-  position: absolute;
+ /*  position: absolute;
   top: 20%;
-  left: 10%;
+  left: 10%; */
   z-index: 999;
   color: white;
+  margin-top: 5%;
+  margin-left: 10%;
+  margin-bottom: 30px;
 }
 .pswtitle-header {
   font-weight: 700;
@@ -413,7 +416,7 @@ hr {
   line-height: 56px;
   letter-spacing: 0.25px;
   color: white;
-  font-family: "Jura", sans-serif;
+  font-family:  'Open Sans', sans-serif;
 }
 
 .pswtitle-description {
@@ -465,6 +468,8 @@ hr {
   -ms-grid-column-align: center;
   justify-items: center;
   cursor: pointer;
+  border-radius: 30px;
+
   i {
     font-size: 25px !important;
     color: #26333a;
@@ -499,9 +504,21 @@ hr {
 }
 
 .modules-section {
-  position: absolute;
-  z-index: 9999;
+  //position: absolute;
+  //z-index: 9999;
   width: 80%;
   margin-left: 10%;
-  top: 59%;
+  //top: 59%;
+}
+
+.psw-layout{
+  background-color: rgba(20,25,28,0.25);
+  padding: 20px;
+  width: 100%;
+  height: 100%;
+  //margin: 30px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 999;
 }
