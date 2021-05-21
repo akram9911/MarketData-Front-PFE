@@ -63,7 +63,7 @@
           left: 0,
           bottom: 0,
           right: 0,
-          "z-index": 1,
+          "z-index": 1
         }),
         /(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(this.options.background))
       )

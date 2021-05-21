@@ -12,8 +12,8 @@ export class ClaimVerifier {
   constructor(private authenticationService: AuthenticationService) {
     this.authenticationService.currentUser.subscribe((res) => {
       if (res != null) {
-        this.currentUserClaims = {...res.claims};
-        this.projects = this.extractProjects(this.currentUserClaims);
+        this.currentUserClaims = res.claims ;
+        this.projects = this.extractProjects(this.currentUserClaims || []);
       } else {
         this.currentUserClaims = null;
         this.projects = [];
@@ -22,7 +22,8 @@ export class ClaimVerifier {
   }
 
   extractProjects(claims): string[] {
-    return claims.map((x) => x.ClaimProject.Name);
+    if (claims != null) return claims.map((x) => x.ClaimProject.Name);
+    return [];
   }
 
   extractAreas(project: string): string[] {

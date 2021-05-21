@@ -184,18 +184,22 @@ const routes: Routes = [
   {
     path: "home",
     component: HomeComponent,
+    data: { project: null, areas: [] },
   },
   {
     path: "login",
     component: LoginComponent,
+    data: { project: null, areas: [] },
   },
   {
     path: "",
     component: HomeComponent,
+    data: { project: null, areas: [] },
   },
   {
     path: "not-authorized",
     component: NotAuthorizedComponent,
+    data: { project: null, areas: [] },
   },
   {
     path: "data-sidebar",
