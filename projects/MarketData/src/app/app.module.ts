@@ -4,7 +4,6 @@ import {
   ModuleWithProviders,
   CUSTOM_ELEMENTS_SCHEMA
 } from "@angular/core";
-
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { HttpClientModule } from "@angular/common/http";
@@ -112,7 +111,7 @@ import { IndexChartComponent } from './charts/index-chart/index-chart.component'
     EquityConfigRicComponent,
     BondDetails,EquityDetails,ForexDetails, IndexChartComponent
   ],
-  imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
+  imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule, NgApexchartsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [],
   bootstrap: [AppComponent]

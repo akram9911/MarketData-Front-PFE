@@ -253,7 +253,6 @@ export class EquityComponent extends BasicCRUDComponent {
             this.listData.data = res.body;
             this.listData.sort = this.sort;
             this.isLoadingResults = false;
-            console.log(res);
             this.updateLength(res.headers, this._equityService);
           },
           (err) => {
