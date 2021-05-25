@@ -1,5 +1,8 @@
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
-import { MatDialogRef, MatPaginator, MatSort, MatTableDataSource, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { VersionAudit } from '../../models/audit/version-audit.model';
 import { VersionAuditService } from '../../service/audit/version-audit.service';

@@ -1,11 +1,10 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { SourceApiMap } from "projects/MarketData/src/app/common/enums.enum";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { BondconfigRicDto } from "../../models/bond-config-ric-dto.model";
-import { BondConfigRic } from "../../models/bond-config-ric.model";
 import { BondConfigRicService } from "../../services/bond-config-ric.service";
 
 @Component({

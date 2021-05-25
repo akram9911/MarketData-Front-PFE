@@ -1,9 +1,8 @@
-import { Component } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import { MenuNode } from "src/app/core/ui/models/tree.model";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
 import { SecurityClaimData } from "projects/Security/src/app/security-claims/models/security-claim-data.model";
-import * as Strings from "../_helpers/helpers";
 import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
 import { CONSTS } from "src/environments/environment.consts";
 

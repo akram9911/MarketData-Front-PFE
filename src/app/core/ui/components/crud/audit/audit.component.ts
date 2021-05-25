@@ -1,11 +1,8 @@
 import { Component, Inject, OnInit, ViewChild } from "@angular/core";
-import {
-  MatDialogRef,
-  MatPaginator,
-  MatSort,
-  MatTableDataSource,
-  MAT_DIALOG_DATA,
-} from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
 import * as moment from "moment";
 import { takeUntil } from "rxjs/operators";
 import {
@@ -13,7 +10,6 @@ import {
   DialogResponseStatus,
 } from "../../../models/dialog-response.model";
 import { TerminateComponent } from "../../terminate/terminate.component";
-
 @Component({
   selector: "app-audit",
   templateUrl: "./audit.component.html",

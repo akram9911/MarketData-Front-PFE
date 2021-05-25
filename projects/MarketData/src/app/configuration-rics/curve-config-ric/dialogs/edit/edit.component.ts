@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { CountryService, CurrencyService, IssuerService, TenorDescriptionService } from 'projects/MarketData/src/app/basic/services/basic.service';
 import { Country, Currency, Issuer, TenorDescription } from 'projects/MarketData/src/app/common/basic.model';
 import { CurveTypeMap, InternalCurveTypeMap } from 'projects/MarketData/src/app/common/enums.enum';

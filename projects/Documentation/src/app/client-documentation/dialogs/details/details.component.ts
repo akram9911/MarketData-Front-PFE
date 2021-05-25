@@ -1,5 +1,4 @@
 import { Component, OnInit, Inject, Output, EventEmitter, OnChanges, SimpleChanges } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA, MatDialog, MatSnackBar } from "@angular/material";
 import { DocumentService } from "../../services/document.service";
 import { Document } from "../../models/document.model";
 import { MathContent } from "src/app/modules/math-jax/models/math-content.model";
@@ -21,6 +20,8 @@ import { AuthenticationService } from 'src/app/auth/services/authentication.serv
 import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
 import { ActivatedRoute, Router } from "@angular/router";
 import { DeleteComponent } from '../delete/delete.component';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
 export interface MathContents {
   latex?: string;
   mathmls?: string[];

@@ -1,5 +1,4 @@
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
-import { MatDialogRef, MatPaginator, MatSort, MatTableDataSource, MAT_DIALOG_DATA } from '@angular/material';
 import * as moment from 'moment';
 import { takeUntil } from 'rxjs/operators';
 import { TerminateComponent } from 'src/app/core/ui/components/terminate/terminate.component';
@@ -7,7 +6,10 @@ import { NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notificat
 import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { CurveConfigRicAudit } from '../../models/audit/curve-config-ric-audit.model';
 import { CurveConfigRicAuditService } from '../../services/audit/curve-config-ric-audit.service';
-
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 const COLUMNS = [
   "CurveAuditID",

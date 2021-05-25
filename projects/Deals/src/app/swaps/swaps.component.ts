@@ -1,9 +1,4 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import {
-  PageEvent,
-  MatDialog,
-  MatSnackBar,
-} from "@angular/material";
 import { SwapDeal } from "./models/swap.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { SwapDealService } from "./services/swap.service";
@@ -25,6 +20,9 @@ import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { ActivatedRoute } from "@angular/router";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 
 @Component({
   selector: "app-swaps",

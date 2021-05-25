@@ -1,5 +1,4 @@
 import { Component, OnInit } from "@angular/core";
-import { ExcelImporterService } from "src/app/core/services/excel/excel-importer.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import {
   ImportEntityMap,
@@ -7,23 +6,8 @@ import {
   ImportCommonEntity,
   ImportCommonEntityMap,
 } from "./models/entity-import.enum";
-import { BondService } from "../bonds/services/bond.service";
-import { CorporateActionService } from "../corporate-action/services/corporate-action.service";
-import { EquityService } from "../actions/services/equity.service";
-import { CashflowService } from "../bonds/services/cashflow.service";
-import { BondConvertibilityOptionService } from "../bonds/services/bond-convertibility-option.service";
-import { BondOptionService } from "../bonds/services/bond-option.service";
-import { BondDto } from "../bonds/models/bond-dto.model";
-import { EquityDto } from "../actions/models/search/equity-dto.model";
-import { CorporateActionDto } from "../corporate-action/models/corporate-action-dto.model";
-import { BondCashFlowsDto } from "../bonds/models/bond-cashflow.model";
-import { BondEuropeanOptionDto } from "../bonds/models/bond-european-option.model";
-import { BondConvertibilityOptionsDto } from "../bonds/models/bond-convertibility-options.model";
-import { ImportMapper } from "./helpers/import-mapper";
-import { BasicServiceFactory } from "../basic/services/basic-factory";
-import { MatSnackBar } from "@angular/material";
+import { MatSnackBar } from "@angular/material/snack-bar";
 import { DataService } from "./services/import-factory.service";
-import { HttpEventType } from "@angular/common/http";
 
 @Component({
   selector: "app-import",

@@ -1,9 +1,4 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import {
-  PageEvent,
-  MatDialog,
-  MatSnackBar,
-} from "@angular/material";
 import { RepoDeal } from "./models/repo.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { RepoService } from "./services/repo.service";
@@ -28,6 +23,9 @@ import {
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { ActivatedRoute } from "@angular/router";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 
 @Component({
   selector: "app-repos",

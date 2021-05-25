@@ -1,36 +1,14 @@
 import { Component, OnInit } from "@angular/core";
-import { MatDialog, MatSnackBar, MatTableDataSource } from "@angular/material";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatTableDataSource } from "@angular/material/table";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
-import {
-  BONDS_DEALS_FIELDNAMES,
-  EQUITIES_DEALS_FIELDNAMES,
-  FXFORWARDS_DEALS_FIELDNAMES,
-  FXSPOT_DEALS_FIELDNAMES,
-  INTERBANK_DEALS_FIELDNAMES,
-  REPO_DEALS_FIELDNAMES,
-  SWAPLEG_DEALS_FIELDNAMES,
-  SWAPSCEHDULE_DEALS_FIELDNAMES,
-  SWAP_DEALS_FIELDNAMES,
-} from "projects/Deals/src/app/common/fieldnames";
 import {
   ENDOFDAY_FIELDNAMES,
   INTRADAY_FIELDNAMES,
   TRANSACTIONCURVE_FIELDNAMES,
 } from "projects/MarketData/src/app/common/fieldnames";
-import {
-  BAMCURVE_FIELDNAMES,
-  FUNDINGCURVE_FIELDNAMES,
-  FXFORWARD_FIELDNAMES,
-} from "projects/PricingData/src/app/common/fieldnames";
-import {
-  BONDCASHFLOW_FIELDNAMES,
-  BONDCONVERTIBILITYOPTIONS_FIELDNAMES,
-  BONDEUROPEANOPTIONS_FIELDNAMES,
-  BONDS_FIELDNAMES,
-  EQUITY_FIELDNAMES,
-  OST_FIELDNAMES,
-} from "projects/ReferentialData/src/app/common/fieldnames";
 import { forkJoin, Observable } from "rxjs";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import {

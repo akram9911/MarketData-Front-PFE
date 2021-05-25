@@ -6,15 +6,6 @@ import {
   FormGroup,
   Validators,
 } from "@angular/forms";
-import {
-  MatAutocomplete,
-  MatAutocompleteSelectedEvent,
-  MatChipInputEvent,
-  MatDialog,
-  MatSnackBar,
-  MatTableDataSource,
-  PageEvent,
-} from "@angular/material";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
 import { Observable } from "rxjs";
@@ -31,6 +22,12 @@ import { LogService } from "./services/log.service";
 import { extendMoment } from 'moment-range';
 import * as moment from "moment";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
+import { MatAutocomplete, MatAutocompleteSelectedEvent } from "@angular/material/autocomplete";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatChipInputEvent } from "@angular/material/chips";
+import { PageEvent } from "@angular/material/paginator";
+import { MatTableDataSource } from "@angular/material/table";
 
 const extendedMoment = extendMoment(moment);
 

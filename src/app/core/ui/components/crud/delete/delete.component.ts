@@ -1,12 +1,9 @@
 import {
   Component,
   OnInit,
-  Input,
-  EventEmitter,
-  Output,
   Inject,
 } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { NOTIFICATION_DELETED_ELEMENT } from "../../../helpers/notification-messages";
 import {
   DialogResponse,

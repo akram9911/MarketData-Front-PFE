@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import { MenuNode } from "src/app/core/ui/models/tree.model";
 import { ClaimCategory } from "../claims/models/claim-category.enum";
 import { CONSTS } from "src/environments/environment.consts";

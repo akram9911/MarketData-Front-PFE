@@ -20,6 +20,7 @@ import { from } from "rxjs";
 import { ActivatedRoute } from "@angular/router";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatTableDataSource } from "@angular/material/table";
 
 @Component({
   selector: "app-documentation-categories",

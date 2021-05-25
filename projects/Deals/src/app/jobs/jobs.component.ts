@@ -1,12 +1,13 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { DealsJob } from './models/deals-job.model';
-import { MatDialog, MatSnackBar } from '@angular/material';
+import { MatDialog } from '@angular/material/dialog';
 import { DealsJobService } from './services/deals-job.service';
 import { Title } from '@angular/platform-browser';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { HistoryComponent } from './dialogs/history/history.component';
 import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
 import { ActivatedRoute } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-jobs',

@@ -1,10 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { FxSpot } from "./models/fxspot.model";
-import {
-  PageEvent,
-  MatDialog,
-  MatSnackBar,
-} from "@angular/material";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { FxSpotService } from "./services/fxspot.service";
@@ -35,6 +30,9 @@ import {
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { ActivatedRoute } from "@angular/router";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 
 @Component({
   selector: "app-fxspots",

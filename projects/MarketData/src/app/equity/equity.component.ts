@@ -5,7 +5,6 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { PageEvent } from '@angular/material/paginator';
 import { IntraDay } from "../common/models/intraday.model";
 import { EndOfDay } from "../common/models/endofday.model";
-import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { ActivatedRoute } from "@angular/router";
 import { EquityConfigurationService } from "../configuration/services/equity/equity-configuration.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
@@ -27,6 +26,7 @@ import { DetailsComponent } from "./dialogs/details/details.component";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { SNAP_TIME_VALUES } from "../helpers/consts";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { MatTableDataSource } from "@angular/material/table";
 
 export const STOCK_INTRADAY_COLUMNS = [
   "Ric",

@@ -1,7 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { VersionService } from "./service/version.service";
-import { MatDialog, MatSnackBar, MatTableDataSource } from "@angular/material";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Title } from "@angular/platform-browser";
 import { Version } from "./models/version.model";
@@ -17,6 +16,9 @@ import { takeUntil } from "rxjs/operators";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
 import { ActivatedRoute } from "@angular/router";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatTableDataSource } from "@angular/material/table";
 
 @Component({
   selector: "app-documentation-version",

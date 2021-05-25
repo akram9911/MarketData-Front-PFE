@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { Category } from '../../models/category.model';
 import { CategoryService } from '../../services/category.service';

@@ -1,5 +1,8 @@
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
-import { MatDialogRef, MatPaginator, MatSort, MatTableDataSource, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { DocumentAudit } from '../../models/audit/document-audit.model';
 import { DocumentAuditService } from '../../services/audit/document-audit.service';
@@ -25,7 +28,7 @@ export class AuditComponent implements OnInit {
   dataSource: MatTableDataSource<DocumentAudit>;
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
-  
+
   constructor(
     private _documentAuditService: DocumentAuditService,
     public dialogRef: MatDialogRef<AuditComponent>,
