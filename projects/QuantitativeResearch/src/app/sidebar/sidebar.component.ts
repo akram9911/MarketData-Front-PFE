@@ -3,17 +3,19 @@ import { MenuNode } from "src/app/core/ui/models/tree.model";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
 import { SecurityClaimData } from "projects/Security/src/app/security-claims/models/security-claim-data.model";
-import * as Strings from '../_helpers/helpers';
+import * as Strings from "../_helpers/helpers";
+import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
+import { CONSTS } from "src/environments/environment.consts";
 
 const ROUTING_PREFIX: string = "support/";
 
 @Component({
   selector: "app-sidebar",
   template: `
-    <app-cmd-sidebar [dataSource]="TREE_DATA" title="Support" ></app-cmd-sidebar>
-  `
+    <app-cmd-sidebar [dataSource]="TREE_DATA" title="Support"></app-cmd-sidebar>
+  `,
 })
-export class SidebarComponent {
+export class SidebarComponent implements OnInit {
   sidebar = "support-sidebar";
   TREE_DATA: MenuNode[] = [
     {
@@ -23,7 +25,9 @@ export class SidebarComponent {
       children: [],
       active: true,
       ext: false,
-      sidebar: this.sidebar
+      sidebar: this.sidebar,
+      project: CONSTS.QR_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Support",
@@ -32,11 +36,13 @@ export class SidebarComponent {
       children: [
         {
           name: "Plateform Support",
-          route: ROUTING_PREFIX + "request/platform" ,
+          route: ROUTING_PREFIX + "request/platform",
           icon: "build",
           active: true,
           ext: false,
-          sidebar: this.sidebar
+          sidebar: this.sidebar,
+          project: CONSTS.QR_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Quantitative research",
@@ -44,12 +50,16 @@ export class SidebarComponent {
           icon: "search",
           active: true,
           ext: false,
-          sidebar: this.sidebar
-        }
+          sidebar: this.sidebar,
+          project: CONSTS.QR_PROJECT_NAME,
+          areas: null,
+        },
       ],
       active: true,
       ext: false,
-      sidebar: this.sidebar
+      sidebar: this.sidebar,
+      project: CONSTS.QR_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Configuration",
@@ -62,7 +72,9 @@ export class SidebarComponent {
           icon: "notification_important",
           active: true,
           ext: false,
-          sidebar: this.sidebar
+          sidebar: this.sidebar,
+          project: CONSTS.QR_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Department",
@@ -70,7 +82,9 @@ export class SidebarComponent {
           icon: "library_books",
           active: true,
           ext: false,
-          sidebar: this.sidebar
+          sidebar: this.sidebar,
+          project: CONSTS.QR_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Ticket Type",
@@ -78,7 +92,9 @@ export class SidebarComponent {
           icon: "library_books",
           active: true,
           ext: false,
-          sidebar: this.sidebar
+          sidebar: this.sidebar,
+          project: CONSTS.QR_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Users",
@@ -86,7 +102,19 @@ export class SidebarComponent {
           icon: "people",
           active: true,
           ext: false,
-          sidebar: this.sidebar
+          sidebar: this.sidebar,
+          project: CONSTS.QR_PROJECT_NAME,
+          areas: null,
+        },
+        {
+          name: "Roles",
+          route: ROUTING_PREFIX + "roles",
+          icon: "people",
+          active: true,
+          ext: false,
+          sidebar: this.sidebar,
+          project: CONSTS.QR_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Categories",
@@ -94,7 +122,9 @@ export class SidebarComponent {
           icon: "people",
           active: true,
           ext: false,
-          sidebar: this.sidebar
+          sidebar: this.sidebar,
+          project: CONSTS.QR_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Projects",
@@ -102,15 +132,9 @@ export class SidebarComponent {
           icon: "people",
           active: true,
           ext: false,
-          sidebar: this.sidebar
-        },
-        {
-          name: "Roles",
-          route: ROUTING_PREFIX + "roles",
-          icon: "people",
-          active: false,
-          ext: false,
-          sidebar: this.sidebar
+          sidebar: this.sidebar,
+          project: CONSTS.QR_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Status",
@@ -118,7 +142,9 @@ export class SidebarComponent {
           icon: "people",
           active: true,
           ext: false,
-          sidebar: this.sidebar
+          sidebar: this.sidebar,
+          project: CONSTS.QR_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Quantitative research types",
@@ -126,16 +152,20 @@ export class SidebarComponent {
           icon: "people",
           active: true,
           ext: false,
-          sidebar: this.sidebar
+          sidebar: this.sidebar,
+          project: CONSTS.QR_PROJECT_NAME,
+          areas: null,
         },
-        ,
+
         {
           name: "Attachments",
           route: ROUTING_PREFIX + "Attachments",
           icon: "people",
           active: true,
           ext: false,
-          sidebar: this.sidebar
+          sidebar: this.sidebar,
+          project: CONSTS.QR_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "FAQs Management",
@@ -143,12 +173,27 @@ export class SidebarComponent {
           icon: "people",
           active: true,
           ext: false,
-          sidebar: this.sidebar
-        }
+          sidebar: this.sidebar,
+          project: CONSTS.QR_PROJECT_NAME,
+          areas: null,
+        },
       ],
       active: true,
       ext: false,
-      sidebar: this.sidebar
+      sidebar: this.sidebar,
+      project: CONSTS.QR_PROJECT_NAME,
+      areas: null,
+    },
+    {
+      name: "Logs",
+      route: ROUTING_PREFIX + "logs",
+      icon: "text_snippet",
+      children: [],
+      active: true,
+      ext: false,
+      sidebar: this.sidebar,
+      project: CONSTS.QR_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "FAQ",
@@ -157,23 +202,60 @@ export class SidebarComponent {
       children: [],
       active: true,
       ext: false,
-      sidebar: this.sidebar
-    }
+      sidebar: this.sidebar,
+      project: CONSTS.QR_PROJECT_NAME,
+      areas: null,
+    },
   ];
 
   claims: SecurityClaim[] = [];
   claimsData: SecurityClaimData = null;
 
-  constructor(private _authService: AuthenticationService) {
-    if (this._authService.currentUserValue) {
-      this.claims = this._authService.currentUserValue.claims;
+  constructor(
+    private claimVerifier: ClaimVerifier,
+    private authService: AuthenticationService
+  ) {
+    /* if (this.authService.currentUserValue) {
+      this.claims = this.authService.currentUserValue.claims;
     }
-    if (this.claims !== []
-      && this.claims.find(x => x.Datas.find(y => y.Key === Strings.Role))) {
-      this.claimsData = this.claims.find(x => x.Datas.find(y => y.Key === Strings.Role)).Datas.find(res => res.Key === Strings.Role);
+    if (
+      this.claims !== [] &&
+      this.claims.find((x) => x.Datas.find((y) => y.Key === Strings.Role))
+    ) {
+      this.claimsData = this.claims
+        .find((x) => x.Datas.find((y) => y.Key === Strings.Role))
+        .Datas.find((res) => res.Key === Strings.Role);
     }
     if (this.claimsData.Value !== "Admin") {
-      this.TREE_DATA.find(x => x.name === "Configuration").active = false;
-    }
+    } */
+  }
+
+  errorMessage;
+  ngOnInit(): void {
+    this.authService.currentUser.subscribe(
+      (user) => {
+        if (user != null) {
+          this.verifyMenus(user.claims);
+          //deactivate config based on roles instead of areas
+          if ((user.QR.roles as string[]).indexOf("Admin") === -1) {
+            this.TREE_DATA.find(
+              (x) => x.name === "Configuration"
+            ).active = false;
+          }
+        }
+      },
+      (err) => {
+        this.errorMessage = "Error Loading Claims !";
+      }
+    );
+  }
+  verifyMenus(claims): void {
+    this.TREE_DATA.forEach((menu) => {
+      menu.active = this.claimVerifier.VerifiyWithArea(
+        menu.project,
+        menu.areas,
+        claims
+      );
+    });
   }
 }

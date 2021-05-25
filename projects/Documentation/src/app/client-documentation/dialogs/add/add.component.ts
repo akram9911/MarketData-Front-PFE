@@ -2,9 +2,7 @@ import {
   Component,
   OnInit,
   ViewChild,
-  ElementRef,
-  OnDestroy,
-  Inject,
+  ElementRef
 } from "@angular/core";
 import { environment } from "src/environments/environment";
 import {
@@ -26,16 +24,26 @@ import {
   GroupedDocument,
 } from "../../services/document.service";
 import { DocumentDto } from "../../models/document-dto.model";
-import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { DialogResponseStatus, DialogResponse } from "src/app/core/ui/models/dialog-response.model";
 import { Document } from "../../models/document.model";
 import { FlatTreeControl } from "@angular/cdk/tree";
 import { AttachmentService } from "../../services/attachment.service";
-import { Attachment } from "../../models/attachment.model";
-import { AttachmentDto } from "../../models/attachment-dto.model";
 import { MatAutocomplete, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { MatChipInputEvent } from '@angular/material/chips';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatTreeFlattener, MatTreeFlatDataSource } from '@angular/material/tree';
+import { VersionService } from '../../../documentation-version/service/version.service';
+import { Version } from '../../../documentation-version/models/version.model';
+import { DocumentContentDto } from '../../models/document-content-dto.model';
+import { DocumentContent } from '../../models/document-content.model';
+import { AddComponent as CategoryAddComponent } from '../../../documentation-categories/dialogs/add/add.component';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { Title } from '@angular/platform-browser';
+import { Resources } from '../../../helpers/resources';
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
+import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
+import { Router } from "@angular/router";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
 
 declare let tinymce: any;
 
@@ -51,7 +59,7 @@ export interface DocumentNode {
   templateUrl: "./add.component.html",
   styleUrls: ["./add.component.scss"],
 })
-export class AddComponent implements OnInit, OnDestroy {
+export class AddComponent implements OnInit {
   tinyConfig = null;
   editorLoading: boolean = true;
   addForm: FormGroup;
@@ -64,6 +72,7 @@ export class AddComponent implements OnInit, OnDestroy {
   filteredTags: Observable<Tag[]>;
   tags: Tag[] = [];
   allTags: Tag[] = [];
+  IsPagedComponent: boolean = true;
 
   @ViewChild("tagInput", { read: ElementRef })
   tagInput: ElementRef<HTMLInputElement>;
@@ -72,20 +81,35 @@ export class AddComponent implements OnInit, OnDestroy {
 
   errors;
   categories: Category[] = [];
+  versions: Version[] = [];
+  contents: DocumentContent[] = [];
   documentsTree: GroupedDocument;
   documents: Document[] = [];
+  isAdmin : SecurityClaim;
 
-  private _destroyed$ = new Subject();
+  _destroyed$ = new Subject();
+  title = "Documentation Categories";
+  initParentDocumentId: number;
 
   constructor(
-    public dialogRef: MatDialogRef<AddComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    // public dialogRef: MatDialogRef<AddComponent>,
+    // @Inject(MAT_DIALOG_DATA) public data: any,
     private _categoryService: CategoryService,
     private _tagService: TagService,
     private _documentService: DocumentService,
     private _attachmentService: AttachmentService,
-    private fb: FormBuilder
-  ) {}
+    private _versionService: VersionService,
+    private fb: FormBuilder,
+    private dialog: MatDialog,
+    private _sss: SidebarStateService,
+    private _title: Title,
+    private _snackBar: MatSnackBar,
+    private _authService: AuthenticationService,
+    private router: Router,
+  ) {
+    // super(dialog, _sss, _title, _snackBar);
+  }
+
 
   private _transformer = (node: GroupedDocument, level: number) => {
     return {
@@ -121,20 +145,25 @@ export class AddComponent implements OnInit, OnDestroy {
       external_plugins: {
         tiny_mce_wiris: environment.WIRIS_PLUGIN_PATH,
       },
-      height: 500,
+      height: 827,
       menubar: true,
       plugins: [
         "advlist autolink lists link image charmap print image code ",
-        "preview anchor searchreplace visualblocks code",
-        "fullscreen insertdatetime media table paste",
+        "preview anchor searchreplace visualblocks export",
+        "fullscreen insertdatetime media powerpaste table paste",
+        "fullscreen",
         "help wordcount",
       ],
-      toolbar:
+      toolbar1:"export | fullscreen",
+      powerpaste_allow_local_images: true,
+      powerpaste_word_import: 'prompt',
+      powerpaste_html_import: 'prompt',
+      toolbar2:
         "undo redo | formatselect | bold italic | \
         forecolor backcolor | \
         tiny_mce_wiris_formulaEditor | \
         alignleft aligncenter alignright alignjustify | \
-        bullist numlist outdent indent | image | code | help",
+        bullist numlist outdent indent | image | help",
       file_picker_types: "file image media",
       automatic_uploads: true,
 
@@ -165,12 +194,18 @@ export class AddComponent implements OnInit, OnDestroy {
   }
 
   initForm(): void {
+    this.isAdmin = this._authService.currentUserValue.claims
+    .filter( c => c.ClaimProject.Name == "platformdocs" && c.ClaimOperation.Name === "update")[0];
     this.addForm = this.fb.group({
       title: ["", [Validators.required, ServerValidation]],
       CategoryId: [null, [Validators.required, ServerValidation]],
       parentId: ["", [ServerValidation]],
       content: ["", [Validators.required]],
+      documentContentId: [null, [Validators.required]],
       tags: [null, [ServerValidation]],
+      isDraft: [true, [ServerValidation]],
+      isActiveContent: [true, [ServerValidation]],
+      version: [null, [Validators.required, ServerValidation]],
       order: [
         { value: "", disabled: true },
         [ServerValidation, Validators.required],
@@ -248,6 +283,18 @@ export class AddComponent implements OnInit, OnDestroy {
         }
       );
 
+    this._versionService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.versions = res;
+        },
+        (err) => {
+          console.log("Error loading versions !");
+        }
+      );
+
     this._tagService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
@@ -268,6 +315,8 @@ export class AddComponent implements OnInit, OnDestroy {
       .subscribe(
         (res) => {
           this.documents = res;
+          this.initParentDocumentId = res.filter(d => d.CategoryID == categoryId
+            && d.DocumentContents.find(c => c.Title == d.Category.Name))[0]?.Id;
           this.documentsTree = this._documentService.GetTree(res);
           this.dataSource.data = [this.documentsTree];
         },
@@ -275,6 +324,14 @@ export class AddComponent implements OnInit, OnDestroy {
           console.log(err);
         }
       );
+  }
+
+  UpdateDocumentParent(): DocumentDto {
+    return new DocumentDto({
+      CategoryId: this.addForm.value.CategoryId,
+      ParentId: this.addForm.value.parentId != null ? this.addForm.value.parentId : this.initParentDocumentId,
+      IsDraft: this.addForm.value.isDraft,
+    });
   }
 
   submit(): void {
@@ -306,46 +363,121 @@ export class AddComponent implements OnInit, OnDestroy {
         (tags) => {
           // Create the document
           const tagIds = tags.filter((x) => x !== null).map((x) => x.Id);
-          this._documentService
-            .Add(this.getValueFromForm(tagIds))
-            .pipe(takeUntil(this._destroyed$))
-            .subscribe(
-              (res) => {
-                let attachmentsObs: Observable<Attachment>[] = [];
-                if (this.files.length > 0) {
-                  this.files.map((x) => {
-                    attachmentsObs.push(
-                      this._attachmentService.Add(
-                        new AttachmentDto({
-                          Name: x.name,
-                          File: x,
-                          DocumentId: res.Id,
-                        })
-                      )
-                    );
-                  });
+          let existingVersion = this.versions.find(v => v.Name === this.addForm.value.version);
+          if (existingVersion) {
+            this._documentService.Add(this.getValueFromForm())
+              .pipe(takeUntil(this._destroyed$))
+              .subscribe(
+                (resAdd) => {
+                  this._documentService.GetById(resAdd.ParentID)
+                    .subscribe((resultAddDocument) => {
+                      if (resultAddDocument.IsDraft && !this.addForm.value.isDraft) {
+                        resultAddDocument.IsDraft = false;
+                        this._documentService.Update(resultAddDocument.Id, this.updateDocumentParent(resultAddDocument))
+                          .subscribe((resultUpdateDocumentParent) => {
+                          });
+                      }
+                      else if (!resultAddDocument.IsDraft && this.addForm.value.isDraft === true) {
+                        resultAddDocument.IsDraft = true;
+                        this._documentService.Update(resultAddDocument.Id, this.updateDocumentParent(resultAddDocument))
+                          .subscribe((resultUpdateDocumentParent) => {
+                          });
+                      }
+                    });
+                  this._documentService
+                    .AddContent(this.getValueContentFromForm(resAdd.Id, tagIds, existingVersion.Id))
+                    .pipe(takeUntil(this._destroyed$))
+                    .subscribe(
+                      (resultContent) => {
+                        if (this.files.length > 0) {
+                          this.files.map((x) => {
+                            let formData = new FormData();
+                            formData.append('File', x)
+                            this._attachmentService
+                              .Add(formData, resultContent.Id
+                              ).pipe(takeUntil(this._destroyed$))
+                              .subscribe(
+                                (atts) => {
+                                  this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
+                                  this.router.navigate(['documentation/docs']);
+                                },
+                                (err) => {
+                                  this.errors = err;
+                                  this.showNotification("Error");
+                                });
+                          });
+                        }
+                        this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
+                        this.router.navigate(['documentation/docs']);
+                      },
+                      (err) => {
+                        this.errors = err;
+                      });
+                },
+                (err) => {
+                  this.errors = err;
                 }
-                attachmentsObs.push(of(null));
-
-                //Add attachments
-                forkJoin(attachmentsObs)
+              );
+          }
+          else {
+            this._versionService.Add({ Name: this.addForm.value.version })
+              .pipe(takeUntil(this._destroyed$))
+              .subscribe((resultVersion) => {
+                this._documentService.Add(this.getValueFromForm())
                   .pipe(takeUntil(this._destroyed$))
                   .subscribe(
-                    (atts) => {
-                      this.dialogRef.close({
-                        status: DialogResponseStatus.Success,
-                        message: "Elément créé avec succès",
-                      });
+                    (resAdd) => {
+                      this._documentService.GetById(resAdd.ParentID)
+                        .subscribe((resultAddDocument) => {
+                          if (resultAddDocument.IsDraft && !this.addForm.value.isDraft) {
+                            resultAddDocument.IsDraft = false;
+                            this._documentService.Update(resultAddDocument.Id, this.updateDocumentParent(resultAddDocument))
+                              .subscribe((resultUpdateDocumentParent) => {
+                              });
+                          }
+                          else if (!resultAddDocument.IsDraft && this.addForm.value.isDraft === true) {
+                            resultAddDocument.IsDraft = true;
+                            this._documentService.Update(resultAddDocument.Id, this.updateDocumentParent(resultAddDocument))
+                              .subscribe((resultUpdateDocumentParent) => {
+                              });
+                          }
+                        });
+                      this._documentService
+                        .AddContent(this.getValueContentFromForm(resAdd.Id, tagIds, resultVersion.Id))
+                        .pipe(takeUntil(this._destroyed$))
+                        .subscribe(
+                          (resultContent) => {
+                            if (this.files.length > 0) {
+                              this.files.map((x) => {
+                                let formData = new FormData();
+                                formData.append('File', x)
+                                this._attachmentService
+                                  .Add(formData, resultContent.Id
+                                  ).pipe(takeUntil(this._destroyed$))
+                                  .subscribe(
+                                    (atts) => {
+                                      this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
+                                      this.router.navigate(['documentation/docs']);
+                                    },
+                                    (err) => {
+                                      this.errors = err;
+                                      this.showNotification("Error");
+                                    });
+                              });
+                            }
+                            this._snackBar.open("Elément créé avec succès", " OK", { duration: 2000, });
+                            this.router.navigate(['documentation/docs']);
+                          },
+                          (err) => {
+                            this.errors = err;
+                          });
                     },
                     (err) => {
-                      console.log(err);
+                      this.errors = err;
                     }
                   );
-              },
-              (err) => {
-                this.errors = err;
-              }
-            );
+              });
+          }
         },
         (err) => {
           this.errors = { tags: err.Name };
@@ -354,15 +486,64 @@ export class AddComponent implements OnInit, OnDestroy {
       );
   }
 
-  getValueFromForm(tagIds: number[]): DocumentDto {
+  private updateDocumentParent(resultAddDocument: Document) {
+    return new DocumentDto({
+      CategoryId: resultAddDocument.CategoryID,
+      ParentId: resultAddDocument.ParentID,
+      IsDraft: resultAddDocument.IsDraft
+    });
+  }
+
+  getValueFromForm(): DocumentDto {
     return new DocumentDto({
       CategoryId: this.addForm.value.CategoryId,
-      Title: this.addForm.value.title,
-      ParentId: this.addForm.value.parentId,
-      Content: this.addForm.value.content,
-      TagIds: tagIds,
-      Order: this.addForm.value.order,
+      ParentId: (this.addForm.value.parentId
+        && this.addForm.value.parentId != null
+        && this.addForm.value.parentId != "") ? this.addForm.value.parentId : this.initParentDocumentId,
+      IsDraft: this.addForm.value.isDraft,
     });
+  }
+
+  getValueContentFromForm(documentId: number, tagIds: number[], versionId: number): DocumentContentDto {
+    return new DocumentContentDto({
+      DocumentId: documentId,
+      VersionId: versionId,
+      Title: this.addForm.value.title,
+      Content: this.addForm.value.content,
+      IsActiveContent: this.addForm.value.isActiveContent,
+      Order: this.addForm.value.order,
+      TagIds: tagIds,
+    });
+  }
+ /**
+   * Dialog Default Callback
+   */
+  DIALOG_CALLBACK = (res: DialogResponse) => {
+    this.showNotification(res.message);
+  };
+
+  Dialog(data: any, dialog, result_callback, width = "40%", height = null) {
+    const dialogRef = this.dialog.open(dialog, {
+      data,
+      width,
+      height,
+      autoFocus: false,
+      maxHeight: "90vh",
+      disableClose: true
+    });
+    dialogRef.afterClosed().subscribe(result_callback || this.DIALOG_CALLBACK);
+  }
+  addCategory() {
+    this.Dialog(
+      { title: this.title },
+      CategoryAddComponent,
+      (result: DialogResponse) => {
+        if (result && result.status === DialogResponseStatus.Success) {
+          this.fillLists();
+          this.fillDocumentTree(result.id);
+        }
+      }
+    );
   }
 
   checkTagExists(tag: Tag): boolean {
@@ -422,11 +603,36 @@ export class AddComponent implements OnInit, OnDestroy {
    * @param files (Files List)
    */
   prepareFilesList(files: Array<any>) {
-    for (const item of files) {
-      item.progress = 0;
-      this.files.push(item);
+    if(files.length > 0){
+      for (const item of files) {
+       let fileExtension = this.getFileExtension(item.name)
+        item.progress = 0;
+        let existingFile = this.files.filter(f => f.name === item.name)[0];
+        if (existingFile ) {
+          this._snackBar.open(Resources.resources.existingFile, " OK", { duration: 2000, });
+        }
+        else if(item.size > 5242880){
+          this._snackBar.open(Resources.resources.size, " OK", { duration: 2000, });
+        }
+        else if(fileExtension == fileExtensionEnum.XLSX
+          || fileExtension == fileExtensionEnum.DOC
+          || fileExtension == fileExtensionEnum.PDF
+          || fileExtension == fileExtensionEnum.JPEG
+          || fileExtension == fileExtensionEnum.PNG
+          || fileExtension == fileExtensionEnum.JPG
+          || fileExtension == fileExtensionEnum.DOCX){
+          this.files.push(item);
+        }
+        else{
+          this._snackBar.open(Resources.resources.errorType, " OK", { duration: 2000, });
+        }
+      }
+      this.uploadFilesSimulator(0);
     }
-    this.uploadFilesSimulator(0);
+  }
+
+  getFileExtension(filename: string) {
+    return (/[.]/.exec(filename)) ? /[^.]+$/.exec(filename)[0] : undefined;
   }
 
   /**
@@ -449,4 +655,27 @@ export class AddComponent implements OnInit, OnDestroy {
     this._destroyed$.next();
     this._destroyed$.complete();
   }
+
+  onNoClick(): void {
+    // this.dialogRef.close({
+    //   status: DialogResponseStatus.Cancel,
+    //   message: "Dialog Closed",
+    // });
+  }
+
+  showNotification(message) {
+    this._snackBar.open(message, "Ok", {
+      duration: 3000
+    });
+  }
+}
+
+export enum fileExtensionEnum {
+  XLSX = "xlsx",
+  DOC = "doc",
+  DOCX = "docx",
+  PDF = "pdf",
+  JPG = "jpg",
+  JPEG = "jpeg",
+  PNG = "png"
 }

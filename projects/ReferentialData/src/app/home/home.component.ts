@@ -36,8 +36,7 @@ export class HomeComponent extends TerminateComponent implements OnInit {
     private _equityservice: EquityService,
     private _ostService: CorporateActionService,
     private _bondService: BondService,
-    private generalInfoService: GeneralInfoService,
-    private generlaInfoErrorService: GeneralInfoErrorService,
+    private _generalInfoService : GeneralInfoService,
     private dialog: MatDialog
   ) {
     super();
@@ -87,14 +86,12 @@ export class HomeComponent extends TerminateComponent implements OnInit {
     forkJoin([
       this._bondService.GetPagedList(1, 5).pipe(takeUntil(this._destroyed$)),
       this._equityservice.GetPagedList(1, 5).pipe(takeUntil(this._destroyed$)),
-      this.generalInfoService.GetMajorStats(),
     ])
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
           this.lastBonds = new MatTableDataSource(res[0].body);
           this.lastEquities = new MatTableDataSource(res[1].body);
-          this.majorStats = res[2];
         },
         (err) => {
           this.error = err;
@@ -126,6 +123,7 @@ export class HomeComponent extends TerminateComponent implements OnInit {
       this._bondService.Count(),
       this._equityservice.Count(),
       this._ostService.Count(),
+      this._generalInfoService.GetMajorStats()
     ])
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
@@ -133,6 +131,7 @@ export class HomeComponent extends TerminateComponent implements OnInit {
           this.bondCount = res[0];
           this.equityCount = res[1];
           this.ostCount = res[2];
+          this.majorStats = res[3];
         },
         (err) => {
           this.error = err;
@@ -151,6 +150,7 @@ export class HomeComponent extends TerminateComponent implements OnInit {
     const dialogRef = this.dialog.open(DetailsComponent, {
       data: element,
       width: "80%",
+      height : "80%"
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -167,7 +167,8 @@ export class HomeComponent extends TerminateComponent implements OnInit {
   AuditBond(element: Bond) {
     const dialogRef = this.dialog.open(AuditComponent, {
       data: element,
-      width: "60%",
+      width: "80%",
+      height : "80%"
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -185,6 +186,7 @@ export class HomeComponent extends TerminateComponent implements OnInit {
     const dialogRef = this.dialog.open(EditComponent, {
       data: element,
       width: "80%",
+      height : "80%"
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -221,6 +223,8 @@ export class HomeComponent extends TerminateComponent implements OnInit {
         element: element,
       },
       width: "60%",
+      height : "80%"
+
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -237,7 +241,9 @@ export class HomeComponent extends TerminateComponent implements OnInit {
   AuditAction(element: Equity) {
     const dialogRef = this.dialog.open(ActionAuditComponent, {
       data: element,
-      width: "60%",
+      width: "80%",
+      height : "80%"
+
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -257,6 +263,8 @@ export class HomeComponent extends TerminateComponent implements OnInit {
         element: element,
       },
       width: "80%",
+      height : "80%"
+
     });
 
     dialogRef.afterClosed().subscribe((result) => {

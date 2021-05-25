@@ -1,0 +1,35 @@
+<div class="modal-container">
+    <div mat-dialog-title class="form-title">Edit {{data.title}}</div>
+    <div mat-dialog-content>
+      <form
+        class="mat-dialog-content"
+        (ngSubmit)="submit()"
+        [formGroup]="editForm"
+      >
+        <div
+          class="alert alert-danger lead"
+          *ngIf="errors?.Name"
+          style="font-size: smaller"
+        >
+          <div *ngFor="let err of errors?.Name">- {{ err }}</div>
+        </div>
+        <div class="form">
+          <mat-form-field color="accent">
+            <input
+              matInput
+              placeholder="Name"
+              formControlName="name"
+            />
+          </mat-form-field>
+        </div>
+  
+        <div mat-dialog-actions align="end">
+          <button mat-button [type]="submit" [disabled]="!editForm.valid">
+            Save
+          </button>
+          <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  

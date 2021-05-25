@@ -1,28 +1,69 @@
-<div class="modal-container">
-  <div mat-dialog-title class="form-title">Details Règles des jours feriés</div>
-  <table class="table table-hover">
-    <tr>
-      <th>Date Début</th>
-      <td>{{holidayRule?.StartDate | date :"dd/MM/yyyy"}}</td>
-    </tr>
-    <tr>
-      <th>Date Fin</th>
-      <td>{{holidayRule?.EndDate | date :"dd/MM/yyyy"}}</td>
-    </tr>
-    <tr>
-      <th>Récurrence</th>
-      <td>{{holidayRule?.HolidayRecurrence}}</td>
-    </tr>
-    <tr>
-      <th>Calendrier</th>
-      <td>{{holidayRule?.Calendar.ShortName}}</td>
-    </tr>
-    <tr>
-      <th>Description</th>
-      <td>{{holidayRule?.Description}}</td>
-    </tr>
+<h1 mat-dialog-title>Details Holiday Rule</h1>
 
-  </table>
+<div class="container-fluid" mat-dialog-content>
+  <mat-tab-group>
+    <mat-tab label="General">
+      <table class="table table-hover">
+        <tr>
+          <th>Start Date</th>
+          <td>{{ holidayRule?.StartDate | date: "dd/MM/yyyy" }}</td>
+        </tr>
+        <tr>
+          <th>End Date</th>
+          <td>{{ holidayRule?.EndDate | date: "dd/MM/yyyy" }}</td>
+        </tr>
+        <tr>
+          <th>Recurrence</th>
+          <td>{{ holidayRule?.HolidayRecurrence }}</td>
+        </tr>
+        <tr>
+          <th>Calendar</th>
+          <td>{{ holidayRule?.Calendar.ShortName }}</td>
+        </tr>
+        <tr>
+          <th>Description</th>
+          <td>{{ holidayRule?.Description }}</td>
+        </tr>
+      </table>
+    </mat-tab>
+    <mat-tab
+      label="Holiday List"
+      *ngIf="holidayRule?.HolidayRecurrence === 'HolidaysList'"
+    >
+      <table class="table table-hover">
+        <tr *ngFor="let h of holidayRule.Holidays">
+          <td>{{ h.Date | date: "dd/MM/yyyy" }}</td>
+        </tr>
+      </table>
+    </mat-tab>
+    <mat-tab
+      label="Day Of Year Selector "
+      *ngIf="holidayRule?.HolidayRecurrence != 'HolidaysList'"
+    >
+      <table class="table table-hover">
+        <tr>
+          <th>Day</th>
+          <td>{{ holidayRule?.Day || "--" }}</td>
+        </tr>
+        <tr>
+          <th>Month</th>
+          <td>{{ holidayRule?.Month || "--" }}</td>
+        </tr>
+        <tr>
+          <th>Year</th>
+          <td>{{ holidayRule?.Year || "--" }}</td>
+        </tr>
+        <tr>
+          <th>Day of the week</th>
+          <td>{{ holidayRule?.DayOfWeek || "--" }}</td>
+        </tr>
+        <tr>
+          <th>Day order</th>
+          <td>{{ holidayRule?.DayOrder || "--" }}</td>
+        </tr>
+      </table>
+    </mat-tab>
+  </mat-tab-group>
 
   <br />
   <div mat-dialog-actions align="end">

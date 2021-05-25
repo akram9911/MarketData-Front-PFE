@@ -23,27 +23,13 @@
     <button
       mat-fab
       class="add-button"
-      [matMenuTriggerFor]="menu"
       matTooltip="Export"
     >
-      <mat-menu #menu="matMenu">
-        <button
-          mat-menu-item
-          (click)="exporter.exportTable(exportTypes.XLSX, { fileName: title })"
-        >
-          <i class="fa fa-file-excel"></i> Excel
-        </button>
-        <button
-          mat-menu-item
-          (click)="exporter.exportTable(exportTypes.CSV, { fileName: title })"
-        >
-          <i class="fa fa-file-csv"></i> CSV
-        </button>
-      </mat-menu>
+
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
-    <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
+    <button  *ngIf ="isAdmin" mat-fab class="add-button" matTooltip="Add" (click)="Add()">
       <mat-icon>add</mat-icon>
     </button>
     &nbsp;
@@ -65,11 +51,9 @@
   <div class="mat-elevation-z8 table-area">
     <mat-table
       mat-table
-      matTableExporter
       [dataSource]="listData"
       class="ptf_table_hover"
-      #exporter="matTableExporter"
-      hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
+
       matSort
     >
       <div class="ptf-loading-shade" *ngIf="isLoadingResults">
@@ -86,7 +70,7 @@
       <ng-container matColumnDef="Operations">
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
-          <div class="desktop-operations">
+          <div class="desktop-operations" *ngIf ="isAdmin">
             <button
               matTooltip="Auditer"
               mat-icon-button

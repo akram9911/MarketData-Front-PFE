@@ -1,22 +1,23 @@
 import { Injectable } from '@angular/core';
 import { AttachmentDto } from '../models/attachment-dto.model';
 import { ApiService } from 'src/app/core/services/api.service';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 import { environment } from 'src/environments/environment';
 import { Observable } from 'rxjs';
 import {  Attachment } from '../models/attachment.model';
 import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../helpers/routes";
-
+import * as FileSaver from 'file-saver';
+import { EnvService } from "src/app/core/services/settings/env.service";
 @Injectable({
   providedIn: 'root'
 })
 export class AttachmentService extends ApiService<Attachment>  {
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
-    this.api_url = environment.DOCUMENTATION_API_URL;
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
+    super.loadApiUrlDynamically('platformdocs');
   }
 
   public GetAll(): Observable<Attachment[]> {
@@ -27,8 +28,12 @@ export class AttachmentService extends ApiService<Attachment>  {
     return super.get(Routes.api_attachments_prefix + id);
   }
 
-  public Add(model: AttachmentDto): Observable<Attachment> {
-    return super.post(Routes.api_attachments_prefix, model);
+  public GetAttachments(id: number): Observable<Blob> {
+    return super.getAttachments(Routes.api_attachments_prefix + id);
+  }
+
+  public Add(model: FormData, documentContentId): Observable<Attachment> {
+    return super.postAttachments(Routes.api_attachments_prefix + "?documentContentId=" + documentContentId, model);
   }
 
   public Update(id: number, model: AttachmentDto): Observable<any> {

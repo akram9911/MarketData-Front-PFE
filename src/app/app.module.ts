@@ -1,17 +1,17 @@
+import { SolutionsSharedModule } from "./../../projects/Solutions/src/app/app.module";
+import { AnalyticsSharedModule } from "./../../projects/Analytics/src/app/app.module";
 import { BrowserModule } from "@angular/platform-browser";
-import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
+import {
+  NgModule,
+  CUSTOM_ELEMENTS_SCHEMA,
+  APP_INITIALIZER,
+} from "@angular/core";
 
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { PricingDataSharedModule } from "projects/PricingData/src/app/app.module";
 import { QuantitativeResearchSharedModule } from "projects/QuantitativeResearch/src/app/app.module";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
-import { AngularMaterialModule } from "./modules/angular-material/angular-material.module";
-
-import { MatTableExporterModule } from "mat-table-exporter";
-import { NgxChartsModule } from "@swimlane/ngx-charts";
-import { CoreModule } from "./core/core.module";
-import { AppsSharedModule } from "projects/apps/src/app/app.module";
 import { DataSharedModule } from "projects/Data/src/app/app.module";
 import { ReferentialDataSharedModule } from "projects/ReferentialData/src/app/app.module";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
@@ -23,18 +23,17 @@ import { MarketDataSharedModule } from "projects/MarketData/src/app/app.module";
 import { DealsSharedModule } from "projects/Deals/src/app/app.module";
 import { SecuritySharedModule } from "projects/Security/src/app/app.module";
 import { BasicCRUDComponent } from "./core/ui/components/basic-crud/basic-crud.component";
-import { CMDSidebarComponent } from "./core/ui/components/cmd-sidebar/cmd-sidebar.component";
-import { EditorModule } from '@tinymce/tinymce-angular';
-import { DocumentationSharedModule } from 'projects/Documentation/src/app/app.module';
-import { MainModule } from './modules/main/main.module';
-import { AuthModule } from './auth/auth.module';
-
+import { EditorModule } from "@tinymce/tinymce-angular";
+import { DocumentationSharedModule } from "projects/Documentation/src/app/app.module";
+import { MainModule } from "./modules/main/main.module";
+import { AuthModule } from "./auth/auth.module";
+import { EnvService } from "./core/services/settings/env.service";
+import { NgApexchartsModule } from "ng-apexcharts";
+import { CoreModule } from "./core/core.module";
+import { MAT_SNACK_BAR_DATA } from "@angular/material/snack-bar";
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    BasicCRUDComponent,
-  ],
+  declarations: [AppComponent, BasicCRUDComponent],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
@@ -45,6 +44,9 @@ import { AuthModule } from './auth/auth.module';
     AuthModule,
     NgbModule,
     EditorModule,
+    NgApexchartsModule,
+
+
     // Shared Project Modules
     PricingDataSharedModule,
     QuantitativeResearchSharedModule,
@@ -52,24 +54,34 @@ import { AuthModule } from './auth/auth.module';
     MarketDataSharedModule,
     DealsSharedModule,
     SecuritySharedModule,
-    AppsSharedModule,
+    SolutionsSharedModule,
     DocumentationSharedModule,
     DataSharedModule,
+    AnalyticsSharedModule,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
     {
       provide: HTTP_INTERCEPTORS,
       useClass: JwtInterceptor,
-      multi: true
+      multi: true,
     },
     {
       provide: HTTP_INTERCEPTORS,
       useClass: ErrorInterceptor,
-      multi: true
-    }
+      multi: true,
+    },
+    {
+      provide: APP_INITIALIZER,
+      useFactory: (setting: EnvService) =>
+        function () {
+          return setting.getSetting();
+        },
+      deps: [EnvService],
+      multi: true,
+    },
+    { provide: MAT_SNACK_BAR_DATA, useValue: {} },
   ],
   bootstrap: [AppComponent],
-  entryComponents: []
 })
 export class AppModule {}

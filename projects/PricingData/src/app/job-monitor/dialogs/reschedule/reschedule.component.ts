@@ -26,13 +26,15 @@ export class RescheduleComponent implements OnInit {
     this._rescheduleForm = this._fb.group({
       jobName: [{value : this.data.element.EndUserFriendlyName , disabled : true}],
       ExecutionDateTime: [new Date(), [ServerValidation]],
-      jobPeriode: ["", [ServerValidation]],
+      jobPeriod: ["", [ServerValidation]],
       periodValue: ["", [ServerValidation]]
     });
   }
 
   submit() {
-    this._jobService.ReSchedule(this._rescheduleForm.value).subscribe(res => {
+    let value = {...this._rescheduleForm.value}
+    value.jobName = this.data.element.EndUserFriendlyName
+    this._jobService.ReSchedule(value).subscribe(res => {
       this.dialogRef.close(1)
     }, err => {
         this.errors = err

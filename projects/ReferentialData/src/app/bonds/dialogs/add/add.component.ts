@@ -91,14 +91,14 @@ import { BondOptionService } from "../../services/bond-option.service";
 import { BondEuropeanOptionDto } from "../../models/bond-european-option.model";
 import { BondConvertibilityOptionService } from "../../services/bond-convertibility-option.service";
 import { BondConvertibilityOptionsDto } from "../../models/bond-convertibility-options.model";
-import { Tables, TablesMap } from "src/app/core/models/enums/tables.enum";
+import { Tables, TablesMap } from "projects/ReferentialData/src/app/common/enums/tables.enum";
 import { DefaultValuesService } from "../../../configuration/default-values/services/default-values.service";
 import { BasicModel } from "../../../common/models/basic-model.model";
 import { TermSheet } from "../../../common/models/termsheet.model";
 import * as moment from "moment";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-
+import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 @Component({
   selector: "app-add",
@@ -812,7 +812,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
             )
           );
 
-        optionsObs.push(of(1)); //This is cheating : the Bond options, convertibility and cashflows could be all empty at some point, and forkjoin needs at least on obesrvable to execute, so we add this empty obervable to garantee that we will have at least one observable to execute .
+        optionsObs.push(of(1)); // the Bond options, convertibility and cashflows could be all empty at some point, and forkjoin needs at least on obesrvable to execute, so we add this empty obervable to garantee that we will have at least one observable to execute .
         forkJoin(optionsObs)
           .pipe(takeUntil(this._destroyed$))
           .subscribe(
@@ -820,7 +820,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
               this._bondService.Edit(this.createdBond.ID, bond).subscribe(
                 (res) => {
                   this.validationResponse = res;
-                  this.dialogRef.close(1);
+                  this.dialogRef.close({
+                    status  : DialogResponseStatus.Success
+                  } as DialogResponse);
                 },
                 (err) => {
                   this.errors = err;

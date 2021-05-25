@@ -69,8 +69,8 @@ export class HomeComponent implements OnInit {
 
   ngOnInit() {
     this.initCount();
-    this.getKpis()
-    this.getPagedList(null);
+    //this.getKpis()
+    //this.getPagedList(null);
   }
 
   initCount()
@@ -105,13 +105,13 @@ export class HomeComponent implements OnInit {
       response => {
         console.log(response);
         this.isEmptyResults = false;
-        this.listData = new MatTableDataSource(response.body);
+        this.listData.data = response.body;
         this.listData.sort = this.sort;
         this.isLoadingResults = false;
         this.updateLength(response.headers);
       },
       err => {
-        this.listData = new MatTableDataSource([]);
+        this.listData.data = [];
         this.isEmptyResults = true;
         this.isLoadingResults = false;
       }

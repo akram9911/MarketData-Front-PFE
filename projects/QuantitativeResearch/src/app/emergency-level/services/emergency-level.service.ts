@@ -6,14 +6,15 @@ import { environment } from "src/environments/environment";
 import * as Routes from "src/app/core/common/routes";
 import { HttpResponse, HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: "root"
 })
 export class EmergencyLevelService extends ApiService<EmergencyLevel> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
-    this.api_url = environment.QR_API_URL;
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
+    super.loadApiUrlDynamically('quantitativeresearch');
   }
 
   public GetById(id: number): Observable<EmergencyLevel> {

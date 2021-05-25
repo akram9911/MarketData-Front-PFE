@@ -1,53 +1,43 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { FxforwardService } from "./services/fxforward.service";
 import { FXForward } from "./models/fxforward.model";
-import { HttpHeaders } from "@angular/common/http";
-import { Currency, CurrencyMap } from "src/app/core/models/enums/currency.enum";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
+import { HttpResponse } from "@angular/common/http";
+import { Currency, CurrencyMap } from "../common/enums/currency.enum";
 import { Title } from "@angular/platform-browser";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { AuditComponent } from "./dialogs/audit/audit.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
-import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
-import { ExportType } from "mat-table-exporter";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { FxForwardSearchCriteria } from "./models/search/fxforward-search-criteria.model";
-import { MatDialog } from '@angular/material/dialog';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import * as Titles from "../../../../../src/app/core/common/strings";
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
+import { ActivatedRoute } from "@angular/router";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { FxForwardAuditService } from "./services/audit/fxforwardaudit.service";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_DELETED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+  NOTIFICATION_RESTORED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import * as moment from "moment";
+import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 
 @Component({
   selector: "app-fx-forward",
   templateUrl: "./fx-forward.component.html",
-  styleUrls: ["./fx-forward.component.scss"]
+  styleUrls: ["./fx-forward.component.scss"],
 })
-export class FxForwardComponent implements OnInit {
-  exportTypes = ExportType;
-
-  //Data Table Props
-  listData: MatTableDataSource<FXForward>;
-  isLoadingResults: boolean = false;
-  isEmptyResults: boolean = false;
-  displayedColumns: string[] = [
-    "MaturityDate",
-    "Rate",
-    "TradeDate",
-    "CreatedOn",
-    "Operations"
-  ];
+export class FxForwardComponent extends BasicCRUDComponent {
   data: FXForward[] = [];
-
-  //Pagination & Sort
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  length = 0;
-  pageSize = DEFAULT_PAGE_SIZE;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
 
   //Currency Selections
   CC1: Currency;
@@ -57,40 +47,30 @@ export class FxForwardComponent implements OnInit {
   COMBOS = [
     {
       CC1: Currency.EUR,
-      CC2: Currency.USD
+      CC2: Currency.USD,
     },
     {
       CC1: Currency.USD,
-      CC2: Currency.GBP
+      CC2: Currency.GBP,
     },
     {
       CC1: Currency.USD,
-      CC2: Currency.JPY
-    }
+      CC2: Currency.JPY,
+    },
   ];
   currencyCombo;
 
   searchCriteria: FxForwardSearchCriteria;
 
-  //Graph Props
-  GExpanded: boolean = false;
-  gradient = true;
-  xAxis = true;
-  yAxis = true;
-  grdient = true;
-  timeline = true;
-  view: any[] = [1300, 300];
-  colorScheme = {
-    domain: ["#106d60"]
+  sortFunction = (a, b) => {
+    return a.TradeDate > b.TradeDate || a.MaturityDate > b.MaturityDate
+      ? 1
+      : -1;
   };
-  xAxisTicks = [];
-  series: any[] = [];
-  rateData: any;
 
-  xtickformat = GraphHelpers.xTickDateFormat;
+  public chartOptions: Partial<ApexChartOptions>;
 
-  expanded: boolean = true;
-
+  advancedSearch: boolean = false;
   /**
    * Fx Forward Component constructor
    * @param _fxforwardService
@@ -98,238 +78,343 @@ export class FxForwardComponent implements OnInit {
    */
   constructor(
     private _fxforwardService: FxforwardService,
+    private _fxforwardAuditService: FxForwardAuditService,
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private _sss: SidebarStateService
-  ) {}
+    private _sss: SidebarStateService,
+    route: ActivatedRoute
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification, route);
+    this.title = Titles.fxforwardTitle;
+    this.displayedColumns = this.columns = [
+      "Rate",
+      "TradeDate",
+      "MaturityDate",
+      "CreatedOn",
+      "Operations",
+    ];
+    this.searchCriteria = new FxForwardSearchCriteria();
+    this.expanded = true;
+    this.SEARCH_CONTRAINT = () => {
+      if (this.advancedSearch) {
+        return (
+          this.searchCriteria.tradeDateEnd != null ||
+          this.searchCriteria.tradeDateStart != null ||
+          this.searchCriteria.maturityDateStart != null ||
+          this.searchCriteria.maturityDateEnd != null
+        );
+      } else {
+        return this.searchCriteria.tradeDateStart != null;
+      }
+    };
+  }
 
   ngOnInit() {
-    this.searchCriteria = new FxForwardSearchCriteria();
-    this._sss.setIsNavDisabled(false);
-    this.titleService.setTitle("CDG Capital - Fx Forward");
+    super.ngOnInit();
     this.currencyCombo = this.COMBOS[0];
-    this.Search(null);
+    this.getPagedList(null);
+    this.initChartOptions();
+    this.refreshSeries();
   }
 
-  /**
-   * Get paginated result set of FxForward based on the selected currency combo.
-   * @param event
-   */
-  Search(event?: PageEvent) {
-    if (this.currencyCombo != null) {
-      this.isLoadingResults = true;
-      if (event != null) {
-        this.pageSize = event.pageSize;
-      }
-      this.searchCriteria.ccy1 = this.currencyCombo.CC1
-      this.searchCriteria.ccy2 = this.currencyCombo.CC2
-      this.searchCriteria.pageNo = this.pageIndex()
-      this.searchCriteria.pageSize = this.pageSize
-
-      this._fxforwardService
-        .SearchCurrency(
-          this.searchCriteria
-        )
-        .subscribe(
-          response => {
-            this.isEmptyResults = false;
-            this.listData = new MatTableDataSource(response);
-            this.data = response;
-            this.listData.sort = this.sort;
-            this.isLoadingResults = false;
-            this.updateLength()
-            this.generateGraphData();
+  initChartOptions(): void {
+    this.chartOptions = {
+      title: {
+        text: "Fx Forward Analysis",
+      },
+      chart: {
+        height: 250,
+        type: "line",
+      },
+      series: [],
+      xaxis: {
+        type: "datetime",
+        labels: {
+          format: "MMM dd yyyy",
+        },
+        tooltip: {
+          enabled: false,
+        },
+      },
+      yaxis: {
+        labels: {
+          show: true,
+          formatter: function (value: number) {
+            return value.toFixed(2);
           },
-          err => {
-            this.listData = new MatTableDataSource([]);
-            this.data = [];
-            this.generateGraphData();
-            this.isEmptyResults = true;
-            this.isLoadingResults = false;
-          }
-        );
-      return event;
-    }
+        },
+      },
+      stroke: {
+        width: 3,
+      },
+      noData: {
+        text: "No Data",
+        align: "center",
+        verticalAlign: "middle",
+        offsetX: 0,
+        offsetY: 0,
+        style: {
+          color: "#202E33",
+          fontSize: "20px",
+          fontFamily: "Roboto",
+        },
+      },
+    };
   }
 
   /**
-   * update the count of the total list (for pagination usage)
-   * @param headers
+   * Refresh the series when the sidebar toggles so the chart views triggers the redraw
    */
-  private updateLength() {
-    this.searchCriteria.pageNo = null
-    this.searchCriteria.pageSize = null
-      this._fxforwardService.SearchCurrency( this.searchCriteria).subscribe(data => {
-        this.length = data.length;
-      });
+  refreshSeries(): void {
+    this._sss.NavToogle$.asObservable().subscribe((res) => {
+      this.chartOptions.series = [...this.chartOptions.series];
+    });
   }
 
-  /**
-   * Update the pagination current index
-   */
-  private pageIndex(): number {
-    if (this.paginator.pageIndex != null) return this.paginator.pageIndex + 1;
-    return 1;
-  }
+  getPagedList(event?: PageEvent) {
+    super.getPagedList(event);
+    this._fxforwardService
+      .GetPagedList(
+        this.pageIndex(),
+        this.pageSize,
+        this.currencyCombo.CC1,
+        this.currencyCombo.CC2
+      )
+      .subscribe(
+        (response) => {
+          this.isEmptyResults = false;
+          this.listData.data = response.body.sort(this.sortFunction);
 
-  /**
-   * Toggle the collapsible container of the graph
-   */
-  ToggleGraph() {
-    this.GExpanded = !this.GExpanded;
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+          this.updateLength(response.headers, this._fxforwardService);
+          this.populateChartSeries(response.body[0].TradeDate);
+        },
+        (err) => {
+          this.listData.data = [];
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+          this.chartOptions.series = [
+            {
+              name: "Rate",
+              data: [],
+            },
+          ];
+        }
+      );
+    return event;
   }
 
   /**
    * Generate graph series from the result data
    */
-  generateGraphData() {
-    this.rateData = [];
-    this.series = [];
-    this.xAxisTicks = GraphHelpers.generateXAxisTicks(
-      this.data,
-      10,
-      "MaturityDate"
-    );
-    if (this.data.length > 0) {
-      this.data.sort((a, b) => (a.MaturityDate > b.MaturityDate ? 1 : -1));
-      this.data.forEach(element => {
-        this.rateData.push({
-          name: new Date(element.MaturityDate.toString()).getTime(),
-          value: element.Rate,
-          data: element
-        });
-      });
-      this.series = [
-        {
-          name: "Rate",
-          series: this.rateData
-        }
-      ];
-    }
-  }
+  populateChartSeries(start = null, end = null): void {
+    let criteria = { ...this.searchCriteria };
+    criteria.pageNo = 1;
+    criteria.pageSize = 999999;
+    criteria.ccy1 = this.currencyCombo.CC1;
+    criteria.ccy2 = this.currencyCombo.CC2;
+    criteria.tradeDateStart = start;
+    criteria.tradeDateEnd = end || criteria.tradeDateStart;
+    this._fxforwardService.SearchCurrency(criteria).subscribe(
+      (response: HttpResponse<any[]>) => {
+        const seriesByTradeDate = response.body.reduce((groups, curr) => {
+          const grp = curr.TradeDate;
+          if (!groups[grp]) {
+            groups[grp] = {
+              series: [],
+            };
+          }
+          groups[grp].series.push({
+            x: new Date(curr.MaturityDate),
+            y: curr.Rate,
+          });
+          return groups;
+        }, []);
 
-
-
-  applySearchCriteria() {
-    this.searchCriteria.ccy1 = this.currencyCombo.CC1
-    this.searchCriteria.ccy2 = this.currencyCombo.CC2
-    this._fxforwardService.SearchCurrency(this.searchCriteria).subscribe(
-      res => {
-        this.isEmptyResults = false;
-        this.listData = new MatTableDataSource(res);
-        this.data = res;
-        this.listData.sort = this.sort;
-        this.isLoadingResults = false;
-        this.length = res.length;
-        this.generateGraphData();
+        this.chartOptions.series = Object.keys(seriesByTradeDate).map(
+          (group) => {
+            return {
+              name: `Rate [${moment(group).format("D/M/YYYY")}]`,
+              data: seriesByTradeDate[group].series,
+            };
+          }
+        );
       },
-      err => {
-        this.listData = new MatTableDataSource([]);
-        this.data = [];
-        this.generateGraphData();
-        this.isEmptyResults = true;
-        this.isLoadingResults = false;
+      (err) => {
+        this.chartOptions.series = [
+          {
+            name: "Rate",
+            data: [],
+          },
+        ];
       }
     );
   }
 
-  onSelect(ev) {
-    this.Details(ev.data);
+  applySearchCriteria(event?: PageEvent, firstCallIndex = null) {
+    super.applySearchCriteria(event, firstCallIndex);
+    this.searchCriteria.pageSize = this.pageSize;
+    this.searchCriteria.pageNo = this.pageIndex();
+    this.searchCriteria.ccy1 = this.currencyCombo.CC1;
+    this.searchCriteria.ccy2 = this.currencyCombo.CC2;
+    this._fxforwardService.SearchCurrency(this.searchCriteria).subscribe(
+      (response) => {
+        this.isEmptyResults = false;
+        this.listData.data = response.body.sort(this.sortFunction);
+        this.listData.sort = this.sort;
+        this.isLoadingResults = false;
+        this.updateLength(response.headers, this._fxforwardService);
+        this.populateChartSeries(
+          this.searchCriteria.tradeDateStart,
+          this.searchCriteria.tradeDateEnd
+        );
+      },
+      (err) => {
+        this.listData.data = [];
+        this.data = [];
+        this.isEmptyResults = true;
+        this.isLoadingResults = false;
+        this.chartOptions.series = [
+          {
+            name: "Rate",
+            data: [],
+          },
+        ];
+      }
+    );
+  }
+
+  updateDates(ev) {
+    this.searchCriteria.tradeDateStart = this.searchCriteria.tradeDateEnd =
+      SHORTDATE(ev.value);
+  }
+
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export FxFowards",
+        FieldGroups: [
+          {
+            Label: "FxForward",
+            GroupName: "FXForwardFieldsNameList",
+            SubGroups: this.groupLabels("FXForward"),
+          },
+        ],
+      },
+      width: "60%",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        let model = Object.assign({}, this.searchCriteria, ...result);
+        this._fxforwardService
+          .Download(model, "FxFowards.xlsx")
+          .subscribe((res) => {
+            this.downloadLoading = false;
+          });
+      }
+    });
   }
 
   Details(element: FXForward) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
         currency: this.currencyCombo,
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
-      width: "40%"
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.Search(null);
-      }
-    });
+      DetailsComponent,
+      (result) => {
+        this.getPagedList(null);
+      },
+      "40%"
+    );
   }
 
   Audit(element: FXForward) {
-    const dialogRef = this.dialog.open(AuditComponent, {
-      data: {
-        element: element,
-        currency: this.currencyCombo
+    super.Dialog(
+      {
+        allColumns: this.auditLabels,
+        initialColumns: this.auditLabels.slice(0, 4),
+        service: this._fxforwardAuditService,
+        id: element.ID,
+        title: "Fx Forward",
       },
-      width: "80%"
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.Search(null);
-        this.showNotification("Fx Forward restored");
-      }
-    });
+      AuditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "90%"
+    );
   }
 
   Edit(element: FXForward) {
-    const dialogRef = this.dialog.open(EditComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
         currency: this.currencyCombo,
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
-      autoFocus: false,
-      width: "40%"
-    });
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.Search(null);
-        this.showNotification("Fx Forward edited");
-      }
-    });
+      EditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   Delete(element: FXForward) {
-    const dialogRef = this.dialog.open(DeleteComponent, {
-      data: {
-        element: element,
-        currency: this.currencyCombo
+    super.Dialog(
+      {
+        id: element.ID,
+        service: this._fxforwardService,
       },
-      autoFocus: false,
-      width: "40%"
-    });
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.Search(null);
-        this.showNotification("Fx Forward deleted");
-      }
-    });
+      DeleteComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   Add() {
-    const dialogRef = this.dialog.open(AddComponent, {
-      data: {
+    super.Dialog(
+      {
         currency: this.currencyCombo,
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
-      autoFocus: false,
-      width: "40%"
-    });
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.Search(null);
-        this.showNotification("Fx Forward added");
-      } else if (result == 0) {
-        this.showNotification("An error occured !");
-      }
-    });
-  }
-
-  //Toast
-  showNotification(message) {
-    this.snackBarNotification.open(message, "Ok", {
-      duration: 3000
-    });
+      AddComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 }

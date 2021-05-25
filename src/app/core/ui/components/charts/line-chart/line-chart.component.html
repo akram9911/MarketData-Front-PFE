@@ -1,0 +1,25 @@
+<mat-card  class="card-chart">
+  <ngx-charts-line-chart
+    [results]="series"
+    [gradient]="gradient"
+    [xAxis]="xAxis"
+    [yAxis]="yAxis"
+    [scheme]="colorScheme"
+    [autoScale]="true"
+    [xAxisTickFormatting]="xtickformat"
+    *ngIf="series.length == 0 && !isLoading"
+  >
+    <ng-template #tooltipTemplate let-model="model">
+      <p>{{ model.series }} ● {{ model.name | date: "dd/MM/yyyy" }}</p>
+      <b>{{ model.value }}</b>
+    </ng-template>
+  </ngx-charts-line-chart>
+
+  <div class="no-data-info" *ngIf="series.length == 0 && !isLoading">
+    <br />
+    <mat-icon>info</mat-icon>
+    <h5>No data</h5>
+  </div>
+
+  <mat-progress-spinner class="line-chart-loading" *ngIf="isLoading"></mat-progress-spinner>
+</mat-card >

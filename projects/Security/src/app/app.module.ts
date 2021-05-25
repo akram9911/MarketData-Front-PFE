@@ -39,6 +39,12 @@ import { DeleteComponent as UserDeleteComponent } from "./users/dialogs/delete/d
 import { EditComponent as UserEditComponent} from './users/dialogs/edit/edit.component';
 import { EmailConfirmationComponent } from './email-confirmation/email-confirmation.component';
 import { ProfileComponent } from './profile/profile.component';
+import { ResetPasswordComponent } from './reset-password/reset-password.component';
+import { DeploymentEnvironmentComponent } from './deployment-environment/deployment-environment.component';
+import { AddComponent as EnvAdd } from "./deployment-environment/dialogs/add/add.component";
+import { EditComponent } from './deployment-environment/dialogs/edit/edit.component';
+import { DetailsComponent } from './deployment-environment/dialogs/details/details.component';
+
 
 @NgModule({
   declarations: [
@@ -71,7 +77,12 @@ import { ProfileComponent } from './profile/profile.component';
     UserDeleteComponent,
     UserEditComponent,
     EmailConfirmationComponent,
-    ProfileComponent
+    ProfileComponent,
+    ResetPasswordComponent,
+    DeploymentEnvironmentComponent,
+    EnvAdd,
+    EditComponent,
+    DetailsComponent
   ],
   imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

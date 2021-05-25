@@ -37,6 +37,7 @@ import { BasicModel } from "../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
 import { SHORTDATE } from 'src/app/core/common/helpers/helpers';
+import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
 export function ServerValidation(control: AbstractControl) {
   return null;
@@ -209,7 +210,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
-          this.dialogRef.close(1);
+          this.dialogRef.close({
+            status : DialogResponseStatus.Success
+          } as DialogResponse);
         },
         (err) => {
           this.errors = err;

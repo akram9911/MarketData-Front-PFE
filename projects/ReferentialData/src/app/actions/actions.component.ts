@@ -1,12 +1,12 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import * as Titles from "../../../../../src/app/core/common/strings";
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { PageEvent } from '@angular/material/paginator';
 import { Equity } from "./models/equity.model";
-import { ExportType } from "mat-table-exporter";
 import { EquityService } from "./services/equity.service";
 import { Title } from "@angular/platform-browser";
-import { HttpHeaders } from "@angular/common/http";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { EquitySearchCriteria } from "./models/search/equity-search-criteria.model";
 import {
   EquityClassesService,
@@ -29,18 +29,24 @@ import {
 } from "../common/models/common-models.model";
 import { AddComponent } from "./dialogs/add/add.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { AuditComponent } from "./dialogs/audit/audit.component";
 import { FormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
-import { MatDialog } from '@angular/material/dialog';
-import { PageEvent } from '@angular/material/paginator';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatTableDataSource } from '@angular/material/table';
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_DELETED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+  NOTIFICATION_RESTORED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { ActivatedRoute } from "@angular/router";
+import { EquityAuditService } from "./services/audit/equity-audit.service";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 
 @Component({
   selector: "app-actions",
@@ -77,6 +83,7 @@ export class ActionsComponent extends BasicCRUDComponent {
    */
   constructor(
     private _equityService: EquityService,
+    private _equityAuditService: EquityAuditService,
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
@@ -86,29 +93,31 @@ export class ActionsComponent extends BasicCRUDComponent {
     private _sectorService: SectorsService,
     private _equityTypeService: EquityTypesService,
     private _issuerService: IssuerService,
-    private _stockEService: StockExchangeService
+    private _stockEService: StockExchangeService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.EquitiesTitle;
-    this.displayedColumns = [
-      "ISIN",
-      "Currency",
+    this.displayedColumns = this.columns = [
+      "Isin",
+      "Currency.ShortName",
       "Ticker",
-      "Name",
-      "Issuer",
-      "ActionType",
+      "Description",
+      "Issuer.ShortName",
+      "EquityType.ShortName",
       "IntroductionDate",
       "Operations",
     ];
     this.searchCriteria = new EquitySearchCriteria();
+    this.SEARCH_CONTRAINT = () => {
+      return this.searchCriteria.isTouched();
+    };
   }
 
-  ngOnInit() : void {
+  ngOnInit(): void {
     super.ngOnInit();
-
     this.getPagedList(null);
     this.fillSearchLists();
-    this._sss.setIsNavDisabled(false);
     this.searchIsinControl.valueChanges.subscribe((v) => {
       this._equityService.AutoCompleteISIN(v).subscribe((res) => {
         this.isins = res;
@@ -182,13 +191,12 @@ export class ActionsComponent extends BasicCRUDComponent {
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
-          this.listData.sort = this.sort;
+          this.listData.data = response.body;
           this.isLoadingResults = false;
           this.updateLength(response.headers, this._equityService);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
@@ -196,19 +204,20 @@ export class ActionsComponent extends BasicCRUDComponent {
     return event;
   }
 
-  applySearchCriteria() {
+  applySearchCriteria(event?: PageEvent) {
+    super.applySearchCriteria(event);
     this.searchCriteria.Equity.IssuerID = this.searchIssuerControl.value.ID;
     this.searchCriteria.Equity.Isin = this.searchIsinControl.value;
     this._equityService
-      .Search(this.searchCriteria, 1, 10)
+      .Search(this.searchCriteria, this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.isEmptyResults = false;
-        this.listData = new MatTableDataSource(res);
-        this.listData.sort = this.sort;
+        this.listData.data = res.body;
         this.isLoadingResults = false;
-        this.length = res.length;
+        this.updateLength(res.headers, this._equityService);
       });
+    return event;
   }
 
   private _filterIssuers(value: string): Issuer[] {
@@ -229,18 +238,16 @@ export class ActionsComponent extends BasicCRUDComponent {
    * @param element
    */
   Details(element: Equity) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
       },
-      width: "80%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+      DetailsComponent,
+      (result) => {
+      },
+      "80%",
+      "80%"
+    );
   }
 
   /**
@@ -248,16 +255,26 @@ export class ActionsComponent extends BasicCRUDComponent {
    * @param element
    */
   Audit(element: Equity) {
-    const dialogRef = this.dialog.open(AuditComponent, {
-      data: element,
-      width: "80%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+    super.Dialog(
+      {
+        allColumns: this.auditLabels,
+        initialColumns: this.auditLabels.slice(0, 6),
+        service: this._equityAuditService,
+        id: element.ID,
+        title: "Equity",
+      },
+      AuditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "80%"
+    );
   }
 
   /**
@@ -265,18 +282,23 @@ export class ActionsComponent extends BasicCRUDComponent {
    * @param element
    */
   Edit(element: Equity) {
-    const dialogRef = this.dialog.open(EditComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
       },
-      width: "80%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+      EditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "80%",
+      "80%"
+    );
   }
 
   /**
@@ -284,42 +306,112 @@ export class ActionsComponent extends BasicCRUDComponent {
    * @param element
    */
   Delete(element: Equity) {
-    const dialogRef = this.dialog.open(DeleteComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
       },
-      width: "40%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+      DeleteComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   /**
    * Add Dialog
    */
   Add() {
-    const dialogRef = this.dialog.open(AddComponent, {
-      width: "80%",
+    super.Dialog(
+      {},
+      AddComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "80%",
+      "80%"
+    );
+  }
+
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export Equities",
+        FieldGroups: [
+          {
+            Label: "Equities",
+            GroupName: "EquityFieldsNameList",
+            SubGroups: this.groupLabels("Equity"),
+          },
+        ],
+      },
+      width: "60%",
+      autoFocus: false,
+      maxHeight: "90vh",
     });
 
     dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
+      if (result != null) {
+        this.downloadLoading = true;
+        let model = Object.assign({}, this.transformCriteria(), ...result);
+        this._equityService.Download(model, "Equities.xlsx").subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackBarNotification.open(err.Message);
+          }
+        );
       }
     });
   }
 
-  /**
-   * Show toast alert
-   * @param message
-   */
-  showNotification(message) {
-    this.snackBarNotification.open(message, "Ok", {
-      duration: 3000,
-    });
+  transformCriteria() {
+    return {
+      Equity: {
+        Ticker: this.searchCriteria.Equity.Ticker,
+        Description: this.searchCriteria.Equity.Description,
+      },
+      StartIntroductionDate: this.searchCriteria.StartIntroductionDate,
+      EndIntroductionDate: this.searchCriteria.EndIntroductionDate,
+      IsDelisted: this.searchCriteria.IsDelisted,
+      Quotation: this.searchCriteria.Quotation,
+      EquityClassIDList:
+        this.searchCriteria.Equity.EquityClassID != null
+          ? [this.searchCriteria.Equity.EquityClassID]
+          : null,
+      EquityTypeIDList:
+        this.searchCriteria.Equity.EquityTypeID != null
+          ? [this.searchCriteria.Equity.EquityTypeID]
+          : null,
+      CurrencyIDList:
+        this.searchCriteria.Equity.CurrencyID != null
+          ? [this.searchCriteria.Equity.CurrencyID]
+          : null,
+      SectorIDList:
+        this.searchCriteria.Equity.SectorID != null
+          ? [this.searchCriteria.Equity.SectorID]
+          : null,
+      StockExchangeIDList:
+        this.searchCriteria.Equity.StockExchangeID != null
+          ? [this.searchCriteria.Equity.StockExchangeID]
+          : null,
+      EquityIsins:
+        this.searchCriteria.Equity.Isin != null
+          ? [this.searchCriteria.Equity.Isin]
+          : null,
+    };
   }
 }

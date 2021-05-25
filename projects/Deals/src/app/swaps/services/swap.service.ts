@@ -8,15 +8,16 @@ import { Observable } from 'rxjs';
 import * as Routes from '../../common/routes'
 import * as CommonRoutes from 'src/app/core/common/routes'
 import { swapCriteria } from '../models/swapCriteria.model';
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class SwapDealService extends ApiService<SwapDeal> {
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
-    this.api_url = environment.DEALS_API_URL;
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
+    super.loadApiUrlDynamically('deals');
   }
 
   public GetPagedList(
@@ -41,12 +42,20 @@ export class SwapDealService extends ApiService<SwapDeal> {
     return super.count(Routes.api_swapDeal_prefix + Routes.api_count_suffix);
   }
 
-  public Search(criteria : swapCriteria) : Observable<SwapDeal[]> {
-    return super.postAny<SwapDeal>(Routes.api_swapDeal_prefix + Routes.api_search_suffix, criteria)
+  public Search(criteria : swapCriteria) : Observable<HttpResponse<SwapDeal[]>> {
+    return super.postPagedList(Routes.api_swapDeal_prefix + Routes.api_search_suffix, criteria)
   }
 
   public GetByKplusId(KplusId : Number) : Observable<SwapDeal>
   {
     return super.get(Routes.api_swapDeal_prefix + Routes.api_Kplus_suffix + KplusId);
+  }
+
+  public Download(obj : any, filename : string) {
+    return super.download(
+      Routes.api_swapDeal_prefix + CommonRoutes.api_download_suffix,
+      filename,
+      obj,
+    );
   }
 }

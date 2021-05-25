@@ -8,15 +8,16 @@ import { Observable } from 'rxjs';
 import * as Routes from '../../common/routes'
 import * as CommonRoutes from 'src/app/core/common/routes'
 import { fxforwardCriteria } from '../models/fxforwardCriteria.model';
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class FxForwardService extends ApiService<FxForward> {
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
-    this.api_url = environment.DEALS_API_URL;
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
+    super.loadApiUrlDynamically('deals');
   }
 
   public GetPagedList(
@@ -41,12 +42,20 @@ export class FxForwardService extends ApiService<FxForward> {
     return super.count(Routes.api_fxforword_prefix + Routes.api_count_suffix);
   }
 
-  public Search(criteria : fxforwardCriteria) : Observable<FxForward[]> {
-    return super.postAny<FxForward>(Routes.api_fxforword_prefix + Routes.api_search_suffix, criteria)
+  public Search(criteria : fxforwardCriteria) : Observable<HttpResponse<FxForward[]>> {
+    return super.postPagedList(Routes.api_fxforword_prefix + Routes.api_search_suffix, criteria)
   }
 
   public GetByKplusId(KplusId : Number) : Observable<FxForward>
   {
     return super.get(Routes.api_fxforword_prefix + Routes.api_Kplus_suffix + KplusId);
+  }
+
+  public Download(obj : any, filename : string) {
+    return super.download(
+      Routes.api_fxforword_prefix + CommonRoutes.api_download_suffix,
+      filename,
+      obj,
+    );
   }
 }

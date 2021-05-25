@@ -39,11 +39,11 @@ import {
 import { ServerValidation } from "../../../corporate-action/dialogs/add/add.component";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { DefaultValuesService } from "../../../configuration/default-values/services/default-values.service";
-import { TablesMap, Tables } from "src/app/core/models/enums/tables.enum";
 import { BasicModel } from "../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
 import { SHORTDATE } from 'src/app/core/common/helpers/helpers';
+import { Tables, TablesMap } from "../../../common/enums/tables.enum";
 
 @Component({
   selector: "app-add",

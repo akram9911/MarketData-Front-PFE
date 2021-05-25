@@ -20,33 +20,20 @@
     </button>
     &nbsp;
     <button
+    mat-fab
+    class="add-button"
+    matTooltip="Refresh"
+    (click)="pagination(null)"
+  >
+    <mat-icon>refresh</mat-icon>
+  </button>&nbsp;
+    <button
       mat-fab
       class="add-button"
-      [matMenuTriggerFor]="menu"
+      (click)="Export()"
       matTooltip="Export"
     >
-      <mat-menu #menu="matMenu">
-        <button
-          mat-menu-item
-          (click)="
-            exporter.exportTable(exportTypes.XLSX, {
-              fileName: 'holidays_rules'
-            })
-          "
-        >
-          <i class="fa fa-file-excel"></i> Excel
-        </button>
-        <button
-          mat-menu-item
-          (click)="
-            exporter.exportTable(exportTypes.CSV, {
-              fileName: 'holidays_rules'
-            })
-          "
-        >
-          <i class="fa fa-file-csv"></i> CSV
-        </button>
-      </mat-menu>
+
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
@@ -72,11 +59,8 @@
   <div class="mat-elevation-z8 table-area">
     <mat-table
       mat-table
-      matTableExporter
       [dataSource]="listData"
       class="ptf_table_hover"
-      #exporter="matTableExporter"
-      hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
       matSort
     >
       <div class="ptf-loading-shade" *ngIf="isLoadingResults">
@@ -108,7 +92,7 @@
           {{ element.EndDate | date: "dd/MM/yyyy" }}
         </mat-cell>
       </ng-container>
-      <ng-container matColumnDef="Recurrence">
+      <ng-container matColumnDef="HolidayRecurrence">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Récurrence
         </mat-header-cell>
@@ -116,7 +100,7 @@
           {{ element.HolidayRecurrence }}
         </mat-cell>
       </ng-container>
-      <ng-container matColumnDef="Calendar">
+      <ng-container matColumnDef="Calendar.ShortName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Calendrier
         </mat-header-cell>

@@ -21,26 +21,7 @@
       </button>
 
       &nbsp;
-      <button
-        mat-fab
-        class="add-button"
-        [matMenuTriggerFor]="menu"
-        matTooltip="Export"
-      >
-        <mat-menu #menu="matMenu">
-          <button
-            mat-menu-item
-            (click)="exporter.exportTable(exportTypes.XLSX, { fileName: 'bonds' })"
-          >
-            <i class="fa fa-file-excel"></i> Excel
-          </button>
-          <button
-            mat-menu-item
-            (click)="exporter.exportTable(exportTypes.CSV, { fileName: 'bonds' })"
-          >
-            <i class="fa fa-file-csv"></i> CSV
-          </button>
-        </mat-menu>
+      <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
         <mat-icon>cloud_download</mat-icon>
       </button>
       &nbsp;
@@ -103,7 +84,7 @@
           <mat-form-field class="col-4">
             <input type="text" name="CounterParty" placeholder="Counterparty" aria-label="Number" matInput [formControl]="searchCounterpartyControl" [matAutocomplete]="autoCounterParty" [(ngModel)]="searchCriteria.CounterParty">
               <mat-autocomplete #autoCounterParty="matAutocomplete">
-                <mat-option *ngFor="let c of filteredCounterparties | async" [value]="c.Name">{{
+                <mat-option *ngFor="let c of filteredCounterparties | async" [value]="c.ShortName">{{
                   c.Name
                 }}</mat-option>
               </mat-autocomplete>
@@ -148,17 +129,18 @@
           <mat-form-field class="col-6">
             <input
               matInput
-              [matDatepicker]="TradeDateFin"
-              (focus)="TradeDateFin.open()"
+              [matDatepicker]="TradeDateEnd"
+              (focus)="TradeDateEnd.open()"
               placeholder="Trade Date End"
-              name="TradeDateFin"
-              [(ngModel)]="searchCriteria.TradeDateFin"
+              name="TradeDateEnd"
+              [min]="searchCriteria.TradeDateStart"
+              [(ngModel)]="searchCriteria.TradeDateEnd"
             />
             <mat-datepicker-toggle
               matSuffix
-              [for]="TradeDateFin"
+              [for]="TradeDateEnd"
             ></mat-datepicker-toggle>
-            <mat-datepicker #TradeDateFin></mat-datepicker>
+            <mat-datepicker #TradeDateEnd [startAt]="searchCriteria.TradeDateStart"></mat-datepicker>
           </mat-form-field>
         </div>
         <div class="row" *ngIf="advancedSearch">
@@ -180,17 +162,18 @@
           <mat-form-field class="col-6">
             <input
               matInput
-              [matDatepicker]="ValueDateFin"
-              (focus)="ValueDateFin.open()"
+              [matDatepicker]="ValueDateEnd"
+              (focus)="ValueDateEnd.open()"
               placeholder="Value Date End"
-              name="ValueDateFin"
-              [(ngModel)]="searchCriteria.ValueDateFin"
+              name="ValueDateEnd"
+              [min]="searchCriteria.ValueDateStart"
+              [(ngModel)]="searchCriteria.ValueDateEnd"
             />
             <mat-datepicker-toggle
               matSuffix
-              [for]="ValueDateFin"
+              [for]="ValueDateEnd"
             ></mat-datepicker-toggle>
-            <mat-datepicker #ValueDateFin></mat-datepicker>
+            <mat-datepicker #ValueDateEnd [startAt]="searchCriteria.ValueDateStart"></mat-datepicker>
           </mat-form-field>
         </div>
         <div class="row">
@@ -215,11 +198,8 @@
     <div class="mat-elevation-z8 table-area">
       <mat-table
         mat-table
-        matTableExporter
         [dataSource]="listData"
         class="ptf_table_hover"
-        #exporter="matTableExporter"
-        hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
         matSort
       >
         <div class="ptf-loading-shade" *ngIf="isLoadingResults">
@@ -306,6 +286,7 @@
         <mat-row
           *matRowDef="let row; columns: displayedColumns"
           class="hover-element-row"
+          [ngClass]="{ 'simulated-row': row.DataSourceType === 'Simulation' }"
         >
         </mat-row>
       </mat-table>
@@ -320,7 +301,7 @@
         [length]="length"
         [pageSize]="pageSize"
         [pageSizeOptions]="pageSizeOptions"
-        (page)="pageEvent = getPagedList($event)"
+        (page)="pagination($event)"
         showFirstLastButtons
       ></mat-paginator>
     </div>

@@ -16,11 +16,11 @@ export class CMDSidebarComponent implements OnInit {
 
   constructor(private router: Router) {}
 
-  ngOnInit() {
+  ngOnInit() {/*
     this.dataSource.map(x => {
       x.children = x.children.filter(c => c.active);
     });
-    this.dataSource = this.dataSource.filter(x => x.active);
+    this.dataSource = this.dataSource.filter(x => x.active); */
   }
 
   navigateHome() {

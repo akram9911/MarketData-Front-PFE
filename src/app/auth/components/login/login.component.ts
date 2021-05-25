@@ -1,6 +1,8 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { AuthenticationService } from '../../services/authentication.service';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { AccountService } from 'projects/Security/src/app/users/services/account.service';
+import Swal from 'sweetalert2'
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
@@ -18,6 +20,7 @@ export class LoginComponent implements OnInit {
   error;
   constructor(
     private authenticationService: AuthenticationService,
+    private  accountService : AccountService,
     public dialogRef: MatDialogRef<LoginComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private notification: MatSnackBar
@@ -58,6 +61,33 @@ export class LoginComponent implements OnInit {
           this.error = err.error;
         }
       );
+  }
+
+  forgetPassword(){
+    Swal.fire({
+      title: 'Submit your email',
+      input: 'email',
+      inputAttributes: {
+        autocapitalize: 'off'
+      },
+      showCancelButton: true,
+      confirmButtonText: 'Ok',
+      showLoaderOnConfirm: true,
+
+      allowOutsideClick: () => !Swal.isLoading()
+    }).then((result) => {
+      if(result.value != null){
+        this.accountService.GetUserInfoFromEmail(result.value).subscribe(res => {
+          this.accountService.ResetPassword(res.Id).subscribe(res => {
+            Swal.fire(
+              'Success',
+              'A confirmation email has been sent to your email account.',
+              'success'
+            )
+          })
+        })
+      }
+    })
   }
 
 }

@@ -1,8 +1,8 @@
-<div class="modal-container">
-  <div mat-dialog-title class="form-title">Edit Bond</div>
+<h1 mat-dialog-title>Edit Bond</h1>
 
+<div class="container-fluid" mat-dialog-content>
   <form
-    class="mat-dialog-content "
+    class="mat-dialog-content"
     (ngSubmit)="submit()"
     [formGroup]="_editForm"
     *ngIf="_editForm"
@@ -1215,7 +1215,7 @@
                 *ngFor="let bond of DynamicBondOptions.controls; let i = index"
                 hideToggle
               >
-                <mat-expansion-panel-header style="padding: 0 24px!important;">
+                <mat-expansion-panel-header style="padding: 0 24px !important">
                   <mat-panel-title>
                     <tr class="expansion-header lead">
                       <td>
@@ -1243,9 +1243,15 @@
                         }}
                       </td>
                       <td>
-                        <mat-icon (click)="deleteBondOption(i)" color="warn"
-                          >delete</mat-icon
+                        <button
+                          mat-icon-button
+                          type="button"
+                          (click)="deleteBondOption(i)"
+                          color="warn"
+                          [disabled]="data.IsValid"
                         >
+                          <mat-icon>delete</mat-icon>
+                        </button>
                       </td>
                     </tr>
                   </mat-panel-title>
@@ -1481,7 +1487,7 @@
                 "
                 hideToggle
               >
-                <mat-expansion-panel-header style="padding: 0 24px!important;">
+                <mat-expansion-panel-header style="padding: 0 24px !important">
                   <mat-panel-title>
                     <tr class="expansion-header lead">
                       <td>
@@ -1518,11 +1524,15 @@
                         }}
                       </td>
                       <td>
-                        <mat-icon
+                        <button
+                          mat-icon-button
+                          type="button"
                           (click)="deleteBondConvertibilityOption(i)"
                           color="warn"
-                          >delete</mat-icon
+                          [disabled]="data.IsValid"
                         >
+                          <mat-icon>delete</mat-icon>
+                        </button>
                       </td>
                     </tr>
                   </mat-panel-title>
@@ -1800,7 +1810,7 @@
                 "
                 hideToggle
               >
-                <mat-expansion-panel-header style="padding: 0 24px!important;">
+                <mat-expansion-panel-header style="padding: 0 24px !important">
                   <mat-panel-title>
                     <tr class="expansion-header lead">
                       <td>
@@ -1844,9 +1854,15 @@
                         }}
                       </td>
                       <td>
-                        <mat-icon (click)="deleteCashflow(i)" color="warn"
-                          >delete</mat-icon
+                        <button
+                          mat-icon-button
+                          type="button"
+                          (click)="deleteCashflow(i)"
+                          color="warn"
+                          [disabled]="data.IsValid"
                         >
+                          <mat-icon>delete</mat-icon>
+                        </button>
                       </td>
                     </tr>
                   </mat-panel-title>
@@ -1930,18 +1946,8 @@
                       </div>
 
                       <div class="row">
-                        <div class="col-md-6">
-                          <mat-form-field color="accent">
-                            <mat-label>CashFlow Intérêts</mat-label>
-                            <input
-                              matInput
-                              type="number"
-                              placeholder="InterestCashFlow"
-                              formControlName="InterestCashFlow"
-                            />
-                          </mat-form-field>
-                        </div>
-                        <div class="col-md-6">
+
+                        <div class="col-md-4">
                           <mat-form-field color="accent">
                             <mat-label>CashFlow Remboursement</mat-label>
                             <input
@@ -1952,9 +1958,7 @@
                             />
                           </mat-form-field>
                         </div>
-                      </div>
-                      <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                           <mat-form-field color="accent">
                             <mat-label>Nominal Remboursé</mat-label>
                             <input
@@ -1965,7 +1969,7 @@
                             />
                           </mat-form-field>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                           <mat-form-field color="accent">
                             <mat-label>Nominal Restant</mat-label>
                             <input

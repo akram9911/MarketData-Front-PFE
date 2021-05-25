@@ -13,9 +13,13 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
 import { takeUntil } from "rxjs/operators";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatTableDataSource } from '@angular/material/table';
+import { AuthenticationService } from 'src/app/auth/services/authentication.service';
+import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
+import {DetailsComponent as DetailsCategory} from './dialogs/details/details.component'
+import { from } from "rxjs";
+import { ActivatedRoute } from "@angular/router";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
 
 @Component({
   selector: "app-documentation-categories",
@@ -24,17 +28,21 @@ import { MatTableDataSource } from '@angular/material/table';
 })
 export class DocumentationCategoriesComponent extends BasicCRUDComponent {
   categories: Category[] = [];
-
+  claims:SecurityClaim[];
+  isAdmin : SecurityClaim;
+  currentUser:any;
   constructor(
     private _categoryService: CategoryService,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
-    private snackbarService: MatSnackBar
+    private snackbarService: MatSnackBar,
+    private _authService: AuthenticationService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, _title, snackbarService);
+    super(dialog, _sss, _title, snackbarService , route);
     this.title = "Documentation Categories";
-    this.displayedColumns = ["Code", "Name", "Operations"];
+    this.displayedColumns = this.columns = ["Code", "Name", "Operations"];
   }
 
   ngOnInit() {
@@ -45,8 +53,9 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
   }
 
   getAll() {
+    this.isAdmin = this._authService.currentUserValue.claims
+    .filter( c => c.ClaimProject.Name == "platformdocs" && c.ClaimOperation.Name === "update")[0];
     super.getAll();
-    this.isLoadingResults = true;
     this._categoryService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
@@ -58,10 +67,10 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
           this.isLoadingResults = false;
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
+          super.ShowNotification(" No records ");
           this.isEmptyResults = true;
           this.isLoadingResults = false;
-          super.ShowNotification(err.statusText);
         }
       );
   }
@@ -78,7 +87,7 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
       },
       EditComponent,
       (result: DialogResponse) => {
-        if (result.status === DialogResponseStatus.Success) {
+        if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
         }
       }
@@ -97,7 +106,7 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
       },
       AuditComponent,
       (result: DialogResponse) => {
-        if (result.status === DialogResponseStatus.Success) {
+        if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
         }
       },
@@ -117,7 +126,7 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
       },
       DeleteComponent,
       (result: DialogResponse) => {
-        if (result.status === DialogResponseStatus.Success) {
+        if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
         }
       }
@@ -128,9 +137,22 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
       { title: this.title },
       AddComponent,
       (result: DialogResponse) => {
-        if (result.status === DialogResponseStatus.Success) {
+        if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
         }
+      }
+    );
+  }
+
+  displayCategory(categoryId: number){
+    this.Dialog(
+      {
+        title: this.title,
+        categoryId: categoryId
+      },
+      DetailsCategory,
+      (result: DialogResponse) => {
+        console.log(result);
       }
     );
   }

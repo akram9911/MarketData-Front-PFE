@@ -11,6 +11,8 @@ import { Router } from "@angular/router";
 import { AccountService } from "projects/Security/src/app/users/services/account.service";
 import { browser } from "protractor";
 import { CookieService } from 'ngx-cookie';
+import * as Strings from 'projects/QuantitativeResearch/src/app/_helpers/helpers';
+
 
 @Injectable({
   providedIn: "root",
@@ -61,12 +63,14 @@ export class AuthenticationService {
 
   logout() {
     // remove user from local storage and set current user to null
-    this.cookieService.remove('PlatformWebHelpMarketData');
-    this.cookieService.remove('PlatformWebHelpQuantitativeResearch');
-    this.cookieService.remove('PlatformWebHelpPricing');
-    this.cookieService.remove('PlatformWebHelpRefenceData');
-    this.cookieService.remove('PlatformWebHelpSecurity');
-    this.cookieService.remove('PlatformWebHelpDeals');
+    const options = {domain : "151.106.35.191" ,path : "/"}
+    this.cookieService.remove('PlatformWebHelpMarketData',options);
+    this.cookieService.remove('PlatformWebHelpQuantitativeResearch',options);
+    this.cookieService.remove('PlatformWebHelpPricing',options);
+    this.cookieService.remove('PlatformWebHelpRefenceData',options);
+    this.cookieService.remove('PlatformWebHelpSecurity',options);
+    this.cookieService.remove('PlatformWebHelpDeals',options);
+    this.cookieService.remove('PlatformWebHelpPlatformDocs',options);
 
     this.cookieService.removeAll();
 
@@ -80,7 +84,10 @@ export class AuthenticationService {
     return this._accountServiec.GetCurrentUserClaims().pipe(
       map((claims) => {
         let u = this.currentUserValue;
+
+        u.QR = { roles : this.getQRRoles(claims)}
         u.claims = claims;
+        u.debug = true
         localStorage.setItem("currentUser", JSON.stringify(u));
         this.currentUserSubject.next(u);
         return u;
@@ -95,6 +102,21 @@ export class AuthenticationService {
     );
   }
 
+  getQRRoles(claims) : any {
+    let roles = []
+    if ( claims !== []) {
+      claims.forEach(element => {
+        if (element.Datas.find(y => y.Key === Strings.Role)) {
+         roles.push(element.Datas.find(y => y.Key === Strings.Role).Value);
+        }
+      });
+    }
+    return roles;
+  }
+
+
+
+
   accountInfo(tokenObj: any, ad: boolean): Observable<LocalUser> {
     let custom_headers = new HttpHeaders({
       Authorization: `Bearer ${tokenObj.access_token}`,
@@ -104,6 +126,7 @@ export class AuthenticationService {
         `${environment.SECURITY_API_URL}${Routes.api_account_info_prefix}`,
         {
           headers: custom_headers,
+          withCredentials : false
         }
       )
       .pipe(

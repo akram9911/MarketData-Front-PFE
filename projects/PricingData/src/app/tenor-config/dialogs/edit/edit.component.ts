@@ -1,8 +1,9 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { CurveTable } from "src/app/core/models/enums/curve-table.enum";
 import { TenorConfigService } from "../../services/tenorconfig.service";
-import { Compounding } from "src/app/core/models/enums/compounding.enum";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { Compounding } from "../../../common/enums/compounding.enum";
+import { CurveTable } from "../../../common/enums/curve-table.enum";
+import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-edit",
@@ -12,6 +13,8 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 export class EditComponent implements OnInit {
   compounding = Compounding;
   curveTable = CurveTable;
+
+  errors;
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
@@ -26,6 +29,12 @@ export class EditComponent implements OnInit {
   }
 
   submit() {
-    this._tenorService.Update(this.data.element.ID, this.data).subscribe();
+    this._tenorService.Update(this.data.element.ID, this.data).subscribe(res => {
+      this.dialogRef.close({
+        status: DialogResponseStatus.Success,
+      } as DialogResponse);
+    }, err => {
+     this.errors = err
+    });
   }
 }

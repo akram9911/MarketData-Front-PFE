@@ -1,31 +1,31 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component } from "@angular/core";
 import * as Titles from "../../../../../src/app/core/common/strings";
-import { BasicModel } from "../common/models/basic-model.model";
-import { ExportType } from "mat-table-exporter";
-import { EntityService } from "./services/entity.service";
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { PageEvent } from '@angular/material/paginator';import { EntityService } from "./services/entity.service";
 import { Title } from "@angular/platform-browser";
-import {
-  Issuer,
-  Guarantor,
-  CentralizingAgent,
-} from "../common/models/common-models.model";
-import { HttpHeaders } from "@angular/common/http";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { AddComponent } from "./dialogs/add/add.component";
-import { AuditComponent } from "./dialogs/audit/audit.component";
-import { EntityType } from "src/app/core/models/enums/entity-type.enum";
-import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { EntitiesFactory } from "./services/entity-factory";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
-import { MatDialog } from '@angular/material/dialog';
-import { PageEvent } from '@angular/material/paginator';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatTableDataSource } from '@angular/material/table';
+import { ExcelService } from "src/app/core/services/excel.service";
+import { EntityType, EntityTypeMap } from "../common/enums/entity-type.enum";
+import { ActivatedRoute } from "@angular/router";
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_DELETED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+  NOTIFICATION_RESTORED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { EntitiesAuditFactory } from "./services/audit/entities-audit-factory";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { AuditLabelService } from "src/app/core/resolvers/audit-resolver.resolver";
+import { environment } from "src/environments/environment";
 
 @Component({
   selector: "app-entities",
@@ -36,23 +36,53 @@ export class EntitiesComponent extends BasicCRUDComponent {
   selectedEntity = EntityType.Issuer;
   entities = EntityType;
   _entityService: EntityService<any>;
+  _entityAuditService;
 
   constructor(
     private _entityFactory: EntitiesFactory,
+    private _entityAuditFactory: EntitiesAuditFactory,
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private _sss: SidebarStateService
+    private _sss: SidebarStateService,
+    private _excelService: ExcelService,
+    route: ActivatedRoute,
+    private auditLabelService: AuditLabelService
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.EntitiesTitle;
-    this.displayedColumns = ["Name", "Description", "Operations"];
+    this.displayedColumns = this.columns = [
+      "ShortName",
+      "Description",
+      "Operations",
+    ];
+    this.SEARCH_CONTRAINT = () => {
+      return false;
+    };
   }
 
   ngOnInit() {
     super.ngOnInit();
     this.getPagedList(null);
     this._entityService = this._entityFactory.Get(this.selectedEntity);
+    this._entityAuditService = this._entityAuditFactory.GetAudit(
+      this.selectedEntity
+    );
+    this.auditLabelService
+      .GetAll(
+        environment.REFERENTIAL_API_URL +
+          "/Configs/Properties?entity=" +
+          EntityTypeMap.get(this.selectedEntity) +
+          "Audit"
+      )
+      .subscribe(
+        (res) => {
+          this.auditLabels = res;
+        },
+        (err) => {
+          this.auditLabels = [];
+        }
+      );
   }
 
   /**
@@ -60,24 +90,21 @@ export class EntitiesComponent extends BasicCRUDComponent {
    * @param event
    */
   getPagedList(event?: PageEvent) {
+    super.getPagedList(event);
     this._entityService = this._entityFactory.Get(this.selectedEntity);
-    this.isLoadingResults = true;
-    if (event != null) {
-      this.pageSize = event.pageSize;
-    }
     this._entityService
       .GetPagedList(this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource<Issuer>(res.body);
+          this.listData.data = res.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.updateLength(res.headers, this._entityService);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
@@ -85,8 +112,20 @@ export class EntitiesComponent extends BasicCRUDComponent {
     return event;
   }
 
-  applyFilter(value) {
-    this.listData.filter = value.trim().toLowerCase();
+  Export() {
+    this._entityService.GetAll().subscribe((res) => {
+      this._excelService.exportAsExcelFile(
+        res.map((x) => {
+          return {
+            ID: x.ID,
+            ShortName: x.ShortName,
+            Description: x.Description,
+            Code: x.Code,
+          };
+        }),
+        this.title
+      );
+    });
   }
 
   /**
@@ -94,19 +133,17 @@ export class EntitiesComponent extends BasicCRUDComponent {
    * @param element
    */
   Details(element: any) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
         entityType: this.selectedEntity,
       },
-      width: "40%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+      DetailsComponent,
+      (result) => {
+        //
+      },
+      "40%"
+    );
   }
 
   /**
@@ -114,19 +151,26 @@ export class EntitiesComponent extends BasicCRUDComponent {
    * @param element
    */
   Audit(element: any) {
-    const dialogRef = this.dialog.open(AuditComponent, {
-      data: {
-        element: element,
-        entityType: this.selectedEntity,
+    super.Dialog(
+      {
+        allColumns: this.auditLabels,
+        initialColumns: this.auditLabels.slice(0, 6),
+        service: this._entityAuditService,
+        id: element.ID,
+        title: this.title,
       },
-      width: "80%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+      AuditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "90%"
+    );
   }
 
   /**
@@ -134,19 +178,23 @@ export class EntitiesComponent extends BasicCRUDComponent {
    * @param element
    */
   Edit(element: any) {
-    const dialogRef = this.dialog.open(EditComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
         entityType: this.selectedEntity,
       },
-      width: "40%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+      EditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   /**
@@ -154,36 +202,44 @@ export class EntitiesComponent extends BasicCRUDComponent {
    * @param element
    */
   Delete(element: any) {
-    const dialogRef = this.dialog.open(DeleteComponent, {
-      data: {
-        element: element,
-        entityType: this.selectedEntity,
+    super.Dialog(
+      {
+        id: element.ID,
+        service: this._entityService,
       },
-      width: "40%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+      DeleteComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   /**
    * Add Dialog
    */
   Add() {
-    const dialogRef = this.dialog.open(AddComponent, {
-      data: {
+    super.Dialog(
+      {
         entityType: this.selectedEntity,
       },
-      width: "40%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+      AddComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 }

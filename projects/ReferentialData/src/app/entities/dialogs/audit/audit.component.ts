@@ -1,19 +1,15 @@
 import { Component, OnInit, Inject, ViewChild } from "@angular/core";
 import {
-  IssuerAuditService,
-  GuarantorAuditService,
-  CentralizingAgentAuditService,
   EntityAuditService
 } from "../../services/audit/entities-audit.service";
 import {
   BasicModelAudit,
-  BasicModel
 } from "../../../common/models/basic-model.model";
-import { EntityType } from "src/app/core/models/enums/entity-type.enum";
 import { EntitiesAuditFactory } from "../../services/audit/entities-audit-factory";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { EntityType, EntityTypeMap } from "../../../common/enums/entity-type.enum";
+import { MatTableDataSource } from "@angular/material/table";
+import { MatSort } from "@angular/material/sort";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 @Component({
   selector: "app-audit",
@@ -26,6 +22,8 @@ export class AuditComponent implements OnInit {
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   entityTypes = EntityType;
+  entityTypesMap = EntityTypeMap
+
   _auditService: EntityAuditService<BasicModelAudit>;
   auditID : string
 

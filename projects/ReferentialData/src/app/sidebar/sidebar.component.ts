@@ -1,6 +1,9 @@
 import { Component, OnInit } from "@angular/core";
 import { BasicTypes } from "../basic/services/basic-factory";
 import { MenuNode } from "src/app/core/ui/models/tree.model";
+import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
+import { CONSTS } from "src/environments/environment.consts";
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
 
 @Component({
   selector: "app-sidebar",
@@ -9,9 +12,25 @@ import { MenuNode } from "src/app/core/ui/models/tree.model";
       [dataSource]="TREE_DATA"
       title="Referential Data"
     ></app-cmd-sidebar>
-  `
+  `,
 })
-export class SidebarComponent {
+export class SidebarComponent implements OnInit {
+  errorMessage;
+  constructor(private claimVerifier: ClaimVerifier, private authService : AuthenticationService) {}
+  ngOnInit(): void {
+    this.authService.currentUser.subscribe(user => {
+      if(user != null){
+        this.verifyMenus(user.claims);
+      }
+    }, err => {
+      this.errorMessage = 'Error Loading Claims !';
+    })
+  }
+  verifyMenus(claims): void {
+    this.TREE_DATA.forEach((menu) => {
+      menu.active = this.claimVerifier.VerifiyWithArea(menu.project, menu.areas , claims);
+    });
+  }
   sidebar = "ref-data-sidebar";
   TREE_DATA: MenuNode[] = [
     {
@@ -19,45 +38,55 @@ export class SidebarComponent {
       route: "ref-data/home",
       icon: "dashboard",
       children: [],
-      active: true,
+      active: false,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
     },
     {
-      name: "Obligations",
+      name: "Bonds",
       route: "ref-data/bonds",
       icon: "folder",
       children: [],
-      active: true,
+      active: false,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
     },
     {
-      name: "Actions",
+      name: "Equities",
       route: "ref-data/actions",
       icon: "attach_money",
       children: [],
-      active: true,
+      active: false,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
     },
     {
-      name: "Opérations sur Titres",
+      name: "Corporate Actions",
       route: "ref-data/ost",
       icon: "visibility",
       children: [],
-      active: true,
+      active: false,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
     },
     {
-      name: "Agents & Tiers",
+      name: "Entities",
       route: "ref-data/tiers",
       icon: "people",
       children: [],
-      active: true,
+      active: false,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
     },
     {
       name: "Conventions",
@@ -65,52 +94,64 @@ export class SidebarComponent {
       icon: "menu_book",
       children: [
         {
-          name: "Calendriers",
+          name: "Calendars",
           route: "ref-data/basic/" + BasicTypes.Calendar,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
-          name: "Fréquences",
+          name: "Frequencies",
           route: "ref-data/basic/" + BasicTypes.Frequency,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
-          name: "Ajustements de Date",
+          name: "Date Rollings",
           route: "ref-data/basic/" + BasicTypes.DateRolling,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
-          name: "Comptages des Jours",
+          name: "Day Counts",
           route: "ref-data/basic/" + BasicTypes.DayCount,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
-          name: "Types de Jour",
+          name: "Day Types",
           route: "ref-data/basic/" + BasicTypes.DayType,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
-        }
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
+        },
       ],
-      active: true,
+      active: false,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
     },
     {
-      name: "Commun",
+      name: "Common",
       route: "",
       icon: "view_module",
       children: [
@@ -120,15 +161,19 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
-          name: "Bond Sub Class",
+          name: "Bond Sub Classes",
           route: "ref-data/basic/" + BasicTypes.BondSubClass,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Forms",
@@ -136,7 +181,9 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Equity Classes",
@@ -144,7 +191,9 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Equity Types",
@@ -152,7 +201,9 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Countries",
@@ -160,7 +211,9 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Currencies",
@@ -168,7 +221,9 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Sectors",
@@ -176,7 +231,9 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Seniorities",
@@ -184,7 +241,9 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Indexations",
@@ -192,7 +251,9 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Modes",
@@ -200,7 +261,9 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Amortization Modes",
@@ -208,7 +271,9 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "CorpAction Types",
@@ -216,7 +281,9 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Swift Codes",
@@ -224,7 +291,9 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Option Styles",
@@ -232,7 +301,9 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Settlements",
@@ -240,7 +311,9 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
         },
         {
           name: "Quotation Modes",
@@ -248,73 +321,126 @@ export class SidebarComponent {
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
-        }
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
+        },
+        {
+          name: "Stock Exchanges",
+          route: "ref-data/basic/" + BasicTypes.StockExchange,
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
+        },
       ],
-      active: true,
+      active: false,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
     },
-
     {
       name: "Configuration",
       route: "ref-data",
       icon: "build",
       children: [
         {
-          name: "Règles des Jours Feriés",
+          name: "Holiday Rules",
           route: "ref-data/configuration/holidays-rule",
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["config"]
         },
+      ],
+      active: false,
+      sidebar: this.sidebar,
+      ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["config"]
+    },
+
+    {
+      name: "Administration",
+      route: "ref-data/import",
+      icon: "cloud_upload",
+      children: [
         {
-          name: "Valeurs par Défaut",
+          name: "Default Values",
           route: "ref-data/configuration/default-values",
           icon: "keyboard_arrow_right",
-          active: true,
+          active: false,
           sidebar: this.sidebar,
-          ext: false
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["administration"]
+
         },
         {
-          name: "Champs Obligatoires (OST)",
+          name: "Required Fields (CorpActions)",
           route: "ref-data/configuration/required-fields",
           icon: "keyboard_arrow_right",
-          active: true,
+          active: false,
           sidebar: this.sidebar,
-          ext: false
-        },{
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["administration"]
+        },
+        {
           name: "Mock Data",
           route: "ref-data/seed",
           icon: "cloud_download",
           children: [],
-          active: true,
+          active: false,
           sidebar: this.sidebar,
-          ext: false
-        }
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["seed"]
+        },
+        {
+          name: "Label Configuration",
+          route: "ref-data/label-config",
+          icon: "cloud_download",
+          children: [],
+          active: false,
+          sidebar: this.sidebar,
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["administration"]
+        },
+        {
+          name: "Import Data",
+          route: "ref-data/import",
+          icon: "cloud_upload",
+          children: [],
+          active: false,
+          sidebar: this.sidebar,
+          ext: false,
+          project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["administration"]
+        },
       ],
-      active: true,
+      active: false,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["administration"]
     },
     {
-      name: "Importation",
-      route: "ref-data/import",
-      icon: "cloud_upload",
-      children: [],
-      active: true,
-      sidebar: this.sidebar,
-      ext: false
-    },
-    {
-      name: "System",
+      name: "System Dashboard",
       route: "ref-data/tech-dashboard",
-      icon: "cloud_upload",
+      icon: "dns",
       children: [],
-      active: true,
+      active: false,
       sidebar: this.sidebar,
-      ext: false
+      ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : ["administration"]
     },
     {
       name: "FAQ",
@@ -323,9 +449,11 @@ export class SidebarComponent {
       children: [],
       active: true,
       sidebar: this.sidebar,
-      ext: false
-    }
+      ext: false,
+      project : CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas : null
+    },
   ];
 
-  constructor() {}
+
 }

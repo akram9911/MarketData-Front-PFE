@@ -1,8 +1,8 @@
 <div>
   <mat-toolbar class="head-banner-controls">
-    <h3>Users</h3>
+    <h3>{{title}}</h3>
     <span class="spacer"></span>
-    
+
   </mat-toolbar>
   <div class="head-banner">
 
@@ -20,23 +20,9 @@
     <button
       mat-fab
       class="add-button"
-      [matMenuTriggerFor]="menu"
       matTooltip="Export"
     >
-      <mat-menu #menu="matMenu">
-        <button
-          mat-menu-item
-          (click)="exporter.exportTable(exportTypes.XLSX, { fileName: 'users' })"
-        >
-          <i class="fa fa-file-excel"></i> Excel
-        </button>
-        <button
-          mat-menu-item
-          (click)="exporter.exportTable(exportTypes.CSV, { fileName: 'users' })"
-        >
-          <i class="fa fa-file-csv"></i> CSV
-        </button>
-      </mat-menu>
+
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
@@ -59,18 +45,15 @@
   <div class="mat-elevation-z8 table-area">
     <mat-table
       mat-table
-      matTableExporter
       [dataSource]="listData"
       class="ptf_table_hover"
-      #exporter="matTableExporter"
-      hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
       matSort
     >
       <div class="ptf-loading-shade" *ngIf="isLoadingResults">
         <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
       </div>
 
-      <ng-container matColumnDef="UserName">
+      <ng-container matColumnDef="Login">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           UserName
         </mat-header-cell>
@@ -96,7 +79,7 @@
           <mat-icon *ngIf="!element.IsActif">clear</mat-icon>
           </mat-cell>
       </ng-container>
-      <ng-container matColumnDef="Role">
+      <ng-container matColumnDef="Role.Name">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Role
         </mat-header-cell>
@@ -105,7 +88,7 @@
         </mat-cell>
       </ng-container>
 
-      <ng-container matColumnDef="Department">
+      <ng-container matColumnDef="RequestType.Name">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Department
         </mat-header-cell>
@@ -144,7 +127,7 @@
       [length]="length"
       [pageSize]="pageSize"
       [pageSizeOptions]="pageSizeOptions"
-      (page)="getList($event)"
+      (page)="pageEvent = getPagedList($event)"
       showFirstLastButtons
     ></mat-paginator>
   </div>

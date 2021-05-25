@@ -1,9 +1,8 @@
 @import "../../../../../src/variables.scss";
 
 .header-area {
-  position: relative;
   padding-bottom: 4.5rem;
-  z-index: -999;
+  z-index: 5;
   height: auto !important;
   background: rgb(18, 116, 128);
   background: linear-gradient(
@@ -79,5 +78,22 @@ mat-chip {
 .lead{
   mat-icon{
     font-size: 20px;
+  }
+}
+.card-chart{
+  padding: 20px;
+  height: 100%;
+  background-color: white;
+}
+
+.graph-spinner{
+  width: fit-content;
+  margin: auto;
+  p{
+    margin-top: 10px;
+    font-size: 11px;
+  }
+  .mat-progress-spinner{
+    margin: auto;
   }
 }

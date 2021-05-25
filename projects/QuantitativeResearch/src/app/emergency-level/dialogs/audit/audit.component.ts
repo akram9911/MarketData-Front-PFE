@@ -25,7 +25,7 @@ export class AuditComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.displayedColumns = [
+    this.displayedColumns =  [
       "AuditID",
       "ID",
       "RowVersion",

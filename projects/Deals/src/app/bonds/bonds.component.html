@@ -4,6 +4,14 @@
     color="primary"
     *ngIf="isLoadingResults"
   ></mat-progress-bar>
+
+  <div class="download-spinner" *ngIf="downloadLoading">
+    <mat-progress-spinner
+      mode="indeterminate"
+      color="primary"
+    ></mat-progress-spinner>
+    <b>Download in progress ...</b>
+  </div>
   <mat-toolbar class="head-banner-controls">
     <h3>{{ title }}</h3>
     <span class="spacer"></span>
@@ -19,28 +27,7 @@
       <mat-icon>search</mat-icon>
     </button>
     &nbsp;
-    <button
-      mat-fab
-      class="add-button"
-      [matMenuTriggerFor]="menu"
-      matTooltip="Export"
-    >
-      <mat-menu #menu="matMenu">
-        <button
-          mat-menu-item
-          (click)="
-            exporter.exportTable(exportTypes.XLSX, { fileName: 'bonds' })
-          "
-        >
-          <i class="fa fa-file-excel"></i> Excel
-        </button>
-        <button
-          mat-menu-item
-          (click)="exporter.exportTable(exportTypes.CSV, { fileName: 'bonds' })"
-        >
-          <i class="fa fa-file-csv"></i> CSV
-        </button>
-      </mat-menu>
+    <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
@@ -88,7 +75,7 @@
             placeholder="Deal Type"
             [(ngModel)]="searchCriteria.DealType"
           >
-            <mat-option value="" selected>None</mat-option>
+          <mat-option [value]="null" selected>None</mat-option>
 
             <mat-option *ngFor="let c of dealtypes" [value]="c.ShortName">{{
               c.ShortName
@@ -102,7 +89,7 @@
             placeholder="Deal Status"
             [(ngModel)]="searchCriteria.DealStatus"
           >
-            <mat-option value="" selected>None</mat-option>
+            <mat-option [value]="null" selected>None</mat-option>
 
             <mat-option *ngFor="let c of dealstatus" [value]="c.ShortName">{{
               c.ShortName
@@ -165,7 +152,7 @@
           <mat-autocomplete #autoCounterParty="matAutocomplete">
             <mat-option
               *ngFor="let c of filteredCounterparties | async"
-              [value]="c.Name"
+              [value]="c.ShortName"
               >{{ c.Name }}</mat-option
             >
           </mat-autocomplete>
@@ -193,13 +180,14 @@
             (focus)="TradeDateFin.open()"
             placeholder="Trade Date End"
             name="TradeDateFin"
-            [(ngModel)]="searchCriteria.TradeDateFin"
+            [min]="searchCriteria.TradeDateStart"
+            [(ngModel)]="searchCriteria.TradeDateEnd"
           />
           <mat-datepicker-toggle
             matSuffix
             [for]="TradeDateFin"
           ></mat-datepicker-toggle>
-          <mat-datepicker #TradeDateFin></mat-datepicker>
+          <mat-datepicker #TradeDateFin [startAt]="searchCriteria.TradeDateStart"></mat-datepicker>
         </mat-form-field>
       </div>
       <div class="row" *ngIf="advancedSearch">
@@ -225,16 +213,17 @@
             (focus)="ValueDateFin.open()"
             placeholder="Value Date End"
             name="ValueDateFin"
-            [(ngModel)]="searchCriteria.ValueDateFin"
+            [min]="searchCriteria.ValueDateStart"
+            [(ngModel)]="searchCriteria.ValueDateEnd"
           />
           <mat-datepicker-toggle
             matSuffix
             [for]="ValueDateFin"
           ></mat-datepicker-toggle>
-          <mat-datepicker #ValueDateFin></mat-datepicker>
+          <mat-datepicker #ValueDateFin [startAt]="searchCriteria.ValueDateStart"></mat-datepicker>
         </mat-form-field>
       </div>
-      <div class="row ">
+      <div class="row">
         <div class="col">
           <button
             mat-flat-button
@@ -262,11 +251,8 @@
   <div class="mat-elevation-z8 table-area">
     <mat-table
       mat-table
-      matTableExporter
       [dataSource]="listData"
       class="ptf_table_hover"
-      #exporter="matTableExporter"
-      hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
       matSort
     >
       <div class="ptf-loading-shade" *ngIf="isLoadingResults">
@@ -324,6 +310,20 @@
         </mat-cell>
       </ng-container>
 
+      <ng-container matColumnDef="DealStatus.ShortName">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Deal Status
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          <mat-chip-list>
+            <mat-chip
+              >
+              {{ element.DealStatus.ShortName }}</mat-chip
+            >
+          </mat-chip-list>
+        </mat-cell>
+      </ng-container>
+
       <ng-container matColumnDef="Operations">
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
@@ -361,6 +361,7 @@
       <mat-row
         *matRowDef="let row; columns: displayedColumns"
         class="hover-element-row"
+        [ngClass]="{ 'simulated-row': row.DataSourceType === 'Simulation' }"
       >
       </mat-row>
     </mat-table>
@@ -375,7 +376,7 @@
       [length]="length"
       [pageSize]="pageSize"
       [pageSizeOptions]="pageSizeOptions"
-      (page)="pageEvent = getPagedList($event)"
+      (page)="pagination($event)"
       showFirstLastButtons
     ></mat-paginator>
   </div>

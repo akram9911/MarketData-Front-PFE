@@ -20,7 +20,6 @@ import { FundingCurveEURService } from "./funding-curve/services/fundingcurve-eu
 import { HttpClientModule } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { CUSTOM_DATE_FORMATS } from "src/app/core/common/consts";
-import { MatTableExporterModule } from "mat-table-exporter";
 
 import { DetailsComponent as FundingCurveDetailsComponet } from "./funding-curve/dialogs/details/details.component";
 import { AuditComponent as FundingCurveAuditComponent } from "./funding-curve/dialogs/audit/audit.component";
@@ -40,7 +39,6 @@ import { EditComponent as FxForwardEditComponent } from "./fx-forward/dialogs/ed
 import { DeleteComponent as FxForwardDeleteComponent } from "./fx-forward/dialogs/delete/delete.component";
 import { AuditComponent as FxForwardAuditComponent } from "./fx-forward/dialogs/audit/audit.component";
 import { DetailsComponent as FxForwardDetailsComponent } from "./fx-forward/dialogs/details/details.component";
-import { NgxChartsModule } from "@swimlane/ngx-charts";
 import { CoreModule } from "src/app/core/core.module";
 
 import { BamCurveComponent } from "./bam-curve/bam-curve.component";
@@ -70,6 +68,7 @@ import { HistoryComponent } from "./job-monitor/dialogs/history/history.componen
 import { RescheduleComponent } from './job-monitor/dialogs/reschedule/reschedule.component';
 import { DetailsComponent as JobDetailsComponent} from './job-monitor/dialogs/details/details.component';
 import { MAT_DATE_FORMATS } from '@angular/material/core';
+import { NgApexchartsModule } from "ng-apexcharts";
 
 @NgModule({
   declarations: [
@@ -116,7 +115,8 @@ import { MAT_DATE_FORMATS } from '@angular/material/core';
     BrowserModule,
     HttpClientModule,
     AppRoutingModule,
-    CoreModule
+    CoreModule,
+    NgApexchartsModule,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
@@ -136,36 +136,7 @@ import { MAT_DATE_FORMATS } from '@angular/material/core';
     FundingCurveEURAuditService
   ],
   bootstrap: [AppComponent],
-  entryComponents: [
-    FundingCurveDetailsComponet,
-    FundingCurveAuditComponent,
-    FundingCurveEditComponent,
-    FundingCurveDeleteComponent,
-    FundingCurveAddComponent,
-    FxForwardAddComponent,
-    FxForwardEditComponent,
-    FxForwardDeleteComponent,
-    FxForwardAuditComponent,
-    FxForwardDetailsComponent,
-    BAMCurveDetailsComponent,
-    BAMCurveEditComponent,
-    BAMCurveAddComponent,
-    BAMCurveDeleteComponent,
-    BAMCurveAuditComponent,
-    TenorAddComponent,
-    TenorDeleteComponent,
-    TenorEditComponent,
-    TenorAuditComponent,
-    TenorDetailsComponent,
-    TenorConfigDetailsComponent,
-    TenorConfigAddComponent,
-    TenorConfigEditComponent,
-    TenorConfigAuditComponent,
-    TenorConfigDeleteComponent,
-    HistoryComponent,
-    RescheduleComponent,
-    JobDetailsComponent
-  ]
+
 })
 export class AppModule {}
 

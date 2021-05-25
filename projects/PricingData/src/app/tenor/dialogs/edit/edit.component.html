@@ -1,6 +1,12 @@
-<div class="modal-container">
-  <div mat-dialog-title class="form-title">Edit Tenor</div>
-  <form class="mat-dialog-content" (ngSubmit)="submit()" #formControl="ngForm">
+<h1 mat-dialog-title>Edit Tenor</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <div class="alert alert-danger" *ngIf="errors">
+    <span *ngFor="let err of errors| keyvalue">
+      <b>{{err.key}}  : </b>  <p>{{err.value}}</p>
+     </span>
+  </div>
+  <form (ngSubmit)="submit()" #formControl="ngForm">
     <div class="form">
       <mat-form-field color="accent">
         <input
@@ -28,12 +34,11 @@
         <mat-label>Unit</mat-label>
         <mat-select
           [(ngModel)]="data.element.Unit"
-          [(value)]="data.element.Unit"
           name="Unit"
         >
           <mat-option
             *ngFor="let tu of tenorUnits | enumToArray"
-            [value]="tu.index"
+            [value]="tu.name"
           >
             {{ tu.name }}
           </mat-option>

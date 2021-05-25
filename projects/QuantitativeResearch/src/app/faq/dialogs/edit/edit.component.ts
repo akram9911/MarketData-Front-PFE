@@ -1,9 +1,9 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Faq } from '../../models/faq.model';
-import { ProjectType } from '../../../project/models/projectType.model';
+import { ProjectType } from '../../../Project/models/projectType.model';
 import { FaqService } from '../../services/faq.service';
-import { ProjectTypeService } from '../../../project/services/projectType.service';
+import { ProjectTypeService } from '../../../Project/services/projectType.service';
 
 @Component({
   selector: 'app-edit',

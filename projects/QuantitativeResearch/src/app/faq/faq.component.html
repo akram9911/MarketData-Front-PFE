@@ -1,11 +1,11 @@
 <div>
     <mat-toolbar class="head-banner-controls">
-      <h3>Frequently Asked Questions Management</h3>
+      <h3>{{title}}</h3>
       <span class="spacer"></span>
-      
+
     </mat-toolbar>
     <div class="head-banner">
-  
+
       </div>
     <div class="actions-banner">
         <button
@@ -20,23 +20,8 @@
       <button
         mat-fab
         class="add-button"
-        [matMenuTriggerFor]="menu"
         matTooltip="Export"
       >
-        <mat-menu #menu="matMenu">
-          <button
-            mat-menu-item
-            (click)="exporter.exportTable(exportTypes.XLSX, { fileName: 'list of Faqs' })"
-          >
-            <i class="fa fa-file-excel"></i> Excel
-          </button>
-          <button
-            mat-menu-item
-            (click)="exporter.exportTable(exportTypes.CSV, { fileName: 'list of Faqs' })"
-          >
-            <i class="fa fa-file-csv"></i> CSV
-          </button>
-        </mat-menu>
         <mat-icon>cloud_download</mat-icon>
       </button>
       &nbsp;
@@ -45,7 +30,7 @@
       </button>
       &nbsp;
     </div>
-  
+
     <mat-accordion>
       <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
         <mat-form-field class="expansion-filter-field">
@@ -59,21 +44,18 @@
         </mat-form-field>
       </mat-expansion-panel>
     </mat-accordion>
-  
+
     <div class="mat-elevation-z8 table-area">
       <mat-table
         mat-table
-        matTableExporter
         [dataSource]="listData"
         class="ptf_table_hover"
-        #exporter="matTableExporter"
-        hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
         matSort
       >
         <div class="ptf-loading-shade" *ngIf="isLoadingResults">
           <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
         </div>
-  
+
         <ng-container matColumnDef="Subject">
           <mat-header-cell *matHeaderCellDef mat-sort-header>
             Subject
@@ -82,8 +64,8 @@
             {{ element?.Subject }}
           </mat-cell>
         </ng-container>
-        
-          <ng-container matColumnDef="Project">
+
+          <ng-container matColumnDef="ProjectType.TypeName">
             <mat-header-cell *matHeaderCellDef mat-sort-header>
                 Project
             </mat-header-cell>
@@ -91,7 +73,7 @@
               {{ element?.ProjectType?.TypeName }}
             </mat-cell>
           </ng-container>
-  
+
         <ng-container matColumnDef="Operations">
           <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
           <mat-cell *matCellDef="let element">
@@ -113,11 +95,11 @@
             >
               <mat-icon>delete_outline</mat-icon>
             </button>
-            
+
           </mat-cell>
         </ng-container>
         <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-  
+
         <mat-row
           *matRowDef="let row; columns: displayedColumns"
           class="hover-element-row"
@@ -135,9 +117,8 @@
         [length]="length"
         [pageSize]="pageSize"
         [pageSizeOptions]="pageSizeOptions"
-        (page)="pageEvent = getList()"
+        (page)="pageEvent = getPagedList($event)"
         showFirstLastButtons
       ></mat-paginator>
     </div>
   </div>
-  

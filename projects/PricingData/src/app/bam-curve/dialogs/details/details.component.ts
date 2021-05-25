@@ -10,9 +10,12 @@ export class DetailsComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
-  ) {}
+  ) {
+    console.log(this.data)
+  }
 
   ngOnInit() {}
+
   onNoClick(): void {
     this.dialogRef.close();
   }

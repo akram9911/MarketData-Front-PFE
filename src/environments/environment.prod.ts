@@ -1,25 +1,32 @@
+
+import { CONSTS } from './environment.consts';
+
+export const BASE_URL = CONSTS.BASE_URL_VPS;
+
 export const environment = {
   production: true,
-  PRICING_URL: "http://151.106.35.191/pricing/api/v1",
-  //QR_API_URL : "http://172.23.23.238:1104/api/v1",
-  QR_API_URL: "http://151.106.35.191/qr/api/v1",
-  //REFERENTIAL_API_URL: "http://172.23.23.238:1238/api/v1",
-  REFERENTIAL_API_URL: "http://151.106.35.191/referential/api/v1",
-  //MARKET_API_URL: "http://172.23.23.238:1220/api/v1",
-  MARKET_API_URL: "http://151.106.35.191/marketdataconnector/api/v1",
-  SECURITY_API_URL : "http://151.106.35.191/security/api/v1",
-  //SECURITY_API_URL : "http://172.23.23.238:9020/api/v1",
-  DEALS_API_URL : "http://151.106.35.191/deals/api/v1",
-  DEALS_ETL_API_URL : "http://172.23.23.238:1109/api/v1",
-  APP_EMAIL : "platform@cdgcapital.ma",
-  DOCUMENTATION_API_URL: "http://151.106.35.191/platformdocs/api/v1/",
-  QUANTHUB_API_URL: "http://151.106.35.191/quant-hub/api/v1/",
+  BASE_URL,
+  environmentName : 'Vps',
+  REALTIME_NOTIFICATIONS : false,
 
+
+  PRICING_URL: BASE_URL  + CONSTS.PRICING_API_NAME + CONSTS.API_VERSION_SUFFIX,
+  QR_API_URL: BASE_URL + CONSTS.QR_API_NAME + CONSTS.API_VERSION_SUFFIX,
+  REFERENTIAL_API_URL: BASE_URL + CONSTS.REFERENTIAL_API_NAME + CONSTS.API_VERSION_SUFFIX,
+  MARKET_API_URL: BASE_URL + CONSTS.MARKET_API_NAME + CONSTS.API_VERSION_SUFFIX,
+  SECURITY_API_URL : BASE_URL + CONSTS.SECURITY_API_NAME + CONSTS.API_VERSION_SUFFIX,
+  DEALS_API_URL: BASE_URL + CONSTS.DEALS_API_NAME + CONSTS.API_VERSION_SUFFIX,
+  DEALS_ETL_API_URL: BASE_URL + CONSTS.DEALS_ETL_API_NAME + CONSTS.API_VERSION_SUFFIX,
+  DOCUMENTATION_API_URL: BASE_URL + CONSTS.PLATFORMDOCS_API_NAME + CONSTS.API_VERSION_SUFFIX,
+  QUANTHUB_API_URL: BASE_URL + CONSTS.QUANTHUB_API_NAME + CONSTS.API_VERSION_SUFFIX,
+  VERSION: require('../../package.json').version,
+
+  ADDIN_URL : `${BASE_URL}/downloads/addin.zip`,
+
+  APP_EMAIL: "platform@cdgcapital.ma",
 
   //the url to the deployed psw
-  WIRIS_PLUGIN_PATH: "http://151.106.35.191/PSW/assets/scripts/plugin.min.js",
-
-
+  WIRIS_PLUGIN_PATH: `${BASE_URL}/PSW/assets/scripts/plugin.min.js`,
 };
 
 

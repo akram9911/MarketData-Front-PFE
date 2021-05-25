@@ -42,6 +42,7 @@ export class Equity implements IModel {
     FormID: number;
     Form: Form;
     IsDematerialized: boolean;
+    DataSourceType : string
     EquityTermSheet: EquityTermSheet;
 }
 

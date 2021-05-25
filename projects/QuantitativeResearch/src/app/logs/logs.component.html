@@ -1,0 +1,313 @@
+<mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+<div class="logs-container">
+  <div class="kpis-container">
+    <div class="row kpis">
+      <div class="col-6">
+        <mat-card>
+          <div
+            class="row justify-content-md-center"
+            *ngIf="chartOptions != null"
+          >
+            <div class="col">
+              <div class="kpi-spinner" *ngIf="loadingChart">
+                <mat-progress-spinner mode="indeterminate" diameter="30" color="primary">
+                </mat-progress-spinner>
+                <p>Gathering data ...</p>
+              </div>
+              <apx-chart
+                *ngIf="chartOptions.series.length > 0"
+                [series]="chartOptions.series"
+                [chart]="chartOptions.chart"
+                [xaxis]="chartOptions.xaxis"
+                [stroke]="chartOptions.stroke"
+                [grid]="chartOptions.grid"
+                [title]="chartOptions.title"
+                [subtitle]="chartOptions.subtitle"
+                [fill]="chartOptions.fill"
+              ></apx-chart>
+            </div>
+          </div>
+        </mat-card>
+      </div>
+      <div class="col-6">
+        <mat-card class="fatal-kpi">
+          <span class="fatal-count">{{fatalCount}}</span>
+          <span class="fatal-subtitle">Fatal errors today</span>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+  <div class="table-container">
+    <div class="actions-banner">
+      <button mat-fab class="add-button" matTooltip="Export" (click)="Export()">
+        <mat-icon>cloud_download</mat-icon>
+      </button>
+    </div>
+    <div class="row table-row">
+      <div class="col">
+        <mat-card>
+          <form
+            [formGroup]="searchForm"
+            (ngSubmit)="search(null)"
+            *ngIf="searchForm != null"
+          >
+            <div class="row">
+              <mat-form-field class="col-8">
+                <mat-select
+                  formControlName="ProjectName"
+                  placeholder="Project Name"
+                >
+                  <mat-option value="" selected>None</mat-option>
+                  <mat-option
+                    *ngFor="let project of projects"
+                    [value]="project"
+                    >{{ project }}</mat-option
+                  >
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field class="col-4">
+                <mat-select formControlName="Level" placeholder="Level">
+                  <mat-option value="" selected>None</mat-option>
+                  <mat-option *ngFor="let level of levels" [value]="level">{{
+                    level
+                  }}</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="row">
+              <mat-form-field class="col-6">
+                <input
+                  matInput
+                  [matDatepicker]="StartDate"
+                  (focus)="StartDate.open()"
+                  name="Start Date"
+                  formControlName="StartDate"
+                  placeholder="Start Date"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="StartDate"
+                ></mat-datepicker-toggle>
+                <mat-datepicker #StartDate></mat-datepicker>
+              </mat-form-field>
+              <mat-form-field class="col-6">
+                <input
+                  matInput
+                  [matDatepicker]="EndDate"
+                  (focus)="EndDate.open()"
+                  name="EndDate"
+                  [min]="searchForm.value.StartDate"
+                  placeholder="EndDate"
+                  formControlName="EndDate"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="EndDate"
+                ></mat-datepicker-toggle>
+                <mat-datepicker
+                  #EndDate
+                  [startAt]="searchForm.value.StartDate"
+                ></mat-datepicker>
+              </mat-form-field>
+            </div>
+            <div class="row">
+              <div class="col-6">
+                <mat-form-field>
+                  <input
+                    type="text"
+                    placeholder="Username"
+                    matInput
+                    formControlName="UserName"
+                  />
+                </mat-form-field>
+              </div>
+              <div class="col-6">
+                <mat-form-field>
+                  <input
+                    type="text"
+                    placeholder="Message"
+                    matInput
+                    formControlName="Message"
+                  />
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="row">
+              <mat-form-field class="col">
+                <mat-label>Tags</mat-label>
+                <mat-chip-list #chipList aria-label="Tag selection">
+                  <mat-chip
+                    *ngFor="let t of tags"
+                    [selectable]="selectable"
+                    [removable]="removable"
+                    (removed)="remove(t)"
+                  >
+                    {{ t }}
+                    <mat-icon matChipRemove *ngIf="removable">cancel</mat-icon>
+                  </mat-chip>
+                  <input
+                    placeholder="New tag..."
+                    #tagInput
+                    [formControl]="tagCtrl"
+                    [matAutocomplete]="auto"
+                    [matChipInputFor]="chipList"
+                    [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                    (matChipInputTokenEnd)="add($event)"
+                  />
+                </mat-chip-list>
+                <mat-autocomplete
+                  #auto="matAutocomplete"
+                  (optionSelected)="selected($event)"
+                >
+                  <mat-option
+                    *ngFor="let t of filteredTags | async"
+                    [value]="t"
+                  >
+                    {{ t }}
+                  </mat-option>
+                </mat-autocomplete>
+              </mat-form-field>
+            </div>
+            <div class="row">
+              <div class="col">
+                <button
+                  mat-flat-button
+                  class="float-right"
+                  color="primary"
+                  type="submit"
+                >
+                  <mat-icon>search</mat-icon> Search
+                </button>
+              </div>
+            </div>
+          </form>
+        </mat-card>
+      </div>
+
+    </div>
+    <div class="row table-row" style="margin-top: 10px!important;">
+      <div class=" col">
+        <mat-table
+          mat-table
+          [dataSource]="listData"
+          class="ptf_table_hover mat-elevation-z8"
+          matSort
+          id="datatable"
+        >
+          <div class="ptf-loading-shade" *ngIf="isLoadingResults">
+            <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+          </div>
+
+          <ng-container matColumnDef="Date">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>
+              Date
+            </mat-header-cell>
+            <mat-cell mat-cell *matCellDef="let element">
+              {{ element.Date | date: "dd/MM/yyyy HH:mm:ss" }}
+            </mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="ProjectName">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>
+              Project
+            </mat-header-cell>
+            <mat-cell mat-cell *matCellDef="let element">
+              {{ element.ProjectName }}
+            </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="Level">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>
+              Level
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+              <mat-chip-list>
+                <mat-chip>
+                  {{ element?.Level }}
+                </mat-chip>
+              </mat-chip-list>
+            </mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="Message">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>
+              Message
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+              <i>{{ element.Message }}</i></mat-cell
+            >
+          </ng-container>
+          <ng-container matColumnDef="Username">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>
+              Username
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+              {{ element.Username }}</mat-cell
+            >
+          </ng-container>
+
+          <ng-container matColumnDef="Operations">
+            <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+            <mat-cell *matCellDef="let element">
+              <div class="desktop-operations">
+                <button
+                  matTooltip="Détails"
+                  mat-icon-button
+                  (click)="Details(element)"
+                >
+                  <mat-icon>dehaze</mat-icon>
+                </button>
+              </div>
+
+              <button
+                mat-icon-button
+                id="responsive-operations"
+                [matMenuTriggerFor]="opmenu"
+                matTooltip="operations"
+              >
+                <mat-menu #opmenu="matMenu">
+                  <button
+                    matTooltip="Détails"
+                    mat-icon-button
+                    (click)="Details(element)"
+                  >
+                    <mat-icon>dehaze</mat-icon>
+                  </button>
+                </mat-menu>
+                <mat-icon>more_vert</mat-icon>
+              </button>
+            </mat-cell>
+          </ng-container>
+          <mat-header-row
+            *matHeaderRowDef="displayedColumns; sticky: true"
+          ></mat-header-row>
+
+          <mat-row
+            *matRowDef="let row; columns: displayedColumns"
+            class="hover-element-row"
+            [ngClass]="{
+              'simulated-row': row.DataSourceType === 'Simulation'
+            }"
+          >
+          </mat-row>
+        </mat-table>
+        <ng-container *ngIf="isEmptyResults">
+          <div class="no-data-info">
+            <br />
+            <mat-icon>info</mat-icon>
+            <h3>No records</h3>
+          </div>
+        </ng-container>
+        <mat-paginator
+          [length]="length"
+          [pageSize]="pageSize"
+          [pageSizeOptions]="pageSizeOptions"
+          (page)="pageEvent = search($event)"
+          showFirstLastButtons
+        ></mat-paginator>
+      </div>
+    </div>
+  </div>
+</div>

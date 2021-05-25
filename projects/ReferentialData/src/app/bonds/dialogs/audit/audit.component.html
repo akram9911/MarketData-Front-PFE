@@ -1,71 +1,78 @@
-<div class="modal-container">
-  <div mat-dialog-title class="form-title">Audit Bond</div>
+<h1 mat-dialog-title>Audit Bond</h1>
 
-  <div class="example-container">
-     <div class="row">
-      <div class="col-4 offset-8">
-          <mat-form-field>
-              <mat-label>Columns To display</mat-label>
-              <mat-select [(ngModel)]="columnsToBeDisplayed" name="columnsToBeDisplayed" multiple>
-                <mat-select-trigger>
-                  {{ columnsToBeDisplayed ? columnsToBeDisplayed[0] : "" }}
-                  <span
-                    *ngIf="columnsToBeDisplayed?.length > 1"
-                    class="example-additional-selection"
-                  >
-                    (+{{ columnsToBeDisplayed.length - 1 }}
-                    {{ columnsToBeDisplayed?.length === 2 ? "other" : "others" }})
-                  </span>
-                </mat-select-trigger>
-                <mat-option *ngFor="let c of COLUMNS" [value]="c">{{c}}</mat-option>
-              </mat-select>
-            </mat-form-field>
-      </div>
-     </div>
-     <mat-table
-     mat-table
-     [dataSource]="dataSource"
-     class="ptf_table_hover mat-elevation-z8"
-     matSort
-   >
-
-     <ng-container [matColumnDef]="c" *ngFor="let c of columnsToBeDisplayed" sticky>
-       <mat-header-cell *matHeaderCellDef mat-sort-header>
-         {{ c }}
-       </mat-header-cell>
-       <mat-cell *matCellDef="let element">
-
-         <span *ngIf="isDate(element[c])"  matTooltip='{{element[c] | date: "dd/MM/yyyy HH:mm:ss"}}'>{{
-           element[c] | date: "dd/MM/yyyy HH:mm:ss"
-         }}</span>
-         <span *ngIf="!isDate(element[c])" matTooltip='{{element[c]}}'>{{ element[c] }}</span>
-       </mat-cell>
-     </ng-container>
-
-     <ng-container matColumnDef="Operations">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Operations
-        </mat-header-cell>
-        <mat-cell *matCellDef="let element">
-            <button matTooltip="Restore" mat-icon-button (click)="Restore(element)">
-                <mat-icon>restore</mat-icon>
-              </button>
-        </mat-cell>
-      </ng-container>
-
-
-     <mat-header-row *matHeaderRowDef="displayedColumns()"></mat-header-row>
-     <mat-row
-       *matRowDef="let row; columns: displayedColumns()"
-       class="hover-element-row"
-     >
-     </mat-row>
-   </mat-table>
-
-    <mat-paginator
-      [pageSizeOptions]="[5, 10, 25, 100]"
-      [pageSize]="10"
-      showFirstLastButtons
-    ></mat-paginator>
+<div class="container-fluid" mat-dialog-content>
+  <div class="row">
+    <div class="col-4 offset-8">
+      <mat-form-field>
+        <mat-label>Columns To display</mat-label>
+        <mat-select
+          [(ngModel)]="columnsToBeDisplayed"
+          name="columnsToBeDisplayed"
+          multiple
+        >
+          <mat-select-trigger>
+            {{ columnsToBeDisplayed ? columnsToBeDisplayed[0] : "" }}
+            <span
+              *ngIf="columnsToBeDisplayed?.length > 1"
+              class="example-additional-selection"
+            >
+              (+{{ columnsToBeDisplayed.length - 1 }}
+              {{ columnsToBeDisplayed?.length === 2 ? "other" : "others" }})
+            </span>
+          </mat-select-trigger>
+          <mat-option *ngFor="let c of COLUMNS" [value]="c">{{ c }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
   </div>
+  <mat-table
+    mat-table
+    [dataSource]="dataSource"
+    class="ptf_table_hover"
+    matSort
+  >
+    <ng-container
+      [matColumnDef]="c"
+      *ngFor="let c of columnsToBeDisplayed"
+      sticky
+    >
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        {{ c }}
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        <span
+          *ngIf="isDate(element[c])"
+          matTooltip="{{ element[c] | date: 'dd/MM/yyyy HH:mm:ss' }}"
+          >{{ element[c] | date: "dd/MM/yyyy HH:mm:ss" }}</span
+        >
+        <span *ngIf="!isDate(element[c])" matTooltip="{{ element[c] }}">{{
+          element[c]
+        }}</span>
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="Operations">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Operations
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        <button matTooltip="Restore" mat-icon-button (click)="Restore(element)">
+          <mat-icon>restore</mat-icon>
+        </button>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns()"></mat-header-row>
+    <mat-row
+      *matRowDef="let row; columns: displayedColumns()"
+      class="hover-element-row"
+    >
+    </mat-row>
+  </mat-table>
+
+  <mat-paginator
+    [pageSizeOptions]="[5, 10, 25, 100]"
+    [pageSize]="10"
+    showFirstLastButtons
+  ></mat-paginator>
 </div>

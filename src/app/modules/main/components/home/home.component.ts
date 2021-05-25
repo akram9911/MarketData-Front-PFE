@@ -5,6 +5,9 @@ import { LocalUser } from "src/app/auth/models/user.model";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { environment } from "src/environments/environment";
+import { UrlRedirectionService } from "src/app/core/services/url-redirection.service";
+
+declare const ParticleNetwork: any;
 
 @Component({
   selector: "app-home",
@@ -12,12 +15,12 @@ import { environment } from "src/environments/environment";
   styleUrls: ["./home.component.scss"],
 })
 export class HomeComponent implements OnInit {
-  images = [944, 1011, 984].map((n) => `https://picsum.photos/id/${n}/900/500`);
 
   currentUser: LocalUser;
   constructor(
     private _sss: SidebarStateService,
-    private authService: AuthenticationService
+    private authService: AuthenticationService,
+    public _url: UrlRedirectionService
   ) {}
 
   ngOnInit() {
@@ -26,8 +29,22 @@ export class HomeComponent implements OnInit {
       this.currentUser = res;
     });
 
-    this.circularSlideJqueryCode();
+    var canvasDiv = document.getElementById("particle-canvas");
+    var options = {
+      particleColor: "#fff",
+      background: "assets/imgs/backgrounds/bg.png",
+      interactive: true,
+      speed: "medium",
+      density: "high",
+    };
+    var particleCanvas = new ParticleNetwork(canvasDiv, options);
   }
+
+  downloadAddin() {
+    this._url.GoWithToken(environment.ADDIN_URL, false);
+  }
+
+
 
   circularSlideJqueryCode(): void {
     let i = 2;
@@ -49,9 +66,6 @@ export class HomeComponent implements OnInit {
         var y = Math.round(
           height / 2 + radius * Math.sin(angle) - $(this).height() / 2
         );
-        if (window.console) {
-          console.log($(this).text(), x, y);
-        }
 
         $(this).css({
           left: x + "px",
@@ -62,7 +76,6 @@ export class HomeComponent implements OnInit {
 
       $(".itemDot").click(function () {
         var dataTab = $(this).data("tab");
-        console.log(dataTab);
         $(".itemDot").removeClass("active");
         $(this).addClass("active");
         $(".CirItem").removeClass("active");

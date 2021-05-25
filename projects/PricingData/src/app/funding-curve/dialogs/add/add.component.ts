@@ -14,7 +14,7 @@ import {
   FundingCurveJPY,
   FundingCurveAED
 } from "../../models/fundingcurve";
-import { Currency, CurrencyMap } from "src/app/core/models/enums/currency.enum";
+import { Currency, CurrencyMap } from "../../../common/enums/currency.enum";
 
 @Component({
   selector: "app-add",

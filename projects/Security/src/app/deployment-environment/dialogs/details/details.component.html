@@ -1,0 +1,17 @@
+<h1 mat-dialog-title>{{ config?.Name }}</h1>
+<div class="container-fluid" mat-dialog-content>
+  Environment ShortName : <b>{{ config?.ShortName }}</b>
+
+  <h4>Endpoints</h4>
+
+  <table class="table table-stripped">
+    <tbody>
+      <tr *ngFor="let e of config?.PlatformEnvironmentEndPoints">
+        <td>{{ e?.Project.Name }}</td>
+        <td>
+          <i>{{ e?.UrlEndPoint }}</i>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

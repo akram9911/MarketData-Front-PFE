@@ -5,13 +5,13 @@
   *ngIf="isLoadingResults"
 ></mat-progress-bar>
   <div class="header-area">
-    <h3>Referential Data Dashboard</h3>
+    <h3 i18n>Referential Data Dashboard</h3>
     <div class="row kpis">
       <div class="col-4">
         <mat-card>
           <mat-card-header>
             <mat-card-title>{{ bondCount }}</mat-card-title>
-            <mat-card-subtitle>Obligations</mat-card-subtitle>
+            <mat-card-subtitle i18n>Bonds</mat-card-subtitle>
             <div class="icon-wrapper">
               <mat-icon>folder</mat-icon>
             </div>
@@ -22,7 +22,7 @@
         <mat-card>
           <mat-card-header>
             <mat-card-title>{{ equityCount }}</mat-card-title>
-            <mat-card-subtitle>Actions</mat-card-subtitle>
+            <mat-card-subtitle i18n>Equities</mat-card-subtitle>
             <div class="icon-wrapper">
               <mat-icon>attach_money</mat-icon>
             </div>
@@ -33,7 +33,7 @@
         <mat-card>
           <mat-card-header>
             <mat-card-title>{{ ostCount }}</mat-card-title>
-            <mat-card-subtitle>Opérations sur Titres</mat-card-subtitle>
+            <mat-card-subtitle i18n>Corporate Actions</mat-card-subtitle>
             <div class="icon-wrapper">
               <mat-icon>visibility</mat-icon>
             </div>
@@ -150,7 +150,7 @@
   <div class="row content-area">
     <div class="col-12">
       <h3 class="lead">
-        <mat-icon>folder</mat-icon> Dernières Obligations crées
+        <mat-icon>folder</mat-icon> <span i18n>Latest bonds created</span>
       </h3>
       <mat-table
         mat-table
@@ -260,7 +260,7 @@
   <div class="row content">
     <div class="col-12">
       <h3 class="lead">
-        <mat-icon>attach_money</mat-icon> Dernières Actions crées
+        <mat-icon>attach_money</mat-icon> <span i18n>Latest equities created</span>
       </h3>
       <mat-table
         mat-table

@@ -12,7 +12,7 @@ import { EntityService } from '../../services/entity.service';
   styleUrls: ['./delete.component.scss']
 })
 export class DeleteComponent implements OnInit {
-
+  errors
   _entityService : EntityService<BasicModel>
   constructor(
     public dialogRef: MatDialogRef<DeleteComponent>,
@@ -27,7 +27,7 @@ export class DeleteComponent implements OnInit {
     this._entityService.Delete(this.data.element.ID).subscribe(res=> {
       this.dialogRef.close(1)
     }, err => {
-      this.dialogRef.close(-1)
+      this.errors = err
     })
   }
 

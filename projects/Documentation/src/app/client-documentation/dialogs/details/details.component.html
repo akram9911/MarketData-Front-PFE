@@ -1,47 +1,105 @@
 <mat-spinner *ngIf="document == null" style="margin: 10px auto;"> </mat-spinner>
-
-<div *ngIf="document != null">
-  <div mat-dialog-title>
-    <h1>
-      <button mat-icon-button [matMenuTriggerFor]="documentActions" class="actions-menu"><mat-icon>more_vert</mat-icon></button>
+<mat-toolbar class="head-banner fixHightHeader">
+  <h3>Details Document</h3>
+  <span class="spacer"></span>
+</mat-toolbar>
+<div *ngIf="document != null" class="mat-elevation-z8 table-area">
+  <mat-toolbar class="fixHightHeader">
+    <h1 >
+      <button mat-icon-button *ngIf="isAdmin" [matMenuTriggerFor]="documentActions" class="actions-menu">
+        <mat-icon>more_vert</mat-icon>
+      </button>
       <mat-menu #documentActions="matMenu">
-        <button mat-menu-item (click)="Edit()"><mat-icon>edit</mat-icon> Edit</button>
-        <button mat-menu-item (click)="Delete()"><mat-icon>delete</mat-icon> Delete</button>
+        <button mat-menu-item (click)="Edit()">
+          <mat-icon>edit</mat-icon> Edit
+        </button>
+        <button mat-menu-item (click)="Delete()">
+          <mat-icon>delete</mat-icon> Delete
+        </button>
       </mat-menu>
-      {{ document?.Title }}
+      {{ documentTitle }}
     </h1>
-
-    <button mat-button class="close-button" (click)="onNoClick()">
-      <mat-icon>close</mat-icon>
-    </button>
-  </div>
+    <span class="spacer"></span>
+  </mat-toolbar>
   <mat-divider></mat-divider>
   <br />
-  <div class="container-fluid content" mat-dialog-content>
+  <div class="container-fluid content" >
     <div class="row">
-      <div class="col-2 summary">
-        <app-documentation-summary
-          [category]="document?.CategoryID"
-          (titleClick)="getItem($event)"
-        ></app-documentation-summary>
-      </div>
-      <div class="col">
-        <div
-          [appMath]="selectedContent"
-          class="content"
-          *ngIf="selectedContent != null"
-        ></div>
-
-        <p *ngIf="document?.Tags.length > 0">
-          Tags :
-          <button
-            mat-stroked-button
-            *ngFor="let tag of document.Tags"
-            class="tag"
-          >
-            <mat-icon>local_offer</mat-icon> {{ tag.Name }}
-          </button>
-        </p>
+      <div class="col-12">
+        <mat-spinner *ngIf="editorLoading" class="editor-spinner"></mat-spinner>
+        <form [formGroup]="detailstForm"
+          (ngSubmit)="restoreVersion(documentContentByVersion.Id, documentContentByVersion)" id="detailstForm">
+          <div class="row">
+            <div [ngClass]="{'col-12': document && document.ParentID == null, 'col-8': document && document.ParentID != null }">
+              <editor initialValue="" apiKey="aq7s5al5wxcbalrk2cdculydoxl1k5utjws0ouoaxxhzlwl9" [init]="tinyConfig"
+                (onInit)="editorLoading = false" formControlName="content"
+                *ngIf="currentContent && currentContent != null ">
+              </editor>
+              <br/>
+              <div *ngIf="document && document.ParentID">
+                <p *ngIf="tags && tags?.length > 0">
+                  Tags :
+                  <button type="button" mat-stroked-button *ngFor="let tag of tags" class="tag">
+                    <mat-icon>local_offer</mat-icon> {{ tag.Name }}
+                  </button>
+                </p>
+                <div class="col-12 labelDisposition">
+                  <div class="col-4">
+                    <p><u> Current Version</u><b> : {{currentVersion}} </b></p></div>
+                  <div class="col-4">
+                    <p><u>Created By</u><b> : {{document.CreatedBy}}</b></p></div>
+                  <div class="col-4">
+                    <p><u>Last updated by</u><b> : {{document.ModifiedBy}}</b> </p></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-4" *ngIf="document && document.ParentID">
+              <mat-form-field color="primary" appearance="outline" class="elementPositioUp">
+                <mat-label>Select document version :</mat-label>
+                <mat-select>
+                  <mat-option *ngFor="let item of versiontList" [value]="item.Id" (click)="getBy(document.Id,item.Id)">
+                    {{ item.Name }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+              <div class="" *ngIf="documentContentByVersion && documentContentByVersion != null ">
+                <div class="">
+                  <editor initialValue="" apiKey="aq7s5al5wxcbalrk2cdculydoxl1k5utjws0ouoaxxhzlwl9" [init]="tinyConfig"
+                    (onInit)="editorLoading = false" formControlName="selectedContent">
+                  </editor>
+                </div>
+                <div *ngIf="isAdmin" class="restoreVersionButton">
+                  <button class="buttonBgColor" mat-flat-button cdkFocusInitial form="detailstForm" type="submit">
+                    Restore this version
+                  </button>
+                </div>
+                <br />
+                <mat-divider></mat-divider>
+                <br />
+                <div class="attachmentNames"
+                  *ngIf="documentContentByVersion.Attachments && documentContentByVersion.Attachments.length > 0">
+                  <div *ngFor="let item of documentContentByVersion.Attachments">
+                    <p class="attachment" (click)="downloandAttachment(item)" mat-stroked-button>{{item.Name}}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <mat-divider></mat-divider>
+          <br />
+          <div class="row">
+            <div class="col-8 attachmentNames" *ngIf="currentAttachments && currentAttachments?.length > 0">
+              <div class="" *ngFor="let item of currentAttachments">
+                <p class="attachment" (click)="downloandAttachment(item)" mat-stroked-button>
+                  <mat-icon> attach_file</mat-icon>
+                  {{item.Name}}
+                </p>
+              </div>
+            </div>
+            <div class="col-4">
+            </div>
+          </div>
+        </form>
       </div>
     </div>
   </div>

@@ -94,6 +94,7 @@ import {
 import { BasicModel } from "../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-edit",
@@ -170,7 +171,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: Bond,
     private _bondService: BondService,
     private _bondOptionservice: BondOptionService,
     private _bondCOptionService: BondConvertibilityOptionService,
@@ -932,7 +933,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           }
         });
       }
-      /*This is cheating : the Bond options, convertibility and cashflows could be all empty at some point,
+      /*the Bond options, convertibility and cashflows could be all empty at some point,
       and forkjoin needs at least on obesrvable to execute, so we add this empty obervable
       to garantee that we will have at least one observable to execute .*/
       obs.push(of(1));
@@ -943,7 +944,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
             this._bondService.Edit(this.editedBond.ID, bond).subscribe(
               (res) => {
                 this.validationResponse = res;
-                this.dialogRef.close(1);
+                this.dialogRef.close({
+                  status  : DialogResponseStatus.Success
+                } as DialogResponse);
               },
               (err) => {
                 this.errors = err;

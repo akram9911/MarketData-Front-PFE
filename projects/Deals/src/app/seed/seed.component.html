@@ -1,0 +1,72 @@
+<div class="jumbotron">
+  <h1 class="display-4">Mock Deals Data</h1>
+  <p class="lead">
+    Serves as a seed ETL for Deals Data.<br />
+  </p>
+  <hr class="my-4" />
+  <div class="features">
+    <div class="row" style="margin-bottom: 30px">
+      <div
+        class="col-3 feature"
+        style="text-align: center"
+        (click)="SeedDialog('Bonds', 1)"
+      >
+        <mat-icon style="font-size: 50px">folder</mat-icon>
+        <h4>Seed Bonds</h4>
+      </div>
+      <div
+        class="col-3 feature"
+        style="text-align: center"
+        (click)="SeedDialog('Equities', 2)"
+      >
+        <mat-icon style="font-size: 50px">folder_special</mat-icon>
+        <h4>Seed Equities</h4>
+      </div>
+      <div
+        class="col-3 feature"
+        style="text-align: center"
+        (click)="SeedDialog('FxSpots', 3)"
+      >
+      <mat-icon style="font-size: 50px">attach_money</mat-icon>
+
+        <h4>Seed Fx Spots</h4>
+      </div>
+      <div
+        class="col-3 feature"
+        style="text-align: center"
+        (click)="SeedDialog('FxForwards', 4)"
+      >
+        <mat-icon style="font-size: 50px">trending_up</mat-icon>
+        <h4>Seed Fx Forwards</h4>
+      </div>
+
+
+    </div>
+    <div class="row">
+      <div
+        class="col-3 feature"
+        style="text-align: center"
+        (click)="SeedDialog('Swaps', 5)"
+      >
+      <mat-icon style="font-size: 50px">repeat</mat-icon>
+      <h4>Seed Swaps</h4>
+      </div>
+      <div
+        class="col-3 feature"
+        style="text-align: center"
+        (click)="SeedDialog('Repos', 6)"
+      >
+        <mat-icon style="font-size: 50px">request_quote</mat-icon>
+        <h4>Seed Repos</h4>
+      </div>
+      <div
+        class="col-3 feature"
+        style="text-align: center"
+        (click)="SeedDialog('Iam', 7)"
+      >
+        <mat-icon style="font-size: 50px">apartment</mat-icon>
+        <h4>Seed Interbank</h4>
+      </div>
+    </div>
+  </div>
+</div>

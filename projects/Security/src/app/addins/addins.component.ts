@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { ExportType } from 'mat-table-exporter';
 import { Addin } from './models/addin.model';
 import { AddinService } from './services/addin.service';
 import { Title } from '@angular/platform-browser';
@@ -16,9 +15,6 @@ import { MatTableDataSource } from '@angular/material/table';
   styleUrls: ['./addins.component.scss']
 })
 export class AddinsComponent implements OnInit {
-
-  exportTypes = ExportType
-
   //Data Table Props
   listData: MatTableDataSource<Addin>;
   isLoadingResults: boolean = true;
@@ -55,7 +51,7 @@ export class AddinsComponent implements OnInit {
         this.isLoadingResults = false;
       },
       err => {
-        this.listData = new MatTableDataSource([]);
+        this.listData.data = [];
         this.isEmptyResults = true;
         this.isLoadingResults = false;
       }

@@ -2,11 +2,15 @@ import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { BAMCurveService } from "../../services/bamcurve.service";
 import { BAMCurve } from "../../models/bamcurve.model";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-add",
   templateUrl: "./add.component.html",
-  styleUrls: ["./add.component.scss"]
+  styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
   //the new model to be added
@@ -23,16 +27,22 @@ export class AddComponent implements OnInit {
   }
 
   onNoClick() {
-    this.dialogRef.close();
+    this.dialogRef.close({
+      status: DialogResponseStatus.Cancel,
+    } as DialogResponse);
   }
 
   submit() {
     this._bcService.Add(this.bc).subscribe(
-      res => {
-        this.dialogRef.close(1);
+      (res) => {
+        this.dialogRef.close({
+          status: DialogResponseStatus.Success,
+        } as DialogResponse);
       },
-      err => {
-        this.dialogRef.close(0);
+      (err) => {
+        this.dialogRef.close({
+          status: DialogResponseStatus.Error,
+        } as DialogResponse);
       }
     );
   }

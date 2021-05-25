@@ -1,39 +1,35 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { ExportType } from "mat-table-exporter";
+import { MatTableDataSource } from "@angular/material/table";
+import { MatDialog } from "@angular/material/dialog";
+import { MatPaginator, PageEvent } from "@angular/material/paginator";
 import { SecurityClaim } from "./models/security-claim.model";
 import { SecurityClaimService } from "./services/security-claim.service";
 import { Title } from "@angular/platform-browser";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import {
   ClaimProjectService,
   ClaimAreaService,
-  ClaimOperationService
+  ClaimOperationService,
 } from "../claims/services/claim.service";
 import {
   ClaimOperation,
   ClaimProject,
-  ClaimArea
+  ClaimArea,
 } from "../claims/models/claim.model";
-import { merge, forkJoin, of } from 'rxjs';
-import { AddComponent } from './dialogs/add/add.component';
-import { EditComponent } from './dialogs/edit/edit.component';
-import { DeleteComponent } from './dialogs/delete/delete.component';
-import { HttpHeaders } from '@angular/common/http';
-import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
-import { DataComponent } from './dialogs/data/data.component';
-import { MatDialog } from '@angular/material/dialog';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { AddComponent } from "./dialogs/add/add.component";
+import { EditComponent } from "./dialogs/edit/edit.component";
+import { DeleteComponent } from "./dialogs/delete/delete.component";
+import { HttpHeaders } from "@angular/common/http";
+import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
+import { DataComponent } from "./dialogs/data/data.component";
+import { MatSort } from "@angular/material/sort";
 
 @Component({
   selector: "app-security-claims",
   templateUrl: "./security-claims.component.html",
-  styleUrls: ["./security-claims.component.scss"]
+  styleUrls: ["./security-claims.component.scss"],
 })
 export class SecurityClaimsComponent implements OnInit {
-  exportTypes = ExportType;
-
   //Data Table Props
   listData: MatTableDataSource<SecurityClaim>;
   isLoadingResults: boolean = true;
@@ -44,7 +40,7 @@ export class SecurityClaimsComponent implements OnInit {
     "Area",
     "Operation",
     "Datas",
-    "Operations"
+    "Operations",
   ];
 
   expanded: boolean = false;
@@ -52,7 +48,6 @@ export class SecurityClaimsComponent implements OnInit {
   operations: ClaimOperation[] = [];
   projects: ClaimProject[] = [];
   areas: ClaimArea[] = [];
-
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
@@ -74,29 +69,26 @@ export class SecurityClaimsComponent implements OnInit {
   ngOnInit() {
     this._sss.setIsNavDisabled(false);
     this.titleService.setTitle("CDG Capital - Security Claims");
-    this.getPagedList(null)
-
+    this.getPagedList(null);
   }
-
-
 
   getPagedList(event?: PageEvent) {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
     }
-    this._scService
-    .GetPagedList(this.pageIndex(), this.pageSize)
-    .subscribe(
-      res => {
+    this._scService.GetPagedList(this.pageIndex(), this.pageSize).subscribe(
+      (res) => {
         this.isEmptyResults = false;
-        this.listData = new MatTableDataSource<SecurityClaim>(res.body.sort((a,b) => a.Id > b.Id ? 1 : -1));
+        this.listData = new MatTableDataSource<SecurityClaim>(
+          res.body.sort((a, b) => (a.Id > b.Id ? 1 : -1))
+        );
         this.listData.sort = this.sort;
         this.isLoadingResults = false;
         this.updateLength(res.headers);
       },
-      err => {
-        this.listData = new MatTableDataSource([]);
+      (err) => {
+        this.listData.data = [];
         this.isEmptyResults = true;
         this.isLoadingResults = false;
       }
@@ -104,7 +96,7 @@ export class SecurityClaimsComponent implements OnInit {
     return event;
   }
 
-   /**
+  /**
    * update the count of the total list (for pagination usage)
    * @param headers
    */
@@ -112,10 +104,9 @@ export class SecurityClaimsComponent implements OnInit {
     if (headers.has("X-Total-Count-Found")) {
       this.length = Number(headers.get("X-Total-Count-Found"));
     } else {
-      this._scService.GetAll().subscribe(data => {
+      this._scService.GetAll().subscribe((data) => {
         this.length = data.length;
       });
-
     }
   }
 
@@ -153,11 +144,11 @@ export class SecurityClaimsComponent implements OnInit {
   Edit(element: SecurityClaim) {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
-        element : element
+        element: element,
       },
-      width: "40%"
+      width: "40%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
       }
@@ -167,43 +158,41 @@ export class SecurityClaimsComponent implements OnInit {
   Delete(element: SecurityClaim) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element : element
+        element: element,
       },
-      width: "40%"
+      width: "40%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getPagedList(null);
-      }else if(result == -1){
-        console.log("Datas couldn't be deleted !")
+      } else if (result == -1) {
+        console.log("Datas couldn't be deleted !");
       }
     });
   }
 
   Add() {
-      const dialogRef = this.dialog.open(AddComponent, {
-       data: {
-       },
-       width: "40%"
-     });
-     dialogRef.afterClosed().subscribe(result => {
-       if (result === 1) {
-         this.getPagedList(null);
-       }
-     });
+    const dialogRef = this.dialog.open(AddComponent, {
+      data: {},
+      width: "40%",
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result === 1) {
+        this.getPagedList(null);
+      }
+    });
   }
 
   Data() {
     const dialogRef = this.dialog.open(DataComponent, {
-     data: {
-     },
-     width: "60%",
-     height : "70%"
-   });
-   dialogRef.afterClosed().subscribe(result => {
-     if (result === 1) {
-       this.getPagedList(null);
-     }
-   });
-}
+      data: {},
+      width: "60%",
+      height: "70%",
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result === 1) {
+        this.getPagedList(null);
+      }
+    });
+  }
 }

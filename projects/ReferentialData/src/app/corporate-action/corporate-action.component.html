@@ -1,9 +1,16 @@
 <div>
   <mat-progress-bar
-  mode="indeterminate"
-  color="primary"
-  *ngIf="isLoadingResults"
-></mat-progress-bar>
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <div class="download-spinner" *ngIf="downloadLoading">
+    <mat-progress-spinner
+      mode="indeterminate"
+      color="primary"
+    ></mat-progress-spinner>
+    <b>Download in progress ...</b>
+  </div>
   <mat-toolbar class="head-banner-controls">
     <h3>{{ title }}</h3>
     <span class="spacer"></span>
@@ -22,23 +29,12 @@
     <button
       mat-fab
       class="add-button"
-      [matMenuTriggerFor]="menu"
-      matTooltip="Export"
+      matTooltip="Refresh"
+      (click)="pagination(null)"
     >
-      <mat-menu #menu="matMenu">
-        <button
-          mat-menu-item
-          (click)="exporter.exportTable(exportTypes.XLSX, { fileName: 'OST' })"
-        >
-          <i class="fa fa-file-excel"></i> Excel
-        </button>
-        <button
-          mat-menu-item
-          (click)="exporter.exportTable(exportTypes.CSV, { fileName: 'OST' })"
-        >
-          <i class="fa fa-file-csv"></i> CSV
-        </button>
-      </mat-menu>
+      <mat-icon>refresh</mat-icon></button
+    >&nbsp;
+    <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
@@ -146,13 +142,15 @@
             (focus)="EndRecordDate.open()"
             placeholder="Record Date Fin"
             name="EndRecordDate"
+            [min]="searchCriteria.StartRecordDate"
             [(ngModel)]="searchCriteria.EndRecordDate"
           />
           <mat-datepicker-toggle
             matSuffix
             [for]="EndRecordDate"
           ></mat-datepicker-toggle>
-          <mat-datepicker #EndRecordDate></mat-datepicker>
+          <mat-datepicker #EndRecordDate [startAt]="searchCriteria.StartRecordDate"
+          ></mat-datepicker>
         </mat-form-field>
       </div>
       <div class="row">
@@ -178,13 +176,14 @@
             (focus)="EndExDate.open()"
             placeholder="Ex Date Fin"
             name="EndExDate"
+            [min]="searchCriteria.StartExDate"
             [(ngModel)]="searchCriteria.EndExDate"
           />
           <mat-datepicker-toggle
             matSuffix
             [for]="EndExDate"
           ></mat-datepicker-toggle>
-          <mat-datepicker #EndExDate></mat-datepicker>
+          <mat-datepicker #EndExDate [startAt]="searchCriteria.StartExDate"></mat-datepicker>
         </mat-form-field>
       </div>
       <div class="row">
@@ -210,16 +209,17 @@
             (focus)="EndPaymentDate.open()"
             placeholder="Date Paiement Fin"
             name="EndPaymentDate"
+            [min]="searchCriteria.StartPaymentDate"
             [(ngModel)]="searchCriteria.EndPaymentDate"
           />
           <mat-datepicker-toggle
             matSuffix
             [for]="EndPaymentDate"
           ></mat-datepicker-toggle>
-          <mat-datepicker #EndPaymentDate></mat-datepicker>
+          <mat-datepicker #EndPaymentDate [startAt]="searchCriteria.StartPaymentDate"></mat-datepicker>
         </mat-form-field>
       </div>
-      <div class="row ">
+      <div class="row">
         <div class="col">
           <button
             mat-flat-button
@@ -237,18 +237,15 @@
   <div class="mat-elevation-z8 table-area">
     <mat-table
       mat-table
-      matTableExporter
       [dataSource]="listData"
       class="ptf_table_hover"
-      #exporter="matTableExporter"
-      hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
       matSort
     >
       <div class="ptf-loading-shade" *ngIf="isLoadingResults">
         <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
       </div>
 
-      <ng-container matColumnDef="SwiftCode">
+      <ng-container matColumnDef="SwiftCode.ShortName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Swift Code
         </mat-header-cell>
@@ -258,7 +255,7 @@
           </div>
         </mat-cell>
       </ng-container>
-      <ng-container matColumnDef="CorporateActionType">
+      <ng-container matColumnDef="CorpActionType.ShortName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Type OST
         </mat-header-cell>
@@ -267,7 +264,7 @@
         </mat-cell>
       </ng-container>
 
-      <ng-container matColumnDef="Currency">
+      <ng-container matColumnDef="Currency.ShortName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Currency
         </mat-header-cell>
@@ -285,7 +282,7 @@
           </mat-chip-list>
         </mat-cell>
       </ng-container>
-      <ng-container matColumnDef="ISIN">
+      <ng-container matColumnDef="UnderlyingSecurityIsin">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           ISIN
         </mat-header-cell>
@@ -399,11 +396,14 @@
           </button>
         </mat-cell>
       </ng-container>
-      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
 
       <mat-row
         *matRowDef="let row; columns: displayedColumns"
         class="hover-element-row"
+        [ngClass]="{ 'simulated-row': row.DataSourceType === 'Simulation' }"
       >
       </mat-row>
     </mat-table>
@@ -418,7 +418,7 @@
       [length]="length"
       [pageSize]="pageSize"
       [pageSizeOptions]="pageSizeOptions"
-      (page)="pageEvent = getPagedList($event)"
+      (page)="pagination($event)"
       showFirstLastButtons
     ></mat-paginator>
   </div>

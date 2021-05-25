@@ -20,23 +20,9 @@
       <button
         mat-fab
         class="add-button"
-        [matMenuTriggerFor]="menu"
         matTooltip="Export"
       >
-        <mat-menu #menu="matMenu">
-          <button
-            mat-menu-item
-            (click)="exporter.exportTable(exportTypes.XLSX, { fileName: 'Attachments' })"
-          >
-            <i class="fa fa-file-excel"></i> Excel
-          </button>
-          <button
-            mat-menu-item
-            (click)="exporter.exportTable(exportTypes.CSV, { fileName: 'Attachments' })"
-          >
-            <i class="fa fa-file-csv"></i> CSV
-          </button>
-        </mat-menu>
+
         <mat-icon>cloud_download</mat-icon>
       </button>
       &nbsp;
@@ -59,11 +45,8 @@
     <div class="mat-elevation-z8 table-area">
       <mat-table
         mat-table
-        matTableExporter
         [dataSource]="listData"
         class="ptf_table_hover"
-        #exporter="matTableExporter"
-        hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
         matSort
       >
         <div class="ptf-loading-shade" *ngIf="isLoadingResults">
@@ -87,7 +70,7 @@
               {{ element?.Descriptive || "-" }}
             </mat-cell>
           </ng-container>
-          <ng-container matColumnDef="Request ID">
+          <ng-container matColumnDef="RequestID">
             <mat-header-cell *matHeaderCellDef mat-sort-header>
             Request ID
             </mat-header-cell>
@@ -95,7 +78,7 @@
               {{ element?.RequestID || "-" }}
             </mat-cell>
           </ng-container>
-          <ng-container matColumnDef="Response ID">
+          <ng-container matColumnDef="ResponseID">
             <mat-header-cell *matHeaderCellDef mat-sort-header>
                 Response ID
             </mat-header-cell>
@@ -107,7 +90,12 @@
         <ng-container matColumnDef="Operations">
           <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
           <mat-cell *matCellDef="let element">
-
+            <button
+            matTooltip="Download"
+            mat-icon-button
+          >
+            <mat-icon>cloud_download</mat-icon>
+          </button>
           </mat-cell>
         </ng-container>
         <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
@@ -129,7 +117,7 @@
         [length]="length"
         [pageSize]="pageSize"
         [pageSizeOptions]="pageSizeOptions"
-        (page)="pageEvent = getList()"
+        (page)="pageEvent = getPagedList()"
         showFirstLastButtons
       ></mat-paginator>
     </div>

@@ -20,33 +20,19 @@
     </button>
     &nbsp;
     <button
+    mat-fab
+    class="add-button"
+    matTooltip="Refresh"
+    (click)="pagination(null)"
+  >
+    <mat-icon>refresh</mat-icon>
+  </button>&nbsp;
+    <button
       mat-fab
       class="add-button"
-      [matMenuTriggerFor]="menu"
       matTooltip="Export"
+      (click)="Export()"
     >
-      <mat-menu #menu="matMenu">
-        <button
-          mat-menu-item
-          (click)="
-            exporter.exportTable(exportTypes.XLSX, {
-              fileName: 'default_values'
-            })
-          "
-        >
-          <i class="fa fa-file-excel"></i> Excel
-        </button>
-        <button
-          mat-menu-item
-          (click)="
-            exporter.exportTable(exportTypes.CSV, {
-              fileName: 'default_values'
-            })
-          "
-        >
-          <i class="fa fa-file-csv"></i> CSV
-        </button>
-      </mat-menu>
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
@@ -64,18 +50,15 @@
   <div class="mat-elevation-z8 table-area">
     <mat-table
       mat-table
-      matTableExporter
       [dataSource]="listData"
       class="ptf_table_hover"
-      #exporter="matTableExporter"
-      hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
       matSort
     >
       <div class="ptf-loading-shade" *ngIf="isLoadingResults">
         <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
       </div>
 
-      <ng-container matColumnDef="Table">
+      <ng-container matColumnDef="Tables">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Table
         </mat-header-cell>
@@ -86,7 +69,7 @@
         </mat-cell>
       </ng-container>
 
-      <ng-container matColumnDef="Navfield">
+      <ng-container matColumnDef="Navfields">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Propriété Navigation
         </mat-header-cell>

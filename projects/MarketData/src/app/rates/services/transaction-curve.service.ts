@@ -8,14 +8,14 @@ import { Observable } from "rxjs";
 import * as Routes from "../../helpers/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { CurveSearchCriteria } from "../models/search/curve-criteria.model";
-
+import { EnvService } from "src/app/core/services/settings/env.service";
 @Injectable({
   providedIn: "root",
 })
 export class TransactionCurveService extends ApiService<TransactionCurve> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
-    this.api_url = environment.MARKET_API_URL;
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
+    super.loadApiUrlDynamically('marketdata');
   }
 
   public GetPagedList(
@@ -96,6 +96,30 @@ export class TransactionCurveService extends ApiService<TransactionCurve> {
         )}&createdOnEnd=${this.formatDate(
           createdOnEnd
         )}&pageNo=${pageNo}&pageSize=${pageSize}`
+    );
+  }
+
+  public SearchDownload(obj: any, filename: string) {
+    return super.download(
+      Routes.api_transaction_curve_prefix + "Download",
+      filename,
+      obj
+    );
+  }
+
+  public GetFirstCreatedDownload(obj: any, filename: string) {
+    return super.download(
+      Routes.api_transaction_curve_prefix + "FirstCreatedOnDownload",
+      filename,
+      obj
+    );
+  }
+
+  public GetLastCreatedDownload(obj: any, filename: string) {
+    return super.download(
+      Routes.api_transaction_curve_prefix + "LastCreatedOnDownload",
+      filename,
+      obj
     );
   }
 }

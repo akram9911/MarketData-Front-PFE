@@ -8,14 +8,15 @@ import { MajorStats } from "../models/major.stats.model";
 import * as Routes from "../../common/routes";
 import { Contributor } from '../models/contributor.model';
 import { ContributorDto } from '../models/contributor-dto.model';
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class GeneralInfoService extends ApiService<any> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
-    this.api_url = environment.REFERENTIAL_API_URL;
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
+    super.loadApiUrlDynamically('referential');
   }
 
   GetMajorStats(): Observable<MajorStats> {

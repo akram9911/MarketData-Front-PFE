@@ -1,17 +1,18 @@
 export class fxforwardCriteria {
     TradeDateStart: string
-    TradeDateFin: string
+    TradeDateEnd: string
     ValueDateStart: string
-    ValueDateFin: string
+    ValueDateEnd: string
     MaturityDateStart: string
-    MaturityDateFin: string
+    MaturityDateEnd: string
     Folder: string
     CurrencyOne: string
     CurrencyTwo: string
     DealStatus: string
     User: string
     CounterParty: string
-
+    PageNumber : number;
+    PageSize : number;
 
     constructor() {
     }

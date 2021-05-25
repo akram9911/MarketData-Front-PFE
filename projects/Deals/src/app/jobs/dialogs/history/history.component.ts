@@ -67,14 +67,14 @@ export class HistoryComponent implements OnInit {
       .subscribe(
         response => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
+          this.listData.data = response.body;
           this.data = response;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.updateLength();
         },
         err => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;

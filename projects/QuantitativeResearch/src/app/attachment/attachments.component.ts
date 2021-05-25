@@ -1,150 +1,69 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { ExportType } from 'mat-table-exporter';
-import { Attachment } from './models/attachment.model';
-import { AttachmentService } from './services/project.service';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { Component, OnInit, ViewChild } from "@angular/core";
+import { MatTableDataSource } from "@angular/material/table";
 import { MatDialog } from '@angular/material/dialog';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
-
+import { PageEvent } from '@angular/material/paginator';
+import { AttachmentService } from "./services/project.service";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { Title } from "@angular/platform-browser";
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { takeUntil } from "rxjs/operators";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
-  selector: 'app-attachments',
-  templateUrl: './attachments.component.html',
-  styleUrls: ['./attachments.component.scss']
+  selector: "app-attachments",
+  templateUrl: "./attachments.component.html",
+  styleUrls: ["./attachments.component.scss"],
 })
-export class AttachmentComponent implements OnInit {
-  exportTypes = ExportType
-
-  //Data Table Props
-  listData: MatTableDataSource<Attachment>;
-  isLoadingResults: boolean = true;
-  isEmptyResults: boolean = false;
-  displayedColumns: string[] = ["Name", "Descriptive", "Request ID", "Response ID"];
-
-  //Pagination & Sort
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  length = 0;
-  pageSize = 10;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
-
-  expanded: boolean = false;
-
+export class AttachmentComponent extends BasicCRUDComponent {
   constructor(
     private _attachmentService: AttachmentService,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private _sss : SidebarStateService,
-  ) {}
+    private _sss: SidebarStateService,
+    private titleService: Title,
+    route : ActivatedRoute
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification, route);
+    this.title = "Attachments";
+    this.displayedColumns = this.columns = [
+      "Name",
+      "Descriptive",
+      "RequestID",
+      "ResponseID",
+      "Operations",
+    ];
+  }
 
   ngOnInit() {
-    this._sss.setIsNavDisabled(false)
-    this.getList(null);
+    super.ngOnInit();
+    this.getPagedList(null);
   }
 
   /**
    * Get paginated result set of Directions.
    * @param event
    */
-  getList(event?: PageEvent) {
-    this.isLoadingResults = true;
-    if (event != null) {
-      this.pageSize = event.pageSize;
-    }
+  getPagedList(event?: PageEvent) {
+    super.getPagedList(event);
 
-    this._attachmentService.GetAll().subscribe(
-      response => {
-        this.isEmptyResults = false;
-        this.listData = new MatTableDataSource(response);
-        this.listData.sort = this.sort;
-        this.isLoadingResults = false;
-        this.length = response.length;
-      },
-      err => {
-        this.listData = new MatTableDataSource([]);
-        this.isEmptyResults = true;
-        this.isLoadingResults = false;
-      }
-    );
+    this._attachmentService
+      .GetPagedList(this.pageIndex(), this.pageSize)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (response) => {
+          this.isEmptyResults = false;
+          this.listData.data = response.body;
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+          this.updateLength(response.headers, this._attachmentService);
+        },
+        (err) => {
+          this.listData.data = [];
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
     return event;
   }
-
-  /**
-   * Update the pagination current index
-   */
-  private pageIndex(): number {
-    if (this.paginator.pageIndex != null) return this.paginator.pageIndex + 1;
-    return 1;
-  }
-
-  applyFilter(filterValue) {
-    this.listData.filter = filterValue.trim().toLowerCase();
-  }
-/*
-  Edit(element: Project) {
-    const dialogRef = this.dialog.open(EditComponent, {
-      data: {
-        element: element,
-        columns: this.displayedColumns
-      },
-      autoFocus: false,
-      width: "40%"
-    });
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.getList(null);
-        this.showNotification("Succeed");
-      } else if (result === 0) {
-        this.showNotification("Error !");
-      }
-    });
-  }
-
-  Delete(element: Project) {
-    const dialogRef = this.dialog.open(DeleteComponent, {
-      data: {
-        element: element
-      },
-      autoFocus: false,
-      width: "40%"
-    });
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.getList(null);
-        this.showNotification("Succeed");
-      } else if (result === 0) {
-        this.showNotification("Error !");
-      }
-    });
-  }
-
-  Add() {
-    const dialogRef = this.dialog.open(AddComponent, {
-      data: {
-        columns: this.displayedColumns
-      },
-      autoFocus: false,
-      width: "40%"
-    });
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.getList(null);
-        this.showNotification("Succeed");
-      } else if (result === 0) {
-        this.showNotification("Error !");
-      }
-    });
-  }
-
-  //Toast
-  showNotification(message) {
-    this.snackBarNotification.open(message, "Ok", {
-      duration: 3000
-    });
-  }*/
-
 }

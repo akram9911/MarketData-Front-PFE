@@ -1,6 +1,5 @@
 import {
   Component,
-  OnInit,
   Input,
   OnChanges,
   SimpleChanges,
@@ -15,6 +14,7 @@ import {
 } from "../../services/document.service";
 import { DocumentDto } from "../../models/document-dto.model";
 import { MatTreeFlattener, MatTreeFlatDataSource } from '@angular/material/tree';
+import { Router } from "@angular/router";
 
 /*
   Component Type : UI Widget
@@ -30,24 +30,38 @@ import { MatTreeFlattener, MatTreeFlatDataSource } from '@angular/material/tree'
 export class DocumentationSummaryComponent implements OnChanges {
   // selected category
   @Input() category: number;
+  @Input() draftChecked: boolean;
 
   // Event emitter to trigger a callback when a document is selected
   @Output() titleClick: EventEmitter<any> = new EventEmitter();
+  @Output() documentContentSelected: EventEmitter<any> = new EventEmitter();
 
   documentsTree: GroupedDocument;
   emptyResults = false;
-
-  constructor(private documentService: DocumentService) {}
+  previousValue = undefined;
+  constructor(private documentService: DocumentService,
+    private router: Router,) { }
 
   titleClicked(documentId: number): void {
-    this.titleClick.emit(documentId);
+    this.router.navigate(['documentation/detailsDocument', documentId]);
+    // this.titleClick.emit(documentId);
+    // this.documentContentSelected.emit(documentId);
   }
 
   ngOnChanges(change: SimpleChanges) {
-    if (this.category != null) {
-      this.fillDocumentTree(this.category);
-    } else {
-      this.emptyResults = true;
+    this.previousValue = change.category.previousValue;
+    if (this.previousValue &&
+      this.previousValue != null &&
+      change.category.firstChange) {
+      this.draftChecked = true;
+      if (this.category != null) {
+        this.onChangeDraft(this.draftChecked);
+      } else {
+        this.emptyResults = true;
+      }
+    }else if(!change.category.firstChange){
+      this.draftChecked = false;
+      this.onChangeDraft(this.draftChecked);
     }
   }
 
@@ -58,6 +72,7 @@ export class DocumentationSummaryComponent implements OnChanges {
       name: node.title,
       level,
       id: node.id,
+      //content: node.,
     };
   };
   treeControl = new FlatTreeControl<DocumentNode>(
@@ -73,9 +88,9 @@ export class DocumentationSummaryComponent implements OnChanges {
   dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
   hasChild = (_: number, node: DocumentNode) => node.expandable;
 
-  fillDocumentTree(categoryId: number): void {
+  fillDocumentTree(categoryId: number, draft: boolean): void {
     this.documentService
-      .Search(new DocumentDto({ CategoryId: categoryId }))
+      .Search(new DocumentDto({ CategoryId: categoryId, IsDraft: draft }))
       .subscribe(
         (res) => {
           if (res.length > 0) {
@@ -91,5 +106,10 @@ export class DocumentationSummaryComponent implements OnChanges {
           console.log(err);
         }
       );
+  }
+
+  onChangeDraft(checked: boolean) {
+    this.draftChecked = checked;
+    this.fillDocumentTree(this.category, checked);
   }
 }

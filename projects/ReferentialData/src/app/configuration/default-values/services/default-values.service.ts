@@ -5,8 +5,10 @@ import { HttpClient, HttpResponse } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 import { environment } from 'src/environments/environment';
 import { Observable } from 'rxjs';
-import * as Routes from "src/app/core/common/routes";
+import * as Routes from "../../../common/routes";
+import * as CommonRoutes from "src/app/core/common/routes";
 import { DefaultValueDto } from '../models/default-value-dto.model';
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 
 @Injectable({
@@ -14,9 +16,9 @@ import { DefaultValueDto } from '../models/default-value-dto.model';
 })
 export class DefaultValuesService extends ApiService<DefaultValuesConfiguration> {
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
-    this.api_url = environment.REFERENTIAL_API_URL;
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
+    super.loadApiUrlDynamically('referential');
   }
   public GetPagedList(
     pageNo: number,
@@ -32,7 +34,7 @@ export class DefaultValuesService extends ApiService<DefaultValuesConfiguration>
   }
 
   public Count(): Observable<number> {
-    return super.count(Routes.api_default_values_prefix + Routes.api_count_suffix);
+    return super.count(Routes.api_default_values_prefix + CommonRoutes.api_count_suffix);
   }
 
   public GetById(id: number): Observable<DefaultValuesConfiguration> {

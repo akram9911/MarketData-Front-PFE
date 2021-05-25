@@ -5,11 +5,11 @@ import { FundingCurveUSDAuditService } from "../../services/audit/fundingcurveau
 import { FundingCurveGBPAuditService } from "../../services/audit/fundingcurveaudit-gbp.service";
 import { FundingCurveAEDAuditService } from "../../services/audit/fundingcurveaudit-aed.service";
 import { FundingCurveJPYAuditService } from "../../services/audit/fundingcurveaudit-jpy.service";
-import { Currency, CurrencyMap } from "src/app/core/models/enums/currency.enum";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { Currency, CurrencyMap } from "../../../common/enums/currency.enum";
+import { MatTableDataSource } from "@angular/material/table";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 @Component({
   selector: "app-audit",
@@ -45,12 +45,10 @@ export class AuditComponent implements OnInit {
 
   getFundingCurveAuditService() {
     this.displayedColumns = [
-      "AuditID",
-      "ID",
+
       "RowVersion",
-      "CreatedOn",
-      "CreatedDate",
       "AuditOperation",
+      "CreatedOn",
       "UserName",
       "DiscountFactor",
       "TradeDate",
@@ -61,7 +59,7 @@ export class AuditComponent implements OnInit {
     switch (this.data.currency) {
       case Currency.MAD:
         this._fundingCurveAuditService = this._fcaservicemad;
-        this.displayedColumns = [
+        this.displayedColumns  = [
           "AuditID",
           "ID",
           "RowVersion",

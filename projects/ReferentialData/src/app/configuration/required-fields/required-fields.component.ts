@@ -1,23 +1,23 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component } from "@angular/core";
 import { RequiredFields } from "./models/required-fields.model";
 import * as Titles from "src/app/core/common/strings";
-import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { PageEvent } from '@angular/material/paginator';
 import { RequiredFieldsService } from "./services/required-fields.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { HttpHeaders } from "@angular/common/http";
-import { ExportType } from "mat-table-exporter";
-
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { DeleteComponent } from "./dialogs/delete/delete.component";
-import { AuditComponent } from "./dialogs/audit/audit.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
-import { MatDialog } from '@angular/material/dialog';
-import { PageEvent } from '@angular/material/paginator';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatTableDataSource } from '@angular/material/table';
+import { ExcelService } from "src/app/core/services/excel.service";
+import { ActivatedRoute } from "@angular/router";
+import { RequiredFieldsAuditService } from "./services/audit/required-fields-audit.service";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 
 @Component({
   selector: "app-required-fields",
@@ -34,15 +34,18 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
    */
   constructor(
     private _requiredFieldService: RequiredFieldsService,
+    private _requiredFieldAuditService: RequiredFieldsAuditService,
     private titleService: Title,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
-    private snackBarNotification: MatSnackBar
+    private snackBarNotification: MatSnackBar,
+    private _excelService: ExcelService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.RequiredFieldsConfigurationsTitle;
-    this.displayedColumns = [
-      "SwiftCode",
+    this.displayedColumns = this.columns = [
+      "SwiftCode.ShortName",
       "ExDate",
       "Price",
       "OptionPeriodStart",
@@ -53,6 +56,9 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
       "LastTradingDate",
       "Operations",
     ];
+    this.SEARCH_CONTRAINT = () => {
+      return false;
+    };
   }
 
   ngOnInit() {
@@ -75,14 +81,14 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
+          this.listData.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
 
           this.updateLength(response.headers, this._requiredFieldService);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
@@ -94,17 +100,52 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
     this.listData.filter = filterValue;
   }
 
-  Audit(element: RequiredFields) {
-    const dialogRef = this.dialog.open(AuditComponent, {
-      data: element,
-      width: "80%",
+  Export() {
+    this._requiredFieldService.GetPagedList(1,999).subscribe((res) => {
+      console.log(res)
+      this._excelService.exportAsExcelFile(
+        res.body.map((x) => {
+          return {
+            ID: x.ID,
+            SwiftCode: x.SwiftCode.ShortName,
+            NewIsin : x.NewIsin,
+            NewName : x.NewName,
+            OldName : x.OldName,
+            OptionPeriodStart : x.OptionPeriodStart,
+            OptionPeriodEnd : x.OptionPeriodEnd,
+            LastTradingDate : x.LastTradingDate,
+            ExDate : x.ExDate,
+            ParityIn : x.ParityIn,
+            ParityOut : x.ParityOut,
+            Price : x.Price,
+          };
+        }),
+        'required_fields'
+      );
     });
+  }
 
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+  Audit(element: RequiredFields) {
+    super.Dialog(
+      {
+        allColumns: this.auditLabels,
+        initialColumns: this.auditLabels.slice(0, 6),
+        service: this._requiredFieldAuditService,
+        id: element.ID,
+        title: this.title,
+      },
+      AuditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "90%"
+    );
   }
 
   /**
@@ -112,16 +153,20 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
    * @param element
    */
   Edit(element: RequiredFields) {
-    const dialogRef = this.dialog.open(EditComponent, {
-      data: element,
-      width: "40%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+    super.Dialog(
+      element,
+      EditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%","80%"
+    );
   }
 
   /**
@@ -129,30 +174,42 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
    * @param element
    */
   Delete(element: RequiredFields) {
-    const dialogRef = this.dialog.open(DeleteComponent, {
-      data: element,
-      width: "40%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+    super.Dialog(
+      {
+        id: element.ID,
+        service: this._requiredFieldService,
+      },
+      DeleteComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   /**
    * Add Dialog
    */
   Add() {
-    const dialogRef = this.dialog.open(AddComponent, {
-      width: "40%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+    super.Dialog(
+      {},
+      AddComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%","80%"
+    );
   }
 }

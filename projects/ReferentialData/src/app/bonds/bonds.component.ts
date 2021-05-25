@@ -1,10 +1,12 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import * as Titles from "../../../../../src/app/core/common/strings";
+import { MatTableDataSource } from "@angular/material/table";
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { PageEvent } from '@angular/material/paginator';
 import { Bond } from "./models/bond.model";
-import { ExportType } from "mat-table-exporter";
 import { BondService } from "./services/bond.service";
 import { Title } from "@angular/platform-browser";
-import { HttpHeaders } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import {
   Issuer,
@@ -12,7 +14,6 @@ import {
   Currency,
 } from "../common/models/common-models.model";
 import {
-  EntityService,
   IssuerService,
 } from "../entities/services/entity.service";
 import {
@@ -20,10 +21,7 @@ import {
   BondSubClassService,
 } from "../basic/services/basic.service";
 import { BondSearchCriteria } from "../entities/models/bond-search-criteria.model";
-import { AuditComponent } from "./dialogs/audit/audit.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
@@ -31,11 +29,13 @@ import { Observable, of } from "rxjs";
 import { FormControl } from "@angular/forms";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
-import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
-import { MatDialog } from '@angular/material/dialog';
-import { PageEvent } from '@angular/material/paginator';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatTableDataSource } from '@angular/material/table';
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { ActivatedRoute } from "@angular/router";
+import { BondAuditService } from "./services/audit/bond-audit.service";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { DeleteComponent } from "./dialogs/delete/delete.component";
 
 @Component({
   selector: "app-bonds",
@@ -64,26 +64,31 @@ export class BondsComponent extends BasicCRUDComponent {
    */
   constructor(
     private _bondService: BondService,
+    private _bondAuditService: BondAuditService,
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
     private _issuerService: IssuerService,
     private _currencyService: CurrenciesService,
     private _bscService: BondSubClassService,
-    private _sss: SidebarStateService
+    private _sss: SidebarStateService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.BondsTitle;
-    this.displayedColumns = [
-      "ISIN",
+    this.displayedColumns = this.columns = [
+      "Isin",
       "Name",
-      "Issuer",
+      "Issuer.ShortName",
       "CouponRate",
       "MaturityDate",
       "IsValid",
       "Operations",
     ];
     this.searchCriteria = new BondSearchCriteria();
+    this.SEARCH_CONTRAINT = () => {
+      return this.searchCriteria.isTouched()
+    };
   }
 
   ngOnInit() {
@@ -133,13 +138,13 @@ export class BondsComponent extends BasicCRUDComponent {
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
+          this.listData.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.updateLength(response.headers, this._bondService);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
@@ -147,24 +152,23 @@ export class BondsComponent extends BasicCRUDComponent {
     return event;
   }
 
-  applySearchCriteria() {
-    this.isLoadingResults = true;
+  applySearchCriteria(event?: PageEvent) {
+    super.applySearchCriteria(event);
     this.searchCriteria.Bond.IssuerID = this.searchIssuerControl.value.ID;
     this.searchCriteria.Bond.Isin = this.searchIsinControl.value;
-
     this._bondService
-      .Search(this.searchCriteria,1,100)
+      .Search(this.searchCriteria, this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(res);
+          this.listData.data = res.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
-          this.length = res.length;
+          this.updateLength(res.headers, this._bondService);
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
@@ -179,6 +183,7 @@ export class BondsComponent extends BasicCRUDComponent {
       );
     }
   }
+
   resetIssuers() {
     this.searchIssuerControl.patchValue("");
   }
@@ -199,9 +204,7 @@ export class BondsComponent extends BasicCRUDComponent {
       element,
       DetailsComponent,
       (result) => {
-        if (result === 1) {
-          this.getPagedList(null);
-        }
+        //
       },
       "80%",
       "80%"
@@ -214,14 +217,24 @@ export class BondsComponent extends BasicCRUDComponent {
    */
   Audit(element: Bond) {
     super.Dialog(
-      element,
+      {
+        allColumns: this.auditLabels,
+        initialColumns: this.auditLabels.slice(0, 6),
+        service: this._bondAuditService,
+        id: element.ID,
+        title: this.title,
+      },
       AuditComponent,
       (result) => {
-        if (result === 1) {
+        if (result.status === DialogResponseStatus.Success) {
           this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
         }
       },
-      "60%"
+      "90%"
     );
   }
 
@@ -234,8 +247,12 @@ export class BondsComponent extends BasicCRUDComponent {
       element,
       EditComponent,
       (result) => {
-        if (result === 1) {
+        if (result.status === DialogResponseStatus.Success) {
           this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
         }
       },
       "80%",
@@ -252,8 +269,12 @@ export class BondsComponent extends BasicCRUDComponent {
       element,
       DeleteComponent,
       (result) => {
-        if (result === 1) {
+        if (result.status === DialogResponseStatus.Success) {
           this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -268,11 +289,92 @@ export class BondsComponent extends BasicCRUDComponent {
       {},
       AddComponent,
       (result) => {
-        if (result === 1) {
+        if (result.status === DialogResponseStatus.Success) {
           this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
         }
       },
       "80%"
     );
+  }
+
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export Bonds",
+        FieldGroups: [
+          {
+            Label: "Bonds",
+            GroupName: "BondFieldsNameList",
+            SubGroups: this.groupLabels("Bond"),
+          },
+          {
+            Label: "Bonds European Options",
+            GroupName: "BondEuropeanOptionsFieldsNameList",
+            SubGroups: this.groupLabels("BondEuropeanOption"),
+          },
+          {
+            Label: "Bonds Convertibility Options",
+            GroupName: "BondConvertibilityOptionsFieldsNameList",
+            SubGroups: this.groupLabels("BondConvertibilityOption"),
+          },
+          {
+            Label: "Bonds Cashflows",
+            GroupName: "BondCashFlowFieldsNameList",
+            SubGroups: this.groupLabels("BondCashFlow"),
+          },
+        ],
+      },
+      width: "70%",
+      autoFocus: false,
+      maxHeight: "90vh",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        let model = Object.assign({}, this.transformCriteria(), ...result);
+        this._bondService.Download(model, "Bonds.xlsx").subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackBarNotification.open(err.Message);
+          }
+        );
+      }
+    });
+  }
+
+  transformCriteria() {
+    return {
+      StartMaturityDate: this.searchCriteria.StartMaturityDate,
+      EndMaturityDate: this.searchCriteria.EndMaturityDate,
+      IsFloating: this.searchCriteria.IsFloating,
+      IsCallable: this.searchCriteria.IsCallable,
+      IsPuttable: this.searchCriteria.IsPuttable,
+      IsPerpetual: this.searchCriteria.IsPerpetual,
+      IsConvertible: this.searchCriteria.IsConvertible,
+      IsValid: this.searchCriteria.IsValid,
+      BondIsins:
+        this.searchCriteria.Bond.Isin != null
+          ? [this.searchCriteria.Bond.Isin]
+          : null,
+      CurrencyIDList:
+        this.searchCriteria.Bond.CurrencyID != null
+          ? [this.searchCriteria.Bond.CurrencyID]
+          : null,
+      BondSubClassIDList:
+        this.searchCriteria.Bond.BondSubClassID != null
+          ? [this.searchCriteria.Bond.BondSubClassID]
+          : null,
+      IssuerIDList:
+        this.searchCriteria.Bond.IssuerID != null
+          ? [this.searchCriteria.Bond.IssuerID]
+          : null,
+    };
   }
 }

@@ -1,10 +1,11 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
-import { TablesMap } from "src/app/core/models/enums/tables.enum";
-import { NavfieldsMap } from "src/app/core/models/enums/nav-fields.enum";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { DefaultValuesService } from "../../services/default-values.service";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import { NavfieldsMap } from "../../../../common/enums/nav-fields.enum";
+import { TablesMap } from "../../../../common/enums/tables.enum";
+import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-edit",
@@ -53,7 +54,9 @@ export class EditComponent implements OnInit {
   submit() {
     this._defaultValueService.Update(this.data.ID,this._editForm.value).subscribe(
       res => {
-        this.dialogRef.close(1);
+        this.dialogRef.close({
+          status : DialogResponseStatus.Success
+        } as DialogResponse);
       },
       err => {
         this.errors = err;

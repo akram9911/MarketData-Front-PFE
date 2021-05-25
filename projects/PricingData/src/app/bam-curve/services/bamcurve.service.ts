@@ -7,14 +7,15 @@ import { Observable } from "rxjs";
 import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../helpers/routes";
 import { environment } from 'src/environments/environment';
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: "root"
 })
 export class BAMCurveService extends ApiService<BAMCurve> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
-    this.api_url = environment.PRICING_URL
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
+    super.loadApiUrlDynamically('pricingdata');
   }
 
   public GetById(id: number): Observable<BAMCurve> {
@@ -55,12 +56,12 @@ export class BAMCurveService extends ApiService<BAMCurve> {
   }
 
   public Search(
-    tradeDateStart: Date,
-    tradeDateEnd: Date,
+    tradeDateStart: string,
+    tradeDateEnd: string,
     pageNo : number,
     pageSize : number
-  ): Observable<BAMCurve[]> {
-    return super.search(
+  ): Observable<HttpResponse<BAMCurve[]>> {
+    return super.getPagedList(
       Routes.api_bamCurves_prefix +
         CommonRoutes.api_search_suffix +
         "?tradeDateStart=" +
@@ -69,6 +70,14 @@ export class BAMCurveService extends ApiService<BAMCurve> {
         this.datePipe.transform(tradeDateEnd, this._shortDateFormat)+
         "&pageNo=" + pageNo +
         "&pageSize=" + pageSize
+    );
+  }
+
+  public Download(obj : any, filename : string){
+    return super.download(
+      Routes.api_bamCurves_prefix + CommonRoutes.api_download_suffix,
+      filename,
+      obj,
     );
   }
 }

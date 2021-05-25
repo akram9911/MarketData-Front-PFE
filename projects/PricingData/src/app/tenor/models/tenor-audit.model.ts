@@ -1,6 +1,6 @@
 import { IModelAudit } from "src/app/core/models/model-audit";
 import { AuditOperations } from "src/app/core/models/enums/audit-operations.enum";
-import { TenorUnit } from "src/app/core/models/enums/tenor-units.enum";
+import { TenorUnit } from "../../common/enums/tenor-units.enum";
 
 export class TenorAudit implements IModelAudit {
   TenorAuditID: number;

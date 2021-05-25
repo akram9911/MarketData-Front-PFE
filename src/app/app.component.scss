@@ -1,8 +1,4 @@
-@import '../variables.scss';
-
-
-
-
+@import "../variables.scss";
 
 .mat-nav-list .mat-list-item {
   font-size: 15px;
@@ -13,18 +9,12 @@
   margin-right: 13px;
 }
 
-
-
-
-
-
-
 .mat-radio-button,
 .mat-radio-group {
   margin-right: 25px;
 }
 
-.controlers-wrapper>* {
+.controlers-wrapper > * {
   width: 100%;
   padding: 0;
 }
@@ -83,9 +73,6 @@ body .mat-list-item {
   font-size: 20px;
 }
 
-
-
-
 .button-wrapper {
   margin: 20px 0 0 0;
 }
@@ -116,13 +103,9 @@ mat-grid-tile {
   margin-right: 10px;
 }
 
-@media (max-width:1024px) {
+@media (max-width: 1024px) {
   .inner-wrapper mat-card {
     width: 100%;
-  }
-
-  .mat-sidenav-content {
-    padding: 20px 20px 0;
   }
 
   .misc-bottom-padding mat-label {
@@ -139,76 +122,64 @@ mat-grid-tile {
   }
 }
 
-
-
-
-.mat-list-base .mat-list-item{
-    color: #fff;
+.mat-list-base .mat-list-item {
+  color: #fff;
 }
 
-.font-small{
-    font-size: .9rem;
+.font-small {
+  font-size: 0.9rem;
 }
-#logo-brand{
-    color: olive;
+#logo-brand {
+  color: olive;
 }
-.font-weight-bold{
-    font-weight: 700!important;
-    align-content: stretch
+.font-weight-bold {
+  font-weight: 700 !important;
+  align-content: stretch;
 }
-
 
 .mat-row:hover {
   background-color: red;
 }
-
-
-
-
-
-
 
 // mat-sidenav-content{
 //   background: rgb(2,0,36);
 //     background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(87,119,120,1) 26%, rgba(0,194,255,0.9724264705882353) 100%);
 // }
 
-
-button.mat-icon-button[disabled]{
-  color : grey
+button.mat-icon-button[disabled] {
+  color: grey;
 }
 
-
-
-
-::ng-deep{
-  .mat-form-field-required-marker{
+::ng-deep {
+  .mat-form-field-required-marker {
     color: red;
   }
 }
-
 
 // .mat-drawer-content{
 //   overflow: unset!important;
 // }
 
-.rest-status{
+.rest-status {
   background-color: gray;
-    width: fit-content;
-    padding: 5px;
-    position: absolute;
-    bottom: 0;
-    color: white;
-    font-size: small;
+  width: fit-content;
+  padding: 5px;
+  position: absolute;
+  bottom: 0;
+  color: white;
+  font-size: small;
 }
 
-.dialog-actions{
-  margin-top : 1%
+.dialog-actions {
+  margin-top: 1%;
 }
 
-
-.expansion-area-graph{
-  overflow: scroll!important;
+.expansion-area-graph {
+  overflow: scroll !important;
 }
 
-
+.version-number {
+  position: absolute;
+  bottom: 0;
+  font-size: 12px;
+}

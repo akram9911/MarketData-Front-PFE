@@ -1,5 +1,5 @@
 import { IModel } from 'src/app/core/models/model';
-import { ProjectType } from '../../project/models/projectType.model';
+import { ProjectType } from '../../Project/models/projectType.model';
 
 export class Project implements IModel {
     ID: number;

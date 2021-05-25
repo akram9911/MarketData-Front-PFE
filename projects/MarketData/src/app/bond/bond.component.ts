@@ -1,24 +1,29 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component } from "@angular/core";
 import { CurveSearchCriteria } from "../rates/models/search/curve-criteria.model";
-import { SNAP_TIME_VALUES } from "../rates/rates.component";
 import { IntraDay } from "../common/models/intraday.model";
 import { EndOfDay } from "../common/models/endofday.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-import { ExportType } from "cdk-table-exporter";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Equity } from "../configuration/models/equity/equity.model";
 import { RateService } from "../rates/services/rate.service";
 import { Bond } from "../configuration/models/bond/bond.model";
 import { BondConfigurationService } from "../configuration/services/bond/bond-configuration.service";
-import { DetailsComponent } from "../rates/dialogs/details/details.component";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
-import { takeUntil } from "rxjs/operators";
-import { HttpHeaders } from '@angular/common/http';
-import { MatDialog } from '@angular/material/dialog';
-import { PageEvent } from '@angular/material/paginator';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatTableDataSource } from '@angular/material/table';
+import { map, startWith, takeUntil } from "rxjs/operators";
+import { RateExportService } from "../rates/services/rate-export.service";
+import {
+  ExportDialogComponent,
+  FIELDSNAMELIST_SUFFIX,
+} from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { ActivatedRoute } from "@angular/router";
+import { DetailsComponent } from "./dialogs/details/details.component";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { SNAP_TIME_VALUES } from "../helpers/consts";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
+import { MatTableDataSource } from "@angular/material/table";
 
 export const BOND_INTRADAY_COLUMNS = [
   "Ric",
@@ -51,31 +56,71 @@ export class BondComponent extends BasicCRUDComponent {
   snapTimeValues = SNAP_TIME_VALUES;
   snapInterval = false;
 
+  searchForm: FormGroup;
+  /*Ric Autocomplete */
+  searchRicControl = new FormControl("");
+  filteredRics;
+
   constructor(
     private _bondService: BondConfigurationService,
     private _rateService: RateService,
+    private _rateExportService: RateExportService,
     private _sss: SidebarStateService,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private titleService: Title
+    private titleService: Title,
+    route: ActivatedRoute,
+    private fb : FormBuilder
   ) {
-    super(dialog, _sss, titleService, snackBarNotification);
+    super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Bonds";
-    this.displayedColumns = BOND_INTRADAY_COLUMNS;
+    this.displayedColumns = this.columns = BOND_INTRADAY_COLUMNS;
     this.criteria = new CurveSearchCriteria();
     this.expanded = true;
   }
 
   ngOnInit() {
     super.ngOnInit();
+    this.resetRics();
+    this.initSearchForm();
     this.fillLists();
   }
 
-  initSearchCriteria() {
-    //Default values
-    this.criteria.InstrumentTemplate = "IntraDay";
-    this.criteria.ChainRic = this.rics[0].Ric;
+  initSearchForm(): void {
+    this.searchForm = this.fb.group({
+      ChainRic: [],
+      InstrumentTemplate: ["IntraDay"],
+      DssSnapTime: [],
+      TradeDate: [],
+      SnapTime: [],
+      SnapDateStart: [],
+      SnapDateEnd: [],
+      TradeDateStart: [],
+      TradeDateEnd: [],
+    });
   }
+
+  //Autocomplete filtering method
+  private _filterRics(value: string): Bond[] {
+    if (typeof value == "string") {
+      const filterValue = value.toLowerCase();
+      return this.rics.filter((x) =>
+        x.Description.toLowerCase().includes(filterValue)
+      );
+    } else {
+      this.searchForm.patchValue({
+        ChainRic: value,
+      });
+    }
+  }
+  resetRics() {
+    this.searchRicControl.patchValue("");
+  }
+  //display function for autocomplete label
+  displayFn(e: Bond): string | undefined {
+    return e.Description;
+  }
+
 
   fillLists() {
     //depth issues
@@ -86,9 +131,11 @@ export class BondComponent extends BasicCRUDComponent {
         (res) => {
           this.isEmptyResults = false;
           this.isLoadingResults = false;
-
           this.rics = res;
-          this.initSearchCriteria();
+          this.filteredRics = this.searchRicControl.valueChanges.pipe(
+            startWith(""),
+            map((value) => this._filterRics(value))
+          );
         },
         (err) => {
           this.isEmptyResults = true;
@@ -98,13 +145,11 @@ export class BondComponent extends BasicCRUDComponent {
   }
 
   getCurves(event?: PageEvent) {
-    this.isLoadingResults = true;
+    super.applySearchCriteria(event);
+    this.criteria = this.transformCriteria();
     this.criteria.pageNo = this.pageIndex();
-    if (event != null) {
-      this.criteria.pageSize = event.pageSize;
-    } else {
-      this.criteria.pageSize = DEFAULT_PAGE_SIZE;
-    }
+    this.criteria.pageSize = this.pageSize;
+    this.criteria.toggleCriteria(!this.snapInterval);
     this.displayedColumns =
       this.criteria.InstrumentTemplate === "IntraDay"
         ? BOND_INTRADAY_COLUMNS
@@ -119,34 +164,67 @@ export class BondComponent extends BasicCRUDComponent {
           this.listData = new MatTableDataSource(
             response.body.sort((i1, i2) => (i1.ID > i2.ID ? 1 : -1))
           );
-          this.updateLength(response.headers);
+          this.updateLength(response.headers, this._rateService);
           this.isLoadingResults = false;
         },
         (err) => {
-          this.listData = new MatTableDataSource([]);
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
       );
-      return event;
+    return event;
   }
 
-  updateLength(headers: HttpHeaders) {
-    if (headers.has("X-Total-Count-Found")) {
-      this.length = Number(headers.get("X-Total-Count-Found"));
-    } else {
-      return 100;
-    }
+  transformCriteria(): CurveSearchCriteria {
+    let formValue = { ...this.searchForm.value };
+    formValue.ChainRic = Array.isArray(this.searchRicControl.value.Ric)
+      ? this.searchRicControl.value.Ric
+      : [this.searchRicControl.value.Ric];
+    return new CurveSearchCriteria(formValue);
   }
 
-  /**
-   * Update the pagination current index
-   */
-  pageIndex(): number {
-    if (this.paginator.pageIndex != null) {
-      return this.paginator.pageIndex + 1;
-    }
-    return 1;
+  Export() {
+    this.criteria = this.transformCriteria();
+    this.criteria.toggleCriteria(!this.snapInterval);
+    const fieldsList =
+      this.criteria.InstrumentTemplate == "IntraDay"
+        ? this.groupLabels("IntraDay", "Bond")
+        : this.groupLabels("EndOfDay", "Bond");
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: `Export Bonds`,
+        FieldGroups: [
+          {
+            Label: this.criteria.InstrumentTemplate,
+            GroupName: FIELDSNAMELIST_SUFFIX,
+            SubGroups: fieldsList,
+          },
+        ],
+      },
+      width: "70%",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        this._rateExportService
+          .GetFixingsCurvesExport(
+            this.criteria,
+            "Bonds.xlsx",
+            result[0][FIELDSNAMELIST_SUFFIX]
+          )
+          .subscribe(
+            (response) => {
+              this.downloadLoading = false;
+            },
+            (err) => {
+              this.snackBarNotification.open(err.Message);
+            }
+          );
+        this.downloadLoading = false;
+      }
+    });
   }
 
   /**
@@ -154,21 +232,18 @@ export class BondComponent extends BasicCRUDComponent {
    * @param element
    */
   Details(element: IntraDay | EndOfDay) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
-        moroccanCurve: false,
       },
-      width: "40%",
-      height: "70%",
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result === 1) {
-        this.getCurves();
-      }
-    });
+      DetailsComponent,
+      (result) => {
+        //
+      },
+      "60%",
+      "70%"
+    );
   }
 
   /**

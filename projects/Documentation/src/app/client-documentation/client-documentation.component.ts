@@ -16,6 +16,11 @@ import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { takeUntil } from 'rxjs/operators';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import {Document} from './models/document.model';
+import { AuthenticationService } from 'src/app/auth/services/authentication.service';
+import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
+import { ActivatedRoute } from "@angular/router";
+import { Router } from "@angular/router";
 
 @Component({
   selector: "app-client-documentation",
@@ -30,20 +35,25 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
   /**
    * Spinner running boolean flag
    */
-  isLoadingResults: boolean = false;
+  isLoadingResults = true;
   /**
    * Empty data boolean flag
    */
-  isEmptyResults: boolean = false;
+  isEmptyResults = false;
   /**
    * Displayed columns in the MAT Table
    */
 
   expanded = true;
-
   categories: Category[] = [];
-
+  documents: Document[] = [];
   selectedCategory: number = null;
+  isEmpty: boolean = true;
+  /**
+   * check if document is draft
+   */
+  isDraft: boolean = false;
+  isAdmin : SecurityClaim;
 
   constructor(
     private dialog: MatDialog,
@@ -51,9 +61,12 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
     private _title: Title,
     private snackbarService: MatSnackBar,
     private categoryService: CategoryService,
-    private documentService: DocumentService
+    private documentService: DocumentService,
+    private _authService: AuthenticationService,
+    route: ActivatedRoute,
+    private router: Router,
   ) {
-    super(dialog, _sss, _title, snackbarService);
+    super(dialog, _sss, _title, snackbarService, route);
     this.title = "Documentation";
   }
 
@@ -65,11 +78,30 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
   }
 
   fillLists(): void {
+    this.isAdmin = this._authService.currentUserValue.claims
+    .filter( c => c.ClaimProject.Name == "platformdocs" && c.ClaimOperation.Name === "update")[0];
     this.categoryService.GetAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
           this.categories = res;
+          this.isLoadingResults = false;
+          this.isEmptyResults = false;
+        },
+        (err ) => {
+          super.ShowNotification(" No records ");
+          this.isLoadingResults = false;
+          this.isEmptyResults = true;
+        }
+      );
+  }
+
+  documentListsByCategory(): void {
+    this.documentService.GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.documents = res;
         },
         (err ) => {
           super.ShowNotification(err.statusText)
@@ -78,20 +110,12 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
   }
 
   selectCategory(categoryId: number): void {
-    this.selectedCategory = categoryId;
+      this.selectedCategory = categoryId;
+    this.isDraft = false;
   }
 
   Add() {
-    super.Dialog(
-      { title: this.title },
-      AddComponent,
-      (result: DialogResponse) => {
-        if (result && result.status === DialogResponseStatus.Success) {
-          this.getAll();
-        }
-      },
-      "80%"
-    );
+    this.router.navigate(['documentation/addDocument']);
   }
 
   Details(element: any): void {
@@ -99,7 +123,6 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
       { title: this.title, element: { id: element } },
       DetailsComponent,
       (result: DialogResponse) => {
-        console.log(result);
         if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
         } else if (
@@ -125,6 +148,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
       (result: DialogResponse) => {
         if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
+          this.isLoadingResults = false;
         }
       },
       "90%"
@@ -138,6 +162,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
       (result: DialogResponse) => {
         if (result && result.status === DialogResponseStatus.Success) {
           this.getAll();
+          this.isLoadingResults = false;
         }
       },
       "40%"

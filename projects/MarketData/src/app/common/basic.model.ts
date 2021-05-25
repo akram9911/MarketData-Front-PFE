@@ -9,7 +9,9 @@ export class BasicModel implements IModel{
 
 export class Currency extends BasicModel {}
 
-export class TenorDescription extends BasicModel {}
+export class TenorDescription extends BasicModel {
+  Order : number;
+}
 
 export class IndexDescription extends BasicModel {}
 

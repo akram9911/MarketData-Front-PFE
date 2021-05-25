@@ -7,15 +7,15 @@ import { environment } from 'src/environments/environment';
 import { Observable } from 'rxjs';
 import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../helpers/routes";
-
+import { EnvService } from "src/app/core/services/settings/env.service";
 @Injectable({
   providedIn: 'root'
 })
 export class TagService extends ApiService<Tag> {
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
-    this.api_url = environment.DOCUMENTATION_API_URL;
+  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
+    super(http, datePipe,env);
+    super.loadApiUrlDynamically('platformdocs');
   }
 
   public GetAll(): Observable<Tag[]> {

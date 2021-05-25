@@ -11,27 +11,27 @@
 
   <div class="head-banner"></div>
   <div class="actions-banner">
-    <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
+    <button *ngIf ="isAdmin" mat-fab class="add-button" matTooltip="Add" (click)="Add()">
       <mat-icon>add</mat-icon>
     </button>
     &nbsp;
   </div>
+  
   <div class="mat-elevation-z8 categories-layout table-area">
-    <div class="categories">
-      <div
-        class="category-block"
+    <div class="categories" >
+      <div class="category-block"
         *ngFor="let cat of categories"
         (click)="selectCategory(cat.Id)"
       >
         {{ cat.Name }}
       </div>
     </div>
-
     <app-documentation-summary
       [category]="selectedCategory"
+      [draftClicked]="isDraft"
       (titleClick)="Details($event)"
     ></app-documentation-summary>
-
+    
     <ng-container *ngIf="isEmptyResults">
       <div class="no-data-info">
         <br />

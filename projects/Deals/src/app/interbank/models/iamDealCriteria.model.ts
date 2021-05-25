@@ -4,9 +4,11 @@ export class iamDealCriteria{
     Currency: string;
     DealStatus: string;
     TradeDateStart: string;
-    TradeDateFin: string;
+    TradeDateEnd: string;
     ValueDateStart: string;
-    ValueDateFin: string;
+    ValueDateEnd: string;
     MaturityDateStart: string;
-    MaturityDateFin: string;
+    MaturityDateEnd: string;
+    PageNumber : number;
+    PageSize : number;
 }

@@ -5,7 +5,9 @@ import { environment } from 'src/environments/environment';
 import { DatePipe } from '@angular/common';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import * as Routes from "src/app/core/common/routes";
+import * as Routes from "../../common/routes";
+import * as CommonRoutes from "src/app/core/common/routes";
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: 'root'
@@ -14,9 +16,9 @@ export class BasicService extends ApiService<BasicModel>{
 
   class_endpoint : string  = ""
 
-  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
-    super(http, datePipe);
-    this.api_url = environment.REFERENTIAL_API_URL;
+  constructor(protected env: EnvService,protected http: HttpClient, protected datePipe: DatePipe ) {
+    super(http, datePipe,env);
+    super.loadApiUrlDynamically('referential');
   }
 
   public GetPagedList(
@@ -29,7 +31,7 @@ export class BasicService extends ApiService<BasicModel>{
   }
 
   public Count(): Observable<number> {
-    return super.count(this.class_endpoint + Routes.api_count_suffix);
+    return super.count(this.class_endpoint + CommonRoutes.api_count_suffix);
   }
 
   public getAll() : Observable<BasicModel[]>{
@@ -63,8 +65,8 @@ export class BasicService extends ApiService<BasicModel>{
   providedIn: 'root'
 })
 export class CalendarService extends BasicService{
-  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http: HttpClient, protected datePipe: DatePipe ) {
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_calendars_prefix
   }
 
@@ -73,8 +75,8 @@ export class CalendarService extends BasicService{
   providedIn: 'root'
 })
 export class FrequencyService extends BasicService{
-  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http: HttpClient, protected datePipe: DatePipe ) {
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_frequencies_prefix
   }
 }
@@ -82,8 +84,8 @@ export class FrequencyService extends BasicService{
   providedIn: 'root'
 })
 export class DateRollingService extends BasicService{
-  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http: HttpClient, protected datePipe: DatePipe ) {
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_date_rollings_prefix
   }
 }
@@ -91,8 +93,8 @@ export class DateRollingService extends BasicService{
   providedIn: 'root'
 })
 export class DayCountService extends BasicService{
-  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http: HttpClient, protected datePipe: DatePipe ) {
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_day_counts_prefix
   }
 }
@@ -100,8 +102,8 @@ export class DayCountService extends BasicService{
   providedIn: 'root'
 })
 export class DayTypeService extends BasicService{
-  constructor(protected http: HttpClient, protected datePipe: DatePipe ) {
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http: HttpClient, protected datePipe: DatePipe ) {
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_day_types_prefix
   }
 }
@@ -114,8 +116,8 @@ export class DayTypeService extends BasicService{
   providedIn: 'root'
 })
 export class AssetClassesService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_asset_classes_prefix
   }
 }
@@ -123,8 +125,8 @@ export class AssetClassesService extends BasicService{
   providedIn: 'root'
 })
 export class BondSubClassService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_bond_classes_prefix
   }
 }
@@ -132,8 +134,8 @@ export class BondSubClassService extends BasicService{
   providedIn: 'root'
 })
 export class FormsService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_forms_prefix
   }
 }
@@ -141,8 +143,8 @@ export class FormsService extends BasicService{
   providedIn: 'root'
 })
 export class EquityClassesService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_equity_classes_prefix
   }
 }
@@ -150,8 +152,8 @@ export class EquityClassesService extends BasicService{
   providedIn: 'root'
 })
 export class EquityTypesService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_equity_types_prefix
   }
 }
@@ -159,8 +161,8 @@ export class EquityTypesService extends BasicService{
   providedIn: 'root'
 })
 export class CountriesService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_countries_prefix
   }
 }
@@ -168,8 +170,8 @@ export class CountriesService extends BasicService{
   providedIn: 'root'
 })
 export class CurrenciesService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_currencies_prefix
   }
 }
@@ -177,8 +179,8 @@ export class CurrenciesService extends BasicService{
   providedIn: 'root'
 })
 export class SectorsService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_sectors_prefix
   }
 }
@@ -186,8 +188,8 @@ export class SectorsService extends BasicService{
   providedIn: 'root'
 })
 export class SenioritiesService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_seniorities_prefix
   }
 }
@@ -195,8 +197,8 @@ export class SenioritiesService extends BasicService{
   providedIn: 'root'
 })
 export class IndexationsService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_indexations_prefix
   }
 }
@@ -204,8 +206,8 @@ export class IndexationsService extends BasicService{
   providedIn: 'root'
 })
 export class ModesService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_modes_prefix
   }
 }
@@ -213,8 +215,8 @@ export class ModesService extends BasicService{
   providedIn: 'root'
 })
 export class AmortizationModesService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_amortization_modes_prefix
   }
 }
@@ -222,8 +224,8 @@ export class AmortizationModesService extends BasicService{
   providedIn: 'root'
 })
 export class CorpActionTypesService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_corp_action_types_prefix
   }
 }
@@ -231,8 +233,8 @@ export class CorpActionTypesService extends BasicService{
   providedIn: 'root'
 })
 export class SwiftCodesService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_swift_codes_prefix
   }
 }
@@ -240,8 +242,8 @@ export class SwiftCodesService extends BasicService{
   providedIn: 'root'
 })
 export class OptionStylesService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_option_styles_prefix
   }
 }
@@ -249,8 +251,8 @@ export class OptionStylesService extends BasicService{
   providedIn: 'root'
 })
 export class SettlementsService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_settlements_prefix
   }
 }
@@ -258,8 +260,8 @@ export class SettlementsService extends BasicService{
   providedIn: 'root'
 })
 export class QuotationModesService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_quotation_modes_prefix
   }
 }
@@ -267,8 +269,8 @@ export class QuotationModesService extends BasicService{
   providedIn: 'root'
 })
 export class StockExchangeService extends BasicService{
-  constructor(protected http : HttpClient, protected datePipe : DatePipe){
-    super(http, datePipe);
+  constructor(protected env: EnvService,protected http : HttpClient, protected datePipe : DatePipe){
+    super(env,http, datePipe);
     this.class_endpoint = Routes.api_stock_exchange_prefix
   }
 }

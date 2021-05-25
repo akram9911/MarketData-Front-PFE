@@ -1,9 +1,16 @@
 <div>
   <mat-progress-bar
-  mode="indeterminate"
-  color="primary"
-  *ngIf="isLoadingResults"
-></mat-progress-bar>
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <div class="download-spinner" *ngIf="downloadLoading">
+    <mat-progress-spinner
+      mode="indeterminate"
+      color="primary"
+    ></mat-progress-spinner>
+    <b>Download in progress ...</b>
+  </div>
   <mat-toolbar class="head-banner-controls">
     <h3>{{ title }}</h3>
     <span class="spacer"></span>
@@ -23,25 +30,12 @@
     <button
       mat-fab
       class="add-button"
-      [matMenuTriggerFor]="menu"
-      matTooltip="Export"
+      matTooltip="Refresh"
+      (click)="pagination(null)"
     >
-      <mat-menu #menu="matMenu">
-        <button
-          mat-menu-item
-          (click)="
-            exporter.exportTable(exportTypes.XLSX, { fileName: 'Bonds' })
-          "
-        >
-          <i class="fa fa-file-excel"></i> Excel
-        </button>
-        <button
-          mat-menu-item
-          (click)="exporter.exportTable(exportTypes.CSV, { fileName: 'Bonds' })"
-        >
-          <i class="fa fa-file-csv"></i> CSV
-        </button>
-      </mat-menu>
+      <mat-icon>refresh</mat-icon></button
+    >&nbsp;
+    <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
@@ -53,7 +47,7 @@
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
       <br />
       <div class="row">
-        <mat-form-field class="col-6">
+        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
           <input
             type="text"
             name="ISIN"
@@ -73,7 +67,7 @@
           </mat-autocomplete>
         </mat-form-field>
 
-        <mat-form-field class="col-6">
+        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
           <mat-select
             placeholder="Currency"
             [(ngModel)]="searchCriteria?.Bond.CurrencyID"
@@ -92,7 +86,7 @@
         </mat-form-field>
       </div>
       <div class="row">
-        <mat-form-field class="col-6">
+        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
           <mat-select
             placeholder="Classe Obligation"
             [(ngModel)]="searchCriteria?.Bond.BondSubClassID"
@@ -105,7 +99,7 @@
           </mat-select>
         </mat-form-field>
 
-        <mat-form-field class="col-6">
+        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
           <input
             type="text"
             name="Emetteur"
@@ -141,7 +135,7 @@
       </div>
 
       <div class="row">
-        <mat-form-field class="col-6">
+        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
           <input
             matInput
             [matDatepicker]="StartMaturityDate"
@@ -156,67 +150,68 @@
           ></mat-datepicker-toggle>
           <mat-datepicker #StartMaturityDate></mat-datepicker>
         </mat-form-field>
-        <mat-form-field class="col-6">
+        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
           <input
             matInput
             [matDatepicker]="EndMaturityDate"
             (focus)="EndMaturityDate.open()"
             placeholder="Date Maturité Fin"
             name="EndMaturityDate"
+            [min]="searchCriteria.StartMaturityDate"
             [(ngModel)]="searchCriteria.EndMaturityDate"
           />
           <mat-datepicker-toggle
             matSuffix
             [for]="EndMaturityDate"
           ></mat-datepicker-toggle>
-          <mat-datepicker #EndMaturityDate></mat-datepicker>
+          <mat-datepicker #EndMaturityDate [startAt]="searchCriteria.StartMaturityDate"></mat-datepicker>
         </mat-form-field>
       </div>
       <div class="row">
         <mat-checkbox
-          class="col-2"
+          class="col-md-6 col-lg-2 col-xs-6"
           [(ngModel)]="searchCriteria.IsPerpetual"
           color="primary"
         >
           Emission Perpetuelle
         </mat-checkbox>
         <mat-checkbox
-          class="col-2"
+          class="col-md-6 col-lg-2 col-xs-6"
           [(ngModel)]="searchCriteria.IsFloating"
           color="primary"
         >
           Taux Variable
         </mat-checkbox>
         <mat-checkbox
-          class="col-2"
+          class="col-md-6 col-lg-2 col-xs-6"
           [(ngModel)]="searchCriteria.IsPuttable"
           color="primary"
         >
           Puttable
         </mat-checkbox>
         <mat-checkbox
-          class="col-2"
+          class="col-md-6 col-lg-2 col-xs-6"
           [(ngModel)]="searchCriteria.IsConvertible"
           color="primary"
         >
           Convertible
         </mat-checkbox>
         <mat-checkbox
-          class="col-2"
+          class="col-md-6 col-lg-2 col-xs-6"
           [(ngModel)]="searchCriteria.IsCallable"
           color="primary"
         >
           Callable
         </mat-checkbox>
         <mat-checkbox
-          class="col-2"
+          class="col-md-6 col-lg-2 col-xs-6"
           [(ngModel)]="searchCriteria.IsValid"
           color="primary"
         >
           Valide
         </mat-checkbox>
       </div>
-      <div class="row ">
+      <div class="row">
         <div class="col">
           <button
             mat-flat-button
@@ -234,18 +229,15 @@
   <div class="mat-elevation-z8 table-area">
     <mat-table
       mat-table
-      matTableExporter
       [dataSource]="listData"
       class="ptf_table_hover"
-      #exporter="matTableExporter"
-      hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
       matSort
     >
       <div class="ptf-loading-shade" *ngIf="isLoadingResults">
         <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
       </div>
 
-      <ng-container matColumnDef="ISIN">
+      <ng-container matColumnDef="Isin">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           ISIN
         </mat-header-cell>
@@ -261,7 +253,7 @@
         <mat-cell *matCellDef="let element"> {{ element.Name }}</mat-cell>
       </ng-container>
 
-      <ng-container matColumnDef="Issuer">
+      <ng-container matColumnDef="Issuer.ShortName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Issuer
         </mat-header-cell>
@@ -332,50 +324,53 @@
           </div>
 
           <button
-            mat-icon-button
+            mat-button
             id="responsive-operations"
             [matMenuTriggerFor]="opmenu"
             matTooltip="operations"
           >
-            <mat-menu #opmenu="matMenu">
-              <button
-                matTooltip="Détails"
-                (click)="Details(element)"
-                mat-icon-button
-              >
-                <mat-icon>dehaze</mat-icon>
-              </button>
-              <button
-                matTooltip="Auditer"
-                mat-icon-button
-                (click)="Audit(element)"
-              >
-                <mat-icon>history</mat-icon>
-              </button>
-              <button
-                matTooltip="Modifier"
-                mat-icon-button
-                (click)="Edit(element)"
-              >
-                <mat-icon>border_color</mat-icon>
-              </button>
-              <button
-                matTooltip="Supprimer"
-                mat-icon-button
-                (click)="Delete(element)"
-              >
-                <mat-icon>delete_outline</mat-icon>
-              </button>
-            </mat-menu>
             <mat-icon>more_vert</mat-icon>
           </button>
+          <mat-menu #opmenu="matMenu">
+            <button
+              matTooltip="Détails"
+              (click)="Details(element)"
+              mat-icon-button
+            >
+              <mat-icon>dehaze</mat-icon>
+            </button>
+            <button
+              matTooltip="Auditer"
+              mat-icon-button
+              (click)="Audit(element)"
+            >
+              <mat-icon>history</mat-icon>
+            </button>
+            <button
+              matTooltip="Modifier"
+              mat-icon-button
+              (click)="Edit(element)"
+            >
+              <mat-icon>border_color</mat-icon>
+            </button>
+            <button
+              matTooltip="Supprimer"
+              mat-icon-button
+              (click)="Delete(element)"
+            >
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </mat-menu>
         </mat-cell>
       </ng-container>
-      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
 
       <mat-row
         *matRowDef="let row; columns: displayedColumns"
         class="hover-element-row"
+        [ngClass]="{ 'simulated-row': row.DataSourceType === 'Simulation' }"
       >
       </mat-row>
     </mat-table>
@@ -390,7 +385,7 @@
       [length]="length"
       [pageSize]="pageSize"
       [pageSizeOptions]="pageSizeOptions"
-      (page)="pageEvent = getPagedList($event)"
+      (page)="pagination($event)"
       showFirstLastButtons
     ></mat-paginator>
   </div>

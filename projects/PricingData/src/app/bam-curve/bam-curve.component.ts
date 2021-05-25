@@ -1,120 +1,144 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { BAMCurve } from "./models/bamcurve.model";
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { PageEvent } from '@angular/material/paginator';
 import { BAMCurveService } from "./services/bamcurve.service";
 import { Title } from "@angular/platform-browser";
-import { HttpHeaders } from "@angular/common/http";
+import { HttpResponse } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { AuditComponent } from "./dialogs/audit/audit.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
-import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
-
 import * as Titles from "../../../../../src/app/core/common/strings";
-import {
-  DatatableOptions,
-  Column
-} from "src/app/core/ui/components/cdgc-datatable/cdgc-datatable.component";
-import { Observable } from "rxjs";
-import { ExportType } from "mat-table-exporter";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { BAMCurveSearchCriteria } from "./models/search/bamcurve-search-criteria.model";
-import { MatDialog } from '@angular/material/dialog';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
+import { ActivatedRoute } from "@angular/router";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { BAMCurveAuditService } from "./services/audit/bamcurveaudit.service";
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_DELETED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+  NOTIFICATION_RESTORED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import * as moment from "moment";
+import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 
 @Component({
   selector: "app-bam-curve",
   templateUrl: "./bam-curve.component.html",
-  styleUrls: ["./bam-curve.component.scss"]
+  styleUrls: ["./bam-curve.component.scss"],
 })
-export class BamCurveComponent implements OnInit {
-  title = Titles.bamCurveTitle;
-  /**
-   * Mat Table DataSource
-   */
-  listData: MatTableDataSource<BAMCurve>;
-  /**
-   * Spinner running boolean flag
-   */
-  isLoadingResults: boolean = false;
-  /**
-   * Empty data boolean flag
-   */
-  isEmptyResults: boolean = false;
-  /**
-   * Displayed columns in the MAT Table
-   */
-  displayedColumns: string[] = [
-    "MaturityDate",
-    "Rate",
-    "TradeDate",
-    "CreatedOn",
-    "Operations"
-  ];
+export class BamCurveComponent extends BasicCRUDComponent {
   /**
    * Raw Data used in the graph
    */
   data: BAMCurve[] = [];
 
   searchCriteria: BAMCurveSearchCriteria;
+  advancedSearch: boolean = false;
+
+  public chartOptions: Partial<ApexChartOptions>;
 
   /**
-   * Paginator view child
-   */
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  /**
-   * Sort view child
-   */
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  length = 0;
-  pageSize = DEFAULT_PAGE_SIZE;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
-
-  //Graph Props
-  GExpanded: boolean = false;
-  gradient = true;
-  xAxis = true;
-  yAxis = true;
-  xAxisTicks = [];
-  grdient = true;
-  timeline = true;
-  view: any[] = [1300, 300];
-  colorScheme = {
-    domain: ["#106d60"]
-  };
-  xtickformat = GraphHelpers.xTickDateFormat;
-
-  series: any[] = [];
-  rateData: any;
-
-  expanded: boolean = true;
-  /**
-   * Exporter Enum --PROD ISSUE
-   */
-  exportTypes = ExportType;
-
-  /**
-   * Fx Forward Component constructor
-   * @param _fxforwardService
-   * @param titleService
+   * Bam Forward Component constructor*
    */
   constructor(
     private _bamCurveService: BAMCurveService,
+    private auditService: BAMCurveAuditService,
     private titleService: Title,
     private dialog: MatDialog,
+    private _sss: SidebarStateService,
     private snackBarNotification: MatSnackBar,
-    private _sss: SidebarStateService
-  ) {}
+    route: ActivatedRoute
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification, route);
+    this.title = Titles.bamCurveTitle;
+    this.displayedColumns = this.columns = [
+      "Rate",
+      "TradeDate",
+      "MaturityDate",
+      "CreatedOn",
+      "Operations",
+    ];
+    this.searchCriteria = new BAMCurveSearchCriteria();
+    this.expanded = true;
+    this.SEARCH_CONTRAINT = () => {
+      if (this.advancedSearch) {
+        return (
+          this.searchCriteria.tradeDateEnd != null ||
+          this.searchCriteria.tradeDateStart != null
+        );
+      } else {
+        return this.searchCriteria.tradeDateStart != null;
+      }
+    };
+  }
 
   ngOnInit() {
-    this.searchCriteria = new BAMCurveSearchCriteria();
-    this._sss.setIsNavDisabled(false);
-    this.titleService.setTitle("CDG Capital - " + Titles.bamCurveTitle);
+    super.ngOnInit();
+    this.getPagedList(null);
+    this.initChartOptions();
+    this.refreshSeries();
+  }
+
+  initChartOptions(): void {
+    this.chartOptions = {
+      title: {
+        text: "BAM Curve Analysis",
+      },
+      chart: {
+        height: 250,
+        type: "line",
+      },
+      series: [],
+      xaxis: {
+        type: "datetime",
+        labels: {
+          format: "MMM dd yyyy",
+        },
+        tooltip: {
+          enabled: false,
+        },
+      },
+      yaxis: {
+        labels: {
+          show: true,
+          formatter: function (value: number) {
+            return value.toFixed(2);
+          },
+        },
+      },
+      stroke: {
+        width: 3,
+      },
+      noData: {
+        text: "No Data",
+        align: "center",
+        verticalAlign: "middle",
+        offsetX: 0,
+        offsetY: 0,
+        style: {
+          color: "#202E33",
+          fontSize: "20px",
+          fontFamily: "Roboto",
+        },
+      },
+    };
+  }
+
+  /**
+   * Refresh the series when the sidebar toggles so the chart views triggers the redraw
+   */
+  refreshSeries(): void {
+    this._sss.NavToogle$.asObservable().subscribe((res) => {
+      this.chartOptions.series = [...this.chartOptions.series];
+    });
   }
 
   /**
@@ -129,84 +153,68 @@ export class BamCurveComponent implements OnInit {
     this._bamCurveService
       .GetPagedList(this.pageIndex(), this.pageSize)
       .subscribe(
-        response => {
+        (response) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
+          this.listData.data = response.body;
           this.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
-          this.updateLength(response.headers);
-          this.generateGraphData();
+          this.updateLength(response.headers, this._bamCurveService);
+          this.populateChartSeries(response.body[0].TradeDate);
         },
-        err => {
-          this.listData = new MatTableDataSource([]);
-          this.data = [];
-          this.generateGraphData();
+        (err) => {
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
+          this.chartOptions.series = [
+            {
+              name: "Rate",
+              data: [],
+            },
+          ];
         }
       );
     return event;
   }
 
   /**
-   * update the count of the total list (for pagination usage)
-   * @param headers
-   */
-  private updateLength(headers: HttpHeaders) {
-    if (headers.has("X-Total-Count-Found")) {
-      this.length = Number(headers.get("X-Total-Count-Found"));
-    } else {
-      this._bamCurveService.Count().subscribe(data => {
-        this.length = data;
-      });
-    }
-  }
-
-  /**
-   * Update the pagination current index
-   */
-  private pageIndex(): number {
-    if (this.paginator.pageIndex != null) {
-      return this.paginator.pageIndex + 1;
-    }
-    return 1;
-  }
-
-  /**
-   * Toggle the collapsible container of the graph
-   */
-  ToggleGraph() {
-    this.GExpanded = !this.GExpanded;
-  }
-
-  /**
    * Generate graph series from the result data
    */
-  generateGraphData() {
-    this.rateData = [];
-    this.series = [];
-    this.xAxisTicks = GraphHelpers.generateXAxisTicks(
-      this.data,
-      10,
-      "MaturityDate"
-    );
-    if (this.data.length > 0) {
-      this.data.sort((a, b) => (a.MaturityDate > b.MaturityDate ? 1 : -1));
-      this.data.forEach(element => {
-        this.rateData.push({
-          name: new Date(element.MaturityDate.toString()).getTime(),
-          value: element.Rate,
-          data: element
-        });
-      });
-      this.series = [
-        {
-          name: "Rate",
-          series: this.rateData
+  populateChartSeries(start = null, end = null): void {
+    let criteria = new BAMCurveSearchCriteria();
+    criteria.tradeDateStart = start;
+    criteria.tradeDateEnd = end || criteria.tradeDateStart;
+    this._bamCurveService
+      .Search(criteria.tradeDateStart, criteria.tradeDateEnd, 1, 9999)
+      .subscribe(
+        (response: HttpResponse<any[]>) => {
+          const seriesByTradeDate = response.body.reduce((groups, curr) => {
+            const grp = curr.TradeDate;
+            if (!groups[grp]) {
+              groups[grp] = {
+                series: [],
+              };
+            }
+            groups[grp].series.push({
+              x: new Date(curr.MaturityDate),
+              y: curr.Rate,
+            });
+            return groups;
+          }, []);
+
+          this.chartOptions.series = Object.keys(seriesByTradeDate).map(
+            (group) => {
+              return {
+                name: `Rate [${moment(group).format("D/M/YYYY")}]`,
+                data: seriesByTradeDate[group].series,
+              };
+            }
+          );
+        },
+        (err) => {
+          this.chartOptions.series = [];
         }
-      ];
-    }
+      );
   }
 
   /**
@@ -215,39 +223,82 @@ export class BamCurveComponent implements OnInit {
   onSelect(ev) {
     this.Details(ev.data);
   }
+  updateDates(ev) {
+    this.searchCriteria.tradeDateStart = this.searchCriteria.tradeDateEnd = SHORTDATE(
+      ev.value
+    );
+  }
 
   /**
    * Mat Table Filter method. filterValue have two possible types string or Date.
    * in the case of date type the filter method calls searchTradeDateChange
    */
-  Search(event?: PageEvent) {
-    if (event != null) this.pageSize = event.pageSize;
-    this._bamCurveService
-      .Search(
-        this.searchCriteria.tradeDateStart,
-        this.searchCriteria.tradeDateEnd || this.searchCriteria.tradeDateStart,
-        this.pageIndex(),
-        this.pageSize
-      )
-      .subscribe(
-        res => {
-          this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(res);
-          this.data = res;
-          this.listData.sort = this.sort;
-          this.isLoadingResults = false;
-          this.length = res.length;
-          this.generateGraphData();
-        },
-        err => {
-          this.listData = new MatTableDataSource([]);
-          this.data = [];
-          this.generateGraphData();
-          this.isEmptyResults = true;
-          this.isLoadingResults = false;
+  applySearchCriteria(event?: PageEvent, firstCallIndex = null) {
+    if (this.searchCriteria.tradeDateStart != null) {
+      super.applySearchCriteria(event, firstCallIndex);
+      this._bamCurveService
+        .Search(
+          this.searchCriteria.tradeDateStart,
+          this.searchCriteria.tradeDateEnd ||
+            this.searchCriteria.tradeDateStart,
+          firstCallIndex || this.pageIndex(),
+          this.pageSize
+        )
+        .subscribe(
+          (res) => {
+            this.isEmptyResults = false;
+            this.listData.data = res.body;
+            this.listData.sort = this.sort;
+            this.isLoadingResults = false;
+            this.updateLength(res.headers, this._bamCurveService);
+            this.populateChartSeries(
+              this.searchCriteria.tradeDateStart,
+              this.searchCriteria.tradeDateEnd
+            );
+          },
+          (err) => {
+            this.listData.data = [];
+            this.data = [];
+            this.isEmptyResults = true;
+            this.isLoadingResults = false;
+            this.chartOptions.series = [
+              {
+                name: "Rate",
+                data: [],
+              },
+            ];
+          }
+        );
+      return event;
+    }
+  }
+
+  Export() {
+    super.Dialog(
+      {
+        Title: "Export BamCurve",
+        FieldGroups: [
+          {
+            Label: "BAM Curve",
+            GroupName: "BamCurveFieldsNameList",
+            SubGroups: this.groupLabels("BamCurve"),
+          },
+        ],
+      },
+      ExportDialogComponent,
+      (result) => {
+        if (result != null) {
+          this.downloadLoading = true;
+          let model = Object.assign({}, this.searchCriteria, ...result);
+          this._bamCurveService
+            .Download(model, "BAMCurve.xlsx")
+            .subscribe((res) => {
+              this.downloadLoading = false;
+            });
         }
-      );
-      return event
+      },
+      "60%"
+    );
   }
 
   /**
@@ -255,19 +306,17 @@ export class BamCurveComponent implements OnInit {
    * @param element
    */
   Details(element: BAMCurve) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
-        columns: this.displayedColumns
+        columns: this.displayedColumns,
       },
-      width: "40%"
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.Search(null);
-      }
-    });
+      DetailsComponent,
+      (result) => {
+        this.getPagedList(null);
+      },
+      "40%"
+    );
   }
 
   /**
@@ -275,19 +324,26 @@ export class BamCurveComponent implements OnInit {
    * @param element
    */
   Audit(element: BAMCurve) {
-    const dialogRef = this.dialog.open(AuditComponent, {
-      data: {
-        element: element
+    super.Dialog(
+      {
+        allColumns: this.auditLabels,
+        initialColumns: this.auditLabels.slice(0, 4),
+        service: this.auditService,
+        id: element.ID,
+        title: "BamCurve",
       },
-      width: "80%"
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.Search(null);
-        this.showNotification("BAM Curve restored");
-      }
-    });
+      AuditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "90%"
+    );
   }
 
   /**
@@ -295,20 +351,22 @@ export class BamCurveComponent implements OnInit {
    * @param element
    */
   Edit(element: BAMCurve) {
-    const dialogRef = this.dialog.open(EditComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
-        columns: this.displayedColumns
       },
-      autoFocus: false,
-      width: "40%"
-    });
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.Search(null);
-        this.showNotification("BAM Curve edited");
-      }
-    });
+      EditComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   /**
@@ -316,49 +374,42 @@ export class BamCurveComponent implements OnInit {
    * @param element
    */
   Delete(element: BAMCurve) {
-    const dialogRef = this.dialog.open(DeleteComponent, {
-      data: {
-        element: element
+    super.Dialog(
+      {
+        id: element.ID,
+        service: this._bamCurveService,
       },
-      autoFocus: false,
-      width: "40%"
-    });
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.Search(null);
-        this.showNotification("BAM Curve deleted");
-      }
-    });
+      DeleteComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
   }
 
   /**
    * Add Dialog
    */
   Add() {
-    const dialogRef = this.dialog.open(AddComponent, {
-      data: {
-        columns: this.displayedColumns
+    super.Dialog(
+      {},
+      AddComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
       },
-      autoFocus: false,
-      width: "40%"
-    });
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.Search(null);
-        this.showNotification("BAM Curve added");
-      } else if (result == 0) {
-        this.showNotification("An error occured !");
-      }
-    });
-  }
-
-  /**
-   * Show toast alert
-   * @param message
-   */
-  showNotification(message) {
-    this.snackBarNotification.open(message, "Ok", {
-      duration: 3000
-    });
+      "40%"
+    );
   }
 }

@@ -6,6 +6,7 @@ import { EndOfDay } from "../../../common/models/endofday.model";
 import { TransactionCurve } from "../../models/transactional-curve.model";
 import { IntradayService } from "../../../common/services/intraday.service";
 import { EndOfDayService } from "../../../common/services/endofday.service";
+import { InternalCurveType, InternalCurveTypeMap } from "../../../common/enums.enum";
 
 @Component({
   selector: "app-details",
@@ -16,6 +17,8 @@ export class DetailsComponent implements OnInit {
   selectedEntity: any
   errors;
 
+  internalCurve = InternalCurveType
+
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -25,13 +28,10 @@ export class DetailsComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    console.log(this.data.element)
     if (this.data.moroccanCurve) {
       this._transactionService.GetById(this.data.element.ID).subscribe(
         res => {
           this.selectedEntity = res;
-          console.log(this.selectedEntity)
-
         },
         err => {
           this.errors = err;

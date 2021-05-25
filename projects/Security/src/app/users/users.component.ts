@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { ExportType } from 'mat-table-exporter';
 import { User, ApplicationTypeMap } from './models/user.model';
 import { UserService } from './services/user.service';
 import { Title } from '@angular/platform-browser';
@@ -18,9 +17,6 @@ import { MatTableDataSource } from '@angular/material/table';
   styleUrls: ['./users.component.scss']
 })
 export class UsersComponent implements OnInit {
-
-  exportTypes = ExportType
-
   //Data Table Props
   listData: MatTableDataSource<User>;
   isLoadingResults: boolean = true;
@@ -61,7 +57,7 @@ export class UsersComponent implements OnInit {
         this.isLoadingResults = false;
       },
       err => {
-        this.listData = new MatTableDataSource([]);
+        this.listData.data = [];
         this.isEmptyResults = true;
         this.isLoadingResults = false;
       }
@@ -79,7 +75,7 @@ export class UsersComponent implements OnInit {
        data: {
          element: element
        },
-       width: "50%"
+       width: "70%",height : "80%"
      });
 
      dialogRef.afterClosed().subscribe(result => {
@@ -110,7 +106,7 @@ export class UsersComponent implements OnInit {
       data: {
         element: element
       },
-      width: "50%"
+      width: "70%",height : "80%"
     });
 
     dialogRef.afterClosed().subscribe(result => {
@@ -137,7 +133,7 @@ export class UsersComponent implements OnInit {
 
   Add() {
     const dialogRef = this.dialog.open(AddComponent, {
-      width: "50%"
+      width: "70%"
     });
 
     dialogRef.afterClosed().subscribe(result => {
@@ -152,7 +148,7 @@ export class UsersComponent implements OnInit {
       data: {
         element: element
       },
-      width: "50%"
+      width: "70%",height : "80%"
     });
 
     dialogRef.afterClosed().subscribe(result => {

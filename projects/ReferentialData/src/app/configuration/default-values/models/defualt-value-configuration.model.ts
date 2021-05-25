@@ -1,5 +1,4 @@
-import { Navfields } from 'src/app/core/models/enums/nav-fields.enum';
-import { Tables } from 'src/app/core/models/enums/tables.enum';
+import { Navfields } from "../../../common/enums/nav-fields.enum";
 
 export class DefaultValuesConfiguration{
     ID: number;

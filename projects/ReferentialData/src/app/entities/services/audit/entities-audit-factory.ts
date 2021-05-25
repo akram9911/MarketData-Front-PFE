@@ -1,4 +1,3 @@
-import { EntityType } from "src/app/core/models/enums/entity-type.enum";
 import {
   IssuerAuditService,
   GuarantorAuditService,
@@ -6,6 +5,7 @@ import {
 } from "./entities-audit.service";
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from '@angular/core';
+import { EntityType } from "../../../common/enums/entity-type.enum";
 
 @Injectable({
   providedIn: "root"

@@ -1,25 +1,51 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
-import { FormGroup, FormBuilder, Validators } from "@angular/forms";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { FormGroup, FormBuilder, Validators, FormArray } from "@angular/forms";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { HolidaysRuleService } from "../../services/holidays-rule.service";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
-import { HolidayRecurrence, HolidayRecurrenceMap } from "src/app/core/models/enums/holiday-recurrence.enum";
+import {
+  HolidayRecurrence,
+  HolidayRecurrenceMap,
+} from "projects/ReferentialData/src/app/common/enums/holiday-recurrence.enum";
 import { Calendar } from "projects/ReferentialData/src/app/common/models/common-models.model";
 import { CalendarService } from "projects/ReferentialData/src/app/basic/services/basic.service";
-import { HolidayRule } from '../../models/holiday-rule.model';
+import {
+  HolidayDto,
+  HolidayRule,
+  HolidaysRule,
+  HolidaysRuleDto,
+} from "../../models/holiday-rule.model";
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
+import { MonthMap } from "projects/ReferentialData/src/app/common/enums/month.enum";
+import { DayOfWeekMap } from "projects/ReferentialData/src/app/common/enums/day-of-week.enum";
+import { HolidayService } from "../../services/holiday.service";
+import { forkJoin } from "rxjs";
+import { takeUntil } from "rxjs/operators";
 
 @Component({
   selector: "app-edit",
   templateUrl: "./edit.component.html",
-  styleUrls: ["./edit.component.scss"]
+  styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
   _editForm: FormGroup;
+  dayOfYearSelectorFormGroup: FormGroup;
+  generalFormGroup: FormGroup;
 
-  selectedHolidayRule : HolidayRule
+  editedHolidayRule: HolidaysRule;
 
   holidayRecurrences = HolidayRecurrenceMap;
   calendars: Calendar[] = [];
+
+  months = MonthMap;
+  days = [...Array(31)].map((_, i) => 1 + i);
+  years = [...Array(100)].map((_, i) => 1960 + i);
+  dayOfWeek = DayOfWeekMap;
+  dayOrder = [...Array(7)].map((_, i) => i);
 
   errors;
 
@@ -27,6 +53,7 @@ export class EditComponent implements OnInit {
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _holidayRuleService: HolidaysRuleService,
+    private _holidayService: HolidayService,
     private _calendarService: CalendarService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
@@ -35,56 +62,242 @@ export class EditComponent implements OnInit {
   ngOnInit() {
     this.fillLists();
     this.initForm();
-    this.patchForm()
   }
 
   initForm() {
-    this._editForm = this._fb.group({
+    this.dayOfYearSelectorFormGroup = this._fb.group({
+      Day: [, [ServerValidation]],
+      Month: [, [ServerValidation]],
+      Year: [, [ServerValidation]],
+      DayOrder: [, [ServerValidation]],
+      DayOfWeek: [, [ServerValidation]],
+    });
+
+    this.generalFormGroup = this._fb.group({
       StartDate: ["", [Validators.required, ServerValidation]],
       EndDate: ["", [Validators.required, ServerValidation]],
       HolidayRecurrence: ["", [ServerValidation]],
       Description: ["", [Validators.required, ServerValidation]],
-      CalendarID: ["", [Validators.required, ServerValidation]]
+      CalendarID: ["", [Validators.required, ServerValidation]],
     });
+    this._editForm = this._fb.group({
+      GeneralGroup: this.generalFormGroup,
+      HolidaysList: this._fb.array([]),
+      DayOfYearSelectorGroup: this.dayOfYearSelectorFormGroup,
+    });
+
+    this.patchForm();
   }
 
-  patchForm() {
-    this._holidayRuleService.GetById(this.data.ID).subscribe(res => {
-      this.selectedHolidayRule = res
-      this._editForm.patchValue({
-        StartDate: this.selectedHolidayRule.StartDate,
-        EndDate: this.selectedHolidayRule.EndDate,
-        HolidayRecurrence: this.selectedHolidayRule.HolidayRecurrence,
-        Description: this.selectedHolidayRule.Description,
-        CalendarID: this.selectedHolidayRule.CalendarID
+  patchForm(): void {
+    this._holidayRuleService.GetById(this.data.ID).subscribe(
+      (res) => {
+        this.editedHolidayRule = res;
+        this.generalFormGroup.patchValue({
+          StartDate: res.StartDate,
+          EndDate: res.EndDate,
+          HolidayRecurrence: this.getByValue(
+            this.holidayRecurrences,
+            res.HolidayRecurrence
+          ),
+          Description: res.Description,
+          CalendarID: res.CalendarID,
+        });
+
+        //to update the holiday list flag after form value patched
+        this.changeStepFlag();
+
+        this.dayOfYearSelectorFormGroup.patchValue({
+          Day: res.Day,
+          Month: this.getByValue(
+            MonthMap,
+            res.Month
+          ),
+          Year: res.Year,
+          DayOrder: res.DayOrder,
+          DayOfWeek: this.getByValue(
+            DayOfWeekMap,
+            res.DayOfWeek
+          ),
+        });
+
+        res.Holidays.forEach((x) => {
+          this.HolidaysListArray.push(
+            this._fb.group({
+              HolidayDate: [x.Date, [Validators.required]],
+              ID: x.ID,
+            })
+          );
+        });
+      },
+      (err) => {
+        this.errors = err;
+      }
+    );
+  }
+
+  getByValue(map, searchValue) {
+    for (let [key, value] of map.entries()) {
+      if (value === searchValue) return key;
+    }
+  }
+
+  //Holiday list dynamic form array functions
+  get HolidaysListArray() {
+    return this._editForm.controls["HolidaysList"] as FormArray;
+  }
+  addHoliday() {
+    this.HolidaysListArray.push(
+      this._fb.group({
+        HolidayDate: [, [Validators.required]],
+        ID: null,
       })
-    })
+    );
+  }
+
+  deleteHoliday(i: number) {
+    if (this.HolidaysListArray.value[i].ID != null) {
+      this._holidayService
+        .Delete(this.HolidaysListArray.value[i].ID)
+        .subscribe((res) => {});
+    }
+    this.HolidaysListArray.removeAt(i);
   }
 
   fillLists() {
-    this._calendarService.getAll().subscribe(res => {
+    this._calendarService.getAll().subscribe((res) => {
       this.calendars = res;
     });
   }
 
+  holidayListOn = false;
+  changeStepFlag() {
+    this.holidayListOn =
+      this.generalFormGroup.value.HolidayRecurrence ===
+      HolidayRecurrence.HolidaysList
+        ? true
+        : false;
+  }
+
+  getLabelFromCalendar(id: number): Calendar {
+    return this.calendars.find((x) => x.ID == id);
+  }
+
   submit() {
-    this._holidayRuleService.Update(this.selectedHolidayRule.ID,this._editForm.value).subscribe(
-      res => {
-        this.dialogRef.close(1);
+    if (this.holidayListOn) {
+      this.dayOfYearSelectorFormGroup.patchValue({
+        Day: null,
+        Month: null,
+        Year: null,
+        DayOrder: null,
+        DayOfWeek: null,
+      });
+    } else {
+      this.HolidaysListArray.patchValue([]);
+    }
+    let val = this.getHolidayRuleFromForm();
+    val.StartDate = SHORTDATE(val.StartDate);
+    val.EndDate = SHORTDATE(val.EndDate);
+
+    this._holidayRuleService.Update(this.data.ID, val).subscribe(
+      (res) => {
+        if (this.holidayListOn && this.HolidaysListArray.value.length > 0) {
+          let obs = [];
+          this.HolidaysListArray.value.forEach((h) => {
+            if (h.ID == null) {
+              obs.push(
+                this._holidayService.Add(
+                  new HolidayDto({
+                    Date: h.HolidayDate,
+                    HolidaysRuleID: this.data.ID,
+                  })
+                )
+              );
+            } else {
+              obs.push(
+                this._holidayService.Update(
+                  h.ID,
+                  new HolidayDto({
+                    Date: h.HolidayDate,
+                    HolidaysRuleID: this.data.ID,
+                  })
+                )
+              );
+            }
+          });
+          forkJoin(obs).subscribe(
+            (res) => {
+              this.errors = null;
+              this.dialogRef.close({
+                status: DialogResponseStatus.Success,
+              } as DialogResponse);
+            },
+            (err) => {
+              this.errors = err;
+            }
+          );
+        } else {
+          if (this.editedHolidayRule.Holidays.length > 0) {
+            let obs = [];
+            this.editedHolidayRule.Holidays.map((x) => {
+              obs.push(this._holidayService.Delete(x.ID));
+            });
+            forkJoin(obs).subscribe(
+              (res) => {
+                this.dialogRef.close({
+                  status: DialogResponseStatus.Success,
+                } as DialogResponse);
+              },
+              (err) => {
+                this.errors = err;
+              }
+            );
+          } else {
+            this.dialogRef.close({
+              status: DialogResponseStatus.Success,
+            } as DialogResponse);
+          }
+        }
       },
-      err => {
+      (err) => {
         this.errors = err;
         this.matchErrorsWithFormControls();
       }
     );
   }
 
+  getHolidayRuleFromForm(): HolidaysRuleDto {
+    return new HolidaysRuleDto(
+      Object.assign(
+        {},
+        { ...this.generalFormGroup.value },
+        { ...this.dayOfYearSelectorFormGroup.value }
+      )
+    );
+  }
+
   matchErrorsWithFormControls() {
-    Object.keys(this.errors).map(key => {
-      this._editForm.controls[key].setErrors({
-        ServerValidation: true
-      })
+    Object.keys(this.errors).map((key) => {
+      if (
+        [
+          "StartDate",
+          "EndDate",
+          "HolidayRecurrence",
+          "Description",
+          "CalendarID",
+        ].includes(key)
+      ) {
+        this.generalFormGroup.controls[key].setErrors({
+          ServerValidation: true,
+        });
+      } else if (
+        ["Day", "Month", "Year", "DayOrder", "DayOfWeek"].includes(key)
+      ) {
+        this.dayOfYearSelectorFormGroup.controls[key].setErrors({
+          ServerValidation: true,
+        });
+      }
     });
-    this._cdr.detectChanges();
+    //this._cdr.detectChanges();
   }
 }

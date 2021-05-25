@@ -13,6 +13,14 @@ export const api_dealstatus_prefix : string = "/DealStatus/";
 export const api_folders_prefix : string ="/Folders/";
 export const api_users_prefix : string = "/Users/";
 export const api_counterParties_prefix : string = "/CounterParties/";
+export const api_clearingmode_prefix : string = "/ClearingModes/";
+export const api_legtype_prefix : string = "/LegTypes/";
+export const api_floatingrate_prefix : string = "/FloatingRates/";
+export const api_purpose_prefix : string = "/Purposes/";
+export const api_inputmode_prefix : string = "/InputModes/";
+export const api_seller_prefix : string = "/Sellers/";
+export const api_correspondant_prefix : string = "/Correspondants/";
+export const api_broker_prefix : string = "/Brokers/";
 
 export const api_count_suffix : string = "Count/";
 export const api_search_suffix : string = "SearchCriteria/";

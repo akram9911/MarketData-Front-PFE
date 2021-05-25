@@ -1,0 +1,58 @@
+<mat-card>
+  <div class="kpi-spinner" *ngIf="loading">
+    <mat-progress-spinner mode="indeterminate" diameter="30" color="primary">
+    </mat-progress-spinner>
+    <p>Gathering data ...</p>
+  </div>
+  <mat-card-header class="forex-description" *ngIf="!loading">
+    <mat-card-title>{{ result?.SecurityDescription | minify : 20}}</mat-card-title>
+  </mat-card-header>
+  <mat-card-content *ngIf="!loading">
+    <div class="row">
+
+      <div class="col bid-price">
+        <span style="font-size: 25px;" > <i
+          class="fa"
+          [ngClass]="{
+            'fa-arrow-up high': variance >= 0,
+            'fa-arrow-down low': variance < 0
+          }"
+        ></i>
+        &nbsp;{{ result?.MidPrice | number: ".4" }}</span>
+
+        <span [ngClass]="{ high: variance >= 0, low: variance < 0 }">
+          {{
+            result?.MidPrice - result?.PreviousClosePrice | number: ".4"
+          }}
+        </span>
+
+        <span [ngClass]="{ high: variance >= 0, low: variance < 0 }">
+          ({{ variance | number: ".4" }}%)
+        </span>
+      </div>
+
+    </div>
+    <div class="row">
+      <div class="col snap-time">
+        <mat-icon>access_time</mat-icon>
+        <span>{{ result?.DssSnapTime | date: "HH:mm:SS dd/MM/yyyy" }}</span>
+      </div>
+    </div>
+    <mat-divider></mat-divider>
+    <div class="bottomText">
+      <span class="separator-ver lighterGrayFont"
+        >Prev. Close: {{ result?.PreviousClosePrice | number: ".4" }}</span
+      >
+      <span class="separator-ver lighterGrayFont"
+        >Bid: {{ result?.BidPrice | number: ".4" }}</span
+      >
+      <span class="lighterGrayFont"
+        >Ask: {{ result?.AskPrice | number: ".4" }}</span
+      ><br/>
+      <span class="lighterGrayFont"
+        >Day's Range: {{ result?.LowPrice | number: ".4" }} -
+        {{ result?.HighPrice | number: ".4" }}</span
+      >
+    </div>
+  </mat-card-content>
+</mat-card>

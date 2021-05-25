@@ -10,56 +10,213 @@ import { TenorConfigComponent } from "./tenor-config/tenor-config.component";
 import { HelpComponent } from "./help/help.component";
 import { JobMonitorComponent } from "./job-monitor/job-monitor.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
+import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
+import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
+import { environment } from "src/environments/environment";
+import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
+import { AuditLabelsResolver } from "src/app/core/resolvers/audit-resolver.resolver";
+import { CONSTS } from "src/environments/environment.consts";
+import { TenorConfig } from "./tenor-config/models/tenorconfig.model";
 
 const routes: Routes = [
   {
     path: "pricing-data/funding-curve",
-    component: FundingCurveComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: {
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: [],
+      envurl: environment.PRICING_URL,
+    },
+    resolve: {
+      labels: LabelResolverService,
+    },
+    children: [
+      {
+        path: "",
+        component: FundingCurveComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "pricing-data/home",
-    component: HomeComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: CONSTS.PRICING_PROJECT_NAME, areas: [] },
+    children: [
+      {
+        path: "",
+        component: HomeComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "pricing-data/fx-forward",
-    component: FxForwardComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: {
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: [],
+      envurl: environment.PRICING_URL,
+      entity: "FXForwardAudit",
+    },
+    resolve: {
+      labels: LabelResolverService,
+      auditLabels: AuditLabelsResolver,
+    },
+    children: [
+      {
+        path: "",
+        component: FxForwardComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "pricing-data/bam-curve",
-    component: BamCurveComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: {
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: [],
+      envurl: environment.PRICING_URL,
+      entity: "BamCurveAudit",
+    },
+    resolve: {
+      labels: LabelResolverService,
+      auditLabels: AuditLabelsResolver,
+    },
+    children: [
+      {
+        path: "",
+        component: BamCurveComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "pricing-data/tenor",
-    component: TenorComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: {
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: ["config"],
+      entity: "TenorAudit",
+      envurl: environment.PRICING_URL,
+    },
+    resolve: {
+      auditLabels: AuditLabelsResolver,
+    },
+    children: [
+      {
+        path: "",
+        component: TenorComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "pricing-data/tenor/config",
-    component: TenorConfigComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: {
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: ["config"],
+      entity: "TenorConfigAudit",
+      envurl: environment.PRICING_URL,
+    },
+    resolve: {
+      auditLabels: AuditLabelsResolver,
+    },
+    children: [
+      {
+        path: "",
+        component: TenorConfigComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "pricing-data/jobs",
-    component: JobMonitorComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: CONSTS.PRICING_PROJECT_NAME, areas: ["config"] },
+    children: [
+      {
+        path: "",
+        component: JobMonitorComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "pricing-data/help",
-    component: HelpComponent,
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: CONSTS.PRICING_PROJECT_NAME, areas: [] },
+    children: [
+      {
+        path: "",
+        component: HelpComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+  },
+  {
+    path: "pricing-data/label-config",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: {
+      path: environment.PRICING_URL + "/Configs",
+      modelPath: environment.PRICING_URL + "/BaseModels",
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: ["config"],
+    },
+    children: [
+      {
+        path: "",
+        component: LabelConfigComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "pricing-data-sidebar",
-    component: SidebarComponent
-  }
+    component: SidebarComponent,
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
 export class AppRoutingModule {}

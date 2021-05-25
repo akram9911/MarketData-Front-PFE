@@ -7,11 +7,37 @@
   <div class="header-area">
     <h3>{{ title }}</h3>
     <div class="row kpis">
-      <div class="col-2" *ngFor="let item of ErrorsCount" style="margin-bottom: 10px;">
+      <div class="col-6" style="margin-bottom: 10px">
+        <mat-card>
+          <span class="status-title"
+            ><mat-icon
+              [ngClass]="{ 'status-on': apiStatus, 'status-off': !apiStatus }"
+              >fiber_manual_record</mat-icon
+            >Referential API Status</span
+          >
+          <br />
+          <span class="status-title"
+            ><mat-icon
+              [ngClass]="{ 'status-on': dbStatus, 'status-off': !dbStatus }"
+              >fiber_manual_record</mat-icon
+            >
+            Database Referential Status</span
+          >
+        </mat-card>
+      </div>
+    </div>
+    <div class="row kpis">
+      <div
+        class="col-3"
+        *ngFor="let item of ErrorsCount"
+        style="margin-bottom: 10px"
+      >
         <mat-card>
           <mat-card-header>
-            <mat-card-title>{{item[1]}}</mat-card-title>
-            <mat-card-subtitle style="font-size: x-small;">{{item[0]}}</mat-card-subtitle>
+            <mat-card-title>{{ item[1] }}</mat-card-title>
+            <mat-card-subtitle style="font-size: x-small">{{
+              item[0]
+            }}</mat-card-subtitle>
           </mat-card-header>
         </mat-card>
       </div>
@@ -21,85 +47,83 @@
     <div class="col-12">
       <h3 class="lead"></h3>
       <mat-table
-      mat-table
-      matTableExporter
-      [dataSource]="listData"
-      class="ptf_table_hover"
-      matSort
-    >
-      <div class="ptf-loading-shade" *ngIf="isLoadingResults">
-        <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
-      </div>
-
-      <ng-container matColumnDef="DataSourceType">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          DataSource Type
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <mat-chip-list>
-            <mat-chip>{{ element?.DataSourceType }}</mat-chip>
-          </mat-chip-list>
-        </mat-cell>
-      </ng-container>
-
-      <ng-container matColumnDef="Type">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Type
-        </mat-header-cell>
-        <mat-cell *matCellDef="let element">
-          {{ element?.Type }}
-        </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="Description">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Description
-        </mat-header-cell>
-        <mat-cell *matCellDef="let element">
-          <i>{{ element?.Description }}</i></mat-cell
-        >
-      </ng-container>
-
-      <ng-container matColumnDef="Operations">
-        <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
-        <mat-cell *matCellDef="let element">
-          <div class="desktop-operations">
-            <button
-              matTooltip="Détails"
-              (click)="Details(element)"
-              mat-icon-button
-            >
-              <mat-icon>dehaze</mat-icon>
-            </button>
-          </div>
-        </mat-cell>
-      </ng-container>
-
-      <mat-header-row
-        *matHeaderRowDef="displayedColumns; sticky: true"
-      ></mat-header-row>
-
-      <mat-row
-        *matRowDef="let row; columns: displayedColumns"
-        class="hover-element-row"
+        mat-table
+        matTableExporter
+        [dataSource]="listData"
+        class="ptf_table_hover"
+        matSort
       >
-      </mat-row>
-    </mat-table>
-    <ng-container *ngIf="isEmptyResults">
-      <div class="no-data-info">
-        <br />
-        <mat-icon>info</mat-icon>
-        <h3>No records</h3>
-      </div>
-    </ng-container>
-    <mat-paginator
-      [length]="length"
-      [pageSize]="pageSize"
-      [pageSizeOptions]="pageSizeOptions"
-      (page)="pageEvent = getPagedList($event)"
-      showFirstLastButtons
-    ></mat-paginator>
+        <div class="ptf-loading-shade" *ngIf="isLoadingResults">
+          <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+        </div>
+
+        <ng-container matColumnDef="DataSourceType">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            DataSource Type
+          </mat-header-cell>
+          <mat-cell mat-cell *matCellDef="let element">
+            <mat-chip-list>
+              <mat-chip>{{ element?.DataSourceType }}</mat-chip>
+            </mat-chip-list>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="Type">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Type
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element?.Type }}
+          </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="Description">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Description
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <i>{{ element?.Description }}</i></mat-cell
+          >
+        </ng-container>
+
+        <ng-container matColumnDef="Operations">
+          <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <div class="desktop-operations">
+              <button
+                matTooltip="Détails"
+                (click)="Details(element)"
+                mat-icon-button
+              >
+                <mat-icon>dehaze</mat-icon>
+              </button>
+            </div>
+          </mat-cell>
+        </ng-container>
+
+        <mat-header-row
+          *matHeaderRowDef="displayedColumns; sticky: true"
+        ></mat-header-row>
+
+        <mat-row
+          *matRowDef="let row; columns: displayedColumns"
+          class="hover-element-row"
+        >
+        </mat-row>
+      </mat-table>
+      <ng-container *ngIf="isEmptyResults">
+        <div class="no-data-info">
+          <br />
+          <mat-icon>info</mat-icon>
+          <h3>No records</h3>
+        </div>
+      </ng-container>
+      <mat-paginator
+        [length]="length"
+        [pageSize]="pageSize"
+        [pageSizeOptions]="pageSizeOptions"
+        (page)="pageEvent = getPagedList($event)"
+        showFirstLastButtons
+      ></mat-paginator>
     </div>
   </div>
-
-
 </div>

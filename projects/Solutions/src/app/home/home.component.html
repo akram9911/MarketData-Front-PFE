@@ -1,0 +1,53 @@
+<div class="jumbotron">
+  <h1 class="display-4">Solutions</h1>
+  <p class="lead">
+    Provides Business Lines and their clients with a wide range of tailored solutions (Reportings, Analysis Tools ...).
+  </p>
+  <hr class="my-4" />
+  <div class="features">
+    <div class="row" style="margin-bottom: 30px">
+      <div class="col-3 feature" style="text-align: center"  (click)="
+      navigateTo([
+        {
+          outlets: {
+            sidebar: 'solutions-sidebar',
+            primary: 'solutions/deal-checker'
+          }
+        }
+      ])
+    ">
+        <i class="fa fa-2x fa-check-double"></i>
+        <h4>Deal Checker</h4>
+        <p>
+          Gives you access to live positions as well as the
+          possibility to monitor asset encumbrance.
+        </p>
+      </div>
+      <div class="col-3 feature" style="text-align: center">
+        <i class="fa fa-2x fa-clipboard-check"></i>
+        <h4>Reporting validation</h4>
+        <p>
+          Provides you with standardized and detailed PNL reports and gives you
+          the possibility of electronic validation.
+        </p>
+      </div>
+      <div class="col-3 feature" style="text-align: center">
+        <i class="fa fa-2x fa-buffer"></i>
+        <h4>Portfolio simulation</h4>
+        <p>
+          Gives you the possibility to create and simulate new and bespoke
+          positions.
+        </p>
+      </div>
+      <div class="col-3 feature" style="text-align: center">
+        <i class="fa fa-2x fa-umbrella"></i>
+        <h4>CapVar</h4>
+        <p>Provides you with standardized and detailed risk reports.</p>
+      </div>
+    </div>
+  </div>
+  <!-- <button mat-raised-button color="primary">
+        <mat-icon>help</mat-icon>
+        Get Help
+      </button> -->
+</div>

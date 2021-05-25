@@ -1,11 +1,12 @@
-<div class="modal-container">
-  <div mat-dialog-title class="form-title">
-    Audit Funding Curve {{ currenciesMap.get(data.currency) }}
-  </div>
+<h1 mat-dialog-title>
+  Audit Funding Curve [{{ currenciesMap.get(data.currency) }}]
+</h1>
+
+<div class="container-fluid" mat-dialog-content>
   <mat-table
     mat-table
     [dataSource]="dataSource"
-    class="ptf_table_hover mat-elevation-z8"
+    class="ptf_table_hover"
     matSort
   >
     <ng-container matColumnDef="AuditID">

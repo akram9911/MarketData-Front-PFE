@@ -1,0 +1,72 @@
+.forex-description {
+  color: gray;
+}
+
+.overViewBox .bottomText LI {
+  display: inline;
+  border-left: 1px solid #dadada;
+  padding: 0 7px 0 10px;
+}
+.lighterGrayFont {
+  color: #9b9b9b;
+  font-size: 9px;
+}
+.separator-ver {
+  border-right: #9b9b9b 1px solid;
+  margin-right: 5px;
+  padding-right: 5px;
+}
+.bold {
+  font-weight: bold;
+}
+.bid-price {
+  text-align: left;
+  span{
+    margin-right: 15px;
+  }
+}
+
+.variation {
+  display: inline-block;
+}
+.diff {
+  display: inline-block;
+}
+.snap-time {
+  margin: auto;
+  text-align: left;
+  mat-icon {
+    font-size: 12px;
+    margin-right: 3px;
+    width: 15px;
+  }
+}
+
+.low {
+  color: red;
+}
+
+.high {
+  color: green;
+}
+
+.kpi-spinner{
+  width: fit-content;
+  margin: auto;
+  p{
+    margin-top: 10px;
+    font-size: 11px;
+  }
+  .mat-progress-spinner{
+    margin: auto;
+  }
+}
+
+
+
+::ng-deep{
+  .mat-card-header-text{
+    margin: 0 !important;
+
+  }
+}

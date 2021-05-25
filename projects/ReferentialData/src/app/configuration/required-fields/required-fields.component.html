@@ -20,33 +20,19 @@
     </button>
     &nbsp;
     <button
+    mat-fab
+    class="add-button"
+    matTooltip="Refresh"
+    (click)="pagination(null)"
+  >
+    <mat-icon>refresh</mat-icon>
+  </button>&nbsp;
+    <button
       mat-fab
       class="add-button"
-      [matMenuTriggerFor]="menu"
+      (click)="Export()"
       matTooltip="Export"
     >
-      <mat-menu #menu="matMenu">
-        <button
-          mat-menu-item
-          (click)="
-            exporter.exportTable(exportTypes.XLSX, {
-              fileName: 'required_fields'
-            })
-          "
-        >
-          <i class="fa fa-file-excel"></i> Excel
-        </button>
-        <button
-          mat-menu-item
-          (click)="
-            exporter.exportTable(exportTypes.CSV, {
-              fileName: 'required_fields'
-            })
-          "
-        >
-          <i class="fa fa-file-csv"></i> CSV
-        </button>
-      </mat-menu>
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
@@ -72,18 +58,15 @@
   <div class="mat-elevation-z8 table-area">
     <mat-table
       mat-table
-      matTableExporter
       [dataSource]="listData"
       class="ptf_table_hover"
-      #exporter="matTableExporter"
-      hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
       matSort
     >
       <div class="ptf-loading-shade" *ngIf="isLoadingResults">
         <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
       </div>
 
-      <ng-container matColumnDef="SwiftCode">
+      <ng-container matColumnDef="SwiftCode.ShortName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Swift Code
         </mat-header-cell>

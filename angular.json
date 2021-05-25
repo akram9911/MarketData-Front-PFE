@@ -32,7 +32,7 @@
                 "output": "/assets/"
               },
               {
-                "glob": "pdf.worker.js", // or "pdf.worker-es5.js" to support IE11
+                "glob": "pdf.worker.js",
                 "input": "node_modules/ngx-extended-pdf-viewer/assets",
                 "output": "/assets/"
              }
@@ -46,12 +46,11 @@
             "scripts": [
               "node_modules/jquery/dist/jquery.min.js",
               "node_modules/ngx-extended-pdf-viewer/assets/pdf.js",
-              "node_modules/ngx-extended-pdf-viewer/assets/viewer.js"
-
-            ],
-            "allowedCommonJsDependencies": [
-              "lodash","xlsx","mat-table-exporter","cdk-table-exporter"
-           ]
+              "node_modules/ngx-extended-pdf-viewer/assets/viewer.js",
+              "node_modules/sweetalert2/dist/sweetalert2.all.min.js",
+              "node_modules/apexcharts/dist/apexcharts.min.js",
+              "src/assets/scripts/network.js"
+            ]
           },
           "configurations": {
             "production": {
@@ -79,6 +78,38 @@
                   "type": "anyComponentStyle",
                   "maximumWarning": "6kb",
                   "maximumError": "10kb"
+                }
+              ]
+            },
+            "cdgkProd": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.cdgk.prod.ts"
+                }
+              ]
+            },
+            "cdgkTest": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.cdgk.ts"
+                }
+              ]
+            },
+            "vpsTest": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.vps.ts"
+                }
+              ]
+            },
+            "vpsProd": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.vps.prod.ts"
                 }
               ]
             }
@@ -1231,6 +1262,127 @@
           "configurations": {
             "production": {
               "devServerTarget": "Documentation:serve:production"
+            }
+          }
+        }
+      }
+    },
+    "Analytics": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/Analytics",
+      "sourceRoot": "projects/Analytics/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/Analytics",
+            "index": "projects/Analytics/src/index.html",
+            "main": "projects/Analytics/src/main.ts",
+            "polyfills": "projects/Analytics/src/polyfills.ts",
+            "tsConfig": "projects/Analytics/tsconfig.app.json",
+            "aot": true,
+            "assets": [
+              "projects/Analytics/src/favicon.ico",
+              "projects/Analytics/src/assets"
+            ],
+            "styles": [
+              "projects/Analytics/src/styles.scss"
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/Analytics/src/environments/environment.ts",
+                  "with": "projects/Analytics/src/environments/environment.prod.ts"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": false,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "2mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb",
+                  "maximumError": "10kb"
+                }
+              ]
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "Analytics:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "Analytics:build:production"
+            }
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "Analytics:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/Analytics/src/test.ts",
+            "polyfills": "projects/Analytics/src/polyfills.ts",
+            "tsConfig": "projects/Analytics/tsconfig.spec.json",
+            "karmaConfig": "projects/Analytics/karma.conf.js",
+            "assets": [
+              "projects/Analytics/src/favicon.ico",
+              "projects/Analytics/src/assets"
+            ],
+            "styles": [
+              "projects/Analytics/src/styles.scss"
+            ],
+            "scripts": []
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/Analytics/tsconfig.app.json",
+              "projects/Analytics/tsconfig.spec.json",
+              "projects/Analytics/e2e/tsconfig.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        },
+        "e2e": {
+          "builder": "@angular-devkit/build-angular:protractor",
+          "options": {
+            "protractorConfig": "projects/Analytics/e2e/protractor.conf.js",
+            "devServerTarget": "Analytics:serve"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "Analytics:serve:production"
             }
           }
         }

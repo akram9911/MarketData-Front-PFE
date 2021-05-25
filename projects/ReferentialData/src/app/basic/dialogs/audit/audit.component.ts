@@ -41,7 +41,7 @@ export class AuditComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         //TODO : Needs a check, res[0] could be null
-        this.displayedColumns = BasicModelAudit.describe(res[0]);
+        this.displayedColumns = BasicModelAudit.describe(res[0]).filter(x => x !== "DataSourceType");
         this.displayedColumns.push("Operations");
         this.dataSource = new MatTableDataSource(res);
         this.dataSource.paginator = this.paginator;

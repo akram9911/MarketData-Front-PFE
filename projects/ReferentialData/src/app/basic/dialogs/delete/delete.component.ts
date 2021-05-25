@@ -11,7 +11,7 @@ import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.mod
 })
 export class DeleteComponent implements OnInit {
   _basicService : BasicService
-
+  errors
   constructor(
     public dialogRef: MatDialogRef<DeleteComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -28,10 +28,11 @@ export class DeleteComponent implements OnInit {
         message : "Elément supprimé avec succès"
       })
     }, err => {
-      this.dialogRef.close({
-        status : DialogResponseStatus.Error,
-        message : "Erreur lors de la suppression"
-      })
+      this.errors = err
+      // this.dialogRef.close({
+      //   status : DialogResponseStatus.Error,
+      //   message : err.Message
+      // })
     })
   }
 

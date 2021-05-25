@@ -1,4 +1,4 @@
 export class BAMCurveSearchCriteria {
-  tradeDateStart : Date
-  tradeDateEnd : Date
+  tradeDateStart : string
+  tradeDateEnd : string
 }

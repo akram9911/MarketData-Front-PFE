@@ -36,4 +36,5 @@ export class IntraDay implements IModel{
   InstrumentID: string;
   Volume: number;
   AccruedInterest: number;
+  Duration : any
 }

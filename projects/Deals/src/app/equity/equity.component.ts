@@ -1,55 +1,32 @@
-import { Component, OnInit ,ViewChild} from '@angular/core';
+import { Component} from '@angular/core';
 import { Equity } from './models/equity.model';
 import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
-import { ExportType } from 'mat-table-exporter';
 import { EquityService } from './services/equity.service';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { HttpHeaders } from '@angular/common/http';
 import { DetailsComponent } from './dialogs/details/details.component';
 import { equityCriteria } from './models/equityCriteria.model';
 import { Currency, DealType, DealStatus, Folder, User, CounterParty } from '../common/basic.model';
 import { CurrenciesService, DealTypeService, DealStatusService, FolderService, CounterPartyService, UserService } from '../common/basic.service';
 import { FormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
-import { startWith, map } from "rxjs/operators";
+import { startWith, map, takeUntil } from "rxjs/operators";
 import { MatDialog } from '@angular/material/dialog';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { PageEvent } from '@angular/material/paginator';
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { Title } from "@angular/platform-browser";
+import {
+  ExportDialogComponent,
+  FIELDSNAMELIST_SUFFIX,
+} from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { ActivatedRoute } from "@angular/router";
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
+import { MatSnackBar } from '@angular/material/snack-bar';
 @Component({
-  selector: 'app-equity',
-  templateUrl: './equity.component.html',
-  styleUrls: ['./equity.component.scss']
+  selector: "app-equity",
+  templateUrl: "./equity.component.html",
+  styleUrls: ["./equity.component.scss"],
 })
-export class EquityComponent implements OnInit {
-
-  title = "Equities";
-  /**
-   * Mat Table DataSource
-   */
-  listData: MatTableDataSource<Equity>;
-  /**
-   * Spinner running boolean flag
-   */
-  isLoadingResults: boolean = true;
-  /**
-   * Empty data boolean flag
-   */
-  isEmptyResults: boolean = false;
-  /**
-   * Displayed columns in the MAT Table
-   */
-  displayedColumns: string[] = [
-    "EquityDealKPLUSID",
-    "EquityISIN",
-    "Quantity",
-    "Price",
-    "SettlementDate",
-    "TradeDate",
-    "Operations"
-  ];
-
-
+export class EquityComponent extends BasicCRUDComponent {
   searchFolderControl = new FormControl("");
   filteredFolders: Observable<Folder[]>;
 
@@ -59,115 +36,136 @@ export class EquityComponent implements OnInit {
   searchCounterpartyControl = new FormControl("");
   filteredCounterparties: Observable<CounterParty[]>;
 
-   /**
-   * Paginator view child
-   */
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  /**
-   * Sort view child
-   */
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  length = 0;
-  pageSize = DEFAULT_PAGE_SIZE;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
-
   advancedSearch = true;
   KplusId: Number;
-  searchCriteria : equityCriteria;
-  currencies : Currency[] = [];
-  dealtypes : DealType[] = [];
-  dealstatus : DealStatus[] = [];
-  folders : Folder[] = [];
-  users : User[] = [];
-  counterParties : CounterParty[] = [];
+  searchCriteria: equityCriteria;
+  currencies: Currency[] = [];
+  dealtypes: DealType[] = [];
+  dealstatus: DealStatus[] = [];
+  folders: Folder[] = [];
+  users: User[] = [];
+  counterParties: CounterParty[] = [];
 
-  expanded: boolean = true;
   /**
-   * Exporter Enum --PROD ISSUE
+   *  Equity Component Constructor
+   * @param _equityService
+   * @param titleService
+   * @param dialog
+   * @param snackBarNotification
    */
-  exportTypes = ExportType
-
- /**
-  *  Equity Component Constructor
-  * @param _equityService
-  * @param titleService
-  * @param dialog
-  * @param snackBarNotification
-  */
   constructor(
     private _equityService: EquityService,
-    private _currencyService : CurrenciesService,
-    private _dealTypeService : DealTypeService,
-    private _dealStatusService : DealStatusService,
-    private _folderService : FolderService,
-    private _counterPartyService : CounterPartyService,
-    private _userService : UserService,
-    private _sss : SidebarStateService,
-    private dialog: MatDialog
-  ) {}
+    private _currencyService: CurrenciesService,
+    private _dealTypeService: DealTypeService,
+    private _dealStatusService: DealStatusService,
+    private _folderService: FolderService,
+    private _counterPartyService: CounterPartyService,
+    private _userService: UserService,
+    private _sss: SidebarStateService,
+    private dialog: MatDialog,
+    private titleService: Title,
+    private snackBarNotification: MatSnackBar,
+    route: ActivatedRoute
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification, route);
+    this.title = "Equities";
+    this.displayedColumns = this.columns = [
+      "EquityDealKPLUSID",
+      "EquityISIN",
+      "Quantity",
+      "Price",
+      "SettlementDate",
+      "TradeDate",
+      "Operations",
+    ];
+    this.searchCriteria = new equityCriteria();
+    this.expanded = true;
+    this.SEARCH_CONTRAINT = () => {
+      if (this.advancedSearch) {
+        return (
+          this.searchCriteria.Isin != null ||
+          this.searchCriteria.Currency != null ||
+          this.searchCriteria.DealType != null ||
+          this.searchCriteria.DealStatus != null ||
+          this.searchCriteria.Folder != null ||
+          this.searchCriteria.User != null ||
+          this.searchCriteria.Cpty != null ||
+          this.searchCriteria.TradeDateStart != null ||
+          this.searchCriteria.SettlementDateStart != null
+        );
+      } else {
+        return this.KplusId != null;
+      }
+    };
+  }
 
   ngOnInit() {
+    super.ngOnInit();
     this.getPagedList(null);
-    this._equityService.Count().subscribe(
-      res =>
-      {
-        this.pageSizeOptions = this.pageSizeOptions.concat(res);
-      }
-     );
-    this.searchCriteria = new equityCriteria();
     this.fillSearchLists();
-    this._sss.setIsNavDisabled(false)
   }
 
-
-  resetFolders(){
-    this.searchFolderControl.patchValue('')
+  resetFolders() {
+    this.searchFolderControl.patchValue("");
   }
 
-  resetUsers()
-  {
-    this.searchUserControl.patchValue('')
+  resetUsers() {
+    this.searchUserControl.patchValue("");
   }
 
-  resetCounterparties()
-  {
-    this.searchCounterpartyControl.patchValue('')
+  resetCounterparties() {
+    this.searchCounterpartyControl.patchValue("");
   }
 
-  fillSearchLists(){
-    this._currencyService.getAll().subscribe(res => this.currencies = res);
-    this._dealTypeService.getAll().subscribe(res => this.dealtypes = res);
-    this._dealStatusService.getAll().subscribe(res => this.dealstatus = res);
-    this._folderService.getAll().subscribe(res => {
-      this.folders = res;
-      this.filteredFolders = of(this.folders);
-      this.filteredFolders = this.searchFolderControl.valueChanges.pipe(
-        startWith(""),
-        map(value => this._filterFolder(value))
-      );
-    });
-    this._userService.getAll().subscribe(res => {
-      this.users = res;
-      this.filteredUsers = of(this.users);
-      this.filteredUsers = this.searchUserControl.valueChanges.pipe(
-        startWith(""),
-        map(value => this._filterUser(value))
-      );
-    });
+  fillSearchLists() {
+    this._currencyService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.currencies = res));
+    this._dealTypeService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.dealtypes = res));
+    this._dealStatusService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.dealstatus = res));
+    this._folderService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.folders = res;
+        this.filteredFolders = of(this.folders);
+        this.filteredFolders = this.searchFolderControl.valueChanges.pipe(
+          startWith(""),
+          map((value) => this._filterFolder(value))
+        );
+      });
+    this._userService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.users = res;
+        this.filteredUsers = of(this.users);
+        this.filteredUsers = this.searchUserControl.valueChanges.pipe(
+          startWith(""),
+          map((value) => this._filterUser(value))
+        );
+      });
     this._counterPartyService
       .getAll()
-      .subscribe(res => {
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
         this.counterParties = res;
         this.filteredCounterparties = of(this.counterParties);
         this.filteredCounterparties = this.searchCounterpartyControl.valueChanges.pipe(
           startWith(""),
-          map(value => this._filterCounterparties(value))
-      );
+          map((value) => this._filterCounterparties(value))
+        );
       });
-    }
+  }
 
-   /**
+  /**
    * Get paginated result set of BAM Curve.
    * @param event
    */
@@ -175,19 +173,22 @@ export class EquityComponent implements OnInit {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
+    } else {
+      this.pageSize = DEFAULT_PAGE_SIZE;
     }
     this._equityService
       .GetPagedList(this.pageIndex(), this.pageSize)
+      .pipe(takeUntil(this._destroyed$))
       .subscribe(
-        response => {
+        (response) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
+          this.listData.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
-          this.updateLength(response.headers);
+          this.updateLength(response.headers, this._equityService);
         },
-        err => {
-          this.listData = new MatTableDataSource([]);
+        (err) => {
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
@@ -196,131 +197,204 @@ export class EquityComponent implements OnInit {
   }
   private _filterFolder(value: string): Folder[] {
     const filterValue = value.toLowerCase();
-    return this.folders.filter(x =>
+    return this.folders.filter((x) =>
       x.ShortName.toLowerCase().includes(filterValue)
     );
   }
 
   private _filterUser(value: string): User[] {
     const filterValue = value.toLowerCase();
-    return this.users.filter(x =>
-      x.Name.toLowerCase().includes(filterValue)
-    );
+    return this.users.filter((x) => x.Name.toLowerCase().includes(filterValue));
   }
 
   private _filterCounterparties(value: string): CounterParty[] {
     const filterValue = value.toLowerCase();
-    return this.counterParties.filter(x =>
+    return this.counterParties.filter((x) =>
       x.Name.toLowerCase().includes(filterValue)
     );
   }
-  /**
-   * update the count of the total list (for pagination usage)
-   * @param headers
-   */
-  private updateLength(headers: HttpHeaders) {
-    if (headers.has("X-Total-Count-Found")) {
-      this.length = Number(headers.get("X-Total-Count-Found"));
-    } else {
-      this._equityService.Count().subscribe(data => {
-        this.length = data;
-      });
-    }
-  }
 
-  /**
-   * Update the pagination current index
-   */
-  private pageIndex(): number {
-    if (this.paginator.pageIndex != null) {
-      return this.paginator.pageIndex + 1;
-    }
-    return 1;
-  }
-
-
-  applySearchCriteria(){
-    this.isLoadingResults = true
+  applySearchCriteria(event?: PageEvent) {
+    super.applySearchCriteria(event);
+    let criteria = { ...this.searchCriteria };
+    criteria.PageNumber = this.pageIndex();
+    criteria.PageSize = this.pageSize;
+    criteria.TradeDateStart = SHORTDATE(criteria.TradeDateStart);
+    criteria.TradeDateEnd = SHORTDATE(
+      criteria.TradeDateEnd || criteria.TradeDateStart
+    );
+    criteria.SettlementDateStart = SHORTDATE(criteria.SettlementDateStart);
+    criteria.SettlementDateEnd = SHORTDATE(
+      criteria.SettlementDateEnd || criteria.SettlementDateStart
+    );
     if (this.advancedSearch) {
-    this._equityService.Search(this.searchCriteria).subscribe(res => {
-      this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(res);
-          this.listData.sort = this.sort;
-          this.isLoadingResults = false;
-          this.length = res.length
-    },
-    err => {
-      this.listData = new MatTableDataSource([]);
-          this.isEmptyResults = true;
-          this.isLoadingResults = false;
-    })
-  }else
-  {
-    this._equityService.GetByKplusId(this.KplusId).subscribe(res => {
-      this.isEmptyResults = false;
-      this.listData = new MatTableDataSource([]);
-      this.listData.data.push(res);
-      this.listData.sort = this.sort;
-      this.isLoadingResults = false;
-      this.length = 1;
-    },
-      err => {
-        this.listData = new MatTableDataSource([]);
-        this.isEmptyResults = true;
-        this.isLoadingResults = false;
-      })
+      this._equityService
+        .Search(criteria)
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe(
+          (res) => {
+            this.isEmptyResults = false;
+            this.listData.data = res.body;
+            this.listData.sort = this.sort;
+            this.isLoadingResults = false;
+            this.updateLength(res.headers, this._equityService);
+          },
+          (err) => {
+            this.listData.data = [];
+            this.isEmptyResults = true;
+            this.isLoadingResults = false;
+          }
+        );
+    } else {
+      this._equityService
+        .GetByKplusId(this.KplusId)
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe(
+          (res) => {
+            this.isEmptyResults = false;
+            this.listData.data = [];
+            this.listData.data.push(res);
+            this.listData.sort = this.sort;
+            this.isLoadingResults = false;
+            this.length = 1;
+          },
+          (err) => {
+            this.listData.data = [];
+            this.isEmptyResults = true;
+            this.isLoadingResults = false;
+          }
+        );
+    }
   }
-  }
-
 
   /**
    * Details Dialog
    * @param element
    */
   Details(element: Equity) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
       },
-      width: "40%",
-      height : "80%"
+      DetailsComponent,
+      (result) => {},
+      "40%",
+      "80%"
+    );
+  }
+
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export Equity Deals",
+        FieldGroups: [
+          {
+            Label: "Equity Deals",
+            GroupName: FIELDSNAMELIST_SUFFIX,
+            SubGroups: this.groupLabels("EquityDeal"),
+          },
+        ],
+      },
+      width: "70%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.getPagedList(null);
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        let model = Object.assign({}, this.transformCriteria(), ...result);
+        this._equityService.Download(model, "Equities.xlsx").subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackBarNotification.open(err.Message);
+          }
+        );
       }
     });
+  }
+
+  transformCriteria() {
+    return {
+      EquityDealKPLUSID: this.KplusId != null ? [this.KplusId] : null,
+      EquityISIN:
+        this.searchCriteria.Isin != null ? [this.searchCriteria.Isin] : null,
+      CptyId:
+        this.searchCriteria.Cpty != null
+          ? [
+              this.counterParties.filter(
+                (x) => x.ShortName == this.searchCriteria.Cpty
+              )[0].ID,
+            ]
+          : null,
+      FolderId:
+        this.searchCriteria.Folder != null
+          ? [
+              this.folders.filter(
+                (x) => x.ShortName == this.searchCriteria.Folder
+              )[0].ID,
+            ]
+          : null,
+      UserId:
+        this.searchCriteria.User != null
+          ? [this.users.filter((x) => x.Name == this.searchCriteria.User)[0].ID]
+          : null,
+      CurrencyId:
+        this.searchCriteria.Currency != null
+          ? [
+              this.currencies.filter(
+                (x) => x.ShortName == this.searchCriteria.Currency
+              )[0].ID,
+            ]
+          : null,
+      DealStatusId:
+        this.searchCriteria.DealStatus != null
+          ? [
+              this.dealstatus.filter(
+                (x) => x.ShortName == this.searchCriteria.DealStatus
+              )[0].ID,
+            ]
+          : null,
+      DealTypeId:
+        this.searchCriteria.DealType != null
+          ? [
+              this.dealtypes.filter(
+                (x) => x.ShortName == this.searchCriteria.DealType
+              )[0].ID,
+            ]
+          : null,
+      ValueDateStart: SHORTDATE(this.searchCriteria.SettlementDateStart),
+      ValueDateEnd: SHORTDATE(
+        this.searchCriteria.SettlementDateEnd ||
+          this.searchCriteria.SettlementDateStart
+      ),
+      TradeDateStart: SHORTDATE(this.searchCriteria.TradeDateStart),
+      TradeDateEnd: SHORTDATE(
+        this.searchCriteria.TradeDateEnd || this.searchCriteria.TradeDateStart
+      ),
+    };
   }
 
   /**
    * Audit Dialog
    * @param element
    */
-  Audit(element: Equity) {
-
-  }
+  Audit(element: Equity) {}
 
   /**
    * Edit Dialog
    * @param element
    */
-  Edit(element: Equity) {
-
-  }
+  Edit(element: Equity) {}
 
   /**
    * Delete Dialog
    * @param element
    */
-  Delete(element: Equity) {
-
-  }
+  Delete(element: Equity) {}
 
   /**
    * Add Dialog
    */
-  Add() {
-  }
-
+  Add() {}
 }

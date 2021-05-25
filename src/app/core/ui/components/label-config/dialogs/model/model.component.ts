@@ -1,0 +1,66 @@
+import { Component, Inject, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MatDialogRef, MatSnackBar, MAT_DIALOG_DATA } from '@angular/material';
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
+import { BaseModel } from '../../models/label-config.model';
+import { BaseModelService } from '../../services/model.service';
+
+@Component({
+  selector: 'app-model',
+  templateUrl: './model.component.html',
+  styleUrls: ['./model.component.scss']
+})
+export class BaseModelComponent implements OnInit {
+  models : BaseModel[] = []
+  addForm : FormGroup
+  errors;
+  constructor( public dialogRef: MatDialogRef<BaseModelComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private modelService: BaseModelService,
+    private fb : FormBuilder,
+    private _snackbar : MatSnackBar) { }
+
+  ngOnInit(): void {
+    this.initForm();
+    this.getAll();
+  }
+
+  initForm() : void{
+    this.addForm = this.fb.group({
+      Name : ["", [Validators.required]],
+      Description : ["", []],
+    })
+  }
+
+  getAll() : void{
+    this.modelService.GetAll(this.data.path).subscribe(res => {
+      this.models = res
+    }, err => {
+      console.log(err)
+      this.models = []
+    })
+  }
+
+  submit() : void{
+    if(this.addForm.valid){
+      this.modelService.Add(this.data.path, this.addForm.value).subscribe(res => {
+        this._snackbar.open(NOTIFICATION_ADDED_ELEMENT, "Ok", {
+          duration: 3000,
+        });
+        this.getAll();
+      }, err => {
+        this.errors = err
+      })
+    }
+  }
+
+  Delete(config: BaseModel) {
+    this.modelService.Delete(this.data.path , config.ID).subscribe(res => {
+      this._snackbar.open(NOTIFICATION_DELETED_ELEMENT, "Ok", {
+        duration: 3000,
+      });
+      this.getAll();
+    })
+  }
+
+}

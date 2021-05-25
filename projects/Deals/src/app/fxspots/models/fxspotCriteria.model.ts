@@ -1,15 +1,16 @@
 export class fxspotCriteria{
     TradeDateStart: string
-    TradeDateFin: string
+    TradeDateEnd: string
     ValueDateStart: string
-    ValueDateFin: string
+    ValueDateEnd: string
     Folder: string
     CurrencyOne: string
     CurrencyTwo: string
     DealStatus: string
     User: string
     CounterParty: string
-
+    PageNumber : number;
+    PageSize : number;
 
     constructor() {
     }

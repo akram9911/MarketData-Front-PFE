@@ -1,0 +1,170 @@
+<h1 mat-dialog-title>Add Forex Ric</h1>
+<div class="container-fluid" mat-dialog-content>
+  <div class="alert alert-danger" *ngIf="errors != null">
+    <span *ngFor="let err of errors| keyvalue">
+     <b>{{err.key}}  : </b>  <p>{{err.value}}</p>
+    </span>
+   </div>
+  <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="editForm">
+    <div class="row">
+      <div class="col">
+        <mat-form-field color="accent">
+          <mat-label>Ric</mat-label>
+          <input matInput type="text" formControlName="Ric" />
+          <mat-error
+            *ngIf="editForm.controls['Ric'].hasError('ServerValidation')"
+          >
+            <div *ngFor="let err of errors.Ric">- {{ err }}</div>
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-6">
+        <mat-form-field color="accent">
+          <mat-label>Currency</mat-label>
+          <mat-select formControlName="CurrencyID">
+            <mat-option *ngFor="let c of currencies" [value]="c.ID">
+              {{ c.ShortName }}
+            </mat-option>
+          </mat-select>
+          <mat-error
+            *ngIf="editForm.controls['CurrencyID'].hasError('ServerValidation')"
+          >
+            <div *ngFor="let err of errors.CurrencyID">- {{ err }}</div>
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="col-6">
+        <mat-form-field color="accent">
+          <mat-label>Currency Dest</mat-label>
+          <mat-select formControlName="CurrencyDestID">
+            <mat-option *ngFor="let c of currencies" [value]="c.ID">
+              {{ c.ShortName }}
+            </mat-option>
+          </mat-select>
+          <mat-error
+            *ngIf="
+              editForm.controls['CurrencyDestID'].hasError('ServerValidation')
+            "
+          >
+            <div *ngFor="let err of errors.CurrencyDestID">- {{ err }}</div>
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-6">
+        <mat-form-field color="accent">
+          <mat-label>Source Api</mat-label>
+          <mat-select formControlName="SourceApi">
+            <mat-option
+              *ngFor="let e of sourceApiMap | keyvalue"
+              [value]="e.key"
+            >
+              {{ e.value }}
+            </mat-option>
+          </mat-select>
+          <mat-error
+            *ngIf="editForm.controls['SourceApi'].hasError('ServerValidation')"
+          >
+            <div *ngFor="let err of errors.SourceApi">- {{ err }}</div>
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="col-6">
+        <mat-form-field color="accent">
+          <mat-label>Type</mat-label>
+          <mat-select formControlName="Type">
+            <mat-option *ngFor="let e of typesMap | keyvalue" [value]="e.key">
+              {{ e.value }}
+            </mat-option>
+          </mat-select>
+          <mat-error
+            *ngIf="editForm.controls['Type'].hasError('ServerValidation')"
+          >
+            <div *ngFor="let err of errors.Type">- {{ err }}</div>
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <mat-form-field color="accent">
+          <mat-label>Tenor Description</mat-label>
+          <mat-select formControlName="TenorDescriptionID">
+            <mat-option *ngFor="let t of tenorDescriptions" [value]="t.ID">
+              {{ t.ShortName }}
+            </mat-option>
+          </mat-select>
+          <mat-error
+            *ngIf="
+              editForm.controls['TenorDescriptionID'].hasError(
+                'ServerValidation'
+              )
+            "
+          >
+            <div *ngFor="let err of errors.TenorDescriptionID">- {{ err }}</div>
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-3">
+        <mat-checkbox formControlName="PriceHistoryTemplate"
+          >Price History Template</mat-checkbox
+        >
+        <mat-error
+          *ngIf="
+            editForm.controls['PriceHistoryTemplate'].hasError(
+              'ServerValidation'
+            )
+          "
+        >
+          <div *ngFor="let err of errors.PriceHistoryTemplate">- {{ err }}</div>
+        </mat-error>
+      </div>
+      <div class="col-3">
+        <mat-checkbox formControlName="EndOfDayTemplate"
+          >EndOfDay Template</mat-checkbox
+        >
+        <mat-error
+          *ngIf="
+            editForm.controls['EndOfDayTemplate'].hasError('ServerValidation')
+          "
+        >
+          <div *ngFor="let err of errors.EndOfDayTemplate">- {{ err }}</div>
+        </mat-error>
+      </div>
+      <div class="col-3">
+        <mat-checkbox formControlName="IntraDayTemplate"
+          >IntraDay Template</mat-checkbox
+        >
+        <mat-error
+          *ngIf="
+            editForm.controls['IntraDayTemplate'].hasError('ServerValidation')
+          "
+        >
+          <div *ngFor="let err of errors.IntraDayTemplate">- {{ err }}</div>
+        </mat-error>
+      </div>
+      <div class="col-3">
+        <mat-checkbox formControlName="IsActive">Is Active</mat-checkbox>
+        <mat-error
+          *ngIf="editForm.controls['IsActive'].hasError('ServerValidation')"
+        >
+          <div *ngFor="let err of errors.IsActive">- {{ err }}</div>
+        </mat-error>
+      </div>
+    </div>
+    <mat-divider></mat-divider>
+    <br>
+    <div mat-dialog-actions align="end">
+      <button mat-flat-button [type]="submit" [disabled]="!editForm.valid" color="primary">
+        Save
+      </button>
+      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+    </div>
+  </form>
+</div>

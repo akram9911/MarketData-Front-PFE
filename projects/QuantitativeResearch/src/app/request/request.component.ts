@@ -8,7 +8,6 @@ import { Title } from "@angular/platform-browser";
 import { RequestService } from "./services/request.service";
 import { RequestStatusMap } from "src/app/core/models/enums/request-status.enum";
 import { Request } from "./models/request.model";
-import { ExportType } from "mat-table-exporter";
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { HttpHeaders } from "@angular/common/http";
 import * as Consts from "src/app/core/common/consts";
@@ -50,7 +49,6 @@ import { MatTabGroup } from '@angular/material/tabs';
   styleUrls: ["./request.component.scss"]
 })
 export class RequestComponent implements OnInit {
-  exportTypes = ExportType;
 
   // Data Table Props
   notAssignedListData: MatTableDataSource<Request>;
@@ -222,7 +220,6 @@ export class RequestComponent implements OnInit {
 
   // Mat Table Pagination
   loadPage(event) {
-    debugger;
     this.searchCriteria.Title = "";
     this.searchCriteria.Direction = "";
     this.isLoadingResults = true;
@@ -382,7 +379,7 @@ export class RequestComponent implements OnInit {
       )
       .subscribe(
         res => {
-          this.searchResultListData = new MatTableDataSource(res);
+          this.searchResultListData = new MatTableDataSource(res.body);
           this.searchResultListData.sort = this.sort;
 
           this.updateLengthSearch(this.startDate, this.endDate);
@@ -428,7 +425,7 @@ export class RequestComponent implements OnInit {
     this._rService
       .Search(this.searchCriteria, 1, 999999999999, start, end)
       .subscribe(res => {
-        this.lengthResearch = res.length;
+        this.lengthResearch = res.body.length;
       });
   }
 
@@ -436,12 +433,10 @@ export class RequestComponent implements OnInit {
     if (this.selectedTypeID === 1) {
       this.requestNotAssignedColumns = [
         "Title",
-        "Request Type",
         "Priority",
         "Direction",
         "Status",
         "Type",
-        "Subject",
         "Project",
         "Project details",
         "Creator",
@@ -449,12 +444,10 @@ export class RequestComponent implements OnInit {
       ];
       this.requestAssignedColumns = [
         "Title",
-        "Request Type",
         "Priority",
         "Direction",
         "Type",
         "Status",
-        "Subject",
         "Project",
         "Project details",
         "Creator",
@@ -473,7 +466,6 @@ export class RequestComponent implements OnInit {
       ];
       this.searchResultColumns = [
         "Title",
-        "Request Type",
         "Priority",
         "Direction",
         "Type",
@@ -487,24 +479,20 @@ export class RequestComponent implements OnInit {
     } else {
       this.requestNotAssignedColumns = [
         "Title",
-        "Request Type",
         "Priority",
         "Direction",
         "Type",
         "Status",
-        "Subject",
         "Quantitative research type",
         "Creator",
         "Operations"
       ];
       this.requestAssignedColumns = [
         "Title",
-        "Request Type",
         "Priority",
         "Direction",
         "Type",
         "Status",
-        "Subject",
         "Quantitative research type",
         "Creator",
         "Agent",
@@ -522,7 +510,6 @@ export class RequestComponent implements OnInit {
       ];
       this.searchResultColumns = [
         "Title",
-        "Request Type",
         "Priority",
         "Direction",
         "Type",
@@ -665,7 +652,7 @@ export class RequestComponent implements OnInit {
         columns: this.requestNotAssignedColumns
       },
       width: "80%",
-      height: "90%"
+      height: "80%"
     });
 
     dialogRef.afterClosed().subscribe(result => {
@@ -700,7 +687,7 @@ export class RequestComponent implements OnInit {
         element: element
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",height : "80%"
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {
@@ -738,7 +725,7 @@ export class RequestComponent implements OnInit {
         element: element
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",height : "80%"
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {
@@ -753,7 +740,7 @@ export class RequestComponent implements OnInit {
       data: {
         element: element
       },
-      width: "98%"
+      width: "98%",height : "80%"
     });
 
     dialogRef.afterClosed().subscribe(result => {
@@ -771,7 +758,7 @@ export class RequestComponent implements OnInit {
         columns: this.requestNotAssignedColumns
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",height : "80%"
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {
@@ -787,7 +774,7 @@ export class RequestComponent implements OnInit {
         element: element
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",height : "80%"
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {
@@ -803,7 +790,7 @@ export class RequestComponent implements OnInit {
         columns: this.requestNotAssignedColumns
       },
       autoFocus: false,
-      width: "40%"
+      width: "40%",height : "80%"
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result === 1) {

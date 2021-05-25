@@ -1,80 +1,49 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { TransactionCurveSourceApi } from './models/curve-source-api.model';
-import { CruveSourceApiService } from './services/cruve-source-api.service';
-import { AddComponent } from './dialogs/add/add.component';
-import { DeleteComponent } from './dialogs/delete/delete.component';
-import { EditComponent } from './dialogs/edit/edit.component';
-import { AuditComponent } from './dialogs/audit/audit.component';
-import { ExportType } from 'mat-table-exporter';
-import { Title } from '@angular/platform-browser';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { HttpHeaders } from '@angular/common/http';
-import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
+import { Component, OnInit, ViewChild } from "@angular/core";
+import { TransactionCurveSourceApi } from "./models/curve-source-api.model";
+import { CruveSourceApiService } from "./services/cruve-source-api.service";
+import { AddComponent } from "./dialogs/add/add.component";
+import { EditComponent } from "./dialogs/edit/edit.component";
 import { MatDialog } from '@angular/material/dialog';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { PageEvent } from '@angular/material/paginator';
+import { Title } from "@angular/platform-browser";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { ActivatedRoute } from "@angular/router";
+import { CurveSourceApiAuditService } from "./services/audit/curve-source-api-audit.service";
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_DELETED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+  NOTIFICATION_RESTORED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 
 @Component({
-  selector: 'app-transaction-curve-source-api',
-  templateUrl: './transaction-curve-source-api.component.html',
-  styleUrls: ['./transaction-curve-source-api.component.scss']
+  selector: "app-transaction-curve-source-api",
+  templateUrl: "./transaction-curve-source-api.component.html",
+  styleUrls: ["./transaction-curve-source-api.component.scss"],
 })
-export class TransactionCurveSourceApiComponent implements OnInit {
-
-  title = "Transaction Curve Source API";
-  /**
-   * Mat Table DataSource
-   */
-  listData: MatTableDataSource<TransactionCurveSourceApi>;
-  /**
-   * Spinner running boolean flag
-   */
-  isLoadingResults: boolean = true;
-  /**
-   * Empty data boolean flag
-   */
-  isEmptyResults: boolean = false;
-  /**
-   * Displayed columns in the MAT Table
-   */
-  displayedColumns: string[] = [
-    "Type",
-    "SourceApi",
-    "Operations"
-  ];
-
-  /**
-   * Paginator view child
-   */
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  /**
-   * Sort view child
-   */
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  length = 0;
-  pageSize = 100;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
-
-
-  /**
-   * Exporter Enum --PROD ISSUE
-   */
-  exportTypes = ExportType
-
-
+export class TransactionCurveSourceApiComponent extends BasicCRUDComponent {
   constructor(
-    private _curveSourceService : CruveSourceApiService,
-    private titleService: Title,
+    private _curveSourceService: CruveSourceApiService,
+    private _curveSourceAuditService: CurveSourceApiAuditService,
     private dialog: MatDialog,
-    private _sss : SidebarStateService,
-  ) {}
+    private _sss: SidebarStateService,
+    private snackBarNotification: MatSnackBar,
+    private titleService: Title,
+    route: ActivatedRoute
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification, route);
+    this.title = "Transaction Curve Source API";
+    this.displayedColumns = this.columns = ["Type", "SourceApi", "Operations"];
+  }
 
   ngOnInit() {
-    this.titleService.setTitle("CDG Capital - " + this.title);
+    super.ngOnInit();
     this.getPagedList(null);
-    this._sss.setIsNavDisabled(false)
   }
 
   /**
@@ -89,15 +58,15 @@ export class TransactionCurveSourceApiComponent implements OnInit {
     this._curveSourceService
       .GetPagedList(this.pageIndex(), this.pageSize)
       .subscribe(
-        response => {
+        (response) => {
           this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
+          this.listData.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
-          this.updateLength(response.headers);
+          this.updateLength(response.headers, this._curveSourceService);
         },
-        err => {
-          this.listData = new MatTableDataSource([]);
+        (err) => {
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }
@@ -105,87 +74,82 @@ export class TransactionCurveSourceApiComponent implements OnInit {
     return event;
   }
 
-  /**
-   * update the count of the total list (for pagination usage)
-   * @param headers
-   */
-  private updateLength(headers: HttpHeaders) {
-    if (headers.has("X-Total-Count-Found")) {
-      this.length = Number(headers.get("X-Total-Count-Found"));
-    } else {
-      this._curveSourceService.GetAll().subscribe(data => {
-        this.length = data.length;
-      });
-    }
-  }
-
-  /**
-   * Update the pagination current index
-   */
-  private pageIndex(): number {
-    if (this.paginator.pageIndex != null) {
-      return this.paginator.pageIndex + 1;
-    }
-    return 1;
-  }
-
   Add() {
-    const dialogRef = this.dialog.open(AddComponent, {
-      width: "40%"
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
-  }
-
-  Delete(element : TransactionCurveSourceApi) {
-    const dialogRef = this.dialog.open(DeleteComponent, {
-      data : {
-        element : element
+    super.Dialog(
+      {},
+      AddComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+          this.getPagedList(null);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
       },
-      width: "40%"
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+      "40%"
+    );
   }
 
-  Edit(element : TransactionCurveSourceApi) {
-    const dialogRef = this.dialog.open(EditComponent, {
-      data : {
-        element : element
+  Delete(element: TransactionCurveSourceApi) {
+    super.Dialog(
+      {
+        id: element.ID,
+        service: this._curveSourceService,
       },
-      width: "40%"
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
-  }
-
-  Audit(element : TransactionCurveSourceApi) {
-    const dialogRef = this.dialog.open(AuditComponent, {
-      data : {
-        element : element
+      DeleteComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
       },
-      width: "80%"
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result.status == DialogResponseStatus.Success) {
-        this.getPagedList(null);
-      }else{
-        //Notification
-      }
-    });
+      "40%"
+    );
   }
 
+  Edit(element: TransactionCurveSourceApi) {
+    super.Dialog(
+      {
+        element: element,
+      },
+      EditComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "40%"
+    );
+  }
+
+  Audit(element: TransactionCurveSourceApi) {
+    super.Dialog(
+      {
+        allColumns: this.auditLabels,
+        initialColumns: this.auditLabels.slice(0, 4),
+        service: this._curveSourceAuditService,
+        id: element.ID,
+        title: "Transaction Curve Source API",
+      },
+      AuditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "90%"
+    );
+  }
 }

@@ -130,4 +130,8 @@ export class AuditComponent extends TerminateComponent implements OnInit {
       "Operations",
     ];
   }
+
+  onNoClick() : void{
+    this.dialogRef.close();
+  }
 }

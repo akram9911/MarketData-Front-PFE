@@ -10,7 +10,7 @@ import { environment } from 'src/environments/environment';
 @Injectable({
   providedIn: "root"
 })
-export class FxforwardauditService extends ApiAuditService<FXForwardAudit> {
+export class FxForwardAuditService extends ApiAuditService<FXForwardAudit> {
   constructor(protected http: HttpClient) {
     super(http);
     this.api_url = environment.PRICING_URL

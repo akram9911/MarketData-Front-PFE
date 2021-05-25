@@ -1,7 +1,7 @@
 import { IModelAudit } from "src/app/core/models/model-audit";
 import { AuditOperations } from "src/app/core/models/enums/audit-operations.enum";
-import { Compounding } from "src/app/core/models/enums/compounding.enum";
-import { CurveTable } from "src/app/core/models/enums/curve-table.enum";
+import { CurveTable } from "../../common/enums/curve-table.enum";
+import { Compounding } from "../../common/enums/compounding.enum";
 
 export class TenorConfigAudit implements IModelAudit {
   TenorConfigAuditID: number;

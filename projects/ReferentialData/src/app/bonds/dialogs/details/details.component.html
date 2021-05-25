@@ -1,5 +1,6 @@
-<div class="modal-container">
-  <div mat-dialog-title class="form-title">Details Bond</div>
+<h1 mat-dialog-title>Details Bond</h1>
+
+<div class="container-fluid" mat-dialog-content>
 
   <mat-tab-group>
     <mat-tab label="Général">
@@ -372,7 +373,7 @@
         <ng-container matColumnDef="ConvertedSecurityAssetClass">
           <th mat-header-cell *matHeaderCellDef>Classe Actif Titre Reçu</th>
           <td mat-cell *matCellDef="let element">
-            {{ element?.ConvertedSecurityAssetClass.ShortName }}
+            {{ element?.ConvertedSecurityAssetClass?.ShortName }}
           </td>
         </ng-container>
         <ng-container matColumnDef="ConvertedSecurityIsin">
@@ -398,25 +399,25 @@
         <ng-container matColumnDef="ConversionType">
           <th mat-header-cell *matHeaderCellDef>Conversion Type</th>
           <td mat-cell *matCellDef="let element">
-            {{ element?.ConversionType.ShortName }}
+            {{ element?.ConversionType?.ShortName }}
           </td>
         </ng-container>
         <ng-container matColumnDef="ConversionFrequency">
           <th mat-header-cell *matHeaderCellDef>Conversion Frequency</th>
           <td mat-cell *matCellDef="let element">
-            {{ element?.ConversionFrequency.ShortName }}
+            {{ element?.ConversionFrequency?.ShortName }}
           </td>
         </ng-container>
         <ng-container matColumnDef="Settlement">
           <th mat-header-cell *matHeaderCellDef>Settlement</th>
           <td mat-cell *matCellDef="let element">
-            {{ element?.Settlement.ShortName }}
+            {{ element.Settlement?.ShortName }}
           </td>
         </ng-container>
         <ng-container matColumnDef="DateRolling">
           <th mat-header-cell *matHeaderCellDef>DateRolling</th>
           <td mat-cell *matCellDef="let element">
-            {{ element?.DateRolling.ShortName }}
+            {{ element.DateRolling?.ShortName }}
           </td>
         </ng-container>
         <ng-container matColumnDef="NotificationPeriod">
@@ -428,7 +429,7 @@
         <ng-container matColumnDef="DayType">
           <th mat-header-cell *matHeaderCellDef>DayType</th>
           <td mat-cell *matCellDef="let element">
-            {{ element?.DayType.ShortName }}
+            {{ element.DayType?.ShortName }}
           </td>
         </ng-container>
 

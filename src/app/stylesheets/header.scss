@@ -11,13 +11,14 @@
     90deg,
     $color-primary-dark 0%,
     rgba(19, 34, 37, 1) 54%,
-    $color-primary 100%
+    $color-primary-dark 100%
   ) !important;
 }
 
 .header-btn {
   font-size: 16px;
   font-weight: 100;
+  padding: 0 8px!important;
 }
 
 .brand-img {
@@ -42,8 +43,8 @@
 }
 
 .callbutton {
-  background-color: #b2e05e !important;
-  color: #323e47 !important;
+  background-color: transparent !important;
+  color: #b2e05e !important;
   border-radius: 30px !important;
   /* padding: 8px!important; */
   font-size: 12px !important;
@@ -51,6 +52,7 @@
   /* min-width: 0!important; */
   padding-right: 11px !important;
   padding-left: 11px !important;
+  font-weight: 200;
 }
 
 .user-icon {
@@ -93,7 +95,36 @@
 }
 
 /*Media Queries*/
-@media (max-width: 767px) {
+@media (max-width: 850px) {
+
+}
+.hamburger {
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+@media only screen and (max-width: 950px) {
+  .header-btn{
+    font-size: 13px;
+    padding: 5px!important;
+  }
+  .brand-img {
+    left: -1%;
+  }
+}
+
+@media only screen and (max-width: 550px) {
+ .header-main-navigation{
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+
+  .header-btn{
+    font-size: 13px;
+    padding: 5px!important;
+  }
   .nav-tool-items {
     margin-right: 0;
   }
@@ -102,9 +133,7 @@
     visibility: visible !important;
   }
   .brand-img {
-    transform: scale(0.9)!important;
-    position: absolute!important;
-    left: 13%!important
+    display: none;
   }
   .responsive-menu {
     visibility: visible !important;
@@ -117,16 +146,6 @@
   }
   .responsive-menu-btn {
     display: block!important;
-  }
-}
-.hamburger {
-  margin-top: 5px;
-  cursor: pointer;
-}
-
-@media only screen and (max-width: 768px) {
-  [class="header-main-navigation"] {
-    display: none;
   }
 }
 

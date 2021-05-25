@@ -2,39 +2,33 @@
 // `ng build --prod` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
+import { CONSTS } from './environment.consts';
+
+export const BASE_URL = CONSTS.BASE_URL_VPS;
+
+
 export const environment = {
   production: false,
+  environmentName : 'Vps',
+  REALTIME_NOTIFICATIONS : false,
 
-  PRICING_URL: "http://151.106.35.191/pricing/api/v1",
-  QR_API_URL: "http://151.106.35.191/qr/api/v1",
-  //QR_API_URL: "http://172.23.23.239:2226/api/v1",
-  REFERENTIAL_API_URL: "http://151.106.35.191/referential/api/v1",
-  //REFERENTIAL_API_URL: "http://localhost:65462/api/v1",
-  MARKET_API_URL: "http://151.106.35.191/marketdataconnector/api/v1",
-  //MARKET_API_URL: "http://172.23.23.239:1220/api/v1",
-  //SECURITY_API_URL : "http://platform.cdg.com:1103/api/v1",
-  SECURITY_API_URL : "http://151.106.35.191/security//api/v1",
-  //SECURITY_API_URL: "http://172.23.23.238:1103/api/v1",
-  DEALS_API_URL: "http://151.106.35.191/deals/api/v1",
-  DEALS_ETL_API_URL: "http://172.23.23.238:1109/api/v1",
-  DOCUMENTATION_API_URL: "http://151.106.35.191/platformdocs/api/v1/",
-  QUANTHUB_API_URL: "http://151.106.35.191/quant-hub/api/v1/",
+  BASE_URL,
+  PRICING_URL: BASE_URL  + CONSTS.PRICING_API_NAME + CONSTS.API_VERSION_SUFFIX,
+  QR_API_URL: BASE_URL + CONSTS.QR_API_NAME + CONSTS.API_VERSION_SUFFIX,
+  REFERENTIAL_API_URL: BASE_URL + CONSTS.REFERENTIAL_API_NAME + CONSTS.API_VERSION_SUFFIX,
+  MARKET_API_URL: BASE_URL + CONSTS.MARKET_API_NAME + CONSTS.API_VERSION_SUFFIX,
+  SECURITY_API_URL : BASE_URL + CONSTS.SECURITY_API_NAME + CONSTS.API_VERSION_SUFFIX,
+  DEALS_API_URL: BASE_URL + CONSTS.DEALS_API_NAME + CONSTS.API_VERSION_SUFFIX,
+  DEALS_ETL_API_URL: BASE_URL + CONSTS.DEALS_ETL_API_NAME + CONSTS.API_VERSION_SUFFIX,
+  DOCUMENTATION_API_URL: BASE_URL + CONSTS.PLATFORMDOCS_API_NAME + CONSTS.API_VERSION_SUFFIX,
+  QUANTHUB_API_URL: BASE_URL + CONSTS.QUANTHUB_API_NAME + CONSTS.API_VERSION_SUFFIX,
 
-  //DEALS_API_URL : "http://172.23.23.239:1260/api/v1"
-  //DEALS_API_URL : "http://172.23.23.238:1109/api/v1"
+  ADDIN_URL : `${BASE_URL}/downloads/addin.zip`,
 
+  VERSION: require('../../package.json').version,
   APP_EMAIL: "platform@cdgcapital.ma",
-
   //TinyMCE Config
-  WIRIS_PLUGIN_PATH: "http://151.106.35.191/PSW/assets/scripts/plugin.min.js",
-
-  /* PRICING_URL: "http://172.23.23.238:1107/api/v1",
-  QR_API_URL: "http://172.23.23.238:1104/api/v1",
-  REFERENTIAL_API_URL: "http://172.23.23.238:1101/api/v1",
-  MARKET_API_URL: "http://172.23.23.238:1102/api/v1",
-  SECURITY_API_URL : "http://platform.cdg.com:1103/api/v1",
-  DEALS_API_URL : "http://172.23.23.238:1108/api/v1",
-  DEALS_ETL_API_URL : "http://172.23.23.238:1109/api/v1", */
+  WIRIS_PLUGIN_PATH: `${BASE_URL}/PSW/assets/scripts/plugin.min.js`,
 };
 
 /*

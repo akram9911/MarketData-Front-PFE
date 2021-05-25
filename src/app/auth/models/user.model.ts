@@ -12,6 +12,8 @@ export class LocalUser{
     refreshToken: string;
     expiresIn : moment.Moment
     AD : boolean = false
+    QR : any
+    debug : boolean;
 
     claims : SecurityClaim[]
 

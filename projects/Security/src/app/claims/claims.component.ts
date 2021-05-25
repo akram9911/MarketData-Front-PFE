@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { ExportType } from 'mat-table-exporter';
 import { ClaimFactory } from './services/claim.service';
 import { ActivatedRoute } from '@angular/router';
 import { Claim } from './models/claim.model';
@@ -39,10 +38,6 @@ export class ClaimsComponent implements OnInit {
 
 
   expanded: boolean = false;
-  /**
-   * Exporter Enum --PROD ISSUE
-   */
-  exportTypes = ExportType;
 
   _claimService: any;
   _claimCategory: ClaimCategory;
@@ -76,7 +71,7 @@ export class ClaimsComponent implements OnInit {
         this.isLoadingResults = false;
       },
       err => {
-        this.listData = new MatTableDataSource([]);
+        this.listData.data = [];
         this.isEmptyResults = true;
         this.isLoadingResults = false;
       },() => {

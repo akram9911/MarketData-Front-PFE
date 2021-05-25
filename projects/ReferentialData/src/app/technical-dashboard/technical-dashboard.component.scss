@@ -83,3 +83,14 @@ mat-chip {
   font-weight: 300;
   margin-right: 3px;
 }
+
+.status-title{
+  font-family: 'Montserrat', sans-serif;
+  display: inline-flex;
+}
+.status-off{
+  color: red;
+}
+.status-on{
+  color: green;
+}

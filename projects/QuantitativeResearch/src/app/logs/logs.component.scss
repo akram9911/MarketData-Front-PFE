@@ -1,0 +1,159 @@
+.header-area {
+  padding-bottom: 4.5rem;
+  z-index: 5;
+  height: auto !important;
+  background: rgb(18, 116, 128);
+  background: linear-gradient(
+    90deg,
+    rgba(18, 116, 128, 1) 0%,
+    rgba(18, 116, 128, 1) 33%,
+    rgba(27, 177, 195, 0.8687850140056023) 100%
+  );
+  h3 {
+    margin: 0px 0 30px 15px;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 28px;
+    color: white;
+    padding-top: 10px;
+  }
+}
+
+.content-area {
+  margin-top: -4.5rem !important;
+  margin: 0 16px;
+  z-index: 99999;
+  h3 {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 28px;
+    color: white;
+    padding-top: 10px;
+  }
+}
+
+.kpis {
+  padding: 20px 30px;
+}
+
+.icon-wrapper {
+  width: 55px;
+  height: 55px;
+  right: 30px;
+  top: 20px;
+  position: absolute;
+  background-color: #127480;
+  border-radius: 27px;
+
+  mat-icon {
+    font-size: 40px;
+    color: white;
+    position: relative;
+    right: -14%;
+    top: 10%;
+  }
+}
+
+.red {
+  background-color: #c32e1b !important;
+}
+
+mat-card {
+  height: 100%;
+}
+
+mat-chip {
+  font-size: 10px;
+}
+
+.content {
+  margin: 0 30px;
+  h3 {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 28px;
+    color: gray;
+    padding-top: 10px;
+  }
+}
+.lead {
+  mat-icon {
+    font-size: 20px;
+  }
+}
+.card-chart {
+  padding: 20px;
+  height: 100%;
+  background-color: white;
+}
+
+.graph-spinner {
+  width: fit-content;
+  margin: auto;
+  p {
+    margin-top: 10px;
+    font-size: 11px;
+  }
+  .mat-progress-spinner {
+    margin: auto;
+  }
+}
+
+.actions-banner {
+  position: relative !important;
+  top: 20px;
+  right: 33px;
+  z-index: 99999;
+  float: right;
+}
+
+.kpis-container {
+  background: rgb(18, 116, 128);
+  background: linear-gradient(
+    90deg,
+    rgba(18, 116, 128, 1) 0%,
+    rgba(18, 116, 128, 1) 33%,
+    rgba(27, 177, 195, 0.8687850140056023) 100%
+  );
+  padding-bottom: 4.5rem;
+  padding-top: 10px;
+  z-index: 5;
+  height: auto !important;
+  padding-right: 30px !important;
+}
+.table-container {
+  z-index: 9999999;
+  margin-top: -10% !important;
+  margin: 0 30px;
+}
+
+.fatal-kpi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fatal-count {
+  color: #ff0808;
+  font-size: 50px;
+}
+.fatal-subtitle {
+  margin-left: 10px;
+  font-size: 14px;
+  font-family: "Roboto";
+  letter-spacing: 1px;
+}
+
+.table-row {
+  //margin: 0 20px;
+  width: 100%;
+}
+
+
+.kpi-spinner{
+  width: fit-content;
+  margin: auto;
+  p{
+    margin-top: 10px;
+    font-size: 11px;
+  }
+  .mat-progress-spinner{
+    margin: auto;
+  }
+}

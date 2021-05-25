@@ -72,6 +72,7 @@ import { SeedEquityComponent } from './seed/dialogs/seed-equity/seed-equity.comp
 import { SeedCorpActionComponent } from './seed/dialogs/seed-corp-action/seed-corp-action.component';
 import { TechnicalDashboardComponent } from './technical-dashboard/technical-dashboard.component';
 import { DetailsComponent } from './technical-dashboard/dialogs/details/details.component';
+import { DndDirective } from "projects/Documentation/src/app/client-documentation/directives/dnd.directive";
 
 @NgModule({
   declarations: [
@@ -131,7 +132,7 @@ import { DetailsComponent } from './technical-dashboard/dialogs/details/details.
     SeedEquityComponent,
     SeedCorpActionComponent,
     TechnicalDashboardComponent,
-    DetailsComponent
+    DetailsComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, CoreModule],
   bootstrap: [AppComponent],

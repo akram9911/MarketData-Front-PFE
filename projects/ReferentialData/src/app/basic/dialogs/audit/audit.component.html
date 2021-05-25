@@ -1,9 +1,10 @@
-<div class="modal-container">
-  <div mat-dialog-title class="form-title">Audit {{ data.title }}</div>
+<h1 mat-dialog-title>Audit {{data.title}}</h1>
+
+  <div class="container-fluid" mat-dialog-content>
   <mat-table
     mat-table
     [dataSource]="dataSource"
-    class="ptf_table_hover mat-elevation-z8"
+    class="ptf_table_hover"
     matSort
   >
     <ng-container [matColumnDef]="displayedColumns[0]">
@@ -51,9 +52,7 @@
       </mat-header-cell>
       <mat-cell *matCellDef="let element">
         <mat-chip-list>
-          <mat-chip *ngIf="element.AuditOperation == 1">INSERT</mat-chip>
-          <mat-chip *ngIf="element.AuditOperation == 2">UPDATE</mat-chip>
-          <mat-chip *ngIf="element.AuditOperation == 3">DELETE</mat-chip>
+          <mat-chip>{{element.AuditOperation}}</mat-chip>
         </mat-chip-list>
       </mat-cell>
     </ng-container>
@@ -105,7 +104,9 @@
     [pageSize]="10"
     showFirstLastButtons
   ></mat-paginator>
+
+  </div>
+
   <div mat-dialog-actions align="end">
-      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
-    </div>
-</div>
+    <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+  </div>

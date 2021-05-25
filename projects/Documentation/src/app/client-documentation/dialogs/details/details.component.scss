@@ -17,3 +17,33 @@
 .actions-menu{
   vertical-align: middle;
 }
+
+.restoreVersionButton{
+  margin-top: 10px;
+    display: grid;
+}
+.buttonBgColor{
+  background-color:#b2e05e;
+}
+.attachmentNames{
+  display: flex;
+  color:white;
+  flex-wrap: wrap;
+}
+
+.attachment{
+  background-color: #697176;
+  width: max-content;
+  border-radius: 21px;
+  padding: 9px;
+  cursor: pointer;
+  margin-left: 15px;
+}
+
+.labelDisposition{
+  display: flex;
+}
+
+.elementPositioUp{
+  margin-top: -5px;
+}

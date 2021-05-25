@@ -1,65 +1,166 @@
-import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
-import { HomeComponent } from './home/home.component';
-import { SidebarComponent } from './sidebar/sidebar.component';
-import { UsersComponent } from './users/users.component';
-import { AddinsComponent } from './addins/addins.component';
-import { ClaimsComponent } from './claims/claims.component';
-import { RolesComponent } from './roles/roles.component';
-import { SecurityClaimsComponent } from './security-claims/security-claims.component';
-import { AuthGuard } from 'src/app/auth/_helpers/auth.guard';
-import { EmailConfirmationComponent } from './email-confirmation/email-confirmation.component';
-import { ProfileComponent } from './profile/profile.component';
-
+import { NgModule } from "@angular/core";
+import { Routes, RouterModule } from "@angular/router";
+import { HomeComponent } from "./home/home.component";
+import { SidebarComponent } from "./sidebar/sidebar.component";
+import { UsersComponent } from "./users/users.component";
+import { AddinsComponent } from "./addins/addins.component";
+import { ClaimsComponent } from "./claims/claims.component";
+import { RolesComponent } from "./roles/roles.component";
+import { SecurityClaimsComponent } from "./security-claims/security-claims.component";
+import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
+import { EmailConfirmationComponent } from "./email-confirmation/email-confirmation.component";
+import { ProfileComponent } from "./profile/profile.component";
+import { ResetPasswordComponent } from "./reset-password/reset-password.component";
+import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
+import { DeploymentEnvironmentComponent } from "./deployment-environment/deployment-environment.component";
 
 const routes: Routes = [
   {
-    path : "security/home",
-    component : HomeComponent
+    path: "security/home",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "security", areas: [] },
+    children : [
+      {
+        path : '',
+        component : HomeComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
-    path : "security-sidebar",
-    component : SidebarComponent,
-    canActivate : [AuthGuard]
+    path: "security-sidebar",
+    component: SidebarComponent,
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "security", areas: [] },
   },
   {
-    path : "security/users",
-    component : UsersComponent,
-    canActivate : [AuthGuard]
+    path: "security/users",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "security", areas: [] },
+    children : [
+      {
+        path : '',
+        component : UsersComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
-    path : "security/addins",
-    component : AddinsComponent,
-    canActivate : [AuthGuard]
+    path: "security/envs",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "security", areas: [] },
+    children : [
+      {
+        path : '',
+        component : DeploymentEnvironmentComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
-    path : "security/claims/:category",
-    component : ClaimsComponent,
-    canActivate : [AuthGuard]
+    path: "security/addins",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "security", areas: [] },
+    children : [
+      {
+        path : '',
+        component : AddinsComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
-    path : "security/roles",
-    component : RolesComponent,
-    canActivate : [AuthGuard]
+    path: "security/claims/:category",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "security", areas: [] },
+    children : [
+      {
+        path : '',
+        component : ClaimsComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
-    path : "security/security-claims",
-    component : SecurityClaimsComponent,
-    canActivate : [AuthGuard]
+    path: "security/roles",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "security", areas: [] },
+    children : [
+      {
+        path : '',
+        component : RolesComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
-    path : "security/confirm-email/:user/:token",
-    component : EmailConfirmationComponent,
+    path: "security/security-claims",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "security", areas: [] },
+    children : [
+      {
+        path : '',
+        component : SecurityClaimsComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
   {
-    path : "my-profile",
-    component : ProfileComponent,
-    canActivate : [AuthGuard]
-  }
+    path: "security/confirm-email/:user/:token",
+    component: EmailConfirmationComponent,
+  },
+  {
+    path: "my-profile",
+    canActivate: [AuthGuard],
+    data: { project: "security", areas: [] },
+    children : [
+      {
+        path : '',
+        component : ProfileComponent
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
+  },
+  {
+    path: "security/reset-password",
+    component: ResetPasswordComponent,
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

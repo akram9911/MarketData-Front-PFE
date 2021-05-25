@@ -1,70 +1,45 @@
-import { Component, OnInit, ViewChild} from '@angular/core';
-import { RepoDeal } from './models/repo.model';
-import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
-import { ExportType } from 'mat-table-exporter';
-import { RepoService } from './services/repo.service';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { HttpHeaders } from '@angular/common/http';
-import { DetailsComponent } from './dialogs/details/details.component';
-import { repoCriteria } from './models/repoCriteria.model';
-import { Currency, DealStatus, Folder, User } from '../common/basic.model';
-import { CurrenciesService, DealStatusService, FolderService, UserService } from '../common/basic.service';
+import { Component, OnInit, ViewChild } from "@angular/core";
+import {
+  PageEvent,
+  MatDialog,
+  MatSnackBar,
+} from "@angular/material";
+import { RepoDeal } from "./models/repo.model";
+import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
+import { RepoService } from "./services/repo.service";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { DetailsComponent } from "./dialogs/details/details.component";
+import { repoCriteria } from "./models/repoCriteria.model";
+import { Currency, DealStatus, Folder, User } from "../common/basic.model";
+import {
+  CurrenciesService,
+  DealStatusService,
+  FolderService,
+  UserService,
+} from "../common/basic.service";
 import { FormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
-import { startWith, map } from "rxjs/operators";
-import { MatDialog } from '@angular/material/dialog';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { startWith, map, takeUntil } from "rxjs/operators";
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { Title } from "@angular/platform-browser";
+import {
+  ExportDialogComponent,
+  FIELDSNAMELIST_SUFFIX,
+} from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { ActivatedRoute } from "@angular/router";
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 
 @Component({
-  selector: 'app-repos',
-  templateUrl: './repos.component.html',
-  styleUrls: ['./repos.component.scss']
+  selector: "app-repos",
+  templateUrl: "./repos.component.html",
+  styleUrls: ["./repos.component.scss"],
 })
-export class ReposComponent implements OnInit {
-
-  title = "Repos";
-  /**
-   * Mat Table DataSource
-   */
-  listData: MatTableDataSource<RepoDeal>;
-  /**
-   * Spinner running boolean flag
-   */
-  isLoadingResults: boolean = true;
-  /**
-   * Empty data boolean flag
-   */
-  isEmptyResults: boolean = false;
-  /**
-   * Displayed columns in the MAT Table
-   */
-  displayedColumns: string[] = [
-    "RepoDealKPLUSId",
-    "BondISIN",
-    "TradeDate",
-    "ValueDate",
-    "Operations"
-  ];
-
+export class ReposComponent extends BasicCRUDComponent {
   searchFolderControl = new FormControl("");
   filteredFolders: Observable<Folder[]>;
 
   searchUserControl = new FormControl("");
   filteredUsers: Observable<User[]>;
-   /**
-   * Paginator view child
-   */
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  /**
-   * Sort view child
-   */
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-  length = 0;
-  pageSize = DEFAULT_PAGE_SIZE;
-  pageSizeOptions: number[] = [10, 25, 100, 1000];
-  pageEvent: PageEvent;
 
   advancedSearch = true;
   searchCriteria: repoCriteria;
@@ -74,86 +49,110 @@ export class ReposComponent implements OnInit {
   folders: Folder[] = [];
   users: User[] = [];
 
-  expanded: boolean = true;
   /**
-   * Exporter Enum --PROD ISSUE
+   *  Repo Component Constructor
+   * @param _repoService
+   * @param titleService
+   * @param dialog
+   * @param snackBarNotification
    */
-  exportTypes = ExportType
-
- /**
-  *  Repo Component Constructor
-  * @param _repoService
-  * @param titleService
-  * @param dialog
-  * @param snackBarNotification
-  */
   constructor(
     private _repoService: RepoService,
     private _currencyService: CurrenciesService,
     private _dealStatusService: DealStatusService,
     private _folderService: FolderService,
     private _userService: UserService,
-    private _sss : SidebarStateService,
-    private dialog: MatDialog
-  ) {}
+    private _sss: SidebarStateService,
+    private dialog: MatDialog,
+    private titleService: Title,
+    private snackBarNotification: MatSnackBar,
+    route: ActivatedRoute
+  ) {
+    super(dialog, _sss, titleService, snackBarNotification, route);
+    this.title = "Repos";
+    this.displayedColumns = this.columns = [
+      "RepoDealKPLUSId",
+      "BondISIN",
+      "TradeDate",
+      "ValueDate",
+      "Operations",
+    ];
+    this.searchCriteria = new repoCriteria();
+    this.expanded = true;
+    this.SEARCH_CONTRAINT = () => {
+      if (this.advancedSearch) {
+        return (
+          this.searchCriteria.Currency != null ||
+          this.searchCriteria.DealStatus != null ||
+          this.searchCriteria.Folder != null ||
+          this.searchCriteria.User != null ||
+          this.searchCriteria.TradeDateStart != null ||
+          this.searchCriteria.ValueDateStart != null
+        );
+      } else {
+        return this.KplusId != null;
+      }
+    };
+  }
 
   ngOnInit() {
+    super.ngOnInit();
     this.getPagedList(null);
-    this._repoService.Count().subscribe(
-      res =>
-      {
-        this.pageSizeOptions = this.pageSizeOptions.concat(res);
-      }
-     );
-    this.searchCriteria = new repoCriteria();
     this.fillSearchLists();
-    this._sss.setIsNavDisabled(false)
   }
 
   private _filterFolder(value: string): Folder[] {
     const filterValue = value.toLowerCase();
-    return this.folders.filter(x =>
+    return this.folders.filter((x) =>
       x.ShortName.toLowerCase().includes(filterValue)
     );
   }
 
   private _filterUser(value: string): User[] {
     const filterValue = value.toLowerCase();
-    return this.users.filter(x =>
-      x.Name.toLowerCase().includes(filterValue)
-    );
+    return this.users.filter((x) => x.Name.toLowerCase().includes(filterValue));
   }
 
-
-  resetFolders(){
-    this.searchFolderControl.patchValue('')
+  resetFolders() {
+    this.searchFolderControl.patchValue("");
   }
 
-  resetUsers()
-  {
-    this.searchUserControl.patchValue('')
+  resetUsers() {
+    this.searchUserControl.patchValue("");
   }
   fillSearchLists() {
-    this._currencyService.getAll().subscribe(res => this.currencies = res);
-    this._dealStatusService.getAll().subscribe(res => this.dealstatus = res);
-    this._folderService.getAll().subscribe(res => {
-      this.folders = res;
-      this.filteredFolders = of(this.folders);
-      this.filteredFolders = this.searchFolderControl.valueChanges.pipe(
-        startWith(""),
-        map(value => this._filterFolder(value))
-      );
-    });
-    this._userService.getAll().subscribe(res => {
-      this.users = res;
-      this.filteredUsers = of(this.users);
-      this.filteredUsers = this.searchUserControl.valueChanges.pipe(
-        startWith(""),
-        map(value => this._filterUser(value))
-      );
-    });
+    this._currencyService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.currencies = res));
+    this._dealStatusService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.dealstatus = res));
+    this._folderService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.folders = res;
+        this.filteredFolders = of(this.folders);
+        this.filteredFolders = this.searchFolderControl.valueChanges.pipe(
+          startWith(""),
+          map((value) => this._filterFolder(value))
+        );
+      });
+    this._userService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.users = res;
+        this.filteredUsers = of(this.users);
+        this.filteredUsers = this.searchUserControl.valueChanges.pipe(
+          startWith(""),
+          map((value) => this._filterUser(value))
+        );
+      });
   }
-   /**
+  /**
    * Get paginated result set of Repo Deals.
    * @param event
    */
@@ -161,132 +160,190 @@ export class ReposComponent implements OnInit {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
+    } else {
+      this.pageSize = DEFAULT_PAGE_SIZE;
     }
-    this._repoService
-      .GetPagedList(this.pageIndex(), this.pageSize)
-      .subscribe(
-        response => {
-          console.log(response)
-          this.isEmptyResults = false;
-          this.listData = new MatTableDataSource(response.body);
-          this.listData.sort = this.sort;
-          this.isLoadingResults = false;
-          this.updateLength(response.headers);
-        },
-        err => {
-          this.listData = new MatTableDataSource([]);
-          this.isEmptyResults = true;
-          this.isLoadingResults = false;
-        }
-      );
+    this._repoService.GetPagedList(this.pageIndex(), this.pageSize).subscribe(
+      (response) => {
+        this.isEmptyResults = false;
+        this.listData.data = response.body;
+        this.listData.sort = this.sort;
+        this.isLoadingResults = false;
+        this.updateLength(response.headers, this._repoService);
+      },
+      (err) => {
+        this.listData.data = [];
+        this.isEmptyResults = true;
+        this.isLoadingResults = false;
+      }
+    );
     return event;
   }
 
-  /**
-   * update the count of the total list (for pagination usage)
-   * @param headers
-   */
-  private updateLength(headers: HttpHeaders) {
-    if (headers.has("X-Total-Count-Found")) {
-      this.length = Number(headers.get("X-Total-Count-Found"));
-    } else {
-      this._repoService.Count().subscribe(data => {
-        this.length = data;
-      });
-    }
-  }
-
-  /**
-   * Update the pagination current index
-   */
-  private pageIndex(): number {
-    if (this.paginator.pageIndex != null) {
-      return this.paginator.pageIndex + 1;
-    }
-    return 1;
-  }
-
-  applySearchCriteria() {
-    this.isLoadingResults = true
+  applySearchCriteria(event?: PageEvent) {
+    super.applySearchCriteria(event);
+    let criteria = { ...this.searchCriteria };
+    criteria.PageNumber = this.pageIndex();
+    criteria.PageSize = this.pageSize;
+    criteria.TradeDateStart = SHORTDATE(criteria.TradeDateStart);
+    criteria.TradeDateEnd = SHORTDATE(
+      criteria.TradeDateEnd || criteria.TradeDateStart
+    );
+    criteria.ValueDateStart = SHORTDATE(criteria.ValueDateStart);
+    criteria.ValueDateEnd = SHORTDATE(
+      criteria.ValueDateEnd || criteria.ValueDateStart
+    );
     if (this.advancedSearch) {
-      this._repoService.Search(this.searchCriteria).subscribe(res => {
-        this.isEmptyResults = false;
-        this.listData = new MatTableDataSource(res);
-        this.listData.sort = this.sort;
-        this.isLoadingResults = false;
-        this.length = res.length
-      },
-        err => {
-          this.listData = new MatTableDataSource([]);
-          this.isEmptyResults = true;
-          this.isLoadingResults = false;
-        })
-    }
-    else{
-      this._repoService.GetByKplusId(this.KplusId).subscribe(res => {
-        this.isEmptyResults = false;
-        this.listData = new MatTableDataSource([]);
-        this.listData.data.push(res);
-        this.listData.sort = this.sort;
-        this.isLoadingResults = false;
-        this.length = 1;
-      },
-        err => {
-          this.listData = new MatTableDataSource([]);
-          this.isEmptyResults = true;
-          this.isLoadingResults = false;
-        })
+      this._repoService
+        .Search(criteria)
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe(
+          (res) => {
+            this.isEmptyResults = false;
+            this.listData.data = res.body;
+            this.listData.sort = this.sort;
+            this.isLoadingResults = false;
+            this.updateLength(res.headers, this._repoService);
+          },
+          (err) => {
+            this.listData.data = [];
+            this.isEmptyResults = true;
+            this.isLoadingResults = false;
+          }
+        );
+    } else {
+      this._repoService
+        .GetByKplusId(this.KplusId)
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe(
+          (res) => {
+            this.isEmptyResults = false;
+            this.listData.data = [];
+            this.listData.data.push(res);
+            this.listData.sort = this.sort;
+            this.isLoadingResults = false;
+            this.length = 1;
+          },
+          (err) => {
+            this.listData.data = [];
+            this.isEmptyResults = true;
+            this.isLoadingResults = false;
+          }
+        );
     }
   }
 
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export Repo Deals",
+        FieldGroups: [
+          {
+            Label: "Repo Deals",
+            GroupName: FIELDSNAMELIST_SUFFIX,
+            SubGroups: this.groupLabels("RepoDeal"),
+          },
+        ],
+      },
+      width: "70%",
+    });
 
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        let model = Object.assign({}, this.transformCriteria(), ...result);
+        this._repoService.Download(model, "Repos.xlsx").subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackBarNotification.open(err.Message);
+          }
+        );
+      }
+    });
+  }
+
+  transformCriteria() {
+    return {
+      RepoDealKPLUSId: this.KplusId != null ? [this.KplusId] : null,
+      Isin:
+        this.searchCriteria.Isin != null ? [this.searchCriteria.Isin] : null,
+      FolderId:
+        this.searchCriteria.Folder != null
+          ? [
+              this.folders.filter(
+                (x) => x.ShortName == this.searchCriteria.Folder
+              )[0].ID,
+            ]
+          : null,
+      UserId:
+        this.searchCriteria.User != null
+          ? [this.users.filter((x) => x.Name == this.searchCriteria.User)[0].ID]
+          : null,
+      CurrencyId:
+        this.searchCriteria.Currency != null
+          ? [
+              this.currencies.filter(
+                (x) => x.ShortName == this.searchCriteria.Currency
+              )[0].ID,
+            ]
+          : null,
+      DealStatusId:
+        this.searchCriteria.DealStatus != null
+          ? [
+              this.dealstatus.filter(
+                (x) => x.ShortName == this.searchCriteria.DealStatus
+              )[0].ID,
+            ]
+          : null,
+      ValueDateStart: SHORTDATE(this.searchCriteria.ValueDateStart),
+      ValueDateEnd: SHORTDATE(
+        this.searchCriteria.ValueDateEnd || this.searchCriteria.ValueDateStart
+      ),
+      TradeDateStart: SHORTDATE(this.searchCriteria.TradeDateStart),
+      TradeDateEnd: SHORTDATE(
+        this.searchCriteria.TradeDateEnd || this.searchCriteria.TradeDateStart
+      ),
+    };
+  }
 
   /**
    * Details Dialog
    * @param element
    */
   Details(element: RepoDeal) {
-    const dialogRef = this.dialog.open(DetailsComponent, {
-      data: {
+    super.Dialog(
+      {
         element: element,
       },
-      width: "40%",
-      height : "80%"
-    });
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 1) {
-        this.getPagedList(null);
-      }
-    });
+      DetailsComponent,
+      (result) => {},
+      "40%",
+      "80%"
+    );
   }
 
   /**
    * Audit Dialog
    * @param element
    */
-  Audit(element: RepoDeal) {
-
-  }
+  Audit(element: RepoDeal) {}
 
   /**
    * Edit Dialog
    * @param element
    */
-  Edit(element: RepoDeal) {
-
-  }
+  Edit(element: RepoDeal) {}
 
   /**
    * Delete Dialog
    * @param element
    */
-  Delete(element: RepoDeal) {
-
-  }
+  Delete(element: RepoDeal) {}
 
   /**
    * Add Dialog
    */
-  Add() {
-  }
+  Add() {}
 }

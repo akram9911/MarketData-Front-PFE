@@ -10,7 +10,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Request } from '../../models/request.model';
 import { RequestDto, Action } from '../../models/request-dto.model';
 import * as Strings from '../../../_helpers/helpers';
-import { ProjectType } from '../../../project/models/projectType.model';
+import { ProjectType } from '../../../Project/models/projectType.model';
 import { TicketTypeService } from '../../../ticket-type/services/ticketType.service';
 import { TicketType } from '../../../ticket-type/models/ticketType.model';
 

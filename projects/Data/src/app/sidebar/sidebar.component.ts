@@ -1,6 +1,9 @@
-import { Component } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import { MenuNode } from "src/app/core/ui/models/tree.model";
-import { InternalCurveType } from 'projects/MarketData/src/app/common/enums.enum';
+import { InternalCurveType } from "projects/MarketData/src/app/common/enums.enum";
+import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-sidebar",
@@ -11,10 +14,31 @@ import { InternalCurveType } from 'projects/MarketData/src/app/common/enums.enum
       [backButton]="false"
       [fa]="true"
     ></app-cmd-sidebar>
-  `
+  `,
 })
-export class SidebarComponent {
-  constructor() {}
+export class SidebarComponent implements OnInit {
+  errorMessage;
+  constructor(
+    private claimVerifier: ClaimVerifier,
+    private authService: AuthenticationService
+  ) {}
+  ngOnInit(): void {
+    this.authService.currentUser.subscribe(
+      (user) => {
+        if (user != null) {
+          this.verifyMenus(user.claims);
+        }
+      },
+      (err) => {
+        this.errorMessage = "Error Loading Claims !";
+      }
+    );
+  }
+  verifyMenus(claims): void {
+    this.TREE_DATA.forEach((menu) => {
+      menu.active = this.claimVerifier.Verifiy([menu.project], claims);
+    });
+  }
 
   TREE_DATA: MenuNode[] = [
     {
@@ -24,7 +48,9 @@ export class SidebarComponent {
       icon: "fa-lg fa fa-file-invoice-dollar",
       ext: false,
       children: [],
-      active: true,
+      active: false,
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Market Data",
@@ -33,7 +59,9 @@ export class SidebarComponent {
       icon: "fa-lg fa fa-landmark",
       ext: false,
       children: [],
-      active: true
+      active: false,
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Pricing Data",
@@ -42,7 +70,9 @@ export class SidebarComponent {
       icon: "fa-lg fa fa-chart-line",
       ext: false,
       children: [],
-      active: true
+      active: false,
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Deals",
@@ -51,7 +81,9 @@ export class SidebarComponent {
       icon: "fa-lg fa fa-handshake",
       ext: false,
       children: [],
-      active: true
-    }
+      active: false,
+      project: CONSTS.DEALS_PROJECT_NAME,
+      areas: null,
+    },
   ];
 }

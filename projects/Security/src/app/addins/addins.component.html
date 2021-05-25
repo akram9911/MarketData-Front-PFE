@@ -25,23 +25,9 @@
       <button
         mat-fab
         class="add-button"
-        [matMenuTriggerFor]="menu"
         matTooltip="Export"
       >
-        <mat-menu #menu="matMenu">
-          <button
-            mat-menu-item
-            (click)="exporter.exportTable(exportTypes.XLSX, { fileName: 'Addins' })"
-          >
-            <i class="fa fa-file-excel"></i> Excel
-          </button>
-          <button
-            mat-menu-item
-            (click)="exporter.exportTable(exportTypes.CSV, { fileName: 'Addins' })"
-          >
-            <i class="fa fa-file-csv"></i> CSV
-          </button>
-        </mat-menu>
+
         <mat-icon>cloud_download</mat-icon>
       </button>
       &nbsp;
@@ -68,11 +54,8 @@
     <div class="mat-elevation-z8 table-area">
       <mat-table
         mat-table
-        matTableExporter
         [dataSource]="listData"
         class="ptf_table_hover"
-        #exporter="matTableExporter"
-        hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}"
         matSort
       >
         <div class="ptf-loading-shade" *ngIf="isLoadingResults">

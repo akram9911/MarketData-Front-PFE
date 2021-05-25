@@ -8,7 +8,7 @@ import { Attachment } from '../../attachment/models/attachment.model';
 import { Response } from '../../response/models/response.model';
 import { Status } from '../../status/models/status.model';
 import { Project } from '../../category/models/project.model';
-import { ProjectType } from '../../project/models/projectType.model';
+import { ProjectType } from '../../Project/models/projectType.model';
 import { QuantitativeResearchType } from '../../quantitativeResearch-type/models/quantitativeResearchType.model';
 import { TicketType } from '../../ticket-type/models/ticketType.model';
 

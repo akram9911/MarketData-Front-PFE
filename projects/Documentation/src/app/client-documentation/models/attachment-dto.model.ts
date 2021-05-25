@@ -1,7 +1,7 @@
 export class AttachmentDto {
   Name: string;
-  File: any;
-  DocumentId: number;
+  File: Blob;
+  DocumentContentId: number;
 
   public constructor(init?: Partial<AttachmentDto>) {
     Object.assign(this, init);

@@ -13,6 +13,9 @@ import { takeUntil } from 'rxjs/operators';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTableDataSource } from '@angular/material/table';
+import { AuthenticationService } from 'src/app/auth/services/authentication.service';
+import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-documentation-tags',
@@ -22,17 +25,20 @@ import { MatTableDataSource } from '@angular/material/table';
 export class DocumentationTagsComponent extends BasicCRUDComponent {
 
   tags: Tag[] = [];
+  isAdmin : SecurityClaim;
 
   constructor(
     private _tagService: TagService,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
-    private snackbarService: MatSnackBar
+    private snackbarService: MatSnackBar,
+    private _authService: AuthenticationService,
+    route: ActivatedRoute
   ) {
-    super(dialog, _sss, _title, snackbarService);
+    super(dialog, _sss, _title, snackbarService, route);
     this.title = "Documentation Tags";
-    this.displayedColumns = [ "Name", "Operations"];
+    this.displayedColumns = this.columns = [ "Name", "Operations"];
   }
 
   ngOnInit() {
@@ -43,8 +49,9 @@ export class DocumentationTagsComponent extends BasicCRUDComponent {
   }
 
   getAll() {
+    this.isAdmin = this._authService.currentUserValue.claims
+    .filter( c => c.ClaimProject.Name == "platformdocs" && c.ClaimOperation.Name === "update")[0];
     super.getAll();
-    this.isLoadingResults = true;
     this._tagService.GetAll()
     .pipe(takeUntil(this._destroyed$))
     .subscribe(
@@ -55,10 +62,10 @@ export class DocumentationTagsComponent extends BasicCRUDComponent {
         this.isLoadingResults = false;
       },
       (err) => {
-        this.listData = new MatTableDataSource([]);
+        this.listData.data = [];
         this.isEmptyResults = true;
         this.isLoadingResults = false;
-        super.ShowNotification(err.statusText)
+        super.ShowNotification(" No records ");
       }
     );
   }

@@ -1,11 +1,11 @@
 import { Component, OnInit, Inject, ViewChild } from "@angular/core";
-import { FxforwardauditService } from "../../services/audit/fxforwardaudit.service";
-import { CurrencyMap } from "src/app/core/models/enums/currency.enum";
+import { FxForwardAuditService } from "../../services/audit/fxforwardaudit.service";
+import { MatTableDataSource } from "@angular/material/table";
 import { FXForwardAudit } from "../../models/fxforward-audit.model";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { CurrencyMap } from "../../../common/enums/currency.enum";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 @Component({
   selector: "app-audit",
@@ -23,11 +23,10 @@ export class AuditComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<AuditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private _ffaservice: FxforwardauditService
+    private _ffaservice: FxForwardAuditService
   ) {}
 
   ngOnInit() {
-    console.log(this.data.currency);
     this.displayedColumns = [
       "AuditID",
       "ID",

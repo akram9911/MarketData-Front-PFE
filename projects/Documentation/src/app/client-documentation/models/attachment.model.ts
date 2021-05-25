@@ -1,10 +1,10 @@
-import { Document } from "./document.model";
+import { DocumentContent } from './document-content.model';
 
 export class Attachment {
-  Id: number;
-  RowVersion: number;
-  CreatedOn: Date;
-  Name: string;
-  File: any;
-  Document: Document;
+  Id?: number;
+  RowVersion?: number;
+  CreatedOn?: Date;
+  Name?: string;
+  File?: any;
+  DocumentContentId?:number
 }

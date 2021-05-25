@@ -1,0 +1,171 @@
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    *ngIf="isLoadingResults"
+    color="primary"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>Label Configuration</h3>
+    <mat-select
+      name="selectedEntity"
+      (selectionChange)="filterConfigs($event)"
+      class="mat-select-header"
+    >
+      <mat-option *ngFor="let c of models" [value]="c.ID">
+        {{ c.Name +' ' + (c.Description ||  '') }}
+      </mat-option>
+    </mat-select>
+    &nbsp;
+    <span class="spacer"></span>
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <div class="actions-banner">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Filter"
+      (click)="expanded = !expanded"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+    &nbsp;
+    <button mat-fab class="add-button" matTooltip="Manage entities" (click)="Model()">
+      <mat-icon>crop_free</mat-icon>
+    </button>
+    &nbsp;
+    <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
+      <mat-icon>add</mat-icon></button
+    >&nbsp;
+  </div>
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <mat-form-field class="expansion-filter-field">
+        <input
+          matInput
+          placeholder="Search"
+          type="text"
+          (keyup)="applyFilter($event.target.value)"
+        />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <div class="mat-elevation-z8 table-area">
+    <mat-table
+      mat-table
+      matTableExporter
+      [dataSource]="listData"
+      class="ptf_table_hover"
+      matSort
+    >
+      <ng-container matColumnDef="Name">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Name
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          <div>
+            {{ element?.Name || "-" }}
+          </div>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="DisplayName">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Display Name
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          <div>
+            {{ element?.DisplayName }}
+          </div>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="Group">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Group
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          <div>
+            {{ element?.Group }}
+          </div>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="BaseModel">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Base Model
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          <div>
+            <mat-chip-list>
+              <mat-chip>{{ element?.BaseModel.Name  + ' ' + (element?.BaseModel.Description || '')}}</mat-chip>
+            </mat-chip-list>
+          </div>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="IsChecked">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          IsChecked
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          <div>
+            <mat-icon *ngIf="element.IsChecked">done</mat-icon>
+            <mat-icon *ngIf="!element.IsChecked">clear</mat-icon>
+          </div>
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Operations">
+        <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <div class="desktop-operations">
+            <button matTooltip="Edit" mat-icon-button (click)="Edit(element)">
+              <mat-icon>border_color</mat-icon>
+            </button>
+            <button
+              matTooltip="Supprimer"
+              mat-icon-button
+              (click)="Delete(element)"
+            >
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+
+          <button
+            mat-icon-button
+            id="responsive-operations"
+            [matMenuTriggerFor]="opmenu"
+            matTooltip="operations"
+          >
+            <mat-menu #opmenu="matMenu">
+              <button matTooltip="Auditer" mat-icon-button>
+                <mat-icon>history</mat-icon>
+              </button>
+              <button matTooltip="Modifier" mat-icon-button>
+                <mat-icon>border_color</mat-icon>
+              </button>
+              <button matTooltip="Supprimer" mat-icon-button>
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </mat-menu>
+            <mat-icon>more_vert</mat-icon>
+          </button>
+        </mat-cell>
+      </ng-container>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
+
+      <mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        class="hover-element-row"
+      >
+      </mat-row>
+    </mat-table>
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h3>No records</h3>
+      </div>
+    </ng-container>
+  </div>
+</div>

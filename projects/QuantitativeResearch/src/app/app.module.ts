@@ -8,10 +8,7 @@ import {
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { SidebarComponent } from "./sidebar/sidebar.component";
-import { AngularMaterialModule } from "src/app/modules/angular-material/angular-material.module";
-import { MatTableExporterModule } from "mat-table-exporter";
 
-import { ReactiveFormsModule, FormsModule } from "@angular/forms";
 import { CoreModule } from "src/app/core/core.module";
 import { TypeRequestComponent } from "./type-request/type-request.component";
 
@@ -57,10 +54,10 @@ import { AddComponent  as ProjectAddComponent} from './category/dialogs/add/add.
 import { DeleteComponent as ProjectDeleteComponent} from './category/dialogs/delete/delete.component';
 import { EditComponent as ProjectEditComponent} from './category/dialogs/edit/edit.component';
 
-import { ProjectComponent } from './project/project.component';
-import { AddComponent  as ProjectTypeAddComponent} from './project/dialogs/add/add.component';
-import { EditComponent  as ProjectTypeEditComponent} from './project/dialogs/edit/edit.component';
-import { DeleteComponent  as ProjectTypeDeleteComponent} from './project/dialogs/delete/delete.component';
+import { ProjectComponent } from './Project/project.component';
+import { AddComponent  as ProjectTypeAddComponent} from './Project/dialogs/add/add.component';
+import { EditComponent  as ProjectTypeEditComponent} from './Project/dialogs/edit/edit.component';
+import { DeleteComponent  as ProjectTypeDeleteComponent} from './Project/dialogs/delete/delete.component';
 
 
 import { AttachmentComponent } from './attachment/attachments.component';
@@ -91,6 +88,10 @@ import { AddComponent  as TicketTypeAddComponent} from './ticket-type/dialogs/ad
 import { EditComponent  as TicketTypeEditComponent} from './ticket-type/dialogs/edit/edit.component';
 import { DeleteComponent  as TicketTypeDeleteComponent} from './ticket-type/dialogs/delete/delete.component';
 import { OverviewComponent } from './overview/overview.component';
+import { LogsComponent } from './logs/logs.component';
+import { DetailsComponent } from './logs/dialogs/details/details.component';
+import { NgApexchartsModule } from "ng-apexcharts";
+import { MatInputModule } from "@angular/material/input";
 
 
 @NgModule({
@@ -162,79 +163,21 @@ import { OverviewComponent } from './overview/overview.component';
     TicketTypeAddComponent,
     TicketTypeEditComponent,
     TicketTypeDeleteComponent,
-    OverviewComponent
+    OverviewComponent,
+    LogsComponent,
+    DetailsComponent
   ],
   imports: [
     BrowserModule,
     EditorModule,
     AppRoutingModule,
     CoreModule,
+    MatInputModule,
+    NgApexchartsModule
   ],
   providers: [],
   bootstrap: [AppComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  entryComponents: [
-
-    TypeRequestAuditComponent,
-    TypeRequestDeleteComponent,
-    TypeRequestAddComponent,
-    TypeRequestEditComponent,
-    TypeRequestDetailsComponent,
-
-    EmergencyLevelAddComponent,
-    EmergencyLevelDeleteComponent,
-    EmergencyLevelAuditComponent,
-    EmergencyLevelEditComponent,
-    EmergencyLevelDetailsComponent,
-
-    UserAddComponent,
-    UserDeleteComponent,
-    UserDetailsComponent,
-    UserEditComponent,
-    UserAuditComponent,
-
-    RequestAddComponent,
-    RequestDeleteComponent,
-    RequestEditComponent,
-    RequestDetailsComponent,
-    RequestAuditComponent,
-    RequestAssigneComponent,
-    RequestRejectComponent,
-    RequestReplyComponent,
-
-    ProjectAddComponent,
-    ProjectDeleteComponent,
-    ProjectEditComponent,
-
-    QuantitativeResearchTypeAddComponent,
-    QuantitativeResearchTypeDeleteComponent,
-    QuantitativeResearchTypeEditComponent,
-
-    ProjectTypeAddComponent,
-    ProjectTypeEditComponent,
-    ProjectTypeDeleteComponent,
-
-    RoleAddComponent,
-    RoleDeleteComponent,
-    RoleEditComponent,
-
-    StatusAddComponent,
-    StatusDeleteComponent,
-    StatusEditComponent,
-
-    FaqAddComponent,
-    FaqEditComponent,
-    FaqDeleteComponent,
-    FaqDetailComponent,
-
-    TicketTypeAddComponent,
-    TicketTypeEditComponent,
-    TicketTypeDeleteComponent,
-
-    HomeAssigneComponent,
-    HomeRejectComponent,
-    HomeDetailsComponent
-  ]
 })
 export class AppModule {}
 

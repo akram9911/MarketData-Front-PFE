@@ -1,12 +1,12 @@
-import { Currency } from "src/app/core/models/enums/currency.enum";
+import { Currency } from "../../../common/enums/currency.enum";
 
 export class FxForwardSearchCriteria {
-  tradeDateStart: Date;
-  tradeDateEnd: Date;
+  tradeDateStart: string;
+  tradeDateEnd: string;
   ccy1: Currency;
   ccy2: Currency;
-  maturityDateStart: Date;
-  maturityDateEnd: Date;
+  maturityDateStart: string;
+  maturityDateEnd: string;
   pageNo : number
   pageSize : number
 }

@@ -48,6 +48,7 @@ export class JwtInterceptor implements HttpInterceptor {
 
   //handle refresh token
   public handle401Error(request: HttpRequest<any>, next: HttpHandler) {
+    console.log("Refresh Token")
     if (!this.refreshFlag) {
       this.refreshFlag = true;
       this.refreshTokenSubject.next(null);

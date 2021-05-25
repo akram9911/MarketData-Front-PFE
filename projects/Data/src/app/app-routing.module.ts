@@ -13,15 +13,17 @@ const routes: Routes = [
   },
   {
     path: "data/home",
-    component: HomeComponent
-  },
-  {
-    path: "pricing-data/home",
-    component: PricingDataHomeComponent
-  },
-  {
-    path: "pricing-data-sidebar",
-    component: PricingDataSidebarComponent
+    children : [
+      {
+        path : '',
+        component : HomeComponent,
+      },
+      {
+        path : '',
+        component : SidebarComponent,
+        outlet : 'sidebar'
+      }
+    ]
   },
 ];
 

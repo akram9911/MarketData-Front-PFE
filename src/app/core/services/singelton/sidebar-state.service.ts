@@ -1,3 +1,4 @@
+import { BehaviorSubject, Observable } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
 
@@ -6,7 +7,8 @@ import { Subject } from 'rxjs';
 })
 export class SidebarStateService {
 
-  private isNavDisabled$ = new Subject()
+  public isNavDisabled$ = new Subject()
+  public NavToogle$ = new Subject<boolean>()
 
   isNavDisabled(){
     return this.isNavDisabled$

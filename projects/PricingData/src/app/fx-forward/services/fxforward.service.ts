@@ -6,17 +6,22 @@ import { DatePipe } from "@angular/common";
 import { Observable } from "rxjs";
 import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../helpers/routes";
-import { Currency } from "src/app/core/models/enums/currency.enum";
 import { environment } from "src/environments/environment";
 import { FxForwardSearchCriteria } from "../models/search/fxforward-search-criteria.model";
+import { Currency } from "../../common/enums/currency.enum";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class FxforwardService extends ApiService<FXForward> {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe);
-    this.api_url = environment.PRICING_URL;
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("pricingdata");
   }
 
   public GetById(id: number): Observable<FXForward> {
@@ -41,19 +46,6 @@ export class FxforwardService extends ApiService<FXForward> {
 
   public GetPagedList(
     pageNo: number,
-    pageSize: number
-  ): Observable<HttpResponse<FXForward[]>> {
-    return super.getPagedList(
-      Routes.api_fxforward_prefix +
-        "?pageNo=" +
-        pageNo +
-        "&pageSize=" +
-        pageSize
-    );
-  }
-
-  public GetCurrencyPagedList(
-    pageNo: number,
     pageSize: number,
     ccy1: Currency,
     ccy2: Currency
@@ -73,26 +65,52 @@ export class FxforwardService extends ApiService<FXForward> {
 
   public SearchCurrency(
     criteria: FxForwardSearchCriteria
-  ): Observable<FXForward[]> {
-    return super.search(
+  ): Observable<HttpResponse<FXForward[]>> {
+    return super.getPagedList(
       Routes.api_fxforward_prefix +
         CommonRoutes.api_search_suffix +
         "?tradeDateStart=" +
-        this.transform(criteria.tradeDateStart, this._shortDateFormat) +
+        (criteria.tradeDateStart != null
+          ? this.transform(
+              new Date(criteria.tradeDateStart || ""),
+              this._shortDateFormat
+            )
+          : "") +
         "&tradeDateEnd=" +
         (criteria.tradeDateEnd != null
-          ? this.transform(criteria.tradeDateEnd, this._shortDateFormat)
-          : this.transform(criteria.tradeDateStart, this._shortDateFormat)) +
+          ? this.transform(
+              new Date(criteria.tradeDateEnd || ""),
+              this._shortDateFormat
+            )
+          : criteria.tradeDateStart != null
+          ? this.transform(
+              new Date(criteria.tradeDateStart || ""),
+              this._shortDateFormat
+            )
+          : "") +
         "&ccy1=" +
         criteria.ccy1.toString() +
         "&ccy2=" +
         criteria.ccy2.toString() +
-       "&maturityDateStart=" +
-            this.transform(criteria.maturityDateStart, this._shortDateFormat)
-           +
-       "&maturityDateEnd=" +
-            this.transform(criteria.maturityDateEnd, this._shortDateFormat)
-          +
+        "&maturityDateStart=" +
+        (criteria.maturityDateStart != null
+          ? this.transform(
+              new Date(criteria.maturityDateStart || ""),
+              this._shortDateFormat
+            )
+          : "") +
+        "&maturityDateEnd=" +
+        (criteria.maturityDateEnd != null
+          ? this.transform(
+              new Date(criteria.maturityDateEnd || ""),
+              this._shortDateFormat
+            )
+          : criteria.maturityDateStart != null
+          ? this.transform(
+              new Date(criteria.maturityDateStart || ""),
+              this._shortDateFormat
+            )
+          : "") +
         (criteria.pageNo != null ? "&pageNo=" + criteria.pageNo : "") +
         (criteria.pageSize != null ? "&pageSize=" + criteria.pageSize : "")
     );
@@ -107,5 +125,13 @@ export class FxforwardService extends ApiService<FXForward> {
   public transform(date: Date, format: string): string {
     if (date == null) return "";
     return this.datePipe.transform(date, this._shortDateFormat);
+  }
+
+  public Download(obj: any, filename: string) {
+    return super.download(
+      Routes.api_fxforward_prefix + CommonRoutes.api_download_suffix,
+      filename,
+      obj
+    );
   }
 }

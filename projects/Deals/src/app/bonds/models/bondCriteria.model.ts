@@ -1,16 +1,18 @@
 export class bondCriteria
 {
-    Isin : string;
+    Isin : string = null;
     TradeDateStart : string;
-    TradeDateFin : string;
-    Folder : string;
-    Currency : string;
-    DealType : string;
-    DealStatus : string;
-    User : string;
-    Cpty : string;
+    TradeDateEnd : string;
+    Folder : string = null;
+    Currency : string = null;
+    DealType : string = null;
+    DealStatus : string = null;
+    User : string = null;
+    Cpty : string = null;
     ValueDateStart : string;
-    ValueDateFin : string;
+    ValueDateEnd : string;
+    PageNumber : number;
+    PageSize : number;
 
     constructor() {
     }

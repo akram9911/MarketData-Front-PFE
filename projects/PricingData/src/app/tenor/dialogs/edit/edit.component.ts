@@ -1,7 +1,8 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { TenorService } from "../../services/tenor.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { TenorUnit } from "src/app/core/models/enums/tenor-units.enum";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { TenorUnit } from "../../../common/enums/tenor-units.enum";
+import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-edit",
@@ -10,20 +11,28 @@ import { TenorUnit } from "src/app/core/models/enums/tenor-units.enum";
 })
 export class EditComponent implements OnInit {
   tenorUnits = TenorUnit;
+  errors
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _tenorService: TenorService
-  ) {}
+  ) {
+  }
 
   ngOnInit() {}
 
   onNoClick(): void {
-    this.dialogRef.close();
+    this.dialogRef.close(null);
   }
 
   submit() {
-    this._tenorService.Update(this.data.element.ID, this.data).subscribe();
+    this._tenorService.Update(this.data.element.ID, this.data.element).subscribe(res => {
+      this.dialogRef.close({
+        status : DialogResponseStatus.Success
+      } as DialogResponse)
+    },err => {
+      this.errors = err
+    });
   }
 }

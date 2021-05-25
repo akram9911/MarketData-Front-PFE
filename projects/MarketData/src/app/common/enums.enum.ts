@@ -24,8 +24,8 @@ export const InternalEquityTypeMap = new Map<number, string>([
 
 export enum InternalForexType {
   Spot = 1,
+  Forward,
   BAMFixing,
-  Forward
 }
 export const InternalForexTypeMap = new Map<number, string>([
   [InternalForexType.Spot, "Spot"],
@@ -38,6 +38,12 @@ export enum CurveType {
   Swap,
   CCS
 }
+
+export const CurveTypeMap = new Map<number, string>([
+  [CurveType.Bond, "Bond"],
+  [CurveType.Swap, "Swap"],
+  [CurveType.CCS, "CCS"]
+]);
 
 export enum FieldType {
   String = 1,
@@ -88,3 +94,5 @@ export enum TransactionCurveType{
 export const TransactionCurveTypeMap = new Map<number,string>([
   [TransactionCurveType.MoroccanBondCurve , "MoroccanBondCurve"],
 ])
+
+
