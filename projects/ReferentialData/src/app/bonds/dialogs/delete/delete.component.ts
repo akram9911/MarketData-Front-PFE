@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { BondService } from "../../services/bond.service";
 import { forkJoin, Observable, of } from "rxjs";
 import { CashflowService } from "../../services/cashflow.service";
@@ -9,11 +9,15 @@ import { BondEuropeanOption } from "../../models/bond-european-option.model";
 import { BondCashFlows } from "../../models/bond-cashflow.model";
 import { BondConvertibilityOptions } from "../../models/bond-convertibility-options.model";
 import { mergeMap, catchError } from "rxjs/operators";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-delete",
   templateUrl: "./delete.component.html",
-  styleUrls: ["./delete.component.scss"]
+  styleUrls: ["./delete.component.scss"],
 })
 export class DeleteComponent implements OnInit {
   errors;
@@ -35,21 +39,21 @@ export class DeleteComponent implements OnInit {
   ngOnInit() {
     forkJoin([
       this._bondService.getBondCashFlows(this.data.ID).pipe(
-        catchError(err => {
+        catchError((err) => {
           return of([]);
         })
       ),
       this._bondService.getBondConvertibilityOptions(this.data.ID).pipe(
-        catchError(err => {
+        catchError((err) => {
           return of([]);
         })
       ),
       this._bondService.getBondOptions(this.data.ID).pipe(
-        catchError(err => {
+        catchError((err) => {
           return of([]);
         })
-      )
-    ]).subscribe(res => {
+      ),
+    ]).subscribe((res) => {
       this.cashflows = res[0];
       this.bondConvertibilityOptions = res[1];
       this.bondOptions = res[2];
@@ -63,41 +67,45 @@ export class DeleteComponent implements OnInit {
   delete() {
     if (this.deleteAttached) {
       let obs: Observable<any>[] = [];
-      this.cashflows.map(x => {
+      this.cashflows.map((x) => {
         obs.push(this._cashflowService.Delete(x.ID));
       });
 
-      this.bondConvertibilityOptions.map(x => {
+      this.bondConvertibilityOptions.map((x) => {
         obs.push(this._bondCoptionService.Delete(x.ID));
       });
 
-      this.bondOptions.map(x => {
+      this.bondOptions.map((x) => {
         obs.push(this._bondOptionservice.Delete(x.ID));
       });
 
-      obs.push(of(1))//cheating tip, see add dialog (Validate)
+      obs.push(of(1)); //cheating tip, see add dialog (Validate)
 
       forkJoin(obs).subscribe(
-        res => {
+        (res) => {
           this._bondService.Delete(this.data.ID).subscribe(
-            res => {
-              this.dialogRef.close(1);
+            (res) => {
+              this.dialogRef.close({
+                status: DialogResponseStatus.Success,
+              } as DialogResponse);
             },
-            err => {
+            (err) => {
               this.errors = err;
             }
           );
         },
-        err => {
+        (err) => {
           this.errors = err;
         }
       );
     } else {
       this._bondService.Delete(this.data.ID).subscribe(
-        res => {
-          this.dialogRef.close(1);
+        (res) => {
+          this.dialogRef.close({
+            status: DialogResponseStatus.Success,
+          } as DialogResponse);
         },
-        err => {
+        (err) => {
           this.errors = err;
         }
       );

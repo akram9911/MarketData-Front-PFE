@@ -83,7 +83,7 @@
             placeholder="Currency"
             [(ngModel)]="searchCriteria.CorporateAction.CurrencyID"
           >
-            <mat-option value="" selected>None</mat-option>
+            <mat-option [value]="null" selected>None</mat-option>
             <mat-option *ngFor="let c of currencies" [value]="c.ID">
               <span
                 class="currency-flag currency-flag-{{
@@ -101,7 +101,7 @@
             placeholder="Swift Code"
             [(ngModel)]="searchCriteria.CorporateAction.SwiftCodeID"
           >
-            <mat-option value="" selected>None</mat-option>
+            <mat-option [value]="null" selected>None</mat-option>
             <mat-option *ngFor="let c of swiftCodes" [value]="c.ID">{{
               c.ShortName
             }}</mat-option>
@@ -112,7 +112,7 @@
             placeholder="Type OST"
             [(ngModel)]="searchCriteria.CorporateAction.CorpActionTypeID"
           >
-            <mat-option value="" selected>None</mat-option>
+            <mat-option [value]="null" selected>None</mat-option>
             <mat-option *ngFor="let c of corpActionTypes" [value]="c.ID">{{
               c.ShortName
             }}</mat-option>

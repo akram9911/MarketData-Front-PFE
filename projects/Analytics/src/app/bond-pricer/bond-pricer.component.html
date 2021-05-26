@@ -111,22 +111,21 @@
             <div class="alert alert-danger">{{ error }}</div>
           </div>
         </div>
-        <div class="row card" *ngIf="series.length > 0">
-          <div class="col-11">
-            <ngx-charts-bar-vertical
-              [scheme]="colorScheme"
-              [results]="series"
-              [xAxis]="xAxis"
-              [yAxis]="yAxis"
-              [scheme]="colorScheme"
-              [autoScale]="true"
-              [noBarWhenZero]="false"
-            >
-              <ng-template #tooltipTemplate let-model="model">
-                <p>Sensitivity : {{ model.name }}</p>
-                <b>{{ model.value }}</b>
-              </ng-template>
-            </ngx-charts-bar-vertical>
+        <div class="row">
+          <div
+            class="col"
+            *ngIf="chartOptions != null && chartOptions.series.length > 0"
+            style="margin-top: 20px"
+          >
+            <apx-chart
+              #BondPricing
+              [series]="chartOptions.series"
+              [chart]="chartOptions.chart"
+              [plotOptions]="chartOptions.plotOptions"
+              [noData]="chartOptions.noData"
+              [stroke]="chartOptions.stroke"
+              [title]="chartOptions.title"
+            ></apx-chart>
           </div>
         </div>
         <div class="row recap-card" *ngIf="bondPricing">

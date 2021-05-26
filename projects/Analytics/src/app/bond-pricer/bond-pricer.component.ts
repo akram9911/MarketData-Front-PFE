@@ -7,6 +7,7 @@ import { BondSearchCriteria } from "projects/ReferentialData/src/app/entities/mo
 import { LONGDATE, SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { SELECTEDISINS } from "../bond-price-evolution/bond-price-evolution.component";
 import {
   BondPricerCurveType,
@@ -62,6 +63,8 @@ export class BondPricerComponent implements OnInit {
   error;
   selectedISINS = SELECTEDISINS;
 
+  public chartOptions: Partial<ApexChartOptions>;
+
   constructor(
     private bondService: BondService,
     private pricingService: PricerService,
@@ -72,7 +75,56 @@ export class BondPricerComponent implements OnInit {
   ngOnInit(): void {
     this.sss.setIsNavDisabled(false);
     this.criteria = new BondPricingSearchCriteria();
+    this.initChartOptions();
   }
+
+  initChartOptions(): void {
+    this.chartOptions = {
+      title: {
+        text: "Bond Pricer",
+      },
+      chart: {
+        height: 350,
+        type: "bar",
+      },
+      series: [],
+      plotOptions: {
+        bar: {
+          horizontal: false,
+          columnWidth: "55%",
+        }
+      },
+      dataLabels: {
+        enabled: false
+      },
+      stroke: {
+        show: true,
+        width: 2,
+        colors: ["transparent"]
+      },
+      noData: {
+        text: "No Data",
+        align: "center",
+        verticalAlign: "middle",
+        offsetX: 0,
+        offsetY: 0,
+        style: {
+          color: "#202E33",
+          fontSize: "20px",
+          fontFamily: "Roboto",
+        },
+      },
+    };
+  }
+
+   /**
+   * Refresh the series when the sidebar toggles so the chart views triggers the redraw
+   */
+    refreshSeries(): void {
+      this.sss.NavToogle$.asObservable().subscribe((res) => {
+        this.chartOptions.series = [...this.chartOptions.series];
+      });
+    }
 
   fillLists(): void {
     let validCriteria = new BondSearchCriteria();
@@ -169,13 +221,18 @@ export class BondPricerComponent implements OnInit {
       data.forEach((item) => {
         sensibilitiesData.push({
           name: item.Tenor,
-          value: item.Price,
+          data: [item.Price],
         });
       });
       sensibilitiesData.push({ name: "Theta", value: time });
     }
 
     this.series = sensibilitiesData;
+    this.chartOptions.series= [{
+      name : "Bond Pricing",
+      data : sensibilitiesData
+    }]
+    console.log(this.chartOptions.series)
   }
 
   refreshData() {

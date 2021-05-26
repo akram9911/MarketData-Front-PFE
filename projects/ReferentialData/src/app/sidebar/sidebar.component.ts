@@ -16,19 +16,29 @@ import { AuthenticationService } from "src/app/auth/services/authentication.serv
 })
 export class SidebarComponent implements OnInit {
   errorMessage;
-  constructor(private claimVerifier: ClaimVerifier, private authService : AuthenticationService) {}
+  constructor(
+    private claimVerifier: ClaimVerifier,
+    private authService: AuthenticationService
+  ) {}
   ngOnInit(): void {
-    this.authService.currentUser.subscribe(user => {
-      if(user != null){
-        this.verifyMenus(user.claims);
+    this.authService.currentUser.subscribe(
+      (user) => {
+        if (user != null) {
+          this.verifyMenus(user.claims);
+        }
+      },
+      (err) => {
+        this.errorMessage = "Error Loading Claims !";
       }
-    }, err => {
-      this.errorMessage = 'Error Loading Claims !';
-    })
+    );
   }
   verifyMenus(claims): void {
     this.TREE_DATA.forEach((menu) => {
-      menu.active = this.claimVerifier.VerifiyWithArea(menu.project, menu.areas , claims);
+      menu.active = this.claimVerifier.VerifiyWithArea(
+        menu.project,
+        menu.areas,
+        claims
+      );
     });
   }
   sidebar = "ref-data-sidebar";
@@ -41,8 +51,8 @@ export class SidebarComponent implements OnInit {
       active: false,
       sidebar: this.sidebar,
       ext: false,
-      project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Bonds",
@@ -52,8 +62,8 @@ export class SidebarComponent implements OnInit {
       active: false,
       sidebar: this.sidebar,
       ext: false,
-      project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Equities",
@@ -63,8 +73,8 @@ export class SidebarComponent implements OnInit {
       active: false,
       sidebar: this.sidebar,
       ext: false,
-      project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Corporate Actions",
@@ -74,8 +84,8 @@ export class SidebarComponent implements OnInit {
       active: false,
       sidebar: this.sidebar,
       ext: false,
-      project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Entities",
@@ -85,8 +95,8 @@ export class SidebarComponent implements OnInit {
       active: false,
       sidebar: this.sidebar,
       ext: false,
-      project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Conventions",
@@ -100,8 +110,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Frequencies",
@@ -110,8 +120,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Date Rollings",
@@ -120,8 +130,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Day Counts",
@@ -130,8 +140,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Day Types",
@@ -140,15 +150,15 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
       ],
       active: false,
       sidebar: this.sidebar,
       ext: false,
-      project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Common",
@@ -162,8 +172,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Bond Sub Classes",
@@ -172,8 +182,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Forms",
@@ -182,8 +192,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Equity Classes",
@@ -192,8 +202,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Equity Types",
@@ -202,8 +212,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Countries",
@@ -212,8 +222,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Currencies",
@@ -222,8 +232,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Sectors",
@@ -232,8 +242,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Seniorities",
@@ -242,8 +252,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Indexations",
@@ -252,8 +262,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Modes",
@@ -262,8 +272,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Amortization Modes",
@@ -272,8 +282,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "CorpAction Types",
@@ -282,8 +292,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Swift Codes",
@@ -292,8 +302,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Option Styles",
@@ -302,8 +312,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Settlements",
@@ -312,8 +322,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Quotation Modes",
@@ -322,8 +332,8 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Stock Exchanges",
@@ -332,15 +342,15 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
         },
       ],
       active: false,
       sidebar: this.sidebar,
       ext: false,
-      project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: null,
     },
     {
       name: "Configuration",
@@ -354,15 +364,15 @@ export class SidebarComponent implements OnInit {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : ["config"]
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: ["config"],
         },
       ],
       active: false,
       sidebar: this.sidebar,
       ext: false,
-      project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : ["config"]
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: ["config"],
     },
 
     {
@@ -374,62 +384,61 @@ export class SidebarComponent implements OnInit {
           name: "Default Values",
           route: "ref-data/configuration/default-values",
           icon: "keyboard_arrow_right",
-          active: false,
+          active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : ["administration"]
-
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: ["administration"],
         },
         {
           name: "Required Fields (CorpActions)",
           route: "ref-data/configuration/required-fields",
           icon: "keyboard_arrow_right",
-          active: false,
+          active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : ["administration"]
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: ["administration"],
         },
         {
           name: "Mock Data",
           route: "ref-data/seed",
           icon: "cloud_download",
           children: [],
-          active: false,
+          active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : ["seed"]
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: ["seed"],
         },
         {
           name: "Label Configuration",
           route: "ref-data/label-config",
           icon: "cloud_download",
           children: [],
-          active: false,
+          active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : ["administration"]
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: ["administration"],
         },
         {
           name: "Import Data",
           route: "ref-data/import",
           icon: "cloud_upload",
           children: [],
-          active: false,
+          active: true,
           sidebar: this.sidebar,
           ext: false,
-          project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : ["administration"]
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: ["administration"],
         },
       ],
       active: false,
       sidebar: this.sidebar,
       ext: false,
-      project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : ["administration"]
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: ["administration"],
     },
     {
       name: "System Dashboard",
@@ -439,8 +448,8 @@ export class SidebarComponent implements OnInit {
       active: false,
       sidebar: this.sidebar,
       ext: false,
-      project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : ["administration"]
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: ["administration"],
     },
     {
       name: "FAQ",
@@ -450,10 +459,8 @@ export class SidebarComponent implements OnInit {
       active: true,
       sidebar: this.sidebar,
       ext: false,
-      project : CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas : null
+      project: CONSTS.REFERENTIAL_PROJECT_NAME,
+      areas: null,
     },
   ];
-
-
 }

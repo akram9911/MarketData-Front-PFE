@@ -66,13 +66,12 @@
             >
           </mat-autocomplete>
         </mat-form-field>
-
         <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
           <mat-select
             placeholder="Currency"
             [(ngModel)]="searchCriteria?.Bond.CurrencyID"
           >
-            <mat-option value="" selected>None</mat-option>
+            <mat-option [value]="null" selected>None</mat-option>
 
             <mat-option *ngFor="let c of currencies" [value]="c.ID">
               <span
@@ -91,8 +90,7 @@
             placeholder="Classe Obligation"
             [(ngModel)]="searchCriteria?.Bond.BondSubClassID"
           >
-            <mat-option value="" selected>None</mat-option>
-
+            <mat-option [value]="null" selected>None</mat-option>
             <mat-option *ngFor="let bsc of bondSubClasses" [value]="bsc.ID">{{
               bsc.ShortName
             }}</mat-option>

@@ -216,6 +216,10 @@ export class ActionsComponent extends BasicCRUDComponent {
         this.listData.data = res.body;
         this.isLoadingResults = false;
         this.updateLength(res.headers, this._equityService);
+      }, err => {
+        this.isEmptyResults = true;
+        this.listData.data = [];
+        this.isLoadingResults = false;
       });
     return event;
   }

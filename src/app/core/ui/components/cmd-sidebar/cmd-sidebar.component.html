@@ -36,7 +36,7 @@
         [routerLink]="['', { outlets: { primary: child.route } }]"
         [routerLinkActive]="['active']"
         [routerLinkActiveOptions]="{ exact: true }"
-        [disabled]="child.active"
+        [disabled]="!child.active"
       >
         {{ child.name }}
       </mat-list-item>

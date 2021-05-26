@@ -95,8 +95,7 @@
             placeholder="Classe Action"
             [(ngModel)]="searchCriteria?.Equity.EquityClassID"
           >
-            <mat-option value="" selected>None</mat-option>
-
+            <mat-option [value]="null" selected>None</mat-option>
             <mat-option *ngFor="let bsc of equityClasses" [value]="bsc.ID">{{
               bsc.ShortName
             }}</mat-option>
@@ -107,8 +106,7 @@
             placeholder="Type Action"
             [(ngModel)]="searchCriteria?.Equity.EquityTypeID"
           >
-            <mat-option value="" selected>None</mat-option>
-
+            <mat-option [value]="null" selected>None</mat-option>
             <mat-option *ngFor="let bsc of equityTypes" [value]="bsc.ID">{{
               bsc.ShortName
             }}</mat-option>
@@ -119,8 +117,7 @@
             placeholder="Place Cotation"
             [(ngModel)]="searchCriteria?.Equity.StockExchangeID"
           >
-            <mat-option value="" selected>None</mat-option>
-
+            <mat-option [value]="null" selected>None</mat-option>
             <mat-option *ngFor="let bsc of stockExchanges" [value]="bsc.ID">{{
               bsc.ShortName
             }}</mat-option>
@@ -133,8 +130,7 @@
             placeholder="Devise"
             [(ngModel)]="searchCriteria?.Equity.CurrencyID"
           >
-            <mat-option value="" selected>None</mat-option>
-
+            <mat-option [value]="null" selected>None</mat-option>
             <mat-option *ngFor="let c of currencies" [value]="c.ID">
               <span
                 class="currency-flag currency-flag-{{
@@ -150,8 +146,7 @@
             placeholder="Secteur"
             [(ngModel)]="searchCriteria?.Equity.SectorID"
           >
-            <mat-option value="" selected>None</mat-option>
-
+            <mat-option [value]="null" selected>None</mat-option>
             <mat-option *ngFor="let bsc of sectors" [value]="bsc.ID">{{
               bsc.ShortName
             }}</mat-option>
