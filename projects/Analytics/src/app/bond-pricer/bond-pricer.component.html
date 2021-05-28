@@ -40,8 +40,11 @@
         <div class="col-6">
           <mat-form-field>
             <mat-select placeholder="ISIN" [(ngModel)]="criteria.isin">
-              <mat-option *ngFor="let isin of selectedISINS" [value]="isin.isin">{{isin.name}}</mat-option>
-
+              <mat-option
+                *ngFor="let isin of selectedISINS"
+                [value]="isin.isin"
+                >{{ isin.name }}</mat-option
+              >
             </mat-select>
           </mat-form-field>
         </div>
@@ -77,7 +80,7 @@
             </mat-select>
           </mat-form-field>
         </div>
-       <div class="col-6">
+        <div class="col-6">
           <mat-form-field>
             <mat-label>Yield To Maturity</mat-label>
             <input
@@ -104,7 +107,7 @@
   </mat-accordion>
 
   <div class="mat-elevation-z8 table-area">
-    <mat-tab-group *ngIf="bondPricing" (selectedTabChange)="refreshData()">
+    <mat-tab-group *ngIf="bondPricing" (selectedTabChange)="refreshSeries()">
       <mat-tab label="Pricing">
         <div class="row card" *ngIf="error">
           <div class="col-lg-12">
@@ -125,6 +128,10 @@
               [noData]="chartOptions.noData"
               [stroke]="chartOptions.stroke"
               [title]="chartOptions.title"
+              [xaxis]="chartOptions.xaxis"
+              [yaxis]="chartOptions.yaxis"
+              [title]="chartOptions.title"
+              [dataLabels]="chartOptions.dataLabels"
             ></apx-chart>
           </div>
         </div>
@@ -160,7 +167,12 @@
             </table>
           </div>
           <div class="col-6">
-            <h4 *ngIf="bondPricing.Sensitivities != null && bondPricing.Sensitivities.length > 0">
+            <h4
+              *ngIf="
+                bondPricing.Sensitivities != null &&
+                bondPricing.Sensitivities.length > 0
+              "
+            >
               Sensitivities (Bp)
             </h4>
             <table
@@ -464,44 +476,39 @@
         </div>
       </mat-tab>
       <mat-tab label="Curve Details">
-        <div class="row card" *ngIf="curveSeries.length > 0">
-          <div class="col-11">
-            <ngx-charts-line-chart
-            [results]="curveSeries"
-            [xAxis]="true"
-            [yAxis]="true"
-            [scheme]="colorScheme"
-            [xAxisTickFormatting]="xtickformat"
-            [autoScale]="true"
-          >
-          <ng-template #tooltipTemplate let-model="model">
-            <p>
-              Date : {{ model.name | date: "dd/MM/yyyy" }}
-            </p>
-            <b>{{  model.value  }}</b>
-          </ng-template>
-          </ngx-charts-line-chart>
-          </div>
-        </div>
         <div class="row">
-          <div class="col-12">
-            <table
-            class="table table-hover"
-            *ngIf="curveData.length> 0"
+          <div class="col-3" style="margin : 5px;text-align : center;">
+            <h6 style="font-weight: 100;">Pricing Curve Data</h6>
+            <table class="table table-hover" *ngIf="curveData.length > 0">
+              <tr *ngFor="let item of curveData">
+                <td>{{ item.x | date: "dd/MM/yyyy" }}</td>
+                <td>{{ item.y }}</td>
+              </tr>
+            </table>
+          </div>
+          <div
+            class="col"
+            *ngIf="
+              lineChartOptions != null && lineChartOptions.series.length > 0
+            "
+            style="margin-top: 20px"
           >
-            <tr *ngFor="let item of curveData">
-              <td>{{ item.name | date : 'dd/MM/yyyy'}}</td>
-              <td>{{ item.value }}</td>
-            </tr>
-
-          </table>
+            <apx-chart
+              #PricingCurve
+              [series]="lineChartOptions.series"
+              [chart]="lineChartOptions.chart"
+              [xaxis]="lineChartOptions.xaxis"
+              [yaxis]="lineChartOptions.yaxis"
+              [noData]="lineChartOptions.noData"
+              [stroke]="lineChartOptions.stroke"
+              [title]="lineChartOptions.title"
+              [colors]="lineChartOptions.colors"
+            ></apx-chart>
           </div>
         </div>
       </mat-tab>
     </mat-tab-group>
 
-
-    <div class="alert alert-danger" *ngIf="error">{{error}}</div>
-
+    <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
   </div>
 </div>

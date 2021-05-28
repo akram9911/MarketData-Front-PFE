@@ -64,6 +64,7 @@ export class BondPricerComponent implements OnInit {
   selectedISINS = SELECTEDISINS;
 
   public chartOptions: Partial<ApexChartOptions>;
+  public lineChartOptions: Partial<ApexChartOptions>;
 
   constructor(
     private bondService: BondService,
@@ -76,6 +77,9 @@ export class BondPricerComponent implements OnInit {
     this.sss.setIsNavDisabled(false);
     this.criteria = new BondPricingSearchCriteria();
     this.initChartOptions();
+    this.sss.NavToogle$.asObservable().subscribe((res) => {
+      this.refreshSeries();
+    });
   }
 
   initChartOptions(): void {
@@ -92,15 +96,66 @@ export class BondPricerComponent implements OnInit {
         bar: {
           horizontal: false,
           columnWidth: "55%",
-        }
+        },
       },
       dataLabels: {
-        enabled: false
+        enabled: false,
       },
       stroke: {
         show: true,
         width: 2,
-        colors: ["transparent"]
+        colors: ["transparent"],
+      },
+      noData: {
+        text: "No Data",
+        align: "center",
+        verticalAlign: "middle",
+        offsetX: 0,
+        offsetY: 0,
+        style: {
+          color: "#202E33",
+          fontSize: "20px",
+          fontFamily: "Roboto",
+        },
+      },
+      xaxis: {},
+      yaxis: {
+        labels: {
+          formatter: function (value) {
+            return value.toFixed(2);
+          },
+        },
+      },
+    };
+    this.lineChartOptions = {
+      title: {
+        text: "Pricing Curve",
+      },
+      chart: {
+        height: 350,
+        type: "line",
+      },
+      colors : ["#545454"],
+      series: [],
+      xaxis: {
+        type: "datetime",
+        labels: {
+          format: "MMM dd yyyy",
+        },
+        tooltip: {
+          enabled: false,
+        },
+      },
+      yaxis: {
+        labels: {
+          show: true,
+          formatter: function (value: number) {
+            return value.toFixed(4);
+          },
+        },
+      },
+      stroke: {
+        width: 3,
       },
       noData: {
         text: "No Data",
@@ -117,14 +172,14 @@ export class BondPricerComponent implements OnInit {
     };
   }
 
-   /**
+  /**
    * Refresh the series when the sidebar toggles so the chart views triggers the redraw
    */
-    refreshSeries(): void {
-      this.sss.NavToogle$.asObservable().subscribe((res) => {
-        this.chartOptions.series = [...this.chartOptions.series];
-      });
-    }
+  refreshSeries(): void {
+    this.chartOptions.series = [...this.chartOptions.series];
+      this.lineChartOptions.series = [...this.lineChartOptions.series];
+
+  }
 
   fillLists(): void {
     let validCriteria = new BondSearchCriteria();
@@ -162,7 +217,8 @@ export class BondPricerComponent implements OnInit {
     this.error = null;
     this.paramsError = false;
     this.criteria.pricingDate = LONGDATE(this.bondPricingDate);
-    this.series = [];
+    this.chartOptions.series = [];
+    this.lineChartOptions.series = [];
     if (
       this.criteria.curveType != null &&
       this.criteria.yieldToMaturity == null
@@ -171,11 +227,8 @@ export class BondPricerComponent implements OnInit {
         (res) => {
           this.isEmptyResults = false;
           this.bondPricing = res;
-          this.generateGraphData(
-            this.bondPricing.Sensitivities || [],
-            this.bondPricing.Time
-          );
-          this.generateCurveData(this.bondPricing.PricingCurve);
+
+          this.generateCurveData(this.bondPricing);
           this.getDetails();
           this.isLoadingResults = false;
         },
@@ -195,11 +248,10 @@ export class BondPricerComponent implements OnInit {
           this.isEmptyResults = false;
           this.bondPricing = new BondPricing();
           this.bondPricing = res;
-          // this.generateGraphData(
-          //   this.bondPricing.Sensitivities,
-          //   this.bondPricing.Time
-          // );
-          this.generateCurveData(this.bondPricing.PricingCurve);
+
+          this.generateCurveData(
+            this.bondPricing.Sensitivities
+          );
           this.getDetails();
           this.isLoadingResults = false;
         },
@@ -215,58 +267,40 @@ export class BondPricerComponent implements OnInit {
     }
   }
 
-  generateGraphData(data, time) {
-    let sensibilitiesData = [];
-    if (data.length > 0) {
-      data.forEach((item) => {
-        sensibilitiesData.push({
-          name: item.Tenor,
-          data: [item.Price],
-        });
-      });
-      sensibilitiesData.push({ name: "Theta", value: time });
-    }
-
-    this.series = sensibilitiesData;
-    this.chartOptions.series= [{
-      name : "Bond Pricing",
-      data : sensibilitiesData
-    }]
-    console.log(this.chartOptions.series)
-  }
-
-  refreshData() {
-    this.series = [...this.series];
-    this.curveSeries = [...this.curveSeries];
-  }
-
   generateCurveData(data) {
     this.curveData = [];
-    Object.keys(data).map((key) => {
+    //Sensis Column Chart
+    let sensibilitiesData = [];
+    let sensibilitiesLabels = [];
+    if(data.Sensitivities != null ){
+      data.Sensitivities.map((x) => {
+        sensibilitiesData.push(x.Price);
+        sensibilitiesLabels.push(x.Tenor);
+      });
+      sensibilitiesData.push(data.Time);
+      sensibilitiesLabels.push("Theta");
+      this.chartOptions.series = [
+        {
+          name: "Bond Pricing",
+          data: sensibilitiesData,
+        },
+      ];
+      this.chartOptions.xaxis.categories = sensibilitiesLabels;
+    }
+
+    //pricing curve line chart
+    Object.keys(data.PricingCurve).map((key) => {
       this.curveData.push({
-        name: key,
-        value: data[key],
+        x: new Date(key),
+        y: data.PricingCurve[key],
       });
     });
-    this.curveData = this.curveData.sort((a, b) => {
-      return new Date(a) > new Date(b) ? -1 : 1;
-    });
-    this.curveSeries = [{ name: "Pricing Curve", series: this.curveData }];
+    this.lineChartOptions.series = [
+      { name: "Pricing Curve", data: this.curveData },
+    ];
   }
 
-  xAxis = true;
-  yAxis = true;
-  timeline = false;
-  xAxisTicks = [];
-  series: any[] = [];
-  curveSeries: any[] = [];
   curveData: any[] = [];
-
-  colorScheme = {
-    domain: ["#5AA454", "#A10A28", "#C7B42C", "#AAAAAA"],
-  };
-
-  xtickformat = GraphHelpers.xTickDateFormat;
 
   navigateToEvolution(): void {
     this.router.navigate([

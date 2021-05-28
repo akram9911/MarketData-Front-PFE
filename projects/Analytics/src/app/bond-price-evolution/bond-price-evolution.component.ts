@@ -7,6 +7,7 @@ import { BondSearchCriteria } from "projects/ReferentialData/src/app/entities/mo
 import { LONGDATE } from "src/app/core/common/helpers/helpers";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import {
   BondPricingSearchCriteria,
   BondPricerCurveTypeMap,
@@ -55,21 +56,79 @@ export class BondPriceEvolutionComponent implements OnInit {
 
   bondPricingDateStart;
   bondPricingDateEnd;
-   selectedISINS = SELECTEDISINS;
-   error;
+  selectedISINS = SELECTEDISINS;
+  error;
 
+  public chartOptions: Partial<ApexChartOptions>;
 
   constructor(
     private bondService: BondService,
     private pricingService: PricerService,
     private sss: SidebarStateService,
-    private router : Router
+    private router: Router
   ) {}
 
   ngOnInit(): void {
     this.sss.setIsNavDisabled(false);
     this.fillLists();
     this.criteria = new BondPricingSearchCriteria();
+    this.initChart();
+    this.sss.NavToogle$.asObservable().subscribe((res) => {
+      this.refreshSeries();
+    });
+  }
+
+  initChart(): void {
+    this.chartOptions = {
+      title: {
+        text: "Pricing Curve",
+      },
+      chart: {
+        height: 350,
+        type: "line",
+      },
+      colors: ["#545454"],
+      series: [],
+      xaxis: {
+        type: "datetime",
+        labels: {
+          format: "MMM dd yyyy",
+        },
+        tooltip: {
+          enabled: false,
+        },
+      },
+      yaxis: {
+        labels: {
+          show: true,
+          formatter: function (value: number) {
+            return value.toFixed(4);
+          },
+        },
+      },
+      stroke: {
+        width: 3,
+      },
+      noData: {
+        text: "No Data",
+        align: "center",
+        verticalAlign: "middle",
+        offsetX: 0,
+        offsetY: 0,
+        style: {
+          color: "#202E33",
+          fontSize: "20px",
+          fontFamily: "Roboto",
+        },
+      },
+    };
+  }
+
+  /**
+   * Refresh the series when the sidebar toggles so the chart views triggers the redraw
+   */
+  refreshSeries(): void {
+    this.chartOptions.series = [...this.chartOptions.series];
   }
 
   fillLists(): void {
@@ -153,32 +212,14 @@ export class BondPriceEvolutionComponent implements OnInit {
     let evolutionData = [];
     Object.keys(data).map((key) => {
       evolutionData.push({
-        name: key,
-        value: data[key],
+        x: new Date(key),
+        y: data[key],
       });
     });
-
-    this.series = [
-      {
-        name: this.criteria.isin + " Price Evolution",
-        series: evolutionData,
-      },
-    ];
+    this.chartOptions.series = [{ name: "Pricing Curve", data: evolutionData }];
   }
 
-  gradient = true;
-  xAxis = true;
-  yAxis = true;
-  timeline = false;
-  colorScheme = {
-    domain: ["#106d60"],
-  };
-  xAxisTicks = [];
-  series: any[] = [];
-
-  xtickformat = GraphHelpers.xTickDateFormat;
-
-  navigateToPrice() : void{
+  navigateToPrice(): void {
     this.router.navigate([
       {
         outlets: {

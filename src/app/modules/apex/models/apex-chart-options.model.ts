@@ -14,4 +14,5 @@ export type ApexChartOptions = {
   grid : ApexGrid;
   fill : ApexFill;
   subtitle : ApexTitleSubtitle;
+  colors : string[];
 };
