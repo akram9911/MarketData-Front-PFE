@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { TransactionCurveSourceApiComponent } from './transaction-curve-source-api.component';
 
@@ -6,7 +6,7 @@ describe('TransactionCurveSourceApiComponent', () => {
   let component: TransactionCurveSourceApiComponent;
   let fixture: ComponentFixture<TransactionCurveSourceApiComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ TransactionCurveSourceApiComponent ]
     })

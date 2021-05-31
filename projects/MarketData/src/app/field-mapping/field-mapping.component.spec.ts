@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { FieldMappingComponent } from './field-mapping.component';
 
@@ -6,7 +6,7 @@ describe('FieldMappingComponent', () => {
   let component: FieldMappingComponent;
   let fixture: ComponentFixture<FieldMappingComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ FieldMappingComponent ]
     })

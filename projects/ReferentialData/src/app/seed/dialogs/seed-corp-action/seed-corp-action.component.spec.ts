@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { SeedCorpActionComponent } from './seed-corp-action.component';
 
@@ -6,7 +6,7 @@ describe('SeedCorpActionComponent', () => {
   let component: SeedCorpActionComponent;
   let fixture: ComponentFixture<SeedCorpActionComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ SeedCorpActionComponent ]
     })

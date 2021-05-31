@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { RescheduleComponent } from './reschedule.component';
 
@@ -6,7 +6,7 @@ describe('RescheduleComponent', () => {
   let component: RescheduleComponent;
   let fixture: ComponentFixture<RescheduleComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ RescheduleComponent ]
     })

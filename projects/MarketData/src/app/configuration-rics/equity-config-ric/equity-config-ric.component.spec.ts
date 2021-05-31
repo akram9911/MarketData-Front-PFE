@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { EquityConfigRicComponent } from './equity-config-ric.component';
 
@@ -6,7 +6,7 @@ describe('EquityConfigRicComponent', () => {
   let component: EquityConfigRicComponent;
   let fixture: ComponentFixture<EquityConfigRicComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ EquityConfigRicComponent ]
     })

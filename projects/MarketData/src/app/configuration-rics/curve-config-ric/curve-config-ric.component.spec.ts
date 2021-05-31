@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { CurveConfigRicComponent } from './curve-config-ric.component';
 
@@ -6,7 +6,7 @@ describe('CurveConfigRicComponent', () => {
   let component: CurveConfigRicComponent;
   let fixture: ComponentFixture<CurveConfigRicComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ CurveConfigRicComponent ]
     })

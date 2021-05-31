@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { ProfilInfoComponent } from './profil-info.component';
 
@@ -6,7 +6,7 @@ describe('ProfilInfoComponent', () => {
   let component: ProfilInfoComponent;
   let fixture: ComponentFixture<ProfilInfoComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ProfilInfoComponent ]
     })

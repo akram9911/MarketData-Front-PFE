@@ -263,12 +263,9 @@ const routes: Routes = [
       }
     ]
   },
-  {
-    path: "support",
+  { path: "support",
     redirectTo: "support/overview",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "quantitativeresearch", areas: [] },
-  },
+    data: { project: "quantitativeresearch", areas: [] } },
   {
     path: "support/overview",
     canActivate: [AuthGuard, ClaimGuard],
@@ -288,7 +285,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, { relativeLinkResolution: 'legacy' })],
   exports: [RouterModule],
 })
 export class AppRoutingModule {}

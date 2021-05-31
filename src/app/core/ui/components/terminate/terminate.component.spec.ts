@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { TerminateComponent } from './terminate.component';
 
@@ -6,7 +6,7 @@ describe('TerminateComponent', () => {
   let component: TerminateComponent;
   let fixture: ComponentFixture<TerminateComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ TerminateComponent ]
     })

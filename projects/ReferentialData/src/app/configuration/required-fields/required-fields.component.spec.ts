@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { RequiredFieldsComponent } from './required-fields.component';
 
@@ -6,7 +6,7 @@ describe('RequiredFieldsComponent', () => {
   let component: RequiredFieldsComponent;
   let fixture: ComponentFixture<RequiredFieldsComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ RequiredFieldsComponent ]
     })

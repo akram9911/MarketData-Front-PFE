@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { TicketTypeComponent } from './ticket-type.component';
 
@@ -6,7 +6,7 @@ describe('TicketTypeComponent', () => {
   let component: TicketTypeComponent;
   let fixture: ComponentFixture<TicketTypeComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ TicketTypeComponent ]
     })
