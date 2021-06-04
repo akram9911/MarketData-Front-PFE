@@ -9,6 +9,7 @@ import { DeleteComponent } from './dialogs/delete/delete.component';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
+import { ConfigRoleComponent } from './dialogs/config-role/config-role.component';
 
 @Component({
   selector: 'app-claims',
@@ -143,6 +144,20 @@ export class ClaimsComponent implements OnInit {
         category: this._claimCategory,
       },
       width: "40%"
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result === 1) {
+        this.getAll();
+      }
+    });
+  }
+
+
+  RoleConfig() : void {
+    const dialogRef = this.dialog.open(ConfigRoleComponent, {
+      data: {},
+      width: "80%"
     });
 
     dialogRef.afterClosed().subscribe(result => {
