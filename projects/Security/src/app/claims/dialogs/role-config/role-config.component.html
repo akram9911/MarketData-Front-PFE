@@ -1,0 +1,54 @@
+<h1 mat-dialog-title>Role Configuration [{{selectedProject.Name}}]</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <div class="row">
+    <div class="col-10">
+      <mat-form-field appearance="outline">
+        <mat-select [(ngModel)]="selectedRole">
+          <mat-option *ngFor="let role of roles" [value]="role">
+            {{ role.Name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="col-2">
+      <button mat-fab (click)="addRole()" color="primary"><mat-icon>add</mat-icon></button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <mat-accordion>
+        <mat-expansion-panel *ngFor="let cr of configuredRoles">
+          <mat-expansion-panel-header>
+            <span>{{selectedProject?.Name}} - {{ cr?.Role?.Name }}</span>
+          </mat-expansion-panel-header>
+
+          <div class="container-fluid">
+            <mat-tab-group>
+              <mat-tab label="Project Permissions">
+                <div class="row" style="margin-top: 30px;margin-bottom: 20px;">
+                  <div class="col-10 offset-2">
+                    <mat-checkbox
+                      *ngFor="let p of cr.Permissions"
+                      [(ngModel)]="p.Value"
+                      class="checkbox-margin"
+                    >
+                      {{ p.Name }}</mat-checkbox
+                    >
+                  </div>
+                </div>
+                <div mat-dialog-actions align="end">
+                  <button mat-button >
+                    Advanced Configuration
+                  </button>
+                </div>
+              </mat-tab>
+              <mat-tab label="Endpoints Configuration"> Content 2 </mat-tab>
+            </mat-tab-group>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+  </div>
+</div>
