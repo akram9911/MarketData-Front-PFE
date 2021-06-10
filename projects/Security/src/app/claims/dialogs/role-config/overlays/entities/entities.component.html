@@ -1,0 +1,45 @@
+<h3>[{{ data?.ProjectName }}] Entities Configuration</h3>
+<br>
+<div *ngIf="isLoading" class="row" style="margin: 60px auto">
+  <div class="col-4 offset-5">
+    <mat-progress-spinner
+      mode="indeterminate"
+      color="primary"
+    ></mat-progress-spinner>
+    <b>Loading entities ...</b>
+  </div>
+</div>
+<div *ngIf="!isLoading">
+  <mat-card *ngFor="let model of models">
+    <div class="row">
+      <div class="col-2">
+        <b>{{ model?.Model.Name }}</b>
+      </div>
+      <div class="col-7">
+        <mat-checkbox
+          *ngFor="let p of model.Permissions"
+          [(ngModel)]="p.Value"
+          class="checkbox-margin"
+          color="primary"
+        >
+          {{ p.Name }}</mat-checkbox
+        >
+      </div>
+      <div class="col-3">
+        <button
+          mat-flat-button
+          (click)="ConfigProperties(model.Model.Name)"
+          class="config-button"
+        >
+          Properties Configuration
+        </button>
+      </div>
+    </div>
+  </mat-card>
+</div>
+<mat-divider></mat-divider>
+<br />
+<div mat-dialog-actions align="end">
+  <button mat-button color="primary">Save</button>
+  <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+</div>

@@ -33,16 +33,18 @@
                       *ngFor="let p of cr.Permissions"
                       [(ngModel)]="p.Value"
                       class="checkbox-margin"
+                      color="primary"
                     >
                       {{ p.Name }}</mat-checkbox
                     >
                   </div>
                 </div>
                 <div mat-dialog-actions align="end">
-                  <button mat-button >
+                  <button mat-flat-button (click)="ConfigEntities()" color="primary">
                     Advanced Configuration
                   </button>
                 </div>
+                <br>
               </mat-tab>
               <mat-tab label="Endpoints Configuration"> Content 2 </mat-tab>
             </mat-tab-group>

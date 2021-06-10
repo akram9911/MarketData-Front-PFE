@@ -44,6 +44,9 @@ import { DeploymentEnvironmentComponent } from './deployment-environment/deploym
 import { AddComponent as EnvAdd } from "./deployment-environment/dialogs/add/add.component";
 import { EditComponent } from './deployment-environment/dialogs/edit/edit.component';
 import { DetailsComponent } from './deployment-environment/dialogs/details/details.component';
+import { RoleConfigComponent } from './claims/dialogs/role-config/role-config.component';
+import { EntitiesComponent } from './claims/dialogs/role-config/overlays/entities/entities.component';
+import { PropertiesComponent } from './claims/dialogs/role-config/overlays/properties/properties.component';
 
 
 @NgModule({
@@ -82,7 +85,10 @@ import { DetailsComponent } from './deployment-environment/dialogs/details/detai
     DeploymentEnvironmentComponent,
     EnvAdd,
     EditComponent,
-    DetailsComponent
+    DetailsComponent,
+    RoleConfigComponent,
+    EntitiesComponent,
+    PropertiesComponent
   ],
   imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
