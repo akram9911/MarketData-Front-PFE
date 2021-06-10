@@ -19,7 +19,55 @@ export class RoleConfigComponent implements OnInit {
   selectedProject;
 
   configuredRoles = [];
-  models = []
+
+  endpoints = [
+    {
+      verb : "POST",
+      path : "/Endpoint/path/{id}",
+      active : false
+    },
+    {
+      verb : "GET",
+      path : "/Endpoint/path/to/{id}",
+      active : true
+    },
+    {
+      verb : "DELETE",
+      path : "/Endpoint/get/path",
+      active : false
+    },
+    {
+      verb : "PUT",
+      path : "/Endpoint/edit",
+      active : false
+    },
+    {
+      verb : "POST",
+      path : "/Endpoint/search/{id}",
+      active : true
+    }, {
+      verb : "PUT",
+      path : "/Endpoint/edit",
+      active : false
+    },
+    {
+      verb : "POST",
+      path : "/Endpoint/search/{id}",
+      active : true
+    },
+    {
+      verb : "PUT",
+      path : "/Endpoint/edit",
+      active : false
+    },
+    {
+      verb : "POST",
+      path : "/Endpoint/search/{id}",
+      active : true
+    }
+
+  ]
+
   constructor(
     public dialogRef: MatDialogRef<RoleConfigComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,

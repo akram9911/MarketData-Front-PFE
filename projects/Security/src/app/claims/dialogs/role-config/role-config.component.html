@@ -1,10 +1,13 @@
-<h1 mat-dialog-title>Role Configuration [{{selectedProject.Name}}]</h1>
+<h1 mat-dialog-title>Role Configuration [{{ selectedProject.Name }}]</h1>
 
 <div class="container-fluid" mat-dialog-content>
   <div class="row">
     <div class="col-10">
       <mat-form-field appearance="outline">
-        <mat-select [(ngModel)]="selectedRole">
+        <mat-select
+          [(ngModel)]="selectedRole"
+          placeholder="Select a role to affect to this project"
+        >
           <mat-option *ngFor="let role of roles" [value]="role">
             {{ role.Name }}
           </mat-option>
@@ -12,7 +15,9 @@
       </mat-form-field>
     </div>
     <div class="col-2">
-      <button mat-fab (click)="addRole()" color="primary"><mat-icon>add</mat-icon></button>
+      <button mat-fab (click)="addRole()" color="primary">
+        <mat-icon>add</mat-icon>
+      </button>
     </div>
   </div>
 
@@ -21,13 +26,12 @@
       <mat-accordion>
         <mat-expansion-panel *ngFor="let cr of configuredRoles">
           <mat-expansion-panel-header>
-            <span>{{selectedProject?.Name}} - {{ cr?.Role?.Name }}</span>
+            <span>{{ selectedProject?.Name }} - {{ cr?.Role?.Name }}</span>
           </mat-expansion-panel-header>
-
           <div class="container-fluid">
             <mat-tab-group>
               <mat-tab label="Project Permissions">
-                <div class="row" style="margin-top: 30px;margin-bottom: 20px;">
+                <div class="row" style="margin-top: 30px; margin-bottom: 20px">
                   <div class="col-10 offset-2">
                     <mat-checkbox
                       *ngFor="let p of cr.Permissions"
@@ -40,17 +44,57 @@
                   </div>
                 </div>
                 <div mat-dialog-actions align="end">
-                  <button mat-flat-button (click)="ConfigEntities()" color="primary">
+                  <ng-template #popContent>
+                    <p>
+                      The advanced configuration is optional, the project
+                      permissions are automatically inherited to the entities
+                      and properties.
+                    </p>
+                  </ng-template>
+                  <button
+                    mat-icon-button
+                    placement="left"
+                    [ngbPopover]="popContent"
+                    popoverTitle="Information"
+                    type="button"
+                  >
+                    <mat-icon>info</mat-icon>
+                  </button>
+                  <button
+                    mat-flat-button
+                    (click)="ConfigEntities()"
+                    color="primary"
+                  >
                     Advanced Configuration
                   </button>
                 </div>
-                <br>
+                <br />
               </mat-tab>
-              <mat-tab label="Endpoints Configuration"> Content 2 </mat-tab>
+              <mat-tab label="Endpoints Configuration">
+                <div style="height: 300px">
+                  <table class="table table-striped">
+                    <tr *ngFor="let e of endpoints">
+                      <td>[{{ e.verb }}] {{ e.path }}</td>
+                      <td>
+                        <mat-checkbox
+                          [(ngModel)]="e.active"
+                          color="primary"
+                        ></mat-checkbox>
+                      </td>
+                    </tr>
+                  </table>
+                </div>
+              </mat-tab>
             </mat-tab-group>
           </div>
         </mat-expansion-panel>
       </mat-accordion>
     </div>
   </div>
+</div>
+
+<mat-divider style="margin: 20px auto"></mat-divider>
+
+<div mat-dialog-actions align="end">
+  <button mat-flat-button color="primary"><mat-icon>add</mat-icon> Save</button>
 </div>

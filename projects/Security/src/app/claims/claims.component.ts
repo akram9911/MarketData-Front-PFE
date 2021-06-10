@@ -156,7 +156,7 @@ export class ClaimsComponent implements OnInit {
   ConfigRoles(element: any) : void{
     this.dialog.open(RoleConfigComponent, {
       data: element,
-      width: "90%"
+      width: "90%",maxHeight:"90%"
     });
   }
 
