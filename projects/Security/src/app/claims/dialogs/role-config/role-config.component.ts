@@ -3,6 +3,7 @@ import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dial
 import { ExtractPathFromProjectName } from "src/app/core/helpers/project-paths";
 import { BaseModelService } from "src/app/core/ui/components/label-config/services/model.service";
 import { environment } from "src/environments/environment";
+import { AddComponent } from "../../../roles/dialogs/add/add.component";
 import { Role } from "../../../roles/models/role.model";
 import { RoleService } from "../../../roles/services/role.service";
 import { EntitiesComponent } from "./overlays/entities/entities.component";
@@ -112,5 +113,17 @@ export class RoleConfigComponent implements OnInit {
         { Name: "Can Execute", Value: false },
       ],
     });
+  }
+
+  createNewRole() : void {
+    const dialogRef = this.dialog.open(AddComponent, {
+      data: {},
+      width: "40%",disableClose : true
+    });
+
+    dialogRef.afterClosed().subscribe(res => {
+      this.fillLists()
+    })
+
   }
 }
