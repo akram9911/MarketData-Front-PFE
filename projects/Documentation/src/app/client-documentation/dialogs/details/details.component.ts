@@ -1,25 +1,34 @@
-import { Component, OnInit, Inject, Output, EventEmitter, OnChanges, SimpleChanges } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  Inject,
+  Output,
+  EventEmitter,
+  OnChanges,
+  SimpleChanges,
+} from "@angular/core";
 import { DocumentService } from "../../services/document.service";
 import { Document } from "../../models/document.model";
 import { MathContent } from "src/app/modules/math-jax/models/math-content.model";
 import { EditComponent } from "../edit/edit.component";
-import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { DocumentContent } from '../../models/document-content.model';
-import { Version } from '../../../documentation-version/models/version.model';
-import { version } from 'punycode';
-import { Tag } from '../../../documentation-tags/models/tag.model';
-import { environment } from 'src/environments/environment';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { DocumentContentDto } from '../../models/document-content-dto.model';
-import { Attachment } from '../../models/attachment.model';
 import {
-  saveAs as importedSaveAs
-} from "file-saver";
-import { AttachmentService } from '../../services/attachment.service';
-import { AuthenticationService } from 'src/app/auth/services/authentication.service';
-import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
+import { DocumentContent } from "../../models/document-content.model";
+import { Version } from "../../../documentation-version/models/version.model";
+import { version } from "punycode";
+import { Tag } from "../../../documentation-tags/models/tag.model";
+import { environment } from "src/environments/environment";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { DocumentContentDto } from "../../models/document-content-dto.model";
+import { Attachment } from "../../models/attachment.model";
+import { saveAs as importedSaveAs } from "file-saver";
+import { AttachmentService } from "../../services/attachment.service";
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
+import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
 import { ActivatedRoute, Router } from "@angular/router";
-import { DeleteComponent } from '../delete/delete.component';
+import { DeleteComponent } from "../delete/delete.component";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 export interface MathContents {
@@ -34,7 +43,6 @@ declare let tinymce: any;
   styleUrls: ["./details.component.scss"],
 })
 export class DetailsComponent implements OnInit {
-
   //Selected Document to view
   document: Document;
   documentContent: DocumentContent[];
@@ -46,7 +54,7 @@ export class DetailsComponent implements OnInit {
   tags: Tag[];
   tinyConfig = null;
   detailstForm: FormGroup;
-  currentAttachments: Attachment[]
+  currentAttachments: Attachment[];
   //The WYSIWYG content to be displayed with mathjax
   selectedContent: MathContent;
   selectedContents: MathContents;
@@ -56,7 +64,7 @@ export class DetailsComponent implements OnInit {
   currentContent: string;
   currentVersion: string;
   editorLoading: boolean = true;
-  isAdmin : SecurityClaim;
+  isAdmin: SecurityClaim;
   sub: any;
   id: number;
 
@@ -70,12 +78,12 @@ export class DetailsComponent implements OnInit {
     private _snackBar: MatSnackBar,
     private _authService: AuthenticationService,
     private route: ActivatedRoute,
-    private router: Router,
-  ) { }
+    private router: Router
+  ) {}
 
   ngOnInit() {
-    this.sub = this.route.params.subscribe(params => {
-      this.id = +params['id'];
+    this.sub = this.route.params.subscribe((params) => {
+      this.id = +params["id"];
     });
     this.getItem(this.id);
     this.getByDocumentId(this.id);
@@ -90,8 +98,8 @@ export class DetailsComponent implements OnInit {
       },
       height: 800,
       menubar: false,
-      readonly : true,
-      plugins: ["export", "fullscreen" , "quickbars"],
+      readonly: true,
+      plugins: ["export", "fullscreen", "quickbars"],
       toolbar: "export | fullscreen",
       file_picker_types: "file image media",
       automatic_uploads: true,
@@ -124,8 +132,11 @@ export class DetailsComponent implements OnInit {
   }
 
   initForm(): void {
-    this.isAdmin = this._authService.currentUserValue.claims
-    .filter( c => c.ClaimProject.Name == "platformdocs" && c.ClaimOperation.Name === "update")[0];
+    this.isAdmin = this._authService.currentUserValue.claims.filter(
+      (c) =>
+        c.ClaimProject.Name == "platformdocs" &&
+        c.ClaimOperation.Name === "update"
+    )[0];
     this.detailstForm = this.fb.group({
       content: [""],
       selectedContent: ["", [Validators.required]],
@@ -134,104 +145,112 @@ export class DetailsComponent implements OnInit {
   }
 
   getItem(id: number): void {
-    this.documentService
-      .GetById(id)
-      .subscribe(
-        (res) => {
-          this.document = res;
-          this.documentTitle = res.DocumentContents.filter(t => t.DocumentID === id)[0]?.Title;
-          this.currentContent = res.DocumentContents.filter(t => t.IsActiveContent === true)[0]?.Content;
+    this.documentService.GetById(id).subscribe(
+      (res) => {
+        this.document = res;
+        this.documentTitle = res.DocumentContents.filter(
+          (t) => t.DocumentID === id
+        )[0]?.Title;
+        this.currentContent = res.DocumentContents.filter(
+          (t) => t.IsActiveContent === true
+        )[0]?.Content;
 
-          this.detailstForm.patchValue({
-            content: res.DocumentContents.filter(t => t.IsActiveContent === true)[0]?.Content,
-          });
-        },
-        (err) => {
-          console.log(err);
+        this.detailstForm.patchValue({
+          content: res.DocumentContents.filter(
+            (t) => t.IsActiveContent === true
+          )[0]?.Content,
         });
+      },
+      (err) => {
+        console.log(err);
+      }
+    );
   }
 
   getByDocumentId(id: number) {
-    this.documentService
-      .GetByDocumentId(id)
-      .subscribe(
-        (result) => {
-          this.documentContent = result;
-          this.tags = result.filter(t => t.DocumentID == id && t.IsActiveContent == true)[0]?.Tags;
-          this.currentVersion = result.filter(t => t.DocumentID == id && t.IsActiveContent == true)[0]?.Version.Name;
-          this.currentAttachments = result.filter(t => t.DocumentID == id && t.IsActiveContent == true)[0]?.Attachments;
-          this.versiontList = result.map(o => o.Version);
-          this.selectedContents = {
-            mathmls: result.map(o => o.Content),
-          };
-        },
-        (err) => {
-          console.log(err);
-        });
+    this.documentService.GetByDocumentId(id).subscribe(
+      (result) => {
+        this.documentContent = result;
+        this.tags = result.filter(
+          (t) => t.DocumentID == id && t.IsActiveContent == true
+        )[0]?.Tags;
+        this.currentVersion = result.filter(
+          (t) => t.DocumentID == id && t.IsActiveContent == true
+        )[0]?.Version.Name;
+        this.currentAttachments = result.filter(
+          (t) => t.DocumentID == id && t.IsActiveContent == true
+        )[0]?.Attachments;
+        this.versiontList = result.map((o) => o.Version);
+        this.selectedContents = {
+          mathmls: result.map((o) => o.Content),
+        };
+      },
+      (err) => {
+        console.log(err);
+      }
+    );
   }
 
   getBy(documentId: number, versionId: number) {
-    this.documentService
-      .GetBy(documentId, versionId)
-      .subscribe(
-        (result) => {
-          this.documentContentByVersion = result;
-          this.detailstForm.patchValue({
-            selectedContent: result.Content
-          });
-        },
-        (err) => {
-          console.log(err);
+    this.documentService.GetBy(documentId, versionId).subscribe(
+      (result) => {
+        this.documentContentByVersion = result;
+        this.detailstForm.patchValue({
+          selectedContent: result.Content,
         });
+      },
+      (err) => {
+        console.log(err);
+      }
+    );
   }
 
   restoreVersion(documentContentId: number, selectedContent: DocumentContent) {
     this.getByDocumentId(selectedContent.DocumentID);
-    let thisContent = this.documentContent.filter(p => p.IsActiveContent === true)[0];
-    if (thisContent)
-      thisContent.IsActiveContent = false;
+    let thisContent = this.documentContent.filter(
+      (p) => p.IsActiveContent === true
+    )[0];
+    if (thisContent) thisContent.IsActiveContent = false;
     selectedContent.IsActiveContent = true;
 
     if (thisContent.VersionID != selectedContent.VersionID) {
-      this.documentService
-        .UpdateContent(thisContent.Id, thisContent)
-        .subscribe(
-          (res) => {
-            this.documentService
-              .UpdateContent(documentContentId, selectedContent)
-              .subscribe(
-                (result) => {
-                  this.documentContentByVersion = null;
-                  this.showNotification("succeeds");
-                  this.ngOnInit();
-                },
-                (err) => {
-                  console.log(err);
-                }
-              );
-          },
-          (err) => {
-            console.log("err", err);
-            this.showNotification("Error");
-            this.ngOnInit();
-          }
-        );
+      this.documentService.UpdateContent(thisContent.Id, thisContent).subscribe(
+        (res) => {
+          this.documentService
+            .UpdateContent(documentContentId, selectedContent)
+            .subscribe(
+              (result) => {
+                this.documentContentByVersion = null;
+                this.showNotification("succeeds");
+                this.ngOnInit();
+              },
+              (err) => {
+                console.log(err);
+              }
+            );
+        },
+        (err) => {
+          console.log("err", err);
+          this.showNotification("Error");
+          this.ngOnInit();
+        }
+      );
     } else {
       this.showNotification("You trying to restore current version");
     }
   }
 
-  downloandAttachment(data){
-      const attachment = data.Name;
-      var docFile = attachment.slice(0, -4);
-      this.attachmentService
-      .GetAttachments(data.Id)
-      .subscribe((res) => {
-          importedSaveAs(res, docFile)
+  downloandAttachment(data) {
+    const attachment = data.Name;
+    var docFile = attachment.slice(0, -4);
+    this.attachmentService.GetAttachments(data.Id).subscribe(
+      (res) => {
+        importedSaveAs(res, docFile);
       },
-      (err) =>{
+      (err) => {
         this.showNotification(err.statusText);
-      });
+      }
+    );
   }
 
   /**
@@ -248,24 +267,23 @@ export class DetailsComponent implements OnInit {
       height,
       autoFocus: false,
       maxHeight: "90vh",
-      disableClose: true
+      disableClose: true,
     });
     dialogRef.afterClosed().subscribe(result_callback || this.DIALOG_CALLBACK);
   }
 
   Edit() {
     console.log("clicked");
-    this.router.navigate(['documentation/editDocument/'+ this.id]);
+    this.router.navigate(["documentation/editDocument/" + this.id]);
   }
 
   Delete() {
-
     this.Dialog(
-      { title:"Delete Document" },
+      { title: "Delete Document" },
       DeleteComponent,
       (result: DialogResponse) => {
         if (result && result.status === DialogResponseStatus.Success) {
-        this.router.navigate(['documentation/docs']);
+          this.router.navigate(["documentation/docs"]);
         }
       }
     );
@@ -277,7 +295,7 @@ export class DetailsComponent implements OnInit {
 
   showNotification(message) {
     this._snackBar.open(message, "Ok", {
-      duration: 3000
+      duration: 3000,
     });
   }
 }

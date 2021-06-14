@@ -4,7 +4,7 @@
   <mat-table
     mat-table
     [dataSource]="dataSource"
-    class="ptf_table_hover "
+    class="ptf_table_hover"
     matSort
   >
     <ng-container matColumnDef="AuditID">
@@ -64,10 +64,9 @@
       <mat-header-cell *matHeaderCellDef mat-sort-header>
         Active
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let element"
-      >
-      <mat-icon *ngIf="element.IsActif">done</mat-icon>
-      <mat-icon *ngIf="!element.IsActif">clear</mat-icon>
+      <mat-cell mat-cell *matCellDef="let element">
+        <mat-icon *ngIf="element.IsActif">done</mat-icon>
+        <mat-icon *ngIf="!element.IsActif">clear</mat-icon>
       </mat-cell>
     </ng-container>
 

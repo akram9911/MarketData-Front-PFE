@@ -8,11 +8,11 @@ export class PricingDataReScheduleQuery {
 export enum JobPeriod {
   Days = 1,
   Hours,
-  Minutes
+  Minutes,
 }
 
 export const JobPeriodMap = new Map<number, string>([
-  [JobPeriod.Days , "Days"],
-  [JobPeriod.Hours , "Hours"],
-  [JobPeriod.Minutes , "Minutes"],
-])
+  [JobPeriod.Days, "Days"],
+  [JobPeriod.Hours, "Hours"],
+  [JobPeriod.Minutes, "Minutes"],
+]);

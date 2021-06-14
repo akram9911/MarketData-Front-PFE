@@ -4,18 +4,18 @@ import {
   Input,
   Output,
   EventEmitter,
-  ViewChild
+  ViewChild,
 } from "@angular/core";
 import { Observable, BehaviorSubject } from "rxjs";
 import { DataSource } from "@angular/cdk/collections";
-import { PageEvent, MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { PageEvent, MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
 
 @Component({
   selector: "cdgc-datatable",
   templateUrl: "./cdgc-datatable.component.html",
-  styleUrls: ["./cdgc-datatable.component.scss"]
+  styleUrls: ["./cdgc-datatable.component.scss"],
 })
 export class CDGCDatatableComponent implements OnInit {
   @Input()
@@ -56,7 +56,7 @@ export class CDGCDatatableComponent implements OnInit {
     this.length = this.Data.length;
     this.Options.hasSort
       ? (this.dataSource.sort = this.sort)
-      : (this.columnsNames = this.Columns.map(e => e.name));
+      : (this.columnsNames = this.Columns.map((e) => e.name));
   }
 
   applyFilter(filterValue) {

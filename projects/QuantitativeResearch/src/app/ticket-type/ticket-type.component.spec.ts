@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { TicketTypeComponent } from './ticket-type.component';
+import { TicketTypeComponent } from "./ticket-type.component";
 
-describe('TicketTypeComponent', () => {
+describe("TicketTypeComponent", () => {
   let component: TicketTypeComponent;
   let fixture: ComponentFixture<TicketTypeComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ TicketTypeComponent ]
-    })
-    .compileComponents();
+      declarations: [TicketTypeComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('TicketTypeComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

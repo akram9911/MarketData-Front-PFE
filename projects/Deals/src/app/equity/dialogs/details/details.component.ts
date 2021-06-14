@@ -1,46 +1,46 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { Equity } from '../../models/equity.model';
-import { EquityService } from '../../services/equity.service';
-import { HomeService } from '../../../home/services/home.service';
+import { Component, OnInit, Inject } from "@angular/core";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { Equity } from "../../models/equity.model";
+import { EquityService } from "../../services/equity.service";
+import { HomeService } from "../../../home/services/home.service";
 
 @Component({
-  selector: 'app-details',
-  templateUrl: './details.component.html',
-  styleUrls: ['./details.component.scss']
+  selector: "app-details",
+  templateUrl: "./details.component.html",
+  styleUrls: ["./details.component.scss"],
 })
 export class DetailsComponent implements OnInit {
-
-  selectedEquity : Equity
+  selectedEquity: Equity;
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private _EquityService : EquityService,
-    private _homeService : HomeService
-  ) {
-
-  }
+    private _EquityService: EquityService,
+    private _homeService: HomeService
+  ) {}
 
   ngOnInit() {
-    if(this.data.element.KplusId != undefined)
-    {
-        console.log(this.data);
-        this._homeService.GetByKplusId(this.data.element.KplusId, "EquityDeal").subscribe( res => {
-            this.selectedEquity = res
-          },err => {
-        })
+    if (this.data.element.KplusId != undefined) {
+      console.log(this.data);
+      this._homeService
+        .GetByKplusId(this.data.element.KplusId, "EquityDeal")
+        .subscribe(
+          (res) => {
+            this.selectedEquity = res;
+          },
+          (err) => {}
+        );
+    } else {
+      this._EquityService.GetById(this.data.element.ID).subscribe(
+        (res) => {
+          this.selectedEquity = res;
+        },
+        (err) => {
+          //TODO
+        }
+      );
     }
-    else
-    {
-       this._EquityService.GetById(this.data.element.ID).subscribe(res => {
-        this.selectedEquity = res
-      },err => {
-      //TODO
-      })
-   }
   }
   onNoClick(): void {
     this.dialogRef.close();
   }
-
 }

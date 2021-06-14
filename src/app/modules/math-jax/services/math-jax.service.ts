@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
-import { Observer, ReplaySubject, Observable } from 'rxjs';
-import { MathContent } from '../models/math-content.model';
+import { Injectable } from "@angular/core";
+import { Observer, ReplaySubject, Observable } from "rxjs";
+import { MathContent } from "../models/math-content.model";
 
 // see https://stackoverflow.com/a/12709880/1203690
 declare global {
@@ -10,10 +10,9 @@ declare global {
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class MathJaxService {
-
   private readonly notifier: ReplaySubject<boolean>;
 
   constructor() {
@@ -34,6 +33,6 @@ export class MathJaxService {
       }
     }
 
-    MathJax.Hub.Queue(['Typeset', MathJax.Hub, element]);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, element]);
   }
 }

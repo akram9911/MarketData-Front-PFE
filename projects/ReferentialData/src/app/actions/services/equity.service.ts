@@ -15,9 +15,13 @@ import { EnvService } from "src/app/core/services/settings/env.service";
   providedIn: "root",
 })
 export class EquityService extends ApiService<Equity> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('referential');
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("referential");
   }
 
   public GetPagedList(
@@ -73,11 +77,11 @@ export class EquityService extends ApiService<Equity> {
     );
   }
 
-  public Download(obj : any, filename : string) {
+  public Download(obj: any, filename: string) {
     return super.download(
       Routes.api_equities_prefix + CommonRoutes.api_download_suffix,
       filename,
-      obj,
+      obj
     );
   }
 }

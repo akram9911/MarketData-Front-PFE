@@ -127,7 +127,7 @@ export class HomeComponent implements OnInit {
       xaxis: {
         type: "datetime",
         labels: {
-          show : false,
+          show: false,
           format: "MMM dd yyyy",
         },
       },
@@ -138,7 +138,7 @@ export class HomeComponent implements OnInit {
       },
       dataLabels: {
         enabled: false,
-      }
+      },
     };
   }
 }

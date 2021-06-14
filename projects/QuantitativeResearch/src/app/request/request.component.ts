@@ -8,7 +8,7 @@ import { Title } from "@angular/platform-browser";
 import { RequestService } from "./services/request.service";
 import { RequestStatusMap } from "src/app/core/models/enums/request-status.enum";
 import { Request } from "./models/request.model";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { HttpHeaders } from "@angular/common/http";
 import * as Consts from "src/app/core/common/consts";
 import { ActivatedRoute } from "@angular/router";
@@ -34,22 +34,21 @@ import { SecurityClaimData } from "projects/Security/src/app/security-claims/mod
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 import * as Strings from "../_helpers/helpers";
 import { ExcelService } from "src/app/core/services/excel.service";
-import { TicketTypeService } from '../ticket-type/services/ticketType.service';
-import { TicketType } from '../ticket-type/models/ticketType.model';
-import { MatDialog } from '@angular/material/dialog';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
-import { MatTabGroup } from '@angular/material/tabs';
+import { TicketTypeService } from "../ticket-type/services/ticketType.service";
+import { TicketType } from "../ticket-type/models/ticketType.model";
+import { MatDialog } from "@angular/material/dialog";
+import { MatPaginator, PageEvent } from "@angular/material/paginator";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
+import { MatTabGroup } from "@angular/material/tabs";
 
 @Component({
   selector: "app-request",
   templateUrl: "./request.component.html",
-  styleUrls: ["./request.component.scss"]
+  styleUrls: ["./request.component.scss"],
 })
 export class RequestComponent implements OnInit {
-
   // Data Table Props
   notAssignedListData: MatTableDataSource<Request>;
   assignedListData: MatTableDataSource<Request>;
@@ -115,7 +114,7 @@ export class RequestComponent implements OnInit {
   searchCriteria: RequestSearch;
   emergencylevels: EmergencyLevel[] = [];
   users: User[] = [];
-  TicketTypes: TicketType [] = [];
+  TicketTypes: TicketType[] = [];
 
   claims: SecurityClaim[] = [];
   claimsData: SecurityClaimData = null;
@@ -147,17 +146,17 @@ export class RequestComponent implements OnInit {
     }
     if (
       this.claims !== [] &&
-      this.claims.find(x => x.Datas.find(y => y.Key === Strings.Role))
+      this.claims.find((x) => x.Datas.find((y) => y.Key === Strings.Role))
     ) {
       this.claimsData = this.claims
-        .find(x => x.Datas.find(y => y.Key === Strings.Role))
-        .Datas.find(res => res.Key === Strings.Role);
+        .find((x) => x.Datas.find((y) => y.Key === Strings.Role))
+        .Datas.find((res) => res.Key === Strings.Role);
     }
 
-    this.route.paramMap.subscribe(res => {
+    this.route.paramMap.subscribe((res) => {
       this.GetStatus();
       this.GetTicketType();
-      this.selectedTypeID = res.get("type") == 'platform' ? 1 : 2;
+      this.selectedTypeID = res.get("type") == "platform" ? 1 : 2;
       this.notAssignedListData = new MatTableDataSource([]);
       this.assignedListData = new MatTableDataSource([]);
       this.finishedListData = new MatTableDataSource([]);
@@ -167,15 +166,15 @@ export class RequestComponent implements OnInit {
       this.assignedListData.paginator = this.paginatorAssigned;
       this.searchResultListData.paginator = this.paginatorResearched;
 
-      this._typeRequestService.GetPagedList(1, 1000).subscribe(res => {
+      this._typeRequestService.GetPagedList(1, 1000).subscribe((res) => {
         this.selectedTypes = res.body;
         if (this.selectedTypeID === 1) {
           this.selectedType = this.selectedTypes.find(
-            x => x.DisplayName === Strings.Support
+            (x) => x.DisplayName === Strings.Support
           );
         } else {
           this.selectedType = this.selectedTypes.find(
-            x => x.DisplayName === Strings.Recherche
+            (x) => x.DisplayName === Strings.Recherche
           );
         }
         this.loadTable(null);
@@ -192,7 +191,7 @@ export class RequestComponent implements OnInit {
   }
 
   GetTicketType() {
-    this._ticketTypeService.GetAll().subscribe( res => {
+    this._ticketTypeService.GetAll().subscribe((res) => {
       this.TicketTypes = res;
     });
   }
@@ -209,12 +208,12 @@ export class RequestComponent implements OnInit {
 
   loadFilterItem() {
     //this.GetAllStatus();
-    this._emergencylevelService.GetAll().subscribe(res => {
+    this._emergencylevelService.GetAll().subscribe((res) => {
       this.emergencylevels = res;
     });
 
-    this._userService.GetAll().subscribe(res => {
-      this.users = res.filter(x => x.IsActif === true);
+    this._userService.GetAll().subscribe((res) => {
+      this.users = res.filter((x) => x.IsActif === true);
     });
   }
 
@@ -228,7 +227,9 @@ export class RequestComponent implements OnInit {
     }
     this.isEmptyResults = false;
     if (this.label === Strings.NewRequests) {
-      this.statusToShowID = [this.status.find(x => x.Name === Strings.Open).ID];
+      this.statusToShowID = [
+        this.status.find((x) => x.Name === Strings.Open).ID,
+      ];
       this._rService
         .GetPagedList(
           this.selectedType.ID,
@@ -237,13 +238,13 @@ export class RequestComponent implements OnInit {
           this.statusToShowID
         )
         .subscribe(
-          result => {
+          (result) => {
             this.notAssignedListData = new MatTableDataSource(result.body);
             this.notAssignedListData.sort = this.sort;
             this.updateLength(this.statusToShowID);
             this.changeDetector.detectChanges();
           },
-          err => {
+          (err) => {
             this.notAssignedListData = new MatTableDataSource([]);
             this.isEmptyResults = true;
             this.isLoadingResults = false;
@@ -254,9 +255,9 @@ export class RequestComponent implements OnInit {
     if (this.label === Strings.AssignedRequests) {
       this.statusToShowID = this.status
         .filter(
-          y => y.Name === Strings.Submitted || y.Name === Strings.InProgress
+          (y) => y.Name === Strings.Submitted || y.Name === Strings.InProgress
         )
-        .map(y => y.ID);
+        .map((y) => y.ID);
       this._rService
         .GetPagedList(
           this.selectedType.ID,
@@ -265,13 +266,13 @@ export class RequestComponent implements OnInit {
           this.statusToShowID
         )
         .subscribe(
-          result => {
+          (result) => {
             this.assignedListData = new MatTableDataSource(result.body);
             this.assignedListData.sort = this.sort;
             this.updateLength(this.statusToShowID);
             this.changeDetector.detectChanges();
           },
-          err => {
+          (err) => {
             this.assignedListData = new MatTableDataSource([]);
             this.isEmptyResults = true;
             this.isLoadingResults = false;
@@ -282,12 +283,12 @@ export class RequestComponent implements OnInit {
     if (this.label === Strings.FinishedRequests) {
       this.statusToShowID = this.status
         .filter(
-          y =>
+          (y) =>
             y.Name === Strings.Resolved ||
             y.Name === Strings.Rejected ||
             y.Name === Strings.Closed
         )
-        .map(y => y.ID);
+        .map((y) => y.ID);
       this._rService
         .GetPagedList(
           this.selectedType.ID,
@@ -296,13 +297,13 @@ export class RequestComponent implements OnInit {
           this.statusToShowID
         )
         .subscribe(
-          result => {
+          (result) => {
             this.finishedListData = new MatTableDataSource(result.body);
             this.finishedListData.sort = this.sort;
             this.updateLength(this.statusToShowID);
             this.changeDetector.detectChanges();
           },
-          err => {
+          (err) => {
             this.finishedListData = new MatTableDataSource([]);
             this.isEmptyResults = true;
             this.isLoadingResults = false;
@@ -348,13 +349,13 @@ export class RequestComponent implements OnInit {
   }
 
   GetStatus() {
-    this._statusService.GetAll().subscribe(x => {
+    this._statusService.GetAll().subscribe((x) => {
       this.status = x;
     });
   }
 
   GetAllStatus() {
-    this._statusService.GetAllStatus().subscribe(x => {
+    this._statusService.GetAllStatus().subscribe((x) => {
       this.statusAll = x;
     });
   }
@@ -378,14 +379,14 @@ export class RequestComponent implements OnInit {
         this.endDate
       )
       .subscribe(
-        res => {
+        (res) => {
           this.searchResultListData = new MatTableDataSource(res.body);
           this.searchResultListData.sort = this.sort;
 
           this.updateLengthSearch(this.startDate, this.endDate);
           this.changeDetector.detectChanges();
         },
-        err => {
+        (err) => {
           this.searchResultListData = new MatTableDataSource([]);
           this.isEmptyResults = true;
           this.isLoadingResults = false;
@@ -416,7 +417,7 @@ export class RequestComponent implements OnInit {
   private updateLength(statuses: number[]) {
     this._rService
       .GetPagedList(this.selectedTypeID, 1, 99999999, statuses)
-      .subscribe(res => {
+      .subscribe((res) => {
         this.length = res.body.length;
       });
   }
@@ -424,7 +425,7 @@ export class RequestComponent implements OnInit {
   private updateLengthSearch(start: Date, end: Date) {
     this._rService
       .Search(this.searchCriteria, 1, 999999999999, start, end)
-      .subscribe(res => {
+      .subscribe((res) => {
         this.lengthResearch = res.body.length;
       });
   }
@@ -440,7 +441,7 @@ export class RequestComponent implements OnInit {
         "Project",
         "Project details",
         "Creator",
-        "Operations"
+        "Operations",
       ];
       this.requestAssignedColumns = [
         "Title",
@@ -452,7 +453,7 @@ export class RequestComponent implements OnInit {
         "Project details",
         "Creator",
         "Agent",
-        "Operations"
+        "Operations",
       ];
       this.resolvedRequestColumns = [
         "Title",
@@ -462,7 +463,7 @@ export class RequestComponent implements OnInit {
         "Creator",
         "Agent",
         "Status",
-        "Operations"
+        "Operations",
       ];
       this.searchResultColumns = [
         "Title",
@@ -474,7 +475,7 @@ export class RequestComponent implements OnInit {
         "Project details",
         "Creator",
         "Agent",
-        "Operations"
+        "Operations",
       ];
     } else {
       this.requestNotAssignedColumns = [
@@ -485,7 +486,7 @@ export class RequestComponent implements OnInit {
         "Status",
         "Quantitative research type",
         "Creator",
-        "Operations"
+        "Operations",
       ];
       this.requestAssignedColumns = [
         "Title",
@@ -496,7 +497,7 @@ export class RequestComponent implements OnInit {
         "Quantitative research type",
         "Creator",
         "Agent",
-        "Operations"
+        "Operations",
       ];
       this.resolvedRequestColumns = [
         "Title",
@@ -506,7 +507,7 @@ export class RequestComponent implements OnInit {
         "Creator",
         "Agent",
         "Status",
-        "Operations"
+        "Operations",
       ];
       this.searchResultColumns = [
         "Title",
@@ -517,7 +518,7 @@ export class RequestComponent implements OnInit {
         "Quantitative research type",
         "Creator",
         "Agent",
-        "Operations"
+        "Operations",
       ];
     }
   }
@@ -527,12 +528,12 @@ export class RequestComponent implements OnInit {
       case 0:
         //Case : New Requests
         this._excelService.exportAsExcelFile(
-          this.notAssignedListData.data.map(x => {
-            if ( x.RequestType.DisplayName === Strings.Support) {
+          this.notAssignedListData.data.map((x) => {
+            if (x.RequestType.DisplayName === Strings.Support) {
               return {
-                Title : x.Title,
-                'Request Type' : x.RequestType.DisplayName,
-                Priority : x.EmergencyLevel.Label,
+                Title: x.Title,
+                "Request Type": x.RequestType.DisplayName,
+                Priority: x.EmergencyLevel.Label,
                 Direction: x.Direction,
                 Status: x.Status.DisplayName,
                 Description: x.Subject,
@@ -542,14 +543,14 @@ export class RequestComponent implements OnInit {
               };
             } else {
               return {
-                Title : x.Title,
-                'Request Type' : x.RequestType.DisplayName,
-                Priority : x.EmergencyLevel.Label,
+                Title: x.Title,
+                "Request Type": x.RequestType.DisplayName,
+                Priority: x.EmergencyLevel.Label,
                 Direction: x.Direction,
                 Status: x.Status.DisplayName,
                 Description: x.Subject,
                 Creator: x.User.Login,
-                'Quantitative research type' : x.QuantitativeResearchType.Label
+                "Quantitative research type": x.QuantitativeResearchType.Label,
               };
             }
           }),
@@ -559,12 +560,12 @@ export class RequestComponent implements OnInit {
       case 1:
         //Case : Requests in progress
         this._excelService.exportAsExcelFile(
-          this.assignedListData.data.map(x => {
-            if ( x.RequestType.DisplayName === Strings.Support) {
+          this.assignedListData.data.map((x) => {
+            if (x.RequestType.DisplayName === Strings.Support) {
               return {
-                Title : x.Title,
-                'Request Type' : x.RequestType.DisplayName,
-                Priority : x.EmergencyLevel.Label,
+                Title: x.Title,
+                "Request Type": x.RequestType.DisplayName,
+                Priority: x.EmergencyLevel.Label,
                 Direction: x.Direction,
                 Status: x.Status.DisplayName,
                 Description: x.Subject,
@@ -575,15 +576,15 @@ export class RequestComponent implements OnInit {
               };
             } else {
               return {
-                Title : x.Title,
-                'Request Type' : x.RequestType.DisplayName,
-                Priority : x.EmergencyLevel.Label,
+                Title: x.Title,
+                "Request Type": x.RequestType.DisplayName,
+                Priority: x.EmergencyLevel.Label,
                 Direction: x.Direction,
                 Status: x.Status.DisplayName,
                 Description: x.Subject,
                 Creator: x.User.Login,
                 Agent: x.Agent.Login,
-                'Quantitative research type' : x.QuantitativeResearchType.Label
+                "Quantitative research type": x.QuantitativeResearchType.Label,
               };
             }
           }),
@@ -593,12 +594,12 @@ export class RequestComponent implements OnInit {
       case 2:
         //Case : Finished requests
         this._excelService.exportAsExcelFile(
-          this.finishedListData.data.map(x => {
-            if ( x.RequestType.DisplayName === Strings.Support) {
+          this.finishedListData.data.map((x) => {
+            if (x.RequestType.DisplayName === Strings.Support) {
               return {
-                Title : x.Title,
-                'Request Type' : x.RequestType.DisplayName,
-                Priority : x.EmergencyLevel.Label,
+                Title: x.Title,
+                "Request Type": x.RequestType.DisplayName,
+                Priority: x.EmergencyLevel.Label,
                 Direction: x.Direction,
                 Status: x.Status.DisplayName,
                 Description: x.Subject,
@@ -609,15 +610,15 @@ export class RequestComponent implements OnInit {
               };
             } else {
               return {
-                Title : x.Title,
-                'Request Type' : x.RequestType.DisplayName,
-                Priority : x.EmergencyLevel.Label,
+                Title: x.Title,
+                "Request Type": x.RequestType.DisplayName,
+                Priority: x.EmergencyLevel.Label,
                 Direction: x.Direction,
                 Status: x.Status.DisplayName,
                 Description: x.Subject,
                 Creator: x.User.Login,
                 Agent: x.Agent != null ? x.Agent.Login : "(Non affectée)",
-                'Quantitative research type' : x.QuantitativeResearchType.Label
+                "Quantitative research type": x.QuantitativeResearchType.Label,
               };
             }
           }),
@@ -636,7 +637,6 @@ export class RequestComponent implements OnInit {
     return str;
   }
 
-
   escapeBreakline(str: string) {
     if (str.includes("\n")) {
       return str.split("\n").join("<br />");
@@ -649,13 +649,13 @@ export class RequestComponent implements OnInit {
     const dialogRef = this.dialog.open(DetailsComponent, {
       data: {
         element: element,
-        columns: this.requestNotAssignedColumns
+        columns: this.requestNotAssignedColumns,
       },
       width: "80%",
-      height: "80%"
+      height: "80%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.loadPage(null);
       }
@@ -666,17 +666,19 @@ export class RequestComponent implements OnInit {
     const dialogRef = this.dialog.open(AssigneComponent, {
       data: {
         element: element,
-        columns: this.requestNotAssignedColumns
+        columns: this.requestNotAssignedColumns,
       },
-      width: "40%"
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.loadPage(null);
         this.showNotification("la demande a été bien afféctée");
       } else if (result === 2) {
-        this.showNotification("La demande est déjà affectée à cet utilistateur");
+        this.showNotification(
+          "La demande est déjà affectée à cet utilistateur"
+        );
       }
     });
   }
@@ -684,12 +686,13 @@ export class RequestComponent implements OnInit {
   Rejecter(element: Request) {
     const dialogRef = this.dialog.open(RejectComponent, {
       data: {
-        element: element
+        element: element,
       },
       autoFocus: false,
-      width: "40%",height : "80%"
+      width: "40%",
+      height: "80%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.loadPage(null);
         this.showNotification("La demande a été bien rejetée");
@@ -700,16 +703,16 @@ export class RequestComponent implements OnInit {
   Cloturer(element) {
     if (
       element.StatusID !==
-      this.status.filter(y => y.Name === Strings.Closed).map(y => y.ID)[0]
+      this.status.filter((y) => y.Name === Strings.Closed).map((y) => y.ID)[0]
     ) {
-      this._rService.GetById(element.ID).subscribe(x => {
+      this._rService.GetById(element.ID).subscribe((x) => {
         this.request = x;
         this.requestDto = new RequestDto(this.request);
         this.requestDto.StatusID = this.status
-          .filter(y => y.Name === Strings.Closed)
-          .map(y => y.ID)[0];
+          .filter((y) => y.Name === Strings.Closed)
+          .map((y) => y.ID)[0];
         this.requestDto.action = Action.Close;
-        this._rService.Update(element.ID, this.requestDto).subscribe(x => {
+        this._rService.Update(element.ID, this.requestDto).subscribe((x) => {
           this.showNotification("la demande est bien clôturée");
           this.loadPage(null);
         });
@@ -722,12 +725,13 @@ export class RequestComponent implements OnInit {
   Repondre(element: Request) {
     const dialogRef = this.dialog.open(ReplyComponent, {
       data: {
-        element: element
+        element: element,
       },
       autoFocus: false,
-      width: "40%",height : "80%"
+      width: "40%",
+      height: "80%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.loadPage(null);
         this.showNotification("Une nouvelle réponse a été ajoutée");
@@ -738,12 +742,13 @@ export class RequestComponent implements OnInit {
   Audit(element: Request) {
     const dialogRef = this.dialog.open(AuditComponent, {
       data: {
-        element: element
+        element: element,
       },
-      width: "98%",height : "80%"
+      width: "98%",
+      height: "80%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.loadPage(null);
         this.showNotification("la demande a été bien restorée");
@@ -755,12 +760,13 @@ export class RequestComponent implements OnInit {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
         element: element,
-        columns: this.requestNotAssignedColumns
+        columns: this.requestNotAssignedColumns,
       },
       autoFocus: false,
-      width: "40%",height : "80%"
+      width: "40%",
+      height: "80%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.loadPage(null);
         this.showNotification("La demande est bien modifiée");
@@ -771,12 +777,13 @@ export class RequestComponent implements OnInit {
   Delete(element: Request) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element
+        element: element,
       },
       autoFocus: false,
-      width: "40%",height : "80%"
+      width: "40%",
+      height: "80%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.loadPage(null);
         this.showNotification("la demande a été supprimée");
@@ -787,12 +794,13 @@ export class RequestComponent implements OnInit {
   Add() {
     const dialogRef = this.dialog.open(AddComponent, {
       data: {
-        columns: this.requestNotAssignedColumns
+        columns: this.requestNotAssignedColumns,
       },
       autoFocus: false,
-      width: "40%",height : "80%"
+      width: "40%",
+      height: "80%",
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.loadPage(null);
         this.showNotification("Une nouvelle demande a été crée");
@@ -805,7 +813,7 @@ export class RequestComponent implements OnInit {
   //Toast
   showNotification(message) {
     this.snackBarNotification.open(message, "Ok", {
-      duration: 3000
+      duration: 3000,
     });
   }
 }

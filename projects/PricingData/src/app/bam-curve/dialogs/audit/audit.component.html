@@ -4,7 +4,7 @@
   <mat-table
     mat-table
     [dataSource]="dataSource"
-    class="ptf_table_hover "
+    class="ptf_table_hover"
     matSort
   >
     <ng-container matColumnDef="AuditID">
@@ -53,7 +53,7 @@
       <mat-cell *matCellDef="let element">
         <mat-chip-list>
           <mat-chip>
-              {{ element.AuditOperation }}
+            {{ element.AuditOperation }}
           </mat-chip>
         </mat-chip-list>
       </mat-cell>

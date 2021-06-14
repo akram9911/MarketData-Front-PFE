@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { EquityConfigRicComponent } from './equity-config-ric.component';
+import { EquityConfigRicComponent } from "./equity-config-ric.component";
 
-describe('EquityConfigRicComponent', () => {
+describe("EquityConfigRicComponent", () => {
   let component: EquityConfigRicComponent;
   let fixture: ComponentFixture<EquityConfigRicComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ EquityConfigRicComponent ]
-    })
-    .compileComponents();
+      declarations: [EquityConfigRicComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('EquityConfigRicComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

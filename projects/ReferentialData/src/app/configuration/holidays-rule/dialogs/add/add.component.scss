@@ -1,4 +1,4 @@
-.step-layout{
+.step-layout {
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -6,13 +6,12 @@
 
 .spacer {
   flex-grow: 1;
-
 }
 
-.holidayList-warning{
+.holidayList-warning {
   font-size: 1rem;
-    color: darkslategrey;
-    margin: 30px;
-    padding: 10px;
-    text-align: center;
+  color: darkslategrey;
+  margin: 30px;
+  padding: 10px;
+  text-align: center;
 }

@@ -5,7 +5,7 @@ import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
 import {
   BasicModelAudit,
-  BasicModel
+  BasicModel,
 } from "../../../common/models/basic-model.model";
 import {
   Issuer,
@@ -13,7 +13,7 @@ import {
   CentralizingAgent,
   IssuerAudit,
   GuarantorAudit,
-  CentralizingAgentAudit
+  CentralizingAgentAudit,
 } from "../../../common/models/common-models.model";
 import * as Routes from "../../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
@@ -23,7 +23,7 @@ export class EntityAuditService<T> extends ApiAuditService<T> {
   constructor(protected http: HttpClient, endpoint: string) {
     super(http);
     this.api_url = environment.REFERENTIAL_API_URL;
-    this.endpoint = endpoint
+    this.endpoint = endpoint;
   }
 
   public GetById(id: number): Observable<T> {
@@ -42,7 +42,7 @@ export class EntityAuditService<T> extends ApiAuditService<T> {
 }
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class IssuerAuditService extends EntityAuditService<IssuerAudit> {
   constructor(protected http: HttpClient) {
@@ -51,7 +51,7 @@ export class IssuerAuditService extends EntityAuditService<IssuerAudit> {
 }
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class GuarantorAuditService extends EntityAuditService<GuarantorAudit> {
   constructor(protected http: HttpClient) {
@@ -60,11 +60,9 @@ export class GuarantorAuditService extends EntityAuditService<GuarantorAudit> {
 }
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
-export class CentralizingAgentAuditService extends EntityAuditService<
-  CentralizingAgentAudit
-> {
+export class CentralizingAgentAuditService extends EntityAuditService<CentralizingAgentAudit> {
   constructor(protected http: HttpClient) {
     super(http, Routes.api_centralizing_agent_prefix);
   }

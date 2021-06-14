@@ -2,9 +2,9 @@ import { Component } from "@angular/core";
 import { CorporateAction } from "./models/corporate-action.model";
 import { CorporateActionService } from "./services/corporate-action.service";
 import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import * as Titles from "src/app/core/common/strings";
@@ -156,7 +156,8 @@ export class CorporateActionComponent extends BasicCRUDComponent {
 
   applySearchCriteria(event?: PageEvent) {
     super.applySearchCriteria(event);
-    this.searchCriteria.CorporateAction.UnderlyingSecurityIsin = this.searchIsinControl.value;
+    this.searchCriteria.CorporateAction.UnderlyingSecurityIsin =
+      this.searchIsinControl.value;
     this._ostService
       .Search(this.searchCriteria, this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))

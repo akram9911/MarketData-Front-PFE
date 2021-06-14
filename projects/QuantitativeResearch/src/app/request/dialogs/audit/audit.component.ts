@@ -1,20 +1,20 @@
 import { Component, OnInit, Inject, ViewChild } from "@angular/core";
-import { RequestAuditService } from '../../services/audit/request-audit.service';
-import { RequestAudit } from '../../models/request-audit.model';
-import { RequestTypeService } from '../../../type-request/services/requestType.service';
-import { AuthenticationService } from 'src/app/auth/services/authentication.service';
-import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
-import { SecurityClaimData } from 'projects/Security/src/app/security-claims/models/security-claim-data.model';
-import * as Strings from '../../../_helpers/helpers';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { RequestAuditService } from "../../services/audit/request-audit.service";
+import { RequestAudit } from "../../models/request-audit.model";
+import { RequestTypeService } from "../../../type-request/services/requestType.service";
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
+import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
+import { SecurityClaimData } from "projects/Security/src/app/security-claims/models/security-claim-data.model";
+import * as Strings from "../../../_helpers/helpers";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
 
 @Component({
   selector: "app-audit",
   templateUrl: "./audit.component.html",
-  styleUrls: ["./audit.component.scss"]
+  styleUrls: ["./audit.component.scss"],
 })
 export class AuditComponent implements OnInit {
   displayedColumns: string[] = [];
@@ -24,14 +24,13 @@ export class AuditComponent implements OnInit {
   @ViewChild(MatSort, { static: true }) sort: MatSort;
   show: boolean = false;
   claims: SecurityClaim[] = [];
-  claimsData: SecurityClaimData = null ;
-
+  claimsData: SecurityClaimData = null;
 
   constructor(
     public dialogRef: MatDialogRef<AuditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _requestAuditService: RequestAuditService,
-    private _authService : AuthenticationService,
+    private _authService: AuthenticationService,
     private _typeRequestService: RequestTypeService
   ) {}
 
@@ -39,12 +38,16 @@ export class AuditComponent implements OnInit {
     if (this._authService.currentUserValue) {
       this.claims = this._authService.currentUserValue.claims;
     }
-    this.claimsData = this.claims.find(x => x.Datas.find(y => y.Key === Strings.Role)).Datas.find(res => res.Key === Strings.Role);
+    this.claimsData = this.claims
+      .find((x) => x.Datas.find((y) => y.Key === Strings.Role))
+      .Datas.find((res) => res.Key === Strings.Role);
     this.listAudit();
   }
 
   listAudit() {
-    this._requestAuditService.GetAudit(this.data.element.ID).subscribe(data => {
+    this._requestAuditService
+      .GetAudit(this.data.element.ID)
+      .subscribe((data) => {
         this.dataSource = new MatTableDataSource(data);
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
@@ -68,16 +71,15 @@ export class AuditComponent implements OnInit {
           "StatusID",
           "QuantitativeResearchTypeID",
           "ProjectTypeID",
-          "Operations"
+          "Operations",
         ];
-
-    });
+      });
   }
 
   Restore(element: RequestAudit) {
     this._requestAuditService
       .Restore(element.ID, element.RequestAuditID)
-      .subscribe(res => {
+      .subscribe((res) => {
         this.dialogRef.close(1);
       });
   }
@@ -90,8 +92,8 @@ export class AuditComponent implements OnInit {
   }
 
   escapeBreakline(str: string) {
-    if (str.includes('\n')) {
-      return str.split("\n").join('<br />');
+    if (str.includes("\n")) {
+      return str.split("\n").join("<br />");
     } else {
       return str;
     }

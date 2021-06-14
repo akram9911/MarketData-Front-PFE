@@ -19,17 +19,17 @@ const routes: Routes = [
     path: "security/home",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : HomeComponent
+        path: "",
+        component: HomeComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "security-sidebar",
@@ -41,97 +41,97 @@ const routes: Routes = [
     path: "security/users",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : UsersComponent
+        path: "",
+        component: UsersComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "security/envs",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : DeploymentEnvironmentComponent
+        path: "",
+        component: DeploymentEnvironmentComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "security/addins",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : AddinsComponent
+        path: "",
+        component: AddinsComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "security/claims/:category",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : ClaimsComponent
+        path: "",
+        component: ClaimsComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "security/roles",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : RolesComponent
+        path: "",
+        component: RolesComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "security/security-claims",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : SecurityClaimsComponent
+        path: "",
+        component: SecurityClaimsComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "security/confirm-email/:user/:token",
@@ -141,17 +141,17 @@ const routes: Routes = [
     path: "my-profile",
     canActivate: [AuthGuard],
     data: { project: "security", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : ProfileComponent
+        path: "",
+        component: ProfileComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "security/reset-password",

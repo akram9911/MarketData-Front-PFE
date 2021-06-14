@@ -162,7 +162,10 @@
             matSuffix
             [for]="EndMaturityDate"
           ></mat-datepicker-toggle>
-          <mat-datepicker #EndMaturityDate [startAt]="searchCriteria.StartMaturityDate"></mat-datepicker>
+          <mat-datepicker
+            #EndMaturityDate
+            [startAt]="searchCriteria.StartMaturityDate"
+          ></mat-datepicker>
         </mat-form-field>
       </div>
       <div class="row">

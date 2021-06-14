@@ -8,7 +8,7 @@ describe("FundingCurveComponent", () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [FundingCurveComponent]
+      declarations: [FundingCurveComponent],
     }).compileComponents();
   }));
 

@@ -11,7 +11,7 @@ import {
   Validators,
   FormControl,
 } from "@angular/forms";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { CorporateActionService } from "../../services/corporate-action.service";
 import {
   SwiftCodesService,
@@ -30,8 +30,11 @@ import { RequiredFields } from "../../../configuration/required-fields/models/re
 import { BasicModel } from "../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
-import { SHORTDATE } from 'src/app/core/common/helpers/helpers';
-import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-edit",
@@ -233,7 +236,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .subscribe(
         (res) => {
           this.dialogRef.close({
-            status : DialogResponseStatus.Success
+            status: DialogResponseStatus.Success,
           } as DialogResponse);
         },
         (err) => {
@@ -247,15 +250,17 @@ export class EditComponent extends TerminateComponent implements OnInit {
     return new CorporateActionDto({
       SwiftCodeID: this._editForm.value.general.SwiftCodeID,
       CorpActionTypeID: this._editForm.value.general.CorpActionTypeID,
-      UnderlyingSecurityIsin: this._editForm.value.general
-        .UnderlyingSecurityIsin,
+      UnderlyingSecurityIsin:
+        this._editForm.value.general.UnderlyingSecurityIsin,
       CurrencyID: this._editForm.value.general.CurrencyID,
       MarketCode: this._editForm.value.general.MarketCode,
       CentralizingAgentID: this._editForm.value.general.CentralizingAgentID,
       RecordDate: SHORTDATE(this._editForm.value.dates.RecordDate),
       ExDate: SHORTDATE(this._editForm.value.dates.ExDate),
       PaymentDate: SHORTDATE(this._editForm.value.dates.PaymentDate),
-      OptionPeriodStart: SHORTDATE(this._editForm.value.dates.OptionPeriodStart),
+      OptionPeriodStart: SHORTDATE(
+        this._editForm.value.dates.OptionPeriodStart
+      ),
       OptionPeriodEnd: SHORTDATE(this._editForm.value.dates.OptionPeriodEnd),
       LastTradingDate: SHORTDATE(this._editForm.value.dates.LastTradingDate),
       Price: this._editForm.value.price.Price,

@@ -1,9 +1,10 @@
 import { Component } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';import { HttpResponse } from "@angular/common/http";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
+import { HttpResponse } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";
@@ -227,12 +228,11 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   }
 
   populateChartSeries(start: Date = null, end: Date = null): void {
-    let criteria = new FundingCurveSearchCriteria()
+    let criteria = new FundingCurveSearchCriteria();
     criteria.pageNo = 1;
     criteria.pageSize = 999999;
     criteria.tradeDateStart = start;
-    criteria.tradeDateEnd =
-      end || criteria.tradeDateStart;
+    criteria.tradeDateEnd = end || criteria.tradeDateStart;
     this._fundingCurveService.Search(criteria).subscribe(
       (response: HttpResponse<any[]>) => {
         const seriesByTradeDate = response.body.reduce((groups, curr) => {

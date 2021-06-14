@@ -3,9 +3,7 @@ import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Title } from "@angular/platform-browser";
 import { SeedBondsComponent } from "./dialogs/seed-bonds/seed-bonds.component";
-import {
-  DialogResponse,
-} from "src/app/core/ui/models/dialog-response.model";
+import { DialogResponse } from "src/app/core/ui/models/dialog-response.model";
 import { SeedEquityComponent } from "./dialogs/seed-equity/seed-equity.component";
 import { SeedCorpActionComponent } from "./dialogs/seed-corp-action/seed-corp-action.component";
 import { ActivatedRoute } from "@angular/router";
@@ -23,7 +21,7 @@ export class SeedComponent extends BasicCRUDComponent {
     private _sss: SidebarStateService,
     private _title: Title,
     private snackbarService: MatSnackBar,
-    route : ActivatedRoute
+    route: ActivatedRoute
   ) {
     super(dialog, _sss, _title, snackbarService, route);
     this.title = "Seed Data";

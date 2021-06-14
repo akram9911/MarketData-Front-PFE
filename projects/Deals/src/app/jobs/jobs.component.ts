@@ -1,21 +1,21 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { DealsJob } from './models/deals-job.model';
-import { MatDialog } from '@angular/material/dialog';
-import { DealsJobService } from './services/deals-job.service';
-import { Title } from '@angular/platform-browser';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { HistoryComponent } from './dialogs/history/history.component';
-import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
-import { ActivatedRoute } from '@angular/router';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { Component, OnInit, ViewChild } from "@angular/core";
+import { DealsJob } from "./models/deals-job.model";
+import { MatDialog } from "@angular/material/dialog";
+import { DealsJobService } from "./services/deals-job.service";
+import { Title } from "@angular/platform-browser";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { HistoryComponent } from "./dialogs/history/history.component";
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { ActivatedRoute } from "@angular/router";
+import { MatSnackBar } from "@angular/material/snack-bar";
 
 @Component({
-  selector: 'app-jobs',
-  templateUrl: './jobs.component.html',
-  styleUrls: ['./jobs.component.scss']
+  selector: "app-jobs",
+  templateUrl: "./jobs.component.html",
+  styleUrls: ["./jobs.component.scss"],
 })
-export class JobsComponent extends BasicCRUDComponent  {
-  errors
+export class JobsComponent extends BasicCRUDComponent {
+  errors;
 
   constructor(
     private _jobService: DealsJobService,
@@ -27,12 +27,12 @@ export class JobsComponent extends BasicCRUDComponent  {
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Deals Jobs";
-    this.displayedColumns =[
+    this.displayedColumns = [
       "Name",
       "StartDate",
       "EndDate",
       "PeriodMinutes",
-      "Operations"
+      "Operations",
     ];
     this.IsPagedComponent = false;
   }
@@ -49,14 +49,14 @@ export class JobsComponent extends BasicCRUDComponent  {
   getAll() {
     this.isLoadingResults = true;
 
-    this._jobService.GetPagedList(1,10).subscribe(
-      response => {
+    this._jobService.GetPagedList(1, 10).subscribe(
+      (response) => {
         this.isEmptyResults = false;
         this.listData.data = response.body;
         this.listData.sort = this.sort;
         this.isLoadingResults = false;
       },
-      err => {
+      (err) => {
         this.listData.data = [];
         this.isEmptyResults = true;
         this.isLoadingResults = false;
@@ -64,8 +64,7 @@ export class JobsComponent extends BasicCRUDComponent  {
     );
   }
 
-
-  Details(element : DealsJob){
+  Details(element: DealsJob) {
     /* const dialogRef = this.dialog.open(DetailsComponent, {
       data: {
         element: element,
@@ -80,20 +79,19 @@ export class JobsComponent extends BasicCRUDComponent  {
     }); */
   }
 
-  History(element : DealsJob){
+  History(element: DealsJob) {
     super.Dialog(
       {
         element: element,
       },
       HistoryComponent,
-      (result) => {
-      },
+      (result) => {},
       "80%"
     );
   }
 
-  RunManually(element : DealsJob){
-   /*  let query = new MarketDataManualQuery()
+  RunManually(element: DealsJob) {
+    /*  let query = new MarketDataManualQuery()
     query.jobName = element.EndUserFriendlyName
     query.isImmediate = true
     query.executionDateTime = new Date()
@@ -105,7 +103,7 @@ export class JobsComponent extends BasicCRUDComponent  {
     }) */
   }
 
-  Reschedule(element : DealsJob){
+  Reschedule(element: DealsJob) {
     /* const dialogRef = this.dialog.open(RescheduleComponent, {
       data: {
         element: element,
@@ -119,6 +117,4 @@ export class JobsComponent extends BasicCRUDComponent  {
       }
     }); */
   }
-
-
 }

@@ -17,8 +17,12 @@ import { EnvService } from "src/app/core/services/settings/env.service";
   providedIn: "root",
 })
 export class AccountService extends ApiService<any> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
     this.api_url = environment.SECURITY_API_URL;
   }
 
@@ -68,23 +72,23 @@ export class AccountService extends ApiService<any> {
 
   ResetPassword(userId: number): Observable<any> {
     let pswPrefix = "";
-    let local = true
+    let local = true;
     switch (environment.environmentName) {
       case VPSProdEnv.environment.environmentName:
         pswPrefix = "/PSW";
-        local = false
+        local = false;
         break;
       case VPSTestEnv.environment.environmentName:
         pswPrefix = "/PSW";
-        local = false
+        local = false;
         break;
       case CDGKProdEnv.environment.environmentName:
         pswPrefix = "";
-        local = false
+        local = false;
         break;
       case CDGKTestEnv.environment.environmentName:
         pswPrefix = ":5005";
-        local = false
+        local = false;
         break;
     }
     let resetUrl = "";

@@ -1,6 +1,4 @@
-
-
-export class BondSeedDto  {
+export class BondSeedDto {
   BondCount: number;
   Currencies: number[];
   DealTypes: number[];
@@ -39,7 +37,7 @@ export class EquitySeedDto {
 export class FxSpotSeedDto {
   FxSpotCount: number;
   CCY1: number[];
-  CCY2 : number[];
+  CCY2: number[];
   DealStatuses: number[];
   Folders: number[];
   Users: number[];
@@ -56,7 +54,7 @@ export class FxSpotSeedDto {
 export class FxForwardSeedDto {
   FxForwardCount: number;
   CCY1: number[];
-  CCY2 : number[];
+  CCY2: number[];
   DealStatuses: number[];
   Folders: number[];
   Users: number[];
@@ -109,7 +107,7 @@ export class RepoSeedDto {
   }
 }
 
-export class IamSeedDto{
+export class IamSeedDto {
   IamCount: number;
   Currencies: number[];
   DealTypes: number[];

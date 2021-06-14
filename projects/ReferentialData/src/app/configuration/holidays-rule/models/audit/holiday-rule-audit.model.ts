@@ -1,4 +1,4 @@
-export class HolidayRuleAudit{
+export class HolidayRuleAudit {
   HolidaysRuleAuditID: number;
   RowVersion: number;
   ID: number;

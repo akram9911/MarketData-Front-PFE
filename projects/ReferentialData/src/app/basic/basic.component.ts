@@ -7,9 +7,9 @@ import {
 } from "./services/basic-factory";
 import { ActivatedRoute } from "@angular/router";
 import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { BasicModel } from "../common/models/basic-model.model";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";

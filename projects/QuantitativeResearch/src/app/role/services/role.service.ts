@@ -1,21 +1,24 @@
-import { Injectable } from '@angular/core';
-import { ApiService } from 'src/app/core/services/api.service';
-import { environment } from 'src/environments/environment';
-import { HttpClient, HttpResponse } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { DatePipe } from '@angular/common';
+import { Injectable } from "@angular/core";
+import { ApiService } from "src/app/core/services/api.service";
+import { environment } from "src/environments/environment";
+import { HttpClient, HttpResponse } from "@angular/common/http";
+import { Observable } from "rxjs";
+import { DatePipe } from "@angular/common";
 import * as Routes from "src/app/core/common/routes";
-import { Role } from '../models/role.model';
-import { EnvService } from 'src/app/core/services/settings/env.service';
+import { Role } from "../models/role.model";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
-export class RoleService extends ApiService<Role>{
-
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('quantitativeresearch');
+export class RoleService extends ApiService<Role> {
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("quantitativeresearch");
   }
 
   public GetById(id: number): Observable<Role> {

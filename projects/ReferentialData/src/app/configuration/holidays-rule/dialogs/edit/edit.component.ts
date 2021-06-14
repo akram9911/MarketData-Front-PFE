@@ -109,16 +109,10 @@ export class EditComponent implements OnInit {
 
         this.dayOfYearSelectorFormGroup.patchValue({
           Day: res.Day,
-          Month: this.getByValue(
-            MonthMap,
-            res.Month
-          ),
+          Month: this.getByValue(MonthMap, res.Month),
           Year: res.Year,
           DayOrder: res.DayOrder,
-          DayOfWeek: this.getByValue(
-            DayOfWeekMap,
-            res.DayOfWeek
-          ),
+          DayOfWeek: this.getByValue(DayOfWeekMap, res.DayOfWeek),
         });
 
         res.Holidays.forEach((x) => {

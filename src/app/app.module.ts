@@ -46,7 +46,6 @@ import { MAT_SNACK_BAR_DATA } from "@angular/material/snack-bar";
     EditorModule,
     NgApexchartsModule,
 
-
     // Shared Project Modules
     PricingDataSharedModule,
     QuantitativeResearchSharedModule,

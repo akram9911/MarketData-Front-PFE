@@ -7,7 +7,7 @@ import { ApiAuditService } from "src/app/core/services/api-audit.service";
 import { HttpClient } from "@angular/common/http";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class UserAuditService extends ApiAuditService<UserAudit> {
   constructor(protected http: HttpClient) {

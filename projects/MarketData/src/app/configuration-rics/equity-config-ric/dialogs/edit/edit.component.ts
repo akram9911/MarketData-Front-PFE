@@ -35,7 +35,7 @@ export class EditComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.config = {...this.data} as EquityConfigRic
+    this.config = { ...this.data } as EquityConfigRic;
     this.initForm();
   }
 

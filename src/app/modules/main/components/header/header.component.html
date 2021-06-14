@@ -7,9 +7,9 @@
     [disabled]="!menu.active"
     *ngFor="let menu of menus"
   >
-    <i [class]="menu.icon" style="color: white"></i>&nbsp;{{menu.name}}
+    <i [class]="menu.icon" style="color: white"></i>&nbsp;{{ menu.name }}
     <div *ngFor="let child of menu.childrenRoutes">
-      <a [routerLink]="child.routerLink" style="display: none" ></a>
+      <a [routerLink]="child.routerLink" style="display: none"></a>
     </div>
   </button>
 </div>

@@ -1,36 +1,41 @@
-import { Component, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatTableDataSource } from '@angular/material/table';
-import { Title } from '@angular/platform-browser';
-import { ActivatedRoute } from '@angular/router';
-import { forkJoin } from 'rxjs';
-import { ExcelService } from 'src/app/core/services/excel.service';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
-import { AuditComponent } from 'src/app/core/ui/components/crud/audit/audit.component';
-import { DeleteComponent } from 'src/app/core/ui/components/crud/delete/delete.component';
-import { NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
-import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { CurrencyService, TenorDescriptionService } from '../../basic/services/basic.service';
-import { Currency, TenorDescription } from '../../common/basic.model';
-import { CurveConfigRic } from '../curve-config-ric/models/curve-config-ric.model';
-import { AddComponent } from './dialogs/add/add.component';
-import { DetailsComponent } from './dialogs/details/details.component';
-import { EditComponent } from './dialogs/edit/edit.component';
-import { ForexConfigRicAuditService } from './services/audit/forex-config-ric-audit.service';
-import { ForexConfigRicService } from './services/forex-config-ric.service';
+import { Component, OnInit } from "@angular/core";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatTableDataSource } from "@angular/material/table";
+import { Title } from "@angular/platform-browser";
+import { ActivatedRoute } from "@angular/router";
+import { forkJoin } from "rxjs";
+import { ExcelService } from "src/app/core/services/excel.service";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import {
+  NOTIFICATION_EDITED_ELEMENT,
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_RESTORED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import {
+  CurrencyService,
+  TenorDescriptionService,
+} from "../../basic/services/basic.service";
+import { Currency, TenorDescription } from "../../common/basic.model";
+import { CurveConfigRic } from "../curve-config-ric/models/curve-config-ric.model";
+import { AddComponent } from "./dialogs/add/add.component";
+import { DetailsComponent } from "./dialogs/details/details.component";
+import { EditComponent } from "./dialogs/edit/edit.component";
+import { ForexConfigRicAuditService } from "./services/audit/forex-config-ric-audit.service";
+import { ForexConfigRicService } from "./services/forex-config-ric.service";
 
 @Component({
-  selector: 'app-forex-config-ric',
-  templateUrl: './forex-config-ric.component.html',
-  styleUrls: ['./forex-config-ric.component.scss']
+  selector: "app-forex-config-ric",
+  templateUrl: "./forex-config-ric.component.html",
+  styleUrls: ["./forex-config-ric.component.scss"],
 })
 export class ForexConfigRicComponent extends BasicCRUDComponent {
-
   currencies: Currency[] = [];
   tenorDescriptions: TenorDescription[] = [];
-
 
   constructor(
     private forexConfigService: ForexConfigRicService,
@@ -219,5 +224,4 @@ export class ForexConfigRicComponent extends BasicCRUDComponent {
       }
     );
   }
-
 }

@@ -1,13 +1,13 @@
 import { Injectable } from "@angular/core";
 import { ApiAuditService } from "src/app/core/services/api-audit.service";
-import { HttpClient } from '@angular/common/http';
-import { RequestAudit } from '../../models/request-audit.model';
-import { environment } from 'src/environments/environment';
+import { HttpClient } from "@angular/common/http";
+import { RequestAudit } from "../../models/request-audit.model";
+import { environment } from "src/environments/environment";
 import * as Routes from "src/app/core/common/routes";
-import { Observable } from 'rxjs';
+import { Observable } from "rxjs";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class RequestAuditService extends ApiAuditService<RequestAudit> {
   constructor(protected http: HttpClient) {

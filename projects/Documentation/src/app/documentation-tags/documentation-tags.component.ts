@@ -1,31 +1,33 @@
-import { Component, OnInit } from '@angular/core';
-import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { Title } from '@angular/platform-browser';
-import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { Tag } from './models/tag.model';
-import { TagService } from './service/tag.service';
-import { EditComponent } from './dialogs/edit/edit.component';
-import { AuditComponent } from './dialogs/audit/audit.component';
-import { DeleteComponent } from './dialogs/delete/delete.component';
-import { AddComponent } from './dialogs/add/add.component';
-import { takeUntil } from 'rxjs/operators';
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatTableDataSource } from '@angular/material/table';
-import { AuthenticationService } from 'src/app/auth/services/authentication.service';
-import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
-import { ActivatedRoute } from '@angular/router';
+import { Component, OnInit } from "@angular/core";
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { Title } from "@angular/platform-browser";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
+import { Tag } from "./models/tag.model";
+import { TagService } from "./service/tag.service";
+import { EditComponent } from "./dialogs/edit/edit.component";
+import { AuditComponent } from "./dialogs/audit/audit.component";
+import { DeleteComponent } from "./dialogs/delete/delete.component";
+import { AddComponent } from "./dialogs/add/add.component";
+import { takeUntil } from "rxjs/operators";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatTableDataSource } from "@angular/material/table";
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
+import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
-  selector: 'app-documentation-tags',
-  templateUrl: './documentation-tags.component.html',
-  styleUrls: ['./documentation-tags.component.scss']
+  selector: "app-documentation-tags",
+  templateUrl: "./documentation-tags.component.html",
+  styleUrls: ["./documentation-tags.component.scss"],
 })
 export class DocumentationTagsComponent extends BasicCRUDComponent {
-
   tags: Tag[] = [];
-  isAdmin : SecurityClaim;
+  isAdmin: SecurityClaim;
 
   constructor(
     private _tagService: TagService,
@@ -38,7 +40,7 @@ export class DocumentationTagsComponent extends BasicCRUDComponent {
   ) {
     super(dialog, _sss, _title, snackbarService, route);
     this.title = "Documentation Tags";
-    this.displayedColumns = this.columns = [ "Name", "Operations"];
+    this.displayedColumns = this.columns = ["Name", "Operations"];
   }
 
   ngOnInit() {
@@ -49,25 +51,29 @@ export class DocumentationTagsComponent extends BasicCRUDComponent {
   }
 
   getAll() {
-    this.isAdmin = this._authService.currentUserValue.claims
-    .filter( c => c.ClaimProject.Name == "platformdocs" && c.ClaimOperation.Name === "update")[0];
+    this.isAdmin = this._authService.currentUserValue.claims.filter(
+      (c) =>
+        c.ClaimProject.Name == "platformdocs" &&
+        c.ClaimOperation.Name === "update"
+    )[0];
     super.getAll();
-    this._tagService.GetAll()
-    .pipe(takeUntil(this._destroyed$))
-    .subscribe(
-      (res) => {
-        this.isEmptyResults = false;
-        this.listData = new MatTableDataSource<Tag>(res);
-        this.listData.sort = this.sort;
-        this.isLoadingResults = false;
-      },
-      (err) => {
-        this.listData.data = [];
-        this.isEmptyResults = true;
-        this.isLoadingResults = false;
-        super.ShowNotification(" No records ");
-      }
-    );
+    this._tagService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.isEmptyResults = false;
+          this.listData = new MatTableDataSource<Tag>(res);
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+        },
+        (err) => {
+          this.listData.data = [];
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+          super.ShowNotification(" No records ");
+        }
+      );
   }
 
   /**
@@ -88,7 +94,6 @@ export class DocumentationTagsComponent extends BasicCRUDComponent {
       }
     );
   }
-
 
   /**
    * Audit Dialog

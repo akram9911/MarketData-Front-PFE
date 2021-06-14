@@ -7,6 +7,6 @@ export class FxForwardSearchCriteria {
   ccy2: Currency;
   maturityDateStart: string;
   maturityDateEnd: string;
-  pageNo : number
-  pageSize : number
+  pageNo: number;
+  pageSize: number;
 }

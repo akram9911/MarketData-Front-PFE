@@ -3,27 +3,26 @@
 export const api_gi_major_stats_prefix: string = "/GeneralInfos/MajorStats/";
 export const api_gi_api_status_prefix: string = "/GeneralInfos/ApiStatus/";
 export const api_gi_db_status_prefix: string = "/GeneralInfos/DataBaseStatus/";
-export const api_gi_top_contributors_prefix: string = "/GeneralInfos/TopContributors/";
-export const api_gi_all_contributors_prefix: string = "/GeneralInfos/AllContributors/";
+export const api_gi_top_contributors_prefix: string =
+  "/GeneralInfos/TopContributors/";
+export const api_gi_all_contributors_prefix: string =
+  "/GeneralInfos/AllContributors/";
 export const api_gie_prefix: string = "/GeneralInfoErrors/";
 
-
-
 export const api_bond_prefix: string = "/bonds/";
-export const api_bond_cashflows_prefix:string = "/BondCashFlows/";
-export const api_bond_options_prefix:string = "/BondOptions/";
-export const api_bond_convertibility_options_prefix:string = "/BondConvertibilityOptions/";
+export const api_bond_cashflows_prefix: string = "/BondCashFlows/";
+export const api_bond_options_prefix: string = "/BondOptions/";
+export const api_bond_convertibility_options_prefix: string =
+  "/BondConvertibilityOptions/";
 export const api_guarantor_prefix: string = "/Guarantors/";
 export const api_issuer_prefix: string = "/Issuers/";
 export const api_centralizing_agent_prefix: string = "/CentralizingAgents/";
-
 
 export const api_calendars_prefix: string = "/Calendars/";
 export const api_frequencies_prefix: string = "/Frequencies/";
 export const api_date_rollings_prefix: string = "/DateRollings/";
 export const api_day_counts_prefix: string = "/DayCounts/";
 export const api_day_types_prefix: string = "/DayTypes/";
-
 
 export const api_asset_classes_prefix: string = "/AssetClasses/";
 export const api_bond_classes_prefix: string = "/BondSubClasses/";
@@ -48,10 +47,11 @@ export const api_stock_exchange_prefix: string = "/StockExchanges/";
 export const api_equities_prefix: string = "/Equities/";
 
 //Opérations sur titres - Corporate Actions
-export const api_corporate_action_prefix:string = "/CorporateActions/"
+export const api_corporate_action_prefix: string = "/CorporateActions/";
 
 //Configuration
-export const api_default_values_prefix:string = "/DefaultValuesConfigurations/"
-export const api_holidays_rule_prefix:string = "/HolidaysRules/"
-export const api_holidays_prefix:string = "/Holidays/"
-export const api_required_fields_prefix:string = "/CaRequiredFields/"
+export const api_default_values_prefix: string =
+  "/DefaultValuesConfigurations/";
+export const api_holidays_rule_prefix: string = "/HolidaysRules/";
+export const api_holidays_prefix: string = "/Holidays/";
+export const api_required_fields_prefix: string = "/CaRequiredFields/";

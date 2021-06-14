@@ -6,15 +6,19 @@ import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
 import * as Routes from "src/app/core/common/routes";
-import { EnvService } from 'src/app/core/services/settings/env.service';
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class RequestTypeService extends ApiService<RequestType> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('quantitativeresearch');
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("quantitativeresearch");
   }
 
   public GetById(id: number): Observable<RequestType> {

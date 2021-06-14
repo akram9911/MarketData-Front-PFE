@@ -1,12 +1,12 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { QuantitativeResearchType } from '../../models/quantitativeResearchType.model';
-import { QuantitativeResearchTypeService } from '../../services/quantitativeResearchType.service';
+import { Component, OnInit, Inject } from "@angular/core";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { QuantitativeResearchType } from "../../models/quantitativeResearchType.model";
+import { QuantitativeResearchTypeService } from "../../services/quantitativeResearchType.service";
 
 @Component({
-  selector: 'app-delete',
-  templateUrl: './delete.component.html',
-  styleUrls: ['./delete.component.scss']
+  selector: "app-delete",
+  templateUrl: "./delete.component.html",
+  styleUrls: ["./delete.component.scss"],
 })
 export class DeleteComponent implements OnInit {
   qrType: QuantitativeResearchType;
@@ -17,19 +17,21 @@ export class DeleteComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this._qrTypeService.GetById(this.data.element.ID).subscribe( res => {
+    this._qrTypeService.GetById(this.data.element.ID).subscribe((res) => {
       this.qrType = res;
     });
   }
 
   Delete() {
-    this._qrTypeService.Delete(this.qrType.ID).subscribe(x => {
-      this.dialogRef.close(1);
-    },
-    err => {
-      console.log(err);
-      this.dialogRef.close(0);
-    });
+    this._qrTypeService.Delete(this.qrType.ID).subscribe(
+      (x) => {
+        this.dialogRef.close(1);
+      },
+      (err) => {
+        console.log(err);
+        this.dialogRef.close(0);
+      }
+    );
   }
 
   onNoClick(): void {

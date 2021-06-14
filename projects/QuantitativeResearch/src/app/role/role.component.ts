@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { Role } from "./models/role.model";
 import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { RoleService } from "./services/role.service";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";

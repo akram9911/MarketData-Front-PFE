@@ -27,27 +27,31 @@ import {
   CorpActionTypeAudit,
   SwiftCodeAudit,
   QuotationModeAudit,
-  StockExchangeAudit
+  StockExchangeAudit,
 } from "../../../common/models/common-models.model";
-import { environment } from 'src/environments/environment';
+import { environment } from "src/environments/environment";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class BasicAuditService<T> extends ApiAuditService<T> {
   class_endpoint: string = "";
 
   constructor(protected http: HttpClient) {
     super(http);
-    this.api_url = environment.REFERENTIAL_API_URL
+    this.api_url = environment.REFERENTIAL_API_URL;
   }
 
   public GetById(id: number): Observable<T> {
-    return super.get(this.class_endpoint + CommonRoutes.api_auditId_suffix + id);
+    return super.get(
+      this.class_endpoint + CommonRoutes.api_auditId_suffix + id
+    );
   }
 
   public GetAudit(id: number): Observable<T[]> {
-    return super.getList(this.class_endpoint + CommonRoutes.api_audit_suffix + id);
+    return super.getList(
+      this.class_endpoint + CommonRoutes.api_audit_suffix + id
+    );
   }
 
   public Restore(Id: number, auditId: number): Observable<any> {
@@ -72,9 +76,7 @@ export class FrequencyAuditService extends BasicAuditService<FrequencyAudit> {
     this.class_endpoint = Routes.api_frequencies_prefix;
   }
 }
-export class DateRollingAuditService extends BasicAuditService<
-  DateRollingAudit
-> {
+export class DateRollingAuditService extends BasicAuditService<DateRollingAudit> {
   constructor(protected http: HttpClient) {
     super(http);
     this.class_endpoint = Routes.api_date_rollings_prefix;
@@ -93,7 +95,6 @@ export class DayTypeAuditService extends BasicAuditService<DayTypeAudit> {
   }
 }
 
-
 /**
  * Commun Auditing Services
  */
@@ -103,9 +104,7 @@ export class AssetClassAuditService extends BasicAuditService<AssetClassAudit> {
     this.class_endpoint = Routes.api_asset_classes_prefix;
   }
 }
-export class BondSubClassAuditService extends BasicAuditService<
-  BondSubClassAudit
-> {
+export class BondSubClassAuditService extends BasicAuditService<BondSubClassAudit> {
   constructor(protected http: HttpClient) {
     super(http);
     this.class_endpoint = Routes.api_bond_classes_prefix;
@@ -118,16 +117,16 @@ export class FormAuditService extends BasicAuditService<FormAudit> {
   }
 }
 
-export class EquityClassesAuditService extends  BasicAuditService<EquityClassAudit>{
-  constructor(protected http : HttpClient){
+export class EquityClassesAuditService extends BasicAuditService<EquityClassAudit> {
+  constructor(protected http: HttpClient) {
     super(http);
-    this.class_endpoint = Routes.api_equity_classes_prefix
+    this.class_endpoint = Routes.api_equity_classes_prefix;
   }
 }
-export class EquityTypesAuditService extends  BasicAuditService<EquityTypeAudit>{
-  constructor(protected http : HttpClient){
+export class EquityTypesAuditService extends BasicAuditService<EquityTypeAudit> {
+  constructor(protected http: HttpClient) {
     super(http);
-    this.class_endpoint = Routes.api_equity_types_prefix
+    this.class_endpoint = Routes.api_equity_types_prefix;
   }
 }
 export class CountryAuditService extends BasicAuditService<CountryAudit> {
@@ -167,29 +166,25 @@ export class ModeAuditService extends BasicAuditService<ModeAudit> {
     this.class_endpoint = Routes.api_modes_prefix;
   }
 }
-export class AmortizationModeAuditService extends BasicAuditService<
-  AmortizationModeAudit
-> {
+export class AmortizationModeAuditService extends BasicAuditService<AmortizationModeAudit> {
   constructor(protected http: HttpClient) {
     super(http);
     this.class_endpoint = Routes.api_amortization_modes_prefix;
   }
 }
-export class CorpActionTypesAuditService extends BasicAuditService<CorpActionTypeAudit>{
-  constructor(protected http : HttpClient){
+export class CorpActionTypesAuditService extends BasicAuditService<CorpActionTypeAudit> {
+  constructor(protected http: HttpClient) {
     super(http);
-    this.class_endpoint = Routes.api_corp_action_types_prefix
+    this.class_endpoint = Routes.api_corp_action_types_prefix;
   }
 }
-export class SwiftCodesAuditService extends BasicAuditService<SwiftCodeAudit>{
-  constructor(protected http : HttpClient){
+export class SwiftCodesAuditService extends BasicAuditService<SwiftCodeAudit> {
+  constructor(protected http: HttpClient) {
     super(http);
-    this.class_endpoint = Routes.api_swift_codes_prefix
+    this.class_endpoint = Routes.api_swift_codes_prefix;
   }
 }
-export class OptionStyleAuditService extends BasicAuditService<
-  OptionStyleAudit
-> {
+export class OptionStyleAuditService extends BasicAuditService<OptionStyleAudit> {
   constructor(protected http: HttpClient) {
     super(http);
     this.class_endpoint = Routes.api_option_styles_prefix;

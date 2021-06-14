@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { LabelConfigService } from './label-config.service';
+import { LabelConfigService } from "./label-config.service";
 
-describe('LabelConfigService', () => {
+describe("LabelConfigService", () => {
   let service: LabelConfigService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('LabelConfigService', () => {
     service = TestBed.inject(LabelConfigService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

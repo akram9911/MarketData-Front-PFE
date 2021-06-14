@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { AssigneComponent } from './assigne.component';
+import { AssigneComponent } from "./assigne.component";
 
-describe('AssigneComponent', () => {
+describe("AssigneComponent", () => {
   let component: AssigneComponent;
   let fixture: ComponentFixture<AssigneComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ AssigneComponent ]
-    })
-    .compileComponents();
+      declarations: [AssigneComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('AssigneComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

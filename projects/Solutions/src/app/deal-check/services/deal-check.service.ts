@@ -3,11 +3,11 @@ import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { DealCheck } from "../models/dealcheck.model";
 import { RepoDealDetails } from "../models/repodeal.model";
-import { BondDealDetail } from '../models/bonddeal.model';
-import { PositionDetail } from '../models/position.model';
+import { BondDealDetail } from "../models/bonddeal.model";
+import { PositionDetail } from "../models/position.model";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class DealCheckService {
   //API_URL: string = "http://172.23.23.239:5020/api/v1/";
@@ -21,16 +21,21 @@ export class DealCheckService {
   allerToDayRepo_endpoint = "RepoDealCheck/AllerToDayRepo";
   allerToDayPET_endpoint = "RepoDealCheck/AllerToDayPET";
 
-  bondDealCheck_endpoint = "BondDealCheck"
-  Position_endpoint = "Position"
+  bondDealCheck_endpoint = "BondDealCheck";
+  Position_endpoint = "Position";
 
-  FutureValueDate_suffix = "/FutureValueDate"
+  FutureValueDate_suffix = "/FutureValueDate";
 
   constructor(private httpclient: HttpClient) {}
 
-  public getAll(valueDate, withPending : boolean): Observable<DealCheck[]> {
+  public getAll(valueDate, withPending: boolean): Observable<DealCheck[]> {
     return this.httpclient.get<DealCheck[]>(
-      this.API_URL + this.dealcheck_endpoint + "?valuedate=" + valueDate + "&withPending=" + withPending
+      this.API_URL +
+        this.dealcheck_endpoint +
+        "?valuedate=" +
+        valueDate +
+        "&withPending=" +
+        withPending
     );
   }
 
@@ -100,10 +105,15 @@ export class DealCheckService {
     );
   }
 
-  public getFutureAllerToDayRepo(valueDate: string, bondId , withPending : boolean) {
+  public getFutureAllerToDayRepo(
+    valueDate: string,
+    bondId,
+    withPending: boolean
+  ) {
     return this.httpclient.get<RepoDealDetails[]>(
       this.API_URL +
-        this.allerToDayRepo_endpoint + this.FutureValueDate_suffix +
+        this.allerToDayRepo_endpoint +
+        this.FutureValueDate_suffix +
         "?valuedate=" +
         valueDate +
         "&bondId=" +
@@ -113,10 +123,15 @@ export class DealCheckService {
     );
   }
 
-  public getFutureAllerToDayPET(valueDate: string, bondId , withPending : boolean) {
+  public getFutureAllerToDayPET(
+    valueDate: string,
+    bondId,
+    withPending: boolean
+  ) {
     return this.httpclient.get<RepoDealDetails[]>(
       this.API_URL +
-        this.allerToDayPET_endpoint + this.FutureValueDate_suffix +
+        this.allerToDayPET_endpoint +
+        this.FutureValueDate_suffix +
         "?valuedate=" +
         valueDate +
         "&bondId=" +
@@ -137,12 +152,11 @@ export class DealCheckService {
     );
   }
 
-
-
-  public getFutureBondDeal(valueDate: string, bondId, withPending :boolean) {
+  public getFutureBondDeal(valueDate: string, bondId, withPending: boolean) {
     return this.httpclient.get<BondDealDetail[]>(
       this.API_URL +
-        this.bondDealCheck_endpoint + this.FutureValueDate_suffix+
+        this.bondDealCheck_endpoint +
+        this.FutureValueDate_suffix +
         "?valuedate=" +
         valueDate +
         "&bondId=" +

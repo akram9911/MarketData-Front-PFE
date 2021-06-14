@@ -1,7 +1,6 @@
 <h1 mat-dialog-title>Audit Holiday Rule</h1>
 
 <div class="container-fluid" mat-dialog-content>
-
   <div class="example-container">
     <mat-table
       mat-table
@@ -9,10 +8,7 @@
       class="ptf_table_hover mat-elevation-z8"
       matSort
     >
-      <ng-container
-        [matColumnDef]="c"
-        *ngFor="let c of columnsToBeDisplayed"
-      >
+      <ng-container [matColumnDef]="c" *ngFor="let c of columnsToBeDisplayed">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           {{ c }}
         </mat-header-cell>

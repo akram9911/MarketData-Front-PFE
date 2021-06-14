@@ -5,11 +5,11 @@ import { ActivatedRoute } from "@angular/router";
 @Component({
   selector: "app-email-confirmation",
   templateUrl: "./email-confirmation.component.html",
-  styleUrls: ["./email-confirmation.component.scss"]
+  styleUrls: ["./email-confirmation.component.scss"],
 })
 export class EmailConfirmationComponent implements OnInit {
   errors;
-  successFlag = false
+  successFlag = false;
 
   constructor(
     private _accountService: AccountService,
@@ -17,15 +17,15 @@ export class EmailConfirmationComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.route.paramMap.subscribe(params => {
+    this.route.paramMap.subscribe((params) => {
       if (params.get("token") != null && params.get("user") != null) {
         this._accountService
           .ConfirmEmail(+params.get("user"), params.get("token"))
           .subscribe(
-            res => {
-              this.successFlag = true
+            (res) => {
+              this.successFlag = true;
             },
-            err => {
+            (err) => {
               this.errors = err;
             }
           );

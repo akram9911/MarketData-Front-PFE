@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { StockKpiService } from './stock-kpi.service';
+import { StockKpiService } from "./stock-kpi.service";
 
-describe('StockKpiService', () => {
+describe("StockKpiService", () => {
   let service: StockKpiService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('StockKpiService', () => {
     service = TestBed.inject(StockKpiService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

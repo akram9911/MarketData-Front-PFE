@@ -2,7 +2,7 @@ import { BrowserModule } from "@angular/platform-browser";
 import {
   NgModule,
   ModuleWithProviders,
-  CUSTOM_ELEMENTS_SCHEMA
+  CUSTOM_ELEMENTS_SCHEMA,
 } from "@angular/core";
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
@@ -65,9 +65,9 @@ import { DeleteComponent as TenorConfigDeleteComponent } from "./tenor-config/di
 import { HelpComponent } from "./help/help.component";
 import { JobMonitorComponent } from "./job-monitor/job-monitor.component";
 import { HistoryComponent } from "./job-monitor/dialogs/history/history.component";
-import { RescheduleComponent } from './job-monitor/dialogs/reschedule/reschedule.component';
-import { DetailsComponent as JobDetailsComponent} from './job-monitor/dialogs/details/details.component';
-import { MAT_DATE_FORMATS } from '@angular/material/core';
+import { RescheduleComponent } from "./job-monitor/dialogs/reschedule/reschedule.component";
+import { DetailsComponent as JobDetailsComponent } from "./job-monitor/dialogs/details/details.component";
+import { MAT_DATE_FORMATS } from "@angular/material/core";
 import { NgApexchartsModule } from "ng-apexcharts";
 
 @NgModule({
@@ -109,7 +109,7 @@ import { NgApexchartsModule } from "ng-apexcharts";
     JobMonitorComponent,
     HistoryComponent,
     RescheduleComponent,
-    JobDetailsComponent
+    JobDetailsComponent,
   ],
   imports: [
     BrowserModule,
@@ -133,10 +133,9 @@ import { NgApexchartsModule } from "ng-apexcharts";
     FundingCurveAEDAuditService,
     FundingCurveGBPAuditService,
     FundingCurveMADAuditService,
-    FundingCurveEURAuditService
+    FundingCurveEURAuditService,
   ],
   bootstrap: [AppComponent],
-
 })
 export class AppModule {}
 
@@ -145,7 +144,7 @@ export class PricingDataSharedModule {
   static forRoot(): ModuleWithProviders<AppModule> {
     return {
       ngModule: AppModule,
-      providers: []
+      providers: [],
     };
   }
 }

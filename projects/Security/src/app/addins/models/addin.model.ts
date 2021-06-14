@@ -1,6 +1,6 @@
-import { IModel } from 'src/app/core/models/model';
+import { IModel } from "src/app/core/models/model";
 
-export class Addin implements IModel{
+export class Addin implements IModel {
   RowVersion: number;
   CreatedOn: Date;
   Id: number;

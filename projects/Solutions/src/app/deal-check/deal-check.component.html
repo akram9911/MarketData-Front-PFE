@@ -1,12 +1,11 @@
-<div >
+<div>
   <mat-toolbar class="head-banner-controls">
     <h3>Deal Checker - {{ selectedDate | date: "dd/MM/yyyy" }}</h3>
     <span class="spacer"></span>
-
   </mat-toolbar>
   <div class="head-banner"></div>
   <div class="actions-banner">
-      <button
+    <button
       mat-fab
       class="add-button"
       matTooltip="Filter"
@@ -24,11 +23,7 @@
       <mat-icon>refresh</mat-icon>
     </button>
     &nbsp;
-    <button
-      mat-fab
-      class="add-button"
-      matTooltip="Export"
-    >
+    <button mat-fab class="add-button" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
   </div>
@@ -50,7 +45,13 @@
         ></mat-datepicker-toggle>
         <mat-datepicker #TradeDate></mat-datepicker>
       </mat-form-field>
-      <mat-checkbox [(ngModel)]="dealsPending" name="dealsPending" (change)="applyFilter(selectedDate)" color="primary">Inclure Pending Deals</mat-checkbox>
+      <mat-checkbox
+        [(ngModel)]="dealsPending"
+        name="dealsPending"
+        (change)="applyFilter(selectedDate)"
+        color="primary"
+        >Inclure Pending Deals</mat-checkbox
+      >
     </mat-expansion-panel>
   </mat-accordion>
 
@@ -84,15 +85,11 @@
           class="right-border"
           (click)="collapseLine('position', element)"
         >
-          <b>{{
-            element.ISIN
-          }}</b>
+          <b>{{ element.ISIN }}</b>
         </td>
       </ng-container>
       <ng-container matColumnDef="Position_Date">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          Date
-        </th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Date</th>
         <td
           mat-cell
           *matCellDef="let element"
@@ -126,9 +123,7 @@
         </td>
       </ng-container>
       <ng-container matColumnDef="Position_BondName">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          Bond Name
-        </th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Bond Name</th>
         <td
           mat-cell
           *matCellDef="let element"
@@ -165,9 +160,7 @@
       </ng-container>
 
       <ng-container matColumnDef="ToDayBondDeal_ISIN">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          ISIN
-        </th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>ISIN</th>
         <td
           mat-cell
           *matCellDef="let element"
@@ -181,9 +174,7 @@
         </td>
       </ng-container>
       <ng-container matColumnDef="ToDayBondDeal_Quantity">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          Qty
-        </th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Qty</th>
         <td
           mat-cell
           *matCellDef="let element"
@@ -220,9 +211,7 @@
       </ng-container>
 
       <ng-container matColumnDef="CollateralYesterDayRepo_Quantity">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          Qty
-        </th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Qty</th>
         <td
           mat-cell
           *matCellDef="let element"
@@ -236,9 +225,7 @@
         </td>
       </ng-container>
       <ng-container matColumnDef="CollateralYesterDayRepo_ValueDate">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          Date
-        </th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Date</th>
         <td
           mat-cell
           *matCellDef="let element"
@@ -252,9 +239,7 @@
         </td>
       </ng-container>
       <ng-container matColumnDef="CollateralYesterDayPET_Quantity">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          Qty
-        </th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Qty</th>
         <td
           mat-cell
           *matCellDef="let element"
@@ -291,9 +276,7 @@
       </ng-container>
 
       <ng-container matColumnDef="TombeesToDayRepo_Quantity">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          Qty
-        </th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Qty</th>
         <td
           mat-cell
           *matCellDef="let element"
@@ -307,9 +290,7 @@
         </td>
       </ng-container>
       <ng-container matColumnDef="TombeesToDayRepo_ValueDate">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          Date
-        </th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Date</th>
         <td
           mat-cell
           *matCellDef="let element"
@@ -324,9 +305,7 @@
       </ng-container>
 
       <ng-container matColumnDef="TombeesToDayPET_Quantity">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          Qty
-        </th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Qty</th>
         <td
           mat-cell
           *matCellDef="let element"
@@ -363,9 +342,7 @@
       </ng-container>
 
       <ng-container matColumnDef="AlleesToDayRepo_Quantity">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          Qty
-        </th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Qty</th>
         <td
           mat-cell
           *matCellDef="let element"
@@ -379,9 +356,7 @@
         </td>
       </ng-container>
       <ng-container matColumnDef="AlleesToDayRepo_ValueDate">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          Date
-        </th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Date</th>
         <td
           mat-cell
           *matCellDef="let element"
@@ -395,9 +370,7 @@
         </td>
       </ng-container>
       <ng-container matColumnDef="AlleesToDayPET_Quantity">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          Qty
-        </th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Qty</th>
         <td
           mat-cell
           *matCellDef="let element"
@@ -463,61 +436,57 @@
         >
           <div
             class="example-element-detail"
-           *ngIf="element == expandedElement"
+            *ngIf="element == expandedElement"
           >
-          <div *ngFor="let d of collapsedDetails" class="row collapsed-detail-row" >
-
+            <div
+              *ngFor="let d of collapsedDetails"
+              class="row collapsed-detail-row"
+            >
               <div class="details-title col-2">
-                  <p>{{ d.Title }}</p>
-                </div>
+                <p>{{ d.Title }}</p>
+              </div>
 
-                <table
-                  mat-table
-                  [dataSource]="d.Data"
-                  class="mat-elevation-z8 details-table col-10"
+              <table
+                mat-table
+                [dataSource]="d.Data"
+                class="mat-elevation-z8 details-table col-10"
+              >
+                <ng-container
+                  [matColumnDef]="column"
+                  *ngFor="let column of d.Columns"
                 >
-                  <ng-container
-                    [matColumnDef]="column"
-                    *ngFor="let column of d.Columns"
+                  <th
+                    mat-header-cell
+                    *matHeaderCellDef
+                    class="secondary-header-color"
                   >
-                    <th
-                      mat-header-cell
-                      *matHeaderCellDef
-                      class="secondary-header-color"
+                    <span
+                      *ngIf="
+                        detailsTitle == 'Position J-1' && column == 'Quantity';
+                        else content
+                      "
+                      >Position</span
                     >
-                      <span
-                        *ngIf="
-                          detailsTitle == 'Position J-1' && column == 'Quantity';
-                          else content
-                        "
-                        >Position</span
-                      >
-                      <ng-template #content>{{ spacelize(column) }}</ng-template>
-                    </th>
-                    <td
-                      mat-cell
-                      *matCellDef="let element"
-                      style="background-color: whitesmoke"
-                    >
-                      <p *ngIf="isDate(element[column])">
-                        {{ element[column] | date: "dd/MM/yyyy" }}
-                      </p>
-                      <p *ngIf="!isDate(element[column])">{{ element[column] }}</p>
-                    </td>
-                  </ng-container>
+                    <ng-template #content>{{ spacelize(column) }}</ng-template>
+                  </th>
+                  <td
+                    mat-cell
+                    *matCellDef="let element"
+                    style="background-color: whitesmoke"
+                  >
+                    <p *ngIf="isDate(element[column])">
+                      {{ element[column] | date: "dd/MM/yyyy" }}
+                    </p>
+                    <p *ngIf="!isDate(element[column])">
+                      {{ element[column] }}
+                    </p>
+                  </td>
+                </ng-container>
 
-                  <tr
-                    mat-header-row
-                    *matHeaderRowDef="d.Columns"
-                  ></tr>
-                  <tr
-                    mat-row
-                    *matRowDef="let row; columns: d.Columns"
-                  ></tr>
-                </table>
-
-          </div>
-
+                <tr mat-header-row *matHeaderRowDef="d.Columns"></tr>
+                <tr mat-row *matRowDef="let row; columns: d.Columns"></tr>
+              </table>
+            </div>
           </div>
         </td>
       </ng-container>
@@ -528,7 +497,7 @@
           mat-header-cell
           *matHeaderCellDef
           colspan="5"
-          style="background-color: lightblue; "
+          style="background-color: lightblue"
           class="right-border"
         >
           <p>Position J-1</p>
@@ -539,7 +508,7 @@
           mat-header-cell
           *matHeaderCellDef
           colspan="2"
-          style="background-color: lightblue;"
+          style="background-color: lightblue"
           class="right-border"
         >
           <p>Deals du jour</p>
@@ -550,7 +519,7 @@
           mat-header-cell
           *matHeaderCellDef
           colspan="2"
-          style="background-color: lightblue;"
+          style="background-color: lightblue"
           class="primary-header-p"
         >
           <p>Position Collateral J-1 <br />Repo</p>
@@ -561,7 +530,7 @@
           mat-header-cell
           *matHeaderCellDef
           colspan="2"
-          style="background-color: lightblue;"
+          style="background-color: lightblue"
           class="right-border"
         >
           <p>
@@ -575,7 +544,7 @@
           mat-header-cell
           *matHeaderCellDef
           colspan="2"
-          style="background-color: lightblue;"
+          style="background-color: lightblue"
           class="primary-header-p"
         >
           <p>
@@ -589,7 +558,7 @@
           mat-header-cell
           *matHeaderCellDef
           colspan="2"
-          style="background-color: lightblue;"
+          style="background-color: lightblue"
           class="right-border"
         >
           <p>
@@ -603,7 +572,7 @@
           mat-header-cell
           *matHeaderCellDef
           colspan="2"
-          style="background-color: lightblue;"
+          style="background-color: lightblue"
           class="primary-header-p"
         >
           <p>
@@ -617,7 +586,7 @@
           mat-header-cell
           *matHeaderCellDef
           colspan="2"
-          style="background-color: lightblue;"
+          style="background-color: lightblue"
           class="right-border"
         >
           <p>
@@ -631,11 +600,16 @@
           mat-header-cell
           *matHeaderCellDef
           colspan="2"
-          style="background-color: lightblue;"
+          style="background-color: lightblue"
           class="right-border"
         >
-          <p style="margin-bottom: 0"><mat-icon class="position-global-icon">done_all</mat-icon></p>
-          <i><b style="color: red">*</b> Sous réserve <br>de prochaines opérations</i>
+          <p style="margin-bottom: 0">
+            <mat-icon class="position-global-icon">done_all</mat-icon>
+          </p>
+          <i
+            ><b style="color: red">*</b> Sous réserve <br />de prochaines
+            opérations</i
+          >
         </th>
       </ng-container>
 

@@ -8,7 +8,7 @@ describe("CDGCDatatableComponent", () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [CDGCDatatableComponent]
+      declarations: [CDGCDatatableComponent],
     }).compileComponents();
   }));
 

@@ -1,6 +1,6 @@
-import { IModel } from 'src/app/core/models/model';
+import { IModel } from "src/app/core/models/model";
 
-export class IntraDay implements IModel{
+export class IntraDay implements IModel {
   ID: number;
   RowVersion: number;
   CreatedOn: Date;
@@ -36,5 +36,5 @@ export class IntraDay implements IModel{
   InstrumentID: string;
   Volume: number;
   AccruedInterest: number;
-  Duration : any
+  Duration: any;
 }

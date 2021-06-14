@@ -1,9 +1,9 @@
 <div>
   <mat-progress-bar
-  mode="indeterminate"
-  color="primary"
-  *ngIf="isLoadingResults"
-></mat-progress-bar>
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
   <mat-toolbar class="head-banner-controls">
     <h3>Jobs</h3>
     <span class="spacer"></span>
@@ -58,43 +58,45 @@
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
           <button
-          matTooltip="Details"
-          (click)="Details(element)"
-          mat-icon-button
-        >
-          <mat-icon>dehaze</mat-icon>
-        </button>
-        <button
-          matTooltip="Job History"
-          (click)="History(element)"
-          mat-icon-button
-        >
-          <mat-icon>history</mat-icon>
-        </button>
+            matTooltip="Details"
+            (click)="Details(element)"
+            mat-icon-button
+          >
+            <mat-icon>dehaze</mat-icon>
+          </button>
+          <button
+            matTooltip="Job History"
+            (click)="History(element)"
+            mat-icon-button
+          >
+            <mat-icon>history</mat-icon>
+          </button>
 
-        <button
-          matTooltip="Run Manually"
-          (click)="RunManually(element)"
-          mat-icon-button
-        >
-          <mat-icon>play_arrow</mat-icon>
-        </button>
+          <button
+            matTooltip="Run Manually"
+            (click)="RunManually(element)"
+            mat-icon-button
+          >
+            <mat-icon>play_arrow</mat-icon>
+          </button>
 
-        <button
-          matTooltip="Re-Schedule"
-          (click)="Reschedule(element)"
-          mat-icon-button
-        >
-          <mat-icon>calendar_today</mat-icon>
-        </button>
+          <button
+            matTooltip="Re-Schedule"
+            (click)="Reschedule(element)"
+            mat-icon-button
+          >
+            <mat-icon>calendar_today</mat-icon>
+          </button>
         </mat-cell>
       </ng-container>
-      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
 
       <mat-row
         *matRowDef="let row; columns: displayedColumns"
         class="hover-element-row"
-        [ngClass]="{'running-row' : row?.State.IsRunning}"
+        [ngClass]="{ 'running-row': row?.State.IsRunning }"
       >
       </mat-row>
     </mat-table>

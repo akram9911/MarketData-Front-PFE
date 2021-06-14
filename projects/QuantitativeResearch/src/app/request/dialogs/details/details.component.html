@@ -66,31 +66,30 @@
   <div *ngIf="showResponse">
     <h5>Responses</h5>
     <hr />
-  <div *ngFor="let f of Responses; let i = index">
-    <mat-accordion>
-      <mat-expansion-panel >
-        <mat-expansion-panel-header style="background-color:rgb(236, 243, 237);">
-          <mat-panel-title>
-            <B>Response {{i+1}}</B>
-          </mat-panel-title>
-          <mat-panel-description>
-            <div style="margin-left: auto;">
-            <div><B>{{ f.User.Login}}</B></div>
-               {{ f.CreatedOn | date: 'dd/MM/yyyy hh:mm a' }}
-            </div>
-          </mat-panel-description>
-        </mat-expansion-panel-header>
+    <div *ngFor="let f of Responses; let i = index">
+      <mat-accordion>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header
+            style="background-color: rgb(236, 243, 237)"
+          >
+            <mat-panel-title>
+              <B>Response {{ i + 1 }}</B>
+            </mat-panel-title>
+            <mat-panel-description>
+              <div style="margin-left: auto">
+                <div>
+                  <B>{{ f.User.Login }}</B>
+                </div>
+                {{ f.CreatedOn | date: "dd/MM/yyyy hh:mm a" }}
+              </div>
+            </mat-panel-description>
+          </mat-expansion-panel-header>
 
-       <div [innerHTML]="escapeBreakline(f?.Subject)"></div>
-      </mat-expansion-panel>
-    </mat-accordion>
+          <div [innerHTML]="escapeBreakline(f?.Subject)"></div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
   </div>
-</div>
-
-
-
-
-
 
   <hr />
   <div mat-dialog-actions align="end">

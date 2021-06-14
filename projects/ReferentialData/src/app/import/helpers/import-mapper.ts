@@ -2,7 +2,7 @@ import { EquityDto } from "../../actions/models/search/equity-dto.model";
 import { CorporateActionDto } from "../../corporate-action/models/corporate-action-dto.model";
 import {
   BasicServiceFactory,
-  BasicTypes
+  BasicTypes,
 } from "../../basic/services/basic-factory";
 import { ImportEntity } from "../models/entity-import.enum";
 import { Bond } from "../../bonds/models/bond.model";
@@ -20,8 +20,8 @@ export class ImportMapper {
       case ImportEntity.Bond:
         let dto = new BondDto();
         Object.keys(new BondDto())
-          .filter(x => x.endsWith("ID"))
-          .map(key => {
+          .filter((x) => x.endsWith("ID"))
+          .map((key) => {
             let slicedKey = key.slice(0, key.length - 2);
             let service = this._commonFactory.Get(
               BasicTypes[MappingRules.get(slicedKey)]
@@ -29,31 +29,28 @@ export class ImportMapper {
             if (service != null) {
               obs.push(
                 service.GetByShortName(obj[slicedKey]).pipe(
-                  map(x => {
+                  map((x) => {
                     Object.defineProperty(obj, key, {
                       value: x.ID,
                       writable: true,
-                      enumerable: true
+                      enumerable: true,
                     });
-
                   })
                 )
               );
             }
           });
-         /*  forkJoin(obs).subscribe(res => {
+      /*  forkJoin(obs).subscribe(res => {
 
             if(idx == obs.length -1 ){
               console.log("Return statements")
               return obj
             }
           }) */
-
-
     }
   }
 }
 
 export const MappingRules = new Map<string, string>([
-  ["Currency", "Currencies"]
+  ["Currency", "Currencies"],
 ]);

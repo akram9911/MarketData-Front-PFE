@@ -35,7 +35,7 @@ export class ApiAuditService<T extends IModelAudit> {
     return this.http
       .get<T>(`${this.api_url}${path}`, {
         headers: this.headers,
-        params: params
+        params: params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -47,7 +47,7 @@ export class ApiAuditService<T extends IModelAudit> {
     return this.http
       .get<T[]>(`${this.api_url}${path}`, {
         headers: this.headers,
-        params: params
+        params: params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -55,7 +55,7 @@ export class ApiAuditService<T extends IModelAudit> {
   protected put(path: string, body: Object = {}): Observable<any> {
     return this.http
       .put<any>(`${this.api_url}${path}`, JSON.stringify(body), {
-        headers: this.headers
+        headers: this.headers,
       })
       .pipe(catchError(this.formatErrors));
   }

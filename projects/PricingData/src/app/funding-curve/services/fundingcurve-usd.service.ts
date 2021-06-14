@@ -72,18 +72,17 @@ export class FundingCurveUSDService extends ApiService<FundingCurveUSD> {
         (this.datePipe.transform(
           criteria.tradeDateStart,
           this._shortDateFormat
-        ) ||
-        "" )+
-          "&tradeDateEnd=" +
-          (criteria.tradeDateEnd != null
-            ? this.datePipe.transform(
-                criteria.tradeDateEnd,
-                this._shortDateFormat
-              )
-            : this.datePipe.transform(
-                criteria.tradeDateStart,
-                this._shortDateFormat
-              )) ||
+        ) || "") +
+        "&tradeDateEnd=" +
+        (criteria.tradeDateEnd != null
+          ? this.datePipe.transform(
+              criteria.tradeDateEnd,
+              this._shortDateFormat
+            )
+          : this.datePipe.transform(
+              criteria.tradeDateStart,
+              this._shortDateFormat
+            )) ||
         "" +
           (criteria.pageNo != null ? "&pageNo=" + criteria.pageNo : "") +
           (criteria.pageSize != null ? "&pageSize=" + criteria.pageSize : "")

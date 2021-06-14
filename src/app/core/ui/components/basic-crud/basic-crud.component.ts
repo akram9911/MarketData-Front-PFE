@@ -8,16 +8,14 @@ import {
   ViewChild,
 } from "@angular/core";
 import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatPaginator, PageEvent } from "@angular/material/paginator";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { Title } from "@angular/platform-browser";
 import { HttpHeaders } from "@angular/common/http";
-import {
-  DialogResponse,
-} from "src/app/core/ui/models/dialog-response.model";
+import { DialogResponse } from "src/app/core/ui/models/dialog-response.model";
 import { TerminateComponent } from "../terminate/terminate.component";
 import * as _ from "lodash";
 import { LabelConfig } from "../label-config/models/label-config.model";
@@ -35,7 +33,8 @@ import { MatSort } from "@angular/material/sort";
 })
 export class BasicCRUDComponent
   extends TerminateComponent
-  implements OnInit, OnDestroy, AfterViewInit {
+  implements OnInit, OnDestroy, AfterViewInit
+{
   title: string = "";
   /**
    * Mat Table DataSource
@@ -104,7 +103,7 @@ export class BasicCRUDComponent
    * Labels for display & export
    */
   labels: LabelConfig[] = [];
-  auditLabels : string[] = []
+  auditLabels: string[] = [];
   /**
    * Dialog Default Callback
    */
@@ -182,9 +181,9 @@ export class BasicCRUDComponent
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
-    }else{
-      this.paginator.pageIndex = 0
-      this.pageSize = DEFAULT_PAGE_SIZE
+    } else {
+      this.paginator.pageIndex = 0;
+      this.pageSize = DEFAULT_PAGE_SIZE;
     }
   }
 
@@ -230,10 +229,14 @@ export class BasicCRUDComponent
     return 1;
   }
 
-  groupLabels(baseModel: string, subModel : string  = null) {
+  groupLabels(baseModel: string, subModel: string = null) {
     if (baseModel != "") {
       const groups = this.labels
-        .filter((x) => x.BaseModel.Name == baseModel && x.BaseModel.Description === subModel)
+        .filter(
+          (x) =>
+            x.BaseModel.Name == baseModel &&
+            x.BaseModel.Description === subModel
+        )
         .reduce((groups, curr) => {
           if (!groups[curr.Group]) {
             groups[curr.Group] = {

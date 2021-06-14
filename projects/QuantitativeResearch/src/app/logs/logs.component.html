@@ -1,8 +1,8 @@
 <mat-progress-bar
-    mode="indeterminate"
-    color="primary"
-    *ngIf="isLoadingResults"
-  ></mat-progress-bar>
+  mode="indeterminate"
+  color="primary"
+  *ngIf="isLoadingResults"
+></mat-progress-bar>
 <div class="logs-container">
   <div class="kpis-container">
     <div class="row kpis">
@@ -14,7 +14,11 @@
           >
             <div class="col">
               <div class="kpi-spinner" *ngIf="loadingChart">
-                <mat-progress-spinner mode="indeterminate" diameter="30" color="primary">
+                <mat-progress-spinner
+                  mode="indeterminate"
+                  diameter="30"
+                  color="primary"
+                >
                 </mat-progress-spinner>
                 <p>Gathering data ...</p>
               </div>
@@ -35,7 +39,7 @@
       </div>
       <div class="col-6">
         <mat-card class="fatal-kpi">
-          <span class="fatal-count">{{fatalCount}}</span>
+          <span class="fatal-count">{{ fatalCount }}</span>
           <span class="fatal-subtitle">Fatal errors today</span>
         </mat-card>
       </div>
@@ -187,10 +191,9 @@
           </form>
         </mat-card>
       </div>
-
     </div>
-    <div class="row table-row" style="margin-top: 10px!important;">
-      <div class=" col">
+    <div class="row table-row" style="margin-top: 10px !important">
+      <div class="col">
         <mat-table
           mat-table
           [dataSource]="listData"

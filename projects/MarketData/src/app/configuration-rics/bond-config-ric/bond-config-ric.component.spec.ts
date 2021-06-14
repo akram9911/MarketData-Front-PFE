@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { BondConfigRicComponent } from './bond-config-ric.component';
+import { BondConfigRicComponent } from "./bond-config-ric.component";
 
-describe('BondConfigRicComponent', () => {
+describe("BondConfigRicComponent", () => {
   let component: BondConfigRicComponent;
   let fixture: ComponentFixture<BondConfigRicComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ BondConfigRicComponent ]
-    })
-    .compileComponents();
+      declarations: [BondConfigRicComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('BondConfigRicComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

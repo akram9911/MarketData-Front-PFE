@@ -1,3 +1,1 @@
-describe('Basic CRUD Component' , () => {
-
-})
+describe("Basic CRUD Component", () => {});

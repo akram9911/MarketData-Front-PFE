@@ -1,177 +1,171 @@
-import { BasicModel, BasicModelAudit } from './basic-model.model';
-
+import { BasicModel, BasicModelAudit } from "./basic-model.model";
 
 /**
  * Entities (Agents & Tiers)
  */
-export class Issuer extends BasicModel{
-    Code: string;
+export class Issuer extends BasicModel {
+  Code: string;
 }
-export class IssuerAudit extends BasicModelAudit{
-    IssuerAuditID : number
-    Code : string
+export class IssuerAudit extends BasicModelAudit {
+  IssuerAuditID: number;
+  Code: string;
 }
-export class Guarantor extends BasicModel{ }
-export class GuarantorAudit extends BasicModelAudit{
-    GuarantorAuditID : number
+export class Guarantor extends BasicModel {}
+export class GuarantorAudit extends BasicModelAudit {
+  GuarantorAuditID: number;
 }
-export class CentralizingAgent extends BasicModel{ }
+export class CentralizingAgent extends BasicModel {}
 export class CentralizingAgentAudit extends BasicModelAudit {
-    CentralizingAgentAuditID : number
+  CentralizingAgentAuditID: number;
 }
-
-
 
 //AmortizationMode
-export class AmortizationMode extends BasicModel{ }
-export class AmortizationModeAudit extends BasicModelAudit{
-    AmortizationModeAuditID : number
+export class AmortizationMode extends BasicModel {}
+export class AmortizationModeAudit extends BasicModelAudit {
+  AmortizationModeAuditID: number;
 }
 //AmortizationFrequency
-export class AmortizationFrequency extends BasicModel{ }
-export class AmortizationFrequencyAudit extends BasicModelAudit{
-    AmortizationFrequencyAuditID : number
+export class AmortizationFrequency extends BasicModel {}
+export class AmortizationFrequencyAudit extends BasicModelAudit {
+  AmortizationFrequencyAuditID: number;
 }
 //AssetClass
-export class AssetClass extends BasicModel{ }
-export class AssetClassAudit extends BasicModelAudit{
-    AssetClassAuditID : number
+export class AssetClass extends BasicModel {}
+export class AssetClassAudit extends BasicModelAudit {
+  AssetClassAuditID: number;
 }
 //BondSubClass
-export class BondSubClass extends BasicModel{ }
-export class BondSubClassAudit extends BasicModelAudit{
-    BondSubClassAuditID : number
+export class BondSubClass extends BasicModel {}
+export class BondSubClassAudit extends BasicModelAudit {
+  BondSubClassAuditID: number;
 }
 //Calendar
-export class Calendar extends BasicModel{ }
-export class CalendarAudit extends BasicModelAudit{
-    CalendarAuditID : number
+export class Calendar extends BasicModel {}
+export class CalendarAudit extends BasicModelAudit {
+  CalendarAuditID: number;
 }
 //Country
-export class Country extends BasicModel{ }
-export class CountryAudit extends BasicModelAudit{
-    CountryAuditID : number
+export class Country extends BasicModel {}
+export class CountryAudit extends BasicModelAudit {
+  CountryAuditID: number;
 }
 //CouponFrequency
-export class CouponFrequency extends BasicModel{ }
-export class CouponFrequencyAudit extends BasicModelAudit{
-    CouponFrequencyAuditID : number
+export class CouponFrequency extends BasicModel {}
+export class CouponFrequencyAudit extends BasicModelAudit {
+  CouponFrequencyAuditID: number;
 }
 //Currency
-export class Currency extends BasicModel{ }
-export class CurrencyAudit extends BasicModelAudit{
-    CurrencyAuditID : number
+export class Currency extends BasicModel {}
+export class CurrencyAudit extends BasicModelAudit {
+  CurrencyAuditID: number;
 }
 //DateRolling
-export class DateRolling extends BasicModel{ }
-export class DateRollingAudit extends BasicModelAudit{
-    DateRollingAuditID : number
+export class DateRolling extends BasicModel {}
+export class DateRollingAudit extends BasicModelAudit {
+  DateRollingAuditID: number;
 }
 //DayCount
-export class DayCount extends BasicModel{ }
-export class DayCountAudit extends BasicModelAudit{
-    DayCountAuditID : number
+export class DayCount extends BasicModel {}
+export class DayCountAudit extends BasicModelAudit {
+  DayCountAuditID: number;
 }
 //Exchange
-export class Exchange extends BasicModel{ }
-export class ExchangeAudit extends BasicModelAudit{
-    ExchangeAuditID : number
+export class Exchange extends BasicModel {}
+export class ExchangeAudit extends BasicModelAudit {
+  ExchangeAuditID: number;
 }
 //Form
-export class Form extends BasicModel{ }
-export class FormAudit extends BasicModelAudit{
-    FormAuditID : number
+export class Form extends BasicModel {}
+export class FormAudit extends BasicModelAudit {
+  FormAuditID: number;
 }
 //MaturityDateRolling
-export class MaturityDateRolling extends BasicModel{ }
-export class MaturityDateRollingAudit extends BasicModelAudit{
-    MaturityDateRollingAuditID : number
+export class MaturityDateRolling extends BasicModel {}
+export class MaturityDateRollingAudit extends BasicModelAudit {
+  MaturityDateRollingAuditID: number;
 }
 //Sector
-export class Sector extends BasicModel{ }
-export class SectorAudit extends BasicModelAudit{
-    SectorAuditID : number
+export class Sector extends BasicModel {}
+export class SectorAudit extends BasicModelAudit {
+  SectorAuditID: number;
 }
 //Seniority
-export class Seniority extends BasicModel{ }
-export class SeniorityAudit extends BasicModelAudit{
-    SeniorityAuditID : number
+export class Seniority extends BasicModel {}
+export class SeniorityAudit extends BasicModelAudit {
+  SeniorityAuditID: number;
 }
 //AccruedDayCount
-export class AccruedDayCount extends BasicModel{ }
-export class AccruedDayCountAudit extends BasicModelAudit{
-    AccruedDayCountAuditID : number
+export class AccruedDayCount extends BasicModel {}
+export class AccruedDayCountAudit extends BasicModelAudit {
+  AccruedDayCountAuditID: number;
 }
 //TypeOfExDvdDays
-export class TypeOfExDvdDays extends BasicModel{ }
-export class TypeOfExDvdDaysAudit extends BasicModelAudit{
-    TypeOfExDvdDaysAuditID : number
+export class TypeOfExDvdDays extends BasicModel {}
+export class TypeOfExDvdDaysAudit extends BasicModelAudit {
+  TypeOfExDvdDaysAuditID: number;
 }
 //TypeOfPaymentLagDays
-export class TypeOfPaymentLagDays extends BasicModel{ }
-export class TypeOfPaymentLagDaysAudit extends BasicModelAudit{
-    TypeOfPaymentLagDaysAuditID : number
+export class TypeOfPaymentLagDays extends BasicModel {}
+export class TypeOfPaymentLagDaysAudit extends BasicModelAudit {
+  TypeOfPaymentLagDaysAuditID: number;
 }
 //DayType
-export class DayType extends BasicModel{ }
-export class DayTypeAudit extends BasicModelAudit{
-    DayTypeAuditID : number
+export class DayType extends BasicModel {}
+export class DayTypeAudit extends BasicModelAudit {
+  DayTypeAuditID: number;
 }
 //Frequency
-export class Frequency extends BasicModel{ }
-export class FrequencyAudit extends BasicModelAudit{
-    FrequencyAuditID : number
+export class Frequency extends BasicModel {}
+export class FrequencyAudit extends BasicModelAudit {
+  FrequencyAuditID: number;
 }
 //OptionStyle
-export class OptionStyle extends BasicModel{ }
-export class OptionStyleAudit extends BasicModelAudit{
-    OptionStyleAuditID : number
+export class OptionStyle extends BasicModel {}
+export class OptionStyleAudit extends BasicModelAudit {
+  OptionStyleAuditID: number;
 }
 //Settlement
-export class Settlement extends BasicModel{ }
-export class SettlementAudit extends BasicModelAudit{
-    SettlementAuditID : number
+export class Settlement extends BasicModel {}
+export class SettlementAudit extends BasicModelAudit {
+  SettlementAuditID: number;
 }
 //Indexation
-export class Indexation extends BasicModel{ }
-export class IndexationAudit extends BasicModelAudit{
-    IndexationAuditID : number
+export class Indexation extends BasicModel {}
+export class IndexationAudit extends BasicModelAudit {
+  IndexationAuditID: number;
 }
 //Mode
-export class Mode extends BasicModel{ }
-export class ModeAudit extends BasicModelAudit{
-    ModeAuditID : number
+export class Mode extends BasicModel {}
+export class ModeAudit extends BasicModelAudit {
+  ModeAuditID: number;
 }
 
-
-export class EquityClass extends BasicModel{ }
-export class EquityClassAudit extends BasicModelAudit{
-    EquityClassAuditID : number
+export class EquityClass extends BasicModel {}
+export class EquityClassAudit extends BasicModelAudit {
+  EquityClassAuditID: number;
 }
 
-export class EquityType extends BasicModel{ }
-export class EquityTypeAudit extends BasicModelAudit{
-    EquityTypeAuditID : number
+export class EquityType extends BasicModel {}
+export class EquityTypeAudit extends BasicModelAudit {
+  EquityTypeAuditID: number;
 }
 
-export class CorpActionType extends BasicModel{ }
-export class CorpActionTypeAudit extends BasicModelAudit{
-    CorpActionTypeAuditID : number
+export class CorpActionType extends BasicModel {}
+export class CorpActionTypeAudit extends BasicModelAudit {
+  CorpActionTypeAuditID: number;
 }
 
-
-export class SwiftCode extends BasicModel{ }
-export class SwiftCodeAudit extends BasicModelAudit{
-    SwiftCodeAuditID : number
+export class SwiftCode extends BasicModel {}
+export class SwiftCodeAudit extends BasicModelAudit {
+  SwiftCodeAuditID: number;
 }
 
-export class QuotationMode extends BasicModel{ }
-export class QuotationModeAudit extends BasicModelAudit{
-    QuotationModeAuditID : number
+export class QuotationMode extends BasicModel {}
+export class QuotationModeAudit extends BasicModelAudit {
+  QuotationModeAuditID: number;
 }
 
-
-export class StockExchange extends BasicModel { }
+export class StockExchange extends BasicModel {}
 export class StockExchangeAudit extends BasicModelAudit {
-    StockExchangeAuditID : number
+  StockExchangeAuditID: number;
 }

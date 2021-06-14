@@ -13,24 +13,36 @@
         />
       </mat-form-field>
       <mat-form-field color="accent">
-        <mat-select color="accent" placeholder="Project" [(ngModel)]="d.ProjectTypeID" name="Project" required>
-            <mat-option *ngFor="let d of projects" [value]="d.ID">
-                {{d?.TypeName}}
-              </mat-option>
-            </mat-select>
-    </mat-form-field>
-    <div >
-      <editor  apiKey="oq2s8zhce7cbikqvbgktrmy6p0eig9w4z1dcd7e04qbaog4n"
-      plugins="wordcount" [init]="{height : '390'}" [(ngModel)]="d.Content" name="Content"></editor>
-    </div>
-
+        <mat-select
+          color="accent"
+          placeholder="Project"
+          [(ngModel)]="d.ProjectTypeID"
+          name="Project"
+          required
+        >
+          <mat-option *ngFor="let d of projects" [value]="d.ID">
+            {{ d?.TypeName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <div>
+        <editor
+          apiKey="oq2s8zhce7cbikqvbgktrmy6p0eig9w4z1dcd7e04qbaog4n"
+          plugins="wordcount"
+          [init]="{ height: '390' }"
+          [(ngModel)]="d.Content"
+          name="Content"
+        ></editor>
+      </div>
     </div>
 
     <div mat-dialog-actions align="end">
       <button mat-button [type]="submit" [disabled]="!formControl.valid">
         Save
       </button>
-      <button mat-button type="button" (click)="onNoClick()" tabindex="-1">Cancel</button>
+      <button mat-button type="button" (click)="onNoClick()" tabindex="-1">
+        Cancel
+      </button>
     </div>
   </form>
 </div>

@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { BAMCurve } from "./models/bamcurve.model";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { BAMCurveService } from "./services/bamcurve.service";
 import { Title } from "@angular/platform-browser";
 import { HttpResponse } from "@angular/common/http";
@@ -224,9 +224,8 @@ export class BamCurveComponent extends BasicCRUDComponent {
     this.Details(ev.data);
   }
   updateDates(ev) {
-    this.searchCriteria.tradeDateStart = this.searchCriteria.tradeDateEnd = SHORTDATE(
-      ev.value
-    );
+    this.searchCriteria.tradeDateStart = this.searchCriteria.tradeDateEnd =
+      SHORTDATE(ev.value);
   }
 
   /**

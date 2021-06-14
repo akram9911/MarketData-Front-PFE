@@ -4,7 +4,7 @@ import { AddComponent } from "projects/PricingData/src/app/funding-curve/dialogs
 import { CategoryService } from "../../services/category.service";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 @Component({
   selector: "app-edit",

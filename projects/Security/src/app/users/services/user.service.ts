@@ -5,16 +5,20 @@ import { HttpClient, HttpParams } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
-import * as Routes from '../../common/routes'
+import * as Routes from "../../common/routes";
 import { UserUpdateDto } from "../models/user-update-dto.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class UserService extends ApiService<User> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
     this.api_url = environment.SECURITY_API_URL;
   }
 
@@ -46,25 +50,34 @@ export class UserService extends ApiService<User> {
     active: boolean,
     expirationDate: Date
   ) {
-    return super.put(Routes.api_user_prefix+'?id='+userId + '&addinId='+addinId + '&active=' + active + '&expirationDate='+this.formatDate(expirationDate));
+    return super.put(
+      Routes.api_user_prefix +
+        "?id=" +
+        userId +
+        "&addinId=" +
+        addinId +
+        "&active=" +
+        active +
+        "&expirationDate=" +
+        this.formatDate(expirationDate)
+    );
   }
 
-  public DeleteAddin(
-    userId: number,
-    addinId: number,
-  ) {
-    return super.delete(Routes.api_user_prefix+'?id='+userId + '&addinId='+addinId );
+  public DeleteAddin(userId: number, addinId: number) {
+    return super.delete(
+      Routes.api_user_prefix + "?id=" + userId + "&addinId=" + addinId
+    );
   }
 
-
-  public AddClaim(userid : number,claimid : number) :Observable<any>{
-    return super.put(Routes.api_user_prefix + `?id=${userid}&securityClaimId=${claimid}` )
+  public AddClaim(userid: number, claimid: number): Observable<any> {
+    return super.put(
+      Routes.api_user_prefix + `?id=${userid}&securityClaimId=${claimid}`
+    );
   }
 
-  public DeleteClaim(userid : number,claimid : number) :Observable<any>{
-    return super.delete(Routes.api_user_prefix + `?id=${userid}&securityClaimId=${claimid}` )
+  public DeleteClaim(userid: number, claimid: number): Observable<any> {
+    return super.delete(
+      Routes.api_user_prefix + `?id=${userid}&securityClaimId=${claimid}`
+    );
   }
-
-
-
 }

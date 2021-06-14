@@ -14,7 +14,11 @@ import { FundingCurveUSDAuditService } from "./fundingcurveaudit-usd.service";
   providedIn: "root",
 })
 export class FundingCurveAuditServiceFactory {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {}
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {}
 
   Get(c: Currency) {
     switch (c) {

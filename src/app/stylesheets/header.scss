@@ -18,7 +18,7 @@
 .header-btn {
   font-size: 16px;
   font-weight: 100;
-  padding: 0 8px!important;
+  padding: 0 8px !important;
 }
 
 .brand-img {
@@ -96,7 +96,6 @@
 
 /*Media Queries*/
 @media (max-width: 850px) {
-
 }
 .hamburger {
   margin-top: 5px;
@@ -104,9 +103,9 @@
 }
 
 @media only screen and (max-width: 950px) {
-  .header-btn{
+  .header-btn {
     font-size: 13px;
-    padding: 5px!important;
+    padding: 5px !important;
   }
   .brand-img {
     left: -1%;
@@ -114,16 +113,15 @@
 }
 
 @media only screen and (max-width: 550px) {
- .header-main-navigation{
+  .header-main-navigation {
     display: none;
   }
 }
 
 @media only screen and (max-width: 768px) {
-
-  .header-btn{
+  .header-btn {
     font-size: 13px;
-    padding: 5px!important;
+    padding: 5px !important;
   }
   .nav-tool-items {
     margin-right: 0;
@@ -139,13 +137,13 @@
     visibility: visible !important;
   }
   .profile-btn {
-    display: none!important;
+    display: none !important;
   }
   .callbutton {
-    display: none!important;
+    display: none !important;
   }
   .responsive-menu-btn {
-    display: block!important;
+    display: block !important;
   }
 }
 

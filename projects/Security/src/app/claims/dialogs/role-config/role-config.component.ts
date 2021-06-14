@@ -1,5 +1,9 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import {
+  MatDialog,
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+} from "@angular/material/dialog";
 import { ExtractPathFromProjectName } from "src/app/core/helpers/project-paths";
 import { BaseModelService } from "src/app/core/ui/components/label-config/services/model.service";
 import { environment } from "src/environments/environment";
@@ -23,57 +27,57 @@ export class RoleConfigComponent implements OnInit {
 
   endpoints = [
     {
-      verb : "POST",
-      path : "/Endpoint/path/{id}",
-      active : false
+      verb: "POST",
+      path: "/Endpoint/path/{id}",
+      active: false,
     },
     {
-      verb : "GET",
-      path : "/Endpoint/path/to/{id}",
-      active : true
+      verb: "GET",
+      path: "/Endpoint/path/to/{id}",
+      active: true,
     },
     {
-      verb : "DELETE",
-      path : "/Endpoint/get/path",
-      active : false
+      verb: "DELETE",
+      path: "/Endpoint/get/path",
+      active: false,
     },
     {
-      verb : "PUT",
-      path : "/Endpoint/edit",
-      active : false
+      verb: "PUT",
+      path: "/Endpoint/edit",
+      active: false,
     },
     {
-      verb : "POST",
-      path : "/Endpoint/search/{id}",
-      active : true
-    }, {
-      verb : "PUT",
-      path : "/Endpoint/edit",
-      active : false
+      verb: "POST",
+      path: "/Endpoint/search/{id}",
+      active: true,
     },
     {
-      verb : "POST",
-      path : "/Endpoint/search/{id}",
-      active : true
+      verb: "PUT",
+      path: "/Endpoint/edit",
+      active: false,
     },
     {
-      verb : "PUT",
-      path : "/Endpoint/edit",
-      active : false
+      verb: "POST",
+      path: "/Endpoint/search/{id}",
+      active: true,
     },
     {
-      verb : "POST",
-      path : "/Endpoint/search/{id}",
-      active : true
-    }
-
-  ]
+      verb: "PUT",
+      path: "/Endpoint/edit",
+      active: false,
+    },
+    {
+      verb: "POST",
+      path: "/Endpoint/search/{id}",
+      active: true,
+    },
+  ];
 
   constructor(
     public dialogRef: MatDialogRef<RoleConfigComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private roleService: RoleService,
-    private dialog : MatDialog
+    private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -93,12 +97,14 @@ export class RoleConfigComponent implements OnInit {
     );
   }
 
-  ConfigEntities() : void {
+  ConfigEntities(): void {
     const dialogRef = this.dialog.open(EntitiesComponent, {
       data: {
         ProjectName: this.data.Name,
       },
-      width: "80%",height:"80%",disableClose : true
+      width: "80%",
+      height: "80%",
+      disableClose: true,
     });
   }
 
@@ -115,15 +121,15 @@ export class RoleConfigComponent implements OnInit {
     });
   }
 
-  createNewRole() : void {
+  createNewRole(): void {
     const dialogRef = this.dialog.open(AddComponent, {
       data: {},
-      width: "40%",disableClose : true
+      width: "40%",
+      disableClose: true,
     });
 
-    dialogRef.afterClosed().subscribe(res => {
-      this.fillLists()
-    })
-
+    dialogRef.afterClosed().subscribe((res) => {
+      this.fillLists();
+    });
   }
 }

@@ -5,15 +5,13 @@ import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
 import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../../helpers/routes";
-import { environment } from 'src/environments/environment';
+import { environment } from "src/environments/environment";
 
 @Injectable()
-export class FundingCurveUSDAuditService extends ApiAuditService<
-  FundingCurveAuditUSD
-> {
+export class FundingCurveUSDAuditService extends ApiAuditService<FundingCurveAuditUSD> {
   constructor(protected http: HttpClient) {
     super(http);
-    this.api_url = environment.PRICING_URL
+    this.api_url = environment.PRICING_URL;
   }
 
   public GetById(id: number): Observable<FundingCurveAuditUSD> {
@@ -31,7 +29,7 @@ export class FundingCurveUSDAuditService extends ApiAuditService<
   public Restore(Id: number, auditId: number): Observable<any> {
     return super.put(
       Routes.api_fundingCurveUSD_prefix +
-      CommonRoutes.api_audit_suffix +
+        CommonRoutes.api_audit_suffix +
         Id +
         "/" +
         auditId

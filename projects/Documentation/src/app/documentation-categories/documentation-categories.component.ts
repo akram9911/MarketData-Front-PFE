@@ -13,9 +13,9 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
 import { takeUntil } from "rxjs/operators";
-import { AuthenticationService } from 'src/app/auth/services/authentication.service';
-import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
-import {DetailsComponent as DetailsCategory} from './dialogs/details/details.component'
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
+import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
+import { DetailsComponent as DetailsCategory } from "./dialogs/details/details.component";
 import { from } from "rxjs";
 import { ActivatedRoute } from "@angular/router";
 import { MatDialog } from "@angular/material/dialog";
@@ -29,9 +29,9 @@ import { MatTableDataSource } from "@angular/material/table";
 })
 export class DocumentationCategoriesComponent extends BasicCRUDComponent {
   categories: Category[] = [];
-  claims:SecurityClaim[];
-  isAdmin : SecurityClaim;
-  currentUser:any;
+  claims: SecurityClaim[];
+  isAdmin: SecurityClaim;
+  currentUser: any;
   constructor(
     private _categoryService: CategoryService,
     private dialog: MatDialog,
@@ -41,7 +41,7 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
     private _authService: AuthenticationService,
     route: ActivatedRoute
   ) {
-    super(dialog, _sss, _title, snackbarService , route);
+    super(dialog, _sss, _title, snackbarService, route);
     this.title = "Documentation Categories";
     this.displayedColumns = this.columns = ["Code", "Name", "Operations"];
   }
@@ -54,8 +54,11 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
   }
 
   getAll() {
-    this.isAdmin = this._authService.currentUserValue.claims
-    .filter( c => c.ClaimProject.Name == "platformdocs" && c.ClaimOperation.Name === "update")[0];
+    this.isAdmin = this._authService.currentUserValue.claims.filter(
+      (c) =>
+        c.ClaimProject.Name == "platformdocs" &&
+        c.ClaimOperation.Name === "update"
+    )[0];
     super.getAll();
     this._categoryService
       .GetAll()
@@ -145,11 +148,11 @@ export class DocumentationCategoriesComponent extends BasicCRUDComponent {
     );
   }
 
-  displayCategory(categoryId: number){
+  displayCategory(categoryId: number) {
     this.Dialog(
       {
         title: this.title,
-        categoryId: categoryId
+        categoryId: categoryId,
       },
       DetailsCategory,
       (result: DialogResponse) => {

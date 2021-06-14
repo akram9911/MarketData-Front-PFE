@@ -20,16 +20,17 @@
       <mat-icon>search</mat-icon>
     </button>
     &nbsp;
-    <button
-      mat-fab
-      class="add-button"
-      matTooltip="Export"
-    >
-
+    <button mat-fab class="add-button" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
-    <button *ngIf ="isAdmin" mat-fab class="add-button" matTooltip="Add" (click)="Add()">
+    <button
+      *ngIf="isAdmin"
+      mat-fab
+      class="add-button"
+      matTooltip="Add"
+      (click)="Add()"
+    >
       <mat-icon>add</mat-icon>
     </button>
     &nbsp;
@@ -63,7 +64,12 @@
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Code
         </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element" class="selectedCategoryCursor" (click)="displayCategory(element.Id)">
+        <mat-cell
+          mat-cell
+          *matCellDef="let element"
+          class="selectedCategoryCursor"
+          (click)="displayCategory(element.Id)"
+        >
           {{ element.Code }}
         </mat-cell>
       </ng-container>
@@ -72,13 +78,19 @@
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Name
         </mat-header-cell>
-        <mat-cell *matCellDef="let element" class="selectedCategoryCursor" (click)="displayCategory(element.Id)"> {{ element.Name }}</mat-cell>
+        <mat-cell
+          *matCellDef="let element"
+          class="selectedCategoryCursor"
+          (click)="displayCategory(element.Id)"
+        >
+          {{ element.Name }}</mat-cell
+        >
       </ng-container>
 
       <ng-container matColumnDef="Operations">
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
-          <div class="desktop-operations" *ngIf ="isAdmin">
+          <div class="desktop-operations" *ngIf="isAdmin">
             <button
               matTooltip="Auditer"
               mat-icon-button

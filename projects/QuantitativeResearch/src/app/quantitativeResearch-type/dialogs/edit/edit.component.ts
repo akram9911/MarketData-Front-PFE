@@ -1,12 +1,12 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { QuantitativeResearchTypeService } from '../../services/quantitativeResearchType.service';
-import { QuantitativeResearchType } from '../../models/quantitativeResearchType.model';
+import { Component, OnInit, Inject } from "@angular/core";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { QuantitativeResearchTypeService } from "../../services/quantitativeResearchType.service";
+import { QuantitativeResearchType } from "../../models/quantitativeResearchType.model";
 
 @Component({
-  selector: 'app-edit',
-  templateUrl: './edit.component.html',
-  styleUrls: ['./edit.component.scss']
+  selector: "app-edit",
+  templateUrl: "./edit.component.html",
+  styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
   qrType: QuantitativeResearchType;
@@ -18,7 +18,7 @@ export class EditComponent implements OnInit {
 
   ngOnInit() {
     this.qrType = new QuantitativeResearchType();
-    this._qrTypeService.GetById(this.data.element.ID).subscribe( res => {
+    this._qrTypeService.GetById(this.data.element.ID).subscribe((res) => {
       this.qrType = res;
     });
   }
@@ -28,12 +28,14 @@ export class EditComponent implements OnInit {
   }
 
   submit(): void {
-    this._qrTypeService.Update(this.qrType.ID, this.qrType).subscribe(res => {
-      this.dialogRef.close(1);
-    },
-    err => {
-      console.log(err);
-      this.dialogRef.close(0);
-    });
+    this._qrTypeService.Update(this.qrType.ID, this.qrType).subscribe(
+      (res) => {
+        this.dialogRef.close(1);
+      },
+      (err) => {
+        console.log(err);
+        this.dialogRef.close(0);
+      }
+    );
   }
 }

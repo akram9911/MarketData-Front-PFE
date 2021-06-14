@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { Faq } from "./models/faq.model";
 import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import * as Strings from "../_helpers/helpers";
@@ -32,11 +32,15 @@ export class FaqComponent extends BasicCRUDComponent {
     private _authService: AuthenticationService,
     private _sss: SidebarStateService,
     private titleService: Title,
-    route : ActivatedRoute
+    route: ActivatedRoute
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "FAQ Management";
-    this.displayedColumns = this.columns = ["Subject", "ProjectType.TypeName", "Operations"];
+    this.displayedColumns = this.columns = [
+      "Subject",
+      "ProjectType.TypeName",
+      "Operations",
+    ];
   }
 
   ngOnInit() {

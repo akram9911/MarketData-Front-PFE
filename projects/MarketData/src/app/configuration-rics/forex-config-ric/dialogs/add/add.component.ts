@@ -9,7 +9,10 @@ import {
   Currency,
   TenorDescription,
 } from "projects/MarketData/src/app/common/basic.model";
-import { InternalForexTypeMap, SourceApiMap } from "projects/MarketData/src/app/common/enums.enum";
+import {
+  InternalForexTypeMap,
+  SourceApiMap,
+} from "projects/MarketData/src/app/common/enums.enum";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 import { forkJoin } from "rxjs";
 import {

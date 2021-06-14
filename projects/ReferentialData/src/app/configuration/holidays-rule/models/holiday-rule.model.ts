@@ -43,7 +43,7 @@ export class HolidaysRule {
   CalendarID: number;
   Calendar: Calendar;
 
-  Holidays: Holiday[]
+  Holidays: Holiday[];
 }
 
 export class HolidaysRuleDto {
@@ -61,11 +61,7 @@ export class HolidaysRuleDto {
   public constructor(init?: Partial<HolidaysRuleDto | HolidaysRule>) {
     Object.assign(this, init);
   }
-
 }
-
-
-
 
 export class HolidayRule implements IModel {
   ID: number;

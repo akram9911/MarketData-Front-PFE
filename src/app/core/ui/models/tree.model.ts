@@ -1,13 +1,13 @@
 export class MenuNode {
   name: string;
   route: string;
-  sidebar : string;
+  sidebar: string;
   icon: string;
   children?: MenuNode[];
-  active : boolean
-  ext : boolean
-  project : string
-  areas : string[]
+  active: boolean;
+  ext: boolean;
+  project: string;
+  areas: string[];
 }
 export interface FlatNode {
   expandable: boolean;

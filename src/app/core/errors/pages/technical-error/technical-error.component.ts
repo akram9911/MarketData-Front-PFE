@@ -1,15 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit } from "@angular/core";
 
 @Component({
-  selector: 'app-technical-error',
-  templateUrl: './technical-error.component.html',
-  styleUrls: ['./technical-error.component.scss']
+  selector: "app-technical-error",
+  templateUrl: "./technical-error.component.html",
+  styleUrls: ["./technical-error.component.scss"],
 })
 export class TechnicalErrorComponent implements OnInit {
+  constructor() {}
 
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
+  ngOnInit(): void {}
 }

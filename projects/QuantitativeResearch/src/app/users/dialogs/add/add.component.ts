@@ -1,12 +1,12 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { User} from "../../models/user.model";
+import { User } from "../../models/user.model";
 import { UserService } from "../../services/user.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 @Component({
   selector: "app-add",
   templateUrl: "./add.component.html",
-  styleUrls: ["./add.component.scss"]
+  styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
   //the new model to be added
@@ -17,8 +17,7 @@ export class AddComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private _uService: UserService,
-
+    private _uService: UserService
   ) {}
 
   ngOnInit() {
@@ -37,10 +36,10 @@ export class AddComponent implements OnInit {
     this.u.ApplicationType = 2;
     this.u.IsActif = false;
     this._uService.Add(this.u).subscribe(
-      res => {
+      (res) => {
         this.dialogRef.close(1);
       },
-      err => {
+      (err) => {
         this.dialogRef.close(0);
       }
     );

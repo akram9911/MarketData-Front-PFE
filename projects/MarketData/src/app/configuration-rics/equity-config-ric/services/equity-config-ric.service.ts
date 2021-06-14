@@ -1,20 +1,23 @@
-import { DatePipe } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import { ApiService } from 'src/app/core/services/api.service';
-import { environment } from 'src/environments/environment';
-import { EquityConfigRicDto } from '../models/equity-config-ric-dto.model';
-import { EquityConfigRic } from '../models/equity-config-ric.model';
+import { DatePipe } from "@angular/common";
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { Observable } from "rxjs";
+import { ApiService } from "src/app/core/services/api.service";
+import { environment } from "src/environments/environment";
+import { EquityConfigRicDto } from "../models/equity-config-ric-dto.model";
+import { EquityConfigRic } from "../models/equity-config-ric.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
-export class EquityConfigRicService extends ApiService<EquityConfigRic>{
-
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('marketdata');
+export class EquityConfigRicService extends ApiService<EquityConfigRic> {
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("marketdata");
   }
 
   public GetAll(): Observable<EquityConfigRic[]> {

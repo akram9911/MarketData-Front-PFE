@@ -36,7 +36,7 @@ export class DocumentationVersionComponent extends BasicCRUDComponent {
     private _title: Title,
     private snackbarService: MatSnackBar,
     private _authService: AuthenticationService,
-     route: ActivatedRoute
+    route: ActivatedRoute
   ) {
     super(dialog, _sss, _title, snackbarService, route);
     this.title = "Documentation Versions";

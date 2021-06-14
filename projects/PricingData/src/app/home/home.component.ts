@@ -30,12 +30,15 @@ export class HomeComponent implements OnInit {
     private _fxService: FxforwardService,
     private _sss: SidebarStateService
   ) {
-    this._sss.NavToogle$.asObservable().subscribe(res => {
-      this.FundingCurveChartOptions.series = [...this.FundingCurveChartOptions.series]
-      this.FxForwardChartOptions.series = [...this.FxForwardChartOptions.series]
-    })
+    this._sss.NavToogle$.asObservable().subscribe((res) => {
+      this.FundingCurveChartOptions.series = [
+        ...this.FundingCurveChartOptions.series,
+      ];
+      this.FxForwardChartOptions.series = [
+        ...this.FxForwardChartOptions.series,
+      ];
+    });
   }
-
 
   fundingCurveTradeDate: Date;
   currency = "MAD";
@@ -65,16 +68,14 @@ export class HomeComponent implements OnInit {
   emptyFunding = false;
   emptyFx = false;
 
-  rateData : any[] = []
+  rateData: any[] = [];
   discountFactorData: any[] = [];
   SeriesDisabled: boolean = true;
-
 
   public FundingCurveChartOptions: Partial<ApexChartOptions>;
   public FxForwardChartOptions: Partial<ApexChartOptions>;
 
   @ViewChild("FundingCurveChart") FundingCurveChart: ChartComponent;
-
 
   ngOnInit() {
     this._sss.setIsNavDisabled(false);
@@ -83,19 +84,18 @@ export class HomeComponent implements OnInit {
     this.initChartOptions();
     this.populateFundingCurveData();
     this.populateFxForwardData();
-
   }
 
   initChartOptions(): void {
-    this.FundingCurveChartOptions =  {
+    this.FundingCurveChartOptions = {
       chart: {
         height: 400,
         type: "area",
-        toolbar : {
-          show : false
+        toolbar: {
+          show: false,
         },
-        redrawOnWindowResize : true,
-        redrawOnParentResize : true,
+        redrawOnWindowResize: true,
+        redrawOnParentResize: true,
       },
       series: [],
       xaxis: {
@@ -103,29 +103,28 @@ export class HomeComponent implements OnInit {
         labels: {
           format: "MMM yyyy",
         },
-        tooltip : {
-          enabled : true
-        },
-        tickAmount : 5
-      },
-      yaxis: {
-        tickAmount : 8,
         tooltip: {
           enabled: true,
         },
-        labels : {
-          formatter : function (value : number) {
-            return value.toFixed(2)
-          }
-        }
-
+        tickAmount: 5,
       },
-      tooltip :{
-        x : {
-          format : "dd MMM yyyy"
+      yaxis: {
+        tickAmount: 8,
+        tooltip: {
+          enabled: true,
         },
-        followCursor : true,
-        enabled : true,
+        labels: {
+          formatter: function (value: number) {
+            return value.toFixed(2);
+          },
+        },
+      },
+      tooltip: {
+        x: {
+          format: "dd MMM yyyy",
+        },
+        followCursor: true,
+        enabled: true,
       },
       stroke: {
         curve: "smooth",
@@ -133,8 +132,8 @@ export class HomeComponent implements OnInit {
       },
       dataLabels: {
         enabled: true,
-        formatter : function(value : number) {
-          return value.toFixed(2)
+        formatter: function (value: number) {
+          return value.toFixed(2);
         },
       },
     };
@@ -143,36 +142,36 @@ export class HomeComponent implements OnInit {
       chart: {
         height: 400,
         type: "area",
-        toolbar : {
-          show : false
+        toolbar: {
+          show: false,
         },
       },
       series: [],
       xaxis: {
-        type :'datetime',
+        type: "datetime",
         labels: {
           format: "MMM yyyy",
         },
-        tooltip : {
-          enabled : true
+        tooltip: {
+          enabled: true,
         },
       },
       yaxis: {
-        tooltip : {
-          enabled : true
+        tooltip: {
+          enabled: true,
         },
-        tickAmount : 8,
-        labels : {
-          formatter : function (value : number) {
-            return value.toFixed(2)
-          }
-        }
+        tickAmount: 8,
+        labels: {
+          formatter: function (value: number) {
+            return value.toFixed(2);
+          },
+        },
       },
       dataLabels: {
         enabled: true,
-        formatter : function (value : number) {
-          return value.toFixed(2)
-        }
+        formatter: function (value: number) {
+          return value.toFixed(2);
+        },
       },
       stroke: {
         curve: "smooth",
@@ -225,7 +224,8 @@ export class HomeComponent implements OnInit {
           (data) => {
             this.fundingCurveTradeDate = data.body[0].TradeDate;
             let criteria = new FundingCurveSearchCriteria();
-            criteria.tradeDateStart = criteria.tradeDateEnd = this.fundingCurveTradeDate;
+            criteria.tradeDateStart = criteria.tradeDateEnd =
+              this.fundingCurveTradeDate;
             this._fcServiceEUR.Search(criteria).subscribe((res) => {
               res.body.forEach((element) => {
                 this.rateData.push({
@@ -263,7 +263,8 @@ export class HomeComponent implements OnInit {
           (data) => {
             this.fundingCurveTradeDate = data.body[0].TradeDate;
             let criteria = new FundingCurveSearchCriteria();
-            criteria.tradeDateStart = criteria.tradeDateEnd = this.fundingCurveTradeDate;
+            criteria.tradeDateStart = criteria.tradeDateEnd =
+              this.fundingCurveTradeDate;
             this._fcServiceUSD.Search(criteria).subscribe((res) => {
               res.body.forEach((element) => {
                 this.rateData.push({
@@ -280,7 +281,7 @@ export class HomeComponent implements OnInit {
                   name: "Rate",
                   data: this.rateData,
                 },
-               /*  {
+                /*  {
                   name: "Discount Factor",
                   data: this.discountFactorData,
                 }, */

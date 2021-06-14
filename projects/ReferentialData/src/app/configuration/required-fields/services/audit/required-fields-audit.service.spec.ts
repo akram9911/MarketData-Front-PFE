@@ -1,12 +1,14 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { RequiredFieldsAuditService } from './required-fields-audit.service';
+import { RequiredFieldsAuditService } from "./required-fields-audit.service";
 
-describe('RequiredFieldsAuditService', () => {
+describe("RequiredFieldsAuditService", () => {
   beforeEach(() => TestBed.configureTestingModule({}));
 
-  it('should be created', () => {
-    const service: RequiredFieldsAuditService = TestBed.get(RequiredFieldsAuditService);
+  it("should be created", () => {
+    const service: RequiredFieldsAuditService = TestBed.get(
+      RequiredFieldsAuditService
+    );
     expect(service).toBeTruthy();
   });
 });

@@ -1,93 +1,83 @@
 import {
   ReferenceDate,
   IrregularCoupon,
-  CouponMethod
+  CouponMethod,
 } from "../../common/enums/common-eums.enum";
 import { Bond } from "./bond.model";
 import { DefaultValuesService } from "../../configuration/default-values/services/default-values.service";
-import { IModel, IModel2 } from 'src/app/core/models/model';
+import { IModel, IModel2 } from "src/app/core/models/model";
 
-export class BondDto implements IModel{
-
+export class BondDto implements IModel {
   //General Step
   Isin: string = null;
   AssetClassID: number = null;
-  BondSubClassID: number= null;
-  FpctActif: string= null;
-  Name: string= null;
-  IssuerID: number= null;
-  CurrencyID: number= null;
-  SectorID: number= null;
-  FormID: number= null;
-  Quotation: boolean= null;
-  ExchangeID: number= null;
-  SeniorityID: number= null;
-  Guaranty: boolean= null;
-  GuarantorID: number= null;
-  Collateral: string= null;
-  CentralizingAgentID: number= null;
-  IsDematerialized: boolean= null;
+  BondSubClassID: number = null;
+  FpctActif: string = null;
+  Name: string = null;
+  IssuerID: number = null;
+  CurrencyID: number = null;
+  SectorID: number = null;
+  FormID: number = null;
+  Quotation: boolean = null;
+  ExchangeID: number = null;
+  SeniorityID: number = null;
+  Guaranty: boolean = null;
+  GuarantorID: number = null;
+  Collateral: string = null;
+  CentralizingAgentID: number = null;
+  IsDematerialized: boolean = null;
 
   //Emisison Step
   IssueDate: string;
   MaturityDate: string;
-  IsPerpetual: boolean= null;
-  FaceValue: number= null;
-  IssuedAmmount: number= null;
-  IssuedQuantity: number= null;
-  SpreadAtIssueDate: number= null;
-  IssuePrice: number= null;
-  CountryID: number= null;
+  IsPerpetual: boolean = null;
+  FaceValue: number = null;
+  IssuedAmmount: number = null;
+  IssuedQuantity: number = null;
+  SpreadAtIssueDate: number = null;
+  IssuePrice: number = null;
+  CountryID: number = null;
 
   //Coupon Step
-  CouponFrequencyID: number= null;
-  CouponRate: number= null;
-  IsFloating: boolean= null;
-  InterestAdjustment: boolean= null;
-  ReferenceDate: string= null; // Enum
-  IrregularCoupon: string= null; // Enum
+  CouponFrequencyID: number = null;
+  CouponRate: number = null;
+  IsFloating: boolean = null;
+  InterestAdjustment: boolean = null;
+  ReferenceDate: string = null; // Enum
+  IrregularCoupon: string = null; // Enum
   InterestStartDate: string;
-  CouponMethod: string= null; //Enum
-  AmortizationModeID: number= null;
-  AmortizationFrequencyID: number= null;
+  CouponMethod: string = null; //Enum
+  AmortizationModeID: number = null;
+  AmortizationFrequencyID: number = null;
   FirstRedemptionDate: string;
 
   //Conventions Step
-  CalendarID: number= null;
-  MaturityDateRollingID: number= null;
-  DayCountID: number= null;
-  DateRollingID: number= null;
-  AccruedDayCountID: number= null;
-  CouponRounding: number= null;
-  AccruedRounding: number= null;
-  AmortizationRounding: number= null;
-  PriceRounding: number= null;
-  HasExDividend: boolean= null;
-  NumberExDvdDays: number= null;
-  TypeOfExDvdDaysID: number= null;
-  PaymentLag: number= null;
-  TypeOfPaymentLagDaysID: number= null;
+  CalendarID: number = null;
+  MaturityDateRollingID: number = null;
+  DayCountID: number = null;
+  DateRollingID: number = null;
+  AccruedDayCountID: number = null;
+  CouponRounding: number = null;
+  AccruedRounding: number = null;
+  AmortizationRounding: number = null;
+  PriceRounding: number = null;
+  HasExDividend: boolean = null;
+  NumberExDvdDays: number = null;
+  TypeOfExDvdDaysID: number = null;
+  PaymentLag: number = null;
+  TypeOfPaymentLagDaysID: number = null;
 
   //Optionnalité Step
-  IsCallable: boolean= null;
-  IsPuttable: boolean= null;
+  IsCallable: boolean = null;
+  IsPuttable: boolean = null;
 
   //Convetibilité Step
-  IsConvertible: boolean= null;
-  IsValid: boolean= false;
+  IsConvertible: boolean = null;
+  IsValid: boolean = false;
 
   public constructor(init?: Partial<BondDto | Bond>) {
-
     Object.assign(this, init);
   }
-
-
-
-
-
-
-
-
 }
 
 export const BondDtoDefaultValues = new Map<string, any>([
@@ -141,5 +131,5 @@ export const BondDtoDefaultValues = new Map<string, any>([
   ["NumberExDvdDays", 0],
   ["TypeOfExDvdDaysID", ""],
   ["PaymentLag", 0],
-  ["TypeOfPaymentLagDaysID", ""]
+  ["TypeOfPaymentLagDaysID", ""],
 ]);

@@ -9,7 +9,7 @@ import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { HomeComponent } from "./home/home.component";
 import { CoreModule } from "src/app/core/core.module";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { SidebarComponent } from "./sidebar/sidebar.component";
 import { ClientDocumentationComponent } from "./client-documentation/client-documentation.component";
 import { AddComponent as ClientDocAddComponent } from "./client-documentation/dialogs/add/add.component";
@@ -26,18 +26,18 @@ import { DeleteComponent as TagDeleteComponent } from "./documentation-tags/dial
 import { AuditComponent as TagAuditComponent } from "./documentation-tags/dialogs/audit/audit.component";
 import { DetailsComponent } from "./client-documentation/dialogs/details/details.component";
 import { MathJaxModule } from "src/app/modules/math-jax/math-jax.module";
-import { DocumentationSummaryComponent } from './client-documentation/components/documentation-summary/documentation-summary.component';
-import { EditComponent as DocumentEditComponent } from './client-documentation/dialogs/edit/edit.component';
-import { DeleteComponent as DocumentDeleteComponent } from './client-documentation/dialogs/delete/delete.component';
-import { DndDirective } from './client-documentation/directives/dnd.directive';
-import { ProgressComponent } from './client-documentation/components/progress/progress.component';
+import { DocumentationSummaryComponent } from "./client-documentation/components/documentation-summary/documentation-summary.component";
+import { EditComponent as DocumentEditComponent } from "./client-documentation/dialogs/edit/edit.component";
+import { DeleteComponent as DocumentDeleteComponent } from "./client-documentation/dialogs/delete/delete.component";
+import { DndDirective } from "./client-documentation/directives/dnd.directive";
+import { ProgressComponent } from "./client-documentation/components/progress/progress.component";
 import { AddComponent as VersionAddComponent } from "./documentation-version/dialogs/add/add.component";
 import { EditComponent as VersionEditComponent } from "./documentation-version/dialogs/edit/edit.component";
 import { DeleteComponent as VersionDeleteComponent } from "./documentation-version/dialogs/delete/delete.component";
 import { AuditComponent as VersionAuditComponent } from "./documentation-version/dialogs/audit/audit.component";
-import { DocumentationVersionComponent } from './documentation-version/documentation-version.component';
-import { AuditComponent as DocumentAuditComponenet} from './client-documentation/dialogs/audit/audit.component';
-import { DeleteAttachmentComponent } from './client-documentation/dialogs/delete-attachment/delete-attachment.component';
+import { DocumentationVersionComponent } from "./documentation-version/documentation-version.component";
+import { AuditComponent as DocumentAuditComponenet } from "./client-documentation/dialogs/audit/audit.component";
+import { DeleteAttachmentComponent } from "./client-documentation/dialogs/delete-attachment/delete-attachment.component";
 
 @NgModule({
   declarations: [
@@ -95,7 +95,7 @@ import { DeleteAttachmentComponent } from './client-documentation/dialogs/delete
     TagAuditComponent,
     DocumentEditComponent,
     DocumentDeleteComponent,
-    DocumentAuditComponenet
+    DocumentAuditComponenet,
   ],
 })
 export class AppModule {}

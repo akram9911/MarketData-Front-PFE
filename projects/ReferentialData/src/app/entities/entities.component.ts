@@ -1,8 +1,9 @@
 import { Component } from "@angular/core";
 import * as Titles from "../../../../../src/app/core/common/strings";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';import { EntityService } from "./services/entity.service";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
+import { EntityService } from "./services/entity.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DetailsComponent } from "./dialogs/details/details.component";

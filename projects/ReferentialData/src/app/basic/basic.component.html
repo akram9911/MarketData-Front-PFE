@@ -1,9 +1,9 @@
 <div>
   <mat-progress-bar
-  mode="indeterminate"
-  color="primary"
-  *ngIf="isLoadingResults"
-></mat-progress-bar>
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
   <mat-toolbar class="head-banner-controls">
     <h3>{{ title }}</h3>
     <span class="spacer"></span>
@@ -21,20 +21,14 @@
     </button>
     &nbsp;
     <button
-    mat-fab
-    class="add-button"
-    matTooltip="Refresh"
-    (click)="pagination(null)"
-  >
-    <mat-icon>refresh</mat-icon>
-  </button>&nbsp;
-    <button
       mat-fab
       class="add-button"
-      matTooltip="Export"
-      (click)="Export()"
+      matTooltip="Refresh"
+      (click)="pagination(null)"
     >
-
+      <mat-icon>refresh</mat-icon></button
+    >&nbsp;
+    <button mat-fab class="add-button" matTooltip="Export" (click)="Export()">
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
@@ -167,7 +161,9 @@
           </button>
         </mat-cell>
       </ng-container>
-      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
 
       <mat-row
         *matRowDef="let row; columns: displayedColumns"
@@ -190,5 +186,4 @@
       showFirstLastButtons
     ></mat-paginator>
   </div>
-
 </div>

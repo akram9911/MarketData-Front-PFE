@@ -24,8 +24,8 @@ import {
 } from "../common/basic.service";
 import { FormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
-import { MatDialog } from '@angular/material/dialog';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { PageEvent } from "@angular/material/paginator";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import {
   ExportDialogComponent,
@@ -197,10 +197,11 @@ export class BondsComponent extends BasicCRUDComponent {
       .subscribe((res) => {
         this.counterParties = res;
         this.filteredCounterparties = of(this.counterParties);
-        this.filteredCounterparties = this.searchCounterpartyControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterCounterparties(value))
-        );
+        this.filteredCounterparties =
+          this.searchCounterpartyControl.valueChanges.pipe(
+            startWith(""),
+            map((value) => this._filterCounterparties(value))
+          );
       });
   }
 

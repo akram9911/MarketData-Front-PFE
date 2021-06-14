@@ -11,9 +11,13 @@ import { EnvService } from "src/app/core/services/settings/env.service";
   providedIn: "root",
 })
 export class DataService extends ApiService<any> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('referential');
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("referential");
   }
 
   Upload(workSheetName: number, allowUpdate: boolean, files): Observable<any> {
@@ -24,7 +28,7 @@ export class DataService extends ApiService<any> {
     return super.uploadFiles(
       `/Data/Upload?workSheetName=${workSheetName}&allowUpdate=${allowUpdate}`,
       formData,
-      {reportProgress: true, observe: "events"}
+      { reportProgress: true, observe: "events" }
     );
   }
 
@@ -33,7 +37,6 @@ export class DataService extends ApiService<any> {
     allowUpdate: boolean,
     files
   ): Observable<any> {
-
     const formData: FormData = new FormData();
     for (let i = 0; i < files.length; i++) {
       formData.append(i.toString(), files[i], files[i].name);
@@ -41,7 +44,7 @@ export class DataService extends ApiService<any> {
     return super.uploadFiles(
       `/Data/UploadCommon?commonWorkSheetName=${commonWorkSheetName}&allowUpdate=${allowUpdate}`,
       formData,
-      {reportProgress: true, observe: "events"}
+      { reportProgress: true, observe: "events" }
     );
   }
 }

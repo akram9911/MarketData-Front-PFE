@@ -1,9 +1,9 @@
-import { IModel } from 'src/app/core/models/model';
+import { IModel } from "src/app/core/models/model";
 
 export class TicketType implements IModel {
-    ID: number;
-    RowVersion: number;
-    CreatedOn: Date;
-    Name: string;
-    DisplayName: string;
+  ID: number;
+  RowVersion: number;
+  CreatedOn: Date;
+  Name: string;
+  DisplayName: string;
 }

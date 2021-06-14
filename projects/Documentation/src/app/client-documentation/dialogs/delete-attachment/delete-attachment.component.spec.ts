@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { DeleteAttachmentComponent } from './delete-attachment.component';
+import { DeleteAttachmentComponent } from "./delete-attachment.component";
 
-describe('DeleteAttachmentComponent', () => {
+describe("DeleteAttachmentComponent", () => {
   let component: DeleteAttachmentComponent;
   let fixture: ComponentFixture<DeleteAttachmentComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ DeleteAttachmentComponent ]
-    })
-    .compileComponents();
+      declarations: [DeleteAttachmentComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('DeleteAttachmentComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

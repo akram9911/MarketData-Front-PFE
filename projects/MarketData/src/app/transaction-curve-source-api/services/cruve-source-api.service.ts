@@ -1,20 +1,23 @@
-import { Injectable } from '@angular/core';
-import { ApiService } from 'src/app/core/services/api.service';
-import { TransactionCurveSourceApi } from '../models/curve-source-api.model';
-import * as Routes from '../../helpers/routes'
-import { HttpClient, HttpResponse } from '@angular/common/http';
-import { DatePipe } from '@angular/common';
-import { environment } from 'src/environments/environment';
-import { Observable } from 'rxjs';
+import { Injectable } from "@angular/core";
+import { ApiService } from "src/app/core/services/api.service";
+import { TransactionCurveSourceApi } from "../models/curve-source-api.model";
+import * as Routes from "../../helpers/routes";
+import { HttpClient, HttpResponse } from "@angular/common/http";
+import { DatePipe } from "@angular/common";
+import { environment } from "src/environments/environment";
+import { Observable } from "rxjs";
 import { EnvService } from "src/app/core/services/settings/env.service";
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
-export class CruveSourceApiService extends ApiService<TransactionCurveSourceApi>{
-
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('marketdata');
+export class CruveSourceApiService extends ApiService<TransactionCurveSourceApi> {
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("marketdata");
   }
 
   public GetPagedList(
@@ -22,7 +25,11 @@ export class CruveSourceApiService extends ApiService<TransactionCurveSourceApi>
     pageSize: number
   ): Observable<HttpResponse<TransactionCurveSourceApi[]>> {
     return super.getPagedList(
-      Routes.api_curve_source_api_prefix + "?pageNo=" + pageNo + "&pageSize=" + pageSize
+      Routes.api_curve_source_api_prefix +
+        "?pageNo=" +
+        pageNo +
+        "&pageSize=" +
+        pageSize
     );
   }
 
@@ -31,14 +38,21 @@ export class CruveSourceApiService extends ApiService<TransactionCurveSourceApi>
   }
 
   public GetAll(): Observable<TransactionCurveSourceApi[]> {
-    return super.getAnyList<TransactionCurveSourceApi>(Routes.api_curve_source_api_prefix);
+    return super.getAnyList<TransactionCurveSourceApi>(
+      Routes.api_curve_source_api_prefix
+    );
   }
 
-  public Add(model: TransactionCurveSourceApi): Observable<TransactionCurveSourceApi> {
+  public Add(
+    model: TransactionCurveSourceApi
+  ): Observable<TransactionCurveSourceApi> {
     return super.post(Routes.api_curve_source_api_prefix, model);
   }
 
-  public Edit(dssId: number, model: TransactionCurveSourceApi): Observable<any> {
+  public Edit(
+    dssId: number,
+    model: TransactionCurveSourceApi
+  ): Observable<any> {
     return super.put(Routes.api_curve_source_api_prefix + dssId, model);
   }
 

@@ -1,6 +1,6 @@
-import { IModel } from 'src/app/core/models/model';
+import { IModel } from "src/app/core/models/model";
 
-export class TransactionCurve implements IModel{
+export class TransactionCurve implements IModel {
   ID: number;
   RowVersion: number;
   CreatedOn: Date;

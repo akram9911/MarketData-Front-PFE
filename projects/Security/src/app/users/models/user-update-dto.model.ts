@@ -1,4 +1,4 @@
-import { ApplicationType } from './user.model';
+import { ApplicationType } from "./user.model";
 
 export class UserUpdateDto {
   Active: boolean;

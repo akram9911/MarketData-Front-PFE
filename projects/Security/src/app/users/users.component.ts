@@ -1,20 +1,20 @@
-import { Component, OnInit } from '@angular/core';
-import { User, ApplicationTypeMap } from './models/user.model';
-import { UserService } from './services/user.service';
-import { Title } from '@angular/platform-browser';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { AddinsComponent } from './dialogs/addins/addins.component';
-import { ClaimsManagementComponent } from './dialogs/claims-management/claims-management.component';
-import { AddComponent } from './dialogs/add/add.component';
-import { DeleteComponent } from './dialogs/delete/delete.component';
-import { EditComponent } from './dialogs/edit/edit.component';
-import { MatDialog } from '@angular/material/dialog';
-import { MatTableDataSource } from '@angular/material/table';
+import { Component, OnInit } from "@angular/core";
+import { User, ApplicationTypeMap } from "./models/user.model";
+import { UserService } from "./services/user.service";
+import { Title } from "@angular/platform-browser";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { AddinsComponent } from "./dialogs/addins/addins.component";
+import { ClaimsManagementComponent } from "./dialogs/claims-management/claims-management.component";
+import { AddComponent } from "./dialogs/add/add.component";
+import { DeleteComponent } from "./dialogs/delete/delete.component";
+import { EditComponent } from "./dialogs/edit/edit.component";
+import { MatDialog } from "@angular/material/dialog";
+import { MatTableDataSource } from "@angular/material/table";
 
 @Component({
-  selector: 'app-users',
-  templateUrl: './users.component.html',
-  styleUrls: ['./users.component.scss']
+  selector: "app-users",
+  templateUrl: "./users.component.html",
+  styleUrls: ["./users.component.scss"],
 })
 export class UsersComponent implements OnInit {
   //Data Table Props
@@ -28,7 +28,7 @@ export class UsersComponent implements OnInit {
     "LastName",
     "Email",
     "ApplicationType",
-    "Operations"
+    "Operations",
   ];
 
   expanded: boolean = false;
@@ -39,24 +39,23 @@ export class UsersComponent implements OnInit {
     private _userService: UserService,
     private titleService: Title,
     private dialog: MatDialog,
-    private _sss :SidebarStateService
+    private _sss: SidebarStateService
   ) {}
 
   ngOnInit() {
-    this._sss.setIsNavDisabled(false)
+    this._sss.setIsNavDisabled(false);
     this.titleService.setTitle("CDG Capital - Users");
     this.getAll();
   }
 
   getAll() {
-
     this._userService.GetAll().subscribe(
-      response => {
+      (response) => {
         this.isEmptyResults = false;
         this.listData = new MatTableDataSource(response);
         this.isLoadingResults = false;
       },
-      err => {
+      (err) => {
         this.listData.data = [];
         this.isEmptyResults = true;
         this.isLoadingResults = false;
@@ -65,24 +64,24 @@ export class UsersComponent implements OnInit {
     return event;
   }
 
-
   applyFilter(filterValue) {
     this.listData.filter = filterValue.trim().toLowerCase();
   }
 
   Addins(element: User) {
-     const dialogRef = this.dialog.open(AddinsComponent, {
-       data: {
-         element: element
-       },
-       width: "70%",height : "80%"
-     });
+    const dialogRef = this.dialog.open(AddinsComponent, {
+      data: {
+        element: element,
+      },
+      width: "70%",
+      height: "80%",
+    });
 
-     dialogRef.afterClosed().subscribe(result => {
-       if (result === 1) {
-         this.getAll();
-       }
-     });
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result === 1) {
+        this.getAll();
+      }
+    });
   }
 
   Audit(element: User) {
@@ -92,7 +91,6 @@ export class UsersComponent implements OnInit {
     //   },
     //   width: "80%"
     // });
-
     // dialogRef.afterClosed().subscribe(result => {
     //   if (result === 1) {
     //     this.getPagedList(null);
@@ -104,12 +102,13 @@ export class UsersComponent implements OnInit {
   Edit(element: User) {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
-        element: element
+        element: element,
       },
-      width: "70%",height : "80%"
+      width: "70%",
+      height: "80%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getAll();
       }
@@ -119,12 +118,12 @@ export class UsersComponent implements OnInit {
   Delete(element: User) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element
+        element: element,
       },
-      width: "40%"
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getAll();
       }
@@ -133,29 +132,29 @@ export class UsersComponent implements OnInit {
 
   Add() {
     const dialogRef = this.dialog.open(AddComponent, {
-      width: "70%"
+      width: "70%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getAll();
       }
     });
   }
 
-  Claims(element : User){
+  Claims(element: User) {
     const dialogRef = this.dialog.open(ClaimsManagementComponent, {
       data: {
-        element: element
+        element: element,
       },
-      width: "70%",height : "80%"
+      width: "70%",
+      height: "80%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getAll();
       }
     });
   }
-
 }

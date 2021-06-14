@@ -21,7 +21,7 @@
 }
 .bid-price {
   text-align: left;
-  span{
+  span {
     margin-right: 15px;
   }
 }
@@ -50,23 +50,20 @@
   color: green;
 }
 
-.kpi-spinner{
+.kpi-spinner {
   width: fit-content;
   margin: auto;
-  p{
+  p {
     margin-top: 10px;
     font-size: 11px;
   }
-  .mat-progress-spinner{
+  .mat-progress-spinner {
     margin: auto;
   }
 }
 
-
-
-::ng-deep{
-  .mat-card-header-text{
+::ng-deep {
+  .mat-card-header-text {
     margin: 0 !important;
-
   }
 }

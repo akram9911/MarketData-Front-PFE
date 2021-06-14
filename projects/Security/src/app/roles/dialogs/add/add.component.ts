@@ -1,40 +1,40 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { RoleService } from '../../services/role.service';
-import { Role } from '../../models/role.model';
+import { Component, OnInit, Inject } from "@angular/core";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { RoleService } from "../../services/role.service";
+import { Role } from "../../models/role.model";
 
 @Component({
-  selector: 'app-add',
-  templateUrl: './add.component.html',
-  styleUrls: ['./add.component.scss']
+  selector: "app-add",
+  templateUrl: "./add.component.html",
+  styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
+  role: Role;
+  errors;
 
-  role : Role
-  errors
-
-  constructor(public dialogRef: MatDialogRef<AddComponent>,
+  constructor(
+    public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private _roleService: RoleService,
-    ) { }
+    private _roleService: RoleService
+  ) {}
 
   ngOnInit() {
-    this.role = new Role()
+    this.role = new Role();
   }
 
-  submit(){
-    this._roleService.Add({Name : this.role.Name}).subscribe(res => {
-      this.dialogRef.close(1);
-    },
-    err => {
-      this.errors = err;
-      console.log(this.errors.ShortName.length > 0 )
-    })
+  submit() {
+    this._roleService.Add({ Name: this.role.Name }).subscribe(
+      (res) => {
+        this.dialogRef.close(1);
+      },
+      (err) => {
+        this.errors = err;
+        console.log(this.errors.ShortName.length > 0);
+      }
+    );
   }
 
-
-  onNoClick(){
+  onNoClick() {
     this.dialogRef.close();
   }
-
 }

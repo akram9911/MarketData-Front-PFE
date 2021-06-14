@@ -1,18 +1,17 @@
-import { Injectable } from '@angular/core';
-import { extend } from 'webdriver-js-extender';
-import { ApiAuditService } from 'src/app/core/services/api-audit.service';
-import { DefaultValueAudit } from '../../models/audit/default-value-audit.model';
-import { HttpClient } from '@angular/common/http';
-import { environment } from 'src/environments/environment';
-import { Observable } from 'rxjs';
-import * as CommonRoutes from 'src/app/core/common/routes'
-import * as Routes from '../../../../common/routes'
+import { Injectable } from "@angular/core";
+import { extend } from "webdriver-js-extender";
+import { ApiAuditService } from "src/app/core/services/api-audit.service";
+import { DefaultValueAudit } from "../../models/audit/default-value-audit.model";
+import { HttpClient } from "@angular/common/http";
+import { environment } from "src/environments/environment";
+import { Observable } from "rxjs";
+import * as CommonRoutes from "src/app/core/common/routes";
+import * as Routes from "../../../../common/routes";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class DefaultValueAuditService extends ApiAuditService<DefaultValueAudit> {
-
   constructor(protected http: HttpClient) {
     super(http);
     this.api_url = environment.REFERENTIAL_API_URL;
@@ -32,7 +31,11 @@ export class DefaultValueAuditService extends ApiAuditService<DefaultValueAudit>
 
   public Restore(Id: number, auditId: number): Observable<any> {
     return super.put(
-      Routes.api_default_values_prefix + CommonRoutes.api_audit_suffix + Id + "/" + auditId
+      Routes.api_default_values_prefix +
+        CommonRoutes.api_audit_suffix +
+        Id +
+        "/" +
+        auditId
     );
   }
 }

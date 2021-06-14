@@ -3,15 +3,15 @@ import { DealsJob } from "../../models/deals-job.model";
 import { DealsJobHistory } from "../../models/deals-job-history.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { DealsJobHistoryService } from "../../services/deals-job-history.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator, PageEvent } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
 
 @Component({
   selector: "app-history",
   templateUrl: "./history.component.html",
-  styleUrls: ["./history.component.scss"]
+  styleUrls: ["./history.component.scss"],
 })
 export class HistoryComponent implements OnInit {
   selectedJob: DealsJob;
@@ -31,7 +31,7 @@ export class HistoryComponent implements OnInit {
     "StartDate",
     "EndDate",
     "PeriodMinutes",
-    "Exception"
+    "Exception",
   ];
   listData: MatTableDataSource<DealsJobHistory>;
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
@@ -65,7 +65,7 @@ export class HistoryComponent implements OnInit {
     this._jobHistoryService
       .GetPagedList(this.pageIndex(), this.pageSize, this.selectedJob.ID)
       .subscribe(
-        response => {
+        (response) => {
           this.isEmptyResults = false;
           this.listData.data = response.body;
           this.data = response;
@@ -73,7 +73,7 @@ export class HistoryComponent implements OnInit {
           this.isLoadingResults = false;
           this.updateLength();
         },
-        err => {
+        (err) => {
           this.listData.data = [];
           this.data = [];
           this.isEmptyResults = true;
@@ -90,7 +90,7 @@ export class HistoryComponent implements OnInit {
   private updateLength() {
     this._jobHistoryService
       .GetPagedList(1, 9999999, this.selectedJob.ID)
-      .subscribe(data => {
+      .subscribe((data) => {
         this.length = data.body.length;
       });
   }

@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { InterbankComponent } from './interbank.component';
+import { InterbankComponent } from "./interbank.component";
 
-describe('InterbankComponent', () => {
+describe("InterbankComponent", () => {
   let component: InterbankComponent;
   let fixture: ComponentFixture<InterbankComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ InterbankComponent ]
-    })
-    .compileComponents();
+      declarations: [InterbankComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('InterbankComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

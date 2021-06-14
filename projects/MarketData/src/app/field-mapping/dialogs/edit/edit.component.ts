@@ -2,17 +2,17 @@ import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import {
   FieldTypeMap,
-  ExtractionTemplateMap
+  ExtractionTemplateMap,
 } from "../../../common/enums.enum";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { FieldMappingService } from "../../services/field-mapping.service";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
-import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-edit",
   templateUrl: "./edit.component.html",
-  styleUrls: ["./edit.component.scss"]
+  styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
   _editForm: FormGroup;
@@ -35,34 +35,34 @@ export class EditComponent implements OnInit {
       FiledName: ["", [Validators.required, ServerValidation]],
       FieldType: ["", [Validators.required, ServerValidation]],
       ExtractionTemplate: ["", [Validators.required, ServerValidation]],
-      IsActive: [false, [Validators.required, ServerValidation]]
+      IsActive: [false, [Validators.required, ServerValidation]],
     });
 
     this._dssService.GetById(this.data.element.ID).subscribe(
-      res => {
+      (res) => {
         this._editForm.patchValue({
           DssDescription: res.DssDescription,
           FiledName: res.FiledName,
           FieldType: res.FieldType,
           ExtractionTemplate: res.ExtractionTemplate,
-          IsActive: res.IsActive
+          IsActive: res.IsActive,
         });
       },
-      err => {
-        this.errors = err
+      (err) => {
+        this.errors = err;
       }
     );
   }
 
   submit() {
-    this._dssService.Edit(this.data.element.ID,this._editForm.value).subscribe(
-      res => {
+    this._dssService.Edit(this.data.element.ID, this._editForm.value).subscribe(
+      (res) => {
         this.dialogRef.close({
-          status : DialogResponseStatus.Success,
-          message : "Element restoré avec succès"
+          status: DialogResponseStatus.Success,
+          message: "Element restoré avec succès",
         });
       },
-      err => {
+      (err) => {
         this.errors = err;
         this.matchErrorsWithFormControls();
       }
@@ -70,9 +70,9 @@ export class EditComponent implements OnInit {
   }
 
   matchErrorsWithFormControls() {
-    Object.keys(this.errors).map(key => {
+    Object.keys(this.errors).map((key) => {
       this._editForm.controls[key].setErrors({
-        ServerValidation: true
+        ServerValidation: true,
       });
     });
   }

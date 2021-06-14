@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { FundingCurveMADService } from "../../services/fundingcurve-mad.service";
 import { FundingCurveEURService } from "../../services/fundingcurve-eur.service";
 import { FundingCurveUSDService } from "../../services/fundingcurve-usd.service";
@@ -12,14 +12,14 @@ import {
   FundingCurveUSD,
   FundingCurveGBP,
   FundingCurveJPY,
-  FundingCurveAED
+  FundingCurveAED,
 } from "../../models/fundingcurve";
 import { Currency, CurrencyMap } from "../../../common/enums/currency.enum";
 
 @Component({
   selector: "app-add",
   templateUrl: "./add.component.html",
-  styleUrls: ["./add.component.scss"]
+  styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
   _fundingCurveService;
@@ -76,10 +76,10 @@ export class AddComponent implements OnInit {
 
   submit() {
     this._fundingCurveService.Add(this.fc).subscribe(
-      res => {
+      (res) => {
         this.dialogRef.close(1);
       },
-      err => {
+      (err) => {
         this.dialogRef.close(0);
       }
     );

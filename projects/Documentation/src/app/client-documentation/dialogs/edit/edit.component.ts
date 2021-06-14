@@ -28,29 +28,36 @@ import {
   GroupedDocument,
 } from "../../services/document.service";
 import { DocumentDto } from "../../models/document-dto.model";
-import { DialogResponseStatus, DialogResponse } from "src/app/core/ui/models/dialog-response.model";
+import {
+  DialogResponseStatus,
+  DialogResponse,
+} from "src/app/core/ui/models/dialog-response.model";
 import { Document } from "../../models/document.model";
 import { FlatTreeControl } from "@angular/cdk/tree";
 import { DocumentNode } from "../add/add.component";
-import { VersionService } from '../../../documentation-version/service/version.service';
-import { Version } from '../../../documentation-version/models/version.model';
-import { DocumentContent } from '../../models/document-content.model';
-import { DocumentContentDto } from '../../models/document-content-dto.model';
-import { Title } from '@angular/platform-browser';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { AddComponent as CategoryAddComponent } from '../../../documentation-categories/dialogs/add/add.component';
+import { VersionService } from "../../../documentation-version/service/version.service";
+import { Version } from "../../../documentation-version/models/version.model";
+import { DocumentContent } from "../../models/document-content.model";
+import { DocumentContentDto } from "../../models/document-content-dto.model";
+import { Title } from "@angular/platform-browser";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { AddComponent as CategoryAddComponent } from "../../../documentation-categories/dialogs/add/add.component";
 import { AddComponent as VersionAddComponent } from "../../../documentation-version/dialogs/add/add.component";
-import { DeleteAttachmentComponent } from '../../../client-documentation/dialogs/delete-attachment/delete-attachment.component';
-import {
-  saveAs as importedSaveAs
-} from "file-saver";
-import { AttachmentService } from '../../services/attachment.service';
-import { Resources } from '../../../helpers/resources';
+import { DeleteAttachmentComponent } from "../../../client-documentation/dialogs/delete-attachment/delete-attachment.component";
+import { saveAs as importedSaveAs } from "file-saver";
+import { AttachmentService } from "../../services/attachment.service";
+import { Resources } from "../../../helpers/resources";
 import { ActivatedRoute, Router } from "@angular/router";
-import { MatAutocomplete, MatAutocompleteSelectedEvent } from "@angular/material/autocomplete";
+import {
+  MatAutocomplete,
+  MatAutocompleteSelectedEvent,
+} from "@angular/material/autocomplete";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { MatDialog } from "@angular/material/dialog";
-import { MatTreeFlatDataSource, MatTreeFlattener } from "@angular/material/tree";
+import {
+  MatTreeFlatDataSource,
+  MatTreeFlattener,
+} from "@angular/material/tree";
 import { MatChipInputEvent } from "@angular/material/chips";
 
 declare let tinymce: any;
@@ -110,10 +117,10 @@ export class EditComponent implements OnInit {
     private _title: Title,
     private attachmentService: AttachmentService,
     private route: ActivatedRoute,
-    private router: Router,
+    private router: Router
   ) {
-    this.sub = this.route.params.subscribe(params => {
-      this.id = +params['id'];
+    this.sub = this.route.params.subscribe((params) => {
+      this.id = +params["id"];
     });
     // super(dialog, _sss, _title, _snackBar);
   }
@@ -142,7 +149,6 @@ export class EditComponent implements OnInit {
   hasChild = (_: number, node: DocumentNode) => node.expandable;
 
   ngOnInit() {
-
     this.initTinyEditor();
     this.initForm();
     this.fillLists();
@@ -165,9 +171,9 @@ export class EditComponent implements OnInit {
         "help wordcount",
       ],
       powerpaste_allow_local_images: true,
-      powerpaste_word_import: 'prompt',
-      powerpaste_html_import: 'prompt',
-      toolbar1:"export | fullscreen",
+      powerpaste_word_import: "prompt",
+      powerpaste_html_import: "prompt",
+      toolbar1: "export | fullscreen",
       toolbar2:
         "undo redo | formatselect | bold italic | \
         forecolor backcolor | \
@@ -238,20 +244,25 @@ export class EditComponent implements OnInit {
       (res) => {
         this.selectedDocument = res;
         this.editForm.patchValue({
-          title: this.selectedDocument.DocumentContents.find(p => p.DocumentID === documentId && p.IsActiveContent).Title,
+          title: this.selectedDocument.DocumentContents.find(
+            (p) => p.DocumentID === documentId && p.IsActiveContent
+          ).Title,
           CategoryId: res.CategoryID,
           isDraft: res.IsDraft,
           parentId: res.ParentID,
-          VersionId: this.selectedDocument.DocumentContents.find(p => p.DocumentID === documentId && p.IsActiveContent).VersionID,
-          content: this.selectedDocument.DocumentContents.find(p => p.DocumentID === documentId && p.IsActiveContent).Content
-
+          VersionId: this.selectedDocument.DocumentContents.find(
+            (p) => p.DocumentID === documentId && p.IsActiveContent
+          ).VersionID,
+          content: this.selectedDocument.DocumentContents.find(
+            (p) => p.DocumentID === documentId && p.IsActiveContent
+          ).Content,
         });
         this._documentService
           .GetBy(
             documentId,
-            this.selectedDocument
-              .DocumentContents
-              .find(p => p.DocumentID === documentId && p.IsActiveContent).VersionID
+            this.selectedDocument.DocumentContents.find(
+              (p) => p.DocumentID === documentId && p.IsActiveContent
+            ).VersionID
           )
           .subscribe((result) => {
             this.allAttachments = result.Attachments;
@@ -264,11 +275,12 @@ export class EditComponent implements OnInit {
 
     this._documentService.GetByDocumentId(documentId).subscribe(
       (resultContent) => {
-        this.tags = resultContent.find(t => t.DocumentID === documentId).Tags;
+        this.tags = resultContent.find((t) => t.DocumentID === documentId).Tags;
       },
       (err) => {
         console.log(err);
-      });
+      }
+    );
   }
 
   private _filter(value: string): Tag[] {
@@ -323,15 +335,14 @@ export class EditComponent implements OnInit {
         }
       );
 
-    this._documentService
-      .GetByDocumentId(this.id)
-      .subscribe(
-        (result) => {
-          this.documentContent = result;
-        },
-        (err) => {
-          console.log(err);
-        });
+    this._documentService.GetByDocumentId(this.id).subscribe(
+      (result) => {
+        this.documentContent = result;
+      },
+      (err) => {
+        console.log(err);
+      }
+    );
 
     this._versionService
       .GetAll()
@@ -366,8 +377,11 @@ export class EditComponent implements OnInit {
         (res) => {
           this.documentsTree = this._documentService.GetTree(res);
           this.dataSource.data = [this.documentsTree];
-          this.initParentDocumentId = res.filter(d => d.CategoryID == categoryId
-            && d.DocumentContents.find(c => c.Title == d.Category.Name ))[0]?.Id;
+          this.initParentDocumentId = res.filter(
+            (d) =>
+              d.CategoryID == categoryId &&
+              d.DocumentContents.find((c) => c.Title == d.Category.Name)
+          )[0]?.Id;
         },
         (err) => {
           console.log(err);
@@ -404,24 +418,41 @@ export class EditComponent implements OnInit {
         (tags) => {
           // Create the documentContent
           const tagIds = tags.filter((x) => x !== null).map((x) => x.Id);
-          let currentContent = this.documentContent.filter(p => p.IsActiveContent === true)[0];
-          this.existingDocumentContentByVersion = this.documentContent.find(v => v.DocumentID === this.selectedDocument.Id
-            && v.VersionID === this.editForm.value.VersionId);
+          let currentContent = this.documentContent.filter(
+            (p) => p.IsActiveContent === true
+          )[0];
+          this.existingDocumentContentByVersion = this.documentContent.find(
+            (v) =>
+              v.DocumentID === this.selectedDocument.Id &&
+              v.VersionID === this.editForm.value.VersionId
+          );
           currentContent.IsActiveContent = false;
 
           if (this.existingDocumentContentByVersion) {
-            this.existingDocumentContentByVersion.Content = this.editForm.value.content;
+            this.existingDocumentContentByVersion.Content =
+              this.editForm.value.content;
             this.existingDocumentContentByVersion.IsActiveContent = false;
-            this.existingDocumentContentByVersion.Order = this.editForm.value.order;
-            this.existingDocumentContentByVersion.Title = this.editForm.value.title;
+            this.existingDocumentContentByVersion.Order =
+              this.editForm.value.order;
+            this.existingDocumentContentByVersion.Title =
+              this.editForm.value.title;
             this.existingDocumentContentByVersion.TagIds = tagIds;
 
-            if (this.existingDocumentContentByVersion.Title === this.editForm.value.title &&
-              this.existingDocumentContentByVersion.Content === this.editForm.value.content &&
-              this.files.length == 0) { this.existingDocumentContentByVersion.IsActiveContent = true; }
+            if (
+              this.existingDocumentContentByVersion.Title ===
+                this.editForm.value.title &&
+              this.existingDocumentContentByVersion.Content ===
+                this.editForm.value.content &&
+              this.files.length == 0
+            ) {
+              this.existingDocumentContentByVersion.IsActiveContent = true;
+            }
 
             this._documentService
-              .UpdateContent(this.existingDocumentContentByVersion.Id, this.existingDocumentContentByVersion)
+              .UpdateContent(
+                this.existingDocumentContentByVersion.Id,
+                this.existingDocumentContentByVersion
+              )
               .pipe(takeUntil(this._destroyed$))
               .subscribe(
                 (result) => {
@@ -429,58 +460,177 @@ export class EditComponent implements OnInit {
                     .UpdateContent(currentContent.Id, currentContent)
                     .subscribe(
                       (resUpdateContent) => {
-                        if(this.selectedDocument.ParentID !== null){
+                        if (this.selectedDocument.ParentID !== null) {
                           this._documentService
-                          .Update(this.selectedDocument.Id, this.getValueFromForm())
-                          .pipe(takeUntil(this._destroyed$))
-                          .subscribe(
-                            (resUpdate) => {
-                              this._documentService.GetById(resUpdate.ParentID)
-                              .subscribe((resultAddDocument) => {
-                              });
+                            .Update(
+                              this.selectedDocument.Id,
+                              this.getValueFromForm()
+                            )
+                            .pipe(takeUntil(this._destroyed$))
+                            .subscribe(
+                              (resUpdate) => {
+                                this._documentService
+                                  .GetById(resUpdate.ParentID)
+                                  .subscribe((resultAddDocument) => {});
 
-                              this.existingDocumentContentByVersion.IsActiveContent = true;
-                              this._documentService
-                                .UpdateContent(this.existingDocumentContentByVersion.Id, this.existingDocumentContentByVersion)
-                                .subscribe(
-                                  (resultContent) => {
-                                    if (this.files.length > 0) {
-                                      this.files.map((x) => {
-                                        let formData = new FormData();
-                                        formData.append('File', x)
-                                        this.attachmentService
-                                          .Add(formData, resultContent.Id
-                                          ).pipe(takeUntil(this._destroyed$))
-                                          .subscribe(
-                                            (atts) => {
-                                              this.showNotification(Resources.resources.successUpdated);
-                                              this.router.navigate(['documentation/docs']);
-                                            },
-                                            (err) => {
-                                              this.errors = err;
-                                              this.showNotification("Error");
-                                            });
-                                      });
+                                this.existingDocumentContentByVersion.IsActiveContent =
+                                  true;
+                                this._documentService
+                                  .UpdateContent(
+                                    this.existingDocumentContentByVersion.Id,
+                                    this.existingDocumentContentByVersion
+                                  )
+                                  .subscribe(
+                                    (resultContent) => {
+                                      if (this.files.length > 0) {
+                                        this.files.map((x) => {
+                                          let formData = new FormData();
+                                          formData.append("File", x);
+                                          this.attachmentService
+                                            .Add(formData, resultContent.Id)
+                                            .pipe(takeUntil(this._destroyed$))
+                                            .subscribe(
+                                              (atts) => {
+                                                this.showNotification(
+                                                  Resources.resources
+                                                    .successUpdated
+                                                );
+                                                this.router.navigate([
+                                                  "documentation/docs",
+                                                ]);
+                                              },
+                                              (err) => {
+                                                this.errors = err;
+                                                this.showNotification("Error");
+                                              }
+                                            );
+                                        });
+                                      } else {
+                                        this.showNotification(
+                                          Resources.resources
+                                            .successUpdatedWhitoutFile
+                                        );
+                                        this.router.navigate([
+                                          "documentation/docs",
+                                        ]);
+                                      }
+                                    },
+                                    (err) => {
+                                      this.errors = err;
+                                      this.onNoClick();
+                                      this.showNotification("Error");
                                     }
-                                    else {
-                                      this.showNotification(Resources.resources.successUpdatedWhitoutFile);
-                                      this.router.navigate(['documentation/docs']);
-                                    }
-                                  },
-                                  (err) => {
-                                    this.errors = err;
-                                    this.onNoClick();
-                                    this.showNotification("Error");
-                                  });
-                            },
-                            (err) => {
-                              this.errors = err;
-                              this.showNotification(Resources.resources.errorWhenUpdatingDocument);
-                            }
-                          );
+                                  );
+                              },
+                              (err) => {
+                                this.errors = err;
+                                this.showNotification(
+                                  Resources.resources.errorWhenUpdatingDocument
+                                );
+                              }
+                            );
                         }
-                        this.showNotification(Resources.resources.successUpdatedWhitoutFile);
-                        this.router.navigate(['documentation/docs']);
+                        this.showNotification(
+                          Resources.resources.successUpdatedWhitoutFile
+                        );
+                        this.router.navigate(["documentation/docs"]);
+                      },
+                      (err) => {
+                        console.log(err);
+                        this.onNoClick();
+                        this.showNotification("Error");
+                      }
+                    );
+                },
+                (err) => {
+                  console.log("err", err);
+                  this.onNoClick();
+                  this.showNotification("Error");
+                }
+              );
+          } else {
+            this._documentService
+              .AddContent(
+                this.getValueContentFromForm(this.selectedDocument.Id, tagIds)
+              )
+              .pipe(takeUntil(this._destroyed$))
+              .subscribe(
+                (result) => {
+                  this._documentService
+                    .UpdateContent(currentContent.Id, currentContent)
+                    .subscribe(
+                      (resUpdateContent) => {
+                        if (this.selectedDocument.ParentID !== null) {
+                          this._documentService
+                            .Update(
+                              this.selectedDocument.Id,
+                              this.getValueFromForm()
+                            )
+                            .pipe(takeUntil(this._destroyed$))
+                            .subscribe(
+                              (resUpdate) => {
+                                this._documentService
+                                  .GetById(resUpdate.ParentID)
+                                  .subscribe((resultAddDocument) => {});
+                                result.IsActiveContent = true;
+                                this._documentService
+                                  .UpdateContent(result.Id, result)
+                                  .subscribe(
+                                    (resultContent) => {
+                                      if (this.files.length > 0) {
+                                        this.files.map((x) => {
+                                          let formData = new FormData();
+                                          formData.append("File", x);
+                                          this.attachmentService
+                                            .Add(formData, resultContent.Id)
+                                            .pipe(takeUntil(this._destroyed$))
+                                            .subscribe(
+                                              (atts) => {
+                                                this.showNotification(
+                                                  Resources.resources
+                                                    .successUpdated
+                                                );
+                                                this.router.navigate([
+                                                  "documentation/docs",
+                                                ]);
+                                              },
+                                              (err) => {
+                                                this.errors = err;
+                                                this.showNotification("Error");
+                                              }
+                                            );
+                                        });
+                                      } else {
+                                        // this.dialogRef.close();
+                                        this.showNotification(
+                                          Resources.resources
+                                            .successUpdatedWhitoutFile
+                                        );
+                                        this.router.navigate([
+                                          "documentation/docs",
+                                        ]);
+                                      }
+                                    },
+                                    (err) => {
+                                      this.errors = err;
+                                      this.onNoClick();
+                                      this.showNotification("Error");
+                                    }
+                                  );
+                              },
+                              (err) => {
+                                this.errors = err;
+                                this.showNotification(
+                                  Resources.resources.errorWhenUpdatingDocument
+                                );
+                              }
+                            );
+                        }
+
+                        this.showNotification(
+                          Resources.resources.successUpdatedWhitoutFile
+                        );
+                        this.router.navigate(["documentation/docs"]);
                       },
                       (err) => {
                         console.log(err);
@@ -496,85 +646,6 @@ export class EditComponent implements OnInit {
                 }
               );
           }
-          else {
-            this._documentService
-              .AddContent(this.getValueContentFromForm(this.selectedDocument.Id, tagIds))
-              .pipe(takeUntil(this._destroyed$))
-              .subscribe(
-                (result) => {
-                  this._documentService
-                    .UpdateContent(currentContent.Id, currentContent)
-                    .subscribe(
-                      (resUpdateContent) => {
-                        if(this.selectedDocument.ParentID !== null){
-                          this._documentService
-                          .Update(this.selectedDocument.Id, this.getValueFromForm())
-                          .pipe(takeUntil(this._destroyed$))
-                          .subscribe(
-                            (resUpdate) => {
-                              this._documentService.GetById(resUpdate.ParentID)
-                                .subscribe((resultAddDocument) => {
-                                });
-                              result.IsActiveContent = true;
-                              this._documentService
-                                .UpdateContent(result.Id, result)
-                                .subscribe(
-                                  (resultContent) => {
-                                    if (this.files.length > 0) {
-                                      this.files.map((x) => {
-                                        let formData = new FormData();
-                                        formData.append('File', x)
-                                        this.attachmentService
-                                          .Add(formData, resultContent.Id
-                                          ).pipe(takeUntil(this._destroyed$))
-                                          .subscribe(
-                                            (atts) => {
-                                              this.showNotification(Resources.resources.successUpdated);
-                                              this.router.navigate(['documentation/docs']);
-                                            },
-                                            (err) => {
-                                              this.errors = err;
-                                              this.showNotification("Error");
-                                            });
-                                      });
-                                    }
-                                    else {
-                                      // this.dialogRef.close();
-                                      this.showNotification(Resources.resources.successUpdatedWhitoutFile);
-                                      this.router.navigate(['documentation/docs']);
-                                    }
-                                  },
-                                  (err) => {
-                                    this.errors = err;
-                                    this.onNoClick();
-                                    this.showNotification("Error");
-                                  });
-                            },
-                            (err) => {
-                              this.errors = err;
-                              this.showNotification(Resources.resources.errorWhenUpdatingDocument);
-                            }
-                          );
-                        }
-
-                        this.showNotification(Resources.resources.successUpdatedWhitoutFile);
-                        this.router.navigate(['documentation/docs']);
-                      },
-                      (err) => {
-                        console.log(err);
-                        this.onNoClick();
-                        this.showNotification("Error");
-                      }
-                    );
-                },
-                (err) => {
-                  console.log("err", err);
-                  this.onNoClick();
-                  this.showNotification("Error");
-                }
-              );
-          }
-
         },
         (err) => {
           this.errors = { tags: err.Name };
@@ -589,7 +660,7 @@ export class EditComponent implements OnInit {
     return new DocumentDto({
       CategoryId: resultAddDocument.CategoryID,
       ParentId: resultAddDocument.ParentID,
-      IsDraft: resultAddDocument.IsDraft
+      IsDraft: resultAddDocument.IsDraft,
     });
   }
 
@@ -607,7 +678,7 @@ export class EditComponent implements OnInit {
       height,
       autoFocus: false,
       maxHeight: "90vh",
-      disableClose: true
+      disableClose: true,
     });
     dialogRef.afterClosed().subscribe(result_callback || this.DIALOG_CALLBACK);
   }
@@ -639,12 +710,18 @@ export class EditComponent implements OnInit {
   getValueFromForm(): DocumentDto {
     return new DocumentDto({
       CategoryId: this.editForm.value.CategoryId,
-      ParentId: this.editForm.value.parentId != null ? this.editForm.value.parentId : this.initParentDocumentId,
+      ParentId:
+        this.editForm.value.parentId != null
+          ? this.editForm.value.parentId
+          : this.initParentDocumentId,
       IsDraft: this.editForm.value.isDraft,
     });
   }
 
-  getValueContentFromForm(documentId: number, tagIds: number[]): DocumentContentDto {
+  getValueContentFromForm(
+    documentId: number,
+    tagIds: number[]
+  ): DocumentContentDto {
     return new DocumentContentDto({
       DocumentId: documentId,
       VersionId: this.editForm.value.VersionId,
@@ -665,10 +742,10 @@ export class EditComponent implements OnInit {
   }
 
   /**
- * format bytes
- * @param bytes (File size in bytes)
- * @param decimals (Decimals point)
- */
+   * format bytes
+   * @param bytes (File size in bytes)
+   * @param decimals (Decimals point)
+   */
   formatBytes(bytes, decimals) {
     if (bytes === 0) {
       return "0 Bytes";
@@ -727,9 +804,9 @@ export class EditComponent implements OnInit {
   }
 
   /**
-  * Delete file from files list
-  * @param index (File index)
-  */
+   * Delete file from files list
+   * @param index (File index)
+   */
   deleteFile(index: number) {
     this.allAttachments.splice(index, 1);
   }
@@ -754,14 +831,14 @@ export class EditComponent implements OnInit {
   downloandAttachment(data) {
     const attachment = data.Name;
     var docFile = attachment.slice(0, -4);
-    this.attachmentService
-      .GetAttachments(data.Id)
-      .subscribe((res) => {
-        importedSaveAs(res, docFile)
+    this.attachmentService.GetAttachments(data.Id).subscribe(
+      (res) => {
+        importedSaveAs(res, docFile);
       },
-        (err) => {
-          this.showNotification(err.statusText);
-        });
+      (err) => {
+        this.showNotification(err.statusText);
+      }
+    );
   }
 
   public ngOnDestroy(): void {
@@ -775,7 +852,7 @@ export class EditComponent implements OnInit {
 
   showNotification(message) {
     this._snackBar.open(message, "Ok", {
-      duration: 3000
+      duration: 3000,
     });
   }
 }

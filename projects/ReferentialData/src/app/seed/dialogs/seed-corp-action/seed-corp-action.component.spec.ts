@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { SeedCorpActionComponent } from './seed-corp-action.component';
+import { SeedCorpActionComponent } from "./seed-corp-action.component";
 
-describe('SeedCorpActionComponent', () => {
+describe("SeedCorpActionComponent", () => {
   let component: SeedCorpActionComponent;
   let fixture: ComponentFixture<SeedCorpActionComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ SeedCorpActionComponent ]
-    })
-    .compileComponents();
+      declarations: [SeedCorpActionComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('SeedCorpActionComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

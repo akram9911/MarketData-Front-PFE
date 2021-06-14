@@ -1,201 +1,230 @@
 <div>
   <mat-progress-bar
-  mode="indeterminate"
-  color="primary"
-  *ngIf="isLoadingResults"
-></mat-progress-bar>
-    <mat-toolbar class="head-banner-controls">
-      <h3>{{ title }}</h3>
-      <span class="spacer"></span>
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>{{ title }}</h3>
+    <span class="spacer"></span>
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <div class="actions-banner">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Filter"
+      (click)="expanded = !expanded"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+    &nbsp;
+    <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
+      <mat-icon>cloud_download</mat-icon>
+    </button>
+    &nbsp;
+  </div>
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <br />
+      <div class="row" *ngIf="!advancedSearch">
+        <mat-form-field class="col-12">
+          <input
+            matInput
+            placeholder="Repo Deal Kplus Id"
+            type="text"
+            name="KplusId"
+            [(ngModel)]="KplusId"
+          />
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+      </div>
+      <div class="row" *ngIf="advancedSearch">
+        <mat-form-field class="col">
+          <mat-select
+            placeholder="Currency"
+            [(ngModel)]="searchCriteria.Currency"
+          >
+            <mat-option value="" selected>None</mat-option>
 
-    </mat-toolbar>
-    <div class="head-banner"></div>
-    <div class="actions-banner">
-        <button
-        mat-fab
-        class="add-button"
-        matTooltip="Filter"
-        (click)="expanded = !expanded"
-      >
-        <mat-icon>search</mat-icon>
-      </button>
-      &nbsp;
-      <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
-        <mat-icon>cloud_download</mat-icon>
-      </button>
-      &nbsp;
-    </div>
-    <mat-accordion>
-      <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
-        <br>
-        <div class="row" *ngIf="!advancedSearch">
-          <mat-form-field class="col-12">
-            <input
-              matInput
-              placeholder="Repo Deal Kplus Id"
-              type="text"
-              name="KplusId"
-              [(ngModel)] = "KplusId"
-            />
-            <mat-icon matSuffix>search</mat-icon>
-          </mat-form-field>
-        </div>
-        <div class="row" *ngIf="advancedSearch">
-
-          <mat-form-field class="col">
-            <mat-select
-              placeholder="Currency"
-              [(ngModel)]="searchCriteria.Currency"
-            >
-              <mat-option value="" selected>None</mat-option>
-
-              <mat-option *ngFor="let c of currencies" [value]="c.ShortName">{{
-                c.ShortName
-              }}</mat-option>
-            </mat-select>
-          </mat-form-field>
-          <mat-form-field class="col">
-            <mat-select
-              placeholder="Deal Status"
-              [(ngModel)]="searchCriteria.DealStatus"
-            >
-              <mat-option value="" selected>None</mat-option>
-
-              <mat-option *ngFor="let c of dealstatus" [value]="c.ShortName">{{
-                c.ShortName
-              }}</mat-option>
-            </mat-select>
-          </mat-form-field>
-          <mat-form-field class="col">
-            <input type="text" name="Folder" placeholder="Folder" aria-label="Number" matInput [formControl]="searchFolderControl" [matAutocomplete]="autoFolder" [(ngModel)]="searchCriteria.Folder">
-            <mat-autocomplete #autoFolder="matAutocomplete">
-              <mat-option *ngFor="let c of filteredFolders | async" [value]="c.ShortName">{{
-                c.ShortName
-              }}</mat-option>
-            </mat-autocomplete>
-            <mat-icon matSuffix (click)="resetFolders()">clear</mat-icon>
+            <mat-option *ngFor="let c of currencies" [value]="c.ShortName">{{
+              c.ShortName
+            }}</mat-option>
+          </mat-select>
         </mat-form-field>
         <mat-form-field class="col">
-          <input type="text" name="User" placeholder="User" aria-label="Number" matInput [formControl]="searchUserControl" [matAutocomplete]="autoUser" [(ngModel)]="searchCriteria.User">
-            <mat-autocomplete #autoUser="matAutocomplete">
-              <mat-option *ngFor="let c of filteredUsers | async" [value]="c.Name">{{
-                c.Name
-              }}</mat-option>
-            </mat-autocomplete>
-            <mat-icon matSuffix (click)="resetUsers()">clear</mat-icon>
-        </mat-form-field>
-        </div>
-        <div class="row" *ngIf="advancedSearch">
-          <mat-form-field class="col-6">
-            <input
-              matInput
-              [matDatepicker]="TradeDateStart"
-              (focus)="TradeDateStart.open()"
-              placeholder="Trade Date Start"
-              name="TradeDateStart"
-              [(ngModel)]="searchCriteria.TradeDateStart"
-            />
-            <mat-datepicker-toggle
-              matSuffix
-              [for]="TradeDateStart"
-            ></mat-datepicker-toggle>
-            <mat-datepicker #TradeDateStart></mat-datepicker>
-          </mat-form-field>
-          <mat-form-field class="col-6">
-            <input
-              matInput
-              [matDatepicker]="TradeDateEnd"
-              (focus)="TradeDateEnd.open()"
-              placeholder="Trade Date End"
-              name="TradeDateEnd"
-              [min]="searchCriteria.TradeDateStart"
-              [(ngModel)]="searchCriteria.TradeDateEnd"
-            />
-            <mat-datepicker-toggle
-              matSuffix
-              [for]="TradeDateEnd"
-            ></mat-datepicker-toggle>
-            <mat-datepicker #TradeDateEnd [startAt]="searchCriteria.TradeDateStart"></mat-datepicker>
-          </mat-form-field>
-        </div>
-        <div class="row" *ngIf="advancedSearch">
-          <mat-form-field class="col-6">
-            <input
-              matInput
-              [matDatepicker]="ValueDateStart"
-              (focus)="ValueDateStart.open()"
-              placeholder="Value Date Start"
-              name="ValueDateStart"
-              [(ngModel)]="searchCriteria.ValueDateStart"
-            />
-            <mat-datepicker-toggle
-              matSuffix
-              [for]="ValueDateStart"
-            ></mat-datepicker-toggle>
-            <mat-datepicker #ValueDateStart></mat-datepicker>
-          </mat-form-field>
-          <mat-form-field class="col-6" >
-            <input
-              matInput
-              [matDatepicker]="ValueDateEnd"
-              (focus)="ValueDateEnd.open()"
-              placeholder="Value Date End"
-              name="ValueDateEnd"
-              [min]="searchCriteria.ValueDateStart"
-              [(ngModel)]="searchCriteria.ValueDateEnd"
-            />
-            <mat-datepicker-toggle
-              matSuffix
-              [for]="ValueDateEnd"
-            ></mat-datepicker-toggle>
-            <mat-datepicker #ValueDateEnd [startAt]="searchCriteria.ValueDateStart"></mat-datepicker>
-          </mat-form-field>
-        </div>
-        <div class="row" *ngIf="advancedSearch">
-          <mat-form-field class="col-6">
-            <input
-              matInput
-              [matDatepicker]="MaturityDateStart"
-              (focus)="MaturityDateStart.open()"
-              placeholder="Maturity Date Start"
-              name="MaturityDateStart"
-              [(ngModel)]="searchCriteria.MaturityDateStart"
-            />
-            <mat-datepicker-toggle
-              matSuffix
-              [for]="MaturityDateStart"
-            ></mat-datepicker-toggle>
-            <mat-datepicker #MaturityDateStart></mat-datepicker>
-          </mat-form-field>
-          <mat-form-field class="col-6">
-            <input
-              matInput
-              [matDatepicker]="MaturityDateEnd"
-              (focus)="MaturityDateEnd.open()"
-              placeholder="Maturity Date End"
-              name="MaturityDateEnd"
-              [min]="searchCriteria.MaturityDateStart"
-              [(ngModel)]="searchCriteria.MaturityDateEnd"
-            />
-            <mat-datepicker-toggle
-              matSuffix
-              [for]="MaturityDateEnd"
-            ></mat-datepicker-toggle>
-            <mat-datepicker #MaturityDateEnd [startAt]="searchCriteria.MaturityDateStart"></mat-datepicker>
-          </mat-form-field>
-        </div>
-        <div class="row ">
-          <div class="col">
-            <button
-              mat-flat-button
-              class="float-right"
-              color="primary"
-              (click)="applySearchCriteria()"
-            >
-              <mat-icon>search</mat-icon> Search
-            </button>
+          <mat-select
+            placeholder="Deal Status"
+            [(ngModel)]="searchCriteria.DealStatus"
+          >
+            <mat-option value="" selected>None</mat-option>
 
-            <button
+            <mat-option *ngFor="let c of dealstatus" [value]="c.ShortName">{{
+              c.ShortName
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field class="col">
+          <input
+            type="text"
+            name="Folder"
+            placeholder="Folder"
+            aria-label="Number"
+            matInput
+            [formControl]="searchFolderControl"
+            [matAutocomplete]="autoFolder"
+            [(ngModel)]="searchCriteria.Folder"
+          />
+          <mat-autocomplete #autoFolder="matAutocomplete">
+            <mat-option
+              *ngFor="let c of filteredFolders | async"
+              [value]="c.ShortName"
+              >{{ c.ShortName }}</mat-option
+            >
+          </mat-autocomplete>
+          <mat-icon matSuffix (click)="resetFolders()">clear</mat-icon>
+        </mat-form-field>
+        <mat-form-field class="col">
+          <input
+            type="text"
+            name="User"
+            placeholder="User"
+            aria-label="Number"
+            matInput
+            [formControl]="searchUserControl"
+            [matAutocomplete]="autoUser"
+            [(ngModel)]="searchCriteria.User"
+          />
+          <mat-autocomplete #autoUser="matAutocomplete">
+            <mat-option
+              *ngFor="let c of filteredUsers | async"
+              [value]="c.Name"
+              >{{ c.Name }}</mat-option
+            >
+          </mat-autocomplete>
+          <mat-icon matSuffix (click)="resetUsers()">clear</mat-icon>
+        </mat-form-field>
+      </div>
+      <div class="row" *ngIf="advancedSearch">
+        <mat-form-field class="col-6">
+          <input
+            matInput
+            [matDatepicker]="TradeDateStart"
+            (focus)="TradeDateStart.open()"
+            placeholder="Trade Date Start"
+            name="TradeDateStart"
+            [(ngModel)]="searchCriteria.TradeDateStart"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="TradeDateStart"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #TradeDateStart></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field class="col-6">
+          <input
+            matInput
+            [matDatepicker]="TradeDateEnd"
+            (focus)="TradeDateEnd.open()"
+            placeholder="Trade Date End"
+            name="TradeDateEnd"
+            [min]="searchCriteria.TradeDateStart"
+            [(ngModel)]="searchCriteria.TradeDateEnd"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="TradeDateEnd"
+          ></mat-datepicker-toggle>
+          <mat-datepicker
+            #TradeDateEnd
+            [startAt]="searchCriteria.TradeDateStart"
+          ></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="row" *ngIf="advancedSearch">
+        <mat-form-field class="col-6">
+          <input
+            matInput
+            [matDatepicker]="ValueDateStart"
+            (focus)="ValueDateStart.open()"
+            placeholder="Value Date Start"
+            name="ValueDateStart"
+            [(ngModel)]="searchCriteria.ValueDateStart"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="ValueDateStart"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #ValueDateStart></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field class="col-6">
+          <input
+            matInput
+            [matDatepicker]="ValueDateEnd"
+            (focus)="ValueDateEnd.open()"
+            placeholder="Value Date End"
+            name="ValueDateEnd"
+            [min]="searchCriteria.ValueDateStart"
+            [(ngModel)]="searchCriteria.ValueDateEnd"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="ValueDateEnd"
+          ></mat-datepicker-toggle>
+          <mat-datepicker
+            #ValueDateEnd
+            [startAt]="searchCriteria.ValueDateStart"
+          ></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="row" *ngIf="advancedSearch">
+        <mat-form-field class="col-6">
+          <input
+            matInput
+            [matDatepicker]="MaturityDateStart"
+            (focus)="MaturityDateStart.open()"
+            placeholder="Maturity Date Start"
+            name="MaturityDateStart"
+            [(ngModel)]="searchCriteria.MaturityDateStart"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="MaturityDateStart"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #MaturityDateStart></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field class="col-6">
+          <input
+            matInput
+            [matDatepicker]="MaturityDateEnd"
+            (focus)="MaturityDateEnd.open()"
+            placeholder="Maturity Date End"
+            name="MaturityDateEnd"
+            [min]="searchCriteria.MaturityDateStart"
+            [(ngModel)]="searchCriteria.MaturityDateEnd"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="MaturityDateEnd"
+          ></mat-datepicker-toggle>
+          <mat-datepicker
+            #MaturityDateEnd
+            [startAt]="searchCriteria.MaturityDateStart"
+          ></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <div class="col">
+          <button
+            mat-flat-button
+            class="float-right"
+            color="primary"
+            (click)="applySearchCriteria()"
+          >
+            <mat-icon>search</mat-icon> Search
+          </button>
+
+          <button
             mat-stroked-button
             color="primary"
             class="float-right btnadvancedSearch"
@@ -204,62 +233,78 @@
             <span *ngIf="!advancedSearch">Advanced Search</span>
             <span *ngIf="advancedSearch">Search By Kplus Id</span>
           </button>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <div class="mat-elevation-z8 table-area">
+    <mat-table
+      mat-table
+      [dataSource]="listData"
+      class="ptf_table_hover"
+      matSort
+    >
+      <div class="ptf-loading-shade" *ngIf="isLoadingResults">
+        <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+      </div>
+
+      <ng-container matColumnDef="IamDealKPLUSId">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Iam Deal KPLUS Id
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.IamDealKPLUSId }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Amount">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Amount
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.Amount }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="ValueDate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Value Date
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.ValueDate | date: "dd/MM/yyyy" }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="TradeDate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Trade Date
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.TradeDate | date: "dd/MM/yyyy" }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Operations">
+        <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <div class="desktop-operations">
+            <button
+              matTooltip="Détails"
+              (click)="Details(element)"
+              mat-icon-button
+            >
+              <mat-icon>dehaze</mat-icon>
+            </button>
           </div>
-        </div>
-      </mat-expansion-panel>
-    </mat-accordion>
 
-    <div class="mat-elevation-z8 table-area">
-      <mat-table
-        mat-table
-        [dataSource]="listData"
-        class="ptf_table_hover"
-        matSort
-      >
-        <div class="ptf-loading-shade" *ngIf="isLoadingResults">
-          <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
-        </div>
-
-        <ng-container matColumnDef="IamDealKPLUSId">
-          <mat-header-cell *matHeaderCellDef mat-sort-header>
-            Iam Deal KPLUS Id
-          </mat-header-cell>
-          <mat-cell mat-cell *matCellDef="let element">
-             {{element.IamDealKPLUSId }}
-          </mat-cell>
-        </ng-container>
-
-        <ng-container matColumnDef="Amount">
-            <mat-header-cell *matHeaderCellDef mat-sort-header>
-                Amount
-            </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element">
-               {{element.Amount }}
-            </mat-cell>
-          </ng-container>
-
-        <ng-container matColumnDef="ValueDate">
-          <mat-header-cell *matHeaderCellDef mat-sort-header>
-            Value Date
-          </mat-header-cell>
-          <mat-cell mat-cell *matCellDef="let element">
-             {{element.ValueDate | date : 'dd/MM/yyyy' }}
-          </mat-cell>
-        </ng-container>
-
-        <ng-container matColumnDef="TradeDate">
-          <mat-header-cell *matHeaderCellDef mat-sort-header>
-            Trade Date
-          </mat-header-cell>
-          <mat-cell mat-cell *matCellDef="let element">
-             {{element.TradeDate | date : 'dd/MM/yyyy'}}
-          </mat-cell>
-        </ng-container>
-
-        <ng-container matColumnDef="Operations">
-          <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
-          <mat-cell *matCellDef="let element">
-            <div class="desktop-operations">
+          <button
+            mat-icon-button
+            id="responsive-operations"
+            [matMenuTriggerFor]="opmenu"
+            matTooltip="operations"
+          >
+            <mat-menu #opmenu="matMenu">
               <button
                 matTooltip="Détails"
                 (click)="Details(element)"
@@ -267,50 +312,33 @@
               >
                 <mat-icon>dehaze</mat-icon>
               </button>
-
-            </div>
-
-            <button
-              mat-icon-button
-              id="responsive-operations"
-              [matMenuTriggerFor]="opmenu"
-              matTooltip="operations"
-            >
-              <mat-menu #opmenu="matMenu">
-                <button
-                  matTooltip="Détails"
-                  (click)="Details(element)"
-                  mat-icon-button
-                >
-                  <mat-icon>dehaze</mat-icon>
-                </button>
-              </mat-menu>
-              <mat-icon>more_vert</mat-icon>
-            </button>
-          </mat-cell>
-        </ng-container>
-        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-
-        <mat-row
-          *matRowDef="let row; columns: displayedColumns"
-          class="hover-element-row"
-          [ngClass]="{ 'simulated-row': row.DataSourceType === 'Simulation' }"
-        >
-        </mat-row>
-      </mat-table>
-      <ng-container *ngIf="isEmptyResults">
-        <div class="no-data-info">
-          <br />
-          <mat-icon>info</mat-icon>
-          <h3>No records</h3>
-        </div>
+            </mat-menu>
+            <mat-icon>more_vert</mat-icon>
+          </button>
+        </mat-cell>
       </ng-container>
-      <mat-paginator
-        [length]="length"
-        [pageSize]="pageSize"
-        [pageSizeOptions]="pageSizeOptions"
-        (page)="pagination($event)"
-        showFirstLastButtons
-      ></mat-paginator>
-    </div>
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+
+      <mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        class="hover-element-row"
+        [ngClass]="{ 'simulated-row': row.DataSourceType === 'Simulation' }"
+      >
+      </mat-row>
+    </mat-table>
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h3>No records</h3>
+      </div>
+    </ng-container>
+    <mat-paginator
+      [length]="length"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="pagination($event)"
+      showFirstLastButtons
+    ></mat-paginator>
   </div>
+</div>

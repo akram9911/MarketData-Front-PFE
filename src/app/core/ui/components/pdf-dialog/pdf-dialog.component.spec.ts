@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { PdfDialogComponent } from './pdf-dialog.component';
+import { PdfDialogComponent } from "./pdf-dialog.component";
 
-describe('PdfDialogComponent', () => {
+describe("PdfDialogComponent", () => {
   let component: PdfDialogComponent;
   let fixture: ComponentFixture<PdfDialogComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ PdfDialogComponent ]
-    })
-    .compileComponents();
+      declarations: [PdfDialogComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('PdfDialogComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

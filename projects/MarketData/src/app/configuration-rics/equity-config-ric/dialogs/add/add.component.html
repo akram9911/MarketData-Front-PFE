@@ -1,10 +1,11 @@
 <h1 mat-dialog-title>Add Equity Ric</h1>
 <div class="container-fluid" mat-dialog-content>
   <div class="alert alert-danger" *ngIf="errors != null">
-    <span *ngFor="let err of errors| keyvalue">
-     <b>{{err.key}}  : </b>  <p>{{err.value}}</p>
+    <span *ngFor="let err of errors | keyvalue">
+      <b>{{ err.key }} : </b>
+      <p>{{ err.value }}</p>
     </span>
-   </div>
+  </div>
   <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="addForm">
     <div class="row">
       <div class="col">
@@ -55,10 +56,7 @@
         <mat-form-field color="accent">
           <mat-label>Type</mat-label>
           <mat-select formControlName="Type">
-            <mat-option
-              *ngFor="let e of types | keyvalue"
-              [value]="e.key"
-            >
+            <mat-option *ngFor="let e of types | keyvalue" [value]="e.key">
               {{ e.value }}
             </mat-option>
           </mat-select>

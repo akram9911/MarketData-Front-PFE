@@ -1,4 +1,4 @@
-export class DssField{
+export class DssField {
   ID: number;
   RowVersion: number;
   CreatedOn: Date;

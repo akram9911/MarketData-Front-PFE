@@ -163,10 +163,11 @@ export class FxspotsComponent extends BasicCRUDComponent {
       .subscribe((res) => {
         this.counterParties = res;
         this.filteredCounterparties = of(this.counterParties);
-        this.filteredCounterparties = this.searchCounterpartyControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterCounterparties(value))
-        );
+        this.filteredCounterparties =
+          this.searchCounterpartyControl.valueChanges.pipe(
+            startWith(""),
+            map((value) => this._filterCounterparties(value))
+          );
       });
   }
 
@@ -197,8 +198,8 @@ export class FxspotsComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
-    }else{
-      this.pageSize = DEFAULT_PAGE_SIZE
+    } else {
+      this.pageSize = DEFAULT_PAGE_SIZE;
     }
     this._fxSpotService
       .GetPagedList(this.pageIndex(), this.pageSize)
@@ -243,7 +244,7 @@ export class FxspotsComponent extends BasicCRUDComponent {
             this.listData.data = res.body;
             this.listData.sort = this.sort;
             this.isLoadingResults = false;
-            this.updateLength(res.headers, this._fxSpotService)
+            this.updateLength(res.headers, this._fxSpotService);
           },
           (err) => {
             this.listData.data = [];
@@ -283,9 +284,9 @@ export class FxspotsComponent extends BasicCRUDComponent {
         element: element,
       },
       DetailsComponent,
-      (result) => {
-      },
-      "40%","80%"
+      (result) => {},
+      "40%",
+      "80%"
     );
   }
 
@@ -308,10 +309,7 @@ export class FxspotsComponent extends BasicCRUDComponent {
       if (result != null) {
         this.downloadLoading = true;
         let model = Object.assign({}, this.transformCriteria(), ...result);
-        this._fxSpotService.Download(
-          model,
-          "FxSpots.xlsx"
-        ).subscribe(
+        this._fxSpotService.Download(model, "FxSpots.xlsx").subscribe(
           (response) => {
             this.downloadLoading = false;
           },
@@ -371,9 +369,13 @@ export class FxspotsComponent extends BasicCRUDComponent {
             ]
           : null,
       ValueDateStart: SHORTDATE(this.searchCriteria.ValueDateStart),
-      ValueDateEnd: SHORTDATE(this.searchCriteria.ValueDateEnd || this.searchCriteria.ValueDateStart),
+      ValueDateEnd: SHORTDATE(
+        this.searchCriteria.ValueDateEnd || this.searchCriteria.ValueDateStart
+      ),
       TradeDateStart: SHORTDATE(this.searchCriteria.TradeDateStart),
-      TradeDateEnd: SHORTDATE(this.searchCriteria.TradeDateEnd || this.searchCriteria.TradeDateStart),
+      TradeDateEnd: SHORTDATE(
+        this.searchCriteria.TradeDateEnd || this.searchCriteria.TradeDateStart
+      ),
     };
   }
 

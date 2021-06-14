@@ -50,7 +50,7 @@ export class AuditComponent extends TerminateComponent {
   ngOnInit() {
     this.listAudit();
     this.auditId = (this.data.allColumns as string[]).find((x) => {
-      return  x.indexOf("AuditID") !== -1
+      return x.indexOf("AuditID") !== -1;
     });
   }
 

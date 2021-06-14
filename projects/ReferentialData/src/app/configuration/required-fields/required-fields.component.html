@@ -20,19 +20,14 @@
     </button>
     &nbsp;
     <button
-    mat-fab
-    class="add-button"
-    matTooltip="Refresh"
-    (click)="pagination(null)"
-  >
-    <mat-icon>refresh</mat-icon>
-  </button>&nbsp;
-    <button
       mat-fab
       class="add-button"
-      (click)="Export()"
-      matTooltip="Export"
+      matTooltip="Refresh"
+      (click)="pagination(null)"
     >
+      <mat-icon>refresh</mat-icon></button
+    >&nbsp;
+    <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
@@ -210,7 +205,9 @@
           </button>
         </mat-cell>
       </ng-container>
-      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
 
       <mat-row
         *matRowDef="let row; columns: displayedColumns"

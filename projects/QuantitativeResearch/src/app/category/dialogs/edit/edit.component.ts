@@ -1,12 +1,12 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import { Project } from '../../models/project.model';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { ProjectService } from '../../services/project.service';
+import { Component, OnInit, Inject } from "@angular/core";
+import { Project } from "../../models/project.model";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { ProjectService } from "../../services/project.service";
 
 @Component({
-  selector: 'app-edit',
-  templateUrl: './edit.component.html',
-  styleUrls: ['./edit.component.scss']
+  selector: "app-edit",
+  templateUrl: "./edit.component.html",
+  styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
   project: Project;
@@ -18,7 +18,7 @@ export class EditComponent implements OnInit {
 
   ngOnInit() {
     this.project = new Project();
-    this._projectService.GetById(this.data.element.ID).subscribe( res => {
+    this._projectService.GetById(this.data.element.ID).subscribe((res) => {
       this.project = res;
     });
   }
@@ -28,12 +28,14 @@ export class EditComponent implements OnInit {
   }
 
   submit(): void {
-    this._projectService.Update(this.project.ID, this.project).subscribe(res => {
-      this.dialogRef.close(1);
-    },
-    err => {
-      console.log(err);
-      this.dialogRef.close(0);
-    });
+    this._projectService.Update(this.project.ID, this.project).subscribe(
+      (res) => {
+        this.dialogRef.close(1);
+      },
+      (err) => {
+        console.log(err);
+        this.dialogRef.close(0);
+      }
+    );
   }
 }

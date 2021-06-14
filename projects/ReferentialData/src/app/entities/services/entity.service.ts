@@ -23,7 +23,7 @@ export class EntityService<T> extends ApiService<T> {
     endpoint: string
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically('referential');
+    super.loadApiUrlDynamically("referential");
     this.endpoint = endpoint;
   }
 

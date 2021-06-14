@@ -1,21 +1,19 @@
-import { Component, OnInit } from '@angular/core';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { Router } from '@angular/router';
+import { Component, OnInit } from "@angular/core";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { Router } from "@angular/router";
 @Component({
-  selector: 'app-home',
-  templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss']
+  selector: "app-home",
+  templateUrl: "./home.component.html",
+  styleUrls: ["./home.component.scss"],
 })
 export class HomeComponent implements OnInit {
-
-  constructor(private _sss : SidebarStateService,
-    private router : Router) {}
+  constructor(private _sss: SidebarStateService, private router: Router) {}
 
   ngOnInit() {
-    this._sss.setIsNavDisabled(false)
+    this._sss.setIsNavDisabled(false);
   }
 
-  navigateTo(route){
-    this.router.navigate(route)
+  navigateTo(route) {
+    this.router.navigate(route);
   }
 }

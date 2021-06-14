@@ -1,24 +1,13 @@
-import { Component  } from '@angular/core';
-import { FAQ } from 'src/app/core/models/faq/faq.model';
+import { Component } from "@angular/core";
+import { FAQ } from "src/app/core/models/faq/faq.model";
 
 @Component({
-  selector: 'app-help',
+  selector: "app-help",
   template: '<app-cmd-faq [faqs]="faqs" [title]="title"></app-cmd-faq>',
-
-
 })
-export class HelpComponent  {
+export class HelpComponent {
+  constructor() {}
 
-  constructor() { }
-
-
-
-
-  faqs : FAQ[]= []
-  title : string = "Market Data"
-
-
-
-
-
+  faqs: FAQ[] = [];
+  title: string = "Market Data";
 }

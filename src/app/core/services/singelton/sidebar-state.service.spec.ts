@@ -1,11 +1,11 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { SidebarStateService } from './sidebar-state.service';
+import { SidebarStateService } from "./sidebar-state.service";
 
-describe('SidebarStateService', () => {
+describe("SidebarStateService", () => {
   beforeEach(() => TestBed.configureTestingModule({}));
 
-  it('should be created', () => {
+  it("should be created", () => {
     const service: SidebarStateService = TestBed.get(SidebarStateService);
     expect(service).toBeTruthy();
   });

@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import * as Titles from "../../../../../src/app/core/common/strings";
 import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { Bond } from "./models/bond.model";
 import { BondService } from "./services/bond.service";
 import { Title } from "@angular/platform-browser";
@@ -13,9 +13,7 @@ import {
   BondSubClass,
   Currency,
 } from "../common/models/common-models.model";
-import {
-  IssuerService,
-} from "../entities/services/entity.service";
+import { IssuerService } from "../entities/services/entity.service";
 import {
   CurrenciesService,
   BondSubClassService,
@@ -33,7 +31,12 @@ import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/
 import { ActivatedRoute } from "@angular/router";
 import { BondAuditService } from "./services/audit/bond-audit.service";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_DELETED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+  NOTIFICATION_RESTORED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 
@@ -87,7 +90,7 @@ export class BondsComponent extends BasicCRUDComponent {
     ];
     this.searchCriteria = new BondSearchCriteria();
     this.SEARCH_CONTRAINT = () => {
-      return this.searchCriteria.isTouched()
+      return this.searchCriteria.isTouched();
     };
   }
 

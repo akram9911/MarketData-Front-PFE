@@ -1,9 +1,9 @@
-::ng-deep .mat-cell, .mat-header-cell {
-  display:flex;
-  justify-content:center;
+::ng-deep .mat-cell,
+.mat-header-cell {
+  display: flex;
+  justify-content: center;
 }
 
-
-.name-cell{
+.name-cell {
   font-size: smaller;
 }

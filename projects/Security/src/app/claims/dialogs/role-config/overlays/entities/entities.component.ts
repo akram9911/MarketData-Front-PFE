@@ -16,7 +16,7 @@ import { PropertiesComponent } from "../properties/properties.component";
 })
 export class EntitiesComponent implements OnInit {
   models = [];
-  isLoading = true
+  isLoading = true;
   constructor(
     public dialogRef: MatDialogRef<EntitiesComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -61,7 +61,7 @@ export class EntitiesComponent implements OnInit {
     const dialogRef = this.dialog.open(PropertiesComponent, {
       data: {
         EntityName: entity,
-        ProjectName : this.data.ProjectName
+        ProjectName: this.data.ProjectName,
       },
       width: "80%",
       height: "80%",

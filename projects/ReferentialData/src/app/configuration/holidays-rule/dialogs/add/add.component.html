@@ -121,20 +121,10 @@
         <div class="spacer"></div>
 
         <mat-action-row>
-          <button
-            mat-button
-            matStepperPrevious
-            type="button"
-            color="warn"
-          >
+          <button mat-button matStepperPrevious type="button" color="warn">
             Previous
           </button>
-          <button
-            mat-button
-            matStepperNext
-            color="primary"
-            type="button"
-          >
+          <button mat-button matStepperNext color="primary" type="button">
             Next
           </button>
         </mat-action-row>
@@ -196,20 +186,10 @@
         </div>
         <br /><br />
         <mat-action-row>
-          <button
-            mat-button
-            matStepperPrevious
-            type="button"
-            color="warn"
-          >
+          <button mat-button matStepperPrevious type="button" color="warn">
             Previous
           </button>
-          <button
-            mat-button
-            matStepperNext
-            color="primary"
-            type="button"
-          >
+          <button mat-button matStepperNext color="primary" type="button">
             Next
           </button>
         </mat-action-row>
@@ -347,20 +327,10 @@
         </div>
 
         <mat-action-row>
-          <button
-            mat-button
-            matStepperPrevious
-            type="button"
-            color="warn"
-          >
+          <button mat-button matStepperPrevious type="button" color="warn">
             Previous
           </button>
-          <button
-            mat-button
-            matStepperNext
-            color="primary"
-            type="button"
-          >
+          <button mat-button matStepperNext color="primary" type="button">
             Next
           </button>
         </mat-action-row>
@@ -375,7 +345,9 @@
             </li>
             <li class="list-group-item">
               Recurrence :
-              {{ holidayRecurrences.get(generalFormGroup.value.HolidayRecurrence) }}
+              {{
+                holidayRecurrences.get(generalFormGroup.value.HolidayRecurrence)
+              }}
             </li>
             <li class="list-group-item">
               Callendar :

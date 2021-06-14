@@ -1,16 +1,16 @@
-import { Component, Inject, OnInit, ViewChild } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
-import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { DocumentAudit } from '../../models/audit/document-audit.model';
-import { DocumentAuditService } from '../../services/audit/document-audit.service';
+import { Component, Inject, OnInit, ViewChild } from "@angular/core";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { DocumentAudit } from "../../models/audit/document-audit.model";
+import { DocumentAuditService } from "../../services/audit/document-audit.service";
 
 @Component({
-  selector: 'app-audit',
-  templateUrl: './audit.component.html',
-  styleUrls: ['./audit.component.scss']
+  selector: "app-audit",
+  templateUrl: "./audit.component.html",
+  styleUrls: ["./audit.component.scss"],
 })
 export class AuditComponent implements OnInit {
   displayedColumns: string[] = [
@@ -33,7 +33,7 @@ export class AuditComponent implements OnInit {
     private _documentAuditService: DocumentAuditService,
     public dialogRef: MatDialogRef<AuditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this._documentAuditService

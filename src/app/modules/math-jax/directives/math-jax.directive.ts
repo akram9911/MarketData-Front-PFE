@@ -1,13 +1,21 @@
-import { Directive, Input, ElementRef, SimpleChanges, OnInit, OnChanges, OnDestroy } from "@angular/core";
+import {
+  Directive,
+  Input,
+  ElementRef,
+  SimpleChanges,
+  OnInit,
+  OnChanges,
+  OnDestroy,
+} from "@angular/core";
 import { Subject } from "rxjs";
 import { MathContent } from "../models/math-content.model";
 import { MathJaxService } from "../services/math-jax.service";
 import { take, takeUntil } from "rxjs/operators";
 
 @Directive({
-  selector: '[appMath]',
+  selector: "[appMath]",
 })
-export class MathJaxDirective implements OnInit, OnChanges, OnDestroy{
+export class MathJaxDirective implements OnInit, OnChanges, OnDestroy {
   private alive$ = new Subject<boolean>();
 
   @Input()

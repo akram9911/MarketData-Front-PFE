@@ -11,8 +11,12 @@ import { LabelConfig } from "../models/label-config.model";
   providedIn: "root",
 })
 export class LabelConfigService extends ApiService<LabelConfig> {
-  constructor(protected env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
   }
 
   public GetAll(path: string): Observable<LabelConfig[]> {
@@ -23,8 +27,12 @@ export class LabelConfigService extends ApiService<LabelConfig> {
     return this.post(path, model);
   }
 
-  public Edit(id, path: string, model: LabelConfigDto): Observable<LabelConfig> {
-    return this.put( `${path}/${id}`, model);
+  public Edit(
+    id,
+    path: string,
+    model: LabelConfigDto
+  ): Observable<LabelConfig> {
+    return this.put(`${path}/${id}`, model);
   }
 
   public Delete(path: string, id: number): Observable<any> {

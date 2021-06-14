@@ -2,7 +2,7 @@ import { Component, OnInit, Inject } from "@angular/core";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { Subject } from "rxjs";
 import { SeedService } from "../../services/seed.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { SeedEquityComponent } from "../seed-equity/seed-equity.component";
 import { ServerValidation } from "../../../corporate-action/dialogs/add/add.component";
 import { SeedEquityDto, SeedCorpActionDto } from "../../models/seed-dto.model";
@@ -25,7 +25,7 @@ export class SeedCorpActionComponent implements OnInit {
   countries: Country[] = [];
   isLoadingResults = false;
   errors;
-  saveToDBFlag = true
+  saveToDBFlag = true;
 
   private _destroyed$ = new Subject();
 
@@ -81,49 +81,50 @@ export class SeedCorpActionComponent implements OnInit {
 
   submit(): void {
     this.isLoadingResults = true;
-    if(this.saveToDBFlag){
+    if (this.saveToDBFlag) {
       this.seedService
-      .seedCorpActions(new SeedCorpActionDto(this.seedCorpActionForm.value))
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe(
-        (res) => {
-          this.dialogRef.close({
-            status: DialogResponseStatus.Success,
-            message: `${this.seedCorpActionForm.value.corpActionCount} Corporate Actions created successfully`,
-          });
-        },
-        (err) => {
-          this.errors = err;
-          this.isLoadingResults = false;
-        },
-        () => {
-          this.isLoadingResults = false;
-        }
-      );
-    }else{
+        .seedCorpActions(new SeedCorpActionDto(this.seedCorpActionForm.value))
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe(
+          (res) => {
+            this.dialogRef.close({
+              status: DialogResponseStatus.Success,
+              message: `${this.seedCorpActionForm.value.corpActionCount} Corporate Actions created successfully`,
+            });
+          },
+          (err) => {
+            this.errors = err;
+            this.isLoadingResults = false;
+          },
+          () => {
+            this.isLoadingResults = false;
+          }
+        );
+    } else {
       this.seedService
-      .seedExportCorpActions(new SeedCorpActionDto(this.seedCorpActionForm.value))
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe(
-        (res) => {
-          this.dialogRef.close({
-            status: DialogResponseStatus.Success,
-            message: `${this.seedCorpActionForm.value.corpActionCount} Corporate Actions simulated successfully`,
-          });
-        },
-        (err) => {
-          this.errors = err;
-          this.isLoadingResults = false;
-        },
-        () => {
-          this.isLoadingResults = false;
-        }
-      );
+        .seedExportCorpActions(
+          new SeedCorpActionDto(this.seedCorpActionForm.value)
+        )
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe(
+          (res) => {
+            this.dialogRef.close({
+              status: DialogResponseStatus.Success,
+              message: `${this.seedCorpActionForm.value.corpActionCount} Corporate Actions simulated successfully`,
+            });
+          },
+          (err) => {
+            this.errors = err;
+            this.isLoadingResults = false;
+          },
+          () => {
+            this.isLoadingResults = false;
+          }
+        );
     }
-
   }
 
-  onNoClick(){
+  onNoClick() {
     this.dialogRef.close();
   }
 

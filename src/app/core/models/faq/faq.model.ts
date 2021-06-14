@@ -1,4 +1,4 @@
-export class FAQ{
-  Title : string
-  Answer : string
+export class FAQ {
+  Title: string;
+  Answer: string;
 }

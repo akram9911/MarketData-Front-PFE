@@ -15,7 +15,12 @@
         </mat-form-field>
       </div>
       <div class="col-1">
-        <button mat-fab [type]="submit" [disabled]="!addForm.valid" color="primary">
+        <button
+          mat-fab
+          [type]="submit"
+          [disabled]="!addForm.valid"
+          color="primary"
+        >
           <mat-icon>done</mat-icon>
         </button>
       </div>
@@ -36,7 +41,11 @@
           <tr *ngFor="let m of models">
             <td>{{ m.Name }}</td>
             <td>{{ m.Description }}</td>
-            <td><button mat-icon-button (click)="Delete(m)"><mat-icon>delete</mat-icon></button></td>
+            <td>
+              <button mat-icon-button (click)="Delete(m)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
           </tr>
         </tbody>
       </table>

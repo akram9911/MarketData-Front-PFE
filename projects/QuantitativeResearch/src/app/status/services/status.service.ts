@@ -6,15 +6,19 @@ import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
 import { HttpResponse, HttpClient } from "@angular/common/http";
 import * as Routes from "src/app/core/common/routes";
-import { EnvService } from 'src/app/core/services/settings/env.service';
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class StatusService extends ApiService<Status> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('quantitativeresearch');
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("quantitativeresearch");
   }
 
   public GetById(id: number): Observable<Status> {
@@ -30,7 +34,9 @@ export class StatusService extends ApiService<Status> {
   }
 
   public GetAllStatus(): Observable<Status[]> {
-    return super.getList(Routes.api_status_prefix + Routes.api_AllStatus_suffix);
+    return super.getList(
+      Routes.api_status_prefix + Routes.api_AllStatus_suffix
+    );
   }
 
   public Add(element: Status): Observable<Status> {

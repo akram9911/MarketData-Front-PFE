@@ -13,9 +13,9 @@ export class ForexKpiComponent implements OnInit {
   @Input() ric: string;
   criteria: CurveSearchCriteria;
   result: IntraDay;
-  variance = 0.00
+  variance = 0.0;
   errors;
-  loading = false
+  loading = false;
 
   constructor(private intradayService: IntradayService) {}
 
@@ -25,23 +25,27 @@ export class ForexKpiComponent implements OnInit {
   }
 
   getData() {
-    this.loading = true
+    this.loading = true;
     if (this.ric != null) {
-      this.criteria.ChainRic = [this.ric]
+      this.criteria.ChainRic = [this.ric];
       this.criteria.InstrumentTemplate = "IntraDay";
       this.criteria.pageNo = 1;
       this.criteria.pageSize = 1;
-      this.intradayService.GetLastSnapIntraDayOne(this.criteria.ChainRic[0],null,null).subscribe(
-        (res) => {
-          this.result = res;
-          this.variance = (this.result.MidPrice - this.result.PreviousClosePrice)/ this.result.PreviousClosePrice
-          this.loading = false
-        },
-        (err) => {
-          this.errors = err;
-          this.loading = false
-        }
-      );
+      this.intradayService
+        .GetLastSnapIntraDayOne(this.criteria.ChainRic[0], null, null)
+        .subscribe(
+          (res) => {
+            this.result = res;
+            this.variance =
+              (this.result.MidPrice - this.result.PreviousClosePrice) /
+              this.result.PreviousClosePrice;
+            this.loading = false;
+          },
+          (err) => {
+            this.errors = err;
+            this.loading = false;
+          }
+        );
     }
   }
 }

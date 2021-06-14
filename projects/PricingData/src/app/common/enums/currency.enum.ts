@@ -9,7 +9,7 @@ export enum Currency {
   DKK,
   AED,
   SEK,
-  KWD
+  KWD,
 }
 
 export const CurrencyMap = new Map<number, string>([
@@ -23,5 +23,5 @@ export const CurrencyMap = new Map<number, string>([
   [Currency.DKK, "DKK"],
   [Currency.AED, "AED"],
   [Currency.SEK, "SEK"],
-  [Currency.KWD, "KWD"]
+  [Currency.KWD, "KWD"],
 ]);

@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { BondComponent } from './bond.component';
+import { BondComponent } from "./bond.component";
 
-describe('BondComponent', () => {
+describe("BondComponent", () => {
   let component: BondComponent;
   let fixture: ComponentFixture<BondComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ BondComponent ]
-    })
-    .compileComponents();
+      declarations: [BondComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('BondComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

@@ -1,11 +1,11 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { BAMCurveService } from "../../services/bamcurve.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 @Component({
   selector: "app-edit",
   templateUrl: "./edit.component.html",
-  styleUrls: ["./edit.component.scss"]
+  styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
   constructor(

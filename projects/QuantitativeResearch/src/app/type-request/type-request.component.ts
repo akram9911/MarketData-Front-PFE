@@ -6,9 +6,9 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { AuditComponent } from "./dialogs/audit/audit.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { RequestTypeService } from "./services/requestType.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
@@ -33,7 +33,7 @@ export class TypeRequestComponent extends BasicCRUDComponent {
     private snackBarNotification: MatSnackBar,
     private _authService: AuthenticationService,
     private _sss: SidebarStateService,
-    route : ActivatedRoute
+    route: ActivatedRoute
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Request Types";

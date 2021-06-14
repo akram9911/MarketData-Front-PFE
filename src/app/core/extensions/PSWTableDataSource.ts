@@ -1,16 +1,18 @@
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
 
-export class PSWTableDataSource<T> extends MatTableDataSource<T>{
-  constructor(initialData?: T[], sort? : MatSort){
+export class PSWTableDataSource<T> extends MatTableDataSource<T> {
+  constructor(initialData?: T[], sort?: MatSort) {
     super(initialData);
     this.sort = sort;
     this.sortingDataAccessor = this.getPropertyByPath;
   }
 
-  getPropertyByPath(obj: Object, pathString: string){
-    if(obj && obj != "__") {
-      return pathString.split('.').reduce((o, i) =>  o != null ? o[i] : '', obj);
+  getPropertyByPath(obj: Object, pathString: string) {
+    if (obj && obj != "__") {
+      return pathString
+        .split(".")
+        .reduce((o, i) => (o != null ? o[i] : ""), obj);
     }
   }
 }

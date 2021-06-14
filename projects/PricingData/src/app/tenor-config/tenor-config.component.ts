@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { TenorConfig } from "./models/tenorconfig.model";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { TenorConfigService } from "./services/tenorconfig.service";
 import { Title } from "@angular/platform-browser";
 import { DetailsComponent } from "./dialogs/details/details.component";
@@ -13,7 +13,12 @@ import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-
 import * as Titles from "../../../../../src/app/core/common/strings";
 import { ActivatedRoute } from "@angular/router";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_DELETED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+  NOTIFICATION_RESTORED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
 import { TenorConfigAuditService } from "./services/audit/tenorconfig-audit.service";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
@@ -32,7 +37,7 @@ export class TenorConfigComponent extends BasicCRUDComponent {
 
   constructor(
     private _tcService: TenorConfigService,
-    private _tcAuditService :TenorConfigAuditService,
+    private _tcAuditService: TenorConfigAuditService,
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,

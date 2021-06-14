@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject, OnDestroy } from "@angular/core";
 import { SeedService } from "../../services/seed.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { SeedDto } from "../../models/seed-dto.model";
 import { ServerValidation } from "../../../corporate-action/dialogs/add/add.component";
@@ -44,50 +44,48 @@ export class SeedBondsComponent implements OnInit, OnDestroy {
 
   submit(): void {
     this.isLoadingResults = true;
-    if(this.saveToDBFlag){
+    if (this.saveToDBFlag) {
       this.seedService
-      .seedBonds(new SeedDto(this.seedBondForm.value))
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe(
-        (res) => {
-          this.dialogRef.close({
-            status: DialogResponseStatus.Success,
-            message: `${this.seedBondForm.value.bondCount} Bonds created successfully.`,
-          });
-        },
-        (err) => {
-          this.errors = err;
-          this.isLoadingResults = false;
-        },
-        () => {
-          this.isLoadingResults = false;
-        }
-      );
-    }else{
+        .seedBonds(new SeedDto(this.seedBondForm.value))
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe(
+          (res) => {
+            this.dialogRef.close({
+              status: DialogResponseStatus.Success,
+              message: `${this.seedBondForm.value.bondCount} Bonds created successfully.`,
+            });
+          },
+          (err) => {
+            this.errors = err;
+            this.isLoadingResults = false;
+          },
+          () => {
+            this.isLoadingResults = false;
+          }
+        );
+    } else {
       this.seedService
-      .seedExportBonds(new SeedDto(this.seedBondForm.value))
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe(
-        (res) => {
-          this.dialogRef.close({
-            status: DialogResponseStatus.Success,
-            message: `${this.seedBondForm.value.bondCount} Bonds simulated successfully.`,
-          });
-        },
-        (err) => {
-          this.errors = err;
-          this.isLoadingResults = false;
-        },
-        () => {
-          this.isLoadingResults = false;
-        }
-      );
+        .seedExportBonds(new SeedDto(this.seedBondForm.value))
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe(
+          (res) => {
+            this.dialogRef.close({
+              status: DialogResponseStatus.Success,
+              message: `${this.seedBondForm.value.bondCount} Bonds simulated successfully.`,
+            });
+          },
+          (err) => {
+            this.errors = err;
+            this.isLoadingResults = false;
+          },
+          () => {
+            this.isLoadingResults = false;
+          }
+        );
     }
-
   }
 
-
-  onNoClick(){
+  onNoClick() {
     this.dialogRef.close();
   }
 

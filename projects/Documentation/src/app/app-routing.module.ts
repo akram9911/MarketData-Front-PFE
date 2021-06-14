@@ -9,26 +9,26 @@ import { DocumentationVersionComponent } from "./documentation-version/documenta
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { PlatformDocsGuard } from "src/app/auth/_helpers/platform-docs.guard";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
-import { AddComponent} from './client-documentation/dialogs/add/add.component';
-import { EditComponent} from './client-documentation/dialogs/edit/edit.component';
-import { DetailsComponent} from './client-documentation/dialogs/details/details.component';
+import { AddComponent } from "./client-documentation/dialogs/add/add.component";
+import { EditComponent } from "./client-documentation/dialogs/edit/edit.component";
+import { DetailsComponent } from "./client-documentation/dialogs/details/details.component";
 import { CONSTS } from "src/environments/environment.consts";
 
 const routes: Routes = [
   {
     path: "documentation",
     canActivate: [AuthGuard],
-    children : [
+    children: [
       {
-        path : '',
-        component : HomeComponent
+        path: "",
+        component: HomeComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "documentation-sidebar",
@@ -40,111 +40,110 @@ const routes: Routes = [
     path: "documentation/docs",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : ClientDocumentationComponent
+        path: "",
+        component: ClientDocumentationComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "documentation/categories",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : DocumentationCategoriesComponent
+        path: "",
+        component: DocumentationCategoriesComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
-
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "documentation/tags",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : DocumentationTagsComponent
+        path: "",
+        component: DocumentationTagsComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "documentation/version",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : DocumentationVersionComponent
+        path: "",
+        component: DocumentationVersionComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "documentation/addDocument",
     canActivate: [AuthGuard],
-    children : [
+    children: [
       {
-        path : '',
-        component : AddComponent
+        path: "",
+        component: AddComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "documentation/editDocument/:id",
-    children : [
+    children: [
       {
-        path : '',
-        component : EditComponent
+        path: "",
+        component: EditComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
     ],
-    canActivate: [AuthGuard]
+    canActivate: [AuthGuard],
   },
   {
     path: "documentation/detailsDocument/:id",
     canActivate: [AuthGuard],
-    children : [
+    children: [
       {
-        path : '',
-        component : DetailsComponent
+        path: "",
+        component: DetailsComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
 ];
 

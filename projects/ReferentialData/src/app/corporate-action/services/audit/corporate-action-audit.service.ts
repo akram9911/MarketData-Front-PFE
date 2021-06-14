@@ -10,9 +10,7 @@ import * as CommonRoutes from "src/app/core/common/routes";
 @Injectable({
   providedIn: "root",
 })
-export class CorporateActionAuditService extends ApiAuditService<
-  CorporateActionAudit
-> {
+export class CorporateActionAuditService extends ApiAuditService<CorporateActionAudit> {
   constructor(protected http: HttpClient) {
     super(http);
     this.api_url = environment.REFERENTIAL_API_URL;

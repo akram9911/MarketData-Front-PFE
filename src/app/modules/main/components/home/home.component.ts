@@ -15,7 +15,6 @@ declare const ParticleNetwork: any;
   styleUrls: ["./home.component.scss"],
 })
 export class HomeComponent implements OnInit {
-
   currentUser: LocalUser;
   constructor(
     private _sss: SidebarStateService,
@@ -43,8 +42,6 @@ export class HomeComponent implements OnInit {
   downloadAddin() {
     this._url.GoWithToken(environment.ADDIN_URL, false);
   }
-
-
 
   circularSlideJqueryCode(): void {
     let i = 2;

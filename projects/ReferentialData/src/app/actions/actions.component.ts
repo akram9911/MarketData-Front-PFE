@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import * as Titles from "../../../../../src/app/core/common/strings";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { Equity } from "./models/equity.model";
 import { EquityService } from "./services/equity.service";
 import { Title } from "@angular/platform-browser";
@@ -211,16 +211,19 @@ export class ActionsComponent extends BasicCRUDComponent {
     this._equityService
       .Search(this.searchCriteria, this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.isEmptyResults = false;
-        this.listData.data = res.body;
-        this.isLoadingResults = false;
-        this.updateLength(res.headers, this._equityService);
-      }, err => {
-        this.isEmptyResults = true;
-        this.listData.data = [];
-        this.isLoadingResults = false;
-      });
+      .subscribe(
+        (res) => {
+          this.isEmptyResults = false;
+          this.listData.data = res.body;
+          this.isLoadingResults = false;
+          this.updateLength(res.headers, this._equityService);
+        },
+        (err) => {
+          this.isEmptyResults = true;
+          this.listData.data = [];
+          this.isLoadingResults = false;
+        }
+      );
     return event;
   }
 
@@ -247,8 +250,7 @@ export class ActionsComponent extends BasicCRUDComponent {
         element: element,
       },
       DetailsComponent,
-      (result) => {
-      },
+      (result) => {},
       "80%",
       "80%"
     );

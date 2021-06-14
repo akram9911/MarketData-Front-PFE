@@ -8,7 +8,6 @@
           <input matInput type="text" formControlName="Name" />
         </mat-form-field>
       </div>
-
     </div>
     <div class="row">
       <div class="col">
@@ -32,11 +31,8 @@
         <mat-form-field color="accent">
           <mat-label>Model</mat-label>
           <mat-select formControlName="BaseModelId">
-            <mat-option
-              *ngFor="let e of models "
-              [value]="e.ID"
-            >
-            {{ e.Name + ' - ' + e.Description }}
+            <mat-option *ngFor="let e of models" [value]="e.ID">
+              {{ e.Name + " - " + e.Description }}
             </mat-option>
           </mat-select>
         </mat-form-field>
@@ -44,9 +40,7 @@
     </div>
     <div class="row">
       <div class="col-3">
-        <mat-checkbox formControlName="IsChecked"
-          >IsChecked</mat-checkbox
-        >
+        <mat-checkbox formControlName="IsChecked">IsChecked</mat-checkbox>
       </div>
     </div>
 

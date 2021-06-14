@@ -62,20 +62,23 @@
 
     <div>
       <mat-radio-group
-      aria-labelledby="role"
-      class="example-radio-group"
-      [(ngModel)]="SelectedRole"
-      name = "role">
-      <mat-radio-button *ngFor="let item of roleList" [value]="item">
-        {{item}}
-      </mat-radio-button>
-    </mat-radio-group>
+        aria-labelledby="role"
+        class="example-radio-group"
+        [(ngModel)]="SelectedRole"
+        name="role"
+      >
+        <mat-radio-button *ngFor="let item of roleList" [value]="item">
+          {{ item }}
+        </mat-radio-button>
+      </mat-radio-group>
     </div>
     <div mat-dialog-actions align="end">
       <button mat-button [type]="submit" [disabled]="!formControl.valid">
         Save
       </button>
-      <button mat-button type="button" (click)="onNoClick()" tabindex="-1">Cancel</button>
+      <button mat-button type="button" (click)="onNoClick()" tabindex="-1">
+        Cancel
+      </button>
     </div>
   </form>
 </div>

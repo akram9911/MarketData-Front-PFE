@@ -10,7 +10,7 @@ mat-expansion-panel {
 }
 
 mat-expansion-panel:disabled {
-  color: grey!important
+  color: grey !important;
 }
 
 .nav-node {
@@ -38,12 +38,13 @@ mat-expansion-panel:disabled {
   font-size: 13px;
   font-weight: 400;
   font-family: Roboto, "Helvetica Neue", sans-serif;
-  .nav-node-title, .nav-node-icon{
+  .nav-node-title,
+  .nav-node-icon {
     color: grey !important;
   }
 }
 
-.node-header{
+.node-header {
   color: white;
   font-size: 13px;
   font-weight: 400;

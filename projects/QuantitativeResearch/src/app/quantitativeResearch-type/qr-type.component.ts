@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { QuantitativeResearchType } from "./models/quantitativeResearchType.model";
 import { QuantitativeResearchTypeService } from "./services/quantitativeResearchType.service";
@@ -31,7 +31,7 @@ export class QuantitativeResearchTypeComponent extends BasicCRUDComponent {
     private _authService: AuthenticationService,
     private _sss: SidebarStateService,
     private titleService: Title,
-    route : ActivatedRoute
+    route: ActivatedRoute
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Quantitative Research Types";

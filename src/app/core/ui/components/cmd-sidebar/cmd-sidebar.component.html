@@ -9,7 +9,7 @@
   <mat-expansion-panel
     *ngFor="let node of dataSource"
     [hideToggle]="node.children.length == 0 || !node.active"
-    [disabled]="node.children.length == 0 "
+    [disabled]="node.children.length == 0"
     class="parent-node"
   >
     <mat-expansion-panel-header
@@ -20,12 +20,16 @@
       "
       [routerLinkActive]="node.children.length == 0 ? ['active'] : ''"
       [routerLinkActiveOptions]="{ exact: true }"
-      [ngClass]="{ 'node-header-disabled': !node.active, 'node-header' : node.active }"
-
+      [ngClass]="{
+        'node-header-disabled': !node.active,
+        'node-header': node.active
+      }"
     >
-      <mat-panel-title >
-        <span class="nav-node-icon"><mat-icon *ngIf="!fa">{{ node.icon }}</mat-icon>
-          <i [class]="node.icon" *ngIf="fa"></i></span>
+      <mat-panel-title>
+        <span class="nav-node-icon"
+          ><mat-icon *ngIf="!fa">{{ node.icon }}</mat-icon>
+          <i [class]="node.icon" *ngIf="fa"></i
+        ></span>
         <span class="nav-node-title">{{ node.name }}</span>
       </mat-panel-title>
     </mat-expansion-panel-header>

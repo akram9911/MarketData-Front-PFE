@@ -1,12 +1,12 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { RequestType } from "../../models/requestType.model";
 import { RequestTypeService } from "../../services/requestType.service";
 
 @Component({
   selector: "app-add",
   templateUrl: "./add.component.html",
-  styleUrls: ["./add.component.scss"]
+  styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
   //the new model to be added
@@ -29,10 +29,10 @@ export class AddComponent implements OnInit {
   submit() {
     this.d.DisplayName = this.d.Name;
     this._trService.Add(this.d).subscribe(
-      res => {
+      (res) => {
         this.dialogRef.close(1);
       },
-      err => {
+      (err) => {
         this.dialogRef.close(0);
       }
     );

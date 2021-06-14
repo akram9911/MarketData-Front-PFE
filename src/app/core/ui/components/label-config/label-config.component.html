@@ -12,7 +12,7 @@
       class="mat-select-header"
     >
       <mat-option *ngFor="let c of models" [value]="c.ID">
-        {{ c.Name +' ' + (c.Description ||  '') }}
+        {{ c.Name + " " + (c.Description || "") }}
       </mat-option>
     </mat-select>
     &nbsp;
@@ -29,7 +29,12 @@
       <mat-icon>search</mat-icon>
     </button>
     &nbsp;
-    <button mat-fab class="add-button" matTooltip="Manage entities" (click)="Model()">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Manage entities"
+      (click)="Model()"
+    >
       <mat-icon>crop_free</mat-icon>
     </button>
     &nbsp;
@@ -96,7 +101,11 @@
         <mat-cell mat-cell *matCellDef="let element">
           <div>
             <mat-chip-list>
-              <mat-chip>{{ element?.BaseModel.Name  + ' ' + (element?.BaseModel.Description || '')}}</mat-chip>
+              <mat-chip>{{
+                element?.BaseModel.Name +
+                  " " +
+                  (element?.BaseModel.Description || "")
+              }}</mat-chip>
             </mat-chip-list>
           </div>
         </mat-cell>

@@ -1,87 +1,84 @@
-
-
-.table-area{
-background-color: white!important;
+.table-area {
+  background-color: white !important;
 }
 
-.hide-tab{
-    display: none;
-    background-color: blue;
+.hide-tab {
+  display: none;
+  background-color: blue;
 }
-.show-tab{
-    display: inherit;
-    background-color: red;
-}
-
-[hidden] { display: none !important;}
-
-
-.export-button{
-    width: 15px;
-    cursor: pointer;
+.show-tab {
+  display: inherit;
+  background-color: red;
 }
 
-::ng-deep{
-   .mat-cell {
-       .export-cell{
-        width: 15px!important;
-
-       }
-   }
+[hidden] {
+  display: none !important;
 }
 
-.see-more{
-    color: blue!important;
-    cursor: pointer;
+.export-button {
+  width: 15px;
+  cursor: pointer;
+}
+
+::ng-deep {
+  .mat-cell {
+    .export-cell {
+      width: 15px !important;
+    }
+  }
+}
+
+.see-more {
+  color: blue !important;
+  cursor: pointer;
 }
 
 .DisplayType-blue {
-    background-color: rgb(130, 130, 226)!important;
-    width: 100px;
-    font-weight: 600;
-    text-align: center;
-    display: inline-block;
+  background-color: rgb(130, 130, 226) !important;
+  width: 100px;
+  font-weight: 600;
+  text-align: center;
+  display: inline-block;
 }
 
 .DisplayType-green {
-    background-color: rgb(211, 228, 211)!important;
-    width: 100px;
-    font-weight: 600;
-    text-align: center;
-    display: inline-block;
+  background-color: rgb(211, 228, 211) !important;
+  width: 100px;
+  font-weight: 600;
+  text-align: center;
+  display: inline-block;
 }
 
 .DisplayType-orange {
-    background-color: rgb(226, 196, 141) !important;
-    width: 100px;
-    font-weight: 600;
-    text-align: center;
-    display: inline-block;
+  background-color: rgb(226, 196, 141) !important;
+  width: 100px;
+  font-weight: 600;
+  text-align: center;
+  display: inline-block;
 }
 
 .DisplayType-red {
-    background-color: rgb(230, 107, 107)!important;
-    width: 100px;
-    font-weight: 600;
-    text-align: center;
-    display: inline-block;
+  background-color: rgb(230, 107, 107) !important;
+  width: 100px;
+  font-weight: 600;
+  text-align: center;
+  display: inline-block;
 }
 
 .DisplayType-standard {
-    background-color: rgb(140, 233, 245)!important;
-    width: 100px;
-    font-weight: 600;
-    text-align: center;
-    display: inline-block;
+  background-color: rgb(140, 233, 245) !important;
+  width: 100px;
+  font-weight: 600;
+  text-align: center;
+  display: inline-block;
 }
 
-
-mat-table{
+mat-table {
   min-height: 500px;
 }
 
-.no-data-info{
+.no-data-info {
   position: absolute;
-    top: 80px;
-    left: 40%;
+  top: 80px;
+  left: 40%;
 }

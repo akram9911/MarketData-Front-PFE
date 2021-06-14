@@ -1,11 +1,18 @@
-import { FormControl, FormGroupDirective, NgForm } from '@angular/forms';
-import { ErrorStateMatcher } from '@angular/material';
+import { FormControl, FormGroupDirective, NgForm } from "@angular/forms";
+import { ErrorStateMatcher } from "@angular/material";
 
 export class CMDErrorStateMatcher implements ErrorStateMatcher {
-    isErrorState(control: FormControl | null, form: FormGroupDirective | NgForm | null): boolean {
-      const invalidCtrl = !!(control && control.invalid);
-      const invalidParent = !!(control && control.parent && control.parent.invalid);
-  
-      return (invalidCtrl || invalidParent);
-    }
+  isErrorState(
+    control: FormControl | null,
+    form: FormGroupDirective | NgForm | null
+  ): boolean {
+    const invalidCtrl = !!(control && control.invalid);
+    const invalidParent = !!(
+      control &&
+      control.parent &&
+      control.parent.invalid
+    );
+
+    return invalidCtrl || invalidParent;
   }
+}

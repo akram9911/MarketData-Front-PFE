@@ -1,37 +1,37 @@
-.summary{
-  border-right: 1px solid rgba(0,0,0,.12);
+.summary {
+  border-right: 1px solid rgba(0, 0, 0, 0.12);
 }
 .cdk-overlay-pane.my-dialog {
-  position: relative!important;
+  position: relative !important;
 }
-.close-button{
+.close-button {
   float: right;
-  top:-75px;
-  right:-24px;
+  top: -75px;
+  right: -24px;
 }
 
-.tag{
-  margin:10px;
+.tag {
+  margin: 10px;
 }
 
-.actions-menu{
+.actions-menu {
   vertical-align: middle;
 }
 
-.restoreVersionButton{
+.restoreVersionButton {
   margin-top: 10px;
-    display: grid;
+  display: grid;
 }
-.buttonBgColor{
-  background-color:#b2e05e;
+.buttonBgColor {
+  background-color: #b2e05e;
 }
-.attachmentNames{
+.attachmentNames {
   display: flex;
-  color:white;
+  color: white;
   flex-wrap: wrap;
 }
 
-.attachment{
+.attachment {
   background-color: #697176;
   width: max-content;
   border-radius: 21px;
@@ -40,10 +40,10 @@
   margin-left: 15px;
 }
 
-.labelDisposition{
+.labelDisposition {
   display: flex;
 }
 
-.elementPositioUp{
+.elementPositioUp {
   margin-top: -5px;
 }

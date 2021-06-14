@@ -1,18 +1,17 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import { TagService } from '../../service/tag.service';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { AddComponent } from 'projects/PricingData/src/app/funding-curve/dialogs/add/add.component';
-import { ServerValidation } from 'projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component';
-import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { Component, OnInit, Inject } from "@angular/core";
+import { TagService } from "../../service/tag.service";
+import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { AddComponent } from "projects/PricingData/src/app/funding-curve/dialogs/add/add.component";
+import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 @Component({
-  selector: 'app-edit',
-  templateUrl: './edit.component.html',
-  styleUrls: ['./edit.component.scss']
+  selector: "app-edit",
+  templateUrl: "./edit.component.html",
+  styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
-
   editForm: FormGroup;
   errors;
 
@@ -61,5 +60,4 @@ export class EditComponent implements OnInit {
         }
       );
   }
-
 }

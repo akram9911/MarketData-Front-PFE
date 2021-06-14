@@ -6,7 +6,7 @@ export class TermSheet {
   InformationDocContent: any;
   InformationDocName: string;
 
-  constructor(filecontent : any){
-    this.InformationDocContent = filecontent
+  constructor(filecontent: any) {
+    this.InformationDocContent = filecontent;
   }
 }

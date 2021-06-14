@@ -1,17 +1,16 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import { AuthenticationService } from '../../services/authentication.service';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { AccountService } from 'projects/Security/src/app/users/services/account.service';
-import Swal from 'sweetalert2'
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { Component, OnInit, Inject } from "@angular/core";
+import { AuthenticationService } from "../../services/authentication.service";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { AccountService } from "projects/Security/src/app/users/services/account.service";
+import Swal from "sweetalert2";
+import { MatSnackBar } from "@angular/material/snack-bar";
 
 @Component({
-  selector: 'app-login',
-  templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss']
+  selector: "app-login",
+  templateUrl: "./login.component.html",
+  styleUrls: ["./login.component.scss"],
 })
 export class LoginComponent implements OnInit {
-
   username: string;
   password: string;
   showSpinner: boolean = true;
@@ -20,7 +19,7 @@ export class LoginComponent implements OnInit {
   error;
   constructor(
     private authenticationService: AuthenticationService,
-    private  accountService : AccountService,
+    private accountService: AccountService,
     public dialogRef: MatDialogRef<LoginComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private notification: MatSnackBar
@@ -34,60 +33,61 @@ export class LoginComponent implements OnInit {
     this.authenticationService
       .login(this.username, this.password, this.AD)
       .subscribe(
-        res => {
+        (res) => {
           this.authenticationService.accountInfo(res, this.AD).subscribe(
-            u => {
+            (u) => {
               this.authenticationService.updateClaims(u.Id).subscribe(
-                u => {
+                (u) => {
                   this.isLoading = false;
                   this.notification.open("Vous êtes bien connecté ! ", "Ok", {
-                    duration: 5000
+                    duration: 5000,
                   });
                   this.dialogRef.close(1);
                 },
-                err => {
+                (err) => {
                   this.dialogRef.close(1);
                 }
               );
             },
-            err => {
+            (err) => {
               this.isLoading = false;
               this.error = err.error;
             }
           );
         },
-        err => {
+        (err) => {
           this.isLoading = false;
           this.error = err.error;
         }
       );
   }
 
-  forgetPassword(){
+  forgetPassword() {
     Swal.fire({
-      title: 'Submit your email',
-      input: 'email',
+      title: "Submit your email",
+      input: "email",
       inputAttributes: {
-        autocapitalize: 'off'
+        autocapitalize: "off",
       },
       showCancelButton: true,
-      confirmButtonText: 'Ok',
+      confirmButtonText: "Ok",
       showLoaderOnConfirm: true,
 
-      allowOutsideClick: () => !Swal.isLoading()
+      allowOutsideClick: () => !Swal.isLoading(),
     }).then((result) => {
-      if(result.value != null){
-        this.accountService.GetUserInfoFromEmail(result.value).subscribe(res => {
-          this.accountService.ResetPassword(res.Id).subscribe(res => {
-            Swal.fire(
-              'Success',
-              'A confirmation email has been sent to your email account.',
-              'success'
-            )
-          })
-        })
+      if (result.value != null) {
+        this.accountService
+          .GetUserInfoFromEmail(result.value)
+          .subscribe((res) => {
+            this.accountService.ResetPassword(res.Id).subscribe((res) => {
+              Swal.fire(
+                "Success",
+                "A confirmation email has been sent to your email account.",
+                "success"
+              );
+            });
+          });
       }
-    })
+    });
   }
-
 }

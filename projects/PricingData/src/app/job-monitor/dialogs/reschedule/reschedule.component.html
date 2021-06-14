@@ -1,13 +1,13 @@
 <h1 mat-dialog-title>Reschedule Job</h1>
 
 <div class="container-fluid" mat-dialog-content>
-  <div class="alert alert-info lead" style="font-size: 1rem!important;">
-    <i class="fas fa-info-circle fa-lg"></i> Si vous ne changez pas la
-    periode, la valeur actuelle sera toujours valable.
+  <div class="alert alert-info lead" style="font-size: 1rem !important">
+    <i class="fas fa-info-circle fa-lg"></i> Si vous ne changez pas la periode,
+    la valeur actuelle sera toujours valable.
   </div>
   <div
     class="alert alert-danger lead"
-    style="font-size: 1rem!important;"
+    style="font-size: 1rem !important"
     *ngIf="errors?.Message != null"
   >
     <i class="fas fa-exclamation-circle fa-lg"></i> {{ errors.Message }}
@@ -55,9 +55,7 @@
         </mat-select>
         <mat-error
           *ngIf="
-            _rescheduleForm.controls['jobPeriod'].hasError(
-              'ServerValidation'
-            )
+            _rescheduleForm.controls['jobPeriod'].hasError('ServerValidation')
           "
         >
           <div *ngFor="let err of errors.jobPeriod">- {{ err }}</div>
@@ -74,9 +72,7 @@
         />
         <mat-error
           *ngIf="
-            _rescheduleForm.controls['periodValue'].hasError(
-              'ServerValidation'
-            )
+            _rescheduleForm.controls['periodValue'].hasError('ServerValidation')
           "
         >
           <div *ngFor="let err of errors.periodValue">- {{ err }}</div>
@@ -92,4 +88,3 @@
     </div>
   </form>
 </div>
-

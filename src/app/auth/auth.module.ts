@@ -7,7 +7,7 @@ import { ChangePasswordComponent } from "./components/change-password/change-pas
 import { NotAuthorizedComponent } from "./components/not-authorized/not-authorized.component";
 import { ProfilInfoComponent } from "./components/profil-info/profil-info.component";
 import { CoreModule } from "../core/core.module";
-import { CookieModule } from 'ngx-cookie';
+import { CookieModule } from "ngx-cookie";
 
 @NgModule({
   declarations: [

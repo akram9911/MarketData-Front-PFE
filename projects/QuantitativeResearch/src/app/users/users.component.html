@@ -1,14 +1,11 @@
 <div>
   <mat-toolbar class="head-banner-controls">
-    <h3>{{title}}</h3>
+    <h3>{{ title }}</h3>
     <span class="spacer"></span>
-
   </mat-toolbar>
-  <div class="head-banner">
-
-    </div>
+  <div class="head-banner"></div>
   <div class="actions-banner">
-      <button
+    <button
       mat-fab
       class="add-button"
       matTooltip="Filter"
@@ -17,12 +14,7 @@
       <mat-icon>search</mat-icon>
     </button>
     &nbsp;
-    <button
-      mat-fab
-      class="add-button"
-      matTooltip="Export"
-    >
-
+    <button mat-fab class="add-button" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
@@ -73,18 +65,17 @@
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Active
         </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element"
-          >
+        <mat-cell mat-cell *matCellDef="let element">
           <mat-icon *ngIf="element.IsActif">done</mat-icon>
           <mat-icon *ngIf="!element.IsActif">clear</mat-icon>
-          </mat-cell>
+        </mat-cell>
       </ng-container>
       <ng-container matColumnDef="Role.Name">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Role
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          {{ element?.Role?.Name || "__"}}
+          {{ element?.Role?.Name || "__" }}
         </mat-cell>
       </ng-container>
 
@@ -93,7 +84,7 @@
           Department
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          {{ element?.RequestType?.Name || "__"}}
+          {{ element?.RequestType?.Name || "__" }}
         </mat-cell>
       </ng-container>
 
@@ -103,9 +94,14 @@
           <button matTooltip="Audit" mat-icon-button (click)="Audit(element)">
             <mat-icon>history</mat-icon>
           </button>
-          <button matTooltip="Edit" mat-icon-button (click)="Edit(element)" *ngIf = "this.IssuperAdmin">
-                <mat-icon>border_color</mat-icon>
-              </button>
+          <button
+            matTooltip="Edit"
+            mat-icon-button
+            (click)="Edit(element)"
+            *ngIf="this.IssuperAdmin"
+          >
+            <mat-icon>border_color</mat-icon>
+          </button>
         </mat-cell>
       </ng-container>
       <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>

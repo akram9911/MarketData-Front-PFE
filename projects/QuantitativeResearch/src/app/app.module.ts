@@ -2,7 +2,7 @@ import { BrowserModule } from "@angular/platform-browser";
 import {
   NgModule,
   ModuleWithProviders,
-  CUSTOM_ELEMENTS_SCHEMA
+  CUSTOM_ELEMENTS_SCHEMA,
 } from "@angular/core";
 
 import { AppRoutingModule } from "./app-routing.module";
@@ -40,65 +40,62 @@ import { DetailsComponent as RequestDetailsComponent } from "./request/dialogs/d
 import { AuditComponent as RequestAuditComponent } from "./request/dialogs/audit/audit.component";
 import { HelpComponent } from "./help/help.component";
 
-import { HomeComponent } from './home/home.component';
-import { AssigneComponent  as HomeAssigneComponent} from './home/dialogs/assigne/assigne.component';
-import { RejectComponent as HomeRejectComponent} from './home/dialogs/reject/reject.component';
-import { DetailsComponent  as HomeDetailsComponent} from './home/dialogs/details/details.component';
+import { HomeComponent } from "./home/home.component";
+import { AssigneComponent as HomeAssigneComponent } from "./home/dialogs/assigne/assigne.component";
+import { RejectComponent as HomeRejectComponent } from "./home/dialogs/reject/reject.component";
+import { DetailsComponent as HomeDetailsComponent } from "./home/dialogs/details/details.component";
 
-import { AssigneComponent  as RequestAssigneComponent} from './request/dialogs/assigne/assigne.component';
-import { RejectComponent as RequestRejectComponent} from './request/dialogs/reject/reject.component';
-import { ReplyComponent  as RequestReplyComponent} from './request/dialogs/reply/reply.component';
+import { AssigneComponent as RequestAssigneComponent } from "./request/dialogs/assigne/assigne.component";
+import { RejectComponent as RequestRejectComponent } from "./request/dialogs/reject/reject.component";
+import { ReplyComponent as RequestReplyComponent } from "./request/dialogs/reply/reply.component";
 
-import { CategoryComponent } from './category/category.component';
-import { AddComponent  as ProjectAddComponent} from './category/dialogs/add/add.component';
-import { DeleteComponent as ProjectDeleteComponent} from './category/dialogs/delete/delete.component';
-import { EditComponent as ProjectEditComponent} from './category/dialogs/edit/edit.component';
+import { CategoryComponent } from "./category/category.component";
+import { AddComponent as ProjectAddComponent } from "./category/dialogs/add/add.component";
+import { DeleteComponent as ProjectDeleteComponent } from "./category/dialogs/delete/delete.component";
+import { EditComponent as ProjectEditComponent } from "./category/dialogs/edit/edit.component";
 
-import { ProjectComponent } from './Project/project.component';
-import { AddComponent  as ProjectTypeAddComponent} from './Project/dialogs/add/add.component';
-import { EditComponent  as ProjectTypeEditComponent} from './Project/dialogs/edit/edit.component';
-import { DeleteComponent  as ProjectTypeDeleteComponent} from './Project/dialogs/delete/delete.component';
+import { ProjectComponent } from "./Project/project.component";
+import { AddComponent as ProjectTypeAddComponent } from "./Project/dialogs/add/add.component";
+import { EditComponent as ProjectTypeEditComponent } from "./Project/dialogs/edit/edit.component";
+import { DeleteComponent as ProjectTypeDeleteComponent } from "./Project/dialogs/delete/delete.component";
 
+import { AttachmentComponent } from "./attachment/attachments.component";
+import { QuantitativeResearchTypeComponent } from "./quantitativeResearch-type/qr-type.component";
+import { AddComponent as QuantitativeResearchTypeAddComponent } from "./quantitativeResearch-type/dialogs/add/add.component";
+import { DeleteComponent as QuantitativeResearchTypeDeleteComponent } from "./quantitativeResearch-type/dialogs/delete/delete.component";
+import { EditComponent as QuantitativeResearchTypeEditComponent } from "./quantitativeResearch-type/dialogs/edit/edit.component";
 
-import { AttachmentComponent } from './attachment/attachments.component';
-import { QuantitativeResearchTypeComponent } from './quantitativeResearch-type/qr-type.component';
-import { AddComponent as  QuantitativeResearchTypeAddComponent} from './quantitativeResearch-type/dialogs/add/add.component';
-import { DeleteComponent as  QuantitativeResearchTypeDeleteComponent} from './quantitativeResearch-type/dialogs/delete/delete.component';
-import { EditComponent as  QuantitativeResearchTypeEditComponent} from './quantitativeResearch-type/dialogs/edit/edit.component';
+import { RoleComponent } from "./role/role.component";
+import { AddComponent as RoleAddComponent } from "./role/dialogs/add/add.component";
+import { DeleteComponent as RoleDeleteComponent } from "./role/dialogs/delete/delete.component";
+import { EditComponent as RoleEditComponent } from "./role/dialogs/edit/edit.component";
+import { StatusComponent } from "./status/status.component";
+import { AddComponent as StatusAddComponent } from "./status/dialogs/add/add.component";
+import { DeleteComponent as StatusDeleteComponent } from "./status/dialogs/delete/delete.component";
+import { EditComponent as StatusEditComponent } from "./status/dialogs/edit/edit.component";
 
-import { RoleComponent } from './role/role.component';
-import { AddComponent as RoleAddComponent } from './role/dialogs/add/add.component';
-import { DeleteComponent as RoleDeleteComponent } from './role/dialogs/delete/delete.component';
-import { EditComponent as RoleEditComponent } from './role/dialogs/edit/edit.component';
-import { StatusComponent } from './status/status.component';
-import { AddComponent as StatusAddComponent } from './status/dialogs/add/add.component';
-import { DeleteComponent as StatusDeleteComponent } from './status/dialogs/delete/delete.component';
-import { EditComponent as StatusEditComponent } from './status/dialogs/edit/edit.component';
+import { FaqComponent } from "./faq/faq.component";
+import { AddComponent as FaqAddComponent } from "./faq/dialogs/add/add.component";
+import { EditComponent as FaqEditComponent } from "./faq/dialogs/edit/edit.component";
+import { DeleteComponent as FaqDeleteComponent } from "./faq/dialogs/delete/delete.component";
+import { DetailComponent as FaqDetailComponent } from "./faq/dialogs/detail/detail.component";
 
-import { FaqComponent } from './faq/faq.component';
-import { AddComponent  as FaqAddComponent} from './faq/dialogs/add/add.component';
-import { EditComponent  as FaqEditComponent} from './faq/dialogs/edit/edit.component';
-import { DeleteComponent  as FaqDeleteComponent} from './faq/dialogs/delete/delete.component';
-import { DetailComponent as FaqDetailComponent} from './faq/dialogs/detail/detail.component';
+import { EditorModule } from "@tinymce/tinymce-angular";
 
-import { EditorModule } from '@tinymce/tinymce-angular';
-
-import { TicketTypeComponent } from './ticket-type/ticket-type.component';
-import { AddComponent  as TicketTypeAddComponent} from './ticket-type/dialogs/add/add.component';
-import { EditComponent  as TicketTypeEditComponent} from './ticket-type/dialogs/edit/edit.component';
-import { DeleteComponent  as TicketTypeDeleteComponent} from './ticket-type/dialogs/delete/delete.component';
-import { OverviewComponent } from './overview/overview.component';
-import { LogsComponent } from './logs/logs.component';
-import { DetailsComponent } from './logs/dialogs/details/details.component';
+import { TicketTypeComponent } from "./ticket-type/ticket-type.component";
+import { AddComponent as TicketTypeAddComponent } from "./ticket-type/dialogs/add/add.component";
+import { EditComponent as TicketTypeEditComponent } from "./ticket-type/dialogs/edit/edit.component";
+import { DeleteComponent as TicketTypeDeleteComponent } from "./ticket-type/dialogs/delete/delete.component";
+import { OverviewComponent } from "./overview/overview.component";
+import { LogsComponent } from "./logs/logs.component";
+import { DetailsComponent } from "./logs/dialogs/details/details.component";
 import { NgApexchartsModule } from "ng-apexcharts";
 import { MatInputModule } from "@angular/material/input";
-
 
 @NgModule({
   declarations: [
     AppComponent,
     SidebarComponent,
-
 
     TypeRequestComponent,
     TypeRequestAuditComponent,
@@ -165,7 +162,7 @@ import { MatInputModule } from "@angular/material/input";
     TicketTypeDeleteComponent,
     OverviewComponent,
     LogsComponent,
-    DetailsComponent
+    DetailsComponent,
   ],
   imports: [
     BrowserModule,
@@ -173,7 +170,7 @@ import { MatInputModule } from "@angular/material/input";
     AppRoutingModule,
     CoreModule,
     MatInputModule,
-    NgApexchartsModule
+    NgApexchartsModule,
   ],
   providers: [],
   bootstrap: [AppComponent],
@@ -186,7 +183,7 @@ export class QuantitativeResearchSharedModule {
   static forRoot(): ModuleWithProviders<AppModule> {
     return {
       ngModule: AppModule,
-      providers: []
+      providers: [],
     };
   }
 }

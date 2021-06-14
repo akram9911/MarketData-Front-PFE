@@ -13,7 +13,7 @@ import { CONSTS } from "src/environments/environment.consts";
     ></app-cmd-sidebar>
   `,
 })
-export class SidebarComponent implements OnInit{
+export class SidebarComponent implements OnInit {
   errorMessage;
   constructor(
     private claimVerifier: ClaimVerifier,

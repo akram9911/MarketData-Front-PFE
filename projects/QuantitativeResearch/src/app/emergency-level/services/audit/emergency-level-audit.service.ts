@@ -7,11 +7,9 @@ import { HttpClient } from "@angular/common/http";
 import { environment } from "src/environments/environment";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
-export class EmergencyLevelAuditService extends ApiAuditService<
-  EmergencyLevelAudit
-> {
+export class EmergencyLevelAuditService extends ApiAuditService<EmergencyLevelAudit> {
   constructor(protected http: HttpClient) {
     super(http);
     this.api_url = environment.QR_API_URL;

@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { EmergencyLevel } from "./models/emergencylevel.model";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { EmergencyLevelService } from "./services/emergency-level.service";
 import { Title } from "@angular/platform-browser";
 import { DetailsComponent } from "./dialogs/details/details.component";
@@ -32,7 +32,7 @@ export class EmergencyLevelComponent extends BasicCRUDComponent {
     private _authService: AuthenticationService,
     private snackBarNotification: MatSnackBar,
     private _sss: SidebarStateService,
-    route : ActivatedRoute
+    route: ActivatedRoute
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Emergency Levels";

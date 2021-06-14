@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { RequiredFieldsComponent } from './required-fields.component';
+import { RequiredFieldsComponent } from "./required-fields.component";
 
-describe('RequiredFieldsComponent', () => {
+describe("RequiredFieldsComponent", () => {
   let component: RequiredFieldsComponent;
   let fixture: ComponentFixture<RequiredFieldsComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ RequiredFieldsComponent ]
-    })
-    .compileComponents();
+      declarations: [RequiredFieldsComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('RequiredFieldsComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

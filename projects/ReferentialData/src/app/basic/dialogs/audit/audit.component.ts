@@ -6,10 +6,10 @@ import { BasicModelAudit } from "../../../common/models/basic-model.model";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
 
 @Component({
   selector: "app-audit",
@@ -41,7 +41,9 @@ export class AuditComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         //TODO : Needs a check, res[0] could be null
-        this.displayedColumns = BasicModelAudit.describe(res[0]).filter(x => x !== "DataSourceType");
+        this.displayedColumns = BasicModelAudit.describe(res[0]).filter(
+          (x) => x !== "DataSourceType"
+        );
         this.displayedColumns.push("Operations");
         this.dataSource = new MatTableDataSource(res);
         this.dataSource.paginator = this.paginator;

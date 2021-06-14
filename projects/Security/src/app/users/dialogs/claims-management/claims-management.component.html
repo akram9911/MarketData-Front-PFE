@@ -1,96 +1,104 @@
-
 <h1 mat-dialog-title>Claims Management</h1>
 
 <div class="container-fluid" mat-dialog-content>
   <div class="alert alert-danger" *ngIf="errors"></div>
-<div class="row">
-  <div class="col-4">
-    <mat-form-field color="primary">
-      <mat-select
-        placeholder="Project"
-        [(ngModel)]="selectedProject"
-        (selectionChange)="filterClaims()"
-        multiple
-      >
-      <mat-option [value]="null"> - </mat-option>
-      <mat-option [value]="p.Id" *ngFor="let p of projects">{{p.Name}}</mat-option></mat-select>
-
+  <div class="row">
+    <div class="col-4">
+      <mat-form-field color="primary">
+        <mat-select
+          placeholder="Project"
+          [(ngModel)]="selectedProject"
+          (selectionChange)="filterClaims()"
+          multiple
+        >
+          <mat-option [value]="null"> - </mat-option>
+          <mat-option [value]="p.Id" *ngFor="let p of projects">{{
+            p.Name
+          }}</mat-option></mat-select
+        >
       </mat-form-field>
-  </div>
-  <div class="col-4">
-    <mat-form-field color="primary">
-      <mat-select
-        placeholder="Area"
-        [(ngModel)]="selectedArea"
-        (selectionChange)="filterClaims()"
-        multiple
-      >
-      <mat-option [value]="null"> - </mat-option>
-      <mat-option [value]="a.Id" *ngFor="let a of areas">{{a.Name}}</mat-option></mat-select>
-
+    </div>
+    <div class="col-4">
+      <mat-form-field color="primary">
+        <mat-select
+          placeholder="Area"
+          [(ngModel)]="selectedArea"
+          (selectionChange)="filterClaims()"
+          multiple
+        >
+          <mat-option [value]="null"> - </mat-option>
+          <mat-option [value]="a.Id" *ngFor="let a of areas">{{
+            a.Name
+          }}</mat-option></mat-select
+        >
       </mat-form-field>
-  </div>
-  <div class="col-4">
-    <mat-form-field color="primary">
-      <mat-select
-        placeholder="Operation"
-        [(ngModel)]="selectedOperation"
-        (selectionChange)="filterClaims()"
-        multiple
-      >
-      <mat-option [value]="null"> - </mat-option>
-      <mat-option [value]="o.Id" *ngFor="let o of operations">{{o.Name}}</mat-option></mat-select>
-
+    </div>
+    <div class="col-4">
+      <mat-form-field color="primary">
+        <mat-select
+          placeholder="Operation"
+          [(ngModel)]="selectedOperation"
+          (selectionChange)="filterClaims()"
+          multiple
+        >
+          <mat-option [value]="null"> - </mat-option>
+          <mat-option [value]="o.Id" *ngFor="let o of operations">{{
+            o.Name
+          }}</mat-option></mat-select
+        >
       </mat-form-field>
+    </div>
   </div>
-</div>
-<div class="row">
-  <div class="col-10">
-
-    <mat-form-field color="primary">
-      <mat-select
-        placeholder="Security Claims"
-        [(ngModel)]="selectedClaims"
-        name="selectedClaims"
-        multiple
-      >
-        <mat-option *ngFor="let d of filteredClaims" [value]="d.Id" [disabled]="ClaimAffected(d.Id)">
-          <div class="row">
-            <div class="col-4">
-              Project : <b>{{ d.ClaimProject?.Name }}</b
-              ><br />
-              Module : <b>{{ d.ClaimArea?.Name }}</b
-              ><br />
-              Operation : <b>{{ d.ClaimOperation?.Name }}</b
-              ><br />
+  <div class="row">
+    <div class="col-10">
+      <mat-form-field color="primary">
+        <mat-select
+          placeholder="Security Claims"
+          [(ngModel)]="selectedClaims"
+          name="selectedClaims"
+          multiple
+        >
+          <mat-option
+            *ngFor="let d of filteredClaims"
+            [value]="d.Id"
+            [disabled]="ClaimAffected(d.Id)"
+          >
+            <div class="row">
+              <div class="col-4">
+                Project : <b>{{ d.ClaimProject?.Name }}</b
+                ><br />
+                Module : <b>{{ d.ClaimArea?.Name }}</b
+                ><br />
+                Operation : <b>{{ d.ClaimOperation?.Name }}</b
+                ><br />
+              </div>
+              <div class="col">
+                <mat-chip-list>
+                  <mat-chip *ngFor="let item of d.Datas">
+                    {{ item.Key + " - " + item.Value }}
+                  </mat-chip>
+                </mat-chip-list>
+              </div>
             </div>
-            <div class="col">
-              <mat-chip-list>
-                <mat-chip *ngFor="let item of d.Datas">
-                  {{ item.Key + " - " + item.Value }}
-                </mat-chip>
-              </mat-chip-list>
-            </div>
-          </div>
-        </mat-option>
-      </mat-select>
-    </mat-form-field>
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="col-2">
+      <button mat-fab (click)="AddClaims()" color="primary">
+        <mat-icon>done_all</mat-icon>
+      </button>
+    </div>
   </div>
-  <div class="col-2">
-    <button mat-fab (click)="AddClaims()" color="primary">
-      <mat-icon>done_all</mat-icon>
-    </button>
-  </div>
-</div>
-<table class="table table-hover table-striped">
-  <thead class="thead-dark">
-    <th>#</th>
-    <th>Project</th>
-    <th>Area</th>
-    <th>Operation</th>
-    <th>Datas</th>
-    <th> - </th>
-  </thead>
+  <table class="table table-hover table-striped">
+    <thead class="thead-dark">
+      <th>#</th>
+      <th>Project</th>
+      <th>Area</th>
+      <th>Operation</th>
+      <th>Datas</th>
+      <th>-</th>
+    </thead>
     <tr *ngFor="let c of claims">
       <td>
         <b>{{ c.Id }}</b>
@@ -118,8 +126,10 @@
         </ng-template>
       </td>
       <td>
-        <button mat-icon-button (click)="DeleteClaim(c)"><mat-icon >delete</mat-icon></button>
+        <button mat-icon-button (click)="DeleteClaim(c)">
+          <mat-icon>delete</mat-icon>
+        </button>
       </td>
     </tr>
-</table>
+  </table>
 </div>

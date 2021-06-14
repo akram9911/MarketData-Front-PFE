@@ -1,24 +1,29 @@
-import { Component, OnInit, Inject, ViewChild, ElementRef } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { ResponseService } from '../../../response/services/response.service';
-import { Response, Action } from '../../../response/models/response.model';
-import { Attachment } from '../../../attachment/models/attachment.model';
-import { AttachmentService } from '../../../attachment/services/project.service';
-import { RequestStatus } from 'src/app/core/models/enums/request-status.enum';
-import { StatusService } from '../../../status/services/status.service';
-import { Status } from '../../../status/models/status.model';
-import * as Strings from '../../../_helpers/helpers'
-import { Request } from '../../../request/models/request.model';
-import { RequestService } from '../../../request/services/request.service';
-import { RequestDto } from '../../../request/models/request-dto.model';
+import {
+  Component,
+  OnInit,
+  Inject,
+  ViewChild,
+  ElementRef,
+} from "@angular/core";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { ResponseService } from "../../../response/services/response.service";
+import { Response, Action } from "../../../response/models/response.model";
+import { Attachment } from "../../../attachment/models/attachment.model";
+import { AttachmentService } from "../../../attachment/services/project.service";
+import { RequestStatus } from "src/app/core/models/enums/request-status.enum";
+import { StatusService } from "../../../status/services/status.service";
+import { Status } from "../../../status/models/status.model";
+import * as Strings from "../../../_helpers/helpers";
+import { Request } from "../../../request/models/request.model";
+import { RequestService } from "../../../request/services/request.service";
+import { RequestDto } from "../../../request/models/request-dto.model";
 
 @Component({
-  selector: 'app-reject',
-  templateUrl: './reject.component.html',
-  styleUrls: ['./reject.component.scss']
+  selector: "app-reject",
+  templateUrl: "./reject.component.html",
+  styleUrls: ["./reject.component.scss"],
 })
 export class RejectComponent implements OnInit {
-
   response: Response;
   description: string;
   r: Request;
@@ -31,20 +36,18 @@ export class RejectComponent implements OnInit {
     private _requestService: RequestService,
     private _attachmentService: AttachmentService,
     private _statusService: StatusService
-  ) { }
-
+  ) {}
 
   file: File;
   show = false;
   formData = new FormData();
   requestID: number;
   subject: string = "";
-  title: string= "";
+  title: string = "";
   status: Status[] = [];
 
-  @ViewChild('fileInput', {})
+  @ViewChild("fileInput", {})
   fileInput: ElementRef;
-
 
   newAttachement: Attachment = null;
   attachments: Attachment[] = [];
@@ -53,11 +56,13 @@ export class RejectComponent implements OnInit {
     this.response = new Response();
     this.r = new Request();
     this.r = this.data.element;
-    this._statusService.GetAll().subscribe( res => {
+    this._statusService.GetAll().subscribe((res) => {
       this.status = res;
     });
-    this._responseService.GetAll().subscribe( res => {
-      this.count = res.filter(x => x.RequestID === this.data.element.ID).length;
+    this._responseService.GetAll().subscribe((res) => {
+      this.count = res.filter(
+        (x) => x.RequestID === this.data.element.ID
+      ).length;
       this.count++;
     });
   }
@@ -77,14 +82,13 @@ export class RejectComponent implements OnInit {
     if (this.newAttachement != null) {
       const reader = new FileReader();
       reader.readAsArrayBuffer(this.file);
-      let bytearr = []
+      let bytearr = [];
       reader.onloadend = (e) => {
         this.newAttachement.Descriptive = this.description;
         this.newAttachement.RequestID = this.r.ID;
         let arr = new Uint8Array(reader.result as ArrayBuffer);
         for (let index = 0; index < arr.length; index++) {
-          bytearr.push(arr[index])
-
+          bytearr.push(arr[index]);
         }
         this.newAttachement.File = bytearr;
         this.attachments.push(this.newAttachement);
@@ -96,10 +100,10 @@ export class RejectComponent implements OnInit {
     }
   }
   deleteFile(element) {
-   this.r.Attachments.splice(this.r.Attachments.indexOf(element), 1);
-   if (this.response.Attachments.length === 0) {
-    this.show = false;
-   }
+    this.r.Attachments.splice(this.r.Attachments.indexOf(element), 1);
+    if (this.response.Attachments.length === 0) {
+      this.show = false;
+    }
   }
 
   submit() {
@@ -108,30 +112,38 @@ export class RejectComponent implements OnInit {
     this.response.Subject = this.subject;
     this.response.action = Action.Reject;
     this.response.Attachments = this.attachments;
-    this.r.StatusID = this.status.filter(y => y.Name === Strings.Rejected).map(y => y.ID)[0];
+    this.r.StatusID = this.status
+      .filter((y) => y.Name === Strings.Rejected)
+      .map((y) => y.ID)[0];
 
-    this._requestService.Update(this.r.ID, new RequestDto(this.r)).subscribe(() => {
-      this._responseService.Add(this.response).subscribe( res => {
-        this.response.Attachments.forEach(item => {
-          item.ResponseID = res.ID;
-          });
-        this._attachmentService.AddAll(this.attachments).subscribe(x => {
-          this.dialogRef.close(1);
-        },
-        err => {
-          console.log(err);
-          this.dialogRef.close(0);
-        });
+    this._requestService.Update(this.r.ID, new RequestDto(this.r)).subscribe(
+      () => {
+        this._responseService.Add(this.response).subscribe(
+          (res) => {
+            this.response.Attachments.forEach((item) => {
+              item.ResponseID = res.ID;
+            });
+            this._attachmentService.AddAll(this.attachments).subscribe(
+              (x) => {
+                this.dialogRef.close(1);
+              },
+              (err) => {
+                console.log(err);
+                this.dialogRef.close(0);
+              }
+            );
+          },
+          (err) => {
+            console.log(err);
+            this.dialogRef.close(0);
+          }
+        );
       },
-      err => {
+      (err) => {
         console.log(err);
         this.dialogRef.close(0);
-      });
-    },
-    err => {
-      console.log(err);
-      this.dialogRef.close(0);
-    });
+      }
+    );
   }
 
   onNoClick() {

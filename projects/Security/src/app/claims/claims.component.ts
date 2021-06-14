@@ -1,24 +1,23 @@
-import { Component, OnInit } from '@angular/core';
-import { ClaimFactory } from './services/claim.service';
-import { ActivatedRoute } from '@angular/router';
-import { Claim } from './models/claim.model';
-import { ClaimCategory, ClaimCategoryMap } from './models/claim-category.enum';
-import { EditComponent } from './dialogs/edit/edit.component';
-import { AddComponent } from './dialogs/add/add.component';
-import { DeleteComponent } from './dialogs/delete/delete.component';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { MatDialog } from '@angular/material/dialog';
-import { MatTableDataSource } from '@angular/material/table';
-import { RoleConfigComponent } from './dialogs/role-config/role-config.component';
+import { Component, OnInit } from "@angular/core";
+import { ClaimFactory } from "./services/claim.service";
+import { ActivatedRoute } from "@angular/router";
+import { Claim } from "./models/claim.model";
+import { ClaimCategory, ClaimCategoryMap } from "./models/claim-category.enum";
+import { EditComponent } from "./dialogs/edit/edit.component";
+import { AddComponent } from "./dialogs/add/add.component";
+import { DeleteComponent } from "./dialogs/delete/delete.component";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { MatDialog } from "@angular/material/dialog";
+import { MatTableDataSource } from "@angular/material/table";
+import { RoleConfigComponent } from "./dialogs/role-config/role-config.component";
 
 @Component({
-  selector: 'app-claims',
-  templateUrl: './claims.component.html',
-  styleUrls: ['./claims.component.scss']
+  selector: "app-claims",
+  templateUrl: "./claims.component.html",
+  styleUrls: ["./claims.component.scss"],
 })
 export class ClaimsComponent implements OnInit {
-
-  title : string = ""
+  title: string = "";
   /**
    * Mat Table DataSource
    */
@@ -36,64 +35,58 @@ export class ClaimsComponent implements OnInit {
    */
   displayedColumns: string[] = ["ID", "Name", "Operations"];
 
-
-
   expanded: boolean = false;
 
   _claimService: any;
   _claimCategory: ClaimCategory;
 
   constructor(
-    private _claimFactory : ClaimFactory,
+    private _claimFactory: ClaimFactory,
     private route: ActivatedRoute,
     private dialog: MatDialog,
     private _sss: SidebarStateService
   ) {}
 
   ngOnInit() {
-    this.route.paramMap.subscribe(params => {
+    this.route.paramMap.subscribe((params) => {
       this._claimCategory = +params.get("category");
-      this.title = ClaimCategoryMap.get(this._claimCategory)
+      this.title = ClaimCategoryMap.get(this._claimCategory);
       this._claimService = this._claimFactory.Get(this._claimCategory);
 
       if (this._claimService) {
         this.getAll();
       }
     });
-    this._sss.setIsNavDisabled(false)
+    this._sss.setIsNavDisabled(false);
   }
 
   getAll() {
-
     this._claimService.getAll().subscribe(
-      res => {
+      (res) => {
         this.isEmptyResults = false;
         this.listData = new MatTableDataSource<Claim>(res);
         this.isLoadingResults = false;
       },
-      err => {
+      (err) => {
         this.listData.data = [];
         this.isEmptyResults = true;
         this.isLoadingResults = false;
-      },() => {
+      },
+      () => {
         this.isLoadingResults = false;
       }
     );
   }
 
-
   applyFilter(filterValue) {
     this.listData.filter = filterValue.trim().toLowerCase();
   }
-
 
   /**
    * Audit Dialog
    * @param element
    */
-  Audit(element: any) {
-
-  }
+  Audit(element: any) {}
 
   /**
    * Edit Dialog
@@ -103,12 +96,12 @@ export class ClaimsComponent implements OnInit {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
         category: this._claimCategory,
-        element : element
+        element: element,
       },
-      width: "40%"
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getAll();
       }
@@ -123,12 +116,12 @@ export class ClaimsComponent implements OnInit {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
         category: this._claimCategory,
-        element : element
+        element: element,
       },
-      width: "40%"
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getAll();
       }
@@ -143,20 +136,21 @@ export class ClaimsComponent implements OnInit {
       data: {
         category: this._claimCategory,
       },
-      width: "40%"
+      width: "40%",
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === 1) {
         this.getAll();
       }
     });
   }
 
-  ConfigRoles(element: any) : void{
+  ConfigRoles(element: any): void {
     this.dialog.open(RoleConfigComponent, {
       data: element,
-      width: "90%",maxHeight:"90%"
+      width: "90%",
+      maxHeight: "90%",
     });
   }
 
@@ -164,5 +158,4 @@ export class ClaimsComponent implements OnInit {
    * Show toast alert
    * @param message
    */
-
 }

@@ -1,13 +1,7 @@
 <h1 mat-dialog-title>Add Action</h1>
 
-
 <div class="container-fluid" mat-dialog-content>
-
-  <form
-    class="mat-dialog-content "
-    (ngSubmit)="submit()"
-    [formGroup]="_addForm"
-  >
+  <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="_addForm">
     <mat-horizontal-stepper #stepper>
       <mat-step [stepControl]="_addForm['controls'].general" errorMessage="">
         <div formGroupName="general">
@@ -19,9 +13,7 @@
                 <input matInput type="text" formControlName="Isin" />
                 <mat-error
                   *ngIf="
-                    _generalGroup.controls['Isin'].hasError(
-                      'ServerValidation'
-                    )
+                    _generalGroup.controls['Isin'].hasError('ServerValidation')
                   "
                 >
                   <div *ngFor="let err of errors.Isin">- {{ err }}</div>
@@ -51,9 +43,9 @@
                 <input matInput type="text" formControlName="Description" />
                 <mat-error
                   *ngIf="
-                    _generalGroup.controls[
-                      'Description'
-                    ].hasError('ServerValidation')
+                    _generalGroup.controls['Description'].hasError(
+                      'ServerValidation'
+                    )
                   "
                 >
                   <div *ngFor="let err of errors.Description">- {{ err }}</div>
@@ -70,9 +62,9 @@
                 </mat-select>
                 <mat-error
                   *ngIf="
-                    _generalGroup.controls[
-                      'AssetClassID'
-                    ].hasError('ServerValidation')
+                    _generalGroup.controls['AssetClassID'].hasError(
+                      'ServerValidation'
+                    )
                   "
                 >
                   <div *ngFor="let err of errors.AssetClassID">- {{ err }}</div>
@@ -91,9 +83,9 @@
                 </mat-select>
                 <mat-error
                   *ngIf="
-                    _generalGroup.controls[
-                      'EquityClassID'
-                    ].hasError('ServerValidation')
+                    _generalGroup.controls['EquityClassID'].hasError(
+                      'ServerValidation'
+                    )
                   "
                 >
                   <div *ngFor="let err of errors.EquityClassID">
@@ -112,9 +104,9 @@
                 </mat-select>
                 <mat-error
                   *ngIf="
-                    _generalGroup.controls[
-                      'EquityTypeID'
-                    ].hasError('ServerValidation')
+                    _generalGroup.controls['EquityTypeID'].hasError(
+                      'ServerValidation'
+                    )
                   "
                 >
                   <div *ngFor="let err of errors.EquityTypeID">- {{ err }}</div>
@@ -173,9 +165,9 @@
                 </mat-select>
                 <mat-error
                   *ngIf="
-                    _generalGroup.controls[
-                      'CurrencyID'
-                    ].hasError('ServerValidation')
+                    _generalGroup.controls['CurrencyID'].hasError(
+                      'ServerValidation'
+                    )
                   "
                 >
                   <div *ngFor="let err of errors.CurrencyID">- {{ err }}</div>
@@ -195,9 +187,9 @@
                 </mat-select>
                 <mat-error
                   *ngIf="
-                    _generalGroup.controls[
-                      'CentralizingAgentID'
-                    ].hasError('ServerValidation')
+                    _generalGroup.controls['CentralizingAgentID'].hasError(
+                      'ServerValidation'
+                    )
                   "
                 >
                   <div *ngFor="let err of errors.CentralizingAgentID">
@@ -233,9 +225,9 @@
               >
               <mat-error
                 *ngIf="
-                  _generalGroup.controls[
-                    'IsDematerialized'
-                  ].hasError('ServerValidation')
+                  _generalGroup.controls['IsDematerialized'].hasError(
+                    'ServerValidation'
+                  )
                 "
               >
                 <div *ngFor="let err of errors.IsDematerialized">
@@ -273,9 +265,9 @@
                 <mat-datepicker #IntroductionDate></mat-datepicker>
                 <mat-error
                   *ngIf="
-                    _emissionGroup.controls[
-                      'IntroductionDate'
-                    ].hasError('ServerValidation')
+                    _emissionGroup.controls['IntroductionDate'].hasError(
+                      'ServerValidation'
+                    )
                   "
                 >
                   <div *ngFor="let err of errors.IntroductionDate">
@@ -301,9 +293,9 @@
                 <mat-datepicker #FirstQuotationDate></mat-datepicker>
                 <mat-error
                   *ngIf="
-                    _emissionGroup.controls[
-                      'FirstQuotationDate'
-                    ].hasError('ServerValidation')
+                    _emissionGroup.controls['FirstQuotationDate'].hasError(
+                      'ServerValidation'
+                    )
                   "
                 >
                   <div *ngFor="let err of errors.FirstQuotationDate">
@@ -324,9 +316,9 @@
                 />
                 <mat-error
                   *ngIf="
-                    _emissionGroup.controls[
-                      'InitialFaceValue'
-                    ].hasError('ServerValidation')
+                    _emissionGroup.controls['InitialFaceValue'].hasError(
+                      'ServerValidation'
+                    )
                   "
                 >
                   <div *ngFor="let err of errors.InitialFaceValue">
@@ -345,9 +337,9 @@
                 />
                 <mat-error
                   *ngIf="
-                    _emissionGroup.controls[
-                      'InitialNumberOfShares'
-                    ].hasError('ServerValidation')
+                    _emissionGroup.controls['InitialNumberOfShares'].hasError(
+                      'ServerValidation'
+                    )
                   "
                 >
                   <div *ngFor="let err of errors.InitialNumberOfShares">
@@ -375,9 +367,9 @@
                 <mat-datepicker #EntitlementDate></mat-datepicker>
                 <mat-error
                   *ngIf="
-                    _emissionGroup.controls[
-                      'EntitlementDate'
-                    ].hasError('ServerValidation')
+                    _emissionGroup.controls['EntitlementDate'].hasError(
+                      'ServerValidation'
+                    )
                   "
                 >
                   <div *ngFor="let err of errors.EntitlementDate">
@@ -424,9 +416,9 @@
                 </mat-select>
                 <mat-error
                   *ngIf="
-                    _cotationGroup.controls[
-                      'QuotationModeID'
-                    ].hasError('ServerValidation')
+                    _cotationGroup.controls['QuotationModeID'].hasError(
+                      'ServerValidation'
+                    )
                   "
                 >
                   <div *ngFor="let err of errors.QuotationModeID">
@@ -447,9 +439,9 @@
                 </mat-select>
                 <mat-error
                   *ngIf="
-                    _cotationGroup.controls[
-                      'StockExchangeID'
-                    ].hasError('ServerValidation')
+                    _cotationGroup.controls['StockExchangeID'].hasError(
+                      'ServerValidation'
+                    )
                   "
                 >
                   <div *ngFor="let err of errors.StockExchangeID">
@@ -491,9 +483,9 @@
                 <mat-datepicker #DelistingDate></mat-datepicker>
                 <mat-error
                   *ngIf="
-                    _cotationGroup.controls[
-                      'DelistingDate'
-                    ].hasError('ServerValidation')
+                    _cotationGroup.controls['DelistingDate'].hasError(
+                      'ServerValidation'
+                    )
                   "
                 >
                   <div *ngFor="let err of errors.DelistingDate">
@@ -531,9 +523,9 @@
                 </mat-select>
                 <mat-error
                   *ngIf="
-                    _otherGroup.controls[
-                      'DividendFrequencyID'
-                    ].hasError('ServerValidation')
+                    _otherGroup.controls['DividendFrequencyID'].hasError(
+                      'ServerValidation'
+                    )
                   "
                 >
                   <div *ngFor="let err of errors.DividendFrequencyID">
@@ -552,9 +544,9 @@
                 />
                 <mat-error
                   *ngIf="
-                    _otherGroup.controls[
-                      'CurrentFaceValue'
-                    ].hasError('ServerValidation')
+                    _otherGroup.controls['CurrentFaceValue'].hasError(
+                      'ServerValidation'
+                    )
                   "
                 >
                   <div *ngFor="let err of errors.CurrentFaceValue">
@@ -582,9 +574,9 @@
                 <mat-datepicker #CurrentFaceValueDate></mat-datepicker>
                 <mat-error
                   *ngIf="
-                    _otherGroup.controls[
-                      'CurrentFaceValueDate'
-                    ].hasError('ServerValidation')
+                    _otherGroup.controls['CurrentFaceValueDate'].hasError(
+                      'ServerValidation'
+                    )
                   "
                 >
                   <div *ngFor="let err of errors.CurrentFaceValueDate">
@@ -621,7 +613,13 @@
               Name : {{ _generalGroup.controls["Name"]?.value }}
             </li>
             <li class="list-group-item">
-              Issuer : {{ getLabelFromArray(_generalGroup.controls["IssuerID"].value,issuers)?.ShortName }}
+              Issuer :
+              {{
+                getLabelFromArray(
+                  _generalGroup.controls["IssuerID"].value,
+                  issuers
+                )?.ShortName
+              }}
             </li>
             <li class="list-group-item">
               Devise :

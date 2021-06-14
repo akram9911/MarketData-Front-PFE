@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { DeploymentEnvironmentService } from './deployment-environment.service';
+import { DeploymentEnvironmentService } from "./deployment-environment.service";
 
-describe('DeploymentEnvironmentService', () => {
+describe("DeploymentEnvironmentService", () => {
   let service: DeploymentEnvironmentService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('DeploymentEnvironmentService', () => {
     service = TestBed.inject(DeploymentEnvironmentService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

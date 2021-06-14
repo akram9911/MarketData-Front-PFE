@@ -1,13 +1,8 @@
 <h1 mat-dialog-title>Add Bond</h1>
 
 <div class="container-fluid" mat-dialog-content>
-
-  <form
-    class="mat-dialog-content "
-    (ngSubmit)="submit()"
-    [formGroup]="_addForm"
-  >
-    <mat-horizontal-stepper #stepper >
+  <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="_addForm">
+    <mat-horizontal-stepper #stepper>
       <!--General Step -->
       <mat-step [stepControl]="_addForm['controls'].general" errorMessage="">
         <div formGroupName="general">
@@ -461,7 +456,11 @@
             <div class="col-6">
               <mat-form-field color="accent">
                 <mat-label>Quantité Emise</mat-label>
-                <input matInput type="number" formControlName="IssuedQuantity" />
+                <input
+                  matInput
+                  type="number"
+                  formControlName="IssuedQuantity"
+                />
                 <mat-error
                   *ngIf="
                     _emissionGroup.controls['IssuedQuantity'].hasError(
@@ -478,11 +477,7 @@
             <div class="col-6">
               <mat-form-field color="accent">
                 <mat-label>Montant Emis</mat-label>
-                <input
-                  matInput
-                  type="number"
-                  formControlName="IssuedAmmount"
-                />
+                <input matInput type="number" formControlName="IssuedAmmount" />
                 <mat-error
                   *ngIf="
                     _emissionGroup.controls['IssuedAmmount'].hasError(
@@ -1143,7 +1138,7 @@
 
           <div class="row">
             <div class="col-6">
-              <input type="file" (change)="onFileChange($event)">
+              <input type="file" (change)="onFileChange($event)" />
             </div>
           </div>
         </div>
@@ -1228,7 +1223,7 @@
                 *ngFor="let bond of DynamicBondOptions.controls; let i = index"
                 hideToggle
               >
-                <mat-expansion-panel-header style="padding: 0 24px!important;">
+                <mat-expansion-panel-header style="padding: 0 24px !important">
                   <mat-panel-title>
                     <tr class="expansion-header lead">
                       <td>
@@ -1494,7 +1489,7 @@
                 "
                 hideToggle
               >
-                <mat-expansion-panel-header style="padding: 0 24px!important;">
+                <mat-expansion-panel-header style="padding: 0 24px !important">
                   <mat-panel-title>
                     <tr class="expansion-header lead">
                       <td>
@@ -1813,7 +1808,7 @@
                 "
                 hideToggle
               >
-                <mat-expansion-panel-header style="padding: 0 24px!important;">
+                <mat-expansion-panel-header style="padding: 0 24px !important">
                   <mat-panel-title>
                     <tr class="expansion-header lead">
                       <td>

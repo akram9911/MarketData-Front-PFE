@@ -3,13 +3,13 @@ import { Component, OnInit, Inject } from "@angular/core";
 import { SecurityClaimDataService } from "../../services/security-claim-data.service";
 import { SecurityClaimData } from "../../models/security-claim-data.model";
 import { element } from "protractor";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatTableDataSource } from "@angular/material/table";
 
 @Component({
   selector: "app-data",
   templateUrl: "./data.component.html",
-  styleUrls: ["./data.component.scss"]
+  styleUrls: ["./data.component.scss"],
 })
 export class DataComponent implements OnInit {
   datas: MatTableDataSource<SecurityClaimData>;
@@ -31,10 +31,10 @@ export class DataComponent implements OnInit {
 
   getAll() {
     this._dataService.GetAll().subscribe(
-      res => {
+      (res) => {
         this.datas = new MatTableDataSource(res);
       },
-      err => {
+      (err) => {
         this.datas = new MatTableDataSource([]);
       }
     );
@@ -46,10 +46,10 @@ export class DataComponent implements OnInit {
 
   delete(element: SecurityClaimData) {
     this._dataService.Delete(element.Id).subscribe(
-      res => {
+      (res) => {
         this.getAll();
       },
-      err => {
+      (err) => {
         this.errors = err;
       }
     );
@@ -58,19 +58,19 @@ export class DataComponent implements OnInit {
   save() {
     if (this.selectedData.Id != null) {
       this._dataService.Edit(this.selectedData, this.selectedData.Id).subscribe(
-        res => {
+        (res) => {
           this.getAll();
         },
-        err => {
+        (err) => {
           this.errors = err;
         }
       );
     } else {
       this._dataService.Add(this.selectedData).subscribe(
-        res => {
+        (res) => {
           this.getAll();
         },
-        err => {
+        (err) => {
           this.errors = err;
         }
       );

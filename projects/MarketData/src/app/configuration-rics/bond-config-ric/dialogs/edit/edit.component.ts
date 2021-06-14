@@ -21,8 +21,7 @@ export class EditComponent implements OnInit {
   config: BondConfigRic;
   errors;
 
-  sourceApiMap = SourceApiMap
-
+  sourceApiMap = SourceApiMap;
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
@@ -33,7 +32,7 @@ export class EditComponent implements OnInit {
 
   ngOnInit(): void {
     this.config = { ...this.data } as BondConfigRic;
-    this.initForm()
+    this.initForm();
   }
 
   initForm(): void {
@@ -53,10 +52,12 @@ export class EditComponent implements OnInit {
       ],
       IsActive: [this.config.IsActive, [Validators.required, ServerValidation]],
       SourceApi: [
-        [...this.sourceApiMap].find(([key, val]) => val == this.config.SourceApi)[0],
+        [...this.sourceApiMap].find(
+          ([key, val]) => val == this.config.SourceApi
+        )[0],
         [Validators.required, ServerValidation],
       ],
-      ChainRIC: [this.config.ChainRIC, [ ServerValidation]],
+      ChainRIC: [this.config.ChainRIC, [ServerValidation]],
       Description: [
         this.config.Description,
         [Validators.required, ServerValidation],

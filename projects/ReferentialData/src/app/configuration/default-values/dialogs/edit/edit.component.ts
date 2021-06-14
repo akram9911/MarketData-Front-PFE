@@ -5,12 +5,15 @@ import { DefaultValuesService } from "../../services/default-values.service";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 import { NavfieldsMap } from "../../../../common/enums/nav-fields.enum";
 import { TablesMap } from "../../../../common/enums/tables.enum";
-import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-edit",
   templateUrl: "./edit.component.html",
-  styleUrls: ["./edit.component.scss"]
+  styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
   _editForm: FormGroup;
@@ -37,38 +40,40 @@ export class EditComponent implements OnInit {
     this._editForm = this._fb.group({
       Tables: ["", [Validators.required, ServerValidation]],
       Navfields: ["", [Validators.required, ServerValidation]],
-      DefaultValue: ["", [Validators.required, ServerValidation]]
+      DefaultValue: ["", [Validators.required, ServerValidation]],
     });
   }
 
   patchForm() {
-    this._defaultValueService.GetById(this.data.ID).subscribe(res => {
+    this._defaultValueService.GetById(this.data.ID).subscribe((res) => {
       this._editForm.patchValue({
         Tables: res.Tables,
         Navfields: res.Navfields,
-        DefaultValue: res.DefaultValue
+        DefaultValue: res.DefaultValue,
       });
     });
   }
 
   submit() {
-    this._defaultValueService.Update(this.data.ID,this._editForm.value).subscribe(
-      res => {
-        this.dialogRef.close({
-          status : DialogResponseStatus.Success
-        } as DialogResponse);
-      },
-      err => {
-        this.errors = err;
-        this.matchErrorsWithFormControls();
-      }
-    );
+    this._defaultValueService
+      .Update(this.data.ID, this._editForm.value)
+      .subscribe(
+        (res) => {
+          this.dialogRef.close({
+            status: DialogResponseStatus.Success,
+          } as DialogResponse);
+        },
+        (err) => {
+          this.errors = err;
+          this.matchErrorsWithFormControls();
+        }
+      );
   }
 
   matchErrorsWithFormControls() {
-    Object.keys(this.errors).map(key => {
+    Object.keys(this.errors).map((key) => {
       this._editForm.controls[key].setErrors({
-        ServerValidation: true
+        ServerValidation: true,
       });
     });
     this._cdr.detectChanges();

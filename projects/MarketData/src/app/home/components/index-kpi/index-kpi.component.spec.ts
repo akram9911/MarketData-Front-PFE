@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { IndexKpiComponent } from './index-kpi.component';
+import { IndexKpiComponent } from "./index-kpi.component";
 
-describe('IndexKpiComponent', () => {
+describe("IndexKpiComponent", () => {
   let component: IndexKpiComponent;
   let fixture: ComponentFixture<IndexKpiComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ IndexKpiComponent ]
-    })
-    .compileComponents();
+      declarations: [IndexKpiComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('IndexKpiComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

@@ -1,4 +1,4 @@
-import { IModel } from 'src/app/core/models/model';
+import { IModel } from "src/app/core/models/model";
 
 export class CorporateActionDto implements IModel {
   CorpActionTypeID: number;
@@ -20,7 +20,7 @@ export class CorporateActionDto implements IModel {
   MarketCode: string;
   CentralizingAgentID: number;
 
-  public constructor(init?:Partial<CorporateActionDto>) {
+  public constructor(init?: Partial<CorporateActionDto>) {
     Object.assign(this, init);
-}
+  }
 }

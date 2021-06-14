@@ -10,10 +10,10 @@ export interface LabelConfig {
   BaseModel: BaseModel;
 }
 
-export interface BaseModel{
+export interface BaseModel {
   ID: number;
   RowVersion: number;
   CreatedOn: Date;
   Name: string;
-  Description : string;
+  Description: string;
 }

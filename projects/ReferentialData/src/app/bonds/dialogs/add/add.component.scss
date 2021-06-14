@@ -1,4 +1,3 @@
-
 .headers-align .mat-expansion-panel-header-description {
   flex-basis: 0;
 }
@@ -10,47 +9,42 @@
 table {
   width: 100%;
   border-collapse: unset;
-
 }
 
 th.mat-header-cell,
 td.mat-cell {
   flex: 1;
-    display: flex;
-    align-items: center;
-    border-bottom: unset;
+  display: flex;
+  align-items: center;
+  border-bottom: unset;
 }
-
-
 
 mat-form-field {
   margin-right: 12px;
 }
 
-.mat-dialog-content{
-  height: 100%!important;
-  max-height: 100%!important;
+.mat-dialog-content {
+  height: 100% !important;
+  max-height: 100% !important;
 }
 
-::ng-deep .mat-horizontal-content-container{
-  height: 100%!important;
-  max-height: 100%!important;
+::ng-deep .mat-horizontal-content-container {
+  height: 100% !important;
+  max-height: 100% !important;
 }
 
-
-mat-action-row{
+mat-action-row {
   position: relative;
 }
 
-.checkbox-col{
+.checkbox-col {
   padding-top: 15px;
   padding-bottom: 15px;
 }
 
-.lead{
-  font-size: 1rem!important;
+.lead {
+  font-size: 1rem !important;
 }
-
 
 tr.example-detail-row {
   height: 0;
@@ -67,28 +61,20 @@ mat-row.example-element-row:not(.example-expanded-row):active {
 .example-element-detail {
   overflow: hidden;
   display: flex;
-  flex : 1
+  flex: 1;
 }
 
-.collapsed-mat-tab-group{
-  flex : 1!important;
-
+.collapsed-mat-tab-group {
+  flex: 1 !important;
 }
 
-
-.expansion-header{
+.expansion-header {
   width: 100%;
   display: flex;
-  td{
+  td {
     flex: 1;
     display: flex;
     align-items: center;
     text-align: center;
   }
 }
-
-
-
-
-
-

@@ -1,4 +1,4 @@
-import { IModelAudit } from 'src/app/core/models/model-audit';
+import { IModelAudit } from "src/app/core/models/model-audit";
 
 export class DssFieldAudit implements IModelAudit {
   DssFieldAuditID: number;
@@ -14,7 +14,7 @@ export class DssFieldAudit implements IModelAudit {
   ExtractionTemplate: string;
   IsActive: boolean;
 
-  static describe(instance) : Array<string>{
-    return Object.getOwnPropertyNames(instance)
-}
+  static describe(instance): Array<string> {
+    return Object.getOwnPropertyNames(instance);
+  }
 }

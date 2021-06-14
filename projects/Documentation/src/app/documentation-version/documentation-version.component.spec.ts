@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { DocumentationVersionComponent } from './documentation-version.component';
+import { DocumentationVersionComponent } from "./documentation-version.component";
 
-describe('DocumentationVersionComponent', () => {
+describe("DocumentationVersionComponent", () => {
   let component: DocumentationVersionComponent;
   let fixture: ComponentFixture<DocumentationVersionComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ DocumentationVersionComponent ]
-    })
-    .compileComponents();
+      declarations: [DocumentationVersionComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('DocumentationVersionComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

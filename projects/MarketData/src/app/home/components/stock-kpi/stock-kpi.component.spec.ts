@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { StockKpiComponent } from './stock-kpi.component';
+import { StockKpiComponent } from "./stock-kpi.component";
 
-describe('StockKpiComponent', () => {
+describe("StockKpiComponent", () => {
   let component: StockKpiComponent;
   let fixture: ComponentFixture<StockKpiComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ StockKpiComponent ]
-    })
-    .compileComponents();
+      declarations: [StockKpiComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('StockKpiComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

@@ -1,28 +1,26 @@
-@import '../../variables.scss';
+@import "../../variables.scss";
 
-h4{
-  font-weight: 200
+h4 {
+  font-weight: 200;
 }
 
-.jumbotron{
+.jumbotron {
   //height: 100%;
-  margin-bottom: -50px!important;
+  margin-bottom: -50px !important;
 
   // overflow: scroll!important;
 }
 
-.features{
-  padding-top:5%;
+.features {
+  padding-top: 5%;
 }
 
-.feature:hover{
+.feature:hover {
   background-color: $color-primary;
   color: white;
-
 }
-.feature{
+.feature {
   cursor: pointer;
   padding: 15px;
   border-radius: 35px;
-
 }

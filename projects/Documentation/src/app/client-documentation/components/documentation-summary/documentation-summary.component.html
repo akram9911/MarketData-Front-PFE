@@ -1,41 +1,37 @@
 <div class="draft" *ngIf="previousValue || previousValue === null">
-    <mat-checkbox 
-    color="primary" 
-    class="" 
+  <mat-checkbox
+    color="primary"
+    class=""
     [checked]="draftChecked"
     (change)="onChangeDraft($event.checked)"
-     >
-     Draft documents </mat-checkbox>
+  >
+    Draft documents
+  </mat-checkbox>
 </div>
-<mat-tree [dataSource]="dataSource" [treeControl]="treeControl" *ngIf="!emptyResults">
+<mat-tree
+  [dataSource]="dataSource"
+  [treeControl]="treeControl"
+  *ngIf="!emptyResults"
+>
   <!-- This is the tree node template for leaf nodes -->
   <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
     <!-- use a disabled button to provide padding for tree leaf -->
     <button mat-icon-button disabled></button>
-    <a  class="category-link" (click)="titleClicked(node.id)">{{ node.name }}</a>
+    <a class="category-link" (click)="titleClicked(node.id)">{{ node.name }}</a>
   </mat-tree-node>
   <!-- This is the tree node template for expandable nodes -->
-  <mat-tree-node
-    *matTreeNodeDef="let node; when: hasChild"
-    matTreeNodePadding
-  >
+  <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding>
     <button
       mat-icon-button
       matTreeNodeToggle
       type="button"
       [attr.aria-label]="'toggle ' + node.name"
     >
-    
       <mat-icon class="mat-icon-rtl-mirror">
-        {{
-          treeControl.isExpanded(node)
-            ? "expand_more"
-            : "chevron_right"
-        }}
+        {{ treeControl.isExpanded(node) ? "expand_more" : "chevron_right" }}
       </mat-icon>
     </button>
-    <a  class="category-link" (click)="titleClicked(node.id)">{{ node.name }}</a>
-
+    <a class="category-link" (click)="titleClicked(node.id)">{{ node.name }}</a>
   </mat-tree-node>
 </mat-tree>
 

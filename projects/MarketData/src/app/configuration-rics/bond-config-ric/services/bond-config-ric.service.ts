@@ -13,18 +13,22 @@ import { BondConfigRic } from "../models/bond-config-ric.model";
   providedIn: "root",
 })
 export class BondConfigRicService extends ApiService<BondConfigRic> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('marketdata');
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("marketdata");
   }
 
   configs$ = super
     .get(environment.MARKET_API_URL + "/Bonds")
     .pipe(tap(console.table), catchError(this.formatErrors));
 
-    public GetAll(): Observable<BondConfigRic[]> {
-      return this.getAnyList("/Bonds");
-    }
+  public GetAll(): Observable<BondConfigRic[]> {
+    return this.getAnyList("/Bonds");
+  }
 
   public Add(model: BondconfigRicDto): Observable<BondConfigRic> {
     return this.post("/Bonds", model);

@@ -1,19 +1,18 @@
-import { Component, OnInit, ViewChild, Inject } from '@angular/core';
-import { TagAudit } from '../../models/audit/tag-audit.model';
-import { TagAuditService } from '../../service/audit/tag-audit.service';
-import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { Component, OnInit, ViewChild, Inject } from "@angular/core";
+import { TagAudit } from "../../models/audit/tag-audit.model";
+import { TagAuditService } from "../../service/audit/tag-audit.service";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
 
 @Component({
-  selector: 'app-audit',
-  templateUrl: './audit.component.html',
-  styleUrls: ['./audit.component.scss']
+  selector: "app-audit",
+  templateUrl: "./audit.component.html",
+  styleUrls: ["./audit.component.scss"],
 })
 export class AuditComponent implements OnInit {
-
   displayedColumns: string[] = [
     "CategoryAuditId",
     "ID",
@@ -36,13 +35,11 @@ export class AuditComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this._tagAuditService
-      .GetAudit(this.data.element.Id)
-      .subscribe((res) => {
-        this.dataSource = new MatTableDataSource(res);
-        this.dataSource.paginator = this.paginator;
-        this.dataSource.sort = this.sort;
-      });
+    this._tagAuditService.GetAudit(this.data.element.Id).subscribe((res) => {
+      this.dataSource = new MatTableDataSource(res);
+      this.dataSource.paginator = this.paginator;
+      this.dataSource.sort = this.sort;
+    });
   }
 
   Restore(element) {
@@ -67,5 +64,4 @@ export class AuditComponent implements OnInit {
   onNoClick() {
     this.dialogRef.close(null);
   }
-
 }

@@ -85,56 +85,60 @@ export const BasicTypesMap = new Map<number, string>([
   providedIn: "root",
 })
 export class BasicServiceFactory {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {}
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {}
 
   Get(t: BasicTypes) {
     switch (t) {
       case BasicTypes.Calendar:
-        return new CalendarService(this.env,this.http, this.datePipe);
+        return new CalendarService(this.env, this.http, this.datePipe);
       case BasicTypes.DateRolling:
-        return new DateRollingService(this.env,this.http, this.datePipe);
+        return new DateRollingService(this.env, this.http, this.datePipe);
       case BasicTypes.DayCount:
-        return new DayCountService(this.env,this.http, this.datePipe);
+        return new DayCountService(this.env, this.http, this.datePipe);
       case BasicTypes.DayType:
-        return new DayTypeService(this.env,this.http, this.datePipe);
+        return new DayTypeService(this.env, this.http, this.datePipe);
       case BasicTypes.Frequency:
-        return new FrequencyService(this.env,this.http, this.datePipe);
+        return new FrequencyService(this.env, this.http, this.datePipe);
       case BasicTypes.AssetClasses:
-        return new AssetClassesService(this.env,this.http, this.datePipe);
+        return new AssetClassesService(this.env, this.http, this.datePipe);
       case BasicTypes.BondSubClass:
-        return new BondSubClassService(this.env,this.http, this.datePipe);
+        return new BondSubClassService(this.env, this.http, this.datePipe);
       case BasicTypes.Forms:
-        return new FormsService(this.env,this.http, this.datePipe);
+        return new FormsService(this.env, this.http, this.datePipe);
       case BasicTypes.EquityClasses:
-        return new EquityClassesService(this.env,this.http, this.datePipe);
+        return new EquityClassesService(this.env, this.http, this.datePipe);
       case BasicTypes.EquityTypes:
-        return new EquityTypesService(this.env,this.http, this.datePipe);
+        return new EquityTypesService(this.env, this.http, this.datePipe);
       case BasicTypes.Countries:
-        return new CountriesService(this.env,this.http, this.datePipe);
+        return new CountriesService(this.env, this.http, this.datePipe);
       case BasicTypes.Currencies:
-        return new CurrenciesService(this.env,this.http, this.datePipe);
+        return new CurrenciesService(this.env, this.http, this.datePipe);
       case BasicTypes.Sectors:
-        return new SectorsService(this.env,this.http, this.datePipe);
+        return new SectorsService(this.env, this.http, this.datePipe);
       case BasicTypes.Seniorities:
-        return new SenioritiesService(this.env,this.http, this.datePipe);
+        return new SenioritiesService(this.env, this.http, this.datePipe);
       case BasicTypes.Indexations:
-        return new IndexationsService(this.env,this.http, this.datePipe);
+        return new IndexationsService(this.env, this.http, this.datePipe);
       case BasicTypes.Modes:
-        return new ModesService(this.env,this.http, this.datePipe);
+        return new ModesService(this.env, this.http, this.datePipe);
       case BasicTypes.AmortizationModes:
-        return new AmortizationModesService(this.env,this.http, this.datePipe);
+        return new AmortizationModesService(this.env, this.http, this.datePipe);
       case BasicTypes.CorpActionTypes:
-        return new CorpActionTypesService(this.env,this.http, this.datePipe);
+        return new CorpActionTypesService(this.env, this.http, this.datePipe);
       case BasicTypes.SwiftCodes:
-        return new SwiftCodesService(this.env,this.http, this.datePipe);
+        return new SwiftCodesService(this.env, this.http, this.datePipe);
       case BasicTypes.OptionStyles:
-        return new OptionStylesService(this.env,this.http, this.datePipe);
+        return new OptionStylesService(this.env, this.http, this.datePipe);
       case BasicTypes.Settlements:
-        return new SettlementsService(this.env,this.http, this.datePipe);
+        return new SettlementsService(this.env, this.http, this.datePipe);
       case BasicTypes.QuotationModes:
-        return new QuotationModesService(this.env,this.http, this.datePipe);
+        return new QuotationModesService(this.env, this.http, this.datePipe);
       case BasicTypes.StockExchange:
-        return new StockExchangeService(this.env,this.http, this.datePipe);
+        return new StockExchangeService(this.env, this.http, this.datePipe);
       default:
         return null;
     }

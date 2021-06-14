@@ -1,28 +1,27 @@
-import { Component } from '@angular/core';
-import { Curve } from './models/curve/curve.model';
-import { CurveService } from './services/curve/curve.service';
-import { Title } from '@angular/platform-browser';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { FixingService } from './services/fixing/fixing.service';
-import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
-import { ActivatedRoute } from '@angular/router';
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { Component } from "@angular/core";
+import { Curve } from "./models/curve/curve.model";
+import { CurveService } from "./services/curve/curve.service";
+import { Title } from "@angular/platform-browser";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { FixingService } from "./services/fixing/fixing.service";
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { ActivatedRoute } from "@angular/router";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 
 @Component({
-  selector: 'app-configuration',
-  templateUrl: './configuration.component.html',
-  styleUrls: ['./configuration.component.scss']
+  selector: "app-configuration",
+  templateUrl: "./configuration.component.html",
+  styleUrls: ["./configuration.component.scss"],
 })
 export class ConfigurationComponent extends BasicCRUDComponent {
-
   constructor(
     private _curveService: CurveService,
-    private _fixingService : FixingService,
+    private _fixingService: FixingService,
     private titleService: Title,
     private dialog: MatDialog,
-    private _sss : SidebarStateService,
+    private _sss: SidebarStateService,
     private snackBarNotification: MatSnackBar,
     route: ActivatedRoute
   ) {
@@ -32,7 +31,7 @@ export class ConfigurationComponent extends BasicCRUDComponent {
       "ChainRic",
       "Active",
       "TypeInterne",
-      "Operations"
+      "Operations",
     ];
   }
 
@@ -50,64 +49,49 @@ export class ConfigurationComponent extends BasicCRUDComponent {
     if (event != null) {
       this.pageSize = event.pageSize;
     }
-    this._curveService
-      .GetPagedList(this.pageIndex(), this.pageSize)
-      .subscribe(
-        response => {
-          this.isEmptyResults = false;
-          this.listData.data = response.body;
-          this.listData.sort = this.sort;
-          this.isLoadingResults = false;
-          this.updateLength(response.headers, this._curveService);
-        },
-        err => {
-          this.listData.data = [];
-          this.isEmptyResults = true;
-          this.isLoadingResults = false;
-        }
-      );
+    this._curveService.GetPagedList(this.pageIndex(), this.pageSize).subscribe(
+      (response) => {
+        this.isEmptyResults = false;
+        this.listData.data = response.body;
+        this.listData.sort = this.sort;
+        this.isLoadingResults = false;
+        this.updateLength(response.headers, this._curveService);
+      },
+      (err) => {
+        this.listData.data = [];
+        this.isEmptyResults = true;
+        this.isLoadingResults = false;
+      }
+    );
     return event;
   }
-
-
-
 
   /**
    * Details Dialog
    * @param element
    */
-  Details(element: Curve) {
-
-  }
+  Details(element: Curve) {}
 
   /**
    * Audit Dialog
    * @param element
    */
-  Audit(element: Curve) {
-
-  }
+  Audit(element: Curve) {}
 
   /**
    * Edit Dialog
    * @param element
    */
-  Edit(element: Curve) {
-
-  }
+  Edit(element: Curve) {}
 
   /**
    * Delete Dialog
    * @param element
    */
-  Delete(element: Curve) {
-
-  }
+  Delete(element: Curve) {}
 
   /**
    * Add Dialog
    */
-  Add() {
-
-  }
+  Add() {}
 }

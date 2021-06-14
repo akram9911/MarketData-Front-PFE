@@ -1,7 +1,7 @@
-import { Tag } from '../../documentation-tags/models/tag.model';
-import { Version } from '../../documentation-version/models/version.model';
-import { Attachment } from './attachment.model';
-import { Document } from './document.model';
+import { Tag } from "../../documentation-tags/models/tag.model";
+import { Version } from "../../documentation-version/models/version.model";
+import { Attachment } from "./attachment.model";
+import { Document } from "./document.model";
 
 export class DocumentContent {
   Id: number;
@@ -11,7 +11,7 @@ export class DocumentContent {
   Title?: string;
   Order?: number;
   Tags?: Tag[] = [];
-  IsActiveContent?:boolean;
+  IsActiveContent?: boolean;
   Attachments?: Attachment[] = [];
   VersionID?: number;
   Version?: Version;

@@ -13,15 +13,19 @@ import {
   RepoSeedDto,
   SwapSeedDto,
 } from "../models/seed-dto.model";
-import { EnvService } from 'src/app/core/services/settings/env.service';
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class SeedService extends ApiService<any> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('deals');
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("deals");
   }
 
   public seedBonds(seed: BondSeedDto): Observable<any> {
@@ -54,30 +58,34 @@ export class SeedService extends ApiService<any> {
 
   //Excel service calls
   public seedBondsExcel(seed: BondSeedDto): Observable<any> {
-    return this.download("/data/seedbondexport","seedbond.xlsx", seed);
+    return this.download("/data/seedbondexport", "seedbond.xlsx", seed);
   }
 
   public seedEquitiesExcel(seed: EquitySeedDto): Observable<any> {
-    return this.download("/data/seedequityexport","seedequity.xlsx", seed);
+    return this.download("/data/seedequityexport", "seedequity.xlsx", seed);
   }
 
   public seedFxSpotsExcel(seed: FxSpotSeedDto): Observable<any> {
-    return this.download("/data/seedfxspotexport","seedfxspot.xlsx", seed);
+    return this.download("/data/seedfxspotexport", "seedfxspot.xlsx", seed);
   }
 
   public seedFxForwardsExcel(seed: FxForwardSeedDto): Observable<any> {
-    return this.download("/data/seedfxforwardexport","seedfxforward.xlsx", seed);
+    return this.download(
+      "/data/seedfxforwardexport",
+      "seedfxforward.xlsx",
+      seed
+    );
   }
 
   public seedSwapsExcel(seed: SwapSeedDto): Observable<any> {
-    return this.download("/data/seedswapexport","seedswap.xlsx", seed);
+    return this.download("/data/seedswapexport", "seedswap.xlsx", seed);
   }
 
   public seedReposExcel(seed: RepoSeedDto): Observable<any> {
-    return this.download("/data/seedrepoexport","seedrepo.xlsx", seed);
+    return this.download("/data/seedrepoexport", "seedrepo.xlsx", seed);
   }
 
   public seedIamsExcel(seed: IamSeedDto): Observable<any> {
-    return this.download("/data/seediamexport","seediam.xlsx", seed);
+    return this.download("/data/seediamexport", "seediam.xlsx", seed);
   }
 }

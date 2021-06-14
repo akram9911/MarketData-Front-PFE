@@ -1,40 +1,48 @@
-import { Component, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatTableDataSource } from '@angular/material/table';
-import { Title } from '@angular/platform-browser';
-import { ActivatedRoute } from '@angular/router';
-import { takeUntil } from 'rxjs/operators';
-import { ExcelService } from 'src/app/core/services/excel.service';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
-import { BasicModel } from '../common/basic.model';
-import { BasicService } from '../common/basic.service';
-import { BasicFactoryService, BasicTypes, BasicTypesMap } from './services/basic-factory.service';
+import { Component, OnInit } from "@angular/core";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatTableDataSource } from "@angular/material/table";
+import { Title } from "@angular/platform-browser";
+import { ActivatedRoute } from "@angular/router";
+import { takeUntil } from "rxjs/operators";
+import { ExcelService } from "src/app/core/services/excel.service";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { BasicModel } from "../common/basic.model";
+import { BasicService } from "../common/basic.service";
+import {
+  BasicFactoryService,
+  BasicTypes,
+  BasicTypesMap,
+} from "./services/basic-factory.service";
 
 @Component({
-  selector: 'app-basic',
-  templateUrl: './basic.component.html',
-  styleUrls: ['./basic.component.scss']
+  selector: "app-basic",
+  templateUrl: "./basic.component.html",
+  styleUrls: ["./basic.component.scss"],
 })
 export class BasicComponent extends BasicCRUDComponent {
-
   _basicService: BasicService;
   _basicType: BasicTypes;
   _basicTypesNames = BasicTypesMap;
 
   constructor(
     private _serviceFactory: BasicFactoryService,
-     route: ActivatedRoute,
+    route: ActivatedRoute,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
     private snackbarService: MatSnackBar,
-    private _excelService: ExcelService,
+    private _excelService: ExcelService
   ) {
     super(dialog, _sss, _title, snackbarService, route);
     this.title = "Common";
-    this.displayedColumns = this.columns = ["KPLUSId","ShortName","Name", "Description"];
+    this.displayedColumns = this.columns = [
+      "KPLUSId",
+      "ShortName",
+      "Name",
+      "Description",
+    ];
   }
 
   ngOnInit() {

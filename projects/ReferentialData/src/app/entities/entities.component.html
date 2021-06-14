@@ -7,22 +7,21 @@
   <mat-toolbar class="head-banner-controls">
     <h3>{{ title }}</h3>
     <mat-select
-    [(ngModel)]="selectedEntity"
-    name="selectedEntity"
-    (ngModelChange)="getPagedList()"
-    class="mat-select-header"
-  >
-    <mat-option *ngFor="let c of entities | enumToArray" [value]="c.index">
-      {{ c.name }}
-    </mat-option>
-  </mat-select>
+      [(ngModel)]="selectedEntity"
+      name="selectedEntity"
+      (ngModelChange)="getPagedList()"
+      class="mat-select-header"
+    >
+      <mat-option *ngFor="let c of entities | enumToArray" [value]="c.index">
+        {{ c.name }}
+      </mat-option>
+    </mat-select>
     &nbsp;&nbsp;
 
     <span class="spacer"></span>
   </mat-toolbar>
   <div class="head-banner"></div>
   <div class="actions-banner">
-
     <button
       mat-fab
       class="add-button"
@@ -33,20 +32,14 @@
     </button>
     &nbsp;
     <button
-    mat-fab
-    class="add-button"
-    matTooltip="Refresh"
-    (click)="pagination(null)"
-  >
-    <mat-icon>refresh</mat-icon>
-  </button>&nbsp;
-    <button
       mat-fab
       class="add-button"
-      matTooltip="Export"
-      (click)="Export()"
+      matTooltip="Refresh"
+      (click)="pagination(null)"
     >
-
+      <mat-icon>refresh</mat-icon></button
+    >&nbsp;
+    <button mat-fab class="add-button" matTooltip="Export" (click)="Export()">
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
@@ -189,7 +182,9 @@
           </button>
         </mat-cell>
       </ng-container>
-      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
 
       <mat-row
         *matRowDef="let row; columns: displayedColumns"

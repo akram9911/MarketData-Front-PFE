@@ -2,7 +2,7 @@ import {
   DayType,
   DateRolling,
   Frequency,
-  OptionStyle
+  OptionStyle,
 } from "../../common/models/common-models.model";
 import { OptionTypes } from "../../common/enums/common-eums.enum";
 

@@ -1,7 +1,7 @@
 import {
   Indexation,
   Frequency,
-  Mode
+  Mode,
 } from "../../common/models/common-models.model";
 import { IModel } from "src/app/core/models/model";
 

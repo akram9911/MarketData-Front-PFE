@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { CmdFaqComponent } from './cmd-faq.component';
+import { CmdFaqComponent } from "./cmd-faq.component";
 
-describe('CmdFaqComponent', () => {
+describe("CmdFaqComponent", () => {
   let component: CmdFaqComponent;
   let fixture: ComponentFixture<CmdFaqComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ CmdFaqComponent ]
-    })
-    .compileComponents();
+      declarations: [CmdFaqComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('CmdFaqComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

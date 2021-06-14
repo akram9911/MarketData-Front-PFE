@@ -1,17 +1,21 @@
-import { BrowserModule } from '@angular/platform-browser';
-import { CUSTOM_ELEMENTS_SCHEMA, ModuleWithProviders, NgModule } from '@angular/core';
+import { BrowserModule } from "@angular/platform-browser";
+import {
+  CUSTOM_ELEMENTS_SCHEMA,
+  ModuleWithProviders,
+  NgModule,
+} from "@angular/core";
 
-import { AppRoutingModule } from './app-routing.module';
-import { AppComponent } from './app.component';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { CoreModule } from 'src/app/core/core.module';
-import { BondPriceEvolutionComponent } from './bond-price-evolution/bond-price-evolution.component';
-import { BondPricerComponent } from './bond-pricer/bond-pricer.component';
-import { SidebarComponent } from './sidebar/sidebar.component';
-import { HomeComponent } from './home/home.component';
-import { NgApexchartsModule } from 'ng-apexcharts';
+import { AppRoutingModule } from "./app-routing.module";
+import { AppComponent } from "./app.component";
+import { CommonModule } from "@angular/common";
+import { FormsModule } from "@angular/forms";
+import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
+import { CoreModule } from "src/app/core/core.module";
+import { BondPriceEvolutionComponent } from "./bond-price-evolution/bond-price-evolution.component";
+import { BondPricerComponent } from "./bond-pricer/bond-pricer.component";
+import { SidebarComponent } from "./sidebar/sidebar.component";
+import { HomeComponent } from "./home/home.component";
+import { NgApexchartsModule } from "ng-apexcharts";
 
 @NgModule({
   declarations: [
@@ -28,22 +32,20 @@ import { NgApexchartsModule } from 'ng-apexcharts';
     BrowserAnimationsModule,
     CommonModule,
     FormsModule,
-    NgApexchartsModule
+    NgApexchartsModule,
   ],
   providers: [],
   bootstrap: [AppComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class AppModule { }
-
-
+export class AppModule {}
 
 @NgModule({})
 export class AnalyticsSharedModule {
   static forRoot(): ModuleWithProviders<AppModule> {
     return {
       ngModule: AppModule,
-      providers: []
+      providers: [],
     };
   }
 }

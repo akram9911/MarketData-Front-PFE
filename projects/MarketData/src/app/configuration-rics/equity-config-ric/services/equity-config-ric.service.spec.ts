@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { EquityConfigRicService } from './equity-config-ric.service';
+import { EquityConfigRicService } from "./equity-config-ric.service";
 
-describe('EquityConfigRicService', () => {
+describe("EquityConfigRicService", () => {
   let service: EquityConfigRicService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('EquityConfigRicService', () => {
     service = TestBed.inject(EquityConfigRicService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

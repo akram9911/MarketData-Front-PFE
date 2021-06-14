@@ -1,12 +1,12 @@
 .uploadfilecontainer {
-  background-image: url('/assets/imgs/icons/upload.png');
+  background-image: url("/assets/imgs/icons/upload.png");
   background-repeat: no-repeat;
   background-size: 100px;
   background-position: center;
   height: 200px;
   width: 80%;
   margin: 0 auto 20px auto;
-  border: 2px dashed #1C8ADB;
+  border: 2px dashed #1c8adb;
   border-radius: 10px;
 }
 
@@ -22,10 +22,10 @@
   width: 80%;
   margin: 10px auto;
   background: #ffffff;
- /*  border: 1px dashed;
+  /*  border: 1px dashed;
   padding: 5px; */
-  p{
-    margin: 5px 10px!important;
+  p {
+    margin: 5px 10px !important;
   }
 }
 
@@ -35,7 +35,7 @@
   cursor: pointer;
 }
 
-.files-list .delete-file:hover{
+.files-list .delete-file:hover {
   color: red;
 }
 
@@ -43,18 +43,15 @@
   width: 30px;
 }
 
-
-.import-select{
+.import-select {
   /* width: 80%;
   margin-left: 10% ; */
 }
 
-.import-files{
+.import-files {
   width: 80%;
   margin: 0 auto 0 10%;
 }
-
-
 
 .container {
   padding: 2rem;
@@ -113,7 +110,6 @@
       align-self: flex-end;
     }
 
-
     display: flex;
     flex-grow: 1;
 
@@ -133,13 +129,13 @@
     }
 
     .info {
-      width: 100%
+      width: 100%;
     }
   }
 }
 
 .info {
-  width: 100%
+  width: 100%;
 }
 
 /* Shake animation */
@@ -189,13 +185,12 @@
   }
 }
 
-
-.allow-update-checkbox{
+.allow-update-checkbox {
   position: relative;
-    top: 20px;
+  top: 20px;
 }
 
-.import-spinner{
+.import-spinner {
   position: absolute;
   top: 50%;
   left: 45%;

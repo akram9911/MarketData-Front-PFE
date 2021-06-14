@@ -14,7 +14,11 @@
   <mat-toolbar class="head-banner-controls">
     <h3>
       {{ title }}
-      <span *ngIf="selectedCurve != CURVES.MoroccanBondCurve && searchRicControl.value.Description != null"
+      <span
+        *ngIf="
+          selectedCurve != CURVES.MoroccanBondCurve &&
+          searchRicControl.value.Description != null
+        "
         >[{{ searchRicControl.value.Description }}]</span
       >
     </h3>
@@ -22,7 +26,7 @@
   </mat-toolbar>
   <div class="head-banner"></div>
   <div class="actions-banner">
-     <!-- <button
+    <!-- <button
       mat-fab
       class="add-button"
       matTooltip="Filter"
@@ -63,11 +67,7 @@
     >
       <br />
       <form [formGroup]="searchForm" (ngSubmit)="getCurves(null)">
-        <div
-          *ngIf="
-            selectedCurve !== CURVES.MoroccanBondCurve
-          "
-        >
+        <div *ngIf="selectedCurve !== CURVES.MoroccanBondCurve">
           <div class="row">
             <div class="col-6">
               <mat-form-field>
@@ -362,7 +362,7 @@
       [(expanded)]="graphExpanded"
       class="expansion-area expansion-area-graph"
     >
-     <!--  <div class="row justify-content-md-center">
+      <!--  <div class="row justify-content-md-center">
         <div class="col">
           <div *ngIf="series.length > 0" style="height: 100%">
             <h4 class="chart-header">
@@ -400,28 +400,28 @@
       </div> -->
 
       <div
-      class="row justify-content-md-center"
-      *ngIf="chartOptions != null"
-      style="margin-top: 30px"
-    >
-      <div class="col">
-        <div *ngIf="chartOptions.series.length == 0">
-          <div class="no-data-info">
-            <br />
-            <mat-icon>info</mat-icon>
-            <h5>No data</h5>
+        class="row justify-content-md-center"
+        *ngIf="chartOptions != null"
+        style="margin-top: 30px"
+      >
+        <div class="col">
+          <div *ngIf="chartOptions.series.length == 0">
+            <div class="no-data-info">
+              <br />
+              <mat-icon>info</mat-icon>
+              <h5>No data</h5>
+            </div>
           </div>
+          <apx-chart
+            *ngIf="chartOptions.series.length > 0"
+            id="chart"
+            [series]="chartOptions.series"
+            [chart]="chartOptions.chart"
+            [xaxis]="chartOptions.xaxis"
+            [title]="chartOptions.title"
+          ></apx-chart>
         </div>
-        <apx-chart
-          *ngIf="chartOptions.series.length > 0"
-          id="chart"
-          [series]="chartOptions.series"
-          [chart]="chartOptions.chart"
-          [xaxis]="chartOptions.xaxis"
-          [title]="chartOptions.title"
-        ></apx-chart>
       </div>
-    </div>
     </mat-expansion-panel>
   </mat-accordion>
   <div class="mat-elevation-z8 table-area">
@@ -430,32 +430,31 @@
       [dataSource]="listData"
       class="ptf_table_hover"
       matSort
-      [ngClass]="{'expanded-table' : tableExpanded}"
+      [ngClass]="{ 'expanded-table': tableExpanded }"
     >
-
-    <div
-    class="row justify-content-md-center"
-    *ngIf="chartOptions != null"
-    style="margin-top: 30px"
-  >
-    <div class="col">
-      <div *ngIf="chartOptions.series.length == 0">
-        <div class="no-data-info">
-          <br />
-          <mat-icon>info</mat-icon>
-          <h5>No data</h5>
+      <div
+        class="row justify-content-md-center"
+        *ngIf="chartOptions != null"
+        style="margin-top: 30px"
+      >
+        <div class="col">
+          <div *ngIf="chartOptions.series.length == 0">
+            <div class="no-data-info">
+              <br />
+              <mat-icon>info</mat-icon>
+              <h5>No data</h5>
+            </div>
+          </div>
+          <apx-chart
+            *ngIf="chartOptions.series.length > 0"
+            id="chart"
+            [series]="chartOptions.series"
+            [chart]="chartOptions.chart"
+            [xaxis]="chartOptions.xaxis"
+            [title]="chartOptions.title"
+          ></apx-chart>
         </div>
       </div>
-      <apx-chart
-        *ngIf="chartOptions.series.length > 0"
-        id="chart"
-        [series]="chartOptions.series"
-        [chart]="chartOptions.chart"
-        [xaxis]="chartOptions.xaxis"
-        [title]="chartOptions.title"
-      ></apx-chart>
-    </div>
-  </div>
       <!-- hiddenColumns="{{ '[' + (displayedColumns.length - 1) + ']' }}" -->
       <div class="ptf-loading-shade" *ngIf="isLoadingResults">
         <mat-spinner *ngIf="isLoadingResults"></mat-spinner>

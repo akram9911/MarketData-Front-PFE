@@ -10,9 +10,8 @@ import { SecurityClaimService } from "projects/Security/src/app/security-claims/
 import { Router } from "@angular/router";
 import { AccountService } from "projects/Security/src/app/users/services/account.service";
 import { browser } from "protractor";
-import { CookieService } from 'ngx-cookie';
-import * as Strings from 'projects/QuantitativeResearch/src/app/_helpers/helpers';
-
+import { CookieService } from "ngx-cookie";
+import * as Strings from "projects/QuantitativeResearch/src/app/_helpers/helpers";
 
 @Injectable({
   providedIn: "root",
@@ -63,14 +62,14 @@ export class AuthenticationService {
 
   logout() {
     // remove user from local storage and set current user to null
-    const options = {domain : "151.106.35.191" ,path : "/"}
-    this.cookieService.remove('PlatformWebHelpMarketData',options);
-    this.cookieService.remove('PlatformWebHelpQuantitativeResearch',options);
-    this.cookieService.remove('PlatformWebHelpPricing',options);
-    this.cookieService.remove('PlatformWebHelpRefenceData',options);
-    this.cookieService.remove('PlatformWebHelpSecurity',options);
-    this.cookieService.remove('PlatformWebHelpDeals',options);
-    this.cookieService.remove('PlatformWebHelpPlatformDocs',options);
+    const options = { domain: "151.106.35.191", path: "/" };
+    this.cookieService.remove("PlatformWebHelpMarketData", options);
+    this.cookieService.remove("PlatformWebHelpQuantitativeResearch", options);
+    this.cookieService.remove("PlatformWebHelpPricing", options);
+    this.cookieService.remove("PlatformWebHelpRefenceData", options);
+    this.cookieService.remove("PlatformWebHelpSecurity", options);
+    this.cookieService.remove("PlatformWebHelpDeals", options);
+    this.cookieService.remove("PlatformWebHelpPlatformDocs", options);
 
     this.cookieService.removeAll();
 
@@ -85,9 +84,9 @@ export class AuthenticationService {
       map((claims) => {
         let u = this.currentUserValue;
 
-        u.QR = { roles : this.getQRRoles(claims)}
+        u.QR = { roles: this.getQRRoles(claims) };
         u.claims = claims;
-        u.debug = true
+        u.debug = true;
         localStorage.setItem("currentUser", JSON.stringify(u));
         this.currentUserSubject.next(u);
         return u;
@@ -102,20 +101,17 @@ export class AuthenticationService {
     );
   }
 
-  getQRRoles(claims) : any {
-    let roles = []
-    if ( claims !== []) {
-      claims.forEach(element => {
-        if (element.Datas.find(y => y.Key === Strings.Role)) {
-         roles.push(element.Datas.find(y => y.Key === Strings.Role).Value);
+  getQRRoles(claims): any {
+    let roles = [];
+    if (claims !== []) {
+      claims.forEach((element) => {
+        if (element.Datas.find((y) => y.Key === Strings.Role)) {
+          roles.push(element.Datas.find((y) => y.Key === Strings.Role).Value);
         }
       });
     }
     return roles;
   }
-
-
-
 
   accountInfo(tokenObj: any, ad: boolean): Observable<LocalUser> {
     let custom_headers = new HttpHeaders({
@@ -126,7 +122,7 @@ export class AuthenticationService {
         `${environment.SECURITY_API_URL}${Routes.api_account_info_prefix}`,
         {
           headers: custom_headers,
-          withCredentials : false
+          withCredentials: false,
         }
       )
       .pipe(

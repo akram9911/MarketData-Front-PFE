@@ -1,17 +1,16 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import { ApiAuditService } from 'src/app/core/services/api-audit.service';
-import { environment } from 'src/environments/environment';
-import { VersionAudit } from '../../models/audit/version-audit.model';
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { Observable } from "rxjs";
+import { ApiAuditService } from "src/app/core/services/api-audit.service";
+import { environment } from "src/environments/environment";
+import { VersionAudit } from "../../models/audit/version-audit.model";
 import * as Routes from "../../../helpers/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
-export class VersionAuditService extends ApiAuditService<VersionAudit>{
-
+export class VersionAuditService extends ApiAuditService<VersionAudit> {
   constructor(protected http: HttpClient) {
     super(http);
     this.api_url = environment.DOCUMENTATION_API_URL;

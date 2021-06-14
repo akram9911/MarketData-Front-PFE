@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import * as Titles from "src/app/core/common/strings";
 import { HolidayRule } from "./models/holiday-rule.model";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { HolidaysRuleService } from "./services/holidays-rule.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
@@ -139,7 +139,7 @@ export class HolidaysRuleComponent extends BasicCRUDComponent {
           //this.ShowNotification(result.message)
         }
       },
-      "70%",
+      "70%"
     );
   }
 
@@ -187,7 +187,7 @@ export class HolidaysRuleComponent extends BasicCRUDComponent {
           //this.ShowNotification(result.message)
         }
       },
-      "70%",
+      "70%"
     );
   }
 

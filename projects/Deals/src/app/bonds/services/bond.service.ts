@@ -14,10 +14,13 @@ import { EnvService } from "src/app/core/services/settings/env.service";
   providedIn: "root",
 })
 export class BondService extends ApiService<Bond> {
-
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('deals');
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("deals");
   }
 
   public GetPagedList(
@@ -54,11 +57,11 @@ export class BondService extends ApiService<Bond> {
     );
   }
 
-  public Download(obj : any, filename : string) {
+  public Download(obj: any, filename: string) {
     return super.download(
       Routes.api_bond_prefix + CommonRoutes.api_download_suffix,
       filename,
-      obj,
+      obj
     );
   }
 }

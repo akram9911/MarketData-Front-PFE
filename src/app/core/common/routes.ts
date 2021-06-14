@@ -1,5 +1,3 @@
-
-
 /**
  * Quantitative Research Routes
  */
@@ -18,9 +16,9 @@ export const api_typeProjects_prefix: string = "/ProjectTypes/";
 export const api_roles_prefix: string = "/Roles/";
 export const api_rechercheTypes_prefix: string = "/QuantitativeResearchTypes/";
 export const api_attachments_prefix: string = "/Attachments/";
-export const api_attachmentsbyrequestId_prefix: string = "/Attachments?requestId=";
+export const api_attachmentsbyrequestId_prefix: string =
+  "/Attachments?requestId=";
 export const api_attachmentsList_prefix: string = "/Attachments/List";
-
 
 /**
  * Common Routes Suffixes
@@ -33,11 +31,6 @@ export const api_search_suffix: string = "Search/";
 export const api_AllStatus_suffix: string = "All/";
 export const api_download_suffix: string = "Download/";
 
-
-export const api_token_prefix:string = "/token"
-export const api_adtoken_prefix:string = "/adtoken"
-export const api_account_info_prefix:string = "/Account/CurrentUserInfo"
-
-
-
-
+export const api_token_prefix: string = "/token";
+export const api_adtoken_prefix: string = "/adtoken";
+export const api_account_info_prefix: string = "/Account/CurrentUserInfo";

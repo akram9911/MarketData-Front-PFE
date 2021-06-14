@@ -113,8 +113,8 @@ export class BondConfigRicComponent extends BasicCRUDComponent {
   Delete(config: BondConfigRic) {
     super.Dialog(
       {
-        id : config.ID,
-        service : this.bondConfigService
+        id: config.ID,
+        service: this.bondConfigService,
       },
       DeleteComponent,
       (result) => {
@@ -153,15 +153,15 @@ export class BondConfigRicComponent extends BasicCRUDComponent {
     );
   }
 
-  Export(){
+  Export() {
     this.isLoadingResults = true;
     this.bondConfigService.GetAll().subscribe(
       (res) => {
         this._excelService.exportAsExcelFile(
           res.map((x) => {
             return {
-              ID : x.ID,
-              RowVersion : x.RowVersion,
+              ID: x.ID,
+              RowVersion: x.RowVersion,
               CreatedOn: x.CreatedOn,
               ChainRIC: x.ChainRIC,
               Description: x.Description,
@@ -171,7 +171,6 @@ export class BondConfigRicComponent extends BasicCRUDComponent {
               IntraDayTemplate: x.IntraDayTemplate,
               IsActive: x.IsActive,
               SourceApi: x.SourceApi,
-
             };
           }),
           this.title
@@ -184,6 +183,5 @@ export class BondConfigRicComponent extends BasicCRUDComponent {
         this.isLoadingResults = false;
       }
     );
-
   }
 }

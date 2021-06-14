@@ -18,7 +18,7 @@ export class StockKpiService {
       cachedStockResult == null ||
       moment().subtract(cachedStockResult.timestamp).minutes() >= CACHE_DIFF
     ) {
-      localStorage.removeItem('stockResult')
+      localStorage.removeItem("stockResult");
       const criteria = new CurveSearchCriteriaRics();
       criteria.ChainRic = rics;
       criteria.pageNo = 1;

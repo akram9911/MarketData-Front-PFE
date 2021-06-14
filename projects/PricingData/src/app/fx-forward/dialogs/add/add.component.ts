@@ -1,13 +1,13 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { FxforwardService } from "../../services/fxforward.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { FXForward } from "../../models/fxforward.model";
 import { CurrencyMap, Currency } from "../../../common/enums/currency.enum";
 
 @Component({
   selector: "app-add",
   templateUrl: "./add.component.html",
-  styleUrls: ["./add.component.scss"]
+  styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
   currenciesMap = CurrencyMap;
@@ -31,10 +31,10 @@ export class AddComponent implements OnInit {
 
   submit() {
     this._ffservice.Add(this.ff).subscribe(
-      res => {
+      (res) => {
         this.dialogRef.close(1);
       },
-      err => {
+      (err) => {
         this.dialogRef.close(0);
       }
     );

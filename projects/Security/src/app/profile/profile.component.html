@@ -21,8 +21,16 @@
           </div>
           <div class="profile-usertitle-job">
             QR Roles :
-            <div *ngIf="connectedUser.QR.roles && connectedUser.QR.roles.length > 0">
-              <span class="badge badge-secondary role" *ngFor="let role of connectedUser.QR.roles">{{role}}</span>
+            <div
+              *ngIf="
+                connectedUser.QR.roles && connectedUser.QR.roles.length > 0
+              "
+            >
+              <span
+                class="badge badge-secondary role"
+                *ngFor="let role of connectedUser.QR.roles"
+                >{{ role }}</span
+              >
             </div>
           </div>
         </div>

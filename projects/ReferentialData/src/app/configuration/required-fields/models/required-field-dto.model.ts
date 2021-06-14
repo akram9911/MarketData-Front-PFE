@@ -1,4 +1,4 @@
-export class RequiredFieldsDto{
+export class RequiredFieldsDto {
   SwiftCodeID: number;
   NewIsin: boolean;
   ParityIn: boolean;

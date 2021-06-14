@@ -8,7 +8,13 @@ import {
 } from "@angular/common/http";
 import { Observable, of, throwError } from "rxjs";
 
-import { catchError, map, publishReplay, refCount, shareReplay } from "rxjs/operators";
+import {
+  catchError,
+  map,
+  publishReplay,
+  refCount,
+  shareReplay,
+} from "rxjs/operators";
 import { DatePipe } from "@angular/common";
 import { IModel } from "../models/model";
 import { environment } from "src/environments/environment";
@@ -231,8 +237,7 @@ export class ApiService<T extends IModel> {
     path: string,
     params = {}
   ): Observable<HttpResponse<T[]>> {
-
-      return this.http
+    return this.http
       .get<T[]>(`${this.api_url}${path}`, {
         observe: "response",
         headers: this.headers,
@@ -326,8 +331,7 @@ export class ApiService<T extends IModel> {
           let downloadLink = document.createElement("a");
           downloadLink.href = window.URL.createObjectURL(
             new Blob(binaryData, {
-              type:
-                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             })
           );
           if (filename) downloadLink.setAttribute("download", filename);
@@ -353,8 +357,7 @@ export class ApiService<T extends IModel> {
           let downloadLink = document.createElement("a");
           downloadLink.href = window.URL.createObjectURL(
             new Blob(binaryData, {
-              type:
-                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             })
           );
           if (filename) downloadLink.setAttribute("download", filename);

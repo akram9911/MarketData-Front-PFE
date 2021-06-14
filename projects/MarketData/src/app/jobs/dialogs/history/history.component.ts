@@ -4,15 +4,15 @@ import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { MarketDataJobHistory } from "../../models/market-data-job-history.model";
 import { HttpHeaders } from "@angular/common/http";
 import { MarketDataJobHistorySearchCriteria } from "../../models/market-data-job-history-criteria.model";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator, PageEvent } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
 
 @Component({
   selector: "app-history",
   templateUrl: "./history.component.html",
-  styleUrls: ["./history.component.scss"]
+  styleUrls: ["./history.component.scss"],
 })
 export class HistoryComponent implements OnInit {
   /**
@@ -35,7 +35,7 @@ export class HistoryComponent implements OnInit {
     "SingleRecurrence",
     "PeriodMinutes",
     "TimeoutMinutes",
-    "Exception"
+    "Exception",
   ];
   listData: MatTableDataSource<MarketDataJobHistory>;
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
@@ -69,7 +69,7 @@ export class HistoryComponent implements OnInit {
     criteria.pageNo = this.pageIndex();
     criteria.pageSize = this.pageSize;
     this._jobHistoryService.Search(criteria).subscribe(
-      response => {
+      (response) => {
         this.isEmptyResults = false;
         this.listData = new MatTableDataSource(response);
         this.data = response;
@@ -77,7 +77,7 @@ export class HistoryComponent implements OnInit {
         this.isLoadingResults = false;
         this.updateLength();
       },
-      err => {
+      (err) => {
         this.listData.data = [];
         this.data = [];
         this.isEmptyResults = true;
@@ -92,7 +92,7 @@ export class HistoryComponent implements OnInit {
    * @param headers
    */
   private updateLength() {
-    this._jobHistoryService.Count().subscribe(data => {
+    this._jobHistoryService.Count().subscribe((data) => {
       this.length = data;
     });
   }

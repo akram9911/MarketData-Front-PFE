@@ -11,8 +11,13 @@
           <mat-option *ngFor="let role of roles" [value]="role">
             {{ role.Name }}
           </mat-option>
-          <button mat-flat-button color="primary" (click)="createNewRole()" style="width: 100%;">
-           <mat-icon>add</mat-icon> Add a new role
+          <button
+            mat-flat-button
+            color="primary"
+            (click)="createNewRole()"
+            style="width: 100%"
+          >
+            <mat-icon>add</mat-icon> Add a new role
           </button>
         </mat-select>
       </mat-form-field>

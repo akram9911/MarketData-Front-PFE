@@ -1,4 +1,4 @@
-import * as moment from 'moment';
+import * as moment from "moment";
 
 export class GraphHelpers {
   static generateXAxisTicks(data: any[], minTicks: number, fieldName: string) {
@@ -6,7 +6,7 @@ export class GraphHelpers {
       return null;
     } else {
       let year = 0;
-      return data.map(element => {
+      return data.map((element) => {
         if (year != 0 && new Date(element[fieldName]).getFullYear() != year) {
           year = new Date(element[fieldName]).getFullYear();
           return Date.parse(element[fieldName]);
@@ -20,6 +20,6 @@ export class GraphHelpers {
   }
 
   static xTickDateFormat(val) {
-    return moment(val).format('D/MM/YYYY');
+    return moment(val).format("D/MM/YYYY");
   }
 }

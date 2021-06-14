@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectorRef } from "@angular/core";
 import { AddComponent, DocumentNode } from "./dialogs/add/add.component";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { Title } from "@angular/platform-browser";
 import {
@@ -13,12 +13,12 @@ import { Category } from "../documentation-categories/models/category.model";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
-import { takeUntil } from 'rxjs/operators';
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import {Document} from './models/document.model';
-import { AuthenticationService } from 'src/app/auth/services/authentication.service';
-import { SecurityClaim } from 'projects/Security/src/app/security-claims/models/security-claim.model';
+import { takeUntil } from "rxjs/operators";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { Document } from "./models/document.model";
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
+import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
 import { ActivatedRoute } from "@angular/router";
 import { Router } from "@angular/router";
 
@@ -53,7 +53,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
    * check if document is draft
    */
   isDraft: boolean = false;
-  isAdmin : SecurityClaim;
+  isAdmin: SecurityClaim;
 
   constructor(
     private dialog: MatDialog,
@@ -64,7 +64,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
     private documentService: DocumentService,
     private _authService: AuthenticationService,
     route: ActivatedRoute,
-    private router: Router,
+    private router: Router
   ) {
     super(dialog, _sss, _title, snackbarService, route);
     this.title = "Documentation";
@@ -78,9 +78,13 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
   }
 
   fillLists(): void {
-    this.isAdmin = this._authService.currentUserValue.claims
-    .filter( c => c.ClaimProject.Name == "platformdocs" && c.ClaimOperation.Name === "update")[0];
-    this.categoryService.GetAll()
+    this.isAdmin = this._authService.currentUserValue.claims.filter(
+      (c) =>
+        c.ClaimProject.Name == "platformdocs" &&
+        c.ClaimOperation.Name === "update"
+    )[0];
+    this.categoryService
+      .GetAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
@@ -88,7 +92,7 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
           this.isLoadingResults = false;
           this.isEmptyResults = false;
         },
-        (err ) => {
+        (err) => {
           super.ShowNotification(" No records ");
           this.isLoadingResults = false;
           this.isEmptyResults = true;
@@ -97,25 +101,26 @@ export class ClientDocumentationComponent extends BasicCRUDComponent {
   }
 
   documentListsByCategory(): void {
-    this.documentService.GetAll()
+    this.documentService
+      .GetAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
           this.documents = res;
         },
-        (err ) => {
-          super.ShowNotification(err.statusText)
+        (err) => {
+          super.ShowNotification(err.statusText);
         }
       );
   }
 
   selectCategory(categoryId: number): void {
-      this.selectedCategory = categoryId;
+    this.selectedCategory = categoryId;
     this.isDraft = false;
   }
 
   Add() {
-    this.router.navigate(['documentation/addDocument']);
+    this.router.navigate(["documentation/addDocument"]);
   }
 
   Details(element: any): void {

@@ -1,16 +1,18 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { EntityType, EntityTypeMap } from '../../../common/enums/entity-type.enum';
+import { Component, OnInit, Inject } from "@angular/core";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
+import {
+  EntityType,
+  EntityTypeMap,
+} from "../../../common/enums/entity-type.enum";
 
 @Component({
-  selector: 'app-details',
-  templateUrl: './details.component.html',
-  styleUrls: ['./details.component.scss']
+  selector: "app-details",
+  templateUrl: "./details.component.html",
+  styleUrls: ["./details.component.scss"],
 })
 export class DetailsComponent implements OnInit {
-
-  entityTypes = EntityType
-  entityTypesMap = EntityTypeMap
+  entityTypes = EntityType;
+  entityTypesMap = EntityTypeMap;
 
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,

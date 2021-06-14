@@ -135,7 +135,7 @@ export class BondPricerComponent implements OnInit {
         height: 350,
         type: "line",
       },
-      colors : ["#545454"],
+      colors: ["#545454"],
       series: [],
       xaxis: {
         type: "datetime",
@@ -177,8 +177,7 @@ export class BondPricerComponent implements OnInit {
    */
   refreshSeries(): void {
     this.chartOptions.series = [...this.chartOptions.series];
-      this.lineChartOptions.series = [...this.lineChartOptions.series];
-
+    this.lineChartOptions.series = [...this.lineChartOptions.series];
   }
 
   fillLists(): void {
@@ -249,9 +248,7 @@ export class BondPricerComponent implements OnInit {
           this.bondPricing = new BondPricing();
           this.bondPricing = res;
 
-          this.generateCurveData(
-            this.bondPricing.Sensitivities
-          );
+          this.generateCurveData(this.bondPricing.Sensitivities);
           this.getDetails();
           this.isLoadingResults = false;
         },
@@ -272,7 +269,7 @@ export class BondPricerComponent implements OnInit {
     //Sensis Column Chart
     let sensibilitiesData = [];
     let sensibilitiesLabels = [];
-    if(data.Sensitivities != null ){
+    if (data.Sensitivities != null) {
       data.Sensitivities.map((x) => {
         sensibilitiesData.push(x.Price);
         sensibilitiesLabels.push(x.Tenor);

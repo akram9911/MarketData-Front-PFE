@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { EmailConfirmationComponent } from './email-confirmation.component';
+import { EmailConfirmationComponent } from "./email-confirmation.component";
 
-describe('EmailConfirmationComponent', () => {
+describe("EmailConfirmationComponent", () => {
   let component: EmailConfirmationComponent;
   let fixture: ComponentFixture<EmailConfirmationComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ EmailConfirmationComponent ]
-    })
-    .compileComponents();
+      declarations: [EmailConfirmationComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('EmailConfirmationComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

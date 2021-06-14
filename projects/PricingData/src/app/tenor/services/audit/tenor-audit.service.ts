@@ -6,20 +6,21 @@ import { ApiAuditService } from "src/app/core/services/api-audit.service";
 import { TenorAudit } from "../../models/tenor-audit.model";
 import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../../helpers/routes";
-import { environment } from 'src/environments/environment';
+import { environment } from "src/environments/environment";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class TenorAuditService extends ApiAuditService<TenorAudit> {
   constructor(protected http: HttpClient) {
     super(http);
-    this.api_url = environment.PRICING_URL
-
+    this.api_url = environment.PRICING_URL;
   }
 
   public GetById(id: number): Observable<TenorAudit> {
-    return super.get(Routes.api_tenor_prefix + CommonRoutes.api_auditId_suffix + id);
+    return super.get(
+      Routes.api_tenor_prefix + CommonRoutes.api_auditId_suffix + id
+    );
   }
 
   public GetAudit(id: number): Observable<TenorAudit[]> {
@@ -30,7 +31,11 @@ export class TenorAuditService extends ApiAuditService<TenorAudit> {
 
   public Restore(Id: number, auditId: number): Observable<any> {
     return super.put(
-      Routes.api_tenor_prefix + CommonRoutes.api_audit_suffix + Id + "/" + auditId
+      Routes.api_tenor_prefix +
+        CommonRoutes.api_audit_suffix +
+        Id +
+        "/" +
+        auditId
     );
   }
 }

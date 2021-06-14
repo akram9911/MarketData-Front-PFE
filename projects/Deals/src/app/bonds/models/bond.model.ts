@@ -1,5 +1,17 @@
 import { IModel } from "src/app/core/models/model";
-import { ClearingMode, CounterParty, Folder, Seller, Purpose, Correspondant, DealStatus, DealType, InputMode, User, Currency } from '../../common/basic.model';
+import {
+  ClearingMode,
+  CounterParty,
+  Folder,
+  Seller,
+  Purpose,
+  Correspondant,
+  DealStatus,
+  DealType,
+  InputMode,
+  User,
+  Currency,
+} from "../../common/basic.model";
 
 export class Bond implements IModel {
   ID: number;

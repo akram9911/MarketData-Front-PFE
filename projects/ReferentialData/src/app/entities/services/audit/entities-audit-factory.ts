@@ -1,14 +1,14 @@
 import {
   IssuerAuditService,
   GuarantorAuditService,
-  CentralizingAgentAuditService
+  CentralizingAgentAuditService,
 } from "./entities-audit.service";
 import { HttpClient } from "@angular/common/http";
-import { Injectable } from '@angular/core';
+import { Injectable } from "@angular/core";
 import { EntityType } from "../../../common/enums/entity-type.enum";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class EntitiesAuditFactory {
   constructor(private _http: HttpClient) {}
@@ -26,14 +26,14 @@ export class EntitiesAuditFactory {
     }
   }
 
-  public GetAuditID(entity: EntityType){
+  public GetAuditID(entity: EntityType) {
     switch (entity) {
       case EntityType.Issuer:
-        return "IssuerAuditID"
+        return "IssuerAuditID";
       case EntityType.Guarantor:
-        return "GuarantorAuditID"
+        return "GuarantorAuditID";
       case EntityType.CentralizingAgent:
-        return "CentralizingAgentAuditID"
+        return "CentralizingAgentAuditID";
       default:
         return null;
     }

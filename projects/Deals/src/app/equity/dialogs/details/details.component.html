@@ -1,89 +1,93 @@
 <h1 mat-dialog-title>Details Equity Deal</h1>
 
 <div class="container-fluid" mat-dialog-content>
-    <table class="table table-striped">
-        <tr>
-          <th>Equity Deal Kplus Id</th>
-          <td>{{ selectedEquity?.EquityDealKPLUSID }}</td>
-        </tr>
-        <tr>
-          <th>Equity Short Name</th>
-          <td>{{ selectedEquity?.EquityISIN }}</td>
-        </tr>
-        <tr>
-          <th>Quantity</th>
-          <td>{{ selectedEquity?.Quantity }}</td>
-        </tr>
-        <tr >
-          <th>Price</th>
-          <td>{{ selectedEquity?.Price }}</td>
-        </tr>
-        <tr>
-            <th>Net Brokerage</th>
-            <td>{{ selectedEquity?.NetBrokerage }}</td>
-        </tr>
-        <tr>
-            <th>Gross Brokerage</th>
-            <td>{{ selectedEquity?.GrossBrokerage }}</td>
-        </tr>
-        <tr>
-          <th>Settlement Date</th>
-          <td>{{ selectedEquity?.SettlementDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
-        </tr>
-        <tr>
-            <th>Currency</th>
-            <td>{{ selectedEquity?.Currency.ShortName }}</td>
-        </tr>
-        <tr>
-            <th>Broker</th>
-            <td>{{ selectedEquity?.Broker.Name }}</td>
-        </tr>
-        <tr>
-            <th>Clearing Mode</th>
-            <td>{{ selectedEquity?.ClearingMode.ShortName }}</td>
-        </tr>
-        <tr>
-            <th>Counterparty</th>
-            <td>{{ selectedEquity?.CounterParty.Name }}</td>
-        </tr>
-        <tr>
-            <th>Folder</th>
-            <td>{{ selectedEquity?.Folder.ShortName }}</td>
-        </tr>
-        <tr>
-            <th>User</th>
-            <td>{{ selectedEquity?.User.Name }}</td>
-        </tr>
-        <tr>
-            <th>Last User</th>
-            <td>{{ selectedEquity?.LastUser.Name }}</td>
-        </tr>
-        <tr>
-            <th>Deal Status</th>
-            <td>{{ selectedEquity?.DealStatus.ShortName }}</td>
-        </tr>
-        <tr>
-            <th>Deal Type</th>
-            <td>{{ selectedEquity?.DealType.ShortName }}</td>
-        </tr>
-        <tr>
-            <th>Input Mode</th>
-            <td>{{ selectedEquity?.InputMode.ShortName }}</td>
-        </tr>
-        <tr>
-            <th>Trade Date</th>
-            <td>{{ selectedEquity?.TradeDate | date: "dd/MM/yyyy HH:mm:ss"  }}</td>
-        </tr>
-        <tr>
-            <th>Last Modification</th>
-            <td>{{ selectedEquity?.LastModification | date: "dd/MM/yyyy HH:mm:ss" }}</td>
-        </tr>
-        <tr>
-            <th>Comment</th>
-            <td>{{ selectedEquity?.Comment }}</td>
-        </tr>
-      </table>
+  <table class="table table-striped">
+    <tr>
+      <th>Equity Deal Kplus Id</th>
+      <td>{{ selectedEquity?.EquityDealKPLUSID }}</td>
+    </tr>
+    <tr>
+      <th>Equity Short Name</th>
+      <td>{{ selectedEquity?.EquityISIN }}</td>
+    </tr>
+    <tr>
+      <th>Quantity</th>
+      <td>{{ selectedEquity?.Quantity }}</td>
+    </tr>
+    <tr>
+      <th>Price</th>
+      <td>{{ selectedEquity?.Price }}</td>
+    </tr>
+    <tr>
+      <th>Net Brokerage</th>
+      <td>{{ selectedEquity?.NetBrokerage }}</td>
+    </tr>
+    <tr>
+      <th>Gross Brokerage</th>
+      <td>{{ selectedEquity?.GrossBrokerage }}</td>
+    </tr>
+    <tr>
+      <th>Settlement Date</th>
+      <td>
+        {{ selectedEquity?.SettlementDate | date: "dd/MM/yyyy HH:mm:ss" }}
+      </td>
+    </tr>
+    <tr>
+      <th>Currency</th>
+      <td>{{ selectedEquity?.Currency.ShortName }}</td>
+    </tr>
+    <tr>
+      <th>Broker</th>
+      <td>{{ selectedEquity?.Broker.Name }}</td>
+    </tr>
+    <tr>
+      <th>Clearing Mode</th>
+      <td>{{ selectedEquity?.ClearingMode.ShortName }}</td>
+    </tr>
+    <tr>
+      <th>Counterparty</th>
+      <td>{{ selectedEquity?.CounterParty.Name }}</td>
+    </tr>
+    <tr>
+      <th>Folder</th>
+      <td>{{ selectedEquity?.Folder.ShortName }}</td>
+    </tr>
+    <tr>
+      <th>User</th>
+      <td>{{ selectedEquity?.User.Name }}</td>
+    </tr>
+    <tr>
+      <th>Last User</th>
+      <td>{{ selectedEquity?.LastUser.Name }}</td>
+    </tr>
+    <tr>
+      <th>Deal Status</th>
+      <td>{{ selectedEquity?.DealStatus.ShortName }}</td>
+    </tr>
+    <tr>
+      <th>Deal Type</th>
+      <td>{{ selectedEquity?.DealType.ShortName }}</td>
+    </tr>
+    <tr>
+      <th>Input Mode</th>
+      <td>{{ selectedEquity?.InputMode.ShortName }}</td>
+    </tr>
+    <tr>
+      <th>Trade Date</th>
+      <td>{{ selectedEquity?.TradeDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+    </tr>
+    <tr>
+      <th>Last Modification</th>
+      <td>
+        {{ selectedEquity?.LastModification | date: "dd/MM/yyyy HH:mm:ss" }}
+      </td>
+    </tr>
+    <tr>
+      <th>Comment</th>
+      <td>{{ selectedEquity?.Comment }}</td>
+    </tr>
+  </table>
   <div mat-dialog-actions align="end">
-      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
-    </div>
+    <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+  </div>
 </div>

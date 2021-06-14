@@ -9,15 +9,19 @@ import * as Routes from "src/app/core/common/routes";
 import { RequestDto } from "../models/request-dto.model";
 import { Status } from "../../status/models/status.model";
 import { RequestSearch } from "../models/requestSearch.model";
-import { EnvService } from 'src/app/core/services/settings/env.service';
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class RequestService extends ApiService<Request> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('quantitativeresearch');
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("quantitativeresearch");
   }
 
   public GetById(id: number): Observable<Request> {

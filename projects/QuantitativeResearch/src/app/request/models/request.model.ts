@@ -3,14 +3,14 @@ import { EmergencyLevel } from "../../emergency-level/models/emergencylevel.mode
 import { RequestType } from "../../type-request/models/requestType.model";
 import { User } from "../../users/models/user.model";
 import { RequestStatus } from "src/app/core/models/enums/request-status.enum";
-import { Attachment } from '../../attachment/models/attachment.model';
+import { Attachment } from "../../attachment/models/attachment.model";
 
-import { Response } from '../../response/models/response.model';
-import { Status } from '../../status/models/status.model';
-import { Project } from '../../category/models/project.model';
-import { ProjectType } from '../../Project/models/projectType.model';
-import { QuantitativeResearchType } from '../../quantitativeResearch-type/models/quantitativeResearchType.model';
-import { TicketType } from '../../ticket-type/models/ticketType.model';
+import { Response } from "../../response/models/response.model";
+import { Status } from "../../status/models/status.model";
+import { Project } from "../../category/models/project.model";
+import { ProjectType } from "../../Project/models/projectType.model";
+import { QuantitativeResearchType } from "../../quantitativeResearch-type/models/quantitativeResearchType.model";
+import { TicketType } from "../../ticket-type/models/ticketType.model";
 
 export class Request implements IModel {
   Attachments: Attachment[];

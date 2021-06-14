@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { DssField } from "./models/field-mapping.model";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { FieldMappingService } from "./services/field-mapping.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
@@ -12,7 +12,12 @@ import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.mod
 import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ActivatedRoute } from "@angular/router";
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_DELETED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+  NOTIFICATION_RESTORED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { FieldMappingAuditService } from "./services/audit/field-mapping-audit.service";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
@@ -138,7 +143,7 @@ export class FieldMappingComponent extends BasicCRUDComponent {
     super.Dialog(
       {
         allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0,4),
+        initialColumns: this.auditLabels.slice(0, 4),
         service: this._dssAuditService,
         id: element.ID,
         title: "DSS Field Mapping",

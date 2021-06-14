@@ -1,4 +1,4 @@
-export class HolidayRuleDto{
+export class HolidayRuleDto {
   StartDate: Date;
   EndDate: Date;
   HolidayRecurrence: string;

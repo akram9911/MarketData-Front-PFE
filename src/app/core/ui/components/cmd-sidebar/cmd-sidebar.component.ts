@@ -5,10 +5,9 @@ import { Router } from "@angular/router";
 @Component({
   selector: "app-cmd-sidebar",
   templateUrl: "./cmd-sidebar.component.html",
-  styleUrls: ["./cmd-sidebar.component.scss"]
+  styleUrls: ["./cmd-sidebar.component.scss"],
 })
 export class CMDSidebarComponent implements OnInit {
-
   @Input() dataSource: MenuNode[] = [];
   @Input() title: string = "";
   @Input() backButton: boolean = true;
@@ -16,7 +15,8 @@ export class CMDSidebarComponent implements OnInit {
 
   constructor(private router: Router) {}
 
-  ngOnInit() {/*
+  ngOnInit() {
+    /*
     this.dataSource.map(x => {
       x.children = x.children.filter(c => c.active);
     });

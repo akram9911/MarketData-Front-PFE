@@ -97,7 +97,9 @@
     </tr>
     <tr *ngIf="data.instrumentTemplate == 'EndOfDay'">
       <td><b>Last Updated Close Price Date</b></td>
-      <td>{{ selectedEntity?.LastUpdatedClosePriceDate | date: "dd/MM/yyyy" }}</td>
+      <td>
+        {{ selectedEntity?.LastUpdatedClosePriceDate | date: "dd/MM/yyyy" }}
+      </td>
     </tr>
     <tr *ngIf="data.instrumentTemplate == 'IntraDay'">
       <td><b>Dss Snap Time</b></td>

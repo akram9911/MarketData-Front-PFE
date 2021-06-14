@@ -8,7 +8,7 @@ describe("TenorComponent", () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [TenorComponent]
+      declarations: [TenorComponent],
     }).compileComponents();
   }));
 

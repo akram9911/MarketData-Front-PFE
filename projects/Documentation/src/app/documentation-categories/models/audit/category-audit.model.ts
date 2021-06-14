@@ -1,4 +1,4 @@
-export class CategoryAudit{
+export class CategoryAudit {
   CategoryAuditId: number;
   RowVersion: number;
   CreatedDate: Date;

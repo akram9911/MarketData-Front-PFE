@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { CurveConfigRicService } from './curve-config-ric.service';
+import { CurveConfigRicService } from "./curve-config-ric.service";
 
-describe('CurveConfigRicService', () => {
+describe("CurveConfigRicService", () => {
   let service: CurveConfigRicService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('CurveConfigRicService', () => {
     service = TestBed.inject(CurveConfigRicService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

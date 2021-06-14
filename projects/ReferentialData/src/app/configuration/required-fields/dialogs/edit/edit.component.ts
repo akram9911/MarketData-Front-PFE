@@ -1,15 +1,18 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 import { SwiftCode } from "projects/ReferentialData/src/app/common/models/common-models.model";
 import { RequiredFieldsService } from "../../services/required-fields.service";
 import { SwiftCodesService } from "projects/ReferentialData/src/app/basic/services/basic.service";
-import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
 @Component({
   selector: "app-edit",
   templateUrl: "./edit.component.html",
-  styleUrls: ["./edit.component.scss"]
+  styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
   _editForm: FormGroup;
@@ -44,12 +47,12 @@ export class EditComponent implements OnInit {
       OptionPeriodStart: [false, [ServerValidation]],
       OptionPeriodEnd: [false, [ServerValidation]],
       OldName: [false, [ServerValidation]],
-      NewName: [false, [ServerValidation]]
+      NewName: [false, [ServerValidation]],
     });
   }
 
   patchForm() {
-    this._requiredFieldService.GetById(this.data.ID).subscribe(res => {
+    this._requiredFieldService.GetById(this.data.ID).subscribe((res) => {
       this._editForm.patchValue({
         SwiftCodeID: res.SwiftCodeID,
         NewIsin: res.NewIsin,
@@ -61,35 +64,37 @@ export class EditComponent implements OnInit {
         OptionPeriodStart: res.OptionPeriodStart,
         OptionPeriodEnd: res.OptionPeriodEnd,
         OldName: res.OldName,
-        NewName: res.NewName
+        NewName: res.NewName,
       });
     });
   }
 
   fillLists() {
-    this._swiftCodeService.getAll().subscribe(res => {
+    this._swiftCodeService.getAll().subscribe((res) => {
       this.swifCodes = res;
     });
   }
 
   submit() {
-    this._requiredFieldService.Update(this.data.ID,this._editForm.value).subscribe(
-      res => {
-        this.dialogRef.close({
-          status : DialogResponseStatus.Success
-        } as DialogResponse);
-      },
-      err => {
-        this.errors = err;
-        this.matchErrorsWithFormControls();
-      }
-    );
+    this._requiredFieldService
+      .Update(this.data.ID, this._editForm.value)
+      .subscribe(
+        (res) => {
+          this.dialogRef.close({
+            status: DialogResponseStatus.Success,
+          } as DialogResponse);
+        },
+        (err) => {
+          this.errors = err;
+          this.matchErrorsWithFormControls();
+        }
+      );
   }
 
   matchErrorsWithFormControls() {
-    Object.keys(this.errors).map(key => {
+    Object.keys(this.errors).map((key) => {
       this._editForm.controls[key].setErrors({
-        ServerValidation: true
+        ServerValidation: true,
       });
     });
     this._cdr.detectChanges();

@@ -70,7 +70,7 @@ export class BondComponent extends BasicCRUDComponent {
     private snackBarNotification: MatSnackBar,
     private titleService: Title,
     route: ActivatedRoute,
-    private fb : FormBuilder
+    private fb: FormBuilder
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Bonds";
@@ -120,7 +120,6 @@ export class BondComponent extends BasicCRUDComponent {
   displayFn(e: Bond): string | undefined {
     return e.Description;
   }
-
 
   fillLists() {
     //depth issues

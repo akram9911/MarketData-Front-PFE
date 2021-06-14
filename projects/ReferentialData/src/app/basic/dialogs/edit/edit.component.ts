@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { BasicServiceFactory } from "../../services/basic-factory";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { BasicService } from "../../services/basic.service";
 import { BasicModel } from "../../../common/models/basic-model.model";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";

@@ -14,11 +14,7 @@
       <mat-icon>search</mat-icon>
     </button>
     &nbsp;
-    <button
-      mat-fab
-      class="add-button"
-      matTooltip="Export"
-    >
+    <button mat-fab class="add-button" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
@@ -47,7 +43,6 @@
       mat-table
       [dataSource]="listData"
       class="ptf_table_hover"
-
       matSort
     >
       <div class="ptf-loading-shade" *ngIf="isLoadingResults">

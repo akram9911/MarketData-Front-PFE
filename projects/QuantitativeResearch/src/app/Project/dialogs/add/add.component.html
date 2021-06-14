@@ -1,31 +1,39 @@
 <h1 mat-dialog-title>Add Project</h1>
 
 <div class="container-fluid" mat-dialog-content>
-    <form (ngSubmit)="submit()" #formControl="ngForm">
-      <div class="form">
-        <mat-form-field color="accent">
-          <input
-            matInput
-            placeholder="Project"
-            [(ngModel)]="d.TypeName"
-            name="Project"
-            required
-          />
-        </mat-form-field>
-        <mat-form-field color="accent">
-          <mat-select color="accent" placeholder="Category" [(ngModel)]="d.ProjectID" name="Category" required>
-              <mat-option *ngFor="let d of projects" [value]="d.ID">
-                  {{d.Name}}
-                </mat-option>
-              </mat-select>
+  <form (ngSubmit)="submit()" #formControl="ngForm">
+    <div class="form">
+      <mat-form-field color="accent">
+        <input
+          matInput
+          placeholder="Project"
+          [(ngModel)]="d.TypeName"
+          name="Project"
+          required
+        />
       </mat-form-field>
-      </div>
+      <mat-form-field color="accent">
+        <mat-select
+          color="accent"
+          placeholder="Category"
+          [(ngModel)]="d.ProjectID"
+          name="Category"
+          required
+        >
+          <mat-option *ngFor="let d of projects" [value]="d.ID">
+            {{ d.Name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
 
-      <div mat-dialog-actions align="end">
-        <button mat-button [type]="submit" [disabled]="!formControl.valid">
-          Save
-        </button>
-        <button mat-button type="button" (click)="onNoClick()" tabindex="-1">Cancel</button>
-      </div>
-    </form>
-  </div>
+    <div mat-dialog-actions align="end">
+      <button mat-button [type]="submit" [disabled]="!formControl.valid">
+        Save
+      </button>
+      <button mat-button type="button" (click)="onNoClick()" tabindex="-1">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

@@ -6,16 +6,20 @@ import { DatePipe } from "@angular/common";
 import { Observable } from "rxjs";
 import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../helpers/routes";
-import { environment } from 'src/environments/environment';
-import { EnvService } from 'src/app/core/services/settings/env.service';
+import { environment } from "src/environments/environment";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class BAMCurveService extends ApiService<BAMCurve> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('pricingdata');
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("pricingdata");
   }
 
   public GetById(id: number): Observable<BAMCurve> {
@@ -52,14 +56,16 @@ export class BAMCurveService extends ApiService<BAMCurve> {
   }
 
   public Count(): Observable<number> {
-    return super.count(Routes.api_bamCurves_prefix + CommonRoutes.api_count_suffix);
+    return super.count(
+      Routes.api_bamCurves_prefix + CommonRoutes.api_count_suffix
+    );
   }
 
   public Search(
     tradeDateStart: string,
     tradeDateEnd: string,
-    pageNo : number,
-    pageSize : number
+    pageNo: number,
+    pageSize: number
   ): Observable<HttpResponse<BAMCurve[]>> {
     return super.getPagedList(
       Routes.api_bamCurves_prefix +
@@ -67,17 +73,19 @@ export class BAMCurveService extends ApiService<BAMCurve> {
         "?tradeDateStart=" +
         this.datePipe.transform(tradeDateStart, this._shortDateFormat) +
         "&tradeDateEnd=" +
-        this.datePipe.transform(tradeDateEnd, this._shortDateFormat)+
-        "&pageNo=" + pageNo +
-        "&pageSize=" + pageSize
+        this.datePipe.transform(tradeDateEnd, this._shortDateFormat) +
+        "&pageNo=" +
+        pageNo +
+        "&pageSize=" +
+        pageSize
     );
   }
 
-  public Download(obj : any, filename : string){
+  public Download(obj: any, filename: string) {
     return super.download(
       Routes.api_bamCurves_prefix + CommonRoutes.api_download_suffix,
       filename,
-      obj,
+      obj
     );
   }
 }

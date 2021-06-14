@@ -1,15 +1,18 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 import { SwiftCode } from "projects/ReferentialData/src/app/common/models/common-models.model";
 import { RequiredFieldsService } from "../../services/required-fields.service";
 import { SwiftCodesService } from "projects/ReferentialData/src/app/basic/services/basic.service";
-import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
 @Component({
   selector: "app-add",
   templateUrl: "./add.component.html",
-  styleUrls: ["./add.component.scss"]
+  styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
   _addForm: FormGroup;
@@ -43,24 +46,24 @@ export class AddComponent implements OnInit {
       OptionPeriodStart: [false, [ServerValidation]],
       OptionPeriodEnd: [false, [ServerValidation]],
       OldName: [false, [ServerValidation]],
-      NewName: [false, [ServerValidation]]
+      NewName: [false, [ServerValidation]],
     });
   }
 
   fillLists() {
-    this._swiftCodeService.getAll().subscribe(res => {
+    this._swiftCodeService.getAll().subscribe((res) => {
       this.swifCodes = res;
     });
   }
 
   submit() {
     this._requiredFieldService.Add(this._addForm.value).subscribe(
-      res => {
+      (res) => {
         this.dialogRef.close({
-          status : DialogResponseStatus.Success
+          status: DialogResponseStatus.Success,
         } as DialogResponse);
       },
-      err => {
+      (err) => {
         this.errors = err;
         this.matchErrorsWithFormControls();
       }
@@ -68,9 +71,9 @@ export class AddComponent implements OnInit {
   }
 
   matchErrorsWithFormControls() {
-    Object.keys(this.errors).map(key => {
+    Object.keys(this.errors).map((key) => {
       this._addForm.controls[key].setErrors({
-        ServerValidation: true
+        ServerValidation: true,
       });
     });
     this._cdr.detectChanges();

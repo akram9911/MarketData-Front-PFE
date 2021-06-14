@@ -1,10 +1,10 @@
 export enum RequestStatus {
   Open = 1,
-  Submitted ,
+  Submitted,
   InProgress,
   Resolved,
   Closed,
-  Rejected
+  Rejected,
 }
 
 export const RequestStatusMap = new Map<number, string>([
@@ -13,5 +13,5 @@ export const RequestStatusMap = new Map<number, string>([
   [RequestStatus.Resolved, "Resolved"],
   [RequestStatus.Closed, "Closed"],
   [RequestStatus.Rejected, "Rejected"],
-  [RequestStatus.Open, "Open"]
+  [RequestStatus.Open, "Open"],
 ]);
