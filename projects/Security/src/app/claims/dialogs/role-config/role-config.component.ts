@@ -10,6 +10,7 @@ import { environment } from "src/environments/environment";
 import { AddComponent } from "../../../roles/dialogs/add/add.component";
 import { Role } from "../../../roles/models/role.model";
 import { RoleService } from "../../../roles/services/role.service";
+import { PERMISSIONS } from "./data/permissions";
 import { EntitiesComponent } from "./overlays/entities/entities.component";
 
 @Component({
@@ -97,10 +98,11 @@ export class RoleConfigComponent implements OnInit {
     );
   }
 
-  ConfigEntities(): void {
+  ConfigEntities(element): void {
     const dialogRef = this.dialog.open(EntitiesComponent, {
       data: {
         ProjectName: this.data.Name,
+        SelectedPermissions: element.Permissions
       },
       width: "80%",
       height: "80%",
@@ -111,14 +113,37 @@ export class RoleConfigComponent implements OnInit {
   addRole(): void {
     this.configuredRoles.push({
       Role: this.selectedRole,
-      Permissions: [
-        { Name: "Update", Value: false },
-        { Name: "Delete", Value: false },
-        { Name: "ReadOnly", Value: false },
-        { Name: "Full Access", Value: false },
-        { Name: "Can Execute", Value: false },
-      ],
+      Permissions: PERMISSIONS.filter((x) => x.DefaultPermissionId == null).map(
+        (x) => {
+          return {
+            Name: x.Name,
+            Value: false,
+            Description: x.Description,
+            Exclusive: x.Exclusive,
+            Disabled: false,
+          };
+        }
+      ),
+      ExclusivePermission : false
     });
+  }
+
+  permissionsConstraints(ev, p: any, cr: any): void {
+    if (p.Exclusive) {
+      if (ev.checked) {
+        cr.Permissions.filter((x) => x.Name != p.Name).map((x) => {
+          x.Value = false;
+          x.Disabled = true;
+        });
+        cr.ExclusivePermission = true
+      } else {
+        cr.Permissions.filter((x) => x.Name != p.Name).map((x) => {
+          x.Value = false;
+          x.Disabled = false;
+        });
+        cr.ExclusivePermission = false
+      }
+    }
   }
 
   createNewRole(): void {
