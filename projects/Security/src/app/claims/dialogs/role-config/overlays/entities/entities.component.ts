@@ -7,6 +7,7 @@ import {
 import { ExtractPathFromProjectName } from "src/app/core/helpers/project-paths";
 import { BaseModelService } from "src/app/core/ui/components/label-config/services/model.service";
 import { environment } from "src/environments/environment";
+import { PERMISSIONS } from "../../data/permissions";
 import { PropertiesComponent } from "../properties/properties.component";
 
 @Component({
@@ -25,6 +26,7 @@ export class EntitiesComponent implements OnInit {
   ) {}
 
   fillLists(): void {
+    console.log(this.data.SelectedPermissions)
     this.isLoading = true;
     this.modelService
       .GetAll(
@@ -38,13 +40,26 @@ export class EntitiesComponent implements OnInit {
           this.models = res.map((x) => {
             return {
               Model: x,
-              Permissions: [
-                { Name: "Update", Value: false },
-                { Name: "Delete", Value: false },
-                { Name: "ReadOnly", Value: false },
-                { Name: "Full Access", Value: false },
-                { Name: "Can Execute", Value: false },
-              ],
+              Permissions: PERMISSIONS.map((per) => {
+                console.log(per)
+                console.table(this.data.SelectedPermissions.filter(
+                  (p) =>
+                    p.Id == per.Id ||
+                    p.Id == per.DefaultPermissionId
+                ))
+                return {
+                  Name: per.Name,
+                  Value:
+                    this.data.SelectedPermissions.filter(
+                      (p) =>
+                        p.Id == per.Id ||
+                        p.Id == per.DefaultPermissionId
+                    ).some(p => p.Value),
+                  Description: per.Description,
+                  Exclusive: per.Exclusive,
+                  Disabled: false,
+                };
+              }),
             };
           });
           this.isLoading = false;

@@ -121,11 +121,17 @@ export class RoleConfigComponent implements OnInit {
             Description: x.Description,
             Exclusive: x.Exclusive,
             Disabled: false,
+            DefaultPermissionId : x.DefaultPermissionId,
+            Id : x.Id
           };
         }
       ),
       ExclusivePermission : false
     });
+  }
+
+  deleteRoleProject(idx : number) : void {
+    this.configuredRoles.splice(idx,1)
   }
 
   permissionsConstraints(ev, p: any, cr: any): void {

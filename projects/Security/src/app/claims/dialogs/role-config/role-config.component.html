@@ -32,9 +32,19 @@
   <div class="row">
     <div class="col-12">
       <mat-accordion>
-        <mat-expansion-panel *ngFor="let cr of configuredRoles">
+        <mat-expansion-panel
+          *ngFor="let cr of configuredRoles; let i = index"
+          hideToggle
+        >
           <mat-expansion-panel-header>
             <span>{{ selectedProject?.Name }} - {{ cr?.Role?.Name }}</span>
+            <span class="spacer"></span>
+            <mat-icon
+              (click)="deleteRoleProject(i)"
+              color="warn"
+              class="delete-button"
+              >delete</mat-icon
+            >
           </mat-expansion-panel-header>
           <div class="container-fluid">
             <mat-tab-group>
@@ -82,7 +92,10 @@
                 </div>
                 <br />
               </mat-tab>
-              <mat-tab label="Endpoints Configuration" [disabled]="cr.ExclusivePermission">
+              <mat-tab
+                label="Endpoints Configuration"
+                [disabled]="cr.ExclusivePermission"
+              >
                 <div style="height: 300px">
                   <table class="table table-striped">
                     <tr *ngFor="let e of endpoints">
