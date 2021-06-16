@@ -10,6 +10,7 @@ import { environment } from "src/environments/environment";
 import { AddComponent } from "../../../roles/dialogs/add/add.component";
 import { Role } from "../../../roles/models/role.model";
 import { RoleService } from "../../../roles/services/role.service";
+import { ENDPOINTS } from "./data/actions";
 import { PERMISSIONS } from "./data/permissions";
 import { EntitiesComponent } from "./overlays/entities/entities.component";
 
@@ -24,55 +25,8 @@ export class RoleConfigComponent implements OnInit {
   selectedRole;
   selectedProject;
 
+  endpoints = []
   configuredRoles = [];
-
-  endpoints = [
-    {
-      verb: "POST",
-      path: "/Endpoint/path/{id}",
-      active: false,
-    },
-    {
-      verb: "GET",
-      path: "/Endpoint/path/to/{id}",
-      active: true,
-    },
-    {
-      verb: "DELETE",
-      path: "/Endpoint/get/path",
-      active: false,
-    },
-    {
-      verb: "PUT",
-      path: "/Endpoint/edit",
-      active: false,
-    },
-    {
-      verb: "POST",
-      path: "/Endpoint/search/{id}",
-      active: true,
-    },
-    {
-      verb: "PUT",
-      path: "/Endpoint/edit",
-      active: false,
-    },
-    {
-      verb: "POST",
-      path: "/Endpoint/search/{id}",
-      active: true,
-    },
-    {
-      verb: "PUT",
-      path: "/Endpoint/edit",
-      active: false,
-    },
-    {
-      verb: "POST",
-      path: "/Endpoint/search/{id}",
-      active: true,
-    },
-  ];
 
   constructor(
     public dialogRef: MatDialogRef<RoleConfigComponent>,
@@ -84,6 +38,8 @@ export class RoleConfigComponent implements OnInit {
   ngOnInit(): void {
     this.selectedProject = this.data;
     this.fillLists();
+    this.groupEndpoints()
+
   }
 
   fillLists(): void {
@@ -108,6 +64,27 @@ export class RoleConfigComponent implements OnInit {
       height: "80%",
       disableClose: true,
     });
+  }
+
+  groupEndpoints() : void{
+    this.endpoints = ENDPOINTS.reduce((groups, curr) => {
+      const grp = curr.Controller.Id;
+      if (!groups[grp]) {
+        groups[grp] = {
+          Name: curr.Controller.Name,
+          Endpoints : []
+        };
+      }
+        groups[grp].Endpoints.push({
+          Action : curr.Action,
+          Permission : curr.Permission
+        });
+
+        return groups
+
+    }, [])
+
+    console.log(this.endpoints)
   }
 
   addRole(): void {

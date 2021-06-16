@@ -29,14 +29,14 @@ export const PERMISSIONS = [
   },
   {
     Name: "Audit",
-    Id: 5,
+    Id: 6,
     Description: "No description yet !",
     DefaultPermissionId: null,
     Exclusive : false
   },
   {
     Name: "Full Access",
-    Id: 6,
+    Id: 5,
     Description: "No description yet !",
     DefaultPermissionId: null,
     Exclusive : true

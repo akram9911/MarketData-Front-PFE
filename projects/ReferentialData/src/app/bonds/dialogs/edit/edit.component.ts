@@ -821,7 +821,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
               );
             }
           });
-
           this.DynamicCashflows.value.map((x) => {
             if (x.ID != null) {
               obs.push(
