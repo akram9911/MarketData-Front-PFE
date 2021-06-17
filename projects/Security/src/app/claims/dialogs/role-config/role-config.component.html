@@ -48,22 +48,37 @@
           </mat-expansion-panel-header>
           <div class="container-fluid">
             <mat-tab-group>
+
               <mat-tab label="Project Permissions">
-                <div class="row" style="margin-top: 30px; margin-bottom: 20px">
-                  <div class="col-10 offset-2">
-                    <mat-checkbox
-                      *ngFor="let p of cr.Permissions"
-                      [(ngModel)]="p.Value"
-                      class="checkbox-margin"
-                      color="primary"
-                      [matTooltip]="p.Description"
-                      (change)="permissionsConstraints($event, p, cr)"
-                      [disabled]="p.Disabled"
-                    >
-                      {{ p.Name }}</mat-checkbox
-                    >
+                <div  style="margin: 30px auto;">
+                  <div class="row">
+                    <div class="col">
+                      <mat-form-field appearance="outline">
+                        <mat-label>Description</mat-label>
+                        <input matInput placeholder="Description">
+                      </mat-form-field>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-2">
+                      <mat-label style="font-size: 13px;">Project permissions : </mat-label>
+                    </div>
+                    <div class="col-10 ">
+                      <mat-checkbox
+                        *ngFor="let p of cr.Permissions"
+                        [(ngModel)]="p.Value"
+                        class="checkbox-margin"
+                        color="primary"
+                        [matTooltip]="p.Description"
+                        (change)="permissionsConstraints($event, p, cr)"
+                        [disabled]="p.Disabled"
+                      >
+                        {{ p.Name }}</mat-checkbox
+                      >
+                    </div>
                   </div>
                 </div>
+
                 <div mat-dialog-actions align="end">
                   <ng-template #popContent>
                     <p>
@@ -98,9 +113,17 @@
               >
                 <div style="height: 300px">
                   <mat-accordion>
-                    <mat-expansion-panel *ngFor="let c of controllers" hideToggle>
+                    <mat-expansion-panel
+                      *ngFor="let c of controllers"
+                      hideToggle
+                    >
                       <mat-expansion-panel-header>
-                        {{ c.Name }}
+                        <mat-checkbox
+                          color="primary"
+                          (click)="toggleControllerState($event, c)"
+                          [checked]="!c.Checked"
+                        ></mat-checkbox>
+                        &nbsp;<b> {{ c.Name }}</b>
                       </mat-expansion-panel-header>
                       <table class="table table-striped">
                         <tr *ngFor="let action of c.Endpoints">
@@ -108,10 +131,10 @@
                             <b>{{ action.Action.Name }}</b>
                           </td>
                           <td>
-                            <b>{{ action.Permission.Name }}</b>
-                          </td>
-                          <td>
-                            <mat-checkbox color="primary"></mat-checkbox>
+                            <mat-checkbox
+                              color="primary"
+                              [(ngModel)]="action.CanExecute"
+                            ></mat-checkbox>
                           </td>
                         </tr>
                       </table>

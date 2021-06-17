@@ -25,7 +25,7 @@ export class RoleConfigComponent implements OnInit {
   selectedRole;
   selectedProject;
 
-  controllers = []
+  controllers = [];
   configuredRoles = [];
 
   constructor(
@@ -38,8 +38,7 @@ export class RoleConfigComponent implements OnInit {
   ngOnInit(): void {
     this.selectedProject = this.data;
     this.fillLists();
-    this.groupEndpoints()
-
+    this.groupEndpoints();
   }
 
   fillLists(): void {
@@ -58,7 +57,7 @@ export class RoleConfigComponent implements OnInit {
     const dialogRef = this.dialog.open(EntitiesComponent, {
       data: {
         ProjectName: this.data.Name,
-        SelectedPermissions: element.Permissions
+        SelectedPermissions: element.Permissions,
       },
       width: "80%",
       height: "80%",
@@ -66,72 +65,76 @@ export class RoleConfigComponent implements OnInit {
     });
   }
 
-  groupEndpoints() : void{
+  groupEndpoints(): void {
     const groupedEndpoints = ENDPOINTS.reduce((groups, curr) => {
       const grp = curr.Controller.Name;
       if (!groups[grp]) {
         groups[grp] = {
           Name: curr.Controller.Name,
-          Endpoints : []
+          Endpoints: [],
         };
       }
-        groups[grp].Endpoints.push({
-          Action : curr.Action,
-          Permission : curr.Permission,
-          CanExecute : false
-        });
-        return groups
-    }, [])
+      groups[grp].Endpoints.push({
+        Action: curr.Action,
+        Permission: curr.Permission,
+        CanExecute: false,
+      });
+      return groups;
+    }, []);
 
     Object.keys(groupedEndpoints).map((group) => {
       this.controllers.push({
-        Name : groupedEndpoints[group].Name,
-        Endpoints : groupedEndpoints[group].Endpoints
-      })
+        Name: groupedEndpoints[group].Name,
+        Endpoints: groupedEndpoints[group].Endpoints,
+      });
     });
   }
 
-  changeEndpointState(cr : any ) : void {
-    this.controllers.forEach(x => {
-      console.log(x.Name)
-      x.Endpoints.map(e => {
-        console.log(e.Permission)
-        console.log(cr.Permissions.filter(
-          (p) =>
-            p.Id == e.Permission.Id ||
-            p.Id == e.Permission.DefaultPermissionId
-        ))
+  changeEndpointState(cr: any): void {
+    this.controllers.forEach((x) => {
+      console.log(x.Name);
+      x.Endpoints.map((e) => {
+        console.log(e.Permission);
+        console.log(
+          cr.Permissions.filter(
+            (p) =>
+              p.Id == e.Permission.Id ||
+              p.Id == e.Permission.DefaultPermissionId
+          )
+        );
         e.CanExecute = cr.Permissions.filter(
           (p) =>
-            p.Id == e.Permission.Id ||
-            p.Id == e.Permission.DefaultPermissionId
-        ).some(p => p.Value)
-      })
-    })
+            p.Id == e.Permission.Id || p.Id == e.Permission.DefaultPermissionId
+        ).some((p) => p.Value);
+      });
+    });
   }
+  toggleControllerState(ev, controller: any): void {}
 
   addRole(): void {
     this.configuredRoles.push({
       Role: this.selectedRole,
-      Permissions: PERMISSIONS.filter((x) => x.DefaultPermissionId == null).map(
-        (x) => {
-          return {
-            Name: x.Name,
-            Value: false,
-            Description: x.Description,
-            Exclusive: x.Exclusive,
-            Disabled: false,
-            DefaultPermissionId : x.DefaultPermissionId,
-            Id : x.Id
-          };
-        }
-      ),
-      ExclusivePermission : false
+      Permissions: PERMISSIONS.filter((x) => x.ProjectPermission).map((x) => {
+        return {
+          Name: x.Name,
+          Value: false,
+          Description: x.Description,
+          Exclusive: x.Exclusive,
+          Disabled: false,
+          DefaultPermissionId: x.DefaultPermissionId,
+          Id: x.Id,
+        };
+      }),
+      ExclusivePermission: true,
     });
   }
 
-  deleteRoleProject(idx : number) : void {
-    this.configuredRoles.splice(idx,1)
+  getExculsivePermissions(cr: any, exclusive: boolean = false): any[] {
+    return cr.Permissions.filter((x) => x.Exclusive == exclusive);
+  }
+
+  deleteRoleProject(idx: number): void {
+    this.configuredRoles.splice(idx, 1);
   }
 
   permissionsConstraints(ev, p: any, cr: any): void {
@@ -142,13 +145,18 @@ export class RoleConfigComponent implements OnInit {
           x.Value = false;
           x.Disabled = true;
         });
-        cr.ExclusivePermission = true
       } else {
         cr.Permissions.filter((x) => x.Name != p.Name).map((x) => {
           x.Value = false;
           x.Disabled = false;
         });
-        cr.ExclusivePermission = false
+      }
+      cr.ExclusivePermission = true;
+    } else {
+      if (p.Name == "Update" && ev.checked) {
+        cr.ExclusivePermission = false;
+      } else {
+        cr.ExclusivePermission = true;
       }
     }
   }
