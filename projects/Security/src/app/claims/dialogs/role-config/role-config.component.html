@@ -97,17 +97,26 @@
                 [disabled]="cr.ExclusivePermission"
               >
                 <div style="height: 300px">
-                  <table class="table table-striped">
-                    <tr *ngFor="let e of endpoints">
-                      <td>[{{ e.verb }}] {{ e.path }}</td>
-                      <td>
-                        <mat-checkbox
-                          [(ngModel)]="e.active"
-                          color="primary"
-                        ></mat-checkbox>
-                      </td>
-                    </tr>
-                  </table>
+                  <mat-accordion>
+                    <mat-expansion-panel *ngFor="let c of controllers" hideToggle>
+                      <mat-expansion-panel-header>
+                        {{ c.Name }}
+                      </mat-expansion-panel-header>
+                      <table class="table table-striped">
+                        <tr *ngFor="let action of c.Endpoints">
+                          <td>
+                            <b>{{ action.Action.Name }}</b>
+                          </td>
+                          <td>
+                            <b>{{ action.Permission.Name }}</b>
+                          </td>
+                          <td>
+                            <mat-checkbox color="primary"></mat-checkbox>
+                          </td>
+                        </tr>
+                      </table>
+                    </mat-expansion-panel>
+                  </mat-accordion>
                 </div>
               </mat-tab>
             </mat-tab-group>

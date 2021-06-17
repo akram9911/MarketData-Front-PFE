@@ -25,7 +25,7 @@ export class RoleConfigComponent implements OnInit {
   selectedRole;
   selectedProject;
 
-  endpoints = []
+  controllers = []
   configuredRoles = [];
 
   constructor(
@@ -67,8 +67,8 @@ export class RoleConfigComponent implements OnInit {
   }
 
   groupEndpoints() : void{
-    this.endpoints = ENDPOINTS.reduce((groups, curr) => {
-      const grp = curr.Controller.Id;
+    const groupedEndpoints = ENDPOINTS.reduce((groups, curr) => {
+      const grp = curr.Controller.Name;
       if (!groups[grp]) {
         groups[grp] = {
           Name: curr.Controller.Name,
@@ -77,14 +77,37 @@ export class RoleConfigComponent implements OnInit {
       }
         groups[grp].Endpoints.push({
           Action : curr.Action,
-          Permission : curr.Permission
+          Permission : curr.Permission,
+          CanExecute : false
         });
-
         return groups
-
     }, [])
 
-    console.log(this.endpoints)
+    Object.keys(groupedEndpoints).map((group) => {
+      this.controllers.push({
+        Name : groupedEndpoints[group].Name,
+        Endpoints : groupedEndpoints[group].Endpoints
+      })
+    });
+  }
+
+  changeEndpointState(cr : any ) : void {
+    this.controllers.forEach(x => {
+      console.log(x.Name)
+      x.Endpoints.map(e => {
+        console.log(e.Permission)
+        console.log(cr.Permissions.filter(
+          (p) =>
+            p.Id == e.Permission.Id ||
+            p.Id == e.Permission.DefaultPermissionId
+        ))
+        e.CanExecute = cr.Permissions.filter(
+          (p) =>
+            p.Id == e.Permission.Id ||
+            p.Id == e.Permission.DefaultPermissionId
+        ).some(p => p.Value)
+      })
+    })
   }
 
   addRole(): void {
@@ -112,6 +135,7 @@ export class RoleConfigComponent implements OnInit {
   }
 
   permissionsConstraints(ev, p: any, cr: any): void {
+    this.changeEndpointState(cr);
     if (p.Exclusive) {
       if (ev.checked) {
         cr.Permissions.filter((x) => x.Name != p.Name).map((x) => {
