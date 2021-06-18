@@ -92,16 +92,7 @@ export class RoleConfigComponent implements OnInit {
 
   changeEndpointState(cr: any): void {
     this.controllers.forEach((x) => {
-      console.log(x.Name);
       x.Endpoints.map((e) => {
-        console.log(e.Permission);
-        console.log(
-          cr.Permissions.filter(
-            (p) =>
-              p.Id == e.Permission.Id ||
-              p.Id == e.Permission.DefaultPermissionId
-          )
-        );
         e.CanExecute = cr.Permissions.filter(
           (p) =>
             p.Id == e.Permission.Id || p.Id == e.Permission.DefaultPermissionId

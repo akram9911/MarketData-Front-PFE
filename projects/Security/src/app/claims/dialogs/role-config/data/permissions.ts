@@ -27,7 +27,7 @@ export const PERMISSIONS = [
     Name: "Read Only",
     Id: 11,
     Description: "No description yet !",
-    DefaultPermissionId: true,
+    DefaultPermissionId: 99,
     Exclusive : true,
     ProjectPermission : true
   },
@@ -43,15 +43,15 @@ export const PERMISSIONS = [
     Name: "Audit",
     Id: 6,
     Description: "No description yet !",
-    DefaultPermissionId: null,
-    Exclusive : false,
-    ProjectPermission : false
+    DefaultPermissionId: 99,
+    Exclusive : true,
+    ProjectPermission : true
   },
   {
     Name: "Full Access",
     Id: 5,
     Description: "No description yet !",
-    DefaultPermissionId: null,
+    DefaultPermissionId: 99,
     Exclusive : true,
     ProjectPermission : true
 

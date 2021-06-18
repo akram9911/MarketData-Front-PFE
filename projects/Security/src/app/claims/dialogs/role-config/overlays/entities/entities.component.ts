@@ -26,7 +26,6 @@ export class EntitiesComponent implements OnInit {
   ) {}
 
   fillLists(): void {
-    console.log(this.data.SelectedPermissions)
     this.isLoading = true;
     this.modelService
       .GetAll(
@@ -40,26 +39,18 @@ export class EntitiesComponent implements OnInit {
           this.models = res.map((x) => {
             return {
               Model: x,
-              Permissions: PERMISSIONS.map((per) => {
-                console.log(per)
-                console.table(this.data.SelectedPermissions.filter(
-                  (p) =>
-                    p.Id == per.Id ||
-                    p.Id == per.DefaultPermissionId
-                ))
+              Permissions: PERMISSIONS.filter(
+                (x) => x.DefaultPermissionId == null
+              ).map((per) => {
                 return {
                   Name: per.Name,
-                  Value:
-                    this.data.SelectedPermissions.filter(
-                      (p) =>
-                        p.Id == per.Id ||
-                        p.Id == per.DefaultPermissionId
-                    ).some(p => p.Value),
+                  Value: this.permissionInheritence(per),
                   Description: per.Description,
                   Exclusive: per.Exclusive,
                   Disabled: false,
                 };
               }),
+              AdvancedConfiguration: true,
             };
           });
           this.isLoading = false;
@@ -70,6 +61,37 @@ export class EntitiesComponent implements OnInit {
           this.isLoading = false;
         }
       );
+  }
+
+  permissionInheritence(per): boolean {
+    const updateFlag = this.data.SelectedPermissions.find(
+      (x) => x.Name == "Update"
+    ).Value;
+    if (updateFlag) {
+      switch (per.Name) {
+        case "Update":
+          return true;
+        case "Read":
+          return true;
+        default:
+          return false;
+      }
+    } else {
+      return false;
+    }
+  }
+
+  permissionsConstraints(ev, p: any, e: any): void {
+    if (p.Name == "Read"  ) {
+      if (!ev.checked) {
+        e.AdvancedConfiguration = false;
+        e.Permissions.map((p) => {
+          p.Value = false;
+        });
+      } else {
+        e.AdvancedConfiguration = true;
+      }
+    }
   }
 
   ConfigProperties(entity: string): void {
