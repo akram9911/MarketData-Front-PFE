@@ -151,6 +151,7 @@ export class ClaimsComponent implements OnInit {
       data: element,
       width: "90%",
       maxHeight: "90%",
+      disableClose : true
     });
   }
 

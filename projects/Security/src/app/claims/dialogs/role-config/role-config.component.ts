@@ -4,6 +4,7 @@ import {
   MatDialogRef,
   MAT_DIALOG_DATA,
 } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
 import { ExtractPathFromProjectName } from "src/app/core/helpers/project-paths";
 import { BaseModelService } from "src/app/core/ui/components/label-config/services/model.service";
 import { environment } from "src/environments/environment";
@@ -32,7 +33,8 @@ export class RoleConfigComponent implements OnInit {
     public dialogRef: MatDialogRef<RoleConfigComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private roleService: RoleService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private snackbar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
@@ -103,21 +105,33 @@ export class RoleConfigComponent implements OnInit {
   toggleControllerState(ev, controller: any): void {}
 
   addRole(): void {
-    this.configuredRoles.push({
-      Role: this.selectedRole,
-      Permissions: PERMISSIONS.filter((x) => x.ProjectPermission).map((x) => {
-        return {
-          Name: x.Name,
-          Value: false,
-          Description: x.Description,
-          Exclusive: x.Exclusive,
-          Disabled: false,
-          DefaultPermissionId: x.DefaultPermissionId,
-          Id: x.Id,
-        };
-      }),
-      ExclusivePermission: true,
-    });
+    if (
+      this.configuredRoles.find((x) => x.Role.Name == this.selectedRole.Name) == null
+    ) {
+      this.configuredRoles.push({
+        Role: this.selectedRole,
+        Permissions: PERMISSIONS.filter((x) => x.ProjectPermission).map((x) => {
+          return {
+            Name: x.Name,
+            Value: false,
+            Description: x.Description,
+            Exclusive: x.Exclusive,
+            Disabled: false,
+            DefaultPermissionId: x.DefaultPermissionId,
+            Id: x.Id,
+          };
+        }),
+        ExclusivePermission: true,
+      });
+    } else {
+      this.snackbar.open(
+        "The selected role already exists in the configured roles list for this projet.",
+        "Ok",
+        {
+          duration: 5000,
+        }
+      );
+    }
   }
 
   getExculsivePermissions(cr: any, exclusive: boolean = false): any[] {
@@ -162,5 +176,9 @@ export class RoleConfigComponent implements OnInit {
     dialogRef.afterClosed().subscribe((res) => {
       this.fillLists();
     });
+  }
+
+  onNoClick(): void {
+    this.dialogRef.close(null);
   }
 }
