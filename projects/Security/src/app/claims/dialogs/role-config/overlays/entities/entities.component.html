@@ -23,6 +23,8 @@
           color="primary"
           [disabled]="p.Disabled"
           (change)="permissionsConstraints($event, model)"
+          [matTooltip]="p.Description"
+
         >
           {{ p.Name }}</mat-checkbox
         >

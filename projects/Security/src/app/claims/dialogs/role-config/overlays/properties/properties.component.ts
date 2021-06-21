@@ -3,6 +3,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { ExtractPathFromProjectName } from "src/app/core/helpers/project-paths";
 import { AuditLabelService } from "src/app/core/resolvers/audit-resolver.resolver";
 import { environment } from "src/environments/environment";
+import { PERMISSIONS } from "../../data/permissions";
 
 @Component({
   selector: "app-properties",
@@ -36,13 +37,18 @@ export class PropertiesComponent implements OnInit {
           this.props = res.map((x) => {
             return {
               Property: x,
-              Permissions: [
-                { Name: "Update", Value: false },
-                { Name: "Delete", Value: false },
-                { Name: "ReadOnly", Value: false },
-              ],
+              Permissions: PERMISSIONS.filter(x => x.Name == "Read" || x.Name == "Update").map(per => {
+                return   {
+                  Name: per.Name,
+                  Value: true,
+                  Description: per.Description,
+                  Disabled: per.Name == "Read" ? true : false,
+                };
+              }),
             };
           });
+
+          console.log(this.props)
           this.isLoading = false;
         },
         (err) => {

@@ -89,9 +89,7 @@ export class EntitiesComponent implements OnInit {
   }
 
   permissionsConstraints(ev, e: any): void {
-    console.log(e.Permissions);
     const pers = e.Permissions.filter((x) => x.Value);
-
     if (pers.length > 0) {
       if (pers.lenght == 4) {
         //Full Access Case

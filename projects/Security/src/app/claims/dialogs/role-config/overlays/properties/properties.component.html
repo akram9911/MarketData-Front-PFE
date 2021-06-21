@@ -22,6 +22,8 @@
           *ngFor="let p of prop.Permissions"
           [(ngModel)]="p.Value"
           class="checkbox-margin"
+          [disabled]="p.Disabled"
+          [matTooltip]="p.Description"
           color="primary"
         >
           {{ p.Name }}</mat-checkbox
