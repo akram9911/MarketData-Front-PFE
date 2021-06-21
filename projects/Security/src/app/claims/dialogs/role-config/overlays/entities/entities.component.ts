@@ -1,4 +1,10 @@
-import { Component, Inject, OnInit } from "@angular/core";
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  Inject,
+  OnInit,
+} from "@angular/core";
 import {
   MatDialog,
   MatDialogRef,
@@ -22,7 +28,8 @@ export class EntitiesComponent implements OnInit {
     public dialogRef: MatDialogRef<EntitiesComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private modelService: BaseModelService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private cd: ChangeDetectorRef
   ) {}
 
   fillLists(): void {
@@ -81,17 +88,37 @@ export class EntitiesComponent implements OnInit {
     }
   }
 
-  permissionsConstraints(ev, p: any, e: any): void {
-    if (p.Name == "Read"  ) {
-      if (!ev.checked) {
+  permissionsConstraints(ev, e: any): void {
+    console.log(e.Permissions);
+    const pers = e.Permissions.filter((x) => x.Value);
+
+    if (pers.length > 0) {
+      if (pers.lenght == 4) {
+        //Full Access Case
         e.AdvancedConfiguration = false;
-        e.Permissions.map((p) => {
-          p.Value = false;
-        });
+      }
+      if (pers.length == 1) {
+        if (e.Permissions.find((x) => x.Name == "Read").Value) {
+          e.AdvancedConfiguration = false;
+        } else {
+          e.Permissions.find((x) => x.Name == "Read").Value = true;
+          if (e.Permissions.find((x) => x.Name == "Delete").Value) {
+            //Delete alone Case
+            e.AdvancedConfiguration = false;
+          }else{
+            e.AdvancedConfiguration = true;
+
+          }
+        }
       } else {
         e.AdvancedConfiguration = true;
+        e.Permissions.find((x) => x.Name == "Read").Value = true;
       }
+    } else {
+      //no permissions is checked case
+      e.AdvancedConfiguration = false;
     }
+    this.cd.detectChanges();
   }
 
   ConfigProperties(entity: string): void {
