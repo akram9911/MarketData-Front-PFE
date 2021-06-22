@@ -10,26 +10,43 @@
   </div>
 </div>
 <div *ngIf="!isLoading">
-  <mat-card *ngFor="let model of models">
-    <div class="row">
-      <div class="col-2">
-        <b>{{ model?.Model.Name }}</b>
-      </div>
-      <div class="col-7">
-        <mat-checkbox
-          *ngFor="let p of model.Permissions"
+  <table class="table table-hover table-stripped">
+    <tr>
+      <td>&nbsp;&nbsp;</td>
+      <td *ngFor="let p of globalPermissions">
+        <mat-slide-toggle
+          color="primary"
+          class="checkbox-margin"
+          (change)="verticalToggle($event, p)"
+        ></mat-slide-toggle>
+      </td>
+      <td></td>
+    </tr>
+    <tr *ngFor="let model of models">
+      <td>
+        <b
+          ><mat-slide-toggle
+            [(ngModel)]="model.FullAccess"
+            (change)="fullAccessToggle($event, model)"
+            color="primary"
+            class="model-checkbox"
+          ></mat-slide-toggle>
+          {{ model?.Model.Name }}</b
+        >
+      </td>
+      <td *ngFor="let p of model.Permissions">
+        <mat-slide-toggle
           [(ngModel)]="p.Value"
           class="checkbox-margin"
           color="primary"
           [disabled]="p.Disabled"
           (change)="permissionsConstraints($event, model)"
           [matTooltip]="p.Description"
-
         >
-          {{ p.Name }}</mat-checkbox
+          {{ p.Name }}</mat-slide-toggle
         >
-      </div>
-      <div class="col-3">
+      </td>
+      <td>
         <button
           mat-flat-button
           (click)="ConfigProperties(model.Model.Name)"
@@ -38,9 +55,9 @@
         >
           Properties Configuration
         </button>
-      </div>
-    </div>
-  </mat-card>
+      </td>
+    </tr>
+  </table>
 </div>
 <mat-divider></mat-divider>
 <br />

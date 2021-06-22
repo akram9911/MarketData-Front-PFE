@@ -24,6 +24,7 @@ import { PropertiesComponent } from "../properties/properties.component";
 export class EntitiesComponent implements OnInit {
   models = [];
   isLoading = true;
+  globalPermissions = []
   constructor(
     public dialogRef: MatDialogRef<EntitiesComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -34,6 +35,8 @@ export class EntitiesComponent implements OnInit {
 
   fillLists(): void {
     this.isLoading = true;
+
+    this.globalPermissions  = PERMISSIONS.filter(x => x.DefaultPermissionId == null)
     this.modelService
       .GetAll(
         environment.BASE_URL +
@@ -50,6 +53,7 @@ export class EntitiesComponent implements OnInit {
                 (x) => x.DefaultPermissionId == null
               ).map((per) => {
                 return {
+                  Id : per.Id,
                   Name: per.Name,
                   Value: this.permissionInheritence(per),
                   Description: per.Description,
@@ -58,6 +62,7 @@ export class EntitiesComponent implements OnInit {
                 };
               }),
               AdvancedConfiguration: true,
+              FullAccess : false
             };
           });
           this.isLoading = false;
@@ -88,6 +93,11 @@ export class EntitiesComponent implements OnInit {
     }
   }
 
+  /**
+   * Permissions constraints
+   * @param ev : MatSlideToggle change event
+   * @param e : Selected Entity
+   */
   permissionsConstraints(ev, e: any): void {
     const pers = e.Permissions.filter((x) => x.Value);
     if (pers.length > 0) {
@@ -117,6 +127,31 @@ export class EntitiesComponent implements OnInit {
       e.AdvancedConfiguration = false;
     }
     this.cd.detectChanges();
+  }
+
+  /**
+   * Entity FullAccess/NoAccess state toggle
+   * @param ev : matSlideToggle change event
+   * @param model : Selected Entity
+   */
+  fullAccessToggle(ev , model) : void {
+    model.FullAccess = ev.checked;
+    model.Permissions.map(x => {
+      x.Value = ev.checked
+    })
+    model.AdvancedConfiguration = false
+  }
+
+  /**
+   * Toggle all entities selected permission state
+   * @param ev : matSlideToggle change event
+   * @param per : Selected Permission
+   */
+  verticalToggle(ev , per) : void {
+    this.models.map(x => {
+      x.Permissions.find(p => p.Id == per.Id).Value = ev.checked;
+      this.permissionsConstraints(ev, x)
+    })
   }
 
   ConfigProperties(entity: string): void {

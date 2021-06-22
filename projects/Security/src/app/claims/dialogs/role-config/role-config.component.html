@@ -64,7 +64,7 @@
                       <mat-label style="font-size: 13px;">Project permissions : </mat-label>
                     </div>
                     <div class="col-10 ">
-                      <mat-checkbox
+                      <mat-slide-toggle
                         *ngFor="let p of cr.Permissions"
                         [(ngModel)]="p.Value"
                         class="checkbox-margin"
@@ -73,7 +73,7 @@
                         (change)="permissionsConstraints($event, p, cr)"
                         [disabled]="p.Disabled"
                       >
-                        {{ p.Name }}</mat-checkbox
+                        {{ p.Name }}</mat-slide-toggle
                       >
                     </div>
                   </div>
