@@ -47,6 +47,7 @@ import { DetailsComponent } from "./deployment-environment/dialogs/details/detai
 import { RoleConfigComponent } from "./claims/dialogs/role-config/role-config.component";
 import { EntitiesComponent } from "./claims/dialogs/role-config/overlays/entities/entities.component";
 import { PropertiesComponent } from "./claims/dialogs/role-config/overlays/properties/properties.component";
+import { RoleConfigurationComponent } from './users/dialogs/role-configuration/role-configuration.component';
 
 @NgModule({
   declarations: [
@@ -88,6 +89,7 @@ import { PropertiesComponent } from "./claims/dialogs/role-config/overlays/prope
     RoleConfigComponent,
     EntitiesComponent,
     PropertiesComponent,
+    RoleConfigurationComponent,
   ],
   imports: [BrowserModule, HttpClientModule, AppRoutingModule, CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

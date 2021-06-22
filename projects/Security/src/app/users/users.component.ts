@@ -10,6 +10,7 @@ import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { MatDialog } from "@angular/material/dialog";
 import { MatTableDataSource } from "@angular/material/table";
+import { RoleConfigurationComponent } from "./dialogs/role-configuration/role-configuration.component";
 
 @Component({
   selector: "app-users",
@@ -149,6 +150,21 @@ export class UsersComponent implements OnInit {
       },
       width: "70%",
       height: "80%",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result === 1) {
+        this.getAll();
+      }
+    });
+  }
+
+  RoleProjectConfig(element: User) {
+    const dialogRef = this.dialog.open(RoleConfigurationComponent, {
+      data: {
+        element: element,
+      },
+      width: "70%",
     });
 
     dialogRef.afterClosed().subscribe((result) => {

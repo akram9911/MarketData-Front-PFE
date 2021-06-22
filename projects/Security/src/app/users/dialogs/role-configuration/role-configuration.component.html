@@ -1,0 +1,68 @@
+<h1 mat-dialog-title>Role Configuration</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <div class="row">
+    <div class="col-10">
+      <mat-form-field appearance="outline">
+        <mat-select
+          [(ngModel)]="selectedProject"
+          placeholder="Select a Project to affect to this user"
+        >
+          <mat-option *ngFor="let project of projects" [value]="project">
+            {{ project.Name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="col-2">
+      <button mat-fab (click)="affectNewProject()" color="primary">
+        <mat-icon>add</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <mat-accordion>
+        <mat-expansion-panel
+          *ngFor="let cr of configuredProjects; let i = index"
+          hideToggle
+        >
+          <mat-expansion-panel-header>
+            <span>{{ cr?.Project.Name }} </span>
+            <span class="spacer"></span>
+            <mat-icon
+              (click)="deleteRoleProject(i)"
+              color="warn"
+              class="delete-button"
+              >delete</mat-icon
+            >
+          </mat-expansion-panel-header>
+          <div class="container-fluid">
+            <table class="table table-hover table-stripped">
+              <tr *ngFor="let role of cr.Roles">
+                <td>
+                  <b>{{ role.RoleName }}</b>
+                </td>
+                <td>
+                  <mat-radio-button
+                    class="float-right"
+                    [value]="role.Id"
+                    [name]="cr.Project.Name"
+                  ></mat-radio-button>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+  </div>
+</div>
+
+<mat-divider style="margin: 20px auto"></mat-divider>
+
+<div mat-dialog-actions align="end">
+  <button mat-flat-button color="primary"><mat-icon>add</mat-icon> Save</button>
+  <button mat-flat-button (click)="onNoClick()">Cancel</button>
+</div>
