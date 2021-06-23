@@ -17,3 +17,10 @@ export const api_adtoken_prefix: string = "/adtoken";
 export const api_account_prefix: string = "/Account/";
 export const api_account_info_prefix: string = "/Account/CurrentUserInfo";
 export const api_reset_password_prefix: string = "/Account/ResetPassword";
+
+
+//Entity Endpoints
+export const api_entity_prefix: string = "/Entity";
+
+//Permission Endpoints
+export const api_permission_prefix: string = "/Permission";
