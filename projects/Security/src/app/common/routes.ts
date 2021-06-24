@@ -20,7 +20,7 @@ export const api_reset_password_prefix: string = "/Account/ResetPassword";
 
 
 //Entity Endpoints
-export const api_entity_prefix: string = "/Entity";
+export const api_entity_prefix: string = "/Entity/";
 
 //Permission Endpoints
 export const api_permission_prefix: string = "/Permission";

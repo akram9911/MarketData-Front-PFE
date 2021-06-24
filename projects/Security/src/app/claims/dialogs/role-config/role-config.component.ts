@@ -8,6 +8,8 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 import { ExtractPathFromProjectName } from "src/app/core/helpers/project-paths";
 import { BaseModelService } from "src/app/core/ui/components/label-config/services/model.service";
 import { environment } from "src/environments/environment";
+import { Permission } from "../../../common/models/permission.model";
+import { PermissionService } from "../../../common/services/permission.service";
 import { AddComponent } from "../../../roles/dialogs/add/add.component";
 import { Role } from "../../../roles/models/role.model";
 import { RoleService } from "../../../roles/services/role.service";
@@ -29,12 +31,15 @@ export class RoleConfigComponent implements OnInit {
   controllers = [];
   configuredRoles = [];
 
+  permissions : Permission[] = []
+
   constructor(
     public dialogRef: MatDialogRef<RoleConfigComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private roleService: RoleService,
     private dialog: MatDialog,
-    private snackbar: MatSnackBar
+    private snackbar: MatSnackBar,
+    private permissionService : PermissionService
   ) {}
 
   ngOnInit(): void {
@@ -53,13 +58,20 @@ export class RoleConfigComponent implements OnInit {
         this.errors = err;
       }
     );
+
+    this.permissionService.GetAll().subscribe(res => {
+      this.permissions = res
+    }, err => {
+      this.permissions = []
+    })
   }
 
   ConfigEntities(element): void {
     const dialogRef = this.dialog.open(EntitiesComponent, {
       data: {
-        ProjectName: this.data.Name,
+        Project: this.data,
         SelectedPermissions: element.Permissions,
+        AllPermissions : this.permissions
       },
       width: "80%",
       height: "80%",
@@ -110,7 +122,7 @@ export class RoleConfigComponent implements OnInit {
     ) {
       this.configuredRoles.push({
         Role: this.selectedRole,
-        Permissions: PERMISSIONS.filter((x) => x.ProjectPermission).map((x) => {
+        Permissions: this.permissions.filter(x => x.ProjectPermission).map((x) => {
           return {
             Name: x.Name,
             Value: false,

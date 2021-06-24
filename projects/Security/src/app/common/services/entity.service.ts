@@ -23,7 +23,9 @@ export class EntityService extends ApiService<Entity>{
     this.api_url = environment.SECURITY_API_URL;
   }
 
-  public GetAll(): Observable<Entity[]> {
-    return super.getAnyList<Entity>(Routes.api_entity_prefix);
+  public GetByProjectId(projectId : number): Observable<Entity[]> {
+    return super.getAnyList<Entity>(Routes.api_entity_prefix + projectId);
   }
+
+
 }

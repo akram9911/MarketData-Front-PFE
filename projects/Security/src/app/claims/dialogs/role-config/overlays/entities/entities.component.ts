@@ -10,6 +10,8 @@ import {
   MatDialogRef,
   MAT_DIALOG_DATA,
 } from "@angular/material/dialog";
+import { Entity } from "projects/Security/src/app/common/models/entity.model";
+import { EntityService } from "projects/Security/src/app/common/services/entity.service";
 import { ExtractPathFromProjectName } from "src/app/core/helpers/project-paths";
 import { BaseModelService } from "src/app/core/ui/components/label-config/services/model.service";
 import { environment } from "src/environments/environment";
@@ -25,54 +27,41 @@ export class EntitiesComponent implements OnInit {
   models = [];
   isLoading = true;
   globalPermissions = []
+
   constructor(
     public dialogRef: MatDialogRef<EntitiesComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private modelService: BaseModelService,
     private dialog: MatDialog,
-    private cd: ChangeDetectorRef
+    private entityService : EntityService
   ) {}
 
   fillLists(): void {
     this.isLoading = true;
-
-    this.globalPermissions  = PERMISSIONS.filter(x => x.DefaultPermissionId == null)
-    this.modelService
-      .GetAll(
-        environment.BASE_URL +
-          `${ExtractPathFromProjectName(
-            this.data.ProjectName
-          )}api/v1/BaseModels`
-      )
-      .subscribe(
-        (res) => {
-          this.models = res.map((x) => {
+    this.globalPermissions  = this.data.AllPermissions.filter(x => x.DefaultPermissionId == null)
+    this.entityService.GetByProjectId(this.data.Project.Id).subscribe(res => {
+      this.models = res.map((x) => {
+        return {
+          Model: x,
+          Permissions: this.globalPermissions.map((per) => {
             return {
-              Model: x,
-              Permissions: PERMISSIONS.filter(
-                (x) => x.DefaultPermissionId == null
-              ).map((per) => {
-                return {
-                  Id : per.Id,
-                  Name: per.Name,
-                  Value: this.permissionInheritence(per),
-                  Description: per.Description,
-                  Exclusive: per.Exclusive,
-                  Disabled: false,
-                };
-              }),
-              AdvancedConfiguration: true,
-              FullAccess : false
+              Id : per.Id,
+              Name: per.Name,
+              Value: this.permissionInheritence(per),
+              Description: per.Description,
+              Exclusive: per.Exclusive,
+              Disabled: false,
             };
-          });
-          this.isLoading = false;
-        },
-        (err) => {
-          console.log(err);
-          this.models = [];
-          this.isLoading = false;
-        }
-      );
+          }),
+          AdvancedConfiguration: true,
+          FullAccess : false
+        };
+      });
+      this.isLoading = false;
+    }, err => {
+      this.models = []
+      this.isLoading = false;
+    })
   }
 
   permissionInheritence(per): boolean {
@@ -126,7 +115,6 @@ export class EntitiesComponent implements OnInit {
       //no permissions is checked case
       e.AdvancedConfiguration = false;
     }
-    this.cd.detectChanges();
   }
 
   /**
