@@ -24,3 +24,6 @@ export const api_entity_prefix: string = "/Entity/";
 
 //Permission Endpoints
 export const api_permission_prefix: string = "/Permission";
+
+//Property Endpoints
+export const api_property_prefix: string = "/Property/";

@@ -1,5 +1,5 @@
 <h3>
-  [{{ data?.ProjectName + " - " + data?.EntityName }}] Properties Configuration
+  [{{ data?.Entity.Name }}] Properties Configuration
 </h3>
 <br />
 <div *ngIf="isLoading" class="row" style="margin: 60px auto">
@@ -15,7 +15,7 @@
   <mat-card *ngFor="let prop of props">
     <div class="row">
       <div class="col-4">
-        <b>{{ prop?.Property }}</b>
+        <b>{{ prop?.Property.Name }}</b>
       </div>
       <div class="col-8">
         <mat-slide-toggle

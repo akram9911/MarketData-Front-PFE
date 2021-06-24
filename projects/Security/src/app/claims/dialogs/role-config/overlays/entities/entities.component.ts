@@ -142,11 +142,10 @@ export class EntitiesComponent implements OnInit {
     })
   }
 
-  ConfigProperties(entity: string): void {
+  ConfigProperties(entity): void {
     const dialogRef = this.dialog.open(PropertiesComponent, {
       data: {
-        EntityName: entity,
-        ProjectName: this.data.ProjectName,
+        Entity: entity
       },
       width: "80%",
       height: "80%",

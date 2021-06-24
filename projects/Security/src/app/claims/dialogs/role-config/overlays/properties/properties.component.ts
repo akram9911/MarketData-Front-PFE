@@ -1,8 +1,6 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { ExtractPathFromProjectName } from "src/app/core/helpers/project-paths";
-import { AuditLabelService } from "src/app/core/resolvers/audit-resolver.resolver";
-import { environment } from "src/environments/environment";
+import { PropertyService } from "projects/Security/src/app/common/services/property.service";
 import { PERMISSIONS } from "../../data/permissions";
 
 @Component({
@@ -16,7 +14,7 @@ export class PropertiesComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<PropertiesComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private propService: AuditLabelService
+    private propService: PropertyService
   ) {}
 
   ngOnInit(): void {
@@ -26,12 +24,7 @@ export class PropertiesComponent implements OnInit {
   fillLists(): void {
     this.isLoading = true;
     this.propService
-      .GetAll(
-        environment.BASE_URL +
-          `${ExtractPathFromProjectName(
-            this.data.ProjectName
-          )}api/v1/Configs/Properties?entity=${this.data.EntityName}`
-      )
+      .GetByEntityId(this.data.Entity.Id)
       .subscribe(
         (res) => {
           this.props = res.map((x) => {
@@ -48,7 +41,6 @@ export class PropertiesComponent implements OnInit {
             };
           });
 
-          console.log(this.props)
           this.isLoading = false;
         },
         (err) => {
