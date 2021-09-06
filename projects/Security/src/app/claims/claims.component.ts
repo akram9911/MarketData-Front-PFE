@@ -9,7 +9,6 @@ import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { MatDialog } from "@angular/material/dialog";
 import { MatTableDataSource } from "@angular/material/table";
-import { RoleConfigComponent } from "./dialogs/role-config/role-config.component";
 
 @Component({
   selector: "app-claims",
@@ -143,15 +142,6 @@ export class ClaimsComponent implements OnInit {
       if (result === 1) {
         this.getAll();
       }
-    });
-  }
-
-  ConfigRoles(element: any): void {
-    this.dialog.open(RoleConfigComponent, {
-      data: element,
-      width: "90%",
-      maxHeight: "90%",
-      disableClose : true
     });
   }
 
