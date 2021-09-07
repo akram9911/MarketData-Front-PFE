@@ -33,6 +33,7 @@ export class EditComponent implements OnInit {
     this.labelConfig = { ...this.data.element } as LabelConfig;
     this.initForm();
     this.fillLists();
+    this.modelService.setAPIUrl(this.data.project)
   }
 
   initForm(): void {
@@ -45,7 +46,7 @@ export class EditComponent implements OnInit {
     });
   }
   fillLists(): void {
-    this.modelService.GetAll(this.data.modelPath).subscribe(
+    this.modelService.GetAll().subscribe(
       (res) => {
         this.models = res;
       },
@@ -60,7 +61,6 @@ export class EditComponent implements OnInit {
       this.labelService
         .Edit(
           this.labelConfig.ID,
-          this.data.path,
           this.editForm.value as LabelConfig
         )
         .subscribe(

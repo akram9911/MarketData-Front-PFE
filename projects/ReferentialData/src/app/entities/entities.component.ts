@@ -27,6 +27,7 @@ import { EntitiesAuditFactory } from "./services/audit/entities-audit-factory";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { AuditLabelService } from "src/app/core/resolvers/audit-resolver.resolver";
 import { environment } from "src/environments/environment";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-entities",
@@ -71,8 +72,7 @@ export class EntitiesComponent extends BasicCRUDComponent {
     );
     this.auditLabelService
       .GetAll(
-        environment.REFERENTIAL_API_URL +
-          "/Configs/Properties?entity=" +
+        CONSTS.REFERENTIAL_PROJECT_NAME,
           EntityTypeMap.get(this.selectedEntity) +
           "Audit"
       )

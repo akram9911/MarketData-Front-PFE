@@ -9,7 +9,7 @@ export const BASE_URL = CONSTS.BASE_URL_VPS;
 
 export const environment = {
   production: false,
-  environmentName : 'CdgkProd',
+  environmentName : 'Vps',
   REALTIME_NOTIFICATIONS : false,
 
   BASE_URL,

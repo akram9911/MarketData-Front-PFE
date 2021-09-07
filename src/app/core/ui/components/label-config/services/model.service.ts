@@ -6,6 +6,8 @@ import { ApiService } from "src/app/core/services/api.service";
 import { EnvService } from "src/app/core/services/settings/env.service";
 import { BaseModel } from "../models/label-config.model";
 
+export const BASE_MODELS_PREFIX = "/BaseModels"
+
 @Injectable({
   providedIn: "root",
 })
@@ -18,15 +20,19 @@ export class BaseModelService extends ApiService<BaseModel> {
     super(http, datePipe, env);
   }
 
-  public GetAll(path: string): Observable<BaseModel[]> {
-    return this.getAnyList(path);
+  setAPIUrl(projectName) : void {
+    this.loadApiUrlDynamically(projectName)
   }
 
-  public Add(path: string, model: BaseModel): Observable<BaseModel> {
-    return this.post(path, model);
+  public GetAll(): Observable<BaseModel[]> {
+    return this.getAnyList(BASE_MODELS_PREFIX);
   }
 
-  public Delete(path: string, id: number): Observable<any> {
-    return this.delete(`${path}/${id}`);
+  public Add(model: BaseModel): Observable<BaseModel> {
+    return this.post(BASE_MODELS_PREFIX, model);
+  }
+
+  public Delete(id: number): Observable<any> {
+    return this.delete(`${BASE_MODELS_PREFIX}/${id}`);
   }
 }

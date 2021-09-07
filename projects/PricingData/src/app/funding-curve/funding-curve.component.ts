@@ -36,6 +36,7 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
 import { AuditLabelService } from "src/app/core/resolvers/audit-resolver.resolver";
 import * as moment from "moment";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { CONSTS } from "src/environments/environment.consts";
 registerLocaleData(Localfr, "fr");
 
 /**
@@ -182,7 +183,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     this.route.data.subscribe((v) => {
       const entity = "FundingCurve" + CurrencyMap.get(this.currency) + "Audit";
       this.auditLabelService
-        .GetAll(v["envurl"] + "/Configs/Properties?entity=" + entity)
+        .GetAll(CONSTS.PRICING_PROJECT_NAME, entity)
         .subscribe((res) => (this.auditLabels = res));
     });
   }

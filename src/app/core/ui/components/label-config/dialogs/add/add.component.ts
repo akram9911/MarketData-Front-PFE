@@ -31,6 +31,7 @@ export class AddComponent implements OnInit {
   ngOnInit(): void {
     this.initForm();
     this.fillLists();
+    this.modelService.setAPIUrl(this.data.project)
   }
 
   initForm(): void {
@@ -43,7 +44,7 @@ export class AddComponent implements OnInit {
     });
   }
   fillLists(): void {
-    this.modelService.GetAll(this.data.modelPath).subscribe(
+    this.modelService.GetAll().subscribe(
       (res) => {
         this.models = res;
       },
@@ -56,7 +57,7 @@ export class AddComponent implements OnInit {
   submit() {
     if (this.addForm.valid) {
       this.labelService
-        .Add(this.data.path, this.addForm.value as LabelConfig)
+        .Add( this.addForm.value as LabelConfig)
         .subscribe(
           (res) => {
             this.dialogRef.close({

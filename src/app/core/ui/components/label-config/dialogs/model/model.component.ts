@@ -29,6 +29,7 @@ export class BaseModelComponent implements OnInit {
   ngOnInit(): void {
     this.initForm();
     this.getAll();
+    this.modelService.setAPIUrl(this.data.project)
   }
 
   initForm(): void {
@@ -39,7 +40,7 @@ export class BaseModelComponent implements OnInit {
   }
 
   getAll(): void {
-    this.modelService.GetAll(this.data.path).subscribe(
+    this.modelService.GetAll().subscribe(
       (res) => {
         this.models = res;
       },
@@ -52,7 +53,7 @@ export class BaseModelComponent implements OnInit {
 
   submit(): void {
     if (this.addForm.valid) {
-      this.modelService.Add(this.data.path, this.addForm.value).subscribe(
+      this.modelService.Add( this.addForm.value).subscribe(
         (res) => {
           this._snackbar.open(NOTIFICATION_ADDED_ELEMENT, "Ok", {
             duration: 3000,
@@ -67,7 +68,7 @@ export class BaseModelComponent implements OnInit {
   }
 
   Delete(config: BaseModel) {
-    this.modelService.Delete(this.data.path, config.ID).subscribe((res) => {
+    this.modelService.Delete(config.ID).subscribe((res) => {
       this._snackbar.open(NOTIFICATION_DELETED_ELEMENT, "Ok", {
         duration: 3000,
       });

@@ -15,7 +15,8 @@ export class LabelResolverService implements Resolve<any> {
   constructor(private lblService: LabelConfigService) {}
 
   resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
-    return this.lblService.GetAll(route.data["envurl"] + "/Configs").pipe(
+    this.lblService.setAPIUrl(route.data["project"])
+    return this.lblService.GetAll().pipe(
       catchError((error) => {
         return [];
       }),

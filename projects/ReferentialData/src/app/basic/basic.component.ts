@@ -31,6 +31,7 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
 import { BasicAuditServiceFactory } from "./services/audit/basic_audit-factory";
 import { AuditLabelService } from "src/app/core/resolvers/audit-resolver.resolver";
 import { environment } from "src/environments/environment";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-basic",
@@ -76,7 +77,7 @@ export class BasicComponent extends BasicCRUDComponent {
       this.title = this._basicTypesNames.get(this._basicType);
       this.auditLabelService
         .GetAll(
-          environment.REFERENTIAL_API_URL +
+         CONSTS.REFERENTIAL_PROJECT_NAME,
             "/Configs/Properties?entity=" +
             this.title +
             "Audit"

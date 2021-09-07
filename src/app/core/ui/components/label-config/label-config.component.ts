@@ -62,15 +62,15 @@ export class LabelConfigComponent extends BasicCRUDComponent {
   ngOnInit(): void {
     super.ngOnInit();
     this.route.data.subscribe((data) => {
-      this.path = data.path;
-      this.modelPath = data.modelPath;
+      this.labelService.setAPIUrl(data.project);
+      this.modelService.setAPIUrl(data.project);
       this.getAll();
       this.fillLists();
     });
   }
 
   fillLists(): void {
-    this.modelService.GetAll(this.modelPath).subscribe((res) => {
+    this.modelService.GetAll().subscribe((res) => {
       this.models = res;
     });
   }
@@ -83,7 +83,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
 
   getAll(): void {
     super.getAll();
-    this.labelService.GetAll(this.path).subscribe(
+    this.labelService.GetAll().subscribe(
       (res) => {
         this.allData = res;
         this.listData = new MatTableDataSource(res);
@@ -101,7 +101,11 @@ export class LabelConfigComponent extends BasicCRUDComponent {
 
   Add() {
     super.Dialog(
-      { path: this.path, modelPath: this.modelPath },
+      {
+        path: this.path,
+        modelPath: this.modelPath,
+        project: this.route.data["projet"],
+      },
       AddComponent,
       (result) => {
         if (result.status == DialogResponseStatus.Success) {
@@ -118,7 +122,12 @@ export class LabelConfigComponent extends BasicCRUDComponent {
 
   Edit(model: LabelConfig) {
     super.Dialog(
-      { path: this.path, modelPath: this.modelPath, element: model },
+      {
+        path: this.path,
+        modelPath: this.modelPath,
+        element: model,
+        project: this.route.data["projet"],
+      },
       EditComponent,
       (result) => {
         if (result.status == DialogResponseStatus.Success) {
@@ -135,7 +144,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
 
   Model() {
     super.Dialog(
-      { path: this.modelPath },
+      { path: this.modelPath, project: this.route.data["projet"] },
       BaseModelComponent,
       (result) => {
         if (result.status == DialogResponseStatus.Success) {
@@ -155,7 +164,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
     TRANSACTIONCURVE_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
-          this.labelService.Add(this.path, {
+          this.labelService.Add({
             Name: f.FieldName,
             DisplayName: f.Label,
             IsChecked: f.IsChecked,
@@ -168,7 +177,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
     INTRADAY_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
-          this.labelService.Add(this.path, {
+          this.labelService.Add({
             Name: f.FieldName,
             DisplayName: f.Label,
             IsChecked: f.IsChecked,
@@ -181,7 +190,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
     INTRADAY_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
-          this.labelService.Add(this.path, {
+          this.labelService.Add({
             Name: f.FieldName,
             DisplayName: f.Label,
             IsChecked: f.IsChecked,
@@ -194,7 +203,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
     INTRADAY_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
-          this.labelService.Add(this.path, {
+          this.labelService.Add({
             Name: f.FieldName,
             DisplayName: f.Label,
             IsChecked: f.IsChecked,
@@ -207,7 +216,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
     INTRADAY_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
-          this.labelService.Add(this.path, {
+          this.labelService.Add({
             Name: f.FieldName,
             DisplayName: f.Label,
             IsChecked: f.IsChecked,
@@ -220,7 +229,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
     ENDOFDAY_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
-          this.labelService.Add(this.path, {
+          this.labelService.Add({
             Name: f.FieldName,
             DisplayName: f.Label,
             IsChecked: f.IsChecked,
@@ -233,7 +242,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
     ENDOFDAY_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
-          this.labelService.Add(this.path, {
+          this.labelService.Add({
             Name: f.FieldName,
             DisplayName: f.Label,
             IsChecked: f.IsChecked,
@@ -246,7 +255,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
     ENDOFDAY_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
-          this.labelService.Add(this.path, {
+          this.labelService.Add({
             Name: f.FieldName,
             DisplayName: f.Label,
             IsChecked: f.IsChecked,
@@ -259,7 +268,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
     ENDOFDAY_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
-          this.labelService.Add(this.path, {
+          this.labelService.Add({
             Name: f.FieldName,
             DisplayName: f.Label,
             IsChecked: f.IsChecked,
@@ -276,7 +285,7 @@ export class LabelConfigComponent extends BasicCRUDComponent {
   }
 
   Delete(config: LabelConfig) {
-    this.labelService.Delete(this.path, config.ID).subscribe((res) => {
+    this.labelService.Delete(config.ID).subscribe((res) => {
       this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
       this.getAll();
     });
