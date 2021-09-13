@@ -14,7 +14,7 @@ import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import * as Strings from "../_helpers/helpers";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ActivatedRoute } from "@angular/router";
 
@@ -23,7 +23,7 @@ import { ActivatedRoute } from "@angular/router";
   templateUrl: "./type-request.component.html",
   styleUrls: ["./type-request.component.scss"],
 })
-export class TypeRequestComponent extends BasicCRUDComponent {
+export class TypeRequestComponent extends PswCRUDComponent {
   IssuperAdmin: boolean = false;
 
   constructor(

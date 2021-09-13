@@ -31,7 +31,7 @@ import { MatSort } from "@angular/material/sort";
   selector: "app-basic-crud",
   template: "NO UI",
 })
-export class BasicCRUDComponent
+export class PswCRUDComponent
   extends TerminateComponent
   implements OnInit, OnDestroy, AfterViewInit
 {

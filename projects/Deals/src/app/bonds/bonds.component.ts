@@ -1,5 +1,5 @@
 import { Title } from "@angular/platform-browser";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { Bond } from "./models/bond.model";
 import { BondService } from "./services/bond.service";
@@ -43,7 +43,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
   templateUrl: "./bonds.component.html",
   styleUrls: ["./bonds.component.scss"],
 })
-export class BondsComponent extends BasicCRUDComponent {
+export class BondsComponent extends PswCRUDComponent {
   searchFolderControl = new FormControl("");
   filteredFolders: Observable<Folder[]>;
 

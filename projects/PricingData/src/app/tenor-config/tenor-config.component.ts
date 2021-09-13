@@ -9,7 +9,7 @@ import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import * as Titles from "../../../../../src/app/core/common/strings";
 import { ActivatedRoute } from "@angular/router";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
@@ -30,7 +30,7 @@ import { CurveTableMap } from "../common/enums/curve-table.enum";
   templateUrl: "./tenor-config.component.html",
   styleUrls: ["./tenor-config.component.scss"],
 })
-export class TenorConfigComponent extends BasicCRUDComponent {
+export class TenorConfigComponent extends PswCRUDComponent {
   //Enums Maps
   compoundingMap = CompoundingMap;
   curveTableMap = CurveTableMap;

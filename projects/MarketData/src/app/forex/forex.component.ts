@@ -14,7 +14,7 @@ import { Equity } from "../configuration/models/equity/equity.model";
 import { RateService } from "../rates/services/rate.service";
 import { Forex } from "../configuration/models/forex/forex.model";
 import { ForexConfigurationService } from "../configuration/services/forex/forex-configuration.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import { map, startWith, takeUntil } from "rxjs/operators";
 import {
@@ -43,7 +43,7 @@ import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options
   templateUrl: "./forex.component.html",
   styleUrls: ["./forex.component.scss"],
 })
-export class ForexComponent extends BasicCRUDComponent {
+export class ForexComponent extends PswCRUDComponent {
   selectedForex: number;
   rics: Forex[] = [];
   internalForexType = InternalForexType;

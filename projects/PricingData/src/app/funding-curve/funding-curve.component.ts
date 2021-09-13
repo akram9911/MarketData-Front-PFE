@@ -16,7 +16,7 @@ import Localfr from "@angular/common/locales/fr";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { FundingCurveSearchCriteria } from "./models/search/fundingcurve-search-criteria.model";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { FUNDINGCURVE_FIELDNAMES } from "../common/fieldnames";
 import { CurveService } from "./services/curve.service";
@@ -47,7 +47,7 @@ registerLocaleData(Localfr, "fr");
   templateUrl: "./funding-curve.component.html",
   styleUrls: ["./funding-curve.component.scss"],
 })
-export class FundingCurveComponent extends BasicCRUDComponent {
+export class FundingCurveComponent extends PswCRUDComponent {
   currency: Currency = Currency.EUR;
   currencies = Currency;
   currenciesMap = CurrencyMap;

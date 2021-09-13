@@ -9,7 +9,7 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ActivatedRoute } from "@angular/router";
 import {
@@ -27,7 +27,7 @@ import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.comp
   templateUrl: "./field-mapping.component.html",
   styleUrls: ["./field-mapping.component.scss"],
 })
-export class FieldMappingComponent extends BasicCRUDComponent {
+export class FieldMappingComponent extends PswCRUDComponent {
   constructor(
     private _dssService: FieldMappingService,
     private _dssAuditService: FieldMappingAuditService,

@@ -1,4 +1,4 @@
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { User } from "./models/user.model";
 import { UserService } from "./services/user.service";
@@ -24,7 +24,7 @@ import { ActivatedRoute } from "@angular/router";
   templateUrl: "./users.component.html",
   styleUrls: ["./users.component.scss"],
 })
-export class UsersComponent extends BasicCRUDComponent {
+export class UsersComponent extends PswCRUDComponent {
   IssuperAdmin: boolean = false;
 
   constructor(

@@ -12,7 +12,7 @@ import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { FaqService } from "./services/faq.service";
 import { DetailComponent } from "./dialogs/detail/detail.component";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
 import { ActivatedRoute } from "@angular/router";
@@ -22,7 +22,7 @@ import { ActivatedRoute } from "@angular/router";
   templateUrl: "./faq.component.html",
   styleUrls: ["./faq.component.scss"],
 })
-export class FaqComponent extends BasicCRUDComponent {
+export class FaqComponent extends PswCRUDComponent {
   IssuperAdmin: boolean = false;
 
   constructor(

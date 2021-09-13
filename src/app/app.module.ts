@@ -22,7 +22,7 @@ import { ErrorInterceptor } from "./auth/_helpers/error.interceptor";
 import { MarketDataSharedModule } from "projects/MarketData/src/app/app.module";
 import { DealsSharedModule } from "projects/Deals/src/app/app.module";
 import { SecuritySharedModule } from "projects/Security/src/app/app.module";
-import { BasicCRUDComponent } from "./core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "./core/ui/components/psw-crud/psw-crud.component";
 import { EditorModule } from "@tinymce/tinymce-angular";
 import { DocumentationSharedModule } from "projects/Documentation/src/app/app.module";
 import { MainModule } from "./modules/main/main.module";
@@ -33,7 +33,7 @@ import { CoreModule } from "./core/core.module";
 import { MAT_SNACK_BAR_DATA } from "@angular/material/snack-bar";
 
 @NgModule({
-  declarations: [AppComponent, BasicCRUDComponent],
+  declarations: [AppComponent, PswCRUDComponent],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,

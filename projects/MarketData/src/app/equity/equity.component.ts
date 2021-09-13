@@ -14,7 +14,7 @@ import {
 } from "../common/enums.enum";
 import { Equity } from "../configuration/models/equity/equity.model";
 import { RateService } from "../rates/services/rate.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import { map, startWith, takeUntil } from "rxjs/operators";
 import {
@@ -66,7 +66,7 @@ export const INDEX_ENDOFDAY_COLUMNS = [
   templateUrl: "./equity.component.html",
   styleUrls: ["./equity.component.scss"],
 })
-export class EquityComponent extends BasicCRUDComponent {
+export class EquityComponent extends PswCRUDComponent {
   selectedEquity: number;
   rics: Equity[] = [];
 

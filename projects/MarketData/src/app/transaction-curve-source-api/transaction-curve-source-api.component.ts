@@ -9,7 +9,7 @@ import { PageEvent } from "@angular/material/paginator";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { ActivatedRoute } from "@angular/router";
 import { CurveSourceApiAuditService } from "./services/audit/curve-source-api-audit.service";
 import {
@@ -26,7 +26,7 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
   templateUrl: "./transaction-curve-source-api.component.html",
   styleUrls: ["./transaction-curve-source-api.component.scss"],
 })
-export class TransactionCurveSourceApiComponent extends BasicCRUDComponent {
+export class TransactionCurveSourceApiComponent extends PswCRUDComponent {
   constructor(
     private _curveSourceService: CruveSourceApiService,
     private _curveSourceAuditService: CurveSourceApiAuditService,

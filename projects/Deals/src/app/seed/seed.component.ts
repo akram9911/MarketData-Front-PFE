@@ -4,7 +4,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { DialogResponse } from "src/app/core/ui/models/dialog-response.model";
 import { SeedDealsComponent } from "./dialogs/seed-deals/seed-deals.component";
 
@@ -13,7 +13,7 @@ import { SeedDealsComponent } from "./dialogs/seed-deals/seed-deals.component";
   templateUrl: "./seed.component.html",
   styleUrls: ["./seed.component.scss"],
 })
-export class SeedComponent extends BasicCRUDComponent {
+export class SeedComponent extends PswCRUDComponent {
   constructor(
     private dialog: MatDialog,
     private _sss: SidebarStateService,

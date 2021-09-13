@@ -10,7 +10,7 @@ import { PricingDataJob } from "./models/job.model";
 import { RescheduleComponent } from "./dialogs/reschedule/reschedule.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { PricingDataManualQuery } from "./services/models/pricing-data-manual-query.model";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import * as Titles from "../../../../../src/app/core/common/strings";
 import { ActivatedRoute } from "@angular/router";
 
@@ -19,7 +19,7 @@ import { ActivatedRoute } from "@angular/router";
   templateUrl: "./job-monitor.component.html",
   styleUrls: ["./job-monitor.component.scss"],
 })
-export class JobMonitorComponent extends BasicCRUDComponent {
+export class JobMonitorComponent extends PswCRUDComponent {
   errors;
 
   constructor(

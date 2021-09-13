@@ -12,7 +12,7 @@ import { Observable } from "rxjs";
 import { map, startWith, takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { LogEntrySearchCriteria } from "./models/log-entry-search-criteria.model";
@@ -39,7 +39,7 @@ const extendedMoment = extendMoment(moment);
   templateUrl: "./logs.component.html",
   styleUrls: ["./logs.component.scss"],
 })
-export class LogsComponent extends BasicCRUDComponent {
+export class LogsComponent extends PswCRUDComponent {
   searchCriteria: LogEntrySearchCriteria;
   searchForm: FormGroup;
 

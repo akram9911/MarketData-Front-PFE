@@ -1,19 +1,19 @@
 import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { PdfDialogComponent } from "./pdf-dialog.component";
+import { PswFaqComponent } from "./psw-faq.component";
 
-describe("PdfDialogComponent", () => {
-  let component: PdfDialogComponent;
-  let fixture: ComponentFixture<PdfDialogComponent>;
+describe("CmdFaqComponent", () => {
+  let component: PswFaqComponent;
+  let fixture: ComponentFixture<PswFaqComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [PdfDialogComponent],
+      declarations: [PswFaqComponent],
     }).compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(PdfDialogComponent);
+    fixture = TestBed.createComponent(PswFaqComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

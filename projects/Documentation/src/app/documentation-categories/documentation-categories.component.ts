@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { CategoryService } from "./services/category.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Title } from "@angular/platform-browser";
@@ -27,7 +27,7 @@ import { MatTableDataSource } from "@angular/material/table";
   templateUrl: "./documentation-categories.component.html",
   styleUrls: ["./documentation-categories.component.scss"],
 })
-export class DocumentationCategoriesComponent extends BasicCRUDComponent {
+export class DocumentationCategoriesComponent extends PswCRUDComponent {
   categories: Category[] = [];
   claims: SecurityClaim[];
   isAdmin: SecurityClaim;

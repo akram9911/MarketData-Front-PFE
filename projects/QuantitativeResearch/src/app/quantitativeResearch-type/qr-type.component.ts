@@ -11,7 +11,7 @@ import * as Strings from "../_helpers/helpers";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
 import { ActivatedRoute } from "@angular/router";
@@ -21,7 +21,7 @@ import { ActivatedRoute } from "@angular/router";
   templateUrl: "./qr-type.component.html",
   styleUrls: ["./qr-type.component.scss"],
 })
-export class QuantitativeResearchTypeComponent extends BasicCRUDComponent {
+export class QuantitativeResearchTypeComponent extends PswCRUDComponent {
   IssuperAdmin: boolean = false;
 
   constructor(

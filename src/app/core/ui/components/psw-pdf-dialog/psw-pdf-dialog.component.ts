@@ -2,9 +2,9 @@ import { Component, OnInit, Inject, Input } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 @Component({
-  selector: "app-pdf-dialog",
-  templateUrl: "./pdf-dialog.component.html",
-  styleUrls: ["./pdf-dialog.component.scss"],
+  selector: "app-psw-pdf-dialog",
+  templateUrl: "./psw-pdf-dialog.component.html",
+  styleUrls: ["./psw-pdf-dialog.component.scss"],
 })
 export class PdfDialogComponent implements OnInit {
   filename: string = null;
@@ -22,6 +22,5 @@ export class PdfDialogComponent implements OnInit {
 
   ngOnInit() {
     this.filename = this.data;
-    console.log(this.filename);
   }
 }

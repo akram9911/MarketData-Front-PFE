@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { VersionService } from "./service/version.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Title } from "@angular/platform-browser";
@@ -25,7 +25,7 @@ import { MatTableDataSource } from "@angular/material/table";
   templateUrl: "./documentation-version.component.html",
   styleUrls: ["./documentation-version.component.scss"],
 })
-export class DocumentationVersionComponent extends BasicCRUDComponent {
+export class DocumentationVersionComponent extends PswCRUDComponent {
   categories: Version[] = [];
   isAdmin: SecurityClaim;
 

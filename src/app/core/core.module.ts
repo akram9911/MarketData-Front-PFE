@@ -9,11 +9,11 @@ import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { CMDSidebarComponent } from "./ui/components/cmd-sidebar/cmd-sidebar.component";
 
 import { RouterModule } from "@angular/router";
-import { CmdFaqComponent } from "../core/ui/components/cmd-faq/cmd-faq.component";
+import { PswFaqComponent } from "./ui/components/psw-faq/psw-faq.component";
 import { DragDropDirective } from "./directives/drag-drop.directive";
 import { NotFoundComponent } from "./ui/components/not-found/not-found.component";
 import { AngularMaterialModule } from "../modules/angular-material/angular-material.module";
-import { PdfDialogComponent } from "./ui/components/pdf-dialog/pdf-dialog.component";
+import { PdfDialogComponent } from "./ui/components/psw-pdf-dialog/psw-pdf-dialog.component";
 import { NgxExtendedPdfViewerModule } from "ngx-extended-pdf-viewer";
 import { SidebarStateService } from "./services/singelton/sidebar-state.service";
 import { TerminateComponent } from "../core/ui/components/terminate/terminate.component";
@@ -42,7 +42,7 @@ import { ApexModule } from "../modules/apex/apex.module";
     ENumAsStringPipe,
     CDGCDatatableComponent,
     CMDSidebarComponent,
-    CmdFaqComponent,
+    PswFaqComponent,
     DragDropDirective,
     NotFoundComponent,
     PdfDialogComponent,
@@ -82,7 +82,7 @@ import { ApexModule } from "../modules/apex/apex.module";
     //Components
     CDGCDatatableComponent,
     CMDSidebarComponent,
-    CmdFaqComponent,
+    PswFaqComponent,
     ProgressComponent,
 
     //Modules

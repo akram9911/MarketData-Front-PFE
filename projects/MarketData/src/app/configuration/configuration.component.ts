@@ -4,7 +4,7 @@ import { CurveService } from "./services/curve/curve.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { FixingService } from "./services/fixing/fixing.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { ActivatedRoute } from "@angular/router";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
@@ -15,7 +15,7 @@ import { PageEvent } from "@angular/material/paginator";
   templateUrl: "./configuration.component.html",
   styleUrls: ["./configuration.component.scss"],
 })
-export class ConfigurationComponent extends BasicCRUDComponent {
+export class ConfigurationComponent extends PswCRUDComponent {
   constructor(
     private _curveService: CurveService,
     private _fixingService: FixingService,

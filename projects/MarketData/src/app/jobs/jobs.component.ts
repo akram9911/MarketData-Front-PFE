@@ -12,7 +12,7 @@ import { DetailsComponent } from "./dialogs/details/details.component";
 import { HistoryComponent } from "./dialogs/history/history.component";
 import { MarketDataManualQuery } from "./services/models/market-data-manual-query.model";
 import { RescheduleComponent } from "./dialogs/reschedule/reschedule.component";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { MarketDataJobHistorySearchCriteria } from "./models/market-data-job-history-criteria.model";
 import { ActivatedRoute } from "@angular/router";
 
@@ -21,7 +21,7 @@ import { ActivatedRoute } from "@angular/router";
   templateUrl: "./jobs.component.html",
   styleUrls: ["./jobs.component.scss"],
 })
-export class JobsComponent extends BasicCRUDComponent {
+export class JobsComponent extends PswCRUDComponent {
   errors;
 
   constructor(

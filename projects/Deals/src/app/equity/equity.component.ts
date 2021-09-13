@@ -26,7 +26,7 @@ import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { MatDialog } from "@angular/material/dialog";
 import { PageEvent } from "@angular/material/paginator";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import {
   ExportDialogComponent,
@@ -40,7 +40,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
   templateUrl: "./equity.component.html",
   styleUrls: ["./equity.component.scss"],
 })
-export class EquityComponent extends BasicCRUDComponent {
+export class EquityComponent extends PswCRUDComponent {
   searchFolderControl = new FormControl("");
   filteredFolders: Observable<Folder[]>;
 

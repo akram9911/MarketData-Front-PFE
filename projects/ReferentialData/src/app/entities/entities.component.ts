@@ -10,7 +10,7 @@ import { DetailsComponent } from "./dialogs/details/details.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { EntitiesFactory } from "./services/entity-factory";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { EntityType, EntityTypeMap } from "../common/enums/entity-type.enum";
@@ -34,7 +34,7 @@ import { CONSTS } from "src/environments/environment.consts";
   templateUrl: "./entities.component.html",
   styleUrls: ["./entities.component.scss"],
 })
-export class EntitiesComponent extends BasicCRUDComponent {
+export class EntitiesComponent extends PswCRUDComponent {
   selectedEntity = EntityType.Issuer;
   entities = EntityType;
   _entityService: EntityService<any>;

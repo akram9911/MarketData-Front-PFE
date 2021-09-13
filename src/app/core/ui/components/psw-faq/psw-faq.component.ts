@@ -3,11 +3,11 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { FAQ } from "src/app/core/models/faq/faq.model";
 
 @Component({
-  selector: "app-cmd-faq",
-  templateUrl: "./cmd-faq.component.html",
-  styleUrls: ["./cmd-faq.component.scss"],
+  selector: "app-psw-faq",
+  templateUrl: "./psw-faq.component.html",
+  styleUrls: ["./psw-faq.component.scss"],
 })
-export class CmdFaqComponent implements OnInit {
+export class PswFaqComponent implements OnInit {
   constructor(private _sss: SidebarStateService) {}
 
   ngOnInit() {

@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Title } from "@angular/platform-browser";
 import {
@@ -25,7 +25,7 @@ import { ActivatedRoute } from "@angular/router";
   templateUrl: "./documentation-tags.component.html",
   styleUrls: ["./documentation-tags.component.scss"],
 })
-export class DocumentationTagsComponent extends BasicCRUDComponent {
+export class DocumentationTagsComponent extends PswCRUDComponent {
   tags: Tag[] = [];
   isAdmin: SecurityClaim;
 

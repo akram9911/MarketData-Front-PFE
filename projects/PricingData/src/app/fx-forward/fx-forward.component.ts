@@ -12,7 +12,7 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { FxForwardSearchCriteria } from "./models/search/fxforward-search-criteria.model";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import * as Titles from "../../../../../src/app/core/common/strings";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 
@@ -36,7 +36,7 @@ import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options
   templateUrl: "./fx-forward.component.html",
   styleUrls: ["./fx-forward.component.scss"],
 })
-export class FxForwardComponent extends BasicCRUDComponent {
+export class FxForwardComponent extends PswCRUDComponent {
   data: FXForward[] = [];
 
   //Currency Selections

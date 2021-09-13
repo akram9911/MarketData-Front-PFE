@@ -9,7 +9,7 @@ import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { ActivatedRoute } from "@angular/router";
@@ -29,7 +29,7 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
   templateUrl: "./required-fields.component.html",
   styleUrls: ["./required-fields.component.scss"],
 })
-export class RequiredFieldsComponent extends BasicCRUDComponent {
+export class RequiredFieldsComponent extends PswCRUDComponent {
   /**
    *  Equity Component Constructor
    * @param _bondService

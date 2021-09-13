@@ -7,7 +7,7 @@ import { ActivatedRoute } from "@angular/router";
 import { takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { BasicModel } from "../common/basic.model";
 import {
   BasicFactoryService,
@@ -21,7 +21,7 @@ import { BasicService } from "./services/basic.service";
   templateUrl: "./basic.component.html",
   styleUrls: ["./basic.component.scss"],
 })
-export class BasicComponent extends BasicCRUDComponent {
+export class BasicComponent extends PswCRUDComponent {
   _basicService: BasicService;
   _basicType: BasicTypes;
   _basicTypesNames = BasicTypesMap;

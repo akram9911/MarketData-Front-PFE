@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from "@angular/core";
 import { AddComponent, DocumentNode } from "./dialogs/add/add.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import {
   DialogResponse,
@@ -27,7 +27,7 @@ import { Router } from "@angular/router";
   templateUrl: "./client-documentation.component.html",
   styleUrls: ["./client-documentation.component.scss"],
 })
-export class ClientDocumentationComponent extends BasicCRUDComponent {
+export class ClientDocumentationComponent extends PswCRUDComponent {
   title = "";
   /**
    * Mat Table DataSource

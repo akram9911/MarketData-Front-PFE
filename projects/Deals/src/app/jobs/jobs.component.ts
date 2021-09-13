@@ -5,7 +5,7 @@ import { DealsJobService } from "./services/deals-job.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { HistoryComponent } from "./dialogs/history/history.component";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { ActivatedRoute } from "@angular/router";
 import { MatSnackBar } from "@angular/material/snack-bar";
 
@@ -14,7 +14,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
   templateUrl: "./jobs.component.html",
   styleUrls: ["./jobs.component.scss"],
 })
-export class JobsComponent extends BasicCRUDComponent {
+export class JobsComponent extends PswCRUDComponent {
   errors;
 
   constructor(

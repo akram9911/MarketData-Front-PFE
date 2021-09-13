@@ -8,7 +8,7 @@ import { TablesMap } from "projects/ReferentialData/src/app/common/enums/tables.
 import { NavfieldsMap } from "projects/ReferentialData/src/app/common/enums/nav-fields.enum";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { MatDialog } from "@angular/material/dialog";
 import { PageEvent } from "@angular/material/paginator";
@@ -32,7 +32,7 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
   templateUrl: "./default-values.component.html",
   styleUrls: ["./default-values.component.scss"],
 })
-export class DefaultValuesComponent extends BasicCRUDComponent {
+export class DefaultValuesComponent extends PswCRUDComponent {
   tableMap = TablesMap;
   navfieldsMap = NavfieldsMap;
 

@@ -13,7 +13,7 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { Title } from "@angular/platform-browser";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { ActivatedRoute } from "@angular/router";
 
 @Component({
@@ -21,7 +21,7 @@ import { ActivatedRoute } from "@angular/router";
   templateUrl: "./status.component.html",
   styleUrls: ["./status.component.scss"],
 })
-export class StatusComponent extends BasicCRUDComponent {
+export class StatusComponent extends PswCRUDComponent {
   IssuperAdmin: boolean = false;
 
   constructor(

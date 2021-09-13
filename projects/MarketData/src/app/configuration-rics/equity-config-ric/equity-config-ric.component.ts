@@ -6,7 +6,7 @@ import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import {
@@ -27,7 +27,7 @@ import { EquityConfigRicService } from "./services/equity-config-ric.service";
   templateUrl: "./equity-config-ric.component.html",
   styleUrls: ["./equity-config-ric.component.scss"],
 })
-export class EquityConfigRicComponent extends BasicCRUDComponent {
+export class EquityConfigRicComponent extends PswCRUDComponent {
   constructor(
     private configService: EquityConfigRicService,
     private configAuditService: EquityConfigRicAuditService,

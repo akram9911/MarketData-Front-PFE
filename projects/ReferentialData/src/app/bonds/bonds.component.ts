@@ -21,7 +21,7 @@ import {
 import { BondSearchCriteria } from "../entities/models/bond-search-criteria.model";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { AddComponent } from "./dialogs/add/add.component";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { Observable, of } from "rxjs";
 import { FormControl } from "@angular/forms";
@@ -45,7 +45,7 @@ import { DeleteComponent } from "./dialogs/delete/delete.component";
   templateUrl: "./bonds.component.html",
   styleUrls: ["./bonds.component.scss"],
 })
-export class BondsComponent extends BasicCRUDComponent {
+export class BondsComponent extends PswCRUDComponent {
   issuers: Issuer[] = [];
   bondSubClasses: BondSubClass[] = [];
   currencies: Currency[] = [];

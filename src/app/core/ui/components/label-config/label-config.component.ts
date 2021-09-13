@@ -17,7 +17,7 @@ import {
   NOTIFICATION_EDITED_ELEMENT,
 } from "../../helpers/notification-messages";
 import { DialogResponseStatus } from "../../models/dialog-response.model";
-import { BasicCRUDComponent } from "../basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "../psw-crud/psw-crud.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { BaseModelComponent } from "./dialogs/model/model.component";
@@ -31,7 +31,7 @@ import { BaseModelService } from "./services/model.service";
   templateUrl: "./label-config.component.html",
   styleUrls: ["./label-config.component.scss"],
 })
-export class LabelConfigComponent extends BasicCRUDComponent {
+export class LabelConfigComponent extends PswCRUDComponent {
   configs: LabelConfig[] = [];
   path: string = "";
   modelPath: string = "";

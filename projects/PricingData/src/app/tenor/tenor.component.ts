@@ -9,7 +9,7 @@ import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import * as Titles from "../../../../../src/app/core/common/strings";
 import { TenorUnitMap } from "../common/enums/tenor-units.enum";
 import { ActivatedRoute } from "@angular/router";
@@ -29,7 +29,7 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
   templateUrl: "./tenor.component.html",
   styleUrls: ["./tenor.component.scss"],
 })
-export class TenorComponent extends BasicCRUDComponent {
+export class TenorComponent extends PswCRUDComponent {
   tenorUnitMap = TenorUnitMap;
 
   constructor(

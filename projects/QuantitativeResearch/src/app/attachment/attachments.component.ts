@@ -6,7 +6,7 @@ import { PageEvent } from "@angular/material/paginator";
 import { AttachmentService } from "./services/project.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Title } from "@angular/platform-browser";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ActivatedRoute } from "@angular/router";
 
@@ -15,7 +15,7 @@ import { ActivatedRoute } from "@angular/router";
   templateUrl: "./attachments.component.html",
   styleUrls: ["./attachments.component.scss"],
 })
-export class AttachmentComponent extends BasicCRUDComponent {
+export class AttachmentComponent extends PswCRUDComponent {
   constructor(
     private _attachmentService: AttachmentService,
     private dialog: MatDialog,

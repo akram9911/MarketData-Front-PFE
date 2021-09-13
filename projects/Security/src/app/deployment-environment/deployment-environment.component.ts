@@ -6,7 +6,7 @@ import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import {
   NOTIFICATION_ADDED_ELEMENT,
@@ -23,7 +23,7 @@ import { DeploymentEnvironmentService } from "./services/deployment-environment.
   templateUrl: "./deployment-environment.component.html",
   styleUrls: ["./deployment-environment.component.scss"],
 })
-export class DeploymentEnvironmentComponent extends BasicCRUDComponent {
+export class DeploymentEnvironmentComponent extends PswCRUDComponent {
   constructor(
     private depService: DeploymentEnvironmentService,
     private dialog: MatDialog,

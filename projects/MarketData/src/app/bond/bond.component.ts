@@ -8,7 +8,7 @@ import { Equity } from "../configuration/models/equity/equity.model";
 import { RateService } from "../rates/services/rate.service";
 import { Bond } from "../configuration/models/bond/bond.model";
 import { BondConfigurationService } from "../configuration/services/bond/bond-configuration.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import { map, startWith, takeUntil } from "rxjs/operators";
 import { RateExportService } from "../rates/services/rate-export.service";
@@ -47,7 +47,7 @@ export const BOND_ENDOFDAY_COLUMNS = [
   templateUrl: "./bond.component.html",
   styleUrls: ["./bond.component.scss"],
 })
-export class BondComponent extends BasicCRUDComponent {
+export class BondComponent extends PswCRUDComponent {
   rics: Bond[] = [];
 
   //search

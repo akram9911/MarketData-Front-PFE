@@ -11,7 +11,7 @@ import { HolidayRecurrenceMap } from "projects/ReferentialData/src/app/common/en
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { ActivatedRoute } from "@angular/router";
@@ -31,7 +31,7 @@ import { DeleteComponent } from "./dialogs/delete/delete.component";
   templateUrl: "./holidays-rule.component.html",
   styleUrls: ["./holidays-rule.component.scss"],
 })
-export class HolidaysRuleComponent extends BasicCRUDComponent {
+export class HolidaysRuleComponent extends PswCRUDComponent {
   holidayRecurrenceMap = HolidayRecurrenceMap;
 
   /**

@@ -34,7 +34,7 @@ import { FormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import {
   NOTIFICATION_ADDED_ELEMENT,
   NOTIFICATION_DELETED_ELEMENT,
@@ -53,7 +53,7 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
   templateUrl: "./actions.component.html",
   styleUrls: ["./actions.component.scss"],
 })
-export class ActionsComponent extends BasicCRUDComponent {
+export class ActionsComponent extends PswCRUDComponent {
   searchCriteria: EquitySearchCriteria;
 
   //Lists

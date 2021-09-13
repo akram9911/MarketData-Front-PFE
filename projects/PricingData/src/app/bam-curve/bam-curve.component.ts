@@ -12,7 +12,7 @@ import { AddComponent } from "./dialogs/add/add.component";
 import * as Titles from "../../../../../src/app/core/common/strings";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { BAMCurveSearchCriteria } from "./models/search/bamcurve-search-criteria.model";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { ActivatedRoute } from "@angular/router";
@@ -34,7 +34,7 @@ import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options
   templateUrl: "./bam-curve.component.html",
   styleUrls: ["./bam-curve.component.scss"],
 })
-export class BamCurveComponent extends BasicCRUDComponent {
+export class BamCurveComponent extends PswCRUDComponent {
   /**
    * Raw Data used in the graph
    */

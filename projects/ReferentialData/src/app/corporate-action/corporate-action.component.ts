@@ -24,7 +24,7 @@ import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { FormControl } from "@angular/forms";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { ActivatedRoute } from "@angular/router";
@@ -44,7 +44,7 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
   templateUrl: "./corporate-action.component.html",
   styleUrls: ["./corporate-action.component.scss"],
 })
-export class CorporateActionComponent extends BasicCRUDComponent {
+export class CorporateActionComponent extends PswCRUDComponent {
   //Search
   searchCriteria: CorporateActionSearchCriteria;
   currencies: Currency[] = [];

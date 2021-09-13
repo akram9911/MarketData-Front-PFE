@@ -15,7 +15,7 @@ import { DetailsComponent } from "./dialogs/details/details.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
@@ -38,7 +38,7 @@ import { CONSTS } from "src/environments/environment.consts";
   templateUrl: "./basic.component.html",
   styleUrls: ["./basic.component.scss"],
 })
-export class BasicComponent extends BasicCRUDComponent {
+export class BasicComponent extends PswCRUDComponent {
   _basicService: BasicService;
   _basicAuditService;
   _basicType: BasicTypes;

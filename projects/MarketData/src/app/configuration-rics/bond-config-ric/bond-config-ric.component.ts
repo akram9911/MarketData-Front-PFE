@@ -7,7 +7,7 @@ import { ActivatedRoute } from "@angular/router";
 import { Observable } from "rxjs";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import {
@@ -27,7 +27,7 @@ import { BondConfigRicService } from "./services/bond-config-ric.service";
   templateUrl: "./bond-config-ric.component.html",
   styleUrls: ["./bond-config-ric.component.scss"],
 })
-export class BondConfigRicComponent extends BasicCRUDComponent {
+export class BondConfigRicComponent extends PswCRUDComponent {
   configs: BondConfigRic[] = [];
 
   constructor(

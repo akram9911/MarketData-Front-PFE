@@ -7,7 +7,7 @@ import { ActivatedRoute } from "@angular/router";
 import { forkJoin } from "rxjs";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import {
@@ -33,7 +33,7 @@ import { ForexConfigRicService } from "./services/forex-config-ric.service";
   templateUrl: "./forex-config-ric.component.html",
   styleUrls: ["./forex-config-ric.component.scss"],
 })
-export class ForexConfigRicComponent extends BasicCRUDComponent {
+export class ForexConfigRicComponent extends PswCRUDComponent {
   currencies: Currency[] = [];
   tenorDescriptions: TenorDescription[] = [];
 
