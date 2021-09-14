@@ -11,7 +11,6 @@ import { CMDSidebarComponent } from "./ui/components/cmd-sidebar/cmd-sidebar.com
 import { RouterModule } from "@angular/router";
 import { PswFaqComponent } from "./ui/components/psw-faq/psw-faq.component";
 import { DragDropDirective } from "./directives/drag-drop.directive";
-import { NotFoundComponent } from "./ui/components/not-found/not-found.component";
 import { AngularMaterialModule } from "../modules/angular-material/angular-material.module";
 import { PdfDialogComponent } from "./ui/components/psw-pdf-dialog/psw-pdf-dialog.component";
 import { NgxExtendedPdfViewerModule } from "ngx-extended-pdf-viewer";
@@ -31,6 +30,7 @@ import { EditComponent } from "./ui/components/label-config/dialogs/edit/edit.co
 import { TechnicalErrorComponent } from "./errors/pages/technical-error/technical-error.component";
 import { AuditComponent } from "./ui/components/crud/audit/audit.component";
 import { ApexModule } from "../modules/apex/apex.module";
+import { NotFoundComponent } from "./errors/pages/not-found/not-found.component";
 
 /**
  * This Module Contains all the major shared components and services between the main projects, it serves as a Shared Module.

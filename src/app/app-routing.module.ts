@@ -19,13 +19,13 @@ import { NotAuthorizedComponent } from "./auth/components/not-authorized/not-aut
 import { MarketDataSharedModule } from "projects/MarketData/src/app/app.module";
 import { DealsSharedModule } from "projects/Deals/src/app/app.module";
 import { SecuritySharedModule } from "projects/Security/src/app/app.module";
-import { NotFoundComponent } from "./core/ui/components/not-found/not-found.component";
 import { DocumentationSharedModule } from "projects/Documentation/src/app/app.module";
 import { HomeComponent } from "./modules/main/components/home/home.component";
 import { LoginComponent } from "./auth/components/login/login.component";
 import { AnalyticsSharedModule } from "projects/Analytics/src/app/app.module";
 import { AuthGuard } from "./auth/_helpers/auth.guard";
 import { ClaimGuard } from "./auth/_helpers/claim.guard";
+import { NotFoundComponent } from "./core/errors/pages/not-found/not-found.component";
 
 const routes: Routes = [
   {
