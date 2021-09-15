@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 import { RequiredFields } from "./models/required-fields.model";
-import * as Titles from "src/app/core/common/strings";
+import * as Titles from "../../common/strings";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";

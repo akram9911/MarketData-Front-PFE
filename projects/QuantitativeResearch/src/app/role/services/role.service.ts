@@ -4,7 +4,8 @@ import { environment } from "src/environments/environment";
 import { HttpClient, HttpResponse } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { DatePipe } from "@angular/common";
-import * as Routes from "src/app/core/common/routes";
+import * as CommonRoutes from "src/app/core/common/routes";
+import * as Routes from "../../common/routes";
 import { Role } from "../models/role.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
@@ -51,6 +52,6 @@ export class RoleService extends ApiService<Role> {
   }
 
   public Count(): Observable<number> {
-    return super.count(Routes.api_roles_prefix + Routes.api_count_suffix);
+    return super.count(Routes.api_roles_prefix + CommonRoutes.api_count_suffix);
   }
 }

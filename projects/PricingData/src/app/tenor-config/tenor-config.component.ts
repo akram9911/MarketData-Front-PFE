@@ -10,7 +10,7 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
-import * as Titles from "../../../../../src/app/core/common/strings";
+import * as Titles from "../common/strings";
 import { ActivatedRoute } from "@angular/router";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import {

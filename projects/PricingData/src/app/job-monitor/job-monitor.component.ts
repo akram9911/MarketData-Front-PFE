@@ -11,7 +11,7 @@ import { RescheduleComponent } from "./dialogs/reschedule/reschedule.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { PricingDataManualQuery } from "./services/models/pricing-data-manual-query.model";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
-import * as Titles from "../../../../../src/app/core/common/strings";
+import * as Titles from "../common/strings";
 import { ActivatedRoute } from "@angular/router";
 
 @Component({

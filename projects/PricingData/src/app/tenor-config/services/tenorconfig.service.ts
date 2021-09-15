@@ -5,7 +5,7 @@ import { TenorConfig } from "../models/tenorconfig.model";
 import { HttpResponse, HttpClient } from "@angular/common/http";
 import { ApiService } from "src/app/core/services/api.service";
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../helpers/routes";
+import * as Routes from "../../common/routes";
 import { environment } from "src/environments/environment";
 import { EnvService } from "src/app/core/services/settings/env.service";
 

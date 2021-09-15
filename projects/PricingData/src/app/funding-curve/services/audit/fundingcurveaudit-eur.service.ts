@@ -4,7 +4,7 @@ import { ApiAuditService } from "src/app/core/services/api-audit.service";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../../helpers/routes";
+import * as Routes from "../../../common/routes";
 import { environment } from "src/environments/environment";
 
 @Injectable()

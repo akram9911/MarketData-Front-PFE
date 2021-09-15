@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { DefaultValuesConfiguration } from "./models/defualt-value-configuration.model";
-import * as Titles from "src/app/core/common/strings";
+import * as Titles from "../../common/strings";
 import { DefaultValuesService } from "./services/default-values.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";

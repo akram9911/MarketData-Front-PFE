@@ -4,7 +4,7 @@ import { PricingDataJobHistory } from "../models/job-history.model";
 import { HttpClient, HttpResponse, HttpParams } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../helpers/routes";
+import * as Routes from "../../common/routes";
 import { Observable } from "rxjs";
 import { PricingDataJobHistorySearchCriteria } from "../models/pricing-data-job-history-criteria.model";
 import { environment } from "src/environments/environment";

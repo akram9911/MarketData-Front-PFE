@@ -3,7 +3,9 @@ import { ApiAuditService } from "src/app/core/services/api-audit.service";
 import { HttpClient } from "@angular/common/http";
 import { RequestAudit } from "../../models/request-audit.model";
 import { environment } from "src/environments/environment";
-import * as Routes from "src/app/core/common/routes";
+import * as CommonRoutes from "src/app/core/common/routes";
+import * as Routes from "../../../common/routes";
+
 import { Observable } from "rxjs";
 
 @Injectable({
@@ -16,19 +18,19 @@ export class RequestAuditService extends ApiAuditService<RequestAudit> {
   }
   public GetById(id: number): Observable<RequestAudit> {
     return super.get(
-      Routes.api_requests_prefix + Routes.api_auditId_suffix + id
+      Routes.api_requests_prefix + CommonRoutes.api_auditId_suffix + id
     );
   }
 
   public GetAudit(id: number): Observable<RequestAudit[]> {
     return super.getList(
-      Routes.api_requests_prefix + Routes.api_audit_suffix + id
+      Routes.api_requests_prefix + CommonRoutes.api_audit_suffix + id
     );
   }
 
   public Restore(Id: number, auditId: number): Observable<any> {
     return super.put(
-      Routes.api_requests_prefix + Routes.api_audit_suffix + Id + "/" + auditId
+      Routes.api_requests_prefix + CommonRoutes.api_audit_suffix + Id + "/" + auditId
     );
   }
 }

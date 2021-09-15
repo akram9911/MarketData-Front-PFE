@@ -5,7 +5,7 @@ import {
 } from "../../common/enums/common-eums.enum";
 import { Bond } from "./bond.model";
 import { DefaultValuesService } from "../../configuration/default-values/services/default-values.service";
-import { IModel, IModel2 } from "src/app/core/models/model";
+import { IModel } from "src/app/core/models/model";
 
 export class BondDto implements IModel {
   //General Step

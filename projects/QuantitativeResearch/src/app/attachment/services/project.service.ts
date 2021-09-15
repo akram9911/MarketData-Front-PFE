@@ -5,7 +5,9 @@ import { environment } from "src/environments/environment";
 import { HttpClient, HttpResponse, HttpHeaders } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { Observable } from "rxjs";
-import * as Routes from "src/app/core/common/routes";
+import * as CommonRoutes from "src/app/core/common/routes";
+import * as Routes from "../../common/routes";
+
 import { catchError } from "rxjs/operators";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
@@ -64,7 +66,7 @@ export class AttachmentService extends ApiService<Attachment> {
   }
 
   public Count(): Observable<number> {
-    return super.count(Routes.api_attachments_prefix + Routes.api_count_suffix);
+    return super.count(Routes.api_attachments_prefix + CommonRoutes.api_count_suffix);
   }
 
   protected postAll(

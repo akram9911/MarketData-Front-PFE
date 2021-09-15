@@ -5,7 +5,7 @@ import { HttpClient, HttpResponse } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { DatePipe } from "@angular/common";
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../helpers/routes";
+import * as Routes from "../../common/routes";
 import { environment } from "src/environments/environment";
 import { FundingCurveSearchCriteria } from "../models/search/fundingcurve-search-criteria.model";
 import { EnvService } from "src/app/core/services/settings/env.service";

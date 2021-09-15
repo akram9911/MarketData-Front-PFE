@@ -3,7 +3,8 @@ import { ApiService } from "src/app/core/services/api.service";
 import { EmergencyLevel } from "../models/emergencylevel.model";
 import { Observable } from "rxjs";
 import { environment } from "src/environments/environment";
-import * as Routes from "src/app/core/common/routes";
+import * as CommonRoutes from "src/app/core/common/routes";
+import * as Routes from "../../common/routes";
 import { HttpResponse, HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { EnvService } from "src/app/core/services/settings/env.service";
@@ -56,7 +57,7 @@ export class EmergencyLevelService extends ApiService<EmergencyLevel> {
 
   public Count(): Observable<number> {
     return super.count(
-      Routes.api_emergency_level_prefix + Routes.api_count_suffix
+      Routes.api_emergency_level_prefix + CommonRoutes.api_count_suffix
     );
   }
 }

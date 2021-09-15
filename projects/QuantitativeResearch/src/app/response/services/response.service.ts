@@ -4,7 +4,8 @@ import { DatePipe } from "@angular/common";
 import { ApiService } from "src/app/core/services/api.service";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
-import * as Routes from "src/app/core/common/routes";
+import * as CommonRoutes from "src/app/core/common/routes";
+import * as Routes from "../../common/routes";
 import { Response } from "../models/response.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
@@ -55,6 +56,6 @@ export class ResponseService extends ApiService<Response> {
   }
 
   public Count(): Observable<number> {
-    return super.count(Routes.api_responses_prefix + Routes.api_count_suffix);
+    return super.count(Routes.api_responses_prefix + CommonRoutes.api_count_suffix);
   }
 }

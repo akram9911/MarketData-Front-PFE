@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import * as Titles from "src/app/core/common/strings";
+import * as Titles from "../../common/strings";
 import { HolidayRule } from "./models/holiday-rule.model";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";

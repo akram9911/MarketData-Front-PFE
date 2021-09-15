@@ -4,7 +4,7 @@ import { Injectable } from "@angular/core";
 import { ApiService } from "src/app/core/services/api.service";
 import { environment } from "src/environments/environment";
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../helpers/routes";
+import * as Routes from "../../common/routes";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({

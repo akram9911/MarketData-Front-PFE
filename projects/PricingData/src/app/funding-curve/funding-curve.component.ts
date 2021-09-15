@@ -11,7 +11,7 @@ import { AddComponent } from "./dialogs/add/add.component";
 import { Title } from "@angular/platform-browser";
 import { registerLocaleData } from "@angular/common";
 import * as _ from "lodash";
-import * as Titles from "../../../../../src/app/core/common/strings";
+import * as Titles from "../common/strings";
 import Localfr from "@angular/common/locales/fr";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";

@@ -7,7 +7,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import * as Titles from "src/app/core/common/strings";
+import * as Titles from "../common/strings";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { CorporateActionSearchCriteria } from "./models/search/corporate-action-search-criteria.model";
 import {

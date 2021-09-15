@@ -9,7 +9,7 @@ import { HttpResponse } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";
-import * as Titles from "../../../../../src/app/core/common/strings";
+import * as Titles from "../common/strings";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { BAMCurveSearchCriteria } from "./models/search/bamcurve-search-criteria.model";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
