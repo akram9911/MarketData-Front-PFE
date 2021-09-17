@@ -1,13 +1,12 @@
 <h1 align="center">Platform.PSW</h1>
 
 <p align="center">
-  <img src="https://img.icons8.com/ios-filled/150/000000/angularjs.png" alt="angular-logo" width="120px" height="120px"/>
+    <img src="https://www.cdgcapital.ma/sites/default/files/logo.png" alt="angular-logo" width="500px" height="120px"/>
   <br>
   <i>Platform Single Webapp is an enterprise-grade front-end project, built under a clean architecture 
     <br> that helps to scale and maintain a fast workflow.</i>
   <br>
 </p>
-
 
 # 📐 Architecture
 <p>
@@ -71,6 +70,89 @@ npm install
 <p>
   Currently we're not using any containers environment, but there is a basic configuration for docker in the project.
 </p>
+
+#  Structure 
+
+The PSW workspace consists of multiple projects with shared modules.
+
+```
+📂 projects
+📂 src
+    📂 app 
+        📂 auth 
+        📂 core 
+        📂 modules
+            📂 angular-material
+            📂 apex (Apex charts implementation)
+            📂 main (self contained components)
+                📂 footer
+                📂 header
+                📂 home
+            📂 math-jax (Math jax implementation for math formulas support)
+        📂 stylesheets
+```
+
+# ✅ PSW Sub-Project
+
+<b>Angular CLI command</b>
+
+```
+  ng generate application Pricing –-routing
+```
+
+<b>Injecting sub-project in main application</b>
+
+Each project contains a full Angular definition with its proper app and routing modules. In order to inject the generated projects in the main application we need to add a seperate module definition, his class contains the @NgModule metadata, but with no information. The class uses the forRoot() convention which returns a ModuleWithProviders instance. The @NgModule returned refers back to the original AppModule class and metadata. The providers value is an empty array.
+
+```
+@NgModule({})
+export class MarketDataSharedModule {
+  static forRoot(): ModuleWithProviders<AppModule> {
+    return {
+      ngModule: AppModule,
+      providers: [],
+    };
+  }
+}
+```
+
+After the definition of the project's new shared module, we can easily import it in the main application. 
+
+```
+imports: [
+  BrowserModule,
+  AppRoutingModule,
+  MarketDataSharedModule.forRoot(),
+]
+```
+
+With the submodules added into our main application, we get to use all the providers, components, declarations, and imports from the sub-application in the main application.
+
+<b>Routing</b>
+
+In order to share routes between sub-projects in the main application, we need to import the module using the forRoot() convention in the main application AppRoutingModule.
+
+```
+imports: [
+    RouterModule.forRoot(routes),
+    MarketDataSharedModule.forRoot(),
+]
+```
+
+then we can lazy load the sub-project module using a path.
+
+```
+ {
+    path: "market-data",
+    loadChildren: () =>
+      import("../../projects/MarketData/src/app/app.module").then(
+        (m) => m.MarketDataSharedModule
+      ),
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "marketdata", areas: [] },
+  }
+```
+
 
 
 
