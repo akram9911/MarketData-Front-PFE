@@ -1,7 +1,7 @@
 <h1 align="center">Platform.PSW</h1>
 
 <p align="center">
-    <img src="https://www.cdgcapital.ma/sites/default/files/logo.png" alt="angular-logo" width="500px" height="120px"/>
+    <img src="https://www.cdgcapital.ma/sites/default/files/logo.png" alt="angular-logo" width="580px" height="120px"/>
   <br>
   <i>Platform Single Webapp is an enterprise-grade front-end project, built under a clean architecture 
     <br> that helps to scale and maintain a fast workflow.</i>
@@ -153,6 +153,67 @@ then we can lazy load the sub-project module using a path.
   }
 ```
 
+# PSW CRUD Component Structure
+
+**Angular Cli command**
+
+
+To add a component to a sub-project, we can use the following command : 
+
+```
+ng g c example-component --project=Referential
+ng g s example-component/services/example --project=Referential
+```
+
+**Struture**
+
+```
+📂 example-component
+    📂 dialogs
+        📂 add
+        📂 edit
+        📂 details
+    📂 models
+        📂 search 
+            📄 search-criteria.model.ts
+        📄 model.model.ts
+        📄 model-audit.model.ts
+        📄 model-dto.model.ts
+    📂 services
+        📂 audit
+            example-audit.service.ts
+        📄 example.service.ts
+    📄 example-component.component.ts
+    📄 example-component.component.scss
+    📄 example-component.component.html
+```
+
+**Component**
 
 
 
+# Business Modules 
+
+A business module is a set of projects that are aligned with the same ...
+
+There are 6 business modules : 
+- Data
+  - Referential 
+  - Pricing Data
+  - Market Data
+  - Deals
+- Analytics
+  - Pricers
+  - PnL Analysis
+- Solutions
+  - Deal check
+  - CapVar
+- Support
+- Documentation 
+  - PlatformDocs
+  - Technical Documentation
+- Security
+
+# Core Module 
+
+The *Core* Module is a shared module that contains 

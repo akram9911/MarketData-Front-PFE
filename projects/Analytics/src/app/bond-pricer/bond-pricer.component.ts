@@ -247,7 +247,6 @@ export class BondPricerComponent implements OnInit {
           this.isEmptyResults = false;
           this.bondPricing = new BondPricing();
           this.bondPricing = res;
-
           this.generateCurveData(this.bondPricing.Sensitivities);
           this.getDetails();
           this.isLoadingResults = false;

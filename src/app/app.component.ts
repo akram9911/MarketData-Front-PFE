@@ -87,7 +87,6 @@ export class AppComponent {
     private dialog: MatDialog,
     private authenticationService: AuthenticationService,
     private notification: MatSnackBar,
-    private sss: SidebarStateService,
     private signalrService: SignalrService
   ) {
     this.authenticationService.currentUser.subscribe((x) => {
@@ -116,7 +115,7 @@ export class AppComponent {
   }
 
   toggleNavIsDisabled(ev) {
-    this.sss.NavToogle$.next(ev);
+    this._sidebarState.NavToogle$.next(ev);
   }
 
   @HostListener("window:resize", ["$event"])
