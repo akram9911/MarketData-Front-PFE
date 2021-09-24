@@ -22,7 +22,7 @@ export class SwapPricerService extends ApiService<any> {
 
   getSwapPricing(
     criteria: SwapPricingSearchCriteria
-  ): Observable<SwapPricingResults> {
+  ): Observable<SwapPricingResults[]> {
     return super.get(
       `/Pricers/swap?idKplus=${
         criteria.IdKplus
