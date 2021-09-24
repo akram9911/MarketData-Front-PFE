@@ -1,14 +1,14 @@
-import { DatePipe } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import { ApiService } from 'src/app/core/services/api.service';
-import { EnvService } from 'src/app/core/services/settings/env.service';
-import { SwapPricingSearchCriteria } from '../models/swap-pricing-search-criteria.model';
-import { SwapPricing } from '../models/swap-pricing.model';
+import { DatePipe } from "@angular/common";
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { Observable } from "rxjs";
+import { ApiService } from "src/app/core/services/api.service";
+import { EnvService } from "src/app/core/services/settings/env.service";
+import { SwapPricingSearchCriteria } from "../models/swap-pricing-search-criteria.model";
+import { SwapPricingResults } from "../models/swap-pricing.model";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class SwapPricerService extends ApiService<any> {
   constructor(
@@ -20,11 +20,19 @@ export class SwapPricerService extends ApiService<any> {
     super.loadApiUrlDynamically("quanthub");
   }
 
-  getSwapPricingCurveType(
+  getSwapPricing(
     criteria: SwapPricingSearchCriteria
-  ): Observable<SwapPricing> {
+  ): Observable<SwapPricingResults> {
     return super.get(
-      `/Pricers/swap`
+      `/Pricers/swap?idKplus=${
+        criteria.IdKplus
+      }&pricingDateStart=${this.datePipe.transform(
+        criteria.PricingDateStart,
+        this._dateFormat
+      )}&pricingDateEnd=${this.datePipe.transform(
+        criteria.PricingDateEnd,
+        this._dateFormat
+      )}`
     );
   }
 }

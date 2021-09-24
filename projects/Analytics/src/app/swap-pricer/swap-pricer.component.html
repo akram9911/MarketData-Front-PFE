@@ -1,1 +1,90 @@
-<p>swap-pricer works!</p>
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoading"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>Swap Pricer</h3>
+    <span class="spacer"></span>
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <div class="actions-banner">
+  </div>
+  <mat-accordion>
+    <mat-expansion-panel
+      [(expanded)]="expanded"
+      class="expansion-area"
+      *ngIf="criteria != null"
+    >
+      <br />
+      <div class="row">
+        <div class="col">
+          <mat-form-field>
+            <input matInput placeholder="KPlusID" [(ngModel)]="criteria.IdKplus">
+          </mat-form-field>
+        </div>
+
+      </div>
+      <div class="row">
+        <div class="col-6">
+          <mat-form-field>
+            <input
+              matInput
+              [matDatepicker]="PricingDateStart"
+              (focus)="PricingDateStart.open()"
+              placeholder="Pricing Date Start"
+              [(ngModel)]="criteria.PricingDateStart"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="PricingDateStart"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #PricingDateStart></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <div class="col-6">
+          <mat-form-field>
+            <input
+              matInput
+              [matDatepicker]="PricingDateEnd"
+              (focus)="PricingDateEnd.open()"
+              placeholder="Pricing Date End"
+              [(ngModel)]="criteria.PricingDateEnd"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="PricingDateEnd"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #PricingDateEnd></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col button-group">
+          <button
+            mat-flat-button
+            class="float-right"
+            color="primary"
+            (click)="getSwapPricingResults()"
+          >
+            <i class="fas fa-dollar-sign"></i> Price
+          </button>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <div class="mat-elevation-z8 table-area">
+    <mat-tab-group *ngIf="results" >
+      <mat-tab label="Pricing">
+        {{results | json}}
+      </mat-tab>
+      <mat-tab label="Swap Details ">
+
+      </mat-tab>
+    </mat-tab-group>
+
+    <div class="alert alert-danger" *ngIf="errors">{{ errors }}</div>
+  </div>
+</div>
