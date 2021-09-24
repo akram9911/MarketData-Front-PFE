@@ -17,6 +17,7 @@ import { SidebarComponent } from "./sidebar/sidebar.component";
 import { HomeComponent } from "./home/home.component";
 import { NgApexchartsModule } from "ng-apexcharts";
 import { SwapPricerComponent } from './swap-pricer/swap-pricer.component';
+import { PriceDetailsComponent } from './swap-pricer/dialogs/price-details/price-details.component';
 
 @NgModule({
   declarations: [
@@ -26,6 +27,7 @@ import { SwapPricerComponent } from './swap-pricer/swap-pricer.component';
     BondPricerComponent,
     SidebarComponent,
     SwapPricerComponent,
+    PriceDetailsComponent,
   ],
   imports: [
     BrowserModule,
