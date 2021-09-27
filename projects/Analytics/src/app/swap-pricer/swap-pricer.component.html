@@ -53,6 +53,7 @@
               (focus)="PricingDateEnd.open()"
               placeholder="Pricing Date End"
               [(ngModel)]="criteria.PricingDateEnd"
+              [min]="criteria.PricingDateStart"
             />
             <mat-datepicker-toggle
               matSuffix

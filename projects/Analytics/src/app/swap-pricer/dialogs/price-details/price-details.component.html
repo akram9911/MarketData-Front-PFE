@@ -1,12 +1,154 @@
 <h1 mat-dialog-title>Price Details</h1>
 
 <div class="container-fluid" mat-dialog-content>
-  <mat-tab-group>
+  <mat-tab-group (selectedTabChange)="refreshSeries()">
     <mat-tab label="First Leg">
-      {{ data.FirstLegResult | json }}
+      <div class="tab-container">
+        <div class="row">
+          <div class="col">
+            <div class="kpi-card">
+              <h2>{{ data.FirstLegResult.Price | number: "0.5" }} MAD</h2>
+              <h6>
+                {{ data.FirstLegResult.PricingDate | date: "yyyy-MM-dd" }}
+              </h6>
+            </div>
+          </div>
+          <div class="col">
+            <div class="kpi-card">
+              <h2>{{ data.FirstLegResult.SpotSensis}}</h2>
+              <h5>Spot Sensibilities</h5>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col" *ngIf="firstLegResultDiscountingCurveSensiChart">
+            <apx-chart
+              [series]="firstLegResultDiscountingCurveSensiChart.series"
+              [chart]="firstLegResultDiscountingCurveSensiChart.chart"
+              [plotOptions]="
+                firstLegResultDiscountingCurveSensiChart.plotOptions
+              "
+              [noData]="firstLegResultDiscountingCurveSensiChart.noData"
+              [stroke]="firstLegResultDiscountingCurveSensiChart.stroke"
+              [title]="firstLegResultDiscountingCurveSensiChart.title"
+              [xaxis]="firstLegResultDiscountingCurveSensiChart.xaxis"
+              [yaxis]="firstLegResultDiscountingCurveSensiChart.yaxis"
+              [title]="firstLegResultDiscountingCurveSensiChart.title"
+              [dataLabels]="firstLegResultDiscountingCurveSensiChart.dataLabels"
+            ></apx-chart>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <table class="table table-striped table-bordered table-hover">
+              <thead>
+                <tr>
+                  <th>CashFlow</th>
+                  <th>Discount Factor</th>
+                  <th>Payment Date</th>
+                  <th>Fix Start</th>
+                  <th>Fix End</th>
+                  <th>Period Start</th>
+                  <th>Period End</th>
+                  <th>Notional</th>
+                  <th>NVP</th>
+                  <th>Forward Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of data.FirstLegResult.mergedArrays">
+                  <td>{{ item?.CashFlow }}</td>
+                  <td>{{ item?.DiscountFactor }}</td>
+                  <td>{{ item?.PaymentDate | date: "dd-MM-yyyy" }}</td>
+                  <td>{{ item?.FixStart | date: "dd-MM-yyyy" }}</td>
+                  <td>{{ item?.FixEnd | date: "dd-MM-yyyy" }}</td>
+                  <td>{{ item?.PeriodStart | date: "dd-MM-yyyy" }}</td>
+                  <td>{{ item?.PeriodEnd | date: "dd-MM-yyyy" }}</td>
+                  <td>{{ item?.Notional }}</td>
+                  <td>{{ item?.NVP }}</td>
+                  <td>{{ item?.ForwardRate }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </mat-tab>
     <mat-tab label="Second Leg">
-      {{ data.SecondLegResults | json }}
+      <div class="tab-container">
+        <div class="row">
+          <div class="col">
+            <div class="kpi-card">
+              <h2>{{ data.SecondLegResults.Price | number: "0.5" }} MAD</h2>
+              <h6>
+                {{ data.SecondLegResults.PricingDate | date: "yyyy-MM-dd" }}
+              </h6>
+            </div>
+          </div>
+          <div class="col">
+            <div class="kpi-card">
+              <h2>{{ data.SecondLegResults.SpotSensis}}</h2>
+              <h5>Spot Sensibilities</h5>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col" *ngIf="secondLegResultDiscountingCurveSensiChart">
+            <apx-chart
+              [series]="secondLegResultDiscountingCurveSensiChart.series"
+              [chart]="secondLegResultDiscountingCurveSensiChart.chart"
+              [plotOptions]="
+                secondLegResultDiscountingCurveSensiChart.plotOptions
+              "
+              [noData]="secondLegResultDiscountingCurveSensiChart.noData"
+              [stroke]="secondLegResultDiscountingCurveSensiChart.stroke"
+              [title]="secondLegResultDiscountingCurveSensiChart.title"
+              [xaxis]="secondLegResultDiscountingCurveSensiChart.xaxis"
+              [yaxis]="secondLegResultDiscountingCurveSensiChart.yaxis"
+              [title]="secondLegResultDiscountingCurveSensiChart.title"
+              [dataLabels]="
+                secondLegResultDiscountingCurveSensiChart.dataLabels
+              "
+            ></apx-chart>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <table class="table table-striped table-bordered table-hover">
+              <thead>
+                <tr>
+                  <th>CashFlow</th>
+                  <th>Discount Factor</th>
+                  <th>Payment Date</th>
+                  <th>Fix Start</th>
+                  <th>Fix End</th>
+                  <th>Period Start</th>
+                  <th>Period End</th>
+                  <th>Notional</th>
+                  <th>NVP</th>
+                  <th>Forward Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of data.SecondLegResults.mergedArrays">
+                  <td>{{ item?.CashFlow }}</td>
+                  <td>{{ item?.DiscountFactor }}</td>
+                  <td>{{ item?.PaymentDate | date: "dd-MM-yyyy" }}</td>
+                  <td>{{ item?.FixStart | date: "dd-MM-yyyy" }}</td>
+                  <td>{{ item?.FixEnd | date: "dd-MM-yyyy" }}</td>
+                  <td>{{ item?.PeriodStart | date: "dd-MM-yyyy" }}</td>
+                  <td>{{ item?.PeriodEnd | date: "dd-MM-yyyy" }}</td>
+                  <td>{{ item?.Notional }}</td>
+                  <td>{{ item?.NVP }}</td>
+                  <td>{{ item?.ForwardRate }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </mat-tab>
   </mat-tab-group>
 </div>

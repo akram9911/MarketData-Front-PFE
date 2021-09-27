@@ -1,5 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
+import * as moment from "moment";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { PriceDetailsComponent } from "./dialogs/price-details/price-details.component";
@@ -30,6 +31,9 @@ export class SwapPricerComponent implements OnInit {
 
   ngOnInit(): void {
     this.criteria = new SwapPricingSearchCriteria();
+    this.criteria.IdKplus = 104;
+    /* this.criteria.PricingDateStart = moment("2020-09-01").toString();
+    this.criteria.PricingDateEnd = moment("2020-09-30").toString(); */
     this.initChart();
   }
 
@@ -39,6 +43,7 @@ export class SwapPricerComponent implements OnInit {
       (res) => {
         this.results = res;
         this.generateGraphData(res);
+        this.mergeArrays();
         this.isLoading = false;
       },
       (err) => {
@@ -47,6 +52,70 @@ export class SwapPricerComponent implements OnInit {
       },
       () => {}
     );
+  }
+
+  mergeArrays() {
+    this.results.map((x, idx) => {
+      x.FirstLegResult.mergedArrays = [];
+      x.SecondLegResults.mergedArrays = [];
+      //first Leg result arrays merge
+      [
+        x.FirstLegResult.FixStarts,
+        x.FirstLegResult.FixEnds,
+        x.FirstLegResult.ForwardRates,
+        x.FirstLegResult.NPVs,
+        x.FirstLegResult.CashFlows,
+        x.FirstLegResult.DiscountFactors,
+      ].some(arr => {
+        if(arr.length > 0 ){
+          arr.forEach((element, idx) => {
+            x.FirstLegResult.mergedArrays.push({
+              CashFlow : x.FirstLegResult.CashFlows[idx],
+              DiscountFactor : x.FirstLegResult.DiscountFactors[idx],
+              FixStart : x.FirstLegResult.FixStarts[idx],
+              FixEnd : x.FirstLegResult.FixEnds[idx],
+              NPV : x.FirstLegResult.NPVs[idx],
+              PaymentDate : x.FirstLegResult.PaymentDates[idx],
+              ForwardRate : x.FirstLegResult.ForwardRates[idx],
+              Notional : x.FirstLegResult.Notionals[idx],
+              PeriodStart : x.FirstLegResult.PeriodStarts[idx],
+              PeriodEnd : x.FirstLegResult.PeriodEnds[idx],
+
+            })
+          })
+          return true;
+        }
+      });
+
+      //second Leg result arrays merge
+      [
+        x.SecondLegResults.FixStarts,
+        x.SecondLegResults.FixEnds,
+        x.SecondLegResults.ForwardRates,
+        x.SecondLegResults.NPVs,
+        x.SecondLegResults.CashFlows,
+        x.SecondLegResults.DiscountFactors,
+      ].some(arr => {
+        if(arr.length > 0 ){
+          arr.forEach((element, idx) => {
+            x.SecondLegResults.mergedArrays.push({
+              CashFlow : x.SecondLegResults.CashFlows[idx],
+              DiscountFactor : x.SecondLegResults.DiscountFactors[idx],
+              FixStart : x.SecondLegResults.FixStarts[idx],
+              FixEnd : x.SecondLegResults.FixEnds[idx],
+              NPV : x.SecondLegResults.NPVs[idx],
+              PaymentDate : x.SecondLegResults.PaymentDates[idx],
+              ForwardRate : x.SecondLegResults.ForwardRates[idx],
+              Notional : x.SecondLegResults.Notionals[idx],
+              PeriodStart : x.SecondLegResults.PeriodStarts[idx],
+              PeriodEnd : x.SecondLegResults.PeriodEnds[idx],
+
+            })
+          })
+          return true;
+        }
+      })
+    });
   }
 
   initChart(): void {
@@ -120,7 +189,8 @@ export class SwapPricerComponent implements OnInit {
   showMarkerDialog(idx: number): void {
     const dialogRef = this.dialog.open(PriceDetailsComponent, {
       data: this.evolutionData[idx].element,
-      width: "70%",
+      width: "80%",
+      height : "90%"
     });
   }
 }
