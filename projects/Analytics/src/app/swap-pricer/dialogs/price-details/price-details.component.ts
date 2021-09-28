@@ -14,7 +14,7 @@ export class PriceDetailsComponent implements OnInit {
 
   constructor(
     public dialogRef: MatDialogRef<PriceDetailsComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: SwapPricingResults
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
   ngOnInit(): void {
@@ -23,7 +23,7 @@ export class PriceDetailsComponent implements OnInit {
       {
         name: "First Leg Discounting Curve",
         data: this.fillDiscountingChartData(
-          this.data.FirstLegResult.DiscountingCurveSensis
+          this.data.price.FirstLegResult.DiscountingCurveSensis
         ),
         color : "#333F48"
       },
@@ -32,7 +32,7 @@ export class PriceDetailsComponent implements OnInit {
       {
         name: "Second Leg Discounting Curve",
         data: this.fillDiscountingChartData(
-          this.data.SecondLegResults.DiscountingCurveSensis
+          this.data.price.SecondLegResults.DiscountingCurveSensis
         ),
         color : "#658D1B"
       },

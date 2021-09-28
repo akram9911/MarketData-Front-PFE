@@ -7,18 +7,16 @@
         <div class="row">
           <div class="col">
             <div class="kpi-card">
-              <h2>{{ data.FirstLegResult.Price | number: "0.5" }} MAD</h2>
+              <h2>
+                {{ data.price.FirstLegResult.Price | number: "0.5" }}
+                {{ data?.swap.SwapLegs[0].Currency.ShortName }}
+              </h2>
               <h6>
-                {{ data.FirstLegResult.PricingDate | date: "yyyy-MM-dd" }}
+                {{ data.price.FirstLegResult.PricingDate | date: "yyyy-MM-dd" }}
               </h6>
             </div>
           </div>
-          <div class="col">
-            <div class="kpi-card">
-              <h2>{{ data.FirstLegResult.SpotSensis}}</h2>
-              <h5>Spot Sensibilities</h5>
-            </div>
-          </div>
+          <div class="col"></div>
         </div>
         <div class="row">
           <div class="col" *ngIf="firstLegResultDiscountingCurveSensiChart">
@@ -28,7 +26,7 @@
               [plotOptions]="
                 firstLegResultDiscountingCurveSensiChart.plotOptions
               "
-              [noData]="firstLegResultDiscountingCurveSensiChart.noData"
+              [noData.price]="firstLegResultDiscountingCurveSensiChart.noData"
               [stroke]="firstLegResultDiscountingCurveSensiChart.stroke"
               [title]="firstLegResultDiscountingCurveSensiChart.title"
               [xaxis]="firstLegResultDiscountingCurveSensiChart.xaxis"
@@ -57,7 +55,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let item of data.FirstLegResult.mergedArrays">
+                <tr *ngFor="let item of data.price.FirstLegResult.mergedArrays">
                   <td>{{ item?.CashFlow }}</td>
                   <td>{{ item?.DiscountFactor }}</td>
                   <td>{{ item?.PaymentDate | date: "dd-MM-yyyy" }}</td>
@@ -80,18 +78,18 @@
         <div class="row">
           <div class="col">
             <div class="kpi-card">
-              <h2>{{ data.SecondLegResults.Price | number: "0.5" }} MAD</h2>
+              <h2>
+                {{ data.price.SecondLegResults.Price | number: "0.5" }}
+                {{ data?.swap.SwapLegs[1].Currency.ShortName }}
+              </h2>
               <h6>
-                {{ data.SecondLegResults.PricingDate | date: "yyyy-MM-dd" }}
+                {{
+                  data.price.SecondLegResults.PricingDate | date: "yyyy-MM-dd"
+                }}
               </h6>
             </div>
           </div>
-          <div class="col">
-            <div class="kpi-card">
-              <h2>{{ data.SecondLegResults.SpotSensis}}</h2>
-              <h5>Spot Sensibilities</h5>
-            </div>
-          </div>
+          <div class="col"></div>
         </div>
         <div class="row">
           <div class="col" *ngIf="secondLegResultDiscountingCurveSensiChart">
@@ -101,7 +99,7 @@
               [plotOptions]="
                 secondLegResultDiscountingCurveSensiChart.plotOptions
               "
-              [noData]="secondLegResultDiscountingCurveSensiChart.noData"
+              [noData.price]="secondLegResultDiscountingCurveSensiChart.noData"
               [stroke]="secondLegResultDiscountingCurveSensiChart.stroke"
               [title]="secondLegResultDiscountingCurveSensiChart.title"
               [xaxis]="secondLegResultDiscountingCurveSensiChart.xaxis"
@@ -132,7 +130,9 @@
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let item of data.SecondLegResults.mergedArrays">
+                <tr
+                  *ngFor="let item of data.price.SecondLegResults.mergedArrays"
+                >
                   <td>{{ item?.CashFlow }}</td>
                   <td>{{ item?.DiscountFactor }}</td>
                   <td>{{ item?.PaymentDate | date: "dd-MM-yyyy" }}</td>

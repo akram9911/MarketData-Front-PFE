@@ -1,6 +1,10 @@
 import { Component, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
+import { Title } from "@angular/platform-browser";
 import * as moment from "moment";
+import { SwapDeal } from "projects/Deals/src/app/swaps/models/swap.model";
+import { SwapDealService } from "projects/Deals/src/app/swaps/services/swap.service";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { PriceDetailsComponent } from "./dialogs/price-details/price-details.component";
@@ -16,6 +20,8 @@ import { SwapPricerService } from "./services/swap-pricer.service";
 export class SwapPricerComponent implements OnInit {
   errors;
   results: SwapPricingResults[] = [];
+  swapDetails: SwapDeal;
+  displayedColumns: string[] = ["StartDate", "MaturityDate"];
   criteria: SwapPricingSearchCriteria;
   isLoading = false;
   expanded: boolean = true;
@@ -26,8 +32,14 @@ export class SwapPricerComponent implements OnInit {
 
   constructor(
     private swapPricerService: SwapPricerService,
-    private dialog: MatDialog
-  ) {}
+    private swapService: SwapDealService,
+    private dialog: MatDialog,
+    private sss : SidebarStateService,
+    private title : Title
+  ) {
+    this.sss.setIsNavDisabled(false);
+    this.title.setTitle("CDG Capital - Swap Pricer")
+  }
 
   ngOnInit(): void {
     this.criteria = new SwapPricingSearchCriteria();
@@ -35,6 +47,20 @@ export class SwapPricerComponent implements OnInit {
     this.criteria.PricingDateStart = moment("2020-09-01").toString();
     this.criteria.PricingDateEnd = moment("2020-09-30").toString();
     this.initChart();
+    this.sss.NavToogle$.asObservable().subscribe((res) => {
+      this.refreshSeries();
+    });
+  }
+
+  getSwapDetails(kplusid: number): void {
+    this.swapService.GetByKplusId(kplusid).subscribe(
+      (res) => {
+        this.swapDetails = res;
+      },
+      (err) => {
+        this.errors = err;
+      }
+    );
   }
 
   getSwapPricingResults(): void {
@@ -42,6 +68,7 @@ export class SwapPricerComponent implements OnInit {
     this.swapPricerService.getSwapPricing(this.criteria).subscribe(
       (res) => {
         this.results = res;
+        this.getSwapDetails(this.criteria.IdKplus);
         this.generateGraphData(res);
         this.mergeArrays();
         this.isLoading = false;
@@ -66,23 +93,22 @@ export class SwapPricerComponent implements OnInit {
         x.FirstLegResult.NPVs,
         x.FirstLegResult.CashFlows,
         x.FirstLegResult.DiscountFactors,
-      ].some(arr => {
-        if(arr.length > 0 ){
+      ].some((arr) => {
+        if (arr.length > 0) {
           arr.forEach((element, idx) => {
             x.FirstLegResult.mergedArrays.push({
-              CashFlow : x.FirstLegResult.CashFlows[idx],
-              DiscountFactor : x.FirstLegResult.DiscountFactors[idx],
-              FixStart : x.FirstLegResult.FixStarts[idx],
-              FixEnd : x.FirstLegResult.FixEnds[idx],
-              NPV : x.FirstLegResult.NPVs[idx],
-              PaymentDate : x.FirstLegResult.PaymentDates[idx],
-              ForwardRate : x.FirstLegResult.ForwardRates[idx],
-              Notional : x.FirstLegResult.Notionals[idx],
-              PeriodStart : x.FirstLegResult.PeriodStarts[idx],
-              PeriodEnd : x.FirstLegResult.PeriodEnds[idx],
-
-            })
-          })
+              CashFlow: x.FirstLegResult.CashFlows[idx],
+              DiscountFactor: x.FirstLegResult.DiscountFactors[idx],
+              FixStart: x.FirstLegResult.FixStarts[idx],
+              FixEnd: x.FirstLegResult.FixEnds[idx],
+              NPV: x.FirstLegResult.NPVs[idx],
+              PaymentDate: x.FirstLegResult.PaymentDates[idx],
+              ForwardRate: x.FirstLegResult.ForwardRates[idx],
+              Notional: x.FirstLegResult.Notionals[idx],
+              PeriodStart: x.FirstLegResult.PeriodStarts[idx],
+              PeriodEnd: x.FirstLegResult.PeriodEnds[idx],
+            });
+          });
           return true;
         }
       });
@@ -95,26 +121,25 @@ export class SwapPricerComponent implements OnInit {
         x.SecondLegResults.NPVs,
         x.SecondLegResults.CashFlows,
         x.SecondLegResults.DiscountFactors,
-      ].some(arr => {
-        if(arr.length > 0 ){
+      ].some((arr) => {
+        if (arr.length > 0) {
           arr.forEach((element, idx) => {
             x.SecondLegResults.mergedArrays.push({
-              CashFlow : x.SecondLegResults.CashFlows[idx],
-              DiscountFactor : x.SecondLegResults.DiscountFactors[idx],
-              FixStart : x.SecondLegResults.FixStarts[idx],
-              FixEnd : x.SecondLegResults.FixEnds[idx],
-              NPV : x.SecondLegResults.NPVs[idx],
-              PaymentDate : x.SecondLegResults.PaymentDates[idx],
-              ForwardRate : x.SecondLegResults.ForwardRates[idx],
-              Notional : x.SecondLegResults.Notionals[idx],
-              PeriodStart : x.SecondLegResults.PeriodStarts[idx],
-              PeriodEnd : x.SecondLegResults.PeriodEnds[idx],
-
-            })
-          })
+              CashFlow: x.SecondLegResults.CashFlows[idx],
+              DiscountFactor: x.SecondLegResults.DiscountFactors[idx],
+              FixStart: x.SecondLegResults.FixStarts[idx],
+              FixEnd: x.SecondLegResults.FixEnds[idx],
+              NPV: x.SecondLegResults.NPVs[idx],
+              PaymentDate: x.SecondLegResults.PaymentDates[idx],
+              ForwardRate: x.SecondLegResults.ForwardRates[idx],
+              Notional: x.SecondLegResults.Notionals[idx],
+              PeriodStart: x.SecondLegResults.PeriodStarts[idx],
+              PeriodEnd: x.SecondLegResults.PeriodEnds[idx],
+            });
+          });
           return true;
         }
-      })
+      });
     });
   }
 
@@ -173,6 +198,10 @@ export class SwapPricerComponent implements OnInit {
     };
   }
 
+  refreshSeries() : void {
+    this.chartOptions.series = [...this.chartOptions.series]
+  }
+
   generateGraphData(data: SwapPricingResults[]) {
     this.evolutionData = data.map((x) => {
       return {
@@ -188,9 +217,9 @@ export class SwapPricerComponent implements OnInit {
 
   showMarkerDialog(idx: number): void {
     const dialogRef = this.dialog.open(PriceDetailsComponent, {
-      data: this.evolutionData[idx].element,
+      data: {price : this.evolutionData[idx].element, swap : this.swapDetails},
       width: "80%",
-      height : "90%"
+      height: "90%",
     });
   }
 }
