@@ -1,8 +1,21 @@
 import { Component, OnInit } from "@angular/core";
 import { FormControl } from "@angular/forms";
 import { Title } from "@angular/platform-browser";
-import { CounterParty, DealStatus, Folder, User } from "projects/Deals/src/app/common/basic.model";
-import { CounterPartyService, DealStatusService, FolderService, UserService } from "projects/Deals/src/app/common/basic.service";
+import * as moment from "moment";
+import {
+  CounterParty,
+  DealStatus,
+  Folder,
+  User,
+} from "projects/Deals/src/app/common/basic.model";
+import {
+  CounterPartyService,
+  DealStatusService,
+  FolderService,
+  UserService,
+} from "projects/Deals/src/app/common/basic.service";
+import { SwapDeal } from "projects/Deals/src/app/swaps/models/swap.model";
+import { SwapDealService } from "projects/Deals/src/app/swaps/services/swap.service";
 import { Observable, of } from "rxjs";
 import { map, startWith, takeUntil } from "rxjs/operators";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
@@ -17,11 +30,15 @@ import { PnlSwapService } from "./services/pnl-swap.service";
 })
 export class PnlSwapComponent extends TerminateComponent implements OnInit {
   isLoading = false;
-  expanded= true
+  expanded = true;
   errors;
 
+  displayedColumns: string[] = ["StartDate", "MaturityDate"];
+
+
   criteria: SwapPnlCriteria;
-  results: SwapPnlResult;
+  results: any = [];
+
   dealstatus: DealStatus[] = [];
   folders: Folder[] = [];
   users: User[] = [];
@@ -36,27 +53,27 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
   searchCounterpartyControl = new FormControl("");
   filteredCounterparties: Observable<CounterParty[]>;
 
-
-  startDate: Date;
-  endDate: Date;
-
   constructor(
     private sss: SidebarStateService,
     private title: Title,
     private swapPnlService: PnlSwapService,
+    private swapService: SwapDealService,
     private _dealStatusService: DealStatusService,
     private _folderService: FolderService,
     private _counterPartyService: CounterPartyService,
-    private _userService: UserService,
+    private _userService: UserService
   ) {
     //call for terminate super coonstructor
-    super()
+    super();
     this.sss.setIsNavDisabled(false);
     this.title.setTitle("CDG Capital - PnL");
   }
 
   ngOnInit(): void {
     this.criteria = new SwapPnlCriteria();
+    this.criteria.Folder = "Folder 1";
+    this.criteria.StartDate = moment("2020-09-01").toDate();
+    this.criteria.EndDate = moment("2020-09-30").toDate();
     this.fillSearchLists();
   }
 
@@ -101,7 +118,6 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
       });
   }
 
-
   //AutoComplete Related methods
 
   private _filterFolder(value: string): Folder[] {
@@ -137,17 +153,24 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
 
   getPnlSwap(): void {
     this.isLoading = true;
-    this.swapPnlService
-      .GetSwapPnl(this.criteria)
-      .subscribe(
-        (res) => {
-          this.results = res;
-          this.isLoading = false;
-        },
-        (err) => {
-          this.errors = err;
-          this.isLoading = false;
-        }
-      );
+    this.swapPnlService.GetSwapPnl(this.criteria).subscribe(
+      (res) => {
+        Object.keys(res.PnlStates).map((key) => {
+          this.swapService.GetById(+key).subscribe(
+            (swap) => {
+              this.results.push({ swap, pnl: res.PnlStates[key] });
+            },
+            (err) => {
+              this.results.push({ swap: null, pnl: res.PnlStates[key] });
+            }
+          );
+        });
+        this.isLoading = false;
+      },
+      (err) => {
+        this.errors = err;
+        this.isLoading = false;
+      }
+    );
   }
 }
