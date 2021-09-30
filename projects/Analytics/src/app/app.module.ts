@@ -18,7 +18,8 @@ import { HomeComponent } from "./home/home.component";
 import { NgApexchartsModule } from "ng-apexcharts";
 import { SwapPricerComponent } from './swap-pricer/swap-pricer.component';
 import { PriceDetailsComponent } from './swap-pricer/dialogs/price-details/price-details.component';
-import { PnlComponent } from './pnl/pnl.component';
+import { PnlBondComponent } from './pnl/bond/pnl-bond.component';
+import { PnlSwapComponent } from "./pnl/swap/pnl-swap.component";
 
 @NgModule({
   declarations: [
@@ -29,7 +30,8 @@ import { PnlComponent } from './pnl/pnl.component';
     SidebarComponent,
     SwapPricerComponent,
     PriceDetailsComponent,
-    PnlComponent,
+    PnlSwapComponent,
+    PnlBondComponent,
   ],
   imports: [
     BrowserModule,

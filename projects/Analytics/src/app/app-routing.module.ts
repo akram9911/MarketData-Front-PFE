@@ -3,6 +3,8 @@ import { Routes, RouterModule } from "@angular/router";
 import { BondPriceEvolutionComponent } from "./bond-price-evolution/bond-price-evolution.component";
 import { BondPricerComponent } from "./bond-pricer/bond-pricer.component";
 import { HomeComponent } from "./home/home.component";
+import { PnlBondComponent } from "./pnl/bond/pnl-bond.component";
+import { PnlSwapComponent } from "./pnl/swap/pnl-swap.component";
 import { SidebarComponent } from "./sidebar/sidebar.component";
 import { SwapPricerComponent } from "./swap-pricer/swap-pricer.component";
 
@@ -62,7 +64,25 @@ const routes: Routes = [
         component: SwapPricerComponent,
       },
       {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+  },
 
+  {
+    path: "analytics/pnl",
+    children: [
+      {
+        path: "swap",
+        component: PnlSwapComponent,
+      },
+      {
+        path: "bond",
+        component: PnlBondComponent,
+      },
+      {
         path: "",
         component: SidebarComponent,
         outlet: "sidebar",

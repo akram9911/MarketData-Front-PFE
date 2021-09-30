@@ -1,0 +1,153 @@
+import { Component, OnInit } from "@angular/core";
+import { FormControl } from "@angular/forms";
+import { Title } from "@angular/platform-browser";
+import { CounterParty, DealStatus, Folder, User } from "projects/Deals/src/app/common/basic.model";
+import { CounterPartyService, DealStatusService, FolderService, UserService } from "projects/Deals/src/app/common/basic.service";
+import { Observable, of } from "rxjs";
+import { map, startWith, takeUntil } from "rxjs/operators";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
+import { SwapPnlCriteria, SwapPnlResult } from "./models/swap-pnl.model";
+import { PnlSwapService } from "./services/pnl-swap.service";
+
+@Component({
+  selector: "app-pnl-swap",
+  templateUrl: "./pnl-swap.component.html",
+  styleUrls: ["./pnl-swap.component.scss"],
+})
+export class PnlSwapComponent extends TerminateComponent implements OnInit {
+  isLoading = false;
+  expanded= true
+  errors;
+
+  criteria: SwapPnlCriteria;
+  results: SwapPnlResult;
+  dealstatus: DealStatus[] = [];
+  folders: Folder[] = [];
+  users: User[] = [];
+  counterParties: CounterParty[] = [];
+
+  searchFolderControl = new FormControl("");
+  filteredFolders: Observable<Folder[]>;
+
+  searchUserControl = new FormControl("");
+  filteredUsers: Observable<User[]>;
+
+  searchCounterpartyControl = new FormControl("");
+  filteredCounterparties: Observable<CounterParty[]>;
+
+
+  startDate: Date;
+  endDate: Date;
+
+  constructor(
+    private sss: SidebarStateService,
+    private title: Title,
+    private swapPnlService: PnlSwapService,
+    private _dealStatusService: DealStatusService,
+    private _folderService: FolderService,
+    private _counterPartyService: CounterPartyService,
+    private _userService: UserService,
+  ) {
+    //call for terminate super coonstructor
+    super()
+    this.sss.setIsNavDisabled(false);
+    this.title.setTitle("CDG Capital - PnL");
+  }
+
+  ngOnInit(): void {
+    this.criteria = new SwapPnlCriteria();
+    this.fillSearchLists();
+  }
+
+  fillSearchLists() {
+    this._dealStatusService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.dealstatus = res));
+    this._folderService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.folders = res;
+        this.filteredFolders = of(this.folders);
+        this.filteredFolders = this.searchFolderControl.valueChanges.pipe(
+          startWith(""),
+          map((value) => this._filterFolder(value))
+        );
+      });
+    this._userService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.users = res;
+        this.filteredUsers = of(this.users);
+        this.filteredUsers = this.searchUserControl.valueChanges.pipe(
+          startWith(""),
+          map((value) => this._filterUser(value))
+        );
+      });
+    this._counterPartyService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.counterParties = res;
+        this.filteredCounterparties = of(this.counterParties);
+        this.filteredCounterparties =
+          this.searchCounterpartyControl.valueChanges.pipe(
+            startWith(""),
+            map((value) => this._filterCounterparties(value))
+          );
+      });
+  }
+
+
+  //AutoComplete Related methods
+
+  private _filterFolder(value: string): Folder[] {
+    const filterValue = value.toLowerCase();
+    return this.folders.filter((x) =>
+      x.ShortName.toLowerCase().includes(filterValue)
+    );
+  }
+
+  private _filterUser(value: string): User[] {
+    const filterValue = value.toLowerCase();
+    return this.users.filter((x) => x.Name.toLowerCase().includes(filterValue));
+  }
+
+  private _filterCounterparties(value: string): CounterParty[] {
+    const filterValue = value.toLowerCase();
+    return this.counterParties.filter((x) =>
+      x.Name.toLowerCase().includes(filterValue)
+    );
+  }
+
+  resetFolders() {
+    this.searchFolderControl.patchValue("");
+  }
+
+  resetUsers() {
+    this.searchUserControl.patchValue("");
+  }
+
+  resetCounterparties() {
+    this.searchCounterpartyControl.patchValue("");
+  }
+
+  getPnlSwap(): void {
+    this.isLoading = true;
+    this.swapPnlService
+      .GetSwapPnl(this.criteria)
+      .subscribe(
+        (res) => {
+          this.results = res;
+          this.isLoading = false;
+        },
+        (err) => {
+          this.errors = err;
+          this.isLoading = false;
+        }
+      );
+  }
+}

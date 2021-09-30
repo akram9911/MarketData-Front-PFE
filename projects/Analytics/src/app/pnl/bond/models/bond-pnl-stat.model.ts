@@ -1,4 +1,4 @@
-import { TenorEnum } from "../../swap-pricer/models/swap-pricing.model";
+import { TenorEnum } from "../../../swap-pricer/models/swap-pricing.model";
 
 export class BondPnlStat {
   Funding: number;
