@@ -228,6 +228,11 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
   }
 
 
+  pnlSearchTotal() : number {
+    return this.results.reduce((partial_sum, item) => partial_sum + item.pnl.Pnl,0);
+  }
+
+
   OpenPnlExplain(pnl) : void{
     this.dialog.open(PnlExplainComponent, {
       data : pnl,

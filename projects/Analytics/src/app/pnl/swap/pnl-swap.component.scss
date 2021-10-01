@@ -11,7 +11,7 @@ mat-card{
   font-size: 14px;
     line-height: 16px;
     font-family: 'Jura' , sans-serif;
-    color: white!important;
+    color:  white!important;
 }
 .kpi-content{
   box-sizing: border-box;
@@ -26,4 +26,14 @@ mat-card{
 }
 .right-border {
   border-right: 1px solid;
+}
+
+
+.pnl-sum-expansion{
+  background-color: #333F48;
+  color: white;
+}
+
+.dashboard-container{
+  margin-bottom: 30px;
 }
