@@ -1,9 +1,17 @@
 
 
+$color-primary-light : #127480;
+$color-primary-dark : #333F48;
+$color-primary:#658D1B;
+mat-card{
+  background-color: #333F48;
+  color: #658D1B;
+}
 .kpi-title{
   font-size: 14px;
     line-height: 16px;
     font-family: 'Jura' , sans-serif;
+    color: white!important;
 }
 .kpi-content{
   box-sizing: border-box;

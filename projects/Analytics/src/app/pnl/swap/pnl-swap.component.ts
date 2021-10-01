@@ -1,5 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { FormControl } from "@angular/forms";
+import { MatDialog } from "@angular/material/dialog";
 import { Title } from "@angular/platform-browser";
 import * as moment from "moment";
 import {
@@ -21,6 +22,7 @@ import { map, startWith, takeUntil } from "rxjs/operators";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { PnlExplainComponent } from "./dialogs/pnl-explain/pnl-explain.component";
 import { SwapPnlCriteria, SwapPnlResult } from "./models/swap-pnl.model";
 import { PnlSwapService } from "./services/pnl-swap.service";
 
@@ -62,7 +64,8 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
     private _dealStatusService: DealStatusService,
     private _folderService: FolderService,
     private _counterPartyService: CounterPartyService,
-    private _userService: UserService
+    private _userService: UserService,
+    private dialog : MatDialog
   ) {
     //call for terminate super coonstructor
     super();
@@ -80,10 +83,48 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
 
   initSensiChart(seriesTitle : string) : ApexChartOptions {
     return {
-      title : {
-        text : seriesTitle
+      title: {
+        text: seriesTitle,
       },
-
+      chart: {
+        height: 200,
+        type: "bar",
+      },
+      series: [],
+      plotOptions: {
+        bar: {
+          horizontal: false,
+          columnWidth: "55%",
+        },
+      },
+      dataLabels: {
+        enabled: false,
+      },
+      stroke: {
+        show: true,
+        width: 2,
+        colors: ["transparent"],
+      },
+      noData: {
+        text: "No Data",
+        align: "center",
+        verticalAlign: "middle",
+        offsetX: 0,
+        offsetY: 0,
+        style: {
+          color: "#202E33",
+          fontSize: "20px",
+          fontFamily: "Roboto",
+        },
+      },
+      xaxis: {},
+      yaxis: {
+        labels: {
+          formatter: function (value) {
+            return value.toFixed(2);
+          },
+        },
+      },
     } as ApexChartOptions
   }
 
@@ -176,6 +217,7 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
             }
           );
         });
+        this.expanded = false
         this.isLoading = false;
       },
       (err) => {
@@ -183,5 +225,16 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
         this.isLoading = false;
       }
     );
+  }
+
+
+  OpenPnlExplain(pnl) : void{
+    this.dialog.open(PnlExplainComponent, {
+      data : pnl,
+      width : "70%",
+      height: "90%",
+      maxHeight: '100vh',
+
+    })
   }
 }

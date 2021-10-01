@@ -20,6 +20,7 @@ import { SwapPricerComponent } from './swap-pricer/swap-pricer.component';
 import { PriceDetailsComponent } from './swap-pricer/dialogs/price-details/price-details.component';
 import { PnlBondComponent } from './pnl/bond/pnl-bond.component';
 import { PnlSwapComponent } from "./pnl/swap/pnl-swap.component";
+import { PnlExplainComponent } from './pnl/swap/dialogs/pnl-explain/pnl-explain.component';
 
 @NgModule({
   declarations: [
@@ -32,6 +33,7 @@ import { PnlSwapComponent } from "./pnl/swap/pnl-swap.component";
     PriceDetailsComponent,
     PnlSwapComponent,
     PnlBondComponent,
+    PnlExplainComponent,
   ],
   imports: [
     BrowserModule,
