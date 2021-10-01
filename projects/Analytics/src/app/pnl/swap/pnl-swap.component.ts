@@ -20,6 +20,7 @@ import { Observable, of } from "rxjs";
 import { map, startWith, takeUntil } from "rxjs/operators";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
+import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { SwapPnlCriteria, SwapPnlResult } from "./models/swap-pnl.model";
 import { PnlSwapService } from "./services/pnl-swap.service";
 
@@ -75,6 +76,15 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
     this.criteria.StartDate = moment("2020-09-01").toDate();
     this.criteria.EndDate = moment("2020-09-30").toDate();
     this.fillSearchLists();
+  }
+
+  initSensiChart(seriesTitle : string) : ApexChartOptions {
+    return {
+      title : {
+        text : seriesTitle
+      },
+
+    } as ApexChartOptions
   }
 
   fillSearchLists() {
@@ -153,6 +163,7 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
 
   getPnlSwap(): void {
     this.isLoading = true;
+    this.results = []
     this.swapPnlService.GetSwapPnl(this.criteria).subscribe(
       (res) => {
         Object.keys(res.PnlStates).map((key) => {

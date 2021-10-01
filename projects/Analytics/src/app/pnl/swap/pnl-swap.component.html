@@ -225,17 +225,201 @@
       </mat-expansion-panel-header>
       <mat-tab-group>
         <mat-tab label="Swap PnL">
+          <br />
           <div class="row">
             <div class="col">
-              <mat-card>
+              <mat-card style="margin: 5px">
                 <span class="kpi-title">
-                  Swap Estimated PnL <mat-icon>info</mat-icon></span
+                  Swap Estimated PnL
+                  <mat-icon
+                    class="kpi-info-icon"
+                    matTooltip="The measure of the capital gains accrued between opening and closing a position."
+                    >info_outline</mat-icon
+                  ></span
                 >
                 <span class="kpi-content">
                   <span style="font-size: 32px; line-height: 37px">{{
-                    pnlswap.pnl.Pnl | number: "4.5-5" :"fr"
+                    pnlswap.pnl.Pnl | number: "4.5-5":"fr"
                   }}</span>
                 </span>
+              </mat-card>
+            </div>
+            <div class="col">
+              <mat-card style="margin: 5px">
+                <span class="kpi-title">
+                  Market price at Start Date
+                  <mat-icon class="kpi-info-icon">info_outline</mat-icon></span
+                >
+                <span class="kpi-content">
+                  <span style="font-size: 32px; line-height: 37px">{{
+                    pnlswap.pnl.MarketPriceAtStartDate | number: "4.5-5":"fr"
+                  }}</span>
+                </span>
+              </mat-card>
+            </div>
+            <div class="col">
+              <mat-card style="margin: 5px">
+                <span class="kpi-title">
+                  Market price at PnL Date
+                  <mat-icon class="kpi-info-icon">info_outline</mat-icon></span
+                >
+                <span class="kpi-content">
+                  <span style="font-size: 32px; line-height: 37px">{{
+                    pnlswap.pnl.MarketPriceAtPnlDate | number: "4.5-5":"fr"
+                  }}</span>
+                </span>
+              </mat-card>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col">
+              <mat-card style="margin: 5px">
+                <div class="row">
+                  <div class="col right-border">
+                    <span class="kpi-title">
+                      Funding
+                      <mat-icon class="kpi-info-icon"
+                        >info_outline</mat-icon
+                      ></span
+                    >
+                    <span class="kpi-content">
+                      <span style="font-size: 25px; line-height: 37px">{{
+                        pnlswap.pnl.Funding || 0 | number: "4.5-5":"fr"
+                      }}</span>
+                    </span>
+                  </div>
+                  <!--  <div class="col">
+                    <span class="kpi-title">
+                      Cash from Nominal Exchange
+                      <mat-icon class="kpi-info-icon"
+                        >info_outline</mat-icon
+                      ></span
+                    >
+                    <span class="kpi-content">
+                      <span style="font-size: 25px; line-height: 37px">{{
+                        pnlswap.pnl.CashFromNominalExchange || 0
+                          | number: "4.5-5":"fr"
+                      }}</span>
+                    </span>
+                  </div> -->
+                  <div class="col right-border">
+                    <span class="kpi-title">
+                      Cash
+                      <mat-icon class="kpi-info-icon"
+                        >info_outline</mat-icon
+                      ></span
+                    >
+                    <span class="kpi-content">
+                      <span style="font-size: 25px; line-height: 37px">{{
+                        pnlswap.pnl.Cash || 0 | number: "4.5-5":"fr"
+                      }}</span>
+                    </span>
+                  </div>
+                  <div class="col right-border">
+                    <span class="kpi-title">
+                      Interest
+                      <mat-icon class="kpi-info-icon"
+                        >info_outline</mat-icon
+                      ></span
+                    >
+                    <span class="kpi-content">
+                      <span style="font-size: 25px; line-height: 37px">{{
+                        pnlswap.pnl.Interest | number: "4.5-5":"fr"
+                      }}</span>
+                    </span>
+                  </div>
+                  <div class="col right-border">
+                    <span class="kpi-title">
+                      Gross carry
+                      <mat-icon class="kpi-info-icon"
+                        >info_outline</mat-icon
+                      ></span
+                    >
+                    <span class="kpi-content">
+                      <span style="font-size: 25px; line-height: 37px">{{
+                        pnlswap.pnl.GrossCarry | number: "4.5-5":"fr"
+                      }}</span>
+                    </span>
+                  </div>
+                  <div class="col">
+                    <span class="kpi-title">
+                      Sales PnL
+                      <mat-icon class="kpi-info-icon"
+                        >info_outline</mat-icon
+                      ></span
+                    >
+                    <span class="kpi-content">
+                      <span style="font-size: 25px; line-height: 37px">{{
+                        pnlswap.pnl.SalesPnl | number: "4.5-5":"fr"
+                      }}</span>
+                    </span>
+                  </div>
+                </div>
+              </mat-card>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <mat-card style="margin: 5px">
+                <mat-card-header>
+                  <mat-card-title style="font-family: 'Jura', sans-serif; font-size:30px">Legs Cash</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                  <div class="row">
+                    <div class="col">
+                      <span class="kpi-title"> Leg One Cash</span>
+                      <span class="kpi-content">
+                        <span style="font-size: 25px; line-height: 37px">{{
+                          pnlswap.pnl.LegOneCash | number: "4.5-5":"fr"
+                        }}</span>
+                      </span>
+                    </div>
+                    <div class="col">
+                      <mat-icon style="transform: scale(2);">sync_alt</mat-icon>
+                    </div>
+                    <div class="col">
+                      <span class="kpi-title"> Leg Two Cash</span>
+                      <span class="kpi-content">
+                        <span style="font-size: 25px; line-height: 37px">{{
+                          pnlswap.pnl.LegTwoCash | number: "4.5-5":"fr"
+                        }}</span>
+                      </span>
+                    </div>
+                  </div>
+                </mat-card-content>
+              </mat-card>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col">
+              <mat-card style="margin: 5px">
+                <mat-card-header>
+                  <mat-card-title style="font-family: 'Jura', sans-serif; font-size:30px">Legs Interest</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                  <div class="row">
+                    <div class="col">
+                      <span class="kpi-title"> Leg One Interest</span>
+                      <span class="kpi-content">
+                        <span style="font-size: 25px; line-height: 37px">{{
+                          pnlswap.pnl.LegOneInterest | number: "4.5-5":"fr"
+                        }}</span>
+                      </span>
+                    </div>
+                    <div class="col">
+                      <mat-icon style="transform: scale(2);">sync_alt</mat-icon>
+                    </div>
+                    <div class="col">
+                      <span class="kpi-title"> Leg Two Interest</span>
+                      <span class="kpi-content">
+                        <span style="font-size: 25px; line-height: 37px">{{
+                          pnlswap.pnl.LegTwoInterest | number: "4.5-5":"fr"
+                        }}</span>
+                      </span>
+                    </div>
+                  </div>
+                </mat-card-content>
               </mat-card>
             </div>
           </div>
