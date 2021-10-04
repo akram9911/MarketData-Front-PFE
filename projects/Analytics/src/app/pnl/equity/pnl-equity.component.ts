@@ -1,6 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { FormControl } from "@angular/forms";
 import { Title } from "@angular/platform-browser";
+import * as moment from "moment";
 import {
   CounterParty,
   Currency,
@@ -18,9 +19,10 @@ import {
   UserService,
 } from "projects/Deals/src/app/common/basic.service";
 import { EquityService } from "projects/Deals/src/app/equity/services/equity.service";
+import { EquitySearchCriteria } from "projects/ReferentialData/src/app/actions/models/search/equity-search-criteria.model";
+import { EquityService as EquityReferentialService } from "projects/ReferentialData/src/app/actions/services/equity.service";
 import { Observable, of } from "rxjs";
 import { map, startWith, takeUntil } from "rxjs/operators";
-import { SORTSTRING } from "src/app/core/common";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { EquityPnlCriteria } from "./models/equity-pnl.model";
@@ -37,6 +39,7 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
   errors;
   criteria: EquityPnlCriteria;
   results: any = [];
+  positions: any = [];
 
   //search props
   currencies: Currency[] = [];
@@ -58,6 +61,7 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
   constructor(
     private pnlEquityService: PnlEquityService,
     private equityService: EquityService,
+    private equityRefService: EquityReferentialService,
     private _currencyService: CurrenciesService,
     private _dealTypeService: DealTypeService,
     private _dealStatusService: DealStatusService,
@@ -75,6 +79,10 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
   ngOnInit(): void {
     this.fillSearchLists();
     this.criteria = new EquityPnlCriteria();
+    this.criteria.Folder = "Folder 1";
+    this.criteria.Currency = "MAD";
+    this.criteria.StartDate = moment("2020-01-01").toDate();
+    this.criteria.EndDate = moment("2020-04-30").toDate();
   }
 
   fillSearchLists() {
@@ -157,18 +165,55 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
     this.searchCounterpartyControl.patchValue("");
   }
 
+  /**
+   * Get Equity Pnl Results
+   */
   getPnlEquity(): void {
     this.isLoading = true;
     this.results = [];
+    this.errors = null
     this.pnlEquityService.GetEquityPnl(this.criteria).subscribe(
       (res) => {
-        Object.keys(res).map((key) => {
-          this.equityService.GetByKplusId(+key).subscribe(
+        //Getting Equity deals details
+        Object.keys(res.PnlStates).map((key) => {
+          this.equityService.GetById(+key).subscribe(
             (equity) => {
-              this.results.push({ pnl: res[key], equity });
+              this.results.push({ pnl: res.PnlStates[key], equity });
             },
             (err) => {
-              this.results.push({ pnl: res[key], equity: null });
+              this.results.push({ pnl: res.PnlStates[key], equity: null });
+            }
+          );
+        });
+        //getting isin details from RefData Api using isin
+        Object.keys(res.Position).map((isin) => {
+          const equityRefCriteria = new EquitySearchCriteria();
+          equityRefCriteria.Equity.Isin = isin;
+          this.equityRefService.Search(equityRefCriteria, 1, 1).subscribe(
+            (equity) => {
+              //check if ref data has any equity with the same isin
+              if (equity.body.length == 1) {
+                this.positions.push({
+                  equity: equity.body[0],
+                  position: res.Position[isin],
+                  isin,
+                });
+              } else {
+                this.positions.push({
+                  equity: null,
+                  position: res.Position[isin],
+                  isin,
+                });
+              }
+              this.expanded = false
+            },
+            (err) => {
+              this.positions.push({
+                equity: null,
+                position: res.Position[isin],
+                isin,
+              });
+              this.expanded = false
             }
           );
         });
@@ -183,6 +228,6 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
   }
 
   pnlSearchTotal(): number {
-    return 0;
+    return this.results.reduce((partial_sum, item) => partial_sum + item.pnl.Pnl,0);
   }
 }

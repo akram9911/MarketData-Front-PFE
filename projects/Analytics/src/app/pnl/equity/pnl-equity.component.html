@@ -5,7 +5,7 @@
     *ngIf="isLoading"
   ></mat-progress-bar>
   <mat-toolbar class="head-banner-controls">
-    <h3>Swap PnL Analysis</h3>
+    <h3>Equity Profit/Loss Analysis</h3>
     <span class="spacer"></span>
   </mat-toolbar>
   <div class="head-banner"></div>
@@ -256,129 +256,278 @@
       {{ errors?.Message || errors | json }}
     </div>
 
-    <mat-accordion>
-      <mat-expansion-panel *ngFor="let pnlequity of results">
-        <mat-expansion-panel-header style="padding: 30px !important">
-          KPlus ID - {{ pnlequity?.equity.EquityDealKPLUSID }}
-        </mat-expansion-panel-header>
-        <mat-tab-group>
-          <mat-tab label="PnL">
-            {{ pnlequity.pnl | json }}
-          </mat-tab>
-          <mat-tab label="Equity Deal">
-            <table class="table table-striped">
-              <tr>
-                <th>Equity Deal Kplus Id</th>
-                <td>{{ pnlequity.equity?.EquityDealKPLUSID }}</td>
-              </tr>
-              <tr>
-                <th>Equity Short Name</th>
-                <td>{{ pnlequity.equity?.EquityISIN }}</td>
-              </tr>
-              <tr>
-                <th>Quantity</th>
-                <td>{{ pnlequity.equity?.Quantity }}</td>
-              </tr>
-              <tr>
-                <th>Price</th>
-                <td>{{ pnlequity.equity?.Price }}</td>
-              </tr>
-              <tr>
-                <th>Net Brokerage</th>
-                <td>{{ pnlequity.equity?.NetBrokerage }}</td>
-              </tr>
-              <tr>
-                <th>Gross Brokerage</th>
-                <td>{{ pnlequity.equity?.GrossBrokerage }}</td>
-              </tr>
-              <tr>
-                <th>Settlement Date</th>
-                <td>
-                  {{
-                    pnlequity.equity?.SettlementDate
-                      | date: "dd/MM/yyyy HH:mm:ss"
-                  }}
-                </td>
-              </tr>
-              <tr>
-                <th>Currency</th>
-                <td>{{ pnlequity.equity?.Currency.ShortName }}</td>
-              </tr>
-              <tr>
-                <th>Broker</th>
-                <td>{{ pnlequity.equity?.Broker.Name }}</td>
-              </tr>
-              <tr>
-                <th>Clearing Mode</th>
-                <td>{{ pnlequity.equity?.ClearingMode.ShortName }}</td>
-              </tr>
-              <tr>
-                <th>Counterparty</th>
-                <td>{{ pnlequity.equity?.CounterParty.Name }}</td>
-              </tr>
-              <tr>
-                <th>Folder</th>
-                <td>{{ pnlequity.equity?.Folder.ShortName }}</td>
-              </tr>
-              <tr>
-                <th>User</th>
-                <td>{{ pnlequity.equity?.User.Name }}</td>
-              </tr>
-              <tr>
-                <th>Last User</th>
-                <td>{{ pnlequity.equity?.LastUser.Name }}</td>
-              </tr>
-              <tr>
-                <th>Deal Status</th>
-                <td>{{ pnlequity.equity?.DealStatus.ShortName }}</td>
-              </tr>
-              <tr>
-                <th>Deal Type</th>
-                <td>{{ pnlequity.equity?.DealType.ShortName }}</td>
-              </tr>
-              <tr>
-                <th>Input Mode</th>
-                <td>{{ pnlequity.equity?.InputMode.ShortName }}</td>
-              </tr>
-              <tr>
-                <th>Trade Date</th>
-                <td>
-                  {{
-                    pnlequity.equity?.TradeDate | date: "dd/MM/yyyy HH:mm:ss"
-                  }}
-                </td>
-              </tr>
-              <tr>
-                <th>Last Modification</th>
-                <td>
-                  {{
-                    pnlequity.equity?.LastModification
-                      | date: "dd/MM/yyyy HH:mm:ss"
-                  }}
-                </td>
-              </tr>
-              <tr>
-                <th>Comment</th>
-                <td>{{ pnlequity.equity?.Comment }}</td>
-              </tr>
-            </table>
-          </mat-tab>
-        </mat-tab-group>
-      </mat-expansion-panel>
-      <mat-expansion-panel
-        hideToggle
-        *ngIf="results.length > 0"
-        [disabled]="true"
-        class="pnl-sum-expansion"
-      >
-        <mat-expansion-panel-header style="color: white !important">
-          <mat-panel-description>
-            <span
-              >Total PnL : {{ pnlSearchTotal() | number: "4.5-5":"fr" }}</span
-            >
-          </mat-panel-description>
-        </mat-expansion-panel-header>
-      </mat-expansion-panel>
-    </mat-accordion>
+    <div class="row" style="margin: 20px; padding-top: 20px">
+      <div class="col" *ngFor="let pos of positions">
+        <mat-card style="margin: 5px">
+          <mat-card-header>
+            <span class="kpi-title">
+              {{ pos?.equity.Description || pos.isin }}
+            </span>
+            <span class="badge" *ngIf="pos.equity != null">
+              {{ pos?.equity.Ticker }}
+            </span>
+          </mat-card-header>
+          <span class="kpi-content">
+            <span style="font-size: 32px; line-height: 37px">{{
+              pos.position | number: "4.5-5":"fr"
+            }}</span>
+          </span>
+        </mat-card>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <mat-accordion>
+          <mat-expansion-panel *ngFor="let pnlequity of results">
+            <mat-expansion-panel-header style="padding: 30px !important">
+              KPlus ID [<b>{{ pnlequity?.equity.EquityDealKPLUSID }}</b
+              >]
+            </mat-expansion-panel-header>
+            <mat-tab-group>
+              <mat-tab label="PnL">
+                <br />
+                <div class="row">
+                  <div class="col">
+                    <mat-card style="margin: 5px">
+                      <span class="kpi-title"> Equity Estimated PnL </span>
+                      <span class="kpi-content">
+                        <span style="font-size: 32px; line-height: 37px">{{
+                          pnlequity.pnl.Pnl | number: ".5-5":"fr"
+                        }}</span>
+                      </span>
+                    </mat-card>
+                  </div>
+                  <div class="col">
+                    <mat-card style="margin: 5px">
+                      <span class="kpi-title">
+                        Market price at Start Date
+                      </span>
+                      <span class="kpi-content">
+                        <span style="font-size: 32px; line-height: 37px">{{
+                          pnlequity.pnl.MarketPriceAtStartDate
+                            | number: ".5-5":"fr"
+                        }}</span>
+                      </span>
+                    </mat-card>
+                  </div>
+                  <div class="col">
+                    <mat-card style="margin: 5px">
+                      <span class="kpi-title"> Market price at PnL Date </span>
+                      <span class="kpi-content">
+                        <span style="font-size: 32px; line-height: 37px">{{
+                          pnlequity.pnl.MarketPriceAtPnlDate
+                            | number: ".5-5":"fr"
+                        }}</span>
+                      </span>
+                    </mat-card>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col">
+                    <mat-card style="margin: 5px">
+                      <div class="row">
+                        <div class="col right-border">
+                          <span class="kpi-title">
+                            Funding
+                            <mat-icon class="kpi-info-icon"
+                              >info_outline</mat-icon
+                            ></span
+                          >
+                          <span class="kpi-content">
+                            <span style="font-size: 25px; line-height: 37px">{{
+                              pnlequity.pnl.Funding || 0 | number: ".5-5":"fr"
+                            }}</span>
+                          </span>
+                        </div>
+                        <!--  <div class="col">
+                        <span class="kpi-title">
+                          Cash from Nominal Exchange
+                          <mat-icon class="kpi-info-icon"
+                            >info_outline</mat-icon
+                          ></span
+                        >
+                        <span class="kpi-content">
+                          <span style="font-size: 25px; line-height: 37px">{{
+                            pnlequity.pnl.CashFromNominalExchange || 0
+                              | number: "4.5-5":"fr"
+                          }}</span>
+                        </span>
+                      </div> -->
+                        <div class="col right-border">
+                          <span class="kpi-title">
+                            Cash
+                            <mat-icon class="kpi-info-icon"
+                              >info_outline</mat-icon
+                            ></span
+                          >
+                          <span class="kpi-content">
+                            <span style="font-size: 25px; line-height: 37px">{{
+                              pnlequity.pnl.Cash || 0 | number: ".5-5":"fr"
+                            }}</span>
+                          </span>
+                        </div>
+                        <div class="col right-border">
+                          <span class="kpi-title">
+                            Interest
+                            <mat-icon class="kpi-info-icon"
+                              >info_outline</mat-icon
+                            ></span
+                          >
+                          <span class="kpi-content">
+                            <span style="font-size: 25px; line-height: 37px">{{
+                              pnlequity.pnl.Interest | number: ".5-5":"fr"
+                            }}</span>
+                          </span>
+                        </div>
+                        <div class="col right-border">
+                          <span class="kpi-title">
+                            Gross carry
+                            <mat-icon class="kpi-info-icon"
+                              >info_outline</mat-icon
+                            ></span
+                          >
+                          <span class="kpi-content">
+                            <span style="font-size: 25px; line-height: 37px">{{
+                              pnlequity.pnl.GrossCarry | number: ".5-5":"fr"
+                            }}</span>
+                          </span>
+                        </div>
+                        <div class="col">
+                          <span class="kpi-title">
+                            Sales PnL
+                            <mat-icon class="kpi-info-icon"
+                              >info_outline</mat-icon
+                            ></span
+                          >
+                          <span class="kpi-content">
+                            <span style="font-size: 25px; line-height: 37px">{{
+                              pnlequity.pnl.SalesPnl | number: ".5-5":"fr"
+                            }}</span>
+                          </span>
+                        </div>
+                      </div>
+                    </mat-card>
+                  </div>
+                </div>
+              </mat-tab>
+              <mat-tab label="Equity Deal">
+                <table class="table table-striped">
+                  <tr>
+                    <th>Equity Deal Kplus Id</th>
+                    <td>{{ pnlequity.equity?.EquityDealKPLUSID }}</td>
+                  </tr>
+                  <tr>
+                    <th>Equity Short Name</th>
+                    <td>{{ pnlequity.equity?.EquityISIN }}</td>
+                  </tr>
+                  <tr>
+                    <th>Quantity</th>
+                    <td>{{ pnlequity.equity?.Quantity }}</td>
+                  </tr>
+                  <tr>
+                    <th>Price</th>
+                    <td>{{ pnlequity.equity?.Price }}</td>
+                  </tr>
+                  <tr>
+                    <th>Net Brokerage</th>
+                    <td>{{ pnlequity.equity?.NetBrokerage }}</td>
+                  </tr>
+                  <tr>
+                    <th>Gross Brokerage</th>
+                    <td>{{ pnlequity.equity?.GrossBrokerage }}</td>
+                  </tr>
+                  <tr>
+                    <th>Settlement Date</th>
+                    <td>
+                      {{
+                        pnlequity.equity?.SettlementDate
+                          | date: "dd/MM/yyyy HH:mm:ss"
+                      }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Currency</th>
+                    <td>{{ pnlequity.equity?.Currency.ShortName }}</td>
+                  </tr>
+                  <tr>
+                    <th>Broker</th>
+                    <td>{{ pnlequity.equity?.Broker.Name }}</td>
+                  </tr>
+                  <tr>
+                    <th>Clearing Mode</th>
+                    <td>{{ pnlequity.equity?.ClearingMode.ShortName }}</td>
+                  </tr>
+                  <tr>
+                    <th>Counterparty</th>
+                    <td>{{ pnlequity.equity?.CounterParty.Name }}</td>
+                  </tr>
+                  <tr>
+                    <th>Folder</th>
+                    <td>{{ pnlequity.equity?.Folder.ShortName }}</td>
+                  </tr>
+                  <tr>
+                    <th>User</th>
+                    <td>{{ pnlequity.equity?.User.Name }}</td>
+                  </tr>
+                  <tr>
+                    <th>Last User</th>
+                    <td>{{ pnlequity.equity?.LastUser.Name }}</td>
+                  </tr>
+                  <tr>
+                    <th>Deal Status</th>
+                    <td>{{ pnlequity.equity?.DealStatus.ShortName }}</td>
+                  </tr>
+                  <tr>
+                    <th>Deal Type</th>
+                    <td>{{ pnlequity.equity?.DealType.ShortName }}</td>
+                  </tr>
+                  <tr>
+                    <th>Input Mode</th>
+                    <td>{{ pnlequity.equity?.InputMode.ShortName }}</td>
+                  </tr>
+                  <tr>
+                    <th>Trade Date</th>
+                    <td>
+                      {{
+                        pnlequity.equity?.TradeDate
+                          | date: "dd/MM/yyyy HH:mm:ss"
+                      }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Last Modification</th>
+                    <td>
+                      {{
+                        pnlequity.equity?.LastModification
+                          | date: "dd/MM/yyyy HH:mm:ss"
+                      }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Comment</th>
+                    <td>{{ pnlequity.equity?.Comment }}</td>
+                  </tr>
+                </table>
+              </mat-tab>
+            </mat-tab-group>
+          </mat-expansion-panel>
+          <mat-expansion-panel
+            hideToggle
+            *ngIf="results.length > 0"
+            [disabled]="true"
+            class="pnl-sum-expansion"
+          >
+            <mat-expansion-panel-header style="color: white !important">
+              <mat-panel-description>
+                <span
+                  >Total PnL :
+                  {{ pnlSearchTotal() | number: "4.5-5":"fr" }}</span
+                >
+              </mat-panel-description>
+            </mat-expansion-panel-header>
+          </mat-expansion-panel>
+        </mat-accordion>
+      </div>
+    </div>
   </div>
 </div>

@@ -5,7 +5,7 @@
     *ngIf="isLoading"
   ></mat-progress-bar>
   <mat-toolbar class="head-banner-controls">
-    <h3>Swap PnL Analysis</h3>
+    <h3>Swap Profit/Loss Analysis</h3>
     <span class="spacer"></span>
   </mat-toolbar>
   <div class="head-banner"></div>
@@ -234,7 +234,7 @@
     <mat-accordion>
       <mat-expansion-panel *ngFor="let pnlswap of results">
         <mat-expansion-panel-header style="padding: 30px !important">
-          KPlus ID - {{ pnlswap?.swap.KPLUSDealId }}
+          KPlus ID [<b>{{ pnlswap?.swap.KPLUSDealId }}</b>]
         </mat-expansion-panel-header>
         <mat-tab-group>
           <mat-tab label="Swap PnL">
@@ -244,11 +244,7 @@
                 <mat-card style="margin: 5px">
                   <span class="kpi-title">
                     Swap Estimated PnL
-                    <mat-icon
-                      class="kpi-info-icon"
-                      matTooltip="The measure of the capital gains accrued between opening and closing a position."
-                      >info_outline</mat-icon
-                    ></span
+                   </span
                   >
                   <span class="kpi-content">
                     <span style="font-size: 32px; line-height: 37px">{{
@@ -261,9 +257,7 @@
                 <mat-card style="margin: 5px">
                   <span class="kpi-title">
                     Market price at Start Date
-                    <mat-icon class="kpi-info-icon"
-                      >info_outline</mat-icon
-                    ></span
+                   </span
                   >
                   <span class="kpi-content">
                     <span style="font-size: 32px; line-height: 37px">{{
@@ -276,9 +270,7 @@
                 <mat-card style="margin: 5px">
                   <span class="kpi-title">
                     Market price at PnL Date
-                    <mat-icon class="kpi-info-icon"
-                      >info_outline</mat-icon
-                    ></span
+                   </span
                   >
                   <span class="kpi-content">
                     <span style="font-size: 32px; line-height: 37px">{{

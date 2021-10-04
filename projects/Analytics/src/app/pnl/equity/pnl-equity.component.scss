@@ -1,0 +1,39 @@
+
+
+$color-primary-light : #127480;
+$color-primary-dark : #333F48;
+$color-primary:#658D1B;
+mat-card{
+  background-color: #333F48;
+  color: #658D1B;
+}
+.kpi-title{
+  font-size: 14px;
+    line-height: 16px;
+    font-family: 'Jura' , sans-serif;
+    color:  white!important;
+}
+.kpi-content{
+  box-sizing: border-box;
+    margin: 0px;
+    min-width: 0px;
+    display: flex;
+    align-items: flex-end;
+}
+.kpi-info-icon {
+  transform: scale(.8);
+    vertical-align: bottom;
+}
+.right-border {
+  border-right: 1px solid;
+}
+
+
+.pnl-sum-expansion{
+  background-color: #333F48;
+  color: white;
+}
+
+.dashboard-container{
+  margin-bottom: 30px;
+}
