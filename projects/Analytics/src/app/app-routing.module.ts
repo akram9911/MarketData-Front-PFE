@@ -4,6 +4,7 @@ import { BondPriceEvolutionComponent } from "./bond-price-evolution/bond-price-e
 import { BondPricerComponent } from "./bond-pricer/bond-pricer.component";
 import { HomeComponent } from "./home/home.component";
 import { PnlBondComponent } from "./pnl/bond/pnl-bond.component";
+import { PnlEquityComponent } from "./pnl/equity/pnl-equity.component";
 import { PnlSwapComponent } from "./pnl/swap/pnl-swap.component";
 import { SidebarComponent } from "./sidebar/sidebar.component";
 import { SwapPricerComponent } from "./swap-pricer/swap-pricer.component";
@@ -81,6 +82,10 @@ const routes: Routes = [
       {
         path: "bond",
         component: PnlBondComponent,
+      },
+      {
+        path: "equity",
+        component: PnlEquityComponent,
       },
       {
         path: "",
