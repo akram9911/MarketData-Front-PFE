@@ -1,5 +1,5 @@
 import { TenorEnum } from "../../../swap-pricer/models/swap-pricing.model";
-import { TimeSensitivities } from "../../bond/models/bond-pnl-stat.model";
+import { TimeSensitivities } from "../../bond/models/bond-pnl.model";
 
 export class SwapPnlResult {
   PnlStates: Map<number, SwapPNLState>;

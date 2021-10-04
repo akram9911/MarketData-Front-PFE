@@ -1,15 +1,230 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit } from "@angular/core";
+import { FormControl } from "@angular/forms";
+import { Title } from "@angular/platform-browser";
+import * as moment from "moment";
+import { BondService } from "projects/Deals/src/app/bonds/services/bond.service";
+import { BondService as BondRefService } from "projects/ReferentialData/src/app/bonds/services/bond.service";
+import {
+  CounterParty,
+  Currency,
+  DealStatus,
+  DealType,
+  Folder,
+  User,
+} from "projects/Deals/src/app/common/basic.model";
+import {
+  CounterPartyService,
+  CurrenciesService,
+  DealStatusService,
+  DealTypeService,
+  FolderService,
+  UserService,
+} from "projects/Deals/src/app/common/basic.service";
+import { Observable, of } from "rxjs";
+import { map, startWith, takeUntil } from "rxjs/operators";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
+import { BondPnlCriteria } from "./models/bond-pnl.model";
+import { PnlBondService } from "./services/pnl-bond.service";
+import { BondSearchCriteria } from "projects/ReferentialData/src/app/entities/models/bond-search-criteria.model";
 
 @Component({
-  selector: 'app-pnl-bond',
-  templateUrl: './pnl-bond.component.html',
-  styleUrls: ['./pnl-bond.component.scss']
+  selector: "app-pnl-bond",
+  templateUrl: "./pnl-bond.component.html",
+  styleUrls: ["./pnl-bond.component.scss"],
 })
-export class PnlBondComponent implements OnInit {
+export class PnlBondComponent extends TerminateComponent implements OnInit {
+  isLoading = false;
+  expanded = true;
+  errors;
+  criteria: BondPnlCriteria;
+  results: any = [];
+  positions: any = [];
 
-  constructor() { }
+  searchFolderControl = new FormControl("");
+  filteredFolders: Observable<Folder[]>;
 
-  ngOnInit(): void {
+  searchUserControl = new FormControl("");
+  filteredUsers: Observable<User[]>;
+
+  searchCounterpartyControl = new FormControl("");
+  filteredCounterparties: Observable<CounterParty[]>;
+
+  currencies: Currency[] = [];
+  dealtypes: DealType[] = [];
+  dealstatus: DealStatus[] = [];
+  folders: Folder[] = [];
+  users: User[] = [];
+  counterParties: CounterParty[] = [];
+
+  constructor(
+    private bondPnlService: PnlBondService,
+    private bondDealService: BondService,
+    private bondRefService: BondRefService,
+    private _currencyService: CurrenciesService,
+    private _dealTypeService: DealTypeService,
+    private _dealStatusService: DealStatusService,
+    private _folderService: FolderService,
+    private _counterPartyService: CounterPartyService,
+    private _userService: UserService,
+    private sss: SidebarStateService,
+    private title: Title
+  ) {
+    super();
+    this.sss.setIsNavDisabled(false);
+    this.title.setTitle("CDG Capital - Bond PNL");
   }
 
+  ngOnInit(): void {
+    this.criteria = new BondPnlCriteria();
+    this.criteria.Folder = "Folder 1";
+    this.criteria.Currency = "MAD";
+    this.criteria.StartDate = moment("2020-01-01").toDate();
+    this.criteria.EndDate = moment("2020-04-30").toDate();
+    this.fillSearchLists();
+  }
+
+  fillSearchLists() {
+    this._currencyService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.currencies = res));
+    this._dealTypeService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.dealtypes = res));
+    this._dealStatusService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.dealstatus = res));
+    this._folderService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.folders = res;
+        this.filteredFolders = of(this.folders);
+        this.filteredFolders = this.searchFolderControl.valueChanges.pipe(
+          startWith(""),
+          map((value) => this._filterFolder(value))
+        );
+      });
+    this._userService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.users = res;
+        this.filteredUsers = of(this.users);
+        this.filteredUsers = this.searchUserControl.valueChanges.pipe(
+          startWith(""),
+          map((value) => this._filterUser(value))
+        );
+      });
+    this._counterPartyService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.counterParties = res;
+        this.filteredCounterparties = of(this.counterParties);
+        this.filteredCounterparties =
+          this.searchCounterpartyControl.valueChanges.pipe(
+            startWith(""),
+            map((value) => this._filterCounterparties(value))
+          );
+      });
+  }
+
+  //#region Autocomplete form control methods
+  private _filterFolder(value: string): Folder[] {
+    const filterValue = value.toLowerCase();
+    return this.folders.filter((x) =>
+      x.ShortName.toLowerCase().includes(filterValue)
+    );
+  }
+
+  private _filterUser(value: string): User[] {
+    const filterValue = value.toLowerCase();
+    return this.users.filter((x) => x.Name.toLowerCase().includes(filterValue));
+  }
+
+  private _filterCounterparties(value: string): CounterParty[] {
+    const filterValue = value.toLowerCase();
+    return this.counterParties.filter((x) =>
+      x.Name.toLowerCase().includes(filterValue)
+    );
+  }
+
+  resetFolders() {
+    this.searchFolderControl.patchValue("");
+  }
+
+  resetUsers() {
+    this.searchUserControl.patchValue("");
+  }
+
+  resetCounterparties() {
+    this.searchCounterpartyControl.patchValue("");
+  }
+  //#endregion
+
+  getBondPnl(): void {
+    this.errors = null;
+    this.results = [];
+    this.isLoading = true;
+
+    this.bondPnlService.GetBondPnl(this.criteria).subscribe(
+      (res) => {
+        Object.keys(res.PnlStates).map((key) => {
+          this.bondDealService.GetById(+key).subscribe(
+            (bond) => {
+              this.results.push({ bond, pnl: res.PnlStates[key] });
+            },
+            (err) => {
+              this.results.push({ bond: null, pnl: res.PnlStates[key] });
+            }
+          );
+        });
+
+        //Getting Bond positions
+        Object.keys(res.Position).map((isin) => {
+          const searchCriteria = new BondSearchCriteria();
+          searchCriteria.Bond.Isin = isin;
+          this.bondRefService.Search(searchCriteria, 1, 1).subscribe(
+            (bond) => {
+              if (bond.body.length == 1) {
+                this.positions.push({
+                  bond: bond.body[0],
+                  isin,
+                  position: res.Position[isin],
+                });
+              } else {
+                this.positions.push({
+                  bond: null,
+                  isin,
+                  position: res.Position[isin],
+                });
+              }
+            },
+            (err) => {
+              this.positions.push({
+                bond: null,
+                isin,
+                position: res.Position[isin],
+              });
+            }
+          );
+        });
+
+        this.isLoading = false;
+      },
+      (err) => {
+        this.results = [];
+        this.isLoading = false;
+        this.errors = err;
+      }
+    );
+  }
+
+  pnlSearchTotal(): number {
+    return 0;
+  }
 }

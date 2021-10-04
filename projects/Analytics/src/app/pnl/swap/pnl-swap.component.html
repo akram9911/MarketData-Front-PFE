@@ -227,6 +227,7 @@
   </mat-accordion>
 
   <div class="mat-elevation-z8 table-area">
+   <div class="container-fluid">
     <div class="alert alert-danger" *ngIf="errors">
       {{ errors?.Message || errors | json }}
     </div>
@@ -238,7 +239,8 @@
         </mat-expansion-panel-header>
         <mat-tab-group>
           <mat-tab label="Swap PnL">
-            <br />
+            <div class="container-flid">
+              <br />
             <div class="row">
               <div class="col">
                 <mat-card style="margin: 5px">
@@ -410,6 +412,7 @@
                 <mat-icon>insights</mat-icon>
               </button>
             </mat-action-row>
+            </div>
           </mat-tab>
           <mat-tab label="Swap Details">
             <mat-tab-group>
@@ -883,5 +886,6 @@
         </mat-expansion-panel-header>
       </mat-expansion-panel>
     </mat-accordion>
+   </div>
   </div>
 </div>
