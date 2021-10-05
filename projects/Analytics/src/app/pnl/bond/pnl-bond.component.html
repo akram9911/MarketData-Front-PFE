@@ -23,7 +23,7 @@
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
       <br />
 
-      <div class="row" >
+      <div class="row">
         <mat-form-field class="col-4">
           <input
             matInput
@@ -35,10 +35,7 @@
           <mat-icon matSuffix>search</mat-icon>
         </mat-form-field>
         <mat-form-field class="col-4">
-          <mat-select
-            placeholder="Currency"
-            [(ngModel)]="criteria.Currency"
-          >
+          <mat-select placeholder="Currency" [(ngModel)]="criteria.Currency">
             <mat-option value="" selected>None</mat-option>
 
             <mat-option *ngFor="let c of currencies" [value]="c.ShortName">{{
@@ -47,10 +44,7 @@
           </mat-select>
         </mat-form-field>
         <mat-form-field class="col-4">
-          <mat-select
-            placeholder="Deal Type"
-            [(ngModel)]="criteria.DealType"
-          >
+          <mat-select placeholder="Deal Type" [(ngModel)]="criteria.DealType">
             <mat-option [value]="null" selected>None</mat-option>
 
             <mat-option *ngFor="let c of dealtypes" [value]="c.ShortName">{{
@@ -59,7 +53,7 @@
           </mat-select>
         </mat-form-field>
       </div>
-      <div class="row" >
+      <div class="row">
         <mat-form-field class="col-4">
           <mat-select
             placeholder="Deal Status"
@@ -113,7 +107,7 @@
           <mat-icon matSuffix (click)="resetUsers()">clear</mat-icon>
         </mat-form-field>
       </div>
-      <div class="row" >
+      <div class="row">
         <mat-form-field class="col-4">
           <input
             type="text"
@@ -169,7 +163,7 @@
           ></mat-datepicker>
         </mat-form-field>
       </div>
-      <div class="row" >
+      <div class="row">
         <mat-form-field class="col-4">
           <input
             matInput
@@ -205,7 +199,7 @@
           ></mat-datepicker>
         </mat-form-field>
       </div>
-      <hr>
+      <hr />
       <div class="row">
         <mat-form-field class="col-6">
           <input
@@ -258,96 +252,102 @@
   </mat-accordion>
 
   <div class="mat-elevation-z8 table-area">
-   <div class="container-fluid">
-    <div class="alert alert-danger" *ngIf="errors">
-      {{ errors?.Message || errors | json }}
-    </div>
-
-    <div class="row" style="margin: 20px; padding-top: 20px">
-      <div class="col" *ngFor="let pos of positions">
-        <mat-card style="margin: 5px">
-          <mat-card-header>
-            <span class="kpi-title">
-              {{ pos?.bond.Name || pos.isin }}
-            </span>
-            <span class="badge" *ngIf="pos.bond != null">
-              {{ pos?.isin }}
-            </span>
-          </mat-card-header>
-          <span class="kpi-content">
-            <span style="font-size: 32px; line-height: 37px">{{
-              pos.position | number: "4.5-5":"fr"
-            }}</span>
-          </span>
-        </mat-card>
+    <div class="container-fluid">
+      <div class="alert alert-danger" *ngIf="errors">
+        {{ errors?.Message || errors | json }}
       </div>
-    </div>
-    <div class="row" style="padding-bottom: 20px;">
-      <div class="col">
-        <mat-accordion>
-          <mat-expansion-panel *ngFor="let pnlbond of results">
-            <mat-expansion-panel-header style="padding: 30px !important">
-              KPlus ID [<b>{{ pnlbond?.bond.BondDealKPLUSID }}</b
-              >]
-            </mat-expansion-panel-header>
-            <mat-tab-group>
-              <mat-tab label="PnL">
-                <div class="container-fluid">
-                  <br />
-                <div class="row">
-                  <div class="col">
-                    <mat-card style="margin: 5px">
-                      <span class="kpi-title"> Bond Estimated PnL </span>
-                      <span class="kpi-content">
-                        <span style="font-size: 32px; line-height: 37px">{{
-                          pnlbond.pnl.Pnl | number: ".5-5":"fr"
-                        }}</span>
-                      </span>
-                    </mat-card>
-                  </div>
-                  <div class="col">
-                    <mat-card style="margin: 5px">
-                      <span class="kpi-title">
-                        Market price at Start Date
-                      </span>
-                      <span class="kpi-content">
-                        <span style="font-size: 32px; line-height: 37px">{{
-                          pnlbond.pnl.MarketPriceAtStartDate
-                            | number: ".5-5":"fr"
-                        }}</span>
-                      </span>
-                    </mat-card>
-                  </div>
-                  <div class="col">
-                    <mat-card style="margin: 5px">
-                      <span class="kpi-title"> Market price at PnL Date </span>
-                      <span class="kpi-content">
-                        <span style="font-size: 32px; line-height: 37px">{{
-                          pnlbond.pnl.MarketPriceAtPnlDate
-                            | number: ".5-5":"fr"
-                        }}</span>
-                      </span>
-                    </mat-card>
-                  </div>
-                </div>
-                <div class="row">
-                  <div class="col">
-                    <mat-card style="margin: 5px">
-                      <div class="row">
-                        <div class="col right-border">
-                          <span class="kpi-title">
-                            Funding
-                            <mat-icon class="kpi-info-icon"
-                              >info_outline</mat-icon
-                            ></span
-                          >
+
+      <div class="row" style="margin: 20px; padding-top: 20px">
+        <div class="col" *ngFor="let pos of positions">
+          <mat-card style="margin: 5px">
+            <mat-card-header>
+              <span class="kpi-title">
+                {{ pos?.bond.Name || pos.isin }}
+              </span>
+              <span class="badge" *ngIf="pos.bond != null">
+                {{ pos?.isin }}
+              </span>
+            </mat-card-header>
+            <span class="kpi-content">
+              <span style="font-size: 32px; line-height: 37px">{{
+                pos.position | number: "4.5-5":"fr"
+              }}</span>
+            </span>
+          </mat-card>
+        </div>
+      </div>
+      <div class="row" style="padding-bottom: 20px">
+        <div class="col">
+          <mat-accordion>
+            <mat-expansion-panel *ngFor="let pnlbond of results">
+              <mat-expansion-panel-header style="padding: 30px !important">
+                KPlus ID [<b>{{ pnlbond?.bond.BondDealKPLUSID }}</b
+                >]
+              </mat-expansion-panel-header>
+              <mat-tab-group>
+                <mat-tab label="PnL">
+                  <div class="container-fluid">
+                    <br />
+                    <div class="row">
+                      <div class="col">
+                        <mat-card style="margin: 5px">
+                          <span class="kpi-title"> Bond Estimated PnL </span>
                           <span class="kpi-content">
-                            <span style="font-size: 25px; line-height: 37px">{{
-                              pnlbond.pnl.Funding || 0 | number: ".5-5":"fr"
+                            <span style="font-size: 32px; line-height: 37px">{{
+                              pnlbond.pnl.Pnl | number: ".5-5":"fr"
                             }}</span>
                           </span>
-                        </div>
-                        <!--  <div class="col">
+                        </mat-card>
+                      </div>
+                      <div class="col">
+                        <mat-card style="margin: 5px">
+                          <span class="kpi-title">
+                            Market price at Start Date
+                          </span>
+                          <span class="kpi-content">
+                            <span style="font-size: 32px; line-height: 37px">{{
+                              pnlbond.pnl.MarketPriceAtStartDate
+                                | number: ".5-5":"fr"
+                            }}</span>
+                          </span>
+                        </mat-card>
+                      </div>
+                      <div class="col">
+                        <mat-card style="margin: 5px">
+                          <span class="kpi-title">
+                            Market price at PnL Date
+                          </span>
+                          <span class="kpi-content">
+                            <span style="font-size: 32px; line-height: 37px">{{
+                              pnlbond.pnl.MarketPriceAtPnlDate
+                                | number: ".5-5":"fr"
+                            }}</span>
+                          </span>
+                        </mat-card>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col">
+                        <mat-card style="margin: 5px">
+                          <div class="row">
+                            <div class="col right-border">
+                              <span class="kpi-title">
+                                Funding
+                                <mat-icon class="kpi-info-icon"
+                                  >info_outline</mat-icon
+                                ></span
+                              >
+                              <span class="kpi-content">
+                                <span
+                                  style="font-size: 25px; line-height: 37px"
+                                  >{{
+                                    pnlbond.pnl.Funding || 0
+                                      | number: ".5-5":"fr"
+                                  }}</span
+                                >
+                              </span>
+                            </div>
+                            <!--  <div class="col">
                         <span class="kpi-title">
                           Cash from Nominal Exchange
                           <mat-icon class="kpi-info-icon"
@@ -361,174 +361,227 @@
                           }}</span>
                         </span>
                       </div> -->
-                        <div class="col right-border">
-                          <span class="kpi-title">
-                            Cash
-                            <mat-icon class="kpi-info-icon"
-                              >info_outline</mat-icon
-                            ></span
-                          >
-                          <span class="kpi-content">
-                            <span style="font-size: 25px; line-height: 37px">{{
-                              pnlbond.pnl.Cash || 0 | number: ".5-5":"fr"
-                            }}</span>
-                          </span>
-                        </div>
-                        <div class="col right-border">
-                          <span class="kpi-title">
-                            Interest
-                            <mat-icon class="kpi-info-icon"
-                              >info_outline</mat-icon
-                            ></span
-                          >
-                          <span class="kpi-content">
-                            <span style="font-size: 25px; line-height: 37px">{{
-                              pnlbond.pnl.Interest | number: ".5-5":"fr"
-                            }}</span>
-                          </span>
-                        </div>
-                        <div class="col right-border">
-                          <span class="kpi-title">
-                            Gross carry
-                            <mat-icon class="kpi-info-icon"
-                              >info_outline</mat-icon
-                            ></span
-                          >
-                          <span class="kpi-content">
-                            <span style="font-size: 25px; line-height: 37px">{{
-                              pnlbond.pnl.GrossCarry | number: ".5-5":"fr"
-                            }}</span>
-                          </span>
-                        </div>
-                        <div class="col">
-                          <span class="kpi-title">
-                            Sales PnL
-                            <mat-icon class="kpi-info-icon"
-                              >info_outline</mat-icon
-                            ></span
-                          >
-                          <span class="kpi-content">
-                            <span style="font-size: 25px; line-height: 37px">{{
-                              pnlbond.pnl.SalesPnl | number: ".5-5":"fr"
-                            }}</span>
-                          </span>
-                        </div>
+                            <div class="col right-border">
+                              <span class="kpi-title">
+                                Cash
+                                <mat-icon class="kpi-info-icon"
+                                  >info_outline</mat-icon
+                                ></span
+                              >
+                              <span class="kpi-content">
+                                <span
+                                  style="font-size: 25px; line-height: 37px"
+                                  >{{
+                                    pnlbond.pnl.Cash || 0 | number: ".5-5":"fr"
+                                  }}</span
+                                >
+                              </span>
+                            </div>
+                            <div class="col right-border">
+                              <span class="kpi-title">
+                                Interest
+                                <mat-icon class="kpi-info-icon"
+                                  >info_outline</mat-icon
+                                ></span
+                              >
+                              <span class="kpi-content">
+                                <span
+                                  style="font-size: 25px; line-height: 37px"
+                                  >{{
+                                    pnlbond.pnl.Interest | number: ".5-5":"fr"
+                                  }}</span
+                                >
+                              </span>
+                            </div>
+                            <div class="col right-border">
+                              <span class="kpi-title">
+                                Gross carry
+                                <mat-icon class="kpi-info-icon"
+                                  >info_outline</mat-icon
+                                ></span
+                              >
+                              <span class="kpi-content">
+                                <span
+                                  style="font-size: 25px; line-height: 37px"
+                                  >{{
+                                    pnlbond.pnl.GrossCarry | number: ".5-5":"fr"
+                                  }}</span
+                                >
+                              </span>
+                            </div>
+                            <div class="col">
+                              <span class="kpi-title">
+                                Sales PnL
+                                <mat-icon class="kpi-info-icon"
+                                  >info_outline</mat-icon
+                                ></span
+                              >
+                              <span class="kpi-content">
+                                <span
+                                  style="font-size: 25px; line-height: 37px"
+                                  >{{
+                                    pnlbond.pnl.SalesPnl | number: ".5-5":"fr"
+                                  }}</span
+                                >
+                              </span>
+                            </div>
+                          </div>
+                        </mat-card>
                       </div>
-                    </mat-card>
+                    </div>
+                    <div class="row">
+                      <div class="col" *ngIf="pnlbond.charts[0]">
+                        <apx-chart
+                        [series]="pnlbond.charts[0].series"
+                        [chart]="pnlbond.charts[0].chart"
+                        [plotOptions]="pnlbond.charts[0].plotOptions"
+                        [noData.price]="pnlbond.charts[0].noData"
+                        [stroke]="pnlbond.charts[0].stroke"
+                        [title]="pnlbond.charts[0].title"
+                        [xaxis]="pnlbond.charts[0].xaxis"
+                        [yaxis]="pnlbond.charts[0].yaxis"
+                        [title]="pnlbond.charts[0].title"
+                        [dataLabels]="pnlbond.charts[0].dataLabels"
+                      ></apx-chart>
+                      </div>
+                      <div class="col" *ngIf="pnlbond.charts[1]">
+                        <apx-chart
+                        [series]="pnlbond.charts[1].series"
+                        [chart]="pnlbond.charts[1].chart"
+                        [plotOptions]="pnlbond.charts[1].plotOptions"
+                        [noData.price]="pnlbond.charts[1].noData"
+                        [stroke]="pnlbond.charts[1].stroke"
+                        [title]="pnlbond.charts[1].title"
+                        [xaxis]="pnlbond.charts[1].xaxis"
+                        [yaxis]="pnlbond.charts[1].yaxis"
+                        [title]="pnlbond.charts[1].title"
+                        [dataLabels]="pnlbond.charts[1].dataLabels"
+                      ></apx-chart>
+                      </div>
+                    </div>
                   </div>
-                </div>
-                </div>
-              </mat-tab>
-              <mat-tab label="Bond Deal">
-                <table class="table table-striped">
-                  <tr>
-                    <th>Bond Deal Kplus Id</th>
-                    <td>{{ pnlbond?.bond.BondDealKPLUSID }}</td>
-                  </tr>
-                  <tr>
-                    <th>Bond ISIN</th>
-                    <td>{{ pnlbond?.bond.BondISIN }}</td>
-                  </tr>
-                  <tr>
-                    <th>Quantity</th>
-                    <td>{{ pnlbond?.bond.Quantity }}</td>
-                  </tr>
-                  <tr>
-                    <th>Price</th>
-                    <td>{{ pnlbond?.bond.Price }}</td>
-                  </tr>
-                  <tr>
-                    <th>Yield</th>
-                    <td>{{ pnlbond?.bond.Yield }}</td>
-                  </tr>
-                  <tr>
-                    <th>Value Date</th>
-                    <td>{{ pnlbond?.bond.ValueDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
-                  </tr>
-                  <tr>
-                    <th>Clearing Mode</th>
-                    <td>{{ pnlbond?.bond.ClearingMode.Name }}</td>
-                  </tr>
-                  <tr>
-                    <th>Counterparty</th>
-                    <td>{{ pnlbond?.bond.CounterParty.Name }}</td>
-                  </tr>
-                  <tr>
-                    <th>Folder</th>
-                    <td>{{ pnlbond?.bond.Folder.ShortName }}</td>
-                  </tr>
-                  <tr>
-                    <th>User</th>
-                    <td>{{ pnlbond?.bond.User.Name }}</td>
-                  </tr>
-                  <tr>
-                    <th>Last User</th>
-                    <td>{{ pnlbond?.bond.LastUser.Name }}</td>
-                  </tr>
-                  <tr>
-                    <th>Currency</th>
-                    <td>{{ pnlbond?.bond.Currency.ShortName }}</td>
-                  </tr>
-                  <tr>
-                    <th>Seller</th>
-                    <td>{{ pnlbond?.bond.Seller.Name }}</td>
-                  </tr>
-                  <tr>
-                    <th>Purpose</th>
-                    <td>{{ pnlbond?.bond.Purpose.ShortName }}</td>
-                  </tr>
-                  <tr>
-                    <th>Correspondant</th>
-                    <td>{{ pnlbond?.bond.Correspondant.ShortName }}</td>
-                  </tr>
-                  <tr>
-                    <th>Deal Status</th>
-                    <td>{{ pnlbond?.bond.DealStatus.ShortName }}</td>
-                  </tr>
-                  <tr>
-                    <th>Deal Type</th>
-                    <td>{{ pnlbond?.bond.DealType.ShortName }}</td>
-                  </tr>
-                  <tr>
-                    <th>Input Mode</th>
-                    <td>{{ pnlbond?.bond.InputMode.ShortName }}</td>
-                  </tr>
-                  <tr>
-                    <th>Trade Date</th>
-                    <td>{{ pnlbond?.bond.TradeDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
-                  </tr>
-                  <tr>
-                    <th>Last Modification</th>
-                    <td>
-                      {{ pnlbond?.bond.LastModification | date: "dd/MM/yyyy HH:mm:ss" }}
-                    </td>
-                  </tr>
-                  <tr>
-                    <th>Comment</th>
-                    <td>{{ pnlbond?.bond.Comment }}</td>
-                  </tr>
-                </table>
-              </mat-tab>
-            </mat-tab-group>
-          </mat-expansion-panel>
-          <mat-expansion-panel
-            hideToggle
-            *ngIf="results.length > 0"
-            [disabled]="true"
-            class="pnl-sum-expansion"
-          >
-            <mat-expansion-panel-header style="color: white !important">
-              <mat-panel-description>
-                <span
-                  >Total PnL :
-                  {{ pnlSearchTotal() | number: "4.5-5":"fr" }}</span
-                >
-              </mat-panel-description>
-            </mat-expansion-panel-header>
-          </mat-expansion-panel>
-        </mat-accordion>
+                </mat-tab>
+                <mat-tab label="Bond Deal">
+                  <table class="table table-striped">
+                    <tr>
+                      <th>Bond Deal Kplus Id</th>
+                      <td>{{ pnlbond?.bond.BondDealKPLUSID }}</td>
+                    </tr>
+                    <tr>
+                      <th>Bond ISIN</th>
+                      <td>{{ pnlbond?.bond.BondISIN }}</td>
+                    </tr>
+                    <tr>
+                      <th>Quantity</th>
+                      <td>{{ pnlbond?.bond.Quantity }}</td>
+                    </tr>
+                    <tr>
+                      <th>Price</th>
+                      <td>{{ pnlbond?.bond.Price }}</td>
+                    </tr>
+                    <tr>
+                      <th>Yield</th>
+                      <td>{{ pnlbond?.bond.Yield }}</td>
+                    </tr>
+                    <tr>
+                      <th>Value Date</th>
+                      <td>
+                        {{
+                          pnlbond?.bond.ValueDate | date: "dd/MM/yyyy HH:mm:ss"
+                        }}
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>Clearing Mode</th>
+                      <td>{{ pnlbond?.bond.ClearingMode.Name }}</td>
+                    </tr>
+                    <tr>
+                      <th>Counterparty</th>
+                      <td>{{ pnlbond?.bond.CounterParty.Name }}</td>
+                    </tr>
+                    <tr>
+                      <th>Folder</th>
+                      <td>{{ pnlbond?.bond.Folder.ShortName }}</td>
+                    </tr>
+                    <tr>
+                      <th>User</th>
+                      <td>{{ pnlbond?.bond.User.Name }}</td>
+                    </tr>
+                    <tr>
+                      <th>Last User</th>
+                      <td>{{ pnlbond?.bond.LastUser.Name }}</td>
+                    </tr>
+                    <tr>
+                      <th>Currency</th>
+                      <td>{{ pnlbond?.bond.Currency.ShortName }}</td>
+                    </tr>
+                    <tr>
+                      <th>Seller</th>
+                      <td>{{ pnlbond?.bond.Seller.Name }}</td>
+                    </tr>
+                    <tr>
+                      <th>Purpose</th>
+                      <td>{{ pnlbond?.bond.Purpose.ShortName }}</td>
+                    </tr>
+                    <tr>
+                      <th>Correspondant</th>
+                      <td>{{ pnlbond?.bond.Correspondant.ShortName }}</td>
+                    </tr>
+                    <tr>
+                      <th>Deal Status</th>
+                      <td>{{ pnlbond?.bond.DealStatus.ShortName }}</td>
+                    </tr>
+                    <tr>
+                      <th>Deal Type</th>
+                      <td>{{ pnlbond?.bond.DealType.ShortName }}</td>
+                    </tr>
+                    <tr>
+                      <th>Input Mode</th>
+                      <td>{{ pnlbond?.bond.InputMode.ShortName }}</td>
+                    </tr>
+                    <tr>
+                      <th>Trade Date</th>
+                      <td>
+                        {{
+                          pnlbond?.bond.TradeDate | date: "dd/MM/yyyy HH:mm:ss"
+                        }}
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>Last Modification</th>
+                      <td>
+                        {{
+                          pnlbond?.bond.LastModification
+                            | date: "dd/MM/yyyy HH:mm:ss"
+                        }}
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>Comment</th>
+                      <td>{{ pnlbond?.bond.Comment }}</td>
+                    </tr>
+                  </table>
+                </mat-tab>
+              </mat-tab-group>
+            </mat-expansion-panel>
+            <mat-expansion-panel
+              hideToggle
+              *ngIf="results.length > 0"
+              [disabled]="true"
+              class="pnl-sum-expansion"
+            >
+              <mat-expansion-panel-header style="color: white !important">
+                <mat-panel-description>
+                  <span
+                    >Total PnL :
+                    {{ pnlSearchTotal() | number: "4.5-5":"fr" }}</span
+                  >
+                </mat-panel-description>
+              </mat-expansion-panel-header>
+            </mat-expansion-panel>
+          </mat-accordion>
+        </div>
       </div>
     </div>
-   </div>
   </div>
 </div>

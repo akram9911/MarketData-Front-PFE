@@ -24,9 +24,10 @@ import { Observable, of } from "rxjs";
 import { map, startWith, takeUntil } from "rxjs/operators";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
-import { BondPnlCriteria } from "./models/bond-pnl.model";
+import { BondPnlCriteria, BondPnlState } from "./models/bond-pnl.model";
 import { PnlBondService } from "./services/pnl-bond.service";
 import { BondSearchCriteria } from "projects/ReferentialData/src/app/entities/models/bond-search-criteria.model";
+import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 
 @Component({
   selector: "app-pnl-bond",
@@ -133,6 +134,99 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
       });
   }
 
+  initCharts(): ApexChartOptions[] {
+    return [
+      {
+        title: {
+          text: "Market Pnl Explain",
+        },
+        chart: {
+          height: 200,
+          type: "bar",
+        },
+        series: [],
+        plotOptions: {
+          bar: {
+            horizontal: false,
+            columnWidth: "55%",
+          },
+        },
+        dataLabels: {
+          enabled: false,
+        },
+        stroke: {
+          show: true,
+          width: 2,
+          colors: ["transparent"],
+        },
+        noData: {
+          text: "No Data",
+          align: "center",
+          verticalAlign: "middle",
+          offsetX: 0,
+          offsetY: 0,
+          style: {
+            color: "#202E33",
+            fontSize: "20px",
+            fontFamily: "Roboto",
+          },
+        },
+        xaxis: {},
+        yaxis: {
+          labels: {
+            formatter: function (value) {
+              return value.toFixed(2);
+            },
+          },
+        },
+      } as ApexChartOptions,
+      {
+        title: {
+          text: "Market Sensis at Pnl Date",
+        },
+        chart: {
+          height: 200,
+          type: "bar",
+        },
+        series: [],
+        plotOptions: {
+          bar: {
+            horizontal: false,
+            columnWidth: "55%",
+          },
+        },
+        dataLabels: {
+          enabled: false,
+        },
+        stroke: {
+          show: true,
+          width: 2,
+          colors: ["transparent"],
+        },
+        noData: {
+          text: "No Data",
+          align: "center",
+          verticalAlign: "middle",
+          offsetX: 0,
+          offsetY: 0,
+          style: {
+            color: "#202E33",
+            fontSize: "20px",
+            fontFamily: "Roboto",
+          },
+        },
+        xaxis: {},
+        yaxis: {
+          labels: {
+            formatter: function (value) {
+              return value.toFixed(2);
+            },
+          },
+        },
+      } as ApexChartOptions,
+    ];
+  }
+
   //#region Autocomplete form control methods
   private _filterFolder(value: string): Folder[] {
     const filterValue = value.toLowerCase();
@@ -174,12 +268,25 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
     this.bondPnlService.GetBondPnl(this.criteria).subscribe(
       (res) => {
         Object.keys(res.PnlStates).map((key) => {
+          const charts = this.initCharts();
+          charts[0].series = [{
+            name : 'Market Pnl Explain',
+            data : this.fillChartsData(res.PnlStates[key].MarketPnlExplain)
+          }]
+          charts[1].series = [{
+            name : 'Market Sensis at Pnl Date',
+            data : this.fillChartsData(res.PnlStates[key].MarketSensiAtPnlDate)
+          }]
           this.bondDealService.GetById(+key).subscribe(
             (bond) => {
-              this.results.push({ bond, pnl: res.PnlStates[key] });
+              this.results.push({ bond, pnl: res.PnlStates[key], charts });
             },
             (err) => {
-              this.results.push({ bond: null, pnl: res.PnlStates[key] });
+              this.results.push({
+                bond: null,
+                pnl: res.PnlStates[key],
+                charts,
+              });
             }
           );
         });
@@ -222,6 +329,15 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
         this.errors = err;
       }
     );
+  }
+
+  fillChartsData(obj: any): any[] {
+    return Object.keys(obj).map((key) => {
+      return {
+        x: key,
+        y: obj[key],
+      };
+    });
   }
 
   pnlSearchTotal(): number {
