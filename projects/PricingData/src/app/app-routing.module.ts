@@ -116,11 +116,11 @@ const routes: Routes = [
       project: CONSTS.PRICING_PROJECT_NAME,
       areas: [],
       envurl: environment.PRICING_URL,
-      entity: "ZeroCouponAudit",
+      entity: "BamCurveZCAudit",
     },
     resolve: {
       labels: LabelResolverService,
-      //auditLabels: AuditLabelsResolver,
+      auditLabels: AuditLabelsResolver,
     },
     children: [
       {

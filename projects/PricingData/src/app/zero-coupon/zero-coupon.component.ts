@@ -23,6 +23,9 @@ import {
 } from "src/app/core/ui/models/dialog-response.model";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import { ZeroCouponAuditService } from "./services/audit/zero-coupon-audit.service";
 
 @Component({
   selector: "app-zero-coupon",
@@ -43,7 +46,8 @@ export class ZeroCouponComponent extends PswCRUDComponent {
     private snackBarNotification: MatSnackBar,
     private _sss: SidebarStateService,
     route: ActivatedRoute,
-    private zcService: ZeroCouponService
+    private zcService: ZeroCouponService,
+    private auditService : ZeroCouponAuditService
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.zeroCouponTitle;
@@ -322,5 +326,22 @@ export class ZeroCouponComponent extends PswCRUDComponent {
       "60%"
     );
   }
-  Audit(model: ZeroCoupon): void {}
+
+  Audit(model: ZeroCoupon): void {
+    super.Dialog({
+      allColumns: this.auditLabels,
+      initialColumns: this.auditLabels.slice(0, 6),
+      service: this.auditService,
+      id: model.ID,
+      title: this.title,
+    }, AuditComponent,(res => {
+      if (res.status === DialogResponseStatus.Success) {
+        this.getPagedList(null);
+        this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+      }
+      if (res.status == DialogResponseStatus.Error) {
+        //this.ShowNotification(result.message)
+      }
+    }), '70%')
+  }
 }

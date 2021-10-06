@@ -84,6 +84,7 @@ import { NotFoundComponent } from "./errors/pages/not-found/not-found.component"
     CMDSidebarComponent,
     PswFaqComponent,
     ProgressComponent,
+    AuditComponent,
 
     //Modules
     FormsModule,
