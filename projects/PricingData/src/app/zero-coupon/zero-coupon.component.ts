@@ -15,6 +15,14 @@ import { SHORTDATE } from "src/app/core/common";
 import { PageEvent } from "@angular/material/paginator";
 import { HttpResponse } from "@angular/common/http";
 import * as moment from "moment";
+import { DetailsComponent } from "./dialogs/details/details.component";
+import { AddComponent } from "./dialogs/add/add.component";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { EditComponent } from "./dialogs/edit/edit.component";
 
 @Component({
   selector: "app-zero-coupon",
@@ -64,13 +72,13 @@ export class ZeroCouponComponent extends PswCRUDComponent {
     super.ngOnInit();
     this.getPagedList(null);
     this.initChartOptions();
-    this._sss.NavToogle$.subscribe(res => {
+    this._sss.NavToogle$.subscribe((res) => {
       this.refreshSeries();
-    })
+    });
   }
 
-  refreshSeries() : void {
-    this.chartOptions.series = [...this.chartOptions.series]
+  refreshSeries(): void {
+    this.chartOptions.series = [...this.chartOptions.series];
   }
 
   initChartOptions(): void {
@@ -118,7 +126,7 @@ export class ZeroCouponComponent extends PswCRUDComponent {
     };
   }
 
-  getPagedList(event : PageEvent): PageEvent {
+  getPagedList(event: PageEvent): PageEvent {
     super.getPagedList(event);
     this.isLoadingResults = true;
     if (event != null) {
@@ -189,46 +197,45 @@ export class ZeroCouponComponent extends PswCRUDComponent {
     }
   }
 
-   /**
+  /**
    * Generate graph series from the result data
    */
-    populateChartSeries(start = null, end = null): void {
-      let criteria = new ZeroCouponSearchCriteria();
-      criteria.TradeDateStart = start;
-      criteria.TradeDateEnd = end || criteria.TradeDateStart;
-      this.zcService
-        .Search(criteria.TradeDateStart, criteria.TradeDateEnd, 1, 9999)
-        .subscribe(
-          (response: HttpResponse<any[]>) => {
-            const seriesByTradeDate = response.body.reduce((groups, curr) => {
-              const grp = curr.TradeDate;
-              if (!groups[grp]) {
-                groups[grp] = {
-                  series: [],
-                };
-              }
-              groups[grp].series.push({
-                x: new Date(curr.MaturityDate),
-                y: curr.Rate,
-              });
-              return groups;
-            }, []);
+  populateChartSeries(start = null, end = null): void {
+    let criteria = new ZeroCouponSearchCriteria();
+    criteria.TradeDateStart = start;
+    criteria.TradeDateEnd = end || criteria.TradeDateStart;
+    this.zcService
+      .Search(criteria.TradeDateStart, criteria.TradeDateEnd, 1, 9999)
+      .subscribe(
+        (response: HttpResponse<any[]>) => {
+          const seriesByTradeDate = response.body.reduce((groups, curr) => {
+            const grp = curr.TradeDate;
+            if (!groups[grp]) {
+              groups[grp] = {
+                series: [],
+              };
+            }
+            groups[grp].series.push({
+              x: new Date(curr.MaturityDate),
+              y: curr.Rate,
+            });
+            return groups;
+          }, []);
 
-            this.chartOptions.series = Object.keys(seriesByTradeDate).map(
-              (group) => {
-                return {
-                  name: `Rate [${moment(group).format("D/M/YYYY")}]`,
-                  data: seriesByTradeDate[group].series,
-                };
-              }
-            );
-          },
-          (err) => {
-            this.chartOptions.series = [];
-          }
-        );
-    }
-
+          this.chartOptions.series = Object.keys(seriesByTradeDate).map(
+            (group) => {
+              return {
+                name: `Rate [${moment(group).format("D/M/YYYY")}]`,
+                data: seriesByTradeDate[group].series,
+              };
+            }
+          );
+        },
+        (err) => {
+          this.chartOptions.series = [];
+        }
+      );
+  }
 
   onSelect(ev) {
     this.Details(ev.data);
@@ -265,9 +272,55 @@ export class ZeroCouponComponent extends PswCRUDComponent {
       "60%"
     ); */
   }
-  Add(): void {}
-  Edit(model: ZeroCoupon): void {}
-  Delete(model: ZeroCoupon): void {}
-  Details(model: ZeroCoupon): void {}
+  Add(): void {
+    super.Dialog({}, AddComponent, (res: DialogResponse) => {
+      if (res.status == DialogResponseStatus.Success) {
+        this.pagination(null);
+        this.snackBarNotification.open("Element added successfully !", "Ok", {
+          duration: 1000,
+        });
+      }
+    });
+  }
+  Edit(model: ZeroCoupon): void {
+    super.Dialog(model, EditComponent, (res: DialogResponse) => {
+      if (res.status == DialogResponseStatus.Success) {
+        this.pagination(null);
+        this.snackBarNotification.open(
+          "Element has been updated successfully !",
+          "Ok",
+          { duration: 1000 }
+        );
+      }
+    });
+  }
+
+  Delete(model: ZeroCoupon): void {
+    super.Dialog(
+      { id: model.ID, service: this.zcService },
+      DeleteComponent,
+      (res: DialogResponse) => {
+        if (res.status == DialogResponseStatus.Success) {
+          this.pagination(null);
+          this.snackBarNotification.open(
+            "Element has been deleted successfully ! ",
+            "Ok",
+            { duration: 1000 }
+          );
+        }
+      }
+    );
+  }
+
+  Details(model: ZeroCoupon): void {
+    super.Dialog(
+      model,
+      DetailsComponent,
+      (res) => {
+        //nothing for now
+      },
+      "60%"
+    );
+  }
   Audit(model: ZeroCoupon): void {}
 }
