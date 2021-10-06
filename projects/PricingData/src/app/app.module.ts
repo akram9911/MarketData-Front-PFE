@@ -69,6 +69,7 @@ import { RescheduleComponent } from "./job-monitor/dialogs/reschedule/reschedule
 import { DetailsComponent as JobDetailsComponent } from "./job-monitor/dialogs/details/details.component";
 import { MAT_DATE_FORMATS } from "@angular/material/core";
 import { NgApexchartsModule } from "ng-apexcharts";
+import { ZeroCouponComponent } from './zero-coupon/zero-coupon.component';
 
 @NgModule({
   declarations: [
@@ -110,6 +111,7 @@ import { NgApexchartsModule } from "ng-apexcharts";
     HistoryComponent,
     RescheduleComponent,
     JobDetailsComponent,
+    ZeroCouponComponent,
   ],
   imports: [
     BrowserModule,
