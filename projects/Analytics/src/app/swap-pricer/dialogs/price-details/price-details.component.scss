@@ -7,3 +7,19 @@
   padding: 10px;
   background-color: #ececec;
 }
+mat-card{
+  background-color: #333F48;
+  color: #658D1B;
+}
+.kpi-title{
+  font-size: 14px;
+    line-height: 16px;
+    font-family: 'Jura' , sans-serif;
+    color:  white!important;
+}
+.kpi-content{
+  box-sizing: border-box;
+    margin: 0px;
+    min-width: 0px;
+    align-items: flex-end;
+}

@@ -84,24 +84,27 @@
     </div>
     <mat-tab-group *ngIf="results.length > 0">
       <mat-tab label="Price Evolution">
-        <div class="row">
-          <div
-            class="col"
-            *ngIf="chartOptions != null && chartOptions.series.length > 0"
-          >
-            <apx-chart
-              #PricingCurve
-              [series]="chartOptions.series"
-              [chart]="chartOptions.chart"
-              [xaxis]="chartOptions.xaxis"
-              [yaxis]="chartOptions.yaxis"
-              [noData]="chartOptions.noData"
-              [stroke]="chartOptions.stroke"
-              [title]="chartOptions.title"
-              [colors]="chartOptions.colors"
-            ></apx-chart>
-          </div>
-        </div>
+        <div class="container-fluid" style="padding: 10px;">
+          <div class="row">
+            <div
+              class="col"
+              *ngIf="chartOptions != null && chartOptions.series.length > 0"
+            >
+              <apx-chart
+                #PricingCurve
+                [series]="chartOptions.series"
+                [chart]="chartOptions.chart"
+                [xaxis]="chartOptions.xaxis"
+                [yaxis]="chartOptions.yaxis"
+                [noData]="chartOptions.noData"
+                [stroke]="chartOptions.stroke"
+                [title]="chartOptions.title"
+                [colors]="chartOptions.colors"
+                [fill]="chartOptions.fill"
+                [dataLabels]="chartOptions.dataLabels"
+              ></apx-chart>
+            </div>
+          </div></div>
       </mat-tab>
       <mat-tab label="Swap Details ">
         <mat-tab-group>

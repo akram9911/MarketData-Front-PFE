@@ -6,15 +6,26 @@
       <div class="tab-container">
         <div class="row">
           <div class="col">
-            <div class="kpi-card">
-              <h2>
-                {{ data.price.FirstLegResult.Price | number: "0.5" }}
-                {{ data?.swap.SwapLegs[0].Currency.ShortName }}
-              </h2>
-              <h6>
-                {{ data.price.FirstLegResult.PricingDate | date: "yyyy-MM-dd" }}
-              </h6>
-            </div>
+            <mat-card style="margin: 5px">
+              <mat-card-header>
+                <span class="kpi-title"> First Leg Price </span>
+              </mat-card-header>
+              <span class="kpi-content">
+                <span style="font-size: 32px; line-height: 37px"
+                  >{{ data.price.FirstLegResult.Price | number: ".5-8":"fr" }}
+                  {{ data?.swap.SwapLegs[0].Currency.ShortName }}</span
+                >
+                <br />
+                <span style="color: gray"
+                  ><mat-icon
+                    style="transform: scale(0.8); vertical-align: bottom"
+                    >event</mat-icon
+                  >&nbsp;{{
+                    data.price.FirstLegResult.PricingDate | date: "yyyy-MM-dd"
+                  }}</span
+                >
+              </span>
+            </mat-card>
           </div>
           <div class="col"></div>
         </div>
@@ -39,36 +50,105 @@
 
         <div class="row">
           <div class="col">
-            <table class="table table-striped table-hover">
-              <thead>
-                <tr>
-                  <th>CashFlow</th>
-                  <th>Discount Factor</th>
-                  <th>Payment Date</th>
-                  <th>Fix Start</th>
-                  <th>Fix End</th>
-                  <th>Period Start</th>
-                  <th>Period End</th>
-                  <th>Notional</th>
-                  <th>NVP</th>
-                  <th>Forward Rate</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let item of data.price.FirstLegResult.mergedArrays">
-                  <td>{{ item?.CashFlow }}</td>
-                  <td>{{ item?.DiscountFactor }}</td>
-                  <td>{{ item?.PaymentDate | date: "dd-MM-yyyy" }}</td>
-                  <td>{{ item?.FixStart | date: "dd-MM-yyyy" }}</td>
-                  <td>{{ item?.FixEnd | date: "dd-MM-yyyy" }}</td>
-                  <td>{{ item?.PeriodStart | date: "dd-MM-yyyy" }}</td>
-                  <td>{{ item?.PeriodEnd | date: "dd-MM-yyyy" }}</td>
-                  <td>{{ item?.Notional }}</td>
-                  <td>{{ item?.NVP }}</td>
-                  <td>{{ item?.ForwardRate }}</td>
-                </tr>
-              </tbody>
-            </table>
+            <mat-table
+              mat-table
+              [dataSource]="dataSourceFirstLeg"
+              class="ptf_table_hover"
+              matSort
+            >
+              <ng-container matColumnDef="CashFlow">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  CashFlow
+                </mat-header-cell>
+                <mat-cell mat-cell *matCellDef="let element">
+                  {{ element.CashFlow | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+
+              <ng-container matColumnDef="DiscountFactor">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Discount Factor
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element.DiscountFactor | number: ".5-8":"fr" }}</mat-cell
+                >
+              </ng-container>
+
+              <ng-container matColumnDef="FixStart">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Fix Start
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.FixStart | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="FixEnd">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Fix End
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.FixEnd | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="PaymentDate">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Payment Date
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.PaymentDate | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="PeriodStart">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Period Start
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.PeriodStart | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="PeriodEnd">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Period End
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.PeriodEnd | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="NPV">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  NPV
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.NPV | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="ForwardRate">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Forward Rate
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.ForwardRate | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="Notional">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Notional
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.Notional | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+
+              <mat-header-row
+                *matHeaderRowDef="displayColsFirstLeg; sticky: true"
+              ></mat-header-row>
+
+              <mat-row
+                *matRowDef="let row; columns: displayColsFirstLeg"
+                class="hover-element-row"
+              >
+              </mat-row>
+            </mat-table>
           </div>
         </div>
       </div>
@@ -77,17 +157,28 @@
       <div class="tab-container">
         <div class="row">
           <div class="col">
-            <div class="kpi-card">
-              <h2>
-                {{ data.price.SecondLegResults.Price | number: "0.5" }}
-                {{ data?.swap.SwapLegs[1].Currency.ShortName }}
-              </h2>
-              <h6>
-                {{
-                  data.price.SecondLegResults.PricingDate | date: "yyyy-MM-dd"
-                }}
-              </h6>
-            </div>
+            <mat-card style="margin: 5px">
+              <mat-card-header>
+                <span class="kpi-title"> Second Leg Price </span>
+              </mat-card-header>
+              <span class="kpi-content">
+                <span style="font-size: 32px; line-height: 37px"
+                  >{{
+                    data.price.SecondLegResults.Price | number: ".5-8":"fr"
+                  }}
+                  {{ data?.swap.SwapLegs[0].Currency.ShortName }}</span
+                >
+                <br />
+                <span style="color: gray"
+                  ><mat-icon
+                    style="transform: scale(0.8); vertical-align: bottom"
+                    >event</mat-icon
+                  >&nbsp;{{
+                    data.price.SecondLegResults.PricingDate | date: "yyyy-MM-dd"
+                  }}</span
+                >
+              </span>
+            </mat-card>
           </div>
           <div class="col"></div>
         </div>
@@ -114,38 +205,105 @@
 
         <div class="row">
           <div class="col">
-            <table class="table table-striped table-hover">
-              <thead>
-                <tr>
-                  <th>CashFlow</th>
-                  <th>Discount Factor</th>
-                  <th>Payment Date</th>
-                  <th>Fix Start</th>
-                  <th>Fix End</th>
-                  <th>Period Start</th>
-                  <th>Period End</th>
-                  <th>Notional</th>
-                  <th>NVP</th>
-                  <th>Forward Rate</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr
-                  *ngFor="let item of data.price.SecondLegResults.mergedArrays"
+            <mat-table
+              mat-table
+              [dataSource]="dataSourceSecondLeg"
+              class="ptf_table_hover"
+              matSort
+            >
+              <ng-container matColumnDef="CashFlow">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  CashFlow
+                </mat-header-cell>
+                <mat-cell mat-cell *matCellDef="let element">
+                  {{ element.CashFlow | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+
+              <ng-container matColumnDef="DiscountFactor">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Discount Factor
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element.DiscountFactor | number: ".5-8":"fr" }}</mat-cell
                 >
-                  <td>{{ item?.CashFlow }}</td>
-                  <td>{{ item?.DiscountFactor }}</td>
-                  <td>{{ item?.PaymentDate | date: "dd-MM-yyyy" }}</td>
-                  <td>{{ item?.FixStart | date: "dd-MM-yyyy" }}</td>
-                  <td>{{ item?.FixEnd | date: "dd-MM-yyyy" }}</td>
-                  <td>{{ item?.PeriodStart | date: "dd-MM-yyyy" }}</td>
-                  <td>{{ item?.PeriodEnd | date: "dd-MM-yyyy" }}</td>
-                  <td>{{ item?.Notional }}</td>
-                  <td>{{ item?.NVP }}</td>
-                  <td>{{ item?.ForwardRate }}</td>
-                </tr>
-              </tbody>
-            </table>
+              </ng-container>
+
+              <ng-container matColumnDef="FixStart">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Fix Start
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.FixStart | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="FixEnd">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Fix End
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.FixEnd | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="PaymentDate">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Payment Date
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.PaymentDate | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="PeriodStart">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Period Start
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.PeriodStart | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="PeriodEnd">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Period End
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.PeriodEnd | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="NPV">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  NPV
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.NPV | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="ForwardRate">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Forward Rate
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.ForwardRate | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="Notional">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Notional
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.Notional | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+
+              <mat-header-row
+                *matHeaderRowDef="displayColsSecondLeg; sticky: true"
+              ></mat-header-row>
+
+              <mat-row
+                *matRowDef="let row; columns: displayColsSecondLeg"
+                class="hover-element-row"
+              >
+              </mat-row>
+            </mat-table>
           </div>
         </div>
       </div>

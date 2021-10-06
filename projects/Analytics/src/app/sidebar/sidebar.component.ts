@@ -59,7 +59,7 @@ export class SidebarComponent implements OnInit {
       icon: "corporate_fare",
       children: [
         {
-          name: "Bond PnL",
+          name: "Bond Pnl analysis",
           route: "analytics/pnl/bond",
           icon: "corporate_fare",
           children: [],
@@ -70,7 +70,7 @@ export class SidebarComponent implements OnInit {
           areas: null,
         },
         {
-          name: "Swap PnL",
+          name: "Swap Pnl analysis",
           route: "analytics/pnl/swap",
           icon: "corporate_fare",
           children: [],
@@ -81,7 +81,7 @@ export class SidebarComponent implements OnInit {
           areas: null,
         },
         {
-          name: "Equity PnL",
+          name: "Equity Pnl analysis",
           route: "analytics/pnl/equity",
           icon: "corporate_fare",
           children: [],

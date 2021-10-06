@@ -251,8 +251,8 @@
     </mat-expansion-panel>
   </mat-accordion>
 
-  <div class="mat-elevation-z8 table-area">
-   <div class="container-fluid">
+  <div class="mat-elevation-z8 table-area" *ngIf="results.length > 0  || errors ">
+   <div class="container-fluid" style="padding-top: 10px;">
     <div class="alert alert-danger" *ngIf="errors">
       {{ errors?.Message || errors | json }}
     </div>

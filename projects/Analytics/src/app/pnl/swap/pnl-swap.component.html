@@ -226,8 +226,8 @@
     </mat-expansion-panel>
   </mat-accordion>
 
-  <div class="mat-elevation-z8 table-area">
-   <div class="container-fluid">
+  <div class="mat-elevation-z8 table-area" *ngIf="results.length > 0  || errors ">
+   <div class="container-fluid" style="padding :10px">
     <div class="alert alert-danger" *ngIf="errors">
       {{ errors?.Message || errors | json }}
     </div>
@@ -875,12 +875,11 @@
         hideToggle
         *ngIf="results.length > 0"
         [disabled]="true"
-        class="pnl-sum-expansion"
       >
-        <mat-expansion-panel-header style="color: white !important">
+        <mat-expansion-panel-header >
           <mat-panel-description>
-            <span
-              >Total PnL : {{ pnlSearchTotal() | number: "4.5-5":"fr" }}</span
+            <span class="float-right"
+              >Total PnL : {{ pnlSearchTotal() | number: ".5-5":"fr" }}</span
             >
           </mat-panel-description>
         </mat-expansion-panel-header>

@@ -79,7 +79,6 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
   ngOnInit(): void {
     this.criteria = new BondPnlCriteria();
     this.criteria.Folder = "Folder 1";
-    this.criteria.Currency = "MAD";
     this.criteria.StartDate = moment("2020-01-01").toDate();
     this.criteria.EndDate = moment("2020-04-30").toDate();
     this.fillSearchLists();
@@ -289,6 +288,7 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
               });
             }
           );
+          this.expanded = false
         });
 
         //Getting Bond positions

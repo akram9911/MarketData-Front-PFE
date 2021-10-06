@@ -34,11 +34,11 @@ export class SwapPricerComponent implements OnInit {
     private swapPricerService: SwapPricerService,
     private swapService: SwapDealService,
     private dialog: MatDialog,
-    private sss : SidebarStateService,
-    private title : Title
+    private sss: SidebarStateService,
+    private title: Title
   ) {
     this.sss.setIsNavDisabled(false);
-    this.title.setTitle("CDG Capital - Swap Pricer")
+    this.title.setTitle("CDG Capital - Swap Pricer");
   }
 
   ngOnInit(): void {
@@ -75,6 +75,7 @@ export class SwapPricerComponent implements OnInit {
       },
       (err) => {
         this.errors = err;
+        this.results = null;
         this.isLoading = false;
       },
       () => {}
@@ -150,7 +151,7 @@ export class SwapPricerComponent implements OnInit {
       },
       chart: {
         height: 350,
-        type: "line",
+        type: "area",
         events: {
           markerClick: (
             event,
@@ -161,7 +162,7 @@ export class SwapPricerComponent implements OnInit {
           },
         },
       },
-      colors: ["#545454"],
+      colors: ["#333F48"],
       series: [],
       xaxis: {
         type: "datetime",
@@ -171,6 +172,18 @@ export class SwapPricerComponent implements OnInit {
         tooltip: {
           enabled: false,
         },
+        axisBorder: {
+          show: false,
+        },
+        axisTicks: {
+          show: false,
+        },
+      },
+      fill: {
+        gradient : {
+          opacityFrom : 0.7,
+          opacityTo : 0,
+        }
       },
       yaxis: {
         labels: {
@@ -179,9 +192,18 @@ export class SwapPricerComponent implements OnInit {
             return value.toFixed(4);
           },
         },
+        tickAmount: 4,
+        floating: false,
+        axisBorder: {
+          show: false,
+        },
+        axisTicks: {
+          show: false,
+        },
       },
       stroke: {
         width: 3,
+        curve :'straight'
       },
       noData: {
         text: "No Data",
@@ -195,11 +217,14 @@ export class SwapPricerComponent implements OnInit {
           fontFamily: "Roboto",
         },
       },
+      dataLabels : {
+        enabled : false
+      }
     };
   }
 
-  refreshSeries() : void {
-    this.chartOptions.series = [...this.chartOptions.series]
+  refreshSeries(): void {
+    this.chartOptions.series = [...this.chartOptions.series];
   }
 
   generateGraphData(data: SwapPricingResults[]) {
@@ -217,7 +242,7 @@ export class SwapPricerComponent implements OnInit {
 
   showMarkerDialog(idx: number): void {
     const dialogRef = this.dialog.open(PriceDetailsComponent, {
-      data: {price : this.evolutionData[idx].element, swap : this.swapDetails},
+      data: { price: this.evolutionData[idx].element, swap: this.swapDetails },
       width: "80%",
       height: "90%",
     });
