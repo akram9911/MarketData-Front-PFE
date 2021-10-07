@@ -1,0 +1,58 @@
+import { Component, Inject, OnInit } from "@angular/core";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import {
+  DialogResponseStatus,
+  DialogResponse,
+} from "src/app/core/ui/models/dialog-response.model";
+import { BamCurveExtended } from "../../models/bam-curve-extended.model";
+import { BamCurveExtendedService } from "../../services/bam-curve-extended.service";
+
+@Component({
+  selector: "app-add",
+  templateUrl: "./add.component.html",
+  styleUrls: ["./add.component.scss"],
+})
+export class AddComponent implements OnInit {
+  addForm: FormGroup;
+  errors;
+
+  constructor(
+    public dialogRef: MatDialogRef<AddComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: BamCurveExtended,
+    private bamCurveExtendedService: BamCurveExtendedService,
+    private fb: FormBuilder
+  ) {}
+
+  ngOnInit(): void {
+    this.initForm();
+  }
+
+  initForm(): void {
+    this.addForm = this.fb.group({
+      MaturityDate: [, [Validators.required, ServerValidation]],
+      TradeDate: [, [Validators.required, ServerValidation]],
+      Rate: [0, [Validators.required, ServerValidation]],
+    });
+  }
+
+  submit(): void {
+    if (this.addForm.valid) {
+      this.bamCurveExtendedService.Add(this.addForm.value).subscribe(
+        (res) => {
+          this.dialogRef.close({
+            status: DialogResponseStatus.Success,
+          } as DialogResponse);
+        },
+        (err) => {
+          this.errors = err;
+        }
+      );
+    }
+  }
+
+  onNoClick(): void {
+    this.dialogRef.close();
+  }
+}

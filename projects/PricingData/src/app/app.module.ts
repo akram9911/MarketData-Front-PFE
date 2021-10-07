@@ -69,10 +69,14 @@ import { RescheduleComponent } from "./job-monitor/dialogs/reschedule/reschedule
 import { DetailsComponent as JobDetailsComponent } from "./job-monitor/dialogs/details/details.component";
 import { MAT_DATE_FORMATS } from "@angular/material/core";
 import { NgApexchartsModule } from "ng-apexcharts";
-import { ZeroCouponComponent } from './zero-coupon/zero-coupon.component';
-import { DetailsComponent } from './zero-coupon/dialogs/details/details.component';
-import { AddComponent } from './zero-coupon/dialogs/add/add.component';
-import { EditComponent } from './zero-coupon/dialogs/edit/edit.component';
+import { ZeroCouponComponent } from "./zero-coupon/zero-coupon.component";
+import { DetailsComponent } from "./zero-coupon/dialogs/details/details.component";
+import { AddComponent } from "./zero-coupon/dialogs/add/add.component";
+import { EditComponent } from "./zero-coupon/dialogs/edit/edit.component";
+import { BamCurveExtendedComponent } from "./bam-curve-extended/bam-curve-extended.component";
+import { DetailsComponent as BCEDetailsComponent } from "./bam-curve-extended/dialogs/details/details.component";
+import { AddComponent as BCEAddComponent } from "./bam-curve-extended/dialogs/add/add.component";
+import { EditComponent as BCEEditComponent } from "./bam-curve-extended/dialogs/edit/edit.component";
 
 @NgModule({
   declarations: [
@@ -118,6 +122,10 @@ import { EditComponent } from './zero-coupon/dialogs/edit/edit.component';
     DetailsComponent,
     AddComponent,
     EditComponent,
+    BamCurveExtendedComponent,
+    BCEDetailsComponent,
+    BCEAddComponent,
+    BCEEditComponent,
   ],
   imports: [
     BrowserModule,
