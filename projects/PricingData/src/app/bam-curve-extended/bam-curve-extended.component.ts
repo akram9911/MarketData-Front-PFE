@@ -23,6 +23,9 @@ import { BamCurveExtendedSearchCriteria } from './models/search/bam-curve-extend
 import { HttpResponse } from '@angular/common/http';
 import { AddComponent } from './dialogs/add/add.component';
 import { EditComponent } from './dialogs/edit/edit.component';
+import { DetailsComponent } from './dialogs/details/details.component';
+import { BamCurveExtendedAuditService } from './services/audit/bam-curve-extended-audit.service';
+import { ExportDialogComponent } from 'src/app/core/ui/components/export-dialog/export-dialog.component';
 
 @Component({
   selector: 'app-bam-curve-extended',
@@ -45,7 +48,7 @@ export class BamCurveExtendedComponent extends PswCRUDComponent {
     private _sss: SidebarStateService,
     route: ActivatedRoute,
     private bamCurveEService: BamCurveExtendedService,
-    //private auditService : BamCurveExtendedAuditService
+    private auditService : BamCurveExtendedAuditService
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.bamCurveExtendedTitle;
@@ -248,14 +251,14 @@ export class BamCurveExtendedComponent extends PswCRUDComponent {
   }
 
   Export() {
-    /*  super.Dialog(
+      super.Dialog(
       {
-        Title: "Export Zero Coupon",
+        Title: "Export Bam Curve Extended",
         FieldGroups: [
           {
-            Label: "Zero Coupon Curve",
-            GroupName: "BamCurveFieldsNameList",
-            SubGroups: this.groupLabels("BamCurve"),
+            Label: "Bam Curve Extended",
+            GroupName: "BamCurveExtendedFieldsNameList",
+            SubGroups: this.groupLabels("BamCurveExtended"),
           },
         ],
       },
@@ -264,15 +267,15 @@ export class BamCurveExtendedComponent extends PswCRUDComponent {
         if (result != null) {
           this.downloadLoading = true;
           let model = Object.assign({}, this.searchCriteria, ...result);
-          this._bamCurveService
-            .Download(model, "BAMCurve.xlsx")
+          this.bamCurveEService
+            .Download(model, "BAMCurveExtended.xlsx")
             .subscribe((res) => {
               this.downloadLoading = false;
             });
         }
       },
       "60%"
-    ); */
+    );
   }
   Add(): void {
      super.Dialog({}, AddComponent, (res: DialogResponse) => {
@@ -315,18 +318,18 @@ export class BamCurveExtendedComponent extends PswCRUDComponent {
   }
 
   Details(model: ZeroCoupon): void {
-   /*  super.Dialog(
+   super.Dialog(
       model,
       DetailsComponent,
       (res) => {
         //nothing for now
       },
       "60%"
-    ); */
+    );
   }
 
   Audit(model: ZeroCoupon): void {
-    /* super.Dialog({
+    super.Dialog({
       allColumns: this.auditLabels,
       initialColumns: this.auditLabels.slice(0, 6),
       service: this.auditService,
@@ -340,7 +343,7 @@ export class BamCurveExtendedComponent extends PswCRUDComponent {
       if (res.status == DialogResponseStatus.Error) {
         //this.ShowNotification(result.message)
       }
-    }), '70%') */
+    }), '70%')
   }
 
 }

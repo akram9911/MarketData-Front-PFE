@@ -1,4 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { ZeroCoupon } from '../../../zero-coupon/models/zero-coupon.model';
 
 @Component({
   selector: 'app-details',
@@ -7,9 +9,15 @@ import { Component, OnInit } from '@angular/core';
 })
 export class DetailsComponent implements OnInit {
 
-  constructor() { }
-
-  ngOnInit(): void {
+  constructor(
+    public dialogRef: MatDialogRef<DetailsComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: ZeroCoupon
+  ) {
   }
 
+  ngOnInit() {}
+
+  onNoClick(): void {
+    this.dialogRef.close();
+  }
 }
