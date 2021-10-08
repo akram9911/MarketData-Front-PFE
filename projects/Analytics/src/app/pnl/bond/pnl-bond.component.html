@@ -251,10 +251,14 @@
     </mat-expansion-panel>
   </mat-accordion>
 
-  <div class="mat-elevation-z8 table-area" *ngIf="results.length > 0 || errors ">
-    <div class="container-fluid" style="padding : 10px;">
+  <div class="mat-elevation-z8 table-area" *ngIf="results.length > 0 || errors">
+    <div class="container-fluid" style="padding: 10px">
       <div class="alert alert-danger" *ngIf="errors">
-        {{ errors?.Message || errors | json }}
+        <mat-icon class="bi flex-shrink-0 me-2" style="vertical-align: bottom"
+          >report_problem</mat-icon
+        >
+
+        {{ errors?.Message || (errors | json) }}
       </div>
 
       <div class="row" style="margin: 20px; padding-top: 20px">
@@ -281,8 +285,18 @@
           <mat-accordion>
             <mat-expansion-panel *ngFor="let pnlbond of results">
               <mat-expansion-panel-header style="padding: 30px !important">
-                KPlus ID [<b>{{ pnlbond?.bond.BondDealKPLUSID }}</b
-                >]
+                <div class="row" style="width: 100%">
+                  <div class="col header-col">
+                    <b> {{ getBond(pnlbond?.bond.BondISIN)?.Description }}</b>
+                  </div>
+                  <div class="col header-col">
+                    [KPlusID : {{ pnlbond?.bond.BondDealKPLUSID }}]
+                  </div>
+                  <div class="col">
+                    {{ pnlbond.pnl.Pnl | number: ".5-5":"fr" }}
+                    {{ pnlbond?.bond.Currency.ShortName }}
+                  </div>
+                </div>
               </mat-expansion-panel-header>
               <mat-tab-group>
                 <mat-tab label="PnL">
@@ -432,31 +446,31 @@
                     <div class="row">
                       <div class="col" *ngIf="pnlbond.charts[0]">
                         <apx-chart
-                        [series]="pnlbond.charts[0].series"
-                        [chart]="pnlbond.charts[0].chart"
-                        [plotOptions]="pnlbond.charts[0].plotOptions"
-                        [noData.price]="pnlbond.charts[0].noData"
-                        [stroke]="pnlbond.charts[0].stroke"
-                        [title]="pnlbond.charts[0].title"
-                        [xaxis]="pnlbond.charts[0].xaxis"
-                        [yaxis]="pnlbond.charts[0].yaxis"
-                        [title]="pnlbond.charts[0].title"
-                        [dataLabels]="pnlbond.charts[0].dataLabels"
-                      ></apx-chart>
+                          [series]="pnlbond.charts[0].series"
+                          [chart]="pnlbond.charts[0].chart"
+                          [plotOptions]="pnlbond.charts[0].plotOptions"
+                          [noData.price]="pnlbond.charts[0].noData"
+                          [stroke]="pnlbond.charts[0].stroke"
+                          [title]="pnlbond.charts[0].title"
+                          [xaxis]="pnlbond.charts[0].xaxis"
+                          [yaxis]="pnlbond.charts[0].yaxis"
+                          [title]="pnlbond.charts[0].title"
+                          [dataLabels]="pnlbond.charts[0].dataLabels"
+                        ></apx-chart>
                       </div>
                       <div class="col" *ngIf="pnlbond.charts[1]">
                         <apx-chart
-                        [series]="pnlbond.charts[1].series"
-                        [chart]="pnlbond.charts[1].chart"
-                        [plotOptions]="pnlbond.charts[1].plotOptions"
-                        [noData.price]="pnlbond.charts[1].noData"
-                        [stroke]="pnlbond.charts[1].stroke"
-                        [title]="pnlbond.charts[1].title"
-                        [xaxis]="pnlbond.charts[1].xaxis"
-                        [yaxis]="pnlbond.charts[1].yaxis"
-                        [title]="pnlbond.charts[1].title"
-                        [dataLabels]="pnlbond.charts[1].dataLabels"
-                      ></apx-chart>
+                          [series]="pnlbond.charts[1].series"
+                          [chart]="pnlbond.charts[1].chart"
+                          [plotOptions]="pnlbond.charts[1].plotOptions"
+                          [noData.price]="pnlbond.charts[1].noData"
+                          [stroke]="pnlbond.charts[1].stroke"
+                          [title]="pnlbond.charts[1].title"
+                          [xaxis]="pnlbond.charts[1].xaxis"
+                          [yaxis]="pnlbond.charts[1].yaxis"
+                          [title]="pnlbond.charts[1].title"
+                          [dataLabels]="pnlbond.charts[1].dataLabels"
+                        ></apx-chart>
                       </div>
                     </div>
                   </div>
@@ -564,7 +578,7 @@
                 </mat-tab>
               </mat-tab-group>
             </mat-expansion-panel>
-            <mat-expansion-panel
+            <!--      <mat-expansion-panel
               hideToggle
               *ngIf="results.length > 0"
               [disabled]="true"
@@ -578,7 +592,7 @@
                   >
                 </mat-panel-description>
               </mat-expansion-panel-header>
-            </mat-expansion-panel>
+            </mat-expansion-panel> -->
           </mat-accordion>
         </div>
       </div>

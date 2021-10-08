@@ -28,6 +28,7 @@ import { BondPnlCriteria, BondPnlState } from "./models/bond-pnl.model";
 import { PnlBondService } from "./services/pnl-bond.service";
 import { BondSearchCriteria } from "projects/ReferentialData/src/app/entities/models/bond-search-criteria.model";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { Bond } from "projects/ReferentialData/src/app/bonds/models/bond.model";
 
 @Component({
   selector: "app-pnl-bond",
@@ -58,6 +59,8 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
   users: User[] = [];
   counterParties: CounterParty[] = [];
 
+  bonds: Map<string, Bond>;
+
   constructor(
     private bondPnlService: PnlBondService,
     private bondDealService: BondService,
@@ -78,6 +81,7 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
 
   ngOnInit(): void {
     this.criteria = new BondPnlCriteria();
+    this.bonds = new Map<string, Bond>();
     this.criteria.Folder = "Folder 1";
     this.criteria.StartDate = moment("2020-01-01").toDate();
     this.criteria.EndDate = moment("2020-04-30").toDate();
@@ -262,20 +266,28 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
   getBondPnl(): void {
     this.errors = null;
     this.results = [];
+    this.bonds.clear();
+    this.positions = [];
     this.isLoading = true;
 
     this.bondPnlService.GetBondPnl(this.criteria).subscribe(
       (res) => {
         Object.keys(res.PnlStates).map((key) => {
           const charts = this.initCharts();
-          charts[0].series = [{
-            name : 'Market Pnl Explain',
-            data : this.fillChartsData(res.PnlStates[key].MarketPnlExplain)
-          }]
-          charts[1].series = [{
-            name : 'Market Sensis at Pnl Date',
-            data : this.fillChartsData(res.PnlStates[key].MarketSensiAtPnlDate)
-          }]
+          charts[0].series = [
+            {
+              name: "Market Pnl Explain",
+              data: this.fillChartsData(res.PnlStates[key].MarketPnlExplain),
+            },
+          ];
+          charts[1].series = [
+            {
+              name: "Market Sensis at Pnl Date",
+              data: this.fillChartsData(
+                res.PnlStates[key].MarketSensiAtPnlDate
+              ),
+            },
+          ];
           this.bondDealService.GetById(+key).subscribe(
             (bond) => {
               this.results.push({ bond, pnl: res.PnlStates[key], charts });
@@ -288,40 +300,10 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
               });
             }
           );
-          this.expanded = false
+          this.expanded = false;
         });
-
         //Getting Bond positions
-        Object.keys(res.Position).map((isin) => {
-          const searchCriteria = new BondSearchCriteria();
-          searchCriteria.Bond.Isin = isin;
-          this.bondRefService.Search(searchCriteria, 1, 1).subscribe(
-            (bond) => {
-              if (bond.body.length == 1) {
-                this.positions.push({
-                  bond: bond.body[0],
-                  isin,
-                  position: res.Position[isin],
-                });
-              } else {
-                this.positions.push({
-                  bond: null,
-                  isin,
-                  position: res.Position[isin],
-                });
-              }
-            },
-            (err) => {
-              this.positions.push({
-                bond: null,
-                isin,
-                position: res.Position[isin],
-              });
-            }
-          );
-        });
-
-        this.isLoading = false;
+        this.getBondFromRefData(res.Position);
       },
       (err) => {
         this.results = [];
@@ -329,6 +311,47 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
         this.errors = err;
       }
     );
+  }
+
+  getBondFromRefData(positions): void {
+    Object.keys(positions).map((isin) => {
+      const searchCriteria = new BondSearchCriteria();
+      searchCriteria.Bond.Isin = isin;
+      this.bondRefService.Search(searchCriteria, 1, 1).subscribe(
+        (bond) => {
+          if (bond.body.length == 1) {
+            this.positions.push({
+              bond: bond.body[0],
+              isin,
+              position: positions[isin],
+            });
+
+            this.bonds.set(isin, bond.body[0]);
+          } else {
+            this.positions.push({
+              bond: null,
+              isin,
+              position: positions[isin],
+            });
+          }
+        },
+        (err) => {
+          this.positions.push({
+            bond: null,
+            isin,
+            position: positions[isin],
+          });
+        },
+        () => {
+          this.isLoading = false;
+          this.expanded = false;
+        }
+      );
+    });
+  }
+
+  getBond(isin): Bond {
+    return this.bonds.get(isin);
   }
 
   fillChartsData(obj: any): any[] {

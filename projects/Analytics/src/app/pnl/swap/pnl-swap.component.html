@@ -229,7 +229,10 @@
   <div class="mat-elevation-z8 table-area" *ngIf="results.length > 0  || errors ">
    <div class="container-fluid" style="padding :10px">
     <div class="alert alert-danger" *ngIf="errors">
-      {{ errors?.Message || errors | json }}
+      <mat-icon class="bi flex-shrink-0 me-2" style="vertical-align: bottom"
+        >report_problem</mat-icon
+      >
+      {{ errors?.Message || (errors | json) }}
     </div>
 
     <mat-accordion>
@@ -289,9 +292,7 @@
                     <div class="col right-border">
                       <span class="kpi-title">
                         Funding
-                        <mat-icon class="kpi-info-icon"
-                          >info_outline</mat-icon
-                        ></span
+                        </span
                       >
                       <span class="kpi-content">
                         <span style="font-size: 25px; line-height: 37px">{{
@@ -316,9 +317,7 @@
                     <div class="col right-border">
                       <span class="kpi-title">
                         Cash
-                        <mat-icon class="kpi-info-icon"
-                          >info_outline</mat-icon
-                        ></span
+                        </span
                       >
                       <span class="kpi-content">
                         <span style="font-size: 25px; line-height: 37px">{{
@@ -329,9 +328,7 @@
                     <div class="col right-border">
                       <span class="kpi-title">
                         Interest
-                        <mat-icon class="kpi-info-icon"
-                          >info_outline</mat-icon
-                        ></span
+                        </span
                       >
                       <span class="kpi-content">
                         <span style="font-size: 25px; line-height: 37px">{{
@@ -342,9 +339,7 @@
                     <div class="col right-border">
                       <span class="kpi-title">
                         Gross carry
-                        <mat-icon class="kpi-info-icon"
-                          >info_outline</mat-icon
-                        ></span
+                        </span
                       >
                       <span class="kpi-content">
                         <span style="font-size: 25px; line-height: 37px">{{
@@ -355,9 +350,7 @@
                     <div class="col">
                       <span class="kpi-title">
                         Sales PnL
-                        <mat-icon class="kpi-info-icon"
-                          >info_outline</mat-icon
-                        ></span
+                        </span
                       >
                       <span class="kpi-content">
                         <span style="font-size: 25px; line-height: 37px">{{
@@ -871,7 +864,7 @@
           </mat-tab>
         </mat-tab-group>
       </mat-expansion-panel>
-      <mat-expansion-panel
+     <!--  <mat-expansion-panel
         hideToggle
         *ngIf="results.length > 0"
         [disabled]="true"
@@ -883,7 +876,7 @@
             >
           </mat-panel-description>
         </mat-expansion-panel-header>
-      </mat-expansion-panel>
+      </mat-expansion-panel> -->
     </mat-accordion>
    </div>
   </div>

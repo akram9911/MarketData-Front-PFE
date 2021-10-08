@@ -19,6 +19,7 @@ import {
   UserService,
 } from "projects/Deals/src/app/common/basic.service";
 import { EquityService } from "projects/Deals/src/app/equity/services/equity.service";
+import { Equity } from "projects/ReferentialData/src/app/actions/models/equity.model";
 import { EquitySearchCriteria } from "projects/ReferentialData/src/app/actions/models/search/equity-search-criteria.model";
 import { EquityService as EquityReferentialService } from "projects/ReferentialData/src/app/actions/services/equity.service";
 import { Observable, of } from "rxjs";
@@ -58,6 +59,8 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
   searchCounterpartyControl = new FormControl("");
   filteredCounterparties: Observable<CounterParty[]>;
 
+  equities : Map<string, Equity>;
+
   constructor(
     private pnlEquityService: PnlEquityService,
     private equityService: EquityService,
@@ -79,6 +82,7 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
   ngOnInit(): void {
     this.fillSearchLists();
     this.criteria = new EquityPnlCriteria();
+    this.equities = new Map<string, Equity>();
     this.criteria.Folder = "Folder 1";
     this.criteria.Currency = "MAD";
     this.criteria.StartDate = moment("2020-01-01").toDate();
@@ -171,6 +175,8 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
   getPnlEquity(): void {
     this.isLoading = true;
     this.results = [];
+    this.positions = []
+    this.equities.clear();
     this.errors = null
     this.pnlEquityService.GetEquityPnl(this.criteria).subscribe(
       (res) => {
@@ -186,45 +192,57 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
           );
         });
         //getting isin details from RefData Api using isin
-        Object.keys(res.Position).map((isin) => {
-          const equityRefCriteria = new EquitySearchCriteria();
-          equityRefCriteria.Equity.Isin = isin;
-          this.equityRefService.Search(equityRefCriteria, 1, 1).subscribe(
-            (equity) => {
-              //check if ref data has any equity with the same isin
-              if (equity.body.length == 1) {
-                this.positions.push({
-                  equity: equity.body[0],
-                  position: res.Position[isin],
-                  isin,
-                });
-              } else {
-                this.positions.push({
-                  equity: null,
-                  position: res.Position[isin],
-                  isin,
-                });
-              }
-              this.expanded = false
-            },
-            (err) => {
-              this.positions.push({
-                equity: null,
-                position: res.Position[isin],
-                isin,
-              });
-              this.expanded = false
-            }
-          );
-        });
-        this.isLoading = false;
+        this.getEquityFromRefData(res.Position);
       },
       (err) => {
         this.results = [];
+        this.positions = []
         this.errors = err;
         this.isLoading = false;
       }
     );
+  }
+
+  getEquityFromRefData( position ) : void {
+    Object.keys(position).map((isin) => {
+      const equityRefCriteria = new EquitySearchCriteria();
+      equityRefCriteria.Equity.Isin = isin;
+      this.equityRefService.Search(equityRefCriteria, 1, 1).subscribe(
+        (equity) => {
+          //check if ref data has any equity with the same isin
+          if (equity.body.length == 1) {
+            this.positions.push({
+              equity: equity.body[0],
+              position: position[isin],
+              isin,
+            });
+            this.equities.set(isin, equity.body[0])
+          } else {
+            this.positions.push({
+              equity: null,
+              position: position[isin],
+              isin,
+            });
+          }
+        },
+        (err) => {
+          this.positions.push({
+            equity: null,
+            position: position[isin],
+            isin,
+          });
+
+        },
+        () => {
+          this.expanded = false;
+          this.isLoading = false;
+        }
+      );
+    });
+  }
+
+  getEquityDetails(isin) : Equity {
+    return this.equities.get(isin);
   }
 
   pnlSearchTotal(): number {

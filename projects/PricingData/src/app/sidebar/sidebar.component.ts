@@ -98,7 +98,7 @@ export class SidebarComponent implements OnInit {
       areas: null,
     },
     {
-      name: "Zero Coupon Curve",
+      name: "Bam Curve Zero Coupon",
       route: "pricing-data/zero-coupon",
       icon: "attach_money",
       children: [],
