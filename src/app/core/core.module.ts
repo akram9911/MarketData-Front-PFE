@@ -32,6 +32,7 @@ import { AuditComponent } from "./ui/components/crud/audit/audit.component";
 import { ApexModule } from "../modules/apex/apex.module";
 import { NotFoundComponent } from "./errors/pages/not-found/not-found.component";
 
+
 /**
  * This Module Contains all the major shared components and services between the main projects, it serves as a Shared Module.
  * It exports the major UI Modules: Angular Material and Ngx

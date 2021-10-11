@@ -272,6 +272,7 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
 
     this.bondPnlService.GetBondPnl(this.criteria).subscribe(
       (res) => {
+        console.log(res)
         Object.keys(res.PnlStates).map((key) => {
           const charts = this.initCharts();
           charts[0].series = [
@@ -313,7 +314,9 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
     );
   }
 
-  getBondFromRefData(positions): void {
+
+  getBondFromRefData(positions : Object): void {
+   if(!positions) {
     Object.keys(positions).map((isin) => {
       const searchCriteria = new BondSearchCriteria();
       searchCriteria.Bond.Isin = isin;
@@ -334,6 +337,8 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
               position: positions[isin],
             });
           }
+          this.isLoading = false
+          this.expanded = false
         },
         (err) => {
           this.positions.push({
@@ -341,17 +346,19 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
             isin,
             position: positions[isin],
           });
-        },
-        () => {
-          this.isLoading = false;
-          this.expanded = false;
+          this.isLoading = false
+          this.expanded = false
         }
       );
     });
+   }else {
+    this.isLoading = false
+    this.expanded = false
+   }
   }
 
-  getBond(isin): Bond {
-    return this.bonds.get(isin);
+  getBond(isin): string {
+    return this.bonds.get(isin)?.Name || isin;
   }
 
   fillChartsData(obj: any): any[] {
