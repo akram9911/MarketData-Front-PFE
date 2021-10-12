@@ -17,12 +17,13 @@ import {
 } from "../../../common/models/common-models.model";
 import * as Routes from "../../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 export class EntityAuditService<T> extends ApiAuditService<T> {
   endpoint = "";
-  constructor(protected http: HttpClient, endpoint: string) {
-    super(http);
-    this.api_url = environment.REFERENTIAL_API_URL;
+  constructor(protected http: HttpClient, protected env : EnvService, endpoint: string) {
+    super(http, env);
+    this.loadApiUrlDynamically("referential")
     this.endpoint = endpoint;
   }
 
@@ -45,8 +46,8 @@ export class EntityAuditService<T> extends ApiAuditService<T> {
   providedIn: "root",
 })
 export class IssuerAuditService extends EntityAuditService<IssuerAudit> {
-  constructor(protected http: HttpClient) {
-    super(http, Routes.api_issuer_prefix);
+  constructor(protected http: HttpClient , protected env : EnvService) {
+    super(http, env , Routes.api_issuer_prefix);
   }
 }
 
@@ -54,8 +55,8 @@ export class IssuerAuditService extends EntityAuditService<IssuerAudit> {
   providedIn: "root",
 })
 export class GuarantorAuditService extends EntityAuditService<GuarantorAudit> {
-  constructor(protected http: HttpClient) {
-    super(http, Routes.api_guarantor_prefix);
+  constructor(protected http: HttpClient, protected env : EnvService) {
+    super(http,env, Routes.api_guarantor_prefix);
   }
 }
 
@@ -63,7 +64,7 @@ export class GuarantorAuditService extends EntityAuditService<GuarantorAudit> {
   providedIn: "root",
 })
 export class CentralizingAgentAuditService extends EntityAuditService<CentralizingAgentAudit> {
-  constructor(protected http: HttpClient) {
-    super(http, Routes.api_centralizing_agent_prefix);
+  constructor(protected http: HttpClient, protected env : EnvService) {
+    super(http,env, Routes.api_centralizing_agent_prefix);
   }
 }

@@ -5,14 +5,15 @@ import { ApiAuditService } from "src/app/core/services/api-audit.service";
 import { environment } from "src/environments/environment";
 import { FixingConfigRicAudit } from "../../models/audit/fixing-config-ric-audit.model";
 import * as CommonRoutes from "src/app/core/common/routes";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class FixingConfigRicAuditService extends ApiAuditService<FixingConfigRicAudit> {
-  constructor(protected http: HttpClient) {
-    super(http);
-    this.api_url = environment.MARKET_API_URL;
+  constructor(protected http: HttpClient, protected env : EnvService) {
+    super(http, env);
+    super.loadApiUrlDynamically("marketdata");
   }
 
   public GetById(id: number): Observable<FixingConfigRicAudit> {

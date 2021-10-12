@@ -6,15 +6,16 @@ import { BamCurveExtendedAudit } from '../../models/bam-curve-extended-audit.mod
 import * as Routes from '../../../common/routes';
 import * as CommonRoutes from 'src/app/core/common/routes';
 import { HttpClient } from '@angular/common/http';
+import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class BamCurveExtendedAuditService extends ApiAuditService<BamCurveExtendedAudit> {
 
-  constructor(protected http: HttpClient) {
-    super(http);
-    this.api_url = environment.PRICING_URL;
+  constructor(protected http: HttpClient, protected env : EnvService) {
+    super(http, env);
+    super.loadApiUrlDynamically("pricingdata");
   }
 
   public GetById(id: number): Observable<BamCurveExtendedAudit> {

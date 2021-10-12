@@ -78,7 +78,6 @@ export class BasicComponent extends PswCRUDComponent {
       this.auditLabelService
         .GetAll(
          CONSTS.REFERENTIAL_PROJECT_NAME,
-            "/Configs/Properties?entity=" +
             this.title +
             "Audit"
         )

@@ -6,14 +6,15 @@ import { Observable } from "rxjs";
 import * as Routes from "../../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { environment } from "src/environments/environment";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class BondAuditService extends ApiAuditService<BondAudit> {
-  constructor(protected http: HttpClient) {
-    super(http);
-    this.api_url = environment.REFERENTIAL_API_URL;
+  constructor(protected http: HttpClient, protected env : EnvService) {
+    super(http, env);
+    super.loadApiUrlDynamically("referential");
   }
 
   public GetById(id: number): Observable<BondAudit> {

@@ -6,14 +6,15 @@ import { Observable } from "rxjs";
 import { ApiAuditService } from "src/app/core/services/api-audit.service";
 import { HttpClient } from "@angular/common/http";
 import { environment } from "src/environments/environment";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class EmergencyLevelAuditService extends ApiAuditService<EmergencyLevelAudit> {
-  constructor(protected http: HttpClient) {
-    super(http);
-    this.api_url = environment.QR_API_URL;
+  constructor(protected http: HttpClient, protected env : EnvService) {
+    super(http, env);
+    super.loadApiUrlDynamically("quantitativeresearch");
   }
 
   public GetById(id: number): Observable<EmergencyLevelAudit> {

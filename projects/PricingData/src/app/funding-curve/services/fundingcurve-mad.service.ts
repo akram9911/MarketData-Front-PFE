@@ -15,7 +15,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
 })
 export class FundingCurveMADService extends ApiService<FundingCurveMAD> {
   constructor(
-    private env: EnvService,
+    protected env: EnvService,
     protected http: HttpClient,
     protected datePipe: DatePipe
   ) {

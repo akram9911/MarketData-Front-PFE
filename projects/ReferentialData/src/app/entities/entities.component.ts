@@ -70,20 +70,25 @@ export class EntitiesComponent extends PswCRUDComponent {
     this._entityAuditService = this._entityAuditFactory.GetAudit(
       this.selectedEntity
     );
+    this.getAuditLabels();
+
+  }
+
+  getAuditLabels() : void {
     this.auditLabelService
-      .GetAll(
-        CONSTS.REFERENTIAL_PROJECT_NAME,
-          EntityTypeMap.get(this.selectedEntity) +
-          "Audit"
-      )
-      .subscribe(
-        (res) => {
-          this.auditLabels = res;
-        },
-        (err) => {
-          this.auditLabels = [];
-        }
-      );
+    .GetAll(
+      CONSTS.REFERENTIAL_PROJECT_NAME,
+        EntityTypeMap.get(this.selectedEntity) +
+        "Audit"
+    )
+    .subscribe(
+      (res) => {
+        this.auditLabels = res;
+      },
+      (err) => {
+        this.auditLabels = [];
+      }
+    );
   }
 
   /**
@@ -93,6 +98,7 @@ export class EntitiesComponent extends PswCRUDComponent {
   getPagedList(event?: PageEvent) {
     super.getPagedList(event);
     this._entityService = this._entityFactory.Get(this.selectedEntity);
+    this.getAuditLabels();
     this._entityService
       .GetPagedList(this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))

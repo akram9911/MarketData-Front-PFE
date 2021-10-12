@@ -6,21 +6,22 @@ import {
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { EntityType } from "../../../common/enums/entity-type.enum";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class EntitiesAuditFactory {
-  constructor(private _http: HttpClient) {}
+  constructor(private _http: HttpClient, protected env : EnvService) {}
 
   public GetAudit(entity: EntityType) {
     switch (entity) {
       case EntityType.Issuer:
-        return new IssuerAuditService(this._http);
+        return new IssuerAuditService(this._http, this.env);
       case EntityType.Guarantor:
-        return new GuarantorAuditService(this._http);
+        return new GuarantorAuditService(this._http, this.env);
       case EntityType.CentralizingAgent:
-        return new CentralizingAgentAuditService(this._http);
+        return new CentralizingAgentAuditService(this._http, this.env);
       default:
         return null;
     }

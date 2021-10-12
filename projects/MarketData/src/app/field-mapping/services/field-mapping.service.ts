@@ -19,7 +19,7 @@ export class FieldMappingService extends ApiService<DssField> {
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    this.api_url = environment.MARKET_API_URL;
+    super.loadApiUrlDynamically("marketdata");
   }
 
   public GetPagedList(

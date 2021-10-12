@@ -6,14 +6,15 @@ import * as Routes from "../../../common/routes";
 import { UserAudit } from "../../models/user-audit.model";
 import { ApiAuditService } from "src/app/core/services/api-audit.service";
 import { HttpClient } from "@angular/common/http";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class UserAuditService extends ApiAuditService<UserAudit> {
-  constructor(protected http: HttpClient) {
-    super(http);
-    this.api_url = environment.QR_API_URL;
+  constructor(protected http: HttpClient, protected env : EnvService) {
+    super(http, env);
+    super.loadApiUrlDynamically("quantitativeresearch");
   }
 
   public GetById(id: number): Observable<UserAudit> {

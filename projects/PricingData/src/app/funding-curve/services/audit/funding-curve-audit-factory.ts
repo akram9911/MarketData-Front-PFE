@@ -17,23 +17,23 @@ export class FundingCurveAuditServiceFactory {
   constructor(
     private env: EnvService,
     protected http: HttpClient,
-    protected datePipe: DatePipe
+    protected datePipe: DatePipe,
   ) {}
 
   Get(c: Currency) {
     switch (c) {
       case Currency.MAD:
-        return new FundingCurveMADAuditService(this.http);
+        return new FundingCurveMADAuditService(this.http, this.env);
       case Currency.EUR:
-        return new FundingCurveEURAuditService(this.http);
+        return new FundingCurveEURAuditService(this.http, this.env);
       case Currency.USD:
-        return new FundingCurveUSDAuditService(this.http);
+        return new FundingCurveUSDAuditService(this.http, this.env);
       case Currency.GBP:
-        return new FundingCurveGBPAuditService(this.http);
+        return new FundingCurveGBPAuditService(this.http, this.env);
       case Currency.JPY:
-        return new FundingCurveJPYAuditService(this.http);
+        return new FundingCurveJPYAuditService(this.http, this.env);
       case Currency.AED:
-        return new FundingCurveAEDAuditService(this.http);
+        return new FundingCurveAEDAuditService(this.http, this.env);
 
       default:
         return null;
