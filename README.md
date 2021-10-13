@@ -1,5 +1,7 @@
 <h1 align="center">Platform.PSW</h1>
 
+[![Build Status](https://dev.azure.com/platformwize/Platform.PSW/_apis/build/status/PSW.Angular-CI?branchName=dev.doulfakar)](https://dev.azure.com/platformwize/Platform.PSW/_build/latest?definitionId=7&branchName=dev.doulfakar)
+
 <p align="center">
     <img src="https://www.cdgcapital.ma/sites/default/files/logo.png" alt="angular-logo" width="580px" height="120px"/>
   <br>
@@ -19,19 +21,20 @@ The current implementations are :
 - Pricing 
 - Deals
 - Analytics (Pricers)
+- PnL Analysis
 - Support (Previously Quantitative Research)
 - PlatformDocs
 </p>
 
-# 🔨 Features 
+# 🔨 PSW Features 
 
 - Lazy loading 
 - Self-contained components
 - Unit tests with Jest instead of Karma & Jasmine.
 - e2e tests with Cypress instead of Protractor.
 - Dynamic titles and content meta tags.
-- Basic CRUD Component implementation
-- Generic rest service with dyamic api url resolvers
+- Generic CRUD Component implementation.
+- Generic rest service with dyamic api url resolvers.
 - Generic CRUD Dialogs
 - Dynamic environment loading (instead of defining the urls in the env files)
 - `ApexCharts` implementation 
@@ -92,6 +95,7 @@ The PSW workspace consists of multiple projects with shared modules.
         📂 stylesheets
 ```
 
+The project forlder contains an angular sub-project. Each reflects a group of business modules and apps.
 # ✅ PSW Sub-Project
 
 <b>Angular CLI command</b>
@@ -151,6 +155,36 @@ then we can lazy load the sub-project module using a path.
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "marketdata", areas: [] },
   }
+```
+
+<b>Sidebar</b>
+
+Each PSW sub-project contains an implementation of *PswSidebar*, which contains routes to the apps and modules in sub-project. Consequently, each app contains its proper *PswSidebar* implementation.
+
+In order for the sidebar to work correctly, it two inputs :
+
+*title* : the title of the sidebar.
+
+*TREE_DATA* : list of **MenuNode** objects.
+
+```
+export class MenuNode {
+  name: string;
+  route: string;
+  sidebar: string;
+  icon: string;
+  children?: MenuNode[];
+  active: boolean;
+  ext: boolean;
+  project: string;
+  areas: string[];
+}
+```
+
+The sidebar template should contains a call to *PswSidebar* selector along with two inputs.
+
+```
+<app-cmd-sidebar [dataSource]="TREE_DATA" title="Referential Data"></app-cmd-sidebar>
 ```
 
 # PSW CRUD Component Structure
