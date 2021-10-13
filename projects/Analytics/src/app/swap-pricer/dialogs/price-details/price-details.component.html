@@ -1,53 +1,74 @@
 <h1 mat-dialog-title>Price Details</h1>
 
 <div class="container-fluid" mat-dialog-content>
+  <div class="row">
+    <div class="col-6">
+      <mat-card style="margin: 5px">
+        <mat-card-header>
+          <span class="kpi-title"> First Leg Price </span>
+        </mat-card-header>
+        <span class="kpi-content">
+          <span style="font-size: 32px; line-height: 37px"
+            >{{ data.price.FirstLegResult.Price | number: ".5-8":"fr" }} </span
+          ><span style="font-size: 13px">{{
+            data?.swap.SwapLegs[0].Currency.ShortName
+          }}</span>
+          <br />
+          <span style="color: gray; font-size: 13px"
+            ><mat-icon style="transform: scale(0.6); vertical-align: bottom"
+              >event</mat-icon
+            >&nbsp;{{
+              data.price.FirstLegResult.PricingDate | date: "yyyy-MM-dd"
+            }}</span
+          >
+        </span>
+      </mat-card>
+    </div>
+
+    <div class="col-6">
+      <mat-card style="margin: 5px">
+        <mat-card-header>
+          <span class="kpi-title"> Second Leg Price </span>
+        </mat-card-header>
+        <span class="kpi-content">
+          <span style="font-size: 32px; line-height: 37px"
+            >{{
+              data.price.SecondLegResults.Price | number: ".5-8":"fr"
+            }} </span
+          ><span style="font-size: 13px">{{
+            data?.swap.SwapLegs[1].Currency.ShortName
+          }}</span>
+          <br />
+          <span style="color: gray; font-size: 13px"
+            ><mat-icon style="transform: scale(0.6); vertical-align: bottom"
+              >event</mat-icon
+            >&nbsp;{{
+              data.price.SecondLegResults.PricingDate | date: "yyyy-MM-dd"
+            }}</span
+          >
+        </span>
+      </mat-card>
+    </div>
+  </div>
+  <div class="row" style="margin-top: 10px;">
+    <div class="col" *ngIf="discountingCurveSensiChart">
+      <apx-chart
+        [series]="discountingCurveSensiChart.series"
+        [chart]="discountingCurveSensiChart.chart"
+        [plotOptions]="discountingCurveSensiChart.plotOptions"
+        [noData]="discountingCurveSensiChart.noData"
+        [stroke]="discountingCurveSensiChart.stroke"
+        [title]="discountingCurveSensiChart.title"
+        [xaxis]="discountingCurveSensiChart.xaxis"
+        [yaxis]="discountingCurveSensiChart.yaxis"
+        [title]="discountingCurveSensiChart.title"
+        [dataLabels]="discountingCurveSensiChart.dataLabels"
+      ></apx-chart>
+    </div>
+  </div>
   <mat-tab-group (selectedTabChange)="refreshSeries()">
     <mat-tab label="First Leg">
       <div class="tab-container">
-        <div class="row">
-          <div class="col">
-            <mat-card style="margin: 5px">
-              <mat-card-header>
-                <span class="kpi-title"> First Leg Price </span>
-              </mat-card-header>
-              <span class="kpi-content">
-                <span style="font-size: 32px; line-height: 37px"
-                  >{{ data.price.FirstLegResult.Price | number: ".5-8":"fr" }}
-                  {{ data?.swap.SwapLegs[0].Currency.ShortName }}</span
-                >
-                <br />
-                <span style="color: gray"
-                  ><mat-icon
-                    style="transform: scale(0.8); vertical-align: bottom"
-                    >event</mat-icon
-                  >&nbsp;{{
-                    data.price.FirstLegResult.PricingDate | date: "yyyy-MM-dd"
-                  }}</span
-                >
-              </span>
-            </mat-card>
-          </div>
-          <div class="col"></div>
-        </div>
-        <div class="row">
-          <div class="col" *ngIf="firstLegResultDiscountingCurveSensiChart">
-            <apx-chart
-              [series]="firstLegResultDiscountingCurveSensiChart.series"
-              [chart]="firstLegResultDiscountingCurveSensiChart.chart"
-              [plotOptions]="
-                firstLegResultDiscountingCurveSensiChart.plotOptions
-              "
-              [noData.price]="firstLegResultDiscountingCurveSensiChart.noData"
-              [stroke]="firstLegResultDiscountingCurveSensiChart.stroke"
-              [title]="firstLegResultDiscountingCurveSensiChart.title"
-              [xaxis]="firstLegResultDiscountingCurveSensiChart.xaxis"
-              [yaxis]="firstLegResultDiscountingCurveSensiChart.yaxis"
-              [title]="firstLegResultDiscountingCurveSensiChart.title"
-              [dataLabels]="firstLegResultDiscountingCurveSensiChart.dataLabels"
-            ></apx-chart>
-          </div>
-        </div>
-
         <div class="row">
           <div class="col">
             <mat-table
@@ -155,54 +176,6 @@
     </mat-tab>
     <mat-tab label="Second Leg">
       <div class="tab-container">
-        <div class="row">
-          <div class="col">
-            <mat-card style="margin: 5px">
-              <mat-card-header>
-                <span class="kpi-title"> Second Leg Price </span>
-              </mat-card-header>
-              <span class="kpi-content">
-                <span style="font-size: 32px; line-height: 37px"
-                  >{{
-                    data.price.SecondLegResults.Price | number: ".5-8":"fr"
-                  }}
-                  {{ data?.swap.SwapLegs[0].Currency.ShortName }}</span
-                >
-                <br />
-                <span style="color: gray"
-                  ><mat-icon
-                    style="transform: scale(0.8); vertical-align: bottom"
-                    >event</mat-icon
-                  >&nbsp;{{
-                    data.price.SecondLegResults.PricingDate | date: "yyyy-MM-dd"
-                  }}</span
-                >
-              </span>
-            </mat-card>
-          </div>
-          <div class="col"></div>
-        </div>
-        <div class="row">
-          <div class="col" *ngIf="secondLegResultDiscountingCurveSensiChart">
-            <apx-chart
-              [series]="secondLegResultDiscountingCurveSensiChart.series"
-              [chart]="secondLegResultDiscountingCurveSensiChart.chart"
-              [plotOptions]="
-                secondLegResultDiscountingCurveSensiChart.plotOptions
-              "
-              [noData.price]="secondLegResultDiscountingCurveSensiChart.noData"
-              [stroke]="secondLegResultDiscountingCurveSensiChart.stroke"
-              [title]="secondLegResultDiscountingCurveSensiChart.title"
-              [xaxis]="secondLegResultDiscountingCurveSensiChart.xaxis"
-              [yaxis]="secondLegResultDiscountingCurveSensiChart.yaxis"
-              [title]="secondLegResultDiscountingCurveSensiChart.title"
-              [dataLabels]="
-                secondLegResultDiscountingCurveSensiChart.dataLabels
-              "
-            ></apx-chart>
-          </div>
-        </div>
-
         <div class="row">
           <div class="col">
             <mat-table

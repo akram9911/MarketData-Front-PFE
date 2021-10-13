@@ -10,8 +10,7 @@ import { SwapPricingResults, TenorEnum } from "../../models/swap-pricing.model";
   styleUrls: ["./price-details.component.scss"],
 })
 export class PriceDetailsComponent implements OnInit {
-  firstLegResultDiscountingCurveSensiChart: Partial<ApexChartOptions>;
-  secondLegResultDiscountingCurveSensiChart: Partial<ApexChartOptions>;
+  discountingCurveSensiChart: Partial<ApexChartOptions>;
 
   displayCols = [
     "CashFlow",
@@ -38,7 +37,7 @@ export class PriceDetailsComponent implements OnInit {
   ngOnInit(): void {
     this.initDiscountSensiCharts();
     this.initDataSource();
-    this.firstLegResultDiscountingCurveSensiChart.series = [
+    this.discountingCurveSensiChart.series = [
       {
         name: "First Leg Discounting Curve",
         data: this.fillDiscountingChartData(
@@ -46,15 +45,13 @@ export class PriceDetailsComponent implements OnInit {
         ),
         color: "#333F48",
       },
-    ];
-    this.secondLegResultDiscountingCurveSensiChart.series = [
       {
         name: "Second Leg Discounting Curve",
         data: this.fillDiscountingChartData(
           this.data.price.SecondLegResults.DiscountingCurveSensis
         ),
         color: "#658D1B",
-      },
+      }
     ];
     //fill datasource with data passed from dialog
     this.dataSourceFirstLeg.data = this.data.price.FirstLegResult.mergedArrays
@@ -69,19 +66,25 @@ export class PriceDetailsComponent implements OnInit {
   }
 
   initDiscountSensiCharts(): void {
-    this.firstLegResultDiscountingCurveSensiChart = {
+    this.discountingCurveSensiChart = {
       title: {
         text: "Discounting Curve Sensibilities",
       },
       chart: {
-        height: 200,
+        height: 240,
         type: "bar",
       },
-      series: [],
+      series: [{
+        name : 'First Leg',
+        data : []
+      },{
+        name : 'Second Leg',
+        data : []
+      }],
       plotOptions: {
         bar: {
           horizontal: false,
-          columnWidth: "55%",
+          columnWidth: "90%",
         },
       },
       dataLabels: {
@@ -104,7 +107,9 @@ export class PriceDetailsComponent implements OnInit {
           fontFamily: "Roboto",
         },
       },
-      xaxis: {},
+      xaxis: {
+        tickAmount : 10
+      },
       yaxis: {
         labels: {
           formatter: function (value) {
@@ -113,50 +118,7 @@ export class PriceDetailsComponent implements OnInit {
         },
       },
     };
-    this.secondLegResultDiscountingCurveSensiChart = {
-      title: {
-        text: "Discounting Curve Sensibilities",
-      },
-      chart: {
-        height: 200,
-        type: "bar",
-      },
-      series: [],
-      plotOptions: {
-        bar: {
-          horizontal: false,
-          columnWidth: "55%",
-        },
-      },
-      dataLabels: {
-        enabled: false,
-      },
-      stroke: {
-        show: true,
-        width: 2,
-        colors: ["transparent"],
-      },
-      noData: {
-        text: "No Data",
-        align: "center",
-        verticalAlign: "middle",
-        offsetX: 0,
-        offsetY: 0,
-        style: {
-          color: "#202E33",
-          fontSize: "20px",
-          fontFamily: "Roboto",
-        },
-      },
-      xaxis: {},
-      yaxis: {
-        labels: {
-          formatter: function (value) {
-            return value.toFixed(2);
-          },
-        },
-      },
-    };
+
   }
 
   filterEmptyColumns(data) : string[] {
@@ -184,11 +146,8 @@ export class PriceDetailsComponent implements OnInit {
   }
 
   refreshSeries(): void {
-    this.firstLegResultDiscountingCurveSensiChart.series = [
-      ...this.firstLegResultDiscountingCurveSensiChart.series,
-    ];
-    this.secondLegResultDiscountingCurveSensiChart.series = [
-      ...this.secondLegResultDiscountingCurveSensiChart.series,
+    this.discountingCurveSensiChart.series = [
+      ...this.discountingCurveSensiChart.series,
     ];
   }
 }
