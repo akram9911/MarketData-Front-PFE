@@ -29,6 +29,7 @@ import { PnlBondService } from "./services/pnl-bond.service";
 import { BondSearchCriteria } from "projects/ReferentialData/src/app/entities/models/bond-search-criteria.model";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { Bond } from "projects/ReferentialData/src/app/bonds/models/bond.model";
+import { TenorEnum } from "../../swap-pricer/models/swap-pricing.model";
 
 @Component({
   selector: "app-pnl-bond",
@@ -83,9 +84,13 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
     this.criteria = new BondPnlCriteria();
     this.bonds = new Map<string, Bond>();
     this.criteria.Folder = "Folder 1";
-    this.criteria.StartDate = moment("2020-01-01").toDate();
-    this.criteria.EndDate = moment("2020-04-30").toDate();
+    this.criteria.Currency = "MAD";
+    this.criteria.StartDate = moment("2020-09-01").toDate();
+    this.criteria.EndDate = moment("2020-09-30").toDate();
     this.fillSearchLists();
+    this.sss.NavToogle$.subscribe((res) => {
+      this.refreshSeries();
+    });
   }
 
   fillSearchLists() {
@@ -137,15 +142,21 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
       });
   }
 
-  initCharts(): ApexChartOptions[] {
+  initCharts(titles : string[]): ApexChartOptions[] {
     return [
       {
         title: {
-          text: "Market Pnl Explain",
+          text: titles[0],
         },
         chart: {
-          height: 200,
+          height: 220,
           type: "bar",
+          toolbar: {
+            show: true,
+          },
+          animations: {
+            enabled: false,
+          },
         },
         series: [],
         plotOptions: {
@@ -174,7 +185,10 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
             fontFamily: "Roboto",
           },
         },
-        xaxis: {},
+        xaxis: {
+          tickAmount: 8,
+          tickPlacement: "between",
+        },
         yaxis: {
           labels: {
             formatter: function (value) {
@@ -185,11 +199,17 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
       } as ApexChartOptions,
       {
         title: {
-          text: "Market Sensis at Pnl Date",
+          text: titles[1],
         },
         chart: {
-          height: 200,
+          height: 220,
           type: "bar",
+          toolbar: {
+            show: true,
+          },
+          animations :  {
+            enabled : false
+          }
         },
         series: [],
         plotOptions: {
@@ -218,7 +238,10 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
             fontFamily: "Roboto",
           },
         },
-        xaxis: {},
+        xaxis: {
+          tickAmount: 8,
+          tickPlacement: "between",
+        },
         yaxis: {
           labels: {
             formatter: function (value) {
@@ -272,36 +295,54 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
 
     this.bondPnlService.GetBondPnl(this.criteria).subscribe(
       (res) => {
-        console.log(res)
         Object.keys(res.PnlStates).map((key) => {
-          const charts = this.initCharts();
-          charts[0].series = [
+          const Marketcharts = this.initCharts(["Market Pnl Explain","Market Sensis at Pnl Date"]);
+          const Timecharts = this.initCharts(["Time Pnl Explain","Time Sensis at Pnl Date"]);
+          Marketcharts[0].series = [
             {
               name: "Market Pnl Explain",
               data: this.fillChartsData(res.PnlStates[key].MarketPnlExplain),
+              color: "#333F48",
             },
           ];
-          charts[1].series = [
+          Marketcharts[1].series = [
             {
               name: "Market Sensis at Pnl Date",
               data: this.fillChartsData(
                 res.PnlStates[key].MarketSensiAtPnlDate
               ),
+              color :"#658D1B"
+            },
+          ];
+          Timecharts[0].series = [
+            {
+              name: "Time Pnl Explain",
+              data: this.fillChartsData(res.PnlStates[key].TimePnlExplain),
+              color: "#333F48",
+            },
+          ];
+          Timecharts[1].series = [
+            {
+              name: "Time Sensis at Pnl Date",
+              data: this.fillChartsData(
+                res.PnlStates[key].TimeSensiAtPnlDate
+              ),
+              color :"#658D1B"
             },
           ];
           this.bondDealService.GetById(+key).subscribe(
             (bond) => {
-              this.results.push({ bond, pnl: res.PnlStates[key], charts });
+              this.results.push({ bond, pnl: res.PnlStates[key], Marketcharts, Timecharts });
             },
             (err) => {
               this.results.push({
                 bond: null,
                 pnl: res.PnlStates[key],
-                charts,
+                Marketcharts,
+                Timecharts
               });
             }
           );
-          this.expanded = false;
         });
         //Getting Bond positions
         this.getBondFromRefData(res.Position);
@@ -314,46 +355,49 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
     );
   }
 
-  getBondFromRefData(positions : Object): void {
-   if(Object.keys(positions).length > 0) {
-    Object.keys(positions).map((isin) => {
-      const searchCriteria = new BondSearchCriteria();
-      searchCriteria.Bond.Isin = isin;
-      this.bondRefService.Search(searchCriteria, 1, 1).subscribe(
-        (bond) => {
-          if (bond.body.length == 1) {
-            this.positions.push({
-              bond: bond.body[0],
-              isin,
-              position: positions[isin],
-            });
+  /**
+   * getBondFo
+   */
+  getBondFromRefData(positions: Object): void {
+    if (Object.keys(positions).length > 0) {
+      Object.keys(positions).map((isin) => {
+        const searchCriteria = new BondSearchCriteria();
+        searchCriteria.Bond.Isin = isin;
+        this.bondRefService.Search(searchCriteria, 1, 1).subscribe(
+          (bond) => {
+            if (bond.body.length == 1) {
+              this.positions.push({
+                bond: bond.body[0],
+                isin,
+                position: positions[isin],
+              });
 
-            this.bonds.set(isin, bond.body[0]);
-          } else {
+              this.bonds.set(isin, bond.body[0]);
+            } else {
+              this.positions.push({
+                bond: null,
+                isin,
+                position: positions[isin],
+              });
+            }
+            this.isLoading = false;
+            this.expanded = false;
+          },
+          (err) => {
             this.positions.push({
               bond: null,
               isin,
               position: positions[isin],
             });
+            this.isLoading = false;
+            this.expanded = false;
           }
-          this.isLoading = false
-          this.expanded = false
-        },
-        (err) => {
-          this.positions.push({
-            bond: null,
-            isin,
-            position: positions[isin],
-          });
-          this.isLoading = false
-          this.expanded = false
-        }
-      );
-    });
-   }else {
-    this.isLoading = false
-    this.expanded = false
-   }
+        );
+      });
+    } else {
+      this.isLoading = false;
+      this.expanded = false;
+    }
   }
 
   getBond(isin): string {
@@ -366,6 +410,16 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
         x: key,
         y: obj[key],
       };
+    });
+  }
+
+  refreshSeries(): void {
+    //refresh all series in the results object [Charts property]
+    this.results.map((x) => {
+      x.Marketcharts[0].series = [...x.Marketcharts[0].series];
+      x.Marketcharts[1].series = [...x.Marketcharts[1].series];
+      x.Timecharts[0].series = [...x.Timecharts[0].series];
+      x.Timecharts[1].series = [...x.Timecharts[1].series];
     });
   }
 

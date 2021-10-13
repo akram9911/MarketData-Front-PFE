@@ -264,17 +264,15 @@
       <div class="row" style="margin: 20px; padding-top: 20px">
         <div class="col" *ngFor="let pos of positions">
           <mat-card style="margin: 5px">
-            <mat-card-header>
-              <span class="kpi-title">
+              <span class="kpi-title" *ngIf="pos.bond != null">
                 {{ pos?.bond.Name || pos.isin }}
               </span>
-              <span class="badge" *ngIf="pos.bond != null">
+              <span class="badge" *ngIf="pos.bond == null">
                 {{ pos?.isin }}
               </span>
-            </mat-card-header>
             <span class="kpi-content">
               <span style="font-size: 32px; line-height: 37px">{{
-                pos.position | number: "4.5-5":"fr"
+                pos.position | number: ".5-5":"fr"
               }}</span>
             </span>
           </mat-card>
@@ -286,11 +284,12 @@
             <mat-expansion-panel *ngFor="let pnlbond of results">
               <mat-expansion-panel-header style="padding: 30px !important">
                 <div class="row" style="width: 100%">
-                  <div class="col header-col">
+                  <div class="col ">
                     <b> {{ getBond(pnlbond?.bond.BondISIN) }}</b>
                   </div>
-                  <div class="col header-col">
-                    [KPlusID : {{ pnlbond?.bond.BondDealKPLUSID }}]
+                  <div class="col ">
+                    <!-- [KPlusID : {{ pnlbond?.bond.BondDealKPLUSID }}] -->
+                    &nbsp;
                   </div>
                   <div class="col">
                     {{ pnlbond.pnl.Pnl | number: ".5-5":"fr" }}
@@ -345,12 +344,7 @@
                         <mat-card style="margin: 5px">
                           <div class="row">
                             <div class="col right-border">
-                              <span class="kpi-title">
-                                Funding
-                                <mat-icon class="kpi-info-icon"
-                                  >info_outline</mat-icon
-                                ></span
-                              >
+                              <span class="kpi-title"> Funding </span>
                               <span class="kpi-content">
                                 <span
                                   style="font-size: 25px; line-height: 37px"
@@ -376,12 +370,7 @@
                         </span>
                       </div> -->
                             <div class="col right-border">
-                              <span class="kpi-title">
-                                Cash
-                                <mat-icon class="kpi-info-icon"
-                                  >info_outline</mat-icon
-                                ></span
-                              >
+                              <span class="kpi-title"> Cash </span>
                               <span class="kpi-content">
                                 <span
                                   style="font-size: 25px; line-height: 37px"
@@ -392,12 +381,7 @@
                               </span>
                             </div>
                             <div class="col right-border">
-                              <span class="kpi-title">
-                                Interest
-                                <mat-icon class="kpi-info-icon"
-                                  >info_outline</mat-icon
-                                ></span
-                              >
+                              <span class="kpi-title"> Interest </span>
                               <span class="kpi-content">
                                 <span
                                   style="font-size: 25px; line-height: 37px"
@@ -408,12 +392,7 @@
                               </span>
                             </div>
                             <div class="col right-border">
-                              <span class="kpi-title">
-                                Gross carry
-                                <mat-icon class="kpi-info-icon"
-                                  >info_outline</mat-icon
-                                ></span
-                              >
+                              <span class="kpi-title"> Gross carry </span>
                               <span class="kpi-content">
                                 <span
                                   style="font-size: 25px; line-height: 37px"
@@ -424,12 +403,7 @@
                               </span>
                             </div>
                             <div class="col">
-                              <span class="kpi-title">
-                                Sales PnL
-                                <mat-icon class="kpi-info-icon"
-                                  >info_outline</mat-icon
-                                ></span
-                              >
+                              <span class="kpi-title"> Sales PnL </span>
                               <span class="kpi-content">
                                 <span
                                   style="font-size: 25px; line-height: 37px"
@@ -443,33 +417,63 @@
                         </mat-card>
                       </div>
                     </div>
-                    <div class="row">
-                      <div class="col" *ngIf="pnlbond.charts[0]">
+                    <div class="row" style="margin-top: 10px">
+                      <div class="col-6" *ngIf="pnlbond.Marketcharts[0]">
                         <apx-chart
-                          [series]="pnlbond.charts[0].series"
-                          [chart]="pnlbond.charts[0].chart"
-                          [plotOptions]="pnlbond.charts[0].plotOptions"
-                          [noData.price]="pnlbond.charts[0].noData"
-                          [stroke]="pnlbond.charts[0].stroke"
-                          [title]="pnlbond.charts[0].title"
-                          [xaxis]="pnlbond.charts[0].xaxis"
-                          [yaxis]="pnlbond.charts[0].yaxis"
-                          [title]="pnlbond.charts[0].title"
-                          [dataLabels]="pnlbond.charts[0].dataLabels"
+                          [series]="pnlbond.Marketcharts[0].series"
+                          [chart]="pnlbond.Marketcharts[0].chart"
+                          [plotOptions]="pnlbond.Marketcharts[0].plotOptions"
+                          [noData]="pnlbond.Marketcharts[0].noData"
+                          [stroke]="pnlbond.Marketcharts[0].stroke"
+                          [title]="pnlbond.Marketcharts[0].title"
+                          [xaxis]="pnlbond.Marketcharts[0].xaxis"
+                          [yaxis]="pnlbond.Marketcharts[0].yaxis"
+                          [title]="pnlbond.Marketcharts[0].title"
+                          [dataLabels]="pnlbond.Marketcharts[0].dataLabels"
                         ></apx-chart>
                       </div>
-                      <div class="col" *ngIf="pnlbond.charts[1]">
+                      <div class="col-6" *ngIf="pnlbond.Marketcharts[1]">
                         <apx-chart
-                          [series]="pnlbond.charts[1].series"
-                          [chart]="pnlbond.charts[1].chart"
-                          [plotOptions]="pnlbond.charts[1].plotOptions"
-                          [noData.price]="pnlbond.charts[1].noData"
-                          [stroke]="pnlbond.charts[1].stroke"
-                          [title]="pnlbond.charts[1].title"
-                          [xaxis]="pnlbond.charts[1].xaxis"
-                          [yaxis]="pnlbond.charts[1].yaxis"
-                          [title]="pnlbond.charts[1].title"
-                          [dataLabels]="pnlbond.charts[1].dataLabels"
+                          [series]="pnlbond.Marketcharts[1].series"
+                          [chart]="pnlbond.Marketcharts[1].chart"
+                          [plotOptions]="pnlbond.Marketcharts[1].plotOptions"
+                          [noData]="pnlbond.Marketcharts[1].noData"
+                          [stroke]="pnlbond.Marketcharts[1].stroke"
+                          [title]="pnlbond.Marketcharts[1].title"
+                          [xaxis]="pnlbond.Marketcharts[1].xaxis"
+                          [yaxis]="pnlbond.Marketcharts[1].yaxis"
+                          [title]="pnlbond.Marketcharts[1].title"
+                          [dataLabels]="pnlbond.Marketcharts[1].dataLabels"
+                        ></apx-chart>
+                      </div>
+                    </div>
+                    <div class="row" style="margin-top: 10px">
+                      <div class="col-6" *ngIf="pnlbond.Timecharts[0]">
+                        <apx-chart
+                          [series]="pnlbond.Timecharts[0].series"
+                          [chart]="pnlbond.Timecharts[0].chart"
+                          [plotOptions]="pnlbond.Timecharts[0].plotOptions"
+                          [noData]="pnlbond.Timecharts[0].noData"
+                          [stroke]="pnlbond.Timecharts[0].stroke"
+                          [title]="pnlbond.Timecharts[0].title"
+                          [xaxis]="pnlbond.Timecharts[0].xaxis"
+                          [yaxis]="pnlbond.Timecharts[0].yaxis"
+                          [title]="pnlbond.Timecharts[0].title"
+                          [dataLabels]="pnlbond.Timecharts[0].dataLabels"
+                        ></apx-chart>
+                      </div>
+                      <div class="col-6" *ngIf="pnlbond.Timecharts[1]">
+                        <apx-chart
+                          [series]="pnlbond.Timecharts[1].series"
+                          [chart]="pnlbond.Timecharts[1].chart"
+                          [plotOptions]="pnlbond.Timecharts[1].plotOptions"
+                          [noData]="pnlbond.Timecharts[1].noData"
+                          [stroke]="pnlbond.Timecharts[1].stroke"
+                          [title]="pnlbond.Timecharts[1].title"
+                          [xaxis]="pnlbond.Timecharts[1].xaxis"
+                          [yaxis]="pnlbond.Timecharts[1].yaxis"
+                          [title]="pnlbond.Timecharts[1].title"
+                          [dataLabels]="pnlbond.Timecharts[1].dataLabels"
                         ></apx-chart>
                       </div>
                     </div>
