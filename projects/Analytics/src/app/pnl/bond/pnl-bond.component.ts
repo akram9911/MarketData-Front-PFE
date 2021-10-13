@@ -314,9 +314,8 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
     );
   }
 
-
   getBondFromRefData(positions : Object): void {
-   if(!positions) {
+   if(Object.keys(positions).length > 0) {
     Object.keys(positions).map((isin) => {
       const searchCriteria = new BondSearchCriteria();
       searchCriteria.Bond.Isin = isin;

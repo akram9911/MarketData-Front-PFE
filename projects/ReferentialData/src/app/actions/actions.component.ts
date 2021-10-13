@@ -314,7 +314,8 @@ export class ActionsComponent extends PswCRUDComponent {
   Delete(element: Equity) {
     super.Dialog(
       {
-        element: element,
+        id : element.ID,
+        service: this._equityService,
       },
       DeleteComponent,
       (result) => {
