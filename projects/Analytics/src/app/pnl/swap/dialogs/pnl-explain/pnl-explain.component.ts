@@ -8,12 +8,9 @@ import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options
   styleUrls: ["./pnl-explain.component.scss"],
 })
 export class PnlExplainComponent implements OnInit {
-  LegOneDiscountingMarketExplainChart: Partial<ApexChartOptions>;
-  LegOneTimeExplainChart: Partial<ApexChartOptions>;
-  LegTwoDiscountingMarketExplainChart: Partial<ApexChartOptions>;
-  LegTwoTimeExplainChart: Partial<ApexChartOptions>;
-  LegOneProjectionMarketExplainChart: Partial<ApexChartOptions>;
-  LegTwoProjectionMarketExplainChart: Partial<ApexChartOptions>;
+  discountingMarketExplainChart: Partial<ApexChartOptions>;
+  timeExplainChart: Partial<ApexChartOptions>;
+  projectionMarketExplainChart: Partial<ApexChartOptions>;
 
   constructor(
     public dialogRef: MatDialogRef<PnlExplainComponent>,
@@ -33,12 +30,15 @@ export class PnlExplainComponent implements OnInit {
       chart: {
         height: 200,
         type: "bar",
+        animations: {
+          enabled: false,
+        },
       },
       series: [],
       plotOptions: {
         bar: {
           horizontal: false,
-          columnWidth: "55%",
+          columnWidth: "90%",
         },
       },
       dataLabels: {
@@ -61,7 +61,10 @@ export class PnlExplainComponent implements OnInit {
           fontFamily: "Roboto",
         },
       },
-      xaxis: {},
+      xaxis: {
+       // tickAmount: 10,
+        tickPlacement: "between",
+      },
       yaxis: {
         labels: {
           formatter: function (value) {
@@ -73,67 +76,54 @@ export class PnlExplainComponent implements OnInit {
   }
 
   initCharts(): void {
-    this.LegOneDiscountingMarketExplainChart = this.initChart(
-      "Leg One Discounting Market Explain"
+    this.discountingMarketExplainChart = this.initChart(
+      "Discounting Market Explain"
     );
-    this.LegOneTimeExplainChart = this.initChart("Leg One Time Explain");
-    this.LegTwoDiscountingMarketExplainChart = this.initChart(
-      "Leg Two Discounting Market Explain"
-    );
-    this.LegTwoTimeExplainChart = this.initChart("Leg Two Time Explain");
-    this.LegOneProjectionMarketExplainChart = this.initChart(
-      "Leg One Projection Market Explain"
-    );
-    this.LegTwoProjectionMarketExplainChart = this.initChart(
-      "Leg Two Projection Market Explain"
+    this.timeExplainChart = this.initChart("Time Explain");
+    this.projectionMarketExplainChart = this.initChart(
+      "Projection Market Explain"
     );
   }
 
   fillChartsData(): void {
-    this.LegOneDiscountingMarketExplainChart.series = [
+    this.discountingMarketExplainChart.series = [
       {
-        name: "LegOneDiscountingMarketExplain",
+        name: "Leg One",
         data: this.fillChartData(
           this.data.pnl.PnlExplain.LegOneDiscountingMarketExplain
         ),
         color: "#333F48",
       },
-    ];
-    this.LegOneTimeExplainChart.series = [
       {
-        name: "LegOneTimeExplain",
-        data: this.fillChartData(this.data.pnl.PnlExplain.LegOneTimeExplain),
-        color: "#333F48",
-      },
-    ];
-    this.LegTwoDiscountingMarketExplainChart.series = [
-      {
-        name: "LegTwoDiscountingMarketExplain",
+        name: "Leg Two",
         data: this.fillChartData(
           this.data.pnl.PnlExplain.LegTwoDiscountingMarketExplain
         ),
         color: "#658D1B",
       },
     ];
-    this.LegTwoTimeExplainChart.series = [
+    this.timeExplainChart.series = [
       {
-        name: "LegTwoTimeExplain",
+        name: "Leg One",
+        data: this.fillChartData(this.data.pnl.PnlExplain.LegOneTimeExplain),
+        color: "#333F48",
+      },
+      {
+        name: "Leg Two",
         data: this.fillChartData(this.data.pnl.PnlExplain.LegTwoTimeExplain),
         color: "#658D1B",
       },
     ];
-    this.LegOneProjectionMarketExplainChart.series = [
+    this.projectionMarketExplainChart.series = [
       {
-        name: "LegOneProjectionMarketExplain",
+        name: "Leg One",
         data: this.fillChartData(
           this.data.pnl.PnlExplain.LegOneProjectionMarketExplain
         ),
         color: "#333F48",
       },
-    ];
-    this.LegTwoProjectionMarketExplainChart.series = [
       {
-        name: "LegTwoProjectionMarketExplain",
+        name: "Leg Two",
         data: this.fillChartData(
           this.data.pnl.PnlExplain.LegTwoProjectionMarketExplain
         ),

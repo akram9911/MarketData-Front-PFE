@@ -289,7 +289,7 @@
             <mat-expansion-panel *ngFor="let pnlequity of results">
               <mat-expansion-panel-header style="padding: 30px !important">
                 <div class="row" style="width: 100%">
-                  <div class="col header-col">
+                  <div class="col ">
                     <b>
                       {{
                         getEquityDetails(pnlequity?.equity.EquityISIN)
@@ -297,8 +297,8 @@
                       }}</b
                     >
                   </div>
-                  <div class="col header-col">
-                    [KPlusID : {{ pnlequity?.equity.EquityDealKPLUSID }}]
+                  <div class="col">
+                   &nbsp;
                   </div>
                   <div class="col">
                     {{ pnlequity.pnl.Pnl | number: ".5-5":"fr" }}

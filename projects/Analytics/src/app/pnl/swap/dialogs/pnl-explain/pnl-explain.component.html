@@ -2,107 +2,62 @@
 
 <div class="container-fluid" mat-dialog-content>
   <div class="row">
-    <div class="col-6">
-      <mat-card style="margin: 5px" *ngIf="LegOneDiscountingMarketExplainChart">
+    <div class="col">
+      <mat-card style="margin: 5px" *ngIf="discountingMarketExplainChart">
         <apx-chart
-          [series]="LegOneDiscountingMarketExplainChart.series"
-          [chart]="LegOneDiscountingMarketExplainChart.chart"
-          [plotOptions]="LegOneDiscountingMarketExplainChart.plotOptions"
-          [noData.price]="LegOneDiscountingMarketExplainChart.noData"
-          [stroke]="LegOneDiscountingMarketExplainChart.stroke"
-          [title]="LegOneDiscountingMarketExplainChart.title"
-          [xaxis]="LegOneDiscountingMarketExplainChart.xaxis"
-          [yaxis]="LegOneDiscountingMarketExplainChart.yaxis"
-          [title]="LegOneDiscountingMarketExplainChart.title"
-          [dataLabels]="LegOneDiscountingMarketExplainChart.dataLabels"
+          [series]="discountingMarketExplainChart.series"
+          [chart]="discountingMarketExplainChart.chart"
+          [plotOptions]="discountingMarketExplainChart.plotOptions"
+          [noData]="discountingMarketExplainChart.noData"
+          [stroke]="discountingMarketExplainChart.stroke"
+          [title]="discountingMarketExplainChart.title"
+          [xaxis]="discountingMarketExplainChart.xaxis"
+          [yaxis]="discountingMarketExplainChart.yaxis"
+          [title]="discountingMarketExplainChart.title"
+          [dataLabels]="discountingMarketExplainChart.dataLabels"
         ></apx-chart>
       </mat-card>
     </div>
-    <div class="col-6">
-      <mat-card style="margin: 5px" *ngIf="LegTwoDiscountingMarketExplainChart">
-        <apx-chart
-          [series]="LegTwoDiscountingMarketExplainChart.series"
-          [chart]="LegTwoDiscountingMarketExplainChart.chart"
-          [plotOptions]="LegTwoDiscountingMarketExplainChart.plotOptions"
-          [noData.price]="LegTwoDiscountingMarketExplainChart.noData"
-          [stroke]="LegTwoDiscountingMarketExplainChart.stroke"
-          [title]="LegTwoDiscountingMarketExplainChart.title"
-          [xaxis]="LegTwoDiscountingMarketExplainChart.xaxis"
-          [yaxis]="LegTwoDiscountingMarketExplainChart.yaxis"
-          [title]="LegTwoDiscountingMarketExplainChart.title"
-          [dataLabels]="LegTwoDiscountingMarketExplainChart.dataLabels"
-        ></apx-chart>
-      </mat-card>
-    </div>
+
   </div>
 
   <div class="row">
-    <div class="col-6">
-      <mat-card style="margin: 5px" *ngIf="LegOneTimeExplainChart">
+    <div class="col">
+      <mat-card style="margin: 5px" *ngIf="timeExplainChart">
         <apx-chart
-          [series]="LegOneTimeExplainChart.series"
-          [chart]="LegOneTimeExplainChart.chart"
-          [plotOptions]="LegOneTimeExplainChart.plotOptions"
-          [noData.price]="LegOneTimeExplainChart.noData"
-          [stroke]="LegOneTimeExplainChart.stroke"
-          [title]="LegOneTimeExplainChart.title"
-          [xaxis]="LegOneTimeExplainChart.xaxis"
-          [yaxis]="LegOneTimeExplainChart.yaxis"
-          [title]="LegOneTimeExplainChart.title"
-          [dataLabels]="LegOneTimeExplainChart.dataLabels"
+          [series]="timeExplainChart.series"
+          [chart]="timeExplainChart.chart"
+          [plotOptions]="timeExplainChart.plotOptions"
+          [noData]="timeExplainChart.noData"
+          [stroke]="timeExplainChart.stroke"
+          [title]="timeExplainChart.title"
+          [xaxis]="timeExplainChart.xaxis"
+          [yaxis]="timeExplainChart.yaxis"
+          [title]="timeExplainChart.title"
+          [dataLabels]="timeExplainChart.dataLabels"
         ></apx-chart>
       </mat-card>
     </div>
-    <div class="col-6">
-      <mat-card style="margin: 5px" *ngIf="LegTwoTimeExplainChart">
-        <apx-chart
-          [series]="LegTwoTimeExplainChart.series"
-          [chart]="LegTwoTimeExplainChart.chart"
-          [plotOptions]="LegTwoTimeExplainChart.plotOptions"
-          [noData.price]="LegTwoTimeExplainChart.noData"
-          [stroke]="LegTwoTimeExplainChart.stroke"
-          [title]="LegTwoTimeExplainChart.title"
-          [xaxis]="LegTwoTimeExplainChart.xaxis"
-          [yaxis]="LegTwoTimeExplainChart.yaxis"
-          [title]="LegTwoTimeExplainChart.title"
-          [dataLabels]="LegTwoTimeExplainChart.dataLabels"
-        ></apx-chart>
-      </mat-card>
-    </div>
+
   </div>
 
   <div class="row">
-    <div class="col-6">
-      <mat-card style="margin: 5px" *ngIf="LegOneProjectionMarketExplainChart">
+    <div class="col">
+      <mat-card style="margin: 5px" *ngIf="projectionMarketExplainChart">
         <apx-chart
-          [series]="LegOneProjectionMarketExplainChart.series"
-          [chart]="LegOneProjectionMarketExplainChart.chart"
-          [plotOptions]="LegOneProjectionMarketExplainChart.plotOptions"
-          [noData.price]="LegOneProjectionMarketExplainChart.noData"
-          [stroke]="LegOneProjectionMarketExplainChart.stroke"
-          [title]="LegOneProjectionMarketExplainChart.title"
-          [xaxis]="LegOneProjectionMarketExplainChart.xaxis"
-          [yaxis]="LegOneProjectionMarketExplainChart.yaxis"
-          [title]="LegOneProjectionMarketExplainChart.title"
-          [dataLabels]="LegOneProjectionMarketExplainChart.dataLabels"
+          [series]="projectionMarketExplainChart.series"
+          [chart]="projectionMarketExplainChart.chart"
+          [plotOptions]="projectionMarketExplainChart.plotOptions"
+          [noData]="projectionMarketExplainChart.noData"
+          [stroke]="projectionMarketExplainChart.stroke"
+          [title]="projectionMarketExplainChart.title"
+          [xaxis]="projectionMarketExplainChart.xaxis"
+          [yaxis]="projectionMarketExplainChart.yaxis"
+          [title]="projectionMarketExplainChart.title"
+          [dataLabels]="projectionMarketExplainChart.dataLabels"
         ></apx-chart>
       </mat-card>
     </div>
-    <div class="col-6">
-      <mat-card style="margin: 5px" *ngIf="LegTwoProjectionMarketExplainChart">
-        <apx-chart
-          [series]="LegTwoProjectionMarketExplainChart.series"
-          [chart]="LegTwoProjectionMarketExplainChart.chart"
-          [plotOptions]="LegTwoProjectionMarketExplainChart.plotOptions"
-          [noData.price]="LegTwoProjectionMarketExplainChart.noData"
-          [stroke]="LegTwoProjectionMarketExplainChart.stroke"
-          [title]="LegTwoProjectionMarketExplainChart.title"
-          [xaxis]="LegTwoProjectionMarketExplainChart.xaxis"
-          [yaxis]="LegTwoProjectionMarketExplainChart.yaxis"
-          [title]="LegTwoProjectionMarketExplainChart.title"
-          [dataLabels]="LegTwoProjectionMarketExplainChart.dataLabels"
-        ></apx-chart>
-      </mat-card>
-    </div>
+
   </div>
 </div>

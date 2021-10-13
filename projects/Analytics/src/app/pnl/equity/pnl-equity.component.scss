@@ -1,15 +1,15 @@
 $color-primary-light: #127480;
 $color-primary-dark: #333f48;
 $color-primary: #658d1b;
-mat-card {
-  background-color: #333f48;
-  color: #658d1b;
+mat-card{
+  color: #127480;
 }
-.kpi-title {
-  font-size: 14px;
-  line-height: 16px;
-  font-family: "Jura", sans-serif;
-  color: white !important;
+.kpi-title{
+  font-size: 16px;
+  font-weight: 500;
+    line-height: 16px;
+    font-family: 'Jura' , sans-serif;
+    color:  #333F48!important;
 }
 .kpi-content {
   box-sizing: border-box;
@@ -33,8 +33,4 @@ mat-card {
 
 .dashboard-container {
   margin-bottom: 30px;
-}
-
-.header-col {
-  border-right: 2px #bdc8d0 solid;
 }
