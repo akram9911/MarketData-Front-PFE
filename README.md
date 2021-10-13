@@ -1,7 +1,8 @@
 <h1 align="center">Platform.PSW</h1>
 
 [![Build Status](https://dev.azure.com/platformwize/Platform.PSW/_apis/build/status/PSW.Angular-CI?branchName=dev.doulfakar)](https://dev.azure.com/platformwize/Platform.PSW/_build/latest?definitionId=7&branchName=dev.doulfakar)
-
+[![Build Status](https://dev.azure.com/platformwize/Platform.PSW/_apis/build/status/PSW.Angular-CI?branchName=dev.doulfakar)](https://dev.azure.com/platformwize/Platform.PSW/_build/latest?definitionId=7&branchName=dev.doulfakar)
+[![Badge Image](https://vsrm.dev.azure.com/platformwize/_apis/public/Release/badge/2970d1a1-de14-4320-ad89-43610d9292b9/1/1)](https://vsrm.dev.azure.com/platformwize/_apis/public/Release/badge/2970d1a1-de14-4320-ad89-43610d9292b9/1/1)
 <p align="center">
     <img src="https://www.cdgcapital.ma/sites/default/files/logo.png" alt="angular-logo" width="580px" height="120px"/>
   <br>
