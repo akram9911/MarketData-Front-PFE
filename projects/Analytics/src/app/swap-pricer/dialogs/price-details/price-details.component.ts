@@ -1,6 +1,7 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { MatTableDataSource } from "@angular/material/table";
+import { ExcelService } from "src/app/core/services/excel.service";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { SwapPricingResults, TenorEnum } from "../../models/swap-pricing.model";
 
@@ -31,7 +32,8 @@ export class PriceDetailsComponent implements OnInit {
 
   constructor(
     public dialogRef: MatDialogRef<PriceDetailsComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private excelService : ExcelService
   ) {}
 
   ngOnInit(): void {
@@ -73,6 +75,20 @@ export class PriceDetailsComponent implements OnInit {
       chart: {
         height: 240,
         type: "bar",
+        toolbar : {
+          show : true,
+          export : {
+            csv: {
+              filename: 'DiscountingCurve',
+              columnDelimiter: ',',
+              headerCategory: 'Pricing Date',
+              headerValue: 'value',
+              dateFormatter(timestamp) {
+                return timestamp
+              }
+            }
+          }
+        }
       },
       series: [{
         name : 'First Leg',
@@ -149,5 +165,11 @@ export class PriceDetailsComponent implements OnInit {
     this.discountingCurveSensiChart.series = [
       ...this.discountingCurveSensiChart.series,
     ];
+  }
+
+  exportData(dataSource : MatTableDataSource<any>, filename :string) : void {
+    if(dataSource.data.length > 0 ){
+      this.excelService.exportAsExcelFile(dataSource.data,filename );
+    }
   }
 }

@@ -70,6 +70,19 @@
     <mat-tab label="First Leg">
       <div class="tab-container">
         <div class="row">
+          <div class="col-12">
+            <button
+            mat-raised-button
+            (click)="exportData(dataSourceFirstLeg, 'FirstLeg')"
+            class="float-right"
+            color="primary"
+          >
+          <mat-icon>file_download</mat-icon>
+            Export
+          </button>
+          </div>
+        </div>
+        <div class="row">
           <div class="col">
             <mat-table
               mat-table
@@ -176,6 +189,19 @@
     </mat-tab>
     <mat-tab label="Second Leg">
       <div class="tab-container">
+        <div class="row">
+          <div class="col-12">
+            <button
+            mat-raised-button
+            (click)="exportData(dataSourceSecondLeg, 'SecondLeg')"
+            class="float-right"
+            color="primary"
+          >
+          <mat-icon>file_download</mat-icon>
+            Export
+          </button>
+          </div>
+        </div>
         <div class="row">
           <div class="col">
             <mat-table

@@ -2,6 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { Title } from "@angular/platform-browser";
 import * as moment from "moment";
+import { format } from "path";
 import { SwapDeal } from "projects/Deals/src/app/swaps/models/swap.model";
 import { SwapDealService } from "projects/Deals/src/app/swaps/services/swap.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
@@ -161,6 +162,19 @@ export class SwapPricerComponent implements OnInit {
             this.showMarkerDialog(seriesIndex);
           },
         },
+        toolbar : {
+          show : true ,
+          export : {
+            csv : {
+              filename : 'DiscountingCurve',
+              columnDelimiter : ',',
+              headerCategory : 'Pricing Date',
+              dateFormatter(timestamp) : string {
+                return new Date(timestamp).toDateString()
+              }
+            }
+          }
+        }
       },
       colors: ["#333F48"],
       series: [],

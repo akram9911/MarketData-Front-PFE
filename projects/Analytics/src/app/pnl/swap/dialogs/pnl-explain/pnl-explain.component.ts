@@ -1,6 +1,9 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { StringNullableChain } from "lodash";
+import { TenorEnum } from "projects/Analytics/src/app/swap-pricer/models/swap-pricing.model";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { TimeSensitivities } from "../../../bond/models/bond-pnl.model";
 
 @Component({
   selector: "app-pnl-explain",
@@ -22,7 +25,7 @@ export class PnlExplainComponent implements OnInit {
     this.fillChartsData();
   }
 
-  initChart(seriesTitle: string): ApexChartOptions {
+  initChart(seriesTitle: string, enumMap): ApexChartOptions {
     return {
       title: {
         text: seriesTitle,
@@ -62,8 +65,9 @@ export class PnlExplainComponent implements OnInit {
         },
       },
       xaxis: {
-       // tickAmount: 10,
-        tickPlacement: "between",
+       tickAmount: 10,
+       tickPlacement  :'on',
+        categories : Object.keys(enumMap).filter(k => isNaN(Number(k)))
       },
       yaxis: {
         labels: {
@@ -77,11 +81,11 @@ export class PnlExplainComponent implements OnInit {
 
   initCharts(): void {
     this.discountingMarketExplainChart = this.initChart(
-      "Discounting Market Explain"
+      "Discounting Market Explain", TenorEnum
     );
-    this.timeExplainChart = this.initChart("Time Explain");
+    this.timeExplainChart = this.initChart("Time Explain", TimeSensitivities);
     this.projectionMarketExplainChart = this.initChart(
-      "Projection Market Explain"
+      "Projection Market Explain", TenorEnum
     );
   }
 
