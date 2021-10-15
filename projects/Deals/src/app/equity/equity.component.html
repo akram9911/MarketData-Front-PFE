@@ -178,7 +178,10 @@
             matSuffix
             [for]="TradeDateFin"
           ></mat-datepicker-toggle>
-          <mat-datepicker #TradeDateFin [startAt]="searchCriteria.TradeDateStart"></mat-datepicker>
+          <mat-datepicker
+            #TradeDateFin
+            [startAt]="searchCriteria.TradeDateStart"
+          ></mat-datepicker>
         </mat-form-field>
       </div>
       <div class="row" *ngIf="advancedSearch">
@@ -211,7 +214,10 @@
             matSuffix
             [for]="SettlementDateFin"
           ></mat-datepicker-toggle>
-          <mat-datepicker #SettlementDateFin [startAt]="searchCriteria.SettlementDateStart"></mat-datepicker>
+          <mat-datepicker
+            #SettlementDateFin
+            [startAt]="searchCriteria.SettlementDateStart"
+          ></mat-datepicker>
         </mat-form-field>
       </div>
       <div class="row">

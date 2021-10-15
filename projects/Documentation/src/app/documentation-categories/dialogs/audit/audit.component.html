@@ -8,7 +8,7 @@
   >
     <ng-container matColumnDef="CategoryAuditId">
       <mat-header-cell *matHeaderCellDef mat-sort-header>
-         CategoryAuditId
+        CategoryAuditId
       </mat-header-cell>
       <mat-cell *matCellDef="let element">
         {{ element.CategoryAuditId }}
@@ -62,7 +62,9 @@
       <mat-header-cell *matHeaderCellDef mat-sort-header>
         User Name
       </mat-header-cell>
-      <mat-cell *matCellDef="let element"> {{ element.LoggedUserName }} </mat-cell>
+      <mat-cell *matCellDef="let element">
+        {{ element.LoggedUserName }}
+      </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="Name">
@@ -106,6 +108,6 @@
     showFirstLastButtons
   ></mat-paginator>
   <div mat-dialog-actions align="end">
-      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
-    </div>
+    <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+  </div>
 </div>

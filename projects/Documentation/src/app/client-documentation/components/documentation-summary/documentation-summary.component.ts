@@ -13,7 +13,10 @@ import {
   DocumentService,
 } from "../../services/document.service";
 import { DocumentDto } from "../../models/document-dto.model";
-import { MatTreeFlattener, MatTreeFlatDataSource } from '@angular/material/tree';
+import {
+  MatTreeFlattener,
+  MatTreeFlatDataSource,
+} from "@angular/material/tree";
 import { Router } from "@angular/router";
 
 /*
@@ -39,27 +42,31 @@ export class DocumentationSummaryComponent implements OnChanges {
   documentsTree: GroupedDocument;
   emptyResults = false;
   previousValue = undefined;
-  constructor(private documentService: DocumentService,
-    private router: Router,) { }
+  constructor(
+    private documentService: DocumentService,
+    private router: Router
+  ) {}
 
   titleClicked(documentId: number): void {
-    this.router.navigate(['documentation/detailsDocument', documentId]);
+    this.router.navigate(["documentation/detailsDocument", documentId]);
     // this.titleClick.emit(documentId);
     // this.documentContentSelected.emit(documentId);
   }
 
   ngOnChanges(change: SimpleChanges) {
     this.previousValue = change.category.previousValue;
-    if (this.previousValue &&
+    if (
+      this.previousValue &&
       this.previousValue != null &&
-      change.category.firstChange) {
+      change.category.firstChange
+    ) {
       this.draftChecked = true;
       if (this.category != null) {
         this.onChangeDraft(this.draftChecked);
       } else {
         this.emptyResults = true;
       }
-    }else if(!change.category.firstChange){
+    } else if (!change.category.firstChange) {
       this.draftChecked = false;
       this.onChangeDraft(this.draftChecked);
     }

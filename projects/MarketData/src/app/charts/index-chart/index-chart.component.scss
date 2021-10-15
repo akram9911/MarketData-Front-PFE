@@ -1,7 +1,5 @@
-
-
-$upward-color: #32EA32;
-$downward-color : #FE3232;
+$upward-color: #32ea32;
+$downward-color: #fe3232;
 
 .index-container {
   position: relative;
@@ -19,24 +17,24 @@ $downward-color : #FE3232;
   border-top: 0;
   padding: 4px 10px;
 }
-.chart-selection{
+.chart-selection {
   display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    height: 22px;
-    width: 22px;
-    margin: 0;
-    text-align: center;
-    border: 1px solid transparent;
-    border-radius: 2px;
-    font-weight: bold;
-    box-sizing: border-box;
+  justify-content: center;
+  align-items: center;
+  height: 22px;
+  width: 22px;
+  margin: 0;
+  text-align: center;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-weight: bold;
+  box-sizing: border-box;
 }
 
-.chart-selection:hover{
+.chart-selection:hover {
   border: 1px solid gray;
 }
 
-#chart{
+#chart {
   width: 100%;
 }

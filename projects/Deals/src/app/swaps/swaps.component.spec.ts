@@ -1,16 +1,15 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
-import { SwapsComponent } from './swaps.component';
+import { SwapsComponent } from "./swaps.component";
 
-describe('SwapsComponent', () => {
+describe("SwapsComponent", () => {
   let component: SwapsComponent;
   let fixture: ComponentFixture<SwapsComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ SwapsComponent ]
-    })
-    .compileComponents();
+      declarations: [SwapsComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('SwapsComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

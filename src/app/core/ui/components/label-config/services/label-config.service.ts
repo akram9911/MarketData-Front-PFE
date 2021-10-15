@@ -7,27 +7,39 @@ import { EnvService } from "src/app/core/services/settings/env.service";
 import { LabelConfigDto } from "../models/label-config-dto.config";
 import { LabelConfig } from "../models/label-config.model";
 
+export const CONFIG_PREFIX = "/Configs"
 @Injectable({
   providedIn: "root",
 })
 export class LabelConfigService extends ApiService<LabelConfig> {
-  constructor(protected env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
   }
 
-  public GetAll(path: string): Observable<LabelConfig[]> {
-    return this.getAnyList(path);
+  setAPIUrl(projectName) : void {
+    this.loadApiUrlDynamically(projectName)
   }
 
-  public Add(path: string, model: LabelConfigDto): Observable<LabelConfig> {
-    return this.post(path, model);
+  public GetAll(): Observable<LabelConfig[]> {
+    return this.getAnyList(CONFIG_PREFIX);
   }
 
-  public Edit(id, path: string, model: LabelConfigDto): Observable<LabelConfig> {
-    return this.put( `${path}/${id}`, model);
+  public Add(model: LabelConfigDto): Observable<LabelConfig> {
+    return this.post(CONFIG_PREFIX, model);
   }
 
-  public Delete(path: string, id: number): Observable<any> {
-    return this.delete(`${path}/${id}`);
+  public Edit(
+    id,
+    model: LabelConfigDto
+  ): Observable<LabelConfig> {
+    return this.put(`${CONFIG_PREFIX}/${id}`, model);
+  }
+
+  public Delete( id: number): Observable<any> {
+    return this.delete(`${CONFIG_PREFIX}/${id}`);
   }
 }

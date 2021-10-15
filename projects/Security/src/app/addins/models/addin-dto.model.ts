@@ -1,4 +1,4 @@
-export class AddinDto{
-  Name : string
-  Version : number
+export class AddinDto {
+  Name: string;
+  Version: number;
 }

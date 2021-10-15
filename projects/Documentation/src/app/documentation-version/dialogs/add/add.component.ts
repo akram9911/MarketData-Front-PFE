@@ -1,19 +1,19 @@
-import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { ServerValidation } from 'projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component';
-import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
-import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { DocumentService } from '../../../client-documentation/services/document.service';
-import { VersionService } from '../../service/version.service';
+import { Component, Inject, OnInit } from "@angular/core";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import { Subject } from "rxjs";
+import { takeUntil } from "rxjs/operators";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { DocumentService } from "../../../client-documentation/services/document.service";
+import { VersionService } from "../../service/version.service";
 import { Document } from "../../../client-documentation/models/document.model";
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSnackBar } from "@angular/material/snack-bar";
 
 @Component({
-  selector: 'app-add',
-  templateUrl: './add.component.html',
-  styleUrls: ['./add.component.scss']
+  selector: "app-add",
+  templateUrl: "./add.component.html",
+  styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
   addForm: FormGroup;
@@ -40,20 +40,23 @@ export class AddComponent implements OnInit {
     });
   }
 
-  onNoClick(){
+  onNoClick() {
     this.dialogRef.close(null);
   }
 
   showNotification(message) {
     this._snackBar.open(message, "Ok", {
-      duration: 3000
+      duration: 3000,
     });
   }
 
   submit(): void {
     this._versionService.Add(this.addForm.value).subscribe(
       (res) => {
-        this.dialogRef.close({status : DialogResponseStatus.Success, message : "Version created !"})
+        this.dialogRef.close({
+          status: DialogResponseStatus.Success,
+          message: "Version created !",
+        });
       },
       (err) => {
         this.errors = err;

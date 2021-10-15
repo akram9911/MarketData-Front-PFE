@@ -4,7 +4,7 @@ export enum CurveTable {
   FUNDING_USD,
   FUNDING_JPY,
   FUNDING_GBP,
-  FUNDING_AED
+  FUNDING_AED,
 }
 
 export const CurveTableMap = new Map<number, string>([
@@ -13,5 +13,5 @@ export const CurveTableMap = new Map<number, string>([
   [CurveTable.FUNDING_USD, "FUNDING_USD"],
   [CurveTable.FUNDING_JPY, "FUNDING_JPY"],
   [CurveTable.FUNDING_GBP, "FUNDING_GBP"],
-  [CurveTable.FUNDING_AED, "FUNDING_AED"]
+  [CurveTable.FUNDING_AED, "FUNDING_AED"],
 ]);

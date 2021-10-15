@@ -14,7 +14,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 @Component({
   selector: "app-audit",
   templateUrl: "./audit.component.html",
-  styleUrls: ["./audit.component.scss"]
+  styleUrls: ["./audit.component.scss"],
 })
 export class AuditComponent implements OnInit {
   displayedColumns: string[] = [];
@@ -45,7 +45,6 @@ export class AuditComponent implements OnInit {
 
   getFundingCurveAuditService() {
     this.displayedColumns = [
-
       "RowVersion",
       "AuditOperation",
       "CreatedOn",
@@ -54,12 +53,12 @@ export class AuditComponent implements OnInit {
       "TradeDate",
       "MaturityDate",
       "Rate",
-      "Operations"
+      "Operations",
     ];
     switch (this.data.currency) {
       case Currency.MAD:
         this._fundingCurveAuditService = this._fcaservicemad;
-        this.displayedColumns  = [
+        this.displayedColumns = [
           "AuditID",
           "ID",
           "RowVersion",
@@ -70,7 +69,7 @@ export class AuditComponent implements OnInit {
           "TradeDate",
           "MaturityDate",
           "Rate",
-          "Operations"
+          "Operations",
         ];
         break;
       case Currency.EUR:
@@ -96,7 +95,7 @@ export class AuditComponent implements OnInit {
   listAudit() {
     this._fundingCurveAuditService
       .GetAudit(this.data.element.ID)
-      .subscribe(data => {
+      .subscribe((data) => {
         this.dataSource = new MatTableDataSource(data);
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
@@ -109,7 +108,7 @@ export class AuditComponent implements OnInit {
         element.ID,
         element["FundingCurve" + this.data.currency + "AuditID"]
       )
-      .subscribe(res => {
+      .subscribe((res) => {
         this.dialogRef.close(1);
       });
   }

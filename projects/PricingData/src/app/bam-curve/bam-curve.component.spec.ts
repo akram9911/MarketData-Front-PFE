@@ -8,7 +8,7 @@ describe("BamCurveComponent", () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [BamCurveComponent]
+      declarations: [BamCurveComponent],
     }).compileComponents();
   }));
 

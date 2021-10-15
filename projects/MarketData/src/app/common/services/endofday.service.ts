@@ -78,7 +78,7 @@ export class EndOfDayService extends ApiService<EndOfDay> {
       params += `&rics[${idx}]=${ric}`;
     });
 
-    return super.getPagedList(Routes.api_endofday_prefix + "AllTime?"+params);
+    return super.getPagedList(Routes.api_endofday_prefix + "AllTime?" + params);
   }
 
   public LastCreatedOn(
@@ -110,7 +110,9 @@ export class EndOfDayService extends ApiService<EndOfDay> {
       params += `&rics[${idx}]=${ric}`;
     });
 
-    return super.getPagedList(Routes.api_endofday_prefix + "LastCreatedOn?"+params);
+    return super.getPagedList(
+      Routes.api_endofday_prefix + "LastCreatedOn?" + params
+    );
   }
 
   public LastCreatedOnByInstrument(
@@ -140,9 +142,6 @@ export class EndOfDayService extends ApiService<EndOfDay> {
       params
     );
   }
-
-
-
 
   /*Download methods */
   public GetEndOfdayByInstrumentDownload(obj: any, filename: string) {

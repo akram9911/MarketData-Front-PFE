@@ -4,7 +4,7 @@ import {
   DayType,
   Frequency,
   OptionStyle,
-  Settlement
+  Settlement,
 } from "../../common/models/common-models.model";
 
 export class BondConvertibilityOptions {

@@ -1,19 +1,24 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { TenorConfig } from "./models/tenorconfig.model";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { TenorConfigService } from "./services/tenorconfig.service";
 import { Title } from "@angular/platform-browser";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
-import * as Titles from "../../../../../src/app/core/common/strings";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
+import * as Titles from "../common/strings";
 import { ActivatedRoute } from "@angular/router";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_DELETED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+  NOTIFICATION_RESTORED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
 import { TenorConfigAuditService } from "./services/audit/tenorconfig-audit.service";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
@@ -25,14 +30,14 @@ import { CurveTableMap } from "../common/enums/curve-table.enum";
   templateUrl: "./tenor-config.component.html",
   styleUrls: ["./tenor-config.component.scss"],
 })
-export class TenorConfigComponent extends BasicCRUDComponent {
+export class TenorConfigComponent extends PswCRUDComponent {
   //Enums Maps
   compoundingMap = CompoundingMap;
   curveTableMap = CurveTableMap;
 
   constructor(
     private _tcService: TenorConfigService,
-    private _tcAuditService :TenorConfigAuditService,
+    private _tcAuditService: TenorConfigAuditService,
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,

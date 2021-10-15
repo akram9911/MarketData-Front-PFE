@@ -1,16 +1,19 @@
+<<<<<<< HEAD
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+=======
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
+>>>>>>> dev.doulfakar
 
-import { ProfilInfoComponent } from './profil-info.component';
+import { ProfilInfoComponent } from "./profil-info.component";
 
-describe('ProfilInfoComponent', () => {
+describe("ProfilInfoComponent", () => {
   let component: ProfilInfoComponent;
   let fixture: ComponentFixture<ProfilInfoComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ ProfilInfoComponent ]
-    })
-    .compileComponents();
+      declarations: [ProfilInfoComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +22,7 @@ describe('ProfilInfoComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

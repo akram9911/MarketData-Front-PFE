@@ -14,21 +14,21 @@ export class EquityDto {
   FormID: number;
   IsDematerialized: boolean;
 
-  IntroductionDate: string
+  IntroductionDate: string;
   InitialFaceValue: number;
   InitialNumberOfShares: number;
-  FirstQuotationDate: string
-  EntitlementDate: string
+  FirstQuotationDate: string;
+  EntitlementDate: string;
 
   Quotation: boolean;
   QuotationModeID: number;
   StockExchangeID: number;
   IsDelisted: boolean;
-  DelistingDate: string
+  DelistingDate: string;
 
   DividendFrequencyID: number;
   CurrentFaceValue: number;
-  CurrentFaceValueDate: string
+  CurrentFaceValueDate: string;
   EquityTermSheet: EquityTermSheet;
 
   public constructor(init?: Partial<EquityDto>) {
@@ -37,31 +37,30 @@ export class EquityDto {
 }
 
 export const EquityDtoDefaultValues = new Map<string, any>([
-  ["Isin",""],
-  ["Ticker",""],
-  ["Description",""],
-  ["AssetClassID","ACTION"],
-  ["EquityClassID",""],
-  ["EquityTypeID",""],
-  ["CurrencyID","MAD"],
-  ["IssuerID",""],
-  ["SectorID",""],
-  ["CentralizingAgentID",""],
-  ["FormID","AU PORTEUR"],
-  ["IsDematerialized",false],
-  ["IntroductionDate",""],
-  ["InitialFaceValue",0],
-  ["InitialNumberOfShares",0],
-  ["FirstQuotationDate",""],
-  ["EntitlementDate",""],
-  ["Quotation",true],
-  ["QuotationModeID",""],
-  ["StockExchangeID","--"],
-  ["IsDelisted",false],
-  ["DelistingDate",""],
-  ["DividendFrequencyID",""],
-  ["CurrentFaceValue",0],
-  ["CurrentFaceValueDate",""],
-  ["EquityTermSheet",""],
-
-])
+  ["Isin", ""],
+  ["Ticker", ""],
+  ["Description", ""],
+  ["AssetClassID", "ACTION"],
+  ["EquityClassID", ""],
+  ["EquityTypeID", ""],
+  ["CurrencyID", "MAD"],
+  ["IssuerID", ""],
+  ["SectorID", ""],
+  ["CentralizingAgentID", ""],
+  ["FormID", "AU PORTEUR"],
+  ["IsDematerialized", false],
+  ["IntroductionDate", ""],
+  ["InitialFaceValue", 0],
+  ["InitialNumberOfShares", 0],
+  ["FirstQuotationDate", ""],
+  ["EntitlementDate", ""],
+  ["Quotation", true],
+  ["QuotationModeID", ""],
+  ["StockExchangeID", "--"],
+  ["IsDelisted", false],
+  ["DelistingDate", ""],
+  ["DividendFrequencyID", ""],
+  ["CurrentFaceValue", 0],
+  ["CurrentFaceValueDate", ""],
+  ["EquityTermSheet", ""],
+]);

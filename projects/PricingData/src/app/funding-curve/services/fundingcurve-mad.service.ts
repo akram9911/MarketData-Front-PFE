@@ -5,7 +5,7 @@ import { HttpClient, HttpResponse } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { DatePipe } from "@angular/common";
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../helpers/routes";
+import * as Routes from "../../common/routes";
 import { environment } from "src/environments/environment";
 import { FundingCurveSearchCriteria } from "../models/search/fundingcurve-search-criteria.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
@@ -15,7 +15,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
 })
 export class FundingCurveMADService extends ApiService<FundingCurveMAD> {
   constructor(
-    private env: EnvService,
+    protected env: EnvService,
     protected http: HttpClient,
     protected datePipe: DatePipe
   ) {
@@ -69,24 +69,22 @@ export class FundingCurveMADService extends ApiService<FundingCurveMAD> {
       Routes.api_fundingCurveMAD_prefix +
         CommonRoutes.api_search_suffix +
         "?tradeDateStart=" +
-       ( this.datePipe.transform(
+        (this.datePipe.transform(
           criteria.tradeDateStart,
           this._shortDateFormat
-        ) ||
-        "") +
-          "&tradeDateEnd=" +
-          ((criteria.tradeDateEnd != null
-            ? this.datePipe.transform(
-                criteria.tradeDateEnd,
-                this._shortDateFormat
-              )
-            : this.datePipe.transform(
-                criteria.tradeDateStart,
-                this._shortDateFormat
-              )) ||
-        "" )+
-          (criteria.pageNo != null ? "&pageNo=" + criteria.pageNo : "") +
-          (criteria.pageSize != null ? "&pageSize=" + criteria.pageSize : "")
+        ) || "") +
+        "&tradeDateEnd=" +
+        ((criteria.tradeDateEnd != null
+          ? this.datePipe.transform(
+              criteria.tradeDateEnd,
+              this._shortDateFormat
+            )
+          : this.datePipe.transform(
+              criteria.tradeDateStart,
+              this._shortDateFormat
+            )) || "") +
+        (criteria.pageNo != null ? "&pageNo=" + criteria.pageNo : "") +
+        (criteria.pageSize != null ? "&pageSize=" + criteria.pageSize : "")
     );
   }
 }

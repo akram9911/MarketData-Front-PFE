@@ -1,7 +1,7 @@
-import { StringMapWithRename } from '@angular/compiler/src/compiler_facade_interface';
+import { StringMapWithRename } from "@angular/compiler/src/compiler_facade_interface";
 
-export class BondPricingSearchCriteria{
-  isin : string;
+export class BondPricingSearchCriteria {
+  isin: string;
   pricingDate: string;
   curveType: BondPricerCurveType;
 
@@ -9,16 +9,14 @@ export class BondPricingSearchCriteria{
   pricingDateEnd: string;
 
   yieldToMaturity: number;
-
 }
 
-export enum BondPricerCurveType{
+export enum BondPricerCurveType {
   TenorCurve,
-  TransactionCurve
+  TransactionCurve,
 }
-
 
 export const BondPricerCurveTypeMap = new Map<number, string>([
-    [BondPricerCurveType.TenorCurve, "Tenor Curve"],
-    [BondPricerCurveType.TransactionCurve, "Transaction Curve"],
-  ]);
+  [BondPricerCurveType.TenorCurve, "Tenor Curve"],
+  [BondPricerCurveType.TransactionCurve, "Transaction Curve"],
+]);

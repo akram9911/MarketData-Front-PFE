@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
 import * as moment from "moment";
 import { DefaultValueAudit } from "../../models/audit/default-value-audit.model";
 import { DefaultValueAuditService } from "../../services/audit/default-value-audit.service";
@@ -10,7 +10,7 @@ import { DefaultValueAuditService } from "../../services/audit/default-value-aud
 @Component({
   selector: "app-audit",
   templateUrl: "./audit.component.html",
-  styleUrls: ["./audit.component.scss"]
+  styleUrls: ["./audit.component.scss"],
 })
 export class AuditComponent implements OnInit {
   columnsToBeDisplayed = [
@@ -24,7 +24,7 @@ export class AuditComponent implements OnInit {
     "Tables",
     "Navfields",
     "DefaultValue",
-    "Operations"
+    "Operations",
   ];
   dataSource: MatTableDataSource<DefaultValueAudit>;
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
@@ -42,12 +42,12 @@ export class AuditComponent implements OnInit {
 
   listAudit() {
     this._defaultValueAuditService.GetAudit(this.data.ID).subscribe(
-      res => {
+      (res) => {
         this.dataSource = new MatTableDataSource(res);
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
       },
-      err => {
+      (err) => {
         this.dataSource = new MatTableDataSource([]);
       }
     );
@@ -57,10 +57,10 @@ export class AuditComponent implements OnInit {
     this._defaultValueAuditService
       .Restore(this.data.ID, element.DefaultValuesConfigurationAuditID)
       .subscribe(
-        res => {
+        (res) => {
           this.dialogRef.close(1);
         },
-        err => {
+        (err) => {
           this.dialogRef.close(-1);
         }
       );

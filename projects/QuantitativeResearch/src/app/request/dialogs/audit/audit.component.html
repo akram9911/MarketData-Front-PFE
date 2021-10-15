@@ -1,183 +1,189 @@
 <h1 mat-dialog-title>Audit Request</h1>
 
 <div class="container-fluid" mat-dialog-content>
-        <mat-table
-          mat-table
-          [dataSource]="dataSource"
-          class="ptf_table_hover"
-          matSort
+  <mat-table
+    mat-table
+    [dataSource]="dataSource"
+    class="ptf_table_hover"
+    matSort
+  >
+    <ng-container matColumnDef="RequestAuditID">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Request Audit ID
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        {{ element?.RequestAuditID || "-" }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="ID">
+      <mat-header-cell *matHeaderCellDef mat-sort-header> ID </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{ element?.ID || "-" }} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="RowVersion">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Row Version
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        {{ element?.RowVersion || "-" }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="CreatedOn">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Created On
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        {{ element?.CreatedOn | date: "dd/MM/yyyy HH:mm:ss" }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="CreatedDate">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Created Date
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        {{ element?.CreatedDate | date: "dd/MM/yyyy HH:mm:ss" }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="AuditOperation">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Audit Operation
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        {{ element?.AuditOperation || "-" }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="UserName">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        User Name
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        {{ element?.UserName || "-" }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="Title">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Title
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element?.Title || "-" }}</mat-cell
+      >
+    </ng-container>
+    <ng-container matColumnDef="Subject">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Description
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element" style="display: inline">
+        {{ minifyString(element?.Subject) || "-" }}
+        <a
+          class="see-more"
+          placement="bottom"
+          [ngbPopover]="subject"
+          popoverTitle="Subject"
+          *ngIf="element?.Subject.length > 10"
         >
-      <ng-container matColumnDef="RequestAuditID">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Request Audit ID
-        </mat-header-cell>
-        <mat-cell *matCellDef="let element">
-          {{ element?.RequestAuditID || "-" }}
-        </mat-cell>
-      </ng-container>
+          see more
+        </a>
+        <ng-template #subject>
+          <div [innerHTML]="escapeBreakline(element?.Subject)"></div>
+        </ng-template>
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="EmergencyLevelID">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        EmergencyLevelID
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element?.EmergencyLevelID || "-" }}</mat-cell
+      >
+    </ng-container>
+    <ng-container matColumnDef="DirectionID">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Direction
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element?.Direction || "-" }}
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="RequestTypeID">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        RequestTypeID
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element?.RequestTypeID || "-" }}
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="AgentID">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        AgentID
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element?.AgentID || "-" }}
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="ProjectID">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        ProjectID
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element?.ProjectID || "-" }}</mat-cell
+      >
+    </ng-container>
+    <ng-container matColumnDef="StatusID">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        StatusID
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element?.StatusID || "-" }}</mat-cell
+      >
+    </ng-container>
+    <ng-container matColumnDef="QuantitativeResearchTypeID">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        QuantitativeResearchTypeID
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element?.QuantitativeResearchTypeID || "-" }}</mat-cell
+      >
+    </ng-container>
+    <ng-container matColumnDef="ProjectTypeID">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        ProjectTypeID
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element?.ProjectTypeID || "-" }}
+      </mat-cell>
+    </ng-container>
 
-      <ng-container matColumnDef="ID">
-        <mat-header-cell *matHeaderCellDef mat-sort-header> ID </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{ element?.ID || "-" }} </mat-cell>
-      </ng-container>
-
-      <ng-container matColumnDef="RowVersion">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Row Version
-        </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{ element?.RowVersion || "-" }} </mat-cell>
-      </ng-container>
-
-      <ng-container matColumnDef="CreatedOn">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Created On
-        </mat-header-cell>
-        <mat-cell *matCellDef="let element">
-          {{ element?.CreatedOn | date: "dd/MM/yyyy HH:mm:ss" }}
-        </mat-cell>
-      </ng-container>
-
-      <ng-container matColumnDef="CreatedDate">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Created Date
-        </mat-header-cell>
-        <mat-cell *matCellDef="let element">
-          {{ element?.CreatedDate | date: "dd/MM/yyyy HH:mm:ss" }}
-        </mat-cell>
-      </ng-container>
-
-      <ng-container matColumnDef="AuditOperation">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Audit Operation
-        </mat-header-cell>
-        <mat-cell *matCellDef="let element">
-          {{ element?.AuditOperation || "-" }}
-        </mat-cell>
-      </ng-container>
-
-      <ng-container matColumnDef="UserName">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          User Name
-        </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{ element?.UserName || "-" }} </mat-cell>
-      </ng-container>
-
-      <ng-container matColumnDef="Title">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Title
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element?.Title || "-" }}</mat-cell
-        >
-      </ng-container>
-        <ng-container matColumnDef="Subject">
-          <mat-header-cell *matHeaderCellDef mat-sort-header>
-            Description
-          </mat-header-cell>
-          <mat-cell mat-cell *matCellDef="let element" style="display: inline;">
-            {{ minifyString(element?.Subject) || "-" }}
-            <a
-            class="see-more"
-              placement="bottom"
-              [ngbPopover]="subject"
-              popoverTitle="Subject"
-              *ngIf="element?.Subject.length > 10"
-            >
-              see more
-          </a>
-            <ng-template #subject>
-              <div [innerHTML]="escapeBreakline(element?.Subject)"></div>
-          </ng-template>
-          </mat-cell>
-        </ng-container>
-        <ng-container matColumnDef="EmergencyLevelID">
-            <mat-header-cell *matHeaderCellDef mat-sort-header>
-                EmergencyLevelID
-            </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element">
-              {{ element?.EmergencyLevelID || "-" }}</mat-cell
-            >
-          </ng-container>
-          <ng-container matColumnDef="DirectionID">
-              <mat-header-cell *matHeaderCellDef mat-sort-header>
-                  Direction
-              </mat-header-cell>
-              <mat-cell mat-cell *matCellDef="let element">
-                {{ element?.Direction || "-" }}
-                </mat-cell>
-            </ng-container>
-            <ng-container matColumnDef="RequestTypeID">
-                <mat-header-cell *matHeaderCellDef mat-sort-header>
-                    RequestTypeID
-                </mat-header-cell>
-                <mat-cell mat-cell *matCellDef="let element">
-                  {{ element?.RequestTypeID || "-" }}
-                  </mat-cell>
-              </ng-container>
-              <ng-container matColumnDef="AgentID">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header>
-                      AgentID
-                  </mat-header-cell>
-                  <mat-cell mat-cell *matCellDef="let element">
-                    {{ element?.AgentID || "-"}}
-                  </mat-cell>
-                </ng-container>
-                <ng-container matColumnDef="ProjectID">
-                    <mat-header-cell *matHeaderCellDef mat-sort-header>
-                        ProjectID
-                    </mat-header-cell>
-                    <mat-cell mat-cell *matCellDef="let element">
-                      {{ element?.ProjectID || "-"}}</mat-cell
-                    >
-                  </ng-container>
-                  <ng-container matColumnDef="StatusID">
-                      <mat-header-cell *matHeaderCellDef mat-sort-header>
-                          StatusID
-                      </mat-header-cell>
-                      <mat-cell mat-cell *matCellDef="let element">
-                        {{ element?.StatusID || "-"}}</mat-cell
-                      >
-                    </ng-container>
-                    <ng-container matColumnDef="QuantitativeResearchTypeID">
-                        <mat-header-cell *matHeaderCellDef mat-sort-header>
-                          QuantitativeResearchTypeID
-                        </mat-header-cell>
-                        <mat-cell mat-cell *matCellDef="let element">
-                          {{ element?.QuantitativeResearchTypeID || "-"}}</mat-cell
-                        >
-                      </ng-container>
-                      <ng-container matColumnDef="ProjectTypeID">
-                          <mat-header-cell *matHeaderCellDef mat-sort-header>
-                            ProjectTypeID
-                          </mat-header-cell>
-                          <mat-cell mat-cell *matCellDef="let element">
-                            {{ element?.ProjectTypeID || "-" }}
-                            </mat-cell>
-                        </ng-container>
-
-      <ng-container matColumnDef="Operations" >
-        <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
-        <mat-cell *matCellDef="let element">
-          <button matTooltip="Restore"
+    <ng-container matColumnDef="Operations">
+      <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        <button
+          matTooltip="Restore"
           mat-icon-button
           *ngIf="claimsData.Value === 'Admin'"
-          (click)="Restore(element)">
-            <mat-icon>restore</mat-icon>
-          </button>
-        </mat-cell>
-      </ng-container>
+          (click)="Restore(element)"
+        >
+          <mat-icon>restore</mat-icon>
+        </button>
+      </mat-cell>
+    </ng-container>
 
-          <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-          <mat-row
-            *matRowDef="let row; columns: displayedColumns"
-            class="hover-element-row"
-          >
-          </mat-row>
-        </mat-table>
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row
+      *matRowDef="let row; columns: displayedColumns"
+      class="hover-element-row"
+    >
+    </mat-row>
+  </mat-table>
 
-        <mat-paginator
-          [pageSizeOptions]="[5, 10, 25, 100]"
-          [pageSize]="10"
-          showFirstLastButtons
-        ></mat-paginator>
-      </div>
+  <mat-paginator
+    [pageSizeOptions]="[5, 10, 25, 100]"
+    [pageSize]="10"
+    showFirstLastButtons
+  ></mat-paginator>
+</div>

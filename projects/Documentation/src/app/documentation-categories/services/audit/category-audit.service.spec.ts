@@ -1,11 +1,11 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { CategoryAuditService } from './category-audit.service';
+import { CategoryAuditService } from "./category-audit.service";
 
-describe('CategoryAuditService', () => {
+describe("CategoryAuditService", () => {
   beforeEach(() => TestBed.configureTestingModule({}));
 
-  it('should be created', () => {
+  it("should be created", () => {
     const service: CategoryAuditService = TestBed.get(CategoryAuditService);
     expect(service).toBeTruthy();
   });

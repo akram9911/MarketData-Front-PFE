@@ -1,9 +1,9 @@
 <div>
   <mat-progress-bar
-  mode="indeterminate"
-  color="primary"
-  *ngIf="isLoadingResults"
-></mat-progress-bar>
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
   <mat-toolbar class="head-banner-controls">
     <h3>{{ title }}</h3>
     <span class="spacer"></span>
@@ -11,12 +11,7 @@
   <div class="head-banner"></div>
 
   <div class="actions-banner">
-    <button
-      mat-fab
-      class="add-button"
-      matTooltip="Export"
-    >
-
+    <button mat-fab class="add-button" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
@@ -87,8 +82,9 @@
         </mat-cell>
       </ng-container>
 
-
-      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
 
       <mat-row
         *matRowDef="let row; columns: displayedColumns"
@@ -103,7 +99,5 @@
         <h3>No records</h3>
       </div>
     </ng-container>
-
   </div>
-
 </div>

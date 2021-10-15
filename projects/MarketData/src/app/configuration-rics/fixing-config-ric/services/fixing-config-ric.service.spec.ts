@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { FixingConfigRicService } from './fixing-config-ric.service';
+import { FixingConfigRicService } from "./fixing-config-ric.service";
 
-describe('FixingConfigRicService', () => {
+describe("FixingConfigRicService", () => {
   let service: FixingConfigRicService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('FixingConfigRicService', () => {
     service = TestBed.inject(FixingConfigRicService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

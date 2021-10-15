@@ -1,16 +1,16 @@
-import { IModel } from 'src/app/core/models/model';
+import { IModel } from "src/app/core/models/model";
 
-export class BasicModel implements IModel{
+export class BasicModel implements IModel {
   ID: number;
   RowVersion: number;
-  CreatedOn: Date
+  CreatedOn: Date;
   ShortName: string;
 }
 
 export class Currency extends BasicModel {}
 
 export class TenorDescription extends BasicModel {
-  Order : number;
+  Order: number;
 }
 
 export class IndexDescription extends BasicModel {}

@@ -149,7 +149,9 @@
             matSuffix
             [for]="EndRecordDate"
           ></mat-datepicker-toggle>
-          <mat-datepicker #EndRecordDate [startAt]="searchCriteria.StartRecordDate"
+          <mat-datepicker
+            #EndRecordDate
+            [startAt]="searchCriteria.StartRecordDate"
           ></mat-datepicker>
         </mat-form-field>
       </div>
@@ -183,7 +185,10 @@
             matSuffix
             [for]="EndExDate"
           ></mat-datepicker-toggle>
-          <mat-datepicker #EndExDate [startAt]="searchCriteria.StartExDate"></mat-datepicker>
+          <mat-datepicker
+            #EndExDate
+            [startAt]="searchCriteria.StartExDate"
+          ></mat-datepicker>
         </mat-form-field>
       </div>
       <div class="row">
@@ -216,7 +221,10 @@
             matSuffix
             [for]="EndPaymentDate"
           ></mat-datepicker-toggle>
-          <mat-datepicker #EndPaymentDate [startAt]="searchCriteria.StartPaymentDate"></mat-datepicker>
+          <mat-datepicker
+            #EndPaymentDate
+            [startAt]="searchCriteria.StartPaymentDate"
+          ></mat-datepicker>
         </mat-form-field>
       </div>
       <div class="row">

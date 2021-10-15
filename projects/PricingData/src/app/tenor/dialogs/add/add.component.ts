@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { TenorService } from "../../services/tenor.service";
 import { Tenor } from "../../models/tenor.model";
 import { TenorUnit } from "../../../common/enums/tenor-units.enum";
@@ -40,7 +40,7 @@ export class AddComponent implements OnInit {
         } as DialogResponse);
       },
       (err) => {
-        this.errors = err
+        this.errors = err;
       }
     );
   }

@@ -1,7 +1,22 @@
 import { DatePipe } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { BrokerService, ClearingModeService, CorrespondantService, CounterPartyService, CurrenciesService, DealStatusService, DealTypeService, FloatingRateService, FolderService, InputModeService, LegTypeService, PurposeService, SellerService, UserService } from "../../common/basic.service";
+import {
+  BrokerService,
+  ClearingModeService,
+  CorrespondantService,
+  CounterPartyService,
+  CurrenciesService,
+  DealStatusService,
+  DealTypeService,
+  FloatingRateService,
+  FolderService,
+  InputModeService,
+  LegTypeService,
+  PurposeService,
+  SellerService,
+  UserService,
+} from "../../common/basic.service";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
 export enum BasicTypes {
@@ -42,7 +57,11 @@ export const BasicTypesMap = new Map<number, string>([
   providedIn: "root",
 })
 export class BasicFactoryService {
-  constructor(protected env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {}
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {}
 
   Get(t: BasicTypes) {
     switch (t) {

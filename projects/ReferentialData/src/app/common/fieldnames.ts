@@ -114,19 +114,35 @@ export const BONDCASHFLOW_FIELDNAMES = [
   {
     Label: "Cashflow",
     Fields: [
-      { FieldName: "Bond.Isin", Label: "Isin" , IsChecked: true},
-      { FieldName: "ID", Label: "ID" , IsChecked: true},
+      { FieldName: "Bond.Isin", Label: "Isin", IsChecked: true },
+      { FieldName: "ID", Label: "ID", IsChecked: true },
       { FieldName: "RowVersion", Label: "RowVersion" },
       { FieldName: "CreatedOn", Label: "CreatedOn" },
-      { FieldName: "RemainingNominal", Label: "RemainingNominal", IsChecked: true },
-      { FieldName: "ReimbursedNominal", Label: "ReimbursedNominal" , IsChecked: true},
+      {
+        FieldName: "RemainingNominal",
+        Label: "RemainingNominal",
+        IsChecked: true,
+      },
+      {
+        FieldName: "ReimbursedNominal",
+        Label: "ReimbursedNominal",
+        IsChecked: true,
+      },
       { FieldName: "FixStart", Label: "FixStart" },
       { FieldName: "FixEnd", Label: "FixEnd" },
-      { FieldName: "IndexationRate.ShortName", Label: "IndexationRate", IsChecked: true },
+      {
+        FieldName: "IndexationRate.ShortName",
+        Label: "IndexationRate",
+        IsChecked: true,
+      },
       { FieldName: "Floor", Label: "Floor", IsChecked: true },
       { FieldName: "Cap", Label: "Cap", IsChecked: true },
       { FieldName: "AdditiveMargin", Label: "AdditiveMargin", IsChecked: true },
-      { FieldName: "MultiplicativeMargin", Label: "MultiplicativeMargin", IsChecked: true },
+      {
+        FieldName: "MultiplicativeMargin",
+        Label: "MultiplicativeMargin",
+        IsChecked: true,
+      },
       { FieldName: "PeriodStart", Label: "PeriodStart" },
       { FieldName: "PeriodEnd", Label: "PeriodEnd" },
       { FieldName: "EffectiveRate", Label: "EffectiveRate" },
@@ -145,7 +161,7 @@ export const BONDCONVERTIBILITYOPTIONS_FIELDNAMES = [
   {
     Label: "Convertibility Options",
     Fields: [
-      { FieldName: "Bond.Isin", Label: "Isin" , IsChecked: true},
+      { FieldName: "Bond.Isin", Label: "Isin", IsChecked: true },
       { FieldName: "ID", Label: "ID", IsChecked: true },
       { FieldName: "RowVersion", Label: "RowVersion" },
       { FieldName: "CreatedOn", Label: "CreatedOn" },
@@ -153,20 +169,42 @@ export const BONDCONVERTIBILITYOPTIONS_FIELDNAMES = [
       { FieldName: "EndDate", Label: "EndDate" },
       {
         FieldName: "ConvertedSecurityAssetClass.ShortName",
-        Label: "ConvertedSecurityAssetClass", IsChecked: true
+        Label: "ConvertedSecurityAssetClass",
+        IsChecked: true,
       },
-      { FieldName: "ConvertedSecurityIsin", Label: "ConvertedSecurityIsin" , IsChecked: true},
-      { FieldName: "ConversionRatio", Label: "ConversionRatio", IsChecked: true },
+      {
+        FieldName: "ConvertedSecurityIsin",
+        Label: "ConvertedSecurityIsin",
+        IsChecked: true,
+      },
+      {
+        FieldName: "ConversionRatio",
+        Label: "ConversionRatio",
+        IsChecked: true,
+      },
       {
         FieldName: "ConversionFrequency.ShortName",
-        Label: "ConversionFrequency",IsChecked: true
+        Label: "ConversionFrequency",
+        IsChecked: true,
       },
-      { FieldName: "DateRolling.ShortName", Label: "DateRolling" , IsChecked: true},
+      {
+        FieldName: "DateRolling.ShortName",
+        Label: "DateRolling",
+        IsChecked: true,
+      },
       { FieldName: "ConversionType.ShortName", Label: "ConversionType" },
       { FieldName: "Settlement.ShortName", Label: "Settlement" },
-      { FieldName: "NotificationPeriod", Label: "NotificationPeriod", IsChecked: true },
-      { FieldName: "AccruedOnConversion", Label: "AccruedOnConversion", IsChecked: true },
-      { FieldName: "DayType.ShortName", Label: "DayType" , IsChecked: true},
+      {
+        FieldName: "NotificationPeriod",
+        Label: "NotificationPeriod",
+        IsChecked: true,
+      },
+      {
+        FieldName: "AccruedOnConversion",
+        Label: "AccruedOnConversion",
+        IsChecked: true,
+      },
+      { FieldName: "DayType.ShortName", Label: "DayType", IsChecked: true },
       { FieldName: "BondID", Label: "BondID", IsChecked: true },
     ],
   },
@@ -176,15 +214,23 @@ export const BONDEUROPEANOPTIONS_FIELDNAMES = [
   {
     Label: "European Options",
     Fields: [
-      { FieldName: "Bond.Isin", Label: "Isin" , IsChecked: true},
-      { FieldName: "ID", Label: "ID" , IsChecked: true},
+      { FieldName: "Bond.Isin", Label: "Isin", IsChecked: true },
+      { FieldName: "ID", Label: "ID", IsChecked: true },
       { FieldName: "RowVersion", Label: "RowVersion" },
       { FieldName: "CreatedOn", Label: "CreatedOn" },
       { FieldName: "StartDate", Label: "StartDate", IsChecked: true },
-      { FieldName: "EndDate", Label: "EndDate" , IsChecked: true},
+      { FieldName: "EndDate", Label: "EndDate", IsChecked: true },
       { FieldName: "Strike", Label: "Strike", IsChecked: true },
-      { FieldName: "OptionFrequency.ShortName", Label: "OptionFrequency", IsChecked: true },
-      { FieldName: "DateRolling.ShortName", Label: "DateRolling" , IsChecked: true},
+      {
+        FieldName: "OptionFrequency.ShortName",
+        Label: "OptionFrequency",
+        IsChecked: true,
+      },
+      {
+        FieldName: "DateRolling.ShortName",
+        Label: "DateRolling",
+        IsChecked: true,
+      },
       { FieldName: "OptionStyle.ShortName", Label: "OptionStyle" },
       { FieldName: "OptionType", Label: "OptionType", IsChecked: true },
       { FieldName: "DayType.ShortName", Label: "DayType" },
@@ -198,7 +244,7 @@ export const EQUITY_FIELDNAMES = [
   {
     Label: "Général",
     Fields: [
-      { FieldName: "ID", Label: "ID" , IsChecked: true},
+      { FieldName: "ID", Label: "ID", IsChecked: true },
       { FieldName: "RowVersion", Label: "RowVersion" },
       { FieldName: "CreatedOn", Label: "CreatedOn" },
       { FieldName: "Isin", Label: "Isin", IsChecked: true },

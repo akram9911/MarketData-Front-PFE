@@ -1,27 +1,29 @@
-import { Component, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatTableDataSource } from '@angular/material/table';
-import { Title } from '@angular/platform-browser';
-import { ActivatedRoute } from '@angular/router';
-import { ExcelService } from 'src/app/core/services/excel.service';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
-import { DeleteComponent } from 'src/app/core/ui/components/crud/delete/delete.component';
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_EDITED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
-import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { AddComponent } from './dialogs/add/add.component';
-import { DetailsComponent } from './dialogs/details/details.component';
-import { EditComponent } from './dialogs/edit/edit.component';
-import { DeploymentEnvironmentService } from './services/deployment-environment.service';
+import { Component, OnInit } from "@angular/core";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatTableDataSource } from "@angular/material/table";
+import { Title } from "@angular/platform-browser";
+import { ActivatedRoute } from "@angular/router";
+import { ExcelService } from "src/app/core/services/excel.service";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { AddComponent } from "./dialogs/add/add.component";
+import { DetailsComponent } from "./dialogs/details/details.component";
+import { EditComponent } from "./dialogs/edit/edit.component";
+import { DeploymentEnvironmentService } from "./services/deployment-environment.service";
 
 @Component({
-  selector: 'app-deployment-environment',
-  templateUrl: './deployment-environment.component.html',
-  styleUrls: ['./deployment-environment.component.scss']
+  selector: "app-deployment-environment",
+  templateUrl: "./deployment-environment.component.html",
+  styleUrls: ["./deployment-environment.component.scss"],
 })
-export class DeploymentEnvironmentComponent extends BasicCRUDComponent{
-
+export class DeploymentEnvironmentComponent extends PswCRUDComponent {
   constructor(
     private depService: DeploymentEnvironmentService,
     private dialog: MatDialog,
@@ -33,11 +35,7 @@ export class DeploymentEnvironmentComponent extends BasicCRUDComponent{
   ) {
     super(dialog, _sss, _title, snackbarService, route);
     this.title = "Deployment Environments";
-    this.displayedColumns = this.columns = [
-      "Name",
-      "ShortName",
-      "Operations",
-    ];
+    this.displayedColumns = this.columns = ["Name", "ShortName", "Operations"];
     this.IsPagedComponent = false;
   }
 
@@ -61,11 +59,9 @@ export class DeploymentEnvironmentComponent extends BasicCRUDComponent{
     );
   }
 
-  Export() {
+  Export() {}
 
-  }
-
-  Add(){
+  Add() {
     super.Dialog(
       {},
       AddComponent,
@@ -83,16 +79,10 @@ export class DeploymentEnvironmentComponent extends BasicCRUDComponent{
   }
 
   Details(model) {
-    super.Dialog(
-      model,
-      DetailsComponent,
-      (result) => {
-      },
-      "60%"
-    );
+    super.Dialog(model, DetailsComponent, (result) => {}, "60%");
   }
 
-  Edit(model){
+  Edit(model) {
     super.Dialog(
       model,
       EditComponent,
@@ -109,11 +99,11 @@ export class DeploymentEnvironmentComponent extends BasicCRUDComponent{
     );
   }
 
-  Delete(model){
+  Delete(model) {
     super.Dialog(
       {
-        id : model.Id,
-        service : this.depService
+        id: model.Id,
+        service: this.depService,
       },
       DeleteComponent,
       (result) => {
@@ -128,6 +118,4 @@ export class DeploymentEnvironmentComponent extends BasicCRUDComponent{
       "40%"
     );
   }
-
-
 }

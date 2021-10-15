@@ -1,10 +1,6 @@
 <h1 mat-dialog-title>Add Corporate Action</h1>
 <div class="container-fluid" mat-dialog-content>
-  <form
-    class="mat-dialog-content "
-    (ngSubmit)="submit()"
-    [formGroup]="_addForm"
-  >
+  <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="_addForm">
     <mat-horizontal-stepper #stepper>
       <mat-step [stepControl]="_addForm['controls'].general" errorMessage="">
         <div formGroupName="general">
@@ -17,7 +13,9 @@
                 <mat-select
                   formControlName="SwiftCodeID"
                   [required]="
-                    _generalGroup.get('SwiftCodeID').validator(emptyControl)['required']
+                    _generalGroup.get('SwiftCodeID').validator(emptyControl)[
+                      'required'
+                    ]
                   "
                 >
                   <mat-option *ngFor="let sc of swiftCodes" [value]="sc.ID">
@@ -225,7 +223,9 @@
                   (focus)="ExDate.open()"
                   placeholder="Ex Date"
                   formControlName="ExDate"
-                  [required]="_datesGroup.get('ExDate').validator(emptyControl)?.required"
+                  [required]="
+                    _datesGroup.get('ExDate').validator(emptyControl)?.required
+                  "
                 />
                 <mat-datepicker-toggle
                   matSuffix
@@ -283,9 +283,8 @@
                   placeholder="Ex Date"
                   formControlName="OptionPeriodStart"
                   [required]="
-                    _datesGroup
-                      .get('OptionPeriodStart')
-                      .validator(emptyControl)?.required
+                    _datesGroup.get('OptionPeriodStart').validator(emptyControl)
+                      ?.required
                   "
                 />
                 <mat-datepicker-toggle
@@ -319,9 +318,8 @@
                   placeholder="Ex Date"
                   formControlName="OptionPeriodEnd"
                   [required]="
-                    _datesGroup
-                      .get('OptionPeriodEnd')
-                      .validator(emptyControl)?.required
+                    _datesGroup.get('OptionPeriodEnd').validator(emptyControl)
+                      ?.required
                   "
                 />
                 <mat-datepicker-toggle
@@ -352,9 +350,8 @@
                   placeholder="Ex Date"
                   formControlName="LastTradingDate"
                   [required]="
-                    _datesGroup
-                      .get('LastTradingDate')
-                      .validator(emptyControl)?.required
+                    _datesGroup.get('LastTradingDate').validator(emptyControl)
+                      ?.required
                   "
                 />
                 <mat-datepicker-toggle
@@ -421,7 +418,8 @@
                   type="number"
                   formControlName="ParityIn"
                   [required]="
-                    _priceGroup.get('ParityIn').validator(emptyControl)?.required
+                    _priceGroup.get('ParityIn').validator(emptyControl)
+                      ?.required
                   "
                 />
                 <mat-error
@@ -545,10 +543,17 @@
         <div class="bd-callout bd-callout-warning">
           <ul class="list-group">
             <li class="list-group-item">
-              ISIN : {{ _generalGroup.controls["UnderlyingSecurityIsin"]?.value }}
+              ISIN :
+              {{ _generalGroup.controls["UnderlyingSecurityIsin"]?.value }}
             </li>
             <li class="list-group-item">
-              Swift Code : {{ getLabelFromArray(_generalGroup.controls["SwiftCodeID"].value,swiftCodes)?.ShortName }}
+              Swift Code :
+              {{
+                getLabelFromArray(
+                  _generalGroup.controls["SwiftCodeID"].value,
+                  swiftCodes
+                )?.ShortName
+              }}
             </li>
             <li class="list-group-item">
               Devise :

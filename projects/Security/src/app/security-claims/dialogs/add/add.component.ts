@@ -1,19 +1,19 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import {
   ClaimProjectService,
   ClaimAreaService,
-  ClaimOperationService
+  ClaimOperationService,
 } from "../../../claims/services/claim.service";
 import {
   ClaimOperation,
   ClaimProject,
-  ClaimArea
+  ClaimArea,
 } from "../../../claims/models/claim.model";
 import { forkJoin, Observable } from "rxjs";
 import {
   SecurityClaim,
-  SecurityClaimDto
+  SecurityClaimDto,
 } from "../../models/security-claim.model";
 import { SecurityClaimDataService } from "../../services/security-claim-data.service";
 import { SecurityClaimService } from "../../services/security-claim.service";
@@ -22,7 +22,7 @@ import { SecurityClaimData } from "../../models/security-claim-data.model";
 @Component({
   selector: "app-add",
   templateUrl: "./add.component.html",
-  styleUrls: ["./add.component.scss"]
+  styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
   operations: ClaimOperation[] = [];
@@ -46,29 +46,39 @@ export class AddComponent implements OnInit {
   ) {}
 
   fillLists() {
+    this._claimAreaService.getAll().subscribe(
+      (res) => {
+        this.areas = res;
+      },
+      (err) => {
+        this.areas = [];
+      }
+    );
+    this._claimProjectService.getAll().subscribe(
+      (res) => {
+        this.projects = res;
+      },
+      (err) => {
+        this.projects = [];
+      }
+    );
+    this._claimOperationService.getAll().subscribe(
+      (res) => {
+        this.operations = res;
+      },
+      (err) => {
+        this.operations = [];
+      }
+    );
 
-    this._claimAreaService.getAll().subscribe(res => {
-      this.areas = res
-    },err => {
-      this.areas = []
-    })
-    this._claimProjectService.getAll().subscribe(res => {
-      this.projects = res
-    },err => {
-      this.projects = []
-    })
-    this._claimOperationService.getAll().subscribe(res => {
-      this.operations = res
-    },err => {
-      this.operations = []
-    })
-
-    this._scdService.GetAll().subscribe(res => {
-      this.datas = res
-    },err => {
-      this.datas = []
-    })
-
+    this._scdService.GetAll().subscribe(
+      (res) => {
+        this.datas = res;
+      },
+      (err) => {
+        this.datas = [];
+      }
+    );
   }
 
   ngOnInit() {
@@ -78,21 +88,20 @@ export class AddComponent implements OnInit {
 
   submit() {
     this._scService.Add(this.securityClaim).subscribe(
-      res => {
-        if(this.selectedData.length > 0 ){
+      (res) => {
+        if (this.selectedData.length > 0) {
           let datasObs: Observable<any>[] = [];
-        this.selectedData.forEach(d => {
-          datasObs.push(this._scService.AddData(res.Id, d));
-        });
-        forkJoin(datasObs).subscribe(res => {
+          this.selectedData.forEach((d) => {
+            datasObs.push(this._scService.AddData(res.Id, d));
+          });
+          forkJoin(datasObs).subscribe((res) => {
+            this.dialogRef.close(1);
+          });
+        } else {
           this.dialogRef.close(1);
-        });
-        }else{
-          this.dialogRef.close(1);
-
         }
       },
-      err => {
+      (err) => {
         this.errors = err;
       }
     );

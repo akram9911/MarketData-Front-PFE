@@ -1,7 +1,6 @@
 <h1 mat-dialog-title>Details Bond</h1>
 
 <div class="container-fluid" mat-dialog-content>
-
   <mat-tab-group>
     <mat-tab label="Général">
       <table class="table table-hover">
@@ -41,11 +40,12 @@
           <td><b>Cotation</b></td>
           <td>
             <mat-icon *ngIf="selectedBond?.Quotation">done</mat-icon>
-            <mat-icon *ngIf="!selectedBond?.Quotation">clear</mat-icon></td>
+            <mat-icon *ngIf="!selectedBond?.Quotation">clear</mat-icon>
+          </td>
         </tr>
         <tr>
           <td><b>Place Cotation</b></td>
-          <td>{{selectedBond?.Exchange.ShortName}}</td>
+          <td>{{ selectedBond?.Exchange.ShortName }}</td>
         </tr>
         <tr>
           <td><b>Séniorité</b></td>
@@ -99,7 +99,7 @@
         <tr>
           <td><b>Valeur Nominale</b></td>
           <td>
-            {{selectedBond?.FaceValue}}
+            {{ selectedBond?.FaceValue }}
           </td>
         </tr>
         <tr>
@@ -248,22 +248,27 @@
           </td>
           <td>
             <mat-chip-list *ngIf="selectedBond?.TermSheet != null">
-              <mat-chip (click)="Download(selectedBond?.TermSheet.InformationDocContent, selectedBond?.TermSheet.InformationDocName)" class="download-chip">
-                <mat-icon>attach_file</mat-icon> {{selectedBond?.TermSheet.InformationDocName}}
+              <mat-chip
+                (click)="
+                  Download(
+                    selectedBond?.TermSheet.InformationDocContent,
+                    selectedBond?.TermSheet.InformationDocName
+                  )
+                "
+                class="download-chip"
+              >
+                <mat-icon>attach_file</mat-icon>
+                {{ selectedBond?.TermSheet.InformationDocName }}
               </mat-chip>
             </mat-chip-list>
           </td>
         </tr>
-
-
       </table>
     </mat-tab>
     <mat-tab label="Optionalité">
       <table class="table table-hover">
         <tr>
-          <td>
-            Callable
-          </td>
+          <td>Callable</td>
           <td>
             <mat-icon *ngIf="selectedBond?.IsCallable">done</mat-icon>
             <mat-icon *ngIf="!selectedBond?.IsCallable">clear</mat-icon>

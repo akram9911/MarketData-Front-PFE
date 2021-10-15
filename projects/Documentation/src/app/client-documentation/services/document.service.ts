@@ -8,18 +8,22 @@ import { environment } from "src/environments/environment";
 import { Observable, of } from "rxjs";
 import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../helpers/routes";
-import { DocumentContent } from '../models/document-content.model';
-import { VersionDto } from '../../documentation-version/models/version-dto.model';
-import { Version } from '../../documentation-version/models/version.model';
-import { DocumentContentDto } from '../models/document-content-dto.model';
+import { DocumentContent } from "../models/document-content.model";
+import { VersionDto } from "../../documentation-version/models/version-dto.model";
+import { Version } from "../../documentation-version/models/version.model";
+import { DocumentContentDto } from "../models/document-content-dto.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
 @Injectable({
   providedIn: "root",
 })
 export class DocumentService extends ApiService<Document> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('platformdocs');
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("platformdocs");
   }
 
   public GetAll(): Observable<Document[]> {
@@ -31,11 +35,22 @@ export class DocumentService extends ApiService<Document> {
   }
 
   public GetByDocumentId(documentId: number): Observable<DocumentContent[]> {
-    return super.getAnyList(Routes.api_documentContents_prefix + "?documentId=" + documentId);
+    return super.getAnyList(
+      Routes.api_documentContents_prefix + "?documentId=" + documentId
+    );
   }
 
-  public GetBy(documentId: number, versionId: number): Observable<DocumentContent> {
-    return super.get(Routes.api_documentContents_prefix + "?documentId=" + documentId +"&versionId=" + versionId);
+  public GetBy(
+    documentId: number,
+    versionId: number
+  ): Observable<DocumentContent> {
+    return super.get(
+      Routes.api_documentContents_prefix +
+        "?documentId=" +
+        documentId +
+        "&versionId=" +
+        versionId
+    );
   }
 
   public Add(model: DocumentDto): Observable<Document> {
@@ -43,11 +58,11 @@ export class DocumentService extends ApiService<Document> {
   }
 
   public AddContent(model: DocumentContentDto): Observable<DocumentContent> {
-    return super.post(Routes.api_documentContents_prefix +"/" , model);
+    return super.post(Routes.api_documentContents_prefix + "/", model);
   }
 
   public UpdateContent(id: number, model: DocumentContentDto): Observable<any> {
-    return super.put(Routes.api_documentContents_prefix +"/" + id, model);
+    return super.put(Routes.api_documentContents_prefix + "/" + id, model);
   }
 
   public Update(id: number, model: DocumentDto): Observable<any> {
@@ -76,10 +91,10 @@ export class DocumentService extends ApiService<Document> {
     const root = docs.find((x) => x.ParentID == null);
     if (root && root !== null) {
       return this.getDocsRecursive(root.Id, docs);
-    }else{
-      let parentId = docs.find( p => p.ParentID != null).ParentID
+    } else {
+      let parentId = docs.find((p) => p.ParentID != null).ParentID;
       const rootDraft = docs.find((x) => x.ParentID == parentId);
-     return this.getDocsRecursive(rootDraft.Id, docs);
+      return this.getDocsRecursive(rootDraft.Id, docs);
     }
   }
 
@@ -99,8 +114,15 @@ export class DocumentService extends ApiService<Document> {
     return new GroupedDocument(rootNode, subs);
   }
 
-  public GetNewOrder(docs : Document[], parentId : number): number {
-    return docs.filter(x => x.ParentID === parentId).map(p => p.DocumentContents.sort((a, b) => a.Order > b.Order ? -1 : 0))[0].map(u => u.Order)[0] + 1 || 0;
+  public GetNewOrder(docs: Document[], parentId: number): number {
+    return (
+      docs
+        .filter((x) => x.ParentID === parentId)
+        .map((p) =>
+          p.DocumentContents.sort((a, b) => (a.Order > b.Order ? -1 : 0))
+        )[0]
+        .map((u) => u.Order)[0] + 1 || 0
+    );
   }
 }
 
@@ -108,18 +130,22 @@ export class GroupedDocument {
   title: string;
   id: number;
   order: number;
-  isDraft:boolean;
+  isDraft: boolean;
   children: GroupedDocument[];
   documentContent: DocumentContent[];
-  parentId:number;
+  parentId: number;
 
   constructor(doc: Document, children) {
-    this.title = doc.DocumentContents.find(d => d.DocumentID === doc.Id).Title;
+    this.title = doc.DocumentContents.find(
+      (d) => d.DocumentID === doc.Id
+    ).Title;
     this.id = doc.Id;
-    this.order = doc.DocumentContents.filter(d => d.DocumentID === doc.Id)[0].Order;
+    this.order = doc.DocumentContents.filter(
+      (d) => d.DocumentID === doc.Id
+    )[0].Order;
     this.isDraft = doc.IsDraft;
     this.children = children;
-    this.documentContent= doc.DocumentContents;
+    this.documentContent = doc.DocumentContents;
     this.parentId = doc.ParentID;
   }
 }

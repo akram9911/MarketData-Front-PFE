@@ -3,7 +3,7 @@ import { Component, OnInit } from "@angular/core";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { MatDialog } from "@angular/material/dialog";
 import { UrlRedirectionService } from "src/app/core/services/url-redirection.service";
-import { PdfDialogComponent } from "src/app/core/ui/components/pdf-dialog/pdf-dialog.component";
+import { PdfDialogComponent } from "src/app/core/ui/components/psw-pdf-dialog/psw-pdf-dialog.component";
 import { CdgkProdConsts, CONSTS } from "src/environments/environment.consts";
 import { CategoryService } from "../documentation-categories/services/category.service";
 import { TagService } from "../documentation-tags/service/tag.service";

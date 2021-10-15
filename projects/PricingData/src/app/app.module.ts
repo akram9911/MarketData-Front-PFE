@@ -2,7 +2,7 @@ import { BrowserModule } from "@angular/platform-browser";
 import {
   NgModule,
   ModuleWithProviders,
-  CUSTOM_ELEMENTS_SCHEMA
+  CUSTOM_ELEMENTS_SCHEMA,
 } from "@angular/core";
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
@@ -65,10 +65,18 @@ import { DeleteComponent as TenorConfigDeleteComponent } from "./tenor-config/di
 import { HelpComponent } from "./help/help.component";
 import { JobMonitorComponent } from "./job-monitor/job-monitor.component";
 import { HistoryComponent } from "./job-monitor/dialogs/history/history.component";
-import { RescheduleComponent } from './job-monitor/dialogs/reschedule/reschedule.component';
-import { DetailsComponent as JobDetailsComponent} from './job-monitor/dialogs/details/details.component';
-import { MAT_DATE_FORMATS } from '@angular/material/core';
+import { RescheduleComponent } from "./job-monitor/dialogs/reschedule/reschedule.component";
+import { DetailsComponent as JobDetailsComponent } from "./job-monitor/dialogs/details/details.component";
+import { MAT_DATE_FORMATS } from "@angular/material/core";
 import { NgApexchartsModule } from "ng-apexcharts";
+import { ZeroCouponComponent } from "./zero-coupon/zero-coupon.component";
+import { DetailsComponent } from "./zero-coupon/dialogs/details/details.component";
+import { AddComponent } from "./zero-coupon/dialogs/add/add.component";
+import { EditComponent } from "./zero-coupon/dialogs/edit/edit.component";
+import { BamCurveExtendedComponent } from "./bam-curve-extended/bam-curve-extended.component";
+import { DetailsComponent as BCEDetailsComponent } from "./bam-curve-extended/dialogs/details/details.component";
+import { AddComponent as BCEAddComponent } from "./bam-curve-extended/dialogs/add/add.component";
+import { EditComponent as BCEEditComponent } from "./bam-curve-extended/dialogs/edit/edit.component";
 
 @NgModule({
   declarations: [
@@ -109,7 +117,15 @@ import { NgApexchartsModule } from "ng-apexcharts";
     JobMonitorComponent,
     HistoryComponent,
     RescheduleComponent,
-    JobDetailsComponent
+    JobDetailsComponent,
+    ZeroCouponComponent,
+    DetailsComponent,
+    AddComponent,
+    EditComponent,
+    BamCurveExtendedComponent,
+    BCEDetailsComponent,
+    BCEAddComponent,
+    BCEEditComponent,
   ],
   imports: [
     BrowserModule,
@@ -133,10 +149,9 @@ import { NgApexchartsModule } from "ng-apexcharts";
     FundingCurveAEDAuditService,
     FundingCurveGBPAuditService,
     FundingCurveMADAuditService,
-    FundingCurveEURAuditService
+    FundingCurveEURAuditService,
   ],
   bootstrap: [AppComponent],
-
 })
 export class AppModule {}
 
@@ -145,7 +160,7 @@ export class PricingDataSharedModule {
   static forRoot(): ModuleWithProviders<AppModule> {
     return {
       ngModule: AppModule,
-      providers: []
+      providers: [],
     };
   }
 }

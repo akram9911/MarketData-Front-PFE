@@ -1,0 +1,27 @@
+.tab-container {
+  margin-top: 10px;
+  padding: 5px;
+}
+
+mat-card{
+  color: #127480;
+}
+.kpi-title{
+  font-size: 16px;
+  font-weight: 500;
+    line-height: 16px;
+    font-family: 'Jura' , sans-serif;
+    color:  #333F48!important;
+}
+.kpi-title{
+  font-size: 14px;
+    line-height: 16px;
+    font-family: 'Jura' , sans-serif;
+    color:  white!important;
+}
+.kpi-content{
+  box-sizing: border-box;
+    margin: 0px;
+    min-width: 0px;
+    align-items: flex-end;
+}

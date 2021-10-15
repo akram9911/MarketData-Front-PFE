@@ -1,16 +1,19 @@
+<<<<<<< HEAD
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+=======
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
+>>>>>>> dev.doulfakar
 
-import { RescheduleComponent } from './reschedule.component';
+import { RescheduleComponent } from "./reschedule.component";
 
-describe('RescheduleComponent', () => {
+describe("RescheduleComponent", () => {
   let component: RescheduleComponent;
   let fixture: ComponentFixture<RescheduleComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ RescheduleComponent ]
-    })
-    .compileComponents();
+      declarations: [RescheduleComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +22,7 @@ describe('RescheduleComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

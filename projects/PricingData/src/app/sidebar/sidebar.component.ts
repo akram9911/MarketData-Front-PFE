@@ -13,7 +13,7 @@ import { CONSTS } from "src/environments/environment.consts";
     ></app-cmd-sidebar>
   `,
 })
-export class SidebarComponent implements OnInit{
+export class SidebarComponent implements OnInit {
   errorMessage;
   constructor(
     private claimVerifier: ClaimVerifier,
@@ -78,6 +78,28 @@ export class SidebarComponent implements OnInit{
     {
       name: "BAM Curve",
       route: "pricing-data/bam-curve",
+      icon: "attach_money",
+      children: [],
+      active: false,
+      sidebar: this.sidebar,
+      ext: false,
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: null,
+    },
+    {
+      name: "BAM Curve Extended",
+      route: "pricing-data/bam-curve-extended",
+      icon: "attach_money",
+      children: [],
+      active: false,
+      sidebar: this.sidebar,
+      ext: false,
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: null,
+    },
+    {
+      name: "Bam Curve Zero Coupon",
+      route: "pricing-data/zero-coupon",
       icon: "attach_money",
       children: [],
       active: false,

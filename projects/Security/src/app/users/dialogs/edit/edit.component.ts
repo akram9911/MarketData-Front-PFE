@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { RegisterDto } from "../../models/register-dto.model";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { AccountService } from "../../services/account.service";
@@ -9,7 +9,7 @@ import { UserService } from "../../services/user.service";
 @Component({
   selector: "app-edit",
   templateUrl: "./edit.component.html",
-  styleUrls: ["./edit.component.scss"]
+  styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
   _editForm: FormGroup;
@@ -31,7 +31,7 @@ export class EditComponent implements OnInit {
       LastName: ["", [Validators.required]],
       Email: ["", [Validators.required, Validators.email]],
       Active: ["", [Validators.required]],
-      ApplicationType: ["", [Validators.required]]
+      ApplicationType: ["", [Validators.required]],
     });
 
     this.fillForm();
@@ -39,18 +39,18 @@ export class EditComponent implements OnInit {
 
   fillForm() {
     this._userService.GetById(this.data.element.Id).subscribe(
-      res => {
+      (res) => {
         this._editForm.patchValue({
           UserName: res.UserName,
           FirstName: res.FirstName,
           LastName: res.LastName,
           Email: res.Email,
           Active: res.Active,
-          ApplicationType: res.ApplicationType
+          ApplicationType: res.ApplicationType,
         });
       },
-      err => {
-        this.errors = err
+      (err) => {
+        this.errors = err;
       }
     );
   }
@@ -59,10 +59,10 @@ export class EditComponent implements OnInit {
     this._userService
       .Edit(this._editForm.value, this.data.element.Id)
       .subscribe(
-        res => {
+        (res) => {
           this.dialogRef.close(1);
         },
-        err => {
+        (err) => {
           this.errors = err;
         }
       );

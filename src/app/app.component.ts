@@ -51,8 +51,7 @@ export class AppComponent {
       this.cd.detectChanges();
     });
 
-    this._sidebarState.NavToogle$.asObservable().subscribe(res => {
-    })
+    this._sidebarState.NavToogle$.asObservable().subscribe((res) => {});
 
     if (this.currentUser != null) {
       this.debug = this.currentUser.debug;
@@ -88,7 +87,6 @@ export class AppComponent {
     private dialog: MatDialog,
     private authenticationService: AuthenticationService,
     private notification: MatSnackBar,
-    private sss: SidebarStateService,
     private signalrService: SignalrService
   ) {
     this.authenticationService.currentUser.subscribe((x) => {
@@ -117,7 +115,7 @@ export class AppComponent {
   }
 
   toggleNavIsDisabled(ev) {
-    this.sss.NavToogle$.next(ev);
+    this._sidebarState.NavToogle$.next(ev);
   }
 
   @HostListener("window:resize", ["$event"])
@@ -154,7 +152,7 @@ export class AppComponent {
     dialogRef.afterClosed().subscribe((result) => {});
   }
 
-  toggleSidebar() : void{
+  toggleSidebar(): void {
     this.sidenav.toggle();
   }
 }

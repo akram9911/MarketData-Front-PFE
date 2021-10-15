@@ -1,6 +1,6 @@
-<h1 mat-dialog-title>Audit {{data.title}}</h1>
+<h1 mat-dialog-title>Audit {{ data.title }}</h1>
 
-  <div class="container-fluid" mat-dialog-content>
+<div class="container-fluid" mat-dialog-content>
   <mat-table
     mat-table
     [dataSource]="dataSource"
@@ -52,7 +52,7 @@
       </mat-header-cell>
       <mat-cell *matCellDef="let element">
         <mat-chip-list>
-          <mat-chip>{{element.AuditOperation}}</mat-chip>
+          <mat-chip>{{ element.AuditOperation }}</mat-chip>
         </mat-chip-list>
       </mat-cell>
     </ng-container>
@@ -104,9 +104,8 @@
     [pageSize]="10"
     showFirstLastButtons
   ></mat-paginator>
+</div>
 
-  </div>
-
-  <div mat-dialog-actions align="end">
-    <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
-  </div>
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+</div>

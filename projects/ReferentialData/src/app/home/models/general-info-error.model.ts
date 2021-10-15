@@ -1,4 +1,4 @@
-export class GeneralInfoError{
+export class GeneralInfoError {
   ID: number;
   RowVersion: number;
   CreatedOn: Date;

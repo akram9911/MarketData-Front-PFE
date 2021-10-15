@@ -1,21 +1,21 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import {
   RequestStatus,
-  RequestStatusMap
+  RequestStatusMap,
 } from "src/app/core/models/enums/request-status.enum";
 import * as FileSaver from "file-saver";
-import { ResponseService } from '../../../response/services/response.service';
-import { Response } from '../../../response/models/response.model';
-import { AttachmentService } from '../../../attachment/services/project.service';
-import { Attachment } from '../../../attachment/models/attachment.model';
-import { RequestService } from '../../../request/services/request.service';
-import { Request } from '../../../request/models/request.model';
+import { ResponseService } from "../../../response/services/response.service";
+import { Response } from "../../../response/models/response.model";
+import { AttachmentService } from "../../../attachment/services/project.service";
+import { Attachment } from "../../../attachment/models/attachment.model";
+import { RequestService } from "../../../request/services/request.service";
+import { Request } from "../../../request/models/request.model";
 
 @Component({
   selector: "app-details",
   templateUrl: "./details.component.html",
-  styleUrls: ["./details.component.scss"]
+  styleUrls: ["./details.component.scss"],
 })
 export class DetailsComponent implements OnInit {
   requestStatusMap = RequestStatusMap;
@@ -47,37 +47,45 @@ export class DetailsComponent implements OnInit {
 
   showDetails() {
     this._rService.GetById(this.data.element.ID).subscribe(
-      res => {
+      (res) => {
         this.demande = res;
         if (this.demande.ProjectID) {
           this.show = !this.show;
         }
 
-        this._responseService.GetPagedList(1,99999999).subscribe( y => {
-          this.Responses = y.body;
-          this.Responses = this.Responses.filter( xy => xy.RequestID === this.data.element.ID);
-          if (this.Responses.length !== 0) {
-            this.showResponse = !this.showResponse;
-          } else {
-            this.showResponse = false;
+        this._responseService.GetPagedList(1, 99999999).subscribe(
+          (y) => {
+            this.Responses = y.body;
+            this.Responses = this.Responses.filter(
+              (xy) => xy.RequestID === this.data.element.ID
+            );
+            if (this.Responses.length !== 0) {
+              this.showResponse = !this.showResponse;
+            } else {
+              this.showResponse = false;
+            }
+            this._attachmentService
+              .GetByRequestId(this.data.element.ID)
+              .subscribe((x) => {
+                this.Attachments = x;
+                if (this.Attachments.length !== 0) {
+                  this.showAttachment = !this.showAttachment;
+                }
+              });
+          },
+          (err) => {
+            this._attachmentService
+              .GetByRequestId(this.data.element.ID)
+              .subscribe((x) => {
+                this.Attachments = x;
+                if (this.Attachments.length !== 0) {
+                  this.showAttachment = !this.showAttachment;
+                }
+              });
           }
-          this._attachmentService.GetByRequestId(this.data.element.ID).subscribe(x => {
-            this.Attachments = x;
-            if (this.Attachments.length !== 0) {
-              this.showAttachment = !this.showAttachment;
-            }
-          });
-        },
-        err => {
-          this._attachmentService.GetByRequestId(this.data.element.ID).subscribe(x => {
-            this.Attachments = x;
-            if (this.Attachments.length !== 0) {
-              this.showAttachment = !this.showAttachment;
-            }
-          });
-        });
+        );
       },
-      err => {
+      (err) => {
         console.log(err);
         this.dialogRef.close(0);
       }
@@ -90,7 +98,7 @@ export class DetailsComponent implements OnInit {
 
   escapeBreakline(str: string) {
     if (str !== null && str.includes("\n")) {
-      return str.split("\n").join('<br />');
+      return str.split("\n").join("<br />");
     } else {
       return str;
     }

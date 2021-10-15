@@ -1,24 +1,24 @@
 <h1 mat-dialog-title>Edit QR Type</h1>
 
 <div class="container-fluid" mat-dialog-content>
-    <form  >
-      <div class="form">
-        <mat-form-field color="accent">
-          <input
-            matInput
-            placeholder="Quantitative research type"
-            [(ngModel)]="qrType.Label"
-            name="Quantitative research type"
-            required
-          />
-        </mat-form-field>
-      </div>
+  <form>
+    <div class="form">
+      <mat-form-field color="accent">
+        <input
+          matInput
+          placeholder="Quantitative research type"
+          [(ngModel)]="qrType.Label"
+          name="Quantitative research type"
+          required
+        />
+      </mat-form-field>
+    </div>
 
-      <div mat-dialog-actions align="end">
-        <button mat-button [type]="submit" (click)="submit()">
-          Save
-        </button>
-        <button mat-button type="button" (click)="onNoClick()" tabindex="-1">Cancel</button>
-      </div>
-    </form>
-  </div>
+    <div mat-dialog-actions align="end">
+      <button mat-button [type]="submit" (click)="submit()">Save</button>
+      <button mat-button type="button" (click)="onNoClick()" tabindex="-1">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

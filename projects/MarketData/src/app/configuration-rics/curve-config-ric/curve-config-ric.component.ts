@@ -7,7 +7,7 @@ import { ActivatedRoute } from "@angular/router";
 import { forkJoin } from "rxjs";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import {
@@ -40,7 +40,7 @@ import { CurveConfigRicService } from "./services/curve-config-ric.service";
   templateUrl: "./curve-config-ric.component.html",
   styleUrls: ["./curve-config-ric.component.scss"],
 })
-export class CurveConfigRicComponent extends BasicCRUDComponent {
+export class CurveConfigRicComponent extends PswCRUDComponent {
   countries: Country[] = [];
   currencies: Currency[] = [];
   issuers: Issuer[] = [];

@@ -1,17 +1,17 @@
-import { Component, OnInit, ViewChild, Inject } from '@angular/core';
-import { DssFieldAudit } from '../../models/audit/field-mapping-audit.model';
-import { FieldMappingAuditService } from '../../services/audit/field-mapping-audit.service';
-import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import * as moment from 'moment'
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { Component, OnInit, ViewChild, Inject } from "@angular/core";
+import { DssFieldAudit } from "../../models/audit/field-mapping-audit.model";
+import { FieldMappingAuditService } from "../../services/audit/field-mapping-audit.service";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import * as moment from "moment";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
 
 @Component({
-  selector: 'app-audit',
-  templateUrl: './audit.component.html',
-  styleUrls: ['./audit.component.scss']
+  selector: "app-audit",
+  templateUrl: "./audit.component.html",
+  styleUrls: ["./audit.component.scss"],
 })
 export class AuditComponent implements OnInit {
   displayedColumns: string[] = [];
@@ -19,41 +19,50 @@ export class AuditComponent implements OnInit {
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private _auditService : FieldMappingAuditService,
+  constructor(
+    private _auditService: FieldMappingAuditService,
     public dialogRef: MatDialogRef<AuditComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,) { }
+    @Inject(MAT_DIALOG_DATA) public data: any
+  ) {}
 
   ngOnInit() {
-
-    this._auditService.GetAudit(this.data.element.ID).subscribe((res)=> {
+    this._auditService.GetAudit(this.data.element.ID).subscribe((res) => {
       //TODO : Needs a check, res[0] could be null
-      this.displayedColumns = DssFieldAudit.describe(res[0])
-      this.displayedColumns.push('Operations')
+      this.displayedColumns = DssFieldAudit.describe(res[0]);
+      this.displayedColumns.push("Operations");
       this.dataSource = new MatTableDataSource(res);
       this.dataSource.paginator = this.paginator;
       this.dataSource.sort = this.sort;
     });
   }
 
-  Restore(element){
-    this._auditService.Restore(this.data.element.ID, element.DssFieldAuditID).subscribe(res => {
-      this.dialogRef.close({
-        status : DialogResponseStatus.Success,
-        message : "Element restoré avec succès"
-      })
-    },err => {
-      this.dialogRef.close({
-        status : DialogResponseStatus.Error,
-        message : err
-      })
-    })
+  Restore(element) {
+    this._auditService
+      .Restore(this.data.element.ID, element.DssFieldAuditID)
+      .subscribe(
+        (res) => {
+          this.dialogRef.close({
+            status: DialogResponseStatus.Success,
+            message: "Element restoré avec succès",
+          });
+        },
+        (err) => {
+          this.dialogRef.close({
+            status: DialogResponseStatus.Error,
+            message: err,
+          });
+        }
+      );
   }
 
-  onNoClick(){
-    this.dialogRef.close(null)
+  onNoClick() {
+    this.dialogRef.close(null);
   }
-//TODO : REmove this to the CRUD Basic Component
-isDate(e) {
-  return moment(e, "YYYY-MM-DDTHH:mm:ss.SSSSSSS", true).isValid() ||  moment(e, "YYYY-MM-DDTHH:mm:ss", true).isValid();
-}
+  //TODO : REmove this to the CRUD Basic Component
+  isDate(e) {
+    return (
+      moment(e, "YYYY-MM-DDTHH:mm:ss.SSSSSSS", true).isValid() ||
+      moment(e, "YYYY-MM-DDTHH:mm:ss", true).isValid()
+    );
+  }
 }

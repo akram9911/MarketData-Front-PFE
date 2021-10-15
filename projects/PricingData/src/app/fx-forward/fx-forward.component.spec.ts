@@ -8,7 +8,7 @@ describe("FxForwardComponent", () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [FxForwardComponent]
+      declarations: [FxForwardComponent],
     }).compileComponents();
   }));
 

@@ -10,7 +10,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 @Component({
   selector: "app-audit",
   templateUrl: "./audit.component.html",
-  styleUrls: ["./audit.component.scss"]
+  styleUrls: ["./audit.component.scss"],
 })
 export class AuditComponent implements OnInit {
   currenciesMap = CurrencyMap;
@@ -38,13 +38,13 @@ export class AuditComponent implements OnInit {
       "TradeDate",
       "MaturityDate",
       "Rate",
-      "Operations"
+      "Operations",
     ];
     this.listAudit();
   }
 
   listAudit() {
-    this._ffaservice.GetAudit(this.data.element.ID).subscribe(data => {
+    this._ffaservice.GetAudit(this.data.element.ID).subscribe((data) => {
       this.dataSource = new MatTableDataSource(data);
       this.dataSource.paginator = this.paginator;
       this.dataSource.sort = this.sort;
@@ -54,7 +54,7 @@ export class AuditComponent implements OnInit {
   Restore(element: FXForwardAudit) {
     this._ffaservice
       .Restore(element.ID, element.FXForwardAuditID)
-      .subscribe(res => {
+      .subscribe((res) => {
         this.dialogRef.close(1);
       });
   }

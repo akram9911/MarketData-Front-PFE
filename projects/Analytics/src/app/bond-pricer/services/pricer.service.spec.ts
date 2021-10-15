@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { PricerService } from './pricer.service';
+import { PricerService } from "./pricer.service";
 
-describe('PricerService', () => {
+describe("PricerService", () => {
   let service: PricerService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('PricerService', () => {
     service = TestBed.inject(PricerService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

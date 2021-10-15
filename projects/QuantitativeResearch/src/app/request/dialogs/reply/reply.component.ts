@@ -1,25 +1,30 @@
-import { Component, OnInit, Inject, ViewChild, ElementRef } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { ResponseService } from '../../../response/services/response.service';
-import { Response, Action } from '../../../response/models/response.model';
-import { Request } from '../../models/request.model';
-import { FormGroup } from '@angular/forms';
-import { Attachment } from '../../../attachment/models/attachment.model';
-import { AttachmentService } from '../../../attachment/services/project.service';
-import { RequestStatus } from 'src/app/core/models/enums/request-status.enum';
-import { RequestService } from '../../services/request.service';
-import { StatusService } from '../../../status/services/status.service';
-import { Status } from '../../../status/models/status.model';
-import { RequestDto } from '../../models/request-dto.model';
-import * as Strings from '../../../_helpers/helpers';
+import {
+  Component,
+  OnInit,
+  Inject,
+  ViewChild,
+  ElementRef,
+} from "@angular/core";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { ResponseService } from "../../../response/services/response.service";
+import { Response, Action } from "../../../response/models/response.model";
+import { Request } from "../../models/request.model";
+import { FormGroup } from "@angular/forms";
+import { Attachment } from "../../../attachment/models/attachment.model";
+import { AttachmentService } from "../../../attachment/services/project.service";
+import { RequestStatus } from "src/app/core/models/enums/request-status.enum";
+import { RequestService } from "../../services/request.service";
+import { StatusService } from "../../../status/services/status.service";
+import { Status } from "../../../status/models/status.model";
+import { RequestDto } from "../../models/request-dto.model";
+import * as Strings from "../../../_helpers/helpers";
 
 @Component({
-  selector: 'app-reply',
-  templateUrl: './reply.component.html',
-  styleUrls: ['./reply.component.scss']
+  selector: "app-reply",
+  templateUrl: "./reply.component.html",
+  styleUrls: ["./reply.component.scss"],
 })
 export class ReplyComponent implements OnInit {
-
   response: Response;
   description: string;
   r: Request;
@@ -34,7 +39,7 @@ export class ReplyComponent implements OnInit {
     private _requestService: RequestService,
     private _attachmentService: AttachmentService,
     private _statusService: StatusService
-  ) { }
+  ) {}
 
   uploadForm: FormGroup;
 
@@ -43,11 +48,10 @@ export class ReplyComponent implements OnInit {
   formData = new FormData();
   requestID: number;
   subject: string = "";
-  title: string= "";
+  title: string = "";
 
-  @ViewChild('fileInput', {})
+  @ViewChild("fileInput", {})
   fileInput: ElementRef;
-
 
   newAttachement: Attachment = null;
   attachments: Attachment[] = [];
@@ -57,14 +61,15 @@ export class ReplyComponent implements OnInit {
     this.response = new Response();
     this.r = new Request();
     this.r = this.data.element;
-    this._statusService.GetAllStatus().subscribe( res => {
+    this._statusService.GetAllStatus().subscribe((res) => {
       this.statusList = res;
     });
-    this._responseService.GetAll().subscribe( res => {
-      this.count = res.filter(x => x.RequestID === this.data.element.ID).length;
+    this._responseService.GetAll().subscribe((res) => {
+      this.count = res.filter(
+        (x) => x.RequestID === this.data.element.ID
+      ).length;
       this.count++;
     });
-
   }
 
   onSelectFile(event) {
@@ -82,14 +87,13 @@ export class ReplyComponent implements OnInit {
     if (this.newAttachement != null) {
       const reader = new FileReader();
       reader.readAsArrayBuffer(this.file);
-      let bytearr = []
+      let bytearr = [];
       reader.onloadend = (e) => {
         this.newAttachement.Descriptive = this.description;
         this.newAttachement.RequestID = this.r.ID;
         let arr = new Uint8Array(reader.result as ArrayBuffer);
         for (let index = 0; index < arr.length; index++) {
-          bytearr.push(arr[index])
-
+          bytearr.push(arr[index]);
         }
         this.newAttachement.File = bytearr;
         this.attachments.push(this.newAttachement);
@@ -101,10 +105,10 @@ export class ReplyComponent implements OnInit {
     }
   }
   deleteFile(element) {
-   this.attachments.splice(this.r.Attachments.indexOf(element), 1);
-   if (this.attachments.length === 0) {
-    this.show = false;
-   }
+    this.attachments.splice(this.r.Attachments.indexOf(element), 1);
+    if (this.attachments.length === 0) {
+      this.show = false;
+    }
   }
 
   onNoClick() {
@@ -119,61 +123,124 @@ export class ReplyComponent implements OnInit {
     this.r.StatusID = this.statusId;
     this.requestDto = new RequestDto(this.r);
 
-    if (this.r.StatusID === this.statusList.filter(y => y.Name === Strings.Resolved).map(y => y.ID)[0]
-      && (this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Submitted).map(y => y.ID)[0]
-      || this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.InProgress).map(y => y.ID)[0]) ) {
-        this.response.action = Action.Resolved;
+    if (
+      this.r.StatusID ===
+        this.statusList
+          .filter((y) => y.Name === Strings.Resolved)
+          .map((y) => y.ID)[0] &&
+      (this.data.element.Status.ID ===
+        this.statusList
+          .filter((y) => y.Name === Strings.Submitted)
+          .map((y) => y.ID)[0] ||
+        this.data.element.Status.ID ===
+          this.statusList
+            .filter((y) => y.Name === Strings.InProgress)
+            .map((y) => y.ID)[0])
+    ) {
+      this.response.action = Action.Resolved;
     }
-    if (this.r.StatusID === this.statusList.filter(y => y.Name === Strings.InProgress).map(y => y.ID)[0]
-      && (this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Submitted).map(y => y.ID)[0])) {
-        this.response.action = Action.InProgress;
+    if (
+      this.r.StatusID ===
+        this.statusList
+          .filter((y) => y.Name === Strings.InProgress)
+          .map((y) => y.ID)[0] &&
+      this.data.element.Status.ID ===
+        this.statusList
+          .filter((y) => y.Name === Strings.Submitted)
+          .map((y) => y.ID)[0]
+    ) {
+      this.response.action = Action.InProgress;
     }
-    if (this.r.StatusID === this.statusList.filter(y => y.Name === Strings.Rejected).map(y => y.ID)[0]
-      && (this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Submitted).map(y => y.ID)[0]
-      || this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.InProgress).map(y => y.ID)[0]) ) {
+    if (
+      this.r.StatusID ===
+        this.statusList
+          .filter((y) => y.Name === Strings.Rejected)
+          .map((y) => y.ID)[0] &&
+      (this.data.element.Status.ID ===
+        this.statusList
+          .filter((y) => y.Name === Strings.Submitted)
+          .map((y) => y.ID)[0] ||
+        this.data.element.Status.ID ===
+          this.statusList
+            .filter((y) => y.Name === Strings.InProgress)
+            .map((y) => y.ID)[0])
+    ) {
       this.response.action = Action.Reject;
     }
-    if (this.r.StatusID === this.statusList.filter(y => y.Name === Strings.Open).map(y => y.ID)[0]
-      && (this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Resolved).map(y => y.ID)[0]
-      || this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Rejected).map(y => y.ID)[0]) ) {
+    if (
+      this.r.StatusID ===
+        this.statusList
+          .filter((y) => y.Name === Strings.Open)
+          .map((y) => y.ID)[0] &&
+      (this.data.element.Status.ID ===
+        this.statusList
+          .filter((y) => y.Name === Strings.Resolved)
+          .map((y) => y.ID)[0] ||
+        this.data.element.Status.ID ===
+          this.statusList
+            .filter((y) => y.Name === Strings.Rejected)
+            .map((y) => y.ID)[0])
+    ) {
       this.response.action = Action.Open;
       this.requestDto.AgentID = null;
     }
-    if (this.r.StatusID === this.statusList.filter(y => y.Name === Strings.Closed).map(y => y.ID)[0]
-      && (this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Submitted).map(y => y.ID)[0]
-      || this.data.element.Status.ID ===  this.statusList.filter(y => y.Name === Strings.InProgress).map(y => y.ID)[0]
-      || this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Resolved).map(y => y.ID)[0]
-      || this.data.element.Status.ID === this.statusList.filter(y => y.Name === Strings.Rejected).map(y => y.ID)[0]) ) {
+    if (
+      this.r.StatusID ===
+        this.statusList
+          .filter((y) => y.Name === Strings.Closed)
+          .map((y) => y.ID)[0] &&
+      (this.data.element.Status.ID ===
+        this.statusList
+          .filter((y) => y.Name === Strings.Submitted)
+          .map((y) => y.ID)[0] ||
+        this.data.element.Status.ID ===
+          this.statusList
+            .filter((y) => y.Name === Strings.InProgress)
+            .map((y) => y.ID)[0] ||
+        this.data.element.Status.ID ===
+          this.statusList
+            .filter((y) => y.Name === Strings.Resolved)
+            .map((y) => y.ID)[0] ||
+        this.data.element.Status.ID ===
+          this.statusList
+            .filter((y) => y.Name === Strings.Rejected)
+            .map((y) => y.ID)[0])
+    ) {
       this.response.action = Action.Close;
     }
-    if (this.r.StatusID ===  this.data.element.Status.ID) {
+    if (this.r.StatusID === this.data.element.Status.ID) {
       this.response.action = Action.None;
     }
     if (this.r.StatusID === undefined) {
       this.requestDto.StatusID = this.data.element.Status.ID;
     }
-    this._requestService.Update(this.r.ID, this.requestDto).subscribe(() => {
-      this._responseService.Add(this.response).subscribe( res => {
-        this.response.Attachments.forEach(item => {
-          item.ResponseID = res.ID;
-          });
-        this._attachmentService.AddAll(this.attachments).subscribe(x => {
-          this.dialogRef.close(1);
-        },
-        err => {
-          console.log(err);
-          this.dialogRef.close(0);
-        });
+    this._requestService.Update(this.r.ID, this.requestDto).subscribe(
+      () => {
+        this._responseService.Add(this.response).subscribe(
+          (res) => {
+            this.response.Attachments.forEach((item) => {
+              item.ResponseID = res.ID;
+            });
+            this._attachmentService.AddAll(this.attachments).subscribe(
+              (x) => {
+                this.dialogRef.close(1);
+              },
+              (err) => {
+                console.log(err);
+                this.dialogRef.close(0);
+              }
+            );
+          },
+          (err) => {
+            console.log(err);
+            this.dialogRef.close(0);
+          }
+        );
       },
-      err => {
+      (err) => {
         console.log(err);
         this.dialogRef.close(0);
-      });
-    },
-     err => {
-        console.log(err);
-        this.dialogRef.close(0);
-     });
+      }
+    );
   }
-
 }

@@ -1,15 +1,16 @@
 import { Component } from "@angular/core";
-import * as Titles from "../../../../../src/app/core/common/strings";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';import { EntityService } from "./services/entity.service";
+import * as Titles from "../common/strings";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
+import { EntityService } from "./services/entity.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { EntitiesFactory } from "./services/entity-factory";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { EntityType, EntityTypeMap } from "../common/enums/entity-type.enum";
@@ -26,13 +27,14 @@ import { EntitiesAuditFactory } from "./services/audit/entities-audit-factory";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { AuditLabelService } from "src/app/core/resolvers/audit-resolver.resolver";
 import { environment } from "src/environments/environment";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-entities",
   templateUrl: "./entities.component.html",
   styleUrls: ["./entities.component.scss"],
 })
-export class EntitiesComponent extends BasicCRUDComponent {
+export class EntitiesComponent extends PswCRUDComponent {
   selectedEntity = EntityType.Issuer;
   entities = EntityType;
   _entityService: EntityService<any>;
@@ -68,21 +70,25 @@ export class EntitiesComponent extends BasicCRUDComponent {
     this._entityAuditService = this._entityAuditFactory.GetAudit(
       this.selectedEntity
     );
+    this.getAuditLabels();
+
+  }
+
+  getAuditLabels() : void {
     this.auditLabelService
-      .GetAll(
-        environment.REFERENTIAL_API_URL +
-          "/Configs/Properties?entity=" +
-          EntityTypeMap.get(this.selectedEntity) +
-          "Audit"
-      )
-      .subscribe(
-        (res) => {
-          this.auditLabels = res;
-        },
-        (err) => {
-          this.auditLabels = [];
-        }
-      );
+    .GetAll(
+      CONSTS.REFERENTIAL_PROJECT_NAME,
+        EntityTypeMap.get(this.selectedEntity) +
+        "Audit"
+    )
+    .subscribe(
+      (res) => {
+        this.auditLabels = res;
+      },
+      (err) => {
+        this.auditLabels = [];
+      }
+    );
   }
 
   /**
@@ -92,6 +98,7 @@ export class EntitiesComponent extends BasicCRUDComponent {
   getPagedList(event?: PageEvent) {
     super.getPagedList(event);
     this._entityService = this._entityFactory.Get(this.selectedEntity);
+    this.getAuditLabels();
     this._entityService
       .GetPagedList(this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))

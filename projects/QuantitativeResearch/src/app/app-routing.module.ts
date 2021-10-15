@@ -27,241 +27,241 @@ const routes: Routes = [
     path: "support/request/:type",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : RequestComponent
+        path: "",
+        component: RequestComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "support/project",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : CategoryComponent
+        path: "",
+        component: CategoryComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "support/type-request",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : TypeRequestComponent
+        path: "",
+        component: TypeRequestComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "support/emergency-level",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : EmergencyLevelComponent
+        path: "",
+        component: EmergencyLevelComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "support/users",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : UsersComponent
+        path: "",
+        component: UsersComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "support/QRType",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : QuantitativeResearchTypeComponent
+        path: "",
+        component: QuantitativeResearchTypeComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "support/help",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : HelpComponent
+        path: "",
+        component: HelpComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "support/home",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : HomeComponent
+        path: "",
+        component: HomeComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "support/projectsDetails",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : ProjectComponent
+        path: "",
+        component: ProjectComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "support/roles",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : RoleComponent
+        path: "",
+        component: RoleComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "support/TicketType",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : TicketTypeComponent
+        path: "",
+        component: TicketTypeComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "support/status",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : StatusComponent
+        path: "",
+        component: StatusComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "support/Attachments",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : AttachmentComponent
+        path: "",
+        component: AttachmentComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "support/faqs",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : FaqComponent
+        path: "",
+        component: FaqComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "support/logs",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : LogsComponent
+        path: "",
+        component: LogsComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   { path: "support",
     redirectTo: "support/overview",
@@ -270,17 +270,17 @@ const routes: Routes = [
     path: "support/overview",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
-    children : [
+    children: [
       {
-        path : '',
-        component : OverviewComponent
+        path: "",
+        component: OverviewComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
 ];
 

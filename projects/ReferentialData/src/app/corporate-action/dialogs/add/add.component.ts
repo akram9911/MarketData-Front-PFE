@@ -5,7 +5,7 @@ import {
   ViewChild,
   ChangeDetectorRef,
 } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { CorporateActionService } from "../../services/corporate-action.service";
 import {
   SwiftCodesService,
@@ -36,8 +36,11 @@ import { RequiredFields } from "../../../configuration/required-fields/models/re
 import { BasicModel } from "../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
-import { SHORTDATE } from 'src/app/core/common/helpers/helpers';
-import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
 
 export function ServerValidation(control: AbstractControl) {
   return null;
@@ -211,7 +214,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .subscribe(
         (res) => {
           this.dialogRef.close({
-            status : DialogResponseStatus.Success
+            status: DialogResponseStatus.Success,
           } as DialogResponse);
         },
         (err) => {
@@ -225,8 +228,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
     return new CorporateActionDto({
       SwiftCodeID: this._addForm.value.general.SwiftCodeID,
       CorpActionTypeID: this._addForm.value.general.CorpActionTypeID,
-      UnderlyingSecurityIsin: this._addForm.value.general
-        .UnderlyingSecurityIsin,
+      UnderlyingSecurityIsin:
+        this._addForm.value.general.UnderlyingSecurityIsin,
       CurrencyID: this._addForm.value.general.CurrencyID,
       MarketCode: this._addForm.value.general.MarketCode,
       CentralizingAgentID: this._addForm.value.general.CentralizingAgentID,

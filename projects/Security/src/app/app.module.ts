@@ -2,7 +2,7 @@ import { BrowserModule } from "@angular/platform-browser";
 import {
   NgModule,
   ModuleWithProviders,
-  CUSTOM_ELEMENTS_SCHEMA
+  CUSTOM_ELEMENTS_SCHEMA,
 } from "@angular/core";
 
 import { AppRoutingModule } from "./app-routing.module";
@@ -36,11 +36,11 @@ import { EditComponent as AddinEditComponent } from "./addins/dialogs/edit/edit.
 import { DeleteComponent as AddinDeleteComponent } from "./addins/dialogs/delete/delete.component";
 import { DataComponent } from "./security-claims/dialogs/data/data.component";
 import { DeleteComponent as UserDeleteComponent } from "./users/dialogs/delete/delete.component";
-import { EditComponent as UserEditComponent} from './users/dialogs/edit/edit.component';
-import { EmailConfirmationComponent } from './email-confirmation/email-confirmation.component';
-import { ProfileComponent } from './profile/profile.component';
-import { ResetPasswordComponent } from './reset-password/reset-password.component';
-import { DeploymentEnvironmentComponent } from './deployment-environment/deployment-environment.component';
+import { EditComponent as UserEditComponent } from "./users/dialogs/edit/edit.component";
+import { EmailConfirmationComponent } from "./email-confirmation/email-confirmation.component";
+import { ProfileComponent } from "./profile/profile.component";
+import { ResetPasswordComponent } from "./reset-password/reset-password.component";
+import { DeploymentEnvironmentComponent } from "./deployment-environment/deployment-environment.component";
 import { AddComponent as EnvAdd } from "./deployment-environment/dialogs/add/add.component";
 import { EditComponent } from './deployment-environment/dialogs/edit/edit.component';
 import { DetailsComponent } from './deployment-environment/dialogs/details/details.component';
@@ -90,7 +90,6 @@ import { ConfigRoleComponent } from './claims/dialogs/config-role/config-role.co
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [],
   bootstrap: [AppComponent],
-
 })
 export class AppModule {}
 
@@ -99,7 +98,7 @@ export class SecuritySharedModule {
   static forRoot(): ModuleWithProviders<AppModule> {
     return {
       ngModule: AppModule,
-      providers: []
+      providers: [],
     };
   }
 }

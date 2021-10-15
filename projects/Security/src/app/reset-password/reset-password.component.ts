@@ -39,7 +39,7 @@ export class ResetPasswordComponent implements OnInit {
   errors$;
 
   ngOnInit(): void {
-   this.route.queryParamMap.subscribe((queryParams) => {
+    this.route.queryParamMap.subscribe((queryParams) => {
       this.userId = +queryParams.get("i");
       this.token = decodeURIComponent(queryParams.get("rt"));
       if (this.token == null && this.userId == null) {

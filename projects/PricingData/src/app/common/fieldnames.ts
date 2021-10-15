@@ -28,7 +28,6 @@ export const BAMCURVE_FIELDNAMES = [
   },
 ];
 
-
 export const FUNDINGCURVE_FIELDNAMES = [
   {
     Label: "Funding Curve",

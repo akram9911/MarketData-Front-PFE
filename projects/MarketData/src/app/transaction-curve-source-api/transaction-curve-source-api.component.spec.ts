@@ -1,16 +1,19 @@
+<<<<<<< HEAD
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+=======
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
+>>>>>>> dev.doulfakar
 
-import { TransactionCurveSourceApiComponent } from './transaction-curve-source-api.component';
+import { TransactionCurveSourceApiComponent } from "./transaction-curve-source-api.component";
 
-describe('TransactionCurveSourceApiComponent', () => {
+describe("TransactionCurveSourceApiComponent", () => {
   let component: TransactionCurveSourceApiComponent;
   let fixture: ComponentFixture<TransactionCurveSourceApiComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ TransactionCurveSourceApiComponent ]
-    })
-    .compileComponents();
+      declarations: [TransactionCurveSourceApiComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +22,7 @@ describe('TransactionCurveSourceApiComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

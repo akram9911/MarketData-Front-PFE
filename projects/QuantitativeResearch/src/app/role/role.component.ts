@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { Role } from "./models/role.model";
 import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { RoleService } from "./services/role.service";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
@@ -14,14 +14,14 @@ import { AddComponent } from "./dialogs/add/add.component";
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
 import { ActivatedRoute } from "@angular/router";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 
 @Component({
   selector: "app-role",
   templateUrl: "./role.component.html",
   styleUrls: ["./role.component.scss"],
 })
-export class RoleComponent extends BasicCRUDComponent {
+export class RoleComponent extends PswCRUDComponent {
   IssuperAdmin: boolean = false;
 
   constructor(

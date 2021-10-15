@@ -1,5 +1,9 @@
 import { IModel } from "src/app/core/models/model";
-import { TenorDescription, Currency, IndexDescription } from '../../../common/basic.model';
+import {
+  TenorDescription,
+  Currency,
+  IndexDescription,
+} from "../../../common/basic.model";
 
 export class Fixing implements IModel {
   ID: number;

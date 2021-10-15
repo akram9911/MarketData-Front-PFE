@@ -11,11 +11,11 @@ import {
   ErrorTypes,
 } from "../home/models/search/general-error-search-criteria.model";
 import * as moment from "moment";
-import { MatDialog } from '@angular/material/dialog';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatDialog } from "@angular/material/dialog";
+import { MatPaginator, PageEvent } from "@angular/material/paginator";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
 import { GeneralInfoService } from "../home/services/general-info.service";
 
 @Component({
@@ -62,7 +62,8 @@ export class TechnicalDashboardComponent implements OnInit {
 
   expanded: boolean = false;
 
-  searchCriteria: GenerlaInfoErrorSearchCriteria = new GenerlaInfoErrorSearchCriteria();
+  searchCriteria: GenerlaInfoErrorSearchCriteria =
+    new GenerlaInfoErrorSearchCriteria();
   errorTypesEnum = ErrorTypes;
 
   ErrorsCount = [];

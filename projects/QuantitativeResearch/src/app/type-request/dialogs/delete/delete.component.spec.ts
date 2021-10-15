@@ -8,7 +8,7 @@ describe("DeleteComponent", () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [DeleteComponent]
+      declarations: [DeleteComponent],
     }).compileComponents();
   }));
 

@@ -8,7 +8,7 @@ describe("TypeRequestComponent", () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [TypeRequestComponent]
+      declarations: [TypeRequestComponent],
     }).compileComponents();
   }));
 

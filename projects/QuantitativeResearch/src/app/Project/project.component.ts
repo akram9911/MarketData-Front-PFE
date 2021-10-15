@@ -1,8 +1,8 @@
 import { Component } from "@angular/core";
 import { ProjectType } from "./models/projectType.model";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { ProjectTypeService } from "./services/projectType.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { EditComponent } from "./dialogs/edit/edit.component";
@@ -10,9 +10,9 @@ import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import * as Strings from "../_helpers/helpers";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
-import { takeUntil } from 'rxjs/operators';
+import { takeUntil } from "rxjs/operators";
 import { ActivatedRoute } from "@angular/router";
 
 @Component({
@@ -20,7 +20,7 @@ import { ActivatedRoute } from "@angular/router";
   templateUrl: "./project.component.html",
   styleUrls: ["./project.component.scss"],
 })
-export class ProjectComponent extends BasicCRUDComponent {
+export class ProjectComponent extends PswCRUDComponent {
   IssuperAdmin: boolean = false;
 
   constructor(
@@ -30,11 +30,15 @@ export class ProjectComponent extends BasicCRUDComponent {
     private _authService: AuthenticationService,
     private _sss: SidebarStateService,
     private titleService: Title,
-    route : ActivatedRoute
+    route: ActivatedRoute
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Projects";
-    this.displayedColumns = this.columns = ["TypeName", "Project.Name", "Operations"];
+    this.displayedColumns = this.columns = [
+      "TypeName",
+      "Project.Name",
+      "Operations",
+    ];
   }
 
   ngOnInit() {

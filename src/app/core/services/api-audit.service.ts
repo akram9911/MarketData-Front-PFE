@@ -6,6 +6,7 @@ import { catchError } from "rxjs/operators";
 import { IModelAudit } from "../models/model-audit";
 import { environment } from "src/environments/environment";
 import { IdNotFoundError } from "../exceptions/idnotfounderror";
+import { EnvService } from "./settings/env.service";
 
 @Injectable()
 export class ApiAuditService<T extends IModelAudit> {
@@ -13,10 +14,23 @@ export class ApiAuditService<T extends IModelAudit> {
 
   public api_url = "";
 
-  constructor(protected http: HttpClient) {
+  constructor(protected http: HttpClient, protected envService: EnvService) {
     this.headers = new HttpHeaders()
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");
+  }
+
+  /**
+   * This async method loads the api url dynamically using the Dep$ Observable, it needs to be called
+   * in every service constructor that extends ApiService
+   * @param projectName  : the releated project to load
+   */
+  async loadApiUrlDynamically(projectName: string) {
+    await this.envService.Deps$.subscribe((res) => {
+      this.api_url = res.PlatformEnvironmentEndPoints.find(
+        (x) => x.Project.Name == projectName
+      ).UrlEndPoint.trimRight();
+    });
   }
 
   protected formatErrors(error: any) {
@@ -35,7 +49,7 @@ export class ApiAuditService<T extends IModelAudit> {
     return this.http
       .get<T>(`${this.api_url}${path}`, {
         headers: this.headers,
-        params: params
+        params: params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -47,7 +61,7 @@ export class ApiAuditService<T extends IModelAudit> {
     return this.http
       .get<T[]>(`${this.api_url}${path}`, {
         headers: this.headers,
-        params: params
+        params: params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -55,7 +69,7 @@ export class ApiAuditService<T extends IModelAudit> {
   protected put(path: string, body: Object = {}): Observable<any> {
     return this.http
       .put<any>(`${this.api_url}${path}`, JSON.stringify(body), {
-        headers: this.headers
+        headers: this.headers,
       })
       .pipe(catchError(this.formatErrors));
   }

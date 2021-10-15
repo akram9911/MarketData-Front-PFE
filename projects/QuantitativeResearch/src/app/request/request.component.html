@@ -1,7 +1,8 @@
 <div>
   <mat-toolbar class="head-banner-controls">
     <h3>
-      Requests - <span *ngIf="selectedType"> {{ selectedType.DisplayName }}</span>
+      Requests -
+      <span *ngIf="selectedType"> {{ selectedType.DisplayName }}</span>
     </h3>
     <span class="spacer"></span>
   </mat-toolbar>
@@ -17,16 +18,17 @@
       <mat-icon>search</mat-icon>
     </button>
     &nbsp;
-    <button
-          mat-fab
-          class="add-button"
-
-          (click)="exportDataset()"
-        >
-        <mat-icon>cloud_download</mat-icon>
-        </button>
+    <button mat-fab class="add-button" (click)="exportDataset()">
+      <mat-icon>cloud_download</mat-icon>
+    </button>
     &nbsp;
-    <button mat-fab class="add-button" matTooltip="Ajouter" (click)="Add()" *ngIf="label == state">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Ajouter"
+      (click)="Add()"
+      *ngIf="label == state"
+    >
       <mat-icon>add</mat-icon>
     </button>
     &nbsp;
@@ -77,7 +79,6 @@
         <div class="col-4">
           <mat-form-field>
             <mat-select
-
               placeholder="Status"
               [(ngModel)]="searchCriteria.StatusID"
               name="StatusID"
@@ -164,10 +165,14 @@
             <mat-datepicker #picker1></mat-datepicker>
           </mat-form-field>
         </div>
-
       </div>
       <div mat-dialog-actions align="end">
-        <button mat-button type="submit" (click)="Filtrer(null)" color="primary">
+        <button
+          mat-button
+          type="submit"
+          (click)="Filtrer(null)"
+          color="primary"
+        >
           <mat-icon matSuffix>search</mat-icon>
           Apply
         </button>
@@ -179,7 +184,7 @@
           (click)="DeleteFilter()"
           tabindex="-1"
         >
-        reset
+          reset
         </button>
       </div>
     </mat-expansion-panel>
@@ -187,11 +192,10 @@
 
   <mat-tab-group
     #tabs_group
-    class=" mat-elevation-z8 table-area"
+    class="mat-elevation-z8 table-area"
     (selectedTabChange)="loadTable($event)"
-
   >
-    <mat-tab [label] = "NewRequests" *ngIf="!IsSearch" style="min-height: 500px;">
+    <mat-tab [label]="NewRequests" *ngIf="!IsSearch" style="min-height: 500px">
       <div class="mat-elevation-z8">
         <mat-table
           mat-table
@@ -215,7 +219,12 @@
             <mat-header-cell *matHeaderCellDef mat-sort-header>
               Creator
             </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element" [matTooltip] = "element?.User?.Login" matTooltipPosition="above">
+            <mat-cell
+              mat-cell
+              *matCellDef="let element"
+              [matTooltip]="element?.User?.Login"
+              matTooltipPosition="above"
+            >
               {{ minifyString(element?.User?.Login) || "-" }}
             </mat-cell>
           </ng-container>
@@ -249,27 +258,54 @@
               Type
             </mat-header-cell>
             <mat-cell mat-cell *matCellDef="let element">
-              <mat-chip-list >
-                <ng-container *ngIf="element.TicketType.Name === Bug; else ticketStandard">
-                  <mat-chip class="DisplayType-red" >{{ element.TicketType.DisplayName }}</mat-chip>
+              <mat-chip-list>
+                <ng-container
+                  *ngIf="element.TicketType.Name === Bug; else ticketStandard"
+                >
+                  <mat-chip class="DisplayType-red">{{
+                    element.TicketType.DisplayName
+                  }}</mat-chip>
                 </ng-container>
-                <ng-template #ticketStandard >
-                  <ng-container *ngIf="element.TicketType.Name === Information; else ticketStandard1">
-                      <mat-chip class="DisplayType-green" >{{ element.TicketType.DisplayName }}</mat-chip>
-                   </ng-container>
+                <ng-template #ticketStandard>
+                  <ng-container
+                    *ngIf="
+                      element.TicketType.Name === Information;
+                      else ticketStandard1
+                    "
+                  >
+                    <mat-chip class="DisplayType-green">{{
+                      element.TicketType.DisplayName
+                    }}</mat-chip>
+                  </ng-container>
                 </ng-template>
-                <ng-template #ticketStandard1 >
-                  <ng-container *ngIf="element.TicketType.Name === Evolution; else ticketStandard2">
-                  <mat-chip class="DisplayType-orange" >{{ element.TicketType.DisplayName }}</mat-chip>
-                </ng-container>
+                <ng-template #ticketStandard1>
+                  <ng-container
+                    *ngIf="
+                      element.TicketType.Name === Evolution;
+                      else ticketStandard2
+                    "
+                  >
+                    <mat-chip class="DisplayType-orange">{{
+                      element.TicketType.DisplayName
+                    }}</mat-chip>
+                  </ng-container>
                 </ng-template>
-                <ng-template #ticketStandard2 >
-                  <ng-container *ngIf="element.TicketType.Name === Incident; else ticketStandard3">
-                  <mat-chip class="DisplayType-blue" >{{ element.TicketType.DisplayName }}</mat-chip>
-                </ng-container>
+                <ng-template #ticketStandard2>
+                  <ng-container
+                    *ngIf="
+                      element.TicketType.Name === Incident;
+                      else ticketStandard3
+                    "
+                  >
+                    <mat-chip class="DisplayType-blue">{{
+                      element.TicketType.DisplayName
+                    }}</mat-chip>
+                  </ng-container>
                 </ng-template>
                 <ng-template #ticketStandard3>
-                  <mat-chip class="DisplayType-standard">{{ element.TicketType.DisplayName }}</mat-chip>
+                  <mat-chip class="DisplayType-standard">{{
+                    element.TicketType.DisplayName
+                  }}</mat-chip>
                 </ng-template>
               </mat-chip-list>
             </mat-cell>
@@ -289,20 +325,24 @@
             <mat-header-cell *matHeaderCellDef mat-sort-header>
               Description
             </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element" style="display: inline;" >
+            <mat-cell
+              mat-cell
+              *matCellDef="let element"
+              style="display: inline"
+            >
               {{ minifyString(element?.Subject) || "-" }}
               <a
-              class="see-more"
+                class="see-more"
                 placement="bottom"
                 [ngbPopover]="subject"
                 popoverTitle="Subject"
                 *ngIf="element?.Subject.length > 10"
               >
                 see more
-            </a>
+              </a>
               <ng-template #subject>
                 <div [innerHTML]="escapeBreakline(element?.Subject)"></div>
-            </ng-template>
+              </ng-template>
             </mat-cell>
           </ng-container>
 
@@ -363,7 +403,9 @@
                 matTooltip="Edit"
                 mat-icon-button
                 (click)="Edit(element)"
-                *ngIf="claimsData.Value == 'Client' || claimsData.Value == 'Agent'"
+                *ngIf="
+                  claimsData.Value == 'Client' || claimsData.Value == 'Agent'
+                "
               >
                 <mat-icon>border_color</mat-icon>
               </button>
@@ -371,7 +413,9 @@
                 matTooltip="Delete"
                 mat-icon-button
                 (click)="Delete(element)"
-                *ngIf="claimsData.Value == 'Admin' || claimsData.Value == 'Client'"
+                *ngIf="
+                  claimsData.Value == 'Admin' || claimsData.Value == 'Client'
+                "
               >
                 <mat-icon>delete_outline</mat-icon>
               </button>
@@ -413,13 +457,17 @@
         ></mat-paginator>
       </div>
     </mat-tab>
-    <mat-tab [label] = "AssignedRequests" *ngIf="!IsSearch" style="min-height: 500px;">
+    <mat-tab
+      [label]="AssignedRequests"
+      *ngIf="!IsSearch"
+      style="min-height: 500px"
+    >
       <div class="mat-elevation-z8">
         <mat-table
           mat-table
           [dataSource]="assignedListData"
           class="ptf_table_hover"
-        matSort
+          matSort
         >
           <div class="ptf-loading-shade" *ngIf="isLoadingResults">
             <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
@@ -462,27 +510,54 @@
               Type
             </mat-header-cell>
             <mat-cell mat-cell *matCellDef="let element">
-              <mat-chip-list >
-                <ng-container *ngIf="element.TicketType.Name === Bug; else ticketStandard">
-                  <mat-chip class="DisplayType-red" >{{ element.TicketType.DisplayName }}</mat-chip>
+              <mat-chip-list>
+                <ng-container
+                  *ngIf="element.TicketType.Name === Bug; else ticketStandard"
+                >
+                  <mat-chip class="DisplayType-red">{{
+                    element.TicketType.DisplayName
+                  }}</mat-chip>
                 </ng-container>
-                <ng-template #ticketStandard >
-                  <ng-container *ngIf="element.TicketType.Name === Information; else ticketStandard1">
-                      <mat-chip class="DisplayType-green" >{{ element.TicketType.DisplayName }}</mat-chip>
-                   </ng-container>
+                <ng-template #ticketStandard>
+                  <ng-container
+                    *ngIf="
+                      element.TicketType.Name === Information;
+                      else ticketStandard1
+                    "
+                  >
+                    <mat-chip class="DisplayType-green">{{
+                      element.TicketType.DisplayName
+                    }}</mat-chip>
+                  </ng-container>
                 </ng-template>
-                <ng-template #ticketStandard1 >
-                  <ng-container *ngIf="element.TicketType.Name === Evolution; else ticketStandard2">
-                  <mat-chip class="DisplayType-orange" >{{ element.TicketType.DisplayName }}</mat-chip>
-                </ng-container>
+                <ng-template #ticketStandard1>
+                  <ng-container
+                    *ngIf="
+                      element.TicketType.Name === Evolution;
+                      else ticketStandard2
+                    "
+                  >
+                    <mat-chip class="DisplayType-orange">{{
+                      element.TicketType.DisplayName
+                    }}</mat-chip>
+                  </ng-container>
                 </ng-template>
-                <ng-template #ticketStandard2 >
-                  <ng-container *ngIf="element.TicketType.Name === Incident; else ticketStandard3">
-                  <mat-chip class="DisplayType-blue" >{{ element.TicketType.DisplayName }}</mat-chip>
-                </ng-container>
+                <ng-template #ticketStandard2>
+                  <ng-container
+                    *ngIf="
+                      element.TicketType.Name === Incident;
+                      else ticketStandard3
+                    "
+                  >
+                    <mat-chip class="DisplayType-blue">{{
+                      element.TicketType.DisplayName
+                    }}</mat-chip>
+                  </ng-container>
                 </ng-template>
                 <ng-template #ticketStandard3>
-                  <mat-chip class="DisplayType-standard">{{ element.TicketType.DisplayName }}</mat-chip>
+                  <mat-chip class="DisplayType-standard">{{
+                    element.TicketType.DisplayName
+                  }}</mat-chip>
                 </ng-template>
               </mat-chip-list>
             </mat-cell>
@@ -502,21 +577,25 @@
             <mat-header-cell *matHeaderCellDef mat-sort-header>
               Description
             </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element" style="display: inline;">
+            <mat-cell
+              mat-cell
+              *matCellDef="let element"
+              style="display: inline"
+            >
               {{ minifyString(element?.Subject) || "-" }}
               <a
-              class="see-more"
+                class="see-more"
                 placement="bottom"
-                style="min-width: 100%;"
+                style="min-width: 100%"
                 [ngbPopover]="subject"
                 popoverTitle="Subject"
                 *ngIf="element?.Subject.length > 10"
               >
                 see more
-            </a>
+              </a>
               <ng-template #subject>
                 <div [innerHTML]="escapeBreakline(element?.Subject)"></div>
-            </ng-template>
+              </ng-template>
             </mat-cell>
           </ng-container>
 
@@ -551,7 +630,12 @@
             <mat-header-cell *matHeaderCellDef mat-sort-header>
               Creator
             </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element" [matTooltip] = "element?.User?.Login" matTooltipPosition="above">
+            <mat-cell
+              mat-cell
+              *matCellDef="let element"
+              [matTooltip]="element?.User?.Login"
+              matTooltipPosition="above"
+            >
               {{ minifyString(element?.User?.Login) || "-" }}
             </mat-cell>
           </ng-container>
@@ -560,8 +644,13 @@
             <mat-header-cell *matHeaderCellDef mat-sort-header>
               Agent
             </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element" [matTooltip] = "element?.Agent?.Login" matTooltipPosition="above">
-              {{  minifyString(element?.Agent?.Login) || "(Non affectée)" }}
+            <mat-cell
+              mat-cell
+              *matCellDef="let element"
+              [matTooltip]="element?.Agent?.Login"
+              matTooltipPosition="above"
+            >
+              {{ minifyString(element?.Agent?.Login) || "(Non affectée)" }}
             </mat-cell>
           </ng-container>
 
@@ -584,21 +673,20 @@
                 <mat-icon>how_to_reg</mat-icon>
               </button>
               <button
-              matTooltip="Add a new response"
-              mat-icon-button
-              (click)="Repondre(element)"
-            >
-              <mat-icon>reply</mat-icon>
-            </button>
+                matTooltip="Add a new response"
+                mat-icon-button
+                (click)="Repondre(element)"
+              >
+                <mat-icon>reply</mat-icon>
+              </button>
               <button
                 matTooltip="Audit"
                 mat-icon-button
                 (click)="Audit(element)"
-                *ngIf="claimsData.Value !='Client'"
+                *ngIf="claimsData.Value != 'Client'"
               >
                 <mat-icon>history</mat-icon>
               </button>
-
             </mat-cell>
           </ng-container>
           <mat-header-row
@@ -629,9 +717,12 @@
         ></mat-paginator>
       </div>
     </mat-tab>
-    <mat-tab [label] = "FinishedRequests" *ngIf="!IsSearch" style="min-height: 500px;">
-
-      <div class="mat-elevation-z8 ">
+    <mat-tab
+      [label]="FinishedRequests"
+      *ngIf="!IsSearch"
+      style="min-height: 500px"
+    >
+      <div class="mat-elevation-z8">
         <mat-table
           mat-table
           [dataSource]="finishedListData"
@@ -664,27 +755,54 @@
               Type
             </mat-header-cell>
             <mat-cell mat-cell *matCellDef="let element">
-              <mat-chip-list >
-                <ng-container *ngIf="element.TicketType.Name === Bug; else ticketStandard">
-                  <mat-chip class="DisplayType-red" >{{ element.TicketType.DisplayName }}</mat-chip>
+              <mat-chip-list>
+                <ng-container
+                  *ngIf="element.TicketType.Name === Bug; else ticketStandard"
+                >
+                  <mat-chip class="DisplayType-red">{{
+                    element.TicketType.DisplayName
+                  }}</mat-chip>
                 </ng-container>
-                <ng-template #ticketStandard >
-                  <ng-container *ngIf="element.TicketType.Name === Information; else ticketStandard1">
-                      <mat-chip class="DisplayType-green" >{{ element.TicketType.DisplayName }}</mat-chip>
-                   </ng-container>
+                <ng-template #ticketStandard>
+                  <ng-container
+                    *ngIf="
+                      element.TicketType.Name === Information;
+                      else ticketStandard1
+                    "
+                  >
+                    <mat-chip class="DisplayType-green">{{
+                      element.TicketType.DisplayName
+                    }}</mat-chip>
+                  </ng-container>
                 </ng-template>
-                <ng-template #ticketStandard1 >
-                  <ng-container *ngIf="element.TicketType.Name === Evolution; else ticketStandard2">
-                  <mat-chip class="DisplayType-orange" >{{ element.TicketType.DisplayName }}</mat-chip>
-                </ng-container>
+                <ng-template #ticketStandard1>
+                  <ng-container
+                    *ngIf="
+                      element.TicketType.Name === Evolution;
+                      else ticketStandard2
+                    "
+                  >
+                    <mat-chip class="DisplayType-orange">{{
+                      element.TicketType.DisplayName
+                    }}</mat-chip>
+                  </ng-container>
                 </ng-template>
-                <ng-template #ticketStandard2 >
-                  <ng-container *ngIf="element.TicketType.Name === Incident; else ticketStandard3">
-                  <mat-chip class="DisplayType-blue" >{{ element.TicketType.DisplayName }}</mat-chip>
-                </ng-container>
+                <ng-template #ticketStandard2>
+                  <ng-container
+                    *ngIf="
+                      element.TicketType.Name === Incident;
+                      else ticketStandard3
+                    "
+                  >
+                    <mat-chip class="DisplayType-blue">{{
+                      element.TicketType.DisplayName
+                    }}</mat-chip>
+                  </ng-container>
                 </ng-template>
                 <ng-template #ticketStandard3>
-                  <mat-chip class="DisplayType-standard">{{ element.TicketType.DisplayName }}</mat-chip>
+                  <mat-chip class="DisplayType-standard">{{
+                    element.TicketType.DisplayName
+                  }}</mat-chip>
                 </ng-template>
               </mat-chip-list>
             </mat-cell>
@@ -723,7 +841,12 @@
             <mat-header-cell *matHeaderCellDef mat-sort-header>
               Creator
             </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element" [matTooltip] = "element?.User?.Login" matTooltipPosition="above">
+            <mat-cell
+              mat-cell
+              *matCellDef="let element"
+              [matTooltip]="element?.User?.Login"
+              matTooltipPosition="above"
+            >
               {{ minifyString(element?.User?.Login) || "-" }}
             </mat-cell>
           </ng-container>
@@ -732,8 +855,13 @@
             <mat-header-cell *matHeaderCellDef mat-sort-header>
               Agent
             </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element" [matTooltip] = "element?.Agent?.Login" matTooltipPosition="above">
-              {{ element?.Agent?.Login|| "(Non affectée)" }}
+            <mat-cell
+              mat-cell
+              *matCellDef="let element"
+              [matTooltip]="element?.Agent?.Login"
+              matTooltipPosition="above"
+            >
+              {{ element?.Agent?.Login || "(Non affectée)" }}
             </mat-cell>
           </ng-container>
           <ng-container matColumnDef="Operations">
@@ -750,7 +878,7 @@
                 matTooltip="Add a new response"
                 mat-icon-button
                 (click)="Repondre(element)"
-                [disabled]="element?.Status?.Name =='Closed'"
+                [disabled]="element?.Status?.Name == 'Closed'"
               >
                 <mat-icon>reply</mat-icon>
               </button>
@@ -794,7 +922,11 @@
         ></mat-paginator>
       </div>
     </mat-tab>
-    <mat-tab [label] = "RequestsSearched" *ngIf="IsSearch" style="min-height: 500px;">
+    <mat-tab
+      [label]="RequestsSearched"
+      *ngIf="IsSearch"
+      style="min-height: 500px"
+    >
       <div class="mat-elevation-z8">
         <mat-table
           mat-table
@@ -843,27 +975,54 @@
               Type
             </mat-header-cell>
             <mat-cell mat-cell *matCellDef="let element">
-              <mat-chip-list >
-                <ng-container *ngIf="element.TicketType.Name === Bug; else ticketStandard">
-                  <mat-chip class="DisplayType-red" >{{ element.TicketType.DisplayName }}</mat-chip>
+              <mat-chip-list>
+                <ng-container
+                  *ngIf="element.TicketType.Name === Bug; else ticketStandard"
+                >
+                  <mat-chip class="DisplayType-red">{{
+                    element.TicketType.DisplayName
+                  }}</mat-chip>
                 </ng-container>
-                <ng-template #ticketStandard >
-                  <ng-container *ngIf="element.TicketType.Name === Information; else ticketStandard1">
-                      <mat-chip class="DisplayType-green" >{{ element.TicketType.DisplayName }}</mat-chip>
-                   </ng-container>
+                <ng-template #ticketStandard>
+                  <ng-container
+                    *ngIf="
+                      element.TicketType.Name === Information;
+                      else ticketStandard1
+                    "
+                  >
+                    <mat-chip class="DisplayType-green">{{
+                      element.TicketType.DisplayName
+                    }}</mat-chip>
+                  </ng-container>
                 </ng-template>
-                <ng-template #ticketStandard1 >
-                  <ng-container *ngIf="element.TicketType.Name === Evolution; else ticketStandard2">
-                  <mat-chip class="DisplayType-orange" >{{ element.TicketType.DisplayName }}</mat-chip>
-                </ng-container>
+                <ng-template #ticketStandard1>
+                  <ng-container
+                    *ngIf="
+                      element.TicketType.Name === Evolution;
+                      else ticketStandard2
+                    "
+                  >
+                    <mat-chip class="DisplayType-orange">{{
+                      element.TicketType.DisplayName
+                    }}</mat-chip>
+                  </ng-container>
                 </ng-template>
-                <ng-template #ticketStandard2 >
-                  <ng-container *ngIf="element.TicketType.Name === Incident; else ticketStandard3">
-                  <mat-chip class="DisplayType-blue" >{{ element.TicketType.DisplayName }}</mat-chip>
-                </ng-container>
+                <ng-template #ticketStandard2>
+                  <ng-container
+                    *ngIf="
+                      element.TicketType.Name === Incident;
+                      else ticketStandard3
+                    "
+                  >
+                    <mat-chip class="DisplayType-blue">{{
+                      element.TicketType.DisplayName
+                    }}</mat-chip>
+                  </ng-container>
                 </ng-template>
                 <ng-template #ticketStandard3>
-                  <mat-chip class="DisplayType-standard">{{ element.TicketType.DisplayName }}</mat-chip>
+                  <mat-chip class="DisplayType-standard">{{
+                    element.TicketType.DisplayName
+                  }}</mat-chip>
                 </ng-template>
               </mat-chip-list>
             </mat-cell>
@@ -883,20 +1042,24 @@
             <mat-header-cell *matHeaderCellDef mat-sort-header>
               Description
             </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element" style="display: inline;">
+            <mat-cell
+              mat-cell
+              *matCellDef="let element"
+              style="display: inline"
+            >
               {{ minifyString(element?.Subject) || "-" }}
               <a
-              class="see-more"
+                class="see-more"
                 placement="bottom"
                 [ngbPopover]="subject"
                 popoverTitle="Subject"
                 *ngIf="element?.Subject.length > 10"
               >
                 see more
-            </a>
+              </a>
               <ng-template #subject>
                 <div [innerHTML]="escapeBreakline(element?.Subject)"></div>
-            </ng-template>
+              </ng-template>
             </mat-cell>
           </ng-container>
 
@@ -923,7 +1086,7 @@
               Quantitative research type
             </mat-header-cell>
             <mat-cell mat-cell *matCellDef="let element">
-              {{ element?. QuantitativeResearchType?.Label || "-" }}
+              {{ element?.QuantitativeResearchType?.Label || "-" }}
             </mat-cell>
           </ng-container>
 
@@ -931,15 +1094,25 @@
             <mat-header-cell *matHeaderCellDef mat-sort-header>
               Creator
             </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element" [matTooltip] = "element?.User?.Login" matTooltipPosition="above" >
+            <mat-cell
+              mat-cell
+              *matCellDef="let element"
+              [matTooltip]="element?.User?.Login"
+              matTooltipPosition="above"
+            >
               {{ minifyString(element?.User?.Login) || "(Non affectée)" }}
             </mat-cell>
           </ng-container>
-          <ng-container matColumnDef="Agent" >
+          <ng-container matColumnDef="Agent">
             <mat-header-cell *matHeaderCellDef mat-sort-header>
               Agent
             </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element" [matTooltip] = "element?.Agent?.Login" matTooltipPosition="above">
+            <mat-cell
+              mat-cell
+              *matCellDef="let element"
+              [matTooltip]="element?.Agent?.Login"
+              matTooltipPosition="above"
+            >
               {{ element?.Agent?.Login || "(Non affectée)" }}
             </mat-cell>
           </ng-container>
@@ -967,7 +1140,7 @@
                 matTooltip="Reject"
                 mat-icon-button
                 (click)="Rejecter(element)"
-                [disabled]="element?.Status?.Name !='Open'"
+                [disabled]="element?.Status?.Name != 'Open'"
                 *ngIf="claimsData.Value === 'Admin'"
               >
                 <mat-icon>cancel</mat-icon>
@@ -977,7 +1150,7 @@
                 mat-icon-button
                 (click)="Audit(element)"
                 *ngIf="claimsData.Value !== 'Client'"
-                [disabled]="element?.Status?.Name =='Closed'"
+                [disabled]="element?.Status?.Name == 'Closed'"
               >
                 <mat-icon>history</mat-icon>
               </button>
@@ -985,7 +1158,7 @@
                 matTooltip="Add a new response"
                 mat-icon-button
                 (click)="Repondre(element)"
-                [disabled]="element?.Status?.Name =='Closed'"
+                [disabled]="element?.Status?.Name == 'Closed'"
               >
                 <mat-icon>reply</mat-icon>
               </button>
@@ -993,8 +1166,10 @@
                 matTooltip="Edit"
                 mat-icon-button
                 (click)="Edit(element)"
-                *ngIf="claimsData.Value === 'Client' || claimsData.Value === 'Agent'"
-                [disabled]="element?.Status?.Name !=='Open'"
+                *ngIf="
+                  claimsData.Value === 'Client' || claimsData.Value === 'Agent'
+                "
+                [disabled]="element?.Status?.Name !== 'Open'"
               >
                 <mat-icon>border_color</mat-icon>
               </button>

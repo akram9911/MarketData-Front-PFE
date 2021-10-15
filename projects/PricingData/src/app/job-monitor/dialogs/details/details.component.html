@@ -47,35 +47,39 @@
     </tr>
     <tr>
       <td><b>First Execution</b></td>
-      <td>{{ selectedJob?.FirstExecution | date : 'dd/MM/yyyy HH:mm:SS' }}</td>
+      <td>{{ selectedJob?.FirstExecution | date: "dd/MM/yyyy HH:mm:SS" }}</td>
     </tr>
     <tr>
       <td><b>Last Run Date</b></td>
-      <td>{{ selectedJob?.State?.LastRunDate | date : 'dd/MM/yyyy HH:mm:SS' }}</td>
+      <td>
+        {{ selectedJob?.State?.LastRunDate | date: "dd/MM/yyyy HH:mm:SS" }}
+      </td>
     </tr>
     <tr>
       <td><b>Last End Date</b></td>
-      <td>{{ selectedJob?.State?.LastEndDate | date : 'dd/MM/yyyy HH:mm:SS' }}</td>
+      <td>
+        {{ selectedJob?.State?.LastEndDate | date: "dd/MM/yyyy HH:mm:SS" }}
+      </td>
     </tr>
     <tr>
       <td><b>Last Exception Description</b></td>
-      <td><button
-        mat-stroked-button
-        type="button"
-        placement="bottom"
-        [ngbPopover]="popContent"
-        popoverTitle="Exception body"
-        [disabled]="selectedJob?.State?.LastExceptionDescription == null"
-      >
-        <mat-icon>error</mat-icon>
-      </button>
-      <ng-template #popContent>
-        <div class="lead" style="font-size: 15px;">
-          {{ selectedJob?.State?.LastExceptionDescription }}
-        </div>
-      </ng-template></td>
+      <td>
+        <button
+          mat-stroked-button
+          type="button"
+          placement="bottom"
+          [ngbPopover]="popContent"
+          popoverTitle="Exception body"
+          [disabled]="selectedJob?.State?.LastExceptionDescription == null"
+        >
+          <mat-icon>error</mat-icon>
+        </button>
+        <ng-template #popContent>
+          <div class="lead" style="font-size: 15px">
+            {{ selectedJob?.State?.LastExceptionDescription }}
+          </div>
+        </ng-template>
+      </td>
     </tr>
   </table>
 </div>
-
-

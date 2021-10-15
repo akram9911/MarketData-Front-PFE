@@ -1,16 +1,19 @@
+<<<<<<< HEAD
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+=======
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
+>>>>>>> dev.doulfakar
 
-import { LabelConfigComponent } from './label-config.component';
+import { LabelConfigComponent } from "./label-config.component";
 
-describe('LabelConfigComponent', () => {
+describe("LabelConfigComponent", () => {
   let component: LabelConfigComponent;
   let fixture: ComponentFixture<LabelConfigComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ LabelConfigComponent ]
-    })
-    .compileComponents();
+      declarations: [LabelConfigComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +22,7 @@ describe('LabelConfigComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

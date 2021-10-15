@@ -1,9 +1,9 @@
 <div class="dashboard-container">
   <mat-progress-bar
-  mode="indeterminate"
-  color="primary"
-  *ngIf="isLoadingResults"
-></mat-progress-bar>
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
   <div class="header-area">
     <h3 i18n>Referential Data Dashboard</h3>
     <div class="row kpis">
@@ -47,8 +47,8 @@
         <mat-card>
           <mat-chip-list>
             <mat-chip
-              ><span class="kpi-number">{{ majorStats?.ValidBonds }}</span> Valid
-              Bonds</mat-chip
+              ><span class="kpi-number">{{ majorStats?.ValidBonds }}</span>
+              Valid Bonds</mat-chip
             >
             <mat-chip
               ><span class="kpi-number">{{ majorStats?.NonValidBonds }}</span>
@@ -69,7 +69,9 @@
               Puttable Bonds</mat-chip
             >
             <mat-chip
-              ><span class="kpi-number">{{ majorStats?.NbrBondPerpetual }}</span>
+              ><span class="kpi-number">{{
+                majorStats?.NbrBondPerpetual
+              }}</span>
               Perpetuel Bonds</mat-chip
             >
             <mat-chip
@@ -260,7 +262,8 @@
   <div class="row content">
     <div class="col-12">
       <h3 class="lead">
-        <mat-icon>attach_money</mat-icon> <span i18n>Latest equities created</span>
+        <mat-icon>attach_money</mat-icon>
+        <span i18n>Latest equities created</span>
       </h3>
       <mat-table
         mat-table

@@ -1,21 +1,22 @@
 import { Component } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';import { HttpResponse } from "@angular/common/http";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
+import { HttpResponse } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { Title } from "@angular/platform-browser";
 import { registerLocaleData } from "@angular/common";
 import * as _ from "lodash";
-import * as Titles from "../../../../../src/app/core/common/strings";
+import * as Titles from "../common/strings";
 import Localfr from "@angular/common/locales/fr";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { FundingCurveSearchCriteria } from "./models/search/fundingcurve-search-criteria.model";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { FUNDINGCURVE_FIELDNAMES } from "../common/fieldnames";
 import { CurveService } from "./services/curve.service";
@@ -35,6 +36,7 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
 import { AuditLabelService } from "src/app/core/resolvers/audit-resolver.resolver";
 import * as moment from "moment";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { CONSTS } from "src/environments/environment.consts";
 registerLocaleData(Localfr, "fr");
 
 /**
@@ -45,7 +47,7 @@ registerLocaleData(Localfr, "fr");
   templateUrl: "./funding-curve.component.html",
   styleUrls: ["./funding-curve.component.scss"],
 })
-export class FundingCurveComponent extends BasicCRUDComponent {
+export class FundingCurveComponent extends PswCRUDComponent {
   currency: Currency = Currency.EUR;
   currencies = Currency;
   currenciesMap = CurrencyMap;
@@ -181,7 +183,7 @@ export class FundingCurveComponent extends BasicCRUDComponent {
     this.route.data.subscribe((v) => {
       const entity = "FundingCurve" + CurrencyMap.get(this.currency) + "Audit";
       this.auditLabelService
-        .GetAll(v["envurl"] + "/Configs/Properties?entity=" + entity)
+        .GetAll(CONSTS.PRICING_PROJECT_NAME, entity)
         .subscribe((res) => (this.auditLabels = res));
     });
   }
@@ -227,12 +229,11 @@ export class FundingCurveComponent extends BasicCRUDComponent {
   }
 
   populateChartSeries(start: Date = null, end: Date = null): void {
-    let criteria = new FundingCurveSearchCriteria()
+    let criteria = new FundingCurveSearchCriteria();
     criteria.pageNo = 1;
     criteria.pageSize = 999999;
     criteria.tradeDateStart = start;
-    criteria.tradeDateEnd =
-      end || criteria.tradeDateStart;
+    criteria.tradeDateEnd = end || criteria.tradeDateStart;
     this._fundingCurveService.Search(criteria).subscribe(
       (response: HttpResponse<any[]>) => {
         const seriesByTradeDate = response.body.reduce((groups, curr) => {

@@ -1,16 +1,19 @@
+<<<<<<< HEAD
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+=======
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
+>>>>>>> dev.doulfakar
 
-import { QuantitativeResearchTypeComponent } from './qr-type.component';
+import { QuantitativeResearchTypeComponent } from "./qr-type.component";
 
-describe('QrTypeComponent', () => {
+describe("QrTypeComponent", () => {
   let component: QuantitativeResearchTypeComponent;
   let fixture: ComponentFixture<QuantitativeResearchTypeComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ QuantitativeResearchTypeComponent ]
-    })
-    .compileComponents();
+      declarations: [QuantitativeResearchTypeComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +22,7 @@ describe('QrTypeComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

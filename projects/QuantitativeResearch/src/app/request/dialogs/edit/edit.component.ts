@@ -1,33 +1,36 @@
-import { Component, OnInit, ViewChild, ElementRef, Inject } from "@angular/core";
-import { FormGroup, FormBuilder } from '@angular/forms';
-import { EmergencyLevel } from '../../../emergency-level/models/emergencylevel.model';
-import { Attachment } from '../../../attachment/models/attachment.model';
-import { EmergencyLevelService } from '../../../emergency-level/services/emergency-level.service';
-import { AttachmentService } from '../../../attachment/services/project.service';
+import {
+  Component,
+  OnInit,
+  ViewChild,
+  ElementRef,
+  Inject,
+} from "@angular/core";
+import { FormGroup, FormBuilder } from "@angular/forms";
+import { EmergencyLevel } from "../../../emergency-level/models/emergencylevel.model";
+import { Attachment } from "../../../attachment/models/attachment.model";
+import { EmergencyLevelService } from "../../../emergency-level/services/emergency-level.service";
+import { AttachmentService } from "../../../attachment/services/project.service";
 
-import { RequestService } from '../../services/request.service';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { Request } from '../../models/request.model';
-import { RequestDto, Action } from '../../models/request-dto.model';
-import * as Strings from '../../../_helpers/helpers';
-import { ProjectType } from '../../../Project/models/projectType.model';
-import { TicketTypeService } from '../../../ticket-type/services/ticketType.service';
-import { TicketType } from '../../../ticket-type/models/ticketType.model';
+import { RequestService } from "../../services/request.service";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { Request } from "../../models/request.model";
+import { RequestDto, Action } from "../../models/request-dto.model";
+import * as Strings from "../../../_helpers/helpers";
+import { ProjectType } from "../../../Project/models/projectType.model";
+import { TicketTypeService } from "../../../ticket-type/services/ticketType.service";
+import { TicketType } from "../../../ticket-type/models/ticketType.model";
 
 @Component({
   selector: "app-edit",
   templateUrl: "./edit.component.html",
-  styleUrls: ["./edit.component.scss"]
+  styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
-
   r: Request = this.data.element;
   requestDto: RequestDto;
 
-
-
   selectedProjectTypes: ProjectType[] = [];
-  ticketTypes: TicketType [] = [];
+  ticketTypes: TicketType[] = [];
 
   uploadForm: FormGroup;
 
@@ -41,9 +44,8 @@ export class EditComponent implements OnInit {
   description: string;
   IdList: number[] = [];
 
-  @ViewChild('fileInput', {})
+  @ViewChild("fileInput", {})
   fileInput: ElementRef;
-
 
   newAttachement: Attachment = null;
   emergencyLevels: EmergencyLevel[] = [];
@@ -60,13 +62,12 @@ export class EditComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-
     this.uploadForm = this.formBuilder.group({
-      filename: '',
-      userFile: null
+      filename: "",
+      userFile: null,
     });
     this.LoadData();
-    this._requestService.GetById(this.data.element.ID).subscribe(res => {
+    this._requestService.GetById(this.data.element.ID).subscribe((res) => {
       this.r = res;
     });
     this.r.Attachments = [];
@@ -75,15 +76,15 @@ export class EditComponent implements OnInit {
       this.ProjectTypeName = this.r.ProjectType.TypeName;
     }
     if (this.r.RequestType.Name === Strings.Recherche) {
-        this.RechercheTypeName = this.data.element.QuantitativeResearchType.Label;
+      this.RechercheTypeName = this.data.element.QuantitativeResearchType.Label;
     }
   }
 
   LoadData() {
-    this._emergencyLevelService.GetAll().subscribe(x => {
+    this._emergencyLevelService.GetAll().subscribe((x) => {
       this.emergencyLevels = x;
     });
-    this._ticketTypeService.GetAll().subscribe( res => {
+    this._ticketTypeService.GetAll().subscribe((res) => {
       this.ticketTypes = res;
     });
   }
@@ -103,14 +104,13 @@ export class EditComponent implements OnInit {
     if (this.newAttachement != null) {
       const reader = new FileReader();
       reader.readAsArrayBuffer(this.file);
-      let bytearr = []
+      let bytearr = [];
       reader.onloadend = () => {
         this.newAttachement.Descriptive = this.description;
         this.newAttachement.RequestID = this.r.ID;
         let arr = new Uint8Array(reader.result as ArrayBuffer);
         for (let index = 0; index < arr.length; index++) {
-          bytearr.push(arr[index])
-
+          bytearr.push(arr[index]);
         }
         this.newAttachement.File = bytearr;
         this.r.Attachments.push(this.newAttachement);
@@ -122,10 +122,10 @@ export class EditComponent implements OnInit {
     }
   }
   deleteFile(element) {
-   this.r.Attachments.splice(this.r.Attachments.indexOf(element), 1);
-   if (this.r.Attachments.length === 0) {
-    this.show = false;
-   }
+    this.r.Attachments.splice(this.r.Attachments.indexOf(element), 1);
+    if (this.r.Attachments.length === 0) {
+      this.show = false;
+    }
   }
 
   onNoClick() {
@@ -136,15 +136,16 @@ export class EditComponent implements OnInit {
     this.requestDto = new RequestDto(this.r);
     this.requestDto.action = Action.Modify;
     this.requestDto.Attachments = this.r.Attachments;
-    this._requestService.Update(this.data.element.ID, this.requestDto).subscribe(
-      () => {
-        this.dialogRef.close(1);
-      },
-      err => {
-        console.log(err);
-        this.dialogRef.close(0);
-      }
-    );
-
-}
+    this._requestService
+      .Update(this.data.element.ID, this.requestDto)
+      .subscribe(
+        () => {
+          this.dialogRef.close(1);
+        },
+        (err) => {
+          console.log(err);
+          this.dialogRef.close(0);
+        }
+      );
+  }
 }

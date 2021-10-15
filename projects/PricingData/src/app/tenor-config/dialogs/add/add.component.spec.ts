@@ -8,7 +8,7 @@ describe("AddComponent", () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [AddComponent]
+      declarations: [AddComponent],
     }).compileComponents();
   }));
 

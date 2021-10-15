@@ -84,20 +84,30 @@ import {
   BondCashFlows,
   BondCashFlowsDto,
 } from "../../models/bond-cashflow.model";
-import { flattenObject, SORTSTRING, SHORTDATE } from "src/app/core/common/helpers/helpers";
+import {
+  flattenObject,
+  SORTSTRING,
+  SHORTDATE,
+} from "src/app/core/common/helpers/helpers";
 import { BondService } from "../../services/bond.service";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { BondOptionService } from "../../services/bond-option.service";
 import { BondEuropeanOptionDto } from "../../models/bond-european-option.model";
 import { BondConvertibilityOptionService } from "../../services/bond-convertibility-option.service";
 import { BondConvertibilityOptionsDto } from "../../models/bond-convertibility-options.model";
-import { Tables, TablesMap } from "projects/ReferentialData/src/app/common/enums/tables.enum";
+import {
+  Tables,
+  TablesMap,
+} from "projects/ReferentialData/src/app/common/enums/tables.enum";
 import { DefaultValuesService } from "../../../configuration/default-values/services/default-values.service";
 import { BasicModel } from "../../../common/models/basic-model.model";
 import { TermSheet } from "../../../common/models/termsheet.model";
 import * as moment from "moment";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
-import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 @Component({
@@ -821,7 +831,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
                 (res) => {
                   this.validationResponse = res;
                   this.dialogRef.close({
-                    status  : DialogResponseStatus.Success
+                    status: DialogResponseStatus.Success,
                   } as DialogResponse);
                 },
                 (err) => {
@@ -885,7 +895,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CouponMethod: this._couponGroup.value.CouponMethod,
       AmortizationModeID: this._couponGroup.value.AmortizationModeID,
       AmortizationFrequencyID: this._couponGroup.value.AmortizationFrequencyID,
-      FirstRedemptionDate: SHORTDATE(this._couponGroup.value.FirstRedemptionDate),
+      FirstRedemptionDate: SHORTDATE(
+        this._couponGroup.value.FirstRedemptionDate
+      ),
       CalendarID: this._conventionsGroup.value.CalendarID,
       MaturityDateRollingID: this._conventionsGroup.value.MaturityDateRollingID,
       DayCountID: this._conventionsGroup.value.DayCountID,
@@ -899,8 +911,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
       NumberExDvdDays: this._conventionsGroup.value.NumberExDvdDays,
       TypeOfExDvdDaysID: this._conventionsGroup.value.TypeOfExDvdDaysID,
       PaymentLag: this._conventionsGroup.value.PaymentLag,
-      TypeOfPaymentLagDaysID: this._conventionsGroup.value
-        .TypeOfPaymentLagDaysID,
+      TypeOfPaymentLagDaysID:
+        this._conventionsGroup.value.TypeOfPaymentLagDaysID,
       IsCallable: this._optionaliteGroup.value.IsCallable,
       IsPuttable: this._optionaliteGroup.value.IsPuttable,
       IsConvertible: this._convertibiliteGroup.value.IsConvertible,
@@ -1142,6 +1154,4 @@ export class AddComponent extends TerminateComponent implements OnInit {
   flattenErrors(obj) {
     return Object.keys(obj).map((x) => obj[x]);
   }
-
-
 }

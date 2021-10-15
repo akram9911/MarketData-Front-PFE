@@ -1,42 +1,44 @@
-import { Component, Inject, OnInit, ViewChild } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
-import * as moment from 'moment';
-import { takeUntil } from 'rxjs/operators';
-import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
-import { TerminateComponent } from 'src/app/core/ui/components/terminate/terminate.component';
-import { NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
-import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { BondConfigRicAudit } from '../../models/audit/bond-config-ric-audit.model';
-import { BondConfigRicAuditService } from '../../services/audit/bond-config-ric-audit.service';
+import { Component, Inject, OnInit, ViewChild } from "@angular/core";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
+import * as moment from "moment";
+import { takeUntil } from "rxjs/operators";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
+import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
+import { NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
+import { BondConfigRicAudit } from "../../models/audit/bond-config-ric-audit.model";
+import { BondConfigRicAuditService } from "../../services/audit/bond-config-ric-audit.service";
 
 const COLUMNS = [
-"BondAuditID",
-"AuditOperation",
-"CreatedDate",
-"ID",
-"RowVersion",
-"UserName",
-"CreatedOn",
-"ChainRIC",
-"Description",
-"Ric",
-"PriceHistoryTemplate",
-"EndOfDayTemplate",
-"IntraDayTemplate",
-"IsActive",
-"SourceApi",
-]
+  "BondAuditID",
+  "AuditOperation",
+  "CreatedDate",
+  "ID",
+  "RowVersion",
+  "UserName",
+  "CreatedOn",
+  "ChainRIC",
+  "Description",
+  "Ric",
+  "PriceHistoryTemplate",
+  "EndOfDayTemplate",
+  "IntraDayTemplate",
+  "IsActive",
+  "SourceApi",
+];
 
 @Component({
-  selector: 'app-audit',
-  templateUrl: './audit.component.html',
-  styleUrls: ['./audit.component.scss']
+  selector: "app-audit",
+  templateUrl: "./audit.component.html",
+  styleUrls: ["./audit.component.scss"],
 })
-export class AuditComponent extends TerminateComponent implements OnInit{
-
+export class AuditComponent extends TerminateComponent implements OnInit {
   displayedColumns = COLUMNS;
 
   columnsToBeDisplayed = [
@@ -84,14 +86,14 @@ export class AuditComponent extends TerminateComponent implements OnInit{
       .subscribe(
         (res) => {
           this.dialogRef.close({
-            status : DialogResponseStatus.Success,
-            message : NOTIFICATION_RESTORED_ELEMENT
+            status: DialogResponseStatus.Success,
+            message: NOTIFICATION_RESTORED_ELEMENT,
           } as DialogResponse);
         },
         (err) => {
           this.dialogRef.close({
-            status : DialogResponseStatus.Error,
-            message : err
+            status: DialogResponseStatus.Error,
+            message: err,
           } as DialogResponse);
         }
       );
@@ -120,8 +122,7 @@ export class AuditComponent extends TerminateComponent implements OnInit{
     ];
   }
 
-  onNoClick() : void{
+  onNoClick(): void {
     this.dialogRef.close();
   }
-
 }

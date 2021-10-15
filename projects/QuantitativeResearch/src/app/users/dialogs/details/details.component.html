@@ -1,36 +1,36 @@
 <h1 mat-dialog-title>Details User</h1>
 
 <div class="container-fluid" mat-dialog-content>
-<table class="table table-hover">
-  <tr>
-    <td><b>UserName</b></td>
-    <td>{{ data.element.Login }}</td>
-  </tr>
-  <tr>
-    <td><b>Email</b></td>
-    <td>{{ data.element.Email }}</td>
-  </tr>
-  <tr>
-    <td><b>Active</b></td>
-    <td>
-      <mat-icon *ngIf="data.element.IsActif">done</mat-icon>
-      <mat-icon *ngIf="!data.element.IsActif">clear</mat-icon></td>
-  </tr>
-  <tr>
-    <td><b>Admin</b></td>
-    <td>
-      <mat-icon *ngIf="data.element.IsAdmin">done</mat-icon>
-      <mat-icon *ngIf="!data.element.IsAdmin">clear</mat-icon>
-    </td>
-  </tr>
-  <tr>
-    <td><b>Creation date</b></td>
-    <td>{{ data.element.CreatedOn | date: "dd/MM/yyyy HH:mm:ss" }}</td>
-  </tr>
-</table>
+  <table class="table table-hover">
+    <tr>
+      <td><b>UserName</b></td>
+      <td>{{ data.element.Login }}</td>
+    </tr>
+    <tr>
+      <td><b>Email</b></td>
+      <td>{{ data.element.Email }}</td>
+    </tr>
+    <tr>
+      <td><b>Active</b></td>
+      <td>
+        <mat-icon *ngIf="data.element.IsActif">done</mat-icon>
+        <mat-icon *ngIf="!data.element.IsActif">clear</mat-icon>
+      </td>
+    </tr>
+    <tr>
+      <td><b>Admin</b></td>
+      <td>
+        <mat-icon *ngIf="data.element.IsAdmin">done</mat-icon>
+        <mat-icon *ngIf="!data.element.IsAdmin">clear</mat-icon>
+      </td>
+    </tr>
+    <tr>
+      <td><b>Creation date</b></td>
+      <td>{{ data.element.CreatedOn | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+    </tr>
+  </table>
   <br />
   <div mat-dialog-actions align="end">
     <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
   </div>
 </div>
-

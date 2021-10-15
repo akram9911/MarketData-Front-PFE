@@ -1,16 +1,16 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { UserService } from "../../services/user.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { User} from '../../models/user.model';
-import { RoleService } from '../../../role/services/role.service';
-import { Role } from '../../../role/models/role.model';
-import { RequestType } from '../../../type-request/models/requestType.model';
-import { RequestTypeService } from '../../../type-request/services/requestType.service';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { User } from "../../models/user.model";
+import { RoleService } from "../../../role/services/role.service";
+import { Role } from "../../../role/models/role.model";
+import { RequestType } from "../../../type-request/models/requestType.model";
+import { RequestTypeService } from "../../../type-request/services/requestType.service";
 
 @Component({
   selector: "app-edit",
   templateUrl: "./edit.component.html",
-  styleUrls: ["./edit.component.scss"]
+  styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
   user: User;
@@ -27,14 +27,13 @@ export class EditComponent implements OnInit {
 
   ngOnInit() {
     this.user = this.data.element;
-    this._roleService.GetPagedList(1, 9999999).subscribe( res => {
+    this._roleService.GetPagedList(1, 9999999).subscribe((res) => {
       this.roleList = res.body;
     });
-    this._requestTypeService.GetPagedList(1, 9999999).subscribe( res => {
+    this._requestTypeService.GetPagedList(1, 9999999).subscribe((res) => {
       this.Departments = res.body;
     });
   }
-
 
   onNoClick(): void {
     this.ngOnInit();
@@ -42,7 +41,7 @@ export class EditComponent implements OnInit {
   }
 
   submit() {
-    this._uService.Update(this.user.ID, this.user).subscribe(res => {
+    this._uService.Update(this.user.ID, this.user).subscribe((res) => {
       this.dialogRef.close(1);
     });
   }

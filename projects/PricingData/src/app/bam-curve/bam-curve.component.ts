@@ -1,18 +1,18 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { BAMCurve } from "./models/bamcurve.model";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { BAMCurveService } from "./services/bamcurve.service";
 import { Title } from "@angular/platform-browser";
 import { HttpResponse } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";
-import * as Titles from "../../../../../src/app/core/common/strings";
+import * as Titles from "../common/strings";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { BAMCurveSearchCriteria } from "./models/search/bamcurve-search-criteria.model";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { ActivatedRoute } from "@angular/router";
@@ -34,7 +34,7 @@ import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options
   templateUrl: "./bam-curve.component.html",
   styleUrls: ["./bam-curve.component.scss"],
 })
-export class BamCurveComponent extends BasicCRUDComponent {
+export class BamCurveComponent extends PswCRUDComponent {
   /**
    * Raw Data used in the graph
    */
@@ -224,9 +224,8 @@ export class BamCurveComponent extends BasicCRUDComponent {
     this.Details(ev.data);
   }
   updateDates(ev) {
-    this.searchCriteria.tradeDateStart = this.searchCriteria.tradeDateEnd = SHORTDATE(
-      ev.value
-    );
+    this.searchCriteria.tradeDateStart = this.searchCriteria.tradeDateEnd =
+      SHORTDATE(ev.value);
   }
 
   /**

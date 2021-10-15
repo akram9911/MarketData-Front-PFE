@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { DefaultValuesConfiguration } from "./models/defualt-value-configuration.model";
-import * as Titles from "src/app/core/common/strings";
+import * as Titles from "../../common/strings";
 import { DefaultValuesService } from "./services/default-values.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
@@ -8,12 +8,12 @@ import { TablesMap } from "projects/ReferentialData/src/app/common/enums/tables.
 import { NavfieldsMap } from "projects/ReferentialData/src/app/common/enums/nav-fields.enum";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { takeUntil } from "rxjs/operators";
-import { MatDialog } from '@angular/material/dialog';
-import { PageEvent } from '@angular/material/paginator';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatDialog } from "@angular/material/dialog";
+import { PageEvent } from "@angular/material/paginator";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatTableDataSource } from "@angular/material/table";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { ActivatedRoute } from "@angular/router";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
@@ -32,7 +32,7 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
   templateUrl: "./default-values.component.html",
   styleUrls: ["./default-values.component.scss"],
 })
-export class DefaultValuesComponent extends BasicCRUDComponent {
+export class DefaultValuesComponent extends PswCRUDComponent {
   tableMap = TablesMap;
   navfieldsMap = NavfieldsMap;
 

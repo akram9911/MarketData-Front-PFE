@@ -5,9 +5,9 @@ import { Curve } from "../configuration/models/curve/curve.model";
 import { CurveService } from "../configuration/services/curve/curve.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { HttpResponse } from "@angular/common/http";
 import { RateService } from "./services/rate.service";
@@ -15,7 +15,7 @@ import { CurveSearchCriteria } from "./models/search/curve-criteria.model";
 import { FixingService } from "../configuration/services/fixing/fixing.service";
 import { Fixing } from "../configuration/models/fixing/fixing.model";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import {
   ExportDialogComponent,
@@ -39,7 +39,7 @@ import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options
   templateUrl: "./rates.component.html",
   styleUrls: ["./rates.component.scss"],
 })
-export class RatesComponent extends BasicCRUDComponent {
+export class RatesComponent extends PswCRUDComponent {
   selectedCurve: number;
   rics: any[] = [];
   fixings: Fixing[] = [];

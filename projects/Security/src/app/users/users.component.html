@@ -1,5 +1,5 @@
 <div>
-    <mat-progress-bar
+  <mat-progress-bar
     mode="indeterminate"
     color="primary"
     *ngIf="isLoadingResults"
@@ -19,11 +19,7 @@
       <mat-icon>search</mat-icon>
     </button>
     &nbsp;
-    <button
-      mat-fab
-      class="add-button"
-      matTooltip="Export"
-    >
+    <button mat-fab class="add-button" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
@@ -59,9 +55,7 @@
       </div>
 
       <ng-container matColumnDef="Id">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          #
-        </mat-header-cell>
+        <mat-header-cell *matHeaderCellDef mat-sort-header> # </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
           {{ element.Id }}
         </mat-cell>

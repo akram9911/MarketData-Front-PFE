@@ -1,11 +1,11 @@
 export class BasicModel {
   ID: number;
   RowVersion: number;
-  CreatedOn: Date
+  CreatedOn: Date;
   ShortName: string;
   Name: string;
-  KPLUSId : number;
-  Description : string
+  KPLUSId: number;
+  Description: string;
 }
 
 export class ClearingMode extends BasicModel {}
@@ -22,6 +22,3 @@ export class DealStatus extends BasicModel {}
 export class DealType extends BasicModel {}
 export class InputMode extends BasicModel {}
 export class Broker extends BasicModel {}
-
-
-

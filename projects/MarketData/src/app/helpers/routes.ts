@@ -12,4 +12,5 @@ export const api_transaction_curve_prefix: string = "/TransactionCurves/";
 export const api_jobs_prefix: string = "/Jobs/";
 export const api_job_history_prefix: string = "/JobHistories/";
 export const api_dssfield_prefix: string = "/DssFields/";
-export const api_curve_source_api_prefix: string = "/TransactionCurveSourceApis/";
+export const api_curve_source_api_prefix: string =
+  "/TransactionCurveSourceApis/";

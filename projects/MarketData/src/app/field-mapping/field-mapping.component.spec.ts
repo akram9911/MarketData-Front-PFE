@@ -1,16 +1,19 @@
+<<<<<<< HEAD
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+=======
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
+>>>>>>> dev.doulfakar
 
-import { FieldMappingComponent } from './field-mapping.component';
+import { FieldMappingComponent } from "./field-mapping.component";
 
-describe('FieldMappingComponent', () => {
+describe("FieldMappingComponent", () => {
   let component: FieldMappingComponent;
   let fixture: ComponentFixture<FieldMappingComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ FieldMappingComponent ]
-    })
-    .compileComponents();
+      declarations: [FieldMappingComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +22,7 @@ describe('FieldMappingComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

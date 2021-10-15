@@ -1,32 +1,35 @@
-import { Component, Inject, OnInit } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { Category } from '../../models/category.model';
-import { CategoryService } from '../../services/category.service';
+import { Component, Inject, OnInit } from "@angular/core";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { Category } from "../../models/category.model";
+import { CategoryService } from "../../services/category.service";
 
 @Component({
-  selector: 'app-details',
-  templateUrl: './details.component.html',
-  styleUrls: ['./details.component.scss']
+  selector: "app-details",
+  templateUrl: "./details.component.html",
+  styleUrls: ["./details.component.scss"],
 })
 export class DetailsComponent implements OnInit {
-  selectedCategory = new Category;
+  selectedCategory = new Category();
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private _categoryService: CategoryService,
-    ) { }
+    private _categoryService: CategoryService
+  ) {}
 
   ngOnInit(): void {
     this.getCategoryById(this.data.categoryId);
   }
-  getCategoryById(categoryId: number){
-    this._categoryService.GetById(categoryId).subscribe((result) => {
-      this.selectedCategory = result;
-      console.log(result);
-    }, (err) => {
-      console.log(err);
-    });
+  getCategoryById(categoryId: number) {
+    this._categoryService.GetById(categoryId).subscribe(
+      (result) => {
+        this.selectedCategory = result;
+        console.log(result);
+      },
+      (err) => {
+        console.log(err);
+      }
+    );
   }
 
   onNoClick(): void {
@@ -35,5 +38,4 @@ export class DetailsComponent implements OnInit {
       message: "Dialog Closed",
     });
   }
-
 }

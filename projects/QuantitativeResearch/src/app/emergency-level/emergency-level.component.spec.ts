@@ -8,7 +8,7 @@ describe("EmergencyLevelComponent", () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [EmergencyLevelComponent]
+      declarations: [EmergencyLevelComponent],
     }).compileComponents();
   }));
 

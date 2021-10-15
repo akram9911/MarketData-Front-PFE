@@ -16,7 +16,7 @@ export class EnvService {
   constructor(
     private depService: DeploymentEnvironmentService,
     private snackBar: MatSnackBar,
-    private route : Router
+    private route: Router
   ) {}
 
   /*
@@ -28,14 +28,15 @@ export class EnvService {
       .toPromise()
       .then((res) => {
         this.Deps$.next(res);
-        this.snackBar.open(`${res.Name} has been loaded successfully !`, '' , {duration : 1000});
+        this.snackBar.open(`${res.Name} has been loaded successfully !`, "", {
+          duration: 1000,
+        });
       })
       .catch((err: any) => {
         Promise.resolve();
         this.snackBar.open(
           `Error while loading PSW Environment ! Please contact application administration`
         );
-
       });
   }
 }

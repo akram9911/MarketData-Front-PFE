@@ -10,12 +10,16 @@ import * as CommonRoutes from "src/app/core/common/routes";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class FieldMappingService extends ApiService<DssField> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    this.api_url = environment.MARKET_API_URL;
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("marketdata");
   }
 
   public GetPagedList(

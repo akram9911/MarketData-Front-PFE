@@ -4,17 +4,16 @@ import {
   state,
   transition,
   style,
-  animate
+  animate,
 } from "@angular/animations";
 import { DealCheck } from "./models/dealcheck.model";
 import { DealCheckService } from "./services/deal-check.service";
 import * as moment from "moment";
 import { Title } from "@angular/platform-browser";
 import { forkJoin } from "rxjs";
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
-
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
 
 export class DealDetailUI {
   Title: string;
@@ -37,12 +36,11 @@ export class DealDetailUI {
       transition(
         "expanded <=> void",
         animate("225ms cubic-bezier(0.4, 0.0, 0.2, 1)")
-      )
-    ])
-  ]
+      ),
+    ]),
+  ],
 })
 export class DealCheckComponent implements OnInit {
-
   displayedColumns = [
     "Position_ISIN",
     "Position_Date",
@@ -70,12 +68,12 @@ export class DealCheckComponent implements OnInit {
 
     "AlleesToDayPET_Quantity",
     "AlleesToDayPET_ValueDate",
-    "GlobalPosition"
+    "GlobalPosition",
   ];
 
   data: DealCheck[] = [];
   expandedElement: any | null;
-  expandedElementFlag = false
+  expandedElementFlag = false;
 
   //Filter accordion flag
   expanded: boolean = true;
@@ -98,18 +96,18 @@ export class DealCheckComponent implements OnInit {
   constructor(
     private _dealcheckservice: DealCheckService,
     private _titleService: Title,
-    private _sss : SidebarStateService
+    private _sss: SidebarStateService
   ) {}
 
   ngOnInit() {
-    this._sss.setIsNavDisabled(true)
+    this._sss.setIsNavDisabled(true);
     this._titleService.setTitle("CDG Capital - Deal Checker");
     this._dealcheckservice
       .getAll(moment(this.selectedDate).format("YYYYMMDD"), this.dealsPending)
-      .subscribe(res => {
+      .subscribe((res) => {
         this.data = res;
         this.isEmptyResults = this.data.length <= 0;
-        this.data.forEach(x => {
+        this.data.forEach((x) => {
           if (x.TombeesToDayPET)
             x.TombeesToDayPET.Quantity = -x.TombeesToDayPET.Quantity;
           if (x.TombeesToDayRepo)
@@ -202,9 +200,9 @@ export class DealCheckComponent implements OnInit {
     console.log(this.dealsPending);
     this._dealcheckservice
       .getAll(moment(this.selectedDate).format("YYYYMMDD"), this.dealsPending)
-      .subscribe(res => {
+      .subscribe((res) => {
         this.data = res;
-        this.data.forEach(x => {
+        this.data.forEach((x) => {
           if (x.TombeesToDayPET)
             x.TombeesToDayPET.Quantity = -x.TombeesToDayPET.Quantity;
           if (x.TombeesToDayRepo)
@@ -230,7 +228,7 @@ export class DealCheckComponent implements OnInit {
               moment(this.selectedDate).format("YYYYMMDD"),
               row.CollateralYesterDayRepo.BondID
             )
-            .subscribe(res => {
+            .subscribe((res) => {
               this.collapsedDetails.push({
                 Title: "Position Collateral J-1 Repo",
                 Data: res,
@@ -242,12 +240,12 @@ export class DealCheckComponent implements OnInit {
                   "ValueDate",
                   "MaturityDate",
                   "Folder",
-                  "DealStatus"
-                ]
+                  "DealStatus",
+                ],
               });
-              console.log("HERE")
+              console.log("HERE");
               this.expandedElement = this.expandedElement === row ? null : row;
-              console.log(this.expandedElement)
+              console.log(this.expandedElement);
             });
         }
         break;
@@ -258,7 +256,7 @@ export class DealCheckComponent implements OnInit {
               moment(this.selectedDate).format("YYYYMMDD"),
               row.CollateralYesterDayPET.BondID
             )
-            .subscribe(res => {
+            .subscribe((res) => {
               this.collapsedDetails.push({
                 Title: "Position J-1 P/E Titres",
                 Data: res,
@@ -270,8 +268,8 @@ export class DealCheckComponent implements OnInit {
                   "ValueDate",
                   "MaturityDate",
                   "Folder",
-                  "DealStatus"
-                ]
+                  "DealStatus",
+                ],
               });
               this.expandedElement = this.expandedElement === row ? null : row;
             });
@@ -284,7 +282,7 @@ export class DealCheckComponent implements OnInit {
               moment(this.selectedDate).format("YYYYMMDD"),
               row.TombeesToDayRepo.BondID
             )
-            .subscribe(res => {
+            .subscribe((res) => {
               this.collapsedDetails.push({
                 Title: "TOMBÉES DU JOUR REPO",
                 Data: res,
@@ -296,8 +294,8 @@ export class DealCheckComponent implements OnInit {
                   "ValueDate",
                   "MaturityDate",
                   "Folder",
-                  "DealStatus"
-                ]
+                  "DealStatus",
+                ],
               });
               this.expandedElement = this.expandedElement === row ? null : row;
             });
@@ -310,7 +308,7 @@ export class DealCheckComponent implements OnInit {
               moment(this.selectedDate).format("YYYYMMDD"),
               row.TombeesToDayPET.BondID
             )
-            .subscribe(res => {
+            .subscribe((res) => {
               this.collapsedDetails.push({
                 Title: "TOMBÉES DU JOUR P/E Titres",
                 Data: res,
@@ -322,8 +320,8 @@ export class DealCheckComponent implements OnInit {
                   "ValueDate",
                   "MaturityDate",
                   "Folder",
-                  "DealStatus"
-                ]
+                  "DealStatus",
+                ],
               });
               this.expandedElement = this.expandedElement === row ? null : row;
             });
@@ -336,7 +334,7 @@ export class DealCheckComponent implements OnInit {
               moment(this.selectedDate).format("YYYYMMDD"),
               row.AlleesToDayRepo.BondID
             )
-            .subscribe(res => {
+            .subscribe((res) => {
               this.collapsedDetails.push({
                 Title: "OPÉRATIONS DU JOUR REPO",
                 Data: res,
@@ -348,8 +346,8 @@ export class DealCheckComponent implements OnInit {
                   "ValueDate",
                   "MaturityDate",
                   "Folder",
-                  "DealStatus"
-                ]
+                  "DealStatus",
+                ],
               });
               this.expandedElement = this.expandedElement === row ? null : row;
             });
@@ -362,7 +360,7 @@ export class DealCheckComponent implements OnInit {
               moment(this.selectedDate).format("YYYYMMDD"),
               row.AlleesToDayPET.BondID
             )
-            .subscribe(res => {
+            .subscribe((res) => {
               this.collapsedDetails.push({
                 Title: "OPÉRATIONS DU JOUR P/E Titres",
                 Data: res,
@@ -374,8 +372,8 @@ export class DealCheckComponent implements OnInit {
                   "ValueDate",
                   "MaturityDate",
                   "Folder",
-                  "DealStatus"
-                ]
+                  "DealStatus",
+                ],
               });
               this.expandedElement = this.expandedElement === row ? null : row;
             });
@@ -388,7 +386,7 @@ export class DealCheckComponent implements OnInit {
               moment(this.selectedDate).format("YYYYMMDD"),
               row.ToDayBondDeal.BondID
             )
-            .subscribe(res => {
+            .subscribe((res) => {
               this.collapsedDetails.push({
                 Title: "Deals du jour",
                 Data: res,
@@ -399,8 +397,8 @@ export class DealCheckComponent implements OnInit {
                   "TradeDate",
                   "ValueDate",
                   "Folder",
-                  "DealStatus"
-                ]
+                  "DealStatus",
+                ],
               });
               this.expandedElement = this.expandedElement === row ? null : row;
             });
@@ -413,11 +411,11 @@ export class DealCheckComponent implements OnInit {
               moment(this.selectedDate).format("YYYYMMDD"),
               row.Position.ISIN
             )
-            .subscribe(res => {
+            .subscribe((res) => {
               this.collapsedDetails.push({
                 Title: "Position J-1",
                 Data: res,
-                Columns: ["ISIN", "Quantity", "Folder"]
+                Columns: ["ISIN", "Quantity", "Folder"],
               });
               this.expandedElement = this.expandedElement === row ? null : row;
             });
@@ -451,8 +449,8 @@ export class DealCheckComponent implements OnInit {
                   "DealType",
                   "ValueDate",
                   "Folder",
-                  "DealStatus"
-                ]
+                  "DealStatus",
+                ],
               });
             }
 
@@ -467,8 +465,8 @@ export class DealCheckComponent implements OnInit {
                   "ValueDate",
                   "MaturityDate",
                   "Folder",
-                  "DealStatus"
-                ]
+                  "DealStatus",
+                ],
               });
             }
 
@@ -483,8 +481,8 @@ export class DealCheckComponent implements OnInit {
                   "ValueDate",
                   "MaturityDate",
                   "Folder",
-                  "DealStatus"
-                ]
+                  "DealStatus",
+                ],
               });
             }
 
@@ -499,7 +497,7 @@ export class DealCheckComponent implements OnInit {
     return moment(e, "YYYY-MM-DDTHH:mm:ss", true).isValid();
   }
 
-  spacelize(str : string){
-    return str.replace(/([A-Z]+)/g,' $1')
+  spacelize(str: string) {
+    return str.replace(/([A-Z]+)/g, " $1");
   }
 }

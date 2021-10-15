@@ -237,9 +237,8 @@ export class SidebarComponent implements OnInit {
           this.verifyMenus(user.claims);
           //deactivate config based on roles instead of areas
           if ((user.QR.roles as string[]).indexOf("Admin") === -1) {
-            this.TREE_DATA.find(
-              (x) => x.name === "Configuration"
-            ).active = false;
+            this.TREE_DATA.find((x) => x.name === "Configuration").active =
+              false;
           }
         }
       },

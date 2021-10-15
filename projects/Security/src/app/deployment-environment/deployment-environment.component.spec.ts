@@ -1,16 +1,19 @@
+<<<<<<< HEAD
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+=======
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
+>>>>>>> dev.doulfakar
 
-import { DeploymentEnvironmentComponent } from './deployment-environment.component';
+import { DeploymentEnvironmentComponent } from "./deployment-environment.component";
 
-describe('DeploymentEnvironmentComponent', () => {
+describe("DeploymentEnvironmentComponent", () => {
   let component: DeploymentEnvironmentComponent;
   let fixture: ComponentFixture<DeploymentEnvironmentComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ DeploymentEnvironmentComponent ]
-    })
-    .compileComponents();
+      declarations: [DeploymentEnvironmentComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +22,7 @@ describe('DeploymentEnvironmentComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

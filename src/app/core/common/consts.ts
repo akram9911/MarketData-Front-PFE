@@ -1,66 +1,64 @@
 export const CUSTOM_DATE_FORMATS = {
   parse: {
-    dateInput: "DD/MM/YYYY"
+    dateInput: "DD/MM/YYYY",
   },
   display: {
     dateInput: "DD/MM/YYYY",
     monthYearLabel: "MM YYYY",
     dateA11yLabel: "DD/MM/YYYY",
-    monthYearA11yLabel: "MM YYYY"
-  }
+    monthYearA11yLabel: "MM YYYY",
+  },
 };
 
-
-export const DEFAULT_PAGE_SIZE = 25
+export const DEFAULT_PAGE_SIZE = 25;
 
 export const MONTHS = [
   {
     Index: 1,
-    Name : 'Janvier'
+    Name: "Janvier",
   },
   {
     Index: 2,
-    Name : 'Février'
+    Name: "Février",
   },
   {
     Index: 3,
-    Name : 'Mars'
+    Name: "Mars",
   },
   {
-    Index: 4 ,
-    Name : 'Avril'
+    Index: 4,
+    Name: "Avril",
   },
   {
     Index: 5,
-    Name : 'Mai'
+    Name: "Mai",
   },
   {
     Index: 6,
-    Name : 'Juin'
+    Name: "Juin",
   },
   {
     Index: 7,
-    Name : 'Juillet'
+    Name: "Juillet",
   },
   {
     Index: 8,
-    Name : 'Août'
+    Name: "Août",
   },
   {
     Index: 9,
-    Name : 'Septembre'
+    Name: "Septembre",
   },
   {
     Index: 10,
-    Name : 'Octobre'
+    Name: "Octobre",
   },
   {
     Index: 11,
-    Name : 'Novembre'
+    Name: "Novembre",
   },
   {
     Index: 12,
-    Name : 'Décembre'
+    Name: "Décembre",
   },
-]
-
+];

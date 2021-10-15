@@ -15,7 +15,7 @@ import {
 import { FormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import {
   ExportDialogComponent,
@@ -32,7 +32,7 @@ import { PageEvent } from "@angular/material/paginator";
   templateUrl: "./repos.component.html",
   styleUrls: ["./repos.component.scss"],
 })
-export class ReposComponent extends BasicCRUDComponent {
+export class ReposComponent extends PswCRUDComponent {
   searchFolderControl = new FormControl("");
   filteredFolders: Observable<Folder[]>;
 

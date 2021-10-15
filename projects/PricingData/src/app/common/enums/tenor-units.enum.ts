@@ -13,5 +13,5 @@ export const TenorUnitMap = new Map<number, string>([
   [TenorUnit.Day, "Day"],
   [TenorUnit.Week, "Week"],
   [TenorUnit.Month, "Month"],
-  [TenorUnit.Year, "Year"]
+  [TenorUnit.Year, "Year"],
 ]);

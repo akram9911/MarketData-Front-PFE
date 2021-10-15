@@ -1,6 +1,6 @@
-import { IModel } from 'src/app/core/models/model';
+import { IModel } from "src/app/core/models/model";
 
-export class User implements IModel{
+export class User implements IModel {
   Id: number;
   RowVersion: number;
   CreatedOn: Date;
@@ -8,19 +8,18 @@ export class User implements IModel{
   UserName: string;
   FirstName: string;
   LastName: string;
-  Email : string;
+  Email: string;
   ApplicationType: ApplicationType;
 }
 
-
 export enum ApplicationType {
-  PlatformWeb = 1 ,
+  PlatformWeb = 1,
   Api,
-  Addin
+  Addin,
 }
 
-export const ApplicationTypeMap = new Map<number , string>([
-  [ApplicationType.PlatformWeb , "PlatformWeb"],
-  [ApplicationType.Addin , "Addin"],
-  [ApplicationType.Api , "Api"],
-])
+export const ApplicationTypeMap = new Map<number, string>([
+  [ApplicationType.PlatformWeb, "PlatformWeb"],
+  [ApplicationType.Addin, "Addin"],
+  [ApplicationType.Api, "Api"],
+]);

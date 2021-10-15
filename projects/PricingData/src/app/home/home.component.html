@@ -82,9 +82,15 @@
           </div>
 
           <div class="row">
-            <div class="col" *ngIf="FundingCurveChartOptions != null && FundingCurveChartOptions.series.length > 0">
+            <div
+              class="col"
+              *ngIf="
+                FundingCurveChartOptions != null &&
+                FundingCurveChartOptions.series.length > 0
+              "
+            >
               <apx-chart
-              #FundingCurveChart
+                #FundingCurveChart
                 [series]="FundingCurveChartOptions.series"
                 [chart]="FundingCurveChartOptions.chart"
                 [xaxis]="FundingCurveChartOptions.xaxis"

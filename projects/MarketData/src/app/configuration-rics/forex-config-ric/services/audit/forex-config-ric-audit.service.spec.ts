@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { ForexConfigRicAuditService } from './forex-config-ric-audit.service';
+import { ForexConfigRicAuditService } from "./forex-config-ric-audit.service";
 
-describe('ForexConfigRicAuditService', () => {
+describe("ForexConfigRicAuditService", () => {
   let service: ForexConfigRicAuditService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('ForexConfigRicAuditService', () => {
     service = TestBed.inject(ForexConfigRicAuditService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

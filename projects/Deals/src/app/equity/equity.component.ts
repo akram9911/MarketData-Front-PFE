@@ -1,18 +1,32 @@
-import { Component} from '@angular/core';
-import { Equity } from './models/equity.model';
-import { DEFAULT_PAGE_SIZE } from 'src/app/core/common/consts';
-import { EquityService } from './services/equity.service';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { DetailsComponent } from './dialogs/details/details.component';
-import { equityCriteria } from './models/equityCriteria.model';
-import { Currency, DealType, DealStatus, Folder, User, CounterParty } from '../common/basic.model';
-import { CurrenciesService, DealTypeService, DealStatusService, FolderService, CounterPartyService, UserService } from '../common/basic.service';
+import { Component } from "@angular/core";
+import { Equity } from "./models/equity.model";
+import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
+import { EquityService } from "./services/equity.service";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { DetailsComponent } from "./dialogs/details/details.component";
+import { equityCriteria } from "./models/equityCriteria.model";
+import {
+  Currency,
+  DealType,
+  DealStatus,
+  Folder,
+  User,
+  CounterParty,
+} from "../common/basic.model";
+import {
+  CurrenciesService,
+  DealTypeService,
+  DealStatusService,
+  FolderService,
+  CounterPartyService,
+  UserService,
+} from "../common/basic.service";
 import { FormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
-import { MatDialog } from '@angular/material/dialog';
-import { PageEvent } from '@angular/material/paginator';
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { MatDialog } from "@angular/material/dialog";
+import { PageEvent } from "@angular/material/paginator";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import {
   ExportDialogComponent,
@@ -20,13 +34,13 @@ import {
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { ActivatedRoute } from "@angular/router";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSnackBar } from "@angular/material/snack-bar";
 @Component({
   selector: "app-equity",
   templateUrl: "./equity.component.html",
   styleUrls: ["./equity.component.scss"],
 })
-export class EquityComponent extends BasicCRUDComponent {
+export class EquityComponent extends PswCRUDComponent {
   searchFolderControl = new FormControl("");
   filteredFolders: Observable<Folder[]>;
 
@@ -158,10 +172,11 @@ export class EquityComponent extends BasicCRUDComponent {
       .subscribe((res) => {
         this.counterParties = res;
         this.filteredCounterparties = of(this.counterParties);
-        this.filteredCounterparties = this.searchCounterpartyControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterCounterparties(value))
-        );
+        this.filteredCounterparties =
+          this.searchCounterpartyControl.valueChanges.pipe(
+            startWith(""),
+            map((value) => this._filterCounterparties(value))
+          );
       });
   }
 

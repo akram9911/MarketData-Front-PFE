@@ -9,7 +9,7 @@ import {
   ClaimArea,
 } from "./../../../claims/models/claim.model";
 import { Component, OnInit, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { SecurityClaim } from "../../../security-claims/models/security-claim.model";
 import { UserService } from "../../services/user.service";
 import { SecurityClaimService } from "../../../security-claims/services/security-claim.service";
@@ -64,8 +64,7 @@ export class ClaimsManagementComponent implements OnInit {
 
   filterClaims() {
     const fullCondition =
-      this.selectedProject.length > 0 &&
-      this.selectedArea.length > 0 ;
+      this.selectedProject.length > 0 && this.selectedArea.length > 0;
     const partialCondition =
       this.selectedProject.length > 0 && this.selectedArea.length > 0;
     this.filteredClaims = this.allClaims.filter((c) => {

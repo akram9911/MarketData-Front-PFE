@@ -1,22 +1,24 @@
-import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { LabelConfig, BaseModel } from '../../models/label-config.model';
-import { LabelConfigService } from '../../services/label-config.service';
-import { BaseModelService } from '../../services/model.service';
+import { Component, Inject, OnInit } from "@angular/core";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
+import { LabelConfig, BaseModel } from "../../models/label-config.model";
+import { LabelConfigService } from "../../services/label-config.service";
+import { BaseModelService } from "../../services/model.service";
 
 @Component({
-  selector: 'app-add',
-  templateUrl: './add.component.html',
-  styleUrls: ['./add.component.scss']
+  selector: "app-add",
+  templateUrl: "./add.component.html",
+  styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-
   addForm: FormGroup;
   errors;
 
-  models : BaseModel[] = []
+  models: BaseModel[] = [];
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
@@ -29,6 +31,7 @@ export class AddComponent implements OnInit {
   ngOnInit(): void {
     this.initForm();
     this.fillLists();
+    this.modelService.setAPIUrl(this.data.project)
   }
 
   initForm(): void {
@@ -40,18 +43,21 @@ export class AddComponent implements OnInit {
       BaseModelId: ["", [Validators.required]],
     });
   }
-  fillLists() : void{
-    this.modelService.GetAll(this.data.modelPath).subscribe(res => {
-      this.models = res
-    }, err => {
-      console.log(err)
-    })
+  fillLists(): void {
+    this.modelService.GetAll().subscribe(
+      (res) => {
+        this.models = res;
+      },
+      (err) => {
+        console.log(err);
+      }
+    );
   }
 
   submit() {
     if (this.addForm.valid) {
       this.labelService
-        .Add(this.data.path, this.addForm.value as LabelConfig)
+        .Add( this.addForm.value as LabelConfig)
         .subscribe(
           (res) => {
             this.dialogRef.close({
@@ -72,5 +78,4 @@ export class AddComponent implements OnInit {
       status: DialogResponseStatus.Cancel,
     } as DialogResponse);
   }
-
 }

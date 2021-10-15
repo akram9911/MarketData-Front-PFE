@@ -1,13 +1,13 @@
 <h1 mat-dialog-title>Edit Curve Ric</h1>
 <div class="container-fluid" mat-dialog-content>
   <div class="alert alert-danger" *ngIf="errors != null">
-    <span *ngFor="let err of errors| keyvalue">
-     <b>{{err.key}}  : </b>  <p>{{err.value}}</p>
+    <span *ngFor="let err of errors | keyvalue">
+      <b>{{ err.key }} : </b>
+      <p>{{ err.value }}</p>
     </span>
-   </div>
+  </div>
   <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="editForm">
     <div class="row">
-
       <div class="col">
         <mat-form-field color="accent">
           <mat-label>ChainRic</mat-label>
@@ -100,7 +100,9 @@
           </mat-select>
           <mat-error
             *ngIf="
-              editForm.controls['InternalCurveType'].hasError('ServerValidation')
+              editForm.controls['InternalCurveType'].hasError(
+                'ServerValidation'
+              )
             "
           >
             <div *ngFor="let err of errors.InternalCurveType">- {{ err }}</div>
@@ -193,9 +195,14 @@
       </div>
     </div>
     <mat-divider></mat-divider>
-    <br>
+    <br />
     <div mat-dialog-actions align="end">
-      <button mat-flat-button [type]="submit" [disabled]="!editForm.valid" color="primary">
+      <button
+        mat-flat-button
+        [type]="submit"
+        [disabled]="!editForm.valid"
+        color="primary"
+      >
         Save
       </button>
       <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>

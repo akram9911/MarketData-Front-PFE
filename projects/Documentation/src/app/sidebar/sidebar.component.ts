@@ -14,7 +14,7 @@ import { CONSTS } from "src/environments/environment.consts";
   `,
 })
 export class SidebarComponent {
-  errorMessage
+  errorMessage;
   sidebar = "documentation-sidebar";
   TREE_DATA: MenuNode[] = [
     {
@@ -25,8 +25,8 @@ export class SidebarComponent {
       icon: "dashboard",
       route: "documentation",
       children: [],
-      project : null,
-      areas : null
+      project: null,
+      areas: null,
     },
     {
       name: "Client Documentation",
@@ -41,8 +41,8 @@ export class SidebarComponent {
           icon: "add",
           route: "documentation/docs",
           children: [],
-          project : CONSTS.PLATFORMDOCS_PROJECT_NAME,
-      areas : null
+          project: CONSTS.PLATFORMDOCS_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Categories",
@@ -52,8 +52,8 @@ export class SidebarComponent {
           icon: "add",
           route: "documentation/categories",
           children: [],
-          project : CONSTS.PLATFORMDOCS_PROJECT_NAME,
-      areas : null
+          project: CONSTS.PLATFORMDOCS_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Tags",
@@ -63,8 +63,8 @@ export class SidebarComponent {
           icon: "add",
           route: "documentation/tags",
           children: [],
-          project : CONSTS.PLATFORMDOCS_PROJECT_NAME,
-      areas : null
+          project: CONSTS.PLATFORMDOCS_PROJECT_NAME,
+          areas: null,
         },
         {
           name: "Versions",
@@ -74,15 +74,15 @@ export class SidebarComponent {
           icon: "add",
           route: "documentation/version",
           children: [],
-          project : CONSTS.PLATFORMDOCS_PROJECT_NAME,
-      areas : null
+          project: CONSTS.PLATFORMDOCS_PROJECT_NAME,
+          areas: null,
         },
       ],
       active: true,
       sidebar: this.sidebar,
       ext: false,
-      project : CONSTS.PLATFORMDOCS_PROJECT_NAME,
-      areas : null
+      project: CONSTS.PLATFORMDOCS_PROJECT_NAME,
+      areas: null,
     },
   ];
   constructor(
@@ -103,7 +103,10 @@ export class SidebarComponent {
   }
   verifyMenus(claims): void {
     this.TREE_DATA.forEach((menu) => {
-      menu.active = this.claimVerifier.Verifiy(menu.project != null ? [menu.project] : [], claims);
+      menu.active = this.claimVerifier.Verifiy(
+        menu.project != null ? [menu.project] : [],
+        claims
+      );
     });
   }
 }

@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { CurveService } from './curve.service';
+import { CurveService } from "./curve.service";
 
-describe('CurveService', () => {
+describe("CurveService", () => {
   let service: CurveService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('CurveService', () => {
     service = TestBed.inject(CurveService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

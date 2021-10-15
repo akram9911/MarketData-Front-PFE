@@ -7,15 +7,15 @@ import {
 } from "./services/basic-factory";
 import { ActivatedRoute } from "@angular/router";
 import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { BasicModel } from "../common/models/basic-model.model";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
@@ -31,13 +31,14 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
 import { BasicAuditServiceFactory } from "./services/audit/basic_audit-factory";
 import { AuditLabelService } from "src/app/core/resolvers/audit-resolver.resolver";
 import { environment } from "src/environments/environment";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-basic",
   templateUrl: "./basic.component.html",
   styleUrls: ["./basic.component.scss"],
 })
-export class BasicComponent extends BasicCRUDComponent {
+export class BasicComponent extends PswCRUDComponent {
   _basicService: BasicService;
   _basicAuditService;
   _basicType: BasicTypes;
@@ -76,8 +77,7 @@ export class BasicComponent extends BasicCRUDComponent {
       this.title = this._basicTypesNames.get(this._basicType);
       this.auditLabelService
         .GetAll(
-          environment.REFERENTIAL_API_URL +
-            "/Configs/Properties?entity=" +
+         CONSTS.REFERENTIAL_PROJECT_NAME,
             this.title +
             "Audit"
         )

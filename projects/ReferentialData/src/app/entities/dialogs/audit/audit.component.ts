@@ -1,12 +1,11 @@
 import { Component, OnInit, Inject, ViewChild } from "@angular/core";
-import {
-  EntityAuditService
-} from "../../services/audit/entities-audit.service";
-import {
-  BasicModelAudit,
-} from "../../../common/models/basic-model.model";
+import { EntityAuditService } from "../../services/audit/entities-audit.service";
+import { BasicModelAudit } from "../../../common/models/basic-model.model";
 import { EntitiesAuditFactory } from "../../services/audit/entities-audit-factory";
-import { EntityType, EntityTypeMap } from "../../../common/enums/entity-type.enum";
+import {
+  EntityType,
+  EntityTypeMap,
+} from "../../../common/enums/entity-type.enum";
 import { MatTableDataSource } from "@angular/material/table";
 import { MatSort } from "@angular/material/sort";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
@@ -14,7 +13,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 @Component({
   selector: "app-audit",
   templateUrl: "./audit.component.html",
-  styleUrls: ["./audit.component.scss"]
+  styleUrls: ["./audit.component.scss"],
 })
 export class AuditComponent implements OnInit {
   displayedColumns: string[] = [];
@@ -22,10 +21,10 @@ export class AuditComponent implements OnInit {
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   entityTypes = EntityType;
-  entityTypesMap = EntityTypeMap
+  entityTypesMap = EntityTypeMap;
 
   _auditService: EntityAuditService<BasicModelAudit>;
-  auditID : string
+  auditID: string;
 
   constructor(
     public dialogRef: MatDialogRef<AuditComponent>,
@@ -35,22 +34,30 @@ export class AuditComponent implements OnInit {
 
   ngOnInit() {
     this._auditService = this._auditFactory.GetAudit(this.data.entityType);
-    this.auditID = this._auditFactory.GetAuditID(this.data.entityType)
-    this._auditService.GetAudit(this.data.element.ID).subscribe(res => {
-      this.dataSource = new MatTableDataSource(res);
-      this.displayedColumns = BasicModelAudit.describe(res[0]);
-      this.dataSource.sort = this.sort;
-      this.displayedColumns.push("Operations");
-    },err => {
-      this.dataSource = new MatTableDataSource([]);
-    });
+    this.auditID = this._auditFactory.GetAuditID(this.data.entityType);
+    this._auditService.GetAudit(this.data.element.ID).subscribe(
+      (res) => {
+        this.dataSource = new MatTableDataSource(res);
+        this.displayedColumns = BasicModelAudit.describe(res[0]);
+        this.dataSource.sort = this.sort;
+        this.displayedColumns.push("Operations");
+      },
+      (err) => {
+        this.dataSource = new MatTableDataSource([]);
+      }
+    );
   }
 
   Restore(element) {
-    this._auditService.Restore(this.data.element.ID, element[this.auditID]).subscribe(res => {
-      this.dialogRef.close(1)
-    }, err => {
-      this.dialogRef.close(-1)
-    })
+    this._auditService
+      .Restore(this.data.element.ID, element[this.auditID])
+      .subscribe(
+        (res) => {
+          this.dialogRef.close(1);
+        },
+        (err) => {
+          this.dialogRef.close(-1);
+        }
+      );
   }
 }

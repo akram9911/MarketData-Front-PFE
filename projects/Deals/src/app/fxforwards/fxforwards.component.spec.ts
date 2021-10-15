@@ -1,16 +1,15 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
-import { FxforwardsComponent } from './fxforwards.component';
+import { FxforwardsComponent } from "./fxforwards.component";
 
-describe('FxforwardsComponent', () => {
+describe("FxforwardsComponent", () => {
   let component: FxforwardsComponent;
   let fixture: ComponentFixture<FxforwardsComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ FxforwardsComponent ]
-    })
-    .compileComponents();
+      declarations: [FxforwardsComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('FxforwardsComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

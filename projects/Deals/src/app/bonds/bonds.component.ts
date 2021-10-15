@@ -1,5 +1,5 @@
 import { Title } from "@angular/platform-browser";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { Bond } from "./models/bond.model";
 import { BondService } from "./services/bond.service";
@@ -24,8 +24,8 @@ import {
 } from "../common/basic.service";
 import { FormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
-import { MatDialog } from '@angular/material/dialog';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { PageEvent } from "@angular/material/paginator";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import {
   ExportDialogComponent,
@@ -43,7 +43,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
   templateUrl: "./bonds.component.html",
   styleUrls: ["./bonds.component.scss"],
 })
-export class BondsComponent extends BasicCRUDComponent {
+export class BondsComponent extends PswCRUDComponent {
   searchFolderControl = new FormControl("");
   filteredFolders: Observable<Folder[]>;
 
@@ -197,10 +197,11 @@ export class BondsComponent extends BasicCRUDComponent {
       .subscribe((res) => {
         this.counterParties = res;
         this.filteredCounterparties = of(this.counterParties);
-        this.filteredCounterparties = this.searchCounterpartyControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterCounterparties(value))
-        );
+        this.filteredCounterparties =
+          this.searchCounterpartyControl.valueChanges.pipe(
+            startWith(""),
+            map((value) => this._filterCounterparties(value))
+          );
       });
   }
 

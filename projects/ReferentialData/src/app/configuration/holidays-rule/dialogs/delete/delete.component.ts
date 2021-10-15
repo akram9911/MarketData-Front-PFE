@@ -15,8 +15,8 @@ import { HolidaysRuleService } from "../../services/holidays-rule.service";
   styleUrls: ["./delete.component.scss"],
 })
 export class DeleteComponent implements OnInit {
-  holidayRule : HolidaysRule
-  loading = true
+  holidayRule: HolidaysRule;
+  loading = true;
   errors;
   constructor(
     public dialogRef: MatDialogRef<DeleteComponent>,
@@ -26,13 +26,16 @@ export class DeleteComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this._holidayRuleService.GetById(this.data.ID).subscribe(res => {
-      this.holidayRule = res
-      this.loading = false
-    }, err => {
-      this.loading = false
-      this.errors = err
-    })
+    this._holidayRuleService.GetById(this.data.ID).subscribe(
+      (res) => {
+        this.holidayRule = res;
+        this.loading = false;
+      },
+      (err) => {
+        this.loading = false;
+        this.errors = err;
+      }
+    );
   }
 
   delete() {

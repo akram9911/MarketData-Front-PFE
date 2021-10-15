@@ -5,19 +5,24 @@ import { HttpClient, HttpResponse, HttpParams } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
-import * as Routes from "src/app/core/common/routes";
+import * as CommonRoutes from "src/app/core/common/routes";
+import * as Routes from "../../common/routes";
 import { RequestDto } from "../models/request-dto.model";
 import { Status } from "../../status/models/status.model";
 import { RequestSearch } from "../models/requestSearch.model";
-import { EnvService } from 'src/app/core/services/settings/env.service';
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class RequestService extends ApiService<Request> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('quantitativeresearch');
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("quantitativeresearch");
   }
 
   public GetById(id: number): Observable<Request> {
@@ -48,7 +53,7 @@ export class RequestService extends ApiService<Request> {
 
   public DeleteRequest(id: number): Observable<any> {
     return this.delete(
-      Routes.api_requests_prefix + Routes.api_delete_suffix + id
+      Routes.api_requests_prefix + CommonRoutes.api_delete_suffix + id
     );
   }
 
@@ -69,7 +74,7 @@ export class RequestService extends ApiService<Request> {
 
   public Count(typeId: number, statusToShowID: number[]): Observable<number> {
     return super.countPost(
-      Routes.api_requests_prefix + Routes.api_count_suffix,
+      Routes.api_requests_prefix + CommonRoutes.api_count_suffix,
       { TypeId: typeId, statusIds: statusToShowID }
     );
   }
@@ -83,7 +88,7 @@ export class RequestService extends ApiService<Request> {
   ): Observable<HttpResponse<Request[]>> {
     return super.SearchPost(
       Routes.api_requests_prefix +
-        Routes.api_search_suffix +
+        CommonRoutes.api_search_suffix +
         "?pageNo=" +
         pageNo +
         "&pageSize=" +

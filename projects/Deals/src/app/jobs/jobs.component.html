@@ -11,11 +11,7 @@
   <div class="head-banner"></div>
 
   <div class="actions-banner">
-    <button
-      mat-fab
-      class="add-button"
-      matTooltip="Export"
-    >
+    <button mat-fab class="add-button" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
 
@@ -46,7 +42,7 @@
           StartDate
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          <i>{{ element.StartDate | date : 'dd/MM/yyyy HH:mm:SS' }}</i>
+          <i>{{ element.StartDate | date: "dd/MM/yyyy HH:mm:SS" }}</i>
         </mat-cell>
       </ng-container>
       <ng-container matColumnDef="EndDate">
@@ -54,7 +50,7 @@
           EndDate
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          <i>{{ element.EndDate | date : 'dd/MM/yyyy HH:mm:SS' }}</i>
+          <i>{{ element.EndDate | date: "dd/MM/yyyy HH:mm:SS" }}</i>
         </mat-cell>
       </ng-container>
 
@@ -67,11 +63,9 @@
         </mat-cell>
       </ng-container>
 
-
       <ng-container matColumnDef="Operations">
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
-
           <button
             matTooltip="Job History"
             (click)="History(element)"
@@ -100,7 +94,9 @@
         </mat-cell>
       </ng-container>
 
-      <mat-header-row *matHeaderRowDef="displayedColumns;sticky : true"></mat-header-row>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
 
       <mat-row
         *matRowDef="let row; columns: displayedColumns"

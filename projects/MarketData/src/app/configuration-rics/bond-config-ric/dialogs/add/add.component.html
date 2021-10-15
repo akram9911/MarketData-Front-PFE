@@ -1,9 +1,10 @@
 <h1 mat-dialog-title>Add Bond Ric</h1>
 <div class="container-fluid" mat-dialog-content>
   <div class="alert alert-danger" *ngIf="errors != null">
-   <span *ngFor="let err of errors| keyvalue">
-    <b>{{err.key}}  : </b>  <p>{{err.value}}</p>
-   </span>
+    <span *ngFor="let err of errors | keyvalue">
+      <b>{{ err.key }} : </b>
+      <p>{{ err.value }}</p>
+    </span>
   </div>
   <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="addForm">
     <div class="row">

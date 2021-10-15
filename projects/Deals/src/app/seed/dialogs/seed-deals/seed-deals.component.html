@@ -1,6 +1,9 @@
 <h1 mat-dialog-title class="seed-title">
   Mock Data - {{ data.title }}
-  <mat-slide-toggle color="primary" class="seed-toggle" [(ngModel)]="saveToDBFlag"
+  <mat-slide-toggle
+    color="primary"
+    class="seed-toggle"
+    [(ngModel)]="saveToDBFlag"
     >Save to Database</mat-slide-toggle
   >
 </h1>
@@ -16,7 +19,7 @@
   <div class="alert alert-danger" *ngIf="errors != null">
     {{ errors | json }}
   </div>
-  <form [formGroup]="seedForm"  id="seedForm">
+  <form [formGroup]="seedForm" id="seedForm">
     <div class="row">
       <div class="col">
         <mat-form-field
@@ -208,7 +211,10 @@
             matSuffix
             [for]="TradeDateEnd"
           ></mat-datepicker-toggle>
-          <mat-datepicker #TradeDateEnd [startAt]="seedForm.value.TradeDateStart"></mat-datepicker>
+          <mat-datepicker
+            #TradeDateEnd
+            [startAt]="seedForm.value.TradeDateStart"
+          ></mat-datepicker>
         </mat-form-field>
       </div>
     </div>
@@ -246,7 +252,10 @@
             matSuffix
             [for]="ValueDateEnd"
           ></mat-datepicker-toggle>
-          <mat-datepicker #ValueDateEnd [startAt]="seedForm.value.ValueDateStart"></mat-datepicker>
+          <mat-datepicker
+            #ValueDateEnd
+            [startAt]="seedForm.value.ValueDateStart"
+          ></mat-datepicker>
         </mat-form-field>
       </div>
     </div>
@@ -284,7 +293,10 @@
             matSuffix
             [for]="SettlementDateEnd"
           ></mat-datepicker-toggle>
-          <mat-datepicker #SettlementDateEnd [startAt]="seedForm.value.SettlementDateStart"></mat-datepicker>
+          <mat-datepicker
+            #SettlementDateEnd
+            [startAt]="seedForm.value.SettlementDateStart"
+          ></mat-datepicker>
         </mat-form-field>
       </div>
     </div>
@@ -322,7 +334,10 @@
             matSuffix
             [for]="MaturityDateEnd"
           ></mat-datepicker-toggle>
-          <mat-datepicker #MaturityDateEnd [startAt]="seedForm.value.SettlementDateStart"></mat-datepicker>
+          <mat-datepicker
+            #MaturityDateEnd
+            [startAt]="seedForm.value.SettlementDateStart"
+          ></mat-datepicker>
         </mat-form-field>
       </div>
     </div>

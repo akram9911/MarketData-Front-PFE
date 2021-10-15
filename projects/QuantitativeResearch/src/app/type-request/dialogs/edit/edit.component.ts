@@ -1,12 +1,12 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { RequestTypeService } from "../../services/requestType.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { RequestType } from '../../models/requestType.model';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { RequestType } from "../../models/requestType.model";
 
 @Component({
   selector: "app-edit",
   templateUrl: "./edit.component.html",
-  styleUrls: ["./edit.component.scss"]
+  styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
   typeRequest: RequestType;
@@ -18,7 +18,7 @@ export class EditComponent implements OnInit {
 
   ngOnInit() {
     this.typeRequest = new RequestType();
-    this._trService.GetById(this.data.element.ID).subscribe( res => {
+    this._trService.GetById(this.data.element.ID).subscribe((res) => {
       this.typeRequest = res;
     });
   }
@@ -28,12 +28,14 @@ export class EditComponent implements OnInit {
   }
 
   submit() {
-    this._trService.Update(this.typeRequest.ID, this.typeRequest).subscribe( res => {
-      this.dialogRef.close(1);
-    },
-    err => {
-      console.log(err);
-      this.dialogRef.close(0);
-    });
+    this._trService.Update(this.typeRequest.ID, this.typeRequest).subscribe(
+      (res) => {
+        this.dialogRef.close(1);
+      },
+      (err) => {
+        console.log(err);
+        this.dialogRef.close(0);
+      }
+    );
   }
 }

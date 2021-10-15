@@ -12,17 +12,20 @@ import { Observable } from "rxjs";
 import { map, startWith, takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { LogEntrySearchCriteria } from "./models/log-entry-search-criteria.model";
 import { LogEntry } from "./models/log-entry.model";
 import { LogTag } from "./models/tag.model";
 import { LogService } from "./services/log.service";
-import { extendMoment } from 'moment-range';
+import { extendMoment } from "moment-range";
 import * as moment from "moment";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-import { MatAutocomplete, MatAutocompleteSelectedEvent } from "@angular/material/autocomplete";
+import {
+  MatAutocomplete,
+  MatAutocompleteSelectedEvent,
+} from "@angular/material/autocomplete";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { MatChipInputEvent } from "@angular/material/chips";
@@ -36,7 +39,7 @@ const extendedMoment = extendMoment(moment);
   templateUrl: "./logs.component.html",
   styleUrls: ["./logs.component.scss"],
 })
-export class LogsComponent extends BasicCRUDComponent {
+export class LogsComponent extends PswCRUDComponent {
   searchCriteria: LogEntrySearchCriteria;
   searchForm: FormGroup;
 
@@ -71,8 +74,8 @@ export class LogsComponent extends BasicCRUDComponent {
   @ViewChild("auto") matAutocomplete: MatAutocomplete;
 
   public chartOptions: Partial<ApexChartOptions>;
-  loadingChart  = true
-  fatalCount = 0
+  loadingChart = true;
+  fatalCount = 0;
 
   constructor(
     private titleService: Title,
@@ -108,16 +111,19 @@ export class LogsComponent extends BasicCRUDComponent {
     this.initChartOptions();
     this.getErrorStats();
 
-    this._sss.NavToogle$.subscribe(res => {
+    this._sss.NavToogle$.subscribe((res) => {
       this.chartOptions.series = [...this.chartOptions.series];
-    })
+    });
   }
 
-  scroll(id : string) {
+  scroll(id: string) {
     let el = document.getElementById(id);
-    el.scrollIntoView({behavior: "smooth", block: "start", inline: "nearest"});
-}
-
+    el.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+      inline: "nearest",
+    });
+  }
 
   initSearchForm(): void {
     this.searchForm = this.fb.group({
@@ -135,52 +141,52 @@ export class LogsComponent extends BasicCRUDComponent {
     );
   }
 
-  initChartOptions() : void {
+  initChartOptions(): void {
     this.chartOptions = {
       chart: {
         height: 160,
         type: "area",
-        sparkline : {
-          enabled: true
+        sparkline: {
+          enabled: true,
         },
-
       },
       title: {
-        text: 'Platform Errors',
+        text: "Platform Errors",
         offsetX: 30,
         style: {
-          fontSize: '24px',
-        }
+          fontSize: "24px",
+        },
       },
       subtitle: {
-        text: 'the last 7 days',
+        text: "the last 7 days",
         offsetX: 30,
         style: {
-          fontSize: '14px',
-        }
+          fontSize: "14px",
+        },
       },
       fill: {
         opacity: 1,
       },
-      series: [/* {
+      series: [
+        /* {
         name : "Error Count",
         data : this.testSeries,
         color : '#ff0808'
-      } */],
-      xaxis : {
-        type : 'datetime',
+      } */
+      ],
+      xaxis: {
+        type: "datetime",
         labels: {
-          format: 'MMM dd',
+          format: "MMM dd",
         },
-
       },
       stroke: {
-        curve : 'straight',
-        width : 1,
+        curve: "straight",
+        width: 1,
       },
-      grid : {
-        show : false
-      }
+      grid: {
+        show: false,
+      },
     };
   }
 
@@ -226,9 +232,9 @@ export class LogsComponent extends BasicCRUDComponent {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
-    }else{
-      this.paginator.pageIndex = 0
-      this.pageSize = DEFAULT_PAGE_SIZE
+    } else {
+      this.paginator.pageIndex = 0;
+      this.pageSize = DEFAULT_PAGE_SIZE;
     }
     this.isLoadingResults = true;
     this.searchCriteria = { ...this.searchForm.value };
@@ -241,7 +247,7 @@ export class LogsComponent extends BasicCRUDComponent {
           this.listData = new MatTableDataSource(res.body);
           this.updateLength(res.headers, this._logService);
           this.isLoadingResults = false;
-          this.scroll("datatable")
+          this.scroll("datatable");
         },
         (err) => {
           this.listData.data = [];
@@ -251,7 +257,6 @@ export class LogsComponent extends BasicCRUDComponent {
     return event;
   }
 
-
   getErrorStats(): void {
     const criteria = new LogEntrySearchCriteria();
     criteria.StartDate = moment().subtract(7, "days").toString();
@@ -259,15 +264,17 @@ export class LogsComponent extends BasicCRUDComponent {
     criteria.Level = "Error";
     this._logService.Search(criteria, 1, 999999).subscribe(
       (res) => {
-        this.groupErrorStats(res.body)
-        this.loadingChart = false
+        this.groupErrorStats(res.body);
+        this.loadingChart = false;
       },
       (err) => {
-        this.chartOptions.series = [{
-          name : "Error count",
-          data : []
-        }];
-        this.loadingChart = false
+        this.chartOptions.series = [
+          {
+            name: "Error count",
+            data: [],
+          },
+        ];
+        this.loadingChart = false;
       }
     );
     criteria.Level = "Fatal";
@@ -276,18 +283,17 @@ export class LogsComponent extends BasicCRUDComponent {
 
     this._logService.Search(criteria, 1, 999999).subscribe(
       (res) => {
-        this.fatalCount = res.body.length
+        this.fatalCount = res.body.length;
       },
       (err) => {
-        this.fatalCount = 0
+        this.fatalCount = 0;
       }
     );
   }
 
-
   groupErrorStats(data: LogEntry[]): void {
     const groups = data.reduce((groups, curr) => {
-      const grp = moment(curr.Date).format("D-M-YYYY")
+      const grp = moment(curr.Date).format("D-M-YYYY");
       if (!groups[grp]) {
         groups[grp] = 0;
       }
@@ -295,38 +301,35 @@ export class LogsComponent extends BasicCRUDComponent {
       return groups;
     }, []);
 
-
     //Get a dates range to fill null series
-    const range = extendedMoment.range(moment().subtract(7,'days'),moment())
+    const range = extendedMoment.range(moment().subtract(7, "days"), moment());
 
-
-    let errorData = []
-    for( let day of range.by('day')){
-      if(groups[day.format('D-M-YYYY')] != null){
-        console.log(groups)
-        console.log(day.format('D-M-YYYY'))
+    let errorData = [];
+    for (let day of range.by("day")) {
+      if (groups[day.format("D-M-YYYY")] != null) {
+        console.log(groups);
+        console.log(day.format("D-M-YYYY"));
         errorData.push({
-          y : groups[day.format('D-M-YYYY')],
-          x : moment(day.format('D-M-YYYY'), 'D-M-YYYY').toDate()
-        })
-      }else{
+          y: groups[day.format("D-M-YYYY")],
+          x: moment(day.format("D-M-YYYY"), "D-M-YYYY").toDate(),
+        });
+      } else {
         errorData.push({
-          y : 0,
-          x : moment(day.format('D-M-YYYY'), 'D-M-YYYY').toDate()
-        })
+          y: 0,
+          x: moment(day.format("D-M-YYYY"), "D-M-YYYY").toDate(),
+        });
       }
     }
-
 
     this.chartOptions.series = [
       {
         name: "Error count",
         data: errorData,
-        color : '#ff0808'
+        color: "#ff0808",
       },
     ];
 
-    console.log(errorData)
+    console.log(errorData);
   }
 
   Details(element: LogEntry): void {

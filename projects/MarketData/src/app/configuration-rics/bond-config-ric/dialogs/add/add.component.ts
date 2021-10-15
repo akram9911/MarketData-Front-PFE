@@ -3,7 +3,10 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { SourceApiMap } from "projects/MarketData/src/app/common/enums.enum";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
-import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
 import { BondconfigRicDto } from "../../models/bond-config-ric-dto.model";
 import { BondConfigRicService } from "../../services/bond-config-ric.service";
 
@@ -16,7 +19,7 @@ export class AddComponent implements OnInit {
   addForm: FormGroup;
   errors;
 
-  sourceApiMap = SourceApiMap
+  sourceApiMap = SourceApiMap;
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
@@ -45,7 +48,7 @@ export class AddComponent implements OnInit {
   submit() {
     if (this.addForm.valid) {
       this.bondConfigService
-        .Add( this.addForm.value as BondconfigRicDto)
+        .Add(this.addForm.value as BondconfigRicDto)
         .subscribe(
           (res) => {
             this.dialogRef.close({

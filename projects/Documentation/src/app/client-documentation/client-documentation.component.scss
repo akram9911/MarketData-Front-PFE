@@ -1,6 +1,6 @@
-@import '../../../../../src/variables.scss';
+@import "../../../../../src/variables.scss";
 
-.category-block{
+.category-block {
   cursor: pointer;
   width: 221px;
   height: 100px;
@@ -12,25 +12,25 @@
   padding: 20px;
   border: 1px #658d1b solid;
   font-family: sans-serif;
-  text-overflow: ellipsis; 
-   white-space: nowrap; 
-   overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
-.category-block:hover{
-    background-color: saturate($color: $color-primary, $amount:5);
+.category-block:hover {
+  background-color: saturate($color: $color-primary, $amount: 5);
 }
-.category-link{
-  cursor : pointer!important;
+.category-link {
+  cursor: pointer !important;
 }
-.category-link:hover{
-  color: saturate($color: $color-primary, $amount:5)!important;
+.category-link:hover {
+  color: saturate($color: $color-primary, $amount: 5) !important;
 }
-.categories{
+.categories {
   display: flex;
   margin-top: 20px;
   flex-wrap: wrap;
 }
 
-.categories-layout{
+.categories-layout {
   background-color: whitesmoke;
 }

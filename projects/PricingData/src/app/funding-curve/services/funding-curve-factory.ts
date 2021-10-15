@@ -14,22 +14,26 @@ import { FundingCurveUSDService } from "./fundingcurve-usd.service";
   providedIn: "root",
 })
 export class FundingCurveServiceFactory {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {}
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {}
 
   Get(c: Currency) {
     switch (c) {
       case Currency.MAD:
-        return new FundingCurveMADService(this.env,this.http, this.datePipe);
+        return new FundingCurveMADService(this.env, this.http, this.datePipe);
       case Currency.EUR:
-        return new FundingCurveEURService(this.env,this.http, this.datePipe);
+        return new FundingCurveEURService(this.env, this.http, this.datePipe);
       case Currency.USD:
-        return new FundingCurveUSDService(this.env,this.http, this.datePipe);
+        return new FundingCurveUSDService(this.env, this.http, this.datePipe);
       case Currency.GBP:
-        return new FundingCurveGBPService(this.env,this.http, this.datePipe);
+        return new FundingCurveGBPService(this.env, this.http, this.datePipe);
       case Currency.JPY:
-        return new FundingCurveJPYService(this.env,this.http, this.datePipe);
+        return new FundingCurveJPYService(this.env, this.http, this.datePipe);
       case Currency.AED:
-        return new FundingCurveAEDService(this.env,this.http, this.datePipe);
+        return new FundingCurveAEDService(this.env, this.http, this.datePipe);
 
       default:
         return null;

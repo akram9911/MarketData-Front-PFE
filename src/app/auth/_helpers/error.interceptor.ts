@@ -12,7 +12,7 @@ import { AuthenticationService } from "../services/authentication.service";
 import { JwtInterceptor } from "./jwt.interceptor";
 import { Router, RouterStateSnapshot } from "@angular/router";
 import * as moment from "moment";
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSnackBar } from "@angular/material/snack-bar";
 
 @Injectable()
 export class ErrorInterceptor implements HttpInterceptor {
@@ -66,9 +66,8 @@ export class ErrorInterceptor implements HttpInterceptor {
             err.error.message || err.error.Message || err.statusText;
           return throwError(err);
         } else {
-          const error =
-            err.error.message || err.error.Message
-          this.toast.Open(err.status, err.error );
+          const error = err.error.message || err.error.Message;
+          this.toast.Open(err.status, err.error);
           return throwError(err);
         }
       })

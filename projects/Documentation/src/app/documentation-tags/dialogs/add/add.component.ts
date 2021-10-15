@@ -1,17 +1,16 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import { TagService } from '../../service/tag.service';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { ServerValidation } from 'projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component';
-import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { Component, OnInit, Inject } from "@angular/core";
+import { TagService } from "../../service/tag.service";
+import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 @Component({
-  selector: 'app-add',
-  templateUrl: './add.component.html',
-  styleUrls: ['./add.component.scss']
+  selector: "app-add",
+  templateUrl: "./add.component.html",
+  styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-
   addForm: FormGroup;
   errors;
 
@@ -32,7 +31,7 @@ export class AddComponent implements OnInit {
     });
   }
 
-  onNoClick(){
+  onNoClick() {
     this.dialogRef.close(null);
   }
 
@@ -49,5 +48,4 @@ export class AddComponent implements OnInit {
       }
     );
   }
-
 }

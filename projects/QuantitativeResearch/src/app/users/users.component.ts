@@ -1,4 +1,4 @@
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { User } from "./models/user.model";
 import { UserService } from "./services/user.service";
@@ -8,24 +8,23 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import * as Strings from "../_helpers/helpers";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { takeUntil } from "rxjs/operators";
-import * as _ from 'lodash';
+import * as _ from "lodash";
 import { ActivatedRoute } from "@angular/router";
-
 
 @Component({
   selector: "app-users",
   templateUrl: "./users.component.html",
   styleUrls: ["./users.component.scss"],
 })
-export class UsersComponent extends BasicCRUDComponent {
+export class UsersComponent extends PswCRUDComponent {
   IssuperAdmin: boolean = false;
 
   constructor(
@@ -35,7 +34,7 @@ export class UsersComponent extends BasicCRUDComponent {
     private snackBarNotification: MatSnackBar,
     private _authService: AuthenticationService,
     private _sss: SidebarStateService,
-    route : ActivatedRoute
+    route: ActivatedRoute
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Users";
@@ -76,13 +75,13 @@ export class UsersComponent extends BasicCRUDComponent {
       .subscribe(
         (response) => {
           this.isEmptyResults = false;
-         // this.listData = new PSWTableDataSource(response.body, this.sort);
-          this.listData.data = response.body
+          // this.listData = new PSWTableDataSource(response.body, this.sort);
+          this.listData.data = response.body;
           this.isLoadingResults = false;
           this.updateLength(response.headers, this._uService);
         },
         (err) => {
-          this.listData.data = []
+          this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
         }

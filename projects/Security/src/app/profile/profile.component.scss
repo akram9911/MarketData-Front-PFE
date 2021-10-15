@@ -1,24 +1,23 @@
-
-html, body {
+html,
+body {
   height: 100%;
 }
 body {
   display: flex;
   flex-direction: column;
-  background: #F1F3FA;
+  background: #f1f3fa;
 }
 body {
-  overflow-x:hidden;
+  overflow-x: hidden;
 }
 #mainNav {
   background-color: darkslategrey;
-  color:white;
+  color: white;
 }
 #mainNav .navbar-brand {
   color: #fed136;
-  font-family: 'Kaushan Script', 'Helvetica Neue', Helvetica, Arial, cursive;
+  font-family: "Kaushan Script", "Helvetica Neue", Helvetica, Arial, cursive;
 }
-
 
 .content {
   flex: 1 0 auto;
@@ -27,21 +26,20 @@ body {
   flex-shrink: 0;
 }
 
-
 footer {
   text-align: center;
   background-color: white;
 }
-.ft{
-  padding-left:22px;
-  padding-right:31px;
+.ft {
+  padding-left: 22px;
+  padding-right: 31px;
 }
 
 footer span.copyright {
   font-size: 90%;
   line-height: 40px;
   text-transform: none;
-  color:blak;
+  color: blak;
 }
 
 footer ul.quicklinks {
@@ -70,13 +68,14 @@ ul.social-buttons li a {
   background-color: #212529;
 }
 
-ul.social-buttons li a:active, ul.social-buttons li a:focus, ul.social-buttons li a:hover {
+ul.social-buttons li a:active,
+ul.social-buttons li a:focus,
+ul.social-buttons li a:hover {
   background-color: #fed136;
 }
-.content{
-   margin-top:60px;
- }
-
+.content {
+  margin-top: 60px;
+}
 
 /* Profile container */
 .profile {
@@ -91,8 +90,8 @@ ul.social-buttons li a:active, ul.social-buttons li a:focus, ul.social-buttons l
 
 .profile-userpic img {
   float: none;
-  display:block;
-    margin:auto;
+  display: block;
+  margin: auto;
   width: 50%;
   height: 50%;
   -webkit-border-radius: 50% !important;
@@ -183,23 +182,22 @@ ul.social-buttons li a:active, ul.social-buttons li a:focus, ul.social-buttons l
   min-height: 460px;
 }
 
-.nav>li {
-    position: relative;
-    display: block;
+.nav > li {
+  position: relative;
+  display: block;
 }
 
-
-.user-icon{
+.user-icon {
   display: block;
   font-size: 60px;
   margin-left: 40%;
   margin-bottom: 50px;
 }
 
-.nav-link{
+.nav-link {
   cursor: pointer;
 }
 
-.role{
+.role {
   margin-right: 7px;
 }

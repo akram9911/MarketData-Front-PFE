@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject, ViewChild } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { BasicServiceFactory } from "../../services/basic-factory";
 import { BasicService } from "../../services/basic.service";
 import { BasicModel } from "../../../common/models/basic-model.model";

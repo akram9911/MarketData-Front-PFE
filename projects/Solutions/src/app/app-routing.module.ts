@@ -7,41 +7,40 @@ import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { DealCheckerGuard } from "src/app/auth/_helpers/deal-checker.guard";
 
 const routes: Routes = [
-
   {
     path: "solutions/deal-checker",
     canActivate: [AuthGuard],
-    children : [
+    children: [
       {
-        path : '',
-        component : DealCheckComponent
+        path: "",
+        component: DealCheckComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
 
   {
     path: "solutions/home",
-    children : [
+    children: [
       {
-        path : '',
-        component : HomeComponent
+        path: "",
+        component: HomeComponent,
       },
       {
-        path : '',
-        component : SidebarComponent,
-        outlet : 'sidebar'
-      }
-    ]
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "solutions-sidebar",
     component: SidebarComponent,
-  }
+  },
 ];
 
 @NgModule({

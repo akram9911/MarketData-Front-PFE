@@ -1,12 +1,12 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { TicketType } from '../../models/ticketType.model';
-import { TicketTypeService } from '../../services/ticketType.service';
+import { Component, OnInit, Inject } from "@angular/core";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { TicketType } from "../../models/ticketType.model";
+import { TicketTypeService } from "../../services/ticketType.service";
 
 @Component({
-  selector: 'app-edit',
-  templateUrl: './edit.component.html',
-  styleUrls: ['./edit.component.scss']
+  selector: "app-edit",
+  templateUrl: "./edit.component.html",
+  styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
   d: TicketType;
@@ -18,7 +18,7 @@ export class EditComponent implements OnInit {
 
   ngOnInit() {
     this.d = new TicketType();
-    this._ticketTypeService.GetById(this.data.element.ID).subscribe( res => {
+    this._ticketTypeService.GetById(this.data.element.ID).subscribe((res) => {
       this.d = res;
     });
   }
@@ -28,12 +28,14 @@ export class EditComponent implements OnInit {
   }
 
   submit(): void {
-    this._ticketTypeService.Update(this.d.ID, this.d).subscribe(res => {
-      this.dialogRef.close(1);
-    },
-    err => {
-      console.log(err);
-      this.dialogRef.close(0);
-    });
+    this._ticketTypeService.Update(this.d.ID, this.d).subscribe(
+      (res) => {
+        this.dialogRef.close(1);
+      },
+      (err) => {
+        console.log(err);
+        this.dialogRef.close(0);
+      }
+    );
   }
 }

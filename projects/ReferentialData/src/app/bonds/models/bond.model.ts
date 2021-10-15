@@ -20,10 +20,14 @@ import {
   Sector,
   Seniority,
   TypeOfPaymentLagDays,
-  TypeOfExDvdDays
+  TypeOfExDvdDays,
 } from "../../common/models/common-models.model";
-import { ReferenceDate, CouponMethod, IrregularCoupon } from '../../common/enums/common-eums.enum';
-import { TermSheet } from '../../common/models/termsheet.model';
+import {
+  ReferenceDate,
+  CouponMethod,
+  IrregularCoupon,
+} from "../../common/enums/common-eums.enum";
+import { TermSheet } from "../../common/models/termsheet.model";
 
 export class Bond implements IModel {
   AccruedDayCount: AccruedDayCount;
@@ -106,5 +110,5 @@ export class Bond implements IModel {
   IsDematerialized: boolean;
   FirstRedemptionDate: Date;
   InterestStartDate: Date;
-  DataSourceType : string
+  DataSourceType: string;
 }

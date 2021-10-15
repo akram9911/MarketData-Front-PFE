@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { FundingCurveMADService } from "../../services/fundingcurve-mad.service";
 import { FundingCurveEURService } from "../../services/fundingcurve-eur.service";
 import { FundingCurveUSDService } from "../../services/fundingcurve-usd.service";
@@ -11,7 +11,7 @@ import { Currency, CurrencyMap } from "../../../common/enums/currency.enum";
 @Component({
   selector: "app-edit",
   templateUrl: "./edit.component.html",
-  styleUrls: ["./edit.component.scss"]
+  styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
   _fundingCurveService;

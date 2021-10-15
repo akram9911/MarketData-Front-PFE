@@ -1,4 +1,9 @@
-import { Country, Currency, Issuer, TenorDescription } from "../../../common/basic.model";
+import {
+  Country,
+  Currency,
+  Issuer,
+  TenorDescription,
+} from "../../../common/basic.model";
 
 export interface CurveConfigRic {
   ID: number;

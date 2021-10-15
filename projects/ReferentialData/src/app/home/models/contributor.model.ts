@@ -1,4 +1,4 @@
-export class Contributor{
+export class Contributor {
   Name: string;
   Instrument: string[];
   Operation: string[];

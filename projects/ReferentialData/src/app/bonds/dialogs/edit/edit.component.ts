@@ -78,7 +78,11 @@ import {
   BondCashFlows,
   BondCashFlowsDto,
 } from "../../models/bond-cashflow.model";
-import { flattenObject, SORTSTRING, SHORTDATE } from "src/app/core/common/helpers/helpers";
+import {
+  flattenObject,
+  SORTSTRING,
+  SHORTDATE,
+} from "src/app/core/common/helpers/helpers";
 import { BondService } from "../../services/bond.service";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { BondOptionService } from "../../services/bond-option.service";
@@ -93,8 +97,11 @@ import {
 } from "../../models/bond-convertibility-options.model";
 import { BasicModel } from "../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-edit",
@@ -814,7 +821,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
               );
             }
           });
-
           this.DynamicCashflows.value.map((x) => {
             if (x.ID != null) {
               obs.push(
@@ -945,7 +951,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
               (res) => {
                 this.validationResponse = res;
                 this.dialogRef.close({
-                  status  : DialogResponseStatus.Success
+                  status: DialogResponseStatus.Success,
                 } as DialogResponse);
               },
               (err) => {
@@ -1006,7 +1012,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
       CouponMethod: this._couponGroup.value.CouponMethod,
       AmortizationModeID: this._couponGroup.value.AmortizationModeID,
       AmortizationFrequencyID: this._couponGroup.value.AmortizationFrequencyID,
-      FirstRedemptionDate: SHORTDATE(this._couponGroup.value.FirstRedemptionDate),
+      FirstRedemptionDate: SHORTDATE(
+        this._couponGroup.value.FirstRedemptionDate
+      ),
       CalendarID: this._conventionsGroup.value.CalendarID,
       MaturityDateRollingID: this._conventionsGroup.value.MaturityDateRollingID,
       DayCountID: this._conventionsGroup.value.DayCountID,
@@ -1020,8 +1028,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
       NumberExDvdDays: this._conventionsGroup.value.NumberExDvdDays,
       TypeOfExDvdDaysID: this._conventionsGroup.value.TypeOfExDvdDaysID,
       PaymentLag: this._conventionsGroup.value.PaymentLag,
-      TypeOfPaymentLagDaysID: this._conventionsGroup.value
-        .TypeOfPaymentLagDaysID,
+      TypeOfPaymentLagDaysID:
+        this._conventionsGroup.value.TypeOfPaymentLagDaysID,
       IsCallable: this._optionaliteGroup.value.IsCallable,
       IsPuttable: this._optionaliteGroup.value.IsPuttable,
       IsConvertible: this._convertibiliteGroup.value.IsConvertible,

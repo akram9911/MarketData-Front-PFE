@@ -1,15 +1,15 @@
 import { Component, OnInit, ViewChild, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
 import { EmergencyLevelAudit } from "../../models/emergencylevel-audit.model";
 import { EmergencyLevelAuditService } from "../../services/audit/emergency-level-audit.service";
 
 @Component({
   selector: "app-audit",
   templateUrl: "./audit.component.html",
-  styleUrls: ["./audit.component.scss"]
+  styleUrls: ["./audit.component.scss"],
 })
 export class AuditComponent implements OnInit {
   displayedColumns: string[] = [];
@@ -25,7 +25,7 @@ export class AuditComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.displayedColumns =  [
+    this.displayedColumns = [
       "AuditID",
       "ID",
       "RowVersion",
@@ -34,13 +34,13 @@ export class AuditComponent implements OnInit {
       "AuditOperation",
       "UserName",
       "Name",
-      "Operations"
+      "Operations",
     ];
     this.listAudit();
   }
 
   listAudit() {
-    this._elAuditService.GetAudit(this.data.element.ID).subscribe(data => {
+    this._elAuditService.GetAudit(this.data.element.ID).subscribe((data) => {
       this.dataSource = new MatTableDataSource(data);
       this.dataSource.paginator = this.paginator;
       this.dataSource.sort = this.sort;
@@ -50,7 +50,7 @@ export class AuditComponent implements OnInit {
   Restore(element: EmergencyLevelAudit) {
     this._elAuditService
       .Restore(element.ID, element.EmergencyLevelAuditID)
-      .subscribe(res => {
+      .subscribe((res) => {
         this.dialogRef.close(1);
       });
   }

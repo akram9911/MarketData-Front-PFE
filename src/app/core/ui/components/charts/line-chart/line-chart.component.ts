@@ -1,14 +1,12 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from "@angular/core";
 import { GraphHelpers } from "src/app/core/graphs/graph-helpers";
 
-
 @Component({
-  selector: 'app-line-chart',
-  templateUrl: './line-chart.component.html',
-  styleUrls: ['./line-chart.component.scss']
+  selector: "app-line-chart",
+  templateUrl: "./line-chart.component.html",
+  styleUrls: ["./line-chart.component.scss"],
 })
 export class LineChartComponent implements OnInit {
-
   isLoading = true;
 
   gradient = true;
@@ -30,9 +28,7 @@ export class LineChartComponent implements OnInit {
 
   xtickformat = GraphHelpers.xTickDateFormat;
 
-  constructor() { }
+  constructor() {}
 
-  ngOnInit(): void {
-  }
-
+  ngOnInit(): void {}
 }

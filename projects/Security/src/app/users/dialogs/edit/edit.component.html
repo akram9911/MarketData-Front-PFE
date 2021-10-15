@@ -2,55 +2,55 @@
 
 <div class="container-fluid" mat-dialog-content>
   <div *ngIf="errors != null">
-    {{errors.Message}}
+    {{ errors.Message }}
   </div>
-    <form
-      class="mat-dialog-content"
-      (ngSubmit)="submit()"
-      [formGroup]="_editForm"
-    >
-      <div class="form">
-        <mat-form-field color="accent">
-          <input matInput placeholder="FirstName" formControlName="FirstName" />
-        </mat-form-field>
-      </div>
-      <div class="form">
-        <mat-form-field color="accent">
-          <input matInput placeholder="LastName" formControlName="LastName" />
-        </mat-form-field>
-      </div>
-      <div class="form">
-        <mat-form-field color="accent">
-          <input matInput placeholder="UserName" formControlName="UserName" />
-        </mat-form-field>
-      </div>
+  <form
+    class="mat-dialog-content"
+    (ngSubmit)="submit()"
+    [formGroup]="_editForm"
+  >
+    <div class="form">
+      <mat-form-field color="accent">
+        <input matInput placeholder="FirstName" formControlName="FirstName" />
+      </mat-form-field>
+    </div>
+    <div class="form">
+      <mat-form-field color="accent">
+        <input matInput placeholder="LastName" formControlName="LastName" />
+      </mat-form-field>
+    </div>
+    <div class="form">
+      <mat-form-field color="accent">
+        <input matInput placeholder="UserName" formControlName="UserName" />
+      </mat-form-field>
+    </div>
 
-      <div class="form">
-        <mat-form-field color="accent">
-          <input matInput placeholder="Email" formControlName="Email" />
-        </mat-form-field>
-      </div>
-      <div class="form">
-        <mat-checkbox formControlName="Active">Active</mat-checkbox>
-      </div>
+    <div class="form">
+      <mat-form-field color="accent">
+        <input matInput placeholder="Email" formControlName="Email" />
+      </mat-form-field>
+    </div>
+    <div class="form">
+      <mat-checkbox formControlName="Active">Active</mat-checkbox>
+    </div>
 
-      <div class="form">
-        <mat-form-field color="accent">
-          <mat-select formControlName="ApplicationType">
-            <mat-option
-              *ngFor="let t of applicationTypes | keyvalue"
-              [value]="t.key"
-            >
-              {{ t.value }}
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
-      </div>
+    <div class="form">
+      <mat-form-field color="accent">
+        <mat-select formControlName="ApplicationType">
+          <mat-option
+            *ngFor="let t of applicationTypes | keyvalue"
+            [value]="t.key"
+          >
+            {{ t.value }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
 
-      <div mat-dialog-actions align="end">
-        <button mat-button [type]="submit" [disabled]="!_editForm.valid">
-          Save
-        </button>
-      </div>
-    </form>
+    <div mat-dialog-actions align="end">
+      <button mat-button [type]="submit" [disabled]="!_editForm.valid">
+        Save
+      </button>
+    </div>
+  </form>
 </div>

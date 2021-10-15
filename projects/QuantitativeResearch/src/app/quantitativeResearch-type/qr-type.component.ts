@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { QuantitativeResearchType } from "./models/quantitativeResearchType.model";
 import { QuantitativeResearchTypeService } from "./services/quantitativeResearchType.service";
@@ -11,7 +11,7 @@ import * as Strings from "../_helpers/helpers";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
 import { ActivatedRoute } from "@angular/router";
@@ -21,7 +21,7 @@ import { ActivatedRoute } from "@angular/router";
   templateUrl: "./qr-type.component.html",
   styleUrls: ["./qr-type.component.scss"],
 })
-export class QuantitativeResearchTypeComponent extends BasicCRUDComponent {
+export class QuantitativeResearchTypeComponent extends PswCRUDComponent {
   IssuperAdmin: boolean = false;
 
   constructor(
@@ -31,7 +31,7 @@ export class QuantitativeResearchTypeComponent extends BasicCRUDComponent {
     private _authService: AuthenticationService,
     private _sss: SidebarStateService,
     private titleService: Title,
-    route : ActivatedRoute
+    route: ActivatedRoute
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Quantitative Research Types";

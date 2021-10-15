@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { Project } from "./models/project.model";
 import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { ProjectService } from "./services/project.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { AddComponent } from "./dialogs/add/add.component";
@@ -11,9 +11,9 @@ import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import * as Strings from "../_helpers/helpers";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
-import { takeUntil } from 'rxjs/operators';
+import { takeUntil } from "rxjs/operators";
 import { ActivatedRoute } from "@angular/router";
 
 @Component({
@@ -21,7 +21,7 @@ import { ActivatedRoute } from "@angular/router";
   templateUrl: "./category.component.html",
   styleUrls: ["./category.component.scss"],
 })
-export class CategoryComponent extends BasicCRUDComponent {
+export class CategoryComponent extends PswCRUDComponent {
   IssuperAdmin: boolean = false;
 
   constructor(
@@ -31,7 +31,7 @@ export class CategoryComponent extends BasicCRUDComponent {
     private _authService: AuthenticationService,
     private _sss: SidebarStateService,
     private titleService: Title,
-    route : ActivatedRoute
+    route: ActivatedRoute
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Categories";

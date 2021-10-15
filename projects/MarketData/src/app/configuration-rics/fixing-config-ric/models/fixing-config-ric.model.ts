@@ -1,4 +1,8 @@
-import { Currency, IndexDescription, TenorDescription } from "../../../common/basic.model";
+import {
+  Currency,
+  IndexDescription,
+  TenorDescription,
+} from "../../../common/basic.model";
 
 export interface FixingConfigRic {
   ID: number;

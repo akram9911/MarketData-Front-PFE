@@ -1,12 +1,12 @@
-import { Component, Inject, OnInit } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { AttachmentService } from '../../services/attachment.service';
+import { Component, Inject, OnInit } from "@angular/core";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { AttachmentService } from "../../services/attachment.service";
 
 @Component({
-  selector: 'app-delete-attachment',
-  templateUrl: './delete-attachment.component.html',
-  styleUrls: ['./delete-attachment.component.scss']
+  selector: "app-delete-attachment",
+  templateUrl: "./delete-attachment.component.html",
+  styleUrls: ["./delete-attachment.component.scss"],
 })
 export class DeleteAttachmentComponent implements OnInit {
   constructor(
@@ -14,8 +14,7 @@ export class DeleteAttachmentComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private attachmentService: AttachmentService
   ) {}
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   delete() {
     this.attachmentService.Delete(this.data.attachmentId).subscribe(
@@ -40,5 +39,4 @@ export class DeleteAttachmentComponent implements OnInit {
       message: "Dialog Closed",
     });
   }
-
 }

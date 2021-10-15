@@ -5,16 +5,21 @@ import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
 import { HttpResponse, HttpClient } from "@angular/common/http";
-import * as Routes from "src/app/core/common/routes";
-import { EnvService } from 'src/app/core/services/settings/env.service';
+import * as CommonRoutes from "src/app/core/common/routes";
+import * as Routes from "../../common/routes";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class UserService extends ApiService<User> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('quantitativeresearch');
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("quantitativeresearch");
   }
 
   public GetById(id: number): Observable<User> {
@@ -47,8 +52,6 @@ export class UserService extends ApiService<User> {
   }
 
   public Count(): Observable<number> {
-    return super.count(Routes.api_users_prefix + Routes.api_count_suffix);
+    return super.count(Routes.api_users_prefix + CommonRoutes.api_count_suffix);
   }
-
-
 }

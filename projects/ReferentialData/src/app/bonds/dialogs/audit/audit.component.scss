@@ -1,22 +1,23 @@
 .first-header-row th {
-    border-bottom: none;
-  }
-  
-mat-cell{
-        justify-content: center;
-        font-size: 11px;
-}
-mat-header-cell{
-    justify-content: center
-}
-input{
-  height: 30px;
-    font-size: 15px;
-    background-color: lightgrey;
-    padding-left: 20px;
+  border-bottom: none;
 }
 
-mat-option , mat-select{
-  font-size: 11px!important;
-  font-weight: 100
+mat-cell {
+  justify-content: center;
+  font-size: 11px;
+}
+mat-header-cell {
+  justify-content: center;
+}
+input {
+  height: 30px;
+  font-size: 15px;
+  background-color: lightgrey;
+  padding-left: 20px;
+}
+
+mat-option,
+mat-select {
+  font-size: 11px !important;
+  font-weight: 100;
 }

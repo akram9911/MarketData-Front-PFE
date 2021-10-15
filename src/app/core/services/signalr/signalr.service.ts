@@ -33,10 +33,9 @@ export class SignalrService {
     });
   };
 
-
-  public sendNotificationBroadcast(msg : string) {
-    this.hubConnection.invoke('SendNotification',msg).catch(err => {
-      console.error(err)
-    })
+  public sendNotificationBroadcast(msg: string) {
+    this.hubConnection.invoke("SendNotification", msg).catch((err) => {
+      console.error(err);
+    });
   }
 }

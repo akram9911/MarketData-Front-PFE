@@ -3,7 +3,7 @@ export class DocumentContentDto {
   Title?: string;
   Content?: string;
   Order?: number;
-  IsActiveContent?:boolean;
+  IsActiveContent?: boolean;
   VersionId?: number;
   DocumentId?: number;
   AttachmentIds?: number[];

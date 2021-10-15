@@ -17,7 +17,7 @@ import {
   CentralizingAgent,
 } from "../../../common/models/common-models.model";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { EquityService } from "../../services/equity.service";
 import {
   EquityClassesService,
@@ -42,7 +42,7 @@ import { DefaultValuesService } from "../../../configuration/default-values/serv
 import { BasicModel } from "../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
-import { SHORTDATE } from 'src/app/core/common/helpers/helpers';
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { Tables, TablesMap } from "../../../common/enums/tables.enum";
 
 @Component({
@@ -291,10 +291,14 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CentralizingAgentID: this._addForm.value.general.CentralizingAgentID,
       FormID: this._addForm.value.general.FormID,
       IsDematerialized: this._addForm.value.general.IsDematerialized,
-      IntroductionDate: SHORTDATE(this._addForm.value.emission.IntroductionDate),
+      IntroductionDate: SHORTDATE(
+        this._addForm.value.emission.IntroductionDate
+      ),
       InitialFaceValue: this._addForm.value.emission.InitialFaceValue,
       InitialNumberOfShares: this._addForm.value.emission.InitialNumberOfShares,
-      FirstQuotationDate: SHORTDATE(this._addForm.value.emission.FirstQuotationDate),
+      FirstQuotationDate: SHORTDATE(
+        this._addForm.value.emission.FirstQuotationDate
+      ),
       EntitlementDate: SHORTDATE(this._addForm.value.emission.EntitlementDate),
       Quotation: this._addForm.value.cotation.Quotation,
       QuotationModeID: this._addForm.value.cotation.QuotationModeID,
@@ -303,7 +307,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
       DelistingDate: SHORTDATE(this._addForm.value.cotation.DelistingDate),
       DividendFrequencyID: this._addForm.value.other.DividendFrequencyID,
       CurrentFaceValue: this._addForm.value.other.CurrentFaceValue,
-      CurrentFaceValueDate: SHORTDATE(this._addForm.value.other.CurrentFaceValueDate),
+      CurrentFaceValueDate: SHORTDATE(
+        this._addForm.value.other.CurrentFaceValueDate
+      ),
     });
   }
 

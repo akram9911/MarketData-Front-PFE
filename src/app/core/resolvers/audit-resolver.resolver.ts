@@ -8,6 +8,7 @@ import {
 } from "@angular/router";
 import { Observable, of } from "rxjs";
 import { catchError, mergeMap } from "rxjs/operators";
+import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { ApiService } from "../services/api.service";
 import { EnvService } from "../services/settings/env.service";
 
@@ -15,40 +16,46 @@ import { EnvService } from "../services/settings/env.service";
   providedIn: "root",
 })
 export class AuditLabelsResolver implements Resolve<any> {
-  constructor(private service: AuditLabelService) {}
+  connectedUser;
+  constructor(
+    private service: AuditLabelService,
+    private authService: AuthenticationService
+  ) {
+    this.connectedUser = this.authService.currentUserValue;
+  }
 
   resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
-    //TODO : Add correct endpoint and add model name param
-    const entity = route.data['entity'];
-
-    return this.service.GetAll(route.data['envurl'] + "/Configs/Properties?entity="+entity).pipe(
-      catchError((error) => {
-        return [];
-      }),
-      mergeMap((res) => {
-        if (res) {
-          return of(res);
-        } else {
+    return this.service
+      .GetAll(route.data["project"], route.data["entity"])
+      .pipe(
+        catchError((error) => {
           return [];
-        }
-      })
-    );
+        }),
+        mergeMap((res) => {
+          if (res) {
+            return of(res);
+          } else {
+            return [];
+          }
+        })
+      );
   }
 }
-
-
 
 @Injectable({
   providedIn: "root",
 })
 export class AuditLabelService extends ApiService<any> {
-  constructor(protected env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
   }
 
-  public GetAll(path: string): Observable<string[]> {
-    return this.getAnyList(path);
+  public GetAll(projectName: string, entity: any): Observable<string[]> {
+    this.loadApiUrlDynamically(projectName);
+    return this.getAnyList("/Configs/Properties?entity=" + entity);
   }
-
-
 }

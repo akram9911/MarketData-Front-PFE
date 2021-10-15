@@ -26,9 +26,15 @@ export class LogService extends ApiService<LogEntry> {
     pageNo: number,
     pageSize: number
   ): Observable<HttpResponse<LogEntry[]>> {
-    const data = {...criteria}
-    data.StartDate = this.datePipe.transform(criteria.StartDate, this._shortDateFormat)
-    data.EndDate = this.datePipe.transform(criteria.EndDate,this._shortDateFormat)
+    const data = { ...criteria };
+    data.StartDate = this.datePipe.transform(
+      criteria.StartDate,
+      this._shortDateFormat
+    );
+    data.EndDate = this.datePipe.transform(
+      criteria.EndDate,
+      this._shortDateFormat
+    );
     return super.SearchPost(
       `/Log/Search?pageNo=${pageNo}&pageSize=${pageSize}`,
       data

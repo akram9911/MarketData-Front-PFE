@@ -97,7 +97,9 @@ export class EditComponent implements OnInit {
     } else {
       this.platformService
         .Delete(this.Endpoints.controls[i].value.Id)
-        .subscribe((res) => {this.Endpoints.removeAt(i);});
+        .subscribe((res) => {
+          this.Endpoints.removeAt(i);
+        });
     }
   }
 

@@ -1,30 +1,33 @@
-import { Component, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatTableDataSource } from '@angular/material/table';
-import { Title } from '@angular/platform-browser';
-import { ActivatedRoute } from '@angular/router';
-import { ExcelService } from 'src/app/core/services/excel.service';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
-import { AuditComponent } from 'src/app/core/ui/components/crud/audit/audit.component';
-import { DeleteComponent } from 'src/app/core/ui/components/crud/delete/delete.component';
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
-import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { AddComponent } from './dialogs/add/add.component';
-import { DetailsComponent } from './dialogs/details/details.component';
-import { EditComponent } from './dialogs/edit/edit.component';
-import { EquityConfigRic } from './models/equity-config-ric.model';
-import { EquityConfigRicAuditService } from './services/audit/equity-config-ric-audit.service';
-import { EquityConfigRicService } from './services/equity-config-ric.service';
+import { Component, OnInit } from "@angular/core";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatTableDataSource } from "@angular/material/table";
+import { Title } from "@angular/platform-browser";
+import { ActivatedRoute } from "@angular/router";
+import { ExcelService } from "src/app/core/services/excel.service";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+  NOTIFICATION_RESTORED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { AddComponent } from "./dialogs/add/add.component";
+import { DetailsComponent } from "./dialogs/details/details.component";
+import { EditComponent } from "./dialogs/edit/edit.component";
+import { EquityConfigRic } from "./models/equity-config-ric.model";
+import { EquityConfigRicAuditService } from "./services/audit/equity-config-ric-audit.service";
+import { EquityConfigRicService } from "./services/equity-config-ric.service";
 
 @Component({
-  selector: 'app-equity-config-ric',
-  templateUrl: './equity-config-ric.component.html',
-  styleUrls: ['./equity-config-ric.component.scss']
+  selector: "app-equity-config-ric",
+  templateUrl: "./equity-config-ric.component.html",
+  styleUrls: ["./equity-config-ric.component.scss"],
 })
-export class EquityConfigRicComponent extends BasicCRUDComponent {
-
+export class EquityConfigRicComponent extends PswCRUDComponent {
   constructor(
     private configService: EquityConfigRicService,
     private configAuditService: EquityConfigRicAuditService,
@@ -66,7 +69,6 @@ export class EquityConfigRicComponent extends BasicCRUDComponent {
       }
     );
   }
-
 
   Edit(config: EquityConfigRic) {
     super.Dialog(
@@ -180,5 +182,4 @@ export class EquityConfigRicComponent extends BasicCRUDComponent {
       }
     );
   }
-
 }

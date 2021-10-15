@@ -5,32 +5,32 @@
     <p>Gathering data ...</p>
   </div>
   <mat-card-header class="forex-description" *ngIf="!loading">
-    <mat-card-title>{{ result?.SecurityDescription | minify : 20}}</mat-card-title>
+    <mat-card-title>{{
+      result?.SecurityDescription | minify: 20
+    }}</mat-card-title>
   </mat-card-header>
   <mat-card-content *ngIf="!loading">
     <div class="row">
-
       <div class="col bid-price">
-        <span style="font-size: 25px;" > <i
-          class="fa"
-          [ngClass]="{
-            'fa-arrow-up high': variance >= 0,
-            'fa-arrow-down low': variance < 0
-          }"
-        ></i>
-        &nbsp;{{ result?.MidPrice | number: ".4" }}</span>
+        <span style="font-size: 25px">
+          <i
+            class="fa"
+            [ngClass]="{
+              'fa-arrow-up high': variance >= 0,
+              'fa-arrow-down low': variance < 0
+            }"
+          ></i>
+          &nbsp;{{ result?.MidPrice | number: ".4" }}</span
+        >
 
         <span [ngClass]="{ high: variance >= 0, low: variance < 0 }">
-          {{
-            result?.MidPrice - result?.PreviousClosePrice | number: ".4"
-          }}
+          {{ result?.MidPrice - result?.PreviousClosePrice | number: ".4" }}
         </span>
 
         <span [ngClass]="{ high: variance >= 0, low: variance < 0 }">
           ({{ variance | number: ".4" }}%)
         </span>
       </div>
-
     </div>
     <div class="row">
       <div class="col snap-time">
@@ -48,7 +48,7 @@
       >
       <span class="lighterGrayFont"
         >Ask: {{ result?.AskPrice | number: ".4" }}</span
-      ><br/>
+      ><br />
       <span class="lighterGrayFont"
         >Day's Range: {{ result?.LowPrice | number: ".4" }} -
         {{ result?.HighPrice | number: ".4" }}</span

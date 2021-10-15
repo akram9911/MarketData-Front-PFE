@@ -205,7 +205,9 @@
             matSuffix
             [for]="EndIntroductionDate"
           ></mat-datepicker-toggle>
-          <mat-datepicker #EndIntroductionDate [startAt]="searchCriteria.StartIntroductionDate"
+          <mat-datepicker
+            #EndIntroductionDate
+            [startAt]="searchCriteria.StartIntroductionDate"
           ></mat-datepicker>
         </mat-form-field>
       </div>

@@ -1,25 +1,28 @@
-table.mat-table{
-    width: 100%
+table.mat-table {
+  width: 100%;
 }
 
-.mat-row, .mat-header-row {
+.mat-row,
+.mat-header-row {
   width: 150vw; //PERSONALLY I HAD 45 COLUMNS
 }
-.mat-header-row { //THIS MAKES THE HEADER STICKY
+.mat-header-row {
+  //THIS MAKES THE HEADER STICKY
   position: sticky;
   position: -webkit-sticky;
   top: 0;
   z-index: 1;
   background-color: inherit;
 }
-.table { //OR WHATEVER YOU CALL THE mat-table
+.table {
+  //OR WHATEVER YOU CALL THE mat-table
   overflow: scroll;
 }
 
-.download-chip{
+.download-chip {
   cursor: pointer;
 }
 
-.mat-cell{
-  padding-right: 10px!important;
+.mat-cell {
+  padding-right: 10px !important;
 }

@@ -1,23 +1,26 @@
-import { Injectable } from '@angular/core';
-import { ApiService } from 'src/app/core/services/api.service';
-import { IamDeal } from '../models/iamDeal.model';
-import { environment } from 'src/environments/environment';
-import { HttpClient, HttpResponse } from '@angular/common/http';
-import { DatePipe } from '@angular/common';
-import { Observable } from 'rxjs';
-import * as Routes from '../../common/routes'
-import * as CommonRoutes from 'src/app/core/common/routes'
-import { iamDealCriteria } from '../models/iamDealCriteria.model';
-import { EnvService } from 'src/app/core/services/settings/env.service';
+import { Injectable } from "@angular/core";
+import { ApiService } from "src/app/core/services/api.service";
+import { IamDeal } from "../models/iamDeal.model";
+import { environment } from "src/environments/environment";
+import { HttpClient, HttpResponse } from "@angular/common/http";
+import { DatePipe } from "@angular/common";
+import { Observable } from "rxjs";
+import * as Routes from "../../common/routes";
+import * as CommonRoutes from "src/app/core/common/routes";
+import { iamDealCriteria } from "../models/iamDealCriteria.model";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class IamDealService extends ApiService<IamDeal> {
-
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('deals');
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("deals");
   }
 
   public GetPagedList(
@@ -29,7 +32,6 @@ export class IamDealService extends ApiService<IamDeal> {
     );
   }
 
-
   public GetAll(): Observable<IamDeal[]> {
     return super.getAnyList<IamDeal>(Routes.api_iamDeal_prefix);
   }
@@ -38,24 +40,30 @@ export class IamDealService extends ApiService<IamDeal> {
     return super.get(Routes.api_iamDeal_prefix + id + "/2");
   }
 
-  public Count() : Observable<number>{
+  public Count(): Observable<number> {
     return super.count(Routes.api_iamDeal_prefix + Routes.api_count_suffix);
   }
 
-  public Search(criteria : iamDealCriteria) : Observable<HttpResponse<IamDeal[]>> {
-    return super.postPagedList(Routes.api_iamDeal_prefix + Routes.api_search_suffix,criteria);
+  public Search(
+    criteria: iamDealCriteria
+  ): Observable<HttpResponse<IamDeal[]>> {
+    return super.postPagedList(
+      Routes.api_iamDeal_prefix + Routes.api_search_suffix,
+      criteria
+    );
   }
 
-  public GetByKplusId(KplusId : Number) : Observable<IamDeal>
-  {
-    return super.get(Routes.api_iamDeal_prefix + Routes.api_Kplus_suffix + KplusId);
+  public GetByKplusId(KplusId: Number): Observable<IamDeal> {
+    return super.get(
+      Routes.api_iamDeal_prefix + Routes.api_Kplus_suffix + KplusId
+    );
   }
 
-  public Download(obj : any, filename : string) {
+  public Download(obj: any, filename: string) {
     return super.download(
       Routes.api_iamDeal_prefix + CommonRoutes.api_download_suffix,
       filename,
-      obj,
+      obj
     );
   }
 }

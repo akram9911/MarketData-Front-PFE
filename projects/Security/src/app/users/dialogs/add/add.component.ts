@@ -1,15 +1,14 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { RegisterDto } from "../../models/register-dto.model";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { AccountService } from "../../services/account.service";
-import {  ApplicationTypeMap } from "../../models/user.model";
-
+import { ApplicationTypeMap } from "../../models/user.model";
 
 @Component({
   selector: "app-add",
   templateUrl: "./add.component.html",
-  styleUrls: ["./add.component.scss"]
+  styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
   _addForm: FormGroup;
@@ -31,15 +30,15 @@ export class AddComponent implements OnInit {
       Password: ["", [Validators.required]],
       Email: ["", [Validators.required, Validators.email]],
       Active: [false, [Validators.required]],
-      ApplicationType: ["", [Validators.required]]
+      ApplicationType: ["", [Validators.required]],
     });
   }
 
   submit() {
-    this._accountService.Register(this._addForm.value).subscribe(user => {
+    this._accountService.Register(this._addForm.value).subscribe((user) => {
       this._accountService
         .GenerateEmailConfirmationToken(user.Id)
-        .subscribe(token => {
+        .subscribe((token) => {
           let subject = "Confirmation de compte";
           let body = `<!DOCTYPE html>
       <html>
@@ -230,9 +229,11 @@ export class AddComponent implements OnInit {
                                               style="font-family: sans-serif; font-size: 14px; vertical-align: top; background-color: #3498db; border-radius: 5px; text-align: center;"
                                             >
                                             <a
-                                            href="${location.origin}/security/confirm-email/${
-                                              user.Id
-                                            }/${encodeURIComponent(token)}"
+                                            href="${
+                                              location.origin
+                                            }/security/confirm-email/${
+            user.Id
+          }/${encodeURIComponent(token)}"
                                             target="_blank"
                                             style="display: inline-block; color: #ffffff; background-color: #3498db; border: solid 1px #3498db; border-radius: 5px; box-sizing: border-box; cursor: pointer; text-decoration: none; font-size: 14px; font-weight: bold; margin: 0; padding: 12px 25px; text-transform: capitalize; border-color: #3498db;"
                                             >Confirmation</a
@@ -308,8 +309,8 @@ export class AddComponent implements OnInit {
       `;
           this._accountService
             .SendEmail(user.Id, subject, body)
-            .subscribe(res => {
-             this.dialogRef.close(1)
+            .subscribe((res) => {
+              this.dialogRef.close(1);
             });
         });
     });

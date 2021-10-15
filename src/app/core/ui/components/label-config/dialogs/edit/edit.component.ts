@@ -1,24 +1,25 @@
-import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { BaseModel, LabelConfig } from '../../models/label-config.model';
-import { LabelConfigService } from '../../services/label-config.service';
-import { BaseModelService } from '../../services/model.service';
+import { Component, Inject, OnInit } from "@angular/core";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
+import { BaseModel, LabelConfig } from "../../models/label-config.model";
+import { LabelConfigService } from "../../services/label-config.service";
+import { BaseModelService } from "../../services/model.service";
 
 @Component({
-  selector: 'app-edit',
-  templateUrl: './edit.component.html',
-  styleUrls: ['./edit.component.scss']
+  selector: "app-edit",
+  templateUrl: "./edit.component.html",
+  styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
-
-
   editForm: FormGroup;
-  labelConfig : LabelConfig
+  labelConfig: LabelConfig;
   errors;
 
-  models : BaseModel[] = []
+  models: BaseModel[] = [];
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
@@ -29,9 +30,10 @@ export class EditComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.labelConfig = {...this.data.element} as LabelConfig
+    this.labelConfig = { ...this.data.element } as LabelConfig;
     this.initForm();
     this.fillLists();
+    this.modelService.setAPIUrl(this.data.project)
   }
 
   initForm(): void {
@@ -43,18 +45,24 @@ export class EditComponent implements OnInit {
       BaseModelId: [this.labelConfig.BaseModelId, [Validators.required]],
     });
   }
-  fillLists() : void{
-    this.modelService.GetAll(this.data.modelPath).subscribe(res => {
-      this.models = res
-    }, err => {
-      console.log(err)
-    })
+  fillLists(): void {
+    this.modelService.GetAll().subscribe(
+      (res) => {
+        this.models = res;
+      },
+      (err) => {
+        console.log(err);
+      }
+    );
   }
 
   submit() {
     if (this.editForm.valid) {
       this.labelService
-        .Edit(this.labelConfig.ID, this.data.path, this.editForm.value as LabelConfig)
+        .Edit(
+          this.labelConfig.ID,
+          this.editForm.value as LabelConfig
+        )
         .subscribe(
           (res) => {
             this.dialogRef.close({
@@ -74,5 +82,4 @@ export class EditComponent implements OnInit {
       status: DialogResponseStatus.Cancel,
     } as DialogResponse);
   }
-
 }

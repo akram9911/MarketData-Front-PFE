@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { PlatformEnvironmentEndpointService } from './platform-environment-endpoint.service';
+import { PlatformEnvironmentEndpointService } from "./platform-environment-endpoint.service";
 
-describe('PlatformEnvironmentEndpointService', () => {
+describe("PlatformEnvironmentEndpointService", () => {
   let service: PlatformEnvironmentEndpointService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('PlatformEnvironmentEndpointService', () => {
     service = TestBed.inject(PlatformEnvironmentEndpointService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

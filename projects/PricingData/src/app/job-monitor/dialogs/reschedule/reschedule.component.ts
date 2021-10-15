@@ -1,19 +1,18 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import { JobPeriodMap } from '../../services/models/pricing-data-reschedule-query.model';
-import { FormGroup, FormBuilder } from '@angular/forms';
-import { JobService } from '../../services/job.service';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { ServerValidation } from 'projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component';
+import { Component, OnInit, Inject } from "@angular/core";
+import { JobPeriodMap } from "../../services/models/pricing-data-reschedule-query.model";
+import { FormGroup, FormBuilder } from "@angular/forms";
+import { JobService } from "../../services/job.service";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 
 @Component({
-  selector: 'app-reschedule',
-  templateUrl: './reschedule.component.html',
-  styleUrls: ['./reschedule.component.scss']
+  selector: "app-reschedule",
+  templateUrl: "./reschedule.component.html",
+  styleUrls: ["./reschedule.component.scss"],
 })
 export class RescheduleComponent implements OnInit {
-
   _rescheduleForm: FormGroup;
-  jobPeriods = JobPeriodMap
+  jobPeriods = JobPeriodMap;
   errors: any;
   constructor(
     public dialogRef: MatDialogRef<RescheduleComponent>,
@@ -24,36 +23,40 @@ export class RescheduleComponent implements OnInit {
 
   ngOnInit() {
     this._rescheduleForm = this._fb.group({
-      jobName: [{value : this.data.element.EndUserFriendlyName , disabled : true}],
+      jobName: [
+        { value: this.data.element.EndUserFriendlyName, disabled: true },
+      ],
       ExecutionDateTime: [new Date(), [ServerValidation]],
       jobPeriod: ["", [ServerValidation]],
-      periodValue: ["", [ServerValidation]]
+      periodValue: ["", [ServerValidation]],
     });
   }
 
   submit() {
-    let value = {...this._rescheduleForm.value}
-    value.jobName = this.data.element.EndUserFriendlyName
-    this._jobService.ReSchedule(value).subscribe(res => {
-      this.dialogRef.close(1)
-    }, err => {
-        this.errors = err
-        if(this.errors.Message == null){
-          this.matchErrorsWithFormControls()
+    let value = { ...this._rescheduleForm.value };
+    value.jobName = this.data.element.EndUserFriendlyName;
+    this._jobService.ReSchedule(value).subscribe(
+      (res) => {
+        this.dialogRef.close(1);
+      },
+      (err) => {
+        this.errors = err;
+        if (this.errors.Message == null) {
+          this.matchErrorsWithFormControls();
         }
-    })
+      }
+    );
   }
 
-  onNoClick(){
-    this.dialogRef.close()
+  onNoClick() {
+    this.dialogRef.close();
   }
 
-  matchErrorsWithFormControls(){
-    Object.keys(this.errors).map(key => {
+  matchErrorsWithFormControls() {
+    Object.keys(this.errors).map((key) => {
       this._rescheduleForm.controls[key].setErrors({
-        ServerValidation: true
+        ServerValidation: true,
       });
-    })
+    });
   }
-
 }

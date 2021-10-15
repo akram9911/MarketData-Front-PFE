@@ -1,14 +1,11 @@
 <div>
   <mat-toolbar class="head-banner-controls">
-    <h3>{{title}}</h3>
+    <h3>{{ title }}</h3>
     <span class="spacer"></span>
-
   </mat-toolbar>
-  <div class="head-banner">
-
-    </div>
+  <div class="head-banner"></div>
   <div class="actions-banner">
-      <button
+    <button
       mat-fab
       class="add-button"
       matTooltip="Filter"
@@ -17,12 +14,7 @@
       <mat-icon>search</mat-icon>
     </button>
     &nbsp;
-    <button
-      mat-fab
-      class="add-button"
-      matTooltip="Export"
-    >
-
+    <button mat-fab class="add-button" matTooltip="Export">
       <mat-icon>cloud_download</mat-icon>
     </button>
     &nbsp;
@@ -46,7 +38,7 @@
     </mat-expansion-panel>
   </mat-accordion>
 
-  <div class="mat-elevation-z8 table-area" >
+  <div class="mat-elevation-z8 table-area">
     <mat-table
       mat-table
       [dataSource]="listData"

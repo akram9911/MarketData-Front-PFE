@@ -1,36 +1,36 @@
-.header-area{
-    margin-left: 24px;
-    margin-right: 24px;
+.header-area {
+  margin-left: 24px;
+  margin-right: 24px;
 }
 
-.setBackground{
-    background: rgb(18, 116, 128);
-    background: linear-gradient(
-      90deg,
-      rgba(18, 116, 128, 1) 0%,
-      rgba(18, 116, 128, 1) 33%,
-      rgba(27, 177, 195, 0.8687850140056023) 100%
-    );
+.setBackground {
+  background: rgb(18, 116, 128);
+  background: linear-gradient(
+    90deg,
+    rgba(18, 116, 128, 1) 0%,
+    rgba(18, 116, 128, 1) 33%,
+    rgba(27, 177, 195, 0.8687850140056023) 100%
+  );
 }
 
-.icon-wrapper{
-    width: 55px;
-    height: 55px;
-    right: 30px;
-    top: 20px;
-    position: absolute;
-    background-color: #127480;
-    border-radius: 27px;
+.icon-wrapper {
+  width: 55px;
+  height: 55px;
+  right: 30px;
+  top: 20px;
+  position: absolute;
+  background-color: #127480;
+  border-radius: 27px;
 }
 
 mat-icon {
-    font-size: 40px;
-    color: white;
-    position: relative;
-    right: -14%;
-    top: 10%;
-  }
+  font-size: 40px;
+  color: white;
+  position: relative;
+  right: -14%;
+  top: 10%;
+}
 
-  .pointerCursor{
-      cursor: pointer;
-  }
+.pointerCursor {
+  cursor: pointer;
+}

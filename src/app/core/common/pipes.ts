@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from "@angular/core";
 @Pipe({
-  name: "eNumAsString"
+  name: "eNumAsString",
 })
 export class ENumAsStringPipe implements PipeTransform {
   transform(value: number, enumType: any): any {
@@ -9,13 +9,13 @@ export class ENumAsStringPipe implements PipeTransform {
 }
 
 @Pipe({
-  name: "enumToArray"
+  name: "enumToArray",
 })
 export class EnumToArrayPipe implements PipeTransform {
   transform(value): Object {
     return Object.keys(value)
-      .filter(e => !isNaN(+e))
-      .map(o => {
+      .filter((e) => !isNaN(+e))
+      .map((o) => {
         return { index: +o, name: value[o] };
       });
   }

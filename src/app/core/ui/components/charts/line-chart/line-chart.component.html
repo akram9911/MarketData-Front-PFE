@@ -1,4 +1,4 @@
-<mat-card  class="card-chart">
+<mat-card class="card-chart">
   <ngx-charts-line-chart
     [results]="series"
     [gradient]="gradient"
@@ -21,5 +21,8 @@
     <h5>No data</h5>
   </div>
 
-  <mat-progress-spinner class="line-chart-loading" *ngIf="isLoading"></mat-progress-spinner>
-</mat-card >
+  <mat-progress-spinner
+    class="line-chart-loading"
+    *ngIf="isLoading"
+  ></mat-progress-spinner>
+</mat-card>

@@ -1,3 +1,0 @@
-describe('Basic CRUD Component' , () => {
-
-})

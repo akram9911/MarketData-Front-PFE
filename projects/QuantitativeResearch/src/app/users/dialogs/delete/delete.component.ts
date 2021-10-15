@@ -1,12 +1,12 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { UserService } from "../../services/user.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { User } from '../../models/user.model';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { User } from "../../models/user.model";
 
 @Component({
   selector: "app-delete",
   templateUrl: "./delete.component.html",
-  styleUrls: ["./delete.component.scss"]
+  styleUrls: ["./delete.component.scss"],
 })
 export class DeleteComponent implements OnInit {
   user: User;
@@ -17,19 +17,21 @@ export class DeleteComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this._uService.GetById(this.data.element.ID).subscribe( res => {
+    this._uService.GetById(this.data.element.ID).subscribe((res) => {
       this.user = res;
     });
   }
 
   Delete() {
-    this._uService.Delete(this.user.ID).subscribe(x => {
-      this.dialogRef.close(1);
-    },
-    err => {
-      console.log(err);
-      this.dialogRef.close(0);
-    });
+    this._uService.Delete(this.user.ID).subscribe(
+      (x) => {
+        this.dialogRef.close(1);
+      },
+      (err) => {
+        console.log(err);
+        this.dialogRef.close(0);
+      }
+    );
   }
 
   onNoClick(): void {

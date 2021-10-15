@@ -120,9 +120,7 @@ export class IntradayService extends ApiService<IntraDay> {
     let params = `?snapTimeStart=${this.formatDate(
       snapTimeStart
     )}&snapTimeEnd=${this.formatDate(snapTimeEnd)}&ric=${ric}`;
-    return super.get(
-      Routes.api_intradays_prefix + "LastSnapTime" + params
-    );
+    return super.get(Routes.api_intradays_prefix + "LastSnapTime" + params);
   }
 
   public GetFirstSnapIntraDay(

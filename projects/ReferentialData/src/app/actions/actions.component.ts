@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import * as Titles from "../../../../../src/app/core/common/strings";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import * as Titles from "../common/strings";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { Equity } from "./models/equity.model";
 import { EquityService } from "./services/equity.service";
 import { Title } from "@angular/platform-browser";
@@ -34,7 +34,7 @@ import { FormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import {
   NOTIFICATION_ADDED_ELEMENT,
   NOTIFICATION_DELETED_ELEMENT,
@@ -53,7 +53,7 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
   templateUrl: "./actions.component.html",
   styleUrls: ["./actions.component.scss"],
 })
-export class ActionsComponent extends BasicCRUDComponent {
+export class ActionsComponent extends PswCRUDComponent {
   searchCriteria: EquitySearchCriteria;
 
   //Lists
@@ -211,16 +211,19 @@ export class ActionsComponent extends BasicCRUDComponent {
     this._equityService
       .Search(this.searchCriteria, this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.isEmptyResults = false;
-        this.listData.data = res.body;
-        this.isLoadingResults = false;
-        this.updateLength(res.headers, this._equityService);
-      }, err => {
-        this.isEmptyResults = true;
-        this.listData.data = [];
-        this.isLoadingResults = false;
-      });
+      .subscribe(
+        (res) => {
+          this.isEmptyResults = false;
+          this.listData.data = res.body;
+          this.isLoadingResults = false;
+          this.updateLength(res.headers, this._equityService);
+        },
+        (err) => {
+          this.isEmptyResults = true;
+          this.listData.data = [];
+          this.isLoadingResults = false;
+        }
+      );
     return event;
   }
 
@@ -247,8 +250,7 @@ export class ActionsComponent extends BasicCRUDComponent {
         element: element,
       },
       DetailsComponent,
-      (result) => {
-      },
+      (result) => {},
       "80%",
       "80%"
     );
@@ -312,7 +314,8 @@ export class ActionsComponent extends BasicCRUDComponent {
   Delete(element: Equity) {
     super.Dialog(
       {
-        element: element,
+        id : element.ID,
+        service: this._equityService,
       },
       DeleteComponent,
       (result) => {

@@ -1,24 +1,29 @@
-import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { InternalEquityTypeMap, SourceApiMap } from 'projects/MarketData/src/app/common/enums.enum';
-import { ServerValidation } from 'projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component';
-import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { EquityConfigRicDto } from '../../models/equity-config-ric-dto.model';
-import { EquityConfigRicService } from '../../services/equity-config-ric.service';
+import { Component, Inject, OnInit } from "@angular/core";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import {
+  InternalEquityTypeMap,
+  SourceApiMap,
+} from "projects/MarketData/src/app/common/enums.enum";
+import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
+import { EquityConfigRicDto } from "../../models/equity-config-ric-dto.model";
+import { EquityConfigRicService } from "../../services/equity-config-ric.service";
 
 @Component({
-  selector: 'app-add',
-  templateUrl: './add.component.html',
-  styleUrls: ['./add.component.scss']
+  selector: "app-add",
+  templateUrl: "./add.component.html",
+  styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-
   addForm: FormGroup;
   errors;
 
-  sourceApiMap = SourceApiMap
-  types  = InternalEquityTypeMap
+  sourceApiMap = SourceApiMap;
+  types = InternalEquityTypeMap;
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
@@ -47,7 +52,7 @@ export class AddComponent implements OnInit {
   submit() {
     if (this.addForm.valid) {
       this.configService
-        .Add( this.addForm.value as EquityConfigRicDto)
+        .Add(this.addForm.value as EquityConfigRicDto)
         .subscribe(
           (res) => {
             this.dialogRef.close({
@@ -68,5 +73,4 @@ export class AddComponent implements OnInit {
       status: DialogResponseStatus.Cancel,
     } as DialogResponse);
   }
-
 }

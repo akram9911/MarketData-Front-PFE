@@ -1,25 +1,25 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { CorporateActionService } from '../../services/corporate-action.service';
-import { CorporateAction } from '../../models/corporate-action.model';
+import { Component, OnInit, Inject } from "@angular/core";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { CorporateActionService } from "../../services/corporate-action.service";
+import { CorporateAction } from "../../models/corporate-action.model";
 
 @Component({
-  selector: 'app-details',
-  templateUrl: './details.component.html',
-  styleUrls: ['./details.component.scss']
+  selector: "app-details",
+  templateUrl: "./details.component.html",
+  styleUrls: ["./details.component.scss"],
 })
 export class DetailsComponent implements OnInit {
+  detailedCorpAction: CorporateAction = null;
 
-  detailedCorpAction : CorporateAction = null
-
-  constructor(public dialogRef: MatDialogRef<DetailsComponent>,
+  constructor(
+    public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: CorporateAction,
-    private _corpService: CorporateActionService) { }
+    private _corpService: CorporateActionService
+  ) {}
 
   ngOnInit() {
-    this._corpService.GetById(this.data.ID).subscribe(res => {
-      this.detailedCorpAction = res
+    this._corpService.GetById(this.data.ID).subscribe((res) => {
+      this.detailedCorpAction = res;
     });
   }
-
 }

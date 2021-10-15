@@ -3,9 +3,13 @@ import {
   TenorDescription,
   Issuer,
   Country,
-  Currency
+  Currency,
 } from "../../../common/basic.model";
-import { InternalCurveType, CurveType, InternalCurveTypeMap } from "../../../common/enums.enum";
+import {
+  InternalCurveType,
+  CurveType,
+  InternalCurveTypeMap,
+} from "../../../common/enums.enum";
 
 export class Curve implements IModel {
   ID: number;
@@ -48,8 +52,7 @@ export class Curve implements IModel {
     }
   }
 
-
-  constructor(model : any){
+  constructor(model: any) {
     Object.assign(this, model);
   }
 }

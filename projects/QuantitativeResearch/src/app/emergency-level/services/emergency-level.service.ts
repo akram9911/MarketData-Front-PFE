@@ -3,18 +3,23 @@ import { ApiService } from "src/app/core/services/api.service";
 import { EmergencyLevel } from "../models/emergencylevel.model";
 import { Observable } from "rxjs";
 import { environment } from "src/environments/environment";
-import * as Routes from "src/app/core/common/routes";
+import * as CommonRoutes from "src/app/core/common/routes";
+import * as Routes from "../../common/routes";
 import { HttpResponse, HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
-import { EnvService } from 'src/app/core/services/settings/env.service';
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class EmergencyLevelService extends ApiService<EmergencyLevel> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('quantitativeresearch');
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("quantitativeresearch");
   }
 
   public GetById(id: number): Observable<EmergencyLevel> {
@@ -52,7 +57,7 @@ export class EmergencyLevelService extends ApiService<EmergencyLevel> {
 
   public Count(): Observable<number> {
     return super.count(
-      Routes.api_emergency_level_prefix + Routes.api_count_suffix
+      Routes.api_emergency_level_prefix + CommonRoutes.api_count_suffix
     );
   }
 }

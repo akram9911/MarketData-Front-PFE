@@ -28,10 +28,10 @@
 
   <mat-checkbox [(ngModel)]="AD" color="primary">Active Directory</mat-checkbox
   ><br />
-  <a (click)="forgetPassword()" color="primary" class="forget-link">Forgot my password</a>
+  <a (click)="forgetPassword()" color="primary" class="forget-link"
+    >Forgot my password</a
+  >
   <br />
-  <button mat-raised-button color="primary" (click)="login()">
-    Login
-  </button>
+  <button mat-raised-button color="primary" (click)="login()">Login</button>
 </div>
 <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>

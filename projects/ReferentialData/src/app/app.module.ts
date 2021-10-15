@@ -2,7 +2,7 @@ import { BrowserModule } from "@angular/platform-browser";
 import {
   NgModule,
   ModuleWithProviders,
-  CUSTOM_ELEMENTS_SCHEMA
+  CUSTOM_ELEMENTS_SCHEMA,
 } from "@angular/core";
 
 import { AppRoutingModule } from "./app-routing.module";
@@ -64,14 +64,14 @@ import { AddComponent as DefaultValueAddComponent } from "./configuration/defaul
 import { EditComponent as DefaultValueEditComponent } from "./configuration/default-values/dialogs/edit/edit.component";
 import { DeleteComponent as DefaultValueDeleteComponent } from "./configuration/default-values/dialogs/delete/delete.component";
 import { AuditComponent as DefaultValueAuditComponent } from "./configuration/default-values/dialogs/audit/audit.component";
-import { HelpComponent } from './help/help.component';
-import { ImportComponent } from './import/import.component';
-import { SeedComponent } from './seed/seed.component';
-import { SeedBondsComponent } from './seed/dialogs/seed-bonds/seed-bonds.component';
-import { SeedEquityComponent } from './seed/dialogs/seed-equity/seed-equity.component';
-import { SeedCorpActionComponent } from './seed/dialogs/seed-corp-action/seed-corp-action.component';
-import { TechnicalDashboardComponent } from './technical-dashboard/technical-dashboard.component';
-import { DetailsComponent } from './technical-dashboard/dialogs/details/details.component';
+import { HelpComponent } from "./help/help.component";
+import { ImportComponent } from "./import/import.component";
+import { SeedComponent } from "./seed/seed.component";
+import { SeedBondsComponent } from "./seed/dialogs/seed-bonds/seed-bonds.component";
+import { SeedEquityComponent } from "./seed/dialogs/seed-equity/seed-equity.component";
+import { SeedCorpActionComponent } from "./seed/dialogs/seed-corp-action/seed-corp-action.component";
+import { TechnicalDashboardComponent } from "./technical-dashboard/technical-dashboard.component";
+import { DetailsComponent } from "./technical-dashboard/dialogs/details/details.component";
 import { DndDirective } from "projects/Documentation/src/app/client-documentation/directives/dnd.directive";
 
 @NgModule({
@@ -138,9 +138,9 @@ import { DndDirective } from "projects/Documentation/src/app/client-documentatio
   bootstrap: [AppComponent],
 
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  providers : [
+  providers: [
     //{provide: MAT_DATE_LOCALE, useValue: 'fr-FR'},
-  ]
+  ],
 })
 export class AppModule {}
 
@@ -149,7 +149,7 @@ export class ReferentialDataSharedModule {
   static forRoot(): ModuleWithProviders<AppModule> {
     return {
       ngModule: AppModule,
-      providers: []
+      providers: [],
     };
   }
 }

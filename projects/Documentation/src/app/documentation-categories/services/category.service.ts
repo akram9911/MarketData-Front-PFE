@@ -5,16 +5,20 @@ import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
-  import * as CommonRoutes from "src/app/core/common/routes";
-  import * as Routes from "../../helpers/routes";
-  import { EnvService } from "src/app/core/services/settings/env.service";
+import * as CommonRoutes from "src/app/core/common/routes";
+import * as Routes from "../../helpers/routes";
+import { EnvService } from "src/app/core/services/settings/env.service";
 @Injectable({
   providedIn: "root",
 })
 export class CategoryService extends ApiService<Category> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('platformdocs');
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("platformdocs");
   }
 
   public GetAll(): Observable<Category[]> {

@@ -1,22 +1,27 @@
 import { Component } from "@angular/core";
 import { RequiredFields } from "./models/required-fields.model";
-import * as Titles from "src/app/core/common/strings";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import * as Titles from "../../common/strings";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { RequiredFieldsService } from "./services/required-fields.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { ActivatedRoute } from "@angular/router";
 import { RequiredFieldsAuditService } from "./services/audit/required-fields-audit.service";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_DELETED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+  NOTIFICATION_RESTORED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 
 @Component({
@@ -24,7 +29,7 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
   templateUrl: "./required-fields.component.html",
   styleUrls: ["./required-fields.component.scss"],
 })
-export class RequiredFieldsComponent extends BasicCRUDComponent {
+export class RequiredFieldsComponent extends PswCRUDComponent {
   /**
    *  Equity Component Constructor
    * @param _bondService
@@ -101,26 +106,26 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
   }
 
   Export() {
-    this._requiredFieldService.GetPagedList(1,999).subscribe((res) => {
-      console.log(res)
+    this._requiredFieldService.GetPagedList(1, 999).subscribe((res) => {
+      console.log(res);
       this._excelService.exportAsExcelFile(
         res.body.map((x) => {
           return {
             ID: x.ID,
             SwiftCode: x.SwiftCode.ShortName,
-            NewIsin : x.NewIsin,
-            NewName : x.NewName,
-            OldName : x.OldName,
-            OptionPeriodStart : x.OptionPeriodStart,
-            OptionPeriodEnd : x.OptionPeriodEnd,
-            LastTradingDate : x.LastTradingDate,
-            ExDate : x.ExDate,
-            ParityIn : x.ParityIn,
-            ParityOut : x.ParityOut,
-            Price : x.Price,
+            NewIsin: x.NewIsin,
+            NewName: x.NewName,
+            OldName: x.OldName,
+            OptionPeriodStart: x.OptionPeriodStart,
+            OptionPeriodEnd: x.OptionPeriodEnd,
+            LastTradingDate: x.LastTradingDate,
+            ExDate: x.ExDate,
+            ParityIn: x.ParityIn,
+            ParityOut: x.ParityOut,
+            Price: x.Price,
           };
         }),
-        'required_fields'
+        "required_fields"
       );
     });
   }
@@ -165,7 +170,8 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
           //this.ShowNotification(result.message)
         }
       },
-      "40%","80%"
+      "40%",
+      "80%"
     );
   }
 
@@ -209,7 +215,8 @@ export class RequiredFieldsComponent extends BasicCRUDComponent {
           //this.ShowNotification(result.message)
         }
       },
-      "40%","80%"
+      "40%",
+      "80%"
     );
   }
 }

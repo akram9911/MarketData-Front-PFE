@@ -12,7 +12,6 @@
             </div>
           </mat-card-header>
         </mat-card>
-
       </div>
       <div class="col-4">
         <mat-card>
@@ -24,11 +23,9 @@
             </div>
           </mat-card-header>
         </mat-card>
-
-
       </div>
     </div>
-    <br>
+    <br />
     <div class="row kpis">
       <div class="col-4">
         <mat-card>
@@ -57,9 +54,7 @@
   </div>
   <div class="row content-area">
     <div class="col-12">
-      <h3 class="lead">
-        <mat-icon>warning</mat-icon>Problèmes De Validations
-      </h3>
+      <h3 class="lead"><mat-icon>warning</mat-icon>Problèmes De Validations</h3>
       <mat-table
         mat-table
         [dataSource]="listData"
@@ -79,7 +74,9 @@
           <mat-header-cell *matHeaderCellDef mat-sort-header>
             EntityName
           </mat-header-cell>
-          <mat-cell *matCellDef="let element"> {{ element.EntityName }}</mat-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element.EntityName }}</mat-cell
+          >
         </ng-container>
 
         <ng-container matColumnDef="Folder">
@@ -101,7 +98,7 @@
         <ng-container matColumnDef="Operations">
           <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
           <mat-cell *matCellDef="let element">
-              <button
+            <button
               matTooltip="Refresh Deal"
               (click)="Refresh(element)"
               mat-icon-button
@@ -109,14 +106,13 @@
               <mat-icon>refresh</mat-icon>
             </button>
             <button
-            matTooltip="Détails"
-            (click)="Details(element)"
-            mat-icon-button
-          >
-            <mat-icon>dehaze</mat-icon>
-          </button>
+              matTooltip="Détails"
+              (click)="Details(element)"
+              mat-icon-button
+            >
+              <mat-icon>dehaze</mat-icon>
+            </button>
           </mat-cell>
-         
         </ng-container>
 
         <mat-header-row *matHeaderRowDef="validationCols"></mat-header-row>

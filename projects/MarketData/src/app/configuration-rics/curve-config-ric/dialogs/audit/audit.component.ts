@@ -1,15 +1,18 @@
-import { Component, Inject, OnInit, ViewChild } from '@angular/core';
-import * as moment from 'moment';
-import { takeUntil } from 'rxjs/operators';
-import { TerminateComponent } from 'src/app/core/ui/components/terminate/terminate.component';
-import { NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
-import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { CurveConfigRicAudit } from '../../models/audit/curve-config-ric-audit.model';
-import { CurveConfigRicAuditService } from '../../services/audit/curve-config-ric-audit.service';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { Component, Inject, OnInit, ViewChild } from "@angular/core";
+import * as moment from "moment";
+import { takeUntil } from "rxjs/operators";
+import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
+import { NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
+import { CurveConfigRicAudit } from "../../models/audit/curve-config-ric-audit.model";
+import { CurveConfigRicAuditService } from "../../services/audit/curve-config-ric-audit.service";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
 
 const COLUMNS = [
   "CurveAuditID",
@@ -31,15 +34,13 @@ const COLUMNS = [
   "TenorDescriptionID",
   "IssuerID",
   "CountryID",
-]
+];
 @Component({
-  selector: 'app-audit',
-  templateUrl: './audit.component.html',
-  styleUrls: ['./audit.component.scss']
+  selector: "app-audit",
+  templateUrl: "./audit.component.html",
+  styleUrls: ["./audit.component.scss"],
 })
 export class AuditComponent extends TerminateComponent implements OnInit {
-
-
   displayedColumns = COLUMNS;
 
   columnsToBeDisplayed = [
@@ -87,14 +88,14 @@ export class AuditComponent extends TerminateComponent implements OnInit {
       .subscribe(
         (res) => {
           this.dialogRef.close({
-            status : DialogResponseStatus.Success,
-            message : NOTIFICATION_RESTORED_ELEMENT
+            status: DialogResponseStatus.Success,
+            message: NOTIFICATION_RESTORED_ELEMENT,
           } as DialogResponse);
         },
         (err) => {
           this.dialogRef.close({
-            status : DialogResponseStatus.Error,
-            message : err
+            status: DialogResponseStatus.Error,
+            message: err,
           } as DialogResponse);
         }
       );
@@ -123,9 +124,7 @@ export class AuditComponent extends TerminateComponent implements OnInit {
     ];
   }
 
-  onNoClick() : void{
+  onNoClick(): void {
     this.dialogRef.close();
   }
-
-
 }

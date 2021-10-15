@@ -1,33 +1,33 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { RequiredFieldsService } from '../../services/required-fields.service';
+import { Component, OnInit, Inject } from "@angular/core";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { RequiredFieldsService } from "../../services/required-fields.service";
 
 @Component({
-  selector: 'app-delete',
-  templateUrl: './delete.component.html',
-  styleUrls: ['./delete.component.scss']
+  selector: "app-delete",
+  templateUrl: "./delete.component.html",
+  styleUrls: ["./delete.component.scss"],
 })
 export class DeleteComponent implements OnInit {
-
   constructor(
     public dialogRef: MatDialogRef<DeleteComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private _requiredFieldsService : RequiredFieldsService) { }
+    private _requiredFieldsService: RequiredFieldsService
+  ) {}
 
-  ngOnInit() {
+  ngOnInit() {}
+
+  delete() {
+    this._requiredFieldsService.Delete(this.data.ID).subscribe(
+      (res) => {
+        this.dialogRef.close(1);
+      },
+      (err) => {
+        this.dialogRef.close(-1);
+      }
+    );
   }
-
-  delete(){
-    this._requiredFieldsService.Delete(this.data.ID).subscribe(res => {
-      this.dialogRef.close(1)
-    },err => {
-      this.dialogRef.close(-1)
-    })
-  }
-
 
   onNoClick(): void {
     this.dialogRef.close();
   }
-
 }

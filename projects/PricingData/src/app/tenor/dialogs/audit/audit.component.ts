@@ -1,16 +1,15 @@
 import { Component, OnInit, ViewChild, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
 import { TenorAudit } from "../../models/tenor-audit.model";
 import { TenorAuditService } from "../../services/audit/tenor-audit.service";
-
 
 @Component({
   selector: "app-audit",
   templateUrl: "./audit.component.html",
-  styleUrls: ["./audit.component.scss"]
+  styleUrls: ["./audit.component.scss"],
 })
 export class AuditComponent implements OnInit {
   displayedColumns: string[] = [];
@@ -37,13 +36,13 @@ export class AuditComponent implements OnInit {
       "Name",
       "Value",
       "Unit",
-      "Operations"
+      "Operations",
     ];
     this.listAudit();
   }
 
   listAudit() {
-    this._tenorAuditService.GetAudit(this.data.element.ID).subscribe(data => {
+    this._tenorAuditService.GetAudit(this.data.element.ID).subscribe((data) => {
       this.dataSource = new MatTableDataSource(data);
       this.dataSource.paginator = this.paginator;
       this.dataSource.sort = this.sort;
@@ -53,7 +52,7 @@ export class AuditComponent implements OnInit {
   Restore(element: TenorAudit) {
     this._tenorAuditService
       .Restore(element.ID, element.TenorAuditID)
-      .subscribe(res => {
+      .subscribe((res) => {
         this.dialogRef.close(1);
       });
   }

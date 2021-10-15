@@ -1,16 +1,15 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
-import { SeedComponent } from './seed.component';
+import { SeedComponent } from "./seed.component";
 
-describe('SeedComponent', () => {
+describe("SeedComponent", () => {
   let component: SeedComponent;
   let fixture: ComponentFixture<SeedComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ SeedComponent ]
-    })
-    .compileComponents();
+      declarations: [SeedComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('SeedComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

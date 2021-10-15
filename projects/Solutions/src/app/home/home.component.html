@@ -1,26 +1,31 @@
 <div class="jumbotron">
   <h1 class="display-4">Solutions</h1>
   <p class="lead">
-    Provides Business Lines and their clients with a wide range of tailored solutions (Reportings, Analysis Tools ...).
+    Provides Business Lines and their clients with a wide range of tailored
+    solutions (Reportings, Analysis Tools ...).
   </p>
   <hr class="my-4" />
   <div class="features">
     <div class="row" style="margin-bottom: 30px">
-      <div class="col-3 feature" style="text-align: center"  (click)="
-      navigateTo([
-        {
-          outlets: {
-            sidebar: 'solutions-sidebar',
-            primary: 'solutions/deal-checker'
-          }
-        }
-      ])
-    ">
+      <div
+        class="col-3 feature"
+        style="text-align: center"
+        (click)="
+          navigateTo([
+            {
+              outlets: {
+                sidebar: 'solutions-sidebar',
+                primary: 'solutions/deal-checker'
+              }
+            }
+          ])
+        "
+      >
         <i class="fa fa-2x fa-check-double"></i>
         <h4>Deal Checker</h4>
         <p>
-          Gives you access to live positions as well as the
-          possibility to monitor asset encumbrance.
+          Gives you access to live positions as well as the possibility to
+          monitor asset encumbrance.
         </p>
       </div>
       <div class="col-3 feature" style="text-align: center">

@@ -1,18 +1,17 @@
-@import '../../../../../../../src/variables.scss';
+@import "../../../../../../../src/variables.scss";
 
-
-.category-link{
-  cursor : pointer!important;
+.category-link {
+  cursor: pointer !important;
 }
-.category-link:hover{
-  color: saturate($color: $color-primary, $amount:5)!important;
+.category-link:hover {
+  color: saturate($color: $color-primary, $amount: 5) !important;
 }
-.no-data-info h5{
+.no-data-info h5 {
   font-size: 1rem;
   font-weight: 100;
   margin-top: 10px;
 }
 
-.draft{
+.draft {
   margin-left: 15px;
 }

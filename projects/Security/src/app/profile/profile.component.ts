@@ -8,7 +8,7 @@ import { AuthenticationService } from "src/app/auth/services/authentication.serv
 import { ClaimOperation, ClaimArea } from "../claims/models/claim.model";
 import { ClaimOperationService } from "../claims/services/claim.service";
 import { SecurityClaim } from "../security-claims/models/security-claim.model";
-import Swal from 'sweetalert2';
+import Swal from "sweetalert2";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 
 @Component({
@@ -28,7 +28,7 @@ export class ProfileComponent implements OnInit {
     private _authService: AuthenticationService,
     private _coService: ClaimOperationService,
     private dialog: MatDialog,
-    private _sss : SidebarStateService
+    private _sss: SidebarStateService
   ) {}
 
   ngOnInit() {
@@ -80,13 +80,13 @@ export class ProfileComponent implements OnInit {
  */
   }
 
-  showVersion(){
+  showVersion() {
     Swal.fire({
-      title: 'Error!',
-      text: 'Do you want to continue',
-      icon: 'error',
-      confirmButtonText: 'Cool'
-    })
+      title: "Error!",
+      text: "Do you want to continue",
+      icon: "error",
+      confirmButtonText: "Cool",
+    });
   }
 
   containsRight(claims: SecurityClaim[], operationId: number) {

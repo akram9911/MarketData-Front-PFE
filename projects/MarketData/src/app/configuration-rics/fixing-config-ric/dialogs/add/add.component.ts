@@ -33,7 +33,7 @@ export class AddComponent implements OnInit {
   currencies: Currency[] = [];
   indexes: IndexDescription[] = [];
   tenorDescriptions: TenorDescription[] = [];
-  sourceApiMap = SourceApiMap
+  sourceApiMap = SourceApiMap;
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,

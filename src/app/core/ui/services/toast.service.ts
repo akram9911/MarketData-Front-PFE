@@ -1,15 +1,14 @@
-import { ErrorDialogComponent } from './../../errors/error-dialog/error-dialog.component';
-import { Injectable } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { ErrorDialogComponent } from "./../../errors/error-dialog/error-dialog.component";
+import { Injectable } from "@angular/core";
+import { MatSnackBar } from "@angular/material/snack-bar";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class ToastService {
+  constructor(private snackbar: MatSnackBar) {}
 
-  constructor(private snackbar : MatSnackBar) { }
-
-  Open(title : string, content : string) : void {
+  Open(title: string, content: string): void {
     /* this.snackbar.open(`${title}  ${content}`, 'Ok', {
       duration: 5000,
       horizontalPosition: "end",
@@ -18,9 +17,9 @@ export class ToastService {
 
     this.snackbar.openFromComponent(ErrorDialogComponent, {
       duration: 5000,
-      data : {status : title , message : content},
+      data: { status: title, message: content },
       horizontalPosition: "end",
       verticalPosition: "bottom",
-    },);
+    });
   }
 }

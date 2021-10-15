@@ -1,16 +1,19 @@
+<<<<<<< HEAD
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+=======
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
+>>>>>>> dev.doulfakar
 
-import { TerminateComponent } from './terminate.component';
+import { TerminateComponent } from "./terminate.component";
 
-describe('TerminateComponent', () => {
+describe("TerminateComponent", () => {
   let component: TerminateComponent;
   let fixture: ComponentFixture<TerminateComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ TerminateComponent ]
-    })
-    .compileComponents();
+      declarations: [TerminateComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +22,7 @@ describe('TerminateComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

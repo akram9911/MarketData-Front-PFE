@@ -1,25 +1,27 @@
 <h1 mat-dialog-title>Details FAQ</h1>
 
 <div class="container-fluid" mat-dialog-content>
-    <table class="table table-hover">
-        <tr>
-          <td><b>Subject</b></td>
-          <td>{{ d?.Subject}}</td>
-        </tr>
-        <tr>
-            <td><b>Project</b></td>
-            <td>{{ d?.ProjectType?.TypeName}}</td>
-        </tr>
-    </table>
-    <mat-divider></mat-divider>
-    <div style="height: 10px;"></div>
+  <table class="table table-hover">
+    <tr>
+      <td><b>Subject</b></td>
+      <td>{{ d?.Subject }}</td>
+    </tr>
+    <tr>
+      <td><b>Project</b></td>
+      <td>{{ d?.ProjectType?.TypeName }}</td>
+    </tr>
+  </table>
+  <mat-divider></mat-divider>
+  <div style="height: 10px"></div>
 </div>
-<mat-card style="min-height: 540px;">
-    <h5>Content</h5>
-    <div style="height: 15px;"></div>
-    <div [innerHTML]="d.Content"></div>
+<mat-card style="min-height: 540px">
+  <h5>Content</h5>
+  <div style="height: 15px"></div>
+  <div [innerHTML]="d.Content"></div>
 </mat-card>
-<hr/>
+<hr />
 <div align="end">
-    <button mat-button type="button" (click)="onNoClick()" tabindex="-1">Cancel</button>
+  <button mat-button type="button" (click)="onNoClick()" tabindex="-1">
+    Cancel
+  </button>
 </div>

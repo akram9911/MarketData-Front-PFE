@@ -1,5 +1,5 @@
 <div class="modal-container">
-  <div mat-dialog-title class="form-title">Add {{data.title}}</div>
+  <div mat-dialog-title class="form-title">Add {{ data.title }}</div>
   <div mat-dialog-content>
     <form
       class="mat-dialog-content"
@@ -17,20 +17,12 @@
 
       <div class="form">
         <mat-form-field color="accent">
-          <input
-            matInput
-            placeholder="Code"
-           formControlName="code"
-          />
+          <input matInput placeholder="Code" formControlName="code" />
         </mat-form-field>
       </div>
       <div class="form">
         <mat-form-field color="accent">
-          <input
-            matInput
-            placeholder="Name"
-            formControlName="name"
-          />
+          <input matInput placeholder="Name" formControlName="name" />
         </mat-form-field>
       </div>
       <div class="form">
@@ -47,7 +39,9 @@
         <button mat-button [type]="submit" [disabled]="!addForm.valid">
           Save
         </button>
-        <button type="button" mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+        <button type="button" mat-button (click)="onNoClick()" tabindex="-1">
+          Cancel
+        </button>
       </div>
     </form>
   </div>

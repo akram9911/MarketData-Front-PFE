@@ -1,16 +1,19 @@
+<<<<<<< HEAD
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+=======
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
+>>>>>>> dev.doulfakar
 
-import {BaseModelComponent  } from './model.component';
+import { BaseModelComponent } from "./model.component";
 
-describe('ModelComponent', () => {
+describe("ModelComponent", () => {
   let component: BaseModelComponent;
   let fixture: ComponentFixture<BaseModelComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ BaseModelComponent ]
-    })
-    .compileComponents();
+      declarations: [BaseModelComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +22,7 @@ describe('ModelComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

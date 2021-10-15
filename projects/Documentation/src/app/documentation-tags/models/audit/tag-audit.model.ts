@@ -1,4 +1,4 @@
-export class TagAudit{
+export class TagAudit {
   TagAuditId: number;
   RowVersion: number;
   CreatedDate: Date;

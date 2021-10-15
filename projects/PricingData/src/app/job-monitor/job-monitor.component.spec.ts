@@ -8,7 +8,7 @@ describe("JobMonitorComponent", () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [JobMonitorComponent]
+      declarations: [JobMonitorComponent],
     }).compileComponents();
   }));
 

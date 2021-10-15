@@ -3,17 +3,18 @@ import { ApiAuditService } from "src/app/core/services/api-audit.service";
 import { TenorConfigAudit } from "../../models/tenorconfig-audit.model";
 import { Observable } from "rxjs";
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../../helpers/routes";
+import * as Routes from "../../../common/routes";
 import { HttpClient } from "@angular/common/http";
-import { environment } from 'src/environments/environment';
+import { environment } from "src/environments/environment";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class TenorConfigAuditService extends ApiAuditService<TenorConfigAudit> {
-  constructor(protected http: HttpClient) {
-    super(http);
-    this.api_url = environment.PRICING_URL
+  constructor(protected http: HttpClient, protected env : EnvService) {
+    super(http, env);
+    super.loadApiUrlDynamically("pricingdata");
   }
 
   public GetById(id: number): Observable<TenorConfigAudit> {
@@ -31,7 +32,7 @@ export class TenorConfigAuditService extends ApiAuditService<TenorConfigAudit> {
   public Restore(Id: number, auditId: number): Observable<any> {
     return super.put(
       Routes.api_tenorConfig_prefix +
-      CommonRoutes.api_audit_suffix +
+        CommonRoutes.api_audit_suffix +
         Id +
         "/" +
         auditId

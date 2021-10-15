@@ -1,15 +1,15 @@
 import { Component, OnInit, ViewChild, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
 import { BAMCurveAudit } from "../../models/bamcurve-audit.model";
 import { BAMCurveAuditService } from "../../services/audit/bamcurveaudit.service";
 
 @Component({
   selector: "app-audit",
   templateUrl: "./audit.component.html",
-  styleUrls: ["./audit.component.scss"]
+  styleUrls: ["./audit.component.scss"],
 })
 export class AuditComponent implements OnInit {
   displayedColumns: string[] = [];
@@ -36,13 +36,13 @@ export class AuditComponent implements OnInit {
       "TradeDate",
       "MaturityDate",
       "Rate",
-      "Operations"
+      "Operations",
     ];
     this.listAudit();
   }
 
   listAudit() {
-    this._bcaService.GetAudit(this.data.element.ID).subscribe(data => {
+    this._bcaService.GetAudit(this.data.element.ID).subscribe((data) => {
       this.dataSource = new MatTableDataSource(data);
       this.dataSource.paginator = this.paginator;
       this.dataSource.sort = this.sort;
@@ -52,7 +52,7 @@ export class AuditComponent implements OnInit {
   Restore(element: BAMCurveAudit) {
     this._bcaService
       .Restore(element.ID, element.BamCurveAuditID)
-      .subscribe(res => {
+      .subscribe((res) => {
         this.dialogRef.close(1);
       });
   }

@@ -20,7 +20,7 @@ export class BasicService extends ApiService<any> {
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically('marketdata');
+    super.loadApiUrlDynamically("marketdata");
   }
 
   public getAll(): Observable<any[]> {

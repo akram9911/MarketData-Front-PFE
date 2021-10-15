@@ -1,8 +1,12 @@
-<h1 mat-dialog-title class="seed-title">Mock Data - Bonds
+<h1 mat-dialog-title class="seed-title">
+  Mock Data - Bonds
 
-  <mat-slide-toggle color="primary" class="seed-toggle" [(ngModel)]="saveToDBFlag"
-  >Save to Database</mat-slide-toggle
->
+  <mat-slide-toggle
+    color="primary"
+    class="seed-toggle"
+    [(ngModel)]="saveToDBFlag"
+    >Save to Database</mat-slide-toggle
+  >
 </h1>
 
 <mat-spinner
@@ -65,7 +69,9 @@
 </div>
 <mat-divider class="divider"></mat-divider>
 <div mat-dialog-actions align="end" class="dialog-actions">
-  <button mat-button mat-dialog-close color="primary" (click)="onNoClick()">Cancel</button>
+  <button mat-button mat-dialog-close color="primary" (click)="onNoClick()">
+    Cancel
+  </button>
   <button
     mat-flat-button
     color="primary"

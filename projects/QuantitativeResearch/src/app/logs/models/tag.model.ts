@@ -1,3 +1,3 @@
-export interface LogTag{
-  Name : string ;
+export interface LogTag {
+  Name: string;
 }

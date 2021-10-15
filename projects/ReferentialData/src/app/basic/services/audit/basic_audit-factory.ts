@@ -27,61 +27,62 @@ import {
   AssetClassAuditService,
   StockExchangeAuditService,
 } from "./basic-audit.service";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class BasicAuditServiceFactory {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe) {}
+  constructor(protected http: HttpClient, protected datePipe: DatePipe , protected env : EnvService) {}
 
   Get(t: BasicTypes) {
     switch (t) {
       case BasicTypes.Calendar:
-        return new CalendarAuditService(this.http);
+        return new CalendarAuditService(this.http, this.env);
       case BasicTypes.DateRolling:
-        return new DateRollingAuditService(this.http);
+        return new DateRollingAuditService(this.http, this.env);
       case BasicTypes.DayCount:
-        return new DayCountAuditService(this.http);
+        return new DayCountAuditService(this.http, this.env);
       case BasicTypes.DayType:
-        return new DayTypeAuditService(this.http);
+        return new DayTypeAuditService(this.http, this.env);
       case BasicTypes.Frequency:
-        return new FrequencyAuditService(this.http);
+        return new FrequencyAuditService(this.http, this.env);
       case BasicTypes.AssetClasses:
-        return new AssetClassAuditService(this.http);
+        return new AssetClassAuditService(this.http, this.env);
       case BasicTypes.BondSubClass:
-        return new BondSubClassAuditService(this.http);
+        return new BondSubClassAuditService(this.http, this.env);
       case BasicTypes.Forms:
-        return new FormAuditService(this.http);
+        return new FormAuditService(this.http, this.env);
       case BasicTypes.EquityClasses:
-        return new EquityClassesAuditService(this.http);
+        return new EquityClassesAuditService(this.http, this.env);
       case BasicTypes.EquityTypes:
-        return new EquityTypesAuditService(this.http);
+        return new EquityTypesAuditService(this.http, this.env);
       case BasicTypes.Countries:
-        return new CountryAuditService(this.http);
+        return new CountryAuditService(this.http, this.env);
       case BasicTypes.Currencies:
-        return new CurrencyAuditService(this.http);
+        return new CurrencyAuditService(this.http, this.env);
       case BasicTypes.Sectors:
-        return new SectorAuditService(this.http);
+        return new SectorAuditService(this.http, this.env);
       case BasicTypes.Seniorities:
-        return new SeniorityAuditService(this.http);
+        return new SeniorityAuditService(this.http, this.env);
       case BasicTypes.Indexations:
-        return new IndexationAuditService(this.http);
+        return new IndexationAuditService(this.http, this.env);
       case BasicTypes.Modes:
-        return new ModeAuditService(this.http);
+        return new ModeAuditService(this.http, this.env);
       case BasicTypes.AmortizationModes:
-        return new AmortizationModeAuditService(this.http);
+        return new AmortizationModeAuditService(this.http, this.env);
       case BasicTypes.CorpActionTypes:
-        return new CorpActionTypesAuditService(this.http);
+        return new CorpActionTypesAuditService(this.http, this.env);
       case BasicTypes.SwiftCodes:
-        return new SwiftCodesAuditService(this.http);
+        return new SwiftCodesAuditService(this.http, this.env);
       case BasicTypes.OptionStyles:
-        return new OptionStyleAuditService(this.http);
+        return new OptionStyleAuditService(this.http, this.env);
       case BasicTypes.Settlements:
-        return new SettlementAuditService(this.http);
+        return new SettlementAuditService(this.http, this.env);
       case BasicTypes.QuotationModes:
-        return new QuotationModeAuditService(this.http);
+        return new QuotationModeAuditService(this.http, this.env);
       case BasicTypes.StockExchange:
-        return new StockExchangeAuditService(this.http);
+        return new StockExchangeAuditService(this.http, this.env);
       default:
         return null;
     }

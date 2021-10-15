@@ -23,7 +23,7 @@ import { FormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { Title } from "@angular/platform-browser";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import {
   ExportDialogComponent,
   FIELDSNAMELIST_SUFFIX,
@@ -39,7 +39,7 @@ import { PageEvent } from "@angular/material/paginator";
   templateUrl: "./fxforwards.component.html",
   styleUrls: ["./fxforwards.component.scss"],
 })
-export class FxforwardsComponent extends BasicCRUDComponent {
+export class FxforwardsComponent extends PswCRUDComponent {
   searchFolderControl = new FormControl("");
   filteredFolders: Observable<Folder[]>;
 
@@ -165,10 +165,11 @@ export class FxforwardsComponent extends BasicCRUDComponent {
       .subscribe((res) => {
         this.counterParties = res;
         this.filteredCounterparties = of(this.counterParties);
-        this.filteredCounterparties = this.searchCounterpartyControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterCounterparties(value))
-        );
+        this.filteredCounterparties =
+          this.searchCounterpartyControl.valueChanges.pipe(
+            startWith(""),
+            map((value) => this._filterCounterparties(value))
+          );
       });
   }
 

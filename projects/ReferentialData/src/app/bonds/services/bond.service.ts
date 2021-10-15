@@ -10,18 +10,22 @@ import * as Routes from "../../common/routes";
 import { environment } from "src/environments/environment";
 import { BondEuropeanOption } from "../models/bond-european-option.model";
 import { BondConvertibilityOptions } from "../models/bond-convertibility-options.model";
-import { BondCashFlows } from '../models/bond-cashflow.model';
-import { BondSearchCriteria } from '../../entities/models/bond-search-criteria.model';
-import { BondDto } from '../models/bond-dto.model';
+import { BondCashFlows } from "../models/bond-cashflow.model";
+import { BondSearchCriteria } from "../../entities/models/bond-search-criteria.model";
+import { BondDto } from "../models/bond-dto.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class BondService extends ApiService<Bond> {
-  constructor(private env: EnvService,protected http: HttpClient, protected datePipe: DatePipe) {
-    super(http, datePipe,env);
-    super.loadApiUrlDynamically('referential');
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("referential");
   }
 
   public GetPagedList(
@@ -41,10 +45,18 @@ export class BondService extends ApiService<Bond> {
     return super.get(Routes.api_bond_prefix + id + "/2");
   }
 
-  public Search(criteria : BondSearchCriteria, pageNo : number, pageSize: number) :Observable<HttpResponse<Bond[]>>{
-      return super.SearchPost<Bond>(Routes.api_bond_prefix + CommonRoutes.api_search_suffix + `?pageNo=${pageNo}&pageSize=${pageSize}`,criteria)
+  public Search(
+    criteria: BondSearchCriteria,
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<Bond[]>> {
+    return super.SearchPost<Bond>(
+      Routes.api_bond_prefix +
+        CommonRoutes.api_search_suffix +
+        `?pageNo=${pageNo}&pageSize=${pageSize}`,
+      criteria
+    );
   }
-
 
   public getBondOptions(id: number): Observable<BondEuropeanOption[]> {
     return super.getAnyList<BondEuropeanOption>(
@@ -60,39 +72,42 @@ export class BondService extends ApiService<Bond> {
     );
   }
 
-  public getBondCashFlows(
-    id: number
-  ): Observable<BondCashFlows[]> {
+  public getBondCashFlows(id: number): Observable<BondCashFlows[]> {
     return super.getAnyList<BondCashFlows>(
       Routes.api_bond_prefix + id + "/BondCashFlows"
     );
   }
 
-  public Add(model : BondDto) : Observable<Bond>{
-    return super.post(Routes.api_bond_prefix, model)
+  public Add(model: BondDto): Observable<Bond> {
+    return super.post(Routes.api_bond_prefix, model);
   }
 
-  public Edit(bondId : number,model : BondDto) : Observable<Bond>{
-    return super.put(Routes.api_bond_prefix + bondId, model)
+  public Edit(bondId: number, model: BondDto): Observable<Bond> {
+    return super.put(Routes.api_bond_prefix + bondId, model);
   }
 
-  public Delete(bondId : number) : Observable<any>{
-    return super.delete(Routes.api_bond_prefix + bondId)
+  public Delete(bondId: number): Observable<any> {
+    return super.delete(Routes.api_bond_prefix + bondId);
   }
 
-  public Validate(isins : string[]) : Observable<Bond[]>{
-    return super.postAny<Bond>(Routes.api_bond_prefix + "Items/Validate" , isins)
+  public Validate(isins: string[]): Observable<Bond[]> {
+    return super.postAny<Bond>(
+      Routes.api_bond_prefix + "Items/Validate",
+      isins
+    );
   }
 
-  public AutoCompleteISIN(query : string) : Observable<string[]>{
-    return super.getAnyList<string>(Routes.api_bond_prefix+'AutoComplete?isin=' + query)
+  public AutoCompleteISIN(query: string): Observable<string[]> {
+    return super.getAnyList<string>(
+      Routes.api_bond_prefix + "AutoComplete?isin=" + query
+    );
   }
 
-  public Download(obj : any, filename : string) {
+  public Download(obj: any, filename: string) {
     return super.download(
       Routes.api_bond_prefix + CommonRoutes.api_download_suffix,
       filename,
-      obj,
+      obj
     );
   }
 }

@@ -1,16 +1,19 @@
+<<<<<<< HEAD
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+=======
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
+>>>>>>> dev.doulfakar
 
-import { ForexKpiComponent } from './forex-kpi.component';
+import { ForexKpiComponent } from "./forex-kpi.component";
 
-describe('ForexKpiComponent', () => {
+describe("ForexKpiComponent", () => {
   let component: ForexKpiComponent;
   let fixture: ComponentFixture<ForexKpiComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ ForexKpiComponent ]
-    })
-    .compileComponents();
+      declarations: [ForexKpiComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +22,7 @@ describe('ForexKpiComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

@@ -12,7 +12,7 @@ export class ClaimVerifier {
   constructor(private authenticationService: AuthenticationService) {
     this.authenticationService.currentUser.subscribe((res) => {
       if (res != null) {
-        this.currentUserClaims = res.claims ;
+        this.currentUserClaims = res.claims;
         this.projects = this.extractProjects(this.currentUserClaims || []);
       } else {
         this.currentUserClaims = null;

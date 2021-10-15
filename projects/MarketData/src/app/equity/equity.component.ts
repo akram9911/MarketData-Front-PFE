@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { CurveSearchCriteria } from "../rates/models/search/curve-criteria.model";
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent } from "@angular/material/paginator";
 import { IntraDay } from "../common/models/intraday.model";
 import { EndOfDay } from "../common/models/endofday.model";
 import { ActivatedRoute } from "@angular/router";
@@ -14,7 +14,7 @@ import {
 } from "../common/enums.enum";
 import { Equity } from "../configuration/models/equity/equity.model";
 import { RateService } from "../rates/services/rate.service";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import { map, startWith, takeUntil } from "rxjs/operators";
 import {
@@ -66,7 +66,7 @@ export const INDEX_ENDOFDAY_COLUMNS = [
   templateUrl: "./equity.component.html",
   styleUrls: ["./equity.component.scss"],
 })
-export class EquityComponent extends BasicCRUDComponent {
+export class EquityComponent extends PswCRUDComponent {
   selectedEquity: number;
   rics: Equity[] = [];
 
@@ -83,7 +83,6 @@ export class EquityComponent extends BasicCRUDComponent {
 
   public chartOptions: Partial<ApexChartOptions>;
 
-
   constructor(
     private _route: ActivatedRoute,
     private _equitiesService: EquityConfigurationService,
@@ -99,7 +98,7 @@ export class EquityComponent extends BasicCRUDComponent {
     this.displayedColumns = this.columns = STOCK_INTRADAY_COLUMNS;
     this.criteria = new CurveSearchCriteria();
     this.expanded = true;
-    this.graphExpanded = false
+    this.graphExpanded = false;
   }
 
   ngOnInit(): void {
@@ -131,46 +130,44 @@ export class EquityComponent extends BasicCRUDComponent {
     });
   }
 
-  initChartOptions() : void {
+  initChartOptions(): void {
     this.chartOptions = {
       chart: {
         height: 350,
         type: "candlestick",
       },
       title: {
-        text: this.title ,
+        text: this.title,
       },
       series: [],
-      xaxis : {
-        type : 'datetime',
+      xaxis: {
+        type: "datetime",
         labels: {
-          format: 'MMM dd',
-        }
+          format: "MMM dd",
+        },
       },
       yaxis: {
         tooltip: {
-          enabled: true
-        }
+          enabled: true,
+        },
       },
       plotOptions: {
         candlestick: {
           colors: {
-            upward: '#32EA32',
-            downward: '#FE3232'
+            upward: "#32EA32",
+            downward: "#FE3232",
           },
           wick: {
             useFillColor: true,
           },
-
-        }
+        },
       },
       stroke: {
-        curve :'smooth',
-        width : [3,1]
+        curve: "smooth",
+        width: [3, 1],
       },
     };
   }
-
 
   //Autocomplete filtering method
   private _filterRics(value: string): Equity[] {
@@ -261,33 +258,42 @@ export class EquityComponent extends BasicCRUDComponent {
   }
 
   generateChartData(): void {
-    this.isLoadingResults = true
-    this.chartOptions.series = []
+    this.isLoadingResults = true;
+    this.chartOptions.series = [];
     //[[Timestamp], [O, H, L, C]]
-    this.criteria.pageSize = 9999
+    this.criteria.pageSize = 9999;
     this._rateService
-    .GetFixingsCurves(this.criteria)
-    .pipe(takeUntil(this._destroyed$))
-    .subscribe(res => {
-      const chartData = res.body.filter(x => x.OpenPrice != null).map((x) => {
+      .GetFixingsCurves(this.criteria)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        const chartData = res.body
+          .filter((x) => x.OpenPrice != null)
+          .map((x) => {
+            return {
+              x: new Date(
+                this.criteria.InstrumentTemplate == "IntraDay"
+                  ? x.DssSnapTime
+                  : x.CreatedOn
+              ),
+              y: [
+                x.OpenPrice,
+                x.HighPrice,
+                x.LowPrice,
+                x.ClosePrice || x.MidPrice,
+              ],
+            };
+          });
 
-        return  {
-          x: new Date(this.criteria.InstrumentTemplate == 'IntraDay' ?  x.DssSnapTime : x.CreatedOn),
-          y: [x.OpenPrice, x.HighPrice, x.LowPrice, x.ClosePrice || x.MidPrice],
-        };
+        this.chartOptions.series = [
+          {
+            name: this.searchRicControl.value.Description,
+            data: chartData,
+            type: "candlestick",
+            color: "#648B1B",
+          },
+        ];
+        this.isLoadingResults = false;
       });
-
-      this.chartOptions.series = [
-        {
-          name: this.searchRicControl.value.Description,
-          data: chartData,
-          type : 'candlestick',
-          color :'#648B1B'
-        },
-
-      ]
-      this.isLoadingResults = false;
-    })
   }
 
   Export() {

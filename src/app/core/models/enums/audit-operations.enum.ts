@@ -4,5 +4,5 @@
 export enum AuditOperations {
   INSERT = 1,
   UPDATE,
-  DELETE
+  DELETE,
 }

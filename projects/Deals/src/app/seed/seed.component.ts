@@ -1,20 +1,19 @@
-import { Component, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { Title } from '@angular/platform-browser';
-import { ActivatedRoute } from '@angular/router';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { BasicCRUDComponent } from 'src/app/core/ui/components/basic-crud/basic-crud.component';
-import { DialogResponse } from 'src/app/core/ui/models/dialog-response.model';
-import { SeedDealsComponent } from './dialogs/seed-deals/seed-deals.component';
+import { Component, OnInit } from "@angular/core";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { Title } from "@angular/platform-browser";
+import { ActivatedRoute } from "@angular/router";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
+import { DialogResponse } from "src/app/core/ui/models/dialog-response.model";
+import { SeedDealsComponent } from "./dialogs/seed-deals/seed-deals.component";
 
 @Component({
-  selector: 'app-seed',
-  templateUrl: './seed.component.html',
-  styleUrls: ['./seed.component.scss']
+  selector: "app-seed",
+  templateUrl: "./seed.component.html",
+  styleUrls: ["./seed.component.scss"],
 })
-export class SeedComponent extends BasicCRUDComponent {
-
+export class SeedComponent extends PswCRUDComponent {
   constructor(
     private dialog: MatDialog,
     private _sss: SidebarStateService,
@@ -26,10 +25,9 @@ export class SeedComponent extends BasicCRUDComponent {
     this.title = "Seed Deals Data";
   }
 
-
   SeedDialog(title, value): void {
     super.Dialog(
-      { title, value   },
+      { title, value },
       SeedDealsComponent,
       (result: DialogResponse) => {
         //this.ShowNotification(result.message);
@@ -37,5 +35,4 @@ export class SeedComponent extends BasicCRUDComponent {
       "80%"
     );
   }
-
 }

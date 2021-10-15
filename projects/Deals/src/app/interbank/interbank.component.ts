@@ -19,7 +19,7 @@ import { FormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { Title } from "@angular/platform-browser";
-import { BasicCRUDComponent } from "src/app/core/ui/components/basic-crud/basic-crud.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import {
   ExportDialogComponent,
   FIELDSNAMELIST_SUFFIX,
@@ -32,7 +32,7 @@ import { SHORTDATE } from "src/app/core/common/helpers/helpers";
   templateUrl: "./interbank.component.html",
   styleUrls: ["./interbank.component.scss"],
 })
-export class InterbankComponent extends BasicCRUDComponent {
+export class InterbankComponent extends PswCRUDComponent {
   searchFolderControl = new FormControl("");
   filteredFolders: Observable<Folder[]>;
 

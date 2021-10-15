@@ -11,9 +11,9 @@
     <div class="header-area">
       <div class="row kpis">
         <div class="col-3">
-          <mat-card class="pointerCursor" (click) = "gotToCategories()">
+          <mat-card class="pointerCursor" (click)="gotToCategories()">
             <mat-card-header>
-              <mat-card-title>{{categoriesCount}}</mat-card-title>
+              <mat-card-title>{{ categoriesCount }}</mat-card-title>
               <mat-card-subtitle>Categories</mat-card-subtitle>
               <div class="icon-wrapper">
                 <mat-icon>category</mat-icon>
@@ -23,9 +23,9 @@
         </div>
 
         <div class="col-3">
-          <mat-card class="pointerCursor"  (click) = "gotToDocuments()">
+          <mat-card class="pointerCursor" (click)="gotToDocuments()">
             <mat-card-header>
-              <mat-card-title>{{documentsCount}}</mat-card-title>
+              <mat-card-title>{{ documentsCount }}</mat-card-title>
               <mat-card-subtitle>Documents</mat-card-subtitle>
               <div class="icon-wrapper">
                 <mat-icon>book</mat-icon>
@@ -35,9 +35,9 @@
         </div>
 
         <div class="col-3">
-          <mat-card class="pointerCursor" (click) = "gotToTags()">
+          <mat-card class="pointerCursor" (click)="gotToTags()">
             <mat-card-header>
-              <mat-card-title>{{tagsCount}}</mat-card-title>
+              <mat-card-title>{{ tagsCount }}</mat-card-title>
               <mat-card-subtitle>Tags</mat-card-subtitle>
               <div class="icon-wrapper">
                 <mat-icon>loyalty</mat-icon>
@@ -47,9 +47,9 @@
         </div>
 
         <div class="col-3">
-          <mat-card class="pointerCursor" (click) = "gotToVersions()">
+          <mat-card class="pointerCursor" (click)="gotToVersions()">
             <mat-card-header>
-              <mat-card-title>{{versionsCount}}</mat-card-title>
+              <mat-card-title>{{ versionsCount }}</mat-card-title>
               <mat-card-subtitle>Versions</mat-card-subtitle>
               <div class="icon-wrapper">
                 <mat-icon>restore</mat-icon>
@@ -63,33 +63,53 @@
   </div>
   <div class="features">
     <div class="row" style="margin-bottom: 30px">
-      <div class="col-4 feature" style="text-align: center" [matMenuTriggerFor]="apidocmenu">
+      <div
+        class="col-4 feature"
+        style="text-align: center"
+        [matMenuTriggerFor]="apidocmenu"
+      >
         <i class="fa fa-2x fa-at"></i>
         <h4>API Documentation</h4>
         <p>Provides you with the complete REST API Documentation.</p>
         <mat-menu #apidocmenu>
           <div *ngFor="let api of apis">
-            <button mat-menu-item (click)="_url.GoWithToken(api.url, api.token)" [disabled]="!api.active">
+            <button
+              mat-menu-item
+              (click)="_url.GoWithToken(api.url, api.token)"
+              [disabled]="!api.active"
+            >
               <i [class]="api.icon"></i> {{ api.title }}
             </button>
             <mat-divider></mat-divider>
           </div>
         </mat-menu>
       </div>
-      <div class="col-4 feature" style="text-align: center" [matMenuTriggerFor]="techdocmenu">
+      <div
+        class="col-4 feature"
+        style="text-align: center"
+        [matMenuTriggerFor]="techdocmenu"
+      >
         <i class="fa fa-2x fa-code"></i>
         <h4>Technical Documentation</h4>
         <p>Access detailed technical documentation.</p>
         <mat-menu #techdocmenu>
           <div *ngFor="let tech of technicalDocs">
-            <button mat-menu-item (click)="_url.GoWithToken(tech.url, tech.token)" [disabled]="!tech.active">
+            <button
+              mat-menu-item
+              (click)="_url.GoWithToken(tech.url, tech.token)"
+              [disabled]="!tech.active"
+            >
               <i [class]="tech.icon"></i> {{ tech.title }}
             </button>
             <mat-divider></mat-divider>
           </div>
         </mat-menu>
       </div>
-      <div class="col-4 feature" style="text-align: center" [matMenuTriggerFor]="addinmenu">
+      <div
+        class="col-4 feature"
+        style="text-align: center"
+        [matMenuTriggerFor]="addinmenu"
+      >
         <i class="fa fa-2x fa-file-excel"></i>
         <h4>Addin Documentation</h4>
         <p>

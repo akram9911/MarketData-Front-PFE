@@ -1,16 +1,19 @@
+<<<<<<< HEAD
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+=======
+import { async, ComponentFixture, TestBed } from "@angular/core/testing";
+>>>>>>> dev.doulfakar
 
-import { TechnicalErrorComponent } from './technical-error.component';
+import { TechnicalErrorComponent } from "./technical-error.component";
 
-describe('TechnicalErrorComponent', () => {
+describe("TechnicalErrorComponent", () => {
   let component: TechnicalErrorComponent;
   let fixture: ComponentFixture<TechnicalErrorComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ TechnicalErrorComponent ]
-    })
-    .compileComponents();
+      declarations: [TechnicalErrorComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +22,7 @@ describe('TechnicalErrorComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

@@ -4,7 +4,7 @@ import { FundingCurveEUR } from "../models/fundingcurve";
 import { HttpClient, HttpResponse } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { DatePipe } from "@angular/common";
-import * as Routes from "../../helpers/routes";
+import * as Routes from "../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { environment } from "src/environments/environment";
 import { FundingCurveSearchCriteria } from "../models/search/fundingcurve-search-criteria.model";
@@ -69,24 +69,22 @@ export class FundingCurveEURService extends ApiService<FundingCurveEUR> {
       Routes.api_fundingCurveEUR_prefix +
         CommonRoutes.api_search_suffix +
         "?tradeDateStart=" +
-      (  this.datePipe.transform(
+        (this.datePipe.transform(
           criteria.tradeDateStart,
           this._shortDateFormat
-        ) ||
-        "" )+
-          "&tradeDateEnd=" +
-          ((criteria.tradeDateEnd != null
-            ? this.datePipe.transform(
-                criteria.tradeDateEnd,
-                this._shortDateFormat
-              )
-            : this.datePipe.transform(
-                criteria.tradeDateStart,
-                this._shortDateFormat
-              )) ||
-        "" )+
-          (criteria.pageNo != null ? "&pageNo=" + criteria.pageNo : "") +
-          (criteria.pageSize != null ? "&pageSize=" + criteria.pageSize : "")
+        ) || "") +
+        "&tradeDateEnd=" +
+        ((criteria.tradeDateEnd != null
+          ? this.datePipe.transform(
+              criteria.tradeDateEnd,
+              this._shortDateFormat
+            )
+          : this.datePipe.transform(
+              criteria.tradeDateStart,
+              this._shortDateFormat
+            )) || "") +
+        (criteria.pageNo != null ? "&pageNo=" + criteria.pageNo : "") +
+        (criteria.pageSize != null ? "&pageSize=" + criteria.pageSize : "")
     );
   }
 }

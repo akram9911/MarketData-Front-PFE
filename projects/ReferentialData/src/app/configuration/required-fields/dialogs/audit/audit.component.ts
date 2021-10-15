@@ -1,21 +1,16 @@
-import {
-  Component,
-  OnInit,
-  Inject,
-  ViewChild,
-} from "@angular/core";
+import { Component, OnInit, Inject, ViewChild } from "@angular/core";
 import * as moment from "moment";
-import { RequiredFieldsAuditService } from '../../services/audit/required-fields-audit.service';
-import { RequiredFieldsAudit } from '../../models/audit/required-fields-audit.model';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { RequiredFieldsAuditService } from "../../services/audit/required-fields-audit.service";
+import { RequiredFieldsAudit } from "../../models/audit/required-fields-audit.model";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { MatTableDataSource } from "@angular/material/table";
 
 @Component({
   selector: "app-audit",
   templateUrl: "./audit.component.html",
-  styleUrls: ["./audit.component.scss"]
+  styleUrls: ["./audit.component.scss"],
 })
 export class AuditComponent implements OnInit {
   columnsToBeDisplayed = [
@@ -49,22 +44,24 @@ export class AuditComponent implements OnInit {
   }
 
   listAudit() {
-    this._requiredFieldsAuditService.GetAudit(this.data.ID).subscribe(res => {
+    this._requiredFieldsAuditService.GetAudit(this.data.ID).subscribe((res) => {
       this.dataSource = new MatTableDataSource(res);
       this.dataSource.paginator = this.paginator;
       this.dataSource.sort = this.sort;
     });
   }
 
-  Restore(element : RequiredFieldsAudit) {
-    this._requiredFieldsAuditService.Restore(this.data.ID, element.CaRequiredFieldAuditID).subscribe(
-      res => {
-        this.dialogRef.close(1);
-      },
-      err => {
-        this.dialogRef.close(-1);
-      }
-    );
+  Restore(element: RequiredFieldsAudit) {
+    this._requiredFieldsAuditService
+      .Restore(this.data.ID, element.CaRequiredFieldAuditID)
+      .subscribe(
+        (res) => {
+          this.dialogRef.close(1);
+        },
+        (err) => {
+          this.dialogRef.close(-1);
+        }
+      );
   }
 
   //TODO : REmove this to the CRUD Basic Component
@@ -93,6 +90,6 @@ export class AuditComponent implements OnInit {
     "OptionPeriodStart",
     "OptionPeriodEnd",
     "OldName",
-    "NewName"
+    "NewName",
   ];
 }
