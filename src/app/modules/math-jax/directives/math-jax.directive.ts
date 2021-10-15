@@ -31,18 +31,15 @@ export class MathJaxDirective implements OnInit, OnChanges, OnDestroy {
       .ready()
       .pipe(take(1), takeUntil(this.alive$))
       .subscribe((res) => {
-        console.log("rendering mathml");
         this.service.render(this._el, this.appMath);
       });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(changes);
     this.service
       .ready()
       .pipe(take(1), takeUntil(this.alive$))
       .subscribe((res) => {
-        console.log("rendering mathml");
         this.service.render(this._el, this.appMath);
       });
   }

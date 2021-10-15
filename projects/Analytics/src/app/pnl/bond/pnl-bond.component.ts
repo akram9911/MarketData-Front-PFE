@@ -142,7 +142,7 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
       });
   }
 
-  initCharts(titles : string[]): ApexChartOptions[] {
+  initCharts(titles: string[]): ApexChartOptions[] {
     return [
       {
         title: {
@@ -153,6 +153,13 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
           type: "bar",
           toolbar: {
             show: true,
+            tools: {
+              zoomin: true,
+              zoom: true,
+              zoomout: true,
+              reset: true,
+              selection: true,
+            },
           },
           animations: {
             enabled: false,
@@ -207,9 +214,9 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
           toolbar: {
             show: true,
           },
-          animations :  {
-            enabled : false
-          }
+          animations: {
+            enabled: false,
+          },
         },
         series: [],
         plotOptions: {
@@ -296,8 +303,14 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
     this.bondPnlService.GetBondPnl(this.criteria).subscribe(
       (res) => {
         Object.keys(res.PnlStates).map((key) => {
-          const Marketcharts = this.initCharts(["Market Pnl Explain","Market Sensis at Pnl Date"]);
-          const Timecharts = this.initCharts(["Time Pnl Explain","Time Sensis at Pnl Date"]);
+          const Marketcharts = this.initCharts([
+            "Market Pnl Explain",
+            "Market Sensis at Pnl Date",
+          ]);
+          const Timecharts = this.initCharts([
+            "Time Pnl Explain",
+            "Time Sensis at Pnl Date",
+          ]);
           Marketcharts[0].series = [
             {
               name: "Market Pnl Explain",
@@ -311,7 +324,7 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
               data: this.fillChartsData(
                 res.PnlStates[key].MarketSensiAtPnlDate
               ),
-              color :"#658D1B"
+              color: "#658D1B",
             },
           ];
           Timecharts[0].series = [
@@ -324,22 +337,25 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
           Timecharts[1].series = [
             {
               name: "Time Sensis at Pnl Date",
-              data: this.fillChartsData(
-                res.PnlStates[key].TimeSensiAtPnlDate
-              ),
-              color :"#658D1B"
+              data: this.fillChartsData(res.PnlStates[key].TimeSensiAtPnlDate),
+              color: "#658D1B",
             },
           ];
           this.bondDealService.GetById(+key).subscribe(
             (bond) => {
-              this.results.push({ bond, pnl: res.PnlStates[key], Marketcharts, Timecharts });
+              this.results.push({
+                bond,
+                pnl: res.PnlStates[key],
+                Marketcharts,
+                Timecharts,
+              });
             },
             (err) => {
               this.results.push({
                 bond: null,
                 pnl: res.PnlStates[key],
                 Marketcharts,
-                Timecharts
+                Timecharts,
               });
             }
           );

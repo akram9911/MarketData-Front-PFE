@@ -11,13 +11,14 @@ import { DataSource } from "@angular/cdk/collections";
 import { PageEvent, MatPaginator } from "@angular/material/paginator";
 import { MatSort } from "@angular/material/sort";
 import { MatTableDataSource } from "@angular/material/table";
+import { TerminateComponent } from "../terminate/terminate.component";
 
 @Component({
-  selector: "cdgc-datatable",
-  templateUrl: "./cdgc-datatable.component.html",
-  styleUrls: ["./cdgc-datatable.component.scss"],
+  selector: "psw-crud",
+  templateUrl: "./psw-crud.component.html",
+  styleUrls: ["./psw-crud.component.scss"],
 })
-export class CDGCDatatableComponent implements OnInit {
+export class PswCRUDComponent extends TerminateComponent implements OnInit {
   @Input()
   Title: string = "";
 
@@ -49,7 +50,9 @@ export class CDGCDatatableComponent implements OnInit {
   // Accordion bools
   filter_expansion: boolean = false;
 
-  constructor() {}
+  constructor() {
+    super()
+  }
 
   ngOnInit() {
     this.dataSource = new MatTableDataSource(this.Data);

@@ -1,7 +1,7 @@
 import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { EnumToArrayPipe, ENumAsStringPipe } from "./common/pipes";
-import { CDGCDatatableComponent } from "./ui/components/cdgc-datatable/cdgc-datatable.component";
+import { PswCRUDComponent } from "./ui/components/cdgc-datatable/psw-crud.component";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { HttpClientModule } from "@angular/common/http";
@@ -41,7 +41,7 @@ import { NotFoundComponent } from "./errors/pages/not-found/not-found.component"
   declarations: [
     EnumToArrayPipe,
     ENumAsStringPipe,
-    CDGCDatatableComponent,
+    PswCRUDComponent,
     CMDSidebarComponent,
     PswFaqComponent,
     DragDropDirective,
@@ -81,7 +81,7 @@ import { NotFoundComponent } from "./errors/pages/not-found/not-found.component"
     MinifyPipe,
 
     //Components
-    CDGCDatatableComponent,
+    PswCRUDComponent,
     CMDSidebarComponent,
     PswFaqComponent,
     ProgressComponent,
