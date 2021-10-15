@@ -3,6 +3,20 @@
 <div class="container-fluid" mat-dialog-content>
   <div class="row">
     <div class="col">
+      <mat-card style="margin: 5px">
+       <h3>{{data.pnl.PnlExplain.LegOneSpotExplain}}</h3>
+       <span>Leg One Spot Explain</span>
+      </mat-card>
+    </div>
+    <div class="col">
+      <mat-card style="margin: 5px">
+       <h3>{{data.pnl.PnlExplain.LegTwoSpotExplain}}</h3>
+       <span>Leg Two Spot Explain</span>
+      </mat-card>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
       <mat-card style="margin: 5px" *ngIf="discountingMarketExplainChart">
         <apx-chart
           [series]="discountingMarketExplainChart.series"
