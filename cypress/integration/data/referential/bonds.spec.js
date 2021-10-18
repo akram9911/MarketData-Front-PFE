@@ -1,38 +1,6 @@
 describe("Bond component", () => {
   it("Load paginated component", () => {
-    //Arrange
-    cy.visit("http://localhost:4200/");
-    cy.intercept("POST", "http://151.106.35.191/security/api/v1/token").as(
-      "token"
-    );
-    cy.intercept(
-      "GET",
-      "http://151.106.35.191/security/api/v1/Account/CurrentUserInfo"
-    ).as("CurrentUserInfo");
-    cy.intercept(
-      "GET",
-      "http://151.106.35.191/security/api/v1/Account/CurrentUserSecurityClaims"
-    ).as("Claims");
-    cy.intercept(
-      "GET",
-      "http://151.106.35.191/security/api/v1/DeploymentEnvironment/*"
-    ).as("envs");
-    cy.intercept(
-      "GET",
-      "http://151.106.35.191/referential/api/v1/bonds/?pageNo=1&pageSize=25"
-    ).as("Bonds");
-    //Act
-    cy.get("button").contains("Sign in").click();
-    cy.get("#username").type("securityManager");
-    cy.get("#password").type("@securityManager@");
-    cy.get("button").contains("Login").click();
-    cy.wait(["@token", "@CurrentUserInfo", "@Claims"]).then(() => {
-      cy.visit("http://localhost:4200/ref-data/bonds");
-      cy.wait(["@envs", "@Bonds"]).then(() => {
-        cy.get("#bonds-datatable").should("exist");
-      });
-      //Assert
-    });
+    cy.loadPaginatedCrudComponent('securityManager', '@securityManager@', 'http://151.106.35.191/referential/api/v1/bonds/?pageNo=1&pageSize=25' ,'/ref-data/bonds')
   });
 
   it("Check CRUD Operations", () => {
