@@ -2,7 +2,6 @@ import { Component, OnInit, Inject } from "@angular/core";
 
 import { SecurityClaimDataService } from "../../services/security-claim-data.service";
 import { SecurityClaimData } from "../../models/security-claim-data.model";
-import { element } from "protractor";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { MatTableDataSource } from "@angular/material/table";
 

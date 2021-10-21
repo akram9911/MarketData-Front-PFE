@@ -1,7 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { SwapDeal, SwapLeg, SwapSchedule } from "../../models/swap.model";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { element } from "protractor";
 import { SwapDealService } from "../../services/swap.service";
 
 @Component({
