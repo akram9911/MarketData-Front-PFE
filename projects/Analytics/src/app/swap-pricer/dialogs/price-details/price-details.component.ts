@@ -20,7 +20,7 @@ export class PriceDetailsComponent implements OnInit {
     "FixEnd",
     "NPV",
     "PaymentDate",
-    "ForwardRate",
+    "Rate",
     "Notional",
     "PeriodStart",
     "PeriodEnd",

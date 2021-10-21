@@ -7,7 +7,7 @@ export interface LegPricingResults {
   PaymentDates: Date[];
   CashFlows: number[];
   DiscountFactors: number[];
-  ForwardRates: number[];
+  Rates: number[];
   FixStarts: Date[];
   FixEnds: Date[];
   Notionals: number[];
