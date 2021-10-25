@@ -11,7 +11,7 @@ import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options
 import {
   BondPricingSearchCriteria,
   BondPricerCurveTypeMap,
-} from "../bond-pricer/models/bond-pricer-criteria.model";
+} from "../pricers/bond/models/bond-pricer-criteria.model";
 import { BondPricing } from "../bond-pricer/models/bond-pricing.model";
 import { PricerService } from "../bond-pricer/services/pricer.service";
 export const SELECTEDISINS = [

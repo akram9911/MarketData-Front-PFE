@@ -9,14 +9,18 @@ export class BondPricingSearchCriteria {
   pricingDateEnd: string;
 
   yieldToMaturity: number;
+
+  calculateSensi : boolean = true
 }
 
 export enum BondPricerCurveType {
   TenorCurve,
   TransactionCurve,
+  ZeroCoupon
 }
 
 export const BondPricerCurveTypeMap = new Map<number, string>([
   [BondPricerCurveType.TenorCurve, "Tenor Curve"],
   [BondPricerCurveType.TransactionCurve, "Transaction Curve"],
+  [BondPricerCurveType.ZeroCoupon, "Zero Coupon Curve"],
 ]);

@@ -72,14 +72,14 @@
         <div class="row">
           <div class="col-12">
             <button
-            mat-raised-button
-            (click)="exportData(dataSourceFirstLeg, 'FirstLeg')"
-            class="float-right"
-            color="primary"
-          >
-          <mat-icon>file_download</mat-icon>
-            Export
-          </button>
+              mat-raised-button
+              (click)="exportData(dataSourceFirstLeg, 'FirstLeg')"
+              class="float-right"
+              color="primary"
+            >
+              <mat-icon>file_download</mat-icon>
+              Export
+            </button>
           </div>
         </div>
         <div class="row">
@@ -156,12 +156,12 @@
                   {{ element?.NPV | number: ".5-8":"fr" }}
                 </mat-cell>
               </ng-container>
-              <ng-container matColumnDef="ForwardRate">
+              <ng-container matColumnDef="Rate">
                 <mat-header-cell *matHeaderCellDef mat-sort-header>
-                  Forward Rate
+                  Rate
                 </mat-header-cell>
                 <mat-cell *matCellDef="let element">
-                  {{ element?.ForwardRate | number: ".5-8":"fr" }}
+                  {{ element?.Rate | number: ".5-8":"fr" }}
                 </mat-cell>
               </ng-container>
               <ng-container matColumnDef="Notional">
@@ -192,14 +192,14 @@
         <div class="row">
           <div class="col-12">
             <button
-            mat-raised-button
-            (click)="exportData(dataSourceSecondLeg, 'SecondLeg')"
-            class="float-right"
-            color="primary"
-          >
-          <mat-icon>file_download</mat-icon>
-            Export
-          </button>
+              mat-raised-button
+              (click)="exportData(dataSourceSecondLeg, 'SecondLeg')"
+              class="float-right"
+              color="primary"
+            >
+              <mat-icon>file_download</mat-icon>
+              Export
+            </button>
           </div>
         </div>
         <div class="row">
@@ -276,12 +276,12 @@
                   {{ element?.NPV | number: ".5-8":"fr" }}
                 </mat-cell>
               </ng-container>
-              <ng-container matColumnDef="ForwardRate">
+              <ng-container matColumnDef="Rate">
                 <mat-header-cell *matHeaderCellDef mat-sort-header>
-                  Forward Rate
+                  Rate
                 </mat-header-cell>
                 <mat-cell *matCellDef="let element">
-                  {{ element?.ForwardRate | number: ".5-8":"fr" }}
+                  {{ element?.Rate | number: ".5-8":"fr" }}
                 </mat-cell>
               </ng-container>
               <ng-container matColumnDef="Notional">

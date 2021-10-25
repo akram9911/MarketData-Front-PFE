@@ -13,7 +13,7 @@ import {
   BondPricerCurveType,
   BondPricerCurveTypeMap,
   BondPricingSearchCriteria,
-} from "./models/bond-pricer-criteria.model";
+} from "../pricers/bond/models/bond-pricer-criteria.model";
 import { BondPricing } from "./models/bond-pricing.model";
 import { PricerService } from "./services/pricer.service";
 

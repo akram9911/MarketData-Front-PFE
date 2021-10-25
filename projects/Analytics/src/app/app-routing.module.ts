@@ -1,7 +1,7 @@
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { BondPriceEvolutionComponent } from "./bond-price-evolution/bond-price-evolution.component";
-import { BondPricerComponent } from "./bond-pricer/bond-pricer.component";
+import { BondPricerComponent } from "./pricers/bond/bond-pricer.component";
 import { HomeComponent } from "./home/home.component";
 import { PnlBondComponent } from "./pnl/bond/pnl-bond.component";
 import { PnlEquityComponent } from "./pnl/equity/pnl-equity.component";

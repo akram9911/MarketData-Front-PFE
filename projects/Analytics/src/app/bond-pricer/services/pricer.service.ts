@@ -4,7 +4,7 @@ import { Injectable } from "@angular/core";
 import { Observable, of } from "rxjs";
 import { ApiService } from "src/app/core/services/api.service";
 import { environment } from "src/environments/environment";
-import { BondPricingSearchCriteria } from "../models/bond-pricer-criteria.model";
+import { BondPricingSearchCriteria } from "../../pricers/bond/models/bond-pricer-criteria.model";
 import { BondPricing } from "../models/bond-pricing.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
 @Injectable({

@@ -12,7 +12,7 @@ import { FormsModule } from "@angular/forms";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { CoreModule } from "src/app/core/core.module";
 import { BondPriceEvolutionComponent } from "./bond-price-evolution/bond-price-evolution.component";
-import { BondPricerComponent } from "./bond-pricer/bond-pricer.component";
+import { BondPricerComponent } from "./pricers/bond/bond-pricer.component";
 import { SidebarComponent } from "./sidebar/sidebar.component";
 import { HomeComponent } from "./home/home.component";
 import { NgApexchartsModule } from "ng-apexcharts";
@@ -22,6 +22,7 @@ import { PnlBondComponent } from './pnl/bond/pnl-bond.component';
 import { PnlSwapComponent } from "./pnl/swap/pnl-swap.component";
 import { PnlExplainComponent } from './pnl/swap/dialogs/pnl-explain/pnl-explain.component';
 import { PnlEquityComponent } from './pnl/equity/pnl-equity.component';
+import { BondPriceDetailsComponent } from './pricers/bond/dialogs/bond-price-details/bond-price-details.component';
 
 @NgModule({
   declarations: [
@@ -36,6 +37,7 @@ import { PnlEquityComponent } from './pnl/equity/pnl-equity.component';
     PnlBondComponent,
     PnlExplainComponent,
     PnlEquityComponent,
+    BondPriceDetailsComponent,
   ],
   imports: [
     BrowserModule,
