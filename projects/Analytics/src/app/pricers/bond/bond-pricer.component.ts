@@ -206,7 +206,10 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
         isin : this.criteria.isin,
         curveType : this.criteria.curveType,
         element : this.bondPriceData[idx].element
-      }
+      },
+      width : '80%',
+      height: "90%",
+
     })
   }
 }

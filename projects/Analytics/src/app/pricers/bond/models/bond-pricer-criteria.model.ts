@@ -14,8 +14,8 @@ export class BondPricingSearchCriteria {
 }
 
 export enum BondPricerCurveType {
-  TenorCurve,
-  TransactionCurve,
+  TransactionCurve = 0,
+  TenorCurve ,
   ZeroCoupon
 }
 

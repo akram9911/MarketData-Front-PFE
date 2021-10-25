@@ -1,7 +1,8 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { BondSearchCriteria } from "projects/ReferentialData/src/app/entities/models/bond-search-criteria.model";
+import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { BondPricingSearchCriteria } from "../../models/bond-pricer-criteria.model";
+import { BondPricingResult } from "../../models/bond-pricing-result.model";
 import { BondPricerService } from "../../services/bond-pricer.service";
 
 @Component({
@@ -10,8 +11,12 @@ import { BondPricerService } from "../../services/bond-pricer.service";
   styleUrls: ["./bond-price-details.component.scss"],
 })
 export class BondPriceDetailsComponent implements OnInit {
+  isLoading = false;
+  errors;
+  results;
 
-
+  sensiChartOptions: Partial<ApexChartOptions>;
+  pricingCurveChartOptions: Partial<ApexChartOptions>;
   constructor(
     public dialogRef: MatDialogRef<BondPriceDetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -20,15 +25,208 @@ export class BondPriceDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.getPriceDetails();
+    this.initCharts();
+  }
+
+  initCharts(): void {
+    this.sensiChartOptions = {
+      title: {
+        text: "Bond Price Sensibilities",
+      },
+      chart: {
+        height: 240,
+        type: "bar",
+        toolbar: {
+          show: true,
+          export: {
+            csv: {
+              filename: "BondPriceSensis",
+              columnDelimiter: ",",
+              headerCategory: "Pricing Date",
+              headerValue: "value",
+              dateFormatter(timestamp) {
+                return timestamp;
+              },
+            },
+          },
+        },
+      },
+      series: [],
+      plotOptions: {
+        bar: {
+          horizontal: false,
+          columnWidth: "90%",
+        },
+      },
+      dataLabels: {
+        enabled: false,
+      },
+      stroke: {
+        show: true,
+        width: 2,
+        colors: ["transparent"],
+      },
+      noData: {
+        text: "No Data",
+        align: "center",
+        verticalAlign: "middle",
+        offsetX: 0,
+        offsetY: 0,
+        style: {
+          color: "#202E33",
+          fontSize: "20px",
+          fontFamily: "Roboto",
+        },
+      },
+      xaxis: {
+        tickAmount: 10,
+      },
+      yaxis: {
+        labels: {
+          formatter: function (value) {
+            return value.toFixed(2);
+          },
+        },
+      },
+    };
+    this.pricingCurveChartOptions = {
+      title: {
+        text: "Bond Pricing Curve ",
+      },
+      chart: {
+        height: 350,
+        type: "line",
+        toolbar: {
+          show: true,
+          export: {
+            csv: {
+              filename: "DiscountingCurve",
+              columnDelimiter: ",",
+              headerCategory: "Pricing Date",
+              dateFormatter(timestamp): string {
+                return new Date(timestamp).toDateString();
+              },
+            },
+          },
+        },
+      },
+      colors: ["#333F48"],
+      series: [],
+      xaxis: {
+        type: "datetime",
+        labels: {
+          format: "MMM dd yyyy",
+        },
+        tooltip: {
+          enabled: false,
+        },
+        axisBorder: {
+          show: false,
+        },
+        axisTicks: {
+          show: false,
+        },
+      },
+      fill: {
+        gradient: {
+          opacityFrom: 0.7,
+          opacityTo: 0,
+        },
+      },
+      yaxis: {
+        labels: {
+          show: true,
+          formatter: function (value: number) {
+            return value.toFixed(4);
+          },
+        },
+        tickAmount: 4,
+        floating: false,
+        axisBorder: {
+          show: false,
+        },
+        axisTicks: {
+          show: false,
+        },
+      },
+      stroke: {
+        width: 3,
+        curve: "straight",
+      },
+      noData: {
+        text: "No Data",
+        align: "center",
+        verticalAlign: "middle",
+        offsetX: 0,
+        offsetY: 0,
+        style: {
+          color: "#202E33",
+          fontSize: "20px",
+          fontFamily: "Roboto",
+        },
+      },
+      dataLabels: {
+        enabled: false,
+      },
+    };
   }
 
   getPriceDetails(): void {
+    this.isLoading = true;
+    this.results = null
     const criteria = new BondPricingSearchCriteria();
     criteria.isin = this.data.isin;
     criteria.pricingDate = this.data.element.PricingDate;
     criteria.curveType = this.data.curveType;
-    this.pricerService.getBondPrice(criteria).subscribe((res) => {
-      console.log(res);
+    this.pricerService.getBondPrice(criteria).subscribe(
+      (res) => {
+        this.results = res
+        this.fillChartsData(res);
+        this.isLoading = false;
+      },
+      (err) => {
+        this.errors = err;
+        this.isLoading = false;
+      }
+    );
+  }
+
+  fillChartsData(obj: BondPricingResult): void {
+    this.sensiChartOptions.series = [
+      {
+        data: obj.Sensitivities.map((x) => {
+          return {
+            x: x.Tenor,
+            y: x.Price,
+          };
+        }),
+        name: "Bond Price Sensibilities",
+        color: "#333F48",
+      },
+    ];
+    this.pricingCurveChartOptions.series = [
+      {
+        data: this.getChartData(obj.PricingCurve),
+        name: "Bond Pricing Curve",
+        color: "#658D1B",
+      },
+    ];
+  }
+
+  /**
+   * Helper function to retrieve data from Map Object
+   * @param data
+   * @returns
+   */
+  getChartData(data, isDate = false): any[] {
+    let sensiSeries = [];
+    Object.keys(data).map((key) => {
+      sensiSeries.push({
+        x: isDate ? new Date(key) : key,
+        y: data[key],
+      });
     });
+
+    return sensiSeries;
   }
 }
