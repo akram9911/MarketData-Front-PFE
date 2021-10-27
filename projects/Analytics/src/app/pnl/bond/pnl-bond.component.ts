@@ -29,7 +29,6 @@ import { PnlBondService } from "./services/pnl-bond.service";
 import { BondSearchCriteria } from "projects/ReferentialData/src/app/entities/models/bond-search-criteria.model";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { Bond } from "projects/ReferentialData/src/app/bonds/models/bond.model";
-import { TenorEnum } from "../../swap-pricer/models/swap-pricing.model";
 
 @Component({
   selector: "app-pnl-bond",

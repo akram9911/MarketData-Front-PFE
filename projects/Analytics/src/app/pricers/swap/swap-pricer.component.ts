@@ -8,9 +8,9 @@ import { SwapDealService } from "projects/Deals/src/app/swaps/services/swap.serv
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
-import { PriceDetailsComponent } from "./dialogs/price-details/price-details.component";
-import { SwapPricingSearchCriteria } from "./models/swap-pricing-search-criteria.model";
 import { SwapPricingResults } from "./models/swap-pricing.model";
+import { PriceDetailsComponent } from "./dialogs/swap-price-details/price-details.component";
+import { SwapPricingSearchCriteria } from "./models/swap-pricing-search-criteria.model";
 import { SwapPricerService } from "./services/swap-pricer.service";
 
 @Component({

@@ -6,7 +6,7 @@ import { PnlBondComponent } from "./pnl/bond/pnl-bond.component";
 import { PnlEquityComponent } from "./pnl/equity/pnl-equity.component";
 import { PnlSwapComponent } from "./pnl/swap/pnl-swap.component";
 import { SidebarComponent } from "./sidebar/sidebar.component";
-import { SwapPricerComponent } from "./swap-pricer/swap-pricer.component";
+import { SwapPricerComponent } from "./pricers/swap/swap-pricer.component";
 
 const routes: Routes = [
   {

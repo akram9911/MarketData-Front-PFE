@@ -1,7 +1,6 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { StringNullableChain } from "lodash";
-import { TenorEnum } from "projects/Analytics/src/app/swap-pricer/models/swap-pricing.model";
+import { TenorEnum } from "projects/Analytics/src/app/pricers/swap/models/swap-pricing.model";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { TimeSensitivities } from "../../../bond/models/bond-pnl.model";
 

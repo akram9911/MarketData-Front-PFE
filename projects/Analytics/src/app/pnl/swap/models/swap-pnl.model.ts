@@ -1,4 +1,4 @@
-import { TenorEnum } from "../../../swap-pricer/models/swap-pricing.model";
+import { TenorEnum } from "../../../pricers/swap/models/swap-pricing.model";
 import { TimeSensitivities } from "../../bond/models/bond-pnl.model";
 
 export class SwapPnlResult {
