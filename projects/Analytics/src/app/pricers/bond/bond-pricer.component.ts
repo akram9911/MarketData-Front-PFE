@@ -29,7 +29,7 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
 
   chartOptions: Partial<ApexChartOptions>;
   results = [];
-  bondPriceData = []
+  bondPriceData = [];
 
   criteria;
   constructor(
@@ -37,7 +37,7 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
     private pricerService: BondPricerService,
     private title: Title,
     private sss: SidebarStateService,
-    private dialog : MatDialog
+    private dialog: MatDialog
   ) {
     super();
     this.sss.setIsNavDisabled(false);
@@ -102,10 +102,15 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
       },
       colors: ["#333F48"],
       series: [],
+      tooltip: {
+        x: {
+          format: "dd MMM yyyy",
+        },
+      },
       xaxis: {
         type: "datetime",
         labels: {
-          format: "MMM dd yyyy",
+          format: "dd MMM yyyy",
         },
         tooltip: {
           enabled: false,
@@ -186,7 +191,7 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
         y: x.Price,
         element: x,
       };
-    })
+    });
     this.chartOptions.series = [
       {
         data: this.bondPriceData,
@@ -200,16 +205,15 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
     this.chartOptions.series = [...this.chartOptions.series];
   }
 
-  showMarkerDialog(idx) : void {
-    this.dialog.open(BondPriceDetailsComponent,{
-      data : {
-        isin : this.criteria.isin,
-        curveType : this.criteria.curveType,
-        element : this.bondPriceData[idx].element
+  showMarkerDialog(idx): void {
+    this.dialog.open(BondPriceDetailsComponent, {
+      data: {
+        isin: this.criteria.isin,
+        curveType: this.criteria.curveType,
+        element: this.bondPriceData[idx].element,
       },
-      width : '80%',
+      width: "80%",
       height: "90%",
-
-    })
+    });
   }
 }

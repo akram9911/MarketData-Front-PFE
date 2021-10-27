@@ -112,6 +112,11 @@ export class BondPriceDetailsComponent implements OnInit {
       },
       colors: ["#333F48"],
       series: [],
+      tooltip : {
+        x : {
+          format : "dd MMM yyyy"
+        }
+      },
       xaxis: {
         type: "datetime",
         labels: {
