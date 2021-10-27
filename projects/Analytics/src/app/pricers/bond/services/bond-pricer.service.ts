@@ -52,4 +52,17 @@ export class BondPricerService extends ApiService<any> {
       }`
     );
   }
+
+  getBondPriceYTM(
+    criteria: BondPricingSearchCriteria
+  ): Observable<BondPricingResult> {
+    return super.get(
+      `/Pricers/Bond?bondIsin=${
+        criteria.isin
+      }&pricingDate=${this.datePipe.transform(
+        criteria.pricingDate,
+        this._dateFormat
+      )}&yieldToMaturity=${criteria.yieldToMaturity}`
+    );
+  }
 }

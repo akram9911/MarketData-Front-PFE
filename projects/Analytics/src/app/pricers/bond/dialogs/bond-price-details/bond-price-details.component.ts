@@ -24,7 +24,11 @@ export class BondPriceDetailsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.getPriceDetails();
+    if (this.data.ytm) {
+      this.getPriceYTM();
+    } else {
+      this.getPriceDetails();
+    }
     this.initCharts();
   }
 
@@ -112,10 +116,10 @@ export class BondPriceDetailsComponent implements OnInit {
       },
       colors: ["#333F48"],
       series: [],
-      tooltip : {
-        x : {
-          format : "dd MMM yyyy"
-        }
+      tooltip: {
+        x: {
+          format: "dd MMM yyyy",
+        },
       },
       xaxis: {
         type: "datetime",
@@ -178,20 +182,36 @@ export class BondPriceDetailsComponent implements OnInit {
 
   getPriceDetails(): void {
     this.isLoading = true;
-    this.results = null
+    this.results = null;
     const criteria = new BondPricingSearchCriteria();
-    criteria.isin = this.data.isin;
+    criteria.isin = this.data.criteria.isin;
     criteria.pricingDate = this.data.element.PricingDate;
     criteria.curveType = this.data.curveType;
     this.pricerService.getBondPrice(criteria).subscribe(
       (res) => {
-        this.results = res
+        this.results = res;
         this.fillChartsData(res);
         this.isLoading = false;
       },
       (err) => {
         this.errors = err;
         this.isLoading = false;
+      }
+    );
+  }
+
+  getPriceYTM(): void {
+    this.isLoading = true;
+    this.results = null;
+    this.pricerService.getBondPriceYTM(this.data.criteria).subscribe(
+      (res) => {
+        this.results = res;
+        this.fillChartsData(res);
+        this.isLoading = false;
+      },
+      (err) => {
+        this.isLoading = false;
+        this.errors = err;
       }
     );
   }

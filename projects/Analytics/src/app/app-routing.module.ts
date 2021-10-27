@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
-import { BondPriceEvolutionComponent } from "./bond-price-evolution/bond-price-evolution.component";
 import { BondPricerComponent } from "./pricers/bond/bond-pricer.component";
 import { HomeComponent } from "./home/home.component";
 import { PnlBondComponent } from "./pnl/bond/pnl-bond.component";
@@ -34,21 +33,6 @@ const routes: Routes = [
       {
         path: "",
         component: BondPricerComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-
-  {
-    path: "analytics/bond-price-evolution",
-    children: [
-      {
-        path: "",
-        component: BondPriceEvolutionComponent,
       },
       {
         path: "",

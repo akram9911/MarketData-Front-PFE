@@ -9,7 +9,16 @@
     <span class="spacer"></span>
   </mat-toolbar>
   <div class="head-banner"></div>
-  <div class="actions-banner"></div>
+  <div class="actions-banner">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Yield to Maturity "
+      (click)="ytm = !ytm"
+    >
+      YTM
+    </button>
+  </div>
   <mat-accordion>
     <mat-expansion-panel
       [(expanded)]="expanded"
@@ -17,7 +26,7 @@
       *ngIf="criteria != null"
     >
       <br />
-      <div class="row">
+      <div class="row" *ngIf="!ytm">
         <div class="col-5">
           <mat-form-field>
             <mat-select placeholder="ISIN" [(ngModel)]="criteria.isin">
@@ -40,13 +49,13 @@
             </mat-select>
           </mat-form-field>
         </div>
-        <div class="col" style="padding-top: 15px;padding-bottom: 15px;">
+        <div class="col" style="padding-top: 15px; padding-bottom: 15px">
           <mat-checkbox [(ngModel)]="criteria.calculateSensi" color="primary">
             Calculate Sensi</mat-checkbox
           >
         </div>
       </div>
-      <div class="row">
+      <div class="row" *ngIf="!ytm">
         <div class="col-6">
           <mat-form-field>
             <input
@@ -86,10 +95,48 @@
           </mat-form-field>
         </div>
       </div>
+      <div class="row" *ngIf="ytm">
+        <div class="col-4">
+          <mat-form-field>
+            <mat-select placeholder="ISIN" [(ngModel)]="criteria.isin">
+              <mat-option *ngFor="let bond of bonds" [value]="bond.Isin">{{
+                bond.Name
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-4">
+          <mat-form-field>
+            <mat-label> Yield to Maturity </mat-label>
+            <input
+              matInput
+              type="text"
+              [(ngModel)]="criteria.yieldToMaturity"
+            />
+          </mat-form-field>
+        </div>
+        <div class="col-4">
+          <mat-form-field>
+            <input
+              matInput
+              [matDatepicker]="PricingDate"
+              (focus)="PricingDate.open()"
+              placeholder="Pricing Date "
+              name="PricingDate"
+              [(ngModel)]="criteria.pricingDate"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="PricingDate"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #PricingDate></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </div>
       <div class="row">
         <div class="col button-group">
           <button
-            mat-flat-button
+            mat-raised-button
             class="float-right"
             color="primary"
             (click)="getBondPricingEvolution()"

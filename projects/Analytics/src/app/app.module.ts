@@ -11,7 +11,6 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { CoreModule } from "src/app/core/core.module";
-import { BondPriceEvolutionComponent } from "./bond-price-evolution/bond-price-evolution.component";
 import { BondPricerComponent } from "./pricers/bond/bond-pricer.component";
 import { SidebarComponent } from "./sidebar/sidebar.component";
 import { HomeComponent } from "./home/home.component";
@@ -28,7 +27,6 @@ import { BondPriceDetailsComponent } from './pricers/bond/dialogs/bond-price-det
   declarations: [
     AppComponent,
     HomeComponent,
-    BondPriceEvolutionComponent,
     BondPricerComponent,
     SidebarComponent,
     SwapPricerComponent,

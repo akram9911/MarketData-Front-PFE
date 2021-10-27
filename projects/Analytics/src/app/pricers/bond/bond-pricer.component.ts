@@ -24,6 +24,7 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
   errors;
   isLoading = false;
   expanded = true;
+  ytm = false;
   bonds: Bond[] = [];
   curves = BondPricerCurveTypeMap;
 
@@ -167,6 +168,11 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
   }
 
   getBondPricingEvolution(): void {
+    if(this.ytm){
+      this.getBondPriceYTM();
+      return;
+    }
+
     this.isLoading = true;
     this.results = [];
     this.errors = null;
@@ -182,6 +188,18 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
         this.isLoading = false;
       }
     );
+  }
+
+  getBondPriceYTM(): void {
+    this.ytm = !this.ytm;
+    this.dialog.open(BondPriceDetailsComponent, {
+      data: {
+        criteria: this.criteria,
+        ytm: true,
+      },
+      width: "80%",
+      height: "90%",
+    });
   }
 
   fillChartData(data): void {
@@ -211,6 +229,8 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
         isin: this.criteria.isin,
         curveType: this.criteria.curveType,
         element: this.bondPriceData[idx].element,
+        criteria: this.criteria,
+        ytm: this.ytm,
       },
       width: "80%",
       height: "90%",
