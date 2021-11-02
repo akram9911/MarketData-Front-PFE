@@ -50,5 +50,6 @@ describe("Referential e2e", () => {
     cy.get("#latest-equities-datatable").should("exist");
     cy.get("#latest-equities-datatable > mat-header-row").should("exist");
     cy.get("#latest-equities-datatable > .mat-row").should("have.length.greaterThan", 0);
-  })
+  });
+
 });

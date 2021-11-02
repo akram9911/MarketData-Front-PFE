@@ -7,6 +7,7 @@ import { PnlEquityComponent } from "./pnl/equity/pnl-equity.component";
 import { PnlSwapComponent } from "./pnl/swap/pnl-swap.component";
 import { SidebarComponent } from "./sidebar/sidebar.component";
 import { SwapPricerComponent } from "./pricers/swap/swap-pricer.component";
+import { CCSPricerComponent } from "./pricers/ccs/ccs.component";
 
 const routes: Routes = [
   {
@@ -47,6 +48,20 @@ const routes: Routes = [
       {
         path: "",
         component: SwapPricerComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+  },
+  {
+    path: "analytics/pricers",
+    children: [
+      {
+        path: "ccs",
+        component: CCSPricerComponent,
       },
       {
         path: "",

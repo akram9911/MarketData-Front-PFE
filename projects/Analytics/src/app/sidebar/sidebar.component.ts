@@ -46,6 +46,18 @@ export class SidebarComponent implements OnInit {
           project: CONSTS.QUANTHUB_PROJECT_NAME,
           areas: null,
         },
+
+        {
+          name: "CCS Pricer",
+          route: "analytics/pricers/ccs",
+          icon: "corporate_fare",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.QUANTHUB_PROJECT_NAME,
+          areas: null,
+        },
       ],
       active: true,
       sidebar: this.sidebar,

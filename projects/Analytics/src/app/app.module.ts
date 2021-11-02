@@ -22,6 +22,7 @@ import { PnlSwapComponent } from "./pnl/swap/pnl-swap.component";
 import { PnlExplainComponent } from './pnl/swap/dialogs/pnl-explain/pnl-explain.component';
 import { PnlEquityComponent } from './pnl/equity/pnl-equity.component';
 import { BondPriceDetailsComponent } from './pricers/bond/dialogs/bond-price-details/bond-price-details.component';
+import { CCSPricerComponent } from './pricers/ccs/ccs.component';
 
 @NgModule({
   declarations: [
@@ -36,6 +37,7 @@ import { BondPriceDetailsComponent } from './pricers/bond/dialogs/bond-price-det
     PnlExplainComponent,
     PnlEquityComponent,
     BondPriceDetailsComponent,
+    CCSPricerComponent,
   ],
   imports: [
     BrowserModule,
