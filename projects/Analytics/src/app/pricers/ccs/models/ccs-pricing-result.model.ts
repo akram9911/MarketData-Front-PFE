@@ -42,6 +42,9 @@ export interface CCSLegResults {
   SpotSensis: number;
   DiscountingPricingCurve: Map<TenorEnum, number>;
   ProjectionPricingCurve: Map<TenorEnum, number>;
+
+
+  mergedArrays : any[]
 }
 
 export interface CCSPricingResult {

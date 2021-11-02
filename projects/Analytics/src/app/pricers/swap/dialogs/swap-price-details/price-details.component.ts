@@ -134,7 +134,6 @@ export class PriceDetailsComponent implements OnInit {
         },
       },
     };
-
   }
 
   filterEmptyColumns(data) : string[] {
