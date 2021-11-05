@@ -25,7 +25,7 @@ export class SidebarComponent implements OnInit {
       children: [
         {
           name: "Bond Pricer",
-          route: "analytics/bond-pricer",
+          route: "analytics/bond",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -37,7 +37,7 @@ export class SidebarComponent implements OnInit {
 
         {
           name: "Swap Pricer",
-          route: "analytics/swap-pricer",
+          route: "analytics/swap",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -50,6 +50,17 @@ export class SidebarComponent implements OnInit {
         {
           name: "CCS Pricer",
           route: "analytics/pricers/ccs",
+          icon: "corporate_fare",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.QUANTHUB_PROJECT_NAME,
+          areas: null,
+        },
+        {
+          name: "FxForward Pricer",
+          route: "analytics/pricers/fx-forward",
           icon: "corporate_fare",
           children: [],
           active: true,

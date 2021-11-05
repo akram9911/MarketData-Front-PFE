@@ -1,0 +1,176 @@
+import { Component, OnInit } from "@angular/core";
+import { Title } from "@angular/platform-browser";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
+import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { FxForwardPricingCriteria } from "./models/fxforward-pricing-criteria.model";
+import { FxForwardPricerService } from "./services/fx-forward-pricer.service";
+
+@Component({
+  selector: "app-fx-forward-pricer",
+  templateUrl: "./fx-forward.component.html",
+  styleUrls: ["./fx-forward.component.scss"],
+})
+export class FxForwardPricerComponent extends TerminateComponent implements OnInit {
+  isLoading = false;
+  results = [];
+  errors;
+  expanded = true;
+
+  evolutionData = [];
+
+  criteria: FxForwardPricingCriteria;
+  chartOptions: Partial<ApexChartOptions>;
+
+  constructor(
+    private sss: SidebarStateService,
+    private title: Title,
+    private pricingService: FxForwardPricerService
+  ) {
+    super();
+    this.sss.setIsNavDisabled(false);
+    this.title.setTitle("CDG Capital - FxFoward Pricer");
+  }
+
+  ngOnInit(): void {
+    this.criteria = new FxForwardPricingCriteria();
+    this.initChart();
+    this.sss.NavToogle$.asObservable().subscribe((res) => {
+      this.refreshSeries();
+    });
+  }
+
+  refreshSeries() {
+    this.chartOptions.series = [...this.chartOptions.series];
+  }
+
+  initChart(): void {
+    this.chartOptions = {
+      title: {
+        text: "FxForward Price Evolution",
+      },
+      chart: {
+        height: 350,
+        type: "area",
+        events: {
+          markerClick: (
+            event,
+            chartContext,
+            { seriesIndex, dataPointIndex, config }
+          ) => {
+            this.showMarkerDialog(seriesIndex);
+          },
+        },
+        toolbar: {
+          show: true,
+          export: {
+            csv: {
+              filename: "DiscountingCurve",
+              columnDelimiter: ",",
+              headerCategory: "Pricing Date",
+              dateFormatter(timestamp): string {
+                return new Date(timestamp).toDateString();
+              },
+            },
+          },
+        },
+      },
+      colors: ["#333F48"],
+      series: [],
+      xaxis: {
+        type: "datetime",
+        labels: {
+          format: "MMM dd yyyy",
+        },
+        tooltip: {
+          enabled: false,
+        },
+        axisBorder: {
+          show: false,
+        },
+        axisTicks: {
+          show: false,
+        },
+      },
+      fill: {
+        gradient: {
+          opacityFrom: 0.7,
+          opacityTo: 0,
+        },
+      },
+      yaxis: {
+        labels: {
+          show: true,
+          formatter: function (value: number) {
+            return value.toFixed(4);
+          },
+        },
+        tickAmount: 4,
+        floating: false,
+        axisBorder: {
+          show: false,
+        },
+        axisTicks: {
+          show: false,
+        },
+      },
+      stroke: {
+        width: 3,
+        curve: "straight",
+      },
+      noData: {
+        text: "No Data",
+        align: "center",
+        verticalAlign: "middle",
+        offsetX: 0,
+        offsetY: 0,
+        style: {
+          color: "#202E33",
+          fontSize: "20px",
+          fontFamily: "Roboto",
+        },
+      },
+      dataLabels: {
+        enabled: false,
+      },
+    };
+  }
+
+  getFxForwardPricingResults(): void {
+    this.isLoading = true;
+    this.pricingService.getFxForwardPriceEvolution(this.criteria).subscribe(
+      (res) => {
+        this.results = res;
+        this.generateGraphData(res);
+        this.isLoading = false;
+      },
+      (err) => {
+        this.errors = err;
+        this.results = null;
+        this.isLoading = false;
+      },
+      () => {}
+    );
+  }
+
+  generateGraphData(data: any) {
+    this.evolutionData = data.map((x) => {
+      return {
+        x: new Date(x.PricingDate),
+        y: x.Price,
+        element: x,
+      };
+    });
+    this.chartOptions.series = [
+      {
+        name: "FxForward Pricing Curve",
+        data: this.evolutionData,
+        color: "#333F48",
+      },
+    ];
+  }
+
+  showMarkerDialog(seriesIndex: any) {
+    throw new Error("Method not implemented.");
+  }
+}
