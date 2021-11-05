@@ -165,7 +165,7 @@ export class CCSPricerComponent extends TerminateComponent implements OnInit {
       };
     });
     this.chartOptions.series = [
-      { name: "CCS Pricing Curve", data: this.evolutionData },
+      { name: "CCS Pricing Curve", data: this.evolutionData, color : "#333F48" },
     ];
   }
 
@@ -260,7 +260,7 @@ export class CCSPricerComponent extends TerminateComponent implements OnInit {
 
   showMarkerDialog(idx): void {
     const dialogRef = this.dialog.open(CcsPriceDetailsComponent, {
-      data: { price: this.evolutionData[idx].element },
+      data: { price: this.evolutionData[idx].element , idKplus : this.criteria.KplusId},
       width: "80%",
       height: "90%",
     });

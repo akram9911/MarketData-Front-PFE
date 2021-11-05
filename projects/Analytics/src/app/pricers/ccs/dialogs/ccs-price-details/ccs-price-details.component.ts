@@ -4,6 +4,8 @@ import { MatTableDataSource } from "@angular/material/table";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { TenorEnum } from "../../../swap/models/swap-pricing.model";
+import { CCSPricingCriteria } from "../../models/ccs-pricing-criteria.model";
+import { CcsPricerService } from "../../services/ccs-pricer.service";
 
 @Component({
   selector: "app-ccs-price-details",
@@ -11,6 +13,10 @@ import { TenorEnum } from "../../../swap/models/swap-pricing.model";
   styleUrls: ["./ccs-price-details.component.scss"],
 })
 export class CcsPriceDetailsComponent implements OnInit {
+  isLoading = false;
+  errors;
+  result;
+
   discountingCurveSensiChart: Partial<ApexChartOptions>;
   ProjectionCurveSensisChart: Partial<ApexChartOptions>;
   DiscountingPricingCurveChart: Partial<ApexChartOptions>;
@@ -27,6 +33,15 @@ export class CcsPriceDetailsComponent implements OnInit {
     "Notional",
     "PeriodStart",
     "PeriodEnd",
+    "Spot",
+    "ValuationAdj",
+    "ResetAdj",
+    "YearFraction",
+    "MultiplicativeMargin",
+    "AdditiveMargin",
+    "NPVCashFlow",
+    "NotionalReset",
+    "NPVNotionalReset",
   ];
   dataSourceFirstLeg: MatTableDataSource<any>;
   displayColsFirstLeg = [];
@@ -36,15 +51,15 @@ export class CcsPriceDetailsComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<CcsPriceDetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private excelService: ExcelService
+    private excelService: ExcelService,
+    private pricingService: CcsPricerService
   ) {}
 
   ngOnInit(): void {
     this.initCharts();
     this.initDataSource();
     //legs charts
-    this.fillChartSeries();
-
+    this.getCCSPrice();
     //Legs datatables
     this.dataSourceFirstLeg.data = this.data.price.FirstLegResult.mergedArrays;
     this.dataSourceSecondLeg.data =
@@ -54,6 +69,24 @@ export class CcsPriceDetailsComponent implements OnInit {
     );
     this.displayColsSecondLeg = this.filterEmptyColumns(
       this.data.price.SecondLegResults.mergedArrays
+    );
+  }
+
+  getCCSPrice(): void {
+    let criteria = new CCSPricingCriteria();
+    criteria.KplusId = this.data.idKplus;
+    criteria.PricingDate = this.data.price.PricingDate;
+    criteria.calculateSensi = true;
+    this.isLoading = true;
+    this.result = null;
+    this.pricingService.getCCSPrice(criteria).subscribe(
+      (res) => {
+        this.result = res;
+        this.fillChartSeries();
+      },
+      (err) => {
+        this.errors = err;
+      }
     );
   }
 
@@ -76,17 +109,16 @@ export class CcsPriceDetailsComponent implements OnInit {
     this.dataSourceSecondLeg = new MatTableDataSource([]);
   }
 
-  filterEmptyColumns(data) : string[] {
-    let cols = []
-    this.displayCols.map(key => {
-      let flag = false
-      data.forEach(element => {
-        flag = element[key] != null || flag
+  filterEmptyColumns(data): string[] {
+    let cols = [];
+    this.displayCols.map((key) => {
+      let flag = false;
+      data.forEach((element) => {
+        flag = element[key] != null || flag;
       });
-      if(flag)
-        cols.push(key)
-    })
-    return cols
+      if (flag) cols.push(key);
+    });
+    return cols;
   }
 
   fillChartData(data: [{ key: TenorEnum; value: number }]): any[] {
@@ -100,73 +132,72 @@ export class CcsPriceDetailsComponent implements OnInit {
     return sensisData;
   }
 
-
-  fillChartSeries() : void {
+  fillChartSeries(): void {
     this.discountingCurveSensiChart.series = [
       {
         name: "First Leg Discounting Curve",
         data: this.fillChartData(
-          this.data.price.FirstLegResult.DiscountingCurveSensis
+          this.result.FirstLegResult.DiscountingCurveSensis
         ),
         color: "#333F48",
       },
       {
         name: "Second Leg Discounting Curve",
         data: this.fillChartData(
-          this.data.price.SecondLegResults.DiscountingCurveSensis
+          this.result.SecondLegResults.DiscountingCurveSensis
         ),
         color: "#658D1B",
-      }
+      },
     ];
     this.DiscountingPricingCurveChart.series = [
       {
         name: "First Leg Discounting Pricing Curve",
         data: this.fillChartData(
-          this.data.price.FirstLegResult.DiscountingPricingCurve
+          this.result.FirstLegResult.DiscountingPricingCurve
         ),
         color: "#333F48",
       },
       {
         name: "Second Leg Discounting Pricing Curve",
         data: this.fillChartData(
-          this.data.price.SecondLegResults.DiscountingPricingCurve
+          this.result.SecondLegResults.DiscountingPricingCurve
         ),
         color: "#658D1B",
-      }
+      },
     ];
 
     this.ProjectionCurveSensisChart.series = [
       {
         name: "First Leg Projection Curve Sensi",
         data: this.fillChartData(
-          this.data.price.FirstLegResult.ProjectionCurveSensis
+          this.result.FirstLegResult.ProjectionCurveSensis
         ),
         color: "#333F48",
       },
       {
         name: "Second Leg Projection Curve Sensi",
         data: this.fillChartData(
-          this.data.price.SecondLegResults.ProjectionCurveSensis
+          this.result.SecondLegResults.ProjectionCurveSensis
         ),
         color: "#658D1B",
-      }
+      },
     ];
 
     this.ProjectionPricingCurveChart.series = [
       {
         name: "First Leg Projection Pricing Curve",
         data: this.fillChartData(
-          this.data.price.FirstLegResult.ProjectionPricingCurve
+          this.result.FirstLegResult.ProjectionPricingCurve
         ),
         color: "#333F48",
       },
       {
         name: "Second Leg Projection Pricing Curve",
         data: this.fillChartData(
-          this.data.price.SecondLegResults.ProjectionPricingCurve
+          this.result.SecondLegResults.ProjectionPricingCurve
         ),
         color: "#658D1B",
-      }
+      },
     ];
   }
 
@@ -192,6 +223,10 @@ export class CcsPriceDetailsComponent implements OnInit {
             },
           },
         },
+        animations :{
+          enabled : false
+        }
+
       },
       series: [
         {
@@ -242,11 +277,18 @@ export class CcsPriceDetailsComponent implements OnInit {
     };
   }
 
-
-  refreshSeries() : void {
-    this.discountingCurveSensiChart.series = [...this.discountingCurveSensiChart.series]
-    this.DiscountingPricingCurveChart.series = [...this.DiscountingPricingCurveChart.series]
-    this.ProjectionPricingCurveChart.series = [...this.ProjectionPricingCurveChart.series]
-    this.ProjectionCurveSensisChart.series = [...this.ProjectionCurveSensisChart.series]
+  refreshSeries(): void {
+    this.discountingCurveSensiChart.series = [
+      ...this.discountingCurveSensiChart.series,
+    ];
+    this.DiscountingPricingCurveChart.series = [
+      ...this.DiscountingPricingCurveChart.series,
+    ];
+    this.ProjectionPricingCurveChart.series = [
+      ...this.ProjectionPricingCurveChart.series,
+    ];
+    this.ProjectionCurveSensisChart.series = [
+      ...this.ProjectionCurveSensisChart.series,
+    ];
   }
 }

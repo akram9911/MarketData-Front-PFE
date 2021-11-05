@@ -9,7 +9,8 @@
         </mat-card-header>
         <span class="kpi-content">
           <span style="font-size: 32px; line-height: 37px"
-            >{{ data.price.FirstLegResult.Price | number: ".5-8":"fr" }} </span
+            >{{ result?.FirstLegResult.Price | number: ".5-8":"fr" }}
+            {{ result?.FirstLegResult.Currency }} </span
           ><!-- <span style="font-size: 13px">{{
             data?.swap.SwapLegs[0].Currency.ShortName
           }}</span> -->
@@ -18,7 +19,7 @@
             ><mat-icon style="transform: scale(0.6); vertical-align: bottom"
               >event</mat-icon
             >&nbsp;{{
-              data.price.FirstLegResult.PricingDate | date: "yyyy-MM-dd"
+              result?.FirstLegResult.PricingDate | date: "yyyy-MM-dd"
             }}</span
           >
         </span>
@@ -32,9 +33,8 @@
         </mat-card-header>
         <span class="kpi-content">
           <span style="font-size: 32px; line-height: 37px"
-            >{{
-              data.price.SecondLegResults.Price | number: ".5-8":"fr"
-            }} </span
+            >{{ result?.SecondLegResults.Price | number: ".5-8":"fr" }}
+            {{ result?.SecondLegResults.Currency }}</span
           ><!-- <span style="font-size: 13px">{{
             data?.swap.SwapLegs[1].Currency.ShortName
           }}</span> -->
@@ -219,6 +219,78 @@
                   {{ element?.Notional | number: ".5-8":"fr" }}
                 </mat-cell>
               </ng-container>
+              <ng-container matColumnDef="Spot">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Spot
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.Spot | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="ValuationAdj">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  ValuationAdj
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.ValuationAdj }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="ResetAdj">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  ResetAdj
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.ResetAdj }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="YearFraction">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  YearFraction
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.YearFraction }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="MultiplicativeMargin">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  MultiplicativeMargin
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.MultiplicativeMargin }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="AdditiveMargin">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  AdditiveMargin
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.AdditiveMargin }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="NPVCashFlow">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  NPVCashFlow
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.NPVCashFlow }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="NotionalReset">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  NotionalReset
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.NotionalReset }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="NPVNotionalReset">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  NPVNotionalReset
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.NPVNotionalReset }}
+                </mat-cell>
+              </ng-container>
 
               <mat-header-row
                 *matHeaderRowDef="displayColsFirstLeg; sticky: true"
@@ -332,6 +404,79 @@
                 </mat-header-cell>
                 <mat-cell *matCellDef="let element">
                   {{ element?.Notional | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+
+              <ng-container matColumnDef="Spot">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Spot
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.Spot | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="ValuationAdj">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  ValuationAdj
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.ValuationAdj }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="ResetAdj">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  ResetAdj
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.ResetAdj }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="YearFraction">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  YearFraction
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.YearFraction }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="MultiplicativeMargin">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  MultiplicativeMargin
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.MultiplicativeMargin }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="AdditiveMargin">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  AdditiveMargin
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.AdditiveMargin }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="NPVCashFlow">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  NPVCashFlow
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.NPVCashFlow }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="NotionalReset">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  NotionalReset
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.NotionalReset }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="NPVNotionalReset">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  NPVNotionalReset
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.NPVNotionalReset }}
                 </mat-cell>
               </ng-container>
 

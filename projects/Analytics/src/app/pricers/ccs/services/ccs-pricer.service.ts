@@ -1,17 +1,16 @@
-import { DatePipe } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import { ApiService } from 'src/app/core/services/api.service';
-import { EnvService } from 'src/app/core/services/settings/env.service';
-import { CCSPricingCriteria } from '../models/ccs-pricing-criteria.model';
-import { CCSPricingResult } from '../models/ccs-pricing-result.model';
+import { DatePipe } from "@angular/common";
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { Observable } from "rxjs";
+import { ApiService } from "src/app/core/services/api.service";
+import { EnvService } from "src/app/core/services/settings/env.service";
+import { CCSPricingCriteria } from "../models/ccs-pricing-criteria.model";
+import { CCSPricingResult } from "../models/ccs-pricing-result.model";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class CcsPricerService extends ApiService<CCSPricingResult> {
-
   constructor(
     private env: EnvService,
     protected http: HttpClient,
@@ -37,6 +36,14 @@ export class CcsPricerService extends ApiService<CCSPricingResult> {
     );
   }
 
-
-
+  getCCSPrice(criteria: CCSPricingCriteria): Observable<CCSPricingResult> {
+    return super.get(
+      `/Pricers/CCS?idKplus=${
+        criteria.KplusId
+      }&pricingDate=${this.datePipe.transform(
+        criteria.PricingDate,
+        this._dateFormat
+      )}&calculateSensi=${criteria.calculateSensi}`
+    );
+  }
 }
