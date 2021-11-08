@@ -1,8 +1,10 @@
 import { Component, OnInit } from "@angular/core";
+import { MatDialog } from "@angular/material/dialog";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { FxForwardPriceDetailsComponent } from "./dialogs/fx-forward-price-details/fx-forward-price-details.component";
 import { FxForwardPricingCriteria } from "./models/fxforward-pricing-criteria.model";
 import { FxForwardPricerService } from "./services/fx-forward-pricer.service";
 
@@ -25,7 +27,8 @@ export class FxForwardPricerComponent extends TerminateComponent implements OnIn
   constructor(
     private sss: SidebarStateService,
     private title: Title,
-    private pricingService: FxForwardPricerService
+    private pricingService: FxForwardPricerService,
+    private dialog : MatDialog
   ) {
     super();
     this.sss.setIsNavDisabled(false);
@@ -170,7 +173,11 @@ export class FxForwardPricerComponent extends TerminateComponent implements OnIn
     ];
   }
 
-  showMarkerDialog(seriesIndex: any) {
-    throw new Error("Method not implemented.");
+  showMarkerDialog(idx: any) {
+    const dialogRef = this.dialog.open(FxForwardPriceDetailsComponent, {
+      data: { price: this.evolutionData[idx].element , idKplus : this.criteria.KplusId},
+      width: "80%",
+      height: "90%",
+    });
   }
 }

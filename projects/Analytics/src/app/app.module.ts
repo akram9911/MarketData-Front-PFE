@@ -25,6 +25,7 @@ import { BondPriceDetailsComponent } from './pricers/bond/dialogs/bond-price-det
 import { CCSPricerComponent } from './pricers/ccs/ccs.component';
 import { CcsPriceDetailsComponent } from './pricers/ccs/dialogs/ccs-price-details/ccs-price-details.component';
 import { FxForwardPricerComponent } from './pricers/fx-forward/fx-forward.component';
+import { FxForwardPriceDetailsComponent } from './pricers/fx-forward/dialogs/fx-forward-price-details/fx-forward-price-details.component';
 
 @NgModule({
   declarations: [
@@ -42,6 +43,7 @@ import { FxForwardPricerComponent } from './pricers/fx-forward/fx-forward.compon
     CCSPricerComponent,
     CcsPriceDetailsComponent,
     FxForwardPricerComponent,
+    FxForwardPriceDetailsComponent,
   ],
   imports: [
     BrowserModule,
