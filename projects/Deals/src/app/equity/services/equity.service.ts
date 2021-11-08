@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { ApiService } from "src/app/core/services/api.service";
-import { Equity } from "../models/equity.model";
+import { Equity, EquityDealDto } from "../models/equity.model";
 import { environment } from "src/environments/environment";
 import { HttpClient, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
@@ -55,6 +55,10 @@ export class EquityService extends ApiService<Equity> {
 
   public Count(): Observable<number> {
     return super.count(Routes.api_equity_prefix + Routes.api_count_suffix);
+  }
+
+  public Edit(model: EquityDealDto, id: number): Observable<Equity> {
+    return super.put(Routes.api_equity_prefix + id, model);
   }
 
   public Download(obj: any, filename: string) {

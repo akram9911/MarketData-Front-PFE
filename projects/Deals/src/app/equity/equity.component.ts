@@ -35,6 +35,9 @@ import {
 import { ActivatedRoute } from "@angular/router";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { MatSnackBar } from "@angular/material/snack-bar";
+import { EditComponent } from "./dialogs/edit/edit.component";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { NOTIFICATION_EDITED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
 @Component({
   selector: "app-equity",
   templateUrl: "./equity.component.html",
@@ -394,13 +397,33 @@ export class EquityComponent extends PswCRUDComponent {
    * Audit Dialog
    * @param element
    */
-  Audit(element: Equity) {}
+  Audit(element: Equity) {
+
+  }
 
   /**
    * Edit Dialog
    * @param element
    */
-  Edit(element: Equity) {}
+  Edit(element: Equity) {
+    super.Dialog(
+      {
+        element: element,
+      },
+      EditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "70%",
+      "80%"
+    );
+  }
 
   /**
    * Delete Dialog

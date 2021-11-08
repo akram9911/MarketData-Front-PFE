@@ -11,6 +11,7 @@ import {
   InputMode,
   User,
   Currency,
+  Broker,
 } from "../../common/basic.model";
 
 export class Bond implements IModel {
@@ -36,6 +37,8 @@ export class Bond implements IModel {
   CurrencyId: number;
   Currency: Currency;
   SellerId: number;
+  BrokerId: number;
+  Broker: Broker;
   Seller: Seller;
   PurposeId: number;
   Purpose: Purpose;

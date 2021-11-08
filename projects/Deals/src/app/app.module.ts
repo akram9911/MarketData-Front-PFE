@@ -31,7 +31,8 @@ import { HelpComponent } from "./help/help.component";
 import { SeedComponent } from "./seed/seed.component";
 import { SeedDealsComponent } from "./seed/dialogs/seed-deals/seed-deals.component";
 import { BasicComponent } from "./basic/basic.component";
-import { EditComponent } from './bonds/dialogs/edit/edit.component';
+import { EditComponent as BondDealEditComponent } from './bonds/dialogs/edit/edit.component';
+import { EditComponent as EquityDealEditComponent } from './equity/dialogs/edit/edit.component';
 
 @NgModule({
   declarations: [
@@ -58,7 +59,8 @@ import { EditComponent } from './bonds/dialogs/edit/edit.component';
     SeedComponent,
     SeedDealsComponent,
     BasicComponent,
-    EditComponent,
+    BondDealEditComponent,
+    EquityDealEditComponent
   ],
   imports: [BrowserModule, AppRoutingModule, CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
