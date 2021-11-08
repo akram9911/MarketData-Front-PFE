@@ -1,6 +1,7 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { MatTableDataSource } from "@angular/material/table";
+import { extractMapDataToApexSeriesData } from "projects/Analytics/src/app/helpers/helpers";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { TenorEnum } from "../../../swap/models/swap-pricing.model";
@@ -121,29 +122,20 @@ export class CcsPriceDetailsComponent implements OnInit {
     return cols;
   }
 
-  fillChartData(data: [{ key: TenorEnum; value: number }]): any[] {
-    let sensisData = [];
-    Object.keys(data).map((key) => {
-      sensisData.push({
-        x: key,
-        y: data[key],
-      });
-    });
-    return sensisData;
-  }
+
 
   fillChartSeries(): void {
     this.discountingCurveSensiChart.series = [
       {
         name: "First Leg Discounting Curve",
-        data: this.fillChartData(
+        data: extractMapDataToApexSeriesData(
           this.result.FirstLegResult.DiscountingCurveSensis
         ),
         color: "#333F48",
       },
       {
         name: "Second Leg Discounting Curve",
-        data: this.fillChartData(
+        data: extractMapDataToApexSeriesData(
           this.result.SecondLegResults.DiscountingCurveSensis
         ),
         color: "#658D1B",
@@ -152,14 +144,14 @@ export class CcsPriceDetailsComponent implements OnInit {
     this.DiscountingPricingCurveChart.series = [
       {
         name: "First Leg Discounting Pricing Curve",
-        data: this.fillChartData(
+        data: extractMapDataToApexSeriesData(
           this.result.FirstLegResult.DiscountingPricingCurve
         ),
         color: "#333F48",
       },
       {
         name: "Second Leg Discounting Pricing Curve",
-        data: this.fillChartData(
+        data: extractMapDataToApexSeriesData(
           this.result.SecondLegResults.DiscountingPricingCurve
         ),
         color: "#658D1B",
@@ -169,14 +161,14 @@ export class CcsPriceDetailsComponent implements OnInit {
     this.ProjectionCurveSensisChart.series = [
       {
         name: "First Leg Projection Curve Sensi",
-        data: this.fillChartData(
+        data: extractMapDataToApexSeriesData(
           this.result.FirstLegResult.ProjectionCurveSensis
         ),
         color: "#333F48",
       },
       {
         name: "Second Leg Projection Curve Sensi",
-        data: this.fillChartData(
+        data: extractMapDataToApexSeriesData(
           this.result.SecondLegResults.ProjectionCurveSensis
         ),
         color: "#658D1B",
@@ -186,14 +178,14 @@ export class CcsPriceDetailsComponent implements OnInit {
     this.ProjectionPricingCurveChart.series = [
       {
         name: "First Leg Projection Pricing Curve",
-        data: this.fillChartData(
+        data: extractMapDataToApexSeriesData(
           this.result.FirstLegResult.ProjectionPricingCurve
         ),
         color: "#333F48",
       },
       {
         name: "Second Leg Projection Pricing Curve",
-        data: this.fillChartData(
+        data: extractMapDataToApexSeriesData(
           this.result.SecondLegResults.ProjectionPricingCurve
         ),
         color: "#658D1B",

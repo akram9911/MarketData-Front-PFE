@@ -1,5 +1,6 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { extractMapDataToApexSeriesData } from "projects/Analytics/src/app/helpers/helpers";
 import { TenorEnum } from "projects/Analytics/src/app/pricers/swap/models/swap-pricing.model";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { TimeSensitivities } from "../../../bond/models/bond-pnl.model";
@@ -92,14 +93,14 @@ export class PnlExplainComponent implements OnInit {
     this.discountingMarketExplainChart.series = [
       {
         name: "Leg One",
-        data: this.fillChartData(
+        data: extractMapDataToApexSeriesData(
           this.data.pnl.PnlExplain.LegOneDiscountingMarketExplain
         ),
         color: "#333F48",
       },
       {
         name: "Leg Two",
-        data: this.fillChartData(
+        data: extractMapDataToApexSeriesData(
           this.data.pnl.PnlExplain.LegTwoDiscountingMarketExplain
         ),
         color: "#658D1B",
@@ -108,26 +109,26 @@ export class PnlExplainComponent implements OnInit {
     this.timeExplainChart.series = [
       {
         name: "Leg One",
-        data: this.fillChartData(this.data.pnl.PnlExplain.LegOneTimeExplain),
+        data: extractMapDataToApexSeriesData(this.data.pnl.PnlExplain.LegOneTimeExplain),
         color: "#333F48",
       },
       {
         name: "Leg Two",
-        data: this.fillChartData(this.data.pnl.PnlExplain.LegTwoTimeExplain),
+        data: extractMapDataToApexSeriesData(this.data.pnl.PnlExplain.LegTwoTimeExplain),
         color: "#658D1B",
       },
     ];
     this.projectionMarketExplainChart.series = [
       {
         name: "Leg One",
-        data: this.fillChartData(
+        data: extractMapDataToApexSeriesData(
           this.data.pnl.PnlExplain.LegOneProjectionMarketExplain
         ),
         color: "#333F48",
       },
       {
         name: "Leg Two",
-        data: this.fillChartData(
+        data: extractMapDataToApexSeriesData(
           this.data.pnl.PnlExplain.LegTwoProjectionMarketExplain
         ),
         color: "#658D1B",
@@ -135,14 +136,4 @@ export class PnlExplainComponent implements OnInit {
     ];
   }
 
-  fillChartData(objData): any[] {
-    let sensisData = [];
-    Object.keys(objData).map((key) => {
-      sensisData.push({
-        x: key,
-        y: objData[key],
-      });
-    });
-    return sensisData;
-  }
 }

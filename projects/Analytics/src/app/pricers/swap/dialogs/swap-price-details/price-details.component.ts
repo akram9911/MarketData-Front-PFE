@@ -1,9 +1,9 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { MatTableDataSource } from "@angular/material/table";
+import { extractMapDataToApexSeriesData } from "projects/Analytics/src/app/helpers/helpers";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
-import { SwapPricingResults, TenorEnum } from "../../models/swap-pricing.model";
 
 @Component({
   selector: "app-price-details",
@@ -42,14 +42,14 @@ export class PriceDetailsComponent implements OnInit {
     this.discountingCurveSensiChart.series = [
       {
         name: "First Leg Discounting Curve",
-        data: this.fillDiscountingChartData(
+        data: extractMapDataToApexSeriesData(
           this.data.price.FirstLegResult.DiscountingCurveSensis
         ),
         color: "#333F48",
       },
       {
         name: "Second Leg Discounting Curve",
-        data: this.fillDiscountingChartData(
+        data: extractMapDataToApexSeriesData(
           this.data.price.SecondLegResults.DiscountingCurveSensis
         ),
         color: "#658D1B",
@@ -147,17 +147,6 @@ export class PriceDetailsComponent implements OnInit {
         cols.push(key)
     })
     return cols
-  }
-
-  fillDiscountingChartData(data: [{ key: TenorEnum; value: number }]): any[] {
-    let sensisData = [];
-    Object.keys(data).map((key) => {
-      sensisData.push({
-        x: key,
-        y: data[key],
-      });
-    });
-    return sensisData;
   }
 
   refreshSeries(): void {

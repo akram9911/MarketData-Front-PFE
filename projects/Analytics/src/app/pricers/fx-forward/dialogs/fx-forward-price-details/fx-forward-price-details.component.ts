@@ -1,5 +1,6 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { extractMapDataToApexSeriesData } from "projects/Analytics/src/app/helpers/helpers";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { TenorEnum } from "../../../swap/models/swap-pricing.model";
 import { FxForwardPricingCriteria } from "../../models/fxforward-pricing-criteria.model";
@@ -64,26 +65,15 @@ export class FxForwardPriceDetailsComponent implements OnInit {
     this.ccy1DiscountingCurveSensi.series = [
       {
         name: "CCY1 Discounting Curve Sensi",
-        data: this.fillChartData(res.ccy1DiscountingCurveSensis),
+        data: extractMapDataToApexSeriesData(res.ccy1DiscountingCurveSensis),
       },
     ];
     this.ccy2DiscountingCurveSensi.series = [
       {
         name: "CCY2 Discounting Curve Sensi",
-        data: this.fillChartData(res.ccy2DiscountingCurveSensis),
+        data: extractMapDataToApexSeriesData(res.ccy2DiscountingCurveSensis),
       },
     ];
-  }
-
-  fillChartData(data: [{ key: TenorEnum; value: number }]): any[] {
-    let sensisData = [];
-    Object.keys(data).map((key) => {
-      sensisData.push({
-        x: key,
-        y: data[key],
-      });
-    });
-    return sensisData;
   }
 
   apexChartInit(title): any {
