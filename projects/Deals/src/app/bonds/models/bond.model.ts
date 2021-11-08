@@ -51,3 +51,28 @@ export class Bond implements IModel {
   LastModification: Date;
   Comment: string;
 }
+
+export class BondDealDto {
+  BondDealKPLUSID: number;
+  DealStatusId: number;
+  InputModeId: number;
+  BondISIN: string;
+  Quantity: number;
+  Yield: number;
+  Price: number;
+  CorrespondantId: number;
+  CurrencyId: number;
+  PurposeId: number;
+  SellerId: number;
+  ValueDate: Date;
+  ClearingModeId: number;
+  BrokerId: number;
+  DealTypeId: number;
+  TradeDate: Date;
+  LastModification: Date;
+  CptyId: number;
+  FolderId: number;
+  UserId: number;
+  UserIdLast: number;
+  Comment: string;
+}
