@@ -34,7 +34,7 @@ export class HomeService extends ApiService<any> {
         );
       case "FxForward":
         return super.get(
-          Routes.api_fxforword_prefix + Routes.api_Kplus_Id_suffix + KplusId
+          Routes.api_fxforward_prefix + Routes.api_Kplus_Id_suffix + KplusId
         );
       case "FxSpot":
         return super.get(
@@ -64,7 +64,7 @@ export class HomeService extends ApiService<any> {
         );
       case "FxForward":
         return super.get(
-          Routes.api_fxforword_prefix +
+          Routes.api_fxforward_prefix +
             Routes.api_Load_By_Kplus_Id_suffix +
             KplusId
         );

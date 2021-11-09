@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { ApiService } from "src/app/core/services/api.service";
-import { IamDeal } from "../models/iamDeal.model";
+import { IamDeal, IamDealDto } from "../models/iamDeal.model";
 import { environment } from "src/environments/environment";
 import { HttpClient, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
@@ -42,6 +42,11 @@ export class IamDealService extends ApiService<IamDeal> {
 
   public Count(): Observable<number> {
     return super.count(Routes.api_iamDeal_prefix + Routes.api_count_suffix);
+  }
+
+
+  public Edit(model: IamDealDto, id: number): Observable<IamDeal> {
+    return super.put(Routes.api_iamDeal_prefix + id, model);
   }
 
   public Search(

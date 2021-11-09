@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { ApiService } from "src/app/core/services/api.service";
-import { FxSpot } from "../models/fxspot.model";
+import { FxSpot, FxSpotDealDto } from "../models/fxspot.model";
 import { environment } from "src/environments/environment";
 import { HttpClient, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
@@ -42,6 +42,10 @@ export class FxSpotService extends ApiService<FxSpot> {
 
   public Count(): Observable<number> {
     return super.count(Routes.api_fxspot_prefix + Routes.api_count_suffix);
+  }
+
+  public Edit(model: FxSpotDealDto, id: number): Observable<FxSpot> {
+    return super.put(Routes.api_fxspot_prefix + id, model);
   }
 
   public Search(criteria: fxspotCriteria): Observable<HttpResponse<FxSpot[]>> {

@@ -33,6 +33,10 @@ import { SeedDealsComponent } from "./seed/dialogs/seed-deals/seed-deals.compone
 import { BasicComponent } from "./basic/basic.component";
 import { EditComponent as BondDealEditComponent } from './bonds/dialogs/edit/edit.component';
 import { EditComponent as EquityDealEditComponent } from './equity/dialogs/edit/edit.component';
+import { EditComponent as FxForwardEditComponent } from './fxforwards/dialogs/edit/edit.component';
+import { EditComponent as FxSpotEditComponent } from './fxspots/dialogs/edit/edit.component';
+import { EditComponent as IamDealEditComponent } from './interbank/dialogs/edit/edit.component';
+import { EditComponent } from './repos/dialogs/edit/edit.component';
 
 @NgModule({
   declarations: [
@@ -60,7 +64,11 @@ import { EditComponent as EquityDealEditComponent } from './equity/dialogs/edit/
     SeedDealsComponent,
     BasicComponent,
     BondDealEditComponent,
-    EquityDealEditComponent
+    EquityDealEditComponent,
+    FxForwardEditComponent,
+    FxSpotEditComponent,
+    IamDealEditComponent,
+    EditComponent
   ],
   imports: [BrowserModule, AppRoutingModule, CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

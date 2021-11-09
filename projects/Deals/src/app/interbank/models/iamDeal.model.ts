@@ -43,3 +43,32 @@ export class IamDeal {
   InputModeId: number;
   InputMode: InputMode;
 }
+
+
+export class IamDealDto {
+  IamDealKPLUSId: number;
+  Amount: number;
+  Basis: string;
+  RateType: string;
+  FixedRate: number;
+  InterestCalcMethod: string;
+  GrossAmount: number;
+  ValueRate: number;
+  CostOfCarry: number;
+  CouponsCumul: number;
+
+  TradeDate: Date;
+  ValueDate: Date;
+  MaturityDate: Date;
+
+
+  LastModification: Date;
+  UserIdLast: number;
+  UserId: number;
+  FolderId: number;
+  CounterPartyId: number;
+  CurrencyId: number;
+  DealStatusId: number;
+  DealTypeId: number;
+  InputModeId: number;
+}

@@ -50,3 +50,41 @@ export class RepoDeal {
   InputModeId: number;
   InputMode: InputMode;
 }
+
+
+export class RepoDealDto {
+  RepoDealKPLUSId: number;
+  BondISIN: string;
+
+  GlobalAmount: number;
+  Basis: string;
+  Indexation: string;
+  FixedRate: number;
+  ForwardAmount: number;
+
+  TradeDate: Date;
+  ValueDate: Date;
+  MaturityDate: Date;
+
+  StartDate: Date;
+  EndDate: Date;
+
+  Accrued: number;
+  Yield: number;
+  FaceAmount: number;
+  Quantity: number;
+  GrossAmount: number;
+  Haircut: number;
+  Price: number;
+  ForwardPrice: number;
+  ForwardYield: number;
+
+  UserIdLast: number;
+  UserId: number;
+  FolderId: number;
+  CounterPartyId: number;
+  CurrencyId: number;
+  DealStatusId: number;
+  DealTypeId: number;
+  InputModeId: number;
+}

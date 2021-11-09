@@ -1,6 +1,6 @@
 export const api_bond_prefix: string = "/BondDeals/";
 export const api_equity_prefix: string = "/EquityDeals/";
-export const api_fxforword_prefix: string = "/FXForwards/";
+export const api_fxforward_prefix: string = "/FXForwards/";
 export const api_fxspot_prefix: string = "/FXSpots/";
 export const api_swapDeal_prefix: string = "/SwapDeals/";
 export const api_repoDeal_prefix: string = "/RepoDeals/";

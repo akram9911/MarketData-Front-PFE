@@ -40,3 +40,26 @@ export class FxForward {
   LastModification: Date;
   Comment: string;
 }
+
+
+export interface FxForwardDealDto {
+  ForwardDealKPLUSID: number;
+  SpotRate: number;
+  AmountCcy1: number;
+  ForwardRate: number;
+  Maturity: Date;
+  CurrencyId1: number;
+  CurrencyId2: number;
+  ValueDate: Date;
+  DealStatusId: number;
+  InputModeId: number;
+  ClearingModeId: number;
+  DealTypeId: number;
+  TradeDate: Date;
+  LastModification: Date;
+  CptyId: number;
+  FolderId: number;
+  UserId: number;
+  UserIdLast: number;
+  Comment: string;
+}
