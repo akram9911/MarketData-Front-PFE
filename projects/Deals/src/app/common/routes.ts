@@ -7,6 +7,10 @@ export const api_repoDeal_prefix: string = "/RepoDeals/";
 export const api_iamDeal_prefix: string = "/IamDeals/";
 export const api_validation_prefix: string = "/Validations/";
 
+export const api_swapDeal_leg_prefix: string = "/SwapLegs/";
+export const api_swapDeal_schedule_prefix: string = "/SwapSchedules/";
+
+
 export const api_currencies_prefix: string = "/Currencies/";
 export const api_dealtypes_prefix: string = "/DealTypes/";
 export const api_dealstatus_prefix: string = "/DealStatus/";

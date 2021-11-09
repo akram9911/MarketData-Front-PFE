@@ -1,1 +1,758 @@
-<p>edit works!</p>
+<h1 mat-dialog-title>Edit Swap Deal</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="editForm">
+    <mat-horizontal-stepper #stepper>
+      <mat-step [stepControl]="editForm['controls'].Swap" errorMessage="">
+        <div formGroupName="Swap">
+          <ng-template matStepLabel>Swap Deal</ng-template>
+          <div class="row">
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>KPLUSDealId</mat-label>
+                <input matInput type="text" formControlName="KPLUSDealId" />
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Trade Date</mat-label>
+                <input
+                  matInput
+                  [matDatepicker]="TradeDate"
+                  (focus)="TradeDate.open()"
+                  placeholder="Trade Date"
+                  formControlName="TradeDate"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="TradeDate"
+                ></mat-datepicker-toggle>
+                <mat-datepicker #TradeDate></mat-datepicker>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Liquidation Date</mat-label>
+                <input
+                  matInput
+                  [matDatepicker]="LiquidationDate"
+                  (focus)="LiquidationDate.open()"
+                  placeholder="Liquidation Date"
+                  formControlName="LiquidationDate"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="LiquidationDate"
+                ></mat-datepicker-toggle>
+                <mat-datepicker #LiquidationDate></mat-datepicker>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col">
+              <mat-form-field color="primary">
+                <mat-label>Input Mode</mat-label>
+                <mat-select formControlName="InputModeId">
+                  <mat-option
+                    *ngFor="let item of basicListsMap.get(BasicTypes.InputMode)"
+                    [value]="item.ID"
+                  >
+                    {{ item.ShortName }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field color="primary">
+                <mat-label>Deal Status</mat-label>
+                <mat-select formControlName="DealStatusId">
+                  <mat-option
+                    *ngFor="
+                      let item of basicListsMap.get(BasicTypes.DealStatus)
+                    "
+                    [value]="item.ID"
+                  >
+                    {{ item.ShortName }}
+                  </mat-option>
+                </mat-select></mat-form-field
+              >
+            </div>
+          </div>
+          <div class="row">
+            <div class="col">
+              <mat-form-field color="primary">
+                <mat-label>User</mat-label>
+                <mat-select formControlName="UserId">
+                  <mat-option
+                    *ngFor="let item of basicListsMap.get(BasicTypes.User)"
+                    [value]="item.ID"
+                  >
+                    {{ item.Name }}
+                  </mat-option>
+                </mat-select></mat-form-field
+              >
+            </div>
+            <div class="col">
+              <mat-form-field color="primary">
+                <mat-label>Last User</mat-label>
+                <mat-select formControlName="UserIdLast">
+                  <mat-option
+                    *ngFor="let item of basicListsMap.get(BasicTypes.User)"
+                    [value]="item.ID"
+                  >
+                    {{ item.Name }}
+                  </mat-option>
+                </mat-select></mat-form-field
+              >
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Comment</mat-label>
+                <input matInput type="text" formControlName="Comment" />
+              </mat-form-field>
+            </div>
+          </div>
+
+          <mat-action-row>
+            <button mat-button matStepperPrevious color="accent" type="button">
+              Previous
+            </button>
+            <button
+              mat-raised-button
+              matStepperNext
+              color="primary"
+              type="button"
+            >
+              Next
+            </button>
+          </mat-action-row>
+        </div>
+      </mat-step>
+
+      <mat-step [stepControl]="editForm['controls'].SwapLegs" errorMessage="">
+        <div formGroupName="SwapLegs">
+          <ng-template matStepLabel>Swap Legs</ng-template>
+
+          <mat-accordion>
+            <mat-expansion-panel
+              *ngFor="let swapLeg of swapLegs.controls; let i = index"
+              style="margin-bottom: 10px !important"
+              hideToggle
+            >
+              <mat-expansion-panel-header class="expansion-header-padded">
+                <b>Swap Leg {{ i + 1 }}</b>
+              </mat-expansion-panel-header>
+              <mat-tab-group [formGroup]="swapLegs.controls[i]">
+                <mat-tab label="General">
+                  <div class="row" style="margin-top: 10px">
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>Indexation</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="Indexation"
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>AdditiveMargin</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="AdditiveMargin"
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>MultiplyMargin</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="MultiplyMargin"
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>FixedRate</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="FixedRate"
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>Basis</mat-label>
+                        <input matInput type="text" formControlName="Basis" />
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>Frequency</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="Frequency"
+                        />
+                      </mat-form-field>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>Start Date</mat-label>
+                        <input
+                          matInput
+                          [matDatepicker]="StartDate"
+                          (focus)="StartDate.open()"
+                          placeholder="Start Date"
+                          formControlName="StartDate"
+                        />
+                        <mat-datepicker-toggle
+                          matSuffix
+                          [for]="StartDate"
+                        ></mat-datepicker-toggle>
+                        <mat-datepicker #StartDate></mat-datepicker>
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>Maturity Date</mat-label>
+                        <input
+                          matInput
+                          [matDatepicker]="MaturityDate"
+                          (focus)="MaturityDate.open()"
+                          placeholder="Maturity Date"
+                          formControlName="MaturityDate"
+                        />
+                        <mat-datepicker-toggle
+                          matSuffix
+                          [for]="MaturityDate"
+                        ></mat-datepicker-toggle>
+                        <mat-datepicker #MaturityDate></mat-datepicker>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>PrincipalAmount</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="PrincipalAmount"
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>AmortizingType</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="AmortizingType"
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>AmortizingRate</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="AmortizingRate"
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>AmortizationFrequency</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="AmortizationFrequency"
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>ResetInArrears</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="ResetInArrears"
+                        />
+                      </mat-form-field>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>InterestCalcMethod</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="InterestCalcMethod"
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>PaymentLag</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="PaymentLag"
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>PaymentLagType</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="PaymentLagType"
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>BusinessDayConv</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="BusinessDayConv"
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>EndDateBusinessDayConv</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="EndDateBusinessDayConv"
+                        />
+                      </mat-form-field>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>NominalExchange</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="NominalExchange"
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>IsPrincipalReset</mat-label>
+                        <input
+                          matInput
+                          type="text"
+                          formControlName="IsPrincipalReset"
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="accent" appearance="outline">
+                        <mat-label>Netting</mat-label>
+                        <input matInput type="text" formControlName="Netting" />
+                      </mat-form-field>
+                    </div>
+                  </div>
+                  <!-- Lists -->
+                  <div class="row">
+                    <div class="col">
+                      <mat-form-field color="primary" appearance="outline">
+                        <mat-label>Currency</mat-label>
+                        <mat-select formControlName="CurrencyId">
+                          <mat-option
+                            *ngFor="
+                              let item of basicListsMap.get(BasicTypes.Currency)
+                            "
+                            [value]="item.ID"
+                          >
+                            {{ item.ShortName }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="primary" appearance="outline">
+                        <mat-label>Floating Rate</mat-label>
+                        <mat-select formControlName="FloatingRateId">
+                          <mat-option
+                            *ngFor="
+                              let item of basicListsMap.get(
+                                BasicTypes.FloatingRate
+                              )
+                            "
+                            [value]="item.ID"
+                          >
+                            {{ item.ShortName }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="primary" appearance="outline">
+                        <mat-label>Folder </mat-label>
+                        <mat-select formControlName="FolderId">
+                          <mat-option
+                            *ngFor="
+                              let item of basicListsMap.get(BasicTypes.Folder)
+                            "
+                            [value]="item.ID"
+                          >
+                            {{ item.ShortName }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col">
+                      <mat-form-field color="primary" appearance="outline">
+                        <mat-label>CounterParty</mat-label>
+                        <mat-select formControlName="CptyId">
+                          <mat-option
+                            *ngFor="
+                              let item of basicListsMap.get(
+                                BasicTypes.CounterParty
+                              )
+                            "
+                            [value]="item.ID"
+                          >
+                            {{ item.ShortName }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="primary" appearance="outline">
+                        <mat-label>Leg Type</mat-label>
+                        <mat-select formControlName="LegTypeId">
+                          <mat-option
+                            *ngFor="
+                              let item of basicListsMap.get(BasicTypes.LegType)
+                            "
+                            [value]="item.ID"
+                          >
+                            {{ item.ShortName }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="primary" appearance="outline">
+                        <mat-label>Folder </mat-label>
+                        <mat-select formControlName="FolderId">
+                          <mat-option
+                            *ngFor="
+                              let item of basicListsMap.get(BasicTypes.Folder)
+                            "
+                            [value]="item.ID"
+                          >
+                            {{ item.ShortName }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </mat-tab>
+                <mat-tab label="Swap Schedules">
+                  <mat-accordion>
+                    <mat-expansion-panel
+                      *ngFor="
+                        let schedule of swapLeg.controls['SwapSchedules']
+                          .controls;
+                        let scheduleIdx = index
+                      "
+                    >
+                      <mat-expansion-panel-header>
+                        <mat-panel-title>
+                          <b>Swap Schedule # {{ schedule.value?.ID }}</b>
+                        </mat-panel-title>
+                      </mat-expansion-panel-header>
+                      <div [formGroup]="schedule">
+                        <div class="row">
+                          <div class="col">
+                            <mat-form-field color="accent" appearance="outline">
+                              <mat-label>CashFlowType</mat-label>
+                              <input
+                                matInput
+                                type="text"
+                                formControlName="CashFlowType"
+                              />
+                            </mat-form-field>
+                          </div>
+                          <div class="col">
+                            <mat-form-field color="accent" appearance="outline">
+                              <mat-label>PeriodType</mat-label>
+                              <input
+                                matInput
+                                type="text"
+                                formControlName="PeriodType"
+                              />
+                            </mat-form-field>
+                          </div>
+                          <div class="col">
+                            <mat-form-field color="accent" appearance="outline">
+                              <mat-label>Indexation</mat-label>
+                              <input
+                                matInput
+                                type="text"
+                                formControlName="Indexation"
+                              />
+                            </mat-form-field>
+                          </div>
+                          <div class="col">
+                            <mat-form-field color="accent" appearance="outline">
+                              <mat-label>Principal</mat-label>
+                              <input
+                                matInput
+                                type="text"
+                                formControlName="Principal"
+                              />
+                            </mat-form-field>
+                          </div>
+                          <div class="col">
+                            <mat-form-field color="accent" appearance="outline">
+                              <mat-label>CashFlow</mat-label>
+                              <input
+                                matInput
+                                type="text"
+                                formControlName="CashFlow"
+                              />
+                            </mat-form-field>
+                          </div>
+                          <div class="col">
+                            <mat-form-field
+                              color="primary"
+                              appearance="outline"
+                            >
+                              <mat-label>Floating Rate</mat-label>
+                              <mat-select formControlName="FloatingRateId">
+                                <mat-option
+                                  *ngFor="
+                                    let item of basicListsMap.get(
+                                      BasicTypes.FloatingRate
+                                    )
+                                  "
+                                  [value]="item.ID"
+                                >
+                                  {{ item.ShortName }}
+                                </mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col">
+                            <mat-form-field color="accent" appearance="outline">
+                              <mat-label>Start Date</mat-label>
+                              <input
+                                matInput
+                                [matDatepicker]="StartDate"
+                                (focus)="StartDate.open()"
+                                placeholder="Start Date"
+                                formControlName="StartDate"
+                              />
+                              <mat-datepicker-toggle
+                                matSuffix
+                                [for]="StartDate"
+                              ></mat-datepicker-toggle>
+                              <mat-datepicker #StartDate></mat-datepicker>
+                            </mat-form-field>
+                          </div>
+                          <div class="col">
+                            <mat-form-field color="accent" appearance="outline">
+                              <mat-label>End Date</mat-label>
+                              <input
+                                matInput
+                                [matDatepicker]="EndDate"
+                                (focus)="EndDate.open()"
+                                placeholder="End Date"
+                                formControlName="EndDate"
+                              />
+                              <mat-datepicker-toggle
+                                matSuffix
+                                [for]="EndDate"
+                              ></mat-datepicker-toggle>
+                              <mat-datepicker #EndDate></mat-datepicker>
+                            </mat-form-field>
+                          </div>
+                          <div class="col">
+                            <mat-form-field color="accent" appearance="outline">
+                              <mat-label>Payment Date</mat-label>
+                              <input
+                                matInput
+                                [matDatepicker]="PaymentDate"
+                                (focus)="PaymentDate.open()"
+                                placeholder="Payment Date"
+                                formControlName="PaymentDate"
+                              />
+                              <mat-datepicker-toggle
+                                matSuffix
+                                [for]="PaymentDate"
+                              ></mat-datepicker-toggle>
+                              <mat-datepicker #PaymentDate></mat-datepicker>
+                            </mat-form-field>
+                          </div>
+                          <div class="col">
+                            <mat-form-field color="accent" appearance="outline">
+                              <mat-label>Fixing Date</mat-label>
+                              <input
+                                matInput
+                                [matDatepicker]="FixingDate"
+                                (focus)="FixingDate.open()"
+                                placeholder="Fixing Date"
+                                formControlName="FixingDate"
+                              />
+                              <mat-datepicker-toggle
+                                matSuffix
+                                [for]="FixingDate"
+                              ></mat-datepicker-toggle>
+                              <mat-datepicker #FixingDate></mat-datepicker>
+                            </mat-form-field>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col">
+                            <mat-form-field color="accent" appearance="outline">
+                              <mat-label>ForwardStart Date</mat-label>
+                              <input
+                                matInput
+                                [matDatepicker]="ForwardStartDate"
+                                (focus)="ForwardStartDate.open()"
+                                placeholder="ForwardStart Date"
+                                formControlName="ForwardStartDate"
+                              />
+                              <mat-datepicker-toggle
+                                matSuffix
+                                [for]="ForwardStartDate"
+                              ></mat-datepicker-toggle>
+                              <mat-datepicker
+                                #ForwardStartDate
+                              ></mat-datepicker>
+                            </mat-form-field>
+                          </div>
+                          <div class="col">
+                            <mat-form-field color="accent" appearance="outline">
+                              <mat-label>ForwardEnd Date</mat-label>
+                              <input
+                                matInput
+                                [matDatepicker]="ForwardEndDate"
+                                (focus)="ForwardEndDate.open()"
+                                placeholder="ForwardEnd Date"
+                                formControlName="ForwardEndDate"
+                              />
+                              <mat-datepicker-toggle
+                                matSuffix
+                                [for]="ForwardEndDate"
+                              ></mat-datepicker-toggle>
+                              <mat-datepicker #ForwardEndDate></mat-datepicker>
+                            </mat-form-field>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col">
+                            <mat-form-field color="accent" appearance="outline">
+                              <mat-label>Rate</mat-label>
+                              <input
+                                matInput
+                                type="text"
+                                formControlName="Rate"
+                              />
+                            </mat-form-field>
+                          </div>
+                          <div class="col">
+                            <mat-form-field color="accent" appearance="outline">
+                              <mat-label>AdditiveMargin</mat-label>
+                              <input
+                                matInput
+                                type="text"
+                                formControlName="AdditiveMargin"
+                              />
+                            </mat-form-field>
+                          </div>
+                          <div class="col">
+                            <mat-form-field color="accent" appearance="outline">
+                              <mat-label>MultiplyMargin</mat-label>
+                              <input
+                                matInput
+                                type="text"
+                                formControlName="MultiplyMargin"
+                              />
+                            </mat-form-field>
+                          </div>
+                          <div class="col">
+                            <mat-form-field color="accent" appearance="outline">
+                              <mat-label>Strike</mat-label>
+                              <input
+                                matInput
+                                type="text"
+                                formControlName="Strike"
+                              />
+                            </mat-form-field>
+                          </div>
+                          <div class="col">
+                            <mat-form-field color="accent" appearance="outline">
+                              <mat-label>Minimum Rate</mat-label>
+                              <input
+                                matInput
+                                type="text"
+                                formControlName="MinimumRate"
+                              />
+                            </mat-form-field>
+                          </div>
+                          <div class="col">
+                            <mat-form-field color="accent" appearance="outline">
+                              <mat-label>Maximum Rate</mat-label>
+                              <input
+                                matInput
+                                type="text"
+                                formControlName="MaximumRate"
+                              />
+                            </mat-form-field>
+                          </div>
+                        </div>
+                      </div>
+                    </mat-expansion-panel>
+                  </mat-accordion>
+                </mat-tab>
+              </mat-tab-group>
+            </mat-expansion-panel>
+          </mat-accordion>
+
+          <mat-action-row>
+            <button mat-button matStepperPrevious color="accent" type="button">
+              Previous
+            </button>
+            <button
+              mat-raised-button
+              matStepperNext
+              color="primary"
+              type="submit"
+            >
+             <mat-icon>done</mat-icon> Save
+            </button>
+          </mat-action-row>
+        </div>
+      </mat-step>
+
+    </mat-horizontal-stepper>
+  </form>
+</div>

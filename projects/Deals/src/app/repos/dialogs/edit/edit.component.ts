@@ -1,23 +1,28 @@
-import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { ServerValidation } from 'projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component';
-import { DialogResponseStatus, DialogResponse } from 'src/app/core/ui/models/dialog-response.model';
-import { BasicFactoryService, BasicTypes } from '../../../basic/services/basic-factory.service';
-import { BasicModel } from '../../../common/basic.model';
-import { RepoService } from '../../services/repo.service';
+import { Component, Inject, OnInit } from "@angular/core";
+import { FormBuilder, FormGroup } from "@angular/forms";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import {
+  DialogResponseStatus,
+  DialogResponse,
+} from "src/app/core/ui/models/dialog-response.model";
+import {
+  BasicFactoryService,
+  BasicTypes,
+} from "../../../basic/services/basic-factory.service";
+import { BasicModel } from "../../../common/basic.model";
+import { RepoService } from "../../services/repo.service";
 
 @Component({
-  selector: 'app-edit',
-  templateUrl: './edit.component.html',
-  styleUrls: ['./edit.component.scss']
+  selector: "app-edit",
+  templateUrl: "./edit.component.html",
+  styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
-
   editForm: FormGroup;
   basicListsMap: Map<number, BasicModel[]>;
-  BasicTypes = BasicTypes
-  errors
+  BasicTypes = BasicTypes;
+  errors;
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
@@ -51,40 +56,40 @@ export class EditComponent implements OnInit {
 
   initForm(): void {
     this.editForm = this.fb.group({
-      RepoDealKPLUSId: [ , [ServerValidation]],
-  BondISIN: [ , [ServerValidation]],
+      RepoDealKPLUSId: [, [ServerValidation]],
+      BondISIN: [, [ServerValidation]],
 
-  GlobalAmount: [ , [ServerValidation]],
-  Basis: [ , [ServerValidation]],
-  Indexation: [ , [ServerValidation]],
-  FixedRate: [ , [ServerValidation]],
-  ForwardAmount: [ , [ServerValidation]],
+      GlobalAmount: [, [ServerValidation]],
+      Basis: [, [ServerValidation]],
+      Indexation: [, [ServerValidation]],
+      FixedRate: [, [ServerValidation]],
+      ForwardAmount: [, [ServerValidation]],
 
-  TradeDate: [ , [ServerValidation]],
-  ValueDate: [ , [ServerValidation]],
-  MaturityDate: [ , [ServerValidation]],
+      TradeDate: [, [ServerValidation]],
+      ValueDate: [, [ServerValidation]],
+      MaturityDate: [, [ServerValidation]],
 
-  StartDate: [ , [ServerValidation]],
-  EndDate: [ , [ServerValidation]],
+      StartDate: [, [ServerValidation]],
+      EndDate: [, [ServerValidation]],
 
-  Accrued: [ , [ServerValidation]],
-  Yield: [ , [ServerValidation]],
-  FaceAmount: [ , [ServerValidation]],
-  Quantity: [ , [ServerValidation]],
-  GrossAmount: [ , [ServerValidation]],
-  Haircut: [ , [ServerValidation]],
-  Price: [ , [ServerValidation]],
-  ForwardPrice: [ , [ServerValidation]],
-  ForwardYield: [ , [ServerValidation]],
+      Accrued: [, [ServerValidation]],
+      Yield: [, [ServerValidation]],
+      FaceAmount: [, [ServerValidation]],
+      Quantity: [, [ServerValidation]],
+      GrossAmount: [, [ServerValidation]],
+      Haircut: [, [ServerValidation]],
+      Price: [, [ServerValidation]],
+      ForwardPrice: [, [ServerValidation]],
+      ForwardYield: [, [ServerValidation]],
 
-  UserIdLast: [ , [ServerValidation]],
-  UserId: [ , [ServerValidation]],
-  FolderId: [ , [ServerValidation]],
-  CounterPartyId: [ , [ServerValidation]],
-  CurrencyId: [ , [ServerValidation]],
-  DealStatusId: [ , [ServerValidation]],
-  DealTypeId: [ , [ServerValidation]],
-  InputModeId: [ , [ServerValidation]],
+      UserIdLast: [, [ServerValidation]],
+      UserId: [, [ServerValidation]],
+      FolderId: [, [ServerValidation]],
+      CounterPartyId: [, [ServerValidation]],
+      CurrencyId: [, [ServerValidation]],
+      DealStatusId: [, [ServerValidation]],
+      DealTypeId: [, [ServerValidation]],
+      InputModeId: [, [ServerValidation]],
     });
   }
 
@@ -140,19 +145,22 @@ export class EditComponent implements OnInit {
     });
   }
 
-  onNoClick() : void {
+  onNoClick(): void {
     this.dialogRef.close();
   }
 
-
-
   submit(): void {
-    let repoDeal = this.editForm.value
-    repoDeal.LastModification = new Date()
-    this.repoDealService.Edit(repoDeal, this.data.element.ID).subscribe(res => {
-      this.dialogRef.close({ status : DialogResponseStatus.Success} as DialogResponse)
-    }, err => {
-      this.errors = err
-    })
+    let repoDeal = this.editForm.value;
+    repoDeal.LastModification = new Date();
+    this.repoDealService.Edit(repoDeal, this.data.element.ID).subscribe(
+      (res) => {
+        this.dialogRef.close({
+          status: DialogResponseStatus.Success,
+        } as DialogResponse);
+      },
+      (err) => {
+        this.errors = err;
+      }
+    );
   }
 }

@@ -36,7 +36,8 @@ import { EditComponent as EquityDealEditComponent } from './equity/dialogs/edit/
 import { EditComponent as FxForwardEditComponent } from './fxforwards/dialogs/edit/edit.component';
 import { EditComponent as FxSpotEditComponent } from './fxspots/dialogs/edit/edit.component';
 import { EditComponent as IamDealEditComponent } from './interbank/dialogs/edit/edit.component';
-import { EditComponent } from './repos/dialogs/edit/edit.component';
+import { EditComponent as RepoDealEditComponent } from './repos/dialogs/edit/edit.component';
+import { EditComponent as SwapDealEditComponent } from './swaps/dialogs/edit/edit.component';
 
 @NgModule({
   declarations: [
@@ -68,22 +69,14 @@ import { EditComponent } from './repos/dialogs/edit/edit.component';
     FxForwardEditComponent,
     FxSpotEditComponent,
     IamDealEditComponent,
-    EditComponent
+    RepoDealEditComponent,
+    SwapDealEditComponent
   ],
-  imports: [BrowserModule, AppRoutingModule, CoreModule],
+  imports: [BrowserModule, AppRoutingModule, CoreModule ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [SidebarStateService],
   bootstrap: [AppComponent],
-  entryComponents: [
-    BondDetailsComponent,
-    EquityDetailsComponent,
-    ForwardDetailsComponent,
-    SpotDetailsComponent,
-    RepoDetailsComponent,
-    InterDetailsComponent,
-    SwapDetailsComponent,
-    HistoryComponent,
-  ],
+
 })
 export class AppModule {}
 
