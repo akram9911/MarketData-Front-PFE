@@ -18,6 +18,9 @@ export class FxForwardPriceDetailsComponent implements OnInit {
   ccy1DiscountingCurveSensi: Partial<ApexChartOptions>;
   ccy2DiscountingCurveSensi: Partial<ApexChartOptions>;
 
+  ccy1DiscountingPricingSensi: Partial<ApexChartOptions>;
+  ccy2DiscountingPricingSensi: Partial<ApexChartOptions>;
+
   result;
 
   constructor(
@@ -28,6 +31,7 @@ export class FxForwardPriceDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.initCharts();
+    this.getPriceDetails();
   }
 
   initCharts(): void {
@@ -37,6 +41,12 @@ export class FxForwardPriceDetailsComponent implements OnInit {
     this.ccy2DiscountingCurveSensi = this.apexChartInit(
       "CCY 2 Discounting Curve Sensis"
     );
+    this.ccy1DiscountingPricingSensi = this.apexChartInit(
+      "CCY 1 Discounting Pricing Sensis"
+    );
+    this.ccy2DiscountingPricingSensi = this.apexChartInit(
+      "CCY 2 Discounting Pricing Sensis"
+    );
   }
 
   getPriceDetails(): void {
@@ -45,7 +55,7 @@ export class FxForwardPriceDetailsComponent implements OnInit {
     this.result = null;
     let criteria = new FxForwardPricingCriteria();
     criteria.KplusId = this.data.idKplus;
-    criteria.PricingDate = this.data.price.pricingDate;
+    criteria.PricingDate = this.data.price.PricingDate;
     criteria.calculateSensi = true;
     this.pricerService.getFxForwardPrice(criteria).subscribe(
       (res) => {
@@ -65,13 +75,29 @@ export class FxForwardPriceDetailsComponent implements OnInit {
     this.ccy1DiscountingCurveSensi.series = [
       {
         name: "CCY1 Discounting Curve Sensi",
-        data: extractMapDataToApexSeriesData(res.ccy1DiscountingCurveSensis),
+        data: extractMapDataToApexSeriesData(res.Ccy1DiscountingCurveSensis),
+        color: "#333F48",
       },
     ];
     this.ccy2DiscountingCurveSensi.series = [
       {
         name: "CCY2 Discounting Curve Sensi",
-        data: extractMapDataToApexSeriesData(res.ccy2DiscountingCurveSensis),
+        data: extractMapDataToApexSeriesData(res.Ccy2DiscountingCurveSensis),
+        color: "#658D1B",
+      },
+    ];
+    this.ccy1DiscountingPricingSensi.series = [
+      {
+        name: "CCY1 Discounting Pricing Curve",
+        data: extractMapDataToApexSeriesData(res.Ccy1DiscountingPricingCurve),
+        color: "#333F48",
+      },
+    ];
+    this.ccy2DiscountingPricingSensi.series = [
+      {
+        name: "CCY2 Discounting Pricing Curve",
+        data: extractMapDataToApexSeriesData(res.Ccy2DiscountingPricingCurve),
+        color: "#658D1B",
       },
     ];
   }

@@ -1,6 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { Title } from "@angular/platform-browser";
+import * as moment from "moment";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
@@ -37,6 +38,9 @@ export class FxForwardPricerComponent extends TerminateComponent implements OnIn
 
   ngOnInit(): void {
     this.criteria = new FxForwardPricingCriteria();
+    this.criteria.KplusId = 967189
+    this.criteria.PricingDateStart = moment("2019-02-08").toDate();
+    this.criteria.PricingDateEnd = moment("2019-04-17").toDate();
     this.initChart();
     this.sss.NavToogle$.asObservable().subscribe((res) => {
       this.refreshSeries();

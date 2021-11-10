@@ -9,7 +9,7 @@
         </mat-card-header>
         <span class="kpi-content">
           <span style="font-size: 32px; line-height: 37px"
-            >{{ result?.price | number: ".5-8":"fr" }}
+            >{{ result?.Price | number: ".5-8":"fr" }}
             </span
           ><!-- <span style="font-size: 13px">{{
             data?.swap.SwapLegs[0].Currency.ShortName
@@ -19,7 +19,7 @@
             ><mat-icon style="transform: scale(0.6); vertical-align: bottom"
               >event</mat-icon
             >&nbsp;{{
-              result?.pricingDate | date: "yyyy-MM-dd"
+              result?.PricingDate | date: "yyyy-MM-dd"
             }}</span
           >
         </span>
@@ -33,7 +33,7 @@
         </mat-card-header>
         <span class="kpi-content">
           <span style="font-size: 32px; line-height: 37px"
-            >{{ result?.spotSensis | number: ".5-8":"fr" }}</span
+            >{{ result?.SpotSensis | number: ".5-8":"fr" }}</span
           >
         </span>
       </mat-card>
@@ -73,6 +73,39 @@
       </mat-card>
     </div>
   </div>
-
+  <div class="row" style="margin-top: 10px">
+    <div class="col" *ngIf="ccy1DiscountingPricingSensi">
+      <mat-card>
+        <apx-chart
+          [series]="ccy1DiscountingPricingSensi.series"
+          [chart]="ccy1DiscountingPricingSensi.chart"
+          [plotOptions]="ccy1DiscountingPricingSensi.plotOptions"
+          [noData]="ccy1DiscountingPricingSensi.noData"
+          [stroke]="ccy1DiscountingPricingSensi.stroke"
+          [title]="ccy1DiscountingPricingSensi.title"
+          [xaxis]="ccy1DiscountingPricingSensi.xaxis"
+          [yaxis]="ccy1DiscountingPricingSensi.yaxis"
+          [title]="ccy1DiscountingPricingSensi.title"
+          [dataLabels]="ccy1DiscountingPricingSensi.dataLabels"
+        ></apx-chart>
+      </mat-card>
+    </div>
+    <div class="col" *ngIf="ccy2DiscountingPricingSensi">
+      <mat-card>
+        <apx-chart
+          [series]="ccy2DiscountingPricingSensi.series"
+          [chart]="ccy2DiscountingPricingSensi.chart"
+          [plotOptions]="ccy2DiscountingPricingSensi.plotOptions"
+          [noData]="ccy2DiscountingPricingSensi.noData"
+          [stroke]="ccy2DiscountingPricingSensi.stroke"
+          [title]="ccy2DiscountingPricingSensi.title"
+          [xaxis]="ccy2DiscountingPricingSensi.xaxis"
+          [yaxis]="ccy2DiscountingPricingSensi.yaxis"
+          [title]="ccy2DiscountingPricingSensi.title"
+          [dataLabels]="ccy2DiscountingPricingSensi.dataLabels"
+        ></apx-chart>
+      </mat-card>
+    </div>
+  </div>
 
 </div>
