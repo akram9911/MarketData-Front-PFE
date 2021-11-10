@@ -9,6 +9,7 @@ import { SidebarComponent } from "./sidebar/sidebar.component";
 import { SwapPricerComponent } from "./pricers/swap/swap-pricer.component";
 import { CCSPricerComponent } from "./pricers/ccs/ccs.component";
 import { FxForwardPricerComponent } from "./pricers/fx-forward/fx-forward.component";
+import { PnlFxForwardComponent } from "./pnl/fx-forward/pnl-fx-forward.component";
 
 const routes: Routes = [
   {
@@ -70,6 +71,10 @@ const routes: Routes = [
       {
         path: "equity",
         component: PnlEquityComponent,
+      },
+      {
+        path: "fx-forward",
+        component: PnlFxForwardComponent,
       },
       {
         path: "",
