@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { ApiService } from "src/app/core/services/api.service";
-import { SwapDeal } from "../models/swap.model";
+import { SwapDeal, SwapDealDto } from "../models/swap.model";
 import { environment } from "src/environments/environment";
 import { HttpClient, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
@@ -55,6 +55,10 @@ export class SwapDealService extends ApiService<SwapDeal> {
     return super.get(
       Routes.api_swapDeal_prefix + Routes.api_Kplus_suffix + KplusId
     );
+  }
+
+  public Update(id: number, model: SwapDealDto): Observable<SwapDeal> {
+    return this.put(Routes.api_swapDeal_prefix + id, model);
   }
 
   public Download(obj: any, filename: string) {

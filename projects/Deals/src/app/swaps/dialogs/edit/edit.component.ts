@@ -1,7 +1,11 @@
-import { Component, Inject, OnInit } from "@angular/core";
+import { AfterContentChecked, Component, Inject, OnInit } from "@angular/core";
 import { FormArray, FormBuilder, FormGroup } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
 import {
   BasicFactoryService,
   BasicTypes,
@@ -13,7 +17,7 @@ import {
   UserService,
 } from "../../../common/basic.service";
 import { IamDealDto } from "../../../interbank/models/iamDeal.model";
-import { SwapLeg } from "../../models/swap.model";
+import { SwapDeal, SwapDealDto, SwapLeg } from "../../models/swap.model";
 import { SwapLegService } from "../../services/swap-leg.service";
 import { SwapScheduleService } from "../../services/swap-schedule.service";
 import { SwapDealService } from "../../services/swap.service";
@@ -27,7 +31,9 @@ export class EditComponent implements OnInit {
   editForm: FormGroup;
   basicListsMap: Map<number, BasicModel[]>;
   BasicTypes = BasicTypes;
+  swap: SwapDeal;
 
+  isLoading = true;
   errors;
 
   constructor(
@@ -99,6 +105,7 @@ export class EditComponent implements OnInit {
   patchForm(): void {
     this.swapDealService.GetById(this.data.element.ID).subscribe(
       (res) => {
+        this.swap = res;
         //Patch main swap deal form value
         this.editForm.controls["Swap"].patchValue({
           KPLUSDealId: res.KPLUSDealId,
@@ -111,9 +118,7 @@ export class EditComponent implements OnInit {
           LiquidationDate: res.LiquidationDate,
           LastModification: res.LastModification,
         });
-        res.SwapLegs.map((leg) => {
-          this.addSwapLeg(leg);
-        });
+        this.FillSwapLegs();
       },
       (err) => {
         this.errors = err;
@@ -121,11 +126,19 @@ export class EditComponent implements OnInit {
     );
   }
 
+  FillSwapLegs(): void {
+    this.swap.SwapLegs.map((leg) => {
+      this.addSwapLeg(leg);
+    });
+    this.isLoading = false;
+  }
+
   get swapLegs(): FormArray {
     return this.editForm.controls["SwapLegs"] as FormArray;
   }
   addSwapLeg(swapLeg: SwapLeg): void {
     let legFormGroup = this.fb.group({
+      ID: [swapLeg.ID],
       Indexation: [swapLeg.Indexation || null, [ServerValidation]],
       AdditiveMargin: [swapLeg.AdditiveMargin || null, [ServerValidation]],
       MultiplyMargin: [swapLeg.MultiplyMargin || null, [ServerValidation]],
@@ -192,7 +205,7 @@ export class EditComponent implements OnInit {
   }
   addSwapSchedule(swapSchedule): FormGroup {
     return this.fb.group({
-      ID : [swapSchedule.ID || null , [ServerValidation]],
+      ID: [swapSchedule.ID || null, [ServerValidation]],
       EndDate: [swapSchedule.EndDate || null, [ServerValidation]],
       CashFlowType: [swapSchedule.CashFlowType || null, [ServerValidation]],
       PeriodType: [swapSchedule.PeriodType || null, [ServerValidation]],
@@ -218,5 +231,27 @@ export class EditComponent implements OnInit {
     });
   }
 
-  submit(): void {}
+  submit(): void {
+    this.swapDealService
+      .Update(this.swap.ID, this.editForm.value.Swap as SwapDealDto)
+      .subscribe(
+        (res) => {
+          if(this.swapLegs.length > 0 ) {
+            this.swapLegs.value.map((leg) => {
+              this.swapLegService.Update(leg.ID, leg).subscribe((legRes) => {
+                this.dialogRef.close({
+                  status: DialogResponseStatus.Success,
+                } as DialogResponse);
+              });
+            });
+          }
+          this.dialogRef.close({
+            status: DialogResponseStatus.Success,
+          } as DialogResponse);
+        },
+        (err) => {
+          this.errors = err;
+        }
+      );
+  }
 }
