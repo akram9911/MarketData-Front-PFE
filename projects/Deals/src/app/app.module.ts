@@ -38,6 +38,7 @@ import { EditComponent as FxSpotEditComponent } from './fxspots/dialogs/edit/edi
 import { EditComponent as IamDealEditComponent } from './interbank/dialogs/edit/edit.component';
 import { EditComponent as RepoDealEditComponent } from './repos/dialogs/edit/edit.component';
 import { EditComponent as SwapDealEditComponent } from './swaps/dialogs/edit/edit.component';
+import { CurveConfigurationComponent } from './curve-configuration/curve-configuration.component';
 
 @NgModule({
   declarations: [
@@ -70,7 +71,8 @@ import { EditComponent as SwapDealEditComponent } from './swaps/dialogs/edit/edi
     FxSpotEditComponent,
     IamDealEditComponent,
     RepoDealEditComponent,
-    SwapDealEditComponent
+    SwapDealEditComponent,
+    CurveConfigurationComponent
   ],
   imports: [BrowserModule, AppRoutingModule, CoreModule ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

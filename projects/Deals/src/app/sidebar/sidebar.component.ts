@@ -257,38 +257,62 @@ export class SidebarComponent {
       areas: null,
     },
     {
-      name: "Mock Data",
-      route: "deals/seed",
+      name: "Administration",
+      route: "",
       icon: "file_copy",
-      children: [],
+      children: [
+        {
+          name: "Mock Data",
+          route: "deals/seed",
+          icon: "file_copy",
+          children: [],
+          active: false,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.DEALS_PROJECT_NAME,
+          areas: ["seed", "seedexport"],
+        },
+        {
+          name: "Jobs Management",
+          route: "deals/jobs",
+          icon: "attach_money",
+          children: [],
+          active: false,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.DEALS_PROJECT_NAME,
+          areas: ["config"],
+        },
+        {
+          name: "Curve Configuration",
+          route: "deals/curve-configuration",
+          icon: "attach_money",
+          children: [],
+          active: false,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.DEALS_PROJECT_NAME,
+          areas: ["config"],
+        },
+        {
+          name: "Labels Configuration",
+          route: "deals/label-config",
+          icon: "attach_money",
+          children: [],
+          active: false,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.DEALS_PROJECT_NAME,
+          areas: ["config"],
+        },
+      ],
       active: false,
       sidebar: this.sidebar,
       ext: false,
       project: CONSTS.DEALS_PROJECT_NAME,
-      areas: ["seed", "seedexport"],
+      areas: [],
     },
-    {
-      name: "Jobs Management",
-      route: "deals/jobs",
-      icon: "attach_money",
-      children: [],
-      active: false,
-      sidebar: this.sidebar,
-      ext: false,
-      project: CONSTS.DEALS_PROJECT_NAME,
-      areas: ["config"],
-    },
-    {
-      name: "Labels Configuration",
-      route: "deals/label-config",
-      icon: "attach_money",
-      children: [],
-      active: false,
-      sidebar: this.sidebar,
-      ext: false,
-      project: CONSTS.DEALS_PROJECT_NAME,
-      areas: ["config"],
-    },
+
     {
       name: "FAQ",
       route: "deals/help",
@@ -305,6 +329,7 @@ export class SidebarComponent {
     private claimVerifier: ClaimVerifier,
     private authService: AuthenticationService
   ) {}
+
   ngOnInit(): void {
     this.authService.currentUser.subscribe(
       (user) => {
@@ -320,6 +345,11 @@ export class SidebarComponent {
   verifyMenus(claims): void {
     this.TREE_DATA.forEach((menu) => {
       menu.active = this.claimVerifier.Verifiy([menu.project], claims);
+      if(menu.children.length > 0 ){
+        menu.children.map(x => {
+          x.active = this.claimVerifier.VerifiyWithArea(menu.project , x.areas, claims)
+        })
+      }
     });
   }
 }
