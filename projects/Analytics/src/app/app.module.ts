@@ -27,6 +27,7 @@ import { CcsPriceDetailsComponent } from './pricers/ccs/dialogs/ccs-price-detail
 import { FxForwardPricerComponent } from './pricers/fx-forward/fx-forward.component';
 import { FxForwardPriceDetailsComponent } from './pricers/fx-forward/dialogs/fx-forward-price-details/fx-forward-price-details.component';
 import { PnlFxForwardComponent } from './pnl/fx-forward/pnl-fx-forward.component';
+import { PnlFxSpotComponent } from './pnl/fx-spot/pnl-fx-spot.component';
 
 @NgModule({
   declarations: [
@@ -46,6 +47,7 @@ import { PnlFxForwardComponent } from './pnl/fx-forward/pnl-fx-forward.component
     FxForwardPricerComponent,
     FxForwardPriceDetailsComponent,
     PnlFxForwardComponent,
+    PnlFxSpotComponent,
   ],
   imports: [
     BrowserModule,

@@ -5,10 +5,8 @@ import { of } from 'rxjs';
   selector: 'app-curve-configuration',
   templateUrl: './curve-configuration.component.html',
   styleUrls: ['./curve-configuration.component.scss'],
-  encapsulation : ViewEncapsulation.None
 })
 export class CurveConfigurationComponent implements OnInit {
-  count$ = of(NaN);
   constructor() { }
 
   ngOnInit(): void {

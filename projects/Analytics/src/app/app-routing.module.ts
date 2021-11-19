@@ -10,6 +10,7 @@ import { SwapPricerComponent } from "./pricers/swap/swap-pricer.component";
 import { CCSPricerComponent } from "./pricers/ccs/ccs.component";
 import { FxForwardPricerComponent } from "./pricers/fx-forward/fx-forward.component";
 import { PnlFxForwardComponent } from "./pnl/fx-forward/pnl-fx-forward.component";
+import { PnlFxSpotComponent } from "./pnl/fx-spot/pnl-fx-spot.component";
 
 const routes: Routes = [
   {
@@ -75,6 +76,10 @@ const routes: Routes = [
       {
         path: "fx-forward",
         component: PnlFxForwardComponent,
+      },
+      {
+        path: "fx-spot",
+        component: PnlFxSpotComponent,
       },
       {
         path: "",
