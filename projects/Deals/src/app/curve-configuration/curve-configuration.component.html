@@ -1,0 +1,129 @@
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoading"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>Deals Curve Type Configuration</h3>
+    <span class="spacer"></span>
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <div class="actions-banner">
+  </div>
+
+  <div class="mat-elevation-z8 table-area">
+   <mat-tab-group>
+     <mat-tab label="Swaps">
+      <mat-table
+      mat-table
+      [dataSource]="swaps"
+      class="ptf_table_hover"
+      matSort
+    >
+
+
+      <ng-container matColumnDef="SwapKplusId">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Swap Deal KPlusId
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element?.SwapDeal.KPLUSDealId }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="Curve">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Curve
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+
+          <mat-chip-list>
+            <mat-chip> {{ curves[element.Curve] }}</mat-chip>
+          </mat-chip-list>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="Leg">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Leg
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+
+
+          <mat-chip-list>
+            <mat-chip>{{ legs[element.Leg] }} </mat-chip>
+          </mat-chip-list>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="Currency">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Currency
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.Currency.ShortName }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Tenor">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Tenor
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+
+          <mat-chip-list>
+            <mat-chip>{{ tenors[element.Tenor]  }} </mat-chip>
+          </mat-chip-list>
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="CurveType">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Curve Type
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          <mat-chip-list>
+            <mat-chip>{{ curveTypes[element.CurveType] }} </mat-chip>
+          </mat-chip-list>
+
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Name">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Name
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.Name }}
+
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Operations">
+        <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <div class="desktop-operations">
+            <button
+              matTooltip="validate"
+              (click)="Validate(element)"
+              mat-icon-button
+            >
+              <mat-icon>done</mat-icon>
+            </button>
+          </div>
+
+
+        </mat-cell>
+      </ng-container>
+      <mat-header-row *matHeaderRowDef="swapsDisplayCols"></mat-header-row>
+
+      <mat-row
+        *matRowDef="let row; columns: swapsDisplayCols"
+        class="hover-element-row"
+      >
+      </mat-row>
+    </mat-table>
+     </mat-tab>
+
+     <mat-tab label="Bonds"></mat-tab>
+   </mat-tab-group>
+  </div>
+</div>

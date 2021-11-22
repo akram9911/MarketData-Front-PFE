@@ -39,6 +39,7 @@ import { EditComponent as IamDealEditComponent } from './interbank/dialogs/edit/
 import { EditComponent as RepoDealEditComponent } from './repos/dialogs/edit/edit.component';
 import { EditComponent as SwapDealEditComponent } from './swaps/dialogs/edit/edit.component';
 import { CurveConfigurationComponent } from './curve-configuration/curve-configuration.component';
+import { ValidateComponent } from './curve-configuration/dialogs/validate/validate.component';
 
 @NgModule({
   declarations: [
@@ -72,7 +73,8 @@ import { CurveConfigurationComponent } from './curve-configuration/curve-configu
     IamDealEditComponent,
     RepoDealEditComponent,
     SwapDealEditComponent,
-    CurveConfigurationComponent
+    CurveConfigurationComponent,
+    ValidateComponent
   ],
   imports: [BrowserModule, AppRoutingModule, CoreModule ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
