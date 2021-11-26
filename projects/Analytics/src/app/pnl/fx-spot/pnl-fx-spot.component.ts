@@ -140,9 +140,11 @@ export class PnlFxSpotComponent extends TerminateComponent implements OnInit {
   resetFolders() {
     this.searchFolderControl.patchValue("");
   }
+
   resetUsers() {
     this.searchUserControl.patchValue("");
   }
+
   resetCounterparties() {
     this.searchCounterpartyControl.patchValue("");
   }
