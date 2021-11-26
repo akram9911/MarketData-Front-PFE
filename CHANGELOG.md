@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.2.0](https://dev.azure.com/platformwize/Platform.PSW/_git/Platform.PSW/compare/v3.1.10...v3.2.0) (2021-11-26)
+
+
+### Features
+
+* **pricers:** add charts and kpis to bond price details ([026dd48](https://dev.azure.com/platformwize/Platform.PSW/_git/Platform.PSW/commit/026dd48baf4decd2dae4b32c77f9848d612f1a16))
+* **pricing:** fix refresh view after sidenav toggle ([46b0244](https://dev.azure.com/platformwize/Platform.PSW/_git/Platform.PSW/commit/46b024461ff41f323bb5d04c67ef535d8d5fd9f2))
+
+
+### Bug Fixes
+
+* **pnl:** fix bond details error ([42ae0cc](https://dev.azure.com/platformwize/Platform.PSW/_git/Platform.PSW/commit/42ae0cc2fc6acc6dde88b92aa391096a8882c9dd))
+
 ### [3.1.10](https://dev.azure.com///compare/v3.1.9...v3.1.10) (2021-03-26)
 
 ### [3.1.9](https://dev.azure.com///compare/v3.1.8...v3.1.9) (2021-03-26)
