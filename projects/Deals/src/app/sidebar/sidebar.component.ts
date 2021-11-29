@@ -283,7 +283,7 @@ export class SidebarComponent {
           project: CONSTS.DEALS_PROJECT_NAME,
           areas: ["config"],
         },
-        {
+        /* {
           name: "Curve Configuration",
           route: "deals/curve-configuration",
           icon: "attach_money",
@@ -293,7 +293,7 @@ export class SidebarComponent {
           ext: false,
           project: CONSTS.DEALS_PROJECT_NAME,
           areas: ["config"],
-        },
+        }, */
         {
           name: "Labels Configuration",
           route: "deals/label-config",
