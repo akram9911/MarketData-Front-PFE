@@ -1,1 +1,73 @@
-<app-psw-upload [extensions]="['pdf']" (filesUploaded)="uploadedfiles($event)"></app-psw-upload>
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    *ngIf="isLoading"
+    color="primary"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>Import Curves</h3>
+    <span class="spacer"></span>
+  </mat-toolbar>
+  <div class="head-banner"></div>
+
+  <div class="actions-banner"></div>
+  <mat-card class="table-area">
+    <mat-card-title>
+      <h6>Select XLS/XLSX/CSV Files to import</h6>
+    </mat-card-title>
+    <div class="row">
+      <div class="col">
+        <mat-form-field appearance="outline">
+          <mat-select [(ngModel)]="criteria.Curve">
+            <mat-option value="BAM">Bam Curve</mat-option>
+            <mat-option value="TMP">TMP</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-10">
+        <mat-form-field appearance="outline">
+          <input
+            matInput
+            [matDatepicker]="TradeDate"
+            (focus)="TradeDate.open()"
+            placeholder="Trade Date"
+            [(ngModel)]="criteria.TradeDate"
+            [disabled]="criteria.Curve == 'TMP'"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="TradeDate"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #TradeDate></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="col-2 checkbox-col">
+        <mat-checkbox [(ngModel)]="criteria.ForceUpdate" color="primary"
+          >Force Update</mat-checkbox
+        >
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <app-psw-upload
+          [extensions]="['csv']"
+          [multiple]="false"
+          (filesUploaded)="uploadedfiles($event)"
+        ></app-psw-upload>
+      </div>
+    </div>
+
+    <mat-action-row>
+      <button
+        mat-raised-button
+        (click)="submit()"
+        align="right"
+        color="primary"
+      >
+        <mat-icon>cloud_upload</mat-icon> Import
+      </button>
+    </mat-action-row>
+  </mat-card>
+</div>

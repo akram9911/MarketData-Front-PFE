@@ -1,10 +1,10 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { MatSnackBar } from "@angular/material/snack-bar";
 
 @Component({
-  selector: 'app-psw-upload',
-  templateUrl: './psw-upload.component.html',
-  styleUrls: ['./psw-upload.component.scss']
+  selector: "app-psw-upload",
+  templateUrl: "./psw-upload.component.html",
+  styleUrls: ["./psw-upload.component.scss"],
 })
 export class PswUploadComponent implements OnInit {
   progressRate: number = 0;
@@ -15,13 +15,13 @@ export class PswUploadComponent implements OnInit {
   files: any[] = [];
   uploadLoading = false;
 
-  @Input() extensions = []
-  @Output() filesUploaded = new EventEmitter()
+  @Input() extensions = [];
+  @Input() multiple = false;
+  @Output() filesUploaded = new EventEmitter();
 
-  constructor(private snackbar : MatSnackBar) { }
+  constructor(private snackbar: MatSnackBar) {}
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   onFileDropped($event) {
     this.prepareFilesList($event);
@@ -40,7 +40,7 @@ export class PswUploadComponent implements OnInit {
    */
   deleteFile(index: number) {
     this.files.splice(index, 1);
-    this.filesUploaded.emit(this.files)
+    this.filesUploaded.emit(this.files);
   }
 
   /**
@@ -73,15 +73,31 @@ export class PswUploadComponent implements OnInit {
         let fileExtension = this.getFileExtension(item.name);
         item.progress = 0;
         let existingFile = this.files.filter((f) => f.name === item.name)[0];
+        if (!this.multiple && this.files.length >= 1) {
+          this.snackbar.open("You can't upload more than 1 file!", " OK", {
+            duration: 2000,
+          });
+          return;
+        }
         if (existingFile) {
           this.snackbar.open("Existing File", " OK", { duration: 2000 });
-        } else if (item.size > 5242880) {
+          return;
+        }
+        if (item.size > 5242880) {
           this.snackbar.open("Size Overflow", " OK", { duration: 2000 });
-        } else if (this.extensions.includes(fileExtension)) {
+          return;
+        }
+        if (this.extensions.includes(fileExtension)) {
           this.files.push(item);
-          this.filesUploaded.emit(this.files)
+          this.filesUploaded.emit(this.files);
+          return;
         } else {
-          this.snackbar.open("Error Type", " OK", { duration: 2000 });
+          this.snackbar.open(
+            "Please select a file with the following extensions : " +
+              this.extensions.join(";"),
+            " OK",
+            { duration: 2000 }
+          );
         }
       }
       this.uploadFilesSimulator(0);
@@ -107,5 +123,4 @@ export class PswUploadComponent implements OnInit {
     const i = Math.floor(Math.log(bytes) / Math.log(k));
     return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + " " + sizes[i];
   }
-
 }
