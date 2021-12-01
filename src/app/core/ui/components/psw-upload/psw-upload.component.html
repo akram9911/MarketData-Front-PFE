@@ -1,0 +1,35 @@
+<div class="container" appDnd (fileDropped)="onFileDropped($event)">
+  <input
+    type="file"
+    #File
+    id="File"
+    (change)="fileBrowseHandler($event.target.files)"
+  />
+
+  <h3>Drag and drop file here</h3>
+  <h3>or</h3>
+  <label style="background-color: #8bb937" for="File"
+    >Browse for file</label
+  >
+</div>
+<div class="files-list">
+  <div class="row" *ngFor="let file of files; let i = index">
+    <div class="col-12">
+      <div class="single-file" >
+        <div class="info">
+          <h4 class="name">
+            {{ file?.name }}
+          </h4>
+          <p class="size">
+            {{ formatBytes(file?.size, 0) }}
+          </p>
+          <app-progress [progress]="file?.progress"></app-progress>
+        </div>
+        <div class="delete" (click)="deleteFile(i)">
+          <mat-icon>clear</mat-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

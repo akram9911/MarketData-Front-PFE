@@ -31,6 +31,7 @@ import { TechnicalErrorComponent } from "./errors/pages/technical-error/technica
 import { AuditComponent } from "./ui/components/crud/audit/audit.component";
 import { ApexModule } from "../modules/apex/apex.module";
 import { NotFoundComponent } from "./errors/pages/not-found/not-found.component";
+import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.component';
 
 
 /**
@@ -61,6 +62,7 @@ import { NotFoundComponent } from "./errors/pages/not-found/not-found.component"
     EditComponent,
     TechnicalErrorComponent,
     AuditComponent,
+    PswUploadComponent,
   ],
   imports: [
     BrowserModule,
@@ -86,6 +88,7 @@ import { NotFoundComponent } from "./errors/pages/not-found/not-found.component"
     PswFaqComponent,
     ProgressComponent,
     AuditComponent,
+    PswUploadComponent,
 
     //Modules
     FormsModule,

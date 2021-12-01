@@ -25,6 +25,7 @@ import { environment } from "src/environments/environment";
 import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
 import { AuditLabelsResolver } from "src/app/core/resolvers/audit-resolver.resolver";
 import { CONSTS } from "src/environments/environment.consts";
+import { ImportCurveComponent } from "./import-curve/import-curve.component";
 
 const routes: Routes = [
   {
@@ -368,6 +369,25 @@ const routes: Routes = [
       {
         path: "",
         component: LabelConfigComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+  },
+  {
+    path: "market-data/import-curve",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: {
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: ["config"],
+    },
+    children: [
+      {
+        path: "",
+        component: ImportCurveComponent,
       },
       {
         path: "",
