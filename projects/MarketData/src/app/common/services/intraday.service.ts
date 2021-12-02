@@ -231,4 +231,25 @@ export class IntradayService extends ApiService<IntraDay> {
   public GetById(id: number): Observable<IntraDay> {
     return super.get(Routes.api_intradays_prefix + id + "/2");
   }
+
+  //Import csv file from bkam website
+  UploadTMPBkamCurve(model: any, files): Observable<any> {
+    const formData: FormData = new FormData();
+    for (let i = 0; i < files.length; i++) {
+      formData.append(i.toString(), files[i], files[i].name);
+    }
+    return super.uploadFiles(
+      `${
+        Routes.api_intradays_prefix
+      }Upload/TmpBkam?tradeDate=${this.datePipe.transform(
+        model.TradeDate,
+        this._shortDateFormat
+      )}&forceUpdate=${model.ForceUpdate}`,
+      formData,
+      {
+        reportProgress: true,
+        observe: "events",
+      }
+    );
+  }
 }

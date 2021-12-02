@@ -88,6 +88,7 @@ export class PswUploadComponent implements OnInit {
           return;
         }
         if (this.extensions.includes(fileExtension)) {
+          this.uploadFilesSimulator(0);
           this.files.push(item);
           this.filesUploaded.emit(this.files);
           return;
@@ -100,7 +101,6 @@ export class PswUploadComponent implements OnInit {
           );
         }
       }
-      this.uploadFilesSimulator(0);
     }
   }
 
