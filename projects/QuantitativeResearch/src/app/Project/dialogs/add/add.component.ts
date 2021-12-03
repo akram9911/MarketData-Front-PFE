@@ -11,7 +11,7 @@ import { ProjectService } from "../../../category/services/project.service";
   styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-  //the new model to be added
+  // the new model to be added
   d: ProjectType = null;
   projects: Project[] = [];
 

@@ -25,7 +25,7 @@ import { ActivatedRoute } from "@angular/router";
   styleUrls: ["./users.component.scss"],
 })
 export class UsersComponent extends PswCRUDComponent {
-  IssuperAdmin: boolean = false;
+  IssuperAdmin = false;
 
   constructor(
     private _uService: UserService,
@@ -92,7 +92,7 @@ export class UsersComponent extends PswCRUDComponent {
   Details(element: User) {
     const dialogRef = this.dialog.open(DetailsComponent, {
       data: {
-        element: element,
+        element,
         columns: this.displayedColumns,
       },
       width: "40%",
@@ -108,7 +108,7 @@ export class UsersComponent extends PswCRUDComponent {
   Audit(element: User) {
     const dialogRef = this.dialog.open(AuditComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "80%",
     });
@@ -124,7 +124,7 @@ export class UsersComponent extends PswCRUDComponent {
   Edit(element: User) {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
-        element: element,
+        element,
         columns: this.displayedColumns,
       },
       autoFocus: false,
@@ -141,7 +141,7 @@ export class UsersComponent extends PswCRUDComponent {
   Delete(element: User) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element,
+        element,
       },
       autoFocus: false,
       width: "40%",

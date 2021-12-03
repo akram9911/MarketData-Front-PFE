@@ -22,7 +22,7 @@ import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.c
   styleUrls: ["./role.component.scss"],
 })
 export class RoleComponent extends PswCRUDComponent {
-  IssuperAdmin: boolean = false;
+  IssuperAdmin = false;
 
   constructor(
     private _roleService: RoleService,
@@ -80,7 +80,7 @@ export class RoleComponent extends PswCRUDComponent {
   Edit(element: Role) {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
-        element: element,
+        element,
         columns: this.displayedColumns,
       },
       autoFocus: false,
@@ -99,7 +99,7 @@ export class RoleComponent extends PswCRUDComponent {
   Delete(element: Role) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element,
+        element,
       },
       autoFocus: false,
       width: "40%",

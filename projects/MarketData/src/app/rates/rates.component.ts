@@ -44,7 +44,7 @@ export class RatesComponent extends PswCRUDComponent {
   rics: any[] = [];
   fixings: Fixing[] = [];
 
-  //search
+  // search
   criteria: CurveSearchCriteria;
 
   snapTimeValues = SNAP_TIME_VALUES;
@@ -59,7 +59,7 @@ export class RatesComponent extends PswCRUDComponent {
 
   tableExpanded = false;
 
-  //Apex charts
+  // Apex charts
   public chartOptions: Partial<ApexChartOptions>;
 
   constructor(
@@ -159,7 +159,7 @@ export class RatesComponent extends PswCRUDComponent {
         },
         y: {
           title: {
-            formatter: function () {
+            formatter() {
               return "";
             },
           },
@@ -229,7 +229,7 @@ export class RatesComponent extends PswCRUDComponent {
    * init search form lists
    */
   fillLists() {
-    //depth issues
+    // depth issues
     if (this.selectedCurve == InternalCurveType.Fixing) {
       this._fixingService.GetAll().subscribe(
         (res) => {
@@ -279,7 +279,7 @@ export class RatesComponent extends PswCRUDComponent {
     this.criteria = this.transformCriteria();
     this.criteria.pageNo = this.pageIndex();
     this.criteria.pageSize = this.pageSize;
-    //Cancel inactive criteria interface
+    // Cancel inactive criteria interface
     if (this.selectedCurve != InternalCurveType.MoroccanBondCurve) {
       this.criteria.toggleCriteria(!this.snapInterval);
     }
@@ -350,7 +350,7 @@ export class RatesComponent extends PswCRUDComponent {
    * @returns CurveSearchCriteria
    */
   transformCriteria(): CurveSearchCriteria {
-    let formValue = { ...this.searchForm.value };
+    const formValue = { ...this.searchForm.value };
     if (this.selectedCurve === InternalCurveType.Fixing) {
       formValue.ChainRic = Array.isArray(this.searchRicControl.value.Ric)
         ? this.searchRicControl.value.Ric
@@ -523,7 +523,7 @@ export class RatesComponent extends PswCRUDComponent {
                 }
               );
           } else {
-            //error
+            // error
           }
         } else {
           this._rateExportService
@@ -553,7 +553,7 @@ export class RatesComponent extends PswCRUDComponent {
   Details(element: Curve) {
     super.Dialog(
       {
-        element: element,
+        element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
         moroccanCurve:
           this.selectedCurve == InternalCurveType.MoroccanBondCurve

@@ -21,7 +21,7 @@ import { takeUntil } from "rxjs/operators";
   styleUrls: ["./details.component.scss"],
 })
 export class DetailsComponent extends TerminateComponent implements OnInit {
-  //Enums Maps
+  // Enums Maps
   referenceDateMap = ReferenceDateMap;
   couponMethodMap = CouponMethodMap;
   irregularCouponMap = IrregularCouponMap;

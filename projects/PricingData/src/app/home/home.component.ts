@@ -70,7 +70,7 @@ export class HomeComponent implements OnInit {
 
   rateData: any[] = [];
   discountFactorData: any[] = [];
-  SeriesDisabled: boolean = true;
+  SeriesDisabled = true;
 
   public FundingCurveChartOptions: Partial<ApexChartOptions>;
   public FxForwardChartOptions: Partial<ApexChartOptions>;
@@ -114,7 +114,7 @@ export class HomeComponent implements OnInit {
           enabled: true,
         },
         labels: {
-          formatter: function (value: number) {
+          formatter(value: number) {
             return value.toFixed(2);
           },
         },
@@ -132,7 +132,7 @@ export class HomeComponent implements OnInit {
       },
       dataLabels: {
         enabled: true,
-        formatter: function (value: number) {
+        formatter(value: number) {
           return value.toFixed(2);
         },
       },
@@ -162,14 +162,14 @@ export class HomeComponent implements OnInit {
         },
         tickAmount: 8,
         labels: {
-          formatter: function (value: number) {
+          formatter(value: number) {
             return value.toFixed(2);
           },
         },
       },
       dataLabels: {
         enabled: true,
-        formatter: function (value: number) {
+        formatter(value: number) {
           return value.toFixed(2);
         },
       },
@@ -186,12 +186,12 @@ export class HomeComponent implements OnInit {
     this.loadingFunding = true;
     switch (this.currency) {
       case "MAD":
-        //MAD Data
+        // MAD Data
         this.SeriesDisabled = true;
         this._fcServiceMAD.GetPagedList(1, 1).subscribe(
           (data) => {
             this.fundingCurveTradeDate = data.body[0].TradeDate;
-            let criteria = new FundingCurveSearchCriteria();
+            const criteria = new FundingCurveSearchCriteria();
             criteria.tradeDateStart = this.fundingCurveTradeDate;
             criteria.tradeDateEnd = this.fundingCurveTradeDate;
             this._fcServiceMAD.Search(criteria).subscribe((res) => {
@@ -218,12 +218,12 @@ export class HomeComponent implements OnInit {
         );
         break;
       case "EUR":
-        //EUR Data
+        // EUR Data
         this.SeriesDisabled = false;
         this._fcServiceEUR.GetPagedList(1, 1).subscribe(
           (data) => {
             this.fundingCurveTradeDate = data.body[0].TradeDate;
-            let criteria = new FundingCurveSearchCriteria();
+            const criteria = new FundingCurveSearchCriteria();
             criteria.tradeDateStart = criteria.tradeDateEnd =
               this.fundingCurveTradeDate;
             this._fcServiceEUR.Search(criteria).subscribe((res) => {
@@ -258,11 +258,11 @@ export class HomeComponent implements OnInit {
         break;
       case "USD":
         this.SeriesDisabled = false;
-        //USD Data
+        // USD Data
         this._fcServiceUSD.GetPagedList(1, 1).subscribe(
           (data) => {
             this.fundingCurveTradeDate = data.body[0].TradeDate;
-            let criteria = new FundingCurveSearchCriteria();
+            const criteria = new FundingCurveSearchCriteria();
             criteria.tradeDateStart = criteria.tradeDateEnd =
               this.fundingCurveTradeDate;
             this._fcServiceUSD.Search(criteria).subscribe((res) => {
@@ -306,7 +306,7 @@ export class HomeComponent implements OnInit {
       .subscribe(
         (data) => {
           this.fxForwardTradedate = data.body[0].TradeDate;
-          let searchCriteria = new FxForwardSearchCriteria();
+          const searchCriteria = new FxForwardSearchCriteria();
           searchCriteria.ccy1 = this.currencyCombo.CC1;
           searchCriteria.ccy2 = this.currencyCombo.CC2;
           searchCriteria.tradeDateStart = SHORTDATE(this.fxForwardTradedate);

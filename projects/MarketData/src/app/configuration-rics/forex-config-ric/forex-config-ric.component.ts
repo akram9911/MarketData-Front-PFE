@@ -107,7 +107,7 @@ export class ForexConfigRicComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "60%"
@@ -128,7 +128,7 @@ export class ForexConfigRicComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "60%"
@@ -148,7 +148,7 @@ export class ForexConfigRicComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -171,7 +171,7 @@ export class ForexConfigRicComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "90%"

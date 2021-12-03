@@ -12,20 +12,20 @@ export class ExportDialogConfig {
 export class Field {
   Label: string;
   FieldName: string;
-  IsChecked: boolean = false;
+  IsChecked = false;
 }
 
 export class FieldGroup {
   Label: string;
   GroupName: string;
   SubGroups: FieldSubGroup[] = [];
-  LastCheckedState: boolean = false;
+  LastCheckedState = false;
 }
 
 export class FieldSubGroup {
   Label: string;
   Fields: Field[] = [];
-  LastCheckedState: boolean = false;
+  LastCheckedState = false;
 }
 
 export const FIELDSNAMELIST_SUFFIX = "FieldsNameList";
@@ -71,8 +71,8 @@ export class ExportDialogComponent implements OnInit {
   submit() {
     this.dialogRef.close(
       this.Config.FieldGroups.map((x) => {
-        let obj = {};
-        let arr = x.SubGroups.map((grp) => {
+        const obj = {};
+        const arr = x.SubGroups.map((grp) => {
           return grp.Fields.filter((x) => x.IsChecked).map((x) => x.FieldName);
         });
         obj[x.GroupName] = [].concat(...arr);

@@ -82,7 +82,7 @@ export class JobsComponent extends PswCRUDComponent {
   History(element: DealsJob) {
     super.Dialog(
       {
-        element: element,
+        element,
       },
       HistoryComponent,
       (result) => {},

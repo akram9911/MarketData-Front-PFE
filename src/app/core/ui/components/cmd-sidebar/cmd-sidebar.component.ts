@@ -9,9 +9,9 @@ import { Router } from "@angular/router";
 })
 export class CMDSidebarComponent implements OnInit {
   @Input() dataSource: MenuNode[] = [];
-  @Input() title: string = "";
-  @Input() backButton: boolean = true;
-  @Input() fa: boolean = false;
+  @Input() title = "";
+  @Input() backButton = true;
+  @Input() fa = false;
 
   constructor(private router: Router) {}
 

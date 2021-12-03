@@ -16,8 +16,8 @@ export class EditComponent implements OnInit {
 
   editForm: FormGroup;
   basicListsMap: Map<number, BasicModel[]>;
-  BasicTypes = BasicTypes
-  errors
+  BasicTypes = BasicTypes;
+  errors;
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
@@ -122,20 +122,20 @@ export class EditComponent implements OnInit {
     });
   }
 
-  onNoClick() : void {
+  onNoClick(): void {
     this.dialogRef.close();
   }
 
 
 
   submit(): void {
-    let iamDeal = this.editForm.value
-    iamDeal.LastModification = new Date()
+    const iamDeal = this.editForm.value;
+    iamDeal.LastModification = new Date();
     this.iamDealService.Edit(iamDeal, this.data.element.ID).subscribe(res => {
-      this.dialogRef.close({ status : DialogResponseStatus.Success} as DialogResponse)
+      this.dialogRef.close({ status : DialogResponseStatus.Success} as DialogResponse);
     }, err => {
-      this.errors = err
-    })
+      this.errors = err;
+    });
   }
 
 }

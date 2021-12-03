@@ -9,7 +9,7 @@ import { ProjectService } from "../../services/project.service";
   styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-  //the new model to be added
+  // the new model to be added
   d: Project = null;
 
   constructor(

@@ -45,7 +45,7 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
   styleUrls: ["./corporate-action.component.scss"],
 })
 export class CorporateActionComponent extends PswCRUDComponent {
-  //Search
+  // Search
   searchCriteria: CorporateActionSearchCriteria;
   currencies: Currency[] = [];
   swiftCodes: SwiftCode[] = [];
@@ -212,7 +212,7 @@ export class CorporateActionComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "90%"
@@ -233,7 +233,7 @@ export class CorporateActionComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "80%"
@@ -257,7 +257,7 @@ export class CorporateActionComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -277,7 +277,7 @@ export class CorporateActionComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "80%"
@@ -304,7 +304,7 @@ export class CorporateActionComponent extends PswCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.transformCriteria(), ...result);
+        const model = Object.assign({}, this.transformCriteria(), ...result);
         this._ostService.Download(model, "CorporateActions.xlsx").subscribe(
           (response) => {
             this.downloadLoading = false;

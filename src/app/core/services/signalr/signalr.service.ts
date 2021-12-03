@@ -21,7 +21,7 @@ export class SignalrService {
       .start()
       .then(() => console.log("Connection started"))
       .catch((err) => console.log("Error while starting connection: " + err));
-  };
+  }
 
   public startNotificationListener = () => {
     this.hubConnection.on("notification", (data) => {
@@ -31,7 +31,7 @@ export class SignalrService {
         verticalPosition: "top",
       });
     });
-  };
+  }
 
   public sendNotificationBroadcast(msg: string) {
     this.hubConnection.invoke("SendNotification", msg).catch((err) => {

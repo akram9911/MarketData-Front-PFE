@@ -2,7 +2,7 @@ import { MinifyPipe } from "./minify.pipe";
 
 describe("MinifyPipe", () => {
   it("should minify a long text to an exact given length", () => {
-    let minifyPipe = new MinifyPipe();
+    const minifyPipe = new MinifyPipe();
 
     expect(
       minifyPipe.transform(
@@ -13,7 +13,7 @@ describe("MinifyPipe", () => {
   });
 
   it("should minify a long text to a length of 131 in case of null length parameter", () => {
-    let minifyPipe = new MinifyPipe();
+    const minifyPipe = new MinifyPipe();
 
     expect(
       minifyPipe.transform(

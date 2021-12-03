@@ -27,13 +27,13 @@ export class BondEuropeanOption {
 }
 
 export class BondEuropeanOptionDto {
-  //general
+  // general
   OptionType: string;
   StartDate: string;
   EndDate: string;
   Strike: number;
   OptionStyleID: number;
-  //conventions
+  // conventions
   OptionFrequencyID: number;
   DateRollingID: number;
   NotificationPeriod: number;

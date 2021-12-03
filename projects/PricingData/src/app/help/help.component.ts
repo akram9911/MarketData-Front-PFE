@@ -7,6 +7,6 @@ import { FAQ } from "src/app/core/models/faq/faq.model";
 })
 export class HelpComponent {
   constructor() {}
-  title: string = "Pricing Data";
+  title = "Pricing Data";
   faqs: FAQ[] = [];
 }

@@ -44,7 +44,7 @@ export interface CCSLegResults {
   ProjectionPricingCurve: Map<TenorEnum, number>;
 
 
-  mergedArrays : any[]
+  mergedArrays: any[];
 }
 
 export interface CCSPricingResult {

@@ -35,7 +35,7 @@ export class PswCRUDComponent
   extends TerminateComponent
   implements OnInit, OnDestroy, AfterViewInit
 {
-  title: string = "";
+  title = "";
   /**
    * Mat Table DataSource
    */
@@ -43,15 +43,15 @@ export class PswCRUDComponent
   /**
    * Spinner running boolean flag
    */
-  isLoadingResults: boolean = true;
+  isLoadingResults = true;
   /**
    * Empty data boolean flag
    */
-  isEmptyResults: boolean = false;
+  isEmptyResults = false;
   /**
    * Spinner Export boolean flag
    */
-  downloadLoading: boolean = false;
+  downloadLoading = false;
   /**
    * Displayed columns in the MAT Table
    */
@@ -90,15 +90,15 @@ export class PswCRUDComponent
   /**
    * Search accordion expanded flag
    */
-  expanded: boolean = false;
+  expanded = false;
   /**
    * Graph accordion expanded flag
    */
-  graphExpanded: boolean = false;
+  graphExpanded = false;
   /**
    * Paged component flag for dialog callbacks condition to call wether getPagedList or getAll
    */
-  IsPagedComponent: boolean = true;
+  IsPagedComponent = true;
   /*
    * Labels for display & export
    */
@@ -116,7 +116,7 @@ export class PswCRUDComponent
       }
       this.ShowNotification(res.message);
     }
-  };
+  }
 
   SEARCH_CONTRAINT;
 
@@ -142,8 +142,8 @@ export class PswCRUDComponent
   ngOnInit() {
     this._ssService.setIsNavDisabled(false);
     this._titleService.setTitle(`CDG Capital - ${this.title}`);
-    this.labels = this.route.snapshot.data["labels"];
-    this.auditLabels = this.route.snapshot.data["auditLabels"];
+    this.labels = this.route.snapshot.data.labels;
+    this.auditLabels = this.route.snapshot.data.auditLabels;
   }
   /**
    * AfterViewInit Implementation

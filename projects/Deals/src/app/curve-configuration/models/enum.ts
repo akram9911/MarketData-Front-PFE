@@ -6,7 +6,7 @@ export enum Curve {
 export const CurveMap = new Map<number, string>([
   [Curve.Discounting, "Discounting"],
   [Curve.Projection, "Projection"],
-])
+]);
 export enum Leg {
   One = 1,
   Two,
@@ -14,7 +14,7 @@ export enum Leg {
 export const LegMap = new Map<number, string>([
   [Leg.One, "One"],
   [Leg.Two, "Two"],
-])
+]);
 export enum Type {
   Bond = 1,
   Swap,

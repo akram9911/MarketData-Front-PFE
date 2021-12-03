@@ -13,9 +13,9 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 export class LoginComponent implements OnInit {
   username: string;
   password: string;
-  showSpinner: boolean = true;
-  AD: boolean = false;
-  isLoading: boolean = false;
+  showSpinner = true;
+  AD = false;
+  isLoading = false;
   error;
   constructor(
     private authenticationService: AuthenticationService,

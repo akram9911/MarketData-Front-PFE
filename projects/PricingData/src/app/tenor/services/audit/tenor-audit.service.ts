@@ -13,7 +13,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
   providedIn: "root",
 })
 export class TenorAuditService extends ApiAuditService<TenorAudit> {
-  constructor(protected http: HttpClient, protected env : EnvService) {
+  constructor(protected http: HttpClient, protected env: EnvService) {
     super(http, env);
     super.loadApiUrlDynamically("pricingdata");
   }

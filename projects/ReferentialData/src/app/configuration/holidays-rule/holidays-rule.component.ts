@@ -136,7 +136,7 @@ export class HolidaysRuleComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "70%"
@@ -163,7 +163,7 @@ export class HolidaysRuleComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "90%"
@@ -184,7 +184,7 @@ export class HolidaysRuleComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "70%"
@@ -205,7 +205,7 @@ export class HolidaysRuleComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -225,7 +225,7 @@ export class HolidaysRuleComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "70%"

@@ -32,11 +32,11 @@ export class TechnicalDashboardComponent implements OnInit {
   /**
    * Spinner running boolean flag
    */
-  isLoadingResults: boolean = true;
+  isLoadingResults = true;
   /**
    * Empty data boolean flag
    */
-  isEmptyResults: boolean = false;
+  isEmptyResults = false;
   /**
    * Displayed columns in the MAT Table
    */
@@ -60,7 +60,7 @@ export class TechnicalDashboardComponent implements OnInit {
   pageSizeOptions: number[] = [10, 25, 100, 1000];
   pageEvent: PageEvent;
 
-  expanded: boolean = false;
+  expanded = false;
 
   searchCriteria: GenerlaInfoErrorSearchCriteria =
     new GenerlaInfoErrorSearchCriteria();
@@ -68,8 +68,8 @@ export class TechnicalDashboardComponent implements OnInit {
 
   ErrorsCount = [];
 
-  apiStatus: boolean = false;
-  dbStatus: boolean = false;
+  apiStatus = false;
+  dbStatus = false;
 
   constructor(
     private generalInfoErrorService: GeneralInfoErrorService,

@@ -9,12 +9,12 @@ import { AccountService } from "projects/Security/src/app/users/services/account
   styleUrls: ["./change-password.component.scss"],
 })
 export class ChangePasswordComponent implements OnInit {
-  oldPassword: string = "";
-  newPassword: string = "";
+  oldPassword = "";
+  newPassword = "";
 
   errors;
 
-  successFlag: boolean = false;
+  successFlag = false;
 
   constructor(
     private _accountService: AccountService,

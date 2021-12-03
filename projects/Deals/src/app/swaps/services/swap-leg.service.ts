@@ -44,7 +44,7 @@ export class SwapLegService extends ApiService<SwapLeg> {
     return super.getList(Routes.api_swapDeal_leg_prefix);
   }
 
-  public getByKplusId(kplusid : number ) : Observable<SwapLeg[]> {
+  public getByKplusId(kplusid: number ): Observable<SwapLeg[]> {
     return super.getList(Routes.api_swapDeal_leg_prefix + `Kplus/${kplusid}`);
   }
 

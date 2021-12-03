@@ -13,7 +13,7 @@ export class UrlRedirectionService {
 
   GoWithToken(link: string, token = true) {
     if (token) {
-      let user = this._authService.currentUserValue;
+      const user = this._authService.currentUserValue;
       window.open(link + `/help/root?k=${user.token}`, "_blank");
     } else {
       window.open(link, "_blank");

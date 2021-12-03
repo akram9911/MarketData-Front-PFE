@@ -26,7 +26,7 @@ import { EditComponent as BasicEditComponent } from "./basic/dialogs/edit/edit.c
 import { DeleteComponent as BasicDeleteComponent } from "./basic/dialogs/delete/delete.component";
 import { AuditComponent as BasicAuditComponent } from "./basic/dialogs/audit/audit.component";
 import { ActionsComponent } from "./actions/actions.component";
-//Corporate Actions - OST
+// Corporate Actions - OST
 import { CorporateActionComponent } from "./corporate-action/corporate-action.component";
 import { DetailsComponent as CorporateActionDetailsComponent } from "./corporate-action/dialogs/details/details.component";
 import { AddComponent as CorporateActionAddComponent } from "./corporate-action/dialogs/add/add.component";
@@ -139,7 +139,7 @@ import { DndDirective } from "projects/Documentation/src/app/client-documentatio
 
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
-    //{provide: MAT_DATE_LOCALE, useValue: 'fr-FR'},
+    // {provide: MAT_DATE_LOCALE, useValue: 'fr-FR'},
   ],
 })
 export class AppModule {}

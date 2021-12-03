@@ -74,7 +74,7 @@ export class EntitiesComponent extends PswCRUDComponent {
 
   }
 
-  getAuditLabels() : void {
+  getAuditLabels(): void {
     this.auditLabelService
     .GetAll(
       CONSTS.REFERENTIAL_PROJECT_NAME,
@@ -142,7 +142,7 @@ export class EntitiesComponent extends PswCRUDComponent {
   Details(element: any) {
     super.Dialog(
       {
-        element: element,
+        element,
         entityType: this.selectedEntity,
       },
       DetailsComponent,
@@ -173,7 +173,7 @@ export class EntitiesComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "90%"
@@ -187,7 +187,7 @@ export class EntitiesComponent extends PswCRUDComponent {
   Edit(element: any) {
     super.Dialog(
       {
-        element: element,
+        element,
         entityType: this.selectedEntity,
       },
       EditComponent,
@@ -197,7 +197,7 @@ export class EntitiesComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -221,7 +221,7 @@ export class EntitiesComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -243,7 +243,7 @@ export class EntitiesComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"

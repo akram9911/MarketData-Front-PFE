@@ -3,7 +3,7 @@ import { SwapDeal } from "../../swaps/models/swap.model";
 import { Curve, Leg, PricingCurveType, Tenor } from "./enum";
 
 export class SwapDealCurveType {
-  ID : number
+  ID: number;
   RowVersion: number;
   CreatedOn: Date;
   ValidationDate: Date;

@@ -115,41 +115,41 @@ import {
   ],
 })
 export class EditComponent extends TerminateComponent implements OnInit {
-  //Lists for general step
+  // Lists for general step
   assetClasses: AssetClass[] = [];
   bondSubClasses: BondSubClass[] = [];
   issuers: Issuer[] = [];
   currencies: Currency[] = [];
   sectors: Sector[] = [];
   forms: Form[] = [];
-  stockExchanges: StockExchange[] = []; //place Cotation
+  stockExchanges: StockExchange[] = []; // place Cotation
   seniorities: Seniority[] = [];
   guarantors: Guarantor[] = [];
   centralizingAgents: CentralizingAgent[] = [];
 
-  //Lists for Emisison step
+  // Lists for Emisison step
   countries: Country[] = [];
 
-  //Lists for Coupon step
+  // Lists for Coupon step
   frequencies: Frequency[] = [];
   dateReferences = ReferenceDateMap; // ENUM
   typeCouponIrreguliers = IrregularCouponMap; // Enum
   methodesCalculCoupons = CouponMethodMap; // Enum
   amortizationModes: AmortizationMode[] = [];
 
-  //Lists for Conventions
+  // Lists for Conventions
   calendars: Calendar[] = [];
   dateRollings: DateRolling[] = [];
   dayCounts: DayCount[] = [];
   dayTypes: DayType[] = [];
 
-  //Lists for Optionalité
+  // Lists for Optionalité
   optionStyles: OptionStyle[] = [];
 
-  //Lists for Convertibilité
+  // Lists for Convertibilité
   settelements: Settlement[] = [];
 
-  //Lists for Cashflows
+  // Lists for Cashflows
   indexations: Indexation[] = [];
   modes: Mode[] = [];
 
@@ -165,14 +165,14 @@ export class EditComponent extends TerminateComponent implements OnInit {
   errors: any;
   cashflowGenerationErrors: any;
 
-  //submit Bond
-  updatedFlag: boolean = false;
+  // submit Bond
+  updatedFlag = false;
   editedBond: Bond;
 
-  //validations flags and props
+  // validations flags and props
   validationResponse: any;
 
-  //AutoComplete Isin controls
+  // AutoComplete Isin controls
   searchIssuerControl = new FormControl("");
   filteredIssuers: Observable<Issuer[]>;
 
@@ -320,7 +320,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           BondSubClassID: bond.BondSubClassID,
           FpctActif: bond.FpctActif,
           Name: bond.Name,
-          IssuerID: bond.IssuerID, //unused but needed for step validation
+          IssuerID: bond.IssuerID, // unused but needed for step validation
           CurrencyID: bond.CurrencyID,
           SectorID: bond.SectorID,
           FormID: bond.FormID,
@@ -386,7 +386,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           IsConvertible: bond.IsConvertible,
         });
 
-        //add optionalite
+        // add optionalite
         this._bondService
           .getBondOptions(bond.ID)
           .pipe(takeUntil(this._destroyed$))
@@ -396,7 +396,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
             });
           });
 
-        //add optionalite
+        // add optionalite
         this._bondService
           .getBondConvertibilityOptions(bond.ID)
           .pipe(takeUntil(this._destroyed$))
@@ -406,7 +406,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
             });
           });
 
-        //add optionalite
+        // add optionalite
         this._bondService
           .getBondCashFlows(bond.ID)
           .pipe(takeUntil(this._destroyed$))
@@ -445,7 +445,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
             (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
           )
         );
-        //This is redundant just for the sake of kepping the integrity of the general form group, it has nothing todo with the form value, because the the issuer ID is taken from the autocomplete form control.
+        // This is redundant just for the sake of kepping the integrity of the general form group, it has nothing todo with the form value, because the the issuer ID is taken from the autocomplete form control.
         this._generalGroup.patchValue({
           IssuerID: this.issuers.find(
             (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
@@ -562,17 +562,15 @@ export class EditComponent extends TerminateComponent implements OnInit {
       });
   }
 
-  //Form Array Getters
+  // Form Array Getters
   get DynamicBondOptions() {
-    return this._optionaliteGroup.controls["DynamicBondOptions"] as FormArray;
+    return this._optionaliteGroup.controls.DynamicBondOptions as FormArray;
   }
   get DynamicBondConvertibilityOptions() {
-    return this._convertibiliteGroup.controls[
-      "DynamicBondConvertibilityOptions"
-    ] as FormArray;
+    return this._convertibiliteGroup.controls.DynamicBondConvertibilityOptions as FormArray;
   }
   get DynamicCashflows() {
-    return this._editForm.controls["DynamicCashflows"] as FormArray;
+    return this._editForm.controls.DynamicCashflows as FormArray;
   }
 
   addBondOption(V?: BondEuropeanOption) {
@@ -755,7 +753,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .subscribe(
         (res) => {
           res.forEach((cf) => {
-            cf.ID = null; //forcing it to be saved not updated
+            cf.ID = null; // forcing it to be saved not updated
             this.addCashflow(cf);
           });
         },
@@ -776,7 +774,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
 
   getValueFromCashflowForm() {
-    let vs = this.DynamicCashflows.value.map((element) => {
+    const vs = this.DynamicCashflows.value.map((element) => {
       return flattenObject(element);
     });
   }
@@ -787,7 +785,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
-          let obs: Observable<any>[] = [];
+          const obs: Observable<any>[] = [];
           this.DynamicBondOptions.value.map((x) => {
             if (x.ID != null) {
               obs.push(
@@ -857,7 +855,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       );
   }
 
-  //flags to detect changes in dynamics form arrays
+  // flags to detect changes in dynamics form arrays
   bondOptionsValidationchangedFlag = false;
   bondConvertibilityOptionsValidationchangedFlag = false;
   bondCashflowsValidationchangedFlag = false;
@@ -879,11 +877,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
       });
     }
 
-    let bond = this.getValueFromForm();
+    const bond = this.getValueFromForm();
     this._bondService.Edit(this.editedBond.ID, bond).subscribe((res) => {
       bond.IsValid = validation;
 
-      let obs: Observable<any>[] = [];
+      const obs: Observable<any>[] = [];
 
       if (this.bondOptionsValidationchangedFlag) {
         this.DynamicBondOptions.value.map((x) => {
@@ -963,7 +961,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
             this.errors = err;
           },
           () => {
-            //complete callback in both cases (success / error) to invalidate the options flags
+            // complete callback in both cases (success / error) to invalidate the options flags
             this.bondOptionsValidationchangedFlag = false;
             this.bondConvertibilityOptionsValidationchangedFlag = false;
             this.bondCashflowsValidationchangedFlag = false;
@@ -972,7 +970,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     });
   }
 
-  //Form Value Getters
+  // Form Value Getters
   getValueFromForm() {
     //  return new BondDto(flattenObject(this._editForm.value))
     return new BondDto({
@@ -1094,7 +1092,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
 
   getTypeOptions() {
-    let optionTypes = new Map<string, number>();
+    const optionTypes = new Map<string, number>();
     if (this._optionaliteGroup.value.IsCallable) {
       optionTypes.set("Call", OptionTypes.Call);
     }
@@ -1114,7 +1112,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     return this._convertibiliteGroup.value.IsConvertible;
   }
 
-  //Autocomplete filtering method
+  // Autocomplete filtering method
   private _filterIssuers(value: string | Issuer): Issuer[] {
     if (typeof value == "string") {
       const filterValue = value.toLowerCase();
@@ -1130,7 +1128,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   resetIssuers() {
     this.searchIssuerControl.patchValue("");
   }
-  //display function for autocomplete label
+  // display function for autocomplete label
   displayFn(e: Issuer): string | undefined {
     return e.ShortName;
   }

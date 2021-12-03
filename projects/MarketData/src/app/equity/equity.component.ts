@@ -70,7 +70,7 @@ export class EquityComponent extends PswCRUDComponent {
   selectedEquity: number;
   rics: Equity[] = [];
 
-  //search
+  // search
   criteria: CurveSearchCriteria;
 
   snapTimeValues = SNAP_TIME_VALUES;
@@ -169,7 +169,7 @@ export class EquityComponent extends PswCRUDComponent {
     };
   }
 
-  //Autocomplete filtering method
+  // Autocomplete filtering method
   private _filterRics(value: string): Equity[] {
     if (typeof value == "string") {
       const filterValue = value.toLowerCase();
@@ -185,13 +185,13 @@ export class EquityComponent extends PswCRUDComponent {
   resetRics() {
     this.searchRicControl.patchValue("");
   }
-  //display function for autocomplete label
+  // display function for autocomplete label
   displayFn(e: Equity): string | undefined {
     return e.Description;
   }
 
   fillLists() {
-    //depth issues
+    // depth issues
     this._equitiesService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
@@ -250,7 +250,7 @@ export class EquityComponent extends PswCRUDComponent {
   }
 
   transformCriteria(): CurveSearchCriteria {
-    let formValue = { ...this.searchForm.value };
+    const formValue = { ...this.searchForm.value };
     formValue.ChainRic = Array.isArray(this.searchRicControl.value.Ric)
       ? this.searchRicControl.value.Ric
       : [this.searchRicControl.value.Ric];
@@ -260,7 +260,7 @@ export class EquityComponent extends PswCRUDComponent {
   generateChartData(): void {
     this.isLoadingResults = true;
     this.chartOptions.series = [];
-    //[[Timestamp], [O, H, L, C]]
+    // [[Timestamp], [O, H, L, C]]
     this.criteria.pageSize = 9999;
     this._rateService
       .GetFixingsCurves(this.criteria)
@@ -346,7 +346,7 @@ export class EquityComponent extends PswCRUDComponent {
   Details(element: IntraDay | EndOfDay) {
     super.Dialog(
       {
-        element: element,
+        element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
       },
       DetailsComponent,

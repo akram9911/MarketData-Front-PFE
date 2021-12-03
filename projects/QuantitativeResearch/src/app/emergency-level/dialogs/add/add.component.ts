@@ -9,7 +9,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
   styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-  //the new model to be added
+  // the new model to be added
   d: EmergencyLevel = null;
 
   constructor(

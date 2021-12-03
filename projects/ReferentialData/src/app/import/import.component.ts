@@ -15,7 +15,7 @@ import { DataService } from "./services/import-factory.service";
   styleUrls: ["./import.component.scss"],
 })
 export class ImportComponent implements OnInit {
-  isLoadingResults: boolean = false;
+  isLoadingResults = false;
   tables = ImportEntityMap;
 
   selectedTable: ImportEntity;
@@ -32,8 +32,8 @@ export class ImportComponent implements OnInit {
     this._sss.setIsNavDisabled(false);
   }
 
-  progressRate: number = 0;
-  doneRate: number = 0;
+  progressRate = 0;
+  doneRate = 0;
   importEntity = ImportEntity;
   importCommonEntity = ImportCommonEntity;
   commonFLag = false;
@@ -142,9 +142,9 @@ export class ImportComponent implements OnInit {
   prepareFilesList(files: Array<any>) {
     if (files.length > 0) {
       for (const item of files) {
-        let fileExtension = this.getFileExtension(item.name);
+        const fileExtension = this.getFileExtension(item.name);
         item.progress = 0;
-        let existingFile = this.files.filter((f) => f.name === item.name)[0];
+        const existingFile = this.files.filter((f) => f.name === item.name)[0];
         if (existingFile) {
           this.snackbar.open("Existing File", " OK", { duration: 2000 });
         } else if (item.size > 5242880) {

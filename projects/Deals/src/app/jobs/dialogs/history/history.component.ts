@@ -18,11 +18,11 @@ export class HistoryComponent implements OnInit {
   /**
    * Spinner running boolean flag
    */
-  isLoadingResults: boolean = true;
+  isLoadingResults = true;
   /**
    * Empty data boolean flag
    */
-  isEmptyResults: boolean = false;
+  isEmptyResults = false;
   /**
    * Displayed columns in the MAT Table
    */

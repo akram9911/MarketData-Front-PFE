@@ -26,7 +26,7 @@ export class DeleteComponent implements OnInit {
 
   delete() {
     if (this.data.element.Datas.length > 0) {
-      let datasObs: Observable<any>[] = [];
+      const datasObs: Observable<any>[] = [];
       this.data.element.Datas.forEach((x) => {
         datasObs.push(
           this._securityClaimService.DeleteData(this.data.element.Id, x.Id)

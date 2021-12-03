@@ -15,15 +15,15 @@ export class ImportMapper {
   constructor(private _commonFactory: BasicServiceFactory) {}
 
   Map(obj: any, importEntity: ImportEntity) {
-    let obs: Observable<any>[] = [];
+    const obs: Observable<any>[] = [];
     switch (importEntity) {
       case ImportEntity.Bond:
-        let dto = new BondDto();
+        const dto = new BondDto();
         Object.keys(new BondDto())
           .filter((x) => x.endsWith("ID"))
           .map((key) => {
-            let slicedKey = key.slice(0, key.length - 2);
-            let service = this._commonFactory.Get(
+            const slicedKey = key.slice(0, key.length - 2);
+            const service = this._commonFactory.Get(
               BasicTypes[MappingRules.get(slicedKey)]
             );
             if (service != null) {

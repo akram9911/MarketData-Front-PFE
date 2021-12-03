@@ -36,8 +36,8 @@ export class ApiAuditService<T extends IModelAudit> {
   protected formatErrors(error: any) {
     // TODO :: throw observal exception
     if (error.statusText == "IdNotFoundException") {
-      let ex: IdNotFoundError = new IdNotFoundError(error.error);
-      //return of([]);
+      const ex: IdNotFoundError = new IdNotFoundError(error.error);
+      // return of([]);
     }
     return throwError(error.error);
   }
@@ -49,7 +49,7 @@ export class ApiAuditService<T extends IModelAudit> {
     return this.http
       .get<T>(`${this.api_url}${path}`, {
         headers: this.headers,
-        params: params,
+        params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -61,7 +61,7 @@ export class ApiAuditService<T extends IModelAudit> {
     return this.http
       .get<T[]>(`${this.api_url}${path}`, {
         headers: this.headers,
-        params: params,
+        params,
       })
       .pipe(catchError(this.formatErrors));
   }

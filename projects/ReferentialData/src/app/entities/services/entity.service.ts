@@ -15,7 +15,7 @@ import {
 import { EnvService } from "src/app/core/services/settings/env.service";
 
 export class EntityService<T> extends ApiService<T> {
-  endpoint: string = "";
+  endpoint = "";
   constructor(
     protected env: EnvService,
     protected http: HttpClient,

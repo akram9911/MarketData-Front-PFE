@@ -17,7 +17,7 @@ import { Tenor } from "../../../tenor/models/tenor.model";
   styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-  //the new model to be added
+  // the new model to be added
   t: TenorConfig = null;
   compounding = Compounding;
   curveTable = CurveTable;

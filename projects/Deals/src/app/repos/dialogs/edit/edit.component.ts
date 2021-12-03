@@ -150,7 +150,7 @@ export class EditComponent implements OnInit {
   }
 
   submit(): void {
-    let repoDeal = this.editForm.value;
+    const repoDeal = this.editForm.value;
     repoDeal.LastModification = new Date();
     this.repoDealService.Edit(repoDeal, this.data.element.ID).subscribe(
       (res) => {

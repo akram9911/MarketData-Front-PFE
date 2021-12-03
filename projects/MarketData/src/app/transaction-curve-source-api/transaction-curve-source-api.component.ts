@@ -84,7 +84,7 @@ export class TransactionCurveSourceApiComponent extends PswCRUDComponent {
           this.getPagedList(null);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -104,7 +104,7 @@ export class TransactionCurveSourceApiComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -114,7 +114,7 @@ export class TransactionCurveSourceApiComponent extends PswCRUDComponent {
   Edit(element: TransactionCurveSourceApi) {
     super.Dialog(
       {
-        element: element,
+        element,
       },
       EditComponent,
       (result) => {
@@ -123,7 +123,7 @@ export class TransactionCurveSourceApiComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -146,7 +146,7 @@ export class TransactionCurveSourceApiComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "90%"

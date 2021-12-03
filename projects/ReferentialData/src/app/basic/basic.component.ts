@@ -69,7 +69,7 @@ export class BasicComponent extends PswCRUDComponent {
   }
 
   ngOnInit() {
-    //base ngOnInit
+    // base ngOnInit
     super.ngOnInit();
 
     this.route.paramMap.subscribe((params) => {
@@ -86,7 +86,7 @@ export class BasicComponent extends PswCRUDComponent {
             this.auditLabels = res;
           },
           (err) => {
-            //Raise an error
+            // Raise an error
             this.auditLabels = [];
           }
         );
@@ -141,7 +141,7 @@ export class BasicComponent extends PswCRUDComponent {
   Details(element: any) {
     super.Dialog(
       {
-        element: element,
+        element,
         title: this.title,
         type: this._basicType,
       },
@@ -170,7 +170,7 @@ export class BasicComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "90%"
@@ -184,7 +184,7 @@ export class BasicComponent extends PswCRUDComponent {
   Edit(element: any) {
     super.Dialog(
       {
-        element: element,
+        element,
         title: this.title,
         type: this._basicType,
       },
@@ -195,7 +195,7 @@ export class BasicComponent extends PswCRUDComponent {
           this.getPagedList(null);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       }
     );
@@ -218,7 +218,7 @@ export class BasicComponent extends PswCRUDComponent {
           this.getPagedList(null);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       }
     );
@@ -234,7 +234,7 @@ export class BasicComponent extends PswCRUDComponent {
           this.getPagedList(null);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       }
     );

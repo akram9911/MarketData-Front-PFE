@@ -28,7 +28,7 @@ export const environment = {
 
   VERSION: require('../../package.json').version,
   APP_EMAIL: "platform@cdgcapital.ma",
-  //TinyMCE Config
+  // TinyMCE Config
   WIRIS_PLUGIN_PATH: `${BASE_URL}/PSW/assets/scripts/plugin.min.js`,
 };
 

@@ -345,10 +345,10 @@ export class SidebarComponent {
   verifyMenus(claims): void {
     this.TREE_DATA.forEach((menu) => {
       menu.active = this.claimVerifier.Verifiy([menu.project], claims);
-      if(menu.children.length > 0 ){
+      if (menu.children.length > 0 ){
         menu.children.map(x => {
-          x.active = this.claimVerifier.VerifiyWithArea(menu.project , x.areas, claims)
-        })
+          x.active = this.claimVerifier.VerifiyWithArea(menu.project , x.areas, claims);
+        });
       }
     });
   }

@@ -13,7 +13,7 @@ import { EnvService } from 'src/app/core/services/settings/env.service';
 })
 export class ZeroCouponAuditService extends ApiAuditService<ZeroCouponAudit>{
 
-  constructor(protected http: HttpClient, protected env : EnvService) {
+  constructor(protected http: HttpClient, protected env: EnvService) {
     super(http, env);
     super.loadApiUrlDynamically("pricingdata");
   }

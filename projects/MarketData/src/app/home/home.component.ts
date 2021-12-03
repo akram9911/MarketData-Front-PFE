@@ -17,7 +17,7 @@ import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options
 export class HomeComponent implements OnInit {
   selectedCurve: number;
   chainRics: Curve[] = [];
-  //search
+  // search
   criteria: CurveSearchCriteria;
   CURVES = InternalCurveType;
 
@@ -44,7 +44,7 @@ export class HomeComponent implements OnInit {
   }
 
   fillLists() {
-    //depth issues
+    // depth issues
     this.isLoading = true;
     this._curveService.GetPagedList(1, 9999).subscribe(
       (res) => {

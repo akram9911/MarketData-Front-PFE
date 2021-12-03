@@ -37,7 +37,7 @@ export class RescheduleComponent implements OnInit {
   }
 
   submit() {
-    let value = { ...this._rescheduleForm.value };
+    const value = { ...this._rescheduleForm.value };
     value.jobName = this.data.element.EndUserFriendlyName;
     this._jobService.ReSchedule(value).subscribe(
       (res) => {

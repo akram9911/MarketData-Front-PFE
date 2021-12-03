@@ -29,7 +29,7 @@ export class ReplyComponent implements OnInit {
   description: string;
   r: Request;
   requestDto: RequestDto;
-  count: number = 0;
+  count = 0;
 
   statusId: number;
   constructor(
@@ -47,8 +47,8 @@ export class ReplyComponent implements OnInit {
   show = false;
   formData = new FormData();
   requestID: number;
-  subject: string = "";
-  title: string = "";
+  subject = "";
+  title = "";
 
   @ViewChild("fileInput", {})
   fileInput: ElementRef;
@@ -87,11 +87,11 @@ export class ReplyComponent implements OnInit {
     if (this.newAttachement != null) {
       const reader = new FileReader();
       reader.readAsArrayBuffer(this.file);
-      let bytearr = [];
+      const bytearr = [];
       reader.onloadend = (e) => {
         this.newAttachement.Descriptive = this.description;
         this.newAttachement.RequestID = this.r.ID;
-        let arr = new Uint8Array(reader.result as ArrayBuffer);
+        const arr = new Uint8Array(reader.result as ArrayBuffer);
         for (let index = 0; index < arr.length; index++) {
           bytearr.push(arr[index]);
         }

@@ -43,7 +43,7 @@ declare let tinymce: any;
   styleUrls: ["./details.component.scss"],
 })
 export class DetailsComponent implements OnInit {
-  //Selected Document to view
+  // Selected Document to view
   document: Document;
   documentContent: DocumentContent[];
   documentContentByVersion: DocumentContent;
@@ -55,7 +55,7 @@ export class DetailsComponent implements OnInit {
   tinyConfig = null;
   detailstForm: FormGroup;
   currentAttachments: Attachment[];
-  //The WYSIWYG content to be displayed with mathjax
+  // The WYSIWYG content to be displayed with mathjax
   selectedContent: MathContent;
   selectedContents: MathContents;
 
@@ -63,7 +63,7 @@ export class DetailsComponent implements OnInit {
   documentTitle: string;
   currentContent: string;
   currentVersion: string;
-  editorLoading: boolean = true;
+  editorLoading = true;
   isAdmin: SecurityClaim;
   sub: any;
   id: number;
@@ -83,7 +83,7 @@ export class DetailsComponent implements OnInit {
 
   ngOnInit() {
     this.sub = this.route.params.subscribe((params) => {
-      this.id = +params["id"];
+      this.id = +params.id;
     });
     this.getItem(this.id);
     this.getByDocumentId(this.id);
@@ -207,10 +207,10 @@ export class DetailsComponent implements OnInit {
 
   restoreVersion(documentContentId: number, selectedContent: DocumentContent) {
     this.getByDocumentId(selectedContent.DocumentID);
-    let thisContent = this.documentContent.filter(
+    const thisContent = this.documentContent.filter(
       (p) => p.IsActiveContent === true
     )[0];
-    if (thisContent) thisContent.IsActiveContent = false;
+    if (thisContent) { thisContent.IsActiveContent = false; }
     selectedContent.IsActiveContent = true;
 
     if (thisContent.VersionID != selectedContent.VersionID) {
@@ -242,7 +242,7 @@ export class DetailsComponent implements OnInit {
 
   downloandAttachment(data) {
     const attachment = data.Name;
-    var docFile = attachment.slice(0, -4);
+    const docFile = attachment.slice(0, -4);
     this.attachmentService.GetAttachments(data.Id).subscribe(
       (res) => {
         importedSaveAs(res, docFile);
@@ -258,7 +258,7 @@ export class DetailsComponent implements OnInit {
    */
   DIALOG_CALLBACK = (res: DialogResponse) => {
     this.showNotification(res.message);
-  };
+  }
 
   Dialog(data: any, dialog, result_callback, width = "40%", height = null) {
     const dialogRef = this._dialogService.open(dialog, {

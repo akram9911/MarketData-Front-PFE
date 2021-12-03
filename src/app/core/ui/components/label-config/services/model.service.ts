@@ -6,7 +6,7 @@ import { ApiService } from "src/app/core/services/api.service";
 import { EnvService } from "src/app/core/services/settings/env.service";
 import { BaseModel } from "../models/label-config.model";
 
-export const BASE_MODELS_PREFIX = "/BaseModels"
+export const BASE_MODELS_PREFIX = "/BaseModels";
 
 @Injectable({
   providedIn: "root",
@@ -20,8 +20,8 @@ export class BaseModelService extends ApiService<BaseModel> {
     super(http, datePipe, env);
   }
 
-  setAPIUrl(projectName) : void {
-    this.loadApiUrlDynamically(projectName)
+  setAPIUrl(projectName): void {
+    this.loadApiUrlDynamically(projectName);
   }
 
   public GetAll(): Observable<BaseModel[]> {

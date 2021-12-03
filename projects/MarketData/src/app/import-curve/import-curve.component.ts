@@ -11,7 +11,7 @@ import { TransactionCurveService } from "../rates/services/transaction-curve.ser
 })
 export class ImportCurveComponent implements OnInit {
   isLoading = false;
-  errors
+  errors;
   criteria = {
     Curve: "BAM",
     TradeDate: null,
@@ -50,7 +50,7 @@ export class ImportCurveComponent implements OnInit {
               this.isLoading = false;
             },
             (err) => {
-              this.errors = err
+              this.errors = err;
               this.isLoading = false;
             }
           );
@@ -66,7 +66,7 @@ export class ImportCurveComponent implements OnInit {
               this.isLoading = false;
             },
             (err) => {
-              this.errors = err
+              this.errors = err;
               this.isLoading = false;
             }
           );

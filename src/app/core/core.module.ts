@@ -77,12 +77,12 @@ import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.
     ApexModule,
   ],
   exports: [
-    //Pipes
+    // Pipes
     EnumToArrayPipe,
     ENumAsStringPipe,
     MinifyPipe,
 
-    //Components
+    // Components
     PswCRUDComponent,
     CMDSidebarComponent,
     PswFaqComponent,
@@ -90,7 +90,7 @@ import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.
     AuditComponent,
     PswUploadComponent,
 
-    //Modules
+    // Modules
     FormsModule,
     ReactiveFormsModule,
     AngularMaterialModule,
@@ -98,7 +98,7 @@ import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.
     NgbModule,
     ApexModule,
 
-    //Directives
+    // Directives
     DndDirective,
   ],
   providers: [SidebarStateService],

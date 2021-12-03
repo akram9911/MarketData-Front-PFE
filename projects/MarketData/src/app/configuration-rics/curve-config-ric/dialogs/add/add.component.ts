@@ -89,7 +89,7 @@ export class AddComponent implements OnInit {
       CurrencyDestID: ["", [ServerValidation]],
       IssuerID: ["", [Validators.required, ServerValidation]],
       CountryID: ["", [Validators.required, ServerValidation]],
-      //CurveDescriptionID: ["", [Validators.required, ServerValidation]],
+      // CurveDescriptionID: ["", [Validators.required, ServerValidation]],
       InternalCurveType: ["", [Validators.required, ServerValidation]],
       Type: ["", [Validators.required, ServerValidation]],
       TenorDescriptionID: ["", [ServerValidation]],

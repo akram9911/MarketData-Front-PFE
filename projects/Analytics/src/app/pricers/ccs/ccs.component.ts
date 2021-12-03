@@ -103,7 +103,7 @@ export class CCSPricerComponent extends TerminateComponent implements OnInit {
       yaxis: {
         labels: {
           show: true,
-          formatter: function (value: number) {
+          formatter(value: number) {
             return value.toFixed(4);
           },
         },
@@ -173,7 +173,7 @@ export class CCSPricerComponent extends TerminateComponent implements OnInit {
     this.results.map((x, idx) => {
       x.FirstLegResult.mergedArrays = [];
       x.SecondLegResults.mergedArrays = [];
-      //first Leg result arrays merge
+      // first Leg result arrays merge
       [
         x.FirstLegResult.FixStarts,
         x.FirstLegResult.FixEnds,
@@ -212,7 +212,7 @@ export class CCSPricerComponent extends TerminateComponent implements OnInit {
         }
       });
 
-      //second Leg result arrays merge
+      // second Leg result arrays merge
       [
         x.SecondLegResults.FixStarts,
         x.SecondLegResults.FixEnds,
@@ -234,7 +234,7 @@ export class CCSPricerComponent extends TerminateComponent implements OnInit {
               Notional: x.SecondLegResults.Notionals[idx],
               PeriodStart: x.SecondLegResults.PeriodStarts[idx],
               PeriodEnd: x.SecondLegResults.PeriodEnds[idx],
-              //Forward: x.SecondLegResults.Forwards[idx],
+              // Forward: x.SecondLegResults.Forwards[idx],
               Spot: x.SecondLegResults.Spots[idx],
               ValuationAdj: x.SecondLegResults.ValuationAdjs[idx],
               ResetAdj: x.SecondLegResults.ResetAdjs[idx],

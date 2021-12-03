@@ -37,7 +37,7 @@ export class CurveConfigurationComponent implements OnInit {
     private swapConfigService: SwapDealCurveTypeService,
     private sss: SidebarStateService,
     private title: Title,
-    private dialog : MatDialog
+    private dialog: MatDialog
   ) {
     this.sss.setIsNavDisabled(false);
     this.title.setTitle("CDG Capital - Deal Curve Type Configuration");
@@ -61,6 +61,6 @@ export class CurveConfigurationComponent implements OnInit {
       },
       width : "80%"
 
-    })
+    });
   }
 }

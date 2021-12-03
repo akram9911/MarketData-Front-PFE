@@ -22,7 +22,7 @@ import { ActivatedRoute } from "@angular/router";
   styleUrls: ["./status.component.scss"],
 })
 export class StatusComponent extends PswCRUDComponent {
-  IssuperAdmin: boolean = false;
+  IssuperAdmin = false;
 
   constructor(
     private _statusService: StatusService,
@@ -82,7 +82,7 @@ export class StatusComponent extends PswCRUDComponent {
   Edit(element: Status) {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
-        element: element,
+        element,
         columns: this.displayedColumns,
       },
       autoFocus: false,
@@ -101,7 +101,7 @@ export class StatusComponent extends PswCRUDComponent {
   Delete(element: Status) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element,
+        element,
       },
       autoFocus: false,
       width: "40%",

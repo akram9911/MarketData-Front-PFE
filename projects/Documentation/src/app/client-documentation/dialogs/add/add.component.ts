@@ -65,10 +65,10 @@ export interface DocumentNode {
 })
 export class AddComponent implements OnInit {
   tinyConfig = null;
-  editorLoading: boolean = true;
+  editorLoading = true;
   addForm: FormGroup;
 
-  //tags props
+  // tags props
   visible = true;
   selectable = true;
   removable = true;
@@ -76,7 +76,7 @@ export class AddComponent implements OnInit {
   filteredTags: Observable<Tag[]>;
   tags: Tag[] = [];
   allTags: Tag[] = [];
-  IsPagedComponent: boolean = true;
+  IsPagedComponent = true;
 
   @ViewChild("tagInput", { read: ElementRef })
   tagInput: ElementRef<HTMLInputElement>;
@@ -118,12 +118,12 @@ export class AddComponent implements OnInit {
     return {
       expandable: !!node.children && node.children.length > 0,
       name: node.title,
-      level: level,
+      level,
       id: node.id,
     };
-  };
+  }
 
-  //Document Tree settings
+  // Document Tree settings
   treeControl = new FlatTreeControl<DocumentNode>(
     (node) => node.level,
     (node) => node.expandable
@@ -225,11 +225,11 @@ export class AddComponent implements OnInit {
       )
     );
 
-    this.addForm.controls["CategoryId"].valueChanges.subscribe((v) => {
+    this.addForm.controls.CategoryId.valueChanges.subscribe((v) => {
       this.fillDocumentTree(v);
     });
 
-    this.addForm.controls["parentId"].valueChanges.subscribe((v) => {
+    this.addForm.controls.parentId.valueChanges.subscribe((v) => {
       const order = this._documentService.GetNewOrder(this.documents, v);
       this.addForm.patchValue({
         order,
@@ -347,14 +347,14 @@ export class AddComponent implements OnInit {
   }
 
   submit(): void {
-    //Add new tags
-    let tagobs: Observable<Tag>[] = [];
+    // Add new tags
+    const tagobs: Observable<Tag>[] = [];
     this.tags.map((t) => {
       if (t.Id == null && !this.checkTagExists(t)) {
-        //new tag written
+        // new tag written
         tagobs.push(this._tagService.Add(t));
       } else if (t.Id == null && this.checkTagExists(t)) {
-        //new tag but already exists to eliminate duplicates
+        // new tag but already exists to eliminate duplicates
         tagobs.push(
           of(
             this.allTags.find(
@@ -375,7 +375,7 @@ export class AddComponent implements OnInit {
         (tags) => {
           // Create the document
           const tagIds = tags.filter((x) => x !== null).map((x) => x.Id);
-          let existingVersion = this.versions.find(
+          const existingVersion = this.versions.find(
             (v) => v.Name === this.addForm.value.version
           );
           if (existingVersion) {
@@ -424,7 +424,7 @@ export class AddComponent implements OnInit {
                       (resultContent) => {
                         if (this.files.length > 0) {
                           this.files.map((x) => {
-                            let formData = new FormData();
+                            const formData = new FormData();
                             formData.append("File", x);
                             this._attachmentService
                               .Add(formData, resultContent.Id)
@@ -509,7 +509,7 @@ export class AddComponent implements OnInit {
                           (resultContent) => {
                             if (this.files.length > 0) {
                               this.files.map((x) => {
-                                let formData = new FormData();
+                                const formData = new FormData();
                                 formData.append("File", x);
                                 this._attachmentService
                                   .Add(formData, resultContent.Id)
@@ -553,7 +553,7 @@ export class AddComponent implements OnInit {
         },
         (err) => {
           this.errors = { tags: err.Name };
-          this.addForm.controls["tags"].setErrors({ ServerValidation: true });
+          this.addForm.controls.tags.setErrors({ ServerValidation: true });
         }
       );
   }
@@ -599,7 +599,7 @@ export class AddComponent implements OnInit {
    */
   DIALOG_CALLBACK = (res: DialogResponse) => {
     this.showNotification(res.message);
-  };
+  }
 
   Dialog(data: any, dialog, result_callback, width = "40%", height = null) {
     const dialogRef = this.dialog.open(dialog, {
@@ -684,9 +684,9 @@ export class AddComponent implements OnInit {
   prepareFilesList(files: Array<any>) {
     if (files.length > 0) {
       for (const item of files) {
-        let fileExtension = this.getFileExtension(item.name);
+        const fileExtension = this.getFileExtension(item.name);
         item.progress = 0;
-        let existingFile = this.files.filter((f) => f.name === item.name)[0];
+        const existingFile = this.files.filter((f) => f.name === item.name)[0];
         if (existingFile) {
           this._snackBar.open(Resources.resources.existingFile, " OK", {
             duration: 2000,

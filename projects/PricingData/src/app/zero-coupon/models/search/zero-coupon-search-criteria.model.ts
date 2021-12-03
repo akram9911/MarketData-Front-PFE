@@ -1,4 +1,4 @@
 export class ZeroCouponSearchCriteria {
-  TradeDateStart : string;
-  TradeDateEnd : string;
+  TradeDateStart: string;
+  TradeDateEnd: string;
 }

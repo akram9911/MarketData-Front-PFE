@@ -19,11 +19,11 @@ export class HistoryComponent implements OnInit {
   /**
    * Spinner running boolean flag
    */
-  isLoadingResults: boolean = true;
+  isLoadingResults = true;
   /**
    * Empty data boolean flag
    */
-  isEmptyResults: boolean = false;
+  isEmptyResults = false;
   /**
    * Displayed columns in the MAT Table
    */
@@ -65,7 +65,7 @@ export class HistoryComponent implements OnInit {
     if (event != null) {
       this.pageSize = event.pageSize;
     }
-    let criteria = new PricingDataJobHistorySearchCriteria();
+    const criteria = new PricingDataJobHistorySearchCriteria();
     criteria.jobName = this.selectedJob.EndUserFriendlyName;
     criteria.pageNo = this.pageIndex();
     criteria.pageSize = this.pageSize;
@@ -93,7 +93,7 @@ export class HistoryComponent implements OnInit {
    * @param headers
    */
   private updateLength() {
-    let criteria = new PricingDataJobHistorySearchCriteria();
+    const criteria = new PricingDataJobHistorySearchCriteria();
     criteria.jobName = this.selectedJob.EndUserFriendlyName;
     criteria.pageNo = 1;
     criteria.pageSize = 99999999;

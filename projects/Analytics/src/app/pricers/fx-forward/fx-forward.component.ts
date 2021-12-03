@@ -29,7 +29,7 @@ export class FxForwardPricerComponent extends TerminateComponent implements OnIn
     private sss: SidebarStateService,
     private title: Title,
     private pricingService: FxForwardPricerService,
-    private dialog : MatDialog
+    private dialog: MatDialog
   ) {
     super();
     this.sss.setIsNavDisabled(false);
@@ -38,7 +38,7 @@ export class FxForwardPricerComponent extends TerminateComponent implements OnIn
 
   ngOnInit(): void {
     this.criteria = new FxForwardPricingCriteria();
-    this.criteria.KplusId = 967189
+    this.criteria.KplusId = 967189;
     this.criteria.PricingDateStart = moment("2019-02-08").toDate();
     this.criteria.PricingDateEnd = moment("2019-04-17").toDate();
     this.initChart();
@@ -108,7 +108,7 @@ export class FxForwardPricerComponent extends TerminateComponent implements OnIn
       yaxis: {
         labels: {
           show: true,
-          formatter: function (value: number) {
+          formatter(value: number) {
             return value.toFixed(4);
           },
         },

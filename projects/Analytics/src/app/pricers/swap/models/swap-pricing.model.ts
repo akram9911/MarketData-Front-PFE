@@ -13,7 +13,7 @@ export interface LegPricingResults {
   Notionals: number[];
   DiscountingCurveSensis: [{ key: TenorEnum; value: number }];
   SpotSensis: number;
-  mergedArrays : any[]
+  mergedArrays: any[];
 }
 
 export interface SwapPricingResults {

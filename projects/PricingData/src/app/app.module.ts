@@ -55,7 +55,7 @@ import { EditComponent as TenorEditComponent } from "./tenor/dialogs/edit/edit.c
 import { AuditComponent as TenorAuditComponent } from "./tenor/dialogs/audit/audit.component";
 import { DetailsComponent as TenorDetailsComponent } from "./tenor/dialogs/details/details.component";
 
-//Tenor Configuration Component + Dialogs
+// Tenor Configuration Component + Dialogs
 import { TenorConfigComponent } from "./tenor-config/tenor-config.component";
 import { DetailsComponent as TenorConfigDetailsComponent } from "./tenor-config/dialogs/details/details.component";
 import { AddComponent as TenorConfigAddComponent } from "./tenor-config/dialogs/add/add.component";

@@ -12,7 +12,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
   providedIn: "root",
 })
 export class EntitiesAuditFactory {
-  constructor(private _http: HttpClient, protected env : EnvService) {}
+  constructor(private _http: HttpClient, protected env: EnvService) {}
 
   public GetAudit(entity: EntityType) {
     switch (entity) {

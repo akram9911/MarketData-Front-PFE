@@ -106,7 +106,7 @@ export class EditComponent implements OnInit {
         this.config.CountryID,
         [Validators.required, ServerValidation],
       ],
-      //CurveDescriptionID: ["", [Validators.required, ServerValidation]],
+      // CurveDescriptionID: ["", [Validators.required, ServerValidation]],
       InternalCurveType: [
         [...this.internalCurveTypeMap].find(
           ([key, val]) => val == this.config.InternalCurveType

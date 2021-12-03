@@ -33,8 +33,8 @@ import { BaseModelService } from "./services/model.service";
 })
 export class LabelConfigComponent extends PswCRUDComponent {
   configs: LabelConfig[] = [];
-  path: string = "";
-  modelPath: string = "";
+  path = "";
+  modelPath = "";
   models: BaseModel[] = [];
   allData: LabelConfig[] = [];
   constructor(
@@ -104,7 +104,7 @@ export class LabelConfigComponent extends PswCRUDComponent {
       {
         path: this.path,
         modelPath: this.modelPath,
-        project: this.route.data["projet"],
+        project: this.route.data.projet,
       },
       AddComponent,
       (result) => {
@@ -113,7 +113,7 @@ export class LabelConfigComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "60%"
@@ -126,7 +126,7 @@ export class LabelConfigComponent extends PswCRUDComponent {
         path: this.path,
         modelPath: this.modelPath,
         element: model,
-        project: this.route.data["projet"],
+        project: this.route.data.projet,
       },
       EditComponent,
       (result) => {
@@ -135,7 +135,7 @@ export class LabelConfigComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "60%"
@@ -144,7 +144,7 @@ export class LabelConfigComponent extends PswCRUDComponent {
 
   Model() {
     super.Dialog(
-      { path: this.modelPath, project: this.route.data["projet"] },
+      { path: this.modelPath, project: this.route.data.projet },
       BaseModelComponent,
       (result) => {
         if (result.status == DialogResponseStatus.Success) {
@@ -152,7 +152,7 @@ export class LabelConfigComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "60%"
@@ -160,7 +160,7 @@ export class LabelConfigComponent extends PswCRUDComponent {
   }
 
   LoadLocalFiles() {
-    let obs: Observable<any>[] = [];
+    const obs: Observable<any>[] = [];
     TRANSACTIONCURVE_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(

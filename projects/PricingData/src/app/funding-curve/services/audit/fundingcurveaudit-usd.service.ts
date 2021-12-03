@@ -10,7 +10,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable()
 export class FundingCurveUSDAuditService extends ApiAuditService<FundingCurveAuditUSD> {
-  constructor(protected http: HttpClient, protected env : EnvService) {
+  constructor(protected http: HttpClient, protected env: EnvService) {
     super(http, env);
     super.loadApiUrlDynamically("pricingdata");
   }

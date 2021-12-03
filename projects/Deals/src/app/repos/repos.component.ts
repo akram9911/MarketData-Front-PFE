@@ -183,7 +183,7 @@ export class ReposComponent extends PswCRUDComponent {
 
   applySearchCriteria(event?: PageEvent) {
     super.applySearchCriteria(event);
-    let criteria = { ...this.searchCriteria };
+    const criteria = { ...this.searchCriteria };
     criteria.PageNumber = this.pageIndex();
     criteria.PageSize = this.pageSize;
     criteria.TradeDateStart = SHORTDATE(criteria.TradeDateStart);
@@ -252,7 +252,7 @@ export class ReposComponent extends PswCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.transformCriteria(), ...result);
+        const model = Object.assign({}, this.transformCriteria(), ...result);
         this._repoService.Download(model, "Repos.xlsx").subscribe(
           (response) => {
             this.downloadLoading = false;
@@ -316,7 +316,7 @@ export class ReposComponent extends PswCRUDComponent {
   Details(element: RepoDeal) {
     super.Dialog(
       {
-        element: element,
+        element,
       },
       DetailsComponent,
       (result) => {},
@@ -338,7 +338,7 @@ export class ReposComponent extends PswCRUDComponent {
   Edit(element: RepoDeal) {
     super.Dialog(
       {
-        element: element,
+        element,
       },
       EditComponent,
       (result) => {
@@ -347,7 +347,7 @@ export class ReposComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "70%",

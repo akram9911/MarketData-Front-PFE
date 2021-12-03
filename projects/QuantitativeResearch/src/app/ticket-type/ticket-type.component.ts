@@ -21,7 +21,7 @@ import { ActivatedRoute } from "@angular/router";
   styleUrls: ["./ticket-type.component.scss"],
 })
 export class TicketTypeComponent extends PswCRUDComponent {
-  IssuperAdmin: boolean = false;
+  IssuperAdmin = false;
 
   constructor(
     private _ticketTypeService: TicketTypeService,
@@ -81,7 +81,7 @@ export class TicketTypeComponent extends PswCRUDComponent {
   Edit(element: TicketType) {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
-        element: element,
+        element,
         columns: this.displayedColumns,
       },
       autoFocus: false,
@@ -100,7 +100,7 @@ export class TicketTypeComponent extends PswCRUDComponent {
   Delete(element: TicketType) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element,
+        element,
       },
       autoFocus: false,
       width: "40%",

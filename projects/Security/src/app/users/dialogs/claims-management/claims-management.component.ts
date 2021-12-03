@@ -108,7 +108,7 @@ export class ClaimsManagementComponent implements OnInit {
   }
 
   AddClaims() {
-    let obs: Observable<any>[] = [];
+    const obs: Observable<any>[] = [];
     this.selectedClaims.map((c) => {
       obs.push(this._userService.AddClaim(this.data.element.Id, c));
     });

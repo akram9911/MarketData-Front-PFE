@@ -106,8 +106,8 @@ export class EditComponent implements OnInit {
     this.swapDealService.GetById(this.data.element.ID).subscribe(
       (res) => {
         this.swap = res;
-        //Patch main swap deal form value
-        this.editForm.controls["Swap"].patchValue({
+        // Patch main swap deal form value
+        this.editForm.controls.Swap.patchValue({
           KPLUSDealId: res.KPLUSDealId,
           DealStatusId: res.DealStatusId,
           InputModeId: res.InputModeId,
@@ -134,10 +134,10 @@ export class EditComponent implements OnInit {
   }
 
   get swapLegs(): FormArray {
-    return this.editForm.controls["SwapLegs"] as FormArray;
+    return this.editForm.controls.SwapLegs as FormArray;
   }
   addSwapLeg(swapLeg: SwapLeg): void {
-    let legFormGroup = this.fb.group({
+    const legFormGroup = this.fb.group({
       ID: [swapLeg.ID],
       Indexation: [swapLeg.Indexation || null, [ServerValidation]],
       AdditiveMargin: [swapLeg.AdditiveMargin || null, [ServerValidation]],
@@ -191,7 +191,7 @@ export class EditComponent implements OnInit {
     });
     if (swapLeg.SwapSchedules.length > 0) {
       swapLeg.SwapSchedules.map((schedule) => {
-        (legFormGroup.controls["SwapSchedules"] as FormArray).push(
+        (legFormGroup.controls.SwapSchedules as FormArray).push(
           this.addSwapSchedule(schedule)
         );
       });
@@ -199,9 +199,7 @@ export class EditComponent implements OnInit {
     this.swapLegs.push(legFormGroup);
   }
   swapSchedules(swapLegIdx): FormArray {
-    return this.editForm.controls["SwapLegs"][swapLegIdx].controls[
-      "SwapSchedules"
-    ] as FormArray;
+    return this.editForm.controls.SwapLegs[swapLegIdx].controls.SwapSchedules as FormArray;
   }
   addSwapSchedule(swapSchedule): FormGroup {
     return this.fb.group({
@@ -236,7 +234,7 @@ export class EditComponent implements OnInit {
       .Update(this.swap.ID, this.editForm.value.Swap as SwapDealDto)
       .subscribe(
         (res) => {
-          if(this.swapLegs.length > 0 ) {
+          if (this.swapLegs.length > 0 ) {
             this.swapLegs.value.map((leg) => {
               this.swapLegService.Update(leg.ID, leg).subscribe((legRes) => {
                 this.dialogRef.close({

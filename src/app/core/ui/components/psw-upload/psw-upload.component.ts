@@ -7,8 +7,8 @@ import { MatSnackBar } from "@angular/material/snack-bar";
   styleUrls: ["./psw-upload.component.scss"],
 })
 export class PswUploadComponent implements OnInit {
-  progressRate: number = 0;
-  doneRate: number = 0;
+  progressRate = 0;
+  doneRate = 0;
   commonFLag = false;
   allowUpdate = true;
 
@@ -70,9 +70,9 @@ export class PswUploadComponent implements OnInit {
   prepareFilesList(files: Array<any>) {
     if (files.length > 0) {
       for (const item of files) {
-        let fileExtension = this.getFileExtension(item.name);
+        const fileExtension = this.getFileExtension(item.name);
         item.progress = 0;
-        let existingFile = this.files.filter((f) => f.name === item.name)[0];
+        const existingFile = this.files.filter((f) => f.name === item.name)[0];
         if (!this.multiple && this.files.length >= 1) {
           this.snackbar.open("You can't upload more than 1 file!", " OK", {
             duration: 2000,

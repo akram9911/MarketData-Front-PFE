@@ -90,7 +90,7 @@ export class AddComponent implements OnInit {
     this._scService.Add(this.securityClaim).subscribe(
       (res) => {
         if (this.selectedData.length > 0) {
-          let datasObs: Observable<any>[] = [];
+          const datasObs: Observable<any>[] = [];
           this.selectedData.forEach((d) => {
             datasObs.push(this._scService.AddData(res.Id, d));
           });

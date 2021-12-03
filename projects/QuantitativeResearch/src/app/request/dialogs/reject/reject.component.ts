@@ -28,7 +28,7 @@ export class RejectComponent implements OnInit {
   response: Response;
   description: string;
   r: Request;
-  count: number = 0;
+  count = 0;
 
   constructor(
     public dialogRef: MatDialogRef<RejectComponent>,
@@ -45,8 +45,8 @@ export class RejectComponent implements OnInit {
   show = false;
   formData = new FormData();
   requestID: number;
-  subject: string = "";
-  title: string = "";
+  subject = "";
+  title = "";
   status: Status[] = [];
 
   @ViewChild("fileInput", {})
@@ -86,11 +86,11 @@ export class RejectComponent implements OnInit {
     if (this.newAttachement != null) {
       const reader = new FileReader();
       reader.readAsArrayBuffer(this.file);
-      let bytearr = [];
+      const bytearr = [];
       reader.onloadend = (e) => {
         this.newAttachement.Descriptive = this.description;
         this.newAttachement.RequestID = this.r.ID;
-        let arr = new Uint8Array(reader.result as ArrayBuffer);
+        const arr = new Uint8Array(reader.result as ArrayBuffer);
         for (let index = 0; index < arr.length; index++) {
           bytearr.push(arr[index]);
         }

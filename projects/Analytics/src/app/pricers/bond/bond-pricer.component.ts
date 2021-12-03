@@ -132,7 +132,7 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
       yaxis: {
         labels: {
           show: true,
-          formatter: function (value: number) {
+          formatter(value: number) {
             return value.toFixed(4);
           },
         },
@@ -168,7 +168,7 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
   }
 
   getBondPricingEvolution(): void {
-    if(this.ytm){
+    if (this.ytm){
       this.getBondPriceYTM();
       return;
     }

@@ -2,14 +2,14 @@
 /**
  * Common Routes Suffixes
  */
-export const api_audit_suffix: string = "Audit/";
-export const api_delete_suffix: string = "delete/";
-export const api_auditId_suffix: string = "AuditId/";
-export const api_count_suffix: string = "Count";
-export const api_search_suffix: string = "Search/";
-export const api_AllStatus_suffix: string = "All/";
-export const api_download_suffix: string = "Download/";
+export const api_audit_suffix = "Audit/";
+export const api_delete_suffix = "delete/";
+export const api_auditId_suffix = "AuditId/";
+export const api_count_suffix = "Count";
+export const api_search_suffix = "Search/";
+export const api_AllStatus_suffix = "All/";
+export const api_download_suffix = "Download/";
 
-export const api_token_prefix: string = "/token";
-export const api_adtoken_prefix: string = "/adtoken";
-export const api_account_info_prefix: string = "/Account/CurrentUserInfo";
+export const api_token_prefix = "/token";
+export const api_adtoken_prefix = "/adtoken";
+export const api_account_info_prefix = "/Account/CurrentUserInfo";

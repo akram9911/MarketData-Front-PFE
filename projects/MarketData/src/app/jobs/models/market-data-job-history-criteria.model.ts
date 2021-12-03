@@ -3,10 +3,10 @@ import { ExtractionTemplate } from "../../common/enums.enum";
 export class MarketDataJobHistorySearchCriteria {
   jobName: string;
   Required;
-  isExceptionOccured: boolean = false;
+  isExceptionOccured = false;
   extractionTemplate: ExtractionTemplate;
-  isSingleRecurrence: boolean = false;
-  IsCancelledTimeOut: boolean = false;
+  isSingleRecurrence = false;
+  IsCancelledTimeOut = false;
   createdOnStart: Date;
   createdOnEnd: Date;
   pageNo: number;

@@ -37,14 +37,14 @@ export class ProfileComponent implements OnInit {
       this.claimOps = res.sort((a, b) => (a.Id > b.Id ? -1 : 1));
     });
     this.connectedUser = this._authService.currentUserValue;
-    let claims = this.connectedUser.claims;
+    const claims = this.connectedUser.claims;
     claims.forEach((x) => {
       if (x.ClaimArea == null) {
         x.ClaimArea = new ClaimArea();
         x.ClaimArea.Name = " - ";
       }
     });
-    let projects = new Map<string, any>([]);
+    const projects = new Map<string, any>([]);
     from(this.connectedUser.claims)
       .pipe(
         groupBy((x) => x.ClaimProject.Name),

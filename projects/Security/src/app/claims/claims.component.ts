@@ -16,7 +16,7 @@ import { MatTableDataSource } from "@angular/material/table";
   styleUrls: ["./claims.component.scss"],
 })
 export class ClaimsComponent implements OnInit {
-  title: string = "";
+  title = "";
   /**
    * Mat Table DataSource
    */
@@ -24,17 +24,17 @@ export class ClaimsComponent implements OnInit {
   /**
    * Spinner running boolean flag
    */
-  isLoadingResults: boolean = true;
+  isLoadingResults = true;
   /**
    * Empty data boolean flag
    */
-  isEmptyResults: boolean = false;
+  isEmptyResults = false;
   /**
    * Displayed columns in the MAT Table
    */
   displayedColumns: string[] = ["ID", "Name", "Operations"];
 
-  expanded: boolean = false;
+  expanded = false;
 
   _claimService: any;
   _claimCategory: ClaimCategory;
@@ -95,7 +95,7 @@ export class ClaimsComponent implements OnInit {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
         category: this._claimCategory,
-        element: element,
+        element,
       },
       width: "40%",
     });
@@ -115,7 +115,7 @@ export class ClaimsComponent implements OnInit {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
         category: this._claimCategory,
-        element: element,
+        element,
       },
       width: "40%",
     });

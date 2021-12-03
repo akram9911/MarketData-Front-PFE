@@ -25,7 +25,7 @@ export class SwapPricerComponent implements OnInit {
   displayedColumns: string[] = ["StartDate", "MaturityDate"];
   criteria: SwapPricingSearchCriteria;
   isLoading = false;
-  expanded: boolean = true;
+  expanded = true;
 
   evolutionData = [];
 
@@ -87,7 +87,7 @@ export class SwapPricerComponent implements OnInit {
     this.results.map((x, idx) => {
       x.FirstLegResult.mergedArrays = [];
       x.SecondLegResults.mergedArrays = [];
-      //first Leg result arrays merge
+      // first Leg result arrays merge
       [
         x.FirstLegResult.FixStarts,
         x.FirstLegResult.FixEnds,
@@ -115,7 +115,7 @@ export class SwapPricerComponent implements OnInit {
         }
       });
 
-      //second Leg result arrays merge
+      // second Leg result arrays merge
       [
         x.SecondLegResults.FixStarts,
         x.SecondLegResults.FixEnds,
@@ -169,8 +169,8 @@ export class SwapPricerComponent implements OnInit {
               filename : 'DiscountingCurve',
               columnDelimiter : ',',
               headerCategory : 'Pricing Date',
-              dateFormatter(timestamp) : string {
-                return new Date(timestamp).toDateString()
+              dateFormatter(timestamp): string {
+                return new Date(timestamp).toDateString();
               }
             }
           }
@@ -202,7 +202,7 @@ export class SwapPricerComponent implements OnInit {
       yaxis: {
         labels: {
           show: true,
-          formatter: function (value: number) {
+          formatter(value: number) {
             return value.toFixed(4);
           },
         },
@@ -217,7 +217,7 @@ export class SwapPricerComponent implements OnInit {
       },
       stroke: {
         width: 3,
-        curve :'straight'
+        curve : 'straight'
       },
       noData: {
         text: "No Data",

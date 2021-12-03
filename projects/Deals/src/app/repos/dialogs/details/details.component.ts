@@ -22,7 +22,7 @@ export class DetailsComponent implements OnInit {
         this.selectedRepo = res;
       },
       (err) => {
-        //TODO
+        // TODO
       }
     );
   }

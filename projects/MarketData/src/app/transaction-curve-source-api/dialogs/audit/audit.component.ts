@@ -28,7 +28,7 @@ export class AuditComponent implements OnInit {
 
   ngOnInit() {
     this._auditService.GetAudit(this.data.element.ID).subscribe((res) => {
-      //TODO : Needs a check, res[0] could be null
+      // TODO : Needs a check, res[0] could be null
       this.displayedColumns = DssFieldAudit.describe(res[0]);
       this.displayedColumns.push("Operations");
       this.dataSource = new MatTableDataSource(res);
@@ -59,7 +59,7 @@ export class AuditComponent implements OnInit {
   onNoClick() {
     this.dialogRef.close(null);
   }
-  //TODO : REmove this to the CRUD Basic Component
+  // TODO : REmove this to the CRUD Basic Component
   isDate(e) {
     return (
       moment(e, "YYYY-MM-DDTHH:mm:ss.SSSSSSS", true).isValid() ||

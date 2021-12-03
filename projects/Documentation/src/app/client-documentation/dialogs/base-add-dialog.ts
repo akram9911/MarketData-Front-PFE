@@ -18,7 +18,7 @@ export class BaseAddDialog extends TerminateComponent {
    */
   DIALOG_CALLBACK = (res: DialogResponse) => {
     this.ShowNotification(res.message);
-  };
+  }
 
   Dialog(data: any, dialog, result_callback, width = "40%", height = null) {
     const dialogRef = this._dialogService.open(dialog, {

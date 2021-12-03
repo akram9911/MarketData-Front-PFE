@@ -22,7 +22,7 @@ export class ClaimVerifier {
   }
 
   extractProjects(claims): string[] {
-    if (claims != null) return claims.map((x) => x.ClaimProject.Name);
+    if (claims != null) { return claims.map((x) => x.ClaimProject.Name); }
     return [];
   }
 

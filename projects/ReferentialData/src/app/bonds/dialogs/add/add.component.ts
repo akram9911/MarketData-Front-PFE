@@ -122,41 +122,41 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
   ],
 })
 export class AddComponent extends TerminateComponent implements OnInit {
-  //Lists for general step
+  // Lists for general step
   assetClasses: AssetClass[] = [];
   bondSubClasses: BondSubClass[] = [];
   issuers: Issuer[] = [];
   currencies: Currency[] = [];
   sectors: Sector[] = [];
   forms: Form[] = [];
-  stockExchanges: StockExchange[] = []; //place Cotation
+  stockExchanges: StockExchange[] = []; // place Cotation
   seniorities: Seniority[] = [];
   guarantors: Guarantor[] = [];
   centralizingAgents: CentralizingAgent[] = [];
 
-  //Lists for Emisison step
+  // Lists for Emisison step
   countries: Country[] = [];
 
-  //Lists for Coupon step
+  // Lists for Coupon step
   frequencies: Frequency[] = [];
   dateReferences = ReferenceDateMap; // ENUM
   typeCouponIrreguliers = IrregularCouponMap; // Enum
   methodesCalculCoupons = CouponMethodMap; // Enum
   amortizationModes: AmortizationMode[] = [];
 
-  //Lists for Conventions
+  // Lists for Conventions
   calendars: Calendar[] = [];
   dateRollings: DateRolling[] = [];
   dayCounts: DayCount[] = [];
   dayTypes: DayType[] = [];
 
-  //Lists for Optionalité
+  // Lists for Optionalité
   optionStyles: OptionStyle[] = [];
 
-  //Lists for Convertibilité
+  // Lists for Convertibilité
   settelements: Settlement[] = [];
 
-  //Lists for Cashflows
+  // Lists for Cashflows
   indexations: Indexation[] = [];
   modes: Mode[] = [];
 
@@ -172,14 +172,14 @@ export class AddComponent extends TerminateComponent implements OnInit {
   errors: any;
   cashflowGenerationErrors: any;
 
-  //submit Bond
-  createdFlag: boolean = false;
+  // submit Bond
+  createdFlag = false;
   createdBond: Bond;
 
-  //validations flags and props
+  // validations flags and props
   validationResponse: any;
 
-  //AutoComplete Isin controls
+  // AutoComplete Isin controls
   searchIssuerControl = new FormControl("");
   filteredIssuers: Observable<Issuer[]>;
 
@@ -312,18 +312,18 @@ export class AddComponent extends TerminateComponent implements OnInit {
       DynamicCashflows: this._fb.array([]),
     });
 
-    //events
+    // events
 
-    this._emissionGroup.controls["FaceValue"].valueChanges.subscribe((v) => {
+    this._emissionGroup.controls.FaceValue.valueChanges.subscribe((v) => {
       this._emissionGroup.patchValue({
-        IssuedAmmount: v * this._emissionGroup.controls["IssuedQuantity"].value,
+        IssuedAmmount: v * this._emissionGroup.controls.IssuedQuantity.value,
       });
     });
 
-    this._emissionGroup.controls["IssuedQuantity"].valueChanges.subscribe(
+    this._emissionGroup.controls.IssuedQuantity.valueChanges.subscribe(
       (v) => {
         this._emissionGroup.patchValue({
-          IssuedAmmount: v * this._emissionGroup.controls["FaceValue"].value,
+          IssuedAmmount: v * this._emissionGroup.controls.FaceValue.value,
         });
       }
     );
@@ -375,7 +375,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
                 (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
               )
             );
-            //This is redundant just for the sake of kepping the integrity of the general form group, it has nothing todo with the form value, because the the issuer ID is taken from the autocomplete form control.
+            // This is redundant just for the sake of kepping the integrity of the general form group, it has nothing todo with the form value, because the the issuer ID is taken from the autocomplete form control.
             this._generalGroup.patchValue({
               IssuerID: this.issuers.find(
                 (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
@@ -570,17 +570,15 @@ export class AddComponent extends TerminateComponent implements OnInit {
       });
   }
 
-  //Form Array Getters
+  // Form Array Getters
   get DynamicBondOptions() {
-    return this._optionaliteGroup.controls["DynamicBondOptions"] as FormArray;
+    return this._optionaliteGroup.controls.DynamicBondOptions as FormArray;
   }
   get DynamicBondConvertibilityOptions() {
-    return this._convertibiliteGroup.controls[
-      "DynamicBondConvertibilityOptions"
-    ] as FormArray;
+    return this._convertibiliteGroup.controls.DynamicBondConvertibilityOptions as FormArray;
   }
   get DynamicCashflows() {
-    return this._addForm.controls["DynamicCashflows"] as FormArray;
+    return this._addForm.controls.DynamicCashflows as FormArray;
   }
 
   addBondOption() {
@@ -711,24 +709,24 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   getValueFromCashflowForm() {
-    let vs = this.DynamicCashflows.value.map((element) => {
+    const vs = this.DynamicCashflows.value.map((element) => {
       return flattenObject(element);
     });
   }
 
   prospectus: TermSheet;
-  //Upload prospectus
+  // Upload prospectus
   onFileChange(event) {
     const reader = new FileReader();
 
     if (event.target.files && event.target.files.length) {
       const [file] = event.target.files;
       reader.readAsArrayBuffer(file);
-      let fileByteArray = [];
+      const fileByteArray = [];
 
       reader.onload = () => {
-        let arr = new Uint8Array(reader.result as ArrayBuffer);
-        for (var i = 0; i < arr.length; i++) {
+        const arr = new Uint8Array(reader.result as ArrayBuffer);
+        for (let i = 0; i < arr.length; i++) {
           fileByteArray.push(arr[i]);
         }
         this.prospectus = new TermSheet(fileByteArray);
@@ -773,7 +771,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       );
   }
 
-  //flags to detect changes in dynamics form arrays
+  // flags to detect changes in dynamics form arrays
   bondOptionsValidationchangedFlag = false;
   bondConvertibilityOptionsValidationchangedFlag = false;
   bondCashflowsValidationchangedFlag = false;
@@ -795,32 +793,35 @@ export class AddComponent extends TerminateComponent implements OnInit {
       });
     }
 
-    let bond = this.getValueFromForm();
+    const bond = this.getValueFromForm();
     this._bondService
       .Edit(this.createdBond.ID, bond)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         bond.IsValid = true;
 
-        let optionsObs: Observable<any>[] = [];
-        if (this.bondOptionsValidationchangedFlag)
+        const optionsObs: Observable<any>[] = [];
+        if (this.bondOptionsValidationchangedFlag) {
           optionsObs.push(
             this._bondOptionservice.AddItems(
               this.getBondOptionsFromForm(this.createdBond.ID)
             )
           );
-        if (this.bondConvertibilityOptionsValidationchangedFlag)
+        }
+        if (this.bondConvertibilityOptionsValidationchangedFlag) {
           optionsObs.push(
             this._bondCOptionService.AddItems(
               this.getBondConvertibilityFromForm(this.createdBond.ID)
             )
           );
-        if (this.bondCashflowsValidationchangedFlag)
+        }
+        if (this.bondCashflowsValidationchangedFlag) {
           optionsObs.push(
             this._cashflowService.AddItems(
               this.getBondCashflowsFromForm(this.createdBond.ID)
             )
           );
+        }
 
         optionsObs.push(of(1)); // the Bond options, convertibility and cashflows could be all empty at some point, and forkjoin needs at least on obesrvable to execute, so we add this empty obervable to garantee that we will have at least one observable to execute .
         forkJoin(optionsObs)
@@ -843,7 +844,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
               this.errors = err;
             },
             () => {
-              //complete callback in both cases (success / error) to invalidate the options flags
+              // complete callback in both cases (success / error) to invalidate the options flags
               this.bondOptionsValidationchangedFlag = false;
               this.bondConvertibilityOptionsValidationchangedFlag = false;
               this.bondCashflowsValidationchangedFlag = false;
@@ -852,7 +853,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       });
   }
 
-  //Form Value Getters
+  // Form Value Getters
   getValueFromForm() {
     //  return new BondDto(flattenObject(this._addForm.value))
     if (this.prospectus) {
@@ -864,7 +865,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       BondSubClassID: this._generalGroup.value.BondSubClassID,
       FpctActif: this._generalGroup.value.FpctActif,
       Name: this._generalGroup.value.Name,
-      IssuerID: this.searchIssuerControl.value.ID, //Autocomplete form control
+      IssuerID: this.searchIssuerControl.value.ID, // Autocomplete form control
       CurrencyID: this._generalGroup.value.CurrencyID,
       SectorID: this._generalGroup.value.SectorID,
       FormID: this._generalGroup.value.FormID,
@@ -987,7 +988,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   getTypeOptions() {
-    let optionTypes = new Map<string, number>();
+    const optionTypes = new Map<string, number>();
     if (this._optionaliteGroup.value.IsCallable) {
       optionTypes.set("Call", OptionTypes.Call);
     }
@@ -1007,7 +1008,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     return this._convertibiliteGroup.value.IsConvertible;
   }
 
-  //Autocomplete filtering method
+  // Autocomplete filtering method
   private _filterIssuers(value: string | Issuer): Issuer[] {
     if (typeof value == "string") {
       const filterValue = value.toLowerCase();
@@ -1023,7 +1024,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   resetIssuers() {
     this.searchIssuerControl.patchValue("");
   }
-  //display function for autocomplete label
+  // display function for autocomplete label
   displayFn(e: Issuer): string | undefined {
     return e.ShortName;
   }

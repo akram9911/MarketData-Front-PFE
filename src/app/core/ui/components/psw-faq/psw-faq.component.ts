@@ -16,7 +16,7 @@ export class PswFaqComponent implements OnInit {
   }
 
   @Input() faqs: FAQ[] = [];
-  @Input() title: string = "";
+  @Input() title = "";
 
   displayedFAQs: FAQ[] = [];
 

@@ -43,7 +43,7 @@ export class DetailsComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    let data: SwapSchedule[] = [];
+    const data: SwapSchedule[] = [];
     this._SwapDealService.GetById(this.data.element.ID).subscribe(
       (res) => {
         this.selectedSwapDeal = res;
@@ -58,7 +58,7 @@ export class DetailsComponent implements OnInit {
         console.log("swapSchedule : " + this.swapSchedules);
       },
       (err) => {
-        //TODO
+        // TODO
       }
     );
     //  console.log(this.selectedSwapDeal);

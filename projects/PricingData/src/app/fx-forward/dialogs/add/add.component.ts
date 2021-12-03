@@ -12,7 +12,7 @@ import { CurrencyMap, Currency } from "../../../common/enums/currency.enum";
 export class AddComponent implements OnInit {
   currenciesMap = CurrencyMap;
   currencies = Currency;
-  //the new model to be added
+  // the new model to be added
   ff = null;
 
   constructor(

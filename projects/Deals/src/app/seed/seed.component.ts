@@ -30,7 +30,7 @@ export class SeedComponent extends PswCRUDComponent {
       { title, value },
       SeedDealsComponent,
       (result: DialogResponse) => {
-        //this.ShowNotification(result.message);
+        // this.ShowNotification(result.message);
       },
       "80%"
     );

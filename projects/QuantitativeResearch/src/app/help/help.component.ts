@@ -9,6 +9,6 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 })
 export class HelpComponent {
   constructor() {}
-  title: string = "Support";
+  title = "Support";
   faqs: FAQ[] = [];
 }

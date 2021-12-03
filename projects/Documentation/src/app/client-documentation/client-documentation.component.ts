@@ -48,11 +48,11 @@ export class ClientDocumentationComponent extends PswCRUDComponent {
   categories: Category[] = [];
   documents: Document[] = [];
   selectedCategory: number = null;
-  isEmpty: boolean = true;
+  isEmpty = true;
   /**
    * check if document is draft
    */
-  isDraft: boolean = false;
+  isDraft = false;
   isAdmin: SecurityClaim;
 
   constructor(
@@ -71,7 +71,7 @@ export class ClientDocumentationComponent extends PswCRUDComponent {
   }
 
   ngOnInit() {
-    //base ngOnInit
+    // base ngOnInit
     super.ngOnInit();
     this.fillLists();
     this.IsPagedComponent = false;

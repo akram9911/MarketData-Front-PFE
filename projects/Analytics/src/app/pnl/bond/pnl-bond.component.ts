@@ -198,7 +198,7 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
         },
         yaxis: {
           labels: {
-            formatter: function (value) {
+            formatter(value) {
               return value.toFixed(2);
             },
           },
@@ -251,7 +251,7 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
         },
         yaxis: {
           labels: {
-            formatter: function (value) {
+            formatter(value) {
               return value.toFixed(2);
             },
           },
@@ -360,7 +360,7 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
             }
           );
         });
-        //Getting Bond positions
+        // Getting Bond positions
         this.getBondFromRefData(res.Position);
       },
       (err) => {
@@ -423,7 +423,7 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
 
 
   refreshSeries(): void {
-    //refresh all series in the results object [Charts property]
+    // refresh all series in the results object [Charts property]
     this.results.map((x) => {
       x.Marketcharts[0].series = [...x.Marketcharts[0].series];
       x.Marketcharts[1].series = [...x.Marketcharts[1].series];

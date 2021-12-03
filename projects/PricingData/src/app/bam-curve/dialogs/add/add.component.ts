@@ -13,7 +13,7 @@ import {
   styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-  //the new model to be added
+  // the new model to be added
   bc = null;
 
   constructor(

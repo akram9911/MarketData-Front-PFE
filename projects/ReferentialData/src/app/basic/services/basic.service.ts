@@ -13,7 +13,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
   providedIn: "root",
 })
 export class BasicService extends ApiService<BasicModel> {
-  class_endpoint: string = "";
+  class_endpoint = "";
 
   constructor(
     protected env: EnvService,

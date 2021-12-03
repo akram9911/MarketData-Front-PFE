@@ -25,15 +25,15 @@ export class PriceDetailsComponent implements OnInit {
     "PeriodStart",
     "PeriodEnd",
   ];
-  dataSourceFirstLeg : MatTableDataSource<any>;
-  displayColsFirstLeg = []
-  dataSourceSecondLeg : MatTableDataSource<any>;
-  displayColsSecondLeg = []
+  dataSourceFirstLeg: MatTableDataSource<any>;
+  displayColsFirstLeg = [];
+  dataSourceSecondLeg: MatTableDataSource<any>;
+  displayColsSecondLeg = [];
 
   constructor(
     public dialogRef: MatDialogRef<PriceDetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private excelService : ExcelService
+    private excelService: ExcelService
   ) {}
 
   ngOnInit(): void {
@@ -55,14 +55,14 @@ export class PriceDetailsComponent implements OnInit {
         color: "#658D1B",
       }
     ];
-    //fill datasource with data passed from dialog
-    this.dataSourceFirstLeg.data = this.data.price.FirstLegResult.mergedArrays
-    this.dataSourceSecondLeg.data = this.data.price.SecondLegResults.mergedArrays
-    this.displayColsFirstLeg = this.filterEmptyColumns(this.data.price.FirstLegResult.mergedArrays)
-    this.displayColsSecondLeg = this.filterEmptyColumns(this.data.price.SecondLegResults.mergedArrays)
+    // fill datasource with data passed from dialog
+    this.dataSourceFirstLeg.data = this.data.price.FirstLegResult.mergedArrays;
+    this.dataSourceSecondLeg.data = this.data.price.SecondLegResults.mergedArrays;
+    this.displayColsFirstLeg = this.filterEmptyColumns(this.data.price.FirstLegResult.mergedArrays);
+    this.displayColsSecondLeg = this.filterEmptyColumns(this.data.price.SecondLegResults.mergedArrays);
   }
 
-  initDataSource() : void {
+  initDataSource(): void {
     this.dataSourceFirstLeg = new MatTableDataSource([]);
     this.dataSourceSecondLeg = new MatTableDataSource([]);
   }
@@ -84,7 +84,7 @@ export class PriceDetailsComponent implements OnInit {
               headerCategory: 'Pricing Date',
               headerValue: 'value',
               dateFormatter(timestamp) {
-                return timestamp
+                return timestamp;
               }
             }
           }
@@ -93,7 +93,7 @@ export class PriceDetailsComponent implements OnInit {
       series: [{
         name : 'First Leg',
         data : []
-      },{
+      }, {
         name : 'Second Leg',
         data : []
       }],
@@ -128,7 +128,7 @@ export class PriceDetailsComponent implements OnInit {
       },
       yaxis: {
         labels: {
-          formatter: function (value) {
+          formatter(value) {
             return value.toFixed(2);
           },
         },
@@ -136,17 +136,18 @@ export class PriceDetailsComponent implements OnInit {
     };
   }
 
-  filterEmptyColumns(data) : string[] {
-    let cols = []
+  filterEmptyColumns(data): string[] {
+    const cols = [];
     this.displayCols.map(key => {
-      let flag = false
+      let flag = false;
       data.forEach(element => {
-        flag = element[key] != null || flag
+        flag = element[key] != null || flag;
       });
-      if(flag)
-        cols.push(key)
-    })
-    return cols
+      if (flag) {
+        cols.push(key);
+      }
+    });
+    return cols;
   }
 
   refreshSeries(): void {
@@ -155,9 +156,9 @@ export class PriceDetailsComponent implements OnInit {
     ];
   }
 
-  exportData(dataSource : MatTableDataSource<any>, filename :string) : void {
-    if(dataSource.data.length > 0 ){
-      this.excelService.exportAsExcelFile(dataSource.data,filename );
+  exportData(dataSource: MatTableDataSource<any>, filename: string): void {
+    if (dataSource.data.length > 0 ){
+      this.excelService.exportAsExcelFile(dataSource.data, filename );
     }
   }
 }

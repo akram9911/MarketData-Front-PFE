@@ -46,7 +46,7 @@ export class BasicComponent extends PswCRUDComponent {
   }
 
   ngOnInit() {
-    //base ngOnInit
+    // base ngOnInit
     super.ngOnInit();
     this.route.paramMap.subscribe((params) => {
       this._basicType = +params.get("type");

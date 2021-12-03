@@ -50,7 +50,7 @@ export const BOND_ENDOFDAY_COLUMNS = [
 export class BondComponent extends PswCRUDComponent {
   rics: Bond[] = [];
 
-  //search
+  // search
   criteria: CurveSearchCriteria;
 
   snapTimeValues = SNAP_TIME_VALUES;
@@ -100,7 +100,7 @@ export class BondComponent extends PswCRUDComponent {
     });
   }
 
-  //Autocomplete filtering method
+  // Autocomplete filtering method
   private _filterRics(value: string): Bond[] {
     if (typeof value == "string") {
       const filterValue = value.toLowerCase();
@@ -116,13 +116,13 @@ export class BondComponent extends PswCRUDComponent {
   resetRics() {
     this.searchRicControl.patchValue("");
   }
-  //display function for autocomplete label
+  // display function for autocomplete label
   displayFn(e: Bond): string | undefined {
     return e.Description;
   }
 
   fillLists() {
-    //depth issues
+    // depth issues
     this._bondService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
@@ -176,7 +176,7 @@ export class BondComponent extends PswCRUDComponent {
   }
 
   transformCriteria(): CurveSearchCriteria {
-    let formValue = { ...this.searchForm.value };
+    const formValue = { ...this.searchForm.value };
     formValue.ChainRic = Array.isArray(this.searchRicControl.value.Ric)
       ? this.searchRicControl.value.Ric
       : [this.searchRicControl.value.Ric];
@@ -233,7 +233,7 @@ export class BondComponent extends PswCRUDComponent {
   Details(element: IntraDay | EndOfDay) {
     super.Dialog(
       {
-        element: element,
+        element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
       },
       DetailsComponent,

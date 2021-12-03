@@ -9,7 +9,7 @@ export class MarketDataHelpers {
     criteria: CurveSearchCriteria | CurveSearchCriteriaRics
   ): moment.Moment {
     if (criteria.SnapTime != null && criteria.DssSnapTime != null) {
-      let time = moment(criteria.SnapTime, "HH:mm:ss");
+      const time = moment(criteria.SnapTime, "HH:mm:ss");
       return moment(criteria.DssSnapTime)
         .add(time.get("hours"), "hours")
         .add(time.get("minutes"), "minutes")

@@ -35,11 +35,11 @@ import { ExportDialogComponent } from 'src/app/core/ui/components/export-dialog/
 export class BamCurveExtendedComponent extends PswCRUDComponent {
 
   data;
-  //Apex chart config
+  // Apex chart config
   chartOptions: Partial<ApexChartOptions>;
 
   searchCriteria: ZeroCouponSearchCriteria;
-  advancedSearch: boolean = false;
+  advancedSearch = false;
 
   constructor(
     private titleService: Title,
@@ -48,7 +48,7 @@ export class BamCurveExtendedComponent extends PswCRUDComponent {
     private _sss: SidebarStateService,
     route: ActivatedRoute,
     private bamCurveEService: BamCurveExtendedService,
-    private auditService : BamCurveExtendedAuditService
+    private auditService: BamCurveExtendedAuditService
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.bamCurveExtendedTitle;
@@ -108,7 +108,7 @@ export class BamCurveExtendedComponent extends PswCRUDComponent {
       yaxis: {
         labels: {
           show: true,
-          formatter: function (value: number) {
+          formatter(value: number) {
             return value.toFixed(2);
           },
         },
@@ -206,7 +206,7 @@ export class BamCurveExtendedComponent extends PswCRUDComponent {
    * Generate graph series from the result data
    */
   populateChartSeries(start = null, end = null): void {
-    let criteria = new ZeroCouponSearchCriteria();
+    const criteria = new ZeroCouponSearchCriteria();
     criteria.TradeDateStart = start;
     criteria.TradeDateEnd = end || criteria.TradeDateStart;
     this.bamCurveEService
@@ -266,7 +266,7 @@ export class BamCurveExtendedComponent extends PswCRUDComponent {
       (result) => {
         if (result != null) {
           this.downloadLoading = true;
-          let model = Object.assign({}, this.searchCriteria, ...result);
+          const model = Object.assign({}, this.searchCriteria, ...result);
           this.bamCurveEService
             .Download(model, "BAMCurveExtended.xlsx")
             .subscribe((res) => {
@@ -322,7 +322,7 @@ export class BamCurveExtendedComponent extends PswCRUDComponent {
       model,
       DetailsComponent,
       (res) => {
-        //nothing for now
+        // nothing for now
       },
       "60%"
     );
@@ -335,15 +335,15 @@ export class BamCurveExtendedComponent extends PswCRUDComponent {
       service: this.auditService,
       id: model.ID,
       title: this.title,
-    }, AuditComponent,(res => {
+    }, AuditComponent, (res => {
       if (res.status === DialogResponseStatus.Success) {
         this.getPagedList(null);
         this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
       }
       if (res.status == DialogResponseStatus.Error) {
-        //this.ShowNotification(result.message)
+        // this.ShowNotification(result.message)
       }
-    }), '70%')
+    }), '70%');
   }
 
 }

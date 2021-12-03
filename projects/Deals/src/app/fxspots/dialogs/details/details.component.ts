@@ -22,7 +22,7 @@ export class DetailsComponent implements OnInit {
         this.selectedFxSpot = res;
       },
       (err) => {
-        //TODO
+        // TODO
       }
     );
   }

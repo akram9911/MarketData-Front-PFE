@@ -11,6 +11,6 @@ export interface BondPricingResult {
 }
 
 export interface Sensitivity {
-  Tenor : string;
+  Tenor: string;
   Price: number ;
 }

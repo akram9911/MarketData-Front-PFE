@@ -58,9 +58,9 @@ export class PnlFxForwardComponent
   searchCounterpartyControl = new FormControl("");
   filteredCounterparties: Observable<CounterParty[]>;
 
-  //charts
-  Ccy1DiscountingMarketExplainChart : Partial<ApexChartOptions>
-  Ccy2DiscountingMarketExplainChart : Partial<ApexChartOptions>
+  // charts
+  Ccy1DiscountingMarketExplainChart: Partial<ApexChartOptions>;
+  Ccy2DiscountingMarketExplainChart: Partial<ApexChartOptions>;
 
   constructor(
     private pnlService: PnlFxForwardService,
@@ -90,10 +90,10 @@ export class PnlFxForwardComponent
 
     this.sss.NavToogle$.subscribe(res => {
       this.refreshSeries();
-    })
+    });
   }
 
-  initCharts() : void {
+  initCharts(): void {
     this.Ccy1DiscountingMarketExplainChart = {
       title: {
         text: "CCy1 Discounting Market Explain",
@@ -148,7 +148,7 @@ export class PnlFxForwardComponent
       },
       yaxis: {
         labels: {
-          formatter: function (value) {
+          formatter(value) {
             return value.toFixed(2);
           },
         },
@@ -208,7 +208,7 @@ export class PnlFxForwardComponent
       },
       yaxis: {
         labels: {
-          formatter: function (value) {
+          formatter(value) {
             return value.toFixed(2);
           },
         },
@@ -294,8 +294,8 @@ export class PnlFxForwardComponent
     this.pnlService.GetFxForwardPnl(this.criteria).subscribe(
       (res) => {
         Object.keys(res.PnlStates).map((key) => {
-          //generate apex chart data for each position
-          this.generateChartsData(res.PnlStates[key].PnlExplain)
+          // generate apex chart data for each position
+          this.generateChartsData(res.PnlStates[key].PnlExplain);
 
           this.fxForwardService.GetById(+key).subscribe(
             (fxForward) => {
@@ -306,7 +306,7 @@ export class PnlFxForwardComponent
             }
           );
         });
-        this.isLoading = false
+        this.isLoading = false;
       },
       (err) => {
         this.results = [];
@@ -316,21 +316,21 @@ export class PnlFxForwardComponent
     );
   }
 
-  generateChartsData(data : FxForwardPnlExplain) : void {
+  generateChartsData(data: FxForwardPnlExplain): void {
     this.Ccy1DiscountingMarketExplainChart.series = [{
       name : "CCy1 Discounting Market Explain ",
       data : extractMapDataToApexSeriesData(data.Ccy1DiscountingMarketExplain),
-      color :"#333f48"
-    }]
+      color : "#333f48"
+    }];
     this.Ccy2DiscountingMarketExplainChart.series = [{
       name : "CCy2 Discounting Market Explain ",
       data : extractMapDataToApexSeriesData(data.Ccy2DiscountingMarketExplain),
-      color :"#658d1b"
-    }]
+      color : "#658d1b"
+    }];
   }
 
-  refreshSeries() : void {
-    this.Ccy1DiscountingMarketExplainChart.series  = [...this.Ccy1DiscountingMarketExplainChart.series]
-    this.Ccy2DiscountingMarketExplainChart.series  = [...this.Ccy2DiscountingMarketExplainChart.series]
+  refreshSeries(): void {
+    this.Ccy1DiscountingMarketExplainChart.series  = [...this.Ccy1DiscountingMarketExplainChart.series];
+    this.Ccy2DiscountingMarketExplainChart.series  = [...this.Ccy2DiscountingMarketExplainChart.series];
   }
 }

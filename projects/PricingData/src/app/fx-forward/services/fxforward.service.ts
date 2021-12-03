@@ -123,7 +123,7 @@ export class FxforwardService extends ApiService<FXForward> {
   }
 
   public transform(date: Date, format: string): string {
-    if (date == null) return "";
+    if (date == null) { return ""; }
     return this.datePipe.transform(date, this._shortDateFormat);
   }
 

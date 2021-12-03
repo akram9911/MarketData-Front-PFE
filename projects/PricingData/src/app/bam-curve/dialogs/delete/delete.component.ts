@@ -17,7 +17,7 @@ export class DeleteComponent implements OnInit {
   ngOnInit() {}
 
   Delete() {
-    //Call to the service
+    // Call to the service
   }
 
   onNoClick(): void {

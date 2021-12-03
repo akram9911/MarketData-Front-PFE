@@ -10,7 +10,7 @@ export class BondPricingSearchCriteria {
 
   yieldToMaturity: number;
 
-  calculateSensi : boolean = true
+  calculateSensi = true;
 }
 
 export enum BondPricerCurveType {

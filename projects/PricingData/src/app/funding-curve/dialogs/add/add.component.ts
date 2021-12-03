@@ -23,7 +23,7 @@ import { Currency, CurrencyMap } from "../../../common/enums/currency.enum";
 })
 export class AddComponent implements OnInit {
   _fundingCurveService;
-  //the new model to be added
+  // the new model to be added
   fc = null;
 
   currenciesMap = CurrencyMap;

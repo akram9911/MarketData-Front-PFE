@@ -25,7 +25,7 @@ export const environment = {
 
   APP_EMAIL: "platform@cdgcapital.ma",
 
-  //the url to the deployed psw
+  // the url to the deployed psw
   WIRIS_PLUGIN_PATH: `${BASE_URL}/PSW/assets/scripts/plugin.min.js`,
 };
 

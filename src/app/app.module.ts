@@ -38,7 +38,7 @@ import { MAT_SNACK_BAR_DATA } from "@angular/material/snack-bar";
     BrowserModule,
     BrowserAnimationsModule,
     AppRoutingModule,
-    //Main Modules
+    // Main Modules
     CoreModule,
     MainModule,
     AuthModule,
@@ -73,7 +73,7 @@ import { MAT_SNACK_BAR_DATA } from "@angular/material/snack-bar";
     {
       provide: APP_INITIALIZER,
       useFactory: (setting: EnvService) =>
-        function () {
+        function() {
           return setting.getSetting();
         },
       deps: [EnvService],

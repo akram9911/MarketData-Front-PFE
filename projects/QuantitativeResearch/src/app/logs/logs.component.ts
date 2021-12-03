@@ -43,7 +43,7 @@ export class LogsComponent extends PswCRUDComponent {
   searchCriteria: LogEntrySearchCriteria;
   searchForm: FormGroup;
 
-  //lists
+  // lists
   projects = [
     "ReferentialApi",
     "MarketDataConnector",
@@ -117,7 +117,7 @@ export class LogsComponent extends PswCRUDComponent {
   }
 
   scroll(id: string) {
-    let el = document.getElementById(id);
+    const el = document.getElementById(id);
     el.scrollIntoView({
       behavior: "smooth",
       block: "start",
@@ -301,11 +301,11 @@ export class LogsComponent extends PswCRUDComponent {
       return groups;
     }, []);
 
-    //Get a dates range to fill null series
+    // Get a dates range to fill null series
     const range = extendedMoment.range(moment().subtract(7, "days"), moment());
 
-    let errorData = [];
-    for (let day of range.by("day")) {
+    const errorData = [];
+    for (const day of range.by("day")) {
       if (groups[day.format("D-M-YYYY")] != null) {
         console.log(groups);
         console.log(day.format("D-M-YYYY"));

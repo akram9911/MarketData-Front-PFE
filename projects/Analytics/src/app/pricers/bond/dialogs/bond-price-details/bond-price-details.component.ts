@@ -87,7 +87,7 @@ export class BondPriceDetailsComponent implements OnInit {
       },
       yaxis: {
         labels: {
-          formatter: function (value) {
+          formatter(value) {
             return value.toFixed(2);
           },
         },
@@ -145,7 +145,7 @@ export class BondPriceDetailsComponent implements OnInit {
       yaxis: {
         labels: {
           show: true,
-          formatter: function (value: number) {
+          formatter(value: number) {
             return value.toFixed(4);
           },
         },
@@ -244,7 +244,7 @@ export class BondPriceDetailsComponent implements OnInit {
    * @returns
    */
   getChartData(data, isDate = false): any[] {
-    let sensiSeries = [];
+    const sensiSeries = [];
     Object.keys(data).map((key) => {
       sensiSeries.push({
         x: isDate ? new Date(key) : key,

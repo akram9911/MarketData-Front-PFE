@@ -1,16 +1,16 @@
-//Configuration
-export const api_curve_prefix: string = "/Curves/";
-export const api_fixings_prefix: string = "/Fixings/";
-export const api_equity_prefix: string = "/Equities/";
-export const api_forex_prefix: string = "/Forexes/";
-export const api_bond_prefix: string = "/Bonds/";
+// Configuration
+export const api_curve_prefix = "/Curves/";
+export const api_fixings_prefix = "/Fixings/";
+export const api_equity_prefix = "/Equities/";
+export const api_forex_prefix = "/Forexes/";
+export const api_bond_prefix = "/Bonds/";
 
-export const api_intradays_prefix: string = "/IntraDays/";
-export const api_endofday_prefix: string = "/EndOfDays/";
-export const api_transaction_curve_prefix: string = "/TransactionCurves/";
+export const api_intradays_prefix = "/IntraDays/";
+export const api_endofday_prefix = "/EndOfDays/";
+export const api_transaction_curve_prefix = "/TransactionCurves/";
 
-export const api_jobs_prefix: string = "/Jobs/";
-export const api_job_history_prefix: string = "/JobHistories/";
-export const api_dssfield_prefix: string = "/DssFields/";
-export const api_curve_source_api_prefix: string =
+export const api_jobs_prefix = "/Jobs/";
+export const api_job_history_prefix = "/JobHistories/";
+export const api_dssfield_prefix = "/DssFields/";
+export const api_curve_source_api_prefix =
   "/TransactionCurveSourceApis/";

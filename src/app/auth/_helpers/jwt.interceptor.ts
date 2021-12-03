@@ -25,7 +25,7 @@ export class JwtInterceptor implements HttpInterceptor {
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
     // add authorization header with jwt token if available
-    let currentUser = this.authenticationService.currentUserValue;
+    const currentUser = this.authenticationService.currentUserValue;
     if (currentUser && currentUser.token) {
       request = this.addBearerToken(request, currentUser.token);
     }
@@ -48,7 +48,7 @@ export class JwtInterceptor implements HttpInterceptor {
     });
   }
 
-  //handle refresh token
+  // handle refresh token
   public handle401Error(request: HttpRequest<any>, next: HttpHandler) {
     console.log("Refresh Token");
     if (!this.refreshFlag) {
@@ -59,7 +59,7 @@ export class JwtInterceptor implements HttpInterceptor {
         switchMap((token: any) => {
           this.refreshFlag = false;
 
-          let u = this.authenticationService.currentUserValue;
+          const u = this.authenticationService.currentUserValue;
           u.token = token.access_token;
           u.refreshToken = token.refresh_token;
           u.expiresIn = moment().add(token.expires_in, "seconds");

@@ -22,7 +22,7 @@ export class DealsGuard implements CanActivate {
     }
 
     // not logged in so redirect to login page with the return url
-    //Show snackbar alert
+    // Show snackbar alert
     this.router.navigate(["/not-authorized"], {
       queryParams: { returnUrl: state.url },
     });

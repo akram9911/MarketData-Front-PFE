@@ -14,7 +14,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
   providedIn: "root",
 })
 export class ClaimService<T> extends ApiService<T> {
-  class_endpoint: string = "";
+  class_endpoint = "";
 
   constructor(
     protected env: EnvService,

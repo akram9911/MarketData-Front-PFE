@@ -10,7 +10,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 })
 export class DetailsComponent implements OnInit {
   error: GeneralInfoError = null;
-  isLoadingResults: boolean = false;
+  isLoadingResults = false;
 
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,
