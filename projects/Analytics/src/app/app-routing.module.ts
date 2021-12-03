@@ -1,13 +1,16 @@
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
-import { BondPriceEvolutionComponent } from "./bond-price-evolution/bond-price-evolution.component";
-import { BondPricerComponent } from "./bond-pricer/bond-pricer.component";
+import { BondPricerComponent } from "./pricers/bond/bond-pricer.component";
 import { HomeComponent } from "./home/home.component";
 import { PnlBondComponent } from "./pnl/bond/pnl-bond.component";
 import { PnlEquityComponent } from "./pnl/equity/pnl-equity.component";
 import { PnlSwapComponent } from "./pnl/swap/pnl-swap.component";
 import { SidebarComponent } from "./sidebar/sidebar.component";
-import { SwapPricerComponent } from "./swap-pricer/swap-pricer.component";
+import { SwapPricerComponent } from "./pricers/swap/swap-pricer.component";
+import { CCSPricerComponent } from "./pricers/ccs/ccs.component";
+import { FxForwardPricerComponent } from "./pricers/fx-forward/fx-forward.component";
+import { PnlFxForwardComponent } from "./pnl/fx-forward/pnl-fx-forward.component";
+import { PnlFxSpotComponent } from "./pnl/fx-spot/pnl-fx-spot.component";
 
 const routes: Routes = [
   {
@@ -29,39 +32,22 @@ const routes: Routes = [
     component: SidebarComponent,
   },
   {
-    path: "analytics/bond-pricer",
+    path: "analytics/pricers",
     children: [
       {
-        path: "",
+        path: "ccs",
+        component: CCSPricerComponent,
+      },
+      {
+        path: "fx-forward",
+        component: FxForwardPricerComponent,
+      },
+      {
+        path: "bond",
         component: BondPricerComponent,
       },
       {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-
-  {
-    path: "analytics/bond-price-evolution",
-    children: [
-      {
-        path: "",
-        component: BondPriceEvolutionComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "analytics/swap-pricer",
-    children: [
-      {
-        path: "",
+        path: "swap",
         component: SwapPricerComponent,
       },
       {
@@ -86,6 +72,14 @@ const routes: Routes = [
       {
         path: "equity",
         component: PnlEquityComponent,
+      },
+      {
+        path: "fx-forward",
+        component: PnlFxForwardComponent,
+      },
+      {
+        path: "fx-spot",
+        component: PnlFxSpotComponent,
       },
       {
         path: "",

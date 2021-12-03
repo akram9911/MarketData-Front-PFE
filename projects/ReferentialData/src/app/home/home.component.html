@@ -7,7 +7,7 @@
   <div class="header-area">
     <h3 i18n>Referential Data Dashboard</h3>
     <div class="row kpis">
-      <div class="col-4">
+      <div class="col-4 kpi-card">
         <mat-card>
           <mat-card-header>
             <mat-card-title>{{ bondCount }}</mat-card-title>
@@ -18,7 +18,7 @@
           </mat-card-header>
         </mat-card>
       </div>
-      <div class="col-4">
+      <div class="col-4  kpi-card">
         <mat-card>
           <mat-card-header>
             <mat-card-title>{{ equityCount }}</mat-card-title>
@@ -29,7 +29,7 @@
           </mat-card-header>
         </mat-card>
       </div>
-      <div class="col-4">
+      <div class="col-4  kpi-card">
         <mat-card>
           <mat-card-header>
             <mat-card-title>{{ ostCount }}</mat-card-title>
@@ -43,7 +43,7 @@
     </div>
     <br />
     <div class="row kpis">
-      <div class="col-4">
+      <div class="col-4 kpi-card">
         <mat-card>
           <mat-chip-list>
             <mat-chip
@@ -100,7 +100,7 @@
         </mat-card>
       </div>
 
-      <div class="col-4">
+      <div class="col-4 kpi-card">
         <mat-card>
           <mat-chip-list>
             <mat-chip
@@ -125,7 +125,7 @@
         </mat-card>
       </div>
 
-      <div class="col-4">
+      <div class="col-4 kpi-card">
         <mat-card>
           <mat-chip-list>
             <mat-chip
@@ -149,7 +149,7 @@
       </div>
     </div>
   </div>
-  <div class="row content-area">
+  <div class="row content-area" id="latest-bonds">
     <div class="col-12">
       <h3 class="lead">
         <mat-icon>folder</mat-icon> <span i18n>Latest bonds created</span>
@@ -158,6 +158,7 @@
         mat-table
         [dataSource]="lastBonds"
         class="ptf_table_hover mat-elevation-z8"
+        id="latest-bonds-datatable"
         matSort
       >
         <ng-container matColumnDef="ISIN">
@@ -259,7 +260,7 @@
     </div>
   </div>
 
-  <div class="row content">
+  <div class="row content" id="latest-equities">
     <div class="col-12">
       <h3 class="lead">
         <mat-icon>attach_money</mat-icon>
@@ -269,6 +270,8 @@
         mat-table
         [dataSource]="lastEquities"
         class="ptf_table_hover mat-elevation-z8"
+        id="latest-equities-datatable"
+
         matSort
       >
         <ng-container matColumnDef="ISIN">

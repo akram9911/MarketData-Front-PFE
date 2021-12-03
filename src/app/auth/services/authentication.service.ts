@@ -9,7 +9,6 @@ import * as moment from "moment";
 import { SecurityClaimService } from "projects/Security/src/app/security-claims/services/security-claim.service";
 import { Router } from "@angular/router";
 import { AccountService } from "projects/Security/src/app/users/services/account.service";
-import { browser } from "protractor";
 import { CookieService } from "ngx-cookie";
 import * as Strings from "projects/QuantitativeResearch/src/app/_helpers/helpers";
 

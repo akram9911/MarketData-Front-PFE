@@ -23,6 +23,9 @@ import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
+import { EditComponent } from "./dialogs/edit/edit.component";
+import { NOTIFICATION_EDITED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-swaps",
@@ -365,7 +368,25 @@ export class SwapsComponent extends PswCRUDComponent {
    * Edit Dialog
    * @param element
    */
-  Edit(element: SwapDeal) {}
+  Edit(element: SwapDeal) {
+    super.Dialog(
+      {
+        element: element,
+      },
+      EditComponent,
+      (result) => {
+        if (result.status === DialogResponseStatus.Success) {
+          this.getPagedList(null);
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          //this.ShowNotification(result.message)
+        }
+      },
+      "80%",
+      "90%",
+    );
+  }
 
   /**
    * Delete Dialog

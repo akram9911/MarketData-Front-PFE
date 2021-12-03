@@ -18,6 +18,7 @@ import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
 import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
+import { CurveConfigurationComponent } from "./curve-configuration/curve-configuration.component";
 
 const routes: Routes = [
   {
@@ -181,6 +182,22 @@ const routes: Routes = [
       {
         path: "",
         component: JobsComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+  },
+  {
+    path: "deals/curve-configuration",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "deals", areas: ["config"] },
+    children: [
+      {
+        path: "",
+        component: CurveConfigurationComponent,
       },
       {
         path: "",

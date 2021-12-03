@@ -1,4 +1,5 @@
 import { Component, OnInit } from "@angular/core";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 
 @Component({
   selector: "app-not-found",
@@ -6,7 +7,9 @@ import { Component, OnInit } from "@angular/core";
   styleUrls: ["./not-found.component.scss"],
 })
 export class NotFoundComponent implements OnInit {
-  constructor() {}
+  constructor(private sss : SidebarStateService) {
+    this.sss.setIsNavDisabled(true)
+  }
 
   ngOnInit() {}
 }

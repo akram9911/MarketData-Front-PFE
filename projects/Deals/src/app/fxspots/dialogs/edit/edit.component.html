@@ -1,0 +1,204 @@
+<h1 mat-dialog-title>Edit FxSpot Deal</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="editForm">
+    <div class="row">
+      <div class="col">
+        <mat-form-field color="accent">
+          <mat-label>KPLUSID</mat-label>
+          <input matInput type="text" formControlName="SpotDealKPLUSID" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <mat-form-field color="accent">
+          <mat-label>SpotRate</mat-label>
+          <input matInput type="text" formControlName="SpotRate" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <mat-form-field color="primary">
+          <mat-label>Currency One</mat-label>
+          <mat-select formControlName="CurrencyId1">
+            <mat-option
+              *ngFor="let item of basicListsMap.get(BasicTypes.Currency)"
+              [value]="item.ID"
+            >
+              {{ item.ShortName }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col">
+        <mat-form-field color="primary">
+          <mat-label>Currency Two</mat-label>
+          <mat-select formControlName="CurrencyId2">
+            <mat-option
+              *ngFor="let item of basicListsMap.get(BasicTypes.Currency)"
+              [value]="item.ID"
+            >
+              {{ item.ShortName }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col">
+        <mat-form-field color="accent">
+          <mat-label>Currency Amount</mat-label>
+          <input matInput type="text" formControlName="AmountCcy1" />
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <mat-form-field color="accent">
+          <mat-label>Trade Date</mat-label>
+          <input
+            matInput
+            [matDatepicker]="TradeDate"
+            (focus)="TradeDate.open()"
+            placeholder="Trade Date"
+            formControlName="TradeDate"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="TradeDate"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #TradeDate></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="col">
+        <mat-form-field color="accent">
+          <mat-label>Value Date</mat-label>
+          <input
+            matInput
+            [matDatepicker]="ValueDate"
+            (focus)="ValueDate.open()"
+            placeholder="Value Date"
+            formControlName="ValueDate"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="ValueDate"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #ValueDate></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <mat-form-field color="primary">
+          <mat-label>Folder</mat-label>
+          <mat-select formControlName="FolderId">
+            <mat-option
+              *ngFor="let item of basicListsMap.get(BasicTypes.Folder)"
+              [value]="item.ID"
+            >
+              {{ item.Name }}
+            </mat-option>
+          </mat-select></mat-form-field
+        >
+      </div>
+      <div class="col">
+        <mat-form-field color="primary">
+          <mat-label>Input Mode</mat-label>
+          <mat-select formControlName="InputModeId">
+            <mat-option
+              *ngFor="let item of basicListsMap.get(BasicTypes.InputMode)"
+              [value]="item.ID"
+            >
+              {{ item.ShortName }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col">
+        <mat-form-field color="primary">
+          <mat-label>Deal Status</mat-label>
+          <mat-select formControlName="DealStatusId">
+            <mat-option
+              *ngFor="let item of basicListsMap.get(BasicTypes.DealStatus)"
+              [value]="item.ID"
+            >
+              {{ item.ShortName }}
+            </mat-option>
+          </mat-select></mat-form-field
+        >
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <mat-form-field color="primary">
+          <mat-label>Clearing Mode</mat-label>
+          <mat-select formControlName="ClearingModeId">
+            <mat-option
+              *ngFor="let item of basicListsMap.get(BasicTypes.ClearingMode)"
+              [value]="item.ID"
+            >
+              {{ item.Name }}
+            </mat-option>
+          </mat-select></mat-form-field
+        >
+      </div>
+      <div class="col">
+        <mat-form-field color="primary">
+          <mat-label>Counter Party</mat-label>
+          <mat-select formControlName="CptyId">
+            <mat-option
+              *ngFor="let item of basicListsMap.get(BasicTypes.CounterParty)"
+              [value]="item.ID"
+            >
+              {{ item.Name }}
+            </mat-option>
+          </mat-select></mat-form-field
+        >
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <mat-form-field color="primary">
+          <mat-label>User</mat-label>
+          <mat-select formControlName="UserId">
+            <mat-option
+              *ngFor="let item of basicListsMap.get(BasicTypes.User)"
+              [value]="item.ID"
+            >
+              {{ item.Name }}
+            </mat-option>
+          </mat-select></mat-form-field
+        >
+      </div>
+      <div class="col">
+        <mat-form-field color="primary">
+          <mat-label>Last User</mat-label>
+          <mat-select formControlName="UserIdLast">
+            <mat-option
+              *ngFor="let item of basicListsMap.get(BasicTypes.User)"
+              [value]="item.ID"
+            >
+              {{ item.Name }}
+            </mat-option>
+          </mat-select></mat-form-field
+        >
+      </div>
+      <div class="col">
+        <mat-form-field color="accent">
+          <mat-label>Comment</mat-label>
+          <input matInput type="text" formControlName="Comment" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <mat-action-row>
+      <button mat-button (click)="onNoClick()"  type="button">Cancel</button>
+      <button mat-raised-button color="primary" [type]="submit">
+        <mat-icon>edit</mat-icon> Edit
+      </button>
+    </mat-action-row>
+  </form>
+</div>

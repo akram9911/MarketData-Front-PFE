@@ -1,0 +1,630 @@
+<div class="dashboard-container">
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoading"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>FxForward Profit/Loss Analysis</h3>
+    <span class="spacer"></span>
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <div class="actions-banner">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Filter"
+      (click)="expanded = !expanded"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+  </div>
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <br />
+      <div class="row">
+        <div class="col">
+          <mat-form-field>
+            <mat-select
+              placeholder="Currency One"
+              [(ngModel)]="criteria.CurrencyOne"
+            >
+              <mat-option value="" selected>None</mat-option>
+              <mat-option *ngFor="let c of currencies" [value]="c.ShortName">{{
+                c.ShortName
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field>
+            <mat-select
+              placeholder="Currency Two"
+              [(ngModel)]="criteria.CurrencyTwo"
+            >
+              <mat-option value="" selected>None</mat-option>
+              <mat-option *ngFor="let c of currencies" [value]="c.ShortName">{{
+                c.ShortName
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <mat-form-field class="col">
+          <mat-select
+            placeholder="DealStatus"
+            [(ngModel)]="criteria.DealStatus"
+          >
+            <mat-option value="" selected>None</mat-option>
+
+            <mat-option *ngFor="let c of dealStatuses" [value]="c.ShortName">{{
+              c.ShortName
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field class="col">
+          <input
+            type="text"
+            name="Folder"
+            placeholder="Folder"
+            aria-label="Number"
+            matInput
+            [formControl]="searchFolderControl"
+            [matAutocomplete]="autoFolder"
+            [(ngModel)]="criteria.Folder"
+          />
+          <mat-autocomplete #autoFolder="matAutocomplete">
+            <mat-option
+              *ngFor="let c of filteredFolders | async"
+              [value]="c.ShortName"
+              >{{ c.ShortName }}</mat-option
+            >
+          </mat-autocomplete>
+          <mat-icon matSuffix (click)="resetFolders()">clear</mat-icon>
+        </mat-form-field>
+        <mat-form-field class="col">
+          <input
+            type="text"
+            name="User"
+            placeholder="User"
+            aria-label="Number"
+            matInput
+            [formControl]="searchUserControl"
+            [matAutocomplete]="autoUser"
+            [(ngModel)]="criteria.User"
+          />
+          <mat-autocomplete #autoUser="matAutocomplete">
+            <mat-option
+              *ngFor="let c of filteredUsers | async"
+              [value]="c.Name"
+              >{{ c.Name }}</mat-option
+            >
+          </mat-autocomplete>
+          <mat-icon matSuffix (click)="resetUsers()">clear</mat-icon>
+        </mat-form-field>
+        <mat-form-field class="col">
+          <input
+            type="text"
+            name="CounterParty"
+            placeholder="Counterparty"
+            aria-label="Number"
+            matInput
+            [formControl]="searchCounterpartyControl"
+            [matAutocomplete]="autoCounterParty"
+            [(ngModel)]="criteria.CounterParty"
+          />
+          <mat-autocomplete #autoCounterParty="matAutocomplete">
+            <mat-option
+              *ngFor="let c of filteredCounterparties | async"
+              [value]="c.ShortName"
+              >{{ c.Name }}</mat-option
+            >
+          </mat-autocomplete>
+          <mat-icon matSuffix (click)="resetCounterparties()">clear</mat-icon>
+        </mat-form-field>
+      </div>
+
+      <div class="row">
+        <mat-form-field class="col-6">
+          <input
+            matInput
+            [matDatepicker]="TradeDateStart"
+            (focus)="TradeDateStart.open()"
+            placeholder="Trade Date Start"
+            name="TradeDateStart"
+            [(ngModel)]="criteria.TradeDateStart"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="TradeDateStart"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #TradeDateStart></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field class="col-6">
+          <input
+            matInput
+            [matDatepicker]="TradeDateFin"
+            (focus)="TradeDateFin.open()"
+            placeholder="Trade Date End"
+            name="TradeDateFin"
+            [min]="criteria.TradeDateStart"
+            [(ngModel)]="criteria.TradeDateEnd"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="TradeDateFin"
+          ></mat-datepicker-toggle>
+          <mat-datepicker
+            #TradeDateFin
+            [startAt]="criteria.TradeDateStart"
+          ></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field class="col">
+          <input
+            matInput
+            [matDatepicker]="ValueDateStart"
+            (focus)="ValueDateStart.open()"
+            placeholder="Value Date Start"
+            name="ValueDateStart"
+            [(ngModel)]="criteria.ValueDateStart"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="ValueDateStart"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #ValueDateStart></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field class="col">
+          <input
+            matInput
+            [matDatepicker]="ValueDateFin"
+            (focus)="ValueDateFin.open()"
+            placeholder="Value Date End"
+            name="ValueDateFin"
+            [min]="criteria.ValueDateStart"
+            [(ngModel)]="criteria.ValueDateEnd"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="ValueDateFin"
+          ></mat-datepicker-toggle>
+          <mat-datepicker
+            #ValueDateFin
+            [startAt]="criteria.ValueDateStart"
+          ></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field class="col">
+          <input
+            matInput
+            [matDatepicker]="MaturityDateStart"
+            (focus)="MaturityDateStart.open()"
+            placeholder="Maturity Date Start"
+            name="MaturityDateStart"
+            [(ngModel)]="criteria.MaturityDateStart"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="MaturityDateStart"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #MaturityDateStart></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field class="col">
+          <input
+            matInput
+            [matDatepicker]="MaturityDateFin"
+            (focus)="MaturityDateFin.open()"
+            placeholder="Maturity Date End"
+            name="MaturityDateFin"
+            [min]="criteria.MaturityDateStart"
+            [(ngModel)]="criteria.MaturityDateEnd"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="MaturityDateFin"
+          ></mat-datepicker-toggle>
+          <mat-datepicker
+            #MaturityDateFin
+            [startAt]="criteria.MaturityDateStart"
+          ></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <hr />
+
+      <div class="row">
+        <mat-form-field class="col-6">
+          <input
+            matInput
+            [matDatepicker]="StartDate"
+            (focus)="StartDate.open()"
+            placeholder="PNL Start Date Interval"
+            name="StartDate"
+            [(ngModel)]="criteria.StartDate"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="StartDate"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #StartDate></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field class="col-6">
+          <input
+            matInput
+            [matDatepicker]="EndDate"
+            (focus)="EndDate.open()"
+            placeholder="PNL End Date Interval"
+            name="EndDate"
+            [min]="criteria.StartDate"
+            [(ngModel)]="criteria.EndDate"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="EndDate"
+          ></mat-datepicker-toggle>
+          <mat-datepicker
+            #EndDate
+            [startAt]="criteria.StartDate"
+          ></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <div class="col">
+          <button
+            mat-flat-button
+            class="float-right"
+            color="primary"
+            (click)="getPnlFxForward()"
+          >
+            <mat-icon>search</mat-icon> Search
+          </button>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <div
+    class="mat-elevation-z8 table-area"
+    *ngIf="(results.length > 0 || errors) && !isLoading"
+  >
+    <div class="container-fluid" style="padding-top: 10px">
+      <div class="alert alert-danger" *ngIf="errors">
+        <mat-icon class="bi flex-shrink-0 me-2" style="vertical-align: bottom"
+          >report_problem</mat-icon
+        >
+
+        {{ errors?.Message || (errors | json) }}
+      </div>
+
+      <div class="row" style="padding-bottom: 20px">
+        <div class="col">
+          <mat-accordion>
+            <mat-expansion-panel *ngFor="let pnlFxForward of results">
+              <mat-expansion-panel-header style="padding: 30px !important">
+                <div class="row" style="width: 100%">
+                  <div class="col">
+                    <b>KPlusId - {{ pnlFxForward.fxForward.ForwardDealKPLUSID  }}</b>
+                  </div>
+                  <div class="col-5">&nbsp;</div>
+                  <div class="col">
+                    {{ pnlFxForward.pnl.Pnl | number: ".5-5":"fr" }}
+                  </div>
+                </div>
+              </mat-expansion-panel-header>
+              <mat-tab-group>
+                <mat-tab label="PnL">
+                  <div class="container-fluid">
+                    <br />
+                    <div class="row">
+                      <div class="col">
+                        <mat-card style="margin: 5px">
+                          <span class="kpi-title">
+                            FxForward Estimated PnL
+                          </span>
+                          <span class="kpi-content">
+                            <span style="font-size: 32px; line-height: 37px"
+                              >{{ pnlFxForward.pnl.Pnl | number: ".5-5":"fr" }}
+                            </span>
+                            <!-- <span class="badge">{{
+                              pnlFxForward?.equity.Currency.ShortName
+                            }}</span> -->
+                          </span>
+                        </mat-card>
+                      </div>
+                      <div class="col">
+                        <mat-card style="margin: 5px">
+                          <span class="kpi-title">
+                            Market price at Start Date
+                          </span>
+                          <span class="kpi-content">
+                            <span style="font-size: 32px; line-height: 37px">{{
+                              pnlFxForward.pnl.MarketPriceAtStartDate
+                                | number: ".5-5":"fr"
+                            }}</span>
+                            <!--  <span class="badge">{{
+                              pnlFxForward?.equity.Currency.ShortName
+                            }}</span> -->
+                          </span>
+                        </mat-card>
+                      </div>
+                      <div class="col">
+                        <mat-card style="margin: 5px">
+                          <span class="kpi-title">
+                            Market price at PnL Date
+                          </span>
+                          <span class="kpi-content">
+                            <span style="font-size: 32px; line-height: 37px">{{
+                              pnlFxForward.pnl.MarketPriceAtPnlDate
+                                | number: ".5-5":"fr"
+                            }}</span>
+                            <!-- <span class="badge">{{
+                              pnlFxForward?.equity.Currency.ShortName
+                            }}</span> -->
+                          </span>
+                        </mat-card>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col">
+                        <mat-card style="margin: 5px">
+                          <div class="row">
+                            <div class="col right-border">
+                              <span class="kpi-title"> Funding </span>
+                              <span class="kpi-content">
+                                <span
+                                  style="font-size: 25px; line-height: 37px"
+                                  >{{
+                                    pnlFxForward.pnl.Funding || 0
+                                      | number: ".5-5":"fr"
+                                  }}</span
+                                >
+                                <!-- <span class="badge">{{
+                                  pnlFxForward?.equity.Currency.ShortName
+                                }}</span> -->
+                              </span>
+                            </div>
+
+                            <div class="col right-border">
+                              <span class="kpi-title"> Cash </span>
+                              <span class="kpi-content">
+                                <span
+                                  style="font-size: 25px; line-height: 37px"
+                                  >{{
+                                    pnlFxForward.pnl.Cash || 0
+                                      | number: ".5-5":"fr"
+                                  }}</span
+                                >
+                                <!-- <span class="badge">{{
+                                  pnlFxForward?.equity.Currency.ShortName
+                                }}</span> -->
+                              </span>
+                            </div>
+                            <div class="col">
+                              <span class="kpi-title"> Interest </span>
+                              <span class="kpi-content">
+                                <span
+                                  style="font-size: 25px; line-height: 37px"
+                                  >{{
+                                    pnlFxForward.pnl.Interest
+                                      | number: ".5-5":"fr"
+                                  }}</span
+                                >
+                                <!-- <span class="badge">{{
+                                  pnlFxForward?.equity.Currency.ShortName
+                                }}</span> -->
+                              </span>
+                            </div>
+                          </div>
+                        </mat-card>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col">
+                        <mat-card style="margin: 5px">
+                          <div class="row">
+                            <div class="col right-border">
+                              <span class="kpi-title"> Gross carry </span>
+                              <span class="kpi-content">
+                                <span
+                                  style="font-size: 25px; line-height: 37px"
+                                  >{{
+                                    pnlFxForward.pnl.GrossCarry
+                                      | number: ".5-5":"fr"
+                                  }}</span
+                                >
+                                <!-- <span class="badge">{{
+                                  pnlFxForward?.equity.Currency.ShortName
+                                }}</span> -->
+                              </span>
+                            </div>
+                            <div class="col right-border">
+                              <span class="kpi-title"> Sales PnL </span>
+                              <span class="kpi-content">
+                                <span
+                                  style="font-size: 25px; line-height: 37px"
+                                  >{{
+                                    pnlFxForward.pnl.SalesPnl
+                                      | number: ".5-5":"fr"
+                                  }}</span
+                                >
+                                <!-- <span class="badge">{{
+                                  pnlFxForward?.equity.Currency.ShortName
+                                }}</span> -->
+                              </span>
+                            </div>
+                            <div class="col">
+                              <span class="kpi-title"> Net Brokerage </span>
+                              <span class="kpi-content">
+                                <span
+                                  style="font-size: 25px; line-height: 37px"
+                                  >{{
+                                    pnlFxForward.pnl.Netbrokerage
+                                      | number: ".5-5":"fr"
+                                  }}</span
+                                >
+                              </span>
+                            </div>
+                          </div>
+                        </mat-card>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div
+                        class="col"
+                        *ngIf="Ccy1DiscountingMarketExplainChart"
+                      >
+                        <mat-card>
+                          <apx-chart
+                            [series]="Ccy1DiscountingMarketExplainChart.series"
+                            [chart]="Ccy1DiscountingMarketExplainChart.chart"
+                            [plotOptions]="
+                              Ccy1DiscountingMarketExplainChart.plotOptions
+                            "
+                            [noData]="Ccy1DiscountingMarketExplainChart.noData"
+                            [stroke]="Ccy1DiscountingMarketExplainChart.stroke"
+                            [title]="Ccy1DiscountingMarketExplainChart.title"
+                            [xaxis]="Ccy1DiscountingMarketExplainChart.xaxis"
+                            [yaxis]="Ccy1DiscountingMarketExplainChart.yaxis"
+                            [title]="Ccy1DiscountingMarketExplainChart.title"
+                            [dataLabels]="
+                              Ccy1DiscountingMarketExplainChart.dataLabels
+                            "
+                          ></apx-chart>
+                        </mat-card>
+                      </div>
+                      <div
+                        class="col"
+                        *ngIf="Ccy2DiscountingMarketExplainChart"
+                      >
+                        <mat-card>
+                          <apx-chart
+                            [series]="Ccy2DiscountingMarketExplainChart.series"
+                            [chart]="Ccy2DiscountingMarketExplainChart.chart"
+                            [plotOptions]="
+                              Ccy2DiscountingMarketExplainChart.plotOptions
+                            "
+                            [noData]="Ccy2DiscountingMarketExplainChart.noData"
+                            [stroke]="Ccy2DiscountingMarketExplainChart.stroke"
+                            [title]="Ccy2DiscountingMarketExplainChart.title"
+                            [xaxis]="Ccy2DiscountingMarketExplainChart.xaxis"
+                            [yaxis]="Ccy2DiscountingMarketExplainChart.yaxis"
+                            [title]="Ccy2DiscountingMarketExplainChart.title"
+                            [dataLabels]="
+                              Ccy2DiscountingMarketExplainChart.dataLabels
+                            "
+                          ></apx-chart>
+                        </mat-card>
+                      </div>
+                    </div>
+                  </div>
+                </mat-tab>
+                <mat-tab label="FxForward Details">
+                  <table class="table table-striped">
+                    <tr>
+                      <th>Forward Deal Kplus Id</th>
+                      <td>{{ pnlFxForward.fxForward?.ForwardDealKPLUSID }}</td>
+                    </tr>
+                    <tr>
+                      <th>Spot Rate</th>
+                      <td>{{ pnlFxForward.fxForward?.SpotRate }}</td>
+                    </tr>
+                    <tr>
+                      <th>Forward Rate</th>
+                      <td>{{ pnlFxForward.fxForward?.ForwardRate }}</td>
+                    </tr>
+                    <tr>
+                      <th>AmountCcy1</th>
+                      <td>{{ pnlFxForward.fxForward?.AmountCcy1 }}</td>
+                    </tr>
+                    <tr>
+                      <th>Maturity</th>
+                      <td>
+                        {{
+                          pnlFxForward.fxForward?.Maturity
+                            | date: "dd/MM/yyy HH:mm:ss"
+                        }}
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>Value Date</th>
+                      <td>
+                        {{
+                          pnlFxForward.fxForward?.ValueDate
+                            | date: "dd/MM/yyy HH:mm:ss"
+                        }}
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>Currency 1</th>
+                      <td>{{ pnlFxForward.fxForward?.Currency1.ShortName }}</td>
+                    </tr>
+                    <tr>
+                      <th>Currency 2</th>
+                      <td>{{ pnlFxForward.fxForward?.Currency2.ShortName }}</td>
+                    </tr>
+                    <tr>
+                      <th>Clearing Mode</th>
+                      <td>{{ pnlFxForward.fxForward?.ClearingMode.Name }}</td>
+                    </tr>
+                    <tr>
+                      <th>Counterparty</th>
+                      <td>{{ pnlFxForward.fxForward?.CounterParty.Name }}</td>
+                    </tr>
+                    <tr>
+                      <th>Folder</th>
+                      <td>{{ pnlFxForward.fxForward?.Folder.ShortName }}</td>
+                    </tr>
+                    <tr>
+                      <th>User</th>
+                      <td>{{ pnlFxForward.fxForward?.User.Name }}</td>
+                    </tr>
+                    <tr>
+                      <th>Last User</th>
+                      <td>{{ pnlFxForward.fxForward?.LastUser.Name }}</td>
+                    </tr>
+                    <tr>
+                      <th>Deal Status</th>
+                      <td>
+                        {{ pnlFxForward.fxForward?.DealStatus.ShortName }}
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>Input Mode</th>
+                      <td>{{ pnlFxForward.fxForward?.InputMode.ShortName }}</td>
+                    </tr>
+                    <tr>
+                      <th>Trade Date</th>
+                      <td>
+                        {{
+                          pnlFxForward.fxForward?.TradeDate
+                            | date: "dd/MM/yyy HH:mm:ss"
+                        }}
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>Last Modification</th>
+                      <td>
+                        {{
+                          pnlFxForward.fxForward?.LastModification
+                            | date: "dd/MM/yyy HH:mm:ss"
+                        }}
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>Comment</th>
+                      <td>{{ pnlFxForward.fxForward?.Comment }}</td>
+                    </tr>
+                  </table>
+                </mat-tab>
+              </mat-tab-group>
+            </mat-expansion-panel>
+          </mat-accordion>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

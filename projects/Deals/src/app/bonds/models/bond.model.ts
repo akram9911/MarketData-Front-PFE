@@ -11,6 +11,7 @@ import {
   InputMode,
   User,
   Currency,
+  Broker,
 } from "../../common/basic.model";
 
 export class Bond implements IModel {
@@ -36,6 +37,8 @@ export class Bond implements IModel {
   CurrencyId: number;
   Currency: Currency;
   SellerId: number;
+  BrokerId: number;
+  Broker: Broker;
   Seller: Seller;
   PurposeId: number;
   Purpose: Purpose;
@@ -49,5 +52,30 @@ export class Bond implements IModel {
   InputMode: InputMode;
   TradeDate: Date;
   LastModification: Date;
+  Comment: string;
+}
+
+export class BondDealDto {
+  BondDealKPLUSID: number;
+  DealStatusId: number;
+  InputModeId: number;
+  BondISIN: string;
+  Quantity: number;
+  Yield: number;
+  Price: number;
+  CorrespondantId: number;
+  CurrencyId: number;
+  PurposeId: number;
+  SellerId: number;
+  ValueDate: Date;
+  ClearingModeId: number;
+  BrokerId: number;
+  DealTypeId: number;
+  TradeDate: Date;
+  LastModification: Date;
+  CptyId: number;
+  FolderId: number;
+  UserId: number;
+  UserIdLast: number;
   Comment: string;
 }

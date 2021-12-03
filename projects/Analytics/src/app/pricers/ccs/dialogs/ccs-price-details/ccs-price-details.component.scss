@@ -1,0 +1,99 @@
+.tab-container {
+  margin-top: 10px;
+  padding: 5px;
+}
+
+mat-card{
+  color: #127480;
+}
+.kpi-title{
+  font-size: 16px;
+  font-weight: 500;
+    line-height: 16px;
+    font-family: 'Jura' , sans-serif;
+    color:  #333F48!important;
+}
+.kpi-content{
+  box-sizing: border-box;
+    margin: 0px;
+    min-width: 0px;
+    align-items: flex-end;
+}
+
+
+.mat-column-CashFlow {
+  flex: 0 0 13% !important;
+    min-width: 60px !important;
+}
+.mat-column-DiscountFactor {
+  flex: 0 0 13% !important;
+    min-width: 60px !important;
+}
+.mat-column-FixStart {
+  flex: 0 0 13% !important;
+    min-width: 60px !important;
+}
+.mat-column-FixEnd {
+  flex: 0 0 13% !important;
+    min-width: 60px !important;
+}
+.mat-column-NPV {
+  flex: 0 0 13% !important;
+    min-width: 60px !important;
+}
+.mat-column-PaymentDate {
+  flex: 0 0 13% !important;
+    min-width: 60px !important;
+}
+.mat-column-Rate {
+  flex: 0 0 13% !important;
+    min-width: 60px !important;
+}
+.mat-column-Notional {
+  flex: 0 0 13% !important;
+    min-width: 60px !important;
+}
+.mat-column-PeriodStart {
+  flex: 0 0 13% !important;
+    min-width: 60px !important;
+}
+.mat-column-PeriodEnd {
+  flex: 0 0 13% !important;
+    min-width: 60px !important;
+}
+.mat-column-Spot {
+  flex: 0 0 13% !important;
+    min-width: 60px !important;
+}
+.mat-column-ValuationAdj {
+  flex: 0 0 13% !important;
+    min-width: 60px !important;
+}
+.mat-column-ResetAdj {
+  flex: 0 0 13% !important;
+    min-width: 60px !important;
+}
+.mat-column-YearFraction {
+  flex: 0 0 13% !important;
+    min-width: 60px !important;
+}
+.mat-column-MultiplicativeMargin {
+  flex: 0 0 13% !important;
+    min-width: 60px !important;
+}
+.mat-column-AdditiveMargin {
+  flex: 0 0 13% !important;
+    min-width: 60px !important;
+}
+.mat-column-NPVCashFlow {
+  flex: 0 0 13% !important;
+    min-width: 60px !important;
+}
+.mat-column-NotionalReset {
+  flex: 0 0 15% !important;
+    min-width: 80px !important;
+}
+.mat-column-NPVNotionalReset {
+  flex: 0 0 15% !important;
+    min-width: 80px !important;
+}

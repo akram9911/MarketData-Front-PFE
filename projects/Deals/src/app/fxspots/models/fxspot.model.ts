@@ -38,3 +38,23 @@ export class FxSpot {
   LastModification: Date;
   Comment: string;
 }
+
+export interface FxSpotDealDto {
+  SpotDealKPLUSID: number;
+  SpotRate: number;
+  AmountCcy1: number;
+  CurrencyId1: number;
+  CurrencyId2: number;
+  ValueDate: Date;
+  ClearingModeId: number;
+  DealStatusId: number;
+  InputModeId: number;
+  DealTypeId: number;
+  TradeDate: Date;
+  LastModification: Date;
+  CptyId: number;
+  FolderId: number;
+  UserId: number;
+  UserIdLast: number;
+  Comment: string;
+}

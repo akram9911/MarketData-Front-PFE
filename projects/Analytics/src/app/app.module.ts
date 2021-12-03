@@ -11,23 +11,28 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { CoreModule } from "src/app/core/core.module";
-import { BondPriceEvolutionComponent } from "./bond-price-evolution/bond-price-evolution.component";
-import { BondPricerComponent } from "./bond-pricer/bond-pricer.component";
+import { BondPricerComponent } from "./pricers/bond/bond-pricer.component";
 import { SidebarComponent } from "./sidebar/sidebar.component";
 import { HomeComponent } from "./home/home.component";
 import { NgApexchartsModule } from "ng-apexcharts";
-import { SwapPricerComponent } from './swap-pricer/swap-pricer.component';
-import { PriceDetailsComponent } from './swap-pricer/dialogs/price-details/price-details.component';
+import { SwapPricerComponent } from './pricers/swap/swap-pricer.component';
+import { PriceDetailsComponent } from './pricers/swap/dialogs/swap-price-details/price-details.component';
 import { PnlBondComponent } from './pnl/bond/pnl-bond.component';
 import { PnlSwapComponent } from "./pnl/swap/pnl-swap.component";
 import { PnlExplainComponent } from './pnl/swap/dialogs/pnl-explain/pnl-explain.component';
 import { PnlEquityComponent } from './pnl/equity/pnl-equity.component';
+import { BondPriceDetailsComponent } from './pricers/bond/dialogs/bond-price-details/bond-price-details.component';
+import { CCSPricerComponent } from './pricers/ccs/ccs.component';
+import { CcsPriceDetailsComponent } from './pricers/ccs/dialogs/ccs-price-details/ccs-price-details.component';
+import { FxForwardPricerComponent } from './pricers/fx-forward/fx-forward.component';
+import { FxForwardPriceDetailsComponent } from './pricers/fx-forward/dialogs/fx-forward-price-details/fx-forward-price-details.component';
+import { PnlFxForwardComponent } from './pnl/fx-forward/pnl-fx-forward.component';
+import { PnlFxSpotComponent } from './pnl/fx-spot/pnl-fx-spot.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     HomeComponent,
-    BondPriceEvolutionComponent,
     BondPricerComponent,
     SidebarComponent,
     SwapPricerComponent,
@@ -36,6 +41,13 @@ import { PnlEquityComponent } from './pnl/equity/pnl-equity.component';
     PnlBondComponent,
     PnlExplainComponent,
     PnlEquityComponent,
+    BondPriceDetailsComponent,
+    CCSPricerComponent,
+    CcsPriceDetailsComponent,
+    FxForwardPricerComponent,
+    FxForwardPriceDetailsComponent,
+    PnlFxForwardComponent,
+    PnlFxSpotComponent,
   ],
   imports: [
     BrowserModule,

@@ -29,7 +29,7 @@ import { PnlBondService } from "./services/pnl-bond.service";
 import { BondSearchCriteria } from "projects/ReferentialData/src/app/entities/models/bond-search-criteria.model";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { Bond } from "projects/ReferentialData/src/app/bonds/models/bond.model";
-import { TenorEnum } from "../../swap-pricer/models/swap-pricing.model";
+import { extractMapDataToApexSeriesData } from "../../helpers/helpers";
 
 @Component({
   selector: "app-pnl-bond",
@@ -314,14 +314,14 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
           Marketcharts[0].series = [
             {
               name: "Market Pnl Explain",
-              data: this.fillChartsData(res.PnlStates[key].MarketPnlExplain),
+              data: extractMapDataToApexSeriesData(res.PnlStates[key].MarketPnlExplain),
               color: "#333F48",
             },
           ];
           Marketcharts[1].series = [
             {
               name: "Market Sensis at Pnl Date",
-              data: this.fillChartsData(
+              data: extractMapDataToApexSeriesData(
                 res.PnlStates[key].MarketSensiAtPnlDate
               ),
               color: "#658D1B",
@@ -330,14 +330,14 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
           Timecharts[0].series = [
             {
               name: "Time Pnl Explain",
-              data: this.fillChartsData(res.PnlStates[key].TimePnlExplain),
+              data: extractMapDataToApexSeriesData(res.PnlStates[key].TimePnlExplain),
               color: "#333F48",
             },
           ];
           Timecharts[1].series = [
             {
               name: "Time Sensis at Pnl Date",
-              data: this.fillChartsData(res.PnlStates[key].TimeSensiAtPnlDate),
+              data: extractMapDataToApexSeriesData(res.PnlStates[key].TimeSensiAtPnlDate),
               color: "#658D1B",
             },
           ];
@@ -420,14 +420,7 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
     return this.bonds.get(isin)?.Name || isin;
   }
 
-  fillChartsData(obj: any): any[] {
-    return Object.keys(obj).map((key) => {
-      return {
-        x: key,
-        y: obj[key],
-      };
-    });
-  }
+
 
   refreshSeries(): void {
     //refresh all series in the results object [Charts property]

@@ -1,0 +1,82 @@
+<h1 mat-dialog-title>
+  {{ data?.criteria.isin }} Price Details at
+  {{ results?.PricingDate | date: "yyyy-MM-dd" }}
+</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <div class="row">
+    <div class="col">
+      <mat-card style="margin: 5px">
+        <mat-card-header>
+          <span class="kpi-title"> Price </span>
+        </mat-card-header>
+        <span class="kpi-content">
+          <span style="font-size: 32px; line-height: 37px"
+            >{{ results?.Price | number: ".5-8":"fr" }}
+          </span>
+        </span>
+      </mat-card>
+    </div>
+    <div class="col">
+      <mat-card style="margin: 5px">
+        <mat-card-header>
+          <span class="kpi-title"> Price BC </span>
+        </mat-card-header>
+        <span class="kpi-content">
+          <span style="font-size: 32px; line-height: 37px"
+            >{{ results?.PriceBC | number: ".5-8":"fr" }}
+          </span>
+        </span>
+      </mat-card>
+    </div>
+    <div class="col">
+      <mat-card style="margin: 5px">
+        <mat-card-header>
+          <span class="kpi-title"> Accrued </span>
+        </mat-card-header>
+        <span class="kpi-content">
+          <span style="font-size: 32px; line-height: 37px"
+            >{{ results?.Accrued | number: ".5-8":"fr" }}
+          </span>
+        </span>
+      </mat-card>
+    </div>
+  </div>
+  <div class="row" *ngIf="sensiChartOptions">
+    <div class="col">
+      <mat-card>
+        <apx-chart
+          [series]="sensiChartOptions.series"
+          [chart]="sensiChartOptions.chart"
+          [plotOptions]="sensiChartOptions.plotOptions"
+          [noData]="sensiChartOptions.noData"
+          [stroke]="sensiChartOptions.stroke"
+          [title]="sensiChartOptions.title"
+          [xaxis]="sensiChartOptions.xaxis"
+          [yaxis]="sensiChartOptions.yaxis"
+          [title]="sensiChartOptions.title"
+          [dataLabels]="sensiChartOptions.dataLabels"
+        ></apx-chart>
+      </mat-card>
+    </div>
+  </div>
+  <div class="row" *ngIf="pricingCurveChartOptions" style="margin-top: 10px;">
+    <div class="col">
+      <mat-card>
+        <apx-chart
+          [series]="pricingCurveChartOptions.series"
+          [chart]="pricingCurveChartOptions.chart"
+          [plotOptions]="pricingCurveChartOptions.plotOptions"
+          [noData]="pricingCurveChartOptions.noData"
+          [stroke]="pricingCurveChartOptions.stroke"
+          [title]="pricingCurveChartOptions.title"
+          [xaxis]="pricingCurveChartOptions.xaxis"
+          [tooltip]="pricingCurveChartOptions.tooltip"
+          [yaxis]="pricingCurveChartOptions.yaxis"
+          [title]="pricingCurveChartOptions.title"
+          [dataLabels]="pricingCurveChartOptions.dataLabels"
+        ></apx-chart>
+      </mat-card>
+    </div>
+  </div>
+</div>

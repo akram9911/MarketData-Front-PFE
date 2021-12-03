@@ -1,0 +1,131 @@
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    *ngIf="isLoading"
+    color="primary"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>Import Curves</h3>
+    <span class="spacer"></span>
+  </mat-toolbar>
+  <div class="head-banner"></div>
+
+  <div class="actions-banner"></div>
+  <mat-card class="table-area">
+    <mat-card-title>
+      <h6>
+        Select XLS/XLSX/CSV Files to import
+        <mat-icon
+          [ngbPopover]="popContent"
+          placement="right"
+          trigger="focus"
+          popoverTitle="Infos"
+          >info</mat-icon
+        >
+      </h6>
+
+      <ng-template #popContent>
+        <p>
+          <a
+            href="https://www.bkam.ma/Marches/Principaux-indicateurs/Marche-obligataire/Marche-des-bons-de-tresor/Marche-secondaire/Taux-de-reference-des-bons-du-tresor"
+            target="_blank"
+          >
+            BAM Curve link
+          </a>
+        </p>
+        <p>
+          <a
+            href="https://www.bkam.ma/Marches/Principaux-indicateurs/Marche-monetaire/Marche-monetaire-interbancaire"
+            target="_blank"
+            >TMP Curve CSV File Link</a
+          >
+        </p>
+      </ng-template>
+    </mat-card-title>
+    <div class="container-fluid">
+      <div class="row" *ngIf="errors">
+        <div class="col">
+          <div class="alert alert-danger" *ngIf="errors">
+            <mat-icon
+              class="bi flex-shrink-0 me-2"
+              style="vertical-align: bottom"
+              >report_problem</mat-icon
+            >
+
+            {{ errors?.Message || (errors | json) }}
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-select [(ngModel)]="criteria.Curve">
+              <mat-option value="BAM">Bam Curve</mat-option>
+              <mat-option value="TMP">TMP</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-5">
+          <mat-form-field appearance="outline">
+            <input
+              matInput
+              [matDatepicker]="TradeDate"
+              (focus)="TradeDate.open()"
+              placeholder="Trade Date"
+              [(ngModel)]="criteria.TradeDate"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="TradeDate"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #TradeDate></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <div class="col-5">
+          <mat-form-field appearance="outline">
+            <input
+              matInput
+              [matDatepicker]="TradeDateBkam"
+              (focus)="TradeDateBkam.open()"
+              placeholder="Trade Date Bkam"
+              [(ngModel)]="criteria.TradeDateBkam"
+              [disabled]="criteria.Curve == 'TMP'"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="TradeDateBkam"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #TradeDateBkam></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <div class="col-2 checkbox-col">
+          <mat-checkbox [(ngModel)]="criteria.ForceUpdate" color="primary"
+            >Force Update</mat-checkbox
+          >
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <app-psw-upload
+            [extensions]="['csv']"
+            [multiple]="false"
+            (filesUploaded)="uploadedfiles($event)"
+          ></app-psw-upload>
+        </div>
+      </div>
+
+      <mat-action-row>
+        <button
+          mat-raised-button
+          (click)="submit()"
+          align="right"
+          color="primary"
+        >
+          <mat-icon>cloud_upload</mat-icon> Import
+        </button>
+      </mat-action-row>
+    </div>
+  </mat-card>
+</div>

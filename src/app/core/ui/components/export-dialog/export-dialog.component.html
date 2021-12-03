@@ -1,9 +1,10 @@
 <h1 mat-dialog-title>{{ Config?.Title }}</h1>
-<mat-dialog-content>
+<mat-dialog-content id="export-dialog">
   <mat-accordion>
     <mat-expansion-panel
       *ngFor="let grp of Config.FieldGroups; let i = index"
       [expanded]="i == 0"
+      class="export-group"
     >
       <mat-expansion-panel-header style="padding: 0 24px !important">
         <mat-panel-title>
@@ -44,6 +45,7 @@
       (click)="submit()"
       tabindex="-1"
       color="primary"
+      id="export"
       cdkFocusInitial
     >
       <mat-icon>cloud_download</mat-icon> Export

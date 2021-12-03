@@ -1,0 +1,182 @@
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoading"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>Bond Price Evolution</h3>
+    <span class="spacer"></span>
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <div class="actions-banner">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Yield to Maturity "
+      (click)="ytm = !ytm"
+    >
+      YTM
+    </button>
+  </div>
+  <mat-accordion>
+    <mat-expansion-panel
+      [(expanded)]="expanded"
+      class="expansion-area"
+      *ngIf="criteria != null"
+    >
+      <br />
+      <div class="row" *ngIf="!ytm">
+        <div class="col-5">
+          <mat-form-field>
+            <mat-select placeholder="ISIN" [(ngModel)]="criteria.isin">
+              <mat-option *ngFor="let bond of bonds" [value]="bond.Isin">{{
+                bond.Name
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-5">
+          <mat-form-field>
+            <mat-select
+              placeholder="Curve Type"
+              [(ngModel)]="criteria.curveType"
+            >
+              <mat-option [value]="null"> None </mat-option>
+              <mat-option *ngFor="let c of curves | keyvalue" [value]="c.key">{{
+                c.value
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col" style="padding-top: 15px; padding-bottom: 15px">
+          <mat-checkbox [(ngModel)]="criteria.calculateSensi" color="primary">
+            Calculate Sensi</mat-checkbox
+          >
+        </div>
+      </div>
+      <div class="row" *ngIf="!ytm">
+        <div class="col-6">
+          <mat-form-field>
+            <input
+              matInput
+              [matDatepicker]="PricingDateStart"
+              (focus)="PricingDateStart.open()"
+              placeholder="Pricing Date Start"
+              name="PricingDateStart"
+              [(ngModel)]="criteria.pricingDateStart"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="PricingDateStart"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #PricingDateStart></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <div class="col-6">
+          <mat-form-field>
+            <input
+              matInput
+              [matDatepicker]="PricingDateEnd"
+              (focus)="PricingDateEnd.open()"
+              placeholder="Pricing Date End"
+              name="PricingDateEnd"
+              [min]="criteria.pricingDateStart"
+              [(ngModel)]="criteria.pricingDateEnd"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="PricingDateEnd"
+            ></mat-datepicker-toggle>
+            <mat-datepicker
+              #PricingDateEnd
+              [startAt]="criteria.pricingDateStart"
+            ></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row" *ngIf="ytm">
+        <div class="col-4">
+          <mat-form-field>
+            <mat-select placeholder="ISIN" [(ngModel)]="criteria.isin">
+              <mat-option *ngFor="let bond of bonds" [value]="bond.Isin">{{
+                bond.Name
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-4">
+          <mat-form-field>
+            <mat-label> Yield to Maturity </mat-label>
+            <input
+              matInput
+              type="text"
+              [(ngModel)]="criteria.yieldToMaturity"
+            />
+          </mat-form-field>
+        </div>
+        <div class="col-4">
+          <mat-form-field>
+            <input
+              matInput
+              [matDatepicker]="PricingDate"
+              (focus)="PricingDate.open()"
+              placeholder="Pricing Date "
+              name="PricingDate"
+              [(ngModel)]="criteria.pricingDate"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="PricingDate"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #PricingDate></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col button-group">
+          <button
+            mat-raised-button
+            class="float-right"
+            color="primary"
+            (click)="getBondPricingEvolution()"
+          >
+            <i class="fa fa-chart-line"></i> Price
+          </button>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+  <div
+    class="mat-elevation-z8 table-area"
+    *ngIf="results.length > 0 || errors != null"
+  >
+    <div class="container-fluid" style="padding: 20px">
+      <div class="alert alert-danger" *ngIf="errors">
+        <mat-icon class="bi flex-shrink-0 me-2" style="vertical-align: bottom"
+          >report_problem</mat-icon
+        >
+        {{ errors?.Message || (errors | json) }}
+      </div>
+      <div class="row" *ngIf="results.length > 0">
+        <div
+          class="col"
+          *ngIf="chartOptions != null && chartOptions.series.length > 0"
+        >
+          <apx-chart
+            #PricingCurve
+            [series]="chartOptions.series"
+            [chart]="chartOptions.chart"
+            [xaxis]="chartOptions.xaxis"
+            [yaxis]="chartOptions.yaxis"
+            [noData]="chartOptions.noData"
+            [stroke]="chartOptions.stroke"
+            [title]="chartOptions.title"
+            [colors]="chartOptions.colors"
+            [dataLabels]="chartOptions.dataLabels"
+          ></apx-chart>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

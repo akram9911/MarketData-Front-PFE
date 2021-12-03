@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { ApiService } from "src/app/core/services/api.service";
-import { Bond } from "../models/bond.model";
+import { Bond, BondDealDto } from "../models/bond.model";
 import { environment } from "src/environments/environment";
 import { HttpClient, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
@@ -9,6 +9,7 @@ import * as Routes from "../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { bondCriteria } from "../models/bondCriteria.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
+import { BondDeal } from "projects/Solutions/src/app/deal-check/models/bonddeal.model";
 
 @Injectable({
   providedIn: "root",
@@ -55,6 +56,10 @@ export class BondService extends ApiService<Bond> {
     return super.get(
       Routes.api_bond_prefix + Routes.api_Kplus_suffix + KplusId
     );
+  }
+
+  public Edit(model: BondDealDto, id: number): Observable<BondDeal> {
+    return super.put(Routes.api_bond_prefix + id, model);
   }
 
   public Download(obj: any, filename: string) {

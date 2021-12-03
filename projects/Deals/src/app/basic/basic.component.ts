@@ -61,7 +61,6 @@ export class BasicComponent extends PswCRUDComponent {
   getAll() {
     super.getAll();
     this.isLoadingResults = true;
-
     this._basicService
       .getAll()
       .pipe(takeUntil(this._destroyed$))

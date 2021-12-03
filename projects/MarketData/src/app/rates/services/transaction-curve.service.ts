@@ -126,4 +126,28 @@ export class TransactionCurveService extends ApiService<TransactionCurve> {
       obj
     );
   }
+
+  //Import csv file from bkam website
+  UploadTransactionCurve(model: any, files): Observable<any> {
+    const formData: FormData = new FormData();
+    for (let i = 0; i < files.length; i++) {
+      formData.append(i.toString(), files[i], files[i].name);
+    }
+    return super.uploadFiles(
+      `${
+        Routes.api_transaction_curve_prefix
+      }Upload?tradeDate=${this.datePipe.transform(
+        model.TradeDate,
+        this._shortDateFormat
+      )}&tradeDateBkam=${this.datePipe.transform(
+        model.TradeDate,
+        this._shortDateFormat
+      )}&forceUpdate=${model.ForceUpdate}`,
+      formData,
+      {
+        reportProgress: true,
+        observe: "events",
+      }
+    );
+  }
 }

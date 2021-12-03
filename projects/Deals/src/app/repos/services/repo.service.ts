@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { ApiService } from "src/app/core/services/api.service";
-import { RepoDeal } from "../models/repo.model";
+import { RepoDeal, RepoDealDto } from "../models/repo.model";
 import { environment } from "src/environments/environment";
 import { HttpClient, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
@@ -42,6 +42,10 @@ export class RepoService extends ApiService<RepoDeal> {
 
   public Count(): Observable<number> {
     return super.count(Routes.api_repoDeal_prefix + Routes.api_count_suffix);
+  }
+
+  public Edit(model: RepoDealDto, id: number): Observable<RepoDeal> {
+    return super.put(Routes.api_repoDeal_prefix + id, model);
   }
 
   public Search(criteria: repoCriteria): Observable<HttpResponse<RepoDeal[]>> {

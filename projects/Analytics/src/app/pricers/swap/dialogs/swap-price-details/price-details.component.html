@@ -1,0 +1,311 @@
+<h1 mat-dialog-title>Price Details</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <div class="row">
+    <div class="col-6">
+      <mat-card style="margin: 5px">
+        <mat-card-header>
+          <span class="kpi-title"> First Leg Price </span>
+        </mat-card-header>
+        <span class="kpi-content">
+          <span style="font-size: 32px; line-height: 37px"
+            >{{ data.price.FirstLegResult.Price | number: ".5-8":"fr" }} </span
+          ><span style="font-size: 13px">{{
+            data?.swap.SwapLegs[0].Currency.ShortName
+          }}</span>
+          <br />
+          <span style="color: gray; font-size: 13px"
+            ><mat-icon style="transform: scale(0.6); vertical-align: bottom"
+              >event</mat-icon
+            >&nbsp;{{
+              data.price.FirstLegResult.PricingDate | date: "yyyy-MM-dd"
+            }}</span
+          >
+        </span>
+      </mat-card>
+    </div>
+
+    <div class="col-6">
+      <mat-card style="margin: 5px">
+        <mat-card-header>
+          <span class="kpi-title"> Second Leg Price </span>
+        </mat-card-header>
+        <span class="kpi-content">
+          <span style="font-size: 32px; line-height: 37px"
+            >{{
+              data.price.SecondLegResults.Price | number: ".5-8":"fr"
+            }} </span
+          ><span style="font-size: 13px">{{
+            data?.swap.SwapLegs[1].Currency.ShortName
+          }}</span>
+          <br />
+          <span style="color: gray; font-size: 13px"
+            ><mat-icon style="transform: scale(0.6); vertical-align: bottom"
+              >event</mat-icon
+            >&nbsp;{{
+              data.price.SecondLegResults.PricingDate | date: "yyyy-MM-dd"
+            }}</span
+          >
+        </span>
+      </mat-card>
+    </div>
+  </div>
+  <div class="row" style="margin-top: 10px">
+    <div class="col" *ngIf="discountingCurveSensiChart">
+      <apx-chart
+        [series]="discountingCurveSensiChart.series"
+        [chart]="discountingCurveSensiChart.chart"
+        [plotOptions]="discountingCurveSensiChart.plotOptions"
+        [noData]="discountingCurveSensiChart.noData"
+        [stroke]="discountingCurveSensiChart.stroke"
+        [title]="discountingCurveSensiChart.title"
+        [xaxis]="discountingCurveSensiChart.xaxis"
+        [yaxis]="discountingCurveSensiChart.yaxis"
+        [title]="discountingCurveSensiChart.title"
+        [dataLabels]="discountingCurveSensiChart.dataLabels"
+      ></apx-chart>
+    </div>
+  </div>
+  <mat-tab-group (selectedTabChange)="refreshSeries()">
+    <mat-tab label="First Leg">
+      <div class="tab-container">
+        <div class="row">
+          <div class="col-12">
+            <button
+              mat-raised-button
+              (click)="exportData(dataSourceFirstLeg, 'FirstLeg')"
+              class="float-right"
+              color="primary"
+            >
+              <mat-icon>file_download</mat-icon>
+              Export
+            </button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <mat-table
+              mat-table
+              [dataSource]="dataSourceFirstLeg"
+              class="ptf_table_hover"
+              matSort
+            >
+              <ng-container matColumnDef="CashFlow">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  CashFlow
+                </mat-header-cell>
+                <mat-cell mat-cell *matCellDef="let element">
+                  {{ element.CashFlow | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+
+              <ng-container matColumnDef="DiscountFactor">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Discount Factor
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element.DiscountFactor | number: ".5-8":"fr" }}</mat-cell
+                >
+              </ng-container>
+
+              <ng-container matColumnDef="FixStart">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Fix Start
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.FixStart | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="FixEnd">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Fix End
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.FixEnd | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="PaymentDate">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Payment Date
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.PaymentDate | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="PeriodStart">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Period Start
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.PeriodStart | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="PeriodEnd">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Period End
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.PeriodEnd | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="NPV">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  NPV
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.NPV | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="Rate">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Rate
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.Rate | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="Notional">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Notional
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.Notional | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+
+              <mat-header-row
+                *matHeaderRowDef="displayColsFirstLeg; sticky: true"
+              ></mat-header-row>
+
+              <mat-row
+                *matRowDef="let row; columns: displayColsFirstLeg"
+                class="hover-element-row"
+              >
+              </mat-row>
+            </mat-table>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+    <mat-tab label="Second Leg">
+      <div class="tab-container">
+        <div class="row">
+          <div class="col-12">
+            <button
+              mat-raised-button
+              (click)="exportData(dataSourceSecondLeg, 'SecondLeg')"
+              class="float-right"
+              color="primary"
+            >
+              <mat-icon>file_download</mat-icon>
+              Export
+            </button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <mat-table
+              mat-table
+              [dataSource]="dataSourceSecondLeg"
+              class="ptf_table_hover"
+              matSort
+            >
+              <ng-container matColumnDef="CashFlow">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  CashFlow
+                </mat-header-cell>
+                <mat-cell mat-cell *matCellDef="let element">
+                  {{ element.CashFlow | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+
+              <ng-container matColumnDef="DiscountFactor">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Discount Factor
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element.DiscountFactor | number: ".5-8":"fr" }}</mat-cell
+                >
+              </ng-container>
+
+              <ng-container matColumnDef="FixStart">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Fix Start
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.FixStart | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="FixEnd">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Fix End
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.FixEnd | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="PaymentDate">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Payment Date
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.PaymentDate | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="PeriodStart">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Period Start
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.PeriodStart | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="PeriodEnd">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Period End
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.PeriodEnd | date: "dd-MM-yyyy" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="NPV">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  NPV
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.NPV | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="Rate">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Rate
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.Rate | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="Notional">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Notional
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  {{ element?.Notional | number: ".5-8":"fr" }}
+                </mat-cell>
+              </ng-container>
+
+              <mat-header-row
+                *matHeaderRowDef="displayColsSecondLeg; sticky: true"
+              ></mat-header-row>
+
+              <mat-row
+                *matRowDef="let row; columns: displayColsSecondLeg"
+                class="hover-element-row"
+              >
+              </mat-row>
+            </mat-table>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

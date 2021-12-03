@@ -45,3 +45,27 @@ export class Equity {
   LastModification: Date;
   Comment: string;
 }
+
+
+export interface EquityDealDto {
+  EquityDealKPLUSID: number;
+  DealStatusId: number;
+  InputModeId: number;
+  EquityISIN: string;
+  Quantity: number;
+  Price: number;
+  NetBrokerage: number;
+  GrossBrokerage: number;
+  BrokerId: number;
+  SettlementDate: Date;
+  ClearingModeId: number;
+  CurrencyId: number;
+  DealTypeId: number;
+  TradeDate: Date;
+  LastModification: Date;
+  CptyId: number;
+  FolderId: number;
+  UserId: number;
+  UserIdLast: number;
+  Comment: string;
+}

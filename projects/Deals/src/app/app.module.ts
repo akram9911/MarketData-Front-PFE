@@ -31,6 +31,15 @@ import { HelpComponent } from "./help/help.component";
 import { SeedComponent } from "./seed/seed.component";
 import { SeedDealsComponent } from "./seed/dialogs/seed-deals/seed-deals.component";
 import { BasicComponent } from "./basic/basic.component";
+import { EditComponent as BondDealEditComponent } from './bonds/dialogs/edit/edit.component';
+import { EditComponent as EquityDealEditComponent } from './equity/dialogs/edit/edit.component';
+import { EditComponent as FxForwardEditComponent } from './fxforwards/dialogs/edit/edit.component';
+import { EditComponent as FxSpotEditComponent } from './fxspots/dialogs/edit/edit.component';
+import { EditComponent as IamDealEditComponent } from './interbank/dialogs/edit/edit.component';
+import { EditComponent as RepoDealEditComponent } from './repos/dialogs/edit/edit.component';
+import { EditComponent as SwapDealEditComponent } from './swaps/dialogs/edit/edit.component';
+import { CurveConfigurationComponent } from './curve-configuration/curve-configuration.component';
+import { ValidateComponent } from './curve-configuration/dialogs/validate/validate.component';
 
 @NgModule({
   declarations: [
@@ -57,21 +66,21 @@ import { BasicComponent } from "./basic/basic.component";
     SeedComponent,
     SeedDealsComponent,
     BasicComponent,
+    BondDealEditComponent,
+    EquityDealEditComponent,
+    FxForwardEditComponent,
+    FxSpotEditComponent,
+    IamDealEditComponent,
+    RepoDealEditComponent,
+    SwapDealEditComponent,
+    CurveConfigurationComponent,
+    ValidateComponent
   ],
-  imports: [BrowserModule, AppRoutingModule, CoreModule],
+  imports: [BrowserModule, AppRoutingModule, CoreModule ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [SidebarStateService],
   bootstrap: [AppComponent],
-  entryComponents: [
-    BondDetailsComponent,
-    EquityDetailsComponent,
-    ForwardDetailsComponent,
-    SpotDetailsComponent,
-    RepoDetailsComponent,
-    InterDetailsComponent,
-    SwapDetailsComponent,
-    HistoryComponent,
-  ],
+
 })
 export class AppModule {}
 

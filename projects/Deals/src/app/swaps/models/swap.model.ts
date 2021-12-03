@@ -29,6 +29,18 @@ export class SwapDeal {
   SwapLegs: SwapLeg[];
 }
 
+export class SwapDealDto {
+  KPLUSDealId: number;
+  DealStatusId: number;
+  InputModeId: number;
+  TradeDate: Date;
+  UserId: number;
+  UserIdLast: number;
+  Comment: string;
+  LiquidationDate: Date;
+  LastModification: Date;
+}
+
 export class SwapLeg {
   ID: number;
   RowVersion: number;
@@ -67,12 +79,91 @@ export class SwapLeg {
   LegTypeId: number;
   LegType: LegType;
   SwapSchedules: SwapSchedule[];
+  Floor: number;
+  Cap: number;
+  LockoutDate: Date;
+  FixedAmount: number;
+  ScheduleGeneration: string;
+  IrregularCoupon: string;
+  ValuationCurrencyId: number;
+  FixingFrequency: string;
+}
+
+export class SwapLegDto {
+  Indexation: string;
+  AdditiveMargin: number;
+  MultiplyMargin: number;
+  FixedRate: number;
+  Basis: string;
+  Frequency: string;
+  StartDate: Date;
+  MaturityDate: Date;
+  PrincipalAmount: number;
+  AmortizingType: string;
+  AmortizingRate: number;
+  AmortizationFrequency: string;
+  ResetInArrears: string;
+  InterestCalcMethod: string;
+  PaymentLag: number;
+  PaymentLagType: string;
+  BusinessDayConv: string;
+  EndDateBusinessDayConv: string;
+  NominalExchange: string;
+  IsPrincipalReset: string;
+  Netting: string;
+  CurrencyId: number;
+  FloatingRateId: number;
+  FolderId: number;
+  CptyId: number;
+  SwapDealId: number;
+  LegTypeId: number;
+  //unnecessary props
+  Floor: number;
+  Cap: number;
+  LockoutDate: Date;
+  FixedAmount: number;
+  ScheduleGeneration: string;
+  IrregularCoupon: string;
+  ValuationCurrencyId: number;
+  FixingFrequency: string;
 }
 
 export class SwapSchedule {
   ID: number;
   RowVersion: number;
   CreatedOn: Date;
+
+  CashFlowType: string;
+  PeriodType: string;
+
+  StartDate: Date;
+  EndDate: Date;
+
+  PaymentDate: Date;
+  FixingDate: Date;
+
+  Indexation: string;
+  Principal: number;
+  CashFlow: number;
+
+  Rate: number;
+  AdditiveMargin: number;
+  MultiplyMargin: number;
+  Strike: number;
+  MinimumRate: number;
+  MaximumRate: number;
+
+  ForwardStartDate: Date;
+  ForwardEndDate: Date;
+
+  SwapLegId: number;
+  SwapLeg: SwapLeg;
+
+  FloatingRateId: number;
+  FloatingRate: FloatingRate;
+}
+
+export class SwapScheduleDto {
   EndDate: Date;
   CashFlowType: string;
   PeriodType: string;
@@ -91,7 +182,5 @@ export class SwapSchedule {
   ForwardStartDate: Date;
   ForwardEndDate: Date;
   SwapLegId: number;
-  SwapLeg: SwapLeg;
   FloatingRateId: number;
-  FloatingRate: FloatingRate;
 }

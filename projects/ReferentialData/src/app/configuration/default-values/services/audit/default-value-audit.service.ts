@@ -1,5 +1,4 @@
 import { Injectable } from "@angular/core";
-import { extend } from "webdriver-js-extender";
 import { ApiAuditService } from "src/app/core/services/api-audit.service";
 import { DefaultValueAudit } from "../../models/audit/default-value-audit.model";
 import { HttpClient } from "@angular/common/http";
