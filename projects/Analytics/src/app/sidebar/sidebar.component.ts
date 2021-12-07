@@ -37,8 +37,7 @@ export class SidebarComponent implements OnInit {
 
         {
           name: "Swap Pricer",
-          // route: "analytics/pricers/swap",
-          route: "",
+          route: "analytics/pricers/swap",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -50,8 +49,7 @@ export class SidebarComponent implements OnInit {
 
         {
           name: "CCS Pricer",
-          // route: "analytics/pricers/ccs",
-          route: "",
+          route: "analytics/pricers/ccs",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -62,8 +60,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "FxForward Pricer",
-          // route: "analytics/pricers/fx-forward",
-          route: "",
+          route: "analytics/pricers/fx-forward",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -86,8 +83,7 @@ export class SidebarComponent implements OnInit {
       children: [
         {
           name: "Bond Pnl analysis",
-          route: "",
-          // route: "analytics/pnl/bond",
+          route: "analytics/pnl/bond",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -98,8 +94,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Swap Pnl analysis",
-          // route: "analytics/pnl/swap",
-          route: "",
+          route: "analytics/pnl/swap",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -110,8 +105,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Equity Pnl analysis",
-          // route: "analytics/pnl/equity",
-          route: "",
+          route: "analytics/pnl/equity",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -122,8 +116,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "FxForward Pnl analysis",
-          // route: "analytics/pnl/fx-forward",
-          route: "",
+          route: "analytics/pnl/fx-forward",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -134,8 +127,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "FxSpot Pnl analysis",
-          // route: "analytics/pnl/fx-spot",
-          route: "",
+          route: "analytics/pnl/fx-spot",
           icon: "corporate_fare",
           children: [],
           active: true,
