@@ -35,6 +35,7 @@ export class EditComponent implements OnInit {
 
   isLoading = true;
   errors;
+  filledSwapLegs = false;
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
@@ -118,7 +119,8 @@ export class EditComponent implements OnInit {
           LiquidationDate: res.LiquidationDate,
           LastModification: res.LastModification,
         });
-        this.FillSwapLegs();
+        this.isLoading = false;
+        //this.FillSwapLegs();
       },
       (err) => {
         this.errors = err;
@@ -127,10 +129,12 @@ export class EditComponent implements OnInit {
   }
 
   FillSwapLegs(): void {
-    this.swap.SwapLegs.map((leg) => {
-      this.addSwapLeg(leg);
-    });
-    this.isLoading = false;
+    if (!this.filledSwapLegs) {
+      this.swap.SwapLegs.map((leg) => {
+        this.addSwapLeg(leg);
+      });
+      this.isLoading = false;
+    }
   }
 
   get swapLegs(): FormArray {
@@ -199,7 +203,8 @@ export class EditComponent implements OnInit {
     this.swapLegs.push(legFormGroup);
   }
   swapSchedules(swapLegIdx): FormArray {
-    return this.editForm.controls.SwapLegs[swapLegIdx].controls.SwapSchedules as FormArray;
+    return this.editForm.controls.SwapLegs[swapLegIdx].controls
+      .SwapSchedules as FormArray;
   }
   addSwapSchedule(swapSchedule): FormGroup {
     return this.fb.group({
@@ -234,7 +239,7 @@ export class EditComponent implements OnInit {
       .Update(this.swap.ID, this.editForm.value.Swap as SwapDealDto)
       .subscribe(
         (res) => {
-          if (this.swapLegs.length > 0 ) {
+          if (this.swapLegs.length > 0) {
             this.swapLegs.value.map((leg) => {
               this.swapLegService.Update(leg.ID, leg).subscribe((legRes) => {
                 this.dialogRef.close({
