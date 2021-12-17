@@ -28,6 +28,7 @@ import { FxForwardPricerComponent } from './pricers/fx-forward/fx-forward.compon
 import { FxForwardPriceDetailsComponent } from './pricers/fx-forward/dialogs/fx-forward-price-details/fx-forward-price-details.component';
 import { PnlFxForwardComponent } from './pnl/fx-forward/pnl-fx-forward.component';
 import { PnlFxSpotComponent } from './pnl/fx-spot/pnl-fx-spot.component';
+import { CurveConfigurationComponent } from './curve-configuration/curve-configuration.component';
 
 @NgModule({
   declarations: [
@@ -48,6 +49,7 @@ import { PnlFxSpotComponent } from './pnl/fx-spot/pnl-fx-spot.component';
     FxForwardPriceDetailsComponent,
     PnlFxForwardComponent,
     PnlFxSpotComponent,
+    CurveConfigurationComponent,
   ],
   imports: [
     BrowserModule,

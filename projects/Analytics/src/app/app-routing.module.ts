@@ -11,6 +11,7 @@ import { CCSPricerComponent } from "./pricers/ccs/ccs.component";
 import { FxForwardPricerComponent } from "./pricers/fx-forward/fx-forward.component";
 import { PnlFxForwardComponent } from "./pnl/fx-forward/pnl-fx-forward.component";
 import { PnlFxSpotComponent } from "./pnl/fx-spot/pnl-fx-spot.component";
+import { CurveConfigurationComponent } from "./curve-configuration/curve-configuration.component";
 
 const routes: Routes = [
   {
@@ -30,6 +31,10 @@ const routes: Routes = [
   {
     path: "analytics/sidebar",
     component: SidebarComponent,
+  },
+  {
+    path : 'analytics/curve-config',
+    component : CurveConfigurationComponent
   },
   {
     path: "analytics/pricers",

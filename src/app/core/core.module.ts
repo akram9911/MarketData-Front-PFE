@@ -6,7 +6,7 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { HttpClientModule } from "@angular/common/http";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
-import { CMDSidebarComponent } from "./ui/components/cmd-sidebar/cmd-sidebar.component";
+import { PswSidebarComponent } from "./ui/components/psw-sidebar/psw-sidebar.component";
 
 import { RouterModule } from "@angular/router";
 import { PswFaqComponent } from "./ui/components/psw-faq/psw-faq.component";
@@ -43,7 +43,7 @@ import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.
     EnumToArrayPipe,
     ENumAsStringPipe,
     PswCRUDComponent,
-    CMDSidebarComponent,
+    PswSidebarComponent,
     PswFaqComponent,
     DragDropDirective,
     NotFoundComponent,
@@ -84,7 +84,7 @@ import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.
 
     // Components
     PswCRUDComponent,
-    CMDSidebarComponent,
+    PswSidebarComponent,
     PswFaqComponent,
     ProgressComponent,
     AuditComponent,

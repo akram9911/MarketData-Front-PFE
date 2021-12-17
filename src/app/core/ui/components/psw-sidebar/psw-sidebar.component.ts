@@ -3,11 +3,11 @@ import { MenuNode } from "src/app/core/ui/models/tree.model";
 import { Router } from "@angular/router";
 
 @Component({
-  selector: "app-cmd-sidebar",
-  templateUrl: "./cmd-sidebar.component.html",
-  styleUrls: ["./cmd-sidebar.component.scss"],
+  selector: "app-psw-sidebar",
+  templateUrl: "./psw-sidebar.component.html",
+  styleUrls: ["./psw-sidebar.component.scss"],
 })
-export class CMDSidebarComponent implements OnInit {
+export class PswSidebarComponent implements OnInit {
   @Input() dataSource: MenuNode[] = [];
   @Input() title = "";
   @Input() backButton = true;
