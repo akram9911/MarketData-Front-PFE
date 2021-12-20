@@ -8,32 +8,17 @@
     <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
       <!-- use a disabled button to provide padding for tree leaf -->
       <button mat-icon-button disabled></button>
-      <div
-        class="rule"
-        [ngClass]="{
-          ' rule-case-true': node.rule.case,
-          ' rule-case-false': !node.rule.case
-        }"
+      <app-rule [rule]="node.rule"></app-rule
+      ><button
+        mat-fab
+        (click)="addBranchement(node)"
+        color="primary"
+        *ngIf="
+          !node.rule.root && node.rule.children.length == 0 && !node.rule.result
+        "
       >
-      <span class="badge">condition</span>
-        <mat-form-field appearance="outline">
-          <mat-select [(ngModel)]="node.rule.input">
-            <mat-option [value]="input" *ngFor="let input of INPUTS">{{
-              input
-            }}</mat-option>
-          </mat-select>
-        </mat-form-field>
-        <mat-form-field appearance="outline">
-          <mat-select [(ngModel)]="node.rule.operator">
-            <mat-option [value]="operator" *ngFor="let operator of OPERATORS">{{
-              operator
-            }}</mat-option>
-          </mat-select>
-        </mat-form-field>
-        <mat-form-field appearance="outline">
-          <input matInput type="text" />
-        </mat-form-field>
-      </div>
+        <mat-icon>add</mat-icon>
+      </button>
     </mat-tree-node>
     <!-- This is the tree node template for expandable nodes -->
     <mat-tree-node
@@ -49,31 +34,17 @@
           {{ treeControl.isExpanded(node) ? "expand_more" : "chevron_right" }}
         </mat-icon>
       </button>
-      <div
-        class="rule"
-        [ngClass]="{
-          'rule-case-true': node.rule.case,
-          'rule-case-false': !node.rule.case
-        }"
+      <app-rule [rule]="node.rule"></app-rule
+      ><button
+        mat-fab
+        (click)="addBranchement(node)"
+        color="primary"
+        *ngIf="
+          !node.rule.root && node.rule.children.length == 0 && !node.rule.result
+        "
       >
-        <mat-form-field appearance="outline">
-          <mat-select [(ngModel)]="node.rule.input">
-            <mat-option [value]="input" *ngFor="let input of INPUTS">{{
-              input
-            }}</mat-option>
-          </mat-select>
-        </mat-form-field>
-        <mat-form-field appearance="outline">
-          <mat-select [(ngModel)]="node.rule.operator">
-            <mat-option [value]="operator" *ngFor="let operator of OPERATORS">{{
-              operator
-            }}</mat-option>
-          </mat-select>
-        </mat-form-field>
-        <mat-form-field appearance="outline">
-          <input matInput type="text" />
-        </mat-form-field>
-      </div>
+        <mat-icon>add</mat-icon>
+      </button>
     </mat-tree-node>
   </mat-tree>
 </div>

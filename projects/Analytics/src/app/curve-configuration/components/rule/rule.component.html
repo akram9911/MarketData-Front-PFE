@@ -1,0 +1,43 @@
+<mat-card
+  class="rule"
+  [ngClass]="{
+    ' rule-case-true': rule.case && !rule.root,
+    ' rule-case-false': !rule.case && !rule.root
+  }"
+>
+  <div>
+    <mat-slide-toggle
+      [(ngModel)]="rule.result"
+      [disabled]="rule.root"
+      color="primary"
+      ><span class="badge">{{
+        rule.result && !rule.root ? "Result" : "Condition"
+      }}</span></mat-slide-toggle
+    >
+  </div>
+  <div *ngIf="!rule.result">
+    <mat-form-field appearance="outline">
+      <mat-select [(ngModel)]="rule.input">
+        <mat-option [value]="input" *ngFor="let input of INPUTS">{{
+          input
+        }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-select [(ngModel)]="rule.operator">
+        <mat-option [value]="operator" *ngFor="let operator of OPERATORS">{{
+          operator
+        }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <input matInput type="text" />
+    </mat-form-field>
+  </div>
+  <div *ngIf="rule.result">
+    <mat-form-field appearance="outline">
+      <mat-label>Result</mat-label>
+      <input matInput type="text" />
+    </mat-form-field>
+  </div>
+</mat-card>

@@ -1,49 +1,20 @@
 import { FlatTreeControl } from "@angular/cdk/tree";
 import { Component, OnInit } from "@angular/core";
+import { MatSnackBar } from "@angular/material/snack-bar";
 import {
   MatTreeFlatDataSource,
   MatTreeFlattener,
 } from "@angular/material/tree";
+import { BehaviorSubject } from "rxjs";
+import { CurveRuleDatabase } from "./curve-rule-database";
 import { CurveRule, INPUTS, OPERATORS } from "./models/rule.model";
-interface FlatNode {
+class FlatNode {
   expandable: boolean;
   name: string;
   rule: CurveRule;
   level: number;
 }
 
-export const TREE_DATA = [
-  {
-    input: INPUTS[0],
-    operator: OPERATORS[0],
-    case: null,
-    value: "",
-    children: [
-      {
-        input: INPUTS[1],
-        operator: OPERATORS[0],
-        case: true,
-        children: [
-          {
-            input: INPUTS[1],
-            operator: OPERATORS[0],
-            case: true,
-          },
-          {
-            input: INPUTS[1],
-            operator: OPERATORS[0],
-            case: false,
-          },
-        ],
-      },
-      {
-        input: INPUTS[1],
-        operator: OPERATORS[0],
-        case: false,
-      },
-    ],
-  },
-];
 @Component({
   selector: "app-curve-configuration",
   templateUrl: "./curve-configuration.component.html",
@@ -51,25 +22,23 @@ export const TREE_DATA = [
 })
 export class CurveConfigurationComponent implements OnInit {
   rules: CurveRule[] = [];
-
-  INPUTS = ["Currency", "Frequency", "Leg Type"];
-
-  OPERATORS = [
-    "Equals",
-    "Greater than",
-    "Greater than or equals",
-    "Less than",
-    "Less than",
-  ];
-
+  flatNodeMap = new Map<FlatNode, CurveRule>();
+  private _transformer = (node: CurveRule, level: number) => {
+    const flatNode = new FlatNode();
+    flatNode.rule = node;
+    flatNode.level = level;
+    flatNode.expandable = !!node.children?.length;
+    this.flatNodeMap.set(flatNode, node);
+    return flatNode;
+  };/*
   private _transformer = (node: CurveRule, level: number) => {
     return {
       expandable: !!node.children && node.children.length > 0,
       name: node.input,
-      rule: node,
+
       level: level,
     };
-  };
+  }; */
 
   treeControl = new FlatTreeControl<FlatNode>(
     (node) => node.level,
@@ -85,11 +54,46 @@ export class CurveConfigurationComponent implements OnInit {
 
   dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
 
-  constructor() {
-    this.dataSource.data = TREE_DATA;
+
+  constructor(
+    private snackbar: MatSnackBar,
+    private _database: CurveRuleDatabase
+  ) {
+    _database.dataChange.subscribe((data) => {
+      this.dataSource.data = data;
+    });
   }
 
   hasChild = (_: number, node: FlatNode) => node.expandable;
+
+  addBranchement(node): void {
+    const parentNode = this.flatNodeMap.get(node);
+    this._database.insertItem(parentNode!, '');
+    this.treeControl.expand(node);
+    /* if (rule.children.length == 0) {
+      rule.children = [
+        {
+          input: INPUTS[1],
+          operator: OPERATORS[0],
+          case: false,
+          value: "",
+          result: false,
+          root: false,
+        },
+        {
+          input: INPUTS[1],
+          operator: OPERATORS[0],
+          case: false,
+          value: "",
+          result: false,
+          root: false,
+        },
+      ];
+      this.dataChange.next(this.data);
+    } else {
+      this.snackbar.open("You can't add more than 2 case for this node !");
+    } */
+  }
 
   ngOnInit(): void {}
 }

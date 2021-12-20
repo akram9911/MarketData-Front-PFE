@@ -3,6 +3,8 @@ export class CurveRule {
   operator: string;
   value: string;
   case : boolean;
+  result : boolean;
+  root : boolean;
   children: CurveRule[];
 }
 
