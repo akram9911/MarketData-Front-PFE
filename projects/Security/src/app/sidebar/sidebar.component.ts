@@ -7,11 +7,11 @@ import { AuthenticationService } from "src/app/auth/services/authentication.serv
 
 @Component({
   selector: "app-sidebar",
-  template: ` <app-cmd-sidebar
+  template: ` <app-psw-sidebar
     [dataSource]="TREE_DATA"
     title="Security"
     [backButton]="false"
-  ></app-cmd-sidebar>`,
+  ></app-psw-sidebar>`,
 })
 export class SidebarComponent implements OnInit {
   sidebar = "security-sidebar";

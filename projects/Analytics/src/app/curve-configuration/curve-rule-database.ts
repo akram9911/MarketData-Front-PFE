@@ -3,7 +3,9 @@ import { BehaviorSubject } from "rxjs";
 import { CurveRule, INPUTS, OPERATORS } from "./models/rule.model";
 export const TREE_DATA = [
   {
-    input: INPUTS[0],
+    inputOne: INPUTS[1],
+    inputTwo: null,
+    comparaison: false,
     operator: OPERATORS[0],
     case: null,
     value: "",
@@ -11,7 +13,9 @@ export const TREE_DATA = [
     root: true,
     children: [
       {
-        input: INPUTS[1],
+        inputOne: INPUTS[1],
+        inputTwo: null,
+        comparaison: false,
         operator: OPERATORS[0],
         case: true,
         value: "",
@@ -19,7 +23,9 @@ export const TREE_DATA = [
         root: false,
         children: [
           {
-            input: INPUTS[1],
+            inputOne: INPUTS[1],
+            inputTwo: null,
+            comparaison: false,
             operator: OPERATORS[0],
             case: true,
             value: "",
@@ -28,7 +34,9 @@ export const TREE_DATA = [
             children: [],
           },
           {
-            input: INPUTS[1],
+            inputOne: INPUTS[1],
+            inputTwo: null,
+            comparaison: false,
             operator: OPERATORS[0],
             case: false,
             value: "",
@@ -39,7 +47,9 @@ export const TREE_DATA = [
         ],
       },
       {
-        input: INPUTS[1],
+        inputOne: INPUTS[1],
+        inputTwo: null,
+        comparaison: false,
         operator: OPERATORS[0],
         case: false,
         value: "",
@@ -51,7 +61,7 @@ export const TREE_DATA = [
   },
 ];
 @Injectable({
-  providedIn :'root'
+  providedIn: "root",
 })
 export class CurveRuleDatabase {
   dataChange = new BehaviorSubject<CurveRule[]>([]);
@@ -72,22 +82,25 @@ export class CurveRuleDatabase {
     this.dataChange.next(data);
   }
 
-
-
   insertItem(parent: CurveRule, name: string) {
     if (parent.children) {
       parent.children = [
         {
-          input: INPUTS[1],
+          inputOne: INPUTS[1],
+          inputTwo: null,
+          comparaison: false,
           operator: OPERATORS[0],
           case: true,
           value: "",
           result: false,
           root: false,
+
           children: [],
         },
         {
-          input: INPUTS[1],
+          inputOne: INPUTS[1],
+          inputTwo: null,
+          comparaison: false,
           operator: OPERATORS[0],
           case: false,
           value: "",

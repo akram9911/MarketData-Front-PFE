@@ -33,8 +33,18 @@ const routes: Routes = [
     component: SidebarComponent,
   },
   {
-    path : 'analytics/curve-config',
-    component : CurveConfigurationComponent
+    path: "analytics/curve-config",
+    children: [
+      {
+        path: "",
+        component: CurveConfigurationComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
   },
   {
     path: "analytics/pricers",

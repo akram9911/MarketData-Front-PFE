@@ -13,10 +13,10 @@ import {
 @Component({
   selector: "app-market-sidebar",
   template: `
-    <app-cmd-sidebar
+    <app-psw-sidebar
       [dataSource]="TREE_DATA"
       title="Market Data"
-    ></app-cmd-sidebar>
+    ></app-psw-sidebar>
   `,
 })
 export class SidebarComponent implements OnInit {

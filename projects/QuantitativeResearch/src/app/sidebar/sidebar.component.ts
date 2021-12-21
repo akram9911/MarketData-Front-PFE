@@ -11,7 +11,7 @@ const ROUTING_PREFIX = "support/";
 @Component({
   selector: "app-sidebar",
   template: `
-    <app-cmd-sidebar [dataSource]="TREE_DATA" title="Support"></app-cmd-sidebar>
+    <app-psw-sidebar [dataSource]="TREE_DATA" title="Support"></app-psw-sidebar>
   `,
 })
 export class SidebarComponent implements OnInit {

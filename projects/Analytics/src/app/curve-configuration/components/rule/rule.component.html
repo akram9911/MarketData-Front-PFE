@@ -10,28 +10,48 @@
       [(ngModel)]="rule.result"
       [disabled]="rule.root"
       color="primary"
-      ><span class="badge">{{
+      *ngIf="!rule.root"
+      ><span class="badge" [ngClass]="{ 'bg-success': rule.result }">{{
         rule.result && !rule.root ? "Result" : "Condition"
       }}</span></mat-slide-toggle
     >
   </div>
   <div *ngIf="!rule.result">
-    <mat-form-field appearance="outline">
-      <mat-select [(ngModel)]="rule.input">
+    <mat-form-field appearance="outline" class="rule-item">
+      <mat-label>Parameter One</mat-label>
+      <mat-select [(ngModel)]="rule.inputOne">
         <mat-option [value]="input" *ngFor="let input of INPUTS">{{
           input
         }}</mat-option>
       </mat-select>
     </mat-form-field>
-    <mat-form-field appearance="outline">
+    <mat-form-field appearance="outline" class="rule-item">
+      <mat-label>Operator</mat-label>
       <mat-select [(ngModel)]="rule.operator">
         <mat-option [value]="operator" *ngFor="let operator of OPERATORS">{{
           operator
         }}</mat-option>
       </mat-select>
     </mat-form-field>
-    <mat-form-field appearance="outline">
+    <mat-form-field
+      appearance="outline"
+      class="rule-item"
+      *ngIf="!rule.comparaison"
+    >
+      <mat-label>Value</mat-label>
       <input matInput type="text" />
+    </mat-form-field>
+    <mat-form-field
+      appearance="outline"
+      class="rule-item"
+      *ngIf="rule.comparaison"
+    >
+      <mat-label>Parameter Two</mat-label>
+      <mat-select [(ngModel)]="rule.inputTwo">
+        <mat-option [value]="input" *ngFor="let input of INPUTS">{{
+          input
+        }}</mat-option>
+      </mat-select>
     </mat-form-field>
   </div>
   <div *ngIf="rule.result">
@@ -40,4 +60,18 @@
       <input matInput type="text" />
     </mat-form-field>
   </div>
+
+  <button mat-icon-button [matMenuTriggerFor]="menu" *ngIf="!rule.result">
+    <mat-icon>more_vert</mat-icon>
+  </button>
+  <mat-menu #menu="matMenu">
+    <button mat-menu-item (click)="rule.comparaison = false">
+      <mat-icon *ngIf="!rule.comparaison">done</mat-icon> Single parameter with
+      value
+    </button>
+    <button mat-menu-item (click)="rule.comparaison = true">
+      <mat-icon *ngIf="rule.comparaison">done</mat-icon>Comparaison between two
+      parameters
+    </button>
+  </mat-menu>
 </mat-card>

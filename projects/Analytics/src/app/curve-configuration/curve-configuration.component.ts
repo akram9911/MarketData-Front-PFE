@@ -5,7 +5,10 @@ import {
   MatTreeFlatDataSource,
   MatTreeFlattener,
 } from "@angular/material/tree";
+import { Title } from "@angular/platform-browser";
+import { BasicFactoryService } from "projects/Deals/src/app/basic/services/basic-factory.service";
 import { BehaviorSubject } from "rxjs";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { CurveRuleDatabase } from "./curve-rule-database";
 import { CurveRule, INPUTS, OPERATORS } from "./models/rule.model";
 class FlatNode {
@@ -22,6 +25,8 @@ class FlatNode {
 })
 export class CurveConfigurationComponent implements OnInit {
   rules: CurveRule[] = [];
+
+  //#region Tree params
   flatNodeMap = new Map<FlatNode, CurveRule>();
   private _transformer = (node: CurveRule, level: number) => {
     const flatNode = new FlatNode();
@@ -30,45 +35,39 @@ export class CurveConfigurationComponent implements OnInit {
     flatNode.expandable = !!node.children?.length;
     this.flatNodeMap.set(flatNode, node);
     return flatNode;
-  };/*
-  private _transformer = (node: CurveRule, level: number) => {
-    return {
-      expandable: !!node.children && node.children.length > 0,
-      name: node.input,
-
-      level: level,
-    };
-  }; */
-
+  };
   treeControl = new FlatTreeControl<FlatNode>(
     (node) => node.level,
     (node) => node.expandable
   );
-
   treeFlattener = new MatTreeFlattener(
     this._transformer,
     (node) => node.level,
     (node) => node.expandable,
     (node) => node.children
   );
-
   dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
+  hasChild = (_: number, node: FlatNode) => node.expandable;
+  //#endregion
 
-
+  isLoading = false
   constructor(
     private snackbar: MatSnackBar,
-    private _database: CurveRuleDatabase
+    private _database: CurveRuleDatabase,
+    private commongFactory : BasicFactoryService,
+    private sss :SidebarStateService,
+    private title:  Title
   ) {
+    this.sss.setIsNavDisabled(false);
+    this.title.setTitle('CDG Capital - Curve Configuration')
     _database.dataChange.subscribe((data) => {
       this.dataSource.data = data;
     });
   }
 
-  hasChild = (_: number, node: FlatNode) => node.expandable;
-
   addBranchement(node): void {
     const parentNode = this.flatNodeMap.get(node);
-    this._database.insertItem(parentNode!, '');
+    this._database.insertItem(parentNode!, "");
     this.treeControl.expand(node);
     /* if (rule.children.length == 0) {
       rule.children = [

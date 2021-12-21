@@ -8,10 +8,10 @@ import { CONSTS } from "src/environments/environment.consts";
 @Component({
   selector: "app-sidebar",
   template: `
-    <app-cmd-sidebar
+    <app-psw-sidebar
       [dataSource]="TREE_DATA"
       title="Analytics"
-    ></app-cmd-sidebar>
+    ></app-psw-sidebar>
   `,
 })
 export class SidebarComponent implements OnInit {
@@ -154,7 +154,31 @@ export class SidebarComponent implements OnInit {
       project: CONSTS.QUANTHUB_PROJECT_NAME,
       areas: null,
     },
+    {
+      name: "Configuration",
+      route: "",
+      icon: "settings",
+      children: [
+        {
+          name: "Curve Configuration",
+          route: "analytics/curve-config",
+          icon: "corporate_fare",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.QUANTHUB_PROJECT_NAME,
+          areas: null,
+        },
+      ],
+      active: true,
+      sidebar: this.sidebar,
+      ext: false,
+      project: CONSTS.QUANTHUB_PROJECT_NAME,
+      areas: null,
+    },
   ];
+
   constructor(
     private claimVerifier: ClaimVerifier,
     private authService: AuthenticationService

@@ -1,10 +1,15 @@
 export class CurveRule {
-  input: string;
+  inputOne: string;
+  inputTwo: string;
+
   operator: string;
   value: string;
+
   case : boolean;
   result : boolean;
   root : boolean;
+  comparaison : boolean;
+
   children: CurveRule[];
 }
 
