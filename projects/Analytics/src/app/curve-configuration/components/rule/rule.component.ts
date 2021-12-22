@@ -1,4 +1,9 @@
 import { Component, Input, OnInit } from "@angular/core";
+import { BasicTypes as DealsBasicTypes } from "projects/Deals/src/app/basic/services/basic-factory.service";
+import {
+  BasicServiceFactory,
+  BasicTypes as ReferentialBasicTypes,
+} from "projects/ReferentialData/src/app/basic/services/basic-factory";
 import { CurveRule } from "../../models/rule.model";
 
 @Component({
@@ -7,10 +12,42 @@ import { CurveRule } from "../../models/rule.model";
   styleUrls: ["./rule.component.scss"],
 })
 export class RuleComponent implements OnInit {
-  constructor() {}
+  constructor(private basicFactory: BasicServiceFactory) {}
 
   @Input() rule: CurveRule;
-  INPUTS = ["Currency", "Frequency", "Leg Type"];
+  values;
+  INPUTS = [
+    {
+      name: "Currency",
+      model: ReferentialBasicTypes.Currencies,
+      project: "referential",
+    },
+    {
+      name: "Bond SubClass",
+      model: ReferentialBasicTypes.BondSubClass,
+      project: "referential",
+    },
+    {
+      name: "Sector",
+      model: ReferentialBasicTypes.Sectors,
+      project: "referential",
+    },
+    {
+      name: "Fixing Frequency",
+      model: ReferentialBasicTypes.Frequency,
+      project: "referential",
+    },
+    {
+      name: "Leg One Frequency",
+      model: ReferentialBasicTypes.Frequency,
+      project: "referential",
+    },
+    {
+      name: "Leg Two Frequency",
+      model: ReferentialBasicTypes.Frequency,
+      project: "referential",
+    },
+  ];
 
   OPERATORS = [
     "Equals",
@@ -20,5 +57,14 @@ export class RuleComponent implements OnInit {
     "Less than",
   ];
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.loadValues();
+  }
+
+  loadValues(): void {
+    const service = this.basicFactory.Get(this.rule.inputOne.model);
+    service.getAll().subscribe((res) => {
+      this.values = res;
+    });
+  }
 }
