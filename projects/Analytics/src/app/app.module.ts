@@ -15,21 +15,25 @@ import { BondPricerComponent } from "./pricers/bond/bond-pricer.component";
 import { SidebarComponent } from "./sidebar/sidebar.component";
 import { HomeComponent } from "./home/home.component";
 import { NgApexchartsModule } from "ng-apexcharts";
-import { SwapPricerComponent } from './pricers/swap/swap-pricer.component';
-import { PriceDetailsComponent } from './pricers/swap/dialogs/swap-price-details/price-details.component';
-import { PnlBondComponent } from './pnl/bond/pnl-bond.component';
+import { SwapPricerComponent } from "./pricers/swap/swap-pricer.component";
+import { PriceDetailsComponent } from "./pricers/swap/dialogs/swap-price-details/price-details.component";
+import { PnlBondComponent } from "./pnl/bond/pnl-bond.component";
 import { PnlSwapComponent } from "./pnl/swap/pnl-swap.component";
-import { PnlExplainComponent } from './pnl/swap/dialogs/pnl-explain/pnl-explain.component';
-import { PnlEquityComponent } from './pnl/equity/pnl-equity.component';
-import { BondPriceDetailsComponent } from './pricers/bond/dialogs/bond-price-details/bond-price-details.component';
-import { CCSPricerComponent } from './pricers/ccs/ccs.component';
-import { CcsPriceDetailsComponent } from './pricers/ccs/dialogs/ccs-price-details/ccs-price-details.component';
-import { FxForwardPricerComponent } from './pricers/fx-forward/fx-forward.component';
-import { FxForwardPriceDetailsComponent } from './pricers/fx-forward/dialogs/fx-forward-price-details/fx-forward-price-details.component';
-import { PnlFxForwardComponent } from './pnl/fx-forward/pnl-fx-forward.component';
-import { PnlFxSpotComponent } from './pnl/fx-spot/pnl-fx-spot.component';
-import { CurveConfigurationComponent } from './curve-configuration/curve-configuration.component';
-import { RuleComponent } from './curve-configuration/components/rule/rule.component';
+import { PnlExplainComponent } from "./pnl/swap/dialogs/pnl-explain/pnl-explain.component";
+import { PnlEquityComponent } from "./pnl/equity/pnl-equity.component";
+import { BondPriceDetailsComponent } from "./pricers/bond/dialogs/bond-price-details/bond-price-details.component";
+import { CCSPricerComponent } from "./pricers/ccs/ccs.component";
+import { CcsPriceDetailsComponent } from "./pricers/ccs/dialogs/ccs-price-details/ccs-price-details.component";
+import { FxForwardPricerComponent } from "./pricers/fx-forward/fx-forward.component";
+import { FxForwardPriceDetailsComponent } from "./pricers/fx-forward/dialogs/fx-forward-price-details/fx-forward-price-details.component";
+import { PnlFxForwardComponent } from "./pnl/fx-forward/pnl-fx-forward.component";
+import { PnlFxSpotComponent } from "./pnl/fx-spot/pnl-fx-spot.component";
+import { CurveConfigurationComponent } from "./curve-configuration/curve-configuration.component";
+import { RuleComponent } from "./curve-configuration/components/rule/rule.component";
+import { CashPnlComponent } from "./cash-pnl/cash-pnl.component";
+import { FundingRateConfigComponent } from "./cash/funding-rate-config/funding-rate-config.component";
+import { AddComponent as FundingRateConfigAdd } from "./cash/funding-rate-config/dialogs/add/add.component";
+import { EditComponent as FundingRateConfigEdit } from "./cash/funding-rate-config/dialogs/edit/edit.component";
 
 @NgModule({
   declarations: [
@@ -52,6 +56,10 @@ import { RuleComponent } from './curve-configuration/components/rule/rule.compon
     PnlFxSpotComponent,
     CurveConfigurationComponent,
     RuleComponent,
+    CashPnlComponent,
+    FundingRateConfigComponent,
+    FundingRateConfigAdd,
+    FundingRateConfigEdit,
   ],
   imports: [
     BrowserModule,

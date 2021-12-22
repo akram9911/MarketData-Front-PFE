@@ -1,0 +1,62 @@
+<h1 mat-dialog-title>Add Funding Rate Configuration</h1>
+<div class="container-fluid" mat-dialog-content>
+  <div class="alert alert-danger" *ngIf="errors != null">
+    <span *ngFor="let err of errors | keyvalue">
+      <b>{{ err.key }} : </b>
+      <p>{{ err.value }}</p>
+    </span>
+  </div>
+  <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="addForm">
+    <div class="row">
+      <div class="col-6">
+        <mat-form-field color="accent">
+          <mat-label>Tmp Reference</mat-label>
+          <mat-select formControlName="TmpReference">
+            <mat-option
+              [value]="tmp.index"
+              *ngFor="let tmp of tmpReferences | enumToArray"
+              >{{ tmp.name  }}</mat-option
+            >
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-6">
+        <mat-form-field color="accent">
+          <mat-label>Spread</mat-label>
+          <input matInput type="number" formControlName="Spread" />
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-6">
+        <mat-form-field color="accent">
+          <mat-label>Currency</mat-label>
+          <mat-select formControlName="Currency">
+            <mat-option
+              [value]="currency.index"
+              *ngFor="let currency of currencies | enumToArray"
+              >{{ currency.name }}</mat-option
+            >
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-6">
+        <mat-form-field color="accent">
+          <mat-label>Folder</mat-label>
+          <mat-select formControlName="Folder">
+            <mat-option [value]="folder.ShortName" *ngFor="let folder of folders">{{
+              folder.ShortName
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div mat-dialog-actions align="end">
+      <button mat-button [type]="submit" [disabled]="!addForm.valid">
+        Save
+      </button>
+      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+    </div>
+  </form>
+</div>

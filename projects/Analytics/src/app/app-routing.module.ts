@@ -12,6 +12,8 @@ import { FxForwardPricerComponent } from "./pricers/fx-forward/fx-forward.compon
 import { PnlFxForwardComponent } from "./pnl/fx-forward/pnl-fx-forward.component";
 import { PnlFxSpotComponent } from "./pnl/fx-spot/pnl-fx-spot.component";
 import { CurveConfigurationComponent } from "./curve-configuration/curve-configuration.component";
+import { CashPnlComponent } from "./cash-pnl/cash-pnl.component";
+import { FundingRateConfigComponent } from "./cash/funding-rate-config/funding-rate-config.component";
 
 const routes: Routes = [
   {
@@ -64,6 +66,35 @@ const routes: Routes = [
       {
         path: "swap",
         component: SwapPricerComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+  },
+
+  {
+    path: "analytics/cash-pnl",
+    children: [
+      {
+        path: "",
+        component: CashPnlComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+  },
+  {
+    path: "analytics/funding-rate-config",
+    children: [
+      {
+        path: "",
+        component: FundingRateConfigComponent,
       },
       {
         path: "",

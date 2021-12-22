@@ -1,0 +1,179 @@
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>Cash Pnl</h3>
+    <span class="spacer"></span>
+    &nbsp;
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <div class="actions-banner">
+    <!-- <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
+      <mat-icon>add</mat-icon>
+    </button>
+    &nbsp; -->
+  </div>
+
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <br />
+      <div class="row">
+        <mat-form-field class="col">
+          <input
+            matInput
+            [matDatepicker]="OperationDate"
+            (focus)="OperationDate.open()"
+            placeholder="Operation Date"
+            [(ngModel)]="criteria.operationDate"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="OperationDate"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #OperationDate></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <button
+            mat-flat-button
+            class="float-right"
+            color="primary"
+            (click)="getByOperationDate()"
+          >
+            <mat-icon>search</mat-icon> Search
+          </button>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <div class="mat-elevation-z8 table-area">
+    <mat-table
+      mat-table
+      [dataSource]="cashsData"
+      class="ptf_table_hover"
+      id="datatable"
+      matSort
+    >
+      <ng-container matColumnDef="DealId">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Deal Id
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.DealId }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="DealType">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Deal Type
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <mat-chip-list>
+            <mat-chip>
+              {{ element?.DealType }}
+            </mat-chip>
+          </mat-chip-list>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="OperationDate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Operation Date
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <i>{{ element.OperationDate | date: "dd/MM/yyyy" }}</i></mat-cell
+        >
+      </ng-container>
+      <ng-container matColumnDef="CashFlowDate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          CashFlow Date
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element.CashFlowDate | date: "dd/MM/yyyy" }}</mat-cell
+        >
+      </ng-container>
+
+      <ng-container matColumnDef="CashFlowType">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          CashFlowType
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <mat-chip-list>
+            <mat-chip>
+              {{ element?.CashFlowType }}
+            </mat-chip>
+          </mat-chip-list>
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="InitialCashFlow">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Initial CashFlow
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element?.InitialCashFlow | number: ".5-5":"fr" }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="CumulatedFunding">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Cumulated Funding
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element.CumulatedFunding | number: ".5-5":"fr" }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="FundingCost">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Funding Cost
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element.FundingCost | number: ".5-5":"fr" }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="Currency">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Currency
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <mat-chip-list>
+            <mat-chip>
+              <div
+                class="currency-flag currency-flag-{{
+                  element?.Currency | lowercase
+                }}"
+              ></div>
+              &nbsp;&nbsp;
+              {{ element?.Currency }}
+            </mat-chip>
+          </mat-chip-list>
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Folder">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Folder
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element.Folder }}
+        </mat-cell>
+      </ng-container>
+
+      <mat-header-row
+        *matHeaderRowDef="displayColumns; sticky: true"
+      ></mat-header-row>
+
+      <mat-row
+        *matRowDef="let row; columns: displayColumns"
+        class="hover-element-row"
+        [ngClass]="{ 'simulated-row': row.DataSourceType === 'Simulation' }"
+      >
+      </mat-row>
+    </mat-table>
+  </div>
+</div>
