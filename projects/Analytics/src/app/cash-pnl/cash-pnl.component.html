@@ -11,10 +11,14 @@
   </mat-toolbar>
   <div class="head-banner"></div>
   <div class="actions-banner">
-    <!-- <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
-      <mat-icon>add</mat-icon>
-    </button>
-    &nbsp; -->
+    <button
+    mat-fab
+    class="add-button"
+    matTooltip="Filter"
+    (click)="expanded = !expanded"
+  >
+    <mat-icon>search</mat-icon>
+  </button>
   </div>
 
   <mat-accordion>
@@ -53,6 +57,7 @@
   </mat-accordion>
 
   <div class="mat-elevation-z8 table-area">
+    <h4 class="section-title">Cashflows</h4>
     <mat-table
       mat-table
       [dataSource]="cashsData"
@@ -60,48 +65,30 @@
       id="datatable"
       matSort
     >
-      <ng-container matColumnDef="DealId">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Deal Id
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element.DealId }}
-        </mat-cell>
-      </ng-container>
-
       <ng-container matColumnDef="DealType">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Deal Type
-        </mat-header-cell>
+        <mat-header-cell *matHeaderCellDef> Deal Type </mat-header-cell>
         <mat-cell *matCellDef="let element">
           <mat-chip-list>
             <mat-chip>
-              {{ element?.DealType }}
+              {{ element?.DealType }} # {{ element.DealId }}
             </mat-chip>
           </mat-chip-list>
         </mat-cell>
       </ng-container>
       <ng-container matColumnDef="OperationDate">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Operation Date
-        </mat-header-cell>
+        <mat-header-cell *matHeaderCellDef> Operation Date </mat-header-cell>
         <mat-cell *matCellDef="let element">
           <i>{{ element.OperationDate | date: "dd/MM/yyyy" }}</i></mat-cell
         >
       </ng-container>
       <ng-container matColumnDef="CashFlowDate">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          CashFlow Date
-        </mat-header-cell>
+        <mat-header-cell *matHeaderCellDef> CashFlow Date </mat-header-cell>
         <mat-cell *matCellDef="let element">
           {{ element.CashFlowDate | date: "dd/MM/yyyy" }}</mat-cell
         >
       </ng-container>
-
       <ng-container matColumnDef="CashFlowType">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          CashFlowType
-        </mat-header-cell>
+        <mat-header-cell *matHeaderCellDef> CashFlowType </mat-header-cell>
         <mat-cell *matCellDef="let element">
           <mat-chip-list>
             <mat-chip>
@@ -110,36 +97,14 @@
           </mat-chip-list>
         </mat-cell>
       </ng-container>
-
       <ng-container matColumnDef="InitialCashFlow">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Initial CashFlow
-        </mat-header-cell>
+        <mat-header-cell *matHeaderCellDef> Initial CashFlow </mat-header-cell>
         <mat-cell *matCellDef="let element">
           {{ element?.InitialCashFlow | number: ".5-5":"fr" }}
         </mat-cell>
       </ng-container>
-
-      <ng-container matColumnDef="CumulatedFunding">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Cumulated Funding
-        </mat-header-cell>
-        <mat-cell *matCellDef="let element">
-          {{ element.CumulatedFunding | number: ".5-5":"fr" }}
-        </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="FundingCost">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Funding Cost
-        </mat-header-cell>
-        <mat-cell *matCellDef="let element">
-          {{ element.FundingCost | number: ".5-5":"fr" }}
-        </mat-cell>
-      </ng-container>
       <ng-container matColumnDef="Currency">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Currency
-        </mat-header-cell>
+        <mat-header-cell *matHeaderCellDef> Currency </mat-header-cell>
         <mat-cell *matCellDef="let element">
           <mat-chip-list>
             <mat-chip>
@@ -154,26 +119,148 @@
           </mat-chip-list>
         </mat-cell>
       </ng-container>
-
       <ng-container matColumnDef="Folder">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Folder
-        </mat-header-cell>
+        <mat-header-cell *matHeaderCellDef> Folder </mat-header-cell>
         <mat-cell *matCellDef="let element">
           {{ element.Folder }}
         </mat-cell>
       </ng-container>
 
       <mat-header-row
-        *matHeaderRowDef="displayColumns; sticky: true"
+        *matHeaderRowDef="cashsDisplayColumns; sticky: true"
       ></mat-header-row>
 
       <mat-row
-        *matRowDef="let row; columns: displayColumns"
-        class="hover-element-row"
-        [ngClass]="{ 'simulated-row': row.DataSourceType === 'Simulation' }"
+        *matRowDef="let element; let row; columns: cashsDisplayColumns"
+        [ngClass]="{
+          'out-cashflow': element.InitialCashFlow < 0,
+          'in-cashflow': element.InitialCashFlow > 0
+        }"
       >
       </mat-row>
     </mat-table>
+    <h4 class="section-title">Fundings</h4>
+    <table
+      mat-table
+      [dataSource]="fundingsData"
+      class="ptf_table_hover"
+      id="datatable"
+      multiTemplateDataRows
+    >
+      <ng-container matColumnDef="OperationDate">
+        <th mat-header-cell *matHeaderCellDef>Operation Date</th>
+        <td mat-cell *matCellDef="let element">
+          <i>{{ element.OperationDate | date: "dd/MM/yyyy" }}</i>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="CumulatedFunding">
+        <th mat-header-cell *matHeaderCellDef>Cumulated Funding</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.CumulatedFunding | number: ".5-5":"fr" }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="FundingCost">
+        <th mat-header-cell *matHeaderCellDef>Funding Cost</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.FundingCost | number: ".5-5":"fr" }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="Currency">
+        <th mat-header-cell *matHeaderCellDef>Currency</th>
+        <td mat-cell *matCellDef="let element">
+          <mat-chip-list>
+            <mat-chip>
+              <div
+                class="currency-flag currency-flag-{{
+                  element?.Currency | lowercase
+                }}"
+              ></div>
+              &nbsp;&nbsp;
+              {{ element?.Currency }}
+            </mat-chip>
+          </mat-chip-list>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="Folder">
+        <th mat-header-cell *matHeaderCellDef>Folder</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.Folder }}
+        </td>
+      </ng-container>
+
+      <!-- Expanded funding details row -->
+      <ng-container matColumnDef="expandedDetail">
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [attr.colspan]="cashsDisplayColumns.length"
+          class="expanded-detail-cell"
+        >
+          <div
+            class="funding-detail"
+            [@detailExpand]="
+              element == expandedFunding ? 'expanded' : 'collapsed'
+            "
+          >
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Deal Type</th>
+                  <th>Operation Date</th>
+                  <th>CashFlow Date</th>
+                  <th>Initial CashFlow</th>
+                  <th>Cumulated Funding</th>
+                  <th>Funding Cost</th>
+                  <th>Currency</th>
+                  <th>Folder</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let funding of fundingDetails">
+                  <td class="expanded-details-cell">
+                    <mat-chip-list>
+                      <mat-chip>{{ funding.DealType }}</mat-chip>
+                    </mat-chip-list>
+                  </td>
+                  <td class="expanded-details-td">{{ funding.OperationDate | date: "dd-MM-yyyy" }}</td>
+                  <td class="expanded-details-td">{{ funding.CashFlowDate | date: "dd-MM-yyyy" }}</td>
+                  <td class="expanded-details-td">{{ funding.InitialCashFlow | number: ".5-5":"fr" }}</td>
+                  <td class="expanded-details-td">{{ funding.CumulatedFunding | number: ".5-5":"fr" }}</td>
+                  <td class="expanded-details-td">{{ funding.FundingCost | number: ".5-5":"fr" }}</td>
+                  <td class="expanded-details-td">
+                    <mat-chip-list>
+                      <mat-chip>{{ funding.Currency }}</mat-chip>
+                    </mat-chip-list>
+                  </td>
+                  <td class="expanded-details-td">
+                    <mat-chip-list>
+                      <mat-chip>{{ funding.Folder }}</mat-chip>
+                    </mat-chip-list>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </td>
+      </ng-container>
+
+      <tr
+        mat-header-row
+        *matHeaderRowDef="fundingsDisplayColumns; sticky: true"
+      ></tr>
+
+      <tr
+        mat-row
+        *matRowDef="let element; let row; columns: fundingsDisplayColumns"
+        [class.example-expanded-row]="expandedFunding === element"
+        (click)="getFundingDetails(element)"
+        class="hover-element-row"
+      ></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: ['expandedDetail']"
+        class="funding-detail-row"
+      ></tr>
+    </table>
   </div>
 </div>

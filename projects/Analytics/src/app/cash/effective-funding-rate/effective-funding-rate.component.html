@@ -1,0 +1,136 @@
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    *ngIf="isLoadingResults"
+    color="primary"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>{{ title }}</h3>
+    <span class="spacer"></span>
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <div class="actions-banner">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Filter"
+      (click)="expanded = !expanded"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+    &nbsp;
+    <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <mat-form-field class="expansion-filter-field">
+        <input
+          matInput
+          placeholder="Search"
+          type="text"
+          (keyup)="applyFilter($event.target.value)"
+        />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <div class="mat-elevation-z8 table-area">
+    <mat-table
+      mat-table
+      matTableExporter
+      [dataSource]="listData"
+      class="ptf_table_hover"
+      matSort
+    >
+      <ng-container matColumnDef="FundingRateConfigID">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          FundingRateConfigID
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          <div>
+            {{ element?.FundingRateConfigID || "-" }}
+          </div>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="Date">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Date
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          <div>
+            {{ element?.Date | date: "dd/MM/yyyy" }}
+          </div>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="Rate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Rate
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element?.Rate | number: ".5-5":"fr" }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Operations">
+        <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <div class="desktop-operations">
+            <button
+              matTooltip="Modifier"
+              mat-icon-button
+              (click)="Edit(element)"
+            >
+              <mat-icon>border_color</mat-icon>
+            </button>
+            <button
+              matTooltip="Supprimer"
+              mat-icon-button
+              (click)="Delete(element)"
+            >
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+
+          <button
+            mat-icon-button
+            id="responsive-operations"
+            [matMenuTriggerFor]="opmenu"
+            matTooltip="operations"
+          >
+            <mat-menu #opmenu="matMenu">
+              <button matTooltip="Auditer" mat-icon-button>
+                <mat-icon>history</mat-icon>
+              </button>
+              <button matTooltip="Modifier" mat-icon-button>
+                <mat-icon>border_color</mat-icon>
+              </button>
+              <button matTooltip="Supprimer" mat-icon-button>
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </mat-menu>
+            <mat-icon>more_vert</mat-icon>
+          </button>
+        </mat-cell>
+      </ng-container>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
+
+      <mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        class="hover-element-row"
+      >
+      </mat-row>
+    </mat-table>
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h3>No records</h3>
+      </div>
+    </ng-container>
+  </div>
+</div>

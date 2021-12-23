@@ -34,6 +34,9 @@ import { CashPnlComponent } from "./cash-pnl/cash-pnl.component";
 import { FundingRateConfigComponent } from "./cash/funding-rate-config/funding-rate-config.component";
 import { AddComponent as FundingRateConfigAdd } from "./cash/funding-rate-config/dialogs/add/add.component";
 import { EditComponent as FundingRateConfigEdit } from "./cash/funding-rate-config/dialogs/edit/edit.component";
+import { EffectiveFundingRateComponent } from './cash/effective-funding-rate/effective-funding-rate.component';
+import { AddComponent } from './cash/effective-funding-rate/dialogs/add/add.component';
+import { EditComponent } from './cash/effective-funding-rate/dialogs/edit/edit.component';
 
 @NgModule({
   declarations: [
@@ -60,6 +63,9 @@ import { EditComponent as FundingRateConfigEdit } from "./cash/funding-rate-conf
     FundingRateConfigComponent,
     FundingRateConfigAdd,
     FundingRateConfigEdit,
+    EffectiveFundingRateComponent,
+    AddComponent,
+    EditComponent,
   ],
   imports: [
     BrowserModule,

@@ -171,6 +171,17 @@ export class SidebarComponent implements OnInit {
           areas: null,
         },
         {
+          name: "Effective Funding Rate",
+          route: "analytics/effective-funding-rate",
+          icon: "corporate_fare",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.QUANTHUB_PROJECT_NAME,
+          areas: null,
+        },
+        {
           name: "Funding Rate Configuration",
           route: "analytics/funding-rate-config",
           icon: "corporate_fare",

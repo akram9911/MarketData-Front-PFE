@@ -14,6 +14,7 @@ import { PnlFxSpotComponent } from "./pnl/fx-spot/pnl-fx-spot.component";
 import { CurveConfigurationComponent } from "./curve-configuration/curve-configuration.component";
 import { CashPnlComponent } from "./cash-pnl/cash-pnl.component";
 import { FundingRateConfigComponent } from "./cash/funding-rate-config/funding-rate-config.component";
+import { EffectiveFundingRateComponent } from "./cash/effective-funding-rate/effective-funding-rate.component";
 
 const routes: Routes = [
   {
@@ -103,7 +104,20 @@ const routes: Routes = [
       },
     ],
   },
-
+  {
+    path: "analytics/effective-funding-rate",
+    children: [
+      {
+        path: "",
+        component: EffectiveFundingRateComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+  },
   {
     path: "analytics/pnl",
     children: [
