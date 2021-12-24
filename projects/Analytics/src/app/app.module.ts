@@ -35,10 +35,14 @@ import { CashPnlComponent } from "./cash/cash-pnl/cash-pnl.component";
 import { FundingRateConfigComponent } from "./cash/funding-rate-config/funding-rate-config.component";
 import { AddComponent as FundingRateConfigAdd } from "./cash/funding-rate-config/dialogs/add/add.component";
 import { EditComponent as FundingRateConfigEdit } from "./cash/funding-rate-config/dialogs/edit/edit.component";
-import { EffectiveFundingRateComponent } from './cash/effective-funding-rate/effective-funding-rate.component';
-import { AddComponent } from './cash/effective-funding-rate/dialogs/add/add.component';
-import { EditComponent } from './cash/effective-funding-rate/dialogs/edit/edit.component';
-import { CashJobsComponent } from './cash/cash-jobs/cash-jobs.component';
+import { EffectiveFundingRateComponent } from "./cash/effective-funding-rate/effective-funding-rate.component";
+import { AddComponent } from "./cash/effective-funding-rate/dialogs/add/add.component";
+import { EditComponent } from "./cash/effective-funding-rate/dialogs/edit/edit.component";
+
+import { CashJobsComponent } from "./cash/cash-jobs/cash-jobs.component";
+import { DetailsComponent as CashJobDetails } from "./cash/cash-jobs/dialogs/details/details.component";
+import { HistoryComponent as CashJobHistory } from "./cash/cash-jobs/dialogs/history/history.component";
+import { RescheduleComponent as CashJobReschedule } from "./cash/cash-jobs/dialogs/reschedule/reschedule.component";
 
 @NgModule({
   declarations: [
@@ -68,7 +72,12 @@ import { CashJobsComponent } from './cash/cash-jobs/cash-jobs.component';
     EffectiveFundingRateComponent,
     AddComponent,
     EditComponent,
+
+    //Cash Jobs
     CashJobsComponent,
+    CashJobDetails,
+    CashJobHistory,
+    CashJobReschedule
   ],
   imports: [
     BrowserModule,
