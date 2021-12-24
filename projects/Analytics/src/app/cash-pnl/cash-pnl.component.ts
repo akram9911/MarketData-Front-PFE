@@ -11,6 +11,7 @@ import { Title } from "@angular/platform-browser";
 import { toJSDate } from "@ng-bootstrap/ng-bootstrap/datepicker/ngb-calendar";
 import * as moment from "moment";
 import { forkJoin } from "rxjs";
+import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Cash } from "./models/cash.model";
 import { CashflowFunding } from "./models/cashflow-funding.model";
@@ -33,7 +34,9 @@ import { CashService } from "./services/cash.service";
 })
 export class CashPnlComponent implements OnInit {
   cashsData: MatTableDataSource<Cash>;
+  cashDataEmpty = false;
   fundingsData: MatTableDataSource<CashflowFunding>;
+  fundingDataEmpty = false;
   cashsDisplayColumns = [
     "DealType",
     "OperationDate",
@@ -64,7 +67,8 @@ export class CashPnlComponent implements OnInit {
   constructor(
     private cashService: CashService,
     private sss: SidebarStateService,
-    private title: Title
+    private title: Title,
+    private excelService: ExcelService
   ) {
     this.sss.setIsNavDisabled(false);
     this.title.setTitle("CDG Capital - Cash Pnl");
@@ -78,6 +82,8 @@ export class CashPnlComponent implements OnInit {
 
   getByOperationDate(): void {
     this.isLoadingResults = true;
+    this.fundingDataEmpty = false;
+    this.cashDataEmpty = false;
     this.cashService.GetCashflows(this.criteria.operationDate).subscribe(
       (res) => {
         this.cashsData.data = res;
@@ -85,6 +91,7 @@ export class CashPnlComponent implements OnInit {
       (err) => {
         this.cashsData.data = [];
         this.isLoadingResults = false;
+        this.cashDataEmpty = true;
       }
     );
     this.cashService.GetFundings(this.criteria.operationDate).subscribe(
@@ -95,6 +102,7 @@ export class CashPnlComponent implements OnInit {
       (err) => {
         this.fundingsData.data = [];
         this.isLoadingResults = false;
+        this.fundingDataEmpty = true;
       }
     );
   }
@@ -118,6 +126,17 @@ export class CashPnlComponent implements OnInit {
             this.fundingDetails = [];
           }
         );
+    } else {
+      this.expandedFunding = null;
+    }
+  }
+
+  exportData(dataSource: MatTableDataSource<any>, filename: string): void {
+    if (dataSource.data.length > 0) {
+      this.excelService.exportAsExcelFile(
+        dataSource.data,
+        filename + moment(this.criteria.operationDate).format("DD-MM-YYYY")
+      );
     }
   }
 }
