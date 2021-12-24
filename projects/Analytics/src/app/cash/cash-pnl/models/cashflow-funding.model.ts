@@ -1,4 +1,4 @@
-import { CashCurrencyEnum } from "../../cash/funding-rate-config/models/funding-rate-config.model";
+import { CashCurrencyEnum } from "../../funding-rate-config/models/funding-rate-config.model";
 
 export class CashflowFunding {
   OperationDate: Date;

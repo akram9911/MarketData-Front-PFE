@@ -161,7 +161,7 @@ export class SidebarComponent implements OnInit {
       children: [
         {
           name: "Cash Pnl",
-          route: "analytics/cash-pnl",
+          route: "analytics/cash/pnl",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -172,7 +172,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Effective Funding Rate",
-          route: "analytics/effective-funding-rate",
+          route: "analytics/cash/effective-funding-rate",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -183,7 +183,18 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Funding Rate Configuration",
-          route: "analytics/funding-rate-config",
+          route: "analytics/cash/funding-rate-config",
+          icon: "corporate_fare",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.QUANTHUB_PROJECT_NAME,
+          areas: null,
+        },
+        {
+          name: "Job Management",
+          route: "analytics/cash/jobs",
           icon: "corporate_fare",
           children: [],
           active: true,

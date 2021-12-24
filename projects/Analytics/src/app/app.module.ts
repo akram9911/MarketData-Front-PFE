@@ -30,13 +30,15 @@ import { PnlFxForwardComponent } from "./pnl/fx-forward/pnl-fx-forward.component
 import { PnlFxSpotComponent } from "./pnl/fx-spot/pnl-fx-spot.component";
 import { CurveConfigurationComponent } from "./curve-configuration/curve-configuration.component";
 import { RuleComponent } from "./curve-configuration/components/rule/rule.component";
-import { CashPnlComponent } from "./cash-pnl/cash-pnl.component";
+
+import { CashPnlComponent } from "./cash/cash-pnl/cash-pnl.component";
 import { FundingRateConfigComponent } from "./cash/funding-rate-config/funding-rate-config.component";
 import { AddComponent as FundingRateConfigAdd } from "./cash/funding-rate-config/dialogs/add/add.component";
 import { EditComponent as FundingRateConfigEdit } from "./cash/funding-rate-config/dialogs/edit/edit.component";
 import { EffectiveFundingRateComponent } from './cash/effective-funding-rate/effective-funding-rate.component';
 import { AddComponent } from './cash/effective-funding-rate/dialogs/add/add.component';
 import { EditComponent } from './cash/effective-funding-rate/dialogs/edit/edit.component';
+import { CashJobsComponent } from './cash/cash-jobs/cash-jobs.component';
 
 @NgModule({
   declarations: [
@@ -66,6 +68,7 @@ import { EditComponent } from './cash/effective-funding-rate/dialogs/edit/edit.c
     EffectiveFundingRateComponent,
     AddComponent,
     EditComponent,
+    CashJobsComponent,
   ],
   imports: [
     BrowserModule,

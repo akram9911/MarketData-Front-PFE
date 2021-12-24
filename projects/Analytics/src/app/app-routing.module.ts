@@ -12,9 +12,10 @@ import { FxForwardPricerComponent } from "./pricers/fx-forward/fx-forward.compon
 import { PnlFxForwardComponent } from "./pnl/fx-forward/pnl-fx-forward.component";
 import { PnlFxSpotComponent } from "./pnl/fx-spot/pnl-fx-spot.component";
 import { CurveConfigurationComponent } from "./curve-configuration/curve-configuration.component";
-import { CashPnlComponent } from "./cash-pnl/cash-pnl.component";
+import { CashPnlComponent } from "./cash/cash-pnl/cash-pnl.component";
 import { FundingRateConfigComponent } from "./cash/funding-rate-config/funding-rate-config.component";
 import { EffectiveFundingRateComponent } from "./cash/effective-funding-rate/effective-funding-rate.component";
+import { CashJobsComponent } from "./cash/cash-jobs/cash-jobs.component";
 
 const routes: Routes = [
   {
@@ -75,48 +76,31 @@ const routes: Routes = [
       },
     ],
   },
-
   {
-    path: "analytics/cash-pnl",
-    children: [
+    path: "analytics/cash",
+    children : [
       {
-        path: "",
-        component: CashPnlComponent,
+        path : 'pnl',
+        component : CashPnlComponent
+      },
+      {
+        path : 'funding-rate-config',
+        component : FundingRateConfigComponent
+      },
+      {
+        path : 'effective-funding-rate',
+        component : EffectiveFundingRateComponent
+      },
+      {
+        path : 'jobs',
+        component : CashJobsComponent
       },
       {
         path: "",
         component: SidebarComponent,
         outlet: "sidebar",
       },
-    ],
-  },
-  {
-    path: "analytics/funding-rate-config",
-    children: [
-      {
-        path: "",
-        component: FundingRateConfigComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "analytics/effective-funding-rate",
-    children: [
-      {
-        path: "",
-        component: EffectiveFundingRateComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
+    ]
   },
   {
     path: "analytics/pnl",

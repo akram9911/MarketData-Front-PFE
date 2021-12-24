@@ -59,6 +59,7 @@ export class CashPnlComponent implements OnInit {
   };
   isLoadingResults = false;
   expanded = true;
+  decimals = 2
   errors;
 
   expandedFunding;
@@ -138,5 +139,9 @@ export class CashPnlComponent implements OnInit {
         filename + moment(this.criteria.operationDate).format("DD-MM-YYYY")
       );
     }
+  }
+
+  digitsInfo() : string {
+    return `.${this.decimals}-${this.decimals}`
   }
 }
