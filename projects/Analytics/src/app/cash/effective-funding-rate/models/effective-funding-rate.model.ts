@@ -7,5 +7,6 @@ export class EffectiveFundingRate {
   FundingRateConfigID: number;
   FundingRateConfig: FundingRateConfiguration;
   Date: Date;
-  Rate: number;
+  DepositRate: number;
+  LendingRate: number;
 }

@@ -13,6 +13,7 @@ import {
 } from "src/app/core/ui/helpers/notification-messages";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { AddComponent } from "./dialogs/add/add.component";
+import { AddComponent as EffectiveFundingRateAdd} from "../effective-funding-rate/dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { FundingRateConfiguration } from "./models/funding-rate-config.model";
 import { FundingRateConfigService } from "./services/funding-rate-config.service";
@@ -98,6 +99,17 @@ export class FundingRateConfigComponent extends PswCRUDComponent {
       },
       "60%"
     );
+  }
+
+  AddEffectiveFundingRate(element) : void {
+    super.Dialog(
+      element,
+      EffectiveFundingRateAdd,
+      (res) => {
+
+      },
+      "60%"
+    )
   }
 
   Delete(config: FundingRateConfiguration) {

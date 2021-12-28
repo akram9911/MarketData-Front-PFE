@@ -107,6 +107,14 @@
               <mat-icon>border_color</mat-icon>
             </button>
             <button
+              matTooltip="Add Effective Funding Rate"
+              [disabled]="element.TmpReference != 'Effective'"
+              mat-icon-button
+              (click)="AddEffectiveFundingRate(element)"
+            >
+              <mat-icon>addchart</mat-icon>
+            </button>
+            <button
               matTooltip="Supprimer"
               mat-icon-button
               (click)="Delete(element)"

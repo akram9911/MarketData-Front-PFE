@@ -65,12 +65,20 @@
           </div>
         </mat-cell>
       </ng-container>
-      <ng-container matColumnDef="Rate">
+      <ng-container matColumnDef="LendingRate">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Rate
+          LendingRate
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
-          {{ element?.Rate | number: ".5-5":"fr" }}
+          {{ element?.LendingRate | number: ".5-5":"fr" }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="DepositRate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          DepositRate
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element?.DepositRate | number: ".5-5":"fr" }}
         </mat-cell>
       </ng-container>
 

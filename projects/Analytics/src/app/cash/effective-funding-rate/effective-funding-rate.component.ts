@@ -33,7 +33,8 @@ export class EffectiveFundingRateComponent  extends PswCRUDComponent {
     this.displayedColumns = this.columns = [
       "FundingRateConfigID",
       "Date",
-      "Rate",
+      "LendingRate",
+      "DepositRate",
       "Operations",
     ];
     this.IsPagedComponent = false;
