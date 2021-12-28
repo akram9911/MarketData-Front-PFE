@@ -2,7 +2,7 @@ export class FundingRateConfiguration {
   ID: number;
   RowVersion: number;
   CreatedOn: Date;
-  TmpReference: TmpReference;
+  TmpReference: string;
   Spread: number;
   Currency: CashCurrencyEnum;
   Folder: string;

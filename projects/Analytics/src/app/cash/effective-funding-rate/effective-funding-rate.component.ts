@@ -1,25 +1,28 @@
-import { Component, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatTableDataSource } from '@angular/material/table';
-import { Title } from '@angular/platform-browser';
-import { ActivatedRoute } from '@angular/router';
-import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { DeleteComponent } from 'src/app/core/ui/components/crud/delete/delete.component';
-import { PswCRUDComponent } from 'src/app/core/ui/components/psw-crud/psw-crud.component';
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_EDITED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
-import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { AddComponent } from './dialogs/add/add.component';
-import { EditComponent } from './dialogs/edit/edit.component';
-import { EffectiveFundingRate } from './models/effective-funding-rate.model';
-import { EffectiveFundingRateService } from './services/effective-funding-rate.service';
+import { Component, OnInit } from "@angular/core";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatTableDataSource } from "@angular/material/table";
+import { Title } from "@angular/platform-browser";
+import { ActivatedRoute } from "@angular/router";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { AddComponent } from "./dialogs/add/add.component";
+import { EditComponent } from "./dialogs/edit/edit.component";
+import { EffectiveFundingRate } from "./models/effective-funding-rate.model";
+import { EffectiveFundingRateService } from "./services/effective-funding-rate.service";
 
 @Component({
-  selector: 'app-effective-funding-rate',
-  templateUrl: './effective-funding-rate.component.html',
-  styleUrls: ['./effective-funding-rate.component.scss']
+  selector: "app-effective-funding-rate",
+  templateUrl: "./effective-funding-rate.component.html",
+  styleUrls: ["./effective-funding-rate.component.scss"],
 })
-export class EffectiveFundingRateComponent  extends PswCRUDComponent {
+export class EffectiveFundingRateComponent extends PswCRUDComponent {
   constructor(
     private effectiveFundingService: EffectiveFundingRateService,
     private dialog: MatDialog,
@@ -51,12 +54,12 @@ export class EffectiveFundingRateComponent  extends PswCRUDComponent {
       (res) => {
         this.listData = new MatTableDataSource(res);
         this.isLoadingResults = false;
-        this.isEmptyResults = false
-
+        this.isEmptyResults = false;
       },
       (err) => {
+        this.listData.data = [];
         this.isLoadingResults = false;
-        this.isEmptyResults = true
+        this.isEmptyResults = true;
       }
     );
   }
@@ -138,4 +141,3 @@ export class EffectiveFundingRateComponent  extends PswCRUDComponent {
     );
   } */
 }
-

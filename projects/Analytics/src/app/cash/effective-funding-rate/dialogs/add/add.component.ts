@@ -5,7 +5,7 @@ import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
-import { FundingRateConfiguration } from "../../../funding-rate-config/models/funding-rate-config.model";
+import { FundingRateConfiguration, TmpReference } from "../../../funding-rate-config/models/funding-rate-config.model";
 import { FundingRateConfigService } from "../../../funding-rate-config/services/funding-rate-config.service";
 import { EffectiveFundingRateService } from "../../services/effective-funding-rate.service";
 
@@ -42,7 +42,7 @@ export class AddComponent implements OnInit {
 
   getFundingRateConfigs() : void {
     this.fundingRatesService.GetAll().subscribe(res => {
-      this.fundingRateConfigs = res
+      this.fundingRateConfigs = res.filter(x => x.TmpReference == "Effective")
     },err => {
       this.fundingRateConfigs = []
     })
