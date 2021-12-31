@@ -43,6 +43,7 @@ import { CashJobsComponent } from "./cash/cash-jobs/cash-jobs.component";
 import { DetailsComponent as CashJobDetails } from "./cash/cash-jobs/dialogs/details/details.component";
 import { HistoryComponent as CashJobHistory } from "./cash/cash-jobs/dialogs/history/history.component";
 import { RescheduleComponent as CashJobReschedule } from "./cash/cash-jobs/dialogs/reschedule/reschedule.component";
+import { CurveConfigComponent } from './curve-config/curve-config.component';
 
 @NgModule({
   declarations: [
@@ -77,7 +78,8 @@ import { RescheduleComponent as CashJobReschedule } from "./cash/cash-jobs/dialo
     CashJobsComponent,
     CashJobDetails,
     CashJobHistory,
-    CashJobReschedule
+    CashJobReschedule,
+    CurveConfigComponent
   ],
   imports: [
     BrowserModule,
