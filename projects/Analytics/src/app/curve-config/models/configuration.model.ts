@@ -44,15 +44,6 @@ export const CURVE_TYPE_CONFIGURATIONS: CurveTypeConfiguration[] = [
   },
 ];
 
-export class SwapInstrumentConfiguration {
-  ID: number;
-  Desk: Desk;
-  Intrument: string;
-  Folder: string;
-  ConfigurationID: number;
-  IsDefault: boolean;
-}
-
 export class SwapCurveType {
   ID: number;
   SwapConfigID: number;
