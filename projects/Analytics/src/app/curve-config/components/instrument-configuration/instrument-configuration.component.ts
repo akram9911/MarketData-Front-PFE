@@ -1,8 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import {
-  InstrumentConfiguration,
-  INSTRUMENT_CONFIGURATIONS,
-} from "./models/instrument-configuration.model";
+import { InstrumentConfiguration } from "./models/instrument-configuration.model";
 import { InstrumentConfigurationService } from "./services/instrument-configuration.service";
 
 @Component({
@@ -29,11 +26,13 @@ export class InstrumentConfigurationComponent implements OnInit {
   }
 
   getAll(): void {
-    /* this.instrumentConfigurationService.GetAll().subscribe(res => {
-      this.instrumentConfigurations = res
-    }, err => {
-      this.instrumentConfigurations = []
-    }) */
-    this.instrumentConfigurations = INSTRUMENT_CONFIGURATIONS;
+    this.instrumentConfigurationService.GetAll().subscribe(
+      (res) => {
+        this.instrumentConfigurations = res;
+      },
+      (err) => {
+        this.instrumentConfigurations = [];
+      }
+    );
   }
 }

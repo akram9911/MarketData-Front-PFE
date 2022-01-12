@@ -5,8 +5,7 @@ import { Observable } from "rxjs";
 import { ApiService } from "src/app/core/services/api.service";
 import { EnvService } from "src/app/core/services/settings/env.service";
 import { InstrumentConfiguration } from "../models/instrument-configuration.model";
-import * as Routes from "../../../common/routes";
-
+import Routes from '../../../common/routes'
 @Injectable({
   providedIn: "root",
 })
@@ -17,7 +16,7 @@ export class InstrumentConfigurationService extends ApiService<InstrumentConfigu
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically("curve-config");
+    super.loadApiUrlDynamically("instrumentchoice");
   }
 
   public GetById(id: number): Observable<InstrumentConfiguration> {

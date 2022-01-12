@@ -6,6 +6,7 @@ import { ApiService } from "src/app/core/services/api.service";
 import { EnvService } from "src/app/core/services/settings/env.service";
 import { Configuration } from "../models/configuration.model";
 import * as CommonRoutes from "src/app/core/common/routes";
+import Routes from "../common/routes";
 
 @Injectable({
   providedIn: "root",
@@ -25,30 +26,36 @@ export class ConfigService extends ApiService<Configuration> {
     pageSize: number
   ): Observable<HttpResponse<Configuration[]>> {
     return super.getPagedList(
-      "/Configs" + "?pageNo=" + pageNo + "&pageSize=" + pageSize
+      Routes.api_configuration_prefix +
+        "?pageNo=" +
+        pageNo +
+        "&pageSize=" +
+        pageSize
     );
   }
 
   public Count(): Observable<number> {
-    return super.count("/Configs/" + CommonRoutes.api_count_suffix);
+    return super.count(
+      Routes.api_configuration_prefix + CommonRoutes.api_count_suffix
+    );
   }
   public GetAll(): Observable<Configuration[]> {
-    return super.getAnyList("/Configs/");
+    return super.getAnyList(Routes.api_configuration_prefix);
   }
 
   public GetById(id: number): Observable<Configuration> {
-    return super.get("/Configs/" + id + "/2");
+    return super.get(Routes.api_configuration_prefix + id + "/2");
   }
 
   public Add(model): Observable<Configuration> {
-    return super.post("/Configs", model);
+    return super.post(Routes.api_configuration_prefix, model);
   }
 
   public Edit(model, id: number): Observable<Configuration> {
-    return super.put("/Configs/" + id, model);
+    return super.put(Routes.api_configuration_prefix + id, model);
   }
 
   public Delete(id: number): Observable<Configuration> {
-    return super.delete("/Configs/" + id);
+    return super.delete(Routes.api_configuration_prefix + id);
   }
 }

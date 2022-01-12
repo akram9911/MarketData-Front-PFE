@@ -7,12 +7,6 @@ export class Configuration {
   Name: string;
 }
 
-export const CONFIGURATIONS = [
-  { ID: 1, Name: "Par Défaut" },
-  { ID: 2, Name: "2021" },
-  { ID: 3, Name: "Config 3" },
-  { ID: 4, Name: "Config 4" },
-];
 
 export class Desk {
   ID: number;
