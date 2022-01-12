@@ -247,7 +247,9 @@
                 <tr *ngFor="let funding of fundingDetails">
                   <td class="expanded-details-cell">
                     <mat-chip-list>
-                      <mat-chip>{{ funding.DealType }}</mat-chip>
+                      <mat-chip>{{
+                        funding.DealType + " #" + funding.DealId
+                      }}</mat-chip>
                     </mat-chip-list>
                   </td>
                   <td class="expanded-details-td">
@@ -257,14 +259,10 @@
                     {{ funding.CashFlowDate | date: "dd-MM-yyyy" }}
                   </td>
                   <td class="expanded-details-td">
-                    {{
-                      funding.InitialCashFlow | number: digitsInfo():"fr"
-                    }}
+                    {{ funding.InitialCashFlow | number: digitsInfo():"fr" }}
                   </td>
                   <td class="expanded-details-td">
-                    {{
-                      funding.CumulatedFunding | number: digitsInfo():"fr"
-                    }}
+                    {{ funding.CumulatedFunding | number: digitsInfo():"fr" }}
                   </td>
                   <td class="expanded-details-td">
                     {{ funding.FundingCost | number: digitsInfo():"fr" }}

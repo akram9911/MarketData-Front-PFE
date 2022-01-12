@@ -18,7 +18,6 @@ export class UpdateCommonComponent implements OnInit {
     this.name = this.data?.element.Name || "";
   }
 
-
   submit(): void {}
 
   onNoClick() : void {

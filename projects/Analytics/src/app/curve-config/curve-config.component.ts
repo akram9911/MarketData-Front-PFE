@@ -1,8 +1,10 @@
 import { Component, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { InstrumentConfigurationComponent } from "./components/instrument-configuration/instrument-configuration.component";
 import { UpdateCommonComponent } from "./dialogs/update-common/update-common.component";
 import { CONFIGURATIONS, DESKS } from "./models/configuration.model";
+import { SWAP_CURVE_TYPES } from "./models/swap-configuration.model";
 
 @Component({
   selector: "app-curve-config",
@@ -13,6 +15,9 @@ export class CurveConfigComponent implements OnInit {
   isLoadingResults = false;
   desks = DESKS;
   configurations = CONFIGURATIONS;
+
+  swapCurveTypes = SWAP_CURVE_TYPES;
+  swapCurveDisplayCols = ["ID", "Curve", "Currency", "IsBasedOnCustomFixing", "Operations"];
 
   constructor(private dialog: MatDialog) {}
 
@@ -25,18 +30,17 @@ export class CurveConfigComponent implements OnInit {
         type: type,
         update: update,
       },
-      width : '60%'
+      width: "60%",
     });
   }
 
   DeleteCommon(element = null, update = false, type): void {
-    this.dialog.open(UpdateCommonComponent, {
+    this.dialog.open(DeleteComponent, {
       data: {
-        element: element,
-        type: type,
-        update: update,
+        service: null,
+        id: element.ID,
       },
-      width : '60%'
+      width: "60%",
     });
   }
 
