@@ -3,8 +3,9 @@ import { MatDialog } from "@angular/material/dialog";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { InstrumentConfigurationComponent } from "./components/instrument-configuration/instrument-configuration.component";
 import { UpdateCommonComponent } from "./dialogs/update-common/update-common.component";
-import { CONFIGURATIONS, DESKS } from "./models/configuration.model";
 import { SWAP_CURVE_TYPES } from "./models/swap-configuration.model";
+import { ConfigService } from "./services/config.service";
+import { DeskService } from "./services/desk.service";
 
 @Component({
   selector: "app-curve-config",
@@ -13,31 +14,68 @@ import { SWAP_CURVE_TYPES } from "./models/swap-configuration.model";
 })
 export class CurveConfigComponent implements OnInit {
   isLoadingResults = false;
-  desks = DESKS;
-  configurations = CONFIGURATIONS;
+  desks = [];
+  configurations = [];
 
   swapCurveTypes = SWAP_CURVE_TYPES;
-  swapCurveDisplayCols = ["ID", "Curve", "Currency", "IsBasedOnCustomFixing", "Operations"];
+  swapCurveDisplayCols = [
+    "ID",
+    "Curve",
+    "Currency",
+    "IsBasedOnCustomFixing",
+    "Operations",
+  ];
 
-  constructor(private dialog: MatDialog) {}
+  constructor(
+    private dialog: MatDialog,
+    private deskService: DeskService,
+    private configService: ConfigService
+  ) {}
 
-  ngOnInit(): void {}
-
-  UpdateCommon(element = null, update = false, type): void {
-    this.dialog.open(UpdateCommonComponent, {
-      data: {
-        element: element,
-        type: type,
-        update: update,
-      },
-      width: "60%",
-    });
+  ngOnInit(): void {
+    this.getAllCommon();
   }
 
-  DeleteCommon(element = null, update = false, type): void {
+  getAllCommon(): void {
+    this.deskService.GetAll().subscribe(
+      (res) => {
+        this.desks = res;
+      },
+      (err) => {
+        this.desks = [];
+      }
+    );
+
+    this.configService.GetAll().subscribe(
+      (res) => {
+        this.configurations = res;
+      },
+      (err) => {
+        this.configurations = [];
+      }
+    );
+  }
+
+  UpdateCommon(element, update, type): void {
+    this.dialog
+      .open(UpdateCommonComponent, {
+        data: {
+          element: element,
+          type: type,
+          update: update,
+        },
+        width: "60%",
+      })
+      .afterClosed()
+      .subscribe((res) => {
+        this.getAllCommon();
+      });
+  }
+
+  DeleteCommon(element, type): void {
     this.dialog.open(DeleteComponent, {
       data: {
-        service: null,
+        service: type == "Desk" ? this.deskService : this.configService,
         id: element.ID,
       },
       width: "60%",

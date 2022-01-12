@@ -1,5 +1,11 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
+import { ConfigService } from "../../services/config.service";
+import { DeskService } from "../../services/desk.service";
 
 @Component({
   selector: "app-update-common",
@@ -11,16 +17,47 @@ export class UpdateCommonComponent implements OnInit {
   name;
   constructor(
     public dialogRef: MatDialogRef<UpdateCommonComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private deskService: DeskService,
+    private configService: ConfigService
   ) {}
 
   ngOnInit(): void {
     this.name = this.data?.element.Name || "";
   }
 
-  submit(): void {}
+  submit(): void {
+    let obs;
+    if (this.data.type === "Desk") {
+      if (this.data.update) {
+        obs = this.deskService.Edit({ Name: this.name }, this.data.element.ID);
+      } else {
+        obs = this.deskService.Add({ Name: this.name });
+      }
+    } else if (this.data.type == "Configuration") {
+      if (this.data.update) {
+        obs = this.configService.Edit(
+          { Name: this.name },
+          this.data.element.ID
+        );
+      } else {
+        obs = this.configService.Add({ Name: this.name });
+      }
+    }
 
-  onNoClick() : void {
-    this.dialogRef.close()
+    obs.subscribe(
+      (res) => {
+        this.dialogRef.close({
+          status: DialogResponseStatus.Success,
+        } as DialogResponse);
+      },
+      (err) => {
+        this.errors = err;
+      }
+    );
+  }
+
+  onNoClick(): void {
+    this.dialogRef.close();
   }
 }

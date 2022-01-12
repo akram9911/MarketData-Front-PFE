@@ -7,3 +7,11 @@ table {
   padding-left: 20px;
   padding-top: 20px;
 }
+
+.add-button-common {
+  background-color: #333f48 !important;
+  z-index: 9999;
+  float: right;
+  position: relative;
+  bottom: -30px;
+}

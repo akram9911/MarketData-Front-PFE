@@ -2,6 +2,8 @@ import { CurveType } from "projects/MarketData/src/app/common/enums.enum";
 
 export class Configuration {
   ID: number;
+  RowVersion : number;
+  CreatedOn : Date;
   Name: string;
 }
 
@@ -14,13 +16,11 @@ export const CONFIGURATIONS = [
 
 export class Desk {
   ID: number;
+  RowVersion : number;
+  CreatedOn : Date;
   Name: string;
 }
 
-export const DESKS = [
-  { ID: 1, Name: "MO" },
-  { ID: 2, Name: "SDM" },
-];
 
 export class CurveTypeConfiguration {
   ID: number;
