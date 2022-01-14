@@ -1,0 +1,91 @@
+<h1 mat-dialog-title>Curve Type Configuration</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="updateForm">
+    <div class="row">
+      <div class="col">
+        <mat-form-field color="primary" appearance="outline">
+          <mat-label>Curve Type</mat-label>
+          <mat-select formControlName="CurveType">
+            <mat-option
+              *ngFor="let item of curveType | enumToArray"
+              [value]="item.index"
+            >
+              {{ item.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <mat-form-field color="primary" appearance="outline">
+          <mat-label>Currency One</mat-label>
+          <mat-select formControlName="CurrencyOne">
+            <mat-option
+              *ngFor="let item of currencies | enumToArray"
+              [value]="item.index"
+            >
+              {{ item.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col">
+        <mat-form-field color="primary" appearance="outline">
+          <mat-label>Currency Two</mat-label>
+          <mat-select formControlName="CurrencyTwo">
+            <mat-option
+              *ngFor="let item of currencies | enumToArray"
+              [value]="item.index"
+            >
+              {{ item.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <mat-form-field color="primary" appearance="outline">
+          <mat-label>Tenor</mat-label>
+          <mat-select formControlName="Tenor">
+            <mat-option
+              *ngFor="let item of tenors | enumToArray"
+              [value]="item.index"
+            >
+              {{ item.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col">
+        <mat-form-field color="primary" appearance="outline">
+          <mat-label>Country</mat-label>
+          <mat-select formControlName="Country">
+            <mat-option
+              *ngFor="let item of countries | enumToArray"
+              [value]="item.index"
+            >
+              {{ item.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col">
+        <mat-form-field color="primary" appearance="outline">
+          <mat-label>Issuer</mat-label>
+          <input matInput formControlName="Issuer" placeholder="Issuer" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <mat-action-row>
+      <button mat-button (click)="onNoClick()" type="button">Cancel</button>
+      <button mat-raised-button color="primary" [type]="submit">
+        <mat-icon>edit</mat-icon> Edit
+      </button>
+    </mat-action-row>
+  </form>
+</div>

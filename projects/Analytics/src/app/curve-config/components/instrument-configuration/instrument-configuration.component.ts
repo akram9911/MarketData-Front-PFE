@@ -1,8 +1,9 @@
 import { Component, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
+import { EnumToArrayPipe } from "src/app/core/common";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { AddInstrumentConfigComponent } from "./dialogs/add-instrument-config/add-instrument-config.component";
-import { InstrumentConfiguration } from "./models/instrument-configuration.model";
+import { Instrument, InstrumentConfiguration, InstrumentMap } from "./models/instrument-configuration.model";
 import { InstrumentConfigurationService } from "./services/instrument-configuration.service";
 
 @Component({
@@ -14,6 +15,7 @@ export class InstrumentConfigurationComponent implements OnInit {
   instrumentConfigurations: InstrumentConfiguration[] = [];
   displayColumns = [
     "ID",
+    "Name",
     "Desk",
     "Instrument",
     "Folder",
@@ -21,6 +23,9 @@ export class InstrumentConfigurationComponent implements OnInit {
     "IsDefault",
     "Operations",
   ];
+  instruments = InstrumentMap
+
+
   constructor(
     private instrumentConfigurationService: InstrumentConfigurationService,
     private dialog: MatDialog

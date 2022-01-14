@@ -47,6 +47,8 @@ import { CurveConfigComponent } from './curve-config/curve-config.component';
 import { InstrumentConfigurationComponent } from './curve-config/components/instrument-configuration/instrument-configuration.component';
 import { UpdateCommonComponent } from './curve-config/dialogs/update-common/update-common.component';
 import { AddInstrumentConfigComponent } from './curve-config/components/instrument-configuration/dialogs/add-instrument-config/add-instrument-config.component';
+import { CurveTypeConfigComponent } from './curve-config/components/curve-type-config/curve-type-config.component';
+import { UpdateCurveTypeConfigComponent } from './curve-config/components/curve-type-config/dialogs/update-curve-type-config/update-curve-type-config.component';
 
 @NgModule({
   declarations: [
@@ -85,7 +87,9 @@ import { AddInstrumentConfigComponent } from './curve-config/components/instrume
     CurveConfigComponent,
     InstrumentConfigurationComponent,
     UpdateCommonComponent,
-    AddInstrumentConfigComponent
+    AddInstrumentConfigComponent,
+    CurveTypeConfigComponent,
+    UpdateCurveTypeConfigComponent
   ],
   imports: [
     BrowserModule,

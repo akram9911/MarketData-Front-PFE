@@ -17,6 +17,7 @@ import { FundingRateConfigComponent } from "./cash/funding-rate-config/funding-r
 import { EffectiveFundingRateComponent } from "./cash/effective-funding-rate/effective-funding-rate.component";
 import { CashJobsComponent } from "./cash/cash-jobs/cash-jobs.component";
 import { CurveConfigComponent } from "./curve-config/curve-config.component";
+import { CurveTypeConfigComponent } from "./curve-config/components/curve-type-config/curve-type-config.component";
 
 const routes: Routes = [
   {
@@ -42,7 +43,12 @@ const routes: Routes = [
     children: [
       {
         path: "",
-        component: CurveConfigComponent, },
+        component: CurveConfigComponent,
+      },
+      {
+        path: "curve-type",
+        component: CurveTypeConfigComponent,
+      },
       {
         path: "",
         component: SidebarComponent,
@@ -78,29 +84,29 @@ const routes: Routes = [
   },
   {
     path: "analytics/cash",
-    children : [
+    children: [
       {
-        path : 'pnl',
-        component : CashPnlComponent
+        path: "pnl",
+        component: CashPnlComponent,
       },
       {
-        path : 'funding-rate-config',
-        component : FundingRateConfigComponent
+        path: "funding-rate-config",
+        component: FundingRateConfigComponent,
       },
       {
-        path : 'effective-funding-rate',
-        component : EffectiveFundingRateComponent
+        path: "effective-funding-rate",
+        component: EffectiveFundingRateComponent,
       },
       {
-        path : 'jobs',
-        component : CashJobsComponent
+        path: "jobs",
+        component: CashJobsComponent,
       },
       {
         path: "",
         component: SidebarComponent,
         outlet: "sidebar",
       },
-    ]
+    ],
   },
   {
     path: "analytics/pnl",

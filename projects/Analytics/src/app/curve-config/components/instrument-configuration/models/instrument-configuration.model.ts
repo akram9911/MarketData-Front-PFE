@@ -23,3 +23,8 @@ export enum Instrument {
   SwapDeal = 1,
   BondDeal,
 }
+
+export const InstrumentMap = new Map<number, string>([
+  [Instrument.SwapDeal , "SwapDeal"],
+  [Instrument.BondDeal , "BondDeal"],
+])
