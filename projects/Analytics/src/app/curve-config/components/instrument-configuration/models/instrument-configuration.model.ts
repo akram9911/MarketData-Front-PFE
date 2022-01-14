@@ -9,7 +9,7 @@ export class InstrumentConfiguration {
   Name: string;
   FolderID: number;
   DeskID: number;
-  Instrument: string;
+  Instrument: Instrument;
   ConfigID: number;
   IsDefault: boolean;
   Config: Configuration;
@@ -19,3 +19,7 @@ export class InstrumentConfiguration {
   SwapCurveTypes: any[];
 }
 
+export enum Instrument {
+  SwapDeal = 1,
+  BondDeal,
+}

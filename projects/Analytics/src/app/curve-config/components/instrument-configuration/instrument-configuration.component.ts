@@ -1,4 +1,7 @@
 import { Component, OnInit } from "@angular/core";
+import { MatDialog } from "@angular/material/dialog";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { AddInstrumentConfigComponent } from "./dialogs/add-instrument-config/add-instrument-config.component";
 import { InstrumentConfiguration } from "./models/instrument-configuration.model";
 import { InstrumentConfigurationService } from "./services/instrument-configuration.service";
 
@@ -16,9 +19,11 @@ export class InstrumentConfigurationComponent implements OnInit {
     "Folder",
     "ConfigurationID",
     "IsDefault",
+    "Operations",
   ];
   constructor(
-    private instrumentConfigurationService: InstrumentConfigurationService
+    private instrumentConfigurationService: InstrumentConfigurationService,
+    private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -34,5 +39,34 @@ export class InstrumentConfigurationComponent implements OnInit {
         this.instrumentConfigurations = [];
       }
     );
+  }
+
+  UpdateInstrumentConfiguration(element = null, update = false): void {
+    this.dialog
+      .open(AddInstrumentConfigComponent, {
+        data: {
+          element: element,
+          update: update,
+        },
+        width: "60%",
+      })
+      .afterClosed()
+      .subscribe((res) => {
+        this.getAll();
+      });
+  }
+
+  Delete(element): void {
+    this.dialog
+      .open(DeleteComponent, {
+        data: {
+          service: this.instrumentConfigurationService,
+          id: element.ID,
+        },
+      })
+      .afterClosed()
+      .subscribe((res) => {
+        this.getAll();
+      });
   }
 }

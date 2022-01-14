@@ -14,6 +14,12 @@ export class Desk {
   CreatedOn : Date;
   Name: string;
 }
+export class CurveConfigFolder {
+  ID: number;
+  RowVersion : number;
+  CreatedOn : Date;
+  Name: string;
+}
 
 
 export class CurveTypeConfiguration {

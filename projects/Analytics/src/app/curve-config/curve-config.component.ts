@@ -5,6 +5,7 @@ import { InstrumentConfigurationComponent } from "./components/instrument-config
 import { UpdateCommonComponent } from "./dialogs/update-common/update-common.component";
 import { SWAP_CURVE_TYPES } from "./models/swap-configuration.model";
 import { ConfigService } from "./services/config.service";
+import { CurveConfigFolderService } from "./services/curve-config-folder.service";
 import { DeskService } from "./services/desk.service";
 
 @Component({
@@ -16,6 +17,7 @@ export class CurveConfigComponent implements OnInit {
   isLoadingResults = false;
   desks = [];
   configurations = [];
+  folders = [];
 
   swapCurveTypes = SWAP_CURVE_TYPES;
   swapCurveDisplayCols = [
@@ -29,7 +31,8 @@ export class CurveConfigComponent implements OnInit {
   constructor(
     private dialog: MatDialog,
     private deskService: DeskService,
-    private configService: ConfigService
+    private configService: ConfigService,
+    private folderService: CurveConfigFolderService
   ) {}
 
   ngOnInit(): void {
@@ -54,6 +57,14 @@ export class CurveConfigComponent implements OnInit {
         this.configurations = [];
       }
     );
+    this.folderService.GetAll().subscribe(
+      (res) => {
+        this.folders = res;
+      },
+      (err) => {
+        this.folders = [];
+      }
+    );
   }
 
   UpdateCommon(element, update, type): void {
@@ -75,7 +86,12 @@ export class CurveConfigComponent implements OnInit {
   DeleteCommon(element, type): void {
     this.dialog.open(DeleteComponent, {
       data: {
-        service: type == "Desk" ? this.deskService : this.configService,
+        service:
+          type == "Desk"
+            ? this.deskService
+            : type == "Configuration"
+            ? this.configService
+            : this.folderService,
         id: element.ID,
       },
       width: "60%",

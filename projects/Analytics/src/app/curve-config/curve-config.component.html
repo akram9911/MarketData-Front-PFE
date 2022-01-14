@@ -96,126 +96,211 @@
       </mat-tab>
       <mat-tab label="Bond"> </mat-tab>
       <mat-tab label="Common">
-        <div class="container-fluid">
-          <div class="row">
-            <div class="col">
-              <h3 class="section-title">Desks</h3>
-              <button mat-fab class="add-button-common" (click)="UpdateCommon(null, false, 'Desk')">
-                <mat-icon>add</mat-icon>
-              </button>
-              <table mat-table [dataSource]="desks" class="ptf_table_hover">
-                <ng-container matColumnDef="ID">
-                  <th mat-header-cell *matHeaderCellDef>#</th>
-                  <td mat-cell *matCellDef="let element">
-                    <i>{{ element.ID }}</i>
-                  </td>
-                </ng-container>
-                <ng-container matColumnDef="Name">
-                  <th mat-header-cell *matHeaderCellDef>Name</th>
-                  <td mat-cell *matCellDef="let element">
-                    <i>{{ element.Name }}</i>
-                  </td>
-                </ng-container>
-                <ng-container matColumnDef="Operations">
-                  <th mat-header-cell *matHeaderCellDef>#</th>
-                  <td mat-cell *matCellDef="let element">
-                    <button
-                      matTooltip="Modifier"
-                      mat-icon-button
-                      (click)="UpdateCommon(element, true, 'Desk')"
-                    >
-                      <mat-icon>border_color</mat-icon>
-                    </button>
-                    <button
-                      matTooltip="Delete"
-                      mat-icon-button
-                      (click)="DeleteCommon(element, true, 'Desk')"
-                    >
-                      <mat-icon>delete_outline</mat-icon>
-                    </button>
-                  </td>
-                </ng-container>
-                <tr
-                  mat-header-row
-                  *matHeaderRowDef="['ID', 'Name', 'Operations']; sticky: true"
-                ></tr>
+        <mat-tab-group>
+          <mat-tab label="Deks">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col">
+                  <button
+                    mat-fab
+                    class="add-button-common"
+                    (click)="UpdateCommon(null, false, 'Desk')"
+                  >
+                    <mat-icon>add</mat-icon>
+                  </button>
+                  <table mat-table [dataSource]="desks" class="ptf_table_hover">
+                    <ng-container matColumnDef="ID">
+                      <th mat-header-cell *matHeaderCellDef>#</th>
+                      <td mat-cell *matCellDef="let element">
+                        <i>{{ element.ID }}</i>
+                      </td>
+                    </ng-container>
+                    <ng-container matColumnDef="Name">
+                      <th mat-header-cell *matHeaderCellDef>Name</th>
+                      <td mat-cell *matCellDef="let element">
+                        <i>{{ element.Name }}</i>
+                      </td>
+                    </ng-container>
+                    <ng-container matColumnDef="Operations">
+                      <th mat-header-cell *matHeaderCellDef>#</th>
+                      <td mat-cell *matCellDef="let element">
+                        <button
+                          matTooltip="Modifier"
+                          mat-icon-button
+                          (click)="UpdateCommon(element, true, 'Desk')"
+                        >
+                          <mat-icon>border_color</mat-icon>
+                        </button>
+                        <button
+                          matTooltip="Delete"
+                          mat-icon-button
+                          (click)="DeleteCommon(element, 'Desk')"
+                        >
+                          <mat-icon>delete_outline</mat-icon>
+                        </button>
+                      </td>
+                    </ng-container>
+                    <tr
+                      mat-header-row
+                      *matHeaderRowDef="
+                        ['ID', 'Name', 'Operations'];
+                        sticky: true
+                      "
+                    ></tr>
 
-                <tr
-                  mat-row
-                  *matRowDef="
-                    let element;
-                    let row;
-                    columns: ['ID', 'Name', 'Operations']
-                  "
-                  class="hover-element-row"
-                ></tr>
-              </table>
+                    <tr
+                      mat-row
+                      *matRowDef="
+                        let element;
+                        let row;
+                        columns: ['ID', 'Name', 'Operations']
+                      "
+                      class="hover-element-row"
+                    ></tr>
+                  </table>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="row">
-            <div class="col">
-              <h3 class="section-title">Configurations</h3>
-              <button
-                mat-fab
-                class="add-button-common"
-                (click)="UpdateCommon(null, false, 'Configuration')"
-              >
-                <mat-icon>add</mat-icon>
-              </button>
-              <table
-                mat-table
-                [dataSource]="configurations"
-                class="ptf_table_hover"
-              >
-                <ng-container matColumnDef="ID">
-                  <th mat-header-cell *matHeaderCellDef>#</th>
-                  <td mat-cell *matCellDef="let element">
-                    <i>{{ element.ID }}</i>
-                  </td>
-                </ng-container>
-                <ng-container matColumnDef="Name">
-                  <th mat-header-cell *matHeaderCellDef>Name</th>
-                  <td mat-cell *matCellDef="let element">
-                    <i>{{ element.Name }}</i>
-                  </td>
-                </ng-container>
-                <ng-container matColumnDef="Operations">
-                  <th mat-header-cell *matHeaderCellDef>#</th>
-                  <td mat-cell *matCellDef="let element">
-                    <button
-                      matTooltip="Update"
-                      mat-icon-button
-                      (click)="UpdateCommon(element, true, 'Configuration')"
-                    >
-                      <mat-icon>border_color</mat-icon>
-                    </button>
-                    <button
-                      matTooltip="Delete"
-                      mat-icon-button
-                      (click)="DeleteCommon(element, true, 'Configuration')"
-                    >
-                      <mat-icon>delete_outline</mat-icon>
-                    </button>
-                  </td>
-                </ng-container>
-                <tr
-                  mat-header-row
-                  *matHeaderRowDef="['ID', 'Name', 'Operations']; sticky: true"
-                ></tr>
+          </mat-tab>
+          <mat-tab label="Configurations">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col">
+                  <button
+                    mat-fab
+                    class="add-button-common"
+                    (click)="UpdateCommon(null, false, 'Configuration')"
+                  >
+                    <mat-icon>add</mat-icon>
+                  </button>
+                  <table
+                    mat-table
+                    [dataSource]="configurations"
+                    class="ptf_table_hover"
+                  >
+                    <ng-container matColumnDef="ID">
+                      <th mat-header-cell *matHeaderCellDef>#</th>
+                      <td mat-cell *matCellDef="let element">
+                        <i>{{ element.ID }}</i>
+                      </td>
+                    </ng-container>
+                    <ng-container matColumnDef="Name">
+                      <th mat-header-cell *matHeaderCellDef>Name</th>
+                      <td mat-cell *matCellDef="let element">
+                        <i>{{ element.Name }}</i>
+                      </td>
+                    </ng-container>
+                    <ng-container matColumnDef="Operations">
+                      <th mat-header-cell *matHeaderCellDef>#</th>
+                      <td mat-cell *matCellDef="let element">
+                        <button
+                          matTooltip="Update"
+                          mat-icon-button
+                          (click)="UpdateCommon(element, true, 'Configuration')"
+                        >
+                          <mat-icon>border_color</mat-icon>
+                        </button>
+                        <button
+                          matTooltip="Delete"
+                          mat-icon-button
+                          (click)="DeleteCommon(element, 'Configuration')"
+                        >
+                          <mat-icon>delete_outline</mat-icon>
+                        </button>
+                      </td>
+                    </ng-container>
+                    <tr
+                      mat-header-row
+                      *matHeaderRowDef="
+                        ['ID', 'Name', 'Operations'];
+                        sticky: true
+                      "
+                    ></tr>
 
-                <tr
-                  mat-row
-                  *matRowDef="
-                    let element;
-                    let row;
-                    columns: ['ID', 'Name', 'Operations']
-                  "
-                  class="hover-element-row"
-                ></tr>
-              </table>
+                    <tr
+                      mat-row
+                      *matRowDef="
+                        let element;
+                        let row;
+                        columns: ['ID', 'Name', 'Operations']
+                      "
+                      class="hover-element-row"
+                    ></tr>
+                  </table>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          </mat-tab>
+          <mat-tab label="Folders">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col">
+                  <button
+                    mat-fab
+                    class="add-button-common"
+                    (click)="UpdateCommon(null, false, 'Folder')"
+                  >
+                    <mat-icon>add</mat-icon>
+                  </button>
+                  <table
+                    mat-table
+                    [dataSource]="folders"
+                    class="ptf_table_hover"
+                  >
+                    <ng-container matColumnDef="ID">
+                      <th mat-header-cell *matHeaderCellDef>#</th>
+                      <td mat-cell *matCellDef="let element">
+                        <i>{{ element.ID }}</i>
+                      </td>
+                    </ng-container>
+                    <ng-container matColumnDef="Name">
+                      <th mat-header-cell *matHeaderCellDef>Name</th>
+                      <td mat-cell *matCellDef="let element">
+                        <i>{{ element.Name }}</i>
+                      </td>
+                    </ng-container>
+                    <ng-container matColumnDef="Operations">
+                      <th mat-header-cell *matHeaderCellDef>#</th>
+                      <td mat-cell *matCellDef="let element">
+                        <button
+                          matTooltip="Update"
+                          mat-icon-button
+                          (click)="UpdateCommon(element, true, 'Folder')"
+                        >
+                          <mat-icon>border_color</mat-icon>
+                        </button>
+                        <button
+                          matTooltip="Delete"
+                          mat-icon-button
+                          (click)="DeleteCommon(element, 'Folder')"
+                        >
+                          <mat-icon>delete_outline</mat-icon>
+                        </button>
+                      </td>
+                    </ng-container>
+                    <tr
+                      mat-header-row
+                      *matHeaderRowDef="
+                        ['ID', 'Name', 'Operations'];
+                        sticky: true
+                      "
+                    ></tr>
+
+                    <tr
+                      mat-row
+                      *matRowDef="
+                        let element;
+                        let row;
+                        columns: ['ID', 'Name', 'Operations']
+                      "
+                      class="hover-element-row"
+                    ></tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </mat-tab>
+        </mat-tab-group>
       </mat-tab>
     </mat-tab-group>
   </div>

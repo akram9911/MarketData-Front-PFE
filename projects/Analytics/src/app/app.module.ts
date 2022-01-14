@@ -46,6 +46,7 @@ import { RescheduleComponent as CashJobReschedule } from "./cash/cash-jobs/dialo
 import { CurveConfigComponent } from './curve-config/curve-config.component';
 import { InstrumentConfigurationComponent } from './curve-config/components/instrument-configuration/instrument-configuration.component';
 import { UpdateCommonComponent } from './curve-config/dialogs/update-common/update-common.component';
+import { AddInstrumentConfigComponent } from './curve-config/components/instrument-configuration/dialogs/add-instrument-config/add-instrument-config.component';
 
 @NgModule({
   declarations: [
@@ -83,7 +84,8 @@ import { UpdateCommonComponent } from './curve-config/dialogs/update-common/upda
     CashJobReschedule,
     CurveConfigComponent,
     InstrumentConfigurationComponent,
-    UpdateCommonComponent
+    UpdateCommonComponent,
+    AddInstrumentConfigComponent
   ],
   imports: [
     BrowserModule,

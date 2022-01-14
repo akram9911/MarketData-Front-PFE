@@ -5,6 +5,7 @@ import {
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
 import { ConfigService } from "../../services/config.service";
+import { CurveConfigFolderService } from "../../services/curve-config-folder.service";
 import { DeskService } from "../../services/desk.service";
 
 @Component({
@@ -19,7 +20,8 @@ export class UpdateCommonComponent implements OnInit {
     public dialogRef: MatDialogRef<UpdateCommonComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private deskService: DeskService,
-    private configService: ConfigService
+    private configService: ConfigService,
+    private folderService: CurveConfigFolderService
   ) {}
 
   ngOnInit(): void {
@@ -42,6 +44,15 @@ export class UpdateCommonComponent implements OnInit {
         );
       } else {
         obs = this.configService.Add({ Name: this.name });
+      }
+    } else if (this.data.type == "Folder") {
+      if (this.data.update) {
+        obs = this.folderService.Edit(
+          { Name: this.name },
+          this.data.element.ID
+        );
+      } else {
+        obs = this.folderService.Add({ Name: this.name });
       }
     }
 
