@@ -18,6 +18,7 @@ import { EffectiveFundingRateComponent } from "./cash/effective-funding-rate/eff
 import { CashJobsComponent } from "./cash/cash-jobs/cash-jobs.component";
 import { CurveConfigComponent } from "./curve-config/curve-config.component";
 import { CurveTypeConfigComponent } from "./curve-config/components/curve-type-config/curve-type-config.component";
+import { SwapCurveTypeComponent } from "./curve-config/components/swap-curve-type/swap-curve-type.component";
 
 const routes: Routes = [
   {
@@ -48,6 +49,11 @@ const routes: Routes = [
       {
         path: "curve-type",
         component: CurveTypeConfigComponent,
+      },
+
+      {
+        path: "swap",
+        component: SwapCurveTypeComponent,
       },
       {
         path: "",

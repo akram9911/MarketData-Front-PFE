@@ -1,0 +1,131 @@
+import { Component, Inject, OnInit } from "@angular/core";
+import { FormBuilder, FormGroup } from "@angular/forms";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { CurveTypeMap } from "projects/MarketData/src/app/common/enums.enum";
+import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import { Observable } from "rxjs";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import {
+  Curve,
+  CurveConfigCountry,
+  CurveConfigCountryMap,
+  CurveConfigCurrency,
+  CurveConfigCurrencyMap,
+  CurveConfigTenor,
+  CurveConfigTenorMap,
+  CurveMap,
+  CurveType,
+} from "../../../../common/enums";
+import { CurveTypeConfig } from "../../../curve-type-config/models/curve-type-config.model";
+import { CurveTypeConfigService } from "../../../curve-type-config/services/curve-type-config.service";
+import { Instrument } from "../../../instrument-configuration/models/instrument-configuration.model";
+import { InstrumentConfigurationService } from "../../../instrument-configuration/services/instrument-configuration.service";
+import { SwapCurveType } from "../../models/swap-curve-type.model";
+import { SwapCurveTypeService } from "../../services/swap-curve-type.service";
+
+@Component({
+  selector: "app-update-swap-curve",
+  templateUrl: "./update-swap-curve.component.html",
+  styleUrls: ["./update-swap-curve.component.scss"],
+})
+export class UpdateSwapCurveComponent implements OnInit {
+  updateForm: FormGroup;
+  curves = Curve;
+  currencies = CurveConfigCurrency;
+
+  curveTypeMap = CurveTypeMap;
+  countriesMap = CurveConfigCountryMap;
+  currenciesMap = CurveConfigCurrencyMap;
+  tenorsMap = CurveConfigTenorMap;
+
+  curveTypes = [];
+  instrumentConfigs = [];
+  errors;
+
+  constructor(
+    public dialogRef: MatDialogRef<UpdateSwapCurveComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private fb: FormBuilder,
+    private swapCurveService: SwapCurveTypeService,
+    private instrumentConfigService: InstrumentConfigurationService,
+    private curveTypeService: CurveTypeConfigService
+  ) {}
+
+  ngOnInit(): void {
+    this.initForm();
+    this.fillLists();
+  }
+
+  initForm(): void {
+    this.updateForm = this.fb.group({
+      Curve: [this.data.element?.Curve, [ServerValidation]],
+      Currency: [this.data.element?.Currency, [ServerValidation]],
+      CurveTypeConfigID: [
+        this.data.element?.CurveTypeConfigID,
+        [ServerValidation],
+      ],
+      InstrumentConfigID: [
+        this.data.element?.InstrumentConfigID,
+        [ServerValidation],
+      ],
+      IsBasedOnCustomFixing: [
+        this.data.element?.IsBasedOnCustomFixing || false,
+        [ServerValidation],
+      ],
+    });
+  }
+
+  fillLists(): void {
+    this.instrumentConfigService.GetAll().subscribe(
+      (res) => {
+        this.instrumentConfigs = res.filter(
+          (x) => x.Instrument === Instrument.SwapDeal
+        );
+      },
+      (err) => (this.instrumentConfigs = [])
+    );
+
+    this.curveTypeService.GetAll().subscribe(
+      (res) => {
+        this.curveTypes = res;
+      },
+      (err) => (this.curveTypes = [])
+    );
+  }
+
+  submit(): void {
+    let obs: Observable<SwapCurveType>;
+    if (this.data.update) {
+      obs = this.swapCurveService.Update(
+        this.data.element.ID,
+        this.updateForm.value
+      );
+    } else {
+      obs = this.swapCurveService.Add(this.updateForm.value);
+    }
+
+    obs.subscribe(
+      (res) => {
+        this.dialogRef.close({
+          status: DialogResponseStatus.Success,
+        });
+      },
+      (err) => {
+        this.errors = err;
+        this.matchErrorsWithFormControls();
+      }
+    );
+  }
+
+  matchErrorsWithFormControls() {
+    Object.keys(this.errors).map((key) => {
+      this.updateForm.controls[key].setErrors({
+        ServerValidation : true
+      })
+    });
+  }
+
+  onNoClick(): void {
+    this.dialogRef.close({ status: DialogResponseStatus.Cancel });
+  }
+}
