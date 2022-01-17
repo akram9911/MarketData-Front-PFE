@@ -1,5 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { InstrumentConfigurationComponent } from "./components/instrument-configuration/instrument-configuration.component";
 import { UpdateCommonComponent } from "./dialogs/update-common/update-common.component";
@@ -7,6 +8,7 @@ import { SWAP_CURVE_TYPES } from "./models/swap-configuration.model";
 import { ConfigService } from "./services/config.service";
 import { CurveConfigFolderService } from "./services/curve-config-folder.service";
 import { DeskService } from "./services/desk.service";
+import { FixingService } from "./services/fixing.service";
 
 @Component({
   selector: "app-curve-config",
@@ -18,6 +20,7 @@ export class CurveConfigComponent implements OnInit {
   desks = [];
   configurations = [];
   folders = [];
+  fixings = [];
 
   swapCurveTypes = SWAP_CURVE_TYPES;
   swapCurveDisplayCols = [
@@ -30,10 +33,14 @@ export class CurveConfigComponent implements OnInit {
 
   constructor(
     private dialog: MatDialog,
+    private sss: SidebarStateService,
     private deskService: DeskService,
     private configService: ConfigService,
-    private folderService: CurveConfigFolderService
-  ) {}
+    private folderService: CurveConfigFolderService,
+    private fixingService: FixingService
+  ) {
+    this.sss.setIsNavDisabled(false);
+  }
 
   ngOnInit(): void {
     this.getAllCommon();
@@ -63,6 +70,14 @@ export class CurveConfigComponent implements OnInit {
       },
       (err) => {
         this.folders = [];
+      }
+    );
+    this.fixingService.GetAll().subscribe(
+      (res) => {
+        this.fixings = res;
+      },
+      (err) => {
+        this.fixings = [];
       }
     );
   }

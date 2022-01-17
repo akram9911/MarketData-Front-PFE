@@ -85,7 +85,7 @@
                 " - [" +
                 currenciesMap.get(element.CurveTypeConfig.CurrencyOne) +
                 "/" +
-               ( currenciesMap.get(element.CurveTypeConfig.CurrencyTwo) || "") +
+                (currenciesMap.get(element.CurveTypeConfig.CurrencyTwo) || "") +
                 "]" +
                 " - " +
                 tenorsMap.get(element.CurveTypeConfig.Tenor) +
@@ -131,6 +131,14 @@
               (click)="Delete(element)"
             >
               <mat-icon>delete_outline</mat-icon>
+            </button>
+            <button
+              matTooltip="Custom Fixing"
+              mat-icon-button
+              (click)="FixingConfiguration(element)"
+              *ngIf="element.IsBasedOnCustomFixing"
+            >
+              <mat-icon>settings</mat-icon>
             </button>
           </div>
 

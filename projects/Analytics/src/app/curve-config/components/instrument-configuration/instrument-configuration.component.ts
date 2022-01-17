@@ -1,9 +1,14 @@
 import { Component, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { EnumToArrayPipe } from "src/app/core/common";
+import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { AddInstrumentConfigComponent } from "./dialogs/add-instrument-config/add-instrument-config.component";
-import { Instrument, InstrumentConfiguration, InstrumentMap } from "./models/instrument-configuration.model";
+import {
+  Instrument,
+  InstrumentConfiguration,
+  InstrumentMap,
+} from "./models/instrument-configuration.model";
 import { InstrumentConfigurationService } from "./services/instrument-configuration.service";
 
 @Component({
@@ -23,25 +28,31 @@ export class InstrumentConfigurationComponent implements OnInit {
     "IsDefault",
     "Operations",
   ];
-  instruments = InstrumentMap
-
+  instruments = InstrumentMap;
+  isLoadingResults = false;
 
   constructor(
     private instrumentConfigurationService: InstrumentConfigurationService,
-    private dialog: MatDialog
-  ) {}
+    private dialog: MatDialog,
+    private sss: SidebarStateService
+  ) {
+    this.sss.setIsNavDisabled(false);
+  }
 
   ngOnInit(): void {
     this.getAll();
   }
 
   getAll(): void {
+    this.isLoadingResults = true;
     this.instrumentConfigurationService.GetAll().subscribe(
       (res) => {
         this.instrumentConfigurations = res;
+        this.isLoadingResults = false;
       },
       (err) => {
         this.instrumentConfigurations = [];
+        this.isLoadingResults = false;
       }
     );
   }

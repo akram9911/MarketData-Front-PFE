@@ -216,7 +216,7 @@ export class SidebarComponent implements OnInit {
       icon: "settings",
       children: [
         {
-          name: "Curve Configuration",
+          name: "Common Configuration",
           route: "analytics/curve-config",
           icon: "corporate_fare",
           children: [],
@@ -229,6 +229,17 @@ export class SidebarComponent implements OnInit {
         {
           name: "Curve Type Configuration",
           route: "analytics/curve-config/curve-type",
+          icon: "corporate_fare",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.QUANTHUB_PROJECT_NAME,
+          areas: null,
+        },
+        {
+          name: "Insturment Configuration",
+          route: "analytics/curve-config/insturment",
           icon: "corporate_fare",
           children: [],
           active: true,

@@ -43,14 +43,15 @@ import { CashJobsComponent } from "./cash/cash-jobs/cash-jobs.component";
 import { DetailsComponent as CashJobDetails } from "./cash/cash-jobs/dialogs/details/details.component";
 import { HistoryComponent as CashJobHistory } from "./cash/cash-jobs/dialogs/history/history.component";
 import { RescheduleComponent as CashJobReschedule } from "./cash/cash-jobs/dialogs/reschedule/reschedule.component";
-import { CurveConfigComponent } from './curve-config/curve-config.component';
-import { InstrumentConfigurationComponent } from './curve-config/components/instrument-configuration/instrument-configuration.component';
-import { UpdateCommonComponent } from './curve-config/dialogs/update-common/update-common.component';
-import { AddInstrumentConfigComponent } from './curve-config/components/instrument-configuration/dialogs/add-instrument-config/add-instrument-config.component';
-import { CurveTypeConfigComponent } from './curve-config/components/curve-type-config/curve-type-config.component';
-import { UpdateCurveTypeConfigComponent } from './curve-config/components/curve-type-config/dialogs/update-curve-type-config/update-curve-type-config.component';
-import { SwapCurveTypeComponent } from './curve-config/components/swap-curve-type/swap-curve-type.component';
-import { UpdateSwapCurveComponent } from './curve-config/components/swap-curve-type/dialogs/update-swap-curve/update-swap-curve.component';
+import { CurveConfigComponent } from "./curve-config/curve-config.component";
+import { InstrumentConfigurationComponent } from "./curve-config/components/instrument-configuration/instrument-configuration.component";
+import { UpdateCommonComponent } from "./curve-config/dialogs/update-common/update-common.component";
+import { AddInstrumentConfigComponent } from "./curve-config/components/instrument-configuration/dialogs/add-instrument-config/add-instrument-config.component";
+import { CurveTypeConfigComponent } from "./curve-config/components/curve-type-config/curve-type-config.component";
+import { UpdateCurveTypeConfigComponent } from "./curve-config/components/curve-type-config/dialogs/update-curve-type-config/update-curve-type-config.component";
+import { SwapCurveTypeComponent } from "./curve-config/components/swap-curve-type/swap-curve-type.component";
+import { UpdateSwapCurveComponent } from "./curve-config/components/swap-curve-type/dialogs/update-swap-curve/update-swap-curve.component";
+import { FixingConfigComponent } from './curve-config/components/swap-curve-type/dialogs/fixing-config/fixing-config.component';
 
 @NgModule({
   declarations: [
@@ -93,7 +94,8 @@ import { UpdateSwapCurveComponent } from './curve-config/components/swap-curve-t
     CurveTypeConfigComponent,
     UpdateCurveTypeConfigComponent,
     SwapCurveTypeComponent,
-    UpdateSwapCurveComponent
+    UpdateSwapCurveComponent,
+    FixingConfigComponent,
   ],
   imports: [
     BrowserModule,

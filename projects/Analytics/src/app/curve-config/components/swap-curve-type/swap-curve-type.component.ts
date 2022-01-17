@@ -7,7 +7,10 @@ import { ActivatedRoute } from "@angular/router";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
-import { NOTIFICATION_ADDED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import {
+  NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_EDITED_ELEMENT,
+} from "src/app/core/ui/helpers/notification-messages";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import {
   CurveConfigCountryMap,
@@ -16,6 +19,7 @@ import {
   CurveMap,
   CurveTypeMap,
 } from "../../common/enums";
+import { FixingConfigComponent } from "./dialogs/fixing-config/fixing-config.component";
 import { UpdateSwapCurveComponent } from "./dialogs/update-swap-curve/update-swap-curve.component";
 import { SwapCurveTypeService } from "./services/swap-curve-type.service";
 
@@ -86,6 +90,25 @@ export class SwapCurveTypeComponent extends PswCRUDComponent {
       (result) => {
         if (result.status == DialogResponseStatus.Success) {
           this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+          this.getAll();
+        }
+        if (result.status == DialogResponseStatus.Error) {
+          // this.ShowNotification(result.message)
+        }
+      },
+      "60%"
+    );
+  }
+
+  FixingConfiguration(element) {
+    super.Dialog(
+      {
+        element,
+      },
+      FixingConfigComponent,
+      (result) => {
+        if (result.status == DialogResponseStatus.Success) {
+          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {

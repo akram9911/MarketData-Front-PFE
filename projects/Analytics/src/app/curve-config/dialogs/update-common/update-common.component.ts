@@ -7,6 +7,7 @@ import {
 import { ConfigService } from "../../services/config.service";
 import { CurveConfigFolderService } from "../../services/curve-config-folder.service";
 import { DeskService } from "../../services/desk.service";
+import { FixingService } from "../../services/fixing.service";
 
 @Component({
   selector: "app-update-common",
@@ -21,7 +22,8 @@ export class UpdateCommonComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private deskService: DeskService,
     private configService: ConfigService,
-    private folderService: CurveConfigFolderService
+    private folderService: CurveConfigFolderService,
+    private fixingService: FixingService
   ) {}
 
   ngOnInit(): void {
@@ -30,42 +32,38 @@ export class UpdateCommonComponent implements OnInit {
 
   submit(): void {
     let obs;
-    if (this.data.type === "Desk") {
-      if (this.data.update) {
-        obs = this.deskService.Edit({ Name: this.name }, this.data.element.ID);
-      } else {
-        obs = this.deskService.Add({ Name: this.name });
-      }
-    } else if (this.data.type == "Configuration") {
-      if (this.data.update) {
-        obs = this.configService.Edit(
-          { Name: this.name },
-          this.data.element.ID
-        );
-      } else {
-        obs = this.configService.Add({ Name: this.name });
-      }
-    } else if (this.data.type == "Folder") {
-      if (this.data.update) {
-        obs = this.folderService.Edit(
-          { Name: this.name },
-          this.data.element.ID
-        );
-      } else {
-        obs = this.folderService.Add({ Name: this.name });
-      }
+    let service;
+    switch (this.data.type) {
+      case "Desk":
+        service = this.deskService;
+        break;
+      case "Folder":
+        service = this.folderService;
+        break;
+      case "Configuration":
+        service = this.configService;
+        break;
+      case "Fixing":
+        service = this.fixingService;
+        break;
     }
-
-    obs.subscribe(
-      (res) => {
-        this.dialogRef.close({
-          status: DialogResponseStatus.Success,
-        } as DialogResponse);
-      },
-      (err) => {
-        this.errors = err;
+    if (service) {
+      if (this.data.update) {
+        obs = service.Edit({ Name: this.name }, this.data.element.ID);
+      } else {
+        obs = service.Add({ Name: this.name });
       }
-    );
+      obs.subscribe(
+        (res) => {
+          this.dialogRef.close({
+            status: DialogResponseStatus.Success,
+          } as DialogResponse);
+        },
+        (err) => {
+          this.errors = err;
+        }
+      );
+    }
   }
 
   onNoClick(): void {

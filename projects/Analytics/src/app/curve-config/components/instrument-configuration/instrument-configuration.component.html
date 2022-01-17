@@ -1,90 +1,112 @@
-<div class="container-fluid">
-  <div class="row">
-    <div class="col">
-      <button
-        mat-raised-button
-        (click)="UpdateInstrumentConfiguration()"
-        style="float: right"
-      >
-        <mat-icon>add</mat-icon> Add Instrument Configuration
-      </button>
-      <table
-        mat-table
-        [dataSource]="instrumentConfigurations"
-        class="ptf_table_hover"
-      >
-        <ng-container matColumnDef="ID">
-          <th mat-header-cell *matHeaderCellDef>#</th>
-          <td mat-cell *matCellDef="let element">
-            {{ element.ID }}
-          </td>
-        </ng-container>
-        <ng-container matColumnDef="Name">
-          <th mat-header-cell *matHeaderCellDef>Name</th>
-          <td mat-cell *matCellDef="let element">
-            {{ element.Name }}
-          </td>
-        </ng-container>
-        <ng-container matColumnDef="Desk">
-          <th mat-header-cell *matHeaderCellDef>Desk</th>
-          <td mat-cell *matCellDef="let element">
-            {{ element.Desk.Name }}
-          </td>
-        </ng-container>
-        <ng-container matColumnDef="Instrument">
-          <th mat-header-cell *matHeaderCellDef>Instrument</th>
-          <td mat-cell *matCellDef="let element">
-            <mat-chip-list>
-              <mat-chip>{{ instruments.get(element.Instrument) }}</mat-chip>
-            </mat-chip-list>
-          </td>
-        </ng-container>
-        <ng-container matColumnDef="Folder">
-          <th mat-header-cell *matHeaderCellDef>Folder</th>
-          <td mat-cell *matCellDef="let element">
-            {{ element.Folder.Name }}
-          </td>
-        </ng-container>
-        <ng-container matColumnDef="ConfigurationID">
-          <th mat-header-cell *matHeaderCellDef>ConfigurationID</th>
-          <td mat-cell *matCellDef="let element">
-            {{ element.Config.Name }}
-          </td>
-        </ng-container>
-        <ng-container matColumnDef="IsDefault">
-          <th mat-header-cell *matHeaderCellDef>IsDefault</th>
-          <td mat-cell *matCellDef="let element">
-            <mat-icon *ngIf="element.IsDefault">done</mat-icon>
-            <mat-icon *ngIf="!element.IsDefault">clear</mat-icon>
-          </td>
-        </ng-container>
-        <ng-container matColumnDef="Operations">
-          <th mat-header-cell *matHeaderCellDef>#</th>
-          <td mat-cell *matCellDef="let element">
-            <button
-              matTooltip="Update"
-              mat-icon-button
-              (click)="UpdateInstrumentConfiguration(element, true)"
-            >
-              <mat-icon>border_color</mat-icon>
-            </button>
-            <button
-              matTooltip="Delete"
-              mat-icon-button
-              (click)="Delete(element)"
-            >
-              <mat-icon>delete_outline</mat-icon>
-            </button>
-          </td>
-        </ng-container>
-        <tr mat-header-row *matHeaderRowDef="displayColumns; sticky: true"></tr>
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>Insturment Configuration</h3>
+    <span class="spacer"></span>
+    &nbsp;
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <div class="actions-banner">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Filter"
+      (click)="UpdateInstrumentConfiguration()"
+    >
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
 
-        <tr
-          mat-row
-          *matRowDef="let element; let row; columns: displayColumns"
-          class="hover-element-row"
-        ></tr>
-      </table>
+  <div class="mat-elevation-z8 table-area">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col">
+          <table
+            mat-table
+            [dataSource]="instrumentConfigurations"
+            class="ptf_table_hover"
+          >
+            <ng-container matColumnDef="ID">
+              <th mat-header-cell *matHeaderCellDef>#</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.ID }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="Name">
+              <th mat-header-cell *matHeaderCellDef>Name</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.Name }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="Desk">
+              <th mat-header-cell *matHeaderCellDef>Desk</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.Desk.Name }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="Instrument">
+              <th mat-header-cell *matHeaderCellDef>Instrument</th>
+              <td mat-cell *matCellDef="let element">
+                <mat-chip-list>
+                  <mat-chip>{{ instruments.get(element.Instrument) }}</mat-chip>
+                </mat-chip-list>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="Folder">
+              <th mat-header-cell *matHeaderCellDef>Folder</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.Folder.Name }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="ConfigurationID">
+              <th mat-header-cell *matHeaderCellDef>ConfigurationID</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.Config.Name }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="IsDefault">
+              <th mat-header-cell *matHeaderCellDef>IsDefault</th>
+              <td mat-cell *matCellDef="let element">
+                <mat-icon *ngIf="element.IsDefault">done</mat-icon>
+                <mat-icon *ngIf="!element.IsDefault">clear</mat-icon>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="Operations">
+              <th mat-header-cell *matHeaderCellDef>#</th>
+              <td mat-cell *matCellDef="let element">
+                <button
+                  matTooltip="Update"
+                  mat-icon-button
+                  (click)="UpdateInstrumentConfiguration(element, true)"
+                >
+                  <mat-icon>border_color</mat-icon>
+                </button>
+                <button
+                  matTooltip="Delete"
+                  mat-icon-button
+                  (click)="Delete(element)"
+                >
+                  <mat-icon>delete_outline</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+            <tr
+              mat-header-row
+              *matHeaderRowDef="displayColumns; sticky: true"
+            ></tr>
+
+            <tr
+              mat-row
+              *matRowDef="let element; let row; columns: displayColumns"
+              class="hover-element-row"
+            ></tr>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
 </div>

@@ -20,6 +20,12 @@ export class CurveConfigFolder {
   CreatedOn : Date;
   Name: string;
 }
+export class Fixing {
+  ID: number;
+  RowVersion : number;
+  CreatedOn : Date;
+  Name: string;
+}
 
 
 export class CurveTypeConfiguration {
