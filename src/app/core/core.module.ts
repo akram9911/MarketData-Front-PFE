@@ -32,6 +32,7 @@ import { AuditComponent } from "./ui/components/crud/audit/audit.component";
 import { ApexModule } from "../modules/apex/apex.module";
 import { NotFoundComponent } from "./errors/pages/not-found/not-found.component";
 import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.component';
+import { DisableControlDirective } from './directives/disable-control.directive';
 
 
 /**
@@ -63,6 +64,7 @@ import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.
     TechnicalErrorComponent,
     AuditComponent,
     PswUploadComponent,
+    DisableControlDirective,
   ],
   imports: [
     BrowserModule,
@@ -100,6 +102,7 @@ import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.
 
     // Directives
     DndDirective,
+    DisableControlDirective
   ],
   providers: [SidebarStateService],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

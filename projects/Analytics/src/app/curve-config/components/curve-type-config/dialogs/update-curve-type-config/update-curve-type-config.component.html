@@ -1,7 +1,11 @@
 <h1 mat-dialog-title>Curve Type Configuration</h1>
 
 <div class="container-fluid" mat-dialog-content>
-  <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="updateForm">
+  <form
+    class="mat-dialog-content"
+    (ngSubmit)="submit()"
+    [formGroup]="updateForm"
+  >
     <div class="row">
       <div class="col">
         <mat-form-field color="primary" appearance="outline">
@@ -63,7 +67,7 @@
       <div class="col">
         <mat-form-field color="primary" appearance="outline">
           <mat-label>Country</mat-label>
-          <mat-select formControlName="Country">
+          <mat-select formControlName="Country" [readonly]="checkCurveType()">
             <mat-option
               *ngFor="let item of countries | enumToArray"
               [value]="item.index"
@@ -76,7 +80,13 @@
       <div class="col">
         <mat-form-field color="primary" appearance="outline">
           <mat-label>Issuer</mat-label>
-          <input matInput formControlName="Issuer" placeholder="Issuer" />
+          <input
+            matInput
+            type="text"
+            formControlName="Issuer"
+            placeholder="Issuer"
+            [readonly]="checkCurveType()"
+          />
         </mat-form-field>
       </div>
     </div>

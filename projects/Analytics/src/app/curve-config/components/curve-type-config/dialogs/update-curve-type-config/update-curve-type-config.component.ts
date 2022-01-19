@@ -43,12 +43,22 @@ export class UpdateCurveTypeConfigComponent implements OnInit {
       CurrencyOne: [this.data.element?.CurrencyOne],
       CurrencyTwo: [this.data.element?.CurrencyTwo],
       Tenor: [this.data.element?.Tenor],
-      Issuer: [this.data.element?.Issuer],
+      Issuer: [ this.data.element?.Issuer ],
       Country: [this.data.element?.Country],
     });
   }
 
+  checkCurveType() {
+    return [
+      CurveType.BOND,
+      CurveType.BAMCurveZC,
+      CurveType.BAMCurveTenors,
+    ].includes(this.updateForm.value.CurveType);
+  }
+
   submit(): void {
+    //TODO ; hide country and issuer in case of (bond , zc, tenor)
+    //filter curve types by currency or (no currency )
     let obs: Observable<CurveTypeConfig>;
     if (this.data.update) {
       obs = this.curveTypeConfigService.Update(

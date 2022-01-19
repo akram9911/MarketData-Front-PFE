@@ -185,16 +185,16 @@ export const CurveMap = new Map<number, string>([
 export enum CurveType {
   BOND = 1,
   Swap,
-  ZC,
-  BamTenor,
+  BAMCurveZC,
+  BAMCurveTenors,
   FundingCurve,
 }
 
 export const CurveTypeMap = new Map<number, string>([
   [CurveType.BOND, "BOND"],
   [CurveType.Swap, "Swap"],
-  [CurveType.ZC, "ZC"],
-  [CurveType.BamTenor, "BamTenor"],
+  [CurveType.BAMCurveZC, "BAMCurveZC"],
+  [CurveType.BAMCurveTenors, "BAMCurveTenors"],
   [CurveType.FundingCurve, "FundingCurve"],
 ]);
 
@@ -217,6 +217,7 @@ export enum CurveConfigCurrency {
   LYD,
   MRO,
   EGP,
+  ALL_CURRENCIES = 9999
 }
 
 export const CurveConfigCurrencyMap = new Map<number, string>([
@@ -238,6 +239,7 @@ export const CurveConfigCurrencyMap = new Map<number, string>([
   [CurveConfigCurrency.LYD, "LYD"],
   [CurveConfigCurrency.MRO, "MRO"],
   [CurveConfigCurrency.EGP, "EGP"],
+  [CurveConfigCurrency.ALL_CURRENCIES, "ALL_CURRENCIES"],
 ]);
 
 export enum CurveConfigCountry {
