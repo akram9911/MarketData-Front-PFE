@@ -139,7 +139,6 @@ export class UpdateBondCurveComponent implements OnInit {
 
     obs.subscribe(
       (res) => {
-        console.log(res)
         this.bondctService.UpdateFixings(this.data.element?.ID || res.ID, bondFixingIds).subscribe(
           (fixingRes) => {
             this.dialogRef.close({

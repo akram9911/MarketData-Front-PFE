@@ -39,4 +39,11 @@ export class SwapCurveTypeService extends ApiService<SwapCurveType> {
   public Delete(id: number): Observable<any> {
     return this.delete(Routes.api_swap_curve_type_config_prefix + id);
   }
+
+  public UpdateFixings(id: number, swapFixingIds): Observable<any> {
+    return this.put(
+      `${Routes.api_swap_curve_type_config_prefix}?id=${id}`,
+      swapFixingIds
+    );
+  }
 }

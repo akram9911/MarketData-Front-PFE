@@ -19,7 +19,7 @@ import {
   CurveMap,
   CurveTypeMap,
 } from "../../common/enums";
-import { FixingConfigComponent } from "./dialogs/fixing-config/fixing-config.component";
+import { SwapFixingComponent } from "./dialogs/swap-fixing/swap-fixing.component";
 import { UpdateSwapCurveComponent } from "./dialogs/update-swap-curve/update-swap-curve.component";
 import { SwapCurveTypeService } from "./services/swap-curve-type.service";
 
@@ -34,10 +34,6 @@ export class SwapCurveTypeComponent extends PswCRUDComponent {
   curveTypes = [];
   insturmentConfigs = [];
 
-  curveTypeMap = CurveTypeMap;
-  countriesMap = CurveConfigCountryMap;
-  currenciesMap = CurveConfigCurrencyMap;
-  tenorsMap = CurveConfigTenorMap;
   constructor(
     private swapctService: SwapCurveTypeService,
     private dialog: MatDialog,
@@ -100,12 +96,10 @@ export class SwapCurveTypeComponent extends PswCRUDComponent {
     );
   }
 
-  FixingConfiguration(element) {
+  FixingConfiguration() {
     super.Dialog(
-      {
-        element,
-      },
-      FixingConfigComponent,
+      {},
+      SwapFixingComponent,
       (result) => {
         if (result.status == DialogResponseStatus.Success) {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);

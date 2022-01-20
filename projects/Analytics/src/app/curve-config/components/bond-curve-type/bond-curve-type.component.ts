@@ -19,7 +19,7 @@ import {
   CurveMap,
   CurveTypeMap,
 } from "../../common/enums";
-import { FixingConfigComponent } from "../swap-curve-type/dialogs/fixing-config/fixing-config.component";
+import { FixingConfigComponent } from "../swap-curve-type/dialogs/swap-fixing/swap-fixing.component";
 import { BondFixingComponent } from "./dialogs/bond-fixing/bond-fixing.component";
 import { UpdateBondCurveComponent } from "./dialogs/update-bond-curve/update-bond-curve.component";
 import { BondCurveTypeService } from "./services/bond-curve-type.service";

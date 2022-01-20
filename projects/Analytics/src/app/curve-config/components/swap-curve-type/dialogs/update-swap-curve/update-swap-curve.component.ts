@@ -25,6 +25,7 @@ import {
 import { InstrumentConfigurationService } from "../../../instrument-configuration/services/instrument-configuration.service";
 import { SwapCurveType } from "../../models/swap-curve-type.model";
 import { SwapCurveTypeService } from "../../services/swap-curve-type.service";
+import { SwapFixingService } from "../../services/swap-fixing.service";
 
 @Component({
   selector: "app-update-swap-curve",
@@ -43,6 +44,7 @@ export class UpdateSwapCurveComponent implements OnInit {
 
   curveTypes = [];
   instrumentConfigs = [];
+  swapFixings = [];
   errors;
 
   constructor(
@@ -51,7 +53,8 @@ export class UpdateSwapCurveComponent implements OnInit {
     private fb: FormBuilder,
     private swapCurveService: SwapCurveTypeService,
     private instrumentConfigService: InstrumentConfigurationService,
-    private curveTypeService: CurveTypeConfigService
+    private curveTypeService: CurveTypeConfigService,
+    private swapFixingService: SwapFixingService
   ) {}
 
   ngOnInit(): void {
@@ -64,7 +67,10 @@ export class UpdateSwapCurveComponent implements OnInit {
       Curve: [this.data.element?.Curve, [ServerValidation]],
       Currency: [this.data.element?.Currency, [ServerValidation]],
       CurveTypeConfigID: [
-        this.data.element?.CurveTypeConfigID,
+        {
+          value: this.data.element?.CurveTypeConfigID,
+          disabled: this.data.element?.IsBasedOnCustomFixing,
+        },
         [ServerValidation],
       ],
       InstrumentConfigID: [
@@ -75,6 +81,23 @@ export class UpdateSwapCurveComponent implements OnInit {
         this.data.element?.IsBasedOnCustomFixing || false,
         [ServerValidation],
       ],
+      SwapFixingConfigs: [
+        {
+          value: this.data.element?.SwapFixingConfigs.map((x) => x.ID),
+          disabled: !this.data.element?.IsBasedOnCustomFixing,
+        },
+      ],
+    });
+
+    //watch isbasedoncustomfixing to disable and enable proper inputs
+    this.updateForm.get("IsBasedOnCustomFixing").valueChanges.subscribe((v) => {
+      if (v) {
+        this.updateForm.get("CurveTypeConfigID").disable();
+        this.updateForm.get("SwapFixingConfigs").enable();
+      } else {
+        this.updateForm.get("CurveTypeConfigID").enable();
+        this.updateForm.get("SwapFixingConfigs").disable();
+      }
     });
   }
 
@@ -94,6 +117,15 @@ export class UpdateSwapCurveComponent implements OnInit {
       },
       (err) => (this.curveTypes = [])
     );
+
+    this.swapFixingService.GetAll().subscribe(
+      (res) => {
+        this.swapFixings = res;
+      },
+      (err) => {
+        this.swapFixings = [];
+      }
+    );
   }
 
   submit(): void {
@@ -107,11 +139,24 @@ export class UpdateSwapCurveComponent implements OnInit {
       obs = this.swapCurveService.Add(this.updateForm.value);
     }
 
+    const swapFixingIds = this.updateForm.value.IsBasedOnCustomFixing
+      ? this.updateForm.value.SwapFixingConfigs
+      : [];
+
     obs.subscribe(
       (res) => {
-        this.dialogRef.close({
-          status: DialogResponseStatus.Success,
-        });
+        this.swapCurveService
+          .UpdateFixings(this.data.element?.ID || res.ID, swapFixingIds)
+          .subscribe(
+            (fixingRes) => {
+              this.dialogRef.close({
+                status: DialogResponseStatus.Success,
+              });
+            },
+            (err) => {
+              this.errors = err;
+            }
+          );
       },
       (err) => {
         this.errors = err;
