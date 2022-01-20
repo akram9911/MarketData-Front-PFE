@@ -19,6 +19,9 @@
       <mat-icon>search</mat-icon>
     </button>
     &nbsp;
+    <button mat-fab class="add-button" matTooltip="Bond Fixing" (click)="BondFixing()">
+      <mat-icon>settings</mat-icon></button
+    >&nbsp;
     <button mat-fab class="add-button" matTooltip="Add" (click)="Update()">
       <mat-icon>add</mat-icon>
     </button>
@@ -51,7 +54,7 @@
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
           <div>
-            {{ curves.get(element?.Curve) || "-" }}
+            {{ element?.Curve || "-" }}
           </div>
         </mat-cell>
       </ng-container>
@@ -64,11 +67,11 @@
             <mat-chip>
               <div
                 class="currency-flag currency-flag-{{
-                  currencies.get(element?.Currency) | lowercase
+                  element?.Currency | lowercase
                 }}"
               ></div>
               &nbsp;&nbsp;
-              {{ currencies.get(element?.Currency) }}
+              {{ element?.Currency }}
             </mat-chip>
           </mat-chip-list>
         </mat-cell>
@@ -81,16 +84,11 @@
         <mat-cell mat-cell *matCellDef="let element">
           <mat-chip-list *ngIf="element.CurveTypeConfig">
             <mat-chip>{{
-              curveTypeMap.get(element.CurveTypeConfig.CurveType) +
-                " - [" +
-                currencies.get(element.CurveTypeConfig.CurrencyOne) +
-                "/" +
-                (currencies.get(element.CurveTypeConfig.CurrencyTwo) || "") +
-                "]" +
-                " - " +
-                tenorsMap.get(element.CurveTypeConfig.Tenor) +
-                " - " +
-                element.CurveTypeConfig.Issuer
+              element.CurveTypeConfig.CurveType +
+                "_" +
+                element.CurveTypeConfig.CurrencyOne +
+                element.CurveTypeConfig.Tenor ||
+                "" + "_" + element.CurveTypeConfig?.Issuer
             }}</mat-chip>
           </mat-chip-list>
         </mat-cell>
@@ -148,14 +146,6 @@
               (click)="Delete(element)"
             >
               <mat-icon>delete_outline</mat-icon>
-            </button>
-            <button
-              matTooltip="Custom Fixing"
-              mat-icon-button
-              (click)="FixingConfiguration(element)"
-              *ngIf="element.IsBasedOnCustomFixing"
-            >
-              <mat-icon>settings</mat-icon>
             </button>
           </div>
 

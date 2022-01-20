@@ -9,7 +9,7 @@ export class InstrumentConfiguration {
   Name: string;
   FolderID: number;
   DeskID: number;
-  Instrument: Instrument;
+  Instrument: string;
   ConfigID: number;
   IsDefault: boolean;
   Config: Configuration;
@@ -25,6 +25,6 @@ export enum Instrument {
 }
 
 export const InstrumentMap = new Map<number, string>([
-  [Instrument.SwapDeal , "SwapDeal"],
-  [Instrument.BondDeal , "BondDeal"],
-])
+  [Instrument.SwapDeal, "SwapDeal"],
+  [Instrument.BondDeal, "BondDeal"],
+]);

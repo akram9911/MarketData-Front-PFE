@@ -8,6 +8,12 @@ const api_curve_type_config_prefix = "/CurveTypeConfigs/";
 const api_swap_curve_type_config_prefix = "/SwapCurveTypes/";
 const api_bond_curve_type_config_prefix = "/BondCurveTypes/";
 
+
+
+const api_bond_fixing_config_prefix = "/BondFixingConfigs/";
+
+
+
 export default {
   api_instrument_configuration_prefix,
   api_desks_prefix,
@@ -17,4 +23,5 @@ export default {
   api_swap_curve_type_config_prefix,
   api_fixing_prefix,
   api_bond_curve_type_config_prefix,
+  api_bond_fixing_config_prefix
 };

@@ -64,10 +64,10 @@
           </mat-select>
         </mat-form-field>
       </div>
-      <div class="col">
+      <div class="col" *ngIf="checkCurveType()">
         <mat-form-field color="primary" appearance="outline">
           <mat-label>Country</mat-label>
-          <mat-select formControlName="Country" [readonly]="checkCurveType()">
+          <mat-select formControlName="Country" >
             <mat-option
               *ngFor="let item of countries | enumToArray"
               [value]="item.index"
@@ -77,7 +77,7 @@
           </mat-select>
         </mat-form-field>
       </div>
-      <div class="col">
+      <div class="col"  *ngIf="checkCurveType()">
         <mat-form-field color="primary" appearance="outline">
           <mat-label>Issuer</mat-label>
           <input
@@ -85,7 +85,6 @@
             type="text"
             formControlName="Issuer"
             placeholder="Issuer"
-            [readonly]="checkCurveType()"
           />
         </mat-form-field>
       </div>

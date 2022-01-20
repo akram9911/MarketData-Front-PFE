@@ -20,6 +20,7 @@ import {
   CurveTypeMap,
 } from "../../common/enums";
 import { FixingConfigComponent } from "../swap-curve-type/dialogs/fixing-config/fixing-config.component";
+import { BondFixingComponent } from "./dialogs/bond-fixing/bond-fixing.component";
 import { UpdateBondCurveComponent } from "./dialogs/update-bond-curve/update-bond-curve.component";
 import { BondCurveTypeService } from "./services/bond-curve-type.service";
 
@@ -52,7 +53,6 @@ export class BondCurveTypeComponent extends PswCRUDComponent {
       "Currency",
       "CurveTypeConfig",
       "InsturmentConfig",
-      "IsBasedOnCustomFixing",
       "IsBasedOnCustomFixing",
       "IsBDT",
       "Indexation",
@@ -98,16 +98,14 @@ export class BondCurveTypeComponent extends PswCRUDComponent {
           // this.ShowNotification(result.message)
         }
       },
-      "60%"
+      "80%"
     );
   }
 
-  FixingConfiguration(element) {
+  BondFixing() {
     super.Dialog(
-      {
-        element,
-      },
-      FixingConfigComponent,
+      {},
+      BondFixingComponent,
       (result) => {
         if (result.status == DialogResponseStatus.Success) {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);

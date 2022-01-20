@@ -18,7 +18,10 @@ import {
 } from "../../../../common/enums";
 import { CurveTypeConfig } from "../../../curve-type-config/models/curve-type-config.model";
 import { CurveTypeConfigService } from "../../../curve-type-config/services/curve-type-config.service";
-import { Instrument } from "../../../instrument-configuration/models/instrument-configuration.model";
+import {
+  Instrument,
+  InstrumentMap,
+} from "../../../instrument-configuration/models/instrument-configuration.model";
 import { InstrumentConfigurationService } from "../../../instrument-configuration/services/instrument-configuration.service";
 import { SwapCurveType } from "../../models/swap-curve-type.model";
 import { SwapCurveTypeService } from "../../services/swap-curve-type.service";
@@ -79,7 +82,7 @@ export class UpdateSwapCurveComponent implements OnInit {
     this.instrumentConfigService.GetAll().subscribe(
       (res) => {
         this.instrumentConfigs = res.filter(
-          (x) => x.Instrument === Instrument.SwapDeal
+          (x) => x.Instrument === InstrumentMap.get(Instrument.SwapDeal)
         );
       },
       (err) => (this.instrumentConfigs = [])
@@ -120,8 +123,8 @@ export class UpdateSwapCurveComponent implements OnInit {
   matchErrorsWithFormControls() {
     Object.keys(this.errors).map((key) => {
       this.updateForm.controls[key].setErrors({
-        ServerValidation : true
-      })
+        ServerValidation: true,
+      });
     });
   }
 

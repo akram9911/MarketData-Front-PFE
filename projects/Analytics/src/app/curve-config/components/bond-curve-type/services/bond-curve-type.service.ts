@@ -1,15 +1,15 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { BondCurveType } from '../models/bond-curve-type.model';
-import Routes from '../../../common/routes'
-import * as CommonRoutes from "src/app/core/common/routes"
-import { DatePipe } from '@angular/common';
-import { Observable } from 'rxjs';
-import { ApiService } from 'src/app/core/services/api.service';
-import { EnvService } from 'src/app/core/services/settings/env.service';
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { BondCurveType } from "../models/bond-curve-type.model";
+import Routes from "../../../common/routes";
+import * as CommonRoutes from "src/app/core/common/routes";
+import { DatePipe } from "@angular/common";
+import { Observable } from "rxjs";
+import { ApiService } from "src/app/core/services/api.service";
+import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class BondCurveTypeService extends ApiService<BondCurveType> {
   constructor(
@@ -35,6 +35,12 @@ export class BondCurveTypeService extends ApiService<BondCurveType> {
 
   public Update(id: number, model: BondCurveType): Observable<any> {
     return this.put(Routes.api_bond_curve_type_config_prefix + id, model);
+  }
+  public UpdateFixings(id: number, bondFixingIds): Observable<any> {
+    return this.put(
+      `${Routes.api_bond_curve_type_config_prefix}?id=${id}`,
+      bondFixingIds
+    );
   }
 
   public Delete(id: number): Observable<any> {

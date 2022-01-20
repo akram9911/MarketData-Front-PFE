@@ -13,10 +13,11 @@ import {
   CurveTypeMap,
 } from "../../../../common/enums";
 import { CurveTypeConfigService } from "../../../curve-type-config/services/curve-type-config.service";
-import { Instrument } from "../../../instrument-configuration/models/instrument-configuration.model";
+import { Instrument, InstrumentMap } from "../../../instrument-configuration/models/instrument-configuration.model";
 import { InstrumentConfigurationService } from "../../../instrument-configuration/services/instrument-configuration.service";
 import { BondCurveType } from "../../models/bond-curve-type.model";
 import { BondCurveTypeService } from "../../services/bond-curve-type.service";
+import { BondFixingService } from "../../services/bond-fixing.service";
 
 @Component({
   selector: "app-update-bond-curve",
@@ -37,13 +38,15 @@ export class UpdateBondCurveComponent implements OnInit {
   instrumentConfigs = [];
   errors;
 
+  bondFixings = [];
   constructor(
     public dialogRef: MatDialogRef<UpdateBondCurveComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
     private bondctService: BondCurveTypeService,
     private instrumentConfigService: InstrumentConfigurationService,
-    private curveTypeService: CurveTypeConfigService
+    private curveTypeService: CurveTypeConfigService,
+    private bondFixingService: BondFixingService
   ) {}
 
   ngOnInit(): void {
@@ -56,7 +59,10 @@ export class UpdateBondCurveComponent implements OnInit {
       Curve: [this.data.element?.Curve, [ServerValidation]],
       Currency: [this.data.element?.Currency, [ServerValidation]],
       CurveTypeConfigID: [
-        this.data.element?.CurveTypeConfigID,
+        {
+          value: this.data.element?.CurveTypeConfigID,
+          disabled: this.data.element?.IsBasedOnCustomFixing,
+        },
         [ServerValidation],
       ],
       InstrumentConfigID: [
@@ -69,6 +75,23 @@ export class UpdateBondCurveComponent implements OnInit {
       ],
       IsBDT: [this.data.element?.IsBDT || false, [ServerValidation]],
       Indexation: [this.data.element?.Indexation || false, [ServerValidation]],
+      BondFixingConfigs: [
+        {
+          value: this.data.element?.BondFixingConfigs.map((x) => x.ID),
+          disabled: !this.data.element?.IsBasedOnCustomFixing,
+        },
+      ],
+    });
+
+    //watch isbasedoncustomfixing to disable and enable proper inputs
+    this.updateForm.get("IsBasedOnCustomFixing").valueChanges.subscribe((v) => {
+      if (v) {
+        this.updateForm.get("CurveTypeConfigID").disable();
+        this.updateForm.get("BondFixingConfigs").enable();
+      } else {
+        this.updateForm.get("CurveTypeConfigID").enable();
+        this.updateForm.get("BondFixingConfigs").disable();
+      }
     });
   }
 
@@ -76,7 +99,7 @@ export class UpdateBondCurveComponent implements OnInit {
     this.instrumentConfigService.GetAll().subscribe(
       (res) => {
         this.instrumentConfigs = res.filter(
-          (x) => x.Instrument === Instrument.BondDeal
+          (x) => x.Instrument === InstrumentMap.get(Instrument.BondDeal)
         );
       },
       (err) => (this.instrumentConfigs = [])
@@ -87,6 +110,15 @@ export class UpdateBondCurveComponent implements OnInit {
         this.curveTypes = res;
       },
       (err) => (this.curveTypes = [])
+    );
+
+    this.bondFixingService.GetAll().subscribe(
+      (res) => {
+        this.bondFixings = res;
+      },
+      (err) => {
+        this.bondFixings = [];
+      }
     );
   }
 
@@ -101,11 +133,23 @@ export class UpdateBondCurveComponent implements OnInit {
       obs = this.bondctService.Add(this.updateForm.value);
     }
 
+    const bondFixingIds = this.updateForm.value.IsBasedOnCustomFixing
+      ? this.updateForm.value.BondFixingConfigs
+      : [];
+
     obs.subscribe(
       (res) => {
-        this.dialogRef.close({
-          status: DialogResponseStatus.Success,
-        });
+        console.log(res)
+        this.bondctService.UpdateFixings(this.data.element?.ID || res.ID, bondFixingIds).subscribe(
+          (fixingRes) => {
+            this.dialogRef.close({
+              status: DialogResponseStatus.Success,
+            });
+          },
+          (err) => {
+            this.errors = err;
+          }
+        );
       },
       (err) => {
         this.errors = err;
