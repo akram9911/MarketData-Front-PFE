@@ -30,9 +30,7 @@
           matInput
           placeholder="Search"
           type="text"
-          (keyup)="applyFilter($event.target.value)"
-        />
-        <mat-icon matSuffix>search</mat-icon>
+        />        <mat-icon matSuffix>search</mat-icon>
       </mat-form-field>
     </mat-expansion-panel>
   </mat-accordion>
@@ -51,7 +49,7 @@
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
           <div>
-            {{ curveTypes.get(element?.CurveType) || "-" }}
+            {{ element?.CurveType || "-" }}
           </div>
         </mat-cell>
       </ng-container>
@@ -64,11 +62,11 @@
             <mat-chip>
               <div
                 class="currency-flag currency-flag-{{
-                  currencies.get(element?.CurrencyOne) | lowercase
+                  element?.CurrencyOne | lowercase
                 }}"
               ></div>
               &nbsp;&nbsp;
-              {{ currencies.get(element?.CurrencyOne) }}
+              {{ element?.CurrencyOne }}
             </mat-chip>
           </mat-chip-list>
         </mat-cell>
@@ -82,11 +80,11 @@
             <mat-chip>
               <div
                 class="currency-flag currency-flag-{{
-                  currencies.get(element?.CurrencyTwo) | lowercase
+                  element?.CurrencyTwo | lowercase
                 }}"
               ></div>
               &nbsp;&nbsp;
-              {{ currencies.get(element?.CurrencyTwo) }}
+              {{ element?.CurrencyTwo }}
             </mat-chip>
           </mat-chip-list>
         </mat-cell>
@@ -108,7 +106,7 @@
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
           <div>
-            {{ countries.get(element?.Country) }}
+            {{ element?.Country }}
           </div>
         </mat-cell>
       </ng-container>
@@ -118,7 +116,7 @@
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
           <div>
-            {{ tenors.get(element?.Tenor) }}
+            {{ element?.Tenor }}
           </div>
         </mat-cell>
       </ng-container>

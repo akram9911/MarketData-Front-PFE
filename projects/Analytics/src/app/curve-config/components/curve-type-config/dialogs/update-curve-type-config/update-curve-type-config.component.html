@@ -13,7 +13,7 @@
           <mat-select formControlName="CurveType">
             <mat-option
               *ngFor="let item of curveType | enumToArray"
-              [value]="item.index"
+              [value]="item.name"
             >
               {{ item.name }}
             </mat-option>
@@ -28,7 +28,7 @@
           <mat-select formControlName="CurrencyOne">
             <mat-option
               *ngFor="let item of currencies | enumToArray"
-              [value]="item.index"
+              [value]="item.name"
             >
               {{ item.name }}
             </mat-option>
@@ -41,7 +41,7 @@
           <mat-select formControlName="CurrencyTwo">
             <mat-option
               *ngFor="let item of currencies | enumToArray"
-              [value]="item.index"
+              [value]="item.name"
             >
               {{ item.name }}
             </mat-option>
@@ -57,7 +57,7 @@
           <mat-select formControlName="Tenor">
             <mat-option
               *ngFor="let item of tenors | enumToArray"
-              [value]="item.index"
+              [value]="item.name"
             >
               {{ item.name }}
             </mat-option>
@@ -70,7 +70,7 @@
           <mat-select formControlName="Country" >
             <mat-option
               *ngFor="let item of countries | enumToArray"
-              [value]="item.index"
+              [value]="item.name"
             >
               {{ item.name }}
             </mat-option>
