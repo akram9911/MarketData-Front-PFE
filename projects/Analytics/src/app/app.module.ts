@@ -55,6 +55,10 @@ import { SwapFixingComponent } from './curve-config/components/swap-curve-type/d
 import { BondCurveTypeComponent } from './curve-config/components/bond-curve-type/bond-curve-type.component';
 import { UpdateBondCurveComponent } from './curve-config/components/bond-curve-type/dialogs/update-bond-curve/update-bond-curve.component';
 import { BondFixingComponent } from './curve-config/components/bond-curve-type/dialogs/bond-fixing/bond-fixing.component';
+import { FxforwardCurveTypeComponent } from './curve-config/components/fxforward-curve-type/fxforward-curve-type.component';
+import { CurveTenorConfigComponent } from './curve-config/components/curve-tenor-config/curve-tenor-config.component';
+import { UpdateCurveTenorConfigComponent } from './curve-config/components/curve-tenor-config/dialogs/update-curve-tenor-config/update-curve-tenor-config.component';
+import { TenorConfigComponent } from './curve-config/components/curve-tenor-config/dialogs/tenor-config/tenor-config.component';
 
 @NgModule({
   declarations: [
@@ -102,6 +106,10 @@ import { BondFixingComponent } from './curve-config/components/bond-curve-type/d
     BondCurveTypeComponent,
     UpdateBondCurveComponent,
     BondFixingComponent,
+    FxforwardCurveTypeComponent,
+    CurveTenorConfigComponent,
+    UpdateCurveTenorConfigComponent,
+    TenorConfigComponent,
   ],
   imports: [
     BrowserModule,

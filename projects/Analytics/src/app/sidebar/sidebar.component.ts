@@ -143,7 +143,7 @@ export class SidebarComponent implements OnInit {
       project: CONSTS.QUANTHUB_PROJECT_NAME,
       areas: null,
     },
-    {
+    /* {
       name: "PNL Simulation",
       route: "pnl-simulation",
       icon: "corporate_fare",
@@ -153,7 +153,7 @@ export class SidebarComponent implements OnInit {
       ext: false,
       project: CONSTS.QUANTHUB_PROJECT_NAME,
       areas: null,
-    },
+    }, */
     {
       name: "Cash ",
       route: "",
@@ -240,6 +240,17 @@ export class SidebarComponent implements OnInit {
         {
           name: "Insturment Configuration",
           route: "analytics/curve-config/insturment",
+          icon: "corporate_fare",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.QUANTHUB_PROJECT_NAME,
+          areas: null,
+        },
+        {
+          name: "Curve Tenor Configuration",
+          route: "analytics/curve-config/curve-tenor",
           icon: "corporate_fare",
           children: [],
           active: true,

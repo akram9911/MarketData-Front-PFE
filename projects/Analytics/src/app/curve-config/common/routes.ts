@@ -5,8 +5,13 @@ const api_folder_prefix = "/Folders/";
 const api_fixing_prefix = "/Fixings/";
 
 const api_curve_type_config_prefix = "/CurveTypeConfigs/";
+const api_curve_tenor_config_prefix = "/CurveTenorConfigs/";
+const api_tenor_config_prefix = "/TenorConfigs/";
+
+
 const api_swap_curve_type_config_prefix = "/SwapCurveTypes/";
 const api_bond_curve_type_config_prefix = "/BondCurveTypes/";
+const api_fxforward_curve_type_config_prefix = "/FxForwardCurveTypes/";
 
 
 
@@ -25,5 +30,8 @@ export default {
   api_fixing_prefix,
   api_bond_curve_type_config_prefix,
   api_bond_fixing_config_prefix,
-  api_swap_fixing_config_prefix
+  api_swap_fixing_config_prefix,
+  api_fxforward_curve_type_config_prefix,
+  api_curve_tenor_config_prefix,
+  api_tenor_config_prefix
 };

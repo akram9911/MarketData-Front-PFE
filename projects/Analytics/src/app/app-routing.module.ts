@@ -21,6 +21,7 @@ import { CurveTypeConfigComponent } from "./curve-config/components/curve-type-c
 import { SwapCurveTypeComponent } from "./curve-config/components/swap-curve-type/swap-curve-type.component";
 import { InstrumentConfigurationComponent } from "./curve-config/components/instrument-configuration/instrument-configuration.component";
 import { BondCurveTypeComponent } from "./curve-config/components/bond-curve-type/bond-curve-type.component";
+import { CurveTenorConfigComponent } from "./curve-config/components/curve-tenor-config/curve-tenor-config.component";
 
 const routes: Routes = [
   {
@@ -56,7 +57,10 @@ const routes: Routes = [
         path: "insturment",
         component: InstrumentConfigurationComponent,
       },
-
+      {
+        path: "curve-tenor",
+        component: CurveTenorConfigComponent,
+      },
       {
         path: "swap",
         component: SwapCurveTypeComponent,

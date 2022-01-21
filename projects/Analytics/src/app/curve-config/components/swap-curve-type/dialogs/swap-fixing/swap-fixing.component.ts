@@ -60,8 +60,6 @@ export class SwapFixingComponent implements OnInit {
       this.newSwapFixing.CurveTypeConfigID !== "" &&
       this.newSwapFixing.FixingID !== ""
     ) {
-      console.log(this.newSwapFixing);
-
       let obs: Observable<SwapFixing>;
       obs =
         this.newSwapFixing.ID == null
