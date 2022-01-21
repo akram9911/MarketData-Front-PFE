@@ -12,6 +12,7 @@ const api_tenor_config_prefix = "/TenorConfigs/";
 const api_swap_curve_type_config_prefix = "/SwapCurveTypes/";
 const api_bond_curve_type_config_prefix = "/BondCurveTypes/";
 const api_fxforward_curve_type_config_prefix = "/FxForwardCurveTypes/";
+const api_fxforward_spread_prefix = "/FxForwardSpreads/";
 
 
 
@@ -33,5 +34,6 @@ export default {
   api_swap_fixing_config_prefix,
   api_fxforward_curve_type_config_prefix,
   api_curve_tenor_config_prefix,
-  api_tenor_config_prefix
+  api_tenor_config_prefix,
+  api_fxforward_spread_prefix
 };

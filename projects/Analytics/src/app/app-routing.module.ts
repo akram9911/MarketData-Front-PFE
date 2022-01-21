@@ -22,6 +22,8 @@ import { SwapCurveTypeComponent } from "./curve-config/components/swap-curve-typ
 import { InstrumentConfigurationComponent } from "./curve-config/components/instrument-configuration/instrument-configuration.component";
 import { BondCurveTypeComponent } from "./curve-config/components/bond-curve-type/bond-curve-type.component";
 import { CurveTenorConfigComponent } from "./curve-config/components/curve-tenor-config/curve-tenor-config.component";
+import { FxForwardCurveType } from "./curve-config/components/fxforward-curve-type/models/fxforward-curve-type.model";
+import { FxforwardCurveTypeComponent } from "./curve-config/components/fxforward-curve-type/fxforward-curve-type.component";
 
 const routes: Routes = [
   {
@@ -68,6 +70,10 @@ const routes: Routes = [
       {
         path: "bond",
         component: BondCurveTypeComponent,
+      },
+      {
+        path: "fx-forward",
+        component: FxforwardCurveTypeComponent,
       },
       {
         path: "",
