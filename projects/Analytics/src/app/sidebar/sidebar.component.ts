@@ -238,7 +238,7 @@ export class SidebarComponent implements OnInit {
           areas: null,
         },
         {
-          name: "Insturment Configuration",
+          name: "Instrument Configuration",
           route: "analytics/curve-config/insturment",
           icon: "corporate_fare",
           children: [],

@@ -3,7 +3,7 @@ import { Component, Inject, OnInit } from "@angular/core";
 import { FormArray, FormBuilder, FormGroup } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
-import { Observable } from "rxjs";
+import { forkJoin, Observable } from "rxjs";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { CurveConfigCurrency } from "../../../../common/enums";
 import { CurveTenorConfig } from "../../../curve-tenor-config/models/curve-tenor-config.model";
@@ -75,15 +75,18 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   }
 
   deleteSpread(i) {
-    if (this.Spreads[i].value.ID !== null) {
-      this.fxForwardSpreadService.Delete(this.Spreads[i].value.ID).subscribe(
-        (res) => {
-          //
-        },
-        (err) => {
-          this.errors = err;
-        }
-      );
+    if (this.Spreads.controls[i].value.ID !== null) {
+      this.fxForwardSpreadService
+        .Delete(this.Spreads.controls[i].value.ID)
+        .subscribe(
+          (res) => {
+            //
+            this.Spreads.removeAt(i);
+          },
+          (err) => {
+            this.errors = err;
+          }
+        );
     } else {
       this.Spreads.removeAt(i);
     }
@@ -98,7 +101,14 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
         )
         .onAction()
         .subscribe(() => {
-          this.updateForm.controls.Spreads = this.fb.array([]);
+          let spreadObs: Observable<FxForwardSpread>[] = [];
+          this.Spreads.value.map((spread) => {
+            spreadObs.push(this.fxForwardSpreadService.Delete(spread.ID));
+          });
+          forkJoin(spreadObs).subscribe((res) => {
+            this.updateForm.controls.Spreads = this.fb.array([]);
+            this.fillSpreads(curveTypeId);
+          });
         });
     } else {
       this.updateForm.controls.Spreads = this.fb.array([]);
@@ -164,9 +174,10 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
     obs.subscribe(
       (res) => {
         const FxForwardCurveTypeID = this.data.element?.ID || res.ID;
-        this.Spreads.value.map((spread) => {
-          let spreadObs: Observable<FxForwardSpread>;
-          spreadObs =
+        let spreadObs: Observable<FxForwardSpread>[] = [];
+        this.Spreads.getRawValue().map((spread) => {
+          console.log(spread);
+          spreadObs.push(
             spread.ID === null
               ? this.fxForwardSpreadService.Add({
                   ...spread,
@@ -175,10 +186,17 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
               : this.fxForwardSpreadService.Update(spread.ID, {
                   ...spread,
                   FxForwardCurveTypeID,
-                });
-
-          spreadObs.subscribe((spreadRes) => {});
+                })
+          );
         });
+        forkJoin(spreadObs).subscribe(
+          (res) => {
+            this.dialogRef.close({ status: DialogResponseStatus.Success });
+          },
+          (err) => {
+            this.errors = err;
+          }
+        );
       },
       (err) => {
         this.errors = err;
