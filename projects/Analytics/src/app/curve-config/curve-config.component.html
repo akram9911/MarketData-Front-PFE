@@ -11,21 +11,22 @@
   </mat-toolbar>
   <div class="head-banner"></div>
   <div class="actions-banner">
+    <button
+    mat-fab
+    class="add-button"
+    (click)="UpdateCommon(null, false , null)"
+  >
+    <mat-icon>add</mat-icon>
+  </button>
   </div>
 
   <div class="mat-elevation-z8 table-area">
-    <mat-tab-group>
+    <mat-tab-group  (selectedIndexChange)="changeSelectedEntity($event)" >
       <mat-tab label="Deks">
         <div class="container-fluid">
           <div class="row">
             <div class="col">
-              <button
-                mat-fab
-                class="add-button-common"
-                (click)="UpdateCommon(null, false, 'Desk')"
-              >
-                <mat-icon>add</mat-icon>
-              </button>
+
               <table mat-table [dataSource]="desks" class="ptf_table_hover">
                 <ng-container matColumnDef="ID">
                   <th mat-header-cell *matHeaderCellDef>#</th>
@@ -81,13 +82,6 @@
         <div class="container-fluid">
           <div class="row">
             <div class="col">
-              <button
-                mat-fab
-                class="add-button-common"
-                (click)="UpdateCommon(null, false, 'Configuration')"
-              >
-                <mat-icon>add</mat-icon>
-              </button>
               <table
                 mat-table
                 [dataSource]="configurations"
@@ -147,13 +141,6 @@
         <div class="container-fluid">
           <div class="row">
             <div class="col">
-              <button
-                mat-fab
-                class="add-button-common"
-                (click)="UpdateCommon(null, false, 'Folder')"
-              >
-                <mat-icon>add</mat-icon>
-              </button>
               <table mat-table [dataSource]="folders" class="ptf_table_hover">
                 <ng-container matColumnDef="ID">
                   <th mat-header-cell *matHeaderCellDef>#</th>
@@ -209,13 +196,6 @@
         <div class="container-fluid">
           <div class="row">
             <div class="col">
-              <button
-                mat-fab
-                class="add-button-common"
-                (click)="UpdateCommon(null, false, 'Fixing')"
-              >
-                <mat-icon>add</mat-icon>
-              </button>
               <table mat-table [dataSource]="fixings" class="ptf_table_hover">
                 <ng-container matColumnDef="ID">
                   <th mat-header-cell *matHeaderCellDef>#</th>

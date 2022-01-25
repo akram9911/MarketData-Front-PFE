@@ -82,12 +82,18 @@ export class CurveConfigComponent implements OnInit {
     );
   }
 
+  Types = ["Desk", "Configuration", "Folder", "Fixing"];
+  selectedType = "Desk";
+  changeSelectedEntity(ev) {
+    this.selectedType = this.Types[ev];
+  }
+
   UpdateCommon(element, update, type): void {
     this.dialog
       .open(UpdateCommonComponent, {
         data: {
           element: element,
-          type: type,
+          type: type || this.selectedType,
           update: update,
         },
         width: "60%",
@@ -99,18 +105,23 @@ export class CurveConfigComponent implements OnInit {
   }
 
   DeleteCommon(element, type): void {
-    this.dialog.open(DeleteComponent, {
-      data: {
-        service:
-          type == "Desk"
-            ? this.deskService
-            : type == "Configuration"
-            ? this.configService
-            : this.folderService,
-        id: element.ID,
-      },
-      width: "60%",
-    });
+    this.dialog
+      .open(DeleteComponent, {
+        data: {
+          service:
+            type == "Desk"
+              ? this.deskService
+              : type == "Configuration"
+              ? this.configService
+              : this.folderService,
+          id: element.ID,
+        },
+        width: "60%",
+      })
+      .afterClosed()
+      .subscribe(() => {
+        this.getAllCommon();
+      });
   }
 
   InstrumentConfiguration(): void {
