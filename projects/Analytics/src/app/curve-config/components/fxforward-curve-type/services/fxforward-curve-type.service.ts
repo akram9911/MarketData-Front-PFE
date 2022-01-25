@@ -39,4 +39,12 @@ export class FxforwardCurveTypeService extends ApiService<FxForwardCurveType> {
   public Delete(id: number): Observable<any> {
     return this.delete(Routes.api_fxforward_curve_type_config_prefix + id);
   }
+
+  public SearchByInstrumentConfig(
+    instrumentConfigID
+  ): Observable<FxForwardCurveType[]> {
+    return this.getAnyList(
+      `${Routes.api_fxforward_curve_type_config_prefix}Search?instrumentConfigID=${instrumentConfigID}`
+    );
+  }
 }

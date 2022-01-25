@@ -40,6 +40,14 @@ export class SwapCurveTypeService extends ApiService<SwapCurveType> {
     return this.delete(Routes.api_swap_curve_type_config_prefix + id);
   }
 
+  public SearchByInstrumentConfig(
+    instrumentConfigID
+  ): Observable<SwapCurveType[]> {
+    return this.getAnyList(
+      `${Routes.api_swap_curve_type_config_prefix}Search?instrumentConfigID=${instrumentConfigID}`
+    );
+  }
+
   public UpdateFixings(id: number, swapFixingIds): Observable<any> {
     return this.put(
       `${Routes.api_swap_curve_type_config_prefix}?id=${id}`,

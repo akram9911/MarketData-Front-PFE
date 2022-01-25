@@ -20,6 +20,9 @@ const api_bond_fixing_config_prefix = "/BondFixingConfigs/";
 const api_swap_fixing_config_prefix = "/SwapFixingConfigs/";
 
 
+const api_specific_config_prefix = "/SpecificConfigs/";
+
+
 
 export default {
   api_instrument_configuration_prefix,
@@ -35,5 +38,6 @@ export default {
   api_fxforward_curve_type_config_prefix,
   api_curve_tenor_config_prefix,
   api_tenor_config_prefix,
-  api_fxforward_spread_prefix
+  api_fxforward_spread_prefix,
+  api_specific_config_prefix
 };

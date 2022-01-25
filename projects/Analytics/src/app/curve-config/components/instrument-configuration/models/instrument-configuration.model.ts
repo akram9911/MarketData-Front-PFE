@@ -22,9 +22,11 @@ export class InstrumentConfiguration {
 export enum Instrument {
   SwapDeal = 1,
   BondDeal,
+  FxForwardDeal,
 }
 
 export const InstrumentMap = new Map<number, string>([
   [Instrument.SwapDeal, "SwapDeal"],
   [Instrument.BondDeal, "BondDeal"],
+  [Instrument.FxForwardDeal, "FxForwardDeal"],
 ]);

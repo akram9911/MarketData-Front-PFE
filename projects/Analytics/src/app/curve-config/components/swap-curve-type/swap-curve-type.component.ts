@@ -63,11 +63,9 @@ export class SwapCurveTypeComponent extends PswCRUDComponent {
 
   getAll(): void {
     super.getAll();
-    this.swapctService.GetAll().subscribe(
+    this.swapctService.SearchByInstrumentConfig(this.instrumentConfig).subscribe(
       (res) => {
-        this.listData = new MatTableDataSource(
-          res.filter((x) => x.InstrumentConfigID === this.instrumentConfig)
-        );
+        this.listData = new MatTableDataSource(res);
         this.isLoadingResults = false;
         this.isEmptyResults = false;
       },

@@ -36,6 +36,15 @@ export class BondCurveTypeService extends ApiService<BondCurveType> {
   public Update(id: number, model: BondCurveType): Observable<any> {
     return this.put(Routes.api_bond_curve_type_config_prefix + id, model);
   }
+
+  public SearchByInstrumentConfig(
+    instrumentConfigID
+  ): Observable<BondCurveType[]> {
+    return this.getAnyList(
+      `${Routes.api_bond_curve_type_config_prefix}Search?instrumentConfigID=${instrumentConfigID}`
+    );
+  }
+
   public UpdateFixings(id: number, bondFixingIds): Observable<any> {
     return this.put(
       `${Routes.api_bond_curve_type_config_prefix}?id=${id}`,

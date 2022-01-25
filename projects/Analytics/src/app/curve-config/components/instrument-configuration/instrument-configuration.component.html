@@ -15,14 +15,14 @@
       mat-fab
       class="add-button"
       matTooltip="Filter"
-      (click)="UpdateInstrumentConfiguration()"
+      (click)="Add()"
     >
       <mat-icon>add</mat-icon>
     </button>
   </div>
 
   <div class="mat-elevation-z8 table-area">
-    <mat-tab-group>
+    <mat-tab-group (selectedIndexChange)="changeSelectedEntity($event)">
       <mat-tab label="Global Configuration">
         <div class="container-fluid">
           <div class="row">
@@ -125,7 +125,9 @@
           </div>
         </div>
       </mat-tab>
-      <mat-tab label="Specific Configuration"></mat-tab>
+      <mat-tab label="Specific Configuration">
+        <app-specific-config></app-specific-config>
+      </mat-tab>
     </mat-tab-group>
   </div>
 </div>

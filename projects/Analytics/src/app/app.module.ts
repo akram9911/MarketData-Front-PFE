@@ -28,8 +28,6 @@ import { FxForwardPricerComponent } from "./pricers/fx-forward/fx-forward.compon
 import { FxForwardPriceDetailsComponent } from "./pricers/fx-forward/dialogs/fx-forward-price-details/fx-forward-price-details.component";
 import { PnlFxForwardComponent } from "./pnl/fx-forward/pnl-fx-forward.component";
 import { PnlFxSpotComponent } from "./pnl/fx-spot/pnl-fx-spot.component";
-import { CurveConfigurationComponent } from "./curve-configuration/curve-configuration.component";
-import { RuleComponent } from "./curve-configuration/components/rule/rule.component";
 
 import { CashPnlComponent } from "./cash/cash-pnl/cash-pnl.component";
 import { FundingRateConfigComponent } from "./cash/funding-rate-config/funding-rate-config.component";
@@ -43,6 +41,7 @@ import { CashJobsComponent } from "./cash/cash-jobs/cash-jobs.component";
 import { DetailsComponent as CashJobDetails } from "./cash/cash-jobs/dialogs/details/details.component";
 import { HistoryComponent as CashJobHistory } from "./cash/cash-jobs/dialogs/history/history.component";
 import { RescheduleComponent as CashJobReschedule } from "./cash/cash-jobs/dialogs/reschedule/reschedule.component";
+
 import { CurveConfigComponent } from "./curve-config/curve-config.component";
 import { InstrumentConfigurationComponent } from "./curve-config/components/instrument-configuration/instrument-configuration.component";
 import { UpdateCommonComponent } from "./curve-config/dialogs/update-common/update-common.component";
@@ -61,6 +60,8 @@ import { UpdateCurveTenorConfigComponent } from './curve-config/components/curve
 import { TenorConfigComponent } from './curve-config/components/curve-tenor-config/dialogs/tenor-config/tenor-config.component';
 import { UpdateFxforwardCurveTypeComponent } from './curve-config/components/fxforward-curve-type/dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component';
 import { DetailsInstrumentComponent } from './curve-config/components/instrument-configuration/dialogs/details-instrument/details-instrument.component';
+import { SpecificConfigComponent } from './curve-config/components/specific-config/specific-config.component';
+import { UpdateSpecificConfigComponent } from './curve-config/components/specific-config/dialogs/update-specific-config/update-specific-config.component';
 
 @NgModule({
   declarations: [
@@ -81,8 +82,6 @@ import { DetailsInstrumentComponent } from './curve-config/components/instrument
     FxForwardPriceDetailsComponent,
     PnlFxForwardComponent,
     PnlFxSpotComponent,
-    CurveConfigurationComponent,
-    RuleComponent,
     CashPnlComponent,
     FundingRateConfigComponent,
     FundingRateConfigAdd,
@@ -114,6 +113,8 @@ import { DetailsInstrumentComponent } from './curve-config/components/instrument
     TenorConfigComponent,
     UpdateFxforwardCurveTypeComponent,
     DetailsInstrumentComponent,
+    SpecificConfigComponent,
+    UpdateSpecificConfigComponent,
   ],
   imports: [
     BrowserModule,

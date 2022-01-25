@@ -4,6 +4,7 @@ import { EnumToArrayPipe } from "src/app/core/common";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { UpdateBondCurveComponent } from "../bond-curve-type/dialogs/update-bond-curve/update-bond-curve.component";
+import { UpdateSpecificConfigComponent } from "../specific-config/dialogs/update-specific-config/update-specific-config.component";
 import { UpdateSwapCurveComponent } from "../swap-curve-type/dialogs/update-swap-curve/update-swap-curve.component";
 import { AddInstrumentConfigComponent } from "./dialogs/add-instrument-config/add-instrument-config.component";
 import { DetailsInstrumentComponent } from "./dialogs/details-instrument/details-instrument.component";
@@ -60,9 +61,37 @@ export class InstrumentConfigurationComponent implements OnInit {
     );
   }
 
+  Types = ["Global", "Specific"];
+  selectedType = "Global";
+  changeSelectedEntity(ev) {
+    this.selectedType = this.Types[ev];
+  }
+
+  Add(): void {
+    if (this.selectedType === "Global") {
+      this.UpdateInstrumentConfiguration();
+    } else {
+      this.UpdateSpecificConfiguration();
+    }
+  }
+
   UpdateInstrumentConfiguration(element = null, update = false): void {
     this.dialog
       .open(AddInstrumentConfigComponent, {
+        data: {
+          element: element,
+          update: update,
+        },
+        width: "60%",
+      })
+      .afterClosed()
+      .subscribe((res) => {
+        this.getAll();
+      });
+  }
+  UpdateSpecificConfiguration(element = null, update = false): void {
+    this.dialog
+      .open(UpdateSpecificConfigComponent, {
         data: {
           element: element,
           update: update,

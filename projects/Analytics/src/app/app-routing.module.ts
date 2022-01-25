@@ -11,7 +11,6 @@ import { CCSPricerComponent } from "./pricers/ccs/ccs.component";
 import { FxForwardPricerComponent } from "./pricers/fx-forward/fx-forward.component";
 import { PnlFxForwardComponent } from "./pnl/fx-forward/pnl-fx-forward.component";
 import { PnlFxSpotComponent } from "./pnl/fx-spot/pnl-fx-spot.component";
-import { CurveConfigurationComponent } from "./curve-configuration/curve-configuration.component";
 import { CashPnlComponent } from "./cash/cash-pnl/cash-pnl.component";
 import { FundingRateConfigComponent } from "./cash/funding-rate-config/funding-rate-config.component";
 import { EffectiveFundingRateComponent } from "./cash/effective-funding-rate/effective-funding-rate.component";
