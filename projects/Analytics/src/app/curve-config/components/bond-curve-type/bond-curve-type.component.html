@@ -1,46 +1,10 @@
+<mat-progress-bar
+  mode="indeterminate"
+  *ngIf="isLoadingResults"
+  color="primary"
+></mat-progress-bar>
 <div>
-  <mat-progress-bar
-    mode="indeterminate"
-    *ngIf="isLoadingResults"
-    color="primary"
-  ></mat-progress-bar>
-  <mat-toolbar class="head-banner-controls">
-    <h3>{{ title }}</h3>
-    <span class="spacer"></span>
-  </mat-toolbar>
-  <div class="head-banner"></div>
-  <div class="actions-banner">
-    <button
-      mat-fab
-      class="add-button"
-      matTooltip="Filter"
-      (click)="expanded = !expanded"
-    >
-      <mat-icon>search</mat-icon>
-    </button>
-    &nbsp;
-    <button mat-fab class="add-button" matTooltip="Bond Fixing" (click)="BondFixing()">
-      <mat-icon>settings</mat-icon></button
-    >&nbsp;
-    <button mat-fab class="add-button" matTooltip="Add" (click)="Update()">
-      <mat-icon>add</mat-icon>
-    </button>
-  </div>
-  <mat-accordion>
-    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
-      <mat-form-field class="expansion-filter-field">
-        <input
-          matInput
-          placeholder="Search"
-          type="text"
-          (keyup)="applyFilter($event.target.value)"
-        />
-        <mat-icon matSuffix>search</mat-icon>
-      </mat-form-field>
-    </mat-expansion-panel>
-  </mat-accordion>
-
-  <div class="mat-elevation-z8 table-area">
+  <div class="mat-elevation-z8">
     <mat-table
       mat-table
       matTableExporter
@@ -83,7 +47,7 @@
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
           <mat-chip-list *ngIf="element.CurveTypeConfig">
-            <mat-chip>{{
+            <mat-chip style="font-size: 0.6rem; overflow-wrap: anywhere">{{
               element.CurveTypeConfig.CurveType +
                 "_" +
                 element.CurveTypeConfig.CurrencyOne +
@@ -92,14 +56,6 @@
             }}</mat-chip>
           </mat-chip-list>
         </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="InsturmentConfig">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          InsturmentConfig
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element.InstrumentConfig?.Name }}</mat-cell
-        >
       </ng-container>
       <ng-container matColumnDef="IsBasedOnCustomFixing">
         <mat-header-cell *matHeaderCellDef mat-sort-header>

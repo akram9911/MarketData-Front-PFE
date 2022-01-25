@@ -1,175 +1,137 @@
-<div>
-  <mat-progress-bar
-    mode="indeterminate"
-    *ngIf="isLoadingResults"
-    color="primary"
-  ></mat-progress-bar>
-  <mat-toolbar class="head-banner-controls">
-    <h3>{{ title }}</h3>
-    <span class="spacer"></span>
-  </mat-toolbar>
-  <div class="head-banner"></div>
-  <div class="actions-banner">
-    <button
-      mat-fab
-      class="add-button"
-      matTooltip="Filter"
-      (click)="expanded = !expanded"
-    >
-      <mat-icon>search</mat-icon>
-    </button>
-    &nbsp;
-    <button mat-fab class="add-button" matTooltip="Add" (click)="Update()">
-      <mat-icon>add</mat-icon>
-    </button>
-    &nbsp;
-    <button mat-fab class="add-button" matTooltip="Bond Fixing" (click)="FixingConfiguration()">
-      <mat-icon>settings</mat-icon>
-    </button>
-  </div>
-  <mat-accordion>
-    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
-      <mat-form-field class="expansion-filter-field">
-        <input
-          matInput
-          placeholder="Search"
-          type="text"
-          (keyup)="applyFilter($event.target.value)"
-        />
-        <mat-icon matSuffix>search</mat-icon>
-      </mat-form-field>
-    </mat-expansion-panel>
-  </mat-accordion>
+<mat-progress-bar
+  mode="indeterminate"
+  *ngIf="isLoadingResults"
+  color="primary"
+></mat-progress-bar>
 
-  <div class="mat-elevation-z8 table-area">
-    <mat-table
-      mat-table
-      matTableExporter
-      [dataSource]="listData"
-      class="ptf_table_hover"
-      matSort
-    >
-      <ng-container matColumnDef="Curve">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Curve
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <div>
-            {{ element?.Curve || "-" }}
-          </div>
-        </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="Currency">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Currency
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <mat-chip-list>
-            <mat-chip>
-              <div
-                class="currency-flag currency-flag-{{
-                  element?.Currency | lowercase
-                }}"
-              ></div>
-              &nbsp;&nbsp;
-              {{ element?.Currency }}
-            </mat-chip>
-          </mat-chip-list>
-        </mat-cell>
-      </ng-container>
+<div class="mat-elevation-z8">
+  <mat-table
+    mat-table
+    matTableExporter
+    [dataSource]="listData"
+    class="ptf_table_hover"
+    matSort
+  >
+    <ng-container matColumnDef="Curve">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Curve
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        <div>
+          {{ element?.Curve || "-" }}
+        </div>
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="Currency">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Currency
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        <mat-chip-list>
+          <mat-chip>
+            <div
+              class="currency-flag currency-flag-{{
+                element?.Currency | lowercase
+              }}"
+            ></div>
+            &nbsp;&nbsp;
+            {{ element?.Currency }}
+          </mat-chip>
+        </mat-chip-list>
+      </mat-cell>
+    </ng-container>
 
-      <ng-container matColumnDef="CurveTypeConfig">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          CurveTypeConfig
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <mat-chip-list *ngIf="element.CurveTypeConfig">
-            <mat-chip>{{
-              element.CurveTypeConfig.CurveType +
-                "_" +
-                element.CurveTypeConfig.CurrencyOne +
-                element.CurveTypeConfig.Tenor ||
-                "" + "_" + element.CurveTypeConfig?.Issuer
-            }}</mat-chip>
-          </mat-chip-list>
-        </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="InsturmentConfig">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          InsturmentConfig
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element.InstrumentConfig?.Name }}</mat-cell
-        >
-      </ng-container>
-      <ng-container matColumnDef="IsBasedOnCustomFixing">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          IsBasedOnCustom Fixing
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <mat-icon *ngIf="element.IsBasedOnCustomFixing">done</mat-icon>
-          <mat-icon *ngIf="!element.IsBasedOnCustomFixing">clear</mat-icon>
-        </mat-cell>
-      </ng-container>
+    <ng-container matColumnDef="CurveTypeConfig">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        CurveTypeConfig
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        <mat-chip-list *ngIf="element.CurveTypeConfig">
+          <mat-chip style="font-size: 0.6rem; overflow-wrap: anywhere">{{
+            element.CurveTypeConfig.CurveType +
+              "_" +
+              element.CurveTypeConfig.CurrencyOne +
+              element.CurveTypeConfig.Tenor ||
+              "" + "_" + element.CurveTypeConfig?.Issuer
+          }}</mat-chip>
+        </mat-chip-list>
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="InsturmentConfig">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        InsturmentConfig
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.InstrumentConfig?.Name }}</mat-cell
+      >
+    </ng-container>
+    <ng-container matColumnDef="IsBasedOnCustomFixing">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        IsBasedOnCustom Fixing
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        <mat-icon *ngIf="element.IsBasedOnCustomFixing">done</mat-icon>
+        <mat-icon *ngIf="!element.IsBasedOnCustomFixing">clear</mat-icon>
+      </mat-cell>
+    </ng-container>
 
-      <ng-container matColumnDef="Operations">
-        <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
-        <mat-cell *matCellDef="let element">
-          <div class="desktop-operations">
-            <button
-              matTooltip="Modifier"
-              mat-icon-button
-              (click)="Update(element, true)"
-            >
-              <mat-icon>border_color</mat-icon>
-            </button>
-
-            <button
-              matTooltip="Supprimer"
-              mat-icon-button
-              (click)="Delete(element)"
-            >
-              <mat-icon>delete_outline</mat-icon>
-            </button>
-          </div>
+    <ng-container matColumnDef="Operations">
+      <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        <div class="desktop-operations">
+          <button
+            matTooltip="Modifier"
+            mat-icon-button
+            (click)="Update(element, true)"
+          >
+            <mat-icon>border_color</mat-icon>
+          </button>
 
           <button
+            matTooltip="Supprimer"
             mat-icon-button
-            id="responsive-operations"
-            [matMenuTriggerFor]="opmenu"
-            matTooltip="operations"
+            (click)="Delete(element)"
           >
-            <mat-menu #opmenu="matMenu">
-              <button matTooltip="Auditer" mat-icon-button>
-                <mat-icon>history</mat-icon>
-              </button>
-              <button matTooltip="Modifier" mat-icon-button>
-                <mat-icon>border_color</mat-icon>
-              </button>
-              <button matTooltip="Supprimer" mat-icon-button>
-                <mat-icon>delete_outline</mat-icon>
-              </button>
-            </mat-menu>
-            <mat-icon>more_vert</mat-icon>
+            <mat-icon>delete_outline</mat-icon>
           </button>
-        </mat-cell>
-      </ng-container>
-      <mat-header-row
-        *matHeaderRowDef="displayedColumns; sticky: true"
-      ></mat-header-row>
+        </div>
 
-      <mat-row
-        *matRowDef="let row; columns: displayedColumns"
-        class="hover-element-row"
-      >
-      </mat-row>
-    </mat-table>
-    <ng-container *ngIf="isEmptyResults">
-      <div class="no-data-info">
-        <br />
-        <mat-icon>info</mat-icon>
-        <h3>No records</h3>
-      </div>
+        <button
+          mat-icon-button
+          id="responsive-operations"
+          [matMenuTriggerFor]="opmenu"
+          matTooltip="operations"
+        >
+          <mat-menu #opmenu="matMenu">
+            <button matTooltip="Auditer" mat-icon-button>
+              <mat-icon>history</mat-icon>
+            </button>
+            <button matTooltip="Modifier" mat-icon-button>
+              <mat-icon>border_color</mat-icon>
+            </button>
+            <button matTooltip="Supprimer" mat-icon-button>
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </mat-menu>
+          <mat-icon>more_vert</mat-icon>
+        </button>
+      </mat-cell>
     </ng-container>
-  </div>
+    <mat-header-row
+      *matHeaderRowDef="displayedColumns; sticky: true"
+    ></mat-header-row>
+
+    <mat-row
+      *matRowDef="let row; columns: displayedColumns"
+      class="hover-element-row"
+    >
+    </mat-row>
+  </mat-table>
+  <ng-container *ngIf="isEmptyResults">
+    <div class="no-data-info">
+      <br />
+      <mat-icon>info</mat-icon>
+      <h3>No records</h3>
+    </div>
+  </ng-container>
 </div>

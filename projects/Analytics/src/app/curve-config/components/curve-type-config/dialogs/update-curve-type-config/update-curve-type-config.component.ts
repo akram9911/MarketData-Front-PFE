@@ -1,6 +1,8 @@
+import { C } from "@angular/cdk/keycodes";
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 import { Observable } from "rxjs";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import {
@@ -39,21 +41,31 @@ export class UpdateCurveTypeConfigComponent implements OnInit {
 
   initForm(): void {
     this.updateForm = this.fb.group({
-      CurveType: [this.data.element?.CurveType],
-      CurrencyOne: [this.data.element?.CurrencyOne],
-      CurrencyTwo: [this.data.element?.CurrencyTwo],
-      Tenor: [this.data.element?.Tenor],
-      Issuer: [ this.data.element?.Issuer ],
-      Country: [this.data.element?.Country],
+      CurveType: [this.data.element?.CurveType, [ServerValidation]],
+      CurrencyOne: [this.data.element?.CurrencyOne, [ServerValidation]],
+      CurrencyTwo: [this.data.element?.CurrencyTwo, [ServerValidation]],
+      Tenor: [this.data.element?.Tenor, [ServerValidation]],
+      Issuer: [this.data.element?.Issuer, [ServerValidation]],
+      Country: [this.data.element?.Country, [ServerValidation]],
+    });
+
+    this.updateForm.get("CurveType").valueChanges.subscribe((v) => {
+      if (!this.checkCurveType()) {
+        this.updateForm.get("Country").enable();
+        this.updateForm.get("Issuer").enable();
+      } else {
+        this.updateForm.get("Country").disable();
+        this.updateForm.get("Issuer").disable();
+      }
     });
   }
 
   checkCurveType() {
-    return [
-      CurveType.BOND,
-      CurveType.BAMCurveZC,
-      CurveType.BAMCurveTenors,
-    ].includes(this.updateForm.value.CurveType);
+    return (
+      ["BOND", "BAMCurveZC", "BAMCurveTenors"].indexOf(
+        this.updateForm.value.CurveType
+      ) > -1
+    );
   }
 
   submit(): void {
@@ -77,8 +89,17 @@ export class UpdateCurveTypeConfigComponent implements OnInit {
       },
       (err) => {
         this.errors = err;
+        this.matchErrorsWithFormControls();
       }
     );
+  }
+
+  matchErrorsWithFormControls() {
+    Object.keys(this.errors).map((key) => {
+      this.updateForm.controls[key].setErrors({
+        ServerValidation: true,
+      });
+    });
   }
 
   onNoClick(): void {

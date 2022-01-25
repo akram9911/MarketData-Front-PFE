@@ -42,6 +42,7 @@ export class UpdateSwapCurveComponent implements OnInit {
   currenciesMap = CurveConfigCurrencyMap;
   tenorsMap = CurveConfigTenorMap;
 
+  allCurveTypes = [];
   curveTypes = [];
   instrumentConfigs = [];
   swapFixings = [];
@@ -74,7 +75,7 @@ export class UpdateSwapCurveComponent implements OnInit {
         [ServerValidation],
       ],
       InstrumentConfigID: [
-        this.data.element?.InstrumentConfigID,
+        this.data.element?.InstrumentConfigID || this.data.instrument,
         [ServerValidation],
       ],
       IsBasedOnCustomFixing: [
@@ -99,6 +100,10 @@ export class UpdateSwapCurveComponent implements OnInit {
         this.updateForm.get("SwapFixingConfigs").disable();
       }
     });
+
+    this.updateForm.get("Currency").valueChanges.subscribe((v) => {
+      this.curveTypes = this.allCurveTypes.filter(x => x.CurrencyOne == v)
+    });
   }
 
   fillLists(): void {
@@ -113,6 +118,7 @@ export class UpdateSwapCurveComponent implements OnInit {
 
     this.curveTypeService.GetAll().subscribe(
       (res) => {
+        this.allCurveTypes = res;
         this.curveTypes = res;
       },
       (err) => (this.curveTypes = [])

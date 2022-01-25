@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, Input, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { MatTableDataSource } from "@angular/material/table";
@@ -37,6 +37,8 @@ export class BondCurveTypeComponent extends PswCRUDComponent {
   curveTypeMap = CurveTypeMap;
   countriesMap = CurveConfigCountryMap;
   tenorsMap = CurveConfigTenorMap;
+
+  @Input() instrumentConfig;
   constructor(
     private bondctService: BondCurveTypeService,
     private dialog: MatDialog,
@@ -51,7 +53,6 @@ export class BondCurveTypeComponent extends PswCRUDComponent {
       "Curve",
       "Currency",
       "CurveTypeConfig",
-      "InsturmentConfig",
       "IsBasedOnCustomFixing",
       "IsBDT",
       "Indexation",
@@ -69,7 +70,9 @@ export class BondCurveTypeComponent extends PswCRUDComponent {
     super.getAll();
     this.bondctService.GetAll().subscribe(
       (res) => {
-        this.listData = new MatTableDataSource(res);
+        this.listData = new MatTableDataSource(
+          res.filter((x) => x.InstrumentConfigID === this.instrumentConfig)
+        );
         this.isLoadingResults = false;
         this.isEmptyResults = false;
       },

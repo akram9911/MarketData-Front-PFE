@@ -3,7 +3,10 @@ import { MatDialog } from "@angular/material/dialog";
 import { EnumToArrayPipe } from "src/app/core/common";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { UpdateBondCurveComponent } from "../bond-curve-type/dialogs/update-bond-curve/update-bond-curve.component";
+import { UpdateSwapCurveComponent } from "../swap-curve-type/dialogs/update-swap-curve/update-swap-curve.component";
 import { AddInstrumentConfigComponent } from "./dialogs/add-instrument-config/add-instrument-config.component";
+import { DetailsInstrumentComponent } from "./dialogs/details-instrument/details-instrument.component";
 import {
   Instrument,
   InstrumentConfiguration,
@@ -84,5 +87,44 @@ export class InstrumentConfigurationComponent implements OnInit {
       .subscribe((res) => {
         this.getAll();
       });
+  }
+
+  AddCurveType(element: InstrumentConfiguration): void {
+    const updateDialog = this.getUpdateDialog(element.Instrument);
+    if (updateDialog != null) {
+      this.dialog
+        .open(updateDialog, {
+          data: {
+            element: null,
+            update: false,
+            instrument: element.ID,
+          },
+          width: "80%",
+        })
+        .afterClosed()
+        .subscribe(() => {
+          this.getAll();
+        });
+    }
+  }
+
+  DetailsConfigurations(element): void {
+    this.dialog.open(DetailsInstrumentComponent, {
+      data: {
+        instrument: element,
+      },
+      width: "80%",
+    });
+  }
+
+  getUpdateDialog(instrument): any {
+    switch (instrument) {
+      case "BondDeal":
+        return UpdateBondCurveComponent;
+      case "SwapDeal":
+        return UpdateSwapCurveComponent;
+      default:
+        return null;
+    }
   }
 }

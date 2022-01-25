@@ -60,6 +60,7 @@ import { CurveTenorConfigComponent } from './curve-config/components/curve-tenor
 import { UpdateCurveTenorConfigComponent } from './curve-config/components/curve-tenor-config/dialogs/update-curve-tenor-config/update-curve-tenor-config.component';
 import { TenorConfigComponent } from './curve-config/components/curve-tenor-config/dialogs/tenor-config/tenor-config.component';
 import { UpdateFxforwardCurveTypeComponent } from './curve-config/components/fxforward-curve-type/dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component';
+import { DetailsInstrumentComponent } from './curve-config/components/instrument-configuration/dialogs/details-instrument/details-instrument.component';
 
 @NgModule({
   declarations: [
@@ -112,6 +113,7 @@ import { UpdateFxforwardCurveTypeComponent } from './curve-config/components/fxf
     UpdateCurveTenorConfigComponent,
     TenorConfigComponent,
     UpdateFxforwardCurveTypeComponent,
+    DetailsInstrumentComponent,
   ],
   imports: [
     BrowserModule,

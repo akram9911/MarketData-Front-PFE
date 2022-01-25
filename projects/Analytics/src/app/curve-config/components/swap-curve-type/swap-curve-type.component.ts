@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, Input, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { MatTableDataSource } from "@angular/material/table";
@@ -34,6 +34,8 @@ export class SwapCurveTypeComponent extends PswCRUDComponent {
   curveTypes = [];
   insturmentConfigs = [];
 
+  @Input() instrumentConfig;
+
   constructor(
     private swapctService: SwapCurveTypeService,
     private dialog: MatDialog,
@@ -48,7 +50,6 @@ export class SwapCurveTypeComponent extends PswCRUDComponent {
       "Curve",
       "Currency",
       "CurveTypeConfig",
-      "InsturmentConfig",
       "IsBasedOnCustomFixing",
       "Operations",
     ];
@@ -64,7 +65,9 @@ export class SwapCurveTypeComponent extends PswCRUDComponent {
     super.getAll();
     this.swapctService.GetAll().subscribe(
       (res) => {
-        this.listData = new MatTableDataSource(res);
+        this.listData = new MatTableDataSource(
+          res.filter((x) => x.InstrumentConfigID === this.instrumentConfig)
+        );
         this.isLoadingResults = false;
         this.isEmptyResults = false;
       },
@@ -92,7 +95,7 @@ export class SwapCurveTypeComponent extends PswCRUDComponent {
           // this.ShowNotification(result.message)
         }
       },
-      "60%"
+      "80%"
     );
   }
 

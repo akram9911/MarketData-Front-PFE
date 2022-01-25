@@ -258,3 +258,9 @@ export const CurveConfigCountryMap = new Map<number, string>([
   [CurveConfigCountry.GBR, "GBR"],
   [CurveConfigCountry.JPN, "JPN"],
 ]);
+
+
+export enum SwapLegIndexation {
+  Fixed = 1,
+  Floating
+}

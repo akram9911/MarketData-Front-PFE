@@ -130,7 +130,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
         this.Spreads.push(
           this.fb.group({
             Tenor: { value: tenor.Tenor, disabled: true },
-            Spread: null,
+            Spread: 0,
             ID: null,
           })
         );

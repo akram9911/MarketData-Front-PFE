@@ -1,6 +1,9 @@
 <h1 mat-dialog-title>Curve Type Configuration</h1>
 
 <div class="container-fluid" mat-dialog-content>
+  <div class="alert alert-danger" *ngIf="errors">
+    {{ errors | json }}
+  </div>
   <form
     class="mat-dialog-content"
     (ngSubmit)="submit()"
@@ -18,6 +21,13 @@
               {{ item.name }}
             </mat-option>
           </mat-select>
+          <mat-error
+            *ngIf="
+              updateForm.controls['CurveType'].hasError('ServerValidation')
+            "
+          >
+            <div *ngFor="let err of errors.CurveType">- {{ err }}</div>
+          </mat-error>
         </mat-form-field>
       </div>
     </div>
@@ -33,6 +43,13 @@
               {{ item.name }}
             </mat-option>
           </mat-select>
+          <mat-error
+            *ngIf="
+              updateForm.controls['CurrencyOne'].hasError('ServerValidation')
+            "
+          >
+            <div *ngFor="let err of errors.CurrencyOne">- {{ err }}</div>
+          </mat-error>
         </mat-form-field>
       </div>
       <div class="col">
@@ -46,6 +63,13 @@
               {{ item.name }}
             </mat-option>
           </mat-select>
+          <mat-error
+            *ngIf="
+              updateForm.controls['CurrencyTwo'].hasError('ServerValidation')
+            "
+          >
+            <div *ngFor="let err of errors.CurrencyTwo">- {{ err }}</div>
+          </mat-error>
         </mat-form-field>
       </div>
     </div>
@@ -62,12 +86,17 @@
               {{ item.name }}
             </mat-option>
           </mat-select>
+          <mat-error
+            *ngIf="updateForm.controls['Tenor'].hasError('ServerValidation')"
+          >
+            <div *ngFor="let err of errors.Tenor">- {{ err }}</div>
+          </mat-error>
         </mat-form-field>
       </div>
-      <div class="col" *ngIf="checkCurveType()">
+      <div class="col">
         <mat-form-field color="primary" appearance="outline">
           <mat-label>Country</mat-label>
-          <mat-select formControlName="Country" >
+          <mat-select formControlName="Country">
             <mat-option
               *ngFor="let item of countries | enumToArray"
               [value]="item.name"
@@ -75,9 +104,14 @@
               {{ item.name }}
             </mat-option>
           </mat-select>
+          <mat-error
+            *ngIf="updateForm.controls['Country'].hasError('ServerValidation')"
+          >
+            <div *ngFor="let err of errors.Country">- {{ err }}</div>
+          </mat-error>
         </mat-form-field>
       </div>
-      <div class="col"  *ngIf="checkCurveType()">
+      <div class="col">
         <mat-form-field color="primary" appearance="outline">
           <mat-label>Issuer</mat-label>
           <input
@@ -86,6 +120,11 @@
             formControlName="Issuer"
             placeholder="Issuer"
           />
+          <mat-error
+            *ngIf="updateForm.controls['Issuer'].hasError('ServerValidation')"
+          >
+            <div *ngFor="let err of errors.Issuer">- {{ err }}</div>
+          </mat-error>
         </mat-form-field>
       </div>
     </div>

@@ -11,6 +11,7 @@ import {
   CurveConfigCurrencyMap,
   CurveConfigTenorMap,
   CurveTypeMap,
+  SwapLegIndexation,
 } from "../../../../common/enums";
 import { CurveTypeConfigService } from "../../../curve-type-config/services/curve-type-config.service";
 import { Instrument, InstrumentMap } from "../../../instrument-configuration/models/instrument-configuration.model";
@@ -28,6 +29,7 @@ export class UpdateBondCurveComponent implements OnInit {
   updateForm: FormGroup;
   curves = Curve;
   currencies = CurveConfigCurrency;
+  indexations = SwapLegIndexation
 
   curveTypeMap = CurveTypeMap;
   countriesMap = CurveConfigCountryMap;
@@ -66,7 +68,7 @@ export class UpdateBondCurveComponent implements OnInit {
         [ServerValidation],
       ],
       InstrumentConfigID: [
-        this.data.element?.InstrumentConfigID,
+        this.data.element?.InstrumentConfigID || this.data.instrument,
         [ServerValidation],
       ],
       IsBasedOnCustomFixing: [
