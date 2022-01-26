@@ -2,62 +2,88 @@
 
 <div class="container-fluid" mat-dialog-content>
   <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="addForm">
-    <div class="row">
-      <div class="col-5">
-        <mat-form-field color="primary" appearance="outline">
-          <mat-label>Name</mat-label>
-          <input matInput type="text" formControlName="Name" />
-        </mat-form-field>
-      </div>
-      <div class="col-5">
-        <mat-form-field color="primary" appearance="outline">
-          <mat-label>Instrument</mat-label>
-          <mat-select formControlName="Instrument">
-            <mat-option
-              *ngFor="let item of instruments | enumToArray"
-              [value]="item.name"
-            >
-              {{ item.name }}
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
-      </div>
-      <div class="col" style="margin-top: 3%">
-        <mat-checkbox formControlName="IsDefault">Is Default</mat-checkbox>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col">
-        <mat-form-field color="primary" appearance="outline">
-          <mat-label>Configuration</mat-label>
-          <mat-select formControlName="ConfigID">
-            <mat-option *ngFor="let item of configs" [value]="item.ID">
-              {{ item.Name }}
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
-      </div>
-      <div class="col">
-        <mat-form-field color="primary" appearance="outline">
-          <mat-label>Desk</mat-label>
-          <mat-select formControlName="DeskID">
-            <mat-option *ngFor="let item of desks" [value]="item.ID">
-              {{ item.Name }}
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
-      </div>
-      <div class="col">
-        <mat-form-field color="primary" appearance="outline">
-          <mat-label>Folder</mat-label>
-          <mat-select formControlName="FolderID">
-            <mat-option *ngFor="let item of folders" [value]="item.ID">
-              {{ item.Name }}
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
-      </div>
-    </div>
+    <mat-horizontal-stepper>
+      <mat-step label="General">
+        <div class="row">
+          <div class="col-5">
+            <mat-form-field color="primary" appearance="outline">
+              <mat-label>Name</mat-label>
+              <input matInput type="text" formControlName="Name" />
+            </mat-form-field>
+          </div>
+          <div class="col-5">
+            <mat-form-field color="primary" appearance="outline">
+              <mat-label>Instrument</mat-label>
+              <mat-select formControlName="Instrument">
+                <mat-option
+                  *ngFor="let item of instruments | enumToArray"
+                  [value]="item.name"
+                >
+                  {{ item.name }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col" style="margin-top: 3%">
+            <mat-checkbox formControlName="IsDefault">Is Default</mat-checkbox>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <mat-form-field color="primary" appearance="outline">
+              <mat-label>Configuration</mat-label>
+              <mat-select formControlName="ConfigID">
+                <mat-option *ngFor="let item of configs" [value]="item.ID">
+                  {{ item.Name }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col">
+            <mat-form-field color="primary" appearance="outline">
+              <mat-label>Desk</mat-label>
+              <mat-select formControlName="DeskID">
+                <mat-option *ngFor="let item of desks" [value]="item.ID">
+                  {{ item.Name }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <mat-form-field color="primary" appearance="outline">
+              <mat-label>Configuration Type</mat-label>
+              <mat-select formControlName="InstrumentConfigurationType">
+                <mat-option
+                  *ngFor="let item of types | enumToArray"
+                  [value]="item.name"
+                >
+                  {{ item.name }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <mat-form-field color="primary" appearance="outline">
+              <mat-label>Folder</mat-label>
+              <mat-select formControlName="FolderID">
+                <mat-option *ngFor="let item of folders" [value]="item.ID">
+                  {{ item.Name }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+      </mat-step>
+      <mat-step label="Choose Deals">
+        <app-deals-selection *ngIf="dealSelection"
+          [instrument]="addForm.value.Instrument"
+        ></app-deals-selection>
+      </mat-step>
+    </mat-horizontal-stepper>
 
     <mat-action-row>
       <button mat-button (click)="onNoClick()" type="button">Cancel</button>

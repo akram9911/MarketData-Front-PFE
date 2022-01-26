@@ -82,7 +82,7 @@ export class InstrumentConfigurationComponent implements OnInit {
           element: element,
           update: update,
         },
-        width: "60%",
+        width: "80%",
       })
       .afterClosed()
       .subscribe((res) => {
@@ -103,6 +103,7 @@ export class InstrumentConfigurationComponent implements OnInit {
         this.getAll();
       });
   }
+
 
   Delete(element): void {
     this.dialog

@@ -62,6 +62,7 @@ import { UpdateFxforwardCurveTypeComponent } from './curve-config/components/fxf
 import { DetailsInstrumentComponent } from './curve-config/components/instrument-configuration/dialogs/details-instrument/details-instrument.component';
 import { SpecificConfigComponent } from './curve-config/components/specific-config/specific-config.component';
 import { UpdateSpecificConfigComponent } from './curve-config/components/specific-config/dialogs/update-specific-config/update-specific-config.component';
+import { DealsSelectionComponent } from './curve-config/components/instrument-configuration/components/deals-selection/deals-selection.component';
 
 @NgModule({
   declarations: [
@@ -115,6 +116,7 @@ import { UpdateSpecificConfigComponent } from './curve-config/components/specifi
     DetailsInstrumentComponent,
     SpecificConfigComponent,
     UpdateSpecificConfigComponent,
+    DealsSelectionComponent,
   ],
   imports: [
     BrowserModule,

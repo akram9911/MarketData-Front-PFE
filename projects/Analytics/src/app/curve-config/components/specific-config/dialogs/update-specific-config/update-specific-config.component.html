@@ -9,87 +9,40 @@
     (ngSubmit)="submit()"
     [formGroup]="updateForm"
   >
-    <div class="row">
-      <div class="col">
-        <mat-form-field color="primary" appearance="outline">
-          <mat-label>Insturment Configuration</mat-label>
-          <mat-select formControlName="Instrument">
-            <mat-option
-              *ngFor="let item of instruments | enumToArray"
-              [value]="item.name"
-            >
-              {{ item.name }}
-            </mat-option>
-          </mat-select>
-          <mat-error
-            *ngIf="
-              updateForm.controls['Instrument'].hasError('ServerValidation')
-            "
-          >
-            <div *ngFor="let err of errors.Instrument">- {{ err }}</div>
-          </mat-error>
-        </mat-form-field>
-      </div>
-    </div>
 
-    <div class="row">
-      <div class="col">
-        <mat-form-field color="primary" appearance="outline">
-          <mat-label>Curve Type</mat-label>
-          <mat-select formControlName="CurveTypeConfigID">
-            <mat-option [value]="null">None</mat-option>
-            <mat-option *ngFor="let item of curveTypes" [value]="item.ID">
-              <mat-chip-list>
-                <mat-chip>{{
-                  item.CurveType + "_" + item.CurrencyOne + item.Tenor ||
-                    "" + "_" + item?.Issuer
-                }}</mat-chip>
-              </mat-chip-list>
-            </mat-option>
-          </mat-select>
-          <mat-error
-            *ngIf="
-              updateForm.controls['CurveTypeConfigID'].hasError(
-                'ServerValidation'
-              )
-            "
-          >
-            <div *ngFor="let err of errors.CurveTypeConfigID">- {{ err }}</div>
-          </mat-error>
-        </mat-form-field>
+  <mat-horizontal-stepper>
+    <mat-step label="Choose deals">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col">
+            <mat-form-field appearance="outline">
+              <mat-label>Isin</mat-label>
+              <input matInput type="text">
+            </mat-form-field>
+          </div>
+          <div class="col">
+            <mat-form-field appearance="outline">
+              <mat-label>Currency</mat-label>
+              <input matInput type="text">
+            </mat-form-field>
+          </div>
+          <div class="col">
+            <mat-form-field appearance="outline">
+              <mat-label>Folder</mat-label>
+              <input matInput type="text">
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-10">&nbsp;</div>
+          <div class="col">
+            <button mat-raised-button color="primary">Search</button>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="row">
-      <div class="col">
-        <mat-form-field color="primary" appearance="outline">
-          <mat-label>Configuration</mat-label>
-          <mat-select formControlName="ConfigID">
-            <mat-option [value]="null">None</mat-option>
-            <mat-option *ngFor="let item of configs" [value]="item.ID">
-              {{ item.Name }}
-            </mat-option>
-          </mat-select>
-          <mat-error
-            *ngIf="updateForm.controls['ConfigID'].hasError('ServerValidation')"
-          >
-            <div *ngFor="let err of errors.ConfigID">- {{ err }}</div>
-          </mat-error>
-        </mat-form-field>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col">
-        <mat-form-field color="primary" appearance="outline">
-          <mat-label>Deal ID</mat-label>
-          <input matInput formControlName="DealID" type="text" />
-          <mat-error
-            *ngIf="updateForm.controls['DealID'].hasError('ServerValidation')"
-          >
-            <div *ngFor="let err of errors.DealID">- {{ err }}</div>
-          </mat-error>
-        </mat-form-field>
-      </div>
-    </div>
+    </mat-step>
+    <mat-step label="Curve Type Configuration"></mat-step>
+  </mat-horizontal-stepper>
 
     <mat-action-row>
       <button mat-button (click)="onNoClick()" type="button">Cancel</button>
@@ -99,3 +52,87 @@
     </mat-action-row>
   </form>
 </div>
+
+
+<!-- <div class="row">
+  <div class="col">
+    <mat-form-field color="primary" appearance="outline">
+      <mat-label>Insturment Configuration</mat-label>
+      <mat-select formControlName="Instrument">
+        <mat-option
+          *ngFor="let item of instruments | enumToArray"
+          [value]="item.name"
+        >
+          {{ item.name }}
+        </mat-option>
+      </mat-select>
+      <mat-error
+        *ngIf="
+          updateForm.controls['Instrument'].hasError('ServerValidation')
+        "
+      >
+        <div *ngFor="let err of errors.Instrument">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col">
+    <mat-form-field color="primary" appearance="outline">
+      <mat-label>Curve Type</mat-label>
+      <mat-select formControlName="CurveTypeConfigID">
+        <mat-option [value]="null">None</mat-option>
+        <mat-option *ngFor="let item of curveTypes" [value]="item.ID">
+          <mat-chip-list>
+            <mat-chip>{{
+              item.CurveType + "_" + item.CurrencyOne + item.Tenor ||
+                "" + "_" + item?.Issuer
+            }}</mat-chip>
+          </mat-chip-list>
+        </mat-option>
+      </mat-select>
+      <mat-error
+        *ngIf="
+          updateForm.controls['CurveTypeConfigID'].hasError(
+            'ServerValidation'
+          )
+        "
+      >
+        <div *ngFor="let err of errors.CurveTypeConfigID">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+  </div>
+</div>
+<div class="row">
+  <div class="col">
+    <mat-form-field color="primary" appearance="outline">
+      <mat-label>Configuration</mat-label>
+      <mat-select formControlName="ConfigID">
+        <mat-option [value]="null">None</mat-option>
+        <mat-option *ngFor="let item of configs" [value]="item.ID">
+          {{ item.Name }}
+        </mat-option>
+      </mat-select>
+      <mat-error
+        *ngIf="updateForm.controls['ConfigID'].hasError('ServerValidation')"
+      >
+        <div *ngFor="let err of errors.ConfigID">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+  </div>
+</div>
+<div class="row">
+  <div class="col">
+    <mat-form-field color="primary" appearance="outline">
+      <mat-label>Deal ID</mat-label>
+      <input matInput formControlName="DealID" type="text" />
+      <mat-error
+        *ngIf="updateForm.controls['DealID'].hasError('ServerValidation')"
+      >
+        <div *ngFor="let err of errors.DealID">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+  </div>
+</div>
+ -->

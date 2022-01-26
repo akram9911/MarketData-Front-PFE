@@ -1,11 +1,22 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { Observable } from "rxjs";
+import { BondService } from "projects/Deals/src/app/bonds/services/bond.service";
+import {
+  CounterPartyService,
+  CurrenciesService,
+  DealStatusService,
+  DealTypeService,
+  FolderService,
+} from "projects/Deals/src/app/common/basic.service";
+import { FxForwardService } from "projects/Deals/src/app/fxforwards/services/fxforward.service";
+import { SwapDealService } from "projects/Deals/src/app/swaps/services/swap.service";
+import { forkJoin, Observable } from "rxjs";
 import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
+import { InstrumentConfigurationType } from "../../../../common/enums";
 import { ConfigService } from "../../../../services/config.service";
 import { CurveConfigFolderService } from "../../../../services/curve-config-folder.service";
 import { DeskService } from "../../../../services/desk.service";
@@ -28,6 +39,11 @@ export class AddInstrumentConfigComponent implements OnInit {
   configs = [];
   folders = [];
   instruments = Instrument;
+  types = InstrumentConfigurationType;
+
+  dealSelection = false;
+
+
   constructor(
     public dialogRef: MatDialogRef<AddInstrumentConfigComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -51,7 +67,24 @@ export class AddInstrumentConfigComponent implements OnInit {
       Instrument: [this.data.element?.Instrument],
       ConfigID: [this.data.element?.ConfigID],
       IsDefault: [this.data.element?.IsDefault || false],
+      InstrumentConfigurationType: [],
+      Deals: [],
     });
+
+    this.addForm
+      .get("InstrumentConfigurationType")
+      .valueChanges.subscribe((v) => {
+        if (v == "Folder") {
+          this.addForm.get("FolderID").enable();
+          this.addForm.get("Deals").disable();
+          this.dealSelection = false;
+        } else if (v === "DealIDs") {
+          this.addForm.get("Deals").enable();
+          this.addForm.get("FolderID").disable();
+          this.dealSelection = true;
+        }
+        console.log(this.dealSelection);
+      });
   }
 
   fillLists(): void {

@@ -264,3 +264,9 @@ export enum SwapLegIndexation {
   Fixed = 1,
   Floating
 }
+
+export enum InstrumentConfigurationType {
+  All = 1,
+  Folder,
+  DealIDs
+}
