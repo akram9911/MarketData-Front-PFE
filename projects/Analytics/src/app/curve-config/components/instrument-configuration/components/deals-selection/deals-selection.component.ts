@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, SimpleChanges } from "@angular/core";
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from "@angular/core";
 import { BondService } from "projects/Deals/src/app/bonds/services/bond.service";
 import {
   CounterPartyService,
@@ -18,6 +18,7 @@ import { forkJoin } from "rxjs";
 })
 export class DealsSelectionComponent implements OnInit {
   @Input() instrument = "";
+  @Output() dealSelected = new EventEmitter<any[]>();
   dealService;
 
   searchCriteria = {
@@ -99,6 +100,10 @@ export class DealsSelectionComponent implements OnInit {
     );
   }
 
+  emitDeals() : void {
+    this.dealSelected.emit(this.deals.filter(x => x.selected).map(x=> x.ID))
+  }
+
   search(): void {
     if (this.dealService) {
       this.dealService.Search(this.searchCriteria).subscribe(
@@ -115,29 +120,14 @@ export class DealsSelectionComponent implements OnInit {
       );
     }
   }
-  previousSelected: any;
-  toggleSelected(obj, event, alldata) {
-    if (event.shiftKey) {
-      console.log("SHIFT");
-      obj.selected = !obj.selected;
-
-      //** here */
-
-    } else if (event.ctrlKey) {
-      console.log("CONTROL");
-      obj.selected = true;
-      this.previousSelected = obj;
-    } else {
-      this.deals.forEach(element => {
-        element.selected = false;
-        obj.selected = true;
-        this.previousSelected = obj;
-      });
-    }
+  toggleSelection(ev) : void {
+    this.deals.forEach(d => {
+      d.selected = ev.checked
+    })
+    this.emitDeals();
   }
 
   getService() {
-    console.log(this.instrument);
     switch (this.instrument) {
       case "SwapDeal":
         this.displayColumns = this.columns[1];

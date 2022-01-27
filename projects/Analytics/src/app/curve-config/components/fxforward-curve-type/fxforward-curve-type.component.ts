@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTableDataSource } from '@angular/material/table';
@@ -23,6 +23,8 @@ export class FxforwardCurveTypeComponent extends PswCRUDComponent {
   curveTypes = [];
   insturmentConfigs = [];
 
+  @Input() instrumentConfig;
+
   constructor(
     private fxForwardCurveTypeService: FxforwardCurveTypeService,
     private dialog: MatDialog,
@@ -36,7 +38,6 @@ export class FxforwardCurveTypeComponent extends PswCRUDComponent {
     this.displayedColumns = this.columns = [
       "Currency",
       "CurveTypeConfig",
-      "InsturmentConfig",
       "Operations",
     ];
     this.IsPagedComponent = false;
@@ -49,7 +50,7 @@ export class FxforwardCurveTypeComponent extends PswCRUDComponent {
 
   getAll(): void {
     super.getAll();
-    this.fxForwardCurveTypeService.GetAll().subscribe(
+    this.fxForwardCurveTypeService.SearchByInstrumentConfig(this.instrumentConfig).subscribe(
       (res) => {
         this.listData = new MatTableDataSource(res);
         this.isLoadingResults = false;

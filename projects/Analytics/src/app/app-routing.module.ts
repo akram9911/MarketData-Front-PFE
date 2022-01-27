@@ -55,7 +55,7 @@ const routes: Routes = [
         component: CurveTypeConfigComponent,
       },
       {
-        path: "insturment",
+        path: "instrument",
         component: InstrumentConfigurationComponent,
       },
       {

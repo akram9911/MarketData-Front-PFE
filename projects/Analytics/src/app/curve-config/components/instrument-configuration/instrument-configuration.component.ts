@@ -4,6 +4,7 @@ import { EnumToArrayPipe } from "src/app/core/common";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { UpdateBondCurveComponent } from "../bond-curve-type/dialogs/update-bond-curve/update-bond-curve.component";
+import { UpdateFxforwardCurveTypeComponent } from "../fxforward-curve-type/dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component";
 import { UpdateSpecificConfigComponent } from "../specific-config/dialogs/update-specific-config/update-specific-config.component";
 import { UpdateSwapCurveComponent } from "../swap-curve-type/dialogs/update-swap-curve/update-swap-curve.component";
 import { AddInstrumentConfigComponent } from "./dialogs/add-instrument-config/add-instrument-config.component";
@@ -21,9 +22,7 @@ import { InstrumentConfigurationService } from "./services/instrument-configurat
   styleUrls: ["./instrument-configuration.component.scss"],
 })
 export class InstrumentConfigurationComponent implements OnInit {
-  instrumentConfigurations: InstrumentConfiguration[] = [];
   displayColumns = [
-    "ID",
     "Name",
     "Desk",
     "Instrument",
@@ -32,8 +31,18 @@ export class InstrumentConfigurationComponent implements OnInit {
     "IsDefault",
     "Operations",
   ];
+  specificDisplayColumns = [
+    "Name",
+    "Desk",
+    "Instrument",
+    "ConfigurationID",
+    "IsDefault",
+    "Operations",
+  ];
   instruments = InstrumentMap;
   isLoadingResults = false;
+  globalConfigs = [];
+  specificConfigs = [];
 
   constructor(
     private instrumentConfigurationService: InstrumentConfigurationService,
@@ -51,28 +60,20 @@ export class InstrumentConfigurationComponent implements OnInit {
     this.isLoadingResults = true;
     this.instrumentConfigurationService.GetAll().subscribe(
       (res) => {
-        this.instrumentConfigurations = res;
+        this.globalConfigs = res.filter(
+          (i) => i.CurveConfigurationType !== "DealsIds"
+        );
+        this.specificConfigs = res.filter(
+          (i) => i.CurveConfigurationType === "DealsIds"
+        );
         this.isLoadingResults = false;
       },
       (err) => {
-        this.instrumentConfigurations = [];
+        this.globalConfigs = [];
+        this.specificConfigs = [];
         this.isLoadingResults = false;
       }
     );
-  }
-
-  Types = ["Global", "Specific"];
-  selectedType = "Global";
-  changeSelectedEntity(ev) {
-    this.selectedType = this.Types[ev];
-  }
-
-  Add(): void {
-    if (this.selectedType === "Global") {
-      this.UpdateInstrumentConfiguration();
-    } else {
-      this.UpdateSpecificConfiguration();
-    }
   }
 
   UpdateInstrumentConfiguration(element = null, update = false): void {
@@ -89,21 +90,6 @@ export class InstrumentConfigurationComponent implements OnInit {
         this.getAll();
       });
   }
-  UpdateSpecificConfiguration(element = null, update = false): void {
-    this.dialog
-      .open(UpdateSpecificConfigComponent, {
-        data: {
-          element: element,
-          update: update,
-        },
-        width: "60%",
-      })
-      .afterClosed()
-      .subscribe((res) => {
-        this.getAll();
-      });
-  }
-
 
   Delete(element): void {
     this.dialog
@@ -153,6 +139,8 @@ export class InstrumentConfigurationComponent implements OnInit {
         return UpdateBondCurveComponent;
       case "SwapDeal":
         return UpdateSwapCurveComponent;
+      case "FxForwardDeal":
+        return UpdateFxforwardCurveTypeComponent;
       default:
         return null;
     }

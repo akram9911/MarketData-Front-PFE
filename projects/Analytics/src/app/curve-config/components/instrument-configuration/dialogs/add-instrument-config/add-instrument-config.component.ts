@@ -42,6 +42,7 @@ export class AddInstrumentConfigComponent implements OnInit {
   types = InstrumentConfigurationType;
 
   dealSelection = false;
+  selectedDeals = []
 
 
   constructor(
@@ -67,23 +68,19 @@ export class AddInstrumentConfigComponent implements OnInit {
       Instrument: [this.data.element?.Instrument],
       ConfigID: [this.data.element?.ConfigID],
       IsDefault: [this.data.element?.IsDefault || false],
-      InstrumentConfigurationType: [],
-      Deals: [],
+      CurveConfigurationType: [this.data.element?.CurveConfigurationType],
     });
 
     this.addForm
-      .get("InstrumentConfigurationType")
+      .get("CurveConfigurationType")
       .valueChanges.subscribe((v) => {
         if (v == "Folder") {
           this.addForm.get("FolderID").enable();
-          this.addForm.get("Deals").disable();
           this.dealSelection = false;
-        } else if (v === "DealIDs") {
-          this.addForm.get("Deals").enable();
+        } else if (v === "DealsIds") {
           this.addForm.get("FolderID").disable();
           this.dealSelection = true;
         }
-        console.log(this.dealSelection);
       });
   }
 
@@ -108,17 +105,27 @@ export class AddInstrumentConfigComponent implements OnInit {
       if (this.data.update) {
         obs = this.instrumentConfigService.Update(
           this.data.element.ID,
-          this.addForm.value
+          this.addForm.getRawValue()
         );
       } else {
-        obs = this.instrumentConfigService.Add(this.addForm.value);
+        obs = this.instrumentConfigService.Add(this.addForm.getRawValue());
       }
 
       obs.subscribe(
         (res) => {
+         if(this.dealSelection){
+          this.instrumentConfigService.AttachDeals(res.ID,this.selectedDeals).subscribe(res => {
+            this.dialogRef.close({
+              status: DialogResponseStatus.Success,
+            } as DialogResponse);
+          }, err => {
+            this.errors = err
+          })
+         }else{
           this.dialogRef.close({
             status: DialogResponseStatus.Success,
           } as DialogResponse);
+         }
         },
         (err) => {
           this.errors = err;

@@ -10,20 +10,27 @@ import { element } from "protractor";
 export class DetailsInstrumentComponent implements OnInit {
   isSwapInstrument = false;
   isBondInstrument = false;
-  instrumentConfig = null
+  isFxforwardInstrument = false;
+  instrumentConfig = null;
   constructor(
     public dialogRef: MatDialogRef<DetailsInstrumentComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
   ngOnInit(): void {
-    this.instrumentConfig = this.data?.instrument.ID
+    this.instrumentConfig = this.data?.instrument.ID;
     if (this.data.instrument.Instrument === "BondDeal") {
       this.isSwapInstrument = false;
       this.isBondInstrument = true;
+      this.isFxforwardInstrument = false;
     } else if (this.data.instrument.Instrument === "SwapDeal") {
       this.isSwapInstrument = true;
       this.isBondInstrument = false;
+      this.isFxforwardInstrument = false;
+    } else {
+      this.isFxforwardInstrument = true;
+      this.isBondInstrument = false;
+      this.isSwapInstrument = false;
     }
   }
 }

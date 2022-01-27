@@ -268,5 +268,5 @@ export enum SwapLegIndexation {
 export enum InstrumentConfigurationType {
   All = 1,
   Folder,
-  DealIDs
+  DealsIds
 }

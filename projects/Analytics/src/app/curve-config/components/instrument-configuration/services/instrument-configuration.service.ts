@@ -5,7 +5,7 @@ import { Observable } from "rxjs";
 import { ApiService } from "src/app/core/services/api.service";
 import { EnvService } from "src/app/core/services/settings/env.service";
 import { InstrumentConfiguration } from "../models/instrument-configuration.model";
-import Routes from '../../../common/routes'
+import Routes from "../../../common/routes";
 @Injectable({
   providedIn: "root",
 })
@@ -37,5 +37,12 @@ export class InstrumentConfigurationService extends ApiService<InstrumentConfigu
 
   public Delete(id: number): Observable<any> {
     return this.delete(Routes.api_instrument_configuration_prefix + id);
+  }
+
+  public AttachDeals(instrumentId, dealsIds: number[]): Observable<any> {
+    return this.put(
+      Routes.api_instrument_configuration_prefix + "?id=" + instrumentId,
+      dealsIds
+    );
   }
 }

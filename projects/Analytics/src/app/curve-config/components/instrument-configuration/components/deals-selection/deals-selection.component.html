@@ -75,9 +75,12 @@
 
   <mat-table mat-table [dataSource]="deals" class="ptf_table_hover">
     <ng-container matColumnDef="Selection">
-      <mat-header-cell *matHeaderCellDef> # </mat-header-cell>
+      <mat-header-cell *matHeaderCellDef>
+        <mat-checkbox (change)="toggleSelection($event)" color="primary"></mat-checkbox>
+      </mat-header-cell>
       <mat-cell mat-cell *matCellDef="let element">
-        <mat-checkbox [(ngModel)]="element.selected" color="primary"></mat-checkbox>
+        <mat-checkbox [(ngModel)]="element.selected" color="primary" (change)="emitDeals()
+        "></mat-checkbox>
       </mat-cell>
     </ng-container>
     <ng-container matColumnDef="BondISIN">

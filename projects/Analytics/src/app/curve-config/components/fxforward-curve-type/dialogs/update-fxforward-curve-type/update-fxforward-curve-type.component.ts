@@ -26,6 +26,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
 
   currencies = CurveConfigCurrency;
   instrumentConfigs = [];
+  AllcurveTypes = [];
   curveTypes = [];
   curveTenorConfigs = [];
 
@@ -50,7 +51,9 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
     this.updateForm = this.fb.group({
       Currency: [this.data.element?.Currency],
       CurveTypeConfigID: [this.data.element?.CurveTypeConfigID],
-      InstrumentConfigID: [this.data.element?.InstrumentConfigID],
+      InstrumentConfigID: [
+        this.data.element?.InstrumentConfigID || this.data.instrument,
+      ],
       Spreads: this.fb.array([]),
     });
 
@@ -67,6 +70,14 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
 
     this.updateForm.get("CurveTypeConfigID").valueChanges.subscribe((v) => {
       this.changeCurveType(v);
+    });
+
+    this.updateForm.get("Currency").valueChanges.subscribe((v) => {
+      if (v === "ALL_CURRENCIES") {
+        this.curveTypes = this.AllcurveTypes;
+      } else {
+        this.curveTypes = this.AllcurveTypes.filter((x) => x.CurrencyOne === v);
+      }
     });
   }
 
@@ -148,6 +159,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
 
     this.curveTypeService.GetAll().subscribe(
       (res) => {
+        this.AllcurveTypes = res;
         this.curveTypes = res;
       },
       (err) => (this.curveTypes = [])
@@ -205,6 +217,6 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
     );
   }
   onNoClick(): void {
-    this.dialogRef.close({ status: DialogResponseStatus.Success });
+    this.dialogRef.close({ status: DialogResponseStatus.Cancel });
   }
 }

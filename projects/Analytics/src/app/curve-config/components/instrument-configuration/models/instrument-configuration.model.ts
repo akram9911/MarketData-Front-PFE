@@ -15,6 +15,7 @@ export class InstrumentConfiguration {
   Config: Configuration;
   Folder: Folder;
   Desk: Desk;
+  CurveConfigurationType : string;
   BondCurveTypes: any[];
   SwapCurveTypes: any[];
 }

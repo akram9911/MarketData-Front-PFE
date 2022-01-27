@@ -54,7 +54,7 @@
           <div class="col">
             <mat-form-field color="primary" appearance="outline">
               <mat-label>Configuration Type</mat-label>
-              <mat-select formControlName="InstrumentConfigurationType">
+              <mat-select formControlName="CurveConfigurationType">
                 <mat-option
                   *ngFor="let item of types | enumToArray"
                   [value]="item.name"
@@ -77,19 +77,29 @@
             </mat-form-field>
           </div>
         </div>
+
+        <mat-action-row>
+          <button mat-button (click)="onNoClick()" type="button">Cancel</button>
+          <button mat-raised-button color="primary" type="button" matStepperNext>Next</button>
+        </mat-action-row>
       </mat-step>
       <mat-step label="Choose Deals">
         <app-deals-selection *ngIf="dealSelection"
           [instrument]="addForm.value.Instrument"
+          (dealSelected)="selectedDeals = $event"
         ></app-deals-selection>
+
+        <mat-action-row>
+          <button mat-button matStepperPrevious type="button">Previous</button>
+          <button mat-raised-button color="primary" [type]="submit">
+            <mat-icon>save</mat-icon> Save
+          </button>
+        </mat-action-row>
       </mat-step>
+
+
     </mat-horizontal-stepper>
 
-    <mat-action-row>
-      <button mat-button (click)="onNoClick()" type="button">Cancel</button>
-      <button mat-raised-button color="primary" [type]="submit">
-        <mat-icon>edit</mat-icon> Edit
-      </button>
-    </mat-action-row>
+
   </form>
 </div>

@@ -239,7 +239,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Pricing Data Configuration",
-          route: "analytics/curve-config/insturment",
+          route: "analytics/curve-config/instrument",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -251,17 +251,6 @@ export class SidebarComponent implements OnInit {
         {
           name: "Curve Tenor Configuration",
           route: "analytics/curve-config/curve-tenor",
-          icon: "corporate_fare",
-          children: [],
-          active: true,
-          sidebar: this.sidebar,
-          ext: false,
-          project: CONSTS.QUANTHUB_PROJECT_NAME,
-          areas: null,
-        },
-        {
-          name: "FxForward Curve Type ",
-          route: "analytics/curve-config/fx-forward",
           icon: "corporate_fare",
           children: [],
           active: true,
