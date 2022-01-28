@@ -53,7 +53,6 @@ import { UpdateSwapCurveComponent } from "./curve-config/components/swap-curve-t
 import { SwapFixingComponent } from './curve-config/components/swap-curve-type/dialogs/swap-fixing/swap-fixing.component';
 import { BondCurveTypeComponent } from './curve-config/components/bond-curve-type/bond-curve-type.component';
 import { UpdateBondCurveComponent } from './curve-config/components/bond-curve-type/dialogs/update-bond-curve/update-bond-curve.component';
-import { BondFixingComponent } from './curve-config/components/bond-curve-type/dialogs/bond-fixing/bond-fixing.component';
 import { FxforwardCurveTypeComponent } from './curve-config/components/fxforward-curve-type/fxforward-curve-type.component';
 import { CurveTenorConfigComponent } from './curve-config/components/curve-tenor-config/curve-tenor-config.component';
 import { UpdateCurveTenorConfigComponent } from './curve-config/components/curve-tenor-config/dialogs/update-curve-tenor-config/update-curve-tenor-config.component';
@@ -107,7 +106,6 @@ import { DealsSelectionComponent } from './curve-config/components/instrument-co
     SwapFixingComponent,
     BondCurveTypeComponent,
     UpdateBondCurveComponent,
-    BondFixingComponent,
     FxforwardCurveTypeComponent,
     CurveTenorConfigComponent,
     UpdateCurveTenorConfigComponent,

@@ -39,6 +39,7 @@ export class CurveTypeConfigComponent extends PswCRUDComponent {
     super(dialog, _sss, _title, snackbarService, route);
     this.title = "Curve Type Configuration";
     this.displayedColumns = this.columns = [
+      "Name",
       "CurveType",
       "CurrencyOne",
       "CurrencyTwo",

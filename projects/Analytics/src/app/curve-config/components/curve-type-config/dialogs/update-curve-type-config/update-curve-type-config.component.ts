@@ -41,6 +41,7 @@ export class UpdateCurveTypeConfigComponent implements OnInit {
 
   initForm(): void {
     this.updateForm = this.fb.group({
+      Name: [this.data.element?.Name, [ServerValidation]],
       CurveType: [this.data.element?.CurveType, [ServerValidation]],
       CurrencyOne: [this.data.element?.CurrencyOne, [ServerValidation]],
       CurrencyTwo: [this.data.element?.CurrencyTwo, [ServerValidation]],

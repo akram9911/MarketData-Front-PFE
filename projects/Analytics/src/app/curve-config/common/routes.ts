@@ -16,8 +16,8 @@ const api_fxforward_spread_prefix = "/FxForwardSpreads/";
 
 
 
-const api_bond_fixing_config_prefix = "/BondFixingConfigs/";
-const api_swap_fixing_config_prefix = "/SwapFixingConfigs/";
+const api_bond_fixing_config_prefix = "/BondFixings/";
+const api_swap_fixing_config_prefix = "/SwapFixings/";
 
 
 const api_specific_config_prefix = "/SpecificConfigs/";

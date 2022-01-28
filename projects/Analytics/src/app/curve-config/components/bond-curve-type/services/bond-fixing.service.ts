@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from 'src/app/core/services/api.service';
-import { BondFixingConfig } from '../models/bond-fixing-config.model';
+import { BondFixing } from '../models/bond-fixing-config.model';
 import Routes from '../../../common/routes'
 import { EnvService } from 'src/app/core/services/settings/env.service';
 import { DatePipe } from '@angular/common';
@@ -10,7 +10,7 @@ import { DatePipe } from '@angular/common';
 @Injectable({
   providedIn: 'root'
 })
-export class BondFixingService extends ApiService<BondFixingConfig> {
+export class BondFixingService extends ApiService<BondFixing> {
   constructor(
     private env: EnvService,
     protected http: HttpClient,
@@ -20,15 +20,15 @@ export class BondFixingService extends ApiService<BondFixingConfig> {
     super.loadApiUrlDynamically("instrumentchoice");
   }
 
-  public GetById(id: number): Observable<BondFixingConfig> {
+  public GetById(id: number): Observable<BondFixing> {
     return super.get(Routes.api_bond_fixing_config_prefix + id);
   }
 
-  public GetAll(): Observable<BondFixingConfig[]> {
+  public GetAll(): Observable<BondFixing[]> {
     return super.getList(Routes.api_bond_fixing_config_prefix);
   }
 
-  public Add(model): Observable<BondFixingConfig> {
+  public Add(model): Observable<BondFixing> {
     return this.post(Routes.api_bond_fixing_config_prefix, model);
   }
 

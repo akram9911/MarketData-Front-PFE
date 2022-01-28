@@ -19,7 +19,6 @@ import {
   CurveMap,
   CurveTypeMap,
 } from "../../common/enums";
-import { BondFixingComponent } from "./dialogs/bond-fixing/bond-fixing.component";
 import { UpdateBondCurveComponent } from "./dialogs/update-bond-curve/update-bond-curve.component";
 import { BondCurveTypeService } from "./services/bond-curve-type.service";
 
@@ -101,23 +100,6 @@ export class BondCurveTypeComponent extends PswCRUDComponent {
         }
       },
       "80%"
-    );
-  }
-
-  BondFixing() {
-    super.Dialog(
-      {},
-      BondFixingComponent,
-      (result) => {
-        if (result.status == DialogResponseStatus.Success) {
-          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
-          this.getAll();
-        }
-        if (result.status == DialogResponseStatus.Error) {
-          // this.ShowNotification(result.message)
-        }
-      },
-      "60%"
     );
   }
 

@@ -2,6 +2,7 @@ export class CurveTypeConfig {
   ID: number;
   RowVersion: number;
   CreatedOn: Date;
+  Name : string;
   CurveType: string;
   CurrencyOne: string;
   CurrencyTwo: string;

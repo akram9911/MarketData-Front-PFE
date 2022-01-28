@@ -183,19 +183,23 @@ export const CurveMap = new Map<number, string>([
 ]);
 
 export enum CurveType {
-  BOND = 1,
-  Swap,
-  BAMCurveZC,
-  BAMCurveTenors,
+  BamTenorCurve,
+  BamTenorCurvePlusTmp,
+  BamZeroCouponTenorCurve,
+  SwapCurve,
+  CCSCurve,
   FundingCurve,
+  BOND,
 }
 
 export const CurveTypeMap = new Map<number, string>([
   [CurveType.BOND, "BOND"],
-  [CurveType.Swap, "Swap"],
-  [CurveType.BAMCurveZC, "BAMCurveZC"],
-  [CurveType.BAMCurveTenors, "BAMCurveTenors"],
+  [CurveType.SwapCurve, "SwapCurve"],
+  [CurveType.BamZeroCouponTenorCurve, "BamZeroCouponTenorCurve"],
+  [CurveType.BamTenorCurvePlusTmp, "BamTenorCurvePlusTmp"],
+  [CurveType.BamTenorCurve, "BamTenorCurve"],
   [CurveType.FundingCurve, "FundingCurve"],
+  [CurveType.CCSCurve, "CCSCurve"],
 ]);
 
 export enum CurveConfigCurrency {
@@ -217,7 +221,7 @@ export enum CurveConfigCurrency {
   LYD,
   MRO,
   EGP,
-  ALL_CURRENCIES = 9999
+  ALL_CURRENCIES = 9999,
 }
 
 export const CurveConfigCurrencyMap = new Map<number, string>([
@@ -259,14 +263,13 @@ export const CurveConfigCountryMap = new Map<number, string>([
   [CurveConfigCountry.JPN, "JPN"],
 ]);
 
-
 export enum SwapLegIndexation {
   Fixed = 1,
-  Floating
+  Floating,
 }
 
 export enum InstrumentConfigurationType {
   All = 1,
   Folder,
-  DealsIds
+  DealsIds,
 }
