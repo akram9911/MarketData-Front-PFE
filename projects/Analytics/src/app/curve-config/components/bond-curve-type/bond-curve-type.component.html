@@ -45,11 +45,7 @@
     <mat-cell mat-cell *matCellDef="let element">
       <mat-chip-list *ngIf="element.CurveTypeConfig">
         <mat-chip style="font-size: 0.6rem; overflow-wrap: anywhere">{{
-          element.CurveTypeConfig.CurveType +
-            "_" +
-            element.CurveTypeConfig.CurrencyOne +
-            element.CurveTypeConfig.Tenor ||
-            "" + "_" + element.CurveTypeConfig?.Issuer
+          element.CurveTypeConfig?.Name || '-'
         }}</mat-chip>
       </mat-chip-list>
     </mat-cell>

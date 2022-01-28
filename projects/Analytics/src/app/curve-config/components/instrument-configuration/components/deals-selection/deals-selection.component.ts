@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  SimpleChanges,
+} from "@angular/core";
 import { BondService } from "projects/Deals/src/app/bonds/services/bond.service";
 import {
   CounterPartyService,
@@ -18,6 +25,7 @@ import { forkJoin } from "rxjs";
 })
 export class DealsSelectionComponent implements OnInit {
   @Input() instrument = "";
+  @Input() InitialDeals = [];
   @Output() dealSelected = new EventEmitter<any[]>();
   dealService;
 
@@ -49,8 +57,15 @@ export class DealsSelectionComponent implements OnInit {
       "TradeDate",
       "DealStatus.ShortName",
     ],
-    ["Selection","KPLUSDealId", "TradeDate", "LiquidationDate"],
-    ["Selection","ForwardDealKPLUSID", "SpotRate", "AmountCcy1", "ValueDate", "TradeDate"],
+    ["Selection", "KPLUSDealId", "TradeDate", "LiquidationDate"],
+    [
+      "Selection",
+      "ForwardDealKPLUSID",
+      "SpotRate",
+      "AmountCcy1",
+      "ValueDate",
+      "TradeDate",
+    ],
   ];
   displayColumns;
   isEmptyResults = true;
@@ -69,6 +84,9 @@ export class DealsSelectionComponent implements OnInit {
   ngOnInit(): void {
     this.fillLists();
     this.dealService = this.getService();
+    if (this.InitialDeals.length > 0) {
+      this.getDeals();
+    }
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -99,17 +117,38 @@ export class DealsSelectionComponent implements OnInit {
       }
     );
   }
+  getDeals(): void {
+    this.dealService
+      .SearchByIds({ ID: this.InitialDeals, FieldsNameList: [] })
+      .subscribe(
+        (res) => {
+          this.deals = res
+            .filter((x) => this.InitialDeals.includes(x.ID))
+            .map((x) => {
+              return { ...x, selected: true };
+            });
+          this.isEmptyResults = false;
+        },
+        (err) => {
+          this.deals = [];
+          this.isEmptyResults = true;
+        }
+      );
+  }
 
-  emitDeals() : void {
-    this.dealSelected.emit(this.deals.filter(x => x.selected).map(x=> x.ID))
+
+  emitDeals(): void {
+    this.dealSelected.emit(
+      this.deals.filter((x) => x.selected).map((x) => x.ID)
+    );
   }
 
   search(): void {
     if (this.dealService) {
       this.dealService.Search(this.searchCriteria).subscribe(
         (res) => {
-          this.deals = res.body.map(x => {
-            return {...x, selected : false}
+          this.deals = res.body.map((x) => {
+            return { ...x, selected: false };
           });
           this.isEmptyResults = false;
         },
@@ -120,13 +159,12 @@ export class DealsSelectionComponent implements OnInit {
       );
     }
   }
-  toggleSelection(ev) : void {
-    this.deals.forEach(d => {
-      d.selected = ev.checked
-    })
+  toggleSelection(ev): void {
+    this.deals.forEach((d) => {
+      d.selected = ev.checked;
+    });
     this.emitDeals();
   }
-
   getService() {
     switch (this.instrument) {
       case "SwapDeal":

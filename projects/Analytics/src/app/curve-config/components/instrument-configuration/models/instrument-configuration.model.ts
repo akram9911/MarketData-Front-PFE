@@ -15,9 +15,11 @@ export class InstrumentConfiguration {
   Config: Configuration;
   Folder: Folder;
   Desk: Desk;
-  CurveConfigurationType : string;
+  CurveConfigurationType: string;
   BondCurveTypes: any[];
   SwapCurveTypes: any[];
+
+  DealConfigs: DealConfig[];
 }
 
 export enum Instrument {
@@ -31,3 +33,11 @@ export const InstrumentMap = new Map<number, string>([
   [Instrument.BondDeal, "BondDeal"],
   [Instrument.FxForwardDeal, "FxForwardDeal"],
 ]);
+
+export class DealConfig {
+  ID: number;
+  RowVersion: number;
+  CreatedOn: Date;
+  DealID: number;
+  Instrument: string;
+}

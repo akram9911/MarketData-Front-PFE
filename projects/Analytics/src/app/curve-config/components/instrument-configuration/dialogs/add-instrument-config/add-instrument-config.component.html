@@ -81,12 +81,21 @@
 
         <mat-action-row>
           <button mat-button (click)="onNoClick()" type="button">Cancel</button>
-          <button mat-raised-button color="primary" type="button" matStepperNext>Next</button>
+          <button
+            mat-raised-button
+            color="primary"
+            type="button"
+            matStepperNext
+          >
+            Next
+          </button>
         </mat-action-row>
       </mat-step>
       <mat-step label="Choose Deals">
-        <app-deals-selection *ngIf="dealSelection"
+        <app-deals-selection
+          *ngIf="dealSelection"
           [instrument]="addForm.value.Instrument"
+          [InitialDeals]="initialDeals"
           (dealSelected)="selectedDeals = $event"
         ></app-deals-selection>
 
@@ -97,10 +106,6 @@
           </button>
         </mat-action-row>
       </mat-step>
-
-
     </mat-horizontal-stepper>
-
-
   </form>
 </div>

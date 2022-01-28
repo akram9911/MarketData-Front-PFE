@@ -16,6 +16,7 @@ import {
 import { CurveTypeConfigService } from "../../../curve-type-config/services/curve-type-config.service";
 import {
   Instrument,
+  InstrumentConfiguration,
   InstrumentMap,
 } from "../../../instrument-configuration/models/instrument-configuration.model";
 import { InstrumentConfigurationService } from "../../../instrument-configuration/services/instrument-configuration.service";
@@ -87,9 +88,7 @@ export class UpdateBondCurveComponent implements OnInit {
 
     this.updateForm.get("InstrumentConfigID").valueChanges.subscribe((v) => {
       if (this.fixingSelection) {
-        this.chargeFixings(
-          this.instrumentConfigs.find((x) => x.ID === v)?.Folder.Name
-        );
+        this.chargeFixings(v);
       }
     });
 
@@ -98,9 +97,10 @@ export class UpdateBondCurveComponent implements OnInit {
       if (v) {
         this.updateForm.get("CurveTypeConfigID").disable();
         this.fixingSelection = true;
+        this.chargeFixings(this.updateForm.value.InstrumentConfigID);
       } else {
         this.updateForm.get("CurveTypeConfigID").enable();
-        this.fixingSelection = true;
+        this.fixingSelection = false;
       }
     });
 
@@ -112,7 +112,7 @@ export class UpdateBondCurveComponent implements OnInit {
       if (v === "Discounting") {
         this.updateForm.get("IsBasedOnCustomFixing").disable();
         this.updateForm.patchValue({ IsBasedOnCustomFixing: false });
-        this.fixingSelection = false
+        this.fixingSelection = false;
       } else if (v === "Projection") {
         this.updateForm.get("IsBasedOnCustomFixing").enable();
       }
@@ -149,21 +149,43 @@ export class UpdateBondCurveComponent implements OnInit {
     );
   }
 
-  chargeFixings(folder): void {
-    this.updateForm.patchValue({
-      BondFixingConfigs: this.fb.array([]),
-    });
-    this.bondctService.getFixings(folder).subscribe((res) => {
-      res.map((fixing) => {
-        this.BondFixings.push(
-          this.fb.group({
-            ID: null,
-            Fixing: { value: fixing, disabled: true },
-            CurveTypeConfigID: [],
-          })
-        );
-      });
-    });
+  chargeFixings(instrumentConfigID): void {
+    this.updateForm.setControl("BondFixingConfigs", this.fb.array([]));
+    const instrumentConfig: InstrumentConfiguration =
+      this.instrumentConfigs.find((x) => x.ID === instrumentConfigID);
+    if (instrumentConfig.CurveConfigurationType === "DealsIds") {
+      this.bondctService
+        .getFixingsByDealIds(
+          instrumentConfig.DealConfigs.map((dc) => dc.DealID)
+        )
+        .subscribe((res) => {
+          res.map((fixing) => {
+            this.AddFixing({ Fixing: fixing });
+          });
+        });
+    } else {
+      this.bondctService
+        .getFixingsByFolder(instrumentConfig?.Folder?.Name || "")
+        .subscribe((res) => {
+          res.map((fixing) => {
+            this.AddFixing({
+              ID: null,
+              Fixing: fixing,
+              CurveTypeConfigID: null,
+            });
+          });
+        });
+    }
+  }
+
+  AddFixing(item) {
+    this.BondFixings.push(
+      this.fb.group({
+        ID: item.ID || null,
+        Fixing: { value: item.Fixing || null, disabled: true },
+        CurveTypeConfigID: item.CurveTypeConfigID || null,
+      })
+    );
   }
 
   addFixings(fixings): void {

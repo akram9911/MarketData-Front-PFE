@@ -45,8 +45,11 @@ export class BondCurveTypeService extends ApiService<BondCurveType> {
     );
   }
 
-  public getFixings(folder) : Observable<string[]> {
+  public getFixingsByFolder(folder) : Observable<string[]> {
     return this.getAnyList(Routes.api_bond_curve_type_config_prefix + "?folder="+folder)
+  }
+  public getFixingsByDealIds(dealIds) : Observable<string[]> {
+    return this.postAny(Routes.api_bond_curve_type_config_prefix + "Fixings", dealIds)
   }
 
   public UpdateFixings(id: number, bondFixingIds): Observable<any> {

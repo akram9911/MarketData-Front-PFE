@@ -91,10 +91,7 @@
               <mat-select formControlName="CurveTypeConfigID">
                 <mat-option [value]="null">None</mat-option>
                 <mat-option *ngFor="let item of curveTypes" [value]="item.ID">
-                  {{
-                    item.CurveType + "_" + item.CurrencyOne + item.Tenor ||
-                      "" + "_" + item?.Issuer
-                  }}
+                  {{ item.Name }}
                 </mat-option>
               </mat-select>
               <mat-error
@@ -178,7 +175,10 @@
             </div>
           </div>
         </div>
-        <div *ngIf="!fixingSelection" class="fixing-error">
+        <div
+          *ngIf="!fixingSelection || BondFixings.length === 0"
+          class="fixing-error"
+        >
           <mat-icon>error_outline</mat-icon>
           <p>No fixing detected for this configuration</p>
         </div>

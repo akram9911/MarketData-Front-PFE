@@ -44,6 +44,8 @@ export class AddInstrumentConfigComponent implements OnInit {
   dealSelection = false;
   selectedDeals = []
 
+  initialDeals = []
+
 
   constructor(
     public dialogRef: MatDialogRef<AddInstrumentConfigComponent>,
@@ -58,6 +60,11 @@ export class AddInstrumentConfigComponent implements OnInit {
   ngOnInit(): void {
     this.initForm();
     this.fillLists();
+    console.log(this.data)
+    if(this.data.update && this.data.element.CurveConfigurationType == "DealsIds"){
+      this.initialDeals = this.data.element.DealConfigs.map(x => x.DealID)
+      this.dealSelection = true
+    }
   }
 
   initForm(): void {

@@ -51,6 +51,12 @@ export class BondService extends ApiService<Bond> {
       criteria
     );
   }
+  public SearchByIds(criteria): Observable<Bond[]> {
+    return super.postAny(
+      Routes.api_bond_prefix + "SearchCriteriaList",
+      criteria
+    );
+  }
 
   public GetByKplusId(KplusId: Number): Observable<Bond> {
     return super.get(
