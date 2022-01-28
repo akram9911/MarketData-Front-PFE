@@ -1,12 +1,14 @@
 import { Fixing } from "../../../models/configuration.model";
 import { CurveTypeConfig } from "../../curve-type-config/models/curve-type-config.model";
+import { BondCurveType } from "./bond-curve-type.model";
 
-export class BondFixingConfig {
+export class BondFixing {
   ID: number;
   RowVersion: number;
   CreatedOn: Date;
-  FixingID: number;
+  Fixing: string;
   CurveTypeConfigID: number;
   CurveTypeConfig: CurveTypeConfig;
-  Fixing: Fixing;
+  BondCurveTypeID: number;
+  BondCurveType: BondCurveType;
 }

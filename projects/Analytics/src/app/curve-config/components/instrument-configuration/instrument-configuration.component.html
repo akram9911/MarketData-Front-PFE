@@ -61,7 +61,7 @@
                 <ng-container matColumnDef="Folder">
                   <th mat-header-cell *matHeaderCellDef>Folder</th>
                   <td mat-cell *matCellDef="let element">
-                    {{ element.Folder.Name }}
+                    {{ element?.Folder?.Name }}
                   </td>
                 </ng-container>
                 <ng-container matColumnDef="ConfigurationID">

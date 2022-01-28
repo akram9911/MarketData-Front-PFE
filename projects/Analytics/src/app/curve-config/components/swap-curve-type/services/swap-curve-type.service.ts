@@ -54,4 +54,8 @@ export class SwapCurveTypeService extends ApiService<SwapCurveType> {
       swapFixingIds
     );
   }
+
+  public getFixingsByFolder(folder) : Observable<string[]> {
+    return this.getAnyList(Routes.api_swap_curve_type_config_prefix + "?folder="+folder)
+  }
 }

@@ -1,6 +1,6 @@
 import { CurveTypeConfig } from "../../curve-type-config/models/curve-type-config.model";
 import { InstrumentConfiguration } from "../../instrument-configuration/models/instrument-configuration.model";
-import { BondFixingConfig } from "./bond-fixing-config.model";
+import { BondFixing } from "./bond-fixing-config.model";
 
 export class BondCurveType {
   ID: number;
@@ -15,5 +15,5 @@ export class BondCurveType {
   Indexation: string;
   InstrumentConfig: InstrumentConfiguration;
   CurveTypeConfig: CurveTypeConfig;
-  BondFixingConfigs : BondFixingConfig[]
+  BondFixings : BondFixing[]
 }

@@ -39,4 +39,6 @@ export class SwapFixingService extends ApiService<SwapFixing> {
   public Delete(id: number): Observable<any> {
     return this.delete(Routes.api_swap_fixing_config_prefix + id);
   }
+
+
 }

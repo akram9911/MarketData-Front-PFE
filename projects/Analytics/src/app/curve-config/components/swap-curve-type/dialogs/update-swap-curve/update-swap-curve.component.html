@@ -12,7 +12,7 @@
     <mat-horizontal-stepper>
       <mat-step label="General">
         <div class="row">
-          <div class="col">
+          <div class="col-10">
             <mat-form-field color="primary" appearance="outline">
               <mat-label>Instrument Configuration</mat-label>
               <mat-select formControlName="InstrumentConfigID">
@@ -36,9 +36,16 @@
               </mat-error>
             </mat-form-field>
           </div>
+          <div class="col" style="margin-top: 20px">
+            <mat-checkbox
+              formControlName="IsBasedOnCustomFixing"
+              color="primary"
+              >Custom Fixing</mat-checkbox
+            >
+          </div>
         </div>
         <div class="row">
-          <div class="col-8">
+          <div class="col">
             <mat-form-field color="primary" appearance="outline">
               <mat-label>Curve </mat-label>
               <mat-select formControlName="Curve">
@@ -58,15 +65,6 @@
               </mat-error>
             </mat-form-field>
           </div>
-          <div class="col" style="margin-top: 3%">
-            <mat-checkbox
-              formControlName="IsBasedOnCustomFixing"
-              color="primary"
-              >Custom Fixing</mat-checkbox
-            >
-          </div>
-        </div>
-        <div class="row">
           <div class="col">
             <mat-form-field color="primary" appearance="outline">
               <mat-label>Currency </mat-label>
@@ -87,17 +85,6 @@
               </mat-error>
             </mat-form-field>
           </div>
-        </div>
-
-        <mat-action-row>
-          <button mat-button (click)="onNoClick()" type="button">Cancel</button>
-          <button mat-raised-button color="primary" [type]="submit">
-            <mat-icon>edit</mat-icon> Edit
-          </button>
-        </mat-action-row>
-      </mat-step>
-      <mat-step label="Curve Configuration">
-        <div class="row">
           <div class="col">
             <mat-form-field color="primary" appearance="outline">
               <mat-label>Curve Type</mat-label>
@@ -126,29 +113,70 @@
             </mat-form-field>
           </div>
         </div>
-        <div class="row">
-          <div class="col">
-            <mat-form-field color="primary" appearance="outline">
-              <mat-label>Swap Fixing Configs</mat-label>
-              <mat-select formControlName="SwapFixingConfigs" multiple>
-                <mat-option *ngFor="let item of swapFixings" [value]="item.ID">
-                  <mat-chip-list>
-                    <mat-chip
-                      >{{
-                        item.CurveTypeConfig.CurveType +
-                          "_" +
-                          item.CurveTypeConfig.CurrencyOne +
-                          item.CurveTypeConfig.Tenor ||
-                          "" + "_" + item.CurveTypeConfig?.Issuer
-                      }}
-                      - {{ item.Fixing.Name }}</mat-chip
-                    >
-                  </mat-chip-list>
-                </mat-option>
-              </mat-select>
-            </mat-form-field>
+        <mat-action-row>
+          <button mat-button (click)="onNoClick()" type="button">
+            Previous
+          </button>
+          <button
+            mat-raised-button
+            matStepperNext
+            type="button"
+            color="primary"
+          >
+            Next
+          </button>
+        </mat-action-row>
+      </mat-step>
+      <mat-step label="Fixing">
+        <div class="container-fluid" *ngIf="fixingSelection">
+          <div
+            *ngFor="let bondFixing of SwapFixings.controls; let i = index"
+            class="row"
+            [formGroup]="bondFixing"
+          >
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <input matInput formControlName="Fixing" />
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field color="primary" appearance="outline">
+                <mat-label>Curve Type</mat-label>
+                <mat-select formControlName="CurveTypeConfigID">
+                  <mat-option *ngFor="let item of curveTypes" [value]="item.ID">
+                    {{
+                      item.CurveType + "_" + item.CurrencyOne + item.Tenor ||
+                        "" + "_" + item?.Issuer
+                    }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
           </div>
         </div>
+        <div *ngIf="!fixingSelection" class="fixing-error">
+          <mat-icon>error_outline</mat-icon>
+          <p>No fixing detected for this configuration</p>
+        </div>
+        <mat-action-row>
+          <button mat-button matStepperPrevious type="button">Previous</button>
+          <button
+            mat-raised-button
+            matStepperNext
+            type="button"
+            color="primary"
+          >
+            Next
+          </button>
+        </mat-action-row>
+      </mat-step>
+      <mat-step label="Spreads">
+        <mat-action-row>
+          <button mat-button matStepperPrevious type="button">Previous</button>
+          <button mat-raised-button color="primary" [type]="submit">
+            <mat-icon>save</mat-icon> Save
+          </button>
+        </mat-action-row>
       </mat-step>
     </mat-horizontal-stepper>
   </form>

@@ -63,7 +63,7 @@ export class AddInstrumentConfigComponent implements OnInit {
   initForm(): void {
     this.addForm = this.fb.group({
       Name: [this.data.element?.Name || ""],
-      FolderID: [this.data.element?.FolderID],
+      FolderID: [this.data.element?.FolderID ],
       DeskID: [this.data.element?.DeskID],
       Instrument: [this.data.element?.Instrument],
       ConfigID: [this.data.element?.ConfigID],
