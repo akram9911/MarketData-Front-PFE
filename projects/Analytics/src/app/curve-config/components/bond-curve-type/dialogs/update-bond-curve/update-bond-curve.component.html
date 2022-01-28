@@ -166,8 +166,7 @@
                 <mat-select formControlName="CurveTypeConfigID">
                   <mat-option *ngFor="let item of curveTypes" [value]="item.ID">
                     {{
-                      item.CurveType + "_" + item.CurrencyOne + item.Tenor ||
-                        "" + "_" + item?.Issuer
+                      item.Name
                     }}
                   </mat-option>
                 </mat-select>

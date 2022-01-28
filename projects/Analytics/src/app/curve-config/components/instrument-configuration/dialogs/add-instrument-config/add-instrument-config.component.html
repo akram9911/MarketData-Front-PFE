@@ -57,7 +57,7 @@
               <mat-select formControlName="CurveConfigurationType">
                 <mat-option
                   *ngFor="let item of types | enumToArray"
-                  [value]="item.name"
+                  [value]="item.index"
                 >
                   {{ item.name }}
                 </mat-option>
@@ -98,6 +98,14 @@
           [InitialDeals]="initialDeals"
           (dealSelected)="selectedDeals = $event"
         ></app-deals-selection>
+
+        <div
+          *ngIf="dealSelection"
+          class="fixing-error"
+        >
+          <mat-icon>error_outline</mat-icon>
+          <p>No deal selection for this configuration</p>
+        </div>
 
         <mat-action-row>
           <button mat-button matStepperPrevious type="button">Previous</button>

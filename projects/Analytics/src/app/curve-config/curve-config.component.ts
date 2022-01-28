@@ -72,14 +72,6 @@ export class CurveConfigComponent implements OnInit {
         this.folders = [];
       }
     );
-    this.fixingService.GetAll().subscribe(
-      (res) => {
-        this.fixings = res;
-      },
-      (err) => {
-        this.fixings = [];
-      }
-    );
   }
 
   Types = ["Desk", "Configuration", "Folder", "Fixing"];

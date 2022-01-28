@@ -22,7 +22,7 @@
 
   <div class="mat-elevation-z8 table-area">
     <mat-tab-group  (selectedIndexChange)="changeSelectedEntity($event)" >
-      <mat-tab label="Deks">
+      <mat-tab label="Desks">
         <div class="container-fluid">
           <div class="row">
             <div class="col">
@@ -168,61 +168,6 @@
                       matTooltip="Delete"
                       mat-icon-button
                       (click)="DeleteCommon(element, 'Folder')"
-                    >
-                      <mat-icon>delete_outline</mat-icon>
-                    </button>
-                  </td>
-                </ng-container>
-                <tr
-                  mat-header-row
-                  *matHeaderRowDef="['ID', 'Name', 'Operations']; sticky: true"
-                ></tr>
-
-                <tr
-                  mat-row
-                  *matRowDef="
-                    let element;
-                    let row;
-                    columns: ['ID', 'Name', 'Operations']
-                  "
-                  class="hover-element-row"
-                ></tr>
-              </table>
-            </div>
-          </div>
-        </div>
-      </mat-tab>
-      <mat-tab label="Fixing">
-        <div class="container-fluid">
-          <div class="row">
-            <div class="col">
-              <table mat-table [dataSource]="fixings" class="ptf_table_hover">
-                <ng-container matColumnDef="ID">
-                  <th mat-header-cell *matHeaderCellDef>#</th>
-                  <td mat-cell *matCellDef="let element">
-                    <i>{{ element.ID }}</i>
-                  </td>
-                </ng-container>
-                <ng-container matColumnDef="Name">
-                  <th mat-header-cell *matHeaderCellDef>Name</th>
-                  <td mat-cell *matCellDef="let element">
-                    <i>{{ element.Name }}</i>
-                  </td>
-                </ng-container>
-                <ng-container matColumnDef="Operations">
-                  <th mat-header-cell *matHeaderCellDef>#</th>
-                  <td mat-cell *matCellDef="let element">
-                    <button
-                      matTooltip="Update"
-                      mat-icon-button
-                      (click)="UpdateCommon(element, true, 'Fixing')"
-                    >
-                      <mat-icon>border_color</mat-icon>
-                    </button>
-                    <button
-                      matTooltip="Delete"
-                      mat-icon-button
-                      (click)="DeleteCommon(element, 'Fixing')"
                     >
                       <mat-icon>delete_outline</mat-icon>
                     </button>

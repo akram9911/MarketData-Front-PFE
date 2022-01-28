@@ -60,14 +60,15 @@ export class AddInstrumentConfigComponent implements OnInit {
   ngOnInit(): void {
     this.initForm();
     this.fillLists();
-    console.log(this.data)
     if(this.data.update && this.data.element.CurveConfigurationType == "DealsIds"){
       this.initialDeals = this.data.element.DealConfigs.map(x => x.DealID)
       this.dealSelection = true
+      this.addForm.get('FolderID').disable()
     }
   }
 
   initForm(): void {
+    console.log(this.data)
     this.addForm = this.fb.group({
       Name: [this.data.element?.Name || ""],
       FolderID: [this.data.element?.FolderID ],
