@@ -11,7 +11,7 @@
           <span style="font-size: 32px; line-height: 37px"
             >{{ data.price.FirstLegResult.Price | number: ".5-8":"fr" }} </span
           ><span style="font-size: 13px">{{
-            data?.swap.SwapLegs[0].Currency.ShortName
+            data?.price.FirstLegResult.Currency
           }}</span>
           <br />
           <span style="color: gray; font-size: 13px"
@@ -36,14 +36,14 @@
               data.price.SecondLegResults.Price | number: ".5-8":"fr"
             }} </span
           ><span style="font-size: 13px">{{
-            data?.swap.SwapLegs[1].Currency.ShortName
+            data?.price.SecondLegResults.Currency
           }}</span>
           <br />
           <span style="color: gray; font-size: 13px"
             ><mat-icon style="transform: scale(0.6); vertical-align: bottom"
               >event</mat-icon
             >&nbsp;{{
-              data.price.SecondLegResults.PricingDate | date: "yyyy-MM-dd"
+              data?.price.SecondLegResults.PricingDate | date: "yyyy-MM-dd"
             }}</span
           >
         </span>

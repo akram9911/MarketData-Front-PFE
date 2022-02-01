@@ -1,6 +1,7 @@
 export interface LegPricingResults {
   PricingDate: Date;
   Price: number;
+  Currency : string;
   NPVs: number[];
   PeriodStarts: Date[];
   PeriodEnds: Date[];
