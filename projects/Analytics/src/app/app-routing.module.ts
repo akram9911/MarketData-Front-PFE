@@ -23,6 +23,7 @@ import { BondCurveTypeComponent } from "./curve-config/components/bond-curve-typ
 import { CurveTenorConfigComponent } from "./curve-config/components/curve-tenor-config/curve-tenor-config.component";
 import { FxForwardCurveType } from "./curve-config/components/fxforward-curve-type/models/fxforward-curve-type.model";
 import { FxforwardCurveTypeComponent } from "./curve-config/components/fxforward-curve-type/fxforward-curve-type.component";
+import { CommonComponent } from "./curve-config/components/common/common.component";
 
 const routes: Routes = [
   {
@@ -48,6 +49,10 @@ const routes: Routes = [
     children: [
       {
         path: "",
+        component: CommonComponent,
+      },
+      {
+        path: "instrument",
         component: CurveConfigComponent,
       },
       {
@@ -55,24 +60,8 @@ const routes: Routes = [
         component: CurveTypeConfigComponent,
       },
       {
-        path: "instrument",
-        component: InstrumentConfigurationComponent,
-      },
-      {
         path: "curve-tenor",
         component: CurveTenorConfigComponent,
-      },
-      {
-        path: "swap",
-        component: SwapCurveTypeComponent,
-      },
-      {
-        path: "bond",
-        component: BondCurveTypeComponent,
-      },
-      {
-        path: "fx-forward",
-        component: FxforwardCurveTypeComponent,
       },
       {
         path: "",

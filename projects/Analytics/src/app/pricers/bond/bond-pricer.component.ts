@@ -32,6 +32,32 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
   results = [];
   bondPriceData = [];
 
+  isins = [
+    "MA0002008128",
+    "MA0002015578",
+    "MA0002016436",
+    "MA0002015636",
+    "MA0002015719",
+    "MA0002016626",
+    "MA0002014944",
+    "MA0002016352",
+    "MA0002015073",
+    "MA0002012922",
+    "MA0002016527",
+    "MA0002015263",
+    "MA0002016741",
+    "MA0002007096",
+    "MA0002007922",
+    "MA0002016576",
+    "MA0002016717",
+    "MA0002015198",
+    "MA0002015529",
+    "MA0002016519",
+    "MA0002014324",
+    "MA0002015362",
+    "MA0002015545",
+  ];
+
   criteria;
   constructor(
     private bondService: BondService,
@@ -58,9 +84,9 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
     this.isLoading = true;
     const criteria = new BondSearchCriteria();
     criteria.IsValid = true;
-    this.bondService.Search(criteria, 1, 100).subscribe(
+    this.bondService.Search(criteria, 1, 99999).subscribe(
       (res) => {
-        this.bonds = res.body;
+        this.bonds = res.body.filter((bond) => this.isins.includes(bond.Isin));
         this.isLoading = false;
       },
       (err) => {
@@ -168,7 +194,7 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
   }
 
   getBondPricingEvolution(): void {
-    if (this.ytm){
+    if (this.ytm) {
       this.getBondPriceYTM();
       return;
     }

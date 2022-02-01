@@ -17,27 +17,11 @@ import { FixingService } from "./services/fixing.service";
 })
 export class CurveConfigComponent implements OnInit {
   isLoadingResults = false;
-  desks = [];
   configurations = [];
-  folders = [];
-  fixings = [];
-
-  swapCurveTypes = SWAP_CURVE_TYPES;
-  swapCurveDisplayCols = [
-    "ID",
-    "Curve",
-    "Currency",
-    "IsBasedOnCustomFixing",
-    "Operations",
-  ];
-
   constructor(
     private dialog: MatDialog,
     private sss: SidebarStateService,
-    private deskService: DeskService,
     private configService: ConfigService,
-    private folderService: CurveConfigFolderService,
-    private fixingService: FixingService
   ) {
     this.sss.setIsNavDisabled(false);
   }
@@ -47,14 +31,7 @@ export class CurveConfigComponent implements OnInit {
   }
 
   getAllCommon(): void {
-    this.deskService.GetAll().subscribe(
-      (res) => {
-        this.desks = res;
-      },
-      (err) => {
-        this.desks = [];
-      }
-    );
+
 
     this.configService.GetAll().subscribe(
       (res) => {
@@ -64,28 +41,16 @@ export class CurveConfigComponent implements OnInit {
         this.configurations = [];
       }
     );
-    this.folderService.GetAll().subscribe(
-      (res) => {
-        this.folders = res;
-      },
-      (err) => {
-        this.folders = [];
-      }
-    );
   }
 
-  Types = ["Desk", "Configuration", "Folder", "Fixing"];
-  selectedType = "Desk";
-  changeSelectedEntity(ev) {
-    this.selectedType = this.Types[ev];
-  }
+
 
   UpdateCommon(element, update, type): void {
     this.dialog
       .open(UpdateCommonComponent, {
         data: {
           element: element,
-          type: type || this.selectedType,
+          type: "Configuration",
           update: update,
         },
         width: "60%",
@@ -100,12 +65,7 @@ export class CurveConfigComponent implements OnInit {
     this.dialog
       .open(DeleteComponent, {
         data: {
-          service:
-            type == "Desk"
-              ? this.deskService
-              : type == "Configuration"
-              ? this.configService
-              : this.folderService,
+          service: this.configService,
           id: element.ID,
         },
         width: "60%",
@@ -114,6 +74,21 @@ export class CurveConfigComponent implements OnInit {
       .subscribe(() => {
         this.getAllCommon();
       });
+  }
+
+  AddConfiguration(element, type ) {
+    this.dialog
+    .open(InstrumentConfigurationComponent, {
+      data: {
+        service: this.configService,
+        id: element.ID,
+      },
+      width: "60%",
+    })
+    .afterClosed()
+    .subscribe(() => {
+      this.getAllCommon();
+    });
   }
 
   InstrumentConfiguration(): void {

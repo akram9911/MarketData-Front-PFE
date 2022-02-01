@@ -62,6 +62,7 @@ import { DetailsInstrumentComponent } from './curve-config/components/instrument
 import { SpecificConfigComponent } from './curve-config/components/specific-config/specific-config.component';
 import { UpdateSpecificConfigComponent } from './curve-config/components/specific-config/dialogs/update-specific-config/update-specific-config.component';
 import { DealsSelectionComponent } from './curve-config/components/instrument-configuration/components/deals-selection/deals-selection.component';
+import { CommonComponent } from './curve-config/components/common/common.component';
 
 @NgModule({
   declarations: [
@@ -115,6 +116,7 @@ import { DealsSelectionComponent } from './curve-config/components/instrument-co
     SpecificConfigComponent,
     UpdateSpecificConfigComponent,
     DealsSelectionComponent,
+    CommonComponent,
   ],
   imports: [
     BrowserModule,

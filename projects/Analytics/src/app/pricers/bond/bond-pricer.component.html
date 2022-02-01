@@ -31,7 +31,7 @@
           <mat-form-field>
             <mat-select placeholder="ISIN" [(ngModel)]="criteria.isin">
               <mat-option *ngFor="let bond of bonds" [value]="bond.Isin">{{
-                bond.Name
+                bond.Name + ' - ' + bond.Isin
               }}</mat-option>
             </mat-select>
           </mat-form-field>
