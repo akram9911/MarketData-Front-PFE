@@ -1,0 +1,143 @@
+import { Component, Inject, OnInit } from "@angular/core";
+import { FormArray, FormBuilder, FormGroup } from "@angular/forms";
+import {
+  MatDialog,
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+} from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { UpdateBondCurveComponent } from "../../components/bond-curve-type/dialogs/update-bond-curve/update-bond-curve.component";
+import { UpdateFxforwardCurveTypeComponent } from "../../components/fxforward-curve-type/dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component";
+import { UpdateSwapCurveComponent } from "../../components/swap-curve-type/dialogs/update-swap-curve/update-swap-curve.component";
+import { SelectFolderComponent } from "../../dialogs/select-folder/select-folder.component";
+import { DeskService } from "../../services/desk.service";
+
+@Component({
+  selector: "app-update-configuration",
+  templateUrl: "./update-configuration.component.html",
+  styleUrls: ["./update-configuration.component.scss"],
+})
+export class UpdateConfigurationComponent implements OnInit {
+  updateForm: FormGroup;
+  errors;
+
+  //lists
+  desks = [];
+  constructor(
+    public dialogRef: MatDialogRef<UpdateConfigurationComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private dialog: MatDialog,
+    private fb: FormBuilder,
+    private snackbar: MatSnackBar,
+    private deskService: DeskService
+  ) {}
+
+  ngOnInit(): void {
+    this.initForm();
+    this.fillLists();
+  }
+
+  initForm(): void {
+    this.updateForm = this.fb.group({
+      General: this.fb.group({
+        Name: "",
+        Desk: "",
+        IsDefault: false,
+      }),
+      FoldersGroup: this.fb.group({
+        Folders: this.fb.array([]),
+      }),
+      DealsGroup: this.fb.group({
+        Deals: this.fb.array([]),
+      }),
+    });
+  }
+
+  get Folders() {
+    return (this.updateForm.get("FoldersGroup") as FormGroup).controls[
+      "Folders"
+    ] as FormArray;
+  }
+  get Deals() {
+    return (this.updateForm.get("DealsGroup") as FormGroup).controls[
+      "Deals"
+    ] as FormArray;
+  }
+
+  AddFolder(folder): void {
+    console.log(folder);
+    if (
+      this.Folders.value.filter((x) => x.Folder.Name == folder.Name).length ===
+      0
+    ) {
+      this.Folders.push(
+        this.fb.group({
+          Folder: folder,
+          InstrumentConfigurations: this.fb.array([]),
+        })
+      );
+    } else {
+      this.snackbar.open(`${folder?.Name} is already selected !`, "Ok", {
+        duration: 2000,
+      });
+    }
+  }
+
+  fillLists(): void {
+    this.deskService.GetAll().subscribe(
+      (res) => {
+        this.desks = res;
+      },
+      (err) => {
+        this.desks = [];
+      }
+    );
+  }
+
+  SelectFolderDialog(): void {
+    this.dialog
+      .open(SelectFolderComponent, { width: "30%" })
+      .afterClosed()
+      .subscribe((res) => {
+        if (res.selection) {
+          res.folders.map((folder) => {
+            this.AddFolder(folder);
+          });
+        }
+      });
+  }
+
+  AddInstrument(instrument: string): void {
+    switch (instrument) {
+      case "BondDeal":
+        this.dialog.open(UpdateBondCurveComponent, {
+          data: {
+            element: null,
+            update: false,
+          },
+          width: "90%",
+        });
+        break;
+      case "SwapDeal":
+        this.dialog.open(UpdateSwapCurveComponent, {
+          data: {
+            element: null,
+            update: false,
+          },
+          width: "90%",
+        });
+        break;
+      case "FxForwardDeal":
+        this.dialog.open(UpdateFxforwardCurveTypeComponent, {
+          data: {
+            element: null,
+            update: false,
+          },
+          width: "90%",
+        });
+        break;
+      default:
+        break;
+    }
+  }
+}

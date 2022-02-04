@@ -1,0 +1,122 @@
+<h1 mat-dialog-title>Pricing Configuration</h1>
+<div class="container-fluid" mat-dialog-content>
+  <div class="alert alert-danger" *ngIf="errors != null">
+    {{ errors.Message }}
+  </div>
+  <div class="row">
+    <div class="col">
+      <form [formGroup]="updateForm">
+        <mat-horizontal-stepper>
+          <mat-step label="General" [formGroup]="updateForm.get('General')">
+            <div class="step-container">
+              <div class="row">
+                <div class="col">
+                  <mat-form-field appearance="outline">
+                    <mat-label>Name</mat-label>
+                    <input matInput formControlName="Name" />
+                  </mat-form-field>
+                </div>
+                <div class="col-2">
+                  <mat-checkbox formControlName="IsDefault"
+                    >IsDefault</mat-checkbox
+                  >
+                </div>
+              </div>
+              <div class="row">
+                <div class="col">
+                  <mat-form-field appearance="outline">
+                    <mat-select formControlName="Desk">
+                      <mat-option
+                        *ngFor="let item of desks"
+                        [value]="item.ID"
+                        >{{ item.Name }}</mat-option
+                      >
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="spacer"></div>
+
+              <mat-action-row>
+                <button mat-button (click)="dialogRef.close()" type="button">
+                  Cancel
+                </button>
+                <button
+                  mat-raised-button
+                  matStepperNext
+                  type="button"
+                  color="primary"
+                >
+                  Next
+                </button>
+              </mat-action-row>
+            </div>
+          </mat-step>
+          <mat-step
+            label="Folders"
+            [formGroup]="updateForm.get('FoldersGroup')"
+          >
+            <div class="step-container">
+              <button
+                mat-raised-button
+                type="button"
+                class="add-folder-button"
+                color="primary"
+                (click)="SelectFolderDialog()"
+              >
+                <mat-icon>add</mat-icon> Add Folder
+              </button>
+              <div class="row folders-container">
+                <div class="col">
+                  <mat-accordion>
+                    <mat-expansion-panel
+                      *ngFor="let folder of Folders.controls; let i = index"
+                    >
+                      <mat-expansion-panel-header
+                        style="padding: 0 24px !important"
+                      >
+                        <mat-panel-title>
+                          {{ Folders.value[i].Folder?.Name }}</mat-panel-title
+                        >
+                      </mat-expansion-panel-header>
+                      <div class="folder-container">
+                        <button
+                          mat-raised-button
+                          type="button"
+                          (click)="AddInstrument('BondDeal')"
+                          class="float-right"
+                        >
+                          <mat-icon>add</mat-icon>
+                          Add instrument configuration
+                        </button>
+                        <div class="row"></div>
+                      </div>
+                    </mat-expansion-panel>
+                  </mat-accordion>
+                </div>
+              </div>
+              <div class="spacer"></div>
+              <mat-action-row>
+                <button mat-button (click)="dialogRef.close()" type="button">
+                  Cancel
+                </button>
+                <button
+                  mat-raised-button
+                  matStepperNext
+                  type="button"
+                  color="primary"
+                >
+                  Next
+                </button>
+              </mat-action-row>
+            </div>
+          </mat-step>
+          <mat-step
+            label="Deals"
+            [formGroup]="updateForm.get('DealsGroup')"
+          ></mat-step>
+        </mat-horizontal-stepper>
+      </form>
+    </div>
+  </div>
+</div>

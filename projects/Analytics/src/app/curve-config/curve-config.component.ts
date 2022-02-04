@@ -9,6 +9,7 @@ import { ConfigService } from "./services/config.service";
 import { CurveConfigFolderService } from "./services/curve-config-folder.service";
 import { DeskService } from "./services/desk.service";
 import { FixingService } from "./services/fixing.service";
+import { UpdateConfigurationComponent } from "./wizards/update-configuration/update-configuration.component";
 
 @Component({
   selector: "app-curve-config",
@@ -21,7 +22,7 @@ export class CurveConfigComponent implements OnInit {
   constructor(
     private dialog: MatDialog,
     private sss: SidebarStateService,
-    private configService: ConfigService,
+    private configService: ConfigService
   ) {
     this.sss.setIsNavDisabled(false);
   }
@@ -31,8 +32,6 @@ export class CurveConfigComponent implements OnInit {
   }
 
   getAllCommon(): void {
-
-
     this.configService.GetAll().subscribe(
       (res) => {
         this.configurations = res;
@@ -42,8 +41,6 @@ export class CurveConfigComponent implements OnInit {
       }
     );
   }
-
-
 
   UpdateCommon(element, update, type): void {
     this.dialog
@@ -76,19 +73,17 @@ export class CurveConfigComponent implements OnInit {
       });
   }
 
-  AddConfiguration(element, type ) {
+  AddConfiguration() {
     this.dialog
-    .open(InstrumentConfigurationComponent, {
-      data: {
-        service: this.configService,
-        id: element.ID,
-      },
-      width: "60%",
-    })
-    .afterClosed()
-    .subscribe(() => {
-      this.getAllCommon();
-    });
+      .open(UpdateConfigurationComponent, {
+        data: {},
+        width: "90%",
+        height : "90%"
+      })
+      .afterClosed()
+      .subscribe(() => {
+        this.getAllCommon();
+      });
   }
 
   InstrumentConfiguration(): void {

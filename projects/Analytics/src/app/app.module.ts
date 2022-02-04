@@ -63,6 +63,8 @@ import { SpecificConfigComponent } from './curve-config/components/specific-conf
 import { UpdateSpecificConfigComponent } from './curve-config/components/specific-config/dialogs/update-specific-config/update-specific-config.component';
 import { DealsSelectionComponent } from './curve-config/components/instrument-configuration/components/deals-selection/deals-selection.component';
 import { CommonComponent } from './curve-config/components/common/common.component';
+import { UpdateConfigurationComponent } from './curve-config/wizards/update-configuration/update-configuration.component';
+import { SelectFolderComponent } from './curve-config/dialogs/select-folder/select-folder.component';
 
 @NgModule({
   declarations: [
@@ -117,6 +119,8 @@ import { CommonComponent } from './curve-config/components/common/common.compone
     UpdateSpecificConfigComponent,
     DealsSelectionComponent,
     CommonComponent,
+    UpdateConfigurationComponent,
+    SelectFolderComponent,
   ],
   imports: [
     BrowserModule,
