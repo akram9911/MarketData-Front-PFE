@@ -20,8 +20,8 @@ import {
   InstrumentMap,
 } from "../../../instrument-configuration/models/instrument-configuration.model";
 import { InstrumentConfigurationService } from "../../../instrument-configuration/services/instrument-configuration.service";
-import { BondCurveType } from "../../models/bond-curve-type.model";
-import { BondCurveTypeService } from "../../services/bond-curve-type.service";
+import { BondCurveResult } from "../../models/bond-curve-result.model";
+import { BondCurveResultService } from "../../services/bond-curve-result.service";
 import { BondFixingService } from "../../services/bond-fixing.service";
 
 @Component({
@@ -51,7 +51,7 @@ export class UpdateBondCurveComponent implements OnInit {
     public dialogRef: MatDialogRef<UpdateBondCurveComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
-    private bondctService: BondCurveTypeService,
+    private bondctService: BondCurveResultService,
     private instrumentConfigService: InstrumentConfigurationService,
     private curveTypeService: CurveTypeConfigService,
     private bondFixingService: BondFixingService
@@ -203,7 +203,7 @@ export class UpdateBondCurveComponent implements OnInit {
   }
 
   submit(): void {
-    let obs: Observable<BondCurveType>;
+    let obs: Observable<BondCurveResult>;
     if (this.data.update) {
       obs = this.bondctService.Update(
         this.data.element.ID,

@@ -41,7 +41,7 @@ export class UpdateConfigurationComponent implements OnInit {
     this.updateForm = this.fb.group({
       General: this.fb.group({
         Name: "",
-        Desk: "",
+        DeskID: "",
         IsDefault: false,
       }),
       FoldersGroup: this.fb.group({

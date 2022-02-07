@@ -17,7 +17,7 @@ import {
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
 import { InstrumentConfigurationType } from "../../../../common/enums";
-import { ConfigService } from "../../../../services/config.service";
+import { PricingConfigurationService } from "../../../../services/pricing-configuration.service";
 import { CurveConfigFolderService } from "../../../../services/curve-config-folder.service";
 import { DeskService } from "../../../../services/desk.service";
 import {
@@ -42,17 +42,16 @@ export class AddInstrumentConfigComponent implements OnInit {
   types = InstrumentConfigurationType;
 
   dealSelection = false;
-  selectedDeals = []
+  selectedDeals = [];
 
-  initialDeals = []
-
+  initialDeals = [];
 
   constructor(
     public dialogRef: MatDialogRef<AddInstrumentConfigComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
     private deskService: DeskService,
-    private configService: ConfigService,
+    private configService: PricingConfigurationService,
     private folderService: CurveConfigFolderService,
     private instrumentConfigService: InstrumentConfigurationService
   ) {}
@@ -60,18 +59,21 @@ export class AddInstrumentConfigComponent implements OnInit {
   ngOnInit(): void {
     this.initForm();
     this.fillLists();
-    if(this.data.update && this.data.element.CurveConfigurationType == "DealsIds"){
-      this.initialDeals = this.data.element.DealConfigs.map(x => x.DealID)
-      this.dealSelection = true
-      this.addForm.get('FolderID').disable()
+    if (
+      this.data.update &&
+      this.data.element.CurveConfigurationType == "DealsIds"
+    ) {
+      this.initialDeals = this.data.element.DealConfigs.map((x) => x.DealID);
+      this.dealSelection = true;
+      this.addForm.get("FolderID").disable();
     }
   }
 
   initForm(): void {
-    console.log(this.data)
+    console.log(this.data);
     this.addForm = this.fb.group({
       Name: [this.data.element?.Name || ""],
-      FolderID: [this.data.element?.FolderID ],
+      FolderID: [this.data.element?.FolderID],
       DeskID: [this.data.element?.DeskID],
       Instrument: [this.data.element?.Instrument],
       ConfigID: [this.data.element?.ConfigID],
@@ -79,17 +81,15 @@ export class AddInstrumentConfigComponent implements OnInit {
       CurveConfigurationType: [this.data.element?.CurveConfigurationType],
     });
 
-    this.addForm
-      .get("CurveConfigurationType")
-      .valueChanges.subscribe((v) => {
-        if (v == "Folder") {
-          this.addForm.get("FolderID").enable();
-          this.dealSelection = false;
-        } else if (v === "DealsIds") {
-          this.addForm.get("FolderID").disable();
-          this.dealSelection = true;
-        }
-      });
+    this.addForm.get("CurveConfigurationType").valueChanges.subscribe((v) => {
+      if (v == "Folder") {
+        this.addForm.get("FolderID").enable();
+        this.dealSelection = false;
+      } else if (v === "DealsIds") {
+        this.addForm.get("FolderID").disable();
+        this.dealSelection = true;
+      }
+    });
   }
 
   fillLists(): void {
@@ -121,19 +121,24 @@ export class AddInstrumentConfigComponent implements OnInit {
 
       obs.subscribe(
         (res) => {
-         if(this.dealSelection){
-          this.instrumentConfigService.AttachDeals(res.ID,this.selectedDeals).subscribe(res => {
+          if (this.dealSelection) {
+            this.instrumentConfigService
+              .AttachDeals(res.ID, this.selectedDeals)
+              .subscribe(
+                (res) => {
+                  this.dialogRef.close({
+                    status: DialogResponseStatus.Success,
+                  } as DialogResponse);
+                },
+                (err) => {
+                  this.errors = err;
+                }
+              );
+          } else {
             this.dialogRef.close({
               status: DialogResponseStatus.Success,
             } as DialogResponse);
-          }, err => {
-            this.errors = err
-          })
-         }else{
-          this.dialogRef.close({
-            status: DialogResponseStatus.Success,
-          } as DialogResponse);
-         }
+          }
         },
         (err) => {
           this.errors = err;

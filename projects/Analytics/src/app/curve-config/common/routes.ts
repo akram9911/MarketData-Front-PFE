@@ -1,6 +1,6 @@
 const api_instrument_configuration_prefix = "/InstrumentConfigs/";
 const api_desks_prefix = "/Desks/";
-const api_configuration_prefix = "/Configs/";
+const api_configuration_prefix = "/PricingConfigurations/";
 const api_folder_prefix = "/Folders/";
 const api_fixing_prefix = "/Fixings/";
 

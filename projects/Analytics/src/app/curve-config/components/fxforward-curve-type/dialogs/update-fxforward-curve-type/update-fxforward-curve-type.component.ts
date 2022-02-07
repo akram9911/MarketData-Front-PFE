@@ -10,9 +10,9 @@ import { CurveTenorConfig } from "../../../curve-tenor-config/models/curve-tenor
 import { CurveTenorConfigService } from "../../../curve-tenor-config/services/curve-tenor-config.service";
 import { CurveTypeConfigService } from "../../../curve-type-config/services/curve-type-config.service";
 import { InstrumentConfigurationService } from "../../../instrument-configuration/services/instrument-configuration.service";
-import { FxForwardCurveType } from "../../models/fxforward-curve-type.model";
+import { FxForwardCurveResult } from "../../models/fxforward-curve-result.model";
 import { FxForwardSpread } from "../../models/fxforward-spread.model";
-import { FxforwardCurveTypeService } from "../../services/fxforward-curve-type.service";
+import { FxForwardCurveResultService } from "../../services/fxforward-curve-result.service";
 import { FxforwardSpreadService } from "../../services/fxforward-spread.service";
 
 @Component({
@@ -37,7 +37,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
     private instrumentConfigService: InstrumentConfigurationService,
     private curveTypeService: CurveTypeConfigService,
     private curveTenorService: CurveTenorConfigService,
-    private fxforwardCurveTypeService: FxforwardCurveTypeService,
+    private fxforwardCurveTypeService: FxForwardCurveResultService,
     private fxForwardSpreadService: FxforwardSpreadService,
     private snackbar: MatSnackBar
   ) {}
@@ -173,7 +173,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   }
 
   submit(): void {
-    let obs: Observable<FxForwardCurveType>;
+    let obs: Observable<FxForwardCurveResult>;
     if (this.data.update) {
       obs = this.fxforwardCurveTypeService.Update(
         this.data.element.ID,

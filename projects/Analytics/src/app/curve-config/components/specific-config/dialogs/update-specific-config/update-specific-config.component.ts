@@ -4,7 +4,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 import { Observable } from "rxjs";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { ConfigService } from "../../../../services/config.service";
+import { PricingConfigurationService } from "../../../../services/pricing-configuration.service";
 import { CurveTypeConfigService } from "../../../curve-type-config/services/curve-type-config.service";
 import { Instrument } from "../../../instrument-configuration/models/instrument-configuration.model";
 import { SpecificConfig } from "../../models/specific-config.model";
@@ -27,7 +27,7 @@ export class UpdateSpecificConfigComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
     private specificConfigService: SpecificConfigService,
-    private configService: ConfigService,
+    private configService: PricingConfigurationService,
     private curveTypeService: CurveTypeConfigService
   ) {}
 

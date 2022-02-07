@@ -4,7 +4,7 @@ import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
-import { ConfigService } from "../../services/config.service";
+import { PricingConfigurationService } from "../../services/pricing-configuration.service";
 import { CurveConfigFolderService } from "../../services/curve-config-folder.service";
 import { DeskService } from "../../services/desk.service";
 import { FixingService } from "../../services/fixing.service";
@@ -21,7 +21,7 @@ export class UpdateCommonComponent implements OnInit {
     public dialogRef: MatDialogRef<UpdateCommonComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private deskService: DeskService,
-    private configService: ConfigService,
+    private configService: PricingConfigurationService,
     private folderService: CurveConfigFolderService,
     private fixingService: FixingService
   ) {}

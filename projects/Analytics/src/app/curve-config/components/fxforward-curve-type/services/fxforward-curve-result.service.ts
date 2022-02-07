@@ -1,6 +1,6 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { FxForwardCurveType } from "../models/fxforward-curve-type.model";
+import { FxForwardCurveResult } from "../models/fxforward-curve-result.model";
 import Routes from "../../../common/routes";
 import { DatePipe } from "@angular/common";
 import { Observable } from "rxjs";
@@ -10,7 +10,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
 @Injectable({
   providedIn: "root",
 })
-export class FxforwardCurveTypeService extends ApiService<FxForwardCurveType> {
+export class FxForwardCurveResultService extends ApiService<FxForwardCurveResult> {
   constructor(
     private env: EnvService,
     protected http: HttpClient,
@@ -20,19 +20,19 @@ export class FxforwardCurveTypeService extends ApiService<FxForwardCurveType> {
     super.loadApiUrlDynamically("instrumentchoice");
   }
 
-  public GetById(id: number): Observable<FxForwardCurveType> {
+  public GetById(id: number): Observable<FxForwardCurveResult> {
     return super.get(Routes.api_fxforward_curve_type_config_prefix + id);
   }
 
-  public GetAll(): Observable<FxForwardCurveType[]> {
+  public GetAll(): Observable<FxForwardCurveResult[]> {
     return super.getList(Routes.api_fxforward_curve_type_config_prefix);
   }
 
-  public Add(model): Observable<FxForwardCurveType> {
+  public Add(model): Observable<FxForwardCurveResult> {
     return this.post(Routes.api_fxforward_curve_type_config_prefix, model);
   }
 
-  public Update(id: number, model: FxForwardCurveType): Observable<any> {
+  public Update(id: number, model: FxForwardCurveResult): Observable<any> {
     return this.put(Routes.api_fxforward_curve_type_config_prefix + id, model);
   }
 
@@ -42,7 +42,7 @@ export class FxforwardCurveTypeService extends ApiService<FxForwardCurveType> {
 
   public SearchByInstrumentConfig(
     instrumentConfigID
-  ): Observable<FxForwardCurveType[]> {
+  ): Observable<FxForwardCurveResult[]> {
     return this.getAnyList(
       `${Routes.api_fxforward_curve_type_config_prefix}Search?instrumentConfigID=${instrumentConfigID}`
     );

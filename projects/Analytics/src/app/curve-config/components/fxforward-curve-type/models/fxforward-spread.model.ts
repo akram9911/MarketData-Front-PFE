@@ -1,4 +1,4 @@
-import { FxForwardCurveType } from "./fxforward-curve-type.model";
+import { FxForwardCurveResult } from "./fxforward-curve-result.model";
 
 export class FxForwardSpread {
   ID: number;
@@ -7,5 +7,5 @@ export class FxForwardSpread {
   FxForwardCurveTypeID: number;
   Tenor: string;
   Spread: number;
-  FxForwardCurveType: FxForwardCurveType;
+  FxForwardCurveType: FxForwardCurveResult;
 }

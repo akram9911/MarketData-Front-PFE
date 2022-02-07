@@ -1,6 +1,6 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { BondCurveType } from "../models/bond-curve-type.model";
+import { BondCurveResult } from "../models/bond-curve-result.model";
 import Routes from "../../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { DatePipe } from "@angular/common";
@@ -11,7 +11,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
 @Injectable({
   providedIn: "root",
 })
-export class BondCurveTypeService extends ApiService<BondCurveType> {
+export class BondCurveResultService extends ApiService<BondCurveResult> {
   constructor(
     private env: EnvService,
     protected http: HttpClient,
@@ -21,25 +21,25 @@ export class BondCurveTypeService extends ApiService<BondCurveType> {
     super.loadApiUrlDynamically("instrumentchoice");
   }
 
-  public GetById(id: number): Observable<BondCurveType> {
+  public GetById(id: number): Observable<BondCurveResult> {
     return super.get(Routes.api_bond_curve_type_config_prefix + id);
   }
 
-  public GetAll(): Observable<BondCurveType[]> {
+  public GetAll(): Observable<BondCurveResult[]> {
     return super.getList(Routes.api_bond_curve_type_config_prefix);
   }
 
-  public Add(model): Observable<BondCurveType> {
+  public Add(model): Observable<BondCurveResult> {
     return this.post(Routes.api_bond_curve_type_config_prefix, model);
   }
 
-  public Update(id: number, model: BondCurveType): Observable<any> {
+  public Update(id: number, model: BondCurveResult): Observable<any> {
     return this.put(Routes.api_bond_curve_type_config_prefix + id, model);
   }
 
   public SearchByInstrumentConfig(
     instrumentConfigID
-  ): Observable<BondCurveType[]> {
+  ): Observable<BondCurveResult[]> {
     return this.getAnyList(
       `${Routes.api_bond_curve_type_config_prefix}Search?instrumentConfigID=${instrumentConfigID}`
     );

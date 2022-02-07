@@ -20,7 +20,7 @@ import {
   CurveTypeMap,
 } from "../../common/enums";
 import { UpdateBondCurveComponent } from "./dialogs/update-bond-curve/update-bond-curve.component";
-import { BondCurveTypeService } from "./services/bond-curve-type.service";
+import { BondCurveResultService } from "./services/bond-curve-result.service";
 
 @Component({
   selector: "app-bond-curve-type",
@@ -39,7 +39,7 @@ export class BondCurveTypeComponent extends PswCRUDComponent {
 
   @Input() instrumentConfig;
   constructor(
-    private bondctService: BondCurveTypeService,
+    private bondctService: BondCurveResultService,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,

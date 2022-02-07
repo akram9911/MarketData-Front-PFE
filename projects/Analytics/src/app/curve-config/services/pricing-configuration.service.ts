@@ -11,7 +11,7 @@ import Routes from "../common/routes";
 @Injectable({
   providedIn: "root",
 })
-export class ConfigService extends ApiService<Configuration> {
+export class PricingConfigurationService extends ApiService<Configuration> {
   constructor(
     private env: EnvService,
     protected http: HttpClient,

@@ -21,7 +21,7 @@ import {
 } from "../../common/enums";
 import { SwapFixingComponent } from "./dialogs/swap-fixing/swap-fixing.component";
 import { UpdateSwapCurveComponent } from "./dialogs/update-swap-curve/update-swap-curve.component";
-import { SwapCurveTypeService } from "./services/swap-curve-type.service";
+import { SwapCurveResultService } from "./services/swap-curve-result.service";
 
 @Component({
   selector: "app-swap-curve-type",
@@ -37,7 +37,7 @@ export class SwapCurveTypeComponent extends PswCRUDComponent {
   @Input() instrumentConfig;
 
   constructor(
-    private swapctService: SwapCurveTypeService,
+    private swapctService: SwapCurveResultService,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,

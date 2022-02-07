@@ -23,8 +23,8 @@ import {
   InstrumentMap,
 } from "../../../instrument-configuration/models/instrument-configuration.model";
 import { InstrumentConfigurationService } from "../../../instrument-configuration/services/instrument-configuration.service";
-import { SwapCurveType } from "../../models/swap-curve-type.model";
-import { SwapCurveTypeService } from "../../services/swap-curve-type.service";
+import { SwapCurveResult } from "../../models/swap-curve-result.model";
+import { SwapCurveResultService } from "../../services/swap-curve-result.service";
 import { SwapFixingService } from "../../services/swap-fixing.service";
 
 @Component({
@@ -53,7 +53,7 @@ export class UpdateSwapCurveComponent implements OnInit {
     public dialogRef: MatDialogRef<UpdateSwapCurveComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
-    private swapCurveService: SwapCurveTypeService,
+    private swapCurveService: SwapCurveResultService,
     private instrumentConfigService: InstrumentConfigurationService,
     private curveTypeService: CurveTypeConfigService,
   ) {}
@@ -153,7 +153,7 @@ export class UpdateSwapCurveComponent implements OnInit {
   }
 
   submit(): void {
-    let obs: Observable<SwapCurveType>;
+    let obs: Observable<SwapCurveResult>;
     if (this.data.update) {
       obs = this.swapCurveService.Update(
         this.data.element.ID,

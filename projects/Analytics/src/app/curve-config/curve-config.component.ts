@@ -5,7 +5,7 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
 import { InstrumentConfigurationComponent } from "./components/instrument-configuration/instrument-configuration.component";
 import { UpdateCommonComponent } from "./dialogs/update-common/update-common.component";
 import { SWAP_CURVE_TYPES } from "./models/swap-configuration.model";
-import { ConfigService } from "./services/config.service";
+import { PricingConfigurationService } from "./services/pricing-configuration.service";
 import { CurveConfigFolderService } from "./services/curve-config-folder.service";
 import { DeskService } from "./services/desk.service";
 import { FixingService } from "./services/fixing.service";
@@ -22,7 +22,7 @@ export class CurveConfigComponent implements OnInit {
   constructor(
     private dialog: MatDialog,
     private sss: SidebarStateService,
-    private configService: ConfigService
+    private configService: PricingConfigurationService
   ) {
     this.sss.setIsNavDisabled(false);
   }
@@ -78,7 +78,7 @@ export class CurveConfigComponent implements OnInit {
       .open(UpdateConfigurationComponent, {
         data: {},
         width: "90%",
-        height : "90%"
+        height: "90%",
       })
       .afterClosed()
       .subscribe(() => {

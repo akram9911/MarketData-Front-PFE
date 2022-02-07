@@ -1,7 +1,7 @@
 import { CurveTypeConfig } from "../../curve-type-config/models/curve-type-config.model";
 import { InstrumentConfiguration } from "../../instrument-configuration/models/instrument-configuration.model";
 
-export class FxForwardCurveType {
+export class FxForwardCurveResult {
   ID: number;
   RowVersion: number;
   CreatedOn: Date;

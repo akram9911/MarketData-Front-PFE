@@ -4,13 +4,13 @@ import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { ApiService } from "src/app/core/services/api.service";
 import { EnvService } from "src/app/core/services/settings/env.service";
-import { SwapCurveType } from "../models/swap-curve-type.model";
+import { SwapCurveResult } from "../models/swap-curve-result.model";
 import Routes from "../../../common/routes";
 
 @Injectable({
   providedIn: "root",
 })
-export class SwapCurveTypeService extends ApiService<SwapCurveType> {
+export class SwapCurveResultService extends ApiService<SwapCurveResult> {
   constructor(
     private env: EnvService,
     protected http: HttpClient,
@@ -20,19 +20,19 @@ export class SwapCurveTypeService extends ApiService<SwapCurveType> {
     super.loadApiUrlDynamically("instrumentchoice");
   }
 
-  public GetById(id: number): Observable<SwapCurveType> {
+  public GetById(id: number): Observable<SwapCurveResult> {
     return super.get(Routes.api_swap_curve_type_config_prefix + id);
   }
 
-  public GetAll(): Observable<SwapCurveType[]> {
+  public GetAll(): Observable<SwapCurveResult[]> {
     return super.getList(Routes.api_swap_curve_type_config_prefix);
   }
 
-  public Add(model): Observable<SwapCurveType> {
+  public Add(model): Observable<SwapCurveResult> {
     return this.post(Routes.api_swap_curve_type_config_prefix, model);
   }
 
-  public Update(id: number, model: SwapCurveType): Observable<any> {
+  public Update(id: number, model: SwapCurveResult): Observable<any> {
     return this.put(Routes.api_swap_curve_type_config_prefix + id, model);
   }
 
@@ -42,7 +42,7 @@ export class SwapCurveTypeService extends ApiService<SwapCurveType> {
 
   public SearchByInstrumentConfig(
     instrumentConfigID
-  ): Observable<SwapCurveType[]> {
+  ): Observable<SwapCurveResult[]> {
     return this.getAnyList(
       `${Routes.api_swap_curve_type_config_prefix}Search?instrumentConfigID=${instrumentConfigID}`
     );

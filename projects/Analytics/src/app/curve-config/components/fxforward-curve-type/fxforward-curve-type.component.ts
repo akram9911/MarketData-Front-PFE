@@ -11,7 +11,7 @@ import { NOTIFICATION_ADDED_ELEMENT } from 'src/app/core/ui/helpers/notification
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { CurveConfigCurrencyMap } from '../../common/enums';
 import { UpdateFxforwardCurveTypeComponent } from './dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component';
-import { FxforwardCurveTypeService } from './services/fxforward-curve-type.service';
+import { FxForwardCurveResultService } from './services/fxforward-curve-result.service';
 
 @Component({
   selector: 'app-fxforward-curve-type',
@@ -26,7 +26,7 @@ export class FxforwardCurveTypeComponent extends PswCRUDComponent {
   @Input() instrumentConfig;
 
   constructor(
-    private fxForwardCurveTypeService: FxforwardCurveTypeService,
+    private fxForwardCurveTypeService: FxForwardCurveResultService,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
