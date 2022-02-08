@@ -1,12 +1,12 @@
 import { Fixing } from "../../../models/configuration.model";
-import { CurveTypeConfig } from "../../curve-type-config/models/curve-type-config.model";
+import { CurveResult } from "../../curve-type-config/models/curve-result.model";
 
 export class SwapFixing {
   ID: number;
   RowVersion: number;
   CreatedOn: Date;
   FixingID: number;
-  CurveTypeConfigID: number;
-  CurveTypeConfig: CurveTypeConfig;
+  CurveResultID: number;
+  CurveResult: CurveResult;
   Fixing: Fixing;
 }

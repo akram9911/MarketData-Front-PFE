@@ -16,7 +16,7 @@ import {
   CurveTypeMap,
 } from "../../common/enums";
 import { UpdateCurveTypeConfigComponent } from "./dialogs/update-curve-type-config/update-curve-type-config.component";
-import { CurveTypeConfigService } from "./services/curve-type-config.service";
+import { CurveResultService } from "./services/curve-result.service";
 
 @Component({
   selector: "app-curve-type-config",
@@ -29,7 +29,7 @@ export class CurveTypeConfigComponent extends PswCRUDComponent {
   tenors = CurveConfigTenorMap;
   countries = CurveConfigCountryMap;
   constructor(
-    private curveTypeConfigService: CurveTypeConfigService,
+    private curveResultService: CurveResultService,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
@@ -58,7 +58,7 @@ export class CurveTypeConfigComponent extends PswCRUDComponent {
 
   getAll(): void {
     super.getAll();
-    this.curveTypeConfigService.GetAll().subscribe(
+    this.curveResultService.GetAll().subscribe(
       (res) => {
         this.listData = new MatTableDataSource(res);
         this.isLoadingResults = false;
@@ -96,7 +96,7 @@ export class CurveTypeConfigComponent extends PswCRUDComponent {
     super.Dialog(
       {
         id: element.ID,
-        service: this.curveTypeConfigService,
+        service: this.curveResultService,
       },
       DeleteComponent,
       (result) => {

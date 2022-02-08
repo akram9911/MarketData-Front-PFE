@@ -1,5 +1,5 @@
 import { Configuration } from "../../../models/configuration.model";
-import { CurveTypeConfig } from "../../curve-type-config/models/curve-type-config.model";
+import { CurveResult } from "../../curve-type-config/models/curve-result.model";
 
 export class SpecificConfig {
   ID: number;
@@ -9,7 +9,7 @@ export class SpecificConfig {
   Instrument: string;
   DealID: number;
   ConfigID: number;
-  CurveTypeConfigID: number;
+  CurveResultID: number;
   Config: Configuration;
-  CurveTypeConfig: CurveTypeConfig;
+  CurveResult: CurveResult;
 }

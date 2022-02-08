@@ -16,8 +16,8 @@ import {
   CurveMap,
   CurveType,
 } from "../../../../common/enums";
-import { CurveTypeConfig } from "../../../curve-type-config/models/curve-type-config.model";
-import { CurveTypeConfigService } from "../../../curve-type-config/services/curve-type-config.service";
+import { CurveResult } from "../../../curve-type-config/models/curve-result.model";
+import { CurveResultService } from "../../../curve-type-config/services/curve-result.service";
 import {
   Instrument,
   InstrumentMap,
@@ -55,7 +55,7 @@ export class UpdateSwapCurveComponent implements OnInit {
     private fb: FormBuilder,
     private swapCurveService: SwapCurveResultService,
     private instrumentConfigService: InstrumentConfigurationService,
-    private curveTypeService: CurveTypeConfigService,
+    private curveTypeService: CurveResultService,
   ) {}
 
   ngOnInit(): void {

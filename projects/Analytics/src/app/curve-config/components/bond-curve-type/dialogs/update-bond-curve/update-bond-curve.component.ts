@@ -13,7 +13,7 @@ import {
   CurveTypeMap,
   SwapLegIndexation,
 } from "../../../../common/enums";
-import { CurveTypeConfigService } from "../../../curve-type-config/services/curve-type-config.service";
+import { CurveResultService } from "../../../curve-type-config/services/curve-result.service";
 import {
   Instrument,
   InstrumentConfiguration,
@@ -53,7 +53,7 @@ export class UpdateBondCurveComponent implements OnInit {
     private fb: FormBuilder,
     private bondctService: BondCurveResultService,
     private instrumentConfigService: InstrumentConfigurationService,
-    private curveTypeService: CurveTypeConfigService,
+    private curveTypeService: CurveResultService,
     private bondFixingService: BondFixingService
   ) {}
 

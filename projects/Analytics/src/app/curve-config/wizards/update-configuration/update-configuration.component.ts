@@ -65,7 +65,6 @@ export class UpdateConfigurationComponent implements OnInit {
   }
 
   AddFolder(folder): void {
-    console.log(folder);
     if (
       this.Folders.value.filter((x) => x.Folder.Name == folder.Name).length ===
       0
@@ -81,6 +80,11 @@ export class UpdateConfigurationComponent implements OnInit {
         duration: 2000,
       });
     }
+  }
+
+  deleteFolder(i) {
+    //TODO : add saved folders logic
+    this.Folders.removeAt(i);
   }
 
   fillLists(): void {

@@ -8,7 +8,7 @@ import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.mod
 import { CurveConfigCurrency } from "../../../../common/enums";
 import { CurveTenorConfig } from "../../../curve-tenor-config/models/curve-tenor-config.model";
 import { CurveTenorConfigService } from "../../../curve-tenor-config/services/curve-tenor-config.service";
-import { CurveTypeConfigService } from "../../../curve-type-config/services/curve-type-config.service";
+import { CurveResultService } from "../../../curve-type-config/services/curve-result.service";
 import { InstrumentConfigurationService } from "../../../instrument-configuration/services/instrument-configuration.service";
 import { FxForwardCurveResult } from "../../models/fxforward-curve-result.model";
 import { FxForwardSpread } from "../../models/fxforward-spread.model";
@@ -35,7 +35,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
     private instrumentConfigService: InstrumentConfigurationService,
-    private curveTypeService: CurveTypeConfigService,
+    private curveTypeService: CurveResultService,
     private curveTenorService: CurveTenorConfigService,
     private fxforwardCurveTypeService: FxForwardCurveResultService,
     private fxForwardSpreadService: FxforwardSpreadService,

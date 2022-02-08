@@ -4,7 +4,7 @@ const api_configuration_prefix = "/PricingConfigurations/";
 const api_folder_prefix = "/Folders/";
 const api_fixing_prefix = "/Fixings/";
 
-const api_curve_type_config_prefix = "/CurveTypeConfigs/";
+const api_curve_result_prefix = "/CurveResults/";
 const api_curve_tenor_config_prefix = "/CurveTenorConfigs/";
 const api_tenor_config_prefix = "/TenorConfigs/";
 
@@ -29,7 +29,7 @@ export default {
   api_desks_prefix,
   api_configuration_prefix,
   api_folder_prefix,
-  api_curve_type_config_prefix,
+  api_curve_result_prefix,
   api_swap_curve_type_config_prefix,
   api_fixing_prefix,
   api_bond_curve_type_config_prefix,

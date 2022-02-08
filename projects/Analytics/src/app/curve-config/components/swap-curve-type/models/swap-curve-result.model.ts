@@ -1,4 +1,4 @@
-import { CurveTypeConfig } from "../../curve-type-config/models/curve-type-config.model";
+import { CurveResult } from "../../curve-type-config/models/curve-result.model";
 import { InstrumentConfiguration } from "../../instrument-configuration/models/instrument-configuration.model";
 import { SwapFixing } from "./swap-fixing.model";
 
@@ -8,10 +8,10 @@ export class SwapCurveResult {
   CreatedOn: Date;
   Curve: string;
   Currency: string;
-  CurveTypeConfigID: number;
+  CurveResultID: number;
   InstrumentConfigID: number;
   IsBasedOnCustomFixing: boolean;
   InstrumentConfig: InstrumentConfiguration;
-  CurveTypeConfig: CurveTypeConfig;
+  CurveResult: CurveResult;
   SwapFixingConfigs : SwapFixing[]
 }

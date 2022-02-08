@@ -12,8 +12,8 @@ import {
   CurveConfigTenorMap,
   CurveType,
 } from "../../../../common/enums";
-import { CurveTypeConfig } from "../../models/curve-type-config.model";
-import { CurveTypeConfigService } from "../../services/curve-type-config.service";
+import { CurveResult } from "../../models/curve-result.model";
+import { CurveResultService } from "../../services/curve-result.service";
 
 @Component({
   selector: "app-update-curve-type-config",
@@ -32,7 +32,7 @@ export class UpdateCurveTypeConfigComponent implements OnInit {
     public dialogRef: MatDialogRef<UpdateCurveTypeConfigComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
-    private curveTypeConfigService: CurveTypeConfigService
+    private curveTypeConfigService: CurveResultService
   ) {}
 
   ngOnInit(): void {
@@ -72,7 +72,7 @@ export class UpdateCurveTypeConfigComponent implements OnInit {
   submit(): void {
     //TODO ; hide country and issuer in case of (bond , zc, tenor)
     //filter curve types by currency or (no currency )
-    let obs: Observable<CurveTypeConfig>;
+    let obs: Observable<CurveResult>;
     if (this.data.update) {
       obs = this.curveTypeConfigService.Update(
         this.data.element.ID,

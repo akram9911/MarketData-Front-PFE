@@ -5,7 +5,7 @@ import { ServerValidation } from "projects/ReferentialData/src/app/corporate-act
 import { Observable } from "rxjs";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { PricingConfigurationService } from "../../../../services/pricing-configuration.service";
-import { CurveTypeConfigService } from "../../../curve-type-config/services/curve-type-config.service";
+import { CurveResultService } from "../../../curve-type-config/services/curve-result.service";
 import { Instrument } from "../../../instrument-configuration/models/instrument-configuration.model";
 import { SpecificConfig } from "../../models/specific-config.model";
 import { SpecificConfigService } from "../../services/specific-config.service";
@@ -28,7 +28,7 @@ export class UpdateSpecificConfigComponent implements OnInit {
     private fb: FormBuilder,
     private specificConfigService: SpecificConfigService,
     private configService: PricingConfigurationService,
-    private curveTypeService: CurveTypeConfigService
+    private curveTypeService: CurveResultService
   ) {}
 
   ngOnInit(): void {

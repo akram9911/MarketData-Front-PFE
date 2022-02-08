@@ -82,6 +82,15 @@
                       <div class="folder-container">
                         <button
                           mat-raised-button
+                          color="warn"
+                          class="float-right"
+                          style="margin-left: 5px"
+                          (click)="deleteFolder(i)"
+                        >
+                          <mat-icon>delete</mat-icon> Delete folder
+                        </button>
+                        <button
+                          mat-raised-button
                           type="button"
                           (click)="AddInstrument('BondDeal')"
                           class="float-right"
@@ -89,6 +98,7 @@
                           <mat-icon>add</mat-icon>
                           Add instrument configuration
                         </button>
+
                         <div class="row"></div>
                       </div>
                     </mat-expansion-panel>

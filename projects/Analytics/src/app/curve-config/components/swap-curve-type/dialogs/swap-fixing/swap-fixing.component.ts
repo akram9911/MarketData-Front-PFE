@@ -4,7 +4,7 @@ import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dial
 import { Observable } from "rxjs";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { FixingService } from "../../../../services/fixing.service";
-import { CurveTypeConfigService } from "../../../curve-type-config/services/curve-type-config.service";
+import { CurveResultService } from "../../../curve-type-config/services/curve-result.service";
 import { SwapFixing } from "../../models/swap-fixing.model";
 import { SwapFixingService } from "../../services/swap-fixing.service";
 
@@ -29,7 +29,7 @@ export class SwapFixingComponent implements OnInit {
   constructor(
     private swapFixingService: SwapFixingService,
     private fixingService: FixingService,
-    private curveTypeService: CurveTypeConfigService,
+    private curveTypeService: CurveResultService,
     private fb: FormBuilder,
     private dialog: MatDialog
   ) {}
