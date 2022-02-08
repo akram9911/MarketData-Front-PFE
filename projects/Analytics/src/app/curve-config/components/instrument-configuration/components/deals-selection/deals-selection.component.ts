@@ -17,6 +17,7 @@ import {
 import { FxForwardService } from "projects/Deals/src/app/fxforwards/services/fxforward.service";
 import { SwapDealService } from "projects/Deals/src/app/swaps/services/swap.service";
 import { forkJoin } from "rxjs";
+import { Instrument } from "../../models/instrument-configuration.model";
 
 @Component({
   selector: "app-deals-selection",
@@ -24,7 +25,8 @@ import { forkJoin } from "rxjs";
   styleUrls: ["./deals-selection.component.scss"],
 })
 export class DealsSelectionComponent implements OnInit {
-  @Input() instrument = "";
+  instrument = "";
+  instruments = Instrument;
   @Input() InitialDeals = [];
   @Output() dealSelected = new EventEmitter<any[]>();
   dealService;
@@ -83,7 +85,6 @@ export class DealsSelectionComponent implements OnInit {
 
   ngOnInit(): void {
     this.fillLists();
-    this.dealService = this.getService();
     if (this.InitialDeals.length > 0) {
       this.getDeals();
     }
@@ -136,7 +137,6 @@ export class DealsSelectionComponent implements OnInit {
       );
   }
 
-
   emitDeals(): void {
     this.dealSelected.emit(
       this.deals.filter((x) => x.selected).map((x) => x.ID)
@@ -144,6 +144,8 @@ export class DealsSelectionComponent implements OnInit {
   }
 
   search(): void {
+    this.dealService = this.getService();
+
     if (this.dealService) {
       this.dealService.Search(this.searchCriteria).subscribe(
         (res) => {
