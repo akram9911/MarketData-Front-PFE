@@ -77,12 +77,12 @@ export class CurveConfigComponent implements OnInit {
     this.dialog
       .open(UpdateConfigurationComponent, {
         data: {},
-        width: "90%",
-        height: "90%",
+        width: "95%",
+        height: "95%",
       })
       .afterClosed()
       .subscribe(() => {
-        this.getAllCommon();
+        //this.getAllCommon();
       });
   }
 

@@ -6,46 +6,13 @@
   </div>
   <form
     class="mat-dialog-content"
-    (ngSubmit)="submit()"
+    (ngSubmit)="submitToWizard()"
     [formGroup]="updateForm"
   >
     <mat-horizontal-stepper>
       <mat-step label="General">
         <div class="row">
           <div class="col-10">
-            <mat-form-field color="primary" appearance="outline">
-              <mat-label>Instrument Configuration</mat-label>
-              <mat-select formControlName="InstrumentConfigID">
-                <mat-option
-                  *ngFor="let item of instrumentConfigs"
-                  [value]="item.ID"
-                >
-                  {{ item.Name }}
-                </mat-option>
-              </mat-select>
-              <mat-error
-                *ngIf="
-                  updateForm.controls['InstrumentConfigID'].hasError(
-                    'ServerValidation'
-                  )
-                "
-              >
-                <div *ngFor="let err of errors.InstrumentConfigID">
-                  - {{ err }}
-                </div>
-              </mat-error>
-            </mat-form-field>
-          </div>
-          <div class="col" style="margin-top: 20px">
-            <mat-checkbox
-              formControlName="IsBasedOnCustomFixing"
-              color="primary"
-              >Custom Fixing</mat-checkbox
-            >
-          </div>
-        </div>
-        <div class="row">
-          <div class="col">
             <mat-form-field color="primary" appearance="outline">
               <mat-label>Curve </mat-label>
               <mat-select formControlName="Curve">
@@ -65,6 +32,15 @@
               </mat-error>
             </mat-form-field>
           </div>
+          <div class="col" style="margin-top: 20px">
+            <mat-checkbox
+              formControlName="IsBasedOnCustomFixing"
+              color="primary"
+              >Custom Fixing</mat-checkbox
+            >
+          </div>
+        </div>
+        <div class="row">
           <div class="col">
             <mat-form-field color="primary" appearance="outline">
               <mat-label>Currency </mat-label>
@@ -165,9 +141,7 @@
                 <mat-label>Curve Type</mat-label>
                 <mat-select formControlName="CurveTypeConfigID">
                   <mat-option *ngFor="let item of curveTypes" [value]="item.ID">
-                    {{
-                      item.Name
-                    }}
+                    {{ item.Name }}
                   </mat-option>
                 </mat-select>
               </mat-form-field>

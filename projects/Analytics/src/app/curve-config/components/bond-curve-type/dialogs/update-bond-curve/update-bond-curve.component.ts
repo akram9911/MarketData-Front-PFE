@@ -73,10 +73,6 @@ export class UpdateBondCurveComponent implements OnInit {
         },
         [ServerValidation],
       ],
-      InstrumentConfigID: [
-        this.data.element?.InstrumentConfigID || this.data.instrument,
-        [ServerValidation],
-      ],
       IsBasedOnCustomFixing: [
         this.data.element?.IsBasedOnCustomFixing || false,
         [ServerValidation],
@@ -124,22 +120,6 @@ export class UpdateBondCurveComponent implements OnInit {
   }
 
   fillLists(): void {
-    this.instrumentConfigService.GetAll().subscribe(
-      (res) => {
-        this.instrumentConfigs = res.filter(
-          (x) => x.Instrument === InstrumentMap.get(Instrument.BondDeal)
-        );
-        if (
-          this.data.element != null &&
-          this.data.element.IsBasedOnCustomFixing
-        ) {
-          this.fixingSelection = true;
-          this.addFixings(this.data.element.BondFixings);
-        }
-      },
-      (err) => (this.instrumentConfigs = [])
-    );
-
     this.curveTypeService.GetAll().subscribe(
       (res) => {
         this.curveTypes = res;
@@ -200,6 +180,13 @@ export class UpdateBondCurveComponent implements OnInit {
         );
       });
     }
+  }
+
+  submitToWizard(): void {
+    this.dialogRef.close({
+      BondCurveResult: this.updateForm.value,
+      BondFixings: this.BondFixings.getRawValue(),
+    });
   }
 
   submit(): void {

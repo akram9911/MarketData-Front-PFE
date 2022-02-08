@@ -1,5 +1,11 @@
 <mat-form-field appearance="outline">
-  <mat-select [(ngModel)]="selectedFolders" multiple>
+  <mat-label>Folder</mat-label>
+
+  <mat-select
+    [(ngModel)]="selectedFolders"
+    placeholder="Choose folders to configure .."
+    multiple
+  >
     <mat-option [value]="{ ID: null, Name: 'All Folders' }"
       >All Folders</mat-option
     >

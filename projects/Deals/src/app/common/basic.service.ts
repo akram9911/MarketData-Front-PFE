@@ -83,6 +83,10 @@ export class FolderService extends BasicService {
     this.class_endpoint =
       Routes.api_folders_prefix + Routes.api_folders_by_token;
   }
+
+  GetInstruments(folder): Observable<string[]> {
+    return this.getAnyList(`${Routes.api_folders_prefix}?folder=${folder}`);
+  }
 }
 
 @Injectable({

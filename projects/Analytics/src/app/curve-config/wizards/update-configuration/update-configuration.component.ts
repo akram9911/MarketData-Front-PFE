@@ -6,6 +6,7 @@ import {
   MAT_DIALOG_DATA,
 } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
+import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { UpdateBondCurveComponent } from "../../components/bond-curve-type/dialogs/update-bond-curve/update-bond-curve.component";
 import { UpdateFxforwardCurveTypeComponent } from "../../components/fxforward-curve-type/dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component";
 import { UpdateSwapCurveComponent } from "../../components/swap-curve-type/dialogs/update-swap-curve/update-swap-curve.component";
@@ -29,7 +30,8 @@ export class UpdateConfigurationComponent implements OnInit {
     private dialog: MatDialog,
     private fb: FormBuilder,
     private snackbar: MatSnackBar,
-    private deskService: DeskService
+    private deskService: DeskService,
+    private dealsFolderService: FolderService
   ) {}
 
   ngOnInit(): void {
@@ -64,16 +66,40 @@ export class UpdateConfigurationComponent implements OnInit {
     ] as FormArray;
   }
 
+  getInstrumentConfigs(idx): FormArray {
+    return this.Folders.controls[idx]["controls"].InstrumentConfigurations
+      .controls as FormArray;
+  }
+
   AddFolder(folder): void {
     if (
       this.Folders.value.filter((x) => x.Folder.Name == folder.Name).length ===
       0
     ) {
-      this.Folders.push(
-        this.fb.group({
-          Folder: folder,
-          InstrumentConfigurations: this.fb.array([]),
-        })
+      this.dealsFolderService.GetInstruments(folder.Name).subscribe(
+        (res) => {
+          this.Folders.push(
+            this.fb.group({
+              Folder: folder,
+              InstrumentConfigurations: this.fb.array(
+                res.map((instrument) => {
+                  return this.fb.group({
+                    Instrument: instrument,
+                    InstrumentCurveResult: null,
+                  });
+                })
+              ),
+            })
+          );
+        },
+        (err) => {
+          this.Folders.push(
+            this.fb.group({
+              Folder: folder,
+              InstrumentConfigurations: this.fb.array([]),
+            })
+          );
+        }
       );
     } else {
       this.snackbar.open(`${folder?.Name} is already selected !`, "Ok", {
@@ -111,34 +137,49 @@ export class UpdateConfigurationComponent implements OnInit {
       });
   }
 
-  AddInstrument(instrument: string): void {
-    switch (instrument) {
+  OpenInstrumentConfiguration(element): void {
+    switch (element.Instrument) {
       case "BondDeal":
-        this.dialog.open(UpdateBondCurveComponent, {
-          data: {
-            element: null,
-            update: false,
-          },
-          width: "90%",
-        });
+        this.dialog
+          .open(UpdateBondCurveComponent, {
+            data: {
+              element: element.InstrumentCurveResult || null,
+              update: false,
+            },
+            width: "90%",
+          })
+          .afterClosed()
+          .subscribe((res) => {
+            console.log(res);
+          });
         break;
       case "SwapDeal":
-        this.dialog.open(UpdateSwapCurveComponent, {
-          data: {
-            element: null,
-            update: false,
-          },
-          width: "90%",
-        });
+        this.dialog
+          .open(UpdateSwapCurveComponent, {
+            data: {
+              element: element.InstrumentCurveResult || null,
+              update: false,
+            },
+            width: "90%",
+          })
+          .afterClosed()
+          .subscribe((res) => {
+            console.log(res);
+          });
         break;
       case "FxForwardDeal":
-        this.dialog.open(UpdateFxforwardCurveTypeComponent, {
-          data: {
-            element: null,
-            update: false,
-          },
-          width: "90%",
-        });
+        this.dialog
+          .open(UpdateFxforwardCurveTypeComponent, {
+            data: {
+              element: element.InstrumentCurveResult || null,
+              update: false,
+            },
+            width: "90%",
+          })
+          .afterClosed()
+          .subscribe((res) => {
+            console.log(res);
+          });
         break;
       default:
         break;

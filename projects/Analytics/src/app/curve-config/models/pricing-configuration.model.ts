@@ -1,5 +1,6 @@
 import { Desk } from "./configuration.model";
 import { GlobalConfiguration } from "./global-configuration.model";
+import { SpecificConfiguration } from "./specific-configuration.model";
 
 export class PricingConfiguration {
   ID: number;
