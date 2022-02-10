@@ -1,4 +1,4 @@
-<h1 mat-dialog-title>Swap Curve Type Configuration</h1>
+<h1 mat-dialog-title>FxForward Curve Configuration</h1>
 
 <div class="container-fluid" mat-dialog-content>
   <div class="alert alert-danger" *ngIf="errors">
@@ -7,7 +7,7 @@
 
   <form
     class="mat-dialog-content"
-    (ngSubmit)="submit()"
+    (ngSubmit)="submitToWizard()"
     [formGroup]="updateForm"
   >
     <mat-horizontal-stepper linear>
@@ -58,32 +58,6 @@
                 "
               >
                 <div *ngFor="let err of errors.CurveTypeConfigID">
-                  - {{ err }}
-                </div>
-              </mat-error>
-            </mat-form-field>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col">
-            <mat-form-field color="primary" appearance="outline">
-              <mat-label>Instrument Configuration</mat-label>
-              <mat-select formControlName="InstrumentConfigID">
-                <mat-option
-                  *ngFor="let item of instrumentConfigs"
-                  [value]="item.ID"
-                >
-                  {{ item.Name }}
-                </mat-option>
-              </mat-select>
-              <mat-error
-                *ngIf="
-                  updateForm.controls['InstrumentConfigID'].hasError(
-                    'ServerValidation'
-                  )
-                "
-              >
-                <div *ngFor="let err of errors.InstrumentConfigID">
                   - {{ err }}
                 </div>
               </mat-error>

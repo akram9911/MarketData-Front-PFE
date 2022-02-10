@@ -25,7 +25,6 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   errors;
 
   currencies = CurveConfigCurrency;
-  instrumentConfigs = [];
   AllcurveTypes = [];
   curveTypes = [];
   curveTenorConfigs = [];
@@ -35,7 +34,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
     private instrumentConfigService: InstrumentConfigurationService,
-    private curveTypeService: CurveResultService,
+    private curveResultService: CurveResultService,
     private curveTenorService: CurveTenorConfigService,
     private fxforwardCurveTypeService: FxForwardCurveResultService,
     private fxForwardSpreadService: FxforwardSpreadService,
@@ -51,9 +50,6 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
     this.updateForm = this.fb.group({
       Currency: [this.data.element?.Currency],
       CurveTypeConfigID: [this.data.element?.CurveTypeConfigID],
-      InstrumentConfigID: [
-        this.data.element?.InstrumentConfigID || this.data.instrument,
-      ],
       Spreads: this.fb.array([]),
     });
 
@@ -150,14 +146,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   }
 
   fillLists(): void {
-    this.instrumentConfigService.GetAll().subscribe(
-      (res) => {
-        this.instrumentConfigs = res;
-      },
-      (err) => (this.instrumentConfigs = [])
-    );
-
-    this.curveTypeService.GetAll().subscribe(
+    this.curveResultService.GetAll().subscribe(
       (res) => {
         this.AllcurveTypes = res;
         this.curveTypes = res;
@@ -170,6 +159,10 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
       },
       (err) => (this.curveTypes = [])
     );
+  }
+
+  submitToWizard(): void {
+    this.dialogRef.close(this.updateForm.getRawValue());
   }
 
   submit(): void {

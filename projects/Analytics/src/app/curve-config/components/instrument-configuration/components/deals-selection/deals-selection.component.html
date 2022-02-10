@@ -1,104 +1,143 @@
 <div class="container-fluid">
-  <div class="row">
-    <div class="col">
-      <mat-form-field appearance="outline">
-        <mat-label>Instrument</mat-label>
-        <mat-select
-          [(ngModel)]="instrument"
-          placeholder="Select Intrument ..."
-        >
-          <mat-option
-            [value]="instrument.name"
-            *ngFor="let instrument of instruments | enumToArray"
+  <div class="search-form">
+    <div class="row">
+      <div class="col">
+        <mat-form-field appearance="outline">
+          <mat-label>Instrument</mat-label>
+          <mat-select
+            [(ngModel)]="instrument"
+            placeholder="Select Intrument ..."
           >
-            {{ instrument.name }}
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
+            <mat-option
+              [value]="instrument.name"
+              *ngFor="let instrument of instruments | enumToArray"
+            >
+              {{ instrument.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col" *ngIf="advancedSearch">
+        <mat-form-field appearance="outline">
+          <mat-label>KPlus ID</mat-label>
+          <input matInput [(ngModel)]="searchCriteria.KPlusID" />
+        </mat-form-field>
+      </div>
     </div>
+    <div *ngIf="!advancedSearch">
+      <div class="row">
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>ISIN</mat-label>
+            <input matInput [(ngModel)]="searchCriteria.Isin" type="text" />
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Folder</mat-label>
+            <mat-select
+              [(ngModel)]="searchCriteria.Folder"
+              placeholder="Folder"
+            >
+              <mat-option
+                *ngFor="let item of dealFolders"
+                [value]="item.ShortName"
+                >{{ item.ShortName }}</mat-option
+              >
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Currency</mat-label>
+            <mat-select [(ngModel)]="searchCriteria.Currency">
+              <mat-option
+                *ngFor="let item of dealCurrencies"
+                [value]="item.ShortName"
+                >{{ item.ShortName }}</mat-option
+              >
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Deal Status</mat-label>
+            <mat-select [(ngModel)]="searchCriteria.DealStatus">
+              <mat-option
+                *ngFor="let item of dealStatuses"
+                [value]="item.ShortName"
+                >{{ item.ShortName }}</mat-option
+              >
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Deal Type</mat-label>
+            <mat-select [(ngModel)]="searchCriteria.DealType">
+              <mat-option
+                *ngFor="let item of dealTypes"
+                [value]="item.ShortName"
+                >{{ item.ShortName }}</mat-option
+              >
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Counterparty</mat-label>
+            <mat-select [(ngModel)]="searchCriteria.Cpty">
+              <mat-option
+                *ngFor="let item of dealCounterparties"
+                [value]="item.ShortName"
+                >{{ item.ShortName }}</mat-option
+              >
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+    <mat-action-row>
+      <button
+        mat-button
+        color="primary"
+        type="button"
+        style="font-size: 12px !important"
+        (click)="advancedSearch = !advancedSearch"
+      >
+        <mat-icon *ngIf="!advancedSearch">add</mat-icon
+        ><mat-icon *ngIf="advancedSearch">remove</mat-icon>
+        K+ Search
+      </button>
+      <button
+        mat-raised-button
+        color="primary"
+        type="button"
+        style="font-size: 12px !important"
+        (click)="search()"
+      >
+        <mat-icon>manage_search</mat-icon>
+        Search
+      </button>
+    </mat-action-row>
   </div>
-  <div class="row">
-    <div class="col">
-      <mat-form-field appearance="outline">
-        <mat-label>ISIN</mat-label>
-        <input matInput [(ngModel)]="searchCriteria.Isin" type="text" />
-      </mat-form-field>
-    </div>
-    <div class="col">
-      <mat-form-field appearance="outline">
-        <mat-label>Folder</mat-label>
-        <mat-select [(ngModel)]="searchCriteria.Folder" placeholder="Folder">
-          <mat-option
-            *ngFor="let item of dealFolders"
-            [value]="item.ShortName"
-            >{{ item.ShortName }}</mat-option
-          >
-        </mat-select>
-      </mat-form-field>
-    </div>
-    <div class="col">
-      <mat-form-field appearance="outline">
-        <mat-label>Currency</mat-label>
-        <mat-select [(ngModel)]="searchCriteria.Currency">
-          <mat-option
-            *ngFor="let item of dealCurrencies"
-            [value]="item.ShortName"
-            >{{ item.ShortName }}</mat-option
-          >
-        </mat-select>
-      </mat-form-field>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col">
-      <mat-form-field appearance="outline">
-        <mat-label>Deal Status</mat-label>
-        <mat-select [(ngModel)]="searchCriteria.DealStatus">
-          <mat-option
-            *ngFor="let item of dealStatuses"
-            [value]="item.ShortName"
-            >{{ item.ShortName }}</mat-option
-          >
-        </mat-select>
-      </mat-form-field>
-    </div>
-    <div class="col">
-      <mat-form-field appearance="outline">
-        <mat-label>Deal Type</mat-label>
-        <mat-select [(ngModel)]="searchCriteria.DealType">
-          <mat-option *ngFor="let item of dealTypes" [value]="item.ShortName">{{
-            item.ShortName
-          }}</mat-option>
-        </mat-select>
-      </mat-form-field>
-    </div>
-    <div class="col">
-      <mat-form-field appearance="outline">
-        <mat-label>Counterparty</mat-label>
-        <mat-select [(ngModel)]="searchCriteria.Cpty">
-          <mat-option
-            *ngFor="let item of dealCounterparties"
-            [value]="item.ShortName"
-            >{{ item.ShortName }}</mat-option
-          >
-        </mat-select>
-      </mat-form-field>
-    </div>
-  </div>
-  <mat-action-row>
-    <button mat-raised-button color="primary" type="button" (click)="search()">
-      <mat-icon>manage_search</mat-icon> Search
-    </button>
-  </mat-action-row>
 
   <mat-table mat-table [dataSource]="deals" class="ptf_table_hover">
     <ng-container matColumnDef="Selection">
       <mat-header-cell *matHeaderCellDef>
-        <mat-checkbox (change)="toggleSelection($event)" color="primary"></mat-checkbox>
+        <mat-checkbox
+          (change)="toggleSelection($event)"
+          color="primary"
+        ></mat-checkbox>
       </mat-header-cell>
       <mat-cell mat-cell *matCellDef="let element">
-        <mat-checkbox [(ngModel)]="element.selected" color="primary" (change)="emitDeals()
-        "></mat-checkbox>
+        <mat-checkbox
+          [(ngModel)]="element.selected"
+          color="primary"
+          (change)="emitDeals()"
+        ></mat-checkbox>
       </mat-cell>
     </ng-container>
     <ng-container matColumnDef="BondISIN">
@@ -183,6 +222,14 @@
         {{ element.ValueDate | date: "dd/MM/yyyy" }}
       </mat-cell>
     </ng-container>
+    <ng-container matColumnDef="Operations">
+      <mat-header-cell *matHeaderCellDef> # </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        <button matTooltip="Details" (click)="Details(element)" mat-icon-button>
+          <mat-icon>dehaze</mat-icon>
+        </button>
+      </mat-cell>
+    </ng-container>
 
     <mat-header-row *matHeaderRowDef="displayColumns"></mat-header-row>
 
@@ -190,7 +237,6 @@
       *matRowDef="let row; columns: displayColumns; let i = index"
       class="hover-element-row"
       [ngClass]="row.selected ? 'selected-row' : 'not-selected-row'"
-
     >
     </mat-row>
   </mat-table>
@@ -198,7 +244,7 @@
     <div class="no-data-info">
       <br />
       <mat-icon>info</mat-icon>
-      <h3>No records</h3>
+      <p>No records</p>
     </div>
   </ng-container>
 </div>

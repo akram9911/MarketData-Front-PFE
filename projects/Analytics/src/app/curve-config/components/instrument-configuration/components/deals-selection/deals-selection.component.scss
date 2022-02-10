@@ -5,3 +5,18 @@
 .not-selected-row {
   background-color: white;
 }
+.search-form {
+  font-size: 12px;
+}
+.no-data-info {
+  p {
+    font-size: 0.7rem !important;
+    font-weight: 100 !important;
+  }
+  mat-icon {
+    transform: none !important;
+  }
+}
+mat-cell {
+  font-size: 11px !important;
+}

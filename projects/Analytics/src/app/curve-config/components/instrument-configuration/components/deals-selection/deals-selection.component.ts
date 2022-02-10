@@ -6,6 +6,7 @@ import {
   Output,
   SimpleChanges,
 } from "@angular/core";
+import { MatDialog } from "@angular/material/dialog";
 import { BondService } from "projects/Deals/src/app/bonds/services/bond.service";
 import {
   CounterPartyService,
@@ -18,6 +19,9 @@ import { FxForwardService } from "projects/Deals/src/app/fxforwards/services/fxf
 import { SwapDealService } from "projects/Deals/src/app/swaps/services/swap.service";
 import { forkJoin } from "rxjs";
 import { Instrument } from "../../models/instrument-configuration.model";
+import { DetailsComponent as BondDetails } from "projects/Deals/src/app/bonds/dialogs/details/details.component";
+import { DetailsComponent as SwapDetails } from "projects/Deals/src/app/swaps/dialogs/details/details.component";
+import { DetailsComponent as FFDetails } from "projects/Deals/src/app/fxforwards/dialogs/details/details.component";
 
 @Component({
   selector: "app-deals-selection",
@@ -29,6 +33,7 @@ export class DealsSelectionComponent implements OnInit {
   instruments = Instrument;
   @Input() InitialDeals = [];
   @Output() dealSelected = new EventEmitter<any[]>();
+  advancedSearch = false;
   dealService;
 
   searchCriteria = {
@@ -40,6 +45,7 @@ export class DealsSelectionComponent implements OnInit {
     Cpty: "",
     PageNumber: 1,
     PageSize: 999,
+    KPlusID: null,
   };
   deals = [];
   dealFolders = [];
@@ -58,8 +64,9 @@ export class DealsSelectionComponent implements OnInit {
       "ValueDate",
       "TradeDate",
       "DealStatus.ShortName",
+      "Operations",
     ],
-    ["Selection", "KPLUSDealId", "TradeDate", "LiquidationDate"],
+    ["Selection", "KPLUSDealId", "TradeDate", "LiquidationDate", "Operations"],
     [
       "Selection",
       "ForwardDealKPLUSID",
@@ -67,6 +74,7 @@ export class DealsSelectionComponent implements OnInit {
       "AmountCcy1",
       "ValueDate",
       "TradeDate",
+      "Operations",
     ],
   ];
   displayColumns;
@@ -80,7 +88,9 @@ export class DealsSelectionComponent implements OnInit {
 
     private swapService: SwapDealService,
     private bondService: BondService,
-    private fxForwardService: FxForwardService
+    private fxForwardService: FxForwardService,
+
+    private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -147,18 +157,31 @@ export class DealsSelectionComponent implements OnInit {
     this.dealService = this.getService();
 
     if (this.dealService) {
-      this.dealService.Search(this.searchCriteria).subscribe(
-        (res) => {
-          this.deals = res.body.map((x) => {
-            return { ...x, selected: false };
-          });
-          this.isEmptyResults = false;
-        },
-        (err) => {
-          this.deals = [];
-          this.isEmptyResults = true;
-        }
-      );
+      if (this.advancedSearch) {
+        this.dealService.GetByKplusId(this.searchCriteria.KPlusID).subscribe(
+          (res) => {
+            this.deals = [{ ...res, selected: false }];
+            this.isEmptyResults = false;
+          },
+          (err) => {
+            this.deals = [];
+            this.isEmptyResults = true;
+          }
+        );
+      } else {
+        this.dealService.Search(this.searchCriteria).subscribe(
+          (res) => {
+            this.deals = res.body.map((x) => {
+              return { ...x, selected: false };
+            });
+            this.isEmptyResults = false;
+          },
+          (err) => {
+            this.deals = [];
+            this.isEmptyResults = true;
+          }
+        );
+      }
     }
   }
   toggleSelection(ev): void {
@@ -180,6 +203,27 @@ export class DealsSelectionComponent implements OnInit {
         return this.fxForwardService;
       default:
         return null;
+    }
+  }
+
+  Details(element): void {
+    this.dialog.open(this.getDetailsDialog(), {
+      data: {
+        element,
+      },
+      width: "60%",
+      height: "80%",
+    });
+  }
+
+  getDetailsDialog(): any {
+    switch (this.instrument) {
+      case "SwapDeal":
+        return SwapDetails;
+      case "BondDeal":
+        return BondDetails;
+      case "FxForwardDeal":
+        return FFDetails;
     }
   }
 }
