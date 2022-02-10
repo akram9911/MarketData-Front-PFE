@@ -34,7 +34,7 @@ export class DeskService extends ApiService<Desk> {
     return super.count(Routes.api_desks_prefix + CommonRoutes.api_count_suffix);
   }
   public GetAll(): Observable<Desk[]> {
-    return super.getAnyList(Routes.api_desks_prefix);
+    return super.getCommon(Routes.api_desks_prefix);
   }
 
   public GetById(id: number): Observable<Desk> {

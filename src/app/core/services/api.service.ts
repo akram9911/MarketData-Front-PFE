@@ -158,6 +158,21 @@ export class ApiService<T extends IModel> {
       .pipe(catchError(this.formatErrors));
   }
 
+  protected getCommon<ST>(
+    path: string,
+    params: HttpParams = new HttpParams()
+  ): Observable<ST[]> {
+    return this.http
+      .get<ST[]>(`${this.api_url}${path}`, {
+        headers: this.headers,
+        params,
+      })
+      .pipe(
+        shareReplay({ bufferSize: 1, refCount: true }),
+        catchError(this.formatErrors)
+      );
+  }
+
   protected put(
     path: string,
     body: Object = {},
@@ -334,7 +349,9 @@ export class ApiService<T extends IModel> {
               type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             })
           );
-          if (filename) { downloadLink.setAttribute("download", filename); }
+          if (filename) {
+            downloadLink.setAttribute("download", filename);
+          }
           document.body.appendChild(downloadLink);
           downloadLink.click();
           return of(true);
@@ -360,7 +377,9 @@ export class ApiService<T extends IModel> {
               type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             })
           );
-          if (filename) { downloadLink.setAttribute("download", filename); }
+          if (filename) {
+            downloadLink.setAttribute("download", filename);
+          }
           document.body.appendChild(downloadLink);
           downloadLink.click();
           return of(true);

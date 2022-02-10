@@ -16,90 +16,21 @@ import { SpecificConfigService } from "../../services/specific-config.service";
   styleUrls: ["./update-specific-config.component.scss"],
 })
 export class UpdateSpecificConfigComponent implements OnInit {
-  updateForm: FormGroup;
-  curveTypes = [];
-  configs = [];
-  instruments = Instrument;
+  deals = [];
 
   errors;
   constructor(
     public dialogRef: MatDialogRef<UpdateSpecificConfigComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
-    private fb: FormBuilder,
-    private specificConfigService: SpecificConfigService,
-    private configService: PricingConfigurationService,
-    private curveTypeService: CurveResultService
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
-  ngOnInit(): void {
-    this.initForm();
-    this.fillLists();
+  ngOnInit(): void {}
+
+  selectDeals(deals): void {
+    this.deals = deals;
   }
 
-  initForm(): void {
-    this.updateForm = this.fb.group({
-      Instrument: [this.data.element?.Instrument, [ServerValidation]],
-      DealID: [this.data.element?.DealID, [ServerValidation]],
-      ConfigID: [this.data.element?.ConfigID, [ServerValidation]],
-      CurveTypeConfigID: [
-        this.data.element?.CurveTypeConfigID,
-        [ServerValidation],
-      ],
-    });
-  }
-
-  fillLists(): void {
-    this.configService.GetAll().subscribe(
-      (res) => {
-        this.configs = res;
-      },
-      (err) => {
-        this.configs = [];
-      }
-    );
-    this.curveTypeService.GetAll().subscribe(
-      (res) => {
-        this.curveTypes = res;
-      },
-      (err) => {
-        this.curveTypes = [];
-      }
-    );
-  }
-
-  submit(): void {
-    let obs: Observable<SpecificConfig>;
-    if (this.data.update) {
-      obs = this.specificConfigService.Update(
-        this.data.element.ID,
-        this.updateForm.value
-      );
-    } else {
-      obs = this.specificConfigService.Add(this.updateForm.value);
-    }
-
-    obs.subscribe(
-      (res) => {
-        this.dialogRef.close({
-          status: DialogResponseStatus.Success,
-        });
-      },
-      (err) => {
-        this.errors = err;
-        this.matchErrorsWithFormControls();
-      }
-    );
-  }
-
-  matchErrorsWithFormControls() {
-    Object.keys(this.errors).map((key) => {
-      this.updateForm.controls[key].setErrors({
-        ServerValidation: true,
-      });
-    });
-  }
-
-  onNoClick(): void {
-    this.dialogRef.close({ status: DialogResponseStatus.Cancel });
+  submitToWizard(): void {
+    this.dialogRef.close(this.deals);
   }
 }

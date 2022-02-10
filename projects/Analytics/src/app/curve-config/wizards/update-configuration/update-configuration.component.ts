@@ -10,6 +10,7 @@ import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { UpdateBondCurveComponent } from "../../components/bond-curve-type/dialogs/update-bond-curve/update-bond-curve.component";
 import { UpdateFxforwardCurveTypeComponent } from "../../components/fxforward-curve-type/dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component";
 import { Instrument } from "../../components/instrument-configuration/models/instrument-configuration.model";
+import { UpdateSpecificConfigComponent } from "../../components/specific-config/dialogs/update-specific-config/update-specific-config.component";
 import { UpdateSwapCurveComponent } from "../../components/swap-curve-type/dialogs/update-swap-curve/update-swap-curve.component";
 import { SelectFolderComponent } from "../../dialogs/select-folder/select-folder.component";
 import { DeskService } from "../../services/desk.service";
@@ -23,7 +24,7 @@ export class UpdateConfigurationComponent implements OnInit {
   updateForm: FormGroup;
   errors;
 
-  instruments = Instrument
+  instruments = Instrument;
   selectedInstrument;
 
   //lists
@@ -140,6 +141,24 @@ export class UpdateConfigurationComponent implements OnInit {
         }
       });
   }
+
+  AddSpecificConfiguration(): void {
+    this.dialog
+      .open(UpdateSpecificConfigComponent, {
+        width: "90%",
+        height: "90%",
+      })
+      .afterClosed()
+      .subscribe((res) => {
+        this.Deals.push(
+          this.fb.group({
+            Instrument : [res.instrument],
+            Deals: [res.deals],
+          })
+        );
+      });
+  }
+
 
   OpenInstrumentConfiguration(element): void {
     switch (element.Instrument) {

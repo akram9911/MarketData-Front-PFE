@@ -32,7 +32,7 @@ export class DealsSelectionComponent implements OnInit {
   instrument = "";
   instruments = Instrument;
   @Input() InitialDeals = [];
-  @Output() dealSelected = new EventEmitter<any[]>();
+  @Output() dealSelected = new EventEmitter<any>();
   advancedSearch = false;
   dealService;
 
@@ -149,7 +149,7 @@ export class DealsSelectionComponent implements OnInit {
 
   emitDeals(): void {
     this.dealSelected.emit(
-      this.deals.filter((x) => x.selected).map((x) => x.ID)
+      {instrument : this.instrument , deals : this.deals.filter((x) => x.selected).map((x) => x.ID)}
     );
   }
 

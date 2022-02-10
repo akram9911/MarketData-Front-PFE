@@ -4,55 +4,15 @@
   <div class="alert alert-danger" *ngIf="errors">
     {{ errors | json }}
   </div>
-  <form
-    class="mat-dialog-content"
-    (ngSubmit)="submit()"
-    [formGroup]="updateForm"
-  >
+  <app-deals-selection (dealSelected)="selectDeals($event)">
+  </app-deals-selection>
 
-  <mat-horizontal-stepper>
-    <mat-step label="Choose deals">
-      <div class="container-fluid">
-        <div class="row">
-          <div class="col">
-            <mat-form-field appearance="outline">
-              <mat-label>Isin</mat-label>
-              <input matInput type="text">
-            </mat-form-field>
-          </div>
-          <div class="col">
-            <mat-form-field appearance="outline">
-              <mat-label>Currency</mat-label>
-              <input matInput type="text">
-            </mat-form-field>
-          </div>
-          <div class="col">
-            <mat-form-field appearance="outline">
-              <mat-label>Folder</mat-label>
-              <input matInput type="text">
-            </mat-form-field>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-10">&nbsp;</div>
-          <div class="col">
-            <button mat-raised-button color="primary">Search</button>
-          </div>
-        </div>
-      </div>
-    </mat-step>
-    <mat-step label="Curve Type Configuration"></mat-step>
-  </mat-horizontal-stepper>
-
-    <mat-action-row>
-      <button mat-button (click)="onNoClick()" type="button">Cancel</button>
-      <button mat-raised-button color="primary" [type]="submit">
-        <mat-icon>edit</mat-icon> Edit
-      </button>
-    </mat-action-row>
-  </form>
+  <mat-action-row>
+    <button mat-raised-button color="primary" (click)="submitToWizard()">
+      Save
+    </button>
+  </mat-action-row>
 </div>
-
 
 <!-- <div class="row">
   <div class="col">

@@ -24,7 +24,7 @@ export class BasicService extends ApiService<BasicModel> {
   }
 
   public getAll(): Observable<BasicModel[]> {
-    return super.getList(this.class_endpoint);
+    return super.getCommon(this.class_endpoint);
   }
 }
 

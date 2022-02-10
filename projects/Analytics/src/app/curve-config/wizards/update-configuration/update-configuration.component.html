@@ -13,15 +13,16 @@
                     <input matInput formControlName="Name" />
                   </mat-form-field>
                 </div>
-                <div class="col-2">
+                <div class="col-2 checkbox-col">
                   <mat-checkbox formControlName="IsDefault"
-                    >IsDefault</mat-checkbox
+                    >Default</mat-checkbox
                   >
                 </div>
               </div>
               <div class="row">
                 <div class="col">
                   <mat-form-field appearance="outline">
+                    <mat-label>Desk</mat-label>
                     <mat-select formControlName="DeskID">
                       <mat-option
                         *ngFor="let item of desks"
@@ -53,16 +54,20 @@
             label="Folders"
             [formGroup]="updateForm.get('FoldersGroup')"
           >
+            <div class="row">
+              <div class="col">
+                <button
+                  mat-raised-button
+                  type="button"
+                  class="float-right"
+                  color="primary"
+                  (click)="SelectFolderDialog()"
+                >
+                  <mat-icon>add</mat-icon> Add Folder
+                </button>
+              </div>
+            </div>
             <div class="step-container">
-              <button
-                mat-raised-button
-                type="button"
-                class="add-folder-button"
-                color="primary"
-                (click)="SelectFolderDialog()"
-              >
-                <mat-icon>add</mat-icon> Add Folder
-              </button>
               <div class="row folders-container">
                 <div class="col">
                   <mat-accordion>
@@ -143,8 +148,8 @@
               </div>
               <div class="spacer"></div>
               <mat-action-row>
-                <button mat-button (click)="dialogRef.close()" type="button">
-                  Cancel
+                <button mat-button matStepperPrevious type="button">
+                  Previous
                 </button>
                 <button
                   mat-raised-button
@@ -158,18 +163,69 @@
             </div>
           </mat-step>
           <mat-step label="Deals" [formGroup]="updateForm.get('DealsGroup')">
+            <div class="row">
+              <div class="col">
+                <button
+                  mat-raised-button
+                  type="button"
+                  color="primary"
+                  class="float-right"
+                  (click)="AddSpecificConfiguration()"
+                >
+                  <mat-icon>add</mat-icon> Add Deals
+                </button>
+              </div>
+            </div>
             <div class="step-container">
-              <div class="row">
+              <div class="row folders-container" style="margin-top: 20px">
                 <div class="col">
-                  <app-deals-selection
-                    [InitialDeals]="[]"
-                  ></app-deals-selection>
+                  <table class="table table-hover">
+                    <tbody>
+                      <tr
+                        *ngFor="
+                          let dealConfiguration of Deals.controls;
+                          let i = index
+                        "
+                      >
+                        <td>
+                          <mat-chip-list>
+                            <mat-chip>{{
+                              dealConfiguration.value.Instrument
+                            }}</mat-chip>
+                          </mat-chip-list>
+                        </td>
+                        <td></td>
+                        <td>
+                          <mat-chip-list>
+                            <mat-chip
+                              >{{
+                                dealConfiguration.value.Deals.length
+                              }}
+                              Deals</mat-chip
+                            >
+                          </mat-chip-list>
+                        </td>
+                        <td>
+                          <button
+                            mat-icon-button
+                            (click)="
+                              OpenInstrumentConfiguration(
+                                dealConfiguration.value
+                              )
+                            "
+                          >
+                            <mat-icon>settings</mat-icon>
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
               <div class="spacer"></div>
               <mat-action-row>
-                <button mat-button (click)="dialogRef.close()" type="button">
-                  Cancel
+                <button mat-button matStepperPrevious type="button">
+                  Previous
                 </button>
                 <button mat-raised-button type="button" color="primary">
                   Save
