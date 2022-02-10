@@ -152,13 +152,16 @@ export class UpdateConfigurationComponent implements OnInit {
       .subscribe((res) => {
         this.Deals.push(
           this.fb.group({
-            Instrument : [res.instrument],
+            Instrument: [res.instrument],
             Deals: [res.deals],
           })
         );
       });
   }
 
+  deleteDealsConfiguration(idx): void {
+    this.Deals.removeAt(idx);
+  }
 
   OpenInstrumentConfiguration(element): void {
     switch (element.Instrument) {

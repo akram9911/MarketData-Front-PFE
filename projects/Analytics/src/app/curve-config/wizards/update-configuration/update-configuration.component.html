@@ -14,7 +14,7 @@
                   </mat-form-field>
                 </div>
                 <div class="col-2 checkbox-col">
-                  <mat-checkbox formControlName="IsDefault"
+                  <mat-checkbox formControlName="IsDefault" color="primary"
                     >Default</mat-checkbox
                   >
                 </div>
@@ -34,7 +34,6 @@
                 </div>
               </div>
               <div class="spacer"></div>
-
               <mat-action-row>
                 <button mat-button (click)="dialogRef.close()" type="button">
                   Cancel
@@ -113,7 +112,7 @@
                                     let instrumentConfig of getInstrumentConfigs(
                                       i
                                     );
-                                    let ii = index
+                                    let i = index
                                   "
                                 >
                                   <td>
@@ -144,6 +143,14 @@
                       </div>
                     </mat-expansion-panel>
                   </mat-accordion>
+
+                  <div
+                    *ngIf="Folders.controls.length === 0"
+                    class="empty-error"
+                  >
+                    <mat-icon>error_outline</mat-icon>
+                    <p>No folders selected for this configuration</p>
+                  </div>
                 </div>
               </div>
               <div class="spacer"></div>
@@ -194,7 +201,6 @@
                             }}</mat-chip>
                           </mat-chip-list>
                         </td>
-                        <td></td>
                         <td>
                           <mat-chip-list>
                             <mat-chip
@@ -216,10 +222,22 @@
                           >
                             <mat-icon>settings</mat-icon>
                           </button>
+                          <button
+                            mat-icon-button
+                            color="warn"
+                            (click)="deleteDealsConfiguration(i)"
+                          >
+                            <mat-icon>delete</mat-icon>
+                          </button>
                         </td>
                       </tr>
                     </tbody>
                   </table>
+
+                  <div *ngIf="Deals.controls.length === 0" class="empty-error">
+                    <mat-icon>error_outline</mat-icon>
+                    <p>No deals selected for this configuration</p>
+                  </div>
                 </div>
               </div>
               <div class="spacer"></div>
