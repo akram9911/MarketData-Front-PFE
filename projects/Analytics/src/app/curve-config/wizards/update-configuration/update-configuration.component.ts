@@ -75,7 +75,20 @@ export class UpdateConfigurationComponent implements OnInit {
     ] as FormArray;
   }
 
-  initInstrumentsGroup() {}
+  get Instruments() {
+    return this.updateForm.get("InstrumentsGroup") as FormGroup;
+  }
+
+  initInstrumentsGroup() {
+   return this.fb.array(
+      ["BondDeal", "SwapDeal", "FxForwardDeal"].map((i) =>
+        this.fb.group({
+          Instrument: i,
+          InstrumentCurveResult: null,
+        })
+      )
+    );
+  }
 
   getInstrumentConfigs(idx): FormArray {
     return this.Folders.controls[idx]["controls"].InstrumentConfigurations

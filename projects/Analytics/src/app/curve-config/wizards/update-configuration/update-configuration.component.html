@@ -53,6 +53,57 @@
             label="Instrument Configuration"
             [formGroup]="updateForm.get('InstrumentsGroup')"
           >
+            <div class="step-container">
+              <div class="row" style="margin-top: 5vh">
+                <div class="col">
+                  <table class="table table-hover">
+                    <tbody>
+                      <tr
+                        *ngFor="
+                          let instrumentConfig of Instruments.controls;
+                          let i = index
+                        "
+                      >
+                        <td>
+                          <mat-chip-list>
+                            <mat-chip>
+                              {{ instrumentConfig.value.Instrument }}
+                            </mat-chip>
+                          </mat-chip-list>
+                        </td>
+
+                        <td>
+                          <button
+                            mat-icon-button
+                            (click)="
+                              OpenInstrumentConfiguration(
+                                instrumentConfig.value
+                              )
+                            "
+                          >
+                            <mat-icon>settings</mat-icon>
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="spacer"></div>
+              <mat-action-row>
+                <button mat-button matStepperPrevious type="button">
+                  Previous
+                </button>
+                <button
+                  mat-raised-button
+                  matStepperNext
+                  type="button"
+                  color="primary"
+                >
+                  Next
+                </button>
+              </mat-action-row>
+            </div>
           </mat-step>
           <mat-step
             label="Folders"
