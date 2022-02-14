@@ -79,6 +79,7 @@ export class DealsSelectionComponent implements OnInit {
   ];
   displayColumns;
   isEmptyResults = true;
+  isLoading = false;
   constructor(
     private dealFolderService: FolderService,
     private dealCurrencyService: CurrenciesService,
@@ -105,6 +106,7 @@ export class DealsSelectionComponent implements OnInit {
   }
 
   fillLists(): void {
+    this.isLoading = true;
     forkJoin([
       this.dealFolderService.getAll(),
       this.dealCurrencyService.getAll(),
@@ -118,6 +120,7 @@ export class DealsSelectionComponent implements OnInit {
         this.dealTypes = res[2];
         this.dealStatuses = res[3];
         this.dealCounterparties = res[4];
+        this.isLoading = false;
       },
       (err) => {
         this.dealFolders = [];
@@ -125,10 +128,12 @@ export class DealsSelectionComponent implements OnInit {
         this.dealTypes = [];
         this.dealTypes = [];
         this.dealCounterparties = [];
+        this.isLoading = false;
       }
     );
   }
   getDeals(): void {
+    this.isLoading = true;
     this.dealService
       .SearchByIds({ ID: this.InitialDeals, FieldsNameList: [] })
       .subscribe(
@@ -139,18 +144,21 @@ export class DealsSelectionComponent implements OnInit {
               return { ...x, selected: true };
             });
           this.isEmptyResults = false;
+          this.isLoading = false;
         },
         (err) => {
           this.deals = [];
           this.isEmptyResults = true;
+          this.isLoading = false;
         }
       );
   }
 
   emitDeals(): void {
-    this.dealSelected.emit(
-      {instrument : this.instrument , deals : this.deals.filter((x) => x.selected).map((x) => x.ID)}
-    );
+    this.dealSelected.emit({
+      instrument: this.instrument,
+      deals: this.deals.filter((x) => x.selected).map((x) => x.ID),
+    });
   }
 
   search(): void {

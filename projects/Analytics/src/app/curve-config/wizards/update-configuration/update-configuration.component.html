@@ -50,6 +50,11 @@
             </div>
           </mat-step>
           <mat-step
+            label="Instrument Configuration"
+            [formGroup]="updateForm.get('InstrumentsGroup')"
+          >
+          </mat-step>
+          <mat-step
             label="Folders"
             [formGroup]="updateForm.get('FoldersGroup')"
           >
@@ -77,8 +82,13 @@
                         style="padding: 0 24px !important"
                       >
                         <mat-panel-title>
-                          {{ Folders.value[i].Folder?.Name }}</mat-panel-title
-                        >
+                          <span
+                            *ngFor="let fn of folder.value.Folders"
+                            class="badge badge-info"
+                            style="margin-right: 5px"
+                            >{{ fn?.selectedFolder?.Name }}</span
+                          >
+                        </mat-panel-title>
                       </mat-expansion-panel-header>
                       <div class="container-fluid">
                         <div class="row">
@@ -90,7 +100,7 @@
                               style="margin-left: 5px"
                               (click)="deleteFolder(i)"
                             >
-                              <mat-icon>delete</mat-icon> Delete folder
+                              <mat-icon>delete</mat-icon> Delete folders
                             </button>
                             <button
                               mat-raised-button

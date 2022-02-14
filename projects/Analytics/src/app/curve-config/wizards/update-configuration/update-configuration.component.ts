@@ -7,6 +7,7 @@ import {
 } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { FolderService } from "projects/Deals/src/app/common/basic.service";
+import { forkJoin, Observable } from "rxjs";
 import { UpdateBondCurveComponent } from "../../components/bond-curve-type/dialogs/update-bond-curve/update-bond-curve.component";
 import { UpdateFxforwardCurveTypeComponent } from "../../components/fxforward-curve-type/dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component";
 import { Instrument } from "../../components/instrument-configuration/models/instrument-configuration.model";
@@ -26,6 +27,8 @@ export class UpdateConfigurationComponent implements OnInit {
 
   instruments = Instrument;
   selectedInstrument;
+
+  selectedFolders = [];
 
   //lists
   desks = [];
@@ -54,6 +57,7 @@ export class UpdateConfigurationComponent implements OnInit {
       FoldersGroup: this.fb.group({
         Folders: this.fb.array([]),
       }),
+      InstrumentsGroup: this.initInstrumentsGroup(),
       DealsGroup: this.fb.group({
         Deals: this.fb.array([]),
       }),
@@ -71,43 +75,44 @@ export class UpdateConfigurationComponent implements OnInit {
     ] as FormArray;
   }
 
+  initInstrumentsGroup() {}
+
   getInstrumentConfigs(idx): FormArray {
     return this.Folders.controls[idx]["controls"].InstrumentConfigurations
       .controls as FormArray;
   }
 
-  AddFolder(folder): void {
+  AddFolder(folders: any[]): void {
     if (
-      this.Folders.value.filter((x) => x.Folder.Name == folder.Name).length ===
-      0
+      !this.selectedFolders
+        .map((x) => x.Name)
+        .includes(folders.map((x) => x.Name))
     ) {
-      this.dealsFolderService.GetInstruments(folder.Name).subscribe(
-        (res) => {
-          this.Folders.push(
-            this.fb.group({
-              Folder: folder,
-              InstrumentConfigurations: this.fb.array(
-                res.map((instrument) => {
-                  return this.fb.group({
-                    Instrument: instrument,
-                    InstrumentCurveResult: null,
-                  });
-                })
-              ),
-            })
-          );
-        },
-        (err) => {
-          this.Folders.push(
-            this.fb.group({
-              Folder: folder,
-              InstrumentConfigurations: this.fb.array([]),
-            })
-          );
-        }
-      );
+      this.selectedFolders = this.selectedFolders.concat(folders);
+      forkJoin(
+        folders.map((f) => this.dealsFolderService.GetInstruments(f.Name))
+      ).subscribe((res) => {
+        const instruments: any = res.reduce((p: any[], c: any[]) => {
+          return p.concat(c.filter((x) => p.indexOf(x) < 0));
+        }, []);
+        this.Folders.push(
+          this.fb.group({
+            Folders: this.fb.array(
+              folders.map((x) => this.fb.control({ selectedFolder: x }))
+            ),
+            InstrumentConfigurations: this.fb.array(
+              instruments.map((instrument) => {
+                return this.fb.group({
+                  Instrument: instrument,
+                  InstrumentCurveResult: null,
+                });
+              })
+            ),
+          })
+        );
+      });
     } else {
-      this.snackbar.open(`${folder?.Name} is already selected !`, "Ok", {
+      this.snackbar.open(`Folders already selected !`, "Ok", {
         duration: 2000,
       });
     }
@@ -131,13 +136,14 @@ export class UpdateConfigurationComponent implements OnInit {
 
   SelectFolderDialog(): void {
     this.dialog
-      .open(SelectFolderComponent, { width: "30%" })
+      .open(SelectFolderComponent, {
+        data: { excludedFolders: this.selectedFolders },
+        width: "30%",
+      })
       .afterClosed()
       .subscribe((res) => {
         if (res.selection) {
-          res.folders.map((folder) => {
-            this.AddFolder(folder);
-          });
+          this.AddFolder(res.folders);
         }
       });
   }

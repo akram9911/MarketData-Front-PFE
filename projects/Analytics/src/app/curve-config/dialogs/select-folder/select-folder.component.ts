@@ -17,13 +17,15 @@ export class SelectFolderComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.fillLists()
+    this.fillLists();
   }
 
   fillLists(): void {
     this.folderService.GetAll().subscribe(
       (res) => {
-        this.folders = res;
+        this.folders = res.filter(
+          (f) => !this.data?.excludedFolders.map((x) => x.Name).includes(f.Name)
+        );
       },
       (err) => {
         this.folders = [];
@@ -31,10 +33,10 @@ export class SelectFolderComponent implements OnInit {
     );
   }
 
-  submit() : void {
+  submit(): void {
     this.dialogRef.close({
-      selection : true,
-      folders : this.selectedFolders
-    })
+      selection: true,
+      folders: this.selectedFolders,
+    });
   }
 }
