@@ -4,7 +4,10 @@
     <div class="col">
       <form [formGroup]="updateForm">
         <mat-horizontal-stepper>
-          <mat-step label="General" [formGroup]="updateForm.get('General')">
+          <mat-step
+            label="Configuration info"
+            [formGroup]="updateForm.get('General')"
+          >
             <div class="step-container">
               <div class="row">
                 <div class="col">
@@ -50,7 +53,7 @@
             </div>
           </mat-step>
           <mat-step
-            label="Instrument Configuration"
+            label="Per Instrument"
             [formGroup]="updateForm.get('InstrumentsGroup')"
           >
             <div class="step-container">
@@ -106,7 +109,7 @@
             </div>
           </mat-step>
           <mat-step
-            label="Folders"
+            label="Per folder"
             [formGroup]="updateForm.get('FoldersGroup')"
           >
             <div class="row">
@@ -117,6 +120,7 @@
                   class="float-right"
                   color="primary"
                   (click)="SelectFolderDialog()"
+                  [disabled]="addFolderDisabled"
                 >
                   <mat-icon>add</mat-icon> Add Folder
                 </button>
@@ -152,14 +156,6 @@
                               (click)="deleteFolder(i)"
                             >
                               <mat-icon>delete</mat-icon> Delete folders
-                            </button>
-                            <button
-                              mat-raised-button
-                              type="button"
-                              class="float-right"
-                            >
-                              <mat-icon>add</mat-icon>
-                              Add instrument configuration
                             </button>
                           </div>
                         </div>
@@ -230,7 +226,7 @@
               </mat-action-row>
             </div>
           </mat-step>
-          <mat-step label="Deals" [formGroup]="updateForm.get('DealsGroup')">
+          <mat-step label="Per deal" [formGroup]="updateForm.get('DealsGroup')">
             <div class="row">
               <div class="col">
                 <button

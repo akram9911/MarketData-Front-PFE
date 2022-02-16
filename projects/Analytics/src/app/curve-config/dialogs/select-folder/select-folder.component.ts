@@ -12,8 +12,7 @@ export class SelectFolderComponent implements OnInit {
   selectedFolders;
   constructor(
     public dialogRef: MatDialogRef<SelectFolderComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
-    private folderService: CurveConfigFolderService
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
   ngOnInit(): void {
@@ -21,16 +20,10 @@ export class SelectFolderComponent implements OnInit {
   }
 
   fillLists(): void {
-    this.folderService.GetAll().subscribe(
-      (res) => {
-        this.folders = res.filter(
-          (f) => !this.data?.excludedFolders.map((x) => x.Name).includes(f.Name)
-        );
-      },
-      (err) => {
-        this.folders = [];
-      }
+    this.folders = this.data.allFolders.filter(
+      (f) => !this.data?.excludedFolders.includes(f.Name)
     );
+    console.log(this.folders);
   }
 
   submit(): void {

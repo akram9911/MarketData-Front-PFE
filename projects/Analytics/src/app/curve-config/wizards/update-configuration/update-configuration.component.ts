@@ -8,12 +8,14 @@ import {
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { forkJoin, Observable } from "rxjs";
+import { ConfirmationDialogComponent } from "src/app/core/ui/components/confirmation-dialog/confirmation-dialog.component";
 import { UpdateBondCurveComponent } from "../../components/bond-curve-type/dialogs/update-bond-curve/update-bond-curve.component";
 import { UpdateFxforwardCurveTypeComponent } from "../../components/fxforward-curve-type/dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component";
 import { Instrument } from "../../components/instrument-configuration/models/instrument-configuration.model";
 import { UpdateSpecificConfigComponent } from "../../components/specific-config/dialogs/update-specific-config/update-specific-config.component";
 import { UpdateSwapCurveComponent } from "../../components/swap-curve-type/dialogs/update-swap-curve/update-swap-curve.component";
 import { SelectFolderComponent } from "../../dialogs/select-folder/select-folder.component";
+import { CurveConfigFolderService } from "../../services/curve-config-folder.service";
 import { DeskService } from "../../services/desk.service";
 
 @Component({
@@ -29,6 +31,8 @@ export class UpdateConfigurationComponent implements OnInit {
   selectedInstrument;
 
   selectedFolders = [];
+  folders = [];
+  addFolderDisabled = false;
 
   //lists
   desks = [];
@@ -39,7 +43,8 @@ export class UpdateConfigurationComponent implements OnInit {
     private fb: FormBuilder,
     private snackbar: MatSnackBar,
     private deskService: DeskService,
-    private dealsFolderService: FolderService
+    private dealsFolderService: FolderService,
+    private folderService: CurveConfigFolderService
   ) {}
 
   ngOnInit(): void {
@@ -80,7 +85,7 @@ export class UpdateConfigurationComponent implements OnInit {
   }
 
   initInstrumentsGroup() {
-   return this.fb.array(
+    return this.fb.array(
       ["BondDeal", "SwapDeal", "FxForwardDeal"].map((i) =>
         this.fb.group({
           Instrument: i,
@@ -96,12 +101,12 @@ export class UpdateConfigurationComponent implements OnInit {
   }
 
   AddFolder(folders: any[]): void {
-    if (
-      !this.selectedFolders
-        .map((x) => x.Name)
-        .includes(folders.map((x) => x.Name))
-    ) {
-      this.selectedFolders = this.selectedFolders.concat(folders);
+    if (!this.selectedFolders.includes(folders.map((x) => x.Name))) {
+      this.selectedFolders = this.selectedFolders.concat(
+        folders.map((x) => x.Name)
+      );
+      this.addFolderDisabled =
+        this.selectedFolders.length === this.folders.length;
       forkJoin(
         folders.map((f) => this.dealsFolderService.GetInstruments(f.Name))
       ).subscribe((res) => {
@@ -133,7 +138,26 @@ export class UpdateConfigurationComponent implements OnInit {
 
   deleteFolder(i) {
     //TODO : add saved folders logic
-    this.Folders.removeAt(i);
+    this.dialog
+      .open(ConfirmationDialogComponent, {
+        data: {
+          message: "Are you sure you want to delete this folder selection ? ",
+        },
+      })
+      .afterClosed()
+      .subscribe((res) => {
+        if (res) {
+          const folders = this.Folders.value[i].Folders.map(
+            (x) => x.selectedFolder
+          );
+          this.selectedFolders = this.selectedFolders.filter(
+            (f) => !folders.map((x) => x.Name).includes(f)
+          );
+          this.addFolderDisabled =
+            this.selectedFolders.length === this.folders.length;
+          this.Folders.removeAt(i);
+        }
+      });
   }
 
   fillLists(): void {
@@ -145,12 +169,25 @@ export class UpdateConfigurationComponent implements OnInit {
         this.desks = [];
       }
     );
+
+    this.folderService.GetAll().subscribe(
+      (res) => {
+        this.folders = res;
+      },
+      (err) => {
+        this.folders = [];
+      }
+    );
   }
 
   SelectFolderDialog(): void {
+    console.log(this.folders);
     this.dialog
       .open(SelectFolderComponent, {
-        data: { excludedFolders: this.selectedFolders },
+        data: {
+          excludedFolders: this.selectedFolders,
+          allFolders: this.folders,
+        },
         width: "30%",
       })
       .afterClosed()

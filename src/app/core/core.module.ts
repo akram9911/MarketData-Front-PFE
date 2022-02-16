@@ -33,6 +33,7 @@ import { ApexModule } from "../modules/apex/apex.module";
 import { NotFoundComponent } from "./errors/pages/not-found/not-found.component";
 import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.component';
 import { DisableControlDirective } from './directives/disable-control.directive';
+import { ConfirmationDialogComponent } from './ui/components/confirmation-dialog/confirmation-dialog.component';
 
 
 /**
@@ -65,6 +66,7 @@ import { DisableControlDirective } from './directives/disable-control.directive'
     AuditComponent,
     PswUploadComponent,
     DisableControlDirective,
+    ConfirmationDialogComponent,
   ],
   imports: [
     BrowserModule,
