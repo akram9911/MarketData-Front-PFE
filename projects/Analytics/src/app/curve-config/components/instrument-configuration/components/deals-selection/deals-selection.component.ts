@@ -18,7 +18,10 @@ import {
 import { FxForwardService } from "projects/Deals/src/app/fxforwards/services/fxforward.service";
 import { SwapDealService } from "projects/Deals/src/app/swaps/services/swap.service";
 import { forkJoin } from "rxjs";
-import { Instrument } from "../../models/instrument-configuration.model";
+import {
+  Instrument,
+  InstrumentMap,
+} from "../../models/instrument-configuration.model";
 import { DetailsComponent as BondDetails } from "projects/Deals/src/app/bonds/dialogs/details/details.component";
 import { DetailsComponent as SwapDetails } from "projects/Deals/src/app/swaps/dialogs/details/details.component";
 import { DetailsComponent as FFDetails } from "projects/Deals/src/app/fxforwards/dialogs/details/details.component";
@@ -29,7 +32,7 @@ import { DetailsComponent as FFDetails } from "projects/Deals/src/app/fxforwards
   styleUrls: ["./deals-selection.component.scss"],
 })
 export class DealsSelectionComponent implements OnInit {
-  instrument = "";
+  instrument = InstrumentMap.get(Instrument.SwapDeal);
   instruments = Instrument;
   @Input() InitialDeals = [];
   @Output() dealSelected = new EventEmitter<any>();
@@ -143,7 +146,7 @@ export class DealsSelectionComponent implements OnInit {
             .map((x) => {
               return { ...x, selected: true };
             });
-          this.isEmptyResults = false;
+          this.isEmptyResults = res.length === 0;
           this.isLoading = false;
         },
         (err) => {
@@ -165,15 +168,18 @@ export class DealsSelectionComponent implements OnInit {
     this.dealService = this.getService();
 
     if (this.dealService) {
+      this.isLoading = true;
       if (this.advancedSearch) {
         this.dealService.GetByKplusId(this.searchCriteria.KPlusID).subscribe(
           (res) => {
             this.deals = [{ ...res, selected: false }];
+            this.isEmptyResults = res.length === 0;
             this.isEmptyResults = false;
           },
           (err) => {
             this.deals = [];
             this.isEmptyResults = true;
+            this.isLoading = false;
           }
         );
       } else {
@@ -182,11 +188,13 @@ export class DealsSelectionComponent implements OnInit {
             this.deals = res.body.map((x) => {
               return { ...x, selected: false };
             });
-            this.isEmptyResults = false;
+            this.isEmptyResults = res.body.length === 0;
+            this.isLoading = false;
           },
           (err) => {
             this.deals = [];
             this.isEmptyResults = true;
+            this.isLoading = false;
           }
         );
       }

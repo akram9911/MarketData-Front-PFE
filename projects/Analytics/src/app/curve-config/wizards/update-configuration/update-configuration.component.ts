@@ -30,9 +30,11 @@ export class UpdateConfigurationComponent implements OnInit {
   instruments = Instrument;
   selectedInstrument;
 
+  //Folders step
   selectedFolders = [];
   folders = [];
   addFolderDisabled = false;
+  folderStepLoading = false;
 
   //lists
   desks = [];
@@ -107,6 +109,7 @@ export class UpdateConfigurationComponent implements OnInit {
       );
       this.addFolderDisabled =
         this.selectedFolders.length === this.folders.length;
+      this.folderStepLoading = true;
       forkJoin(
         folders.map((f) => this.dealsFolderService.GetInstruments(f.Name))
       ).subscribe((res) => {
@@ -128,6 +131,7 @@ export class UpdateConfigurationComponent implements OnInit {
             ),
           })
         );
+        this.folderStepLoading = false;
       });
     } else {
       this.snackbar.open(`Folders already selected !`, "Ok", {
@@ -169,10 +173,11 @@ export class UpdateConfigurationComponent implements OnInit {
         this.desks = [];
       }
     );
-
+    this.folderStepLoading = true;
     this.folderService.GetAll().subscribe(
       (res) => {
         this.folders = res;
+        this.folderStepLoading = false;
       },
       (err) => {
         this.folders = [];
@@ -181,7 +186,6 @@ export class UpdateConfigurationComponent implements OnInit {
   }
 
   SelectFolderDialog(): void {
-    console.log(this.folders);
     this.dialog
       .open(SelectFolderComponent, {
         data: {
@@ -201,8 +205,9 @@ export class UpdateConfigurationComponent implements OnInit {
   AddSpecificConfiguration(): void {
     this.dialog
       .open(UpdateSpecificConfigComponent, {
-        width: "90%",
+        width: "80%",
         height: "90%",
+        disableClose: true,
       })
       .afterClosed()
       .subscribe((res) => {

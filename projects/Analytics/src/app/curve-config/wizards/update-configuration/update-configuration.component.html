@@ -11,6 +11,19 @@
             <div class="step-container">
               <div class="row">
                 <div class="col">
+                  <div class="alert alert-info">
+                    <mat-icon>info</mat-icon>
+                    <p>
+                      Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+                      Unde quis aut accusantium possimus dicta, veniam obcaecati
+                      dolor, harum tenetur dolores tempore accusamus! Cupiditate
+                      facilis officia quas? Nostrum amet unde sed.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col">
                   <mat-form-field appearance="outline">
                     <mat-label>Name</mat-label>
                     <input matInput formControlName="Name" />
@@ -200,7 +213,12 @@
                       </div>
                     </mat-expansion-panel>
                   </mat-accordion>
-
+                  <div *ngIf="folderStepLoading" class="loading-overlay">
+                    <mat-spinner
+                      mode="indeterminate"
+                      strokeWidth="5"
+                    ></mat-spinner>
+                  </div>
                   <div
                     *ngIf="Folders.controls.length === 0"
                     class="empty-error"

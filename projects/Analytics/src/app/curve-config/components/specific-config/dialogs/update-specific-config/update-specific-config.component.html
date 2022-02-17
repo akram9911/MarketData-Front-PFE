@@ -8,8 +8,9 @@
   </app-deals-selection>
 
   <mat-action-row>
+    <button mat-button (click)="dialogRef.close()">Cancel</button>
     <button mat-raised-button color="primary" (click)="submitToWizard()">
-      Save
+      <mat-icon>add</mat-icon> Add deals
     </button>
   </mat-action-row>
 </div>

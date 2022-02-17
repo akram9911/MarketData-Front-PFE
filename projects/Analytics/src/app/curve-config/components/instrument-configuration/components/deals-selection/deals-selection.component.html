@@ -129,7 +129,12 @@
     </mat-action-row>
   </div>
 
-  <mat-table mat-table [dataSource]="deals" class="ptf_table_hover">
+  <mat-table
+    mat-table
+    [dataSource]="deals"
+    class="ptf_table_hover"
+    *ngIf="!isEmptyResults"
+  >
     <ng-container matColumnDef="Selection">
       <mat-header-cell *matHeaderCellDef>
         <mat-checkbox
