@@ -82,6 +82,16 @@ export class UpdateBondCurveComponent implements OnInit {
       BondFixingConfigs: this.fb.array([]),
     });
 
+    if (
+      this.data.element?.IsBasedOnCustomFixing &&
+      this.data.element?.BondFixingConfigs.length > 0
+    ) {
+      this.fixingSelection = true;
+      this.data.element?.BondFixingConfigs.map((x) => {
+        this.AddFixing(x);
+      });
+    }
+
     /* this.updateForm.get("InstrumentConfigID").valueChanges.subscribe((v) => {
       if (this.fixingSelection) {
         this.chargeFixings(v);
@@ -164,7 +174,6 @@ export class UpdateBondCurveComponent implements OnInit {
           });
         } else {
           this.fixingsLoading = false;
-
         }
       });
     }
@@ -195,9 +204,7 @@ export class UpdateBondCurveComponent implements OnInit {
   }
 
   submitToWizard(): void {
-    this.dialogRef.close({
-      BondCurveResult: this.updateForm.getRawValue(),
-    });
+    this.dialogRef.close(this.updateForm.getRawValue());
   }
 
   submit(): void {

@@ -215,6 +215,7 @@ export class UpdateConfigurationComponent implements OnInit {
           this.fb.group({
             Instrument: [res.instrument],
             Deals: [res.deals],
+            InstrumentCurveResult : []
           })
         );
       });
@@ -224,7 +225,7 @@ export class UpdateConfigurationComponent implements OnInit {
     this.Deals.removeAt(idx);
   }
 
-  OpenInstrumentConfiguration(element, isDeals, folders, deals): void {
+  OpenInstrumentConfiguration(element, indexes, isDeals, folders, deals): void {
     switch (element.Instrument) {
       case "BondDeal":
         this.dialog
@@ -240,7 +241,23 @@ export class UpdateConfigurationComponent implements OnInit {
           })
           .afterClosed()
           .subscribe((res) => {
-            console.log(res);
+            if (isDeals) {
+              this.updateForm
+              .get(
+                `DealsGroup.Deals.${indexes.dealsIdx}`
+              )
+              .patchValue({
+                InstrumentCurveResult: res,
+              });
+            } else {
+              this.updateForm
+                .get(
+                  `FoldersGroup.Folders.${indexes.folderIdx}.InstrumentConfigurations.${indexes.instrumentIdx}`
+                )
+                .patchValue({
+                  InstrumentCurveResult: res,
+                });
+            }
           });
         break;
       case "SwapDeal":

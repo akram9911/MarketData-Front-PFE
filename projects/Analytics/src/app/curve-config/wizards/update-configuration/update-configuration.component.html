@@ -94,6 +94,7 @@
                             (click)="
                               OpenInstrumentConfiguration(
                                 instrumentConfig.value,
+                                { instrumentIdx: i },
                                 false,
                                 [],
                                 []
@@ -185,7 +186,7 @@
                                     let instrumentConfig of getInstrumentConfigs(
                                       i
                                     );
-                                    let i = index
+                                    let instrumentIdx = index
                                   "
                                 >
                                   <td>
@@ -202,6 +203,10 @@
                                       (click)="
                                         OpenInstrumentConfiguration(
                                           instrumentConfig.value,
+                                          {
+                                            folderIdx: i,
+                                            instrumentIdx: this.instrumentIdx
+                                          },
                                           false,
                                           folder.value.Folders,
                                           []
@@ -298,6 +303,7 @@
                             (click)="
                               OpenInstrumentConfiguration(
                                 dealConfiguration.value,
+                                { dealsIdx: i },
                                 true,
                                 [],
                                 dealConfiguration.value.Deals
