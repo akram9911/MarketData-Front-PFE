@@ -93,7 +93,10 @@
                             mat-icon-button
                             (click)="
                               OpenInstrumentConfiguration(
-                                instrumentConfig.value
+                                instrumentConfig.value,
+                                false,
+                                [],
+                                []
                               )
                             "
                           >
@@ -198,7 +201,10 @@
                                       mat-icon-button
                                       (click)="
                                         OpenInstrumentConfiguration(
-                                          instrumentConfig.value
+                                          instrumentConfig.value,
+                                          false,
+                                          folder.value.Folders,
+                                          []
                                         )
                                       "
                                     >
@@ -291,7 +297,10 @@
                             mat-icon-button
                             (click)="
                               OpenInstrumentConfiguration(
-                                dealConfiguration.value
+                                dealConfiguration.value,
+                                true,
+                                [],
+                                dealConfiguration.value.Deals
                               )
                             "
                           >

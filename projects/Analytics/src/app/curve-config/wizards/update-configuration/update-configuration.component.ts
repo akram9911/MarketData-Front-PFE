@@ -224,7 +224,7 @@ export class UpdateConfigurationComponent implements OnInit {
     this.Deals.removeAt(idx);
   }
 
-  OpenInstrumentConfiguration(element): void {
+  OpenInstrumentConfiguration(element, isDeals, folders, deals): void {
     switch (element.Instrument) {
       case "BondDeal":
         this.dialog
@@ -232,6 +232,9 @@ export class UpdateConfigurationComponent implements OnInit {
             data: {
               element: element.InstrumentCurveResult || null,
               update: false,
+              folders: folders.map((f) => f.selectedFolder?.Name),
+              deals: deals,
+              CurveConfigurationType: isDeals ? "DealsIds" : "Folder",
             },
             width: "90%",
           })
@@ -246,6 +249,9 @@ export class UpdateConfigurationComponent implements OnInit {
             data: {
               element: element.InstrumentCurveResult || null,
               update: false,
+              folders: folders.map((f) => f.selectedFolder?.Name),
+              deals: deals,
+              CurveConfigurationType: isDeals ? "DealsIds" : "Folder",
             },
             width: "90%",
           })
@@ -260,6 +266,9 @@ export class UpdateConfigurationComponent implements OnInit {
             data: {
               element: element.InstrumentCurveResult || null,
               update: false,
+              folders: folders.map((f) => f.selectedFolder?.Name),
+              deals: deals,
+              CurveConfigurationType: isDeals ? "DealsIds" : "Folder",
             },
             width: "90%",
           })
