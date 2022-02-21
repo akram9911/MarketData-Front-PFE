@@ -102,6 +102,7 @@ export class UpdateBondCurveComponent implements OnInit {
     this.updateForm.get("IsBasedOnCustomFixing").valueChanges.subscribe((v) => {
       if (v) {
         this.updateForm.get("CurveResultID").disable();
+        this.updateForm.get("CurveResultID").patchValue(null);
         this.fixingSelection = true;
         this.chargeFixings();
       } else {

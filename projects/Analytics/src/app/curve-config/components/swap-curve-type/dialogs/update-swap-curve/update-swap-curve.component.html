@@ -1,4 +1,4 @@
-<h1 mat-dialog-title>Swap Curve Type Configuration</h1>
+<h1 mat-dialog-title>Swap Curve Result Configuration</h1>
 
 <div class="container-fluid" mat-dialog-content>
   <div class="alert alert-danger" *ngIf="errors">
@@ -6,46 +6,13 @@
   </div>
   <form
     class="mat-dialog-content"
-    (ngSubmit)="submit()"
+    (ngSubmit)="submitToWizard()"
     [formGroup]="updateForm"
   >
     <mat-horizontal-stepper>
       <mat-step label="General">
         <div class="row">
           <div class="col-10">
-            <mat-form-field color="primary" appearance="outline">
-              <mat-label>Instrument Configuration</mat-label>
-              <mat-select formControlName="InstrumentConfigID">
-                <mat-option
-                  *ngFor="let item of instrumentConfigs"
-                  [value]="item.ID"
-                >
-                  {{ item.Name }}
-                </mat-option>
-              </mat-select>
-              <mat-error
-                *ngIf="
-                  updateForm.controls['InstrumentConfigID'].hasError(
-                    'ServerValidation'
-                  )
-                "
-              >
-                <div *ngFor="let err of errors.InstrumentConfigID">
-                  - {{ err }}
-                </div>
-              </mat-error>
-            </mat-form-field>
-          </div>
-          <div class="col" style="margin-top: 20px">
-            <mat-checkbox
-              formControlName="IsBasedOnCustomFixing"
-              color="primary"
-              >Custom Fixing</mat-checkbox
-            >
-          </div>
-        </div>
-        <div class="row">
-          <div class="col">
             <mat-form-field color="primary" appearance="outline">
               <mat-label>Curve </mat-label>
               <mat-select formControlName="Curve">
@@ -65,6 +32,15 @@
               </mat-error>
             </mat-form-field>
           </div>
+          <div class="col" style="margin-top: 20px">
+            <mat-checkbox
+              formControlName="IsBasedOnCustomFixing"
+              color="primary"
+              >Custom Fixing</mat-checkbox
+            >
+          </div>
+        </div>
+        <div class="row">
           <div class="col">
             <mat-form-field color="primary" appearance="outline">
               <mat-label>Currency </mat-label>
@@ -87,28 +63,21 @@
           </div>
           <div class="col">
             <mat-form-field color="primary" appearance="outline">
-              <mat-label>Curve Type</mat-label>
-              <mat-select formControlName="CurveTypeConfigID">
+              <mat-label>Curve Result</mat-label>
+              <mat-select formControlName="CurveResultID">
                 <mat-option [value]="null">None</mat-option>
                 <mat-option *ngFor="let item of curveTypes" [value]="item.ID">
-                  <mat-chip-list>
-                    <mat-chip>{{
-                      item.CurveType + "_" + item.CurrencyOne + item.Tenor ||
-                        "" + "_" + item?.Issuer
-                    }}</mat-chip>
-                  </mat-chip-list>
+                  {{ item.Name }}
                 </mat-option>
               </mat-select>
               <mat-error
                 *ngIf="
-                  updateForm.controls['CurveTypeConfigID'].hasError(
+                  updateForm.controls['CurveResultID'].hasError(
                     'ServerValidation'
                   )
                 "
               >
-                <div *ngFor="let err of errors.CurveTypeConfigID">
-                  - {{ err }}
-                </div>
+                <div *ngFor="let err of errors.CurveResultID">- {{ err }}</div>
               </mat-error>
             </mat-form-field>
           </div>
@@ -142,19 +111,22 @@
             <div class="col">
               <mat-form-field color="primary" appearance="outline">
                 <mat-label>Curve Type</mat-label>
-                <mat-select formControlName="CurveTypeConfigID">
+                <mat-select formControlName="CurveResultID">
                   <mat-option *ngFor="let item of curveTypes" [value]="item.ID">
-                    {{
-                      item.CurveType + "_" + item.CurrencyOne + item.Tenor ||
-                        "" + "_" + item?.Issuer
-                    }}
+                    {{ item.Name }}
                   </mat-option>
                 </mat-select>
               </mat-form-field>
             </div>
           </div>
         </div>
-        <div *ngIf="!fixingSelection" class="fixing-error">
+        <div *ngIf="fixingsLoading" class="loading-overlay">
+          <mat-spinner mode="indeterminate" strokeWidth="2"></mat-spinner>
+        </div>
+        <div
+          *ngIf="!fixingSelection || SwapFixings.length === 0"
+          class="fixing-error"
+        >
           <mat-icon>error_outline</mat-icon>
           <p>No fixing detected for this configuration</p>
         </div>

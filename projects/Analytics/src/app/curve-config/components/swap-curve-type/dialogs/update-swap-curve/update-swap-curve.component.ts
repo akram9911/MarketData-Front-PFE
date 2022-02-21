@@ -3,7 +3,7 @@ import { FormArray, FormBuilder, FormGroup } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { CurveTypeMap } from "projects/MarketData/src/app/common/enums.enum";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
-import { Observable } from "rxjs";
+import { forkJoin, Observable } from "rxjs";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import {
   Curve,
@@ -48,14 +48,14 @@ export class UpdateSwapCurveComponent implements OnInit {
   errors;
 
   fixingSelection = false;
+  fixingsLoading = false;
 
   constructor(
     public dialogRef: MatDialogRef<UpdateSwapCurveComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
     private swapCurveService: SwapCurveResultService,
-    private instrumentConfigService: InstrumentConfigurationService,
-    private curveTypeService: CurveResultService,
+    private curveTypeService: CurveResultService
   ) {}
 
   ngOnInit(): void {
@@ -67,17 +67,7 @@ export class UpdateSwapCurveComponent implements OnInit {
     this.updateForm = this.fb.group({
       Curve: [this.data.element?.Curve, [ServerValidation]],
       Currency: [this.data.element?.Currency, [ServerValidation]],
-      CurveTypeConfigID: [
-        {
-          value: this.data.element?.CurveTypeConfigID,
-          disabled: this.data.element?.IsBasedOnCustomFixing,
-        },
-        [ServerValidation],
-      ],
-      InstrumentConfigID: [
-        this.data.element?.InstrumentConfigID || this.data.instrument,
-        [ServerValidation],
-      ],
+      CurveResultID: [this.data.element?.CurveResultID, [ServerValidation]],
       IsBasedOnCustomFixing: [
         this.data.element?.IsBasedOnCustomFixing || false,
         [ServerValidation],
@@ -85,27 +75,42 @@ export class UpdateSwapCurveComponent implements OnInit {
       SwapFixingConfigs: this.fb.array([]),
     });
 
+    if (
+      this.data.element?.IsBasedOnCustomFixing &&
+      this.data.element?.SwapFixingConfigs.length > 0
+    ) {
+      this.updateForm.get("CurveResultID").disable();
+      this.fixingSelection = true;
+      this.data.element?.SwapFixingConfigs.map((x) => {
+        this.AddFixing(x);
+      });
+    }
+
     //watch isbasedoncustomfixing to disable and enable proper inputs
     this.updateForm.get("IsBasedOnCustomFixing").valueChanges.subscribe((v) => {
       if (v) {
-        this.updateForm.get("CurveTypeConfigID").disable();
+        this.updateForm.get("CurveResultID").disable();
+        this.updateForm.get("CurveResultID").patchValue(null)
+        this.chargeFixings();
         this.fixingSelection = true;
       } else {
-        this.updateForm.get("CurveTypeConfigID").enable();
+        this.updateForm.get("CurveResultID").enable();
         this.fixingSelection = false;
       }
     });
 
-    this.updateForm.get("InstrumentConfigID").valueChanges.subscribe((v) => {
-      if (this.fixingSelection) {
-        this.chargeFixings(
-          this.instrumentConfigs.find((x) => x.ID === v)?.Folder.Name
-        );
-      }
+    this.updateForm.get("Currency").valueChanges.subscribe((v) => {
+      this.curveTypes = this.allCurveTypes.filter((x) => x.Currency == v);
     });
 
-    this.updateForm.get("Currency").valueChanges.subscribe((v) => {
-      this.curveTypes = this.allCurveTypes.filter((x) => x.CurrencyOne == v);
+    this.updateForm.get("Curve").valueChanges.subscribe((v) => {
+      if (v === "Discounting") {
+        this.updateForm.get("IsBasedOnCustomFixing").disable();
+        this.updateForm.patchValue({ IsBasedOnCustomFixing: false });
+        this.fixingSelection = false;
+      } else if (v === "Projection") {
+        this.updateForm.get("IsBasedOnCustomFixing").enable();
+      }
     });
   }
 
@@ -114,21 +119,6 @@ export class UpdateSwapCurveComponent implements OnInit {
   }
 
   fillLists(): void {
-    this.instrumentConfigService.GetAll().subscribe(
-      (res) => {
-        this.instrumentConfigs = res.filter(
-          (x) => x.Instrument === InstrumentMap.get(Instrument.SwapDeal)
-        );
-        if (this.data.instrument) {
-          this.chargeFixings(
-            this.instrumentConfigs.find((x) => x.ID === this.data.instrument)
-              ?.Folder?.Name || ""
-          );
-        }
-      },
-      (err) => (this.instrumentConfigs = [])
-    );
-
     this.curveTypeService.GetAll().subscribe(
       (res) => {
         this.allCurveTypes = res;
@@ -138,18 +128,58 @@ export class UpdateSwapCurveComponent implements OnInit {
     );
   }
 
-  chargeFixings(folder): void {
-    this.swapCurveService.getFixingsByFolder(folder).subscribe((res) => {
-      res.map((fixing) => {
-        this.SwapFixings.push(
-          this.fb.group({
-            ID: null,
-            Fixing: { value: fixing, disabled: true },
-            CurveTypeConfigID: [],
-          })
-        );
+  chargeFixings(): void {
+    this.updateForm.setControl("SwapFixingConfigs", this.fb.array([]));
+    this.fixingsLoading = true;
+    if (this.data.CurveConfigurationType === "DealsIds") {
+      this.swapCurveService
+        .getFixingsByDealIds(this.data.deals)
+        .subscribe((res) => {
+          res.map((fixing) => {
+            this.AddFixing({ Fixing: fixing });
+          });
+        });
+    } else {
+      const obs: Observable<any>[] = [];
+      this.data.folders.map((folder) => {
+        obs.push(this.swapCurveService.getFixingsByFolder(folder));
       });
-    });
+
+      forkJoin(obs).subscribe((res) => {
+        //flatten res
+
+        const fixings = res.reduce((p: any[], c: any[]) => {
+          return p.concat(c.filter((x) => p.indexOf(x) < 0));
+        }, []);
+
+        if (fixings.length > 0) {
+          this.fixingsLoading = false;
+          fixings.map((f) => {
+            this.AddFixing({
+              ID: null,
+              Fixing: f,
+              CurveResultID: null,
+            });
+          });
+        } else {
+          this.fixingsLoading = false;
+        }
+      });
+    }
+  }
+
+  AddFixing(item) {
+    this.SwapFixings.push(
+      this.fb.group({
+        ID: item.ID || null,
+        Fixing: { value: item.Fixing || null, disabled: true },
+        CurveResultID: item.CurveResultID || null,
+      })
+    );
+  }
+
+  submitToWizard(): void {
+    this.dialogRef.close(this.updateForm.getRawValue());
   }
 
   submit(): void {

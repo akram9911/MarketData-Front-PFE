@@ -19,6 +19,8 @@ import { UpdateConfigurationComponent } from "./wizards/update-configuration/upd
 export class CurveConfigComponent implements OnInit {
   isLoadingResults = false;
   configurations = [];
+
+  displayColumns = ['ID', 'Name', 'Desk','Default', 'Operations']
   constructor(
     private dialog: MatDialog,
     private sss: SidebarStateService,

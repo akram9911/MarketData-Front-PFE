@@ -14,6 +14,7 @@ import { UpdateFxforwardCurveTypeComponent } from "../../components/fxforward-cu
 import { Instrument } from "../../components/instrument-configuration/models/instrument-configuration.model";
 import { UpdateSpecificConfigComponent } from "../../components/specific-config/dialogs/update-specific-config/update-specific-config.component";
 import { UpdateSwapCurveComponent } from "../../components/swap-curve-type/dialogs/update-swap-curve/update-swap-curve.component";
+import { InstrumentResultsDetailsComponent } from "../../dialogs/instrument-results-details/instrument-results-details.component";
 import { SelectFolderComponent } from "../../dialogs/select-folder/select-folder.component";
 import { CurveConfigFolderService } from "../../services/curve-config-folder.service";
 import { DeskService } from "../../services/desk.service";
@@ -102,6 +103,12 @@ export class UpdateConfigurationComponent implements OnInit {
       .controls as FormArray;
   }
 
+  getInstrumentResultsValue(folderIdx, instrumentIdx) {
+    return this.Folders.get(
+      `${folderIdx}.InstrumentConfigurations.${instrumentIdx}.InstrumentCurveResult`
+    ).value;
+  }
+
   AddFolder(folders: any[]): void {
     if (!this.selectedFolders.includes(folders.map((x) => x.Name))) {
       this.selectedFolders = this.selectedFolders.concat(
@@ -125,7 +132,7 @@ export class UpdateConfigurationComponent implements OnInit {
               instruments.map((instrument) => {
                 return this.fb.group({
                   Instrument: instrument,
-                  InstrumentCurveResult: null,
+                  InstrumentCurveResult: this.fb.array([]),
                 });
               })
             ),
@@ -215,14 +222,44 @@ export class UpdateConfigurationComponent implements OnInit {
           this.fb.group({
             Instrument: [res.instrument],
             Deals: [res.deals],
-            InstrumentCurveResult : []
+            InstrumentCurveResult: [],
           })
         );
       });
   }
 
+  OpenInstrumentResultDetails(instrument, folderIdx, InstrumentIdx) {
+    this.dialog.open(InstrumentResultsDetailsComponent, {
+      data: {
+        folders: this.Folders.get(`${folderIdx}.Folders`).value.map(
+          (f) => f.selectedFolder
+        ),
+        results: this.getInstrumentResultsValue(folderIdx, InstrumentIdx),
+        instrument,
+      },
+      width: "80%",
+    });
+  }
+
   deleteDealsConfiguration(idx): void {
     this.Deals.removeAt(idx);
+  }
+
+  attachResultToInstrumentDialog(instrumentResult, indexes, isDeals) {
+    if (isDeals) {
+      this.updateForm.get(`DealsGroup.Deals.${indexes.dealsIdx}`).patchValue({
+        InstrumentCurveResult: instrumentResult,
+      });
+    } else {
+      const instrumentResults = this.updateForm.get(
+        `FoldersGroup.Folders.${indexes.folderIdx}.InstrumentConfigurations.${indexes.instrumentIdx}.InstrumentCurveResult`
+      ) as FormArray;
+      instrumentResults.push(
+        this.fb.group({
+          result: instrumentResult,
+        })
+      );
+    }
   }
 
   OpenInstrumentConfiguration(element, indexes, isDeals, folders, deals): void {
@@ -241,23 +278,7 @@ export class UpdateConfigurationComponent implements OnInit {
           })
           .afterClosed()
           .subscribe((res) => {
-            if (isDeals) {
-              this.updateForm
-              .get(
-                `DealsGroup.Deals.${indexes.dealsIdx}`
-              )
-              .patchValue({
-                InstrumentCurveResult: res,
-              });
-            } else {
-              this.updateForm
-                .get(
-                  `FoldersGroup.Folders.${indexes.folderIdx}.InstrumentConfigurations.${indexes.instrumentIdx}`
-                )
-                .patchValue({
-                  InstrumentCurveResult: res,
-                });
-            }
+            this.attachResultToInstrumentDialog(res, indexes, isDeals);
           });
         break;
       case "SwapDeal":
@@ -274,7 +295,7 @@ export class UpdateConfigurationComponent implements OnInit {
           })
           .afterClosed()
           .subscribe((res) => {
-            console.log(res);
+            this.attachResultToInstrumentDialog(res, indexes, isDeals);
           });
         break;
       case "FxForwardDeal":
@@ -291,7 +312,7 @@ export class UpdateConfigurationComponent implements OnInit {
           })
           .afterClosed()
           .subscribe((res) => {
-            console.log(res);
+            this.attachResultToInstrumentDialog(res, indexes, isDeals);
           });
         break;
       default:

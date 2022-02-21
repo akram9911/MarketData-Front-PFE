@@ -180,15 +180,15 @@
                         <div class="row" style="margin-top: 5vh">
                           <div class="col">
                             <table class="table table-hover">
-                              <tbody>
-                                <tr
-                                  *ngFor="
-                                    let instrumentConfig of getInstrumentConfigs(
-                                      i
-                                    );
-                                    let instrumentIdx = index
-                                  "
-                                >
+                              <tbody
+                                *ngFor="
+                                  let instrumentConfig of getInstrumentConfigs(
+                                    i
+                                  );
+                                  let instrumentIdx = index
+                                "
+                              >
+                                <tr>
                                   <td>
                                     <mat-chip-list>
                                       <mat-chip>
@@ -213,7 +213,34 @@
                                         )
                                       "
                                     >
-                                      <mat-icon>settings</mat-icon>
+                                      <mat-icon>add</mat-icon>
+                                    </button>
+                                    <button
+                                      mat-icon-button
+                                      [disabled]="
+                                        getInstrumentResultsValue(
+                                          i,
+                                          instrumentIdx
+                                        ).length === 0
+                                      "
+                                      (click)="
+                                        OpenInstrumentResultDetails(
+                                          instrumentConfig.value.Instrument,
+                                          i,
+                                          instrumentIdx
+                                        )
+                                      "
+                                    >
+                                      <mat-icon
+                                        [matBadge]="
+                                          getInstrumentResultsValue(
+                                            i,
+                                            instrumentIdx
+                                          ).length
+                                        "
+                                        matBadgeColor="primary"
+                                        >source</mat-icon
+                                      >
                                     </button>
                                   </td>
                                 </tr>

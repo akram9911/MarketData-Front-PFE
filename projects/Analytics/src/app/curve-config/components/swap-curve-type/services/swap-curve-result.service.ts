@@ -58,4 +58,7 @@ export class SwapCurveResultService extends ApiService<SwapCurveResult> {
   public getFixingsByFolder(folder) : Observable<string[]> {
     return this.getAnyList(Routes.api_swap_curve_type_config_prefix + "?folder="+folder)
   }
+  public getFixingsByDealIds(dealIds) : Observable<string[]> {
+    return this.postAny(Routes.api_swap_curve_type_config_prefix + "Fixings", dealIds)
+  }
 }

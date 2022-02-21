@@ -33,7 +33,6 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
     public dialogRef: MatDialogRef<UpdateFxforwardCurveTypeComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
-    private instrumentConfigService: InstrumentConfigurationService,
     private curveResultService: CurveResultService,
     private curveTenorService: CurveTenorConfigService,
     private fxforwardCurveTypeService: FxForwardCurveResultService,
@@ -49,7 +48,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   initForm(): void {
     this.updateForm = this.fb.group({
       Currency: [this.data.element?.Currency],
-      CurveTypeConfigID: [this.data.element?.CurveTypeConfigID],
+      CurveResultID: [this.data.element?.CurveResultID],
       Spreads: this.fb.array([]),
     });
 
@@ -64,7 +63,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
         );
       });
 
-    this.updateForm.get("CurveTypeConfigID").valueChanges.subscribe((v) => {
+    this.updateForm.get("CurveResultID").valueChanges.subscribe((v) => {
       this.changeCurveType(v);
     });
 
@@ -150,12 +149,6 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
       (res) => {
         this.AllcurveTypes = res;
         this.curveTypes = res;
-      },
-      (err) => (this.curveTypes = [])
-    );
-    this.curveTenorService.GetAll().subscribe(
-      (res) => {
-        this.curveTenorConfigs = res;
       },
       (err) => (this.curveTypes = [])
     );
