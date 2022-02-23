@@ -9,6 +9,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { forkJoin, Observable } from "rxjs";
 import { ConfirmationDialogComponent } from "src/app/core/ui/components/confirmation-dialog/confirmation-dialog.component";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { UpdateBondCurveComponent } from "../../components/bond-curve-type/dialogs/update-bond-curve/update-bond-curve.component";
 import { UpdateFxforwardCurveTypeComponent } from "../../components/fxforward-curve-type/dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component";
 import { Instrument } from "../../components/instrument-configuration/models/instrument-configuration.model";
@@ -107,6 +108,19 @@ export class UpdateConfigurationComponent implements OnInit {
     return this.Folders.get(
       `${folderIdx}.InstrumentConfigurations.${instrumentIdx}.InstrumentCurveResult`
     ).value;
+  }
+  setInstrumentResultsValue(folderIdx, instrumentIdx, results) {
+    let e = this.Folders.get(
+      `${folderIdx}.InstrumentConfigurations.${instrumentIdx}.InstrumentCurveResult`
+    ) as FormArray;
+    e.clear();
+    results.map((r) => {
+      e.push(
+        this.fb.group({
+          result: r,
+        })
+      );
+    });
   }
 
   AddFolder(folders: any[]): void {
@@ -229,16 +243,26 @@ export class UpdateConfigurationComponent implements OnInit {
   }
 
   OpenInstrumentResultDetails(instrument, folderIdx, InstrumentIdx) {
-    this.dialog.open(InstrumentResultsDetailsComponent, {
-      data: {
-        folders: this.Folders.get(`${folderIdx}.Folders`).value.map(
-          (f) => f.selectedFolder
-        ),
-        results: this.getInstrumentResultsValue(folderIdx, InstrumentIdx),
-        instrument,
-      },
-      width: "80%",
-    });
+    this.dialog
+      .open(InstrumentResultsDetailsComponent, {
+        data: {
+          folders: this.Folders.get(`${folderIdx}.Folders`).value.map(
+            (f) => f.selectedFolder
+          ),
+          results: this.getInstrumentResultsValue(folderIdx, InstrumentIdx),
+          instrument,
+        },
+        width: "80%",
+        disableClose: true,
+      })
+      .afterClosed()
+      .subscribe((res) => {
+        console.log(res);
+        if (res.status === DialogResponseStatus.Success) {
+          console.log(res);
+          this.setInstrumentResultsValue(folderIdx, InstrumentIdx, res.results);
+        }
+      });
   }
 
   deleteDealsConfiguration(idx): void {
@@ -263,60 +287,34 @@ export class UpdateConfigurationComponent implements OnInit {
   }
 
   OpenInstrumentConfiguration(element, indexes, isDeals, folders, deals): void {
-    switch (element.Instrument) {
+    this.dialog
+      .open(this.getInstrumentDialog(element.Instrument), {
+        data: {
+          element: element.InstrumentCurveResult || null,
+          update: false,
+          folders: folders.map((f) => f.selectedFolder?.Name),
+          deals: deals,
+          CurveConfigurationType: isDeals ? "DealsIds" : "Folder",
+        },
+        width: "90%",
+        disableClose: true,
+      })
+      .afterClosed()
+      .subscribe((res) => {
+        if (res.status == DialogResponseStatus.Success) {
+          this.attachResultToInstrumentDialog(res.data, indexes, isDeals);
+        }
+      });
+  }
+
+  getInstrumentDialog(instrument): any {
+    switch (instrument) {
       case "BondDeal":
-        this.dialog
-          .open(UpdateBondCurveComponent, {
-            data: {
-              element: element.InstrumentCurveResult || null,
-              update: false,
-              folders: folders.map((f) => f.selectedFolder?.Name),
-              deals: deals,
-              CurveConfigurationType: isDeals ? "DealsIds" : "Folder",
-            },
-            width: "90%",
-          })
-          .afterClosed()
-          .subscribe((res) => {
-            this.attachResultToInstrumentDialog(res, indexes, isDeals);
-          });
-        break;
+        return UpdateBondCurveComponent;
       case "SwapDeal":
-        this.dialog
-          .open(UpdateSwapCurveComponent, {
-            data: {
-              element: element.InstrumentCurveResult || null,
-              update: false,
-              folders: folders.map((f) => f.selectedFolder?.Name),
-              deals: deals,
-              CurveConfigurationType: isDeals ? "DealsIds" : "Folder",
-            },
-            width: "90%",
-          })
-          .afterClosed()
-          .subscribe((res) => {
-            this.attachResultToInstrumentDialog(res, indexes, isDeals);
-          });
-        break;
+        return UpdateSwapCurveComponent;
       case "FxForwardDeal":
-        this.dialog
-          .open(UpdateFxforwardCurveTypeComponent, {
-            data: {
-              element: element.InstrumentCurveResult || null,
-              update: false,
-              folders: folders.map((f) => f.selectedFolder?.Name),
-              deals: deals,
-              CurveConfigurationType: isDeals ? "DealsIds" : "Folder",
-            },
-            width: "90%",
-          })
-          .afterClosed()
-          .subscribe((res) => {
-            this.attachResultToInstrumentDialog(res, indexes, isDeals);
-          });
-        break;
-      default:
-        break;
+        return UpdateFxforwardCurveTypeComponent;
     }
   }
 }

@@ -4,6 +4,8 @@ import {
   MatDialogRef,
   MAT_DIALOG_DATA,
 } from "@angular/material/dialog";
+import { ConfirmationDialogComponent } from "src/app/core/ui/components/confirmation-dialog/confirmation-dialog.component";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { UpdateBondCurveComponent } from "../../components/bond-curve-type/dialogs/update-bond-curve/update-bond-curve.component";
 import { CurveResultService } from "../../components/curve-type-config/services/curve-result.service";
 import { UpdateFxforwardCurveTypeComponent } from "../../components/fxforward-curve-type/dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component";
@@ -27,6 +29,7 @@ export class InstrumentResultsDetailsComponent implements OnInit {
     "Operations",
   ];
   FX_COLS = ["Currency", "CurveResult", "Operations"];
+  configurationResults = [];
   constructor(
     public dialogRef: MatDialogRef<InstrumentResultsDetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -35,9 +38,10 @@ export class InstrumentResultsDetailsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.displayCols = this.getCols(this.data.instrument);
+    this.displayCols = this.getColumns(this.data.instrument);
     this.curveResultService.GetAll().subscribe((res) => {
-      this.data.results = this.data.results.map((r) => {
+      this.curveResults = res;
+      this.configurationResults = this.data.results.map((r) => {
         return {
           ...r.result,
           CurveResult: res.find((x) => x.ID === r.result.CurveResultID),
@@ -46,7 +50,7 @@ export class InstrumentResultsDetailsComponent implements OnInit {
     });
   }
 
-  getCols(instrument) {
+  getColumns(instrument) {
     switch (instrument) {
       case "SwapDeal":
         return this.SWAP_COLS;
@@ -57,7 +61,7 @@ export class InstrumentResultsDetailsComponent implements OnInit {
     }
   }
 
-  OpenDetails(result) {
+  OpenDetails(result, index) {
     switch (this.data.instrument) {
       case "BondDeal":
         this.dialog
@@ -73,7 +77,15 @@ export class InstrumentResultsDetailsComponent implements OnInit {
             width: "90%",
           })
           .afterClosed()
-          .subscribe((res) => {});
+          .subscribe((res) => {
+            this.configurationResults[index] = {
+              ...res,
+              CurveResult: this.curveResults.find(
+                (x) => x.ID === res.CurveResultID
+              ),
+            };
+            this.configurationResults = [...this.configurationResults];
+          });
         break;
       case "SwapDeal":
         this.dialog
@@ -89,7 +101,15 @@ export class InstrumentResultsDetailsComponent implements OnInit {
             width: "90%",
           })
           .afterClosed()
-          .subscribe((res) => {});
+          .subscribe((res) => {
+            this.configurationResults[index] = {
+              ...res,
+              CurveResult: this.curveResults.find(
+                (x) => x.ID === res.CurveResultID
+              ),
+            };
+            this.configurationResults = [...this.configurationResults];
+          });
         break;
       case "FxForwardDeal":
         this.dialog
@@ -105,10 +125,48 @@ export class InstrumentResultsDetailsComponent implements OnInit {
             width: "90%",
           })
           .afterClosed()
-          .subscribe((res) => {});
+          .subscribe((res) => {
+            this.configurationResults[index] = {
+              ...res,
+              CurveResult: this.curveResults.find(
+                (x) => x.ID === res.CurveResultID
+              ),
+            };
+            this.configurationResults = [...this.configurationResults];
+          });
         break;
       default:
         break;
     }
+  }
+
+  DeleteItem(index) {
+    this.dialog
+      .open(ConfirmationDialogComponent, {
+        data: {
+          message: "Are you sure you want to delete this configuration ?",
+        },
+        disableClose: true,
+      })
+      .afterClosed()
+      .subscribe((res) => {
+        if (res) {
+          this.configurationResults.splice(index, 1);
+          this.configurationResults = [...this.configurationResults];
+        }
+      });
+  }
+
+  ok() {
+    this.dialogRef.close({
+      status: DialogResponseStatus.Success,
+      results: this.configurationResults,
+    });
+  }
+
+  cancel() {
+    this.dialogRef.close({
+      status: DialogResponseStatus.Cancel,
+    });
   }
 }

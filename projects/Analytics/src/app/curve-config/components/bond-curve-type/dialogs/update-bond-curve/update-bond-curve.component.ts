@@ -205,8 +205,12 @@ export class UpdateBondCurveComponent implements OnInit {
   }
 
   submitToWizard(): void {
-    this.dialogRef.close(this.updateForm.getRawValue());
+    this.dialogRef.close({
+      status : DialogResponseStatus.Success,
+      data : this.updateForm.getRawValue()
+    });
   }
+
 
   submit(): void {
     let obs: Observable<BondCurveResult>;

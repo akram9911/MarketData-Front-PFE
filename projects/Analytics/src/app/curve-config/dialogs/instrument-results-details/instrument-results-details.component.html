@@ -11,7 +11,7 @@
   <mat-table
     mat-table
     matTableExporter
-    [dataSource]="data.results"
+    [dataSource]="configurationResults"
     class="ptf_table_hover"
   >
     <ng-container matColumnDef="Curve">
@@ -74,14 +74,17 @@
 
     <ng-container matColumnDef="Operations">
       <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
-      <mat-cell *matCellDef="let element">
+      <mat-cell *matCellDef="let element; let i = index">
         <div class="desktop-operations">
           <button
-            matTooltip="Modifier"
+            matTooltip="Update"
             mat-icon-button
-            (click)="OpenDetails(element)"
+            (click)="OpenDetails(element, i)"
           >
             <mat-icon>border_color</mat-icon>
+          </button>
+          <button matTooltip="Delete" mat-icon-button (click)="DeleteItem(i)">
+            <mat-icon>delete</mat-icon>
           </button>
         </div>
       </mat-cell>
@@ -97,3 +100,8 @@
     </mat-row>
   </mat-table>
 </div>
+
+<mat-action-row>
+  <button mat-raised-button color="primary" (click)="ok()">Ok</button>
+  <button mat-button color="primary" (click)="cancel()">Cancel</button>
+</mat-action-row>

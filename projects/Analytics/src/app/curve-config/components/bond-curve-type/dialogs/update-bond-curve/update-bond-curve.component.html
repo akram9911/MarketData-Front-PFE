@@ -14,21 +14,21 @@
         <div class="row">
           <div class="col-10">
             <mat-form-field color="primary" appearance="outline">
-              <mat-label>Curve </mat-label>
-              <mat-select formControlName="Curve">
-                <mat-option
-                  *ngFor="let item of curves | enumToArray"
-                  [value]="item.name"
-                >
-                  {{ item.name }}
+              <mat-label>Curve Result</mat-label>
+              <mat-select formControlName="CurveResultID">
+                <mat-option [value]="null">None</mat-option>
+                <mat-option *ngFor="let item of curveTypes" [value]="item.ID">
+                  {{ item.Name }}
                 </mat-option>
               </mat-select>
               <mat-error
                 *ngIf="
-                  updateForm.controls['Curve'].hasError('ServerValidation')
+                  updateForm.controls['CurveResultID'].hasError(
+                    'ServerValidation'
+                  )
                 "
               >
-                <div *ngFor="let err of errors.Curve">- {{ err }}</div>
+                <div *ngFor="let err of errors.CurveResultID">- {{ err }}</div>
               </mat-error>
             </mat-form-field>
           </div>
@@ -63,27 +63,25 @@
           </div>
           <div class="col">
             <mat-form-field color="primary" appearance="outline">
-              <mat-label>Curve Result</mat-label>
-              <mat-select formControlName="CurveResultID">
-                <mat-option [value]="null">None</mat-option>
-                <mat-option *ngFor="let item of curveTypes" [value]="item.ID">
-                  {{ item.Name }}
+              <mat-label>Curve </mat-label>
+              <mat-select formControlName="Curve">
+                <mat-option
+                  *ngFor="let item of curves | enumToArray"
+                  [value]="item.name"
+                >
+                  {{ item.name }}
                 </mat-option>
               </mat-select>
               <mat-error
                 *ngIf="
-                  updateForm.controls['CurveResultID'].hasError(
-                    'ServerValidation'
-                  )
+                  updateForm.controls['Curve'].hasError('ServerValidation')
                 "
               >
-                <div *ngFor="let err of errors.CurveResultID">- {{ err }}</div>
+                <div *ngFor="let err of errors.Curve">- {{ err }}</div>
               </mat-error>
             </mat-form-field>
           </div>
-        </div>
-        <div class="row">
-          <div class="col-10">
+          <div class="col">
             <mat-form-field appearance="outline" color="primary">
               <mat-label>Indexation</mat-label>
               <mat-select formControlName="Indexation">
@@ -103,7 +101,7 @@
               </mat-error>
             </mat-form-field>
           </div>
-          <div class="col" style="margin-top: 20px">
+          <div class="col">
             <mat-form-field appearance="outline" color="primary">
               <mat-label>BDT</mat-label>
               <mat-select formControlName="IsBDT">
@@ -159,10 +157,7 @@
           </div>
         </div>
         <div *ngIf="fixingsLoading" class="loading-overlay">
-          <mat-spinner
-            mode="indeterminate"
-            strokeWidth="2"
-          ></mat-spinner>
+          <mat-spinner mode="indeterminate" strokeWidth="2"></mat-spinner>
         </div>
         <div
           *ngIf="!fixingSelection || BondFixings.length === 0"
