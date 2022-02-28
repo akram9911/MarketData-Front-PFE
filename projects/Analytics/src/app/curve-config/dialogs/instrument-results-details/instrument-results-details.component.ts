@@ -38,6 +38,7 @@ export class InstrumentResultsDetailsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    console.log(this.data);
     this.displayCols = this.getColumns(this.data.instrument);
     this.curveResultService.GetAll().subscribe((res) => {
       this.curveResults = res;
@@ -78,13 +79,16 @@ export class InstrumentResultsDetailsComponent implements OnInit {
           })
           .afterClosed()
           .subscribe((res) => {
-            this.configurationResults[index] = {
-              ...res,
-              CurveResult: this.curveResults.find(
-                (x) => x.ID === res.CurveResultID
-              ),
-            };
-            this.configurationResults = [...this.configurationResults];
+            console.log(res)
+            if (res.status === DialogResponseStatus.Success) {
+              this.configurationResults[index] = {
+                ...res.data,
+                CurveResult: this.curveResults.find(
+                  (x) => x.ID === res.data.CurveResultID
+                ),
+              };
+              this.configurationResults = [...this.configurationResults];
+            }
           });
         break;
       case "SwapDeal":
@@ -102,13 +106,15 @@ export class InstrumentResultsDetailsComponent implements OnInit {
           })
           .afterClosed()
           .subscribe((res) => {
-            this.configurationResults[index] = {
-              ...res,
-              CurveResult: this.curveResults.find(
-                (x) => x.ID === res.CurveResultID
-              ),
-            };
-            this.configurationResults = [...this.configurationResults];
+            if (res.status === DialogResponseStatus.Success) {
+              this.configurationResults[index] = {
+                ...res.data,
+                CurveResult: this.curveResults.find(
+                  (x) => x.ID === res.data.CurveResultID
+                ),
+              };
+              this.configurationResults = [...this.configurationResults];
+            }
           });
         break;
       case "FxForwardDeal":
@@ -126,13 +132,15 @@ export class InstrumentResultsDetailsComponent implements OnInit {
           })
           .afterClosed()
           .subscribe((res) => {
-            this.configurationResults[index] = {
-              ...res,
-              CurveResult: this.curveResults.find(
-                (x) => x.ID === res.CurveResultID
-              ),
-            };
-            this.configurationResults = [...this.configurationResults];
+            if (res.status === DialogResponseStatus.Success) {
+              this.configurationResults[index] = {
+                ...res.data,
+                CurveResult: this.curveResults.find(
+                  (x) => x.ID === res.data.CurveResultID
+                ),
+              };
+              this.configurationResults = [...this.configurationResults];
+            }
           });
         break;
       default:

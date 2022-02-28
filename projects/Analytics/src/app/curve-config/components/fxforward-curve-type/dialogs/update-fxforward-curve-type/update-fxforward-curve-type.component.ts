@@ -51,8 +51,8 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
       CurveResultID: [this.data.element?.CurveResultID],
       Spreads: this.fb.array([]),
     });
-
-    this.data.element?.FxForwardSpreads.length &&
+    if(this.data.element !== null){
+      this.data.element?.FxForwardSpreads?.length > 0 &&
       this.data.element?.FxForwardSpreads.map((x) => {
         this.Spreads.push(
           this.fb.group({
@@ -62,6 +62,9 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
           })
         );
       });
+    }
+
+
 
     this.updateForm.get("CurveResultID").valueChanges.subscribe((v) => {
       this.changeCurveType(v);
@@ -71,7 +74,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
       if (v === "ALL_CURRENCIES") {
         this.curveTypes = this.AllcurveTypes;
       } else {
-        this.curveTypes = this.AllcurveTypes.filter((x) => x.CurrencyOne === v);
+        this.curveTypes = this.AllcurveTypes.filter((x) => x.Currency === v);
       }
     });
   }
@@ -149,13 +152,17 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
       (res) => {
         this.AllcurveTypes = res;
         this.curveTypes = res;
+        console.log(this.curveTypes)
       },
       (err) => (this.curveTypes = [])
     );
   }
 
   submitToWizard(): void {
-    this.dialogRef.close(this.updateForm.getRawValue());
+    this.dialogRef.close({
+      status : DialogResponseStatus.Success,
+      data : this.updateForm.getRawValue()
+    });
   }
 
   submit(): void {

@@ -70,6 +70,18 @@
             [formGroup]="updateForm.get('InstrumentsGroup')"
           >
             <div class="step-container">
+              <div class="row">
+                <div class="col">
+                  <div class="alert alert-info">
+                    <mat-icon>info</mat-icon>
+                    <p>
+                      Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+                      Unde quis aut accusantium possimus dicta, veniam obcaecati
+                      dolor, harum tenetur dolores tempore accusamus!
+                    </p>
+                  </div>
+                </div>
+              </div>
               <div class="row" style="margin-top: 5vh">
                 <div class="col">
                   <table class="table table-hover">
@@ -95,13 +107,44 @@
                               OpenInstrumentConfiguration(
                                 instrumentConfig.value,
                                 { instrumentIdx: i },
-                                false,
+                                configurationTypes.All,
                                 [],
                                 []
                               )
                             "
                           >
-                            <mat-icon>settings</mat-icon>
+                            <mat-icon>add</mat-icon>
+                          </button>
+                          <button
+                            mat-icon-button
+                            [disabled]="
+                              getInstrumentResultsValue(
+                                {
+                                  instrumentIdx: i
+                                },
+                                configurationTypes.All
+                              ).length === 0
+                            "
+                            (click)="
+                              OpenInstrumentResultDetails(
+                                instrumentConfig.value.Instrument,
+                                {
+                                  instrumentIdx: i
+                                },
+                                configurationTypes.All
+                              )
+                            "
+                          >
+                            <mat-icon
+                              [matBadge]="
+                                getInstrumentResultsValue(
+                                  { instrumentIdx: i },
+                                  configurationTypes.All
+                                ).length
+                              "
+                              matBadgeColor="primary"
+                              >source</mat-icon
+                            >
                           </button>
                         </td>
                       </tr>
@@ -131,6 +174,18 @@
           >
             <div class="row">
               <div class="col">
+                <div class="alert alert-info">
+                  <mat-icon>info</mat-icon>
+                  <p>
+                    Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+                    Unde quis aut accusantium possimus dicta, veniam obcaecati
+                    dolor, harum tenetur dolores tempore accusamus!
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col">
                 <button
                   mat-raised-button
                   type="button"
@@ -149,34 +204,31 @@
                   <mat-accordion>
                     <mat-expansion-panel
                       *ngFor="let folder of Folders.controls; let i = index"
+                      hideToggle
                     >
                       <mat-expansion-panel-header
-                        style="padding: 0 24px !important"
+                        style="padding: 0 24px !important ;"
                       >
-                        <mat-panel-title>
+                        <mat-panel-title style=" align-items: center;">
                           <span
                             *ngFor="let fn of folder.value.Folders"
                             class="badge badge-info"
-                            style="margin-right: 5px"
+                            style="margin-right: 5px; height: fit-content;"
                             >{{ fn?.selectedFolder?.Name }}</span
                           >
                         </mat-panel-title>
+
+                        <button
+                          mat-icon-button
+                          color="warn"
+                          class="float-right"
+                          style="margin-left: 5px"
+                          (click)="deleteFolder($event,i)"
+                        >
+                          <mat-icon>delete</mat-icon>
+                        </button>
                       </mat-expansion-panel-header>
                       <div class="container-fluid">
-                        <div class="row">
-                          <div class="col">
-                            <button
-                              mat-raised-button
-                              color="warn"
-                              class="float-right"
-                              style="margin-left: 5px"
-                              (click)="deleteFolder(i)"
-                            >
-                              <mat-icon>delete</mat-icon> Delete folders
-                            </button>
-                          </div>
-                        </div>
-
                         <div class="row" style="margin-top: 5vh">
                           <div class="col">
                             <table class="table table-hover">
@@ -207,7 +259,7 @@
                                             folderIdx: i,
                                             instrumentIdx: this.instrumentIdx
                                           },
-                                          false,
+                                          configurationTypes.Folder,
                                           folder.value.Folders,
                                           []
                                         )
@@ -219,23 +271,32 @@
                                       mat-icon-button
                                       [disabled]="
                                         getInstrumentResultsValue(
-                                          i,
-                                          instrumentIdx
+                                          {
+                                            folderIdx: i,
+                                            instrumentIdx: this.instrumentIdx
+                                          },
+                                          configurationTypes.Folder
                                         ).length === 0
                                       "
                                       (click)="
                                         OpenInstrumentResultDetails(
                                           instrumentConfig.value.Instrument,
-                                          i,
-                                          instrumentIdx
+                                          {
+                                            folderIdx: i,
+                                            instrumentIdx: this.instrumentIdx
+                                          },
+                                          configurationTypes.Folder
                                         )
                                       "
                                     >
                                       <mat-icon
                                         [matBadge]="
                                           getInstrumentResultsValue(
-                                            i,
-                                            instrumentIdx
+                                            {
+                                              folderIdx: i,
+                                              instrumentIdx: this.instrumentIdx
+                                            },
+                                            configurationTypes.Folder
                                           ).length
                                         "
                                         matBadgeColor="primary"
@@ -331,7 +392,7 @@
                               OpenInstrumentConfiguration(
                                 dealConfiguration.value,
                                 { dealsIdx: i },
-                                true,
+                                configurationTypes.DealsIds,
                                 [],
                                 dealConfiguration.value.Deals
                               )

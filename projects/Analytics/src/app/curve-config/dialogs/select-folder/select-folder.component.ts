@@ -23,7 +23,6 @@ export class SelectFolderComponent implements OnInit {
     this.folders = this.data.allFolders.filter(
       (f) => !this.data?.excludedFolders.includes(f.Name)
     );
-    console.log(this.folders);
   }
 
   submit(): void {

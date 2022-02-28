@@ -10,6 +10,7 @@ import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { forkJoin, Observable } from "rxjs";
 import { ConfirmationDialogComponent } from "src/app/core/ui/components/confirmation-dialog/confirmation-dialog.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { InstrumentConfigurationType } from "../../common/enums";
 import { UpdateBondCurveComponent } from "../../components/bond-curve-type/dialogs/update-bond-curve/update-bond-curve.component";
 import { UpdateFxforwardCurveTypeComponent } from "../../components/fxforward-curve-type/dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component";
 import { Instrument } from "../../components/instrument-configuration/models/instrument-configuration.model";
@@ -40,6 +41,8 @@ export class UpdateConfigurationComponent implements OnInit {
 
   //lists
   desks = [];
+
+  configurationTypes = InstrumentConfigurationType;
   constructor(
     public dialogRef: MatDialogRef<UpdateConfigurationComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -83,7 +86,6 @@ export class UpdateConfigurationComponent implements OnInit {
       "Deals"
     ] as FormArray;
   }
-
   get Instruments() {
     return this.updateForm.get("InstrumentsGroup") as FormGroup;
   }
@@ -93,7 +95,7 @@ export class UpdateConfigurationComponent implements OnInit {
       ["BondDeal", "SwapDeal", "FxForwardDeal"].map((i) =>
         this.fb.group({
           Instrument: i,
-          InstrumentCurveResult: null,
+          InstrumentCurveResult: this.fb.array([]),
         })
       )
     );
@@ -104,23 +106,55 @@ export class UpdateConfigurationComponent implements OnInit {
       .controls as FormArray;
   }
 
-  getInstrumentResultsValue(folderIdx, instrumentIdx) {
-    return this.Folders.get(
-      `${folderIdx}.InstrumentConfigurations.${instrumentIdx}.InstrumentCurveResult`
-    ).value;
+  getInstrumentResultsValue(
+    indexes,
+    configurationType: InstrumentConfigurationType
+  ) {
+    switch (configurationType) {
+      case InstrumentConfigurationType.Folder:
+        return this.Folders.get(
+          `${indexes.folderIdx}.InstrumentConfigurations.${indexes.instrumentIdx}.InstrumentCurveResult`
+        ).value;
+      case InstrumentConfigurationType.DealsIds:
+        return this.updateForm.get(`DealsGroup.Deals.${indexes.dealsIdx}`)
+          .value;
+      case InstrumentConfigurationType.All:
+        return this.updateForm.get(
+          `InstrumentsGroup.${indexes.instrumentIdx}.InstrumentCurveResult`
+        ).value;
+    }
   }
-  setInstrumentResultsValue(folderIdx, instrumentIdx, results) {
-    let e = this.Folders.get(
-      `${folderIdx}.InstrumentConfigurations.${instrumentIdx}.InstrumentCurveResult`
-    ) as FormArray;
-    e.clear();
-    results.map((r) => {
-      e.push(
-        this.fb.group({
-          result: r,
-        })
-      );
-    });
+
+  setInstrumentResultsValue(
+    indexes,
+    results,
+    configurationType: InstrumentConfigurationType
+  ) {
+    if (configurationType === InstrumentConfigurationType.Folder) {
+      let e = this.Folders.get(
+        `${indexes.folderIdx}.InstrumentConfigurations.${indexes.instrumentIdx}.InstrumentCurveResult`
+      ) as FormArray;
+      e.clear();
+      results.map((r) => {
+        e.push(
+          this.fb.group({
+            result: r,
+          })
+        );
+      });
+    } else if (configurationType === InstrumentConfigurationType.All) {
+      let e = this.updateForm.get(
+        `InstrumentsGroup.${indexes.instrumentIdx}.InstrumentCurveResult`
+      ) as FormArray;
+      e.clear();
+      results.map((r) => {
+        e.push(
+          this.fb.group({
+            result: r,
+          })
+        );
+      });
+    }
   }
 
   AddFolder(folders: any[]): void {
@@ -161,8 +195,9 @@ export class UpdateConfigurationComponent implements OnInit {
     }
   }
 
-  deleteFolder(i) {
+  deleteFolder(e,i) {
     //TODO : add saved folders logic
+    e.preventDefault()
     this.dialog
       .open(ConfirmationDialogComponent, {
         data: {
@@ -242,14 +277,21 @@ export class UpdateConfigurationComponent implements OnInit {
       });
   }
 
-  OpenInstrumentResultDetails(instrument, folderIdx, InstrumentIdx) {
+  OpenInstrumentResultDetails(
+    instrument,
+    indexes,
+    configurationType: InstrumentConfigurationType
+  ) {
     this.dialog
       .open(InstrumentResultsDetailsComponent, {
         data: {
-          folders: this.Folders.get(`${folderIdx}.Folders`).value.map(
-            (f) => f.selectedFolder
-          ),
-          results: this.getInstrumentResultsValue(folderIdx, InstrumentIdx),
+          folders:
+            configurationType === InstrumentConfigurationType.Folder
+              ? this.Folders.get(`${indexes.folderIdx}.Folders`).value.map(
+                  (f) => f.selectedFolder
+                )
+              : [],
+          results: this.getInstrumentResultsValue(indexes, configurationType),
           instrument,
         },
         width: "80%",
@@ -257,10 +299,13 @@ export class UpdateConfigurationComponent implements OnInit {
       })
       .afterClosed()
       .subscribe((res) => {
-        console.log(res);
+        console.log(res)
         if (res.status === DialogResponseStatus.Success) {
-          console.log(res);
-          this.setInstrumentResultsValue(folderIdx, InstrumentIdx, res.results);
+          this.setInstrumentResultsValue(
+            indexes,
+            res.results,
+            configurationType
+          );
         }
       });
   }
@@ -269,12 +314,14 @@ export class UpdateConfigurationComponent implements OnInit {
     this.Deals.removeAt(idx);
   }
 
-  attachResultToInstrumentDialog(instrumentResult, indexes, isDeals) {
-    if (isDeals) {
+  attachResultToInstrumentDialog(instrumentResult, indexes, configurationType) {
+    if (configurationType === InstrumentConfigurationType.DealsIds) {
+      // cas configuration deals
       this.updateForm.get(`DealsGroup.Deals.${indexes.dealsIdx}`).patchValue({
         InstrumentCurveResult: instrumentResult,
       });
-    } else {
+    } else if (configurationType === InstrumentConfigurationType.Folder) {
+      // cas configuration folder
       const instrumentResults = this.updateForm.get(
         `FoldersGroup.Folders.${indexes.folderIdx}.InstrumentConfigurations.${indexes.instrumentIdx}.InstrumentCurveResult`
       ) as FormArray;
@@ -283,10 +330,28 @@ export class UpdateConfigurationComponent implements OnInit {
           result: instrumentResult,
         })
       );
+    } else if (configurationType === InstrumentConfigurationType.All) {
+      // cas configuration instruments
+      const instrumentResults = this.updateForm.get(
+        `InstrumentsGroup.${indexes.instrumentIdx}.InstrumentCurveResult`
+      ) as FormArray;
+      instrumentResults.push(
+        this.fb.group({
+          result: instrumentResult,
+        })
+      );
+
+      console.log(this.updateForm.getRawValue())
     }
   }
 
-  OpenInstrumentConfiguration(element, indexes, isDeals, folders, deals): void {
+  OpenInstrumentConfiguration(
+    element,
+    indexes,
+    configurationType: InstrumentConfigurationType,
+    folders,
+    deals
+  ): void {
     this.dialog
       .open(this.getInstrumentDialog(element.Instrument), {
         data: {
@@ -294,7 +359,10 @@ export class UpdateConfigurationComponent implements OnInit {
           update: false,
           folders: folders.map((f) => f.selectedFolder?.Name),
           deals: deals,
-          CurveConfigurationType: isDeals ? "DealsIds" : "Folder",
+          CurveConfigurationType:
+            configurationType === InstrumentConfigurationType.DealsIds
+              ? "DealsIds"
+              : "Folder",
         },
         width: "90%",
         disableClose: true,
@@ -302,7 +370,11 @@ export class UpdateConfigurationComponent implements OnInit {
       .afterClosed()
       .subscribe((res) => {
         if (res.status == DialogResponseStatus.Success) {
-          this.attachResultToInstrumentDialog(res.data, indexes, isDeals);
+          this.attachResultToInstrumentDialog(
+            res.data,
+            indexes,
+            configurationType
+          );
         }
       });
   }
