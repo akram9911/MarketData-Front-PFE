@@ -2,6 +2,7 @@ import { Component, Inject, OnInit } from "@angular/core";
 import { FormArray, FormBuilder, FormGroup } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import { IssuerService } from "projects/ReferentialData/src/app/entities/services/entity.service";
 import { forkJoin, Observable } from "rxjs";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import {
@@ -35,11 +36,6 @@ export class UpdateBondCurveComponent implements OnInit {
   currencies = CurveConfigCurrency;
   indexations = SwapLegIndexation;
 
-  curveTypeMap = CurveTypeMap;
-  countriesMap = CurveConfigCountryMap;
-  currenciesMap = CurveConfigCurrencyMap;
-  tenorsMap = CurveConfigTenorMap;
-
   allCurveTypes = [];
   curveTypes = [];
   instrumentConfigs = [];
@@ -48,13 +44,16 @@ export class UpdateBondCurveComponent implements OnInit {
   bondFixings = [];
   fixingsLoading = false;
   fixingSelection = false;
+
+  issuers = [];
   constructor(
     public dialogRef: MatDialogRef<UpdateBondCurveComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
     private bondctService: BondCurveResultService,
     private curveResultService: CurveResultService,
-    private bondFixingService: BondFixingService
+    private bondFixingService: BondFixingService,
+    private issuerService: IssuerService
   ) {}
 
   ngOnInit(): void {
@@ -64,70 +63,32 @@ export class UpdateBondCurveComponent implements OnInit {
 
   initForm(): void {
     this.updateForm = this.fb.group({
-      Curve: [this.data.element?.Curve, [ServerValidation]],
-      Currency: [this.data.element?.Currency, [ServerValidation]],
-      CurveResultID: [
-        {
-          value: this.data.element?.CurveResultID,
-          disabled: this.data.element?.IsBasedOnCustomFixing,
-        },
-        [ServerValidation],
-      ],
-      IsBasedOnCustomFixing: [
-        this.data.element?.IsBasedOnCustomFixing || false,
-        [ServerValidation],
-      ],
-      IsBDT: [this.data.element?.IsBDT || false, [ServerValidation]],
-      Indexation: [this.data.element?.Indexation || false, [ServerValidation]],
-      BondFixingConfigs: this.fb.array([]),
+      DiscountCurve: this.fb.array([]),
+      ProjectionCurve: this.fb.array([]),
+      SpecificBonds: [],
     });
-
-    if (
-      this.data.element?.IsBasedOnCustomFixing &&
-      this.data.element?.BondFixingConfigs.length > 0
-    ) {
-      this.fixingSelection = true;
-      this.data.element?.BondFixingConfigs.map((x) => {
-        this.AddFixing(x);
-      });
-    }
-
-    /* this.updateForm.get("InstrumentConfigID").valueChanges.subscribe((v) => {
-      if (this.fixingSelection) {
-        this.chargeFixings(v);
-      }
-    }); */
-
-    //watch isbasedoncustomfixing to disable and enable proper inputs
-    this.updateForm.get("IsBasedOnCustomFixing").valueChanges.subscribe((v) => {
-      if (v) {
-        this.updateForm.get("CurveResultID").disable();
-        this.updateForm.get("CurveResultID").patchValue(null);
-        this.fixingSelection = true;
-        this.chargeFixings();
-      } else {
-        this.updateForm.get("CurveResultID").enable();
-        this.fixingSelection = false;
-      }
-    });
-
-    this.updateForm.get("Currency").valueChanges.subscribe((v) => {
-      this.curveTypes = this.allCurveTypes.filter((x) => x.Currency === v);
-    });
-
-    this.updateForm.get("Curve").valueChanges.subscribe((v) => {
-      if (v === "Discounting") {
-        this.updateForm.get("IsBasedOnCustomFixing").disable();
-        this.updateForm.patchValue({ IsBasedOnCustomFixing: false });
-        this.fixingSelection = false;
-      } else if (v === "Projection") {
-        this.updateForm.get("IsBasedOnCustomFixing").enable();
-      }
-    });
+    this.chargeFixings();
   }
 
-  get BondFixings(): FormArray {
-    return this.updateForm.get("BondFixingConfigs") as FormArray;
+  get DiscountCurve() {
+    return this.updateForm.get("DiscountCurve") as FormArray;
+  }
+  get ProjectionCurve() {
+    return this.updateForm.get("ProjectionCurve") as FormArray;
+  }
+
+  AddDiscountItem(element) {
+    (this.updateForm.get("DiscountCurve") as FormArray).push(
+      this.fb.group({
+        Currency: [element?.Currency],
+        Issuer: [element?.Issuer],
+        CurveResultId: [element?.CurveResultId],
+      })
+    );
+  }
+
+  deleteDiscountCurve(idx) {
+    this.DiscountCurve.removeAt(idx);
   }
 
   fillLists(): void {
@@ -138,10 +99,18 @@ export class UpdateBondCurveComponent implements OnInit {
       },
       (err) => (this.curveTypes = [])
     );
+    this.issuerService.GetAll().subscribe(
+      (res) => {
+        this.issuers = res;
+      },
+      (err) => {
+        this.issuers = [];
+      }
+    );
   }
 
   chargeFixings(): void {
-    this.updateForm.setControl("BondFixingConfigs", this.fb.array([]));
+    this.updateForm.setControl("ProjectionCurve", this.fb.array([]));
     this.fixingsLoading = true;
     if (this.data.CurveConfigurationType === "DealsIds") {
       this.bondctService
@@ -173,6 +142,7 @@ export class UpdateBondCurveComponent implements OnInit {
               CurveResultID: null,
             });
           });
+          this.fixingSelection = true;
         } else {
           this.fixingsLoading = false;
         }
@@ -181,7 +151,7 @@ export class UpdateBondCurveComponent implements OnInit {
   }
 
   AddFixing(item) {
-    this.BondFixings.push(
+    this.ProjectionCurve.push(
       this.fb.group({
         ID: item.ID || null,
         Fixing: { value: item.Fixing || null, disabled: true },
@@ -193,7 +163,7 @@ export class UpdateBondCurveComponent implements OnInit {
   addFixings(fixings): void {
     if (fixings.length > 0) {
       fixings.map((fixing) => {
-        this.BondFixings.push(
+        (this.updateForm.get("ProjectionCurve") as FormArray).push(
           this.fb.group({
             ID: fixing.ID,
             Fixing: { value: fixing.Fixing, disabled: true },
@@ -206,65 +176,9 @@ export class UpdateBondCurveComponent implements OnInit {
 
   submitToWizard(): void {
     this.dialogRef.close({
-      status : DialogResponseStatus.Success,
-      data : this.updateForm.getRawValue()
+      status: DialogResponseStatus.Success,
+      data: this.updateForm.getRawValue(),
     });
-  }
-
-
-  submit(): void {
-    let obs: Observable<BondCurveResult>;
-    if (this.data.update) {
-      obs = this.bondctService.Update(
-        this.data.element.ID,
-        this.updateForm.value
-      );
-    } else {
-      obs = this.bondctService.Add(this.updateForm.value);
-    }
-
-    obs.subscribe(
-      (res) => {
-        if (this.fixingSelection) {
-          this.submitFixings(res);
-        } else {
-          this.dialogRef.close({ status: DialogResponseStatus.Success });
-        }
-      },
-      (err) => {
-        this.errors = err;
-        this.matchErrorsWithFormControls();
-      }
-    );
-  }
-
-  submitFixings(bondCurveType): void {
-    let fixingsObs: Observable<any>[] = [];
-    this.BondFixings.getRawValue().map((item) => {
-      if (item.ID) {
-        fixingsObs.push(
-          this.bondFixingService.Update(item.ID, {
-            ...item,
-            BondCurveTypeID: this.data.element?.ID || bondCurveType.ID,
-          })
-        );
-      } else {
-        fixingsObs.push(
-          this.bondFixingService.Add({
-            ...item,
-            BondCurveTypeID: this.data.element?.ID || bondCurveType.ID,
-          })
-        );
-      }
-    });
-    forkJoin(fixingsObs).subscribe(
-      (res) => {
-        this.dialogRef.close({ status: DialogResponseStatus.Success });
-      },
-      (err) => {
-        this.errors = err;
-      }
-    );
   }
 
   matchErrorsWithFormControls() {

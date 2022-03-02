@@ -155,12 +155,12 @@ export class SidebarComponent implements OnInit {
       areas: null,
     }, */
     {
-      name: "Cash ",
+      name: "Cash Management",
       route: "",
       icon: "analytics",
       children: [
         {
-          name: "Cash Pnl",
+          name: "Cash Consumption",
           route: "analytics/cash/pnl",
           icon: "corporate_fare",
           children: [],

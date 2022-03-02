@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from "@angular/core";
+import { Component, HostListener, Inject, OnInit } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { CurveConfigFolderService } from "../../services/curve-config-folder.service";
 
@@ -17,6 +17,12 @@ export class SelectFolderComponent implements OnInit {
 
   ngOnInit(): void {
     this.fillLists();
+  }
+
+  @HostListener("window:keyup", ["$event"])
+  handleMousemove(event) {
+    if(event.keyCode == 13)
+      this.submit()
   }
 
   fillLists(): void {

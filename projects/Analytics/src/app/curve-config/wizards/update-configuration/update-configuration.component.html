@@ -7,6 +7,7 @@
           <mat-step
             label="Configuration info"
             [formGroup]="updateForm.get('General')"
+            state=""
           >
             <div class="step-container">
               <div class="row">
@@ -65,7 +66,7 @@
               </mat-action-row>
             </div>
           </mat-step>
-          <mat-step
+          <!-- <mat-step
             label="Per Instrument"
             [formGroup]="updateForm.get('InstrumentsGroup')"
           >
@@ -167,10 +168,11 @@
                 </button>
               </mat-action-row>
             </div>
-          </mat-step>
+          </mat-step> -->
           <mat-step
-            label="Per folder"
+            label="Pricing configuration"
             [formGroup]="updateForm.get('FoldersGroup')"
+            state=""
           >
             <div class="row">
               <div class="col">
@@ -207,13 +209,13 @@
                       hideToggle
                     >
                       <mat-expansion-panel-header
-                        style="padding: 0 24px !important ;"
+                        style="padding: 0 24px !important "
                       >
-                        <mat-panel-title style=" align-items: center;">
+                        <mat-panel-title style="align-items: center">
                           <span
                             *ngFor="let fn of folder.value.Folders"
                             class="badge badge-info"
-                            style="margin-right: 5px; height: fit-content;"
+                            style="margin-right: 5px; height: fit-content"
                             >{{ fn?.selectedFolder?.Name }}</span
                           >
                         </mat-panel-title>
@@ -223,7 +225,7 @@
                           color="warn"
                           class="float-right"
                           style="margin-left: 5px"
-                          (click)="deleteFolder($event,i)"
+                          (click)="deleteFolder($event, i)"
                         >
                           <mat-icon>delete</mat-icon>
                         </button>
@@ -265,43 +267,7 @@
                                         )
                                       "
                                     >
-                                      <mat-icon>add</mat-icon>
-                                    </button>
-                                    <button
-                                      mat-icon-button
-                                      [disabled]="
-                                        getInstrumentResultsValue(
-                                          {
-                                            folderIdx: i,
-                                            instrumentIdx: this.instrumentIdx
-                                          },
-                                          configurationTypes.Folder
-                                        ).length === 0
-                                      "
-                                      (click)="
-                                        OpenInstrumentResultDetails(
-                                          instrumentConfig.value.Instrument,
-                                          {
-                                            folderIdx: i,
-                                            instrumentIdx: this.instrumentIdx
-                                          },
-                                          configurationTypes.Folder
-                                        )
-                                      "
-                                    >
-                                      <mat-icon
-                                        [matBadge]="
-                                          getInstrumentResultsValue(
-                                            {
-                                              folderIdx: i,
-                                              instrumentIdx: this.instrumentIdx
-                                            },
-                                            configurationTypes.Folder
-                                          ).length
-                                        "
-                                        matBadgeColor="primary"
-                                        >source</mat-icon
-                                      >
+                                      <mat-icon>settings</mat-icon>
                                     </button>
                                   </td>
                                 </tr>
@@ -343,7 +309,11 @@
               </mat-action-row>
             </div>
           </mat-step>
-          <mat-step label="Per deal" [formGroup]="updateForm.get('DealsGroup')">
+          <mat-step
+            label="Specific configuration"
+            [formGroup]="updateForm.get('DealsGroup')"
+            state=""
+          >
             <div class="row">
               <div class="col">
                 <button

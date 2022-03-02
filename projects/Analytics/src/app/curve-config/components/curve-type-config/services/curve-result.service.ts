@@ -39,4 +39,8 @@ export class CurveResultService extends ApiService<CurveResult> {
   public Delete(id: number): Observable<any> {
     return this.delete(Routes.api_curve_result_prefix + id);
   }
+
+  public UpdateTenors(id: number, tenors: number[]): Observable<any> {
+    return this.put(`${Routes.api_curve_result_prefix}?id=${id}`);
+  }
 }

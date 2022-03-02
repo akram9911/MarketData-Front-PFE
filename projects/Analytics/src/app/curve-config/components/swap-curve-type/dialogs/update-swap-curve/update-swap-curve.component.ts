@@ -65,57 +65,17 @@ export class UpdateSwapCurveComponent implements OnInit {
 
   initForm(): void {
     this.updateForm = this.fb.group({
-      Curve: [this.data.element?.Curve, [ServerValidation]],
-      Currency: [this.data.element?.Currency, [ServerValidation]],
-      CurveResultID: [this.data.element?.CurveResultID, [ServerValidation]],
-      IsBasedOnCustomFixing: [
-        this.data.element?.IsBasedOnCustomFixing || false,
-        [ServerValidation],
-      ],
-      SwapFixingConfigs: this.fb.array([]),
+      DiscountCurve: this.fb.array([]),
+      ProjectionCurve: this.fb.array([]),
     });
-
-    if (
-      this.data.element?.IsBasedOnCustomFixing &&
-      this.data.element?.SwapFixingConfigs.length > 0
-    ) {
-      this.updateForm.get("CurveResultID").disable();
-      this.fixingSelection = true;
-      this.data.element?.SwapFixingConfigs.map((x) => {
-        this.AddFixing(x);
-      });
-    }
-
-    //watch isbasedoncustomfixing to disable and enable proper inputs
-    this.updateForm.get("IsBasedOnCustomFixing").valueChanges.subscribe((v) => {
-      if (v) {
-        this.updateForm.get("CurveResultID").disable();
-        this.updateForm.get("CurveResultID").patchValue(null)
-        this.chargeFixings();
-        this.fixingSelection = true;
-      } else {
-        this.updateForm.get("CurveResultID").enable();
-        this.fixingSelection = false;
-      }
-    });
-
-    this.updateForm.get("Currency").valueChanges.subscribe((v) => {
-      this.curveTypes = this.allCurveTypes.filter((x) => x.Currency == v);
-    });
-
-    this.updateForm.get("Curve").valueChanges.subscribe((v) => {
-      if (v === "Discounting") {
-        this.updateForm.get("IsBasedOnCustomFixing").disable();
-        this.updateForm.patchValue({ IsBasedOnCustomFixing: false });
-        this.fixingSelection = false;
-      } else if (v === "Projection") {
-        this.updateForm.get("IsBasedOnCustomFixing").enable();
-      }
-    });
+    this.chargeFixings();
   }
 
-  get SwapFixings(): FormArray {
-    return this.updateForm.get("SwapFixingConfigs") as FormArray;
+  get ProjectionCurve(): FormArray {
+    return this.updateForm.get("ProjectionCurve") as FormArray;
+  }
+  get DiscountCurve(): FormArray {
+    return this.updateForm.get("DiscountCurve") as FormArray;
   }
 
   fillLists(): void {
@@ -129,7 +89,7 @@ export class UpdateSwapCurveComponent implements OnInit {
   }
 
   chargeFixings(): void {
-    this.updateForm.setControl("SwapFixingConfigs", this.fb.array([]));
+    this.ProjectionCurve.clear();
     this.fixingsLoading = true;
     if (this.data.CurveConfigurationType === "DealsIds") {
       this.swapCurveService
@@ -153,8 +113,10 @@ export class UpdateSwapCurveComponent implements OnInit {
         }, []);
 
         if (fixings.length > 0) {
+          this.fixingSelection = true
           this.fixingsLoading = false;
           fixings.map((f) => {
+            console.log(f)
             this.AddFixing({
               ID: null,
               Fixing: f,
@@ -169,7 +131,7 @@ export class UpdateSwapCurveComponent implements OnInit {
   }
 
   AddFixing(item) {
-    this.SwapFixings.push(
+    this.ProjectionCurve.push(
       this.fb.group({
         ID: item.ID || null,
         Fixing: { value: item.Fixing || null, disabled: true },
@@ -178,55 +140,23 @@ export class UpdateSwapCurveComponent implements OnInit {
     );
   }
 
-  submitToWizard(): void {
-    this.dialogRef.close({
-      status : DialogResponseStatus.Success,
-      data : this.updateForm.getRawValue()
-    });
-  }
-
-  submit(): void {
-    let obs: Observable<SwapCurveResult>;
-    if (this.data.update) {
-      obs = this.swapCurveService.Update(
-        this.data.element.ID,
-        this.updateForm.value
-      );
-    } else {
-      obs = this.swapCurveService.Add(this.updateForm.value);
-    }
-
-    const swapFixingIds = this.updateForm.value.IsBasedOnCustomFixing
-      ? this.updateForm.value.SwapFixingConfigs
-      : [];
-
-    obs.subscribe(
-      (res) => {
-        this.swapCurveService
-          .UpdateFixings(this.data.element?.ID || res.ID, swapFixingIds)
-          .subscribe(
-            (fixingRes) => {
-              this.dialogRef.close({
-                status: DialogResponseStatus.Success,
-              });
-            },
-            (err) => {
-              this.errors = err;
-            }
-          );
-      },
-      (err) => {
-        this.errors = err;
-        this.matchErrorsWithFormControls();
-      }
+  AddDiscountItem(element) {
+    this.DiscountCurve.push(
+      this.fb.group({
+        Currency: [element?.Currency],
+        CurveResultId: [element?.CurveResultId],
+      })
     );
   }
 
-  matchErrorsWithFormControls() {
-    Object.keys(this.errors).map((key) => {
-      this.updateForm.controls[key].setErrors({
-        ServerValidation: true,
-      });
+  deleteDiscountCurve(idx) {
+    this.DiscountCurve.removeAt(idx);
+  }
+
+  submitToWizard(): void {
+    this.dialogRef.close({
+      status: DialogResponseStatus.Success,
+      data: this.updateForm.getRawValue(),
     });
   }
 

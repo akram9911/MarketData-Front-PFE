@@ -1,155 +1,143 @@
-<h1 mat-dialog-title>Swap Curve Result Configuration</h1>
+<h1 mat-dialog-title>Swap Configuration</h1>
 
 <div class="container-fluid" mat-dialog-content>
   <div class="alert alert-danger" *ngIf="errors">
     {{ errors | json }}
   </div>
-  <form
-    class="mat-dialog-content"
-    (ngSubmit)="submitToWizard()"
-    [formGroup]="updateForm"
-  >
-    <mat-horizontal-stepper>
-      <mat-step label="General">
-        <div class="row">
-          <div class="col-10">
-            <mat-form-field color="primary" appearance="outline">
-              <mat-label>Curve </mat-label>
-              <mat-select formControlName="Curve">
-                <mat-option
-                  *ngFor="let item of curves | enumToArray"
-                  [value]="item.name"
-                >
-                  {{ item.name }}
-                </mat-option>
-              </mat-select>
-              <mat-error
-                *ngIf="
-                  updateForm.controls['Curve'].hasError('ServerValidation')
-                "
+  <div class="row">
+    <div class="col">
+      <form
+        class="mat-dialog-content"
+        (ngSubmit)="submitToWizard()"
+        [formGroup]="updateForm"
+      >
+        <mat-tab-group>
+          <mat-tab label="Discount Curve" formArrayName="DiscountCurve">
+            <div class="container-fluid">
+              <div class="row" style="margin-top: 20px; margin-bottom: 10px">
+                <div class="col">
+                  <button
+                    mat-raised-button
+                    (click)="AddDiscountItem(null)"
+                    color="primary"
+                    class="float-right"
+                    type="button"
+                  >
+                    <mat-icon>add</mat-icon> Add Configuration
+                  </button>
+                </div>
+              </div>
+              <div
+                class="row"
+                *ngFor="let item of DiscountCurve.controls; let idx = index"
+                [formGroupName]="idx"
               >
-                <div *ngFor="let err of errors.Curve">- {{ err }}</div>
-              </mat-error>
-            </mat-form-field>
-          </div>
-          <div class="col" style="margin-top: 20px">
-            <mat-checkbox
-              formControlName="IsBasedOnCustomFixing"
-              color="primary"
-              >Custom Fixing</mat-checkbox
+                <div class="col">
+                  <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Currency </mat-label>
+                    <mat-select formControlName="Currency">
+                      <mat-option
+                        *ngFor="let item of currencies | enumToArray"
+                        [value]="item.name"
+                      >
+                        {{ item.name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col">
+                  <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Curve Result</mat-label>
+                    <mat-select formControlName="CurveResultId">
+                      <mat-option [value]="null">None</mat-option>
+                      <mat-option
+                        *ngFor="let item of curveTypes"
+                        [value]="item.ID"
+                      >
+                        {{ item.Name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-1">
+                  <button
+                    mat-raised-button
+                    type="button"
+                    color="warn"
+                    style="margin: 0.25rem 0; height: 60%"
+                    (click)="deleteDiscountCurve(idx)"
+                  >
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </div>
+              <div
+                *ngIf="DiscountCurve.controls.length === 0"
+                class="fixing-error"
+              >
+                <mat-icon>error_outline</mat-icon>
+                <p>
+                  No Discount configuration detected for this folder selection.
+                </p>
+              </div>
+            </div>
+          </mat-tab>
+          <mat-tab label="Projection Curve" formArrayName="ProjectionCurve">
+            <div
+              class="container-fluid"
+              *ngIf="fixingSelection"
+              style="margin-top: 20px"
             >
-          </div>
-        </div>
-        <div class="row">
-          <div class="col">
-            <mat-form-field color="primary" appearance="outline">
-              <mat-label>Currency </mat-label>
-              <mat-select formControlName="Currency">
-                <mat-option
-                  *ngFor="let item of currencies | enumToArray"
-                  [value]="item.name"
-                >
-                  {{ item.name }}
-                </mat-option>
-              </mat-select>
-              <mat-error
-                *ngIf="
-                  updateForm.controls['Currency'].hasError('ServerValidation')
+              <div
+                *ngFor="
+                  let swapFixing of ProjectionCurve.controls;
+                  let i = index
                 "
+                class="row"
+                [formGroup]="swapFixing"
               >
-                <div *ngFor="let err of errors.Currency">- {{ err }}</div>
-              </mat-error>
-            </mat-form-field>
-          </div>
-          <div class="col">
-            <mat-form-field color="primary" appearance="outline">
-              <mat-label>Curve Result</mat-label>
-              <mat-select formControlName="CurveResultID">
-                <mat-option [value]="null">None</mat-option>
-                <mat-option *ngFor="let item of curveTypes" [value]="item.ID">
-                  {{ item.Name }}
-                </mat-option>
-              </mat-select>
-              <mat-error
-                *ngIf="
-                  updateForm.controls['CurveResultID'].hasError(
-                    'ServerValidation'
-                  )
-                "
-              >
-                <div *ngFor="let err of errors.CurveResultID">- {{ err }}</div>
-              </mat-error>
-            </mat-form-field>
-          </div>
-        </div>
-        <mat-action-row>
-          <button mat-button (click)="onNoClick()" type="button">
-            Cancel
-          </button>
-          <button
-            mat-raised-button
-            matStepperNext
-            type="button"
-            color="primary"
-          >
-            Next
-          </button>
-        </mat-action-row>
-      </mat-step>
-      <mat-step label="Fixing">
-        <div class="container-fluid" *ngIf="fixingSelection">
-          <div
-            *ngFor="let bondFixing of SwapFixings.controls; let i = index"
-            class="row"
-            [formGroup]="bondFixing"
-          >
-            <div class="col">
-              <mat-form-field appearance="outline">
-                <input matInput formControlName="Fixing" />
-              </mat-form-field>
+                <div class="col">
+                  <mat-form-field appearance="outline">
+                    <input matInput formControlName="Fixing" />
+                  </mat-form-field>
+                </div>
+                <div class="col">
+                  <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Curve Type</mat-label>
+                    <mat-select formControlName="CurveResultID">
+                      <mat-option
+                        *ngFor="let item of curveTypes"
+                        [value]="item.ID"
+                      >
+                        {{ item.Name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </div>
             </div>
-            <div class="col">
-              <mat-form-field color="primary" appearance="outline">
-                <mat-label>Curve Type</mat-label>
-                <mat-select formControlName="CurveResultID">
-                  <mat-option *ngFor="let item of curveTypes" [value]="item.ID">
-                    {{ item.Name }}
-                  </mat-option>
-                </mat-select>
-              </mat-form-field>
+            <div *ngIf="fixingsLoading" class="loading-overlay">
+              <mat-spinner mode="indeterminate" strokeWidth="2"></mat-spinner>
+              <p>Loading fixing related to the folders selection ...</p>
             </div>
-          </div>
-        </div>
-        <div *ngIf="fixingsLoading" class="loading-overlay">
-          <mat-spinner mode="indeterminate" strokeWidth="2"></mat-spinner>
-        </div>
-        <div
-          *ngIf="!fixingSelection || SwapFixings.length === 0"
-          class="fixing-error"
-        >
-          <mat-icon>error_outline</mat-icon>
-          <p>No fixing detected for this configuration</p>
-        </div>
+            <div
+              *ngIf="
+                !fixingsLoading &&
+                (!fixingSelection || ProjectionCurve.length === 0)
+              "
+              class="fixing-error"
+            >
+              <mat-icon>error_outline</mat-icon>
+              <p>No fixing detected for this folder selection.</p>
+            </div>
+          </mat-tab>
+        </mat-tab-group>
+
         <mat-action-row>
-          <button mat-button matStepperPrevious type="button">Previous</button>
-          <button
-            mat-raised-button
-            matStepperNext
-            type="button"
-            color="primary"
-          >
-            Next
-          </button>
+          <button mat-button type="button" (click)="onNoClick()">Cancel</button>
+          <button mat-raised-button type="button" color="primary">Save</button>
         </mat-action-row>
-      </mat-step>
-      <mat-step label="Spreads">
-        <mat-action-row>
-          <button mat-button matStepperPrevious type="button">Previous</button>
-          <button mat-raised-button color="primary" [type]="submit">
-            <mat-icon>save</mat-icon> Save
-          </button>
-        </mat-action-row>
-      </mat-step>
-    </mat-horizontal-stepper>
-  </form>
+      </form>
+    </div>
+  </div>
 </div>

@@ -13,7 +13,7 @@ import {
 } from "src/app/core/ui/helpers/notification-messages";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { AddComponent } from "./dialogs/add/add.component";
-import { AddComponent as EffectiveFundingRateAdd} from "../effective-funding-rate/dialogs/add/add.component";
+import { AddComponent as EffectiveFundingRateAdd } from "../effective-funding-rate/dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { FundingRateConfiguration } from "./models/funding-rate-config.model";
 import { FundingRateConfigService } from "./services/funding-rate-config.service";
@@ -37,10 +37,10 @@ export class FundingRateConfigComponent extends PswCRUDComponent {
     super(dialog, _sss, _title, snackbarService, route);
     this.title = "Funding Rate Configuration";
     this.displayedColumns = this.columns = [
-      "TmpReference",
-      "Spread",
       "Currency",
       "Folder",
+      "TmpReference",
+      "Spread",
       "Operations",
     ];
     this.IsPagedComponent = false;
@@ -57,12 +57,11 @@ export class FundingRateConfigComponent extends PswCRUDComponent {
       (res) => {
         this.listData = new MatTableDataSource(res);
         this.isLoadingResults = false;
-        this.isEmptyResults = false
-
+        this.isEmptyResults = false;
       },
       (err) => {
         this.isLoadingResults = false;
-        this.isEmptyResults = true
+        this.isEmptyResults = true;
       }
     );
   }
@@ -101,15 +100,8 @@ export class FundingRateConfigComponent extends PswCRUDComponent {
     );
   }
 
-  AddEffectiveFundingRate(element) : void {
-    super.Dialog(
-      element,
-      EffectiveFundingRateAdd,
-      (res) => {
-
-      },
-      "60%"
-    )
+  AddEffectiveFundingRate(element): void {
+    super.Dialog(element, EffectiveFundingRateAdd, (res) => {}, "60%");
   }
 
   Delete(config: FundingRateConfiguration) {
