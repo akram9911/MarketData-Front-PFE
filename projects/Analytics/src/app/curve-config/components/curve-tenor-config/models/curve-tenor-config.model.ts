@@ -14,3 +14,10 @@ export class TenorConfig {
   Tenor: string;
   CurveTenorConfigs: CurveTenorConfig[];
 }
+
+export class TenorDescription {
+  ID: number;
+  RowVersion: number;
+  CreatedOn: Date;
+  Name: string;
+}

@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormArray, FormBuilder, FormGroup } from "@angular/forms";
+import { FormArray, FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { CurveTypeMap } from "projects/MarketData/src/app/common/enums.enum";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
@@ -113,10 +113,10 @@ export class UpdateSwapCurveComponent implements OnInit {
         }, []);
 
         if (fixings.length > 0) {
-          this.fixingSelection = true
+          this.fixingSelection = true;
           this.fixingsLoading = false;
           fixings.map((f) => {
-            console.log(f)
+            console.log(f);
             this.AddFixing({
               ID: null,
               Fixing: f,
@@ -128,6 +128,25 @@ export class UpdateSwapCurveComponent implements OnInit {
         }
       });
     }
+  }
+
+  loadSpreads(curveResultId, configItemId): void {
+    const spreadsArray = this.updateForm.get(
+      `DiscountCurve.${configItemId}.Spreads`
+    ) as FormArray;
+    spreadsArray.clear();
+    this.curveTypeService.GetById(curveResultId).subscribe((res) => {
+      res.Tenors.map((t) => {
+        spreadsArray.push(
+          this.fb.group({
+            Tenor: [{ value: t.Name, disabled: true }],
+            Spread: [, [Validators.required]],
+          })
+        );
+      });
+      console.log(spreadsArray)
+      console.log(this.updateForm)
+    });
   }
 
   AddFixing(item) {
@@ -145,6 +164,7 @@ export class UpdateSwapCurveComponent implements OnInit {
       this.fb.group({
         Currency: [element?.Currency],
         CurveResultId: [element?.CurveResultId],
+        Spreads: this.fb.array([]),
       })
     );
   }

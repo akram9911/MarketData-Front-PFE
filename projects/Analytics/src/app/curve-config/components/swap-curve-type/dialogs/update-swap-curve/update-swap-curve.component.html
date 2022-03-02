@@ -28,49 +28,106 @@
                 </div>
               </div>
               <div
-                class="row"
                 *ngFor="let item of DiscountCurve.controls; let idx = index"
                 [formGroupName]="idx"
+                class="discount-item"
               >
-                <div class="col">
-                  <mat-form-field color="primary" appearance="outline">
-                    <mat-label>Currency </mat-label>
-                    <mat-select formControlName="Currency">
-                      <mat-option
-                        *ngFor="let item of currencies | enumToArray"
-                        [value]="item.name"
-                      >
-                        {{ item.name }}
-                      </mat-option>
-                    </mat-select>
-                  </mat-form-field>
-                </div>
-                <div class="col">
-                  <mat-form-field color="primary" appearance="outline">
-                    <mat-label>Curve Result</mat-label>
-                    <mat-select formControlName="CurveResultId">
-                      <mat-option [value]="null">None</mat-option>
-                      <mat-option
-                        *ngFor="let item of curveTypes"
-                        [value]="item.ID"
-                      >
-                        {{ item.Name }}
-                      </mat-option>
-                    </mat-select>
-                  </mat-form-field>
-                </div>
-                <div class="col-1">
-                  <button
-                    mat-raised-button
-                    type="button"
-                    color="warn"
-                    style="margin: 0.25rem 0; height: 60%"
-                    (click)="deleteDiscountCurve(idx)"
+                <div class="row">
+                  <div class="col">
+                    <mat-form-field color="primary" appearance="outline">
+                      <mat-label>Currency </mat-label>
+                      <mat-select formControlName="Currency">
+                        <mat-option
+                          *ngFor="let item of currencies | enumToArray"
+                          [value]="item.name"
+                        >
+                          {{ item.name }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <div class="col">
+                    <mat-form-field color="primary" appearance="outline">
+                      <mat-label>Curve Result</mat-label>
+                      <mat-select formControlName="CurveResultId">
+                        <mat-option [value]="null">None</mat-option>
+                        <mat-option
+                          *ngFor="let item of curveTypes"
+                          [value]="item.ID"
+                        >
+                          {{ item.Name }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <div
+                    class="col-2"
+                    style="
+                      display: flex;
+                      flex-direction: row;
+                      justify-content: center;
+                    "
                   >
-                    <mat-icon>delete</mat-icon>
-                  </button>
+                    <button
+                      mat-raised-button
+                      type="button"
+                      color="warn"
+                      style="margin: 0.25rem 0; height: 60%;margin-right: 5px;"
+                      (click)="deleteDiscountCurve(idx)"
+                    >
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                    <button
+                      mat-raised-button
+                      type="button"
+                      color="primary"
+                      style="margin: 0.25rem 0; height: 60%"
+                      (click)="
+                        loadSpreads(item.controls['CurveResultId'].value, idx)
+                      "
+                    >
+                      <mat-icon>legend_toggle</mat-icon>
+                    </button>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col">
+                    <mat-accordion
+                      *ngIf="item?.controls['Spreads'].length > 0"
+                      formArrayName="Spreads"
+                    >
+                      <mat-expansion-panel>
+                        <mat-expansion-panel-header
+                          style="padding: 0 24px !important"
+                        >
+                          <mat-panel-title> Spreads </mat-panel-title>
+                        </mat-expansion-panel-header>
+
+                        <div
+                          class="row"
+                          *ngFor="
+                            let spread of item.controls['Spreads'].controls;
+                            let spreadIdx = index
+                          "
+                          [formGroupName]="spreadIdx"
+                        >
+                          <div class="col">
+                            <mat-form-field appearance="outline">
+                              <input matInput formControlName="Tenor" />
+                            </mat-form-field>
+                          </div>
+                          <div class="col">
+                            <mat-form-field appearance="outline">
+                              <input matInput formControlName="Spread" />
+                            </mat-form-field>
+                          </div>
+                        </div>
+                      </mat-expansion-panel>
+                    </mat-accordion>
+                  </div>
                 </div>
               </div>
+
               <div
                 *ngIf="DiscountCurve.controls.length === 0"
                 class="fixing-error"
