@@ -77,6 +77,8 @@ import { BamCurveExtendedComponent } from "./bam-curve-extended/bam-curve-extend
 import { DetailsComponent as BCEDetailsComponent } from "./bam-curve-extended/dialogs/details/details.component";
 import { AddComponent as BCEAddComponent } from "./bam-curve-extended/dialogs/add/add.component";
 import { EditComponent as BCEEditComponent } from "./bam-curve-extended/dialogs/edit/edit.component";
+import { IssuerSpreadComponent } from './issuer-spread/issuer-spread.component';
+import { UpdateComponent } from './issuer-spread/dialogs/update/update.component';
 
 @NgModule({
   declarations: [
@@ -126,6 +128,8 @@ import { EditComponent as BCEEditComponent } from "./bam-curve-extended/dialogs/
     BCEDetailsComponent,
     BCEAddComponent,
     BCEEditComponent,
+    IssuerSpreadComponent,
+    UpdateComponent,
   ],
   imports: [
     BrowserModule,

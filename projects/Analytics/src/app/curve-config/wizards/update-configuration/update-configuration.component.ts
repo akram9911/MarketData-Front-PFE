@@ -195,9 +195,9 @@ export class UpdateConfigurationComponent implements OnInit {
     }
   }
 
-  deleteFolder(e,i) {
+  deleteFolder(e, i) {
     //TODO : add saved folders logic
-    e.preventDefault()
+    e.preventDefault();
     this.dialog
       .open(ConfirmationDialogComponent, {
         data: {
@@ -299,7 +299,7 @@ export class UpdateConfigurationComponent implements OnInit {
       })
       .afterClosed()
       .subscribe((res) => {
-        console.log(res)
+        console.log(res);
         if (res.status === DialogResponseStatus.Success) {
           this.setInstrumentResultsValue(
             indexes,
@@ -330,19 +330,9 @@ export class UpdateConfigurationComponent implements OnInit {
           result: instrumentResult,
         })
       );
-    } else if (configurationType === InstrumentConfigurationType.All) {
-      // cas configuration instruments
-      const instrumentResults = this.updateForm.get(
-        `InstrumentsGroup.${indexes.instrumentIdx}.InstrumentCurveResult`
-      ) as FormArray;
-      instrumentResults.push(
-        this.fb.group({
-          result: instrumentResult,
-        })
-      );
-
-      console.log(this.updateForm.getRawValue())
     }
+
+    console.log(this.updateForm.getRawValue());
   }
 
   OpenInstrumentConfiguration(
