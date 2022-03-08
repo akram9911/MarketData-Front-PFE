@@ -69,11 +69,16 @@ export class UpdateConfigurationComponent implements OnInit {
       FoldersGroup: this.fb.group({
         Folders: this.fb.array([]),
       }),
-      InstrumentsGroup: this.initInstrumentsGroup(),
+      GlobalConfigurations: this.fb.array([]),
+      SpecificConfigurations: this.fb.array([]),
       DealsGroup: this.fb.group({
         Deals: this.fb.array([]),
       }),
     });
+  }
+
+  get GlobalConfigurations(): FormArray {
+    return this.updateForm.get("GlobalConfigurations") as FormArray;
   }
 
   get Folders() {
@@ -102,8 +107,9 @@ export class UpdateConfigurationComponent implements OnInit {
   }
 
   getInstrumentConfigs(idx): FormArray {
-    return this.Folders.controls[idx]["controls"].InstrumentConfigurations
-      .controls as FormArray;
+    return this.updateForm.get(
+      `GlobalConfigurations.${idx}.InstrumentConfigurations`
+    ) as FormArray;
   }
 
   getInstrumentResultsValue(
@@ -171,16 +177,19 @@ export class UpdateConfigurationComponent implements OnInit {
         const instruments: any = res.reduce((p: any[], c: any[]) => {
           return p.concat(c.filter((x) => p.indexOf(x) < 0));
         }, []);
-        this.Folders.push(
+
+        this.GlobalConfigurations.push(
           this.fb.group({
-            Folders: this.fb.array(
-              folders.map((x) => this.fb.control({ selectedFolder: x }))
-            ),
+            Folders: [
+              folders.map((x) => {
+                return { ID: x.ID, Name: x.Name };
+              }),
+            ],
             InstrumentConfigurations: this.fb.array(
               instruments.map((instrument) => {
                 return this.fb.group({
                   Instrument: instrument,
-                  InstrumentCurveResult: this.fb.array([]),
+                  InstrumentCurveResult: [null],
                 });
               })
             ),
@@ -277,39 +286,6 @@ export class UpdateConfigurationComponent implements OnInit {
       });
   }
 
-  OpenInstrumentResultDetails(
-    instrument,
-    indexes,
-    configurationType: InstrumentConfigurationType
-  ) {
-    this.dialog
-      .open(InstrumentResultsDetailsComponent, {
-        data: {
-          folders:
-            configurationType === InstrumentConfigurationType.Folder
-              ? this.Folders.get(`${indexes.folderIdx}.Folders`).value.map(
-                  (f) => f.selectedFolder
-                )
-              : [],
-          results: this.getInstrumentResultsValue(indexes, configurationType),
-          instrument,
-        },
-        width: "80%",
-        disableClose: true,
-      })
-      .afterClosed()
-      .subscribe((res) => {
-        console.log(res);
-        if (res.status === DialogResponseStatus.Success) {
-          this.setInstrumentResultsValue(
-            indexes,
-            res.results,
-            configurationType
-          );
-        }
-      });
-  }
-
   deleteDealsConfiguration(idx): void {
     this.Deals.removeAt(idx);
   }
@@ -323,16 +299,12 @@ export class UpdateConfigurationComponent implements OnInit {
     } else if (configurationType === InstrumentConfigurationType.Folder) {
       // cas configuration folder
       const instrumentResults = this.updateForm.get(
-        `FoldersGroup.Folders.${indexes.folderIdx}.InstrumentConfigurations.${indexes.instrumentIdx}.InstrumentCurveResult`
-      ) as FormArray;
-      instrumentResults.push(
-        this.fb.group({
-          result: instrumentResult,
-        })
+        `GlobalConfigurations.${indexes.folderIdx}.InstrumentConfigurations.${indexes.instrumentIdx}`
       );
+      instrumentResults.patchValue({
+        InstrumentCurveResult: instrumentResult,
+      });
     }
-
-    console.log(this.updateForm.getRawValue());
   }
 
   OpenInstrumentConfiguration(
@@ -345,9 +317,9 @@ export class UpdateConfigurationComponent implements OnInit {
     this.dialog
       .open(this.getInstrumentDialog(element.Instrument), {
         data: {
-          element: element.InstrumentCurveResult || null,
+          element: element?.InstrumentCurveResult || null,
           update: false,
-          folders: folders.map((f) => f.selectedFolder?.Name),
+          folders: folders.map((f) => f?.Name),
           deals: deals,
           CurveConfigurationType:
             configurationType === InstrumentConfigurationType.DealsIds

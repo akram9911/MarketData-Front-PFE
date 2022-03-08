@@ -49,11 +49,9 @@
                   <mat-form-field color="primary" appearance="outline">
                     <mat-label>Issuer </mat-label>
                     <mat-select formControlName="Issuer">
-                      <mat-option
-                        *ngFor="let item of issuers"
-                        [value]="item.ID"
-                      >
-                        {{ item?.ShortName }}
+                      <mat-option [value]="null">-- None</mat-option>
+                      <mat-option *ngFor="let item of issuers" [value]="item">
+                        {{ item }}
                       </mat-option>
                     </mat-select>
                   </mat-form-field>
@@ -85,17 +83,22 @@
                 </div>
               </div>
               <div
-              *ngIf="DiscountCurve.controls.length === 0"
-              class="fixing-error"
-            >
-              <mat-icon>error_outline</mat-icon>
-              <p>No Discount configuration detected for this folder selection.</p>
-            </div>
+                *ngIf="DiscountCurve.controls.length === 0"
+                class="fixing-error"
+              >
+                <mat-icon>error_outline</mat-icon>
+                <p>
+                  No Discount configuration detected for this folder selection.
+                </p>
+              </div>
             </div>
           </mat-tab>
           <mat-tab label="Projection Curve" formArrayName="ProjectionCurve">
-            <div class="container-fluid" *ngIf="fixingSelection"  style="margin-top: 20px;">
-
+            <div
+              class="container-fluid"
+              *ngIf="fixingSelection"
+              style="margin-top: 20px"
+            >
               <div
                 *ngFor="
                   let bondFixing of ProjectionCurve.controls;
@@ -126,22 +129,85 @@
             </div>
             <div *ngIf="fixingsLoading" class="loading-overlay">
               <mat-spinner mode="indeterminate" strokeWidth="2"></mat-spinner>
-              <p>Loading fixing related to the folders selection ... </p>
+              <p>Loading fixing related to the folders selection ...</p>
             </div>
             <div
-              *ngIf="!fixingsLoading && (!fixingSelection || ProjectionCurve.length === 0)"
+              *ngIf="
+                !fixingsLoading &&
+                (!fixingSelection || ProjectionCurve.length === 0)
+              "
               class="fixing-error"
             >
               <mat-icon>error_outline</mat-icon>
               <p>No fixing detected for this folder selection.</p>
             </div>
           </mat-tab>
-          <mat-tab label="Specific Bonds"> </mat-tab>
+          <mat-tab label="Specific Bonds">
+            <div class="container-fluid">
+              <br />
+              <div class="row">
+                <div class="col">
+                  <div
+                    class="alert alert-info"
+                    style="display: flex; align-items: center"
+                  >
+                    <mat-icon style="margin-right: 15px">info</mat-icon>
+                    Select all the isins that you would like to be priced using
+                    the 'Market Data' curves.
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col">
+                  <mat-form-field color="primary" appearance="outline">
+                    <mat-chip-list #chipList>
+                      <mat-chip
+                        *ngFor="let isin of selectedIsins"
+                      >
+                        {{ isin }}
+                        <button mat-icon-button (click)="removeIsin(isin)">
+                          <mat-icon>cancel</mat-icon>
+                        </button>
+                      </mat-chip>
+                      <input
+                        #IsinInput
+                        [formControl]="searchIsinControl"
+                        [matAutocomplete]="autocompleteIsins"
+                        [matChipInputFor]="chipList"
+                        [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                        (matChipInputTokenEnd)="add($event)"
+                      />
+                    </mat-chip-list>
+                    <mat-autocomplete #autocompleteIsins="matAutocomplete"  (optionSelected)="selected($event)">
+                      <mat-option
+                        *ngFor="let e of filteredIsins | async"
+                        [value]="e"
+                        class="autocomplete-option"
+
+                        >{{ e }}</mat-option
+                      >
+                    </mat-autocomplete>
+                    <mat-icon matSuffix (click)="resetIsins()"
+                      >clear</mat-icon
+                    ></mat-form-field
+                  >
+                  <!-- <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Isins</mat-label>
+                    <mat-select formControlName="SpecificBonds" multiple>
+                      <mat-option *ngFor="let item of isins" [value]="item">
+                        {{ item }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field> -->
+                </div>
+              </div>
+            </div>
+          </mat-tab>
         </mat-tab-group>
 
         <mat-action-row>
           <button mat-button type="button" (click)="onNoClick()">Cancel</button>
-          <button mat-raised-button type="button" color="primary">Save</button>
+          <button mat-raised-button type="submit" color="primary">Save</button>
         </mat-action-row>
       </form>
     </div>

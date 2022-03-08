@@ -3,8 +3,8 @@
   <div class="row">
     <div class="col">
       <form [formGroup]="updateForm">
-        <mat-horizontal-stepper>
-          <mat-step
+        <mat-tab-group>
+          <mat-tab
             label="Configuration info"
             [formGroup]="updateForm.get('General')"
             state=""
@@ -55,124 +55,15 @@
                 <button mat-button (click)="dialogRef.close()" type="button">
                   Cancel
                 </button>
-                <button
-                  mat-raised-button
-                  matStepperNext
-                  type="button"
-                  color="primary"
-                >
+                <button mat-raised-button type="button" color="primary">
                   Next
                 </button>
               </mat-action-row>
             </div>
-          </mat-step>
-          <!-- <mat-step
-            label="Per Instrument"
-            [formGroup]="updateForm.get('InstrumentsGroup')"
-          >
-            <div class="step-container">
-              <div class="row">
-                <div class="col">
-                  <div class="alert alert-info">
-                    <mat-icon>info</mat-icon>
-                    <p>
-                      Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                      Unde quis aut accusantium possimus dicta, veniam obcaecati
-                      dolor, harum tenetur dolores tempore accusamus!
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div class="row" style="margin-top: 5vh">
-                <div class="col">
-                  <table class="table table-hover">
-                    <tbody>
-                      <tr
-                        *ngFor="
-                          let instrumentConfig of Instruments.controls;
-                          let i = index
-                        "
-                      >
-                        <td>
-                          <mat-chip-list>
-                            <mat-chip>
-                              {{ instrumentConfig.value.Instrument }}
-                            </mat-chip>
-                          </mat-chip-list>
-                        </td>
-
-                        <td>
-                          <button
-                            mat-icon-button
-                            (click)="
-                              OpenInstrumentConfiguration(
-                                instrumentConfig.value,
-                                { instrumentIdx: i },
-                                configurationTypes.All,
-                                [],
-                                []
-                              )
-                            "
-                          >
-                            <mat-icon>add</mat-icon>
-                          </button>
-                          <button
-                            mat-icon-button
-                            [disabled]="
-                              getInstrumentResultsValue(
-                                {
-                                  instrumentIdx: i
-                                },
-                                configurationTypes.All
-                              ).length === 0
-                            "
-                            (click)="
-                              OpenInstrumentResultDetails(
-                                instrumentConfig.value.Instrument,
-                                {
-                                  instrumentIdx: i
-                                },
-                                configurationTypes.All
-                              )
-                            "
-                          >
-                            <mat-icon
-                              [matBadge]="
-                                getInstrumentResultsValue(
-                                  { instrumentIdx: i },
-                                  configurationTypes.All
-                                ).length
-                              "
-                              matBadgeColor="primary"
-                              >source</mat-icon
-                            >
-                          </button>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-              <div class="spacer"></div>
-              <mat-action-row>
-                <button mat-button matStepperPrevious type="button">
-                  Previous
-                </button>
-                <button
-                  mat-raised-button
-                  matStepperNext
-                  type="button"
-                  color="primary"
-                >
-                  Next
-                </button>
-              </mat-action-row>
-            </div>
-          </mat-step> -->
-          <mat-step
+          </mat-tab>
+          <mat-tab
             label="Pricing configuration"
-            [formGroup]="updateForm.get('FoldersGroup')"
-            state=""
+            formArrayName="GlobalConfigurations"
           >
             <div class="row">
               <div class="col">
@@ -205,18 +96,21 @@
                 <div class="col">
                   <mat-accordion>
                     <mat-expansion-panel
-                      *ngFor="let folder of Folders.controls; let i = index"
+                      *ngFor="
+                        let folder of GlobalConfigurations.controls;
+                        let i = index
+                      "
                       hideToggle
                     >
                       <mat-expansion-panel-header
-                        style="padding: 0 24px !important "
+                        style="padding: 0 24px !important"
                       >
                         <mat-panel-title style="align-items: center">
                           <span
                             *ngFor="let fn of folder.value.Folders"
                             class="badge badge-info"
                             style="margin-right: 5px; height: fit-content"
-                            >{{ fn?.selectedFolder?.Name }}</span
+                            >{{ fn?.Name }}</span
                           >
                         </mat-panel-title>
 
@@ -238,7 +132,7 @@
                                 *ngFor="
                                   let instrumentConfig of getInstrumentConfigs(
                                     i
-                                  );
+                                  ).controls;
                                   let instrumentIdx = index
                                 "
                               >
@@ -285,7 +179,7 @@
                     ></mat-spinner>
                   </div>
                   <div
-                    *ngIf="Folders.controls.length === 0"
+                    *ngIf="GlobalConfigurations.controls.length === 0"
                     class="empty-error"
                   >
                     <mat-icon>error_outline</mat-icon>
@@ -295,23 +189,16 @@
               </div>
               <div class="spacer"></div>
               <mat-action-row>
-                <button mat-button matStepperPrevious type="button">
-                  Previous
-                </button>
-                <button
-                  mat-raised-button
-                  matStepperNext
-                  type="button"
-                  color="primary"
-                >
+                <button mat-button type="button">Previous</button>
+                <button mat-raised-button type="button" color="primary">
                   Next
                 </button>
               </mat-action-row>
             </div>
-          </mat-step>
-          <mat-step
+          </mat-tab>
+          <mat-tab
             label="Specific configuration"
-            [formGroup]="updateForm.get('DealsGroup')"
+            formArrayName="SpecificConfigurations"
             state=""
           >
             <div class="row">
@@ -390,16 +277,14 @@
               </div>
               <div class="spacer"></div>
               <mat-action-row>
-                <button mat-button matStepperPrevious type="button">
-                  Previous
-                </button>
+                <button mat-button type="button">Previous</button>
                 <button mat-raised-button type="button" color="primary">
                   Save
                 </button>
               </mat-action-row>
             </div>
-          </mat-step>
-        </mat-horizontal-stepper>
+          </mat-tab>
+        </mat-tab-group>
       </form>
     </div>
   </div>

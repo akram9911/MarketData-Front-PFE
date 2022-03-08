@@ -240,6 +240,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Guaranty: [false, [ServerValidation]],
       GuarantorID: ["", [Validators.required, ServerValidation]],
       Collateral: ["", [ServerValidation]],
+      IsCollateralized: [false, [ServerValidation]],
       CentralizingAgentID: ["", [Validators.required, ServerValidation]],
       IsDematerialized: [false, [Validators.required, ServerValidation]],
     });
@@ -250,7 +251,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       FaceValue: [100000, [Validators.required, ServerValidation]],
       IssuedAmmount: [0, [Validators.required, ServerValidation]],
       IssuedQuantity: [0, [Validators.required, ServerValidation]],
-      SpreadAtIssueDate: [0, [Validators.required, ServerValidation]],
       IssuePrice: [0, [Validators.required, ServerValidation]],
       CountryID: ["", [Validators.required, ServerValidation]],
     });
@@ -258,6 +258,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CouponFrequencyID: ["", [Validators.required, ServerValidation]],
       CouponRate: [0, [Validators.required, ServerValidation]],
       IsFloating: [false, [ServerValidation]],
+      SpreadAtIssueDate: [0, [Validators.required, ServerValidation]],
       InterestAdjustment: [false, [ServerValidation]],
       ReferenceDate: [
         BondDtoDefaultValues.get("ReferenceDate"),

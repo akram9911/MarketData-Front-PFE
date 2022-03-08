@@ -221,7 +221,7 @@ export enum CurveConfigCurrency {
   LYD,
   MRO,
   EGP,
-  ALL_CURRENCIES = 9999,
+  //ALL_CURRENCIES = 9999,
 }
 
 export const CurveConfigCurrencyMap = new Map<number, string>([
@@ -243,7 +243,6 @@ export const CurveConfigCurrencyMap = new Map<number, string>([
   [CurveConfigCurrency.LYD, "LYD"],
   [CurveConfigCurrency.MRO, "MRO"],
   [CurveConfigCurrency.EGP, "EGP"],
-  [CurveConfigCurrency.ALL_CURRENCIES, "ALL_CURRENCIES"],
 ]);
 
 export enum CurveConfigCountry {

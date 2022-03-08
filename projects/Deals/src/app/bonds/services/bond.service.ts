@@ -64,6 +64,10 @@ export class BondService extends ApiService<Bond> {
     );
   }
 
+  public getIsinsByFolders(folders: string[]): Observable<any> {
+    return super.postAny<any>(Routes.api_bond_prefix + "Folders", folders);
+  }
+
   public Edit(model: BondDealDto, id: number): Observable<BondDeal> {
     return super.put(Routes.api_bond_prefix + id, model);
   }

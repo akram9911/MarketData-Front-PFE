@@ -1,9 +1,14 @@
-import { Component, Inject, OnInit } from "@angular/core";
-import { FormArray, FormBuilder, FormGroup } from "@angular/forms";
+import { COMMA, ENTER } from "@angular/cdk/keycodes";
+import { Component, ElementRef, Inject, OnInit, ViewChild } from "@angular/core";
+import { FormArray, FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { MatAutocompleteSelectedEvent } from "@angular/material/autocomplete";
+import { MatChipInputEvent } from "@angular/material/chips";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { BondService } from "projects/Deals/src/app/bonds/services/bond.service";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 import { IssuerService } from "projects/ReferentialData/src/app/entities/services/entity.service";
 import { forkJoin, Observable } from "rxjs";
+import { map, startWith } from "rxjs/operators";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import {
   Curve,
@@ -46,6 +51,11 @@ export class UpdateBondCurveComponent implements OnInit {
   fixingSelection = false;
 
   issuers = [];
+  isins = [];
+
+  //auto complete isins
+  searchIsinControl = new FormControl("");
+  filteredIsins: Observable<any>;
   constructor(
     public dialogRef: MatDialogRef<UpdateBondCurveComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -53,7 +63,7 @@ export class UpdateBondCurveComponent implements OnInit {
     private bondctService: BondCurveResultService,
     private curveResultService: CurveResultService,
     private bondFixingService: BondFixingService,
-    private issuerService: IssuerService
+    private bondDealService: BondService
   ) {}
 
   ngOnInit(): void {
@@ -65,9 +75,23 @@ export class UpdateBondCurveComponent implements OnInit {
     this.updateForm = this.fb.group({
       DiscountCurve: this.fb.array([]),
       ProjectionCurve: this.fb.array([]),
-      SpecificBonds: [],
+      SpecificBonds: [this.data.element?.SpecificBonds],
     });
+
+    if (this.data.element?.ProjectionCurve.length > 0) {
+      this.addFixings(this.data.element.ProjectionCurve);
+    }
+    this.data.element?.DiscountCurve.map((d) => {
+      this.AddDiscountItem(d);
+    });
+    //TODO : Add specific isins for autocompelete
     this.chargeFixings();
+
+    //autocomplete isins
+    this.filteredIsins = this.searchIsinControl.valueChanges.pipe(
+      startWith(""),
+      map((value) => this._filterIsins(value))
+    );
   }
 
   get DiscountCurve() {
@@ -99,7 +123,7 @@ export class UpdateBondCurveComponent implements OnInit {
       },
       (err) => (this.curveTypes = [])
     );
-    this.issuerService.GetAll().subscribe(
+    this.bondctService.getIssuersByFolder(this.data.folders).subscribe(
       (res) => {
         this.issuers = res;
       },
@@ -107,46 +131,62 @@ export class UpdateBondCurveComponent implements OnInit {
         this.issuers = [];
       }
     );
+    this.bondDealService.getIsinsByFolders(this.data.folders).subscribe(
+      (res) => {
+        this.isins = res;
+      },
+      (err) => {
+        this.isins = [];
+      }
+    );
   }
 
   chargeFixings(): void {
     this.updateForm.setControl("ProjectionCurve", this.fb.array([]));
     this.fixingsLoading = true;
-    if (this.data.CurveConfigurationType === "DealsIds") {
-      this.bondctService
-        .getFixingsByDealIds(this.data.deals)
-        .subscribe((res) => {
-          res.map((fixing) => {
-            this.AddFixing({ Fixing: fixing });
-          });
-        });
-    } else {
-      const obs: Observable<any>[] = [];
-      this.data.folders.map((folder) => {
-        obs.push(this.bondctService.getFixingsByFolder(folder));
+    if (this.data.element != null) {
+      this.data.element?.ProjectionCurve.map((x) => {
+        this.AddFixing(x);
       });
-
-      forkJoin(obs).subscribe((res) => {
-        //flatten res
-
-        const fixings = res.reduce((p: any[], c: any[]) => {
-          return p.concat(c.filter((x) => p.indexOf(x) < 0));
-        }, []);
-
-        if (fixings.length > 0) {
-          this.fixingsLoading = false;
-          fixings.map((f) => {
-            this.AddFixing({
-              ID: null,
-              Fixing: f,
-              CurveResultID: null,
+      this.fixingsLoading = false;
+      this.fixingSelection = true;
+    } else {
+      if (this.data.CurveConfigurationType === "DealsIds") {
+        this.bondctService
+          .getFixingsByDealIds(this.data.deals)
+          .subscribe((res) => {
+            res.map((fixing) => {
+              this.AddFixing({ Fixing: fixing });
             });
           });
-          this.fixingSelection = true;
-        } else {
-          this.fixingsLoading = false;
-        }
-      });
+      } else {
+        const obs: Observable<any>[] = [];
+        this.data.folders.map((folder) => {
+          obs.push(this.bondctService.getFixingsByFolder(folder));
+        });
+
+        forkJoin(obs).subscribe((res) => {
+          //flatten res
+
+          const fixings = res.reduce((p: any[], c: any[]) => {
+            return p.concat(c.filter((x) => p.indexOf(x) < 0));
+          }, []);
+
+          if (fixings.length > 0) {
+            this.fixingsLoading = false;
+            fixings.map((f) => {
+              this.AddFixing({
+                ID: null,
+                Fixing: f,
+                CurveResultID: null,
+              });
+            });
+            this.fixingSelection = true;
+          } else {
+            this.fixingsLoading = false;
+          }
+        });
+      }
     }
   }
 
@@ -192,4 +232,44 @@ export class UpdateBondCurveComponent implements OnInit {
   onNoClick(): void {
     this.dialogRef.close({ status: DialogResponseStatus.Cancel });
   }
+
+  // Autocomplete filtering method
+  selectedIsins = []
+  separatorKeysCodes: number[] = [ENTER, COMMA];
+  @ViewChild('IsinInput') isinInput: ElementRef<HTMLInputElement>;
+
+  private _filterIsins(value: any): any[] {
+    if (typeof value == "string") {
+      const filterValue = value.toLowerCase();
+      return this.isins.filter((x) => x.toLowerCase().includes(filterValue));
+    } else {
+      this.updateForm.patchValue({
+        SpecificBonds: value,
+      });
+    }
+  }
+  selected(event: MatAutocompleteSelectedEvent): void {
+    this.selectedIsins.push(event.option.viewValue);
+    this.isinInput.nativeElement.value = '';
+    this.searchIsinControl.setValue(null);
+  }
+  resetIsins() {
+    this.searchIsinControl.patchValue("");
+  }
+  removeIsin(isin): void {
+    const index = this.selectedIsins.indexOf(isin);
+
+    if (index >= 0) {
+      this.selectedIsins.splice(index, 1);
+    }
+  }
+  add(event: MatChipInputEvent): void {
+    const value = (event.value || '').trim();
+    // Add our fruit
+    if (value) {
+      this.selectedIsins.push(value);
+    }
+    this.searchIsinControl.setValue(null);
+  }
+
 }
