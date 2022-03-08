@@ -1,4 +1,4 @@
-<h1 mat-dialog-title>FxForward Curve Configuration</h1>
+<h1 mat-dialog-title>FxForward Configuration</h1>
 
 <div class="container-fluid" mat-dialog-content>
   <div class="alert alert-danger" *ngIf="errors">
@@ -10,92 +10,136 @@
     (ngSubmit)="submitToWizard()"
     [formGroup]="updateForm"
   >
-  <div class="row">
-    <div class="col">
-      <mat-form-field color="primary" appearance="outline">
-        <mat-label>Currency </mat-label>
-        <mat-select formControlName="Currency">
-          <mat-option
-            *ngFor="let item of currencies | enumToArray"
-            [value]="item.name"
+    <mat-tab-group>
+      <mat-tab label="Discounting Curve" formArrayName="DiscountCurve">
+        <div class="container-fluid">
+          <div class="row" style="margin-top: 20px; margin-bottom: 10px">
+            <div class="col">
+              <button
+                mat-raised-button
+                (click)="AddDiscountItem(null)"
+                color="primary"
+                class="float-right"
+                type="button"
+              >
+                <mat-icon>add</mat-icon> Add Configuration
+              </button>
+            </div>
+          </div>
+          <div
+            *ngFor="let item of DiscountCurve.controls; let idx = index"
+            [formGroupName]="idx"
+            class="discount-item"
           >
-            {{ item.name }}
-          </mat-option>
-        </mat-select>
-        <mat-error
-          *ngIf="
-            updateForm.controls['Currency'].hasError('ServerValidation')
-          "
-        >
-          <div *ngFor="let err of errors.Currency">- {{ err }}</div>
-        </mat-error>
-      </mat-form-field>
-    </div>
-  </div>
+            <div class="row">
+              <div class="col">
+                <mat-form-field color="primary" appearance="outline">
+                  <mat-label>Currency </mat-label>
+                  <mat-select formControlName="Currency">
+                    <mat-option
+                      *ngFor="let item of currencies | enumToArray"
+                      [value]="item.name"
+                    >
+                      {{ item.name }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div class="col">
+                <mat-form-field color="primary" appearance="outline">
+                  <mat-label>Curve Result</mat-label>
+                  <mat-select
+                    formControlName="CurveResultID"
+                    (selectionChange)="loadSpreads($event.value, idx)"
+                  >
+                    <mat-option [value]="null">None</mat-option>
+                    <mat-option
+                      *ngFor="let item of curveTypes"
+                      [value]="item.ID"
+                    >
+                      {{ item.Name }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div
+                class="col-2"
+                style="
+                  display: flex;
+                  flex-direction: row;
+                  justify-content: center;
+                "
+              >
+                <button
+                  mat-raised-button
+                  type="button"
+                  color="warn"
+                  style="margin: 0.25rem 0; height: 60%; margin-right: 5px"
+                  (click)="deleteDiscountCurve(idx)"
+                >
+                  <mat-icon>delete</mat-icon>
+                </button>
+                <button
+                  mat-raised-button
+                  type="button"
+                  color="primary"
+                  style="margin: 0.25rem 0; height: 60%"
+                  (click)="
+                    loadSpreads(item.controls['CurveResultID'].value, idx , true)
+                  "
+                >
+                  <mat-icon>legend_toggle</mat-icon>
+                </button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col">
+                <mat-accordion
+                  *ngIf="item.controls['Spreads']['controls'].length > 0"
+                  formArrayName="Spreads"
+                >
+                  <mat-expansion-panel>
+                    <mat-expansion-panel-header
+                      style="padding: 0 24px !important"
+                    >
+                      <mat-panel-title> Spreads </mat-panel-title>
+                    </mat-expansion-panel-header>
 
-  <div class="row">
-    <div class="col">
-      <mat-form-field color="primary" appearance="outline">
-        <mat-label>Curve Type</mat-label>
-        <mat-select formControlName="CurveResultID">
-          <mat-option [value]="null">None</mat-option>
-          <mat-option *ngFor="let item of curveTypes" [value]="item.ID">
-            {{ item.Name }}
-          </mat-option>
-        </mat-select>
-        <mat-error
-          *ngIf="
-            updateForm.controls['CurveResultID'].hasError(
-              'ServerValidation'
-            )
-          "
-        >
-          <div *ngFor="let err of errors.CurveResultID">- {{ err }}</div>
-        </mat-error>
-      </mat-form-field>
-    </div>
-  </div>
-    <!-- <mat-horizontal-stepper linear>
-      <mat-step label="FxForward Curve Type">
+                    <div
+                      class="row"
+                      *ngFor="
+                        let spread of item.controls['Spreads'].controls;
+                        let spreadIdx = index
+                      "
+                      [formGroupName]="spreadIdx"
+                    >
+                      <div class="col">
+                        <mat-form-field appearance="outline">
+                          <input matInput formControlName="Tenor" />
+                        </mat-form-field>
+                      </div>
+                      <div class="col">
+                        <mat-form-field appearance="outline">
+                          <input matInput formControlName="Spread" />
+                        </mat-form-field>
+                      </div>
+                    </div>
+                  </mat-expansion-panel>
+                </mat-accordion>
+              </div>
+            </div>
+          </div>
 
-        <mat-action-row>
-          <button mat-button (click)="onNoClick()" type="button">Cancel</button>
-          <button mat-button matStepperNext type="button">Next</button>
-        </mat-action-row>
-      </mat-step>
-      <mat-step label="Curve Spread">
-        <div
-          *ngFor="let spread of Spreads.controls; let i = index"
-          class="row"
-          [formGroup]="spread"
-        >
-          <div class="col-5">
-            <mat-form-field appearance="outline">
-              <input matInput formControlName="Tenor" />
-            </mat-form-field>
-          </div>
-          <div class="col-5">
-            <mat-form-field appearance="outline">
-              <input matInput formControlName="Spread" />
-            </mat-form-field>
-          </div>
-          <div class="col">
-            <button
-              mat-fab
-              style="background-color: #333f48"
-              (click)="deleteSpread(i)"
-              type="button"
-            >
-              <mat-icon>delete</mat-icon>
-            </button>
+          <div *ngIf="DiscountCurve.controls.length === 0" class="fixing-error">
+            <mat-icon>error_outline</mat-icon>
+            <p>No Discount configuration detected for this folder selection.</p>
           </div>
         </div>
-
-        <mat-action-row>
-          <button mat-button matStepperPrevious type="button">Back</button>
-          <button mat-raised-button color="primary" type="submit">Save</button>
-        </mat-action-row>
-      </mat-step>
-    </mat-horizontal-stepper> -->
+      </mat-tab>
+    </mat-tab-group>
+    <mat-action-row>
+      <button mat-button type="button" (click)="onNoClick()">Cancel</button>
+      <button mat-raised-button type="submit" color="primary">Save</button>
+    </mat-action-row>
   </form>
 </div>

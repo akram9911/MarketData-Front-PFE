@@ -1,6 +1,6 @@
 import { T } from "@angular/cdk/keycodes";
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormArray, FormBuilder, FormGroup } from "@angular/forms";
+import { FormArray, FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { forkJoin, Observable } from "rxjs";
@@ -47,36 +47,61 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
 
   initForm(): void {
     this.updateForm = this.fb.group({
-      Currency: [this.data.element?.Currency],
-      CurveResultID: [this.data.element?.CurveResultID],
-      Spreads: this.fb.array([]),
+      DiscountCurve: this.fb.array([]),
     });
-    if(this.data.element !== null){
-      this.data.element?.FxForwardSpreads?.length > 0 &&
-      this.data.element?.FxForwardSpreads.map((x) => {
-        this.Spreads.push(
-          this.fb.group({
-            Tenor: { value: x.Tenor, disabled: true },
-            Spread: x.Spread,
-            ID: x.ID,
-          })
-        );
+
+    if (this.data.element !== null) {
+      this.data.element.DiscountCurve.map((x) => {
+        this.AddDiscountItem(x);
       });
     }
+  }
 
+  get DiscountCurve(): FormArray {
+    return this.updateForm.get("DiscountCurve") as FormArray;
+  }
 
+  AddDiscountItem(element) {
+    this.DiscountCurve.push(
+      this.fb.group({
+        Currency: [element?.Currency],
+        CurveResultID: [element?.CurveResultID],
+        Spreads:
+          element?.Spreads.length > 0
+            ? this.fb.array(
+                element?.Spreads.map((s) => {
+                  return this.fb.group({
+                    Tenor: [{ value: s.Tenor, disabled: true }],
+                    Spread: [s.Spread, [Validators.required]],
+                  });
+                })
+              )
+            : this.fb.array([]),
+      })
+    );
+  }
 
-    this.updateForm.get("CurveResultID").valueChanges.subscribe((v) => {
-      this.changeCurveType(v);
-    });
+  deleteDiscountCurve(idx): void {
+    this.DiscountCurve.removeAt(idx);
+  }
 
-    this.updateForm.get("Currency").valueChanges.subscribe((v) => {
-      if (v === "ALL_CURRENCIES") {
-        this.curveTypes = this.AllcurveTypes;
-      } else {
-        this.curveTypes = this.AllcurveTypes.filter((x) => x.Currency === v);
-      }
-    });
+  loadSpreads(curveResultId, configItemId, manualLoad = false): void {
+    const spreadsArray = this.updateForm.get(
+      `DiscountCurve.${configItemId}.Spreads`
+    ) as FormArray;
+    if (manualLoad || spreadsArray.length > 0) {
+      spreadsArray.clear();
+      this.curveResultService.GetById(curveResultId).subscribe((res) => {
+        res.Tenors.map((t) => {
+          spreadsArray.push(
+            this.fb.group({
+              Tenor: [{ value: t.Name, disabled: true }],
+              Spread: [, [Validators.required]],
+            })
+          );
+        });
+      });
+    }
   }
 
   get Spreads() {
@@ -152,7 +177,6 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
       (res) => {
         this.AllcurveTypes = res;
         this.curveTypes = res;
-        console.log(this.curveTypes)
       },
       (err) => (this.curveTypes = [])
     );
@@ -160,8 +184,8 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
 
   submitToWizard(): void {
     this.dialogRef.close({
-      status : DialogResponseStatus.Success,
-      data : this.updateForm.getRawValue()
+      status: DialogResponseStatus.Success,
+      data: this.updateForm.getRawValue(),
     });
   }
 
@@ -209,6 +233,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
       }
     );
   }
+
   onNoClick(): void {
     this.dialogRef.close({ status: DialogResponseStatus.Cancel });
   }

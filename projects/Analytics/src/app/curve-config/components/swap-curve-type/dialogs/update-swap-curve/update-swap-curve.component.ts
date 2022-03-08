@@ -68,7 +68,20 @@ export class UpdateSwapCurveComponent implements OnInit {
       DiscountCurve: this.fb.array([]),
       ProjectionCurve: this.fb.array([]),
     });
-    this.chargeFixings();
+
+    if (this.data.element !== null) {
+      this.data.element?.ProjectionCurve.map((fixing) => {
+        this.AddFixing(fixing);
+      });
+
+      this.data.element?.DiscountCurve.map((x) => {
+        this.AddDiscountItem(x);
+      });
+      this.fixingsLoading = false;
+      this.fixingSelection = true;
+    } else {
+      this.chargeFixings();
+    }
   }
 
   get ProjectionCurve(): FormArray {
@@ -116,7 +129,6 @@ export class UpdateSwapCurveComponent implements OnInit {
           this.fixingSelection = true;
           this.fixingsLoading = false;
           fixings.map((f) => {
-            console.log(f);
             this.AddFixing({
               ID: null,
               Fixing: f,
@@ -144,8 +156,6 @@ export class UpdateSwapCurveComponent implements OnInit {
           })
         );
       });
-      console.log(spreadsArray)
-      console.log(this.updateForm)
     });
   }
 
@@ -164,7 +174,17 @@ export class UpdateSwapCurveComponent implements OnInit {
       this.fb.group({
         Currency: [element?.Currency],
         CurveResultId: [element?.CurveResultId],
-        Spreads: this.fb.array([]),
+        Spreads:
+          element !== null
+            ? this.fb.array(
+                element?.Spreads.map((s) => {
+                  return this.fb.group({
+                    Tenor: [{ value: s.Tenor, disabled: true }],
+                    Spread: [s.Spread, [Validators.required]],
+                  });
+                })
+              )
+            : this.fb.array([]),
       })
     );
   }
