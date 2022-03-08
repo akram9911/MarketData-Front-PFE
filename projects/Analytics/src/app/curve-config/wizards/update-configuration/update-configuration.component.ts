@@ -20,6 +20,7 @@ import { InstrumentResultsDetailsComponent } from "../../dialogs/instrument-resu
 import { SelectFolderComponent } from "../../dialogs/select-folder/select-folder.component";
 import { CurveConfigFolderService } from "../../services/curve-config-folder.service";
 import { DeskService } from "../../services/desk.service";
+import { PricingConfigurationService } from "../../services/pricing-configuration.service";
 
 @Component({
   selector: "app-update-configuration",
@@ -51,7 +52,8 @@ export class UpdateConfigurationComponent implements OnInit {
     private snackbar: MatSnackBar,
     private deskService: DeskService,
     private dealsFolderService: FolderService,
-    private folderService: CurveConfigFolderService
+    private folderService: CurveConfigFolderService,
+    private pricingConfigurationService: PricingConfigurationService
   ) {}
 
   ngOnInit(): void {
@@ -189,7 +191,7 @@ export class UpdateConfigurationComponent implements OnInit {
               instruments.map((instrument) => {
                 return this.fb.group({
                   Instrument: instrument,
-                  InstrumentCurveResult: [null],
+                  InstrumentCurveResult: null,
                 });
               })
             ),
@@ -350,5 +352,53 @@ export class UpdateConfigurationComponent implements OnInit {
       case "FxForwardDeal":
         return UpdateFxforwardCurveTypeComponent;
     }
+  }
+
+  wizardSubmit() {
+    this.pricingConfigurationService
+      .PostComplex(this.getValueFromForm())
+      .subscribe(
+        (res) => {
+          this.dialogRef.close({ status: DialogResponseStatus.Success });
+        },
+        (err) => {
+          console.log(err);
+        }
+      );
+  }
+
+  getValueFromForm() {
+    const formRawValue = this.updateForm.getRawValue();
+    return {
+      Name: formRawValue.General.Name,
+      IsDefault: formRawValue.General.IsDefault,
+      DeskID: formRawValue.General.DeskID,
+      GlobalConfigurations: formRawValue.GlobalConfigurations.map(
+        (folderGroup) => {
+          return folderGroup.InstrumentConfigurations.map(
+            (instrumentConfig) => {
+              if (instrumentConfig.InstrumentCurveResult != null) {
+                return {
+                  Folders: folderGroup.Folders,
+                  Instrument: instrumentConfig.Instrument,
+                  BondCurveResult:
+                    instrumentConfig.Instrument === "BondDeal"
+                      ? instrumentConfig.InstrumentCurveResult
+                      : null,
+                  SwapCurveResult:
+                    instrumentConfig.Instrument === "SwapDeal"
+                      ? instrumentConfig.InstrumentCurveResult
+                      : null,
+                  FxForwardCurveResult:
+                    instrumentConfig.Instrument === "FxForwardDeal"
+                      ? instrumentConfig.InstrumentCurveResult
+                      : null,
+                };
+              }
+            }
+          );
+        }
+      ),
+    };
   }
 }

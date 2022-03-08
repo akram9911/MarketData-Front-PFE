@@ -20,7 +20,7 @@ export class CurveConfigComponent implements OnInit {
   isLoadingResults = false;
   configurations = [];
 
-  displayColumns = ['ID', 'Name', 'Desk','Default', 'Operations']
+  displayColumns = ["ID", "Name", "Desk", "Default", "Operations"];
   constructor(
     private dialog: MatDialog,
     private sss: SidebarStateService,
@@ -30,10 +30,10 @@ export class CurveConfigComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.getAllCommon();
+    this.getAll();
   }
 
-  getAllCommon(): void {
+  getAll(): void {
     this.configService.GetAll().subscribe(
       (res) => {
         this.configurations = res;
@@ -42,37 +42,6 @@ export class CurveConfigComponent implements OnInit {
         this.configurations = [];
       }
     );
-  }
-
-  UpdateCommon(element, update, type): void {
-    this.dialog
-      .open(UpdateCommonComponent, {
-        data: {
-          element: element,
-          type: "Configuration",
-          update: update,
-        },
-        width: "60%",
-      })
-      .afterClosed()
-      .subscribe((res) => {
-        this.getAllCommon();
-      });
-  }
-
-  DeleteCommon(element, type): void {
-    this.dialog
-      .open(DeleteComponent, {
-        data: {
-          service: this.configService,
-          id: element.ID,
-        },
-        width: "60%",
-      })
-      .afterClosed()
-      .subscribe(() => {
-        this.getAllCommon();
-      });
   }
 
   AddConfiguration() {
@@ -84,7 +53,7 @@ export class CurveConfigComponent implements OnInit {
       })
       .afterClosed()
       .subscribe(() => {
-        //this.getAllCommon();
+        this.getAll();
       });
   }
 

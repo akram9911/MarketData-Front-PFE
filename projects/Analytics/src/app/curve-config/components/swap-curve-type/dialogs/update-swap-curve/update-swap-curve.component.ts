@@ -65,16 +65,16 @@ export class UpdateSwapCurveComponent implements OnInit {
 
   initForm(): void {
     this.updateForm = this.fb.group({
-      DiscountCurve: this.fb.array([]),
-      ProjectionCurve: this.fb.array([]),
+      DiscountingResults: this.fb.array([]),
+      ProjectionResults: this.fb.array([]),
     });
 
     if (this.data.element !== null) {
-      this.data.element?.ProjectionCurve.map((fixing) => {
+      this.data.element?.ProjectionResults.map((fixing) => {
         this.AddFixing(fixing);
       });
 
-      this.data.element?.DiscountCurve.map((x) => {
+      this.data.element?.DiscountingResults.map((x) => {
         this.AddDiscountItem(x);
       });
       this.fixingsLoading = false;
@@ -85,10 +85,10 @@ export class UpdateSwapCurveComponent implements OnInit {
   }
 
   get ProjectionCurve(): FormArray {
-    return this.updateForm.get("ProjectionCurve") as FormArray;
+    return this.updateForm.get("ProjectionResults") as FormArray;
   }
   get DiscountCurve(): FormArray {
-    return this.updateForm.get("DiscountCurve") as FormArray;
+    return this.updateForm.get("DiscountingResults") as FormArray;
   }
 
   fillLists(): void {
@@ -109,7 +109,7 @@ export class UpdateSwapCurveComponent implements OnInit {
         .getFixingsByDealIds(this.data.deals)
         .subscribe((res) => {
           res.map((fixing) => {
-            this.AddFixing({ Fixing: fixing });
+            this.AddFixing({ Fixing: fixing, ProjectionCurveID: null });
           });
         });
     } else {
@@ -132,7 +132,7 @@ export class UpdateSwapCurveComponent implements OnInit {
             this.AddFixing({
               ID: null,
               Fixing: f,
-              CurveResultID: null,
+              ProjectionCurveID: null,
             });
           });
         } else {
@@ -144,7 +144,7 @@ export class UpdateSwapCurveComponent implements OnInit {
 
   loadSpreads(curveResultId, configItemId): void {
     const spreadsArray = this.updateForm.get(
-      `DiscountCurve.${configItemId}.Spreads`
+      `DiscountingResults.${configItemId}.SwapSpreads`
     ) as FormArray;
     spreadsArray.clear();
     this.curveTypeService.GetById(curveResultId).subscribe((res) => {
@@ -164,7 +164,7 @@ export class UpdateSwapCurveComponent implements OnInit {
       this.fb.group({
         ID: item.ID || null,
         Fixing: { value: item.Fixing || null, disabled: true },
-        CurveResultID: item.CurveResultID || null,
+        ProjectionCurveID: item.ProjectionCurveID || null,
       })
     );
   }
@@ -173,11 +173,11 @@ export class UpdateSwapCurveComponent implements OnInit {
     this.DiscountCurve.push(
       this.fb.group({
         Currency: [element?.Currency],
-        CurveResultId: [element?.CurveResultId],
-        Spreads:
+        DiscountingCurveID: [element?.DiscountingCurveID],
+        SwapSpreads:
           element !== null
             ? this.fb.array(
-                element?.Spreads.map((s) => {
+                element?.SwapSpreads.map((s) => {
                   return this.fb.group({
                     Tenor: [{ value: s.Tenor, disabled: true }],
                     Spread: [s.Spread, [Validators.required]],

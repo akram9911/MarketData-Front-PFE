@@ -58,4 +58,14 @@ export class PricingConfigurationService extends ApiService<Configuration> {
   public Delete(id: number): Observable<Configuration> {
     return super.delete(Routes.api_configuration_prefix + id);
   }
+
+  public PostComplex(model): Observable<any> {
+    return this.post(Routes.api_configuration_prefix + "Complex", model);
+  }
+  public PutComplex(model, pricingConfigurationId): Observable<any> {
+    return this.put(
+      Routes.api_configuration_prefix + `Complex/${pricingConfigurationId}`,
+      model
+    );
+  }
 }

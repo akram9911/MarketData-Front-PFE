@@ -47,7 +47,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
 
   initForm(): void {
     this.updateForm = this.fb.group({
-      DiscountCurve: this.fb.array([]),
+      DiscountingResults: this.fb.array([]),
     });
 
     if (this.data.element !== null) {
@@ -58,18 +58,18 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   }
 
   get DiscountCurve(): FormArray {
-    return this.updateForm.get("DiscountCurve") as FormArray;
+    return this.updateForm.get("DiscountingResults") as FormArray;
   }
 
   AddDiscountItem(element) {
     this.DiscountCurve.push(
       this.fb.group({
         Currency: [element?.Currency],
-        CurveResultID: [element?.CurveResultID],
-        Spreads:
-          element?.Spreads.length > 0
+        DiscountingCurveID: [element?.DiscountingCurveID],
+        FxForwardSpreads:
+          element?.FxForwardSpreads.length > 0
             ? this.fb.array(
-                element?.Spreads.map((s) => {
+                element?.FxForwardSpreads.map((s) => {
                   return this.fb.group({
                     Tenor: [{ value: s.Tenor, disabled: true }],
                     Spread: [s.Spread, [Validators.required]],
@@ -87,7 +87,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
 
   loadSpreads(curveResultId, configItemId, manualLoad = false): void {
     const spreadsArray = this.updateForm.get(
-      `DiscountCurve.${configItemId}.Spreads`
+      `DiscountingResults.${configItemId}.FxForwardSpreads`
     ) as FormArray;
     if (manualLoad || spreadsArray.length > 0) {
       spreadsArray.clear();
@@ -104,29 +104,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
     }
   }
 
-  get Spreads() {
-    return this.updateForm.controls.Spreads as FormArray;
-  }
-
-  deleteSpread(i) {
-    if (this.Spreads.controls[i].value.ID !== null) {
-      this.fxForwardSpreadService
-        .Delete(this.Spreads.controls[i].value.ID)
-        .subscribe(
-          (res) => {
-            //
-            this.Spreads.removeAt(i);
-          },
-          (err) => {
-            this.errors = err;
-          }
-        );
-    } else {
-      this.Spreads.removeAt(i);
-    }
-  }
-
-  changeCurveType(curveTypeId): void {
+  /* changeCurveType(curveTypeId): void {
     if (this.Spreads.value.filter((s) => s.ID !== null).length > 0) {
       this.snackbar
         .open(
@@ -148,9 +126,9 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
       this.updateForm.controls.Spreads = this.fb.array([]);
       this.fillSpreads(curveTypeId);
     }
-  }
+  } */
 
-  fillSpreads(curveTypeId): void {
+  /* fillSpreads(curveTypeId): void {
     const { CurrencyOne, CurveType } = this.curveTypes.find(
       (x) => x.ID === curveTypeId
     );
@@ -170,7 +148,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
         );
       });
     }
-  }
+  } */
 
   fillLists(): void {
     this.curveResultService.GetAll().subscribe(
@@ -187,51 +165,6 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
       status: DialogResponseStatus.Success,
       data: this.updateForm.getRawValue(),
     });
-  }
-
-  submit(): void {
-    let obs: Observable<FxForwardCurveResult>;
-    if (this.data.update) {
-      obs = this.fxforwardCurveTypeService.Update(
-        this.data.element.ID,
-        this.updateForm.value
-      );
-    } else {
-      obs = this.fxforwardCurveTypeService.Add(this.updateForm.value);
-    }
-
-    obs.subscribe(
-      (res) => {
-        const FxForwardCurveTypeID = this.data.element?.ID || res.ID;
-        let spreadObs: Observable<FxForwardSpread>[] = [];
-        this.Spreads.getRawValue().map((spread) => {
-          console.log(spread);
-          spreadObs.push(
-            spread.ID === null
-              ? this.fxForwardSpreadService.Add({
-                  ...spread,
-                  FxForwardCurveTypeID,
-                })
-              : this.fxForwardSpreadService.Update(spread.ID, {
-                  ...spread,
-                  FxForwardCurveTypeID,
-                })
-          );
-        });
-        forkJoin(spreadObs).subscribe(
-          (res) => {
-            this.dialogRef.close({ status: DialogResponseStatus.Success });
-          },
-          (err) => {
-            this.errors = err;
-          }
-        );
-      },
-      (err) => {
-        this.errors = err;
-        //this.matchErrorsWithFormControls();
-      }
-    );
   }
 
   onNoClick(): void {

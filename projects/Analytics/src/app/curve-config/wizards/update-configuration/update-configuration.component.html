@@ -2,7 +2,7 @@
 <div class="container-fluid" mat-dialog-content>
   <div class="row">
     <div class="col">
-      <form [formGroup]="updateForm">
+      <form [formGroup]="updateForm" (ngSubmit)="wizardSubmit()">
         <mat-tab-group>
           <mat-tab
             label="Configuration info"
@@ -51,14 +51,6 @@
                 </div>
               </div>
               <div class="spacer"></div>
-              <mat-action-row>
-                <button mat-button (click)="dialogRef.close()" type="button">
-                  Cancel
-                </button>
-                <button mat-raised-button type="button" color="primary">
-                  Next
-                </button>
-              </mat-action-row>
             </div>
           </mat-tab>
           <mat-tab
@@ -120,6 +112,7 @@
                           class="float-right"
                           style="margin-left: 5px"
                           (click)="deleteFolder($event, i)"
+                          type="button"
                         >
                           <mat-icon>delete</mat-icon>
                         </button>
@@ -148,6 +141,7 @@
                                   <td>
                                     <button
                                       mat-icon-button
+                                      type="button"
                                       (click)="
                                         OpenInstrumentConfiguration(
                                           instrumentConfig.value,
@@ -188,12 +182,6 @@
                 </div>
               </div>
               <div class="spacer"></div>
-              <mat-action-row>
-                <button mat-button type="button">Previous</button>
-                <button mat-raised-button type="button" color="primary">
-                  Next
-                </button>
-              </mat-action-row>
             </div>
           </mat-tab>
           <mat-tab
@@ -245,6 +233,7 @@
                         <td>
                           <button
                             mat-icon-button
+                            type="button"
                             (click)="
                               OpenInstrumentConfiguration(
                                 dealConfiguration.value,
@@ -260,6 +249,7 @@
                           <button
                             mat-icon-button
                             color="warn"
+                            type="button"
                             (click)="deleteDealsConfiguration(i)"
                           >
                             <mat-icon>delete</mat-icon>
@@ -276,15 +266,15 @@
                 </div>
               </div>
               <div class="spacer"></div>
-              <mat-action-row>
-                <button mat-button type="button">Previous</button>
-                <button mat-raised-button type="button" color="primary">
-                  Save
-                </button>
-              </mat-action-row>
             </div>
           </mat-tab>
         </mat-tab-group>
+        <mat-action-row>
+          <button mat-button (click)="dialogRef.close()" type="button">
+            Cancel
+          </button>
+          <button mat-raised-button type="submit" color="primary">Save</button>
+        </mat-action-row>
       </form>
     </div>
   </div>

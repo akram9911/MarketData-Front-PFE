@@ -11,7 +11,7 @@
     [formGroup]="updateForm"
   >
     <mat-tab-group>
-      <mat-tab label="Discounting Curve" formArrayName="DiscountCurve">
+      <mat-tab label="Discounting Curve" formArrayName="DiscountingResults">
         <div class="container-fluid">
           <div class="row" style="margin-top: 20px; margin-bottom: 10px">
             <div class="col">
@@ -49,7 +49,7 @@
                 <mat-form-field color="primary" appearance="outline">
                   <mat-label>Curve Result</mat-label>
                   <mat-select
-                    formControlName="CurveResultID"
+                    formControlName="DiscountingCurveID"
                     (selectionChange)="loadSpreads($event.value, idx)"
                   >
                     <mat-option [value]="null">None</mat-option>
@@ -85,7 +85,11 @@
                   color="primary"
                   style="margin: 0.25rem 0; height: 60%"
                   (click)="
-                    loadSpreads(item.controls['CurveResultID'].value, idx , true)
+                    loadSpreads(
+                      item.controls['DiscountingCurveID'].value,
+                      idx,
+                      true
+                    )
                   "
                 >
                   <mat-icon>legend_toggle</mat-icon>
@@ -95,8 +99,10 @@
             <div class="row">
               <div class="col">
                 <mat-accordion
-                  *ngIf="item.controls['Spreads']['controls'].length > 0"
-                  formArrayName="Spreads"
+                  *ngIf="
+                    item.controls['FxForwardSpreads']['controls'].length > 0
+                  "
+                  formArrayName="FxForwardSpreads"
                 >
                   <mat-expansion-panel>
                     <mat-expansion-panel-header
@@ -108,7 +114,8 @@
                     <div
                       class="row"
                       *ngFor="
-                        let spread of item.controls['Spreads'].controls;
+                        let spread of item.controls['FxForwardSpreads']
+                          .controls;
                         let spreadIdx = index
                       "
                       [formGroupName]="spreadIdx"

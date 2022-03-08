@@ -1,5 +1,11 @@
 import { COMMA, ENTER } from "@angular/cdk/keycodes";
-import { Component, ElementRef, Inject, OnInit, ViewChild } from "@angular/core";
+import {
+  Component,
+  ElementRef,
+  Inject,
+  OnInit,
+  ViewChild,
+} from "@angular/core";
 import { FormArray, FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { MatAutocompleteSelectedEvent } from "@angular/material/autocomplete";
 import { MatChipInputEvent } from "@angular/material/chips";
@@ -73,15 +79,16 @@ export class UpdateBondCurveComponent implements OnInit {
 
   initForm(): void {
     this.updateForm = this.fb.group({
-      DiscountCurve: this.fb.array([]),
-      ProjectionCurve: this.fb.array([]),
-      SpecificBonds: [this.data.element?.SpecificBonds],
+      DiscountingResults: this.fb.array([]),
+      ProjectionResults: this.fb.array([]),
     });
 
-    if (this.data.element?.ProjectionCurve.length > 0) {
-      this.addFixings(this.data.element.ProjectionCurve);
+    this.selectedIsins = this.data.element?.SpecificIsins.map((x) => x.Isin) || []
+
+    if (this.data.element?.ProjectionResults.length > 0) {
+      this.addFixings(this.data.element.ProjectionResults);
     }
-    this.data.element?.DiscountCurve.map((d) => {
+    this.data.element?.DiscountingResults.map((d) => {
       this.AddDiscountItem(d);
     });
     //TODO : Add specific isins for autocompelete
@@ -95,18 +102,18 @@ export class UpdateBondCurveComponent implements OnInit {
   }
 
   get DiscountCurve() {
-    return this.updateForm.get("DiscountCurve") as FormArray;
+    return this.updateForm.get("DiscountingResults") as FormArray;
   }
   get ProjectionCurve() {
-    return this.updateForm.get("ProjectionCurve") as FormArray;
+    return this.updateForm.get("ProjectionResults") as FormArray;
   }
 
   AddDiscountItem(element) {
-    (this.updateForm.get("DiscountCurve") as FormArray).push(
+    (this.updateForm.get("DiscountingResults") as FormArray).push(
       this.fb.group({
         Currency: [element?.Currency],
         Issuer: [element?.Issuer],
-        CurveResultId: [element?.CurveResultId],
+        DiscountingCurveID: [element?.DiscountingCurveID],
       })
     );
   }
@@ -142,10 +149,10 @@ export class UpdateBondCurveComponent implements OnInit {
   }
 
   chargeFixings(): void {
-    this.updateForm.setControl("ProjectionCurve", this.fb.array([]));
+    this.ProjectionCurve.clear();
     this.fixingsLoading = true;
     if (this.data.element != null) {
-      this.data.element?.ProjectionCurve.map((x) => {
+      this.data.element?.ProjectionResults.map((x) => {
         this.AddFixing(x);
       });
       this.fixingsLoading = false;
@@ -195,7 +202,7 @@ export class UpdateBondCurveComponent implements OnInit {
       this.fb.group({
         ID: item.ID || null,
         Fixing: { value: item.Fixing || null, disabled: true },
-        CurveResultID: item.CurveResultID || null,
+        ProjectionCurveID: item.ProjectionCurveID || null,
       })
     );
   }
@@ -203,11 +210,11 @@ export class UpdateBondCurveComponent implements OnInit {
   addFixings(fixings): void {
     if (fixings.length > 0) {
       fixings.map((fixing) => {
-        (this.updateForm.get("ProjectionCurve") as FormArray).push(
+        this.ProjectionCurve.push(
           this.fb.group({
             ID: fixing.ID,
             Fixing: { value: fixing.Fixing, disabled: true },
-            CurveResultID: [fixing.CurveResultID],
+            ProjectionCurveID: [fixing.ProjectionCurveID],
           })
         );
       });
@@ -217,7 +224,12 @@ export class UpdateBondCurveComponent implements OnInit {
   submitToWizard(): void {
     this.dialogRef.close({
       status: DialogResponseStatus.Success,
-      data: this.updateForm.getRawValue(),
+      data: {
+        ...this.updateForm.getRawValue(),
+        SpecificIsins: this.selectedIsins.map((x) => {
+          return { Isin: x };
+        }),
+      },
     });
   }
 
@@ -234,9 +246,9 @@ export class UpdateBondCurveComponent implements OnInit {
   }
 
   // Autocomplete filtering method
-  selectedIsins = []
+  selectedIsins = [];
   separatorKeysCodes: number[] = [ENTER, COMMA];
-  @ViewChild('IsinInput') isinInput: ElementRef<HTMLInputElement>;
+  @ViewChild("IsinInput") isinInput: ElementRef<HTMLInputElement>;
 
   private _filterIsins(value: any): any[] {
     if (typeof value == "string") {
@@ -250,7 +262,7 @@ export class UpdateBondCurveComponent implements OnInit {
   }
   selected(event: MatAutocompleteSelectedEvent): void {
     this.selectedIsins.push(event.option.viewValue);
-    this.isinInput.nativeElement.value = '';
+    this.isinInput.nativeElement.value = "";
     this.searchIsinControl.setValue(null);
   }
   resetIsins() {
@@ -264,12 +276,11 @@ export class UpdateBondCurveComponent implements OnInit {
     }
   }
   add(event: MatChipInputEvent): void {
-    const value = (event.value || '').trim();
+    const value = (event.value || "").trim();
     // Add our fruit
     if (value) {
       this.selectedIsins.push(value);
     }
     this.searchIsinControl.setValue(null);
   }
-
 }
