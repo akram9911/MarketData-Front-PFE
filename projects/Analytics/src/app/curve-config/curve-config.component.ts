@@ -44,10 +44,10 @@ export class CurveConfigComponent implements OnInit {
     );
   }
 
-  AddConfiguration() {
+  AddConfiguration(element=  null , update = false) {
     this.dialog
       .open(UpdateConfigurationComponent, {
-        data: {},
+        data: {element, update},
         width: "95%",
         height: "95%",
       })
@@ -57,9 +57,5 @@ export class CurveConfigComponent implements OnInit {
       });
   }
 
-  InstrumentConfiguration(): void {
-    this.dialog.open(InstrumentConfigurationComponent, {
-      width: "80%",
-    });
-  }
+
 }

@@ -51,7 +51,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
     });
 
     if (this.data.element !== null) {
-      this.data.element.DiscountCurve.map((x) => {
+      this.data.element.DiscountingResults.map((x) => {
         this.AddDiscountItem(x);
       });
     }

@@ -63,38 +63,23 @@ export class UpdateConfigurationComponent implements OnInit {
 
   initForm(): void {
     this.updateForm = this.fb.group({
+      ID: this.data?.element,
       General: this.fb.group({
-        Name: "",
-        DeskID: "",
-        IsDefault: false,
-      }),
-      FoldersGroup: this.fb.group({
-        Folders: this.fb.array([]),
+        Name: this.data?.element?.Name || "",
+        DeskID: this.data?.element?.DeskID || "",
+        IsDefault: this.data?.element?.IsDefault || false,
       }),
       GlobalConfigurations: this.fb.array([]),
       SpecificConfigurations: this.fb.array([]),
-      DealsGroup: this.fb.group({
-        Deals: this.fb.array([]),
-      }),
     });
+
+    if (this.data.update) {
+      this.loadGlobalConfigurations(this.data?.element.GlobalConfigurations);
+    }
   }
 
   get GlobalConfigurations(): FormArray {
     return this.updateForm.get("GlobalConfigurations") as FormArray;
-  }
-
-  get Folders() {
-    return (this.updateForm.get("FoldersGroup") as FormGroup).controls[
-      "Folders"
-    ] as FormArray;
-  }
-  get Deals() {
-    return (this.updateForm.get("DealsGroup") as FormGroup).controls[
-      "Deals"
-    ] as FormArray;
-  }
-  get Instruments() {
-    return this.updateForm.get("InstrumentsGroup") as FormGroup;
   }
 
   initInstrumentsGroup() {
@@ -114,7 +99,7 @@ export class UpdateConfigurationComponent implements OnInit {
     ) as FormArray;
   }
 
-  getInstrumentResultsValue(
+  /* getInstrumentResultsValue(
     indexes,
     configurationType: InstrumentConfigurationType
   ) {
@@ -131,9 +116,9 @@ export class UpdateConfigurationComponent implements OnInit {
           `InstrumentsGroup.${indexes.instrumentIdx}.InstrumentCurveResult`
         ).value;
     }
-  }
+  } */
 
-  setInstrumentResultsValue(
+  /* setInstrumentResultsValue(
     indexes,
     results,
     configurationType: InstrumentConfigurationType
@@ -163,7 +148,7 @@ export class UpdateConfigurationComponent implements OnInit {
         );
       });
     }
-  }
+  } */
 
   AddFolder(folders: any[]): void {
     if (!this.selectedFolders.includes(folders.map((x) => x.Name))) {
@@ -218,15 +203,13 @@ export class UpdateConfigurationComponent implements OnInit {
       .afterClosed()
       .subscribe((res) => {
         if (res) {
-          const folders = this.Folders.value[i].Folders.map(
-            (x) => x.selectedFolder
-          );
+          const folders = this.GlobalConfigurations.at(i).value.Folders;
           this.selectedFolders = this.selectedFolders.filter(
             (f) => !folders.map((x) => x.Name).includes(f)
           );
           this.addFolderDisabled =
             this.selectedFolders.length === this.folders.length;
-          this.Folders.removeAt(i);
+          this.GlobalConfigurations.removeAt(i);
         }
       });
   }
@@ -260,6 +243,7 @@ export class UpdateConfigurationComponent implements OnInit {
           allFolders: this.folders,
         },
         width: "30%",
+        disableClose : true
       })
       .afterClosed()
       .subscribe((res) => {
@@ -278,18 +262,14 @@ export class UpdateConfigurationComponent implements OnInit {
       })
       .afterClosed()
       .subscribe((res) => {
-        this.Deals.push(
+        /*  this.Deals.push(
           this.fb.group({
             Instrument: [res.instrument],
             Deals: [res.deals],
             InstrumentCurveResult: [],
           })
-        );
+        ); */
       });
-  }
-
-  deleteDealsConfiguration(idx): void {
-    this.Deals.removeAt(idx);
   }
 
   attachResultToInstrumentDialog(instrumentResult, indexes, configurationType) {
@@ -354,51 +334,105 @@ export class UpdateConfigurationComponent implements OnInit {
     }
   }
 
+  loadGlobalConfigurations(globalConfigurations: any[]) {
+    if (globalConfigurations) {
+      const collapsedFolders = globalConfigurations.map((x) => {
+        return {
+          ...x,
+          group: x.Folders.map((f) => f.ID).toString(),
+        };
+      });
+      const folderGroups = collapsedFolders.reduce((prev, curr) => {
+        (prev[curr.group] = prev[curr.group] || []).push(curr);
+        return prev;
+      }, []);
+
+      Object.keys(folderGroups).map((key) => {
+        //remove folders from selection
+        this.selectedFolders = this.selectedFolders.concat(
+          folderGroups[key][0].Folders.map((x) => x?.Name)
+        );
+        //add global config form group
+        this.GlobalConfigurations.push(
+          this.fb.group({
+            Folders: [folderGroups[key][0].Folders],
+            InstrumentConfigurations: this.fb.array(
+              folderGroups[key].map((item) => {
+                return this.fb.group({
+                  Instrument: item.Instrument,
+                  InstrumentCurveResult:
+                    item.Instrument === "BondDeal"
+                      ? item.BondCurveResult
+                      : item.Instrument === "SwapDeal"
+                      ? item.SwapCurveResult
+                      : item.FxForwardCurveResult,
+                });
+              })
+            ),
+          })
+        );
+      });
+
+      console.log(this.updateForm.getRawValue());
+    }
+  }
+
   wizardSubmit() {
-    this.pricingConfigurationService
-      .PostComplex(this.getValueFromForm())
-      .subscribe(
-        (res) => {
-          this.dialogRef.close({ status: DialogResponseStatus.Success });
-        },
-        (err) => {
-          console.log(err);
-        }
-      );
+    if (this.data.update) {
+      this.pricingConfigurationService
+        .PutComplex(this.getValueFromForm(), this.data.element.ID)
+        .subscribe(
+          (res) => {
+            this.dialogRef.close({ status: DialogResponseStatus.Success });
+          },
+          (err) => {
+            console.log(err);
+          }
+        );
+    } else {
+      this.pricingConfigurationService
+        .PostComplex(this.getValueFromForm())
+        .subscribe(
+          (res) => {
+            this.dialogRef.close({ status: DialogResponseStatus.Success });
+          },
+          (err) => {
+            console.log(err);
+          }
+        );
+    }
   }
 
   getValueFromForm() {
     const formRawValue = this.updateForm.getRawValue();
+    const globalConfigurations = [];
+    formRawValue.GlobalConfigurations.map((folderGroup) => {
+      folderGroup.InstrumentConfigurations.map((instrumentConfig) => {
+        if (instrumentConfig.InstrumentCurveResult != null) {
+          globalConfigurations.push({
+            Folders: folderGroup.Folders,
+            Instrument: instrumentConfig.Instrument,
+            BondCurveResult:
+              instrumentConfig.Instrument === "BondDeal"
+                ? instrumentConfig.InstrumentCurveResult
+                : null,
+            SwapCurveResult:
+              instrumentConfig.Instrument === "SwapDeal"
+                ? instrumentConfig.InstrumentCurveResult
+                : null,
+            FxForwardCurveResult:
+              instrumentConfig.Instrument === "FxForwardDeal"
+                ? instrumentConfig.InstrumentCurveResult
+                : null,
+          });
+        }
+      });
+    });
     return {
       Name: formRawValue.General.Name,
       IsDefault: formRawValue.General.IsDefault,
       DeskID: formRawValue.General.DeskID,
-      GlobalConfigurations: formRawValue.GlobalConfigurations.map(
-        (folderGroup) => {
-          return folderGroup.InstrumentConfigurations.map(
-            (instrumentConfig) => {
-              if (instrumentConfig.InstrumentCurveResult != null) {
-                return {
-                  Folders: folderGroup.Folders,
-                  Instrument: instrumentConfig.Instrument,
-                  BondCurveResult:
-                    instrumentConfig.Instrument === "BondDeal"
-                      ? instrumentConfig.InstrumentCurveResult
-                      : null,
-                  SwapCurveResult:
-                    instrumentConfig.Instrument === "SwapDeal"
-                      ? instrumentConfig.InstrumentCurveResult
-                      : null,
-                  FxForwardCurveResult:
-                    instrumentConfig.Instrument === "FxForwardDeal"
-                      ? instrumentConfig.InstrumentCurveResult
-                      : null,
-                };
-              }
-            }
-          );
-        }
-      ),
+      GlobalConfigurations: globalConfigurations,
     };
   }
 }

@@ -79,6 +79,8 @@ export class UpdateSwapCurveComponent implements OnInit {
       });
       this.fixingsLoading = false;
       this.fixingSelection = true;
+
+      console.log(this.updateForm)
     } else {
       this.chargeFixings();
     }
