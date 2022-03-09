@@ -31,6 +31,7 @@ import { EnvService } from "./core/services/settings/env.service";
 import { NgApexchartsModule } from "ng-apexcharts";
 import { CoreModule } from "./core/core.module";
 import { MAT_SNACK_BAR_DATA } from "@angular/material/snack-bar";
+import { BusinessWorkspaceModule } from "./modules/cdgk/business-workspace/business-workspace.module";
 
 @NgModule({
   declarations: [AppComponent, PswCRUDComponent],
@@ -57,6 +58,9 @@ import { MAT_SNACK_BAR_DATA } from "@angular/material/snack-bar";
     DocumentationSharedModule,
     DataSharedModule,
     AnalyticsSharedModule,
+
+    //CDGK Modules
+    BusinessWorkspaceModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [

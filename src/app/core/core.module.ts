@@ -108,6 +108,5 @@ import { ConfirmationDialogComponent } from './ui/components/confirmation-dialog
   ],
   providers: [SidebarStateService],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  entryComponents: [PdfDialogComponent, ErrorDialogComponent],
 })
 export class CoreModule {}

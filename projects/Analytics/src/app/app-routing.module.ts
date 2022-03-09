@@ -23,6 +23,7 @@ import { BondCurveTypeComponent } from "./curve-config/components/bond-curve-typ
 import { CurveTenorConfigComponent } from "./curve-config/components/curve-tenor-config/curve-tenor-config.component";
 import { FxforwardCurveTypeComponent } from "./curve-config/components/fxforward-curve-type/fxforward-curve-type.component";
 import { CommonComponent } from "./curve-config/components/common/common.component";
+import { GlobalMarketSidebarComponent } from "src/app/modules/cdgk/business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
 
 const routes: Routes = [
   {
@@ -116,7 +117,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -146,7 +147,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],

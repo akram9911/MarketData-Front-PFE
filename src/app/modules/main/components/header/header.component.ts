@@ -37,24 +37,16 @@ export class HeaderComponent implements OnInit {
       active: false,
     },
     {
-      routerLink: "/analytics/home",
-      name: "Analytics",
-      icon: "fas fa-cog",
+      routerLink: "/business-workspace",
+      name: "Business Workspace",
+      icon: "fas fa-briefcase",
       childrenRoutes: [
         {
-          routerLink: ["/apps"],
+          routerLink: ["/ref-data"],
         },
       ],
       projects: ["quanthub"],
-      active: false,
-    },
-    {
-      routerLink: "/solutions/home",
-      name: "Solutions",
-      icon: "fas fa-chart-line",
-      childrenRoutes: [],
-      projects: ["dealcheck"],
-      active: false,
+      active: true,
     },
     {
       routerLink: "/documentation",

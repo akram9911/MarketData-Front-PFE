@@ -26,6 +26,7 @@ import { AnalyticsSharedModule } from "projects/Analytics/src/app/app.module";
 import { AuthGuard } from "./auth/_helpers/auth.guard";
 import { ClaimGuard } from "./auth/_helpers/claim.guard";
 import { NotFoundComponent } from "./core/errors/pages/not-found/not-found.component";
+import { BusinessWorkspaceModule } from "./modules/cdgk/business-workspace/business-workspace.module";
 
 const routes: Routes = [
   {
@@ -211,6 +212,13 @@ const routes: Routes = [
     outlet: "sidebar",
   },
   {
+    path: "business-workspace",
+    loadChildren: () =>
+      import("./modules/cdgk/business-workspace/business-workspace.module").then(
+        (m) => m.BusinessWorkspaceModule.forRoot()
+      ),
+  },
+  {
     path: "**",
     component: NotFoundComponent,
   },
@@ -229,6 +237,8 @@ const routes: Routes = [
     SecuritySharedModule.forRoot(),
     DocumentationSharedModule.forRoot(),
     AnalyticsSharedModule.forRoot(),
+    //CDGK business components
+    BusinessWorkspaceModule
   ],
   exports: [RouterModule],
 })
