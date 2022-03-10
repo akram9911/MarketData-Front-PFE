@@ -133,6 +133,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.PRICING_PROJECT_NAME,
           areas: ["config"],
+          children: [],
         },
         {
           name: "Configuration",
@@ -143,6 +144,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.PRICING_PROJECT_NAME,
           areas: ["config"],
+          children: [],
         },
       ],
       active: false,

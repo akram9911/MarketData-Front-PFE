@@ -1,5 +1,11 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormArray, FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import {
+  FormArray,
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { BondService } from "projects/ReferentialData/src/app/bonds/services/bond.service";
 import { IssuerService } from "projects/ReferentialData/src/app/entities/services/entity.service";
@@ -37,12 +43,16 @@ export class UpdateComponent implements OnInit {
 
   initForm() {
     this.updateForm = this.fb.group({
-      Isin: [this.data?.element?.Isin],
+      Isin: [{value : this.data?.element?.Isin , disabled : this.data.update}],
       Name: [{ value: this.data?.element?.Name, disabled: true }],
       Issuer: [{ value: this.data?.element?.Issuer, disabled: true }],
       BondSpreadHistoriesDto: this.fb.array([]),
     });
     this.loadSpreadHistory();
+
+    this.searchIsinControl.patchValue(this.data?.element?.Isin);
+
+    this.searchIsinControl.disable(this.data.update)
 
     this.searchIsinControl.valueChanges.subscribe((v) => {
       this.bondService.AutoCompleteISIN(v).subscribe((res) => {
@@ -69,9 +79,9 @@ export class UpdateComponent implements OnInit {
   AddSpreadHistory(element = null) {
     this.BondSpreadHistories.push(
       this.fb.group({
-        Spread: element?.Spread,
-        ValueDate: element?.ValueDate,
-        ID: element?.ID,
+        Spread: [element?.Spread, [Validators.required]],
+        ValueDate: [element?.ValueDate, [Validators.required]],
+        ID: element?.ID || 0,
       })
     );
   }
@@ -93,7 +103,7 @@ export class UpdateComponent implements OnInit {
       this.updateForm.patchValue({
         Name: res.Name,
         Issuer: this.issuers.find((x) => x.ID === res.IssuerID)?.ShortName,
-        Isin : e.option.viewValue
+        Isin: e.option.viewValue,
       });
     });
   }
@@ -114,7 +124,10 @@ export class UpdateComponent implements OnInit {
         );
     } else {
       this.bondSpreadSettingService
-        .Add(this.updateForm.getRawValue())
+        .Add({
+          ...this.updateForm.getRawValue(),
+          Id: 0,
+        })
         .subscribe(
           (res) => {
             this.dialogRef.close({

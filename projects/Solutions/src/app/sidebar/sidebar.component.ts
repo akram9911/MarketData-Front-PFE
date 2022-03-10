@@ -30,6 +30,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: null,
           areas: null,
+          children: [],
         },
         {
           name: "Portfolio simulation",
@@ -40,6 +41,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: null,
           areas: null,
+          children: [],
         },
         {
           name: "Deal Checker",
@@ -50,6 +52,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.DEALCHECKER_PROJECT_NAME,
           areas: null,
+          children: [],
         },
       ],
       active: true,
@@ -72,6 +75,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: null,
           areas: null,
+          children: [],
         },
         {
           name: "Simulator",
@@ -82,6 +86,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: null,
           areas: null,
+          children: [],
         },
       ],
       active: true,
@@ -105,6 +110,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: null,
           areas: null,
+          children: [],
         },
         {
           name: "Balance",
@@ -115,6 +121,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: null,
           areas: null,
+          children: [],
         },
       ],
       active: true,

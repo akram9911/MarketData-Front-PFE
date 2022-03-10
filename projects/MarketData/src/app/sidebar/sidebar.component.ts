@@ -72,6 +72,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Swap Curves",
@@ -82,6 +83,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Currency Basis Curves",
@@ -92,6 +94,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Moroccan Curve",
@@ -102,6 +105,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Fixings",
@@ -112,6 +116,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
+          children: [],
         },
       ],
       active: false,
@@ -134,6 +139,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Indices",
@@ -144,6 +150,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
+          children: [],
         },
       ],
       active: false,
@@ -166,6 +173,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "BAM MAD Fixings",
@@ -176,6 +184,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Forwards",
@@ -186,6 +195,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
+          children: [],
         },
       ],
       active: false,

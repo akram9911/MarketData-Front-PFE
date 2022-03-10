@@ -72,10 +72,20 @@ export class BondSpreadSettingComponent extends PswCRUDComponent {
   }
 
   Update(element = null, update = false) {
-    this.dialog.open(UpdateComponent, {
-      data: { element, update },
-      width: "60%",
-    });
+    super.Dialog(
+      { element, update },
+      UpdateComponent,
+      (res: DialogResponse) => {
+        if (res.status == DialogResponseStatus.Success) {
+          this.pagination(null);
+          this.snackBarNotification.open(
+            "Element has been deleted successfully ! ",
+            "Ok",
+            { duration: 1000 }
+          );
+        }
+      },"60%","80%",true
+    );
   }
 
   Delete(element) {

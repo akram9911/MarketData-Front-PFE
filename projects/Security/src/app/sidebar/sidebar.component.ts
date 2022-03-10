@@ -63,6 +63,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           project: CONSTS.SECURITY_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Areas",
@@ -73,6 +74,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           project: CONSTS.SECURITY_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Operations",
@@ -83,6 +85,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           project: CONSTS.SECURITY_PROJECT_NAME,
           areas: null,
+          children: [],
         },
       ],
       active: true,

@@ -116,7 +116,7 @@ export class PswCRUDComponent
       }
       this.ShowNotification(res.message);
     }
-  }
+  };
 
   SEARCH_CONTRAINT;
 

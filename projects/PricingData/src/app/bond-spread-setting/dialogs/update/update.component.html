@@ -4,7 +4,7 @@
   <div class="alert alert-danger" *ngIf="errors">
     {{ errors | json }}
   </div>
-  <form class="mat-dialog-content" (submit)="submit()" [formGroup]="updateForm">
+  <form (submit)="submit()" [formGroup]="updateForm">
     <div class="row">
       <div class="col">
         <mat-form-field color="primar" appearance="outline">

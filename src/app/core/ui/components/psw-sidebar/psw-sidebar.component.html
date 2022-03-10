@@ -5,6 +5,51 @@
   <button mat-button disabled class="back-title">{{ title }}</button>
 </div>
 
+<mat-tree [dataSource]="treeData" [treeControl]="treeControl" class="nav-tree">
+  <!-- This is the tree node template for leaf nodes -->
+  <mat-tree-node
+    *matTreeNodeDef="let node"
+    matTreeNodePadding
+    [routerLink]="
+      node.node.children.length == 0
+        ? ['', { outlets: { primary: node.node.route } }]
+        : null
+    "
+    [routerLinkActive]="node.node.children.length == 0 ? ['active'] : ''"
+    [routerLinkActiveOptions]="{ exact: true }"
+    class="nav-node"
+  >
+    <!-- use a disabled button to provide padding for tree leaf -->
+    <button mat-icon-button disabled></button>
+    {{ node.name }}
+  </mat-tree-node>
+  <!-- This is the tree node template for expandable nodes -->
+  <mat-tree-node
+    *matTreeNodeDef="let node; when: hasChild"
+    matTreeNodePadding
+    [routerLink]="
+      node.node.children.length == 0
+        ? ['', { outlets: { primary: node.node.route } }]
+        : null
+    "
+    [routerLinkActive]="node.node.children.length == 0 ? ['active'] : ''"
+    [routerLinkActiveOptions]="{ exact: true }"
+    class="nav-node"
+  >
+    <button
+      mat-icon-button
+      matTreeNodeToggle
+      [attr.aria-label]="'Toggle ' + node.name"
+    >
+      <mat-icon class="mat-icon-rtl-mirror">
+        {{ treeControl.isExpanded(node) ? "expand_more" : "chevron_right" }}
+      </mat-icon>
+    </button>
+    {{ node.name }}
+  </mat-tree-node>
+</mat-tree>
+
+<!--
 <mat-accordion>
   <mat-expansion-panel
     *ngFor="let node of dataSource"
@@ -47,3 +92,4 @@
     </mat-nav-list>
   </mat-expansion-panel>
 </mat-accordion>
+ -->

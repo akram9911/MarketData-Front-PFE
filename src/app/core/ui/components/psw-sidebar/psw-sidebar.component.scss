@@ -18,6 +18,12 @@ mat-expansion-panel:disabled {
   font-size: 13px;
   font-weight: 400;
   font-family: Roboto, "Helvetica Neue", sans-serif;
+  cursor: pointer;
+}
+
+
+.nav-tree {
+  background-color: #333F48;
 }
 
 .nav-node-title {

@@ -209,7 +209,8 @@ export class SidebarComponent implements OnInit {
       ext: false,
       project: CONSTS.QUANTHUB_PROJECT_NAME,
       areas: null,
-    },{
+    },
+    {
       name: "Configuration",
       route: "",
       icon: "settings",
@@ -236,7 +237,6 @@ export class SidebarComponent implements OnInit {
           project: CONSTS.QUANTHUB_PROJECT_NAME,
           areas: null,
         },
-
       ],
       active: true,
       sidebar: this.sidebar,
