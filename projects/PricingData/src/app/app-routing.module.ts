@@ -19,6 +19,7 @@ import { CONSTS } from "src/environments/environment.consts";
 import { TenorConfig } from "./tenor-config/models/tenorconfig.model";
 import { ZeroCouponComponent } from "./zero-coupon/zero-coupon.component";
 import { BamCurveExtendedComponent } from "./bam-curve-extended/bam-curve-extended.component";
+import { BondSpreadSettingComponent } from "./bond-spread-setting/bond-spread-setting.component";
 
 const routes: Routes = [
   {
@@ -77,6 +78,27 @@ const routes: Routes = [
       {
         path: "",
         component: FxForwardComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+  },
+  {
+    path: "pricing-data/bond-spread",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: {
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: [],
+      envurl: environment.PRICING_URL,
+      entity: "",
+    },
+    children: [
+      {
+        path: "",
+        component: BondSpreadSettingComponent,
       },
       {
         path: "",

@@ -79,7 +79,8 @@ import { AddComponent as BCEAddComponent } from "./bam-curve-extended/dialogs/ad
 import { EditComponent as BCEEditComponent } from "./bam-curve-extended/dialogs/edit/edit.component";
 import { IssuerSpreadComponent } from './issuer-spread/issuer-spread.component';
 import { UpdateComponent } from './issuer-spread/dialogs/update/update.component';
-
+import { BondSpreadSettingComponent } from './bond-spread-setting/bond-spread-setting.component';
+import { UpdateComponent as BondSpreadSettingUpdateDialog } from './bond-spread-setting/dialogs/update/update.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -130,6 +131,8 @@ import { UpdateComponent } from './issuer-spread/dialogs/update/update.component
     BCEEditComponent,
     IssuerSpreadComponent,
     UpdateComponent,
+    BondSpreadSettingComponent,
+    BondSpreadSettingUpdateDialog
   ],
   imports: [
     BrowserModule,

@@ -15,6 +15,7 @@ export const api_bamCurves_prefix = "/BamCurves/";
 export const api_zeroCoupon_prefix = "/BamCurveZC/";
 export const api_bamCurveExtended_prefix = "/BamCurveExtended/";
 export const api_issuer_spread_prefix = "/IssuerSpreads/";
+export const api_bond_spread_setting_prefix = "/BondSpread/";
 export const api_issuer_prefix = "/Issuers/";
 export const api_jobs_prefix = "/Jobs/";
 export const api_job_history_prefix = "/JobHistories/";

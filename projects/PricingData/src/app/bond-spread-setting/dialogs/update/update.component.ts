@@ -1,0 +1,130 @@
+import { Component, Inject, OnInit } from "@angular/core";
+import { FormArray, FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { BondService } from "projects/ReferentialData/src/app/bonds/services/bond.service";
+import { IssuerService } from "projects/ReferentialData/src/app/entities/services/entity.service";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { BondSpreadSettingService } from "../../service/bond-spread-setting.service";
+
+@Component({
+  selector: "app-update",
+  templateUrl: "./update.component.html",
+  styleUrls: ["./update.component.scss"],
+})
+export class UpdateComponent implements OnInit {
+  updateForm: FormGroup;
+  errors;
+
+  //auto complete isin
+  searchIsinControl = new FormControl("");
+  isins: string[];
+
+  issuers = [];
+
+  constructor(
+    public dialogRef: MatDialogRef<UpdateComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private bondSpreadSettingService: BondSpreadSettingService,
+    private bondService: BondService,
+    private issuerService: IssuerService,
+    private fb: FormBuilder
+  ) {}
+
+  ngOnInit(): void {
+    this.initForm();
+    this.fillLists();
+  }
+
+  initForm() {
+    this.updateForm = this.fb.group({
+      Isin: [this.data?.element?.Isin],
+      Name: [{ value: this.data?.element?.Name, disabled: true }],
+      Issuer: [{ value: this.data?.element?.Issuer, disabled: true }],
+      BondSpreadHistoriesDto: this.fb.array([]),
+    });
+    this.loadSpreadHistory();
+
+    this.searchIsinControl.valueChanges.subscribe((v) => {
+      this.bondService.AutoCompleteISIN(v).subscribe((res) => {
+        this.isins = res;
+      });
+    });
+  }
+
+  fillLists() {
+    this.issuerService.GetAll().subscribe(
+      (res) => {
+        this.issuers = res;
+      },
+      (err) => {
+        this.issuers = [];
+      }
+    );
+  }
+
+  get BondSpreadHistories(): FormArray {
+    return this.updateForm.get("BondSpreadHistoriesDto") as FormArray;
+  }
+
+  AddSpreadHistory(element = null) {
+    this.BondSpreadHistories.push(
+      this.fb.group({
+        Spread: element?.Spread,
+        ValueDate: element?.ValueDate,
+        ID: element?.ID,
+      })
+    );
+  }
+
+  deleteSpreadHistory(idx) {
+    this.BondSpreadHistories.removeAt(idx);
+  }
+
+  loadSpreadHistory() {
+    if (this.data.element != null) {
+      this.data.element?.BondSpreadHistories.map((x) => {
+        this.AddSpreadHistory(x);
+      });
+    }
+  }
+
+  selectedIsin(e) {
+    this.bondService.GetByIsin(e.option.viewValue).subscribe((res) => {
+      this.updateForm.patchValue({
+        Name: res.Name,
+        Issuer: this.issuers.find((x) => x.ID === res.IssuerID)?.ShortName,
+        Isin : e.option.viewValue
+      });
+    });
+  }
+
+  submit() {
+    if (this.data.update) {
+      this.bondSpreadSettingService
+        .Update(this.updateForm.getRawValue(), this.data.element.ID)
+        .subscribe(
+          (res) => {
+            this.dialogRef.close({
+              status: DialogResponseStatus.Success,
+            });
+          },
+          (err) => {
+            this.errors = err;
+          }
+        );
+    } else {
+      this.bondSpreadSettingService
+        .Add(this.updateForm.getRawValue())
+        .subscribe(
+          (res) => {
+            this.dialogRef.close({
+              status: DialogResponseStatus.Success,
+            });
+          },
+          (err) => {
+            this.errors = err;
+          }
+        );
+    }
+  }
+}

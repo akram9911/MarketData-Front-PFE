@@ -109,6 +109,17 @@ export class SidebarComponent implements OnInit {
       areas: null,
     },
     {
+      name: "Bond Spread Settings",
+      route: "pricing-data/bond-spread",
+      icon: "attach_money",
+      children: [],
+      active: false,
+      sidebar: this.sidebar,
+      ext: false,
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: null,
+    },
+    {
       name: "Tenor",
       route: "",
       icon: "content_paste",
