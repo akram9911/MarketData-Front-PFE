@@ -43,7 +43,7 @@ export class UpdateComponent implements OnInit {
 
   initForm() {
     this.updateForm = this.fb.group({
-      Isin: [{value : this.data?.element?.Isin , disabled : this.data.update}],
+      Isin: [{ value: this.data?.element?.Isin, disabled: this.data.update }],
       Name: [{ value: this.data?.element?.Name, disabled: true }],
       Issuer: [{ value: this.data?.element?.Issuer, disabled: true }],
       BondSpreadHistoriesDto: this.fb.array([]),
@@ -51,8 +51,7 @@ export class UpdateComponent implements OnInit {
     this.loadSpreadHistory();
 
     this.searchIsinControl.patchValue(this.data?.element?.Isin);
-
-    this.searchIsinControl.disable(this.data.update)
+    this.data.update && this.searchIsinControl.disable();
 
     this.searchIsinControl.valueChanges.subscribe((v) => {
       this.bondService.AutoCompleteISIN(v).subscribe((res) => {
@@ -99,13 +98,26 @@ export class UpdateComponent implements OnInit {
   }
 
   selectedIsin(e) {
-    this.bondService.GetByIsin(e.option.viewValue).subscribe((res) => {
-      this.updateForm.patchValue({
-        Name: res.Name,
-        Issuer: this.issuers.find((x) => x.ID === res.IssuerID)?.ShortName,
-        Isin: e.option.viewValue,
-      });
+    const isin = e.option.viewValue;
+    this.updateForm.patchValue({
+      Issuer: "",
+      Name: "",
     });
+    this.bondSpreadSettingService.IsinExists(isin).subscribe(
+      (res) => {
+        this.errors =
+          "The selected ISIN already exists in the Bond Spread Settings";
+      },
+      (err) => {
+        this.bondService.GetByIsin(e.option.viewValue).subscribe((res) => {
+          this.updateForm.patchValue({
+            Name: res.Name,
+            Issuer: this.issuers.find((x) => x.ID === res.IssuerID)?.ShortName,
+            Isin: e.option.viewValue,
+          });
+        });
+      }
+    );
   }
 
   submit() {

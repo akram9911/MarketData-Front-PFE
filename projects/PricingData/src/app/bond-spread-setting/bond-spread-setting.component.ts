@@ -84,7 +84,7 @@ export class BondSpreadSettingComponent extends PswCRUDComponent {
             { duration: 1000 }
           );
         }
-      },"60%","80%",true
+      },"60%",true
     );
   }
 

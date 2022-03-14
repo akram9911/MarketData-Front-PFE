@@ -82,6 +82,10 @@ export class UpdateConfigurationComponent implements OnInit {
     return this.updateForm.get("GlobalConfigurations") as FormArray;
   }
 
+  get SpecificConfigurations(): FormArray {
+    return this.updateForm.get("SpecificConfigurations") as FormArray;
+  }
+
   initInstrumentsGroup() {
     return this.fb.array(
       ["BondDeal", "SwapDeal", "FxForwardDeal"].map((i) =>
@@ -213,6 +217,9 @@ export class UpdateConfigurationComponent implements OnInit {
         }
       });
   }
+  deleteDealsConfiguration(i) {
+    this.SpecificConfigurations.removeAt(i);
+  }
 
   fillLists(): void {
     this.deskService.GetAll().subscribe(
@@ -243,7 +250,7 @@ export class UpdateConfigurationComponent implements OnInit {
           allFolders: this.folders,
         },
         width: "30%",
-        disableClose : true
+        disableClose: true,
       })
       .afterClosed()
       .subscribe((res) => {
@@ -257,27 +264,31 @@ export class UpdateConfigurationComponent implements OnInit {
     this.dialog
       .open(UpdateSpecificConfigComponent, {
         width: "80%",
-        height: "90%",
+        maxHeight: "90vh",
         disableClose: true,
       })
       .afterClosed()
       .subscribe((res) => {
-        /*  this.Deals.push(
+        this.SpecificConfigurations.push(
           this.fb.group({
             Instrument: [res.instrument],
             Deals: [res.deals],
             InstrumentCurveResult: [],
           })
-        ); */
+        );
       });
   }
 
   attachResultToInstrumentDialog(instrumentResult, indexes, configurationType) {
     if (configurationType === InstrumentConfigurationType.DealsIds) {
       // cas configuration deals
-      this.updateForm.get(`DealsGroup.Deals.${indexes.dealsIdx}`).patchValue({
+      console.log(instrumentResult)
+      console.log(configurationType)
+      console.log(indexes)
+      this.SpecificConfigurations.at(indexes.dealsIdx).patchValue({
         InstrumentCurveResult: instrumentResult,
       });
+      console.log(this.SpecificConfigurations)
     } else if (configurationType === InstrumentConfigurationType.Folder) {
       // cas configuration folder
       const instrumentResults = this.updateForm.get(

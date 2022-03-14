@@ -59,4 +59,8 @@ export class BondSpreadSettingService extends ApiService<BondSpreadSetting> {
       Routes.api_bond_spread_setting_prefix + CommonRoutes.api_count_suffix
     );
   }
+
+  public IsinExists(isin: string ) : Observable<any> {
+    return this.get(`${Routes.api_bond_spread_setting_prefix}/IsIsinExists?isin=${isin}`)
+  }
 }

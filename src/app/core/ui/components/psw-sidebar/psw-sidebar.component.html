@@ -10,6 +10,7 @@
   <mat-tree-node
     *matTreeNodeDef="let node"
     matTreeNodePadding
+    matTreeNodePaddingIndent="10"
     [routerLink]="
       node.node.children.length == 0
         ? ['', { outlets: { primary: node.node.route } }]
@@ -27,6 +28,7 @@
   <mat-tree-node
     *matTreeNodeDef="let node; when: hasChild"
     matTreeNodePadding
+    matTreeNodePaddingIndent="10"
     [routerLink]="
       node.node.children.length == 0
         ? ['', { outlets: { primary: node.node.route } }]
@@ -36,16 +38,15 @@
     [routerLinkActiveOptions]="{ exact: true }"
     class="nav-node"
   >
-    <button
-      mat-icon-button
-      matTreeNodeToggle
-      [attr.aria-label]="'Toggle ' + node.name"
-    >
-      <mat-icon class="mat-icon-rtl-mirror">
-        {{ treeControl.isExpanded(node) ? "expand_more" : "chevron_right" }}
-      </mat-icon>
-    </button>
-    {{ node.name }}
+    <div matTreeNodeToggle [attr.aria-label]="'Toggle ' + node.name">
+      <button mat-icon-button>
+        <mat-icon class="mat-icon-rtl-mirror">
+          {{ treeControl.isExpanded(node) ? "expand_more" : "chevron_right" }}
+        </mat-icon>
+      </button>
+
+      {{ node.name }}
+    </div>
   </mat-tree-node>
 </mat-tree>
 

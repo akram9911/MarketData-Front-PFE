@@ -21,9 +21,13 @@ mat-expansion-panel:disabled {
   cursor: pointer;
 }
 
+.nav-node:hover {
+  background-color: whitesmoke;
+  color: #333f48;
+}
 
 .nav-tree {
-  background-color: #333F48;
+  background-color: #333f48;
 }
 
 .nav-node-title {

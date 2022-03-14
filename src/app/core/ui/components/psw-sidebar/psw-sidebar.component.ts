@@ -56,8 +56,6 @@ export class PswSidebarComponent implements OnInit {
   treeData = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
 
   constructor(private router: Router) {
-
-    console.log(this.treeData)
   }
 
   hasChild = (_: number, node: FlatMenuNode) => node.expandable;

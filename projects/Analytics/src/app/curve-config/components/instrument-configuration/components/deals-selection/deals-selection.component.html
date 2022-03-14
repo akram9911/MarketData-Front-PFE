@@ -1,5 +1,6 @@
 <div class="container-fluid">
-  <div class="search-form">
+ <div class="row">
+   <div class="col"> <div class="search-form">
     <div class="row">
       <div class="col">
         <mat-form-field appearance="outline">
@@ -104,7 +105,8 @@
       color="primary"
       *ngIf="isLoading"
     ></mat-progress-bar>
-    <mat-action-row>
+    <mat-divider style="margin-bottom: 10px"></mat-divider>
+    <mat-action-row class="float-right">
       <button
         mat-button
         color="primary"
@@ -127,12 +129,15 @@
         Search
       </button>
     </mat-action-row>
-  </div>
+  </div></div>
 
-  <mat-table
+ </div>
+
+  <div class="row ">
+    <mat-table
     mat-table
     [dataSource]="deals"
-    class="ptf_table_hover"
+    class="ptf_table_hover col"
     *ngIf="!isEmptyResults"
   >
     <ng-container matColumnDef="Selection">
@@ -257,4 +262,5 @@
       <p>No records</p>
     </div>
   </ng-container>
+  </div>
 </div>

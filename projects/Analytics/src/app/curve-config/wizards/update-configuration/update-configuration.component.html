@@ -189,27 +189,39 @@
             formArrayName="SpecificConfigurations"
             state=""
           >
-            <<!-- div class="row">
-              <div class="col">
-                <button
-                  mat-raised-button
-                  type="button"
-                  color="primary"
-                  class="float-right"
-                  (click)="AddSpecificConfiguration()"
-                >
-                  <mat-icon>add</mat-icon> Add Deals
-                </button>
-              </div>
-            </div>
             <div class="step-container">
+              <div class="row">
+                <div class="col">
+                  <div class="alert alert-info">
+                    <mat-icon>info</mat-icon>
+                    <p>
+                      Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+                      Unde quis aut accusantium possimus dicta, veniam obcaecati
+                      dolor, harum tenetur dolores tempore accusamus!
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col">
+                  <button
+                    mat-raised-button
+                    type="button"
+                    color="primary"
+                    class="float-right"
+                    (click)="AddSpecificConfiguration()"
+                  >
+                    <mat-icon>add</mat-icon> Add Deals
+                  </button>
+                </div>
+              </div>
               <div class="row folders-container" style="margin-top: 20px">
                 <div class="col">
                   <table class="table table-hover">
                     <tbody>
                       <tr
                         *ngFor="
-                          let dealConfiguration of Deals.controls;
+                          let dealConfiguration of SpecificConfigurations.controls;
                           let i = index
                         "
                       >
@@ -259,17 +271,21 @@
                     </tbody>
                   </table>
 
-                  <div *ngIf="Deals.controls.length === 0" class="empty-error">
+                  <div
+                    *ngIf="SpecificConfigurations.controls.length === 0"
+                    class="empty-error"
+                  >
                     <mat-icon>error_outline</mat-icon>
                     <p>No deals selected for this configuration</p>
                   </div>
                 </div>
               </div>
-              <div class="spacer"></div>
-            </div> -->
+            </div>
           </mat-tab>
         </mat-tab-group>
-        <mat-action-row>
+
+        <mat-divider></mat-divider>
+        <mat-action-row class="float-right">
           <button mat-button (click)="dialogRef.close()" type="button">
             Cancel
           </button>

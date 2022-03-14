@@ -82,17 +82,24 @@ export class UpdateBondCurveComponent implements OnInit {
       DiscountingResults: this.fb.array([]),
       ProjectionResults: this.fb.array([]),
     });
-
-    this.selectedIsins = this.data.element?.SpecificIsins.map((x) => x.Isin) || []
+    console.log(this.data)
 
     if (this.data.element?.ProjectionResults.length > 0) {
       this.addFixings(this.data.element.ProjectionResults);
     }
-    this.data.element?.DiscountingResults.map((d) => {
-      this.AddDiscountItem(d);
-    });
+
     //TODO : Add specific isins for autocompelete
     this.chargeFixings();
+
+    if (this.data.CurveConfigurationType === "DealsIds") {
+      this.createDiscount();
+    } else {
+      this.data.element?.DiscountingResults.map((d) => {
+        this.AddDiscountItem(d);
+      });
+      this.selectedIsins =
+      this.data.element?.SpecificIsins.map((x) => x.Isin) || [];
+    }
 
     //autocomplete isins
     this.filteredIsins = this.searchIsinControl.valueChanges.pipe(
@@ -165,6 +172,8 @@ export class UpdateBondCurveComponent implements OnInit {
             res.map((fixing) => {
               this.AddFixing({ Fixing: fixing });
             });
+            this.fixingsLoading = false;
+            this.fixingSelection = true;
           });
       } else {
         const obs: Observable<any>[] = [];
@@ -221,15 +230,30 @@ export class UpdateBondCurveComponent implements OnInit {
     }
   }
 
+  createDiscount() {
+    this.DiscountCurve.push(
+      this.fb.group({
+        DiscountingCurveID: this.data?.element?.DiscountingCurveID || null,
+      })
+    );
+  }
+
   submitToWizard(): void {
     this.dialogRef.close({
       status: DialogResponseStatus.Success,
-      data: {
-        ...this.updateForm.getRawValue(),
-        SpecificIsins: this.selectedIsins.map((x) => {
-          return { Isin: x };
-        }),
-      },
+      data:
+        this.data?.CurveConfigurationType === "Folder"
+          ? {
+              ...this.updateForm.getRawValue(),
+              SpecificIsins: this.selectedIsins.map((x) => {
+                return { Isin: x };
+              }),
+            }
+          : {
+              DiscountingCurveID:
+                this.DiscountCurve.at(0).value.DiscountingCurveID,
+              ProjectionResults: this.ProjectionCurve.getRawValue(),
+            },
     });
   }
 
