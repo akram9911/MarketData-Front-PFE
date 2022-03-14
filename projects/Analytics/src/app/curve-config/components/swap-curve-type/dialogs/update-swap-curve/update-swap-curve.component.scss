@@ -6,8 +6,9 @@
   margin: 3rem auto;
 }
 
-.discount-item {
-  padding: 20px;
-  border: 1px solid #E0E0E0;
-  margin-bottom: 10px;
+.loading-overlay {
+  display: flex;
+  justify-content: center;
+  z-index: 999;
+  margin-top: 20px!important;
 }

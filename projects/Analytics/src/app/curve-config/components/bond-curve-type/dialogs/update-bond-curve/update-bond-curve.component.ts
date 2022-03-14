@@ -82,7 +82,6 @@ export class UpdateBondCurveComponent implements OnInit {
       DiscountingResults: this.fb.array([]),
       ProjectionResults: this.fb.array([]),
     });
-    console.log(this.data)
 
     if (this.data.element?.ProjectionResults.length > 0) {
       this.addFixings(this.data.element.ProjectionResults);

@@ -12,8 +12,8 @@
   >
     <mat-tab-group>
       <mat-tab label="Discounting Curve" formArrayName="DiscountingResults">
-        <div class="container-fluid">
-          <div class="row" style="margin-top: 20px; margin-bottom: 10px">
+        <div class="container-fluid" style="margin-top: 20px; margin-bottom: 10px"  >
+          <div class="row" *ngIf="data.CurveConfigurationType=== 'Folder'">
             <div class="col">
               <button
                 mat-raised-button
@@ -32,7 +32,7 @@
             class="discount-item"
           >
             <div class="row">
-              <div class="col">
+              <div class="col" *ngIf="data.CurveConfigurationType=== 'Folder'">
                 <mat-form-field color="primary" appearance="outline">
                   <mat-label>Currency </mat-label>
                   <mat-select formControlName="Currency">
@@ -76,6 +76,7 @@
                   color="warn"
                   style="margin: 0.25rem 0; height: 60%; margin-right: 5px"
                   (click)="deleteDiscountCurve(idx)"
+                  *ngIf="data.CurveConfigurationType=== 'Folder'"
                 >
                   <mat-icon>delete</mat-icon>
                 </button>

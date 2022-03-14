@@ -67,22 +67,53 @@ export class UpdateSwapCurveComponent implements OnInit {
     this.updateForm = this.fb.group({
       DiscountingResults: this.fb.array([]),
       ProjectionResults: this.fb.array([]),
+      SpecificSwapSpreads: this.fb.array([]),
     });
 
-    if (this.data.element !== null) {
-      this.data.element?.ProjectionResults.map((fixing) => {
-        this.AddFixing(fixing);
-      });
+    if (this.data.CurveConfigurationType === "Folder") {
+      if (this.data.element !== null) {
+        this.data.element?.ProjectionResults.map((fixing) => {
+          this.AddFixing(fixing);
+        });
 
-      this.data.element?.DiscountingResults.map((x) => {
-        this.AddDiscountItem(x);
-      });
-      this.fixingsLoading = false;
-      this.fixingSelection = true;
-
-      console.log(this.updateForm)
+        this.data.element?.DiscountingResults.map((x) => {
+          this.AddDiscountItem(x);
+        });
+        this.fixingsLoading = false;
+        this.fixingSelection = true;
+      } else {
+        this.chargeFixings();
+      }
     } else {
-      this.chargeFixings();
+      // Deals ids specific configuration
+      this.DiscountCurve.push(
+        this.fb.group({
+          DiscountingCurveID: this.data?.element?.DiscountingCurveID,
+        })
+      );
+
+      this.DiscountCurve.at(0).valueChanges.subscribe((res) => {
+        this.loadDealsSpreads();
+      });
+
+      if (this.data?.element !== null) {
+        this.data.element?.ProjectionResults.map((fixing) => {
+          this.AddFixing(fixing);
+        });
+        this.data.element?.SpecificSwapSpreads.map((spread) => {
+          this.SpecificSwapSpreads.push(
+            this.fb.group({
+              Tenor: [{ value: spread?.Tenor, disabled: true }],
+              Spread: [spread?.Spread, [Validators.required]],
+            })
+          );
+        });
+        this.fixingSelection = true;
+        this.fixingsLoading = false;
+      } else {
+        this.chargeFixings();
+        this.loadDealsSpreads();
+      }
     }
   }
 
@@ -91,6 +122,9 @@ export class UpdateSwapCurveComponent implements OnInit {
   }
   get DiscountCurve(): FormArray {
     return this.updateForm.get("DiscountingResults") as FormArray;
+  }
+  get SpecificSwapSpreads(): FormArray {
+    return this.updateForm.get("SpecificSwapSpreads") as FormArray;
   }
 
   fillLists(): void {
@@ -113,6 +147,8 @@ export class UpdateSwapCurveComponent implements OnInit {
           res.map((fixing) => {
             this.AddFixing({ Fixing: fixing, ProjectionCurveID: null });
           });
+          this.fixingSelection = true;
+          this.fixingsLoading = false;
         });
     } else {
       const obs: Observable<any>[] = [];
@@ -161,6 +197,24 @@ export class UpdateSwapCurveComponent implements OnInit {
     });
   }
 
+  loadDealsSpreads() {
+    if (this.DiscountCurve.at(0).value.DiscountingCurveID != null) {
+      this.SpecificSwapSpreads.clear();
+      this.curveTypeService
+        .GetById(this.DiscountCurve.at(0).value.DiscountingCurveID)
+        .subscribe((res) => {
+          res.Tenors.map((t) => {
+            this.SpecificSwapSpreads.push(
+              this.fb.group({
+                Tenor: [{ value: t.Name, disabled: true }],
+                Spread: [, [Validators.required]],
+              })
+            );
+          });
+        });
+    }
+  }
+
   AddFixing(item) {
     this.ProjectionCurve.push(
       this.fb.group({
@@ -198,7 +252,17 @@ export class UpdateSwapCurveComponent implements OnInit {
   submitToWizard(): void {
     this.dialogRef.close({
       status: DialogResponseStatus.Success,
-      data: this.updateForm.getRawValue(),
+      data:
+        this.data?.CurveConfigurationType === "Folder"
+          ? {
+              ...this.updateForm.getRawValue(),
+            }
+          : {
+              DiscountingCurveID:
+                this.DiscountCurve.at(0).value.DiscountingCurveID,
+              ProjectionResults: this.ProjectionCurve.getRawValue(),
+              SpecificSwapSpreads: this.SpecificSwapSpreads.getRawValue(),
+            },
     });
   }
 

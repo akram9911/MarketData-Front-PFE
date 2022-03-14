@@ -13,7 +13,10 @@
       >
         <mat-tab-group>
           <mat-tab label="Discounting Curve" formArrayName="DiscountingResults">
-            <div class="container-fluid">
+            <div
+              class="container-fluid"
+              *ngIf="data?.CurveConfigurationType === 'Folder'"
+            >
               <div class="row" style="margin-top: 20px; margin-bottom: 10px">
                 <div class="col">
                   <button
@@ -83,7 +86,10 @@
                       color="primary"
                       style="margin: 0.25rem 0; height: 60%"
                       (click)="
-                        loadSpreads(item.controls['DiscountingCurveID'].value, idx)
+                        loadSpreads(
+                          item.controls['DiscountingCurveID'].value,
+                          idx
+                        )
                       "
                     >
                       <mat-icon>legend_toggle</mat-icon>
@@ -93,7 +99,9 @@
                 <div class="row">
                   <div class="col">
                     <mat-accordion
-                      *ngIf="item.controls['SwapSpreads']['controls'].length > 0"
+                      *ngIf="
+                        item.controls['SwapSpreads']['controls'].length > 0
+                      "
                       formArrayName="SwapSpreads"
                     >
                       <mat-expansion-panel>
@@ -136,6 +144,32 @@
                 <p>
                   No Discount configuration detected for this folder selection.
                 </p>
+              </div>
+            </div>
+            <div
+              class="container-fluid"
+              *ngIf="data?.CurveConfigurationType === 'DealsIds'"
+            >
+              <div
+                class="row"
+                *ngFor="let item of DiscountCurve.controls; let idx = index"
+                [formGroupName]="idx"
+                style="margin-top: 20px; margin-bottom: 10px"
+              >
+                <div class="col">
+                  <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Curve Result</mat-label>
+                    <mat-select formControlName="DiscountingCurveID">
+                      <mat-option [value]="null">None</mat-option>
+                      <mat-option
+                        *ngFor="let item of curveTypes"
+                        [value]="item.ID"
+                      >
+                        {{ item.Name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
               </div>
             </div>
           </mat-tab>
@@ -188,8 +222,35 @@
               <p>No fixing detected for this folder selection.</p>
             </div>
           </mat-tab>
+          <mat-tab
+            label="Spreads"
+            *ngIf="data.CurveConfigurationType === 'DealsIds'"
+          >
+            <div class="container-fluid" style="margin-top: 20px">
+              <div
+                *ngFor="
+                  let spread of SpecificSwapSpreads.controls;
+                  let i = index
+                "
+                class="row"
+                [formGroup]="spread"
+              >
+                <div class="col">
+                  <mat-form-field appearance="outline">
+                    <input matInput formControlName="Tenor" />
+                  </mat-form-field>
+                </div>
+                <div class="col">
+                  <mat-form-field appearance="outline">
+                    <input matInput formControlName="Spread" />
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
+          </mat-tab>
         </mat-tab-group>
-        <mat-action-row>
+        <mat-divider style="margin-bottom: 10px; margin-top: 10px;"></mat-divider>
+        <mat-action-row class="float-right">
           <button mat-button type="button" (click)="onNoClick()">Cancel</button>
           <button mat-raised-button type="submit" color="primary">Save</button>
         </mat-action-row>

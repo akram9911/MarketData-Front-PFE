@@ -282,13 +282,9 @@ export class UpdateConfigurationComponent implements OnInit {
   attachResultToInstrumentDialog(instrumentResult, indexes, configurationType) {
     if (configurationType === InstrumentConfigurationType.DealsIds) {
       // cas configuration deals
-      console.log(instrumentResult)
-      console.log(configurationType)
-      console.log(indexes)
       this.SpecificConfigurations.at(indexes.dealsIdx).patchValue({
         InstrumentCurveResult: instrumentResult,
       });
-      console.log(this.SpecificConfigurations)
     } else if (configurationType === InstrumentConfigurationType.Folder) {
       // cas configuration folder
       const instrumentResults = this.updateForm.get(

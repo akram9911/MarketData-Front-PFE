@@ -50,7 +50,16 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
       DiscountingResults: this.fb.array([]),
     });
 
-    if (this.data.element !== null) {
+    if(this.data.CurveConfigurationType === "DealsIds"){
+      if(this.data.element !== null){
+        this.AddDiscountItem({
+          DiscountingCurveID : this.data.element?.DiscountingCurveID,
+          FxForwardSpreads : this.data.element?.SpecificFxForwardSpreads
+        })
+      }else{
+        this.AddDiscountItem(null);
+      }
+    }else{
       this.data.element.DiscountingResults.map((x) => {
         this.AddDiscountItem(x);
       });
@@ -69,13 +78,13 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
         FxForwardSpreads:
           element?.FxForwardSpreads.length > 0
             ? this.fb.array(
-                element?.FxForwardSpreads.map((s) => {
-                  return this.fb.group({
-                    Tenor: [{ value: s.Tenor, disabled: true }],
-                    Spread: [s.Spread, [Validators.required]],
-                  });
-                })
-              )
+              element?.FxForwardSpreads.map((s) => {
+                return this.fb.group({
+                  Tenor: [{ value: s.Tenor, disabled: true }],
+                  Spread: [s.Spread, [Validators.required]],
+                });
+              })
+            )
             : this.fb.array([]),
       })
     );
@@ -161,9 +170,18 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   }
 
   submitToWizard(): void {
+    const updateFormValue = this.updateForm.getRawValue();
     this.dialogRef.close({
       status: DialogResponseStatus.Success,
-      data: this.updateForm.getRawValue(),
+      data:
+        this.data?.CurveConfigurationType === "Folder"
+          ? {
+              ...this.updateForm.getRawValue(),
+            }
+          : {
+              DiscountingCurveID: updateFormValue.DiscountingResults[0].DiscountingCurveID,
+              SpecificFxForwardSpreads: updateFormValue.DiscountingResults[0].FxForwardSpreads,
+            },
     });
   }
 
