@@ -65,6 +65,7 @@ export class UpdateSwapCurveComponent implements OnInit {
 
   initForm(): void {
     this.updateForm = this.fb.group({
+      ID: this.data?.element?.ID,
       DiscountingResults: this.fb.array([]),
       ProjectionResults: this.fb.array([]),
       SpecificSwapSpreads: this.fb.array([]),
@@ -103,6 +104,8 @@ export class UpdateSwapCurveComponent implements OnInit {
         this.data.element?.SpecificSwapSpreads.map((spread) => {
           this.SpecificSwapSpreads.push(
             this.fb.group({
+              ID : spread?.ID,
+              SpecificSwapCurveResultID : this.data?.element?.ID,
               Tenor: [{ value: spread?.Tenor, disabled: true }],
               Spread: [spread?.Spread, [Validators.required]],
             })
@@ -141,15 +144,14 @@ export class UpdateSwapCurveComponent implements OnInit {
     this.ProjectionCurve.clear();
     this.fixingsLoading = true;
     if (this.data.CurveConfigurationType === "DealsIds") {
-      this.swapCurveService
-        .getFixingsByDealIds(this.data.deals)
-        .subscribe((res) => {
-          res.map((fixing) => {
-            this.AddFixing({ Fixing: fixing, ProjectionCurveID: null });
-          });
-          this.fixingSelection = true;
-          this.fixingsLoading = false;
+      const dealIds = this.data.deals.map((x) => x.ExternalID);
+      this.swapCurveService.getFixingsByDealIds(dealIds).subscribe((res) => {
+        res.map((fixing) => {
+          this.AddFixing({ Fixing: fixing, ProjectionCurveID: null });
         });
+        this.fixingSelection = true;
+        this.fixingsLoading = false;
+      });
     } else {
       const obs: Observable<any>[] = [];
       this.data.folders.map((folder) => {
@@ -215,10 +217,11 @@ export class UpdateSwapCurveComponent implements OnInit {
     }
   }
 
-  AddFixing(item) {
+  AddFixing(item ) {
     this.ProjectionCurve.push(
       this.fb.group({
         ID: item.ID || null,
+        SpecificSwapCurveResultID : this.data?.element?.ID,
         Fixing: { value: item.Fixing || null, disabled: true },
         ProjectionCurveID: item.ProjectionCurveID || null,
       })
@@ -228,6 +231,8 @@ export class UpdateSwapCurveComponent implements OnInit {
   AddDiscountItem(element) {
     this.DiscountCurve.push(
       this.fb.group({
+        ID : element?.ID,
+        SwapCurveResultID : this.data?.element?.ID,
         Currency: [element?.Currency],
         DiscountingCurveID: [element?.DiscountingCurveID],
         SwapSpreads:
@@ -235,6 +240,8 @@ export class UpdateSwapCurveComponent implements OnInit {
             ? this.fb.array(
                 element?.SwapSpreads.map((s) => {
                   return this.fb.group({
+                    ID : s?.ID,
+                    SwapDiscountingResultID : element?.ID,
                     Tenor: [{ value: s.Tenor, disabled: true }],
                     Spread: [s.Spread, [Validators.required]],
                   });
@@ -258,6 +265,7 @@ export class UpdateSwapCurveComponent implements OnInit {
               ...this.updateForm.getRawValue(),
             }
           : {
+              ID: this.updateForm.value?.ID,
               DiscountingCurveID:
                 this.DiscountCurve.at(0).value.DiscountingCurveID,
               ProjectionResults: this.ProjectionCurve.getRawValue(),

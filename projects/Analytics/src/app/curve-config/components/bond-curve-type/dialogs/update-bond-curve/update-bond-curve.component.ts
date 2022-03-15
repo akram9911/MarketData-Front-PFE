@@ -62,6 +62,7 @@ export class UpdateBondCurveComponent implements OnInit {
   //auto complete isins
   searchIsinControl = new FormControl("");
   filteredIsins: Observable<any>;
+  isinsToUpdate = [];
   constructor(
     public dialogRef: MatDialogRef<UpdateBondCurveComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -79,6 +80,7 @@ export class UpdateBondCurveComponent implements OnInit {
 
   initForm(): void {
     this.updateForm = this.fb.group({
+      ID: this.data?.element?.ID,
       DiscountingResults: this.fb.array([]),
       ProjectionResults: this.fb.array([]),
     });
@@ -97,7 +99,8 @@ export class UpdateBondCurveComponent implements OnInit {
         this.AddDiscountItem(d);
       });
       this.selectedIsins =
-      this.data.element?.SpecificIsins.map((x) => x.Isin) || [];
+        this.data.element?.SpecificIsins.map((x) => x.Isin) || [];
+      this.isinsToUpdate = this.data.element?.SpecificIsins;
     }
 
     //autocomplete isins
@@ -117,6 +120,8 @@ export class UpdateBondCurveComponent implements OnInit {
   AddDiscountItem(element) {
     (this.updateForm.get("DiscountingResults") as FormArray).push(
       this.fb.group({
+        ID: element?.ID,
+        BondCurveResultID: this.data?.element?.ID,
         Currency: [element?.Currency],
         Issuer: [element?.Issuer],
         DiscountingCurveID: [element?.DiscountingCurveID],
@@ -209,6 +214,7 @@ export class UpdateBondCurveComponent implements OnInit {
     this.ProjectionCurve.push(
       this.fb.group({
         ID: item.ID || null,
+        BondCurveResultID: this.data?.element?.ID,
         Fixing: { value: item.Fixing || null, disabled: true },
         ProjectionCurveID: item.ProjectionCurveID || null,
       })
@@ -220,7 +226,8 @@ export class UpdateBondCurveComponent implements OnInit {
       fixings.map((fixing) => {
         this.ProjectionCurve.push(
           this.fb.group({
-            ID: fixing.ID,
+            ID: fixing?.ID,
+            BondCurveResultID: this.data?.element?.ID,
             Fixing: { value: fixing.Fixing, disabled: true },
             ProjectionCurveID: [fixing.ProjectionCurveID],
           })
@@ -245,7 +252,10 @@ export class UpdateBondCurveComponent implements OnInit {
           ? {
               ...this.updateForm.getRawValue(),
               SpecificIsins: this.selectedIsins.map((x) => {
-                return { Isin: x };
+                const isisToUpdate = this.isinsToUpdate.find(
+                  (i) => i.Isin === x
+                );
+                return isisToUpdate || { Isin: x };
               }),
             }
           : {

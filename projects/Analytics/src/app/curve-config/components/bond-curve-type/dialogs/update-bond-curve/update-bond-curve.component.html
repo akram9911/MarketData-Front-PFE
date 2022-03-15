@@ -52,7 +52,7 @@
                   <mat-form-field color="primary" appearance="outline">
                     <mat-label>Issuer </mat-label>
                     <mat-select formControlName="Issuer">
-                      <mat-option [value]="null">-- None</mat-option>
+                      <mat-option [value]="null">All issuers</mat-option>
                       <mat-option *ngFor="let item of issuers" [value]="item">
                         {{ item }}
                       </mat-option>
@@ -186,7 +186,7 @@
                   >
                     <mat-icon style="margin-right: 15px">info</mat-icon>
                     Select all the isins that you would like to be priced using
-                    the 'Market Data' curves.
+                    the 'Market Data' prices.
                   </div>
                 </div>
               </div>

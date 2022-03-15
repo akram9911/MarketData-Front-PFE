@@ -2,13 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
-import { InstrumentConfigurationComponent } from "./components/instrument-configuration/instrument-configuration.component";
-import { UpdateCommonComponent } from "./dialogs/update-common/update-common.component";
-import { SWAP_CURVE_TYPES } from "./models/swap-configuration.model";
 import { PricingConfigurationService } from "./services/pricing-configuration.service";
-import { CurveConfigFolderService } from "./services/curve-config-folder.service";
-import { DeskService } from "./services/desk.service";
-import { FixingService } from "./services/fixing.service";
 import { UpdateConfigurationComponent } from "./wizards/update-configuration/update-configuration.component";
 
 @Component({
@@ -34,20 +28,23 @@ export class CurveConfigComponent implements OnInit {
   }
 
   getAll(): void {
+    this.isLoadingResults = true;
     this.configService.GetAll().subscribe(
       (res) => {
         this.configurations = res;
+        this.isLoadingResults = false;
       },
       (err) => {
         this.configurations = [];
+        this.isLoadingResults = false;
       }
     );
   }
 
-  AddConfiguration(element=  null , update = false) {
+  AddConfiguration(element = null, update = false) {
     this.dialog
       .open(UpdateConfigurationComponent, {
-        data: {element, update},
+        data: { element, update },
         width: "95%",
         height: "95%",
       })
@@ -57,5 +54,15 @@ export class CurveConfigComponent implements OnInit {
       });
   }
 
-
+  Delete(element) {
+    this.dialog
+      .open(DeleteComponent, {
+        data: { service: this.configService, id: element.ID },
+        width: "40%",
+      })
+      .afterClosed()
+      .subscribe(() => {
+        this.getAll();
+      });
+  }
 }

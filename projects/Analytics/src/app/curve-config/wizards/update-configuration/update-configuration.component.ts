@@ -63,7 +63,7 @@ export class UpdateConfigurationComponent implements OnInit {
 
   initForm(): void {
     this.updateForm = this.fb.group({
-      ID: this.data?.element,
+      ID: this.data?.element?.ID,
       General: this.fb.group({
         Name: this.data?.element?.Name || "",
         DeskID: this.data?.element?.DeskID || "",
@@ -75,6 +75,9 @@ export class UpdateConfigurationComponent implements OnInit {
 
     if (this.data.update) {
       this.loadGlobalConfigurations(this.data?.element.GlobalConfigurations);
+      this.loadSpecificConfiguration(this.data?.element.SpecificConfigurations);
+
+      console.log(this.updateForm);
     }
   }
 
@@ -366,6 +369,7 @@ export class UpdateConfigurationComponent implements OnInit {
             InstrumentConfigurations: this.fb.array(
               folderGroups[key].map((item) => {
                 return this.fb.group({
+                  ID: item?.ID,
                   Instrument: item.Instrument,
                   InstrumentCurveResult:
                     item.Instrument === "BondDeal"
@@ -379,8 +383,32 @@ export class UpdateConfigurationComponent implements OnInit {
           })
         );
       });
+    }
+  }
 
-      console.log(this.updateForm.getRawValue());
+  loadSpecificConfiguration(specificConfigurations: any[]) {
+    if (specificConfigurations) {
+      this.SpecificConfigurations.clear();
+      specificConfigurations.map((x) => {
+        this.SpecificConfigurations.push(
+          this.fb.group({
+            ID: x?.ID,
+            Instrument: [x.Instrument],
+            Deals: [
+              x.Deals.map((deal) => {
+                return { ExternalID: deal.ExternalID };
+              }),
+            ],
+            InstrumentCurveResult: [
+              x.Instrument === "SwapDeal"
+                ? x.SpecificSwapCurveResult
+                : x.Instrument === "BondDeal"
+                ? x.SpecificBondCurveResult
+                : x.SpecificFxForwardCurveResult,
+            ],
+          })
+        );
+      });
     }
   }
 
@@ -413,11 +441,16 @@ export class UpdateConfigurationComponent implements OnInit {
   getValueFromForm() {
     const formRawValue = this.updateForm.getRawValue();
     const globalConfigurations = [];
+    const specificConfigurations = [];
     formRawValue.GlobalConfigurations.map((folderGroup) => {
       folderGroup.InstrumentConfigurations.map((instrumentConfig) => {
         if (instrumentConfig.InstrumentCurveResult != null) {
           globalConfigurations.push({
-            Folders: folderGroup.Folders,
+            ID: instrumentConfig?.ID,
+            PricingConfigurationID : formRawValue?.ID,
+            Folders: folderGroup.Folders.map((f) => {
+              return { ID: f.ID };
+            }),
             Instrument: instrumentConfig.Instrument,
             BondCurveResult:
               instrumentConfig.Instrument === "BondDeal"
@@ -435,11 +468,33 @@ export class UpdateConfigurationComponent implements OnInit {
         }
       });
     });
+    formRawValue.SpecificConfigurations.map((specificConfig) => {
+      specificConfigurations.push({
+        ID: specificConfig?.ID || null,
+        PricingConfigurationID : formRawValue?.ID,
+        Instrument: specificConfig.Instrument,
+        Deals: specificConfig.Deals,
+        SpecificBondCurveResult:
+          specificConfig.Instrument === "BondDeal"
+            ? specificConfig.InstrumentCurveResult
+            : null,
+        SpecificSwapCurveResult:
+          specificConfig.Instrument === "SwapDeal"
+            ? specificConfig.InstrumentCurveResult
+            : null,
+        SpecificFxForwardCurveResult:
+          specificConfig.Instrument === "FxForwardDeal"
+            ? specificConfig.InstrumentCurveResult
+            : null,
+      });
+    });
     return {
+      ID: formRawValue?.ID || null,
       Name: formRawValue.General.Name,
       IsDefault: formRawValue.General.IsDefault,
       DeskID: formRawValue.General.DeskID,
       GlobalConfigurations: globalConfigurations,
+      SpecificConfigurations: specificConfigurations,
     };
   }
 }

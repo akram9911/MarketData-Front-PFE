@@ -160,7 +160,11 @@ export class DealsSelectionComponent implements OnInit {
   emitDeals(): void {
     this.dealSelected.emit({
       instrument: this.instrument,
-      deals: this.deals.filter((x) => x.selected).map((x) => x.ID),
+      deals: this.deals
+        .filter((x) => x.selected)
+        .map((x) => {
+          return { ExternalID: x.ID };
+        }),
     });
   }
 
