@@ -89,7 +89,7 @@ export class SidebarComponent implements OnInit {
     },
 
     {
-      name: "Moroccan Tresory Curves",
+      name: "Moroccan treasury Curves",
       route: "",
       icon: "attach_money",
       children: [
