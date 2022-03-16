@@ -21,6 +21,19 @@ mat-expansion-panel:disabled {
   cursor: pointer;
 }
 
+.level-0{
+  background-color: #333f48;
+}
+.level-1{
+  background-color: #43535f;
+}
+.level-2{
+  background-color: #546776;
+}
+.level-3{
+  background-color: #647b8d;
+}
+
 .nav-node:hover {
   background-color: whitesmoke;
   color: #333f48;
