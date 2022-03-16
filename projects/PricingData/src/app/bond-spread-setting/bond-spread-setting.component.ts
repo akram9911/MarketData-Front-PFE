@@ -29,7 +29,7 @@ export class BondSpreadSettingComponent extends PswCRUDComponent {
     private bondSpreadSettingService: BondSpreadSettingService
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
-    this.title = "Bond Spread Setting";
+    this.title = "Bond Pricing Spread";
     this.displayedColumns = this.columns = [
       "Isin",
       "Name",

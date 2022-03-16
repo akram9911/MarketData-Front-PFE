@@ -2,7 +2,6 @@ import { SeedComponent } from "./seed/seed.component";
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { HomeComponent } from "./home/home.component";
-import { SidebarComponent } from "./sidebar/sidebar.component";
 import { BondsComponent } from "./bonds/bonds.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { EquityComponent } from "./equity/equity.component";
@@ -19,6 +18,7 @@ import { LabelConfigComponent } from "src/app/core/ui/components/label-config/la
 import { environment } from "src/environments/environment";
 import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
 import { CurveConfigurationComponent } from "./curve-configuration/curve-configuration.component";
+import { GlobalMarketSidebarComponent } from "src/app/modules/cdgk/business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
 
 const routes: Routes = [
   {
@@ -32,14 +32,14 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
   },
   {
     path: "deals-sidebar",
-    component: SidebarComponent,
+    component: GlobalMarketSidebarComponent,
   },
   {
     path: "deals/bonds",
@@ -55,7 +55,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -74,7 +74,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -93,7 +93,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -112,7 +112,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -131,7 +131,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -150,7 +150,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -169,7 +169,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -185,7 +185,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -201,7 +201,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -217,7 +217,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -233,7 +233,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -254,7 +254,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -269,7 +269,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],

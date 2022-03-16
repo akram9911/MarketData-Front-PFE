@@ -80,7 +80,7 @@ export class UpdateBondCurveComponent implements OnInit {
 
   initForm(): void {
     this.updateForm = this.fb.group({
-      ID: this.data?.element?.ID,
+      ID: this.data?.element?.ID || 0,
       DiscountingResults: this.fb.array([]),
       ProjectionResults: this.fb.array([]),
     });
@@ -120,8 +120,8 @@ export class UpdateBondCurveComponent implements OnInit {
   AddDiscountItem(element) {
     (this.updateForm.get("DiscountingResults") as FormArray).push(
       this.fb.group({
-        ID: element?.ID,
-        BondCurveResultID: this.data?.element?.ID,
+        ID: element?.ID || 0,
+        BondCurveResultID: this.data?.element?.ID || 0,
         Currency: [element?.Currency],
         Issuer: [element?.Issuer],
         DiscountingCurveID: [element?.DiscountingCurveID],
@@ -171,7 +171,7 @@ export class UpdateBondCurveComponent implements OnInit {
     } else {
       if (this.data.CurveConfigurationType === "DealsIds") {
         this.bondctService
-          .getFixingsByDealIds(this.data.deals)
+          .getFixingsByDealIds(this.data.deals.map(x => x.ExternalID))
           .subscribe((res) => {
             res.map((fixing) => {
               this.AddFixing({ Fixing: fixing });
@@ -213,8 +213,8 @@ export class UpdateBondCurveComponent implements OnInit {
   AddFixing(item) {
     this.ProjectionCurve.push(
       this.fb.group({
-        ID: item.ID || null,
-        BondCurveResultID: this.data?.element?.ID,
+        ID: item.ID || 0,
+        BondCurveResultID: this.data?.element?.ID || 0,
         Fixing: { value: item.Fixing || null, disabled: true },
         ProjectionCurveID: item.ProjectionCurveID || null,
       })
@@ -245,12 +245,13 @@ export class UpdateBondCurveComponent implements OnInit {
   }
 
   submitToWizard(): void {
+    const rawFormValue = this.updateForm.getRawValue()
     this.dialogRef.close({
       status: DialogResponseStatus.Success,
       data:
         this.data?.CurveConfigurationType === "Folder"
           ? {
-              ...this.updateForm.getRawValue(),
+              ...rawFormValue,
               SpecificIsins: this.selectedIsins.map((x) => {
                 const isisToUpdate = this.isinsToUpdate.find(
                   (i) => i.Isin === x
@@ -259,6 +260,7 @@ export class UpdateBondCurveComponent implements OnInit {
               }),
             }
           : {
+            ID : rawFormValue.ID,
               DiscountingCurveID:
                 this.DiscountCurve.at(0).value.DiscountingCurveID,
               ProjectionResults: this.ProjectionCurve.getRawValue(),

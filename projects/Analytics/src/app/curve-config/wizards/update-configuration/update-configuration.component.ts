@@ -274,6 +274,7 @@ export class UpdateConfigurationComponent implements OnInit {
       .subscribe((res) => {
         this.SpecificConfigurations.push(
           this.fb.group({
+            ID: 0,
             Instrument: [res.instrument],
             Deals: [res.deals],
             InstrumentCurveResult: [],
@@ -470,7 +471,7 @@ export class UpdateConfigurationComponent implements OnInit {
     });
     formRawValue.SpecificConfigurations.map((specificConfig) => {
       specificConfigurations.push({
-        ID: specificConfig?.ID || null,
+        ID: specificConfig?.ID || 0,
         PricingConfigurationID : formRawValue?.ID,
         Instrument: specificConfig.Instrument,
         Deals: specificConfig.Deals,

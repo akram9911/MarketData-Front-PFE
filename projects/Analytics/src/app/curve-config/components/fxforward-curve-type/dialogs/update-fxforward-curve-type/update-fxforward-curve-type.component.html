@@ -12,8 +12,11 @@
   >
     <mat-tab-group>
       <mat-tab label="Discounting Curve" formArrayName="DiscountingResults">
-        <div class="container-fluid" style="margin-top: 20px; margin-bottom: 10px"  >
-          <div class="row" *ngIf="data.CurveConfigurationType=== 'Folder'">
+        <div
+          class="container-fluid"
+          style="margin-top: 20px; margin-bottom: 10px"
+        >
+          <div class="row" *ngIf="data.CurveConfigurationType === 'Folder'">
             <div class="col">
               <button
                 mat-raised-button
@@ -32,7 +35,7 @@
             class="discount-item"
           >
             <div class="row">
-              <div class="col" *ngIf="data.CurveConfigurationType=== 'Folder'">
+              <div class="col" *ngIf="data.CurveConfigurationType === 'Folder'">
                 <mat-form-field color="primary" appearance="outline">
                   <mat-label>Currency </mat-label>
                   <mat-select formControlName="Currency">
@@ -47,10 +50,12 @@
               </div>
               <div class="col">
                 <mat-form-field color="primary" appearance="outline">
-                  <mat-label>Curve Result</mat-label>
+                  <mat-label>Curve input</mat-label>
                   <mat-select
                     formControlName="DiscountingCurveID"
-                    (selectionChange)="loadSpreads($event.value, idx)"
+                    (selectionChange)="
+                      loadSpreads($event.value, idx, item.value.ID)
+                    "
                   >
                     <mat-option [value]="null">None</mat-option>
                     <mat-option
@@ -76,7 +81,7 @@
                   color="warn"
                   style="margin: 0.25rem 0; height: 60%; margin-right: 5px"
                   (click)="deleteDiscountCurve(idx)"
-                  *ngIf="data.CurveConfigurationType=== 'Folder'"
+                  *ngIf="data.CurveConfigurationType === 'Folder'"
                 >
                   <mat-icon>delete</mat-icon>
                 </button>
@@ -89,6 +94,7 @@
                     loadSpreads(
                       item.controls['DiscountingCurveID'].value,
                       idx,
+                      item.value.ID,
                       true
                     )
                   "

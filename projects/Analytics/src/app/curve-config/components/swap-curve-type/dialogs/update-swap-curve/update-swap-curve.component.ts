@@ -104,8 +104,8 @@ export class UpdateSwapCurveComponent implements OnInit {
         this.data.element?.SpecificSwapSpreads.map((spread) => {
           this.SpecificSwapSpreads.push(
             this.fb.group({
-              ID : spread?.ID,
-              SpecificSwapCurveResultID : this.data?.element?.ID,
+              ID: spread?.ID,
+              SpecificSwapCurveResultID: this.data?.element?.ID,
               Tenor: [{ value: spread?.Tenor, disabled: true }],
               Spread: [spread?.Spread, [Validators.required]],
             })
@@ -210,6 +210,8 @@ export class UpdateSwapCurveComponent implements OnInit {
               this.fb.group({
                 Tenor: [{ value: t.Name, disabled: true }],
                 Spread: [, [Validators.required]],
+                ID : 0,
+                SpecificSwapCurveResultID : this.data?.element?.ID
               })
             );
           });
@@ -217,11 +219,12 @@ export class UpdateSwapCurveComponent implements OnInit {
     }
   }
 
-  AddFixing(item ) {
+  AddFixing(item) {
     this.ProjectionCurve.push(
       this.fb.group({
         ID: item.ID || null,
-        SpecificSwapCurveResultID : this.data?.element?.ID,
+        SwapCurveResultID: this.data?.element?.ID,
+        SpecificSwapCurveResultID: this.data?.element?.ID,
         Fixing: { value: item.Fixing || null, disabled: true },
         ProjectionCurveID: item.ProjectionCurveID || null,
       })
@@ -231,8 +234,8 @@ export class UpdateSwapCurveComponent implements OnInit {
   AddDiscountItem(element) {
     this.DiscountCurve.push(
       this.fb.group({
-        ID : element?.ID,
-        SwapCurveResultID : this.data?.element?.ID,
+        ID: element?.ID,
+        SwapCurveResultID: this.data?.element?.ID,
         Currency: [element?.Currency],
         DiscountingCurveID: [element?.DiscountingCurveID],
         SwapSpreads:
@@ -240,8 +243,8 @@ export class UpdateSwapCurveComponent implements OnInit {
             ? this.fb.array(
                 element?.SwapSpreads.map((s) => {
                   return this.fb.group({
-                    ID : s?.ID,
-                    SwapDiscountingResultID : element?.ID,
+                    ID: s?.ID,
+                    SwapDiscountingResultID: element?.ID,
                     Tenor: [{ value: s.Tenor, disabled: true }],
                     Spread: [s.Spread, [Validators.required]],
                   });
@@ -257,12 +260,15 @@ export class UpdateSwapCurveComponent implements OnInit {
   }
 
   submitToWizard(): void {
+    const rawFormValue = this.updateForm?.getRawValue();
     this.dialogRef.close({
       status: DialogResponseStatus.Success,
       data:
         this.data?.CurveConfigurationType === "Folder"
           ? {
-              ...this.updateForm.getRawValue(),
+              ID: rawFormValue.ID,
+              ProjectionResults: rawFormValue.ProjectionResults,
+              DiscountingResults: rawFormValue.DiscountingResults,
             }
           : {
               ID: this.updateForm.value?.ID,

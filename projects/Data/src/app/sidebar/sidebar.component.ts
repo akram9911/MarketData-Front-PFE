@@ -73,17 +73,6 @@ export class SidebarComponent implements OnInit {
       active: false,
       project: CONSTS.PRICING_PROJECT_NAME,
       areas: null,
-    },
-    {
-      name: "Deals",
-      route: "deals/home",
-      sidebar: "deals-sidebar",
-      icon: "fa-lg fa fa-handshake",
-      ext: false,
-      children: [],
-      active: false,
-      project: CONSTS.DEALS_PROJECT_NAME,
-      areas: null,
-    },
+    }
   ];
 }
