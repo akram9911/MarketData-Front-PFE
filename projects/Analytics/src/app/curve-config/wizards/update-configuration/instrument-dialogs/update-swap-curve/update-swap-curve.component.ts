@@ -16,16 +16,16 @@ import {
   CurveMap,
   CurveType,
 } from "../../../../common/enums";
-import { CurveResult } from "../../../curve-type-config/models/curve-result.model";
-import { CurveResultService } from "../../../curve-type-config/services/curve-result.service";
+import { CurveResult } from "../../../../components/curve-type-config/models/curve-result.model";
+import { CurveResultService } from "../../../../components/curve-type-config/services/curve-result.service";
 import {
   Instrument,
   InstrumentMap,
-} from "../../../instrument-configuration/models/instrument-configuration.model";
-import { InstrumentConfigurationService } from "../../../instrument-configuration/services/instrument-configuration.service";
-import { SwapCurveResult } from "../../models/swap-curve-result.model";
-import { SwapCurveResultService } from "../../services/swap-curve-result.service";
-import { SwapFixingService } from "../../services/swap-fixing.service";
+} from "../../../../components/instrument-configuration/models/instrument-configuration.model";
+import { InstrumentConfigurationService } from "../../../../components/instrument-configuration/services/instrument-configuration.service";
+import { SwapCurveResult } from "../../../../components/swap-curve-type/models/swap-curve-result.model";
+import { SwapCurveResultService } from "../../../../components/swap-curve-type/services/swap-curve-result.service";
+import { SwapFixingService } from "../../../../components/swap-curve-type/services/swap-fixing.service";
 
 @Component({
   selector: "app-update-swap-curve",

@@ -20,6 +20,7 @@ import { TenorConfig } from "./tenor-config/models/tenorconfig.model";
 import { ZeroCouponComponent } from "./zero-coupon/zero-coupon.component";
 import { BamCurveExtendedComponent } from "./bam-curve-extended/bam-curve-extended.component";
 import { BondSpreadSettingComponent } from "./bond-spread-setting/bond-spread-setting.component";
+import { GlobalMarketSidebarComponent } from "src/app/modules/cdgk/business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
 
 const routes: Routes = [
   {
@@ -102,7 +103,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],

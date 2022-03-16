@@ -3,10 +3,10 @@ import { MatDialog } from "@angular/material/dialog";
 import { EnumToArrayPipe } from "src/app/core/common";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
-import { UpdateBondCurveComponent } from "../bond-curve-type/dialogs/update-bond-curve/update-bond-curve.component";
-import { UpdateFxforwardCurveTypeComponent } from "../fxforward-curve-type/dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component";
+import { UpdateBondCurveComponent } from "../../wizards/update-configuration/instrument-dialogs/update-bond-curve/update-bond-curve.component";
+import { UpdateFxforwardCurveTypeComponent } from "../../wizards/update-configuration/instrument-dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component";
 import { UpdateSpecificConfigComponent } from "../specific-config/dialogs/update-specific-config/update-specific-config.component";
-import { UpdateSwapCurveComponent } from "../swap-curve-type/dialogs/update-swap-curve/update-swap-curve.component";
+import { UpdateSwapCurveComponent } from "../../wizards/update-configuration/instrument-dialogs/update-swap-curve/update-swap-curve.component";
 import { AddInstrumentConfigComponent } from "./dialogs/add-instrument-config/add-instrument-config.component";
 import { DetailsInstrumentComponent } from "./dialogs/details-instrument/details-instrument.component";
 import {

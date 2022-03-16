@@ -10,7 +10,7 @@ import { PswCRUDComponent } from 'src/app/core/ui/components/psw-crud/psw-crud.c
 import { NOTIFICATION_ADDED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { CurveConfigCurrencyMap } from '../../common/enums';
-import { UpdateFxforwardCurveTypeComponent } from './dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component';
+import { UpdateFxforwardCurveTypeComponent } from '../../wizards/update-configuration/instrument-dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component';
 import { FxForwardCurveResultService } from './services/fxforward-curve-result.service';
 
 @Component({

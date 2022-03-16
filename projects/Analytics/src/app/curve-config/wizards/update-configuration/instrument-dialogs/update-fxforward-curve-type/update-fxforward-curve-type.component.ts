@@ -6,14 +6,14 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 import { forkJoin, Observable } from "rxjs";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { CurveConfigCurrency } from "../../../../common/enums";
-import { CurveTenorConfig } from "../../../curve-tenor-config/models/curve-tenor-config.model";
-import { CurveTenorConfigService } from "../../../curve-tenor-config/services/curve-tenor-config.service";
-import { CurveResultService } from "../../../curve-type-config/services/curve-result.service";
-import { InstrumentConfigurationService } from "../../../instrument-configuration/services/instrument-configuration.service";
-import { FxForwardCurveResult } from "../../models/fxforward-curve-result.model";
-import { FxForwardSpread } from "../../models/fxforward-spread.model";
-import { FxForwardCurveResultService } from "../../services/fxforward-curve-result.service";
-import { FxforwardSpreadService } from "../../services/fxforward-spread.service";
+import { CurveTenorConfig } from "../../../../components/curve-tenor-config/models/curve-tenor-config.model";
+import { CurveTenorConfigService } from "../../../../components/curve-tenor-config/services/curve-tenor-config.service";
+import { CurveResultService } from "../../../../components/curve-type-config/services/curve-result.service";
+import { InstrumentConfigurationService } from "../../../../components/instrument-configuration/services/instrument-configuration.service";
+import { FxForwardCurveResult } from "../../../../components/fxforward-curve-type/models/fxforward-curve-result.model";
+import { FxForwardSpread } from "../../../../components/fxforward-curve-type/models/fxforward-spread.model";
+import { FxForwardCurveResultService } from "../../../../components/fxforward-curve-type/services/fxforward-curve-result.service";
+import { FxforwardSpreadService } from "../../../../components/fxforward-curve-type/services/fxforward-spread.service";
 
 @Component({
   selector: "app-update-fxforward-curve-type",

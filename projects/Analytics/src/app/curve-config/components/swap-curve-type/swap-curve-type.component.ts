@@ -20,7 +20,7 @@ import {
   CurveTypeMap,
 } from "../../common/enums";
 import { SwapFixingComponent } from "./dialogs/swap-fixing/swap-fixing.component";
-import { UpdateSwapCurveComponent } from "./dialogs/update-swap-curve/update-swap-curve.component";
+import { UpdateSwapCurveComponent } from "../../wizards/update-configuration/instrument-dialogs/update-swap-curve/update-swap-curve.component";
 import { SwapCurveResultService } from "./services/swap-curve-result.service";
 
 @Component({

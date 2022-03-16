@@ -19,7 +19,7 @@ import {
   CurveMap,
   CurveTypeMap,
 } from "../../common/enums";
-import { UpdateBondCurveComponent } from "./dialogs/update-bond-curve/update-bond-curve.component";
+import { UpdateBondCurveComponent } from "../../wizards/update-configuration/instrument-dialogs/update-bond-curve/update-bond-curve.component";
 import { BondCurveResultService } from "./services/bond-curve-result.service";
 
 @Component({

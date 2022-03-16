@@ -25,16 +25,16 @@ import {
   CurveTypeMap,
   SwapLegIndexation,
 } from "../../../../common/enums";
-import { CurveResultService } from "../../../curve-type-config/services/curve-result.service";
+import { CurveResultService } from "../../../../components/curve-type-config/services/curve-result.service";
 import {
   Instrument,
   InstrumentConfiguration,
   InstrumentMap,
-} from "../../../instrument-configuration/models/instrument-configuration.model";
-import { InstrumentConfigurationService } from "../../../instrument-configuration/services/instrument-configuration.service";
-import { BondCurveResult } from "../../models/bond-curve-result.model";
-import { BondCurveResultService } from "../../services/bond-curve-result.service";
-import { BondFixingService } from "../../services/bond-fixing.service";
+} from "../../../../components/instrument-configuration/models/instrument-configuration.model";
+import { InstrumentConfigurationService } from "../../../../components/instrument-configuration/services/instrument-configuration.service";
+import { BondCurveResult } from "../../../../components/bond-curve-type/models/bond-curve-result.model";
+import { BondCurveResultService } from "../../../../components/bond-curve-type/services/bond-curve-result.service";
+import { BondFixingService } from "../../../../components/bond-curve-type/services/bond-fixing.service";
 
 @Component({
   selector: "app-update-bond-curve",
