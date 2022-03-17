@@ -21,6 +21,7 @@ import { SelectFolderComponent } from "../../dialogs/select-folder/select-folder
 import { CurveConfigFolderService } from "../../services/curve-config-folder.service";
 import { DeskService } from "../../services/desk.service";
 import { PricingConfigurationService } from "../../services/pricing-configuration.service";
+import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 
 @Component({
   selector: "app-update-configuration",
@@ -30,6 +31,11 @@ import { PricingConfigurationService } from "../../services/pricing-configuratio
 export class UpdateConfigurationComponent implements OnInit {
   updateForm: FormGroup;
   errors;
+  formGroupErrors = {
+    General: false,
+    GeneralConfigurations: false,
+    SpecificConfigurations: false,
+  };
 
   instruments = Instrument;
   selectedInstrument;
@@ -64,11 +70,9 @@ export class UpdateConfigurationComponent implements OnInit {
   initForm(): void {
     this.updateForm = this.fb.group({
       ID: this.data?.element?.ID,
-      General: this.fb.group({
-        Name: this.data?.element?.Name || "",
-        DeskID: this.data?.element?.DeskID || "",
-        IsDefault: this.data?.element?.IsDefault || false,
-      }),
+      Name: [this.data?.element?.Name || "", [ServerValidation]],
+      DeskID: [this.data?.element?.DeskID || "", [ServerValidation]],
+      IsDefault: [this.data?.element?.IsDefault || false, [ServerValidation]],
       GlobalConfigurations: this.fb.array([]),
       SpecificConfigurations: this.fb.array([]),
     });
@@ -76,8 +80,6 @@ export class UpdateConfigurationComponent implements OnInit {
     if (this.data.update) {
       this.loadGlobalConfigurations(this.data?.element.GlobalConfigurations);
       this.loadSpecificConfiguration(this.data?.element.SpecificConfigurations);
-
-      console.log(this.updateForm);
     }
   }
 
@@ -414,6 +416,11 @@ export class UpdateConfigurationComponent implements OnInit {
   }
 
   wizardSubmit() {
+    this.formGroupErrors = {
+      General: false,
+      GeneralConfigurations: false,
+      SpecificConfigurations: false,
+    };
     if (this.data.update) {
       this.pricingConfigurationService
         .PutComplex(this.getValueFromForm(), this.data.element.ID)
@@ -422,7 +429,8 @@ export class UpdateConfigurationComponent implements OnInit {
             this.dialogRef.close({ status: DialogResponseStatus.Success });
           },
           (err) => {
-            console.log(err);
+            this.errors = err;
+            this.matchErrorsWithForm();
           }
         );
     } else {
@@ -433,7 +441,8 @@ export class UpdateConfigurationComponent implements OnInit {
             this.dialogRef.close({ status: DialogResponseStatus.Success });
           },
           (err) => {
-            console.log(err);
+            this.errors = err;
+            this.matchErrorsWithForm();
           }
         );
     }
@@ -448,7 +457,7 @@ export class UpdateConfigurationComponent implements OnInit {
         if (instrumentConfig.InstrumentCurveResult != null) {
           globalConfigurations.push({
             ID: instrumentConfig?.ID,
-            PricingConfigurationID : formRawValue?.ID,
+            PricingConfigurationID: formRawValue?.ID,
             Folders: folderGroup.Folders.map((f) => {
               return { ID: f.ID };
             }),
@@ -472,7 +481,7 @@ export class UpdateConfigurationComponent implements OnInit {
     formRawValue.SpecificConfigurations.map((specificConfig) => {
       specificConfigurations.push({
         ID: specificConfig?.ID || 0,
-        PricingConfigurationID : formRawValue?.ID,
+        PricingConfigurationID: formRawValue?.ID,
         Instrument: specificConfig.Instrument,
         Deals: specificConfig.Deals,
         SpecificBondCurveResult:
@@ -491,11 +500,22 @@ export class UpdateConfigurationComponent implements OnInit {
     });
     return {
       ID: formRawValue?.ID || null,
-      Name: formRawValue.General.Name,
-      IsDefault: formRawValue.General.IsDefault,
-      DeskID: formRawValue.General.DeskID,
+      Name: formRawValue.Name,
+      IsDefault: formRawValue.IsDefault,
+      DeskID: formRawValue.DeskID,
       GlobalConfigurations: globalConfigurations,
       SpecificConfigurations: specificConfigurations,
     };
+  }
+
+  matchErrorsWithForm() {
+    Object.keys(this.errors).map((key) => {
+      if (["DeskID", "Name", "IsDefault"]) {
+        this.updateForm.controls[key].setErrors({
+          ServerValidation: true,
+        });
+        this.formGroupErrors.General = true;
+      }
+    });
   }
 }

@@ -34,3 +34,10 @@
   justify-content: center;
   z-index: 999;
 }
+.tab-label-container {
+  display: flex;
+  align-items: center;
+}
+.tab-label-error {
+  color: #f88e86;
+}

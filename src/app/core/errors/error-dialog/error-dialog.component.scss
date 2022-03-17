@@ -5,3 +5,9 @@
   word-break: break-all;
   color: black;
 }
+
+
+::ng-deep .error-panel {
+  background-color: #ff1414;
+  color: whitesmokekd;
+}

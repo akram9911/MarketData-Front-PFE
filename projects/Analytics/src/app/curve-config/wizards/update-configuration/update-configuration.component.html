@@ -4,11 +4,18 @@
     <div class="col">
       <form [formGroup]="updateForm" (ngSubmit)="wizardSubmit()">
         <mat-tab-group>
-          <mat-tab
-            label="Configuration info"
-            [formGroup]="updateForm.get('General')"
-            state=""
-          >
+          <mat-tab>
+            <ng-template mat-tab-label>
+              <div
+                class="tab-label-container"
+                [ngClass]="{ 'tab-label-error': formGroupErrors.General }"
+              >
+                <mat-icon color="warn" *ngIf="formGroupErrors.General"
+                  >warning</mat-icon
+                >
+                Configuration info
+              </div>
+            </ng-template>
             <div class="step-container">
               <div class="row">
                 <div class="col">
@@ -28,12 +35,28 @@
                   <mat-form-field appearance="outline">
                     <mat-label>Name</mat-label>
                     <input matInput formControlName="Name" />
+                    <mat-error
+                      *ngIf="
+                        updateForm.controls['Name'].hasError('ServerValidation')
+                      "
+                    >
+                      <div *ngFor="let err of errors?.Name">- {{ err }}</div>
+                    </mat-error>
                   </mat-form-field>
                 </div>
                 <div class="col-2 checkbox-col">
                   <mat-checkbox formControlName="IsDefault" color="primary"
                     >Default</mat-checkbox
                   >
+                  <mat-error
+                    *ngIf="
+                      updateForm.controls['IsDefault'].hasError(
+                        'ServerValidation'
+                      )
+                    "
+                  >
+                    <div *ngFor="let err of errors?.IsDefault">- {{ err }}</div>
+                  </mat-error>
                 </div>
               </div>
               <div class="row">
@@ -47,6 +70,15 @@
                         >{{ item.Name }}</mat-option
                       >
                     </mat-select>
+                    <mat-error
+                      *ngIf="
+                        updateForm.controls['DeskID'].hasError(
+                          'ServerValidation'
+                        )
+                      "
+                    >
+                      <div *ngFor="let err of errors?.DeskID">- {{ err }}</div>
+                    </mat-error>
                   </mat-form-field>
                 </div>
               </div>
@@ -184,11 +216,22 @@
               <div class="spacer"></div>
             </div>
           </mat-tab>
-          <mat-tab
-            label="Specific deals configurations"
-            formArrayName="SpecificConfigurations"
-            state=""
-          >
+          <mat-tab formArrayName="SpecificConfigurations">
+            <ng-template mat-tab-label>
+              <div
+                class="tab-label-container"
+                [ngClass]="{
+                  'tab-label-error': formGroupErrors.SpecificConfigurations
+                }"
+              >
+                <mat-icon
+                  color="warn"
+                  *ngIf="formGroupErrors.SpecificConfigurations"
+                  >warning</mat-icon
+                >
+                Specific deals configurations
+              </div>
+            </ng-template>
             <div class="step-container">
               <div class="row">
                 <div class="col">

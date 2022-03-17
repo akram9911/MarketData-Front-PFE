@@ -16,10 +16,11 @@ export class ToastService {
     }); */
 
     this.snackbar.openFromComponent(ErrorDialogComponent, {
-      duration: 5000,
+      duration: 2000,
       data: { status: title, message: content },
       horizontalPosition: "end",
-      verticalPosition: "bottom",
+      verticalPosition: "top",
+      panelClass : ['error-panel']
     });
   }
 }
