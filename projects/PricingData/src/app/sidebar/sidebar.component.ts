@@ -54,6 +54,17 @@ export class SidebarComponent implements OnInit {
       areas: null,
     },
     {
+      name: "Discounted exchange rates",
+      route: "",
+      icon: "dashboard",
+      children: [],
+      active: false,
+      sidebar: this.sidebar,
+      ext: false,
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: null,
+    },
+    {
       name: "Funding Curve",
       route: "",
       icon: "account_balance",

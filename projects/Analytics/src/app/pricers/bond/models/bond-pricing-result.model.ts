@@ -9,7 +9,6 @@ export interface BondPricingResult {
 	PriceBC: number;
 	PricingCurve: Map<Date, number>;
 }
-
 export interface Sensitivity {
   Tenor: string;
   Price: number ;

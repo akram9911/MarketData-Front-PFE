@@ -91,7 +91,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
