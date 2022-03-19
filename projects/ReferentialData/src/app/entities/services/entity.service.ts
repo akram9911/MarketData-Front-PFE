@@ -93,3 +93,15 @@ export class CentralizingAgentService extends EntityService<CentralizingAgent> {
     super(env, http, datePipe, Routes.api_centralizing_agent_prefix);
   }
 }
+@Injectable({
+  providedIn: "root",
+})
+export class EconomicAgentService extends EntityService<CentralizingAgent> {
+  constructor(
+    protected http: HttpClient,
+    protected datePipe: DatePipe,
+    protected env: EnvService
+  ) {
+    super(env, http, datePipe, Routes.api_economic_agent_prefix);
+  }
+}

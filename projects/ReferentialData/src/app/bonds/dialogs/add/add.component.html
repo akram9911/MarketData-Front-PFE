@@ -842,7 +842,6 @@
           </div>
 
           <div class="row">
-
             <div class="col">
               <mat-form-field color="accent">
                 <mat-label>Spread at Issue date (Bps)</mat-label>
@@ -1195,11 +1194,21 @@
           </div>
         </div>
         <mat-action-row>
-          <button mat-button matStepperPrevious type="button" color="warn">
-            Précédent
+          <button
+            mat-raised-button
+            matStepperPrevious
+            type="button"
+            color="warn"
+          >
+            Previous
           </button>
-          <button mat-button matStepperNext color="primary" type="button">
-            Suivant
+          <button
+            mat-raised-button
+            matStepperNext
+            color="primary"
+            type="button"
+          >
+            Next
           </button>
         </mat-action-row>
       </mat-step>
@@ -1220,7 +1229,7 @@
               color="primary"
             >
               <mat-icon>create_new_folder</mat-icon>
-              Ajouter Cashflow
+              Add new cashflow
             </button>
             &nbsp;
             <button
@@ -1230,7 +1239,7 @@
               color="accent"
             >
               <mat-icon>sync</mat-icon>
-              Générer Cashflows
+              Generate cashflows
             </button>
             <hr />
             <div
@@ -1246,13 +1255,13 @@
                 <mat-expansion-panel-header>
                   <mat-panel-title>
                     <tr class="expansion-header">
-                      <td>Début Période</td>
-                      <td>Fin Période</td>
-                      <td>Taux Effectif</td>
-                      <td>Date Paiement</td>
-                      <td>Cashflow Intérêts</td>
-                      <td>CashFlow Remboursement</td>
-                      <td>Taux Indexation</td>
+                      <td>Period start</td>
+                      <td>Period end</td>
+                      <td>Effective rate</td>
+                      <td>Payment date</td>
+                      <td>Cashflow interest</td>
+                      <td>CashFlow redemption</td>
+                      <td>Indexation rate</td>
                       <td>#</td>
                     </tr>
                   </mat-panel-title>
@@ -1318,7 +1327,7 @@
                 </mat-expansion-panel-header>
                 <mat-tab-group class="collapsed-mat-tab-group">
                   <mat-tab
-                    label="Période/Montant"
+                    label="Period/Amount"
                     [formGroup]="
                       DynamicCashflows.controls[i]['controls'].periode_montant
                     "
@@ -1329,7 +1338,7 @@
                       <div class="row">
                         <div class="col-md-6">
                           <mat-form-field color="accent">
-                            <mat-label>Début Période Coupon</mat-label>
+                            <mat-label>Period start</mat-label>
                             <input
                               matInput
                               [matDatepicker]="PeriodStart"
@@ -1346,7 +1355,7 @@
                         </div>
                         <div class="col-md-6">
                           <mat-form-field color="accent">
-                            <mat-label>Fin Période Coupon</mat-label>
+                            <mat-label>Period end</mat-label>
                             <input
                               matInput
                               [matDatepicker]="PeriodEnd"
@@ -1366,7 +1375,7 @@
                       <div class="row">
                         <div class="col-md-6">
                           <mat-form-field color="accent">
-                            <mat-label>Date Paiement</mat-label>
+                            <mat-label>Payment date</mat-label>
                             <input
                               matInput
                               [matDatepicker]="PaymentDate"
@@ -1383,7 +1392,7 @@
                         </div>
                         <div class="col-md-6">
                           <mat-form-field color="accent">
-                            <mat-label>CashFlow Intérêts</mat-label>
+                            <mat-label>CashFlow interest</mat-label>
                             <input
                               matInput
                               type="number"
@@ -1397,7 +1406,7 @@
                       <div class="row">
                         <div class="col-md-4">
                           <mat-form-field color="accent">
-                            <mat-label>CashFlow Remboursement</mat-label>
+                            <mat-label>CashFlow redemption</mat-label>
                             <input
                               matInput
                               type="number"
@@ -1408,7 +1417,7 @@
                         </div>
                         <div class="col-md-4">
                           <mat-form-field color="accent">
-                            <mat-label>Nominal Remboursé</mat-label>
+                            <mat-label>Reimbursed nominal</mat-label>
                             <input
                               matInput
                               type="number"
@@ -1419,7 +1428,7 @@
                         </div>
                         <div class="col-md-4">
                           <mat-form-field color="accent">
-                            <mat-label>Nominal Restant</mat-label>
+                            <mat-label>Remaining nominal</mat-label>
                             <input
                               matInput
                               type="number"
@@ -1432,7 +1441,7 @@
                     </div>
                   </mat-tab>
                   <mat-tab
-                    label="Fixing Taux"
+                    label="Fixing rate"
                     [formGroup]="
                       DynamicCashflows.controls[i]['controls'].fixing_taux
                     "
@@ -1443,7 +1452,7 @@
                       <div class="row">
                         <div class="col-md-6">
                           <mat-form-field color="accent">
-                            <mat-label>Début Période Fixing</mat-label>
+                            <mat-label>Fixing period start </mat-label>
                             <input
                               matInput
                               [matDatepicker]="FixStart"
@@ -1460,7 +1469,7 @@
                         </div>
                         <div class="col-md-6">
                           <mat-form-field color="accent">
-                            <mat-label>Fin Période Fixing</mat-label>
+                            <mat-label>Fixing period end</mat-label>
                             <input
                               matInput
                               [matDatepicker]="FixEnd"
@@ -1479,7 +1488,7 @@
                       <div class="row">
                         <div class="col-6">
                           <mat-form-field color="accent">
-                            <mat-label>Taux Indexation</mat-label>
+                            <mat-label>Indexation rate</mat-label>
                             <mat-select formControlName="IndexationRateID">
                               <mat-option
                                 *ngFor="let b of indexations"
@@ -1508,7 +1517,7 @@
                       <div class="row">
                         <div class="col-md-6">
                           <mat-form-field color="accent">
-                            <mat-label>Marge Additive</mat-label>
+                            <mat-label>Additive margin</mat-label>
                             <input
                               matInput
                               type="number"
@@ -1519,7 +1528,7 @@
                         </div>
                         <div class="col-md-6">
                           <mat-form-field color="accent">
-                            <mat-label>Marge multiplicative</mat-label>
+                            <mat-label>Multiplicative margin</mat-label>
                             <input
                               matInput
                               type="number"
@@ -1556,7 +1565,7 @@
                       <div class="row">
                         <div class="col-md-6">
                           <mat-form-field color="accent">
-                            <mat-label>Taux Effectif</mat-label>
+                            <mat-label>Effective rate</mat-label>
                             <input
                               matInput
                               type="number"
@@ -1567,7 +1576,7 @@
                         </div>
                         <div class="col-6">
                           <mat-form-field color="accent">
-                            <mat-label>Fréquence Révision Taux</mat-label>
+                            <mat-label>Reset frequency</mat-label>
                             <mat-select formControlName="ResetFrequencyID">
                               <mat-option
                                 *ngFor="let b of frequencies"
@@ -1594,7 +1603,7 @@
             type="button"
             color="warn"
           >
-            Précédent
+            Previous
           </button>
           <button
             mat-raised-button
@@ -1602,7 +1611,7 @@
             color="primary"
             type="button"
           >
-            Suivant
+            Next
           </button>
         </mat-action-row>
       </mat-step>
@@ -1654,7 +1663,7 @@
               color="primary"
             >
               <mat-icon>create_new_folder</mat-icon>
-              Ajouter Bond Option
+              Add new bond option
             </button>
 
             <hr />
@@ -1664,11 +1673,11 @@
                 <mat-expansion-panel-header>
                   <mat-panel-title>
                     <tr class="expansion-header">
-                      <td>Type Option</td>
-                      <td>Date Début</td>
-                      <td>Date Fin</td>
+                      <td>Option type</td>
+                      <td>Start date</td>
+                      <td>End date</td>
                       <td>Strike</td>
-                      <td>Style Option</td>
+                      <td>Option style</td>
                       <td>#</td>
                     </tr>
                   </mat-panel-title>
@@ -1715,7 +1724,7 @@
                 </mat-expansion-panel-header>
                 <mat-tab-group>
                   <mat-tab
-                    label="Général"
+                    label="General"
                     [formGroup]="
                       DynamicBondOptions.controls[i]['controls'].general
                     "
@@ -1725,7 +1734,7 @@
                       <div class="row">
                         <div class="col-md-6">
                           <mat-form-field color="accent">
-                            <mat-label>Date Début</mat-label>
+                            <mat-label>Start date</mat-label>
                             <input
                               matInput
                               [matDatepicker]="StartDate"
@@ -1742,7 +1751,7 @@
                         </div>
                         <div class="col-md-6">
                           <mat-form-field color="accent">
-                            <mat-label>Date fin</mat-label>
+                            <mat-label>End date</mat-label>
                             <input
                               matInput
                               [matDatepicker]="EndDate"
@@ -1773,7 +1782,7 @@
                         </div>
                         <div class="col-md-6">
                           <mat-form-field color="primary">
-                            <mat-label>Type Option</mat-label>
+                            <mat-label>Option type</mat-label>
                             <mat-select formControlName="OptionType">
                               <mat-option
                                 *ngFor="let to of getTypeOptions() | keyvalue"
@@ -1789,7 +1798,7 @@
                       <div class="row">
                         <div class="col-6">
                           <mat-form-field color="accent">
-                            <mat-label>Style Option</mat-label>
+                            <mat-label>Option style</mat-label>
                             <mat-select formControlName="OptionStyleID">
                               <mat-option
                                 *ngFor="let b of optionStyles"
@@ -1814,7 +1823,7 @@
                       <div class="row">
                         <div class="col-6">
                           <mat-form-field color="accent">
-                            <mat-label>Fréquence Option</mat-label>
+                            <mat-label> Option frequency</mat-label>
                             <mat-select formControlName="OptionFrequencyID">
                               <mat-option
                                 *ngFor="let b of frequencies"
@@ -1827,7 +1836,7 @@
                         </div>
                         <div class="col-6">
                           <mat-form-field color="accent">
-                            <mat-label>Ajustement Date</mat-label>
+                            <mat-label> Date rolling</mat-label>
                             <mat-select formControlName="DateRollingID">
                               <mat-option
                                 *ngFor="let b of dateRollings"
@@ -1842,7 +1851,7 @@
                       <div class="row">
                         <div class="col-6">
                           <mat-form-field color="accent">
-                            <mat-label>Période Notification</mat-label>
+                            <mat-label> Notification period</mat-label>
                             <input
                               matInput
                               type="number"
@@ -1853,9 +1862,7 @@
                         </div>
                         <div class="col-6">
                           <mat-form-field color="accent">
-                            <mat-label
-                              >Type Jours Période Notification</mat-label
-                            >
+                            <mat-label>Notification day type </mat-label>
                             <mat-select formControlName="DayTypeID">
                               <mat-option
                                 *ngFor="let b of dayTypes"
@@ -1883,7 +1890,7 @@
             type="button"
             color="warn"
           >
-            Précédent
+            Previous
           </button>
           <button
             mat-raised-button
@@ -1891,7 +1898,7 @@
             color="primary"
             type="button"
           >
-            Suivant
+            Next
           </button>
         </mat-action-row>
       </mat-step>
@@ -1928,7 +1935,7 @@
               color="primary"
             >
               <mat-icon>create_new_folder</mat-icon>
-              Ajouter Convertibility Option
+              Add new convertibility option
             </button>
             <hr />
 
@@ -1937,11 +1944,11 @@
                 <mat-expansion-panel-header>
                   <mat-panel-title>
                     <tr class="expansion-header">
-                      <td>Date Début</td>
-                      <td>Date Fin</td>
-                      <td>Classe Actif Titre Reçu</td>
-                      <td>ISIN Titre Reçu</td>
-                      <td>Ratio Conversion</td>
+                      <td>Start date</td>
+                      <td>End date</td>
+                      <td>Converted security asset class </td>
+                      <td>Converted security isin</td>
+                      <td>Conversion ratio</td>
                       <td>#</td>
                     </tr>
                   </mat-panel-title>
@@ -2002,7 +2009,7 @@
                 </mat-expansion-panel-header>
                 <mat-tab-group>
                   <mat-tab
-                    label="Général"
+                    label="General"
                     [formGroup]="
                       DynamicBondConvertibilityOptions.controls[i]['controls']
                         .general
@@ -2013,7 +2020,7 @@
                       <div class="row">
                         <div class="col-md-6">
                           <mat-form-field color="accent">
-                            <mat-label>Date Début</mat-label>
+                            <mat-label>Start date</mat-label>
                             <input
                               matInput
                               [matDatepicker]="StartDate"
@@ -2030,7 +2037,7 @@
                         </div>
                         <div class="col-md-6">
                           <mat-form-field color="accent">
-                            <mat-label>Date fin</mat-label>
+                            <mat-label>End date</mat-label>
                             <input
                               matInput
                               [matDatepicker]="EndDate"
@@ -2050,7 +2057,7 @@
                       <div class="row">
                         <div class="col-md-6">
                           <mat-form-field color="primary">
-                            <mat-label>Classe Actif Titre Reçu</mat-label>
+                            <mat-label>Converted security asset class</mat-label>
                             <mat-select
                               formControlName="ConvertedSecurityAssetClassID"
                             >
@@ -2065,7 +2072,7 @@
                         </div>
                         <div class="col-md-6">
                           <mat-form-field color="accent">
-                            <mat-label>ISIN Titre Reçu</mat-label>
+                            <mat-label>Converted security isin</mat-label>
                             <input
                               matInput
                               type="text"
@@ -2079,7 +2086,7 @@
                       <div class="row">
                         <div class="col-md-6">
                           <mat-form-field color="accent">
-                            <mat-label>Ratio Conversion</mat-label>
+                            <mat-label>Conversion ratio</mat-label>
                             <input
                               matInput
                               type="number"
@@ -2092,7 +2099,7 @@
                           <mat-checkbox
                             color="primary"
                             formControlName="AccruedOnConversion"
-                            >Paiement Coupon Couru</mat-checkbox
+                            >Accrued on conversion</mat-checkbox
                           >
                         </div>
                       </div>
@@ -2110,7 +2117,7 @@
                       <div class="row">
                         <div class="col-6">
                           <mat-form-field color="accent">
-                            <mat-label>Type Option</mat-label>
+                            <mat-label> Option type</mat-label>
                             <mat-select formControlName="ConversionTypeID">
                               <mat-option
                                 *ngFor="let b of optionStyles"
@@ -2123,7 +2130,7 @@
                         </div>
                         <div class="col-6">
                           <mat-form-field color="accent">
-                            <mat-label>Fréquence Option</mat-label>
+                            <mat-label> Option frequency</mat-label>
                             <mat-select formControlName="ConversionFrequencyID">
                               <mat-option
                                 *ngFor="let b of frequencies"
@@ -2139,7 +2146,7 @@
                       <div class="row">
                         <div class="col-6">
                           <mat-form-field color="accent">
-                            <mat-label>Type Réglement</mat-label>
+                            <mat-label>Settlement type</mat-label>
                             <mat-select formControlName="SettlementID">
                               <mat-option
                                 *ngFor="let b of settelements"
@@ -2152,7 +2159,7 @@
                         </div>
                         <div class="col-6">
                           <mat-form-field color="accent">
-                            <mat-label>Ajustement Date</mat-label>
+                            <mat-label>Date rolling</mat-label>
                             <mat-select formControlName="DateRollingID">
                               <mat-option
                                 *ngFor="let b of dateRollings"
@@ -2168,7 +2175,7 @@
                       <div class="row">
                         <div class="col-6">
                           <mat-form-field color="accent">
-                            <mat-label>Période Notification</mat-label>
+                            <mat-label> Notification period</mat-label>
                             <input
                               matInput
                               type="number"
@@ -2180,7 +2187,7 @@
                         <div class="col-6">
                           <mat-form-field color="accent">
                             <mat-label
-                              >Type Jours Période Notification</mat-label
+                              >Notification day type</mat-label
                             >
                             <mat-select formControlName="DayTypeID">
                               <mat-option
@@ -2223,7 +2230,7 @@
       </mat-step>
 
       <mat-step>
-        <ng-template matStepLabel>Récap</ng-template>
+        <ng-template matStepLabel>Recap</ng-template>
         <div class="bd-callout bd-callout-warning">
           <ul class="list-group">
             <li class="list-group-item">
@@ -2255,10 +2262,10 @@
           class="alert alert-success"
           *ngIf="createdFlag && validationResponse == null"
         >
-          L'obligation est bien créée.
+          The bond has been created successfully.
         </div>
         <div class="alert alert-success" *ngIf="validationResponse">
-          <h5>Errors de validations</h5>
+          <h5>Validation errors</h5>
           <ul>
             <li *ngFor="let i of validationResponse[createdBond.Isin]">
               {{ i }}
@@ -2266,8 +2273,8 @@
           </ul>
         </div>
         <mat-action-row>
-          <button mat-button matStepperPrevious type="button" color="warn">
-            Annuler
+          <button mat-raised-button matStepperPrevious type="button" color="warn">
+            Cancel
           </button>
           <button
             mat-raised-button
@@ -2277,7 +2284,7 @@
             type="submit"
           >
             <mat-icon>add</mat-icon>
-            Ajouter
+            Save
           </button>
 
           <button
@@ -2288,7 +2295,7 @@
             type="button"
             (click)="valider()"
           >
-            <mat-icon>done_all</mat-icon> Valider
+            <mat-icon>done_all</mat-icon> Validate
           </button>
         </mat-action-row>
       </mat-step>

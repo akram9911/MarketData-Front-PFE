@@ -1,65 +1,63 @@
-<h1 mat-dialog-title>Details Bond</h1>
+<h1 mat-dialog-title> Bond details</h1>
 
 <div class="container-fluid" mat-dialog-content>
   <mat-tab-group>
-    <mat-tab label="Général">
+    <mat-tab label="General">
       <table class="table table-hover">
         <tr>
           <td><b>ISIN</b></td>
           <td>{{ selectedBond?.Isin }}</td>
         </tr>
         <tr>
-          <td><b>Class Actif</b></td>
+          <td><b>Asset class</b></td>
           <td>{{ selectedBond?.AssetClass.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Class Obligation</b></td>
+          <td><b>Bond type</b></td>
           <td>{{ selectedBond?.BondSubClass.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Nom</b></td>
+          <td><b>Name</b></td>
           <td>{{ selectedBond?.Name }}</td>
         </tr>
         <tr>
-          <td><b>Emetteur</b></td>
+          <td><b>Issuer</b></td>
           <td>{{ selectedBond?.Issuer.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Devise</b></td>
+          <td><b>Currency</b></td>
           <td>{{ selectedBond?.Currency.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Secteur</b></td>
-          <td>{{ selectedBond?.Sector.ShortName }}</td>
-        </tr>
-        <tr>
-          <td><b>Forme</b></td>
+          <td><b>Form</b></td>
           <td>{{ selectedBond?.Form.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Cotation</b></td>
+          <td><b>Quatation</b></td>
           <td>
             <mat-icon *ngIf="selectedBond?.Quotation">done</mat-icon>
             <mat-icon *ngIf="!selectedBond?.Quotation">clear</mat-icon>
           </td>
+
         </tr>
         <tr>
-          <td><b>Place Cotation</b></td>
+          <td><b>Exchange</b></td>
           <td>{{ selectedBond?.Exchange.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Séniorité</b></td>
-          <td>{{ selectedBond?.Seniority.RowVersion }}</td>
+          <td><b>Seniority</b></td>
+          <td>{{ selectedBond?.Seniority.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Garantie</b></td>
+          <td><b>Guaranty</b></td>
           <td>
             <mat-icon *ngIf="selectedBond?.Guaranty">done</mat-icon>
             <mat-icon *ngIf="!selectedBond?.Guaranty">clear</mat-icon>
           </td>
+
         </tr>
         <tr>
-          <td><b>Garant</b></td>
+          <td><b>Guarantor</b></td>
           <td>{{ selectedBond?.Guarantor.ShortName }}</td>
         </tr>
         <tr>
@@ -67,11 +65,11 @@
           <td>{{ selectedBond?.Collateral }}</td>
         </tr>
         <tr>
-          <td><b>Centralisateur</b></td>
+          <td><b>Centralizing agent</b></td>
           <td>{{ selectedBond?.CentralizingAgent.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Est Dématérialisé</b></td>
+          <td><b>Is dematerialized</b></td>
           <td>
             <mat-icon *ngIf="selectedBond?.IsDematerialized">done</mat-icon>
             <mat-icon *ngIf="!selectedBond?.IsDematerialized">clear</mat-icon>
@@ -82,44 +80,44 @@
     <mat-tab label="Emission">
       <table class="table table-hover">
         <tr>
-          <td><b>Date Emission</b></td>
+          <td><b>Issue date</b></td>
           <td>{{ selectedBond?.IssueDate | date: "dd/MM/yyyy" }}</td>
         </tr>
         <tr>
-          <td><b>Date Maturité</b></td>
+          <td><b>Maturity date</b></td>
           <td>{{ selectedBond?.MaturityDate | date: "dd/MM/yyyy" }}</td>
         </tr>
         <tr>
-          <td><b>Emission Perpetuelle</b></td>
+          <td><b> Perpetual</b></td>
           <td>
             <mat-icon *ngIf="selectedBond?.IsPerpetual">done</mat-icon>
             <mat-icon *ngIf="!selectedBond?.IsPerpetual">clear</mat-icon>
           </td>
         </tr>
         <tr>
-          <td><b>Valeur Nominale</b></td>
+          <td><b>Face value</b></td>
           <td>
             {{ selectedBond?.FaceValue }}
           </td>
         </tr>
         <tr>
-          <td><b>Quantité Emise</b></td>
+          <td><b>Issued quantity</b></td>
           <td>{{ selectedBond?.IssuedQuantity | number: ".8":"fr-FR" }}</td>
         </tr>
         <tr>
-          <td><b>Montant Emis</b></td>
+          <td><b>Issued ammount</b></td>
           <td>{{ selectedBond?.IssuedAmmount | number: ".8":"fr-FR" }}</td>
         </tr>
         <tr>
-          <td><b>Spread Emission (Bps)</b></td>
+          <td><b>Spread at issue date (Bps)</b></td>
           <td>{{ selectedBond?.SpreadAtIssueDate | number: ".8":"fr-FR" }}</td>
         </tr>
         <tr>
-          <td><b>Prix Emission</b></td>
+          <td><b>Issue price</b></td>
           <td>{{ selectedBond?.IssuePrice | number: ".8":"fr-FR" }}</td>
         </tr>
         <tr>
-          <td><b>Pays</b></td>
+          <td><b>Country</b></td>
           <td>{{ selectedBond?.Country.ShortName }}</td>
         </tr>
       </table>
@@ -127,53 +125,53 @@
     <mat-tab label="Coupon">
       <table class="table table-hover">
         <tr>
-          <td><b>Fréquence Coupon</b></td>
+          <td><b>Coupon frequency</b></td>
           <td>{{ selectedBond?.CouponFrequency.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Taux Coupon</b></td>
+          <td><b>Coupon rate</b></td>
           <td>{{ selectedBond?.CouponRate | number: ".8":"fr-FR" }}</td>
         </tr>
         <tr>
-          <td><b>Taux Variable</b></td>
+          <td><b>Floating</b></td>
           <td>
             <mat-icon *ngIf="selectedBond?.IsFloating">done</mat-icon>
             <mat-icon *ngIf="!selectedBond?.IsFloating">clear</mat-icon>
           </td>
         </tr>
         <tr>
-          <td><b>Ajustement Intérêts</b></td>
+          <td><b>Interest adjustment</b></td>
           <td>
             <mat-icon *ngIf="selectedBond?.InterestAdjustment">done</mat-icon>
             <mat-icon *ngIf="!selectedBond?.InterestAdjustment">clear</mat-icon>
           </td>
         </tr>
         <tr>
-          <td><b>Date Référence</b></td>
+          <td><b>Reference date</b></td>
           <td>{{ referenceDateMap.get(selectedBond?.ReferenceDate) }}</td>
         </tr>
         <tr>
-          <td><b>Type Coupon Irrégulier</b></td>
+          <td><b>Irregular coupon</b></td>
           <td>{{ irregularCouponMap.get(selectedBond?.IrregularCoupon) }}</td>
         </tr>
         <tr>
-          <td><b>Date Début Calcul Interêt</b></td>
+          <td><b>Interest start date</b></td>
           <td>{{ selectedBond?.InterestStartDate | date: "dd/MM/yyyy" }}</td>
         </tr>
         <tr>
-          <td><b>Méthode Calcul Coupon</b></td>
+          <td><b>Coupon method</b></td>
           <td>{{ couponMethodMap.get(selectedBond?.CouponMethod) }}</td>
         </tr>
         <tr>
-          <td><b>Mode Amortissement</b></td>
+          <td><b>Amortization mode</b></td>
           <td>{{ selectedBond?.AmortizationMode.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Fréquence Amortissement</b></td>
+          <td><b>Amortization frequency</b></td>
           <td>{{ selectedBond?.AmortizationFrequency.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Date Premier Amortissement</b></td>
+          <td><b>First redemption date</b></td>
           <td>{{ selectedBond?.FirstRedemptionDate | date: "dd/MM/yyyy" }}</td>
         </tr>
       </table>
@@ -181,44 +179,44 @@
     <mat-tab label="Conventions">
       <table class="table table-hover">
         <tr>
-          <td><b>Calendrier</b></td>
+          <td><b>Calendar</b></td>
           <td>{{ selectedBond?.Calendar.ShortName }}</td>
         </tr>
 
         <tr>
-          <td><b>Ajustement Date Maturité</b></td>
+          <td><b>Maturity date rolling</b></td>
           <td>{{ selectedBond?.MaturityDateRolling.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Comptage Jours</b></td>
+          <td><b>Day count</b></td>
           <td>{{ selectedBond?.DayCount.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Ajustement Date</b></td>
+          <td><b>Day rolling</b></td>
           <td>{{ selectedBond?.DateRolling.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Comptage Jours Coupon Couru</b></td>
+          <td><b>Accrued day count</b></td>
           <td>{{ selectedBond?.AccruedDayCount.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Arrondi Coupon</b></td>
+          <td><b>Coupon rounding</b></td>
           <td>{{ selectedBond?.CouponRounding }}</td>
         </tr>
         <tr>
-          <td><b>Arrondi Coupon Couru</b></td>
+          <td><b>Accrued rounding</b></td>
           <td>{{ selectedBond?.AccruedRounding }}</td>
         </tr>
         <tr>
-          <td><b>Arrondi Amortissement</b></td>
+          <td><b>Amortization rounding</b></td>
           <td>{{ selectedBond?.AmortizationRounding }}</td>
         </tr>
         <tr>
-          <td><b>Arrondi Prix</b></td>
+          <td><b>Price rounding</b></td>
           <td>{{ selectedBond?.PriceRounding }}</td>
         </tr>
         <tr>
-          <td><b>Régle Ex-Dividend</b></td>
+          <td><b>Has ExDividend</b></td>
           <td>
             <mat-icon *ngIf="selectedBond?.HasExDividend">done</mat-icon>
             <mat-icon *ngIf="!selectedBond?.HasExDividend">clear</mat-icon>
@@ -226,19 +224,19 @@
         </tr>
 
         <tr>
-          <td><b>Nombre jours Ex-dividend</b></td>
+          <td><b>Number ExDividend Days</b></td>
           <td>{{ selectedBond?.NumberExDvdDays }}</td>
         </tr>
         <tr>
-          <td><b>Type de Jours Ex-dividend</b></td>
+          <td><b>Type Of ExDividend Days</b></td>
           <td>{{ selectedBond?.TypeOfExDvdDays?.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Délai Paiement</b></td>
+          <td><b>Payment Lag</b></td>
           <td>{{ selectedBond?.PaymentLag }}</td>
         </tr>
         <tr>
-          <td><b>Type Jours Délai Paiement</b></td>
+          <td><b>Payment Lag day type</b></td>
           <td>{{ selectedBond?.TypeOfPaymentLagDays?.ShortName }}</td>
         </tr>
 
@@ -265,7 +263,7 @@
         </tr>
       </table>
     </mat-tab>
-    <mat-tab label="Optionalité">
+    <mat-tab label="Bond Optionality">
       <table class="table table-hover">
         <tr>
           <td>Callable</td>
@@ -357,7 +355,7 @@
         </div>
       </ng-container>
     </mat-tab>
-    <mat-tab label="Convertibilité">
+    <mat-tab label="Bond convertibility">
       <table
         mat-table
         [dataSource]="bondConvertibilityOptions"
@@ -456,7 +454,7 @@
         </div>
       </ng-container>
     </mat-tab>
-    <mat-tab label="Cash Flows">
+    <mat-tab label="Cashflows">
       <mat-table
         mat-table
         matTableExporter

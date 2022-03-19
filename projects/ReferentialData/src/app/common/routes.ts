@@ -17,6 +17,7 @@ export const api_bond_convertibility_options_prefix =
 export const api_guarantor_prefix = "/Guarantors/";
 export const api_issuer_prefix = "/Issuers/";
 export const api_centralizing_agent_prefix = "/CentralizingAgents/";
+export const api_economic_agent_prefix = "/EconomicAgents/";
 
 export const api_calendars_prefix = "/Calendars/";
 export const api_frequencies_prefix = "/Frequencies/";

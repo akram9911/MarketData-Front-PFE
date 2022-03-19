@@ -371,6 +371,21 @@ export class AddComponent extends TerminateComponent implements OnInit {
           this._addForm.get("coupon.FirstRedemptionDate").enable();
         }
       });
+
+      this._addForm.get("coupon.IsFloating").valueChanges.subscribe((v) => {
+        if (v) {
+          this._addForm.get("coupon.IndexationRateID").enable();
+        } else {
+          this._addForm.get("coupon.IndexationRateID").disable();
+        }
+      });
+      this._addForm.get("coupon.InterestAdjustment").valueChanges.subscribe((v) => {
+        if (v) {
+          this._addForm.get("coupon.InterestStartDate").enable();
+        } else {
+          this._addForm.get("coupon.InterestStartDate").disable();
+        }
+      });
     // events
 
     this._emissionGroup.controls.FaceValue.valueChanges.subscribe((v) => {

@@ -18,6 +18,10 @@ export class CentralizingAgent extends BasicModel {}
 export class CentralizingAgentAudit extends BasicModelAudit {
   CentralizingAgentAuditID: number;
 }
+export class EconomicAgent extends BasicModel {}
+export class EconomicAgentAudit extends BasicModelAudit {
+  EconomicAgentAuditID: number;
+}
 
 // AmortizationMode
 export class AmortizationMode extends BasicModel {}

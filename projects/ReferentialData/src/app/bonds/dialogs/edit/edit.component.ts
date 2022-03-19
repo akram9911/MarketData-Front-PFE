@@ -228,11 +228,18 @@ export class EditComponent extends TerminateComponent implements OnInit {
       SectorID: ["", [Validators.required, ServerValidation]],
       FormID: ["", [ServerValidation]],
       Quotation: [false, [ServerValidation]],
-      ExchangeID: ["", [Validators.required, ServerValidation]],
+      ExchangeID: [
+        { value: "", disabled: true },
+        [Validators.required, ServerValidation],
+      ],
       SeniorityID: ["", [Validators.required, ServerValidation]],
       Guaranty: [false, [ServerValidation]],
-      GuarantorID: ["", [Validators.required, ServerValidation]],
-      Collateral: ["", [ServerValidation]],
+      GuarantorID: [
+        { value: "", disabled: true },
+        [Validators.required, ServerValidation],
+      ],
+      Collateral: [{ value: "", disabled: true }, [ServerValidation]],
+      IsCollateralized: [false, [ServerValidation]],
       CentralizingAgentID: ["", [Validators.required, ServerValidation]],
       IsDematerialized: [false, [Validators.required, ServerValidation]],
     });
@@ -243,7 +250,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
       FaceValue: [100000, [Validators.required, ServerValidation]],
       IssuedAmmount: [0, [Validators.required, ServerValidation]],
       IssuedQuantity: [0, [Validators.required, ServerValidation]],
-      SpreadAtIssueDate: [0, [Validators.required, ServerValidation]],
       IssuePrice: [0, [Validators.required, ServerValidation]],
       CountryID: ["", [Validators.required, ServerValidation]],
     });
@@ -251,6 +257,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
       CouponFrequencyID: ["", [Validators.required, ServerValidation]],
       CouponRate: [0, [Validators.required, ServerValidation]],
       IsFloating: [false, [ServerValidation]],
+      IndexationRateID: ["", [ServerValidation]],
+      SpreadAtIssueDate: [0, [Validators.required, ServerValidation]],
       InterestAdjustment: [false, [ServerValidation]],
       ReferenceDate: [
         BondDtoDefaultValues.get("ReferenceDate"),
@@ -304,6 +312,74 @@ export class EditComponent extends TerminateComponent implements OnInit {
       convertibilite: this._convertibiliteGroup,
       DynamicCashflows: this._fb.array([]),
     });
+
+    //general step event handlers
+    this._editForm.get("general.BondSubClassID").valueChanges.subscribe((v) => {
+      if (this.bondSubClasses.find((x) => x.ID === v).ShortName === "FPCT") {
+        this._editForm.get("general.FpctActif").enable();
+      } else {
+        this._editForm.get("general.FpctActif").disable();
+      }
+    });
+
+    this._editForm.get("general.Quotation").valueChanges.subscribe((v) => {
+      if (v) {
+        this._editForm.get("general.ExchangeID").enable();
+      } else {
+        this._editForm.get("general.ExchangeID").disable();
+      }
+    });
+    this._editForm.get("general.Guaranty").valueChanges.subscribe((v) => {
+      if (v) {
+        this._editForm.get("general.GuarantorID").enable();
+      } else {
+        this._editForm.get("general.GuarantorID").disable();
+      }
+    });
+    this._editForm
+      .get("general.IsCollateralized")
+      .valueChanges.subscribe((v) => {
+        if (v) {
+          this._editForm.get("general.Collateral").enable();
+        } else {
+          this._editForm.get("general.Collateral").disable();
+        }
+      });
+
+    this._editForm
+      .get("coupon.AmortizationModeID")
+      .valueChanges.subscribe((v) => {
+        if (
+          this.amortizationModes.find((x) => x.ID === v).ShortName === "INFINE"
+        ) {
+          this._editForm
+            .get("coupon.AmortizationFrequencyID")
+            .patchValue(
+              this.frequencies.find((x) => x.ShortName === "INFINE")?.ID
+            );
+          this._editForm.get("coupon.AmortizationFrequencyID").disable();
+          this._editForm.get("coupon.FirstRedemptionDate").disable();
+        } else {
+          this._editForm.get("coupon.AmortizationFrequencyID").enable();
+          this._editForm.get("coupon.FirstRedemptionDate").enable();
+        }
+      });
+    this._editForm.get("coupon.IsFloating").valueChanges.subscribe((v) => {
+      if (v) {
+        this._editForm.get("coupon.IndexationRateID").enable();
+      } else {
+        this._editForm.get("coupon.IndexationRateID").disable();
+      }
+    });
+    this._editForm
+      .get("coupon.InterestAdjustment")
+      .valueChanges.subscribe((v) => {
+        if (v) {
+          this._editForm.get("coupon.InterestStartDate").enable();
+        } else {
+          this._editForm.get("coupon.InterestStartDate").disable();
+        }
+      });
     this.patchForm();
   }
 
@@ -567,7 +643,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
     return this._optionaliteGroup.controls.DynamicBondOptions as FormArray;
   }
   get DynamicBondConvertibilityOptions() {
-    return this._convertibiliteGroup.controls.DynamicBondConvertibilityOptions as FormArray;
+    return this._convertibiliteGroup.controls
+      .DynamicBondConvertibilityOptions as FormArray;
   }
   get DynamicCashflows() {
     return this._editForm.controls.DynamicCashflows as FormArray;

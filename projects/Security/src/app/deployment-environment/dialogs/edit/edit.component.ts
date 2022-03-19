@@ -67,7 +67,7 @@ export class EditComponent implements OnInit {
         (this.editForm.get("Endpoints") as FormArray).push(
           this.fb.group({
             Id: [x.Id],
-            UrlEndPoint: [x.UrlEndPoint, [Validators.required]],
+            UrlEndPoint: [x.UrlEndPoint.trim(), [Validators.required]],
             ProjectId: [x.ProjectId, [Validators.required, ServerValidation]],
           })
         );
