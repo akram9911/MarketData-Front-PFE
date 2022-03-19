@@ -47,7 +47,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
 
   initForm(): void {
     this.updateForm = this.fb.group({
-      ID: this.data?.element?.ID,
+      ID: this.data?.element?.ID ||0,
       DiscountingResults: this.fb.array([]),
     });
 
@@ -74,8 +74,8 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   AddDiscountItem(element) {
     this.DiscountCurve.push(
       this.fb.group({
-        ID: element?.ID,
-        FxForwardCurveResultID: this.data?.element?.ID,
+        ID: element?.ID || 0,
+        FxForwardCurveResultID: this.data?.element?.ID || 0,
         Currency: [element?.Currency],
         DiscountingCurveID: [element?.DiscountingCurveID],
         FxForwardSpreads:

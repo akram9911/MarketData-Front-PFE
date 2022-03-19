@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { Folder } from "projects/Deals/src/app/common/basic.model";
 import { FolderService } from "projects/Deals/src/app/common/basic.service";
+import { FixingService } from "projects/MarketData/src/app/configuration/services/fixing/fixing.service";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 import {
   DialogResponse,
@@ -10,6 +11,7 @@ import {
 } from "src/app/core/ui/models/dialog-response.model";
 import {
   CashCurrencyEnum,
+  DayCountConvention,
   TmpReference,
 } from "../../models/funding-rate-config.model";
 import { FundingRateConfigService } from "../../services/funding-rate-config.service";
@@ -26,13 +28,17 @@ export class AddComponent implements OnInit {
   folders: Folder[] = [];
   currencies = CashCurrencyEnum;
   tmpReferences = TmpReference;
+  dayCount = DayCountConvention
+
+  fixings = []
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fundingRateConfigService: FundingRateConfigService,
     private folderService: FolderService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private fixingService : FixingService
   ) {}
 
   ngOnInit(): void {
@@ -44,6 +50,11 @@ export class AddComponent implements OnInit {
     this.folderService.getAll().subscribe((res) => {
       this.folders = res;
     });
+    this.fixingService.GetAll().subscribe(res => {
+      this.fixings = res
+    }, err => {
+      this.fixings = []
+    })
   }
 
   initForm(): void {
@@ -52,6 +63,9 @@ export class AddComponent implements OnInit {
       Spread: [, [Validators.required]],
       Currency: [, [Validators.required]],
       Folder: [, [Validators.required]],
+      DayCountConvention: [, [Validators.required]],
+      Fixing: [, [Validators.required]],
+      IsIntraDayTemplate: [, [Validators.required]],
     });
   }
 

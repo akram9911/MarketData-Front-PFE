@@ -176,6 +176,7 @@ export class UpdateConfigurationComponent implements OnInit {
 
         this.GlobalConfigurations.push(
           this.fb.group({
+            ID : 0,
             Folders: [
               folders.map((x) => {
                 return { ID: x.ID, Name: x.Name };
@@ -456,7 +457,7 @@ export class UpdateConfigurationComponent implements OnInit {
       folderGroup.InstrumentConfigurations.map((instrumentConfig) => {
         if (instrumentConfig.InstrumentCurveResult != null) {
           globalConfigurations.push({
-            ID: instrumentConfig?.ID,
+            ID: instrumentConfig?.ID || 0,
             PricingConfigurationID: formRawValue?.ID,
             Folders: folderGroup.Folders.map((f) => {
               return { ID: f.ID };

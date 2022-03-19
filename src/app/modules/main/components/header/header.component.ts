@@ -45,7 +45,7 @@ export class HeaderComponent implements OnInit {
           routerLink: ["/ref-data"],
         },
       ],
-      projects: ["quanthub"],
+      projects: ["quanthub", "deals"],
       active: true,
     },
     {

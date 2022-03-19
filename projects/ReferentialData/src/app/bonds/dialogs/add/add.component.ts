@@ -235,11 +235,17 @@ export class AddComponent extends TerminateComponent implements OnInit {
       SectorID: ["", [Validators.required, ServerValidation]],
       FormID: ["", [ServerValidation]],
       Quotation: [false, [ServerValidation]],
-      ExchangeID: ["", [Validators.required, ServerValidation]],
+      ExchangeID: [
+        { value: "", disabled: true },
+        [Validators.required, ServerValidation],
+      ],
       SeniorityID: ["", [Validators.required, ServerValidation]],
       Guaranty: [false, [ServerValidation]],
-      GuarantorID: ["", [Validators.required, ServerValidation]],
-      Collateral: ["", [ServerValidation]],
+      GuarantorID: [
+        { value: "", disabled: true },
+        [Validators.required, ServerValidation],
+      ],
+      Collateral: [{ value: "", disabled: true }, [ServerValidation]],
       IsCollateralized: [false, [ServerValidation]],
       CentralizingAgentID: ["", [Validators.required, ServerValidation]],
       IsDematerialized: [false, [Validators.required, ServerValidation]],
@@ -258,6 +264,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CouponFrequencyID: ["", [Validators.required, ServerValidation]],
       CouponRate: [0, [Validators.required, ServerValidation]],
       IsFloating: [false, [ServerValidation]],
+      IndexationRateID: ["", [ServerValidation]],
       SpreadAtIssueDate: [0, [Validators.required, ServerValidation]],
       InterestAdjustment: [false, [ServerValidation]],
       ReferenceDate: [
@@ -313,6 +320,57 @@ export class AddComponent extends TerminateComponent implements OnInit {
       DynamicCashflows: this._fb.array([]),
     });
 
+    //general step event handlers
+    this._addForm.get("general.BondSubClassID").valueChanges.subscribe((v) => {
+      if (this.bondSubClasses.find((x) => x.ID === v).ShortName === "FPCT") {
+        this._addForm.get("general.FpctActif").enable();
+      } else {
+        this._addForm.get("general.FpctActif").disable();
+      }
+    });
+
+    this._addForm.get("general.Quotation").valueChanges.subscribe((v) => {
+      if (v) {
+        this._addForm.get("general.ExchangeID").enable();
+      } else {
+        this._addForm.get("general.ExchangeID").disable();
+      }
+    });
+    this._addForm.get("general.Guaranty").valueChanges.subscribe((v) => {
+      if (v) {
+        this._addForm.get("general.GuarantorID").enable();
+      } else {
+        this._addForm.get("general.GuarantorID").disable();
+      }
+    });
+    this._addForm
+      .get("general.IsCollateralized")
+      .valueChanges.subscribe((v) => {
+        if (v) {
+          this._addForm.get("general.Collateral").enable();
+        } else {
+          this._addForm.get("general.Collateral").disable();
+        }
+      });
+
+    this._addForm
+      .get("coupon.AmortizationModeID")
+      .valueChanges.subscribe((v) => {
+        if (
+          this.amortizationModes.find((x) => x.ID === v).ShortName === "INFINE"
+        ) {
+          this._addForm
+            .get("coupon.AmortizationFrequencyID")
+            .patchValue(
+              this.frequencies.find((x) => x.ShortName === "INFINE")?.ID
+            );
+          this._addForm.get("coupon.AmortizationFrequencyID").disable();
+          this._addForm.get("coupon.FirstRedemptionDate").disable();
+        } else {
+          this._addForm.get("coupon.AmortizationFrequencyID").enable();
+          this._addForm.get("coupon.FirstRedemptionDate").enable();
+        }
+      });
     // events
 
     this._emissionGroup.controls.FaceValue.valueChanges.subscribe((v) => {
@@ -321,13 +379,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
       });
     });
 
-    this._emissionGroup.controls.IssuedQuantity.valueChanges.subscribe(
-      (v) => {
-        this._emissionGroup.patchValue({
-          IssuedAmmount: v * this._emissionGroup.controls.FaceValue.value,
-        });
-      }
-    );
+    this._emissionGroup.controls.IssuedQuantity.valueChanges.subscribe((v) => {
+      this._emissionGroup.patchValue({
+        IssuedAmmount: v * this._emissionGroup.controls.FaceValue.value,
+      });
+    });
   }
 
   fillLists() {
@@ -576,7 +632,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
     return this._optionaliteGroup.controls.DynamicBondOptions as FormArray;
   }
   get DynamicBondConvertibilityOptions() {
-    return this._convertibiliteGroup.controls.DynamicBondConvertibilityOptions as FormArray;
+    return this._convertibiliteGroup.controls
+      .DynamicBondConvertibilityOptions as FormArray;
   }
   get DynamicCashflows() {
     return this._addForm.controls.DynamicCashflows as FormArray;

@@ -22,6 +22,7 @@ import { LabelConfig } from "../label-config/models/label-config.model";
 import { ActivatedRoute } from "@angular/router";
 import { Field } from "../export-dialog/export-dialog.component";
 import { MatSort } from "@angular/material/sort";
+import { LabelConfigService } from "../label-config/services/label-config.service";
 
 /**
  * This is the Generic CRUD Compoenents with the major lifecycle hooks implements accordignly to the needs of PSW.
