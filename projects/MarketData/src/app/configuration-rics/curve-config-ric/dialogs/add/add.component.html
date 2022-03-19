@@ -9,7 +9,7 @@
   <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="addForm">
     <div class="row">
       <div class="col">
-        <mat-form-field color="accent">
+        <mat-form-field color="primary">
           <mat-label>ChainRic</mat-label>
           <input matInput type="text" formControlName="ChainRic" />
           <mat-error
@@ -19,10 +19,16 @@
           </mat-error>
         </mat-form-field>
       </div>
+      <div class="col">
+        <mat-form-field color="primary">
+          <mat-label>Name</mat-label>
+          <input matInput type="text" formControlName="Name">
+        </mat-form-field>
+      </div>
     </div>
     <div class="row">
       <div class="col-6">
-        <mat-form-field color="accent">
+        <mat-form-field color="primary">
           <mat-label>Currency</mat-label>
           <mat-select formControlName="CurrencyID">
             <mat-option *ngFor="let c of currencies" [value]="c.ID">
@@ -37,7 +43,7 @@
         </mat-form-field>
       </div>
       <div class="col-6">
-        <mat-form-field color="accent">
+        <mat-form-field color="primary">
           <mat-label>Currency Dest</mat-label>
           <mat-select formControlName="CurrencyDestID">
             <mat-option *ngFor="let c of currencies" [value]="c.ID">
@@ -56,7 +62,7 @@
     </div>
     <div class="row">
       <div class="col-6">
-        <mat-form-field color="accent">
+        <mat-form-field color="primary">
           <mat-label>Issuer</mat-label>
           <mat-select formControlName="IssuerID">
             <mat-option *ngFor="let i of issuers" [value]="i.ID">
@@ -71,7 +77,7 @@
         </mat-form-field>
       </div>
       <div class="col-6">
-        <mat-form-field color="accent">
+        <mat-form-field color="primary">
           <mat-label>Country</mat-label>
           <mat-select formControlName="CountryID">
             <mat-option *ngFor="let c of countries" [value]="c.ID">
@@ -88,7 +94,7 @@
     </div>
     <div class="row">
       <div class="col-6">
-        <mat-form-field color="accent">
+        <mat-form-field color="primary">
           <mat-label>InternalCurveType</mat-label>
           <mat-select formControlName="InternalCurveType">
             <mat-option
@@ -108,7 +114,7 @@
         </mat-form-field>
       </div>
       <div class="col-6">
-        <mat-form-field color="accent">
+        <mat-form-field color="primary">
           <mat-label>Type</mat-label>
           <mat-select formControlName="Type">
             <mat-option *ngFor="let e of typesMap | keyvalue" [value]="e.key">
@@ -125,7 +131,7 @@
     </div>
     <div class="row">
       <div class="col">
-        <mat-form-field color="accent">
+        <mat-form-field color="primary">
           <mat-label>Tenor Description</mat-label>
           <mat-select formControlName="TenorDescriptionID">
             <mat-option *ngFor="let t of tenorDescriptions" [value]="t.ID">

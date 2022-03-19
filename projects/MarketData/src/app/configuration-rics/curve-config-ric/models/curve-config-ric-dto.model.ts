@@ -1,5 +1,6 @@
 export interface CurveConfigRicDto {
   Ric: string;
+  Name : string;
   CurveDescriptionID: number;
   PriceHistoryTemplate: boolean;
   EndOfDayTemplate: boolean;

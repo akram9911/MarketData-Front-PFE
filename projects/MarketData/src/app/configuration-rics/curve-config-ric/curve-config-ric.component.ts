@@ -64,6 +64,7 @@ export class CurveConfigRicComponent extends PswCRUDComponent {
     this.title = "Curves Ric Configuration";
     this.displayedColumns = this.columns = [
       "ChainRic",
+      "Name",
       "InternalCurveType",
       "Type",
       "IsActive",

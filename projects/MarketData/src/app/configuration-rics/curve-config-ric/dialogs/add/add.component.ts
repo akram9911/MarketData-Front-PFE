@@ -81,6 +81,7 @@ export class AddComponent implements OnInit {
   initForm(): void {
     this.addForm = this.fb.group({
       ChainRic: ["", [Validators.required, ServerValidation]],
+      Name: ["", [Validators.required, ServerValidation]],
       PriceHistoryTemplate: [false, [Validators.required, ServerValidation]],
       EndOfDayTemplate: [false, [Validators.required, ServerValidation]],
       IntraDayTemplate: [false, [Validators.required, ServerValidation]],

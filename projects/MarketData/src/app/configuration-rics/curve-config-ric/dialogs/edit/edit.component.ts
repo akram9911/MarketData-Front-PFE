@@ -83,6 +83,7 @@ export class EditComponent implements OnInit {
   initForm(): void {
     this.editForm = this.fb.group({
       ChainRic: [this.config.ChainRic, [Validators.required, ServerValidation]],
+      Name: [this.config?.Name, [Validators.required, ServerValidation]],
       PriceHistoryTemplate: [
         this.config.PriceHistoryTemplate,
         [Validators.required, ServerValidation],
