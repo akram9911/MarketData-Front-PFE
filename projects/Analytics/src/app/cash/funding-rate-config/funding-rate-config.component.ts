@@ -40,6 +40,9 @@ export class FundingRateConfigComponent extends PswCRUDComponent {
       "Currency",
       "Folder",
       "TmpReference",
+      "DayCountConvention",
+      "Fixing",
+      "IsIntraDayTemplate",
       "Spread",
       "Operations",
     ];

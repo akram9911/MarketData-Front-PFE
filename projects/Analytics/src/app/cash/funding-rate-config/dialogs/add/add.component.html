@@ -8,20 +8,58 @@
   </div>
   <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="addForm">
     <div class="row">
+      <div class="col">
+        <mat-form-field color="primary">
+          <mat-label>Currency</mat-label>
+          <mat-select formControlName="Currency">
+            <mat-option
+              [value]="currency.name"
+              *ngFor="let currency of currencies | enumToArray"
+              >{{ currency.name }}</mat-option
+            >
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col">
+        <mat-form-field color="primary">
+          <mat-label>Folder</mat-label>
+          <mat-select formControlName="Folder">
+            <mat-option
+              [value]="folder.ShortName"
+              *ngFor="let folder of folders"
+              >{{ folder.ShortName }}</mat-option
+            >
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col">
+        <mat-form-field color="primary">
+          <mat-label>Day Count</mat-label>
+          <mat-select formControlName="DayCountConvention">
+            <mat-option
+              [value]="tmp.name"
+              *ngFor="let tmp of dayCount | enumToArray"
+              >{{ tmp.name }}</mat-option
+            >
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
       <div class="col-6">
-        <mat-form-field color="accent">
+        <mat-form-field color="primary">
           <mat-label>Tmp Reference</mat-label>
           <mat-select formControlName="TmpReference">
             <mat-option
-              [value]="tmp.index"
+              [value]="tmp.name"
               *ngFor="let tmp of tmpReferences | enumToArray"
-              >{{ tmp.name  }}</mat-option
+              >{{ tmp.name }}</mat-option
             >
           </mat-select>
         </mat-form-field>
       </div>
       <div class="col-6">
-        <mat-form-field color="accent">
+        <mat-form-field color="primary">
           <mat-label>Spread</mat-label>
           <input matInput type="number" formControlName="Spread" />
         </mat-form-field>
@@ -29,34 +67,29 @@
     </div>
     <div class="row">
       <div class="col-6">
-        <mat-form-field color="accent">
-          <mat-label>Currency</mat-label>
-          <mat-select formControlName="Currency">
+        <mat-form-field color="primary">
+          <mat-label>Fixing</mat-label>
+          <mat-select formControlName="Fixing">
             <mat-option
-              [value]="currency.index"
-              *ngFor="let currency of currencies | enumToArray"
-              >{{ currency.name }}</mat-option
+              [value]="fixing.Description"
+              *ngFor="let fixing of fixings"
+              >{{ fixing.Description }}</mat-option
             >
           </mat-select>
         </mat-form-field>
       </div>
-      <div class="col-6">
-        <mat-form-field color="accent">
-          <mat-label>Folder</mat-label>
-          <mat-select formControlName="Folder">
-            <mat-option [value]="folder.ShortName" *ngFor="let folder of folders">{{
-              folder.ShortName
-            }}</mat-option>
-          </mat-select>
-        </mat-form-field>
+      <div class="col-6" style="margin-top: 14px;">
+        <mat-checkbox formControlName="IsIntraDayTemplate" color="primary"
+          >IntraDay Template
+        </mat-checkbox>
       </div>
     </div>
 
-    <div mat-dialog-actions align="end">
-      <button mat-button [type]="submit" [disabled]="!addForm.valid">
+    <mat-action-row>
+      <button mat-button (click)="onNoClick()" tabindex="-1" type="button">Cancel</button>
+      <button mat-raised-button [type]="submit" [disabled]="!addForm.valid" color="primary">
         Save
       </button>
-      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
-    </div>
+    </mat-action-row>
   </form>
 </div>

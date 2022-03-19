@@ -28,9 +28,9 @@ export class AddComponent implements OnInit {
   folders: Folder[] = [];
   currencies = CashCurrencyEnum;
   tmpReferences = TmpReference;
-  dayCount = DayCountConvention
+  dayCount = DayCountConvention;
 
-  fixings = []
+  fixings = [];
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
@@ -38,7 +38,7 @@ export class AddComponent implements OnInit {
     private fundingRateConfigService: FundingRateConfigService,
     private folderService: FolderService,
     private fb: FormBuilder,
-    private fixingService : FixingService
+    private fixingService: FixingService
   ) {}
 
   ngOnInit(): void {
@@ -50,11 +50,14 @@ export class AddComponent implements OnInit {
     this.folderService.getAll().subscribe((res) => {
       this.folders = res;
     });
-    this.fixingService.GetAll().subscribe(res => {
-      this.fixings = res
-    }, err => {
-      this.fixings = []
-    })
+    this.fixingService.GetAll().subscribe(
+      (res) => {
+        this.fixings = res;
+      },
+      (err) => {
+        this.fixings = [];
+      }
+    );
   }
 
   initForm(): void {
@@ -64,8 +67,22 @@ export class AddComponent implements OnInit {
       Currency: [, [Validators.required]],
       Folder: [, [Validators.required]],
       DayCountConvention: [, [Validators.required]],
-      Fixing: [, [Validators.required]],
-      IsIntraDayTemplate: [, [Validators.required]],
+      Fixing: [{ value: "", disabled: true }],
+      IsIntraDayTemplate: [{ value: false, disabled: true }],
+    });
+
+    this.addForm.get("TmpReference").valueChanges.subscribe((ref) => {
+      if (ref === "Fixing") {
+        this.addForm.get("Fixing").enable();
+        this.addForm.get("IsIntraDayTemplate").enable();
+      } else {
+        this.addForm.patchValue({
+          Fixing: "",
+          IsIntraDayTemplate: false,
+        });
+        this.addForm.get("Fixing").disable();
+        this.addForm.get("IsIntraDayTemplate").disable();
+      }
     });
   }
 

@@ -5,7 +5,7 @@
     color="primary"
   ></mat-progress-bar>
   <mat-toolbar class="head-banner-controls">
-    <h3>{{title}}</h3>
+    <h3>{{ title }}</h3>
     <span class="spacer"></span>
   </mat-toolbar>
   <div class="head-banner"></div>
@@ -55,9 +55,38 @@
           </div>
         </mat-cell>
       </ng-container>
+      <ng-container matColumnDef="Fixing">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Fixing
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          <div>
+            {{ element?.Fixing || "-" }}
+          </div>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="DayCountConvention">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          DayCount Convention
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          <div>
+            {{ element?.DayCountConvention || "-" }}
+          </div>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="IsIntraDayTemplate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          IntraDay Template
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          <mat-icon *ngIf="element?.IsIntraDayTemplate">done</mat-icon>
+          <mat-icon *ngIf="!element?.IsIntraDayTemplate">clear</mat-icon>
+        </mat-cell>
+      </ng-container>
       <ng-container matColumnDef="Spread">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Spread
+          Spread (%)
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
           <div>
