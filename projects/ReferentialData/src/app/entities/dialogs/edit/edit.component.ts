@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { EntityService } from "../../services/entity.service";
+import { EconomicAgentService, EntityService } from "../../services/entity.service";
 import { EntitiesFactory } from "../../services/entity-factory";
 import {
   EntityType,
@@ -10,6 +10,7 @@ import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
+import { SectorsService } from "../../../basic/services/basic.service";
 
 @Component({
   selector: "app-edit",
@@ -23,16 +24,35 @@ export class EditComponent implements OnInit {
   entityTypesMap = EntityTypeMap;
 
   _entityService: EntityService<any>;
+  sectors = []
+  economicAgents = []
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private _entityFactory: EntitiesFactory
+    private _entityFactory: EntitiesFactory,
+    private sectorService :SectorsService ,
+    private economicAgentService : EconomicAgentService
   ) {}
 
   ngOnInit() {
     this._entityService = this._entityFactory.Get(this.data.entityType);
     this._entityElement = this.data.element;
+    if (this.data.entityType == EntityType.Issuer) {
+      this.fillLists()
+    }
+  }
+  fillLists(){
+    this.sectorService.getAll().subscribe(res => {
+       this.sectors = res
+    },err => {
+      this.sectors = []
+    })
+    this.economicAgentService.GetAll().subscribe(res => {
+       this.economicAgents = res
+    },err => {
+      this.economicAgents = []
+    })
   }
 
   submit() {

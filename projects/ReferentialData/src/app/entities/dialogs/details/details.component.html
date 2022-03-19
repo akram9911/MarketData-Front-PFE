@@ -1,4 +1,4 @@
-<h1 mat-dialog-title>Details {{ entityTypesMap.get(data.entityType) }}</h1>
+<h1 mat-dialog-title> {{ entityTypesMap.get(data.entityType) }} details</h1>
 
 <div class="container-fluid" mat-dialog-content>
   <table class="table table-hover">
@@ -13,6 +13,14 @@
     <tr *ngIf="data.entityType == entityTypes.Issuer">
       <td>Code</td>
       <td>{{ data.element.Code }}</td>
+    </tr>
+    <tr *ngIf="data.entityType == entityTypes.Issuer">
+      <td>Sector</td>
+      <td>{{ data.element.Sector?.ShortName }}</td>
+    </tr>
+    <tr *ngIf="data.entityType == entityTypes.Issuer">
+      <td>Economic Agent</td>
+      <td>{{ data.element?.EconomicAgent?.ShortName }}</td>
     </tr>
   </table>
 </div>

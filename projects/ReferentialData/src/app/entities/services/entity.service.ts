@@ -11,6 +11,7 @@ import {
   Guarantor,
   Issuer,
   CentralizingAgent,
+  EconomicAgent,
 } from "../../common/models/common-models.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
@@ -96,7 +97,7 @@ export class CentralizingAgentService extends EntityService<CentralizingAgent> {
 @Injectable({
   providedIn: "root",
 })
-export class EconomicAgentService extends EntityService<CentralizingAgent> {
+export class EconomicAgentService extends EntityService<EconomicAgent> {
   constructor(
     protected http: HttpClient,
     protected datePipe: DatePipe,

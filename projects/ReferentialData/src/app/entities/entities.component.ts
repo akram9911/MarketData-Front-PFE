@@ -71,6 +71,22 @@ export class EntitiesComponent extends PswCRUDComponent {
       this.selectedEntity
     );
     this.getAuditLabels();
+    if(this.selectedEntity === EntityType.Issuer){
+      this.displayedColumns = this.columns = [
+        "ShortName",
+        "Description",
+        "Code",
+        "Sector",
+        "EconomicAgent",
+        "Operations",
+      ];
+    }else{
+      this.displayedColumns = this.columns = [
+        "ShortName",
+        "Description",
+        "Operations",
+      ];
+    }
 
   }
 
@@ -97,6 +113,22 @@ export class EntitiesComponent extends PswCRUDComponent {
    */
   getPagedList(event?: PageEvent) {
     super.getPagedList(event);
+    if(this.selectedEntity === EntityType.Issuer){
+      this.displayedColumns = this.columns = [
+        "ShortName",
+        "Description",
+        "Code",
+        "Sector",
+        "EconomicAgent",
+        "Operations",
+      ];
+    }else{
+      this.displayedColumns = this.columns = [
+        "ShortName",
+        "Description",
+        "Operations",
+      ];
+    }
     this._entityService = this._entityFactory.Get(this.selectedEntity);
     this.getAuditLabels();
     this._entityService

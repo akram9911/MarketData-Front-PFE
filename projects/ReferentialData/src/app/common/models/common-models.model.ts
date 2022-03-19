@@ -5,10 +5,16 @@ import { BasicModel, BasicModelAudit } from "./basic-model.model";
  */
 export class Issuer extends BasicModel {
   Code: string;
+  SectorID: number;
+  Sector: Sector;
+  EconomicAgentID: number;
+  EconomicAgent: EconomicAgent;
 }
 export class IssuerAudit extends BasicModelAudit {
   IssuerAuditID: number;
   Code: string;
+  SectorID: number;
+  EconomicAgentID: number;
 }
 export class Guarantor extends BasicModel {}
 export class GuarantorAudit extends BasicModelAudit {

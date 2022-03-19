@@ -107,6 +107,26 @@
           {{ element.Code }}
         </mat-cell>
       </ng-container>
+      <ng-container
+        matColumnDef="Sector"
+      >
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Sector
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element?.Sector?.ShortName }}
+        </mat-cell>
+      </ng-container>
+      <ng-container
+        matColumnDef="EconomicAgent"
+      >
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Economic Agent
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element?.EconomicAgent?.ShortName }}
+        </mat-cell>
+      </ng-container>
 
       <ng-container matColumnDef="Operations">
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>

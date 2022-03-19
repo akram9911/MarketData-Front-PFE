@@ -17,7 +17,7 @@
     </div>
 
     <div class="form">
-      <mat-form-field color="accent">
+      <mat-form-field color="primary">
         <input
           matInput
           placeholder="Name"
@@ -28,7 +28,7 @@
       </mat-form-field>
     </div>
     <div class="form">
-      <mat-form-field color="accent">
+      <mat-form-field color="primary">
         <input
           matInput
           placeholder="Description"
@@ -39,7 +39,7 @@
       </mat-form-field>
     </div>
     <div class="form" *ngIf="data.entityType == entityTypes.Issuer">
-      <mat-form-field color="accent">
+      <mat-form-field color="primary">
         <input
           matInput
           placeholder="Code"
@@ -47,6 +47,26 @@
           name="Code"
         />
         <mat-hint>(Optional)</mat-hint>
+      </mat-form-field>
+    </div>
+    <div class="form" *ngIf="data.entityType == entityTypes.Issuer">
+      <mat-form-field color="primary">
+        <mat-label>Sector</mat-label>
+        <mat-select [(ngModel)]="_entityElement.SectorID" name="SectorID">
+          <mat-option *ngFor="let e of sectors" [value]="e.ID">
+            {{ e.ShortName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="form" *ngIf="data.entityType == entityTypes.Issuer">
+      <mat-form-field color="primary">
+        <mat-label>Economic agent</mat-label>
+        <mat-select [(ngModel)]="_entityElement.EconomicAgentID" name="EconomicAgentID">
+          <mat-option *ngFor="let e of economicAgents" [value]="e.ID">
+            {{ e.ShortName }}
+          </mat-option>
+        </mat-select>
       </mat-form-field>
     </div>
   </form>
