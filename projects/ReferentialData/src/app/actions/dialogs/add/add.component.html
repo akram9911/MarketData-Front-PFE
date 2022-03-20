@@ -1,11 +1,16 @@
 <h1 mat-dialog-title>Add Action</h1>
 
 <div class="container-fluid" mat-dialog-content id="add-dialog">
-  <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="_addForm" id="add-form">
+  <form
+    class="mat-dialog-content"
+    (ngSubmit)="submit()"
+    [formGroup]="_addForm"
+    id="add-form"
+  >
     <mat-horizontal-stepper #stepper>
       <mat-step [stepControl]="_addForm['controls'].general" errorMessage="">
         <div formGroupName="general">
-          <ng-template matStepLabel>Général</ng-template>
+          <ng-template matStepLabel>General</ng-template>
           <div class="row">
             <div class="col-6">
               <mat-form-field color="accent">
@@ -115,7 +120,7 @@
             </div>
           </div>
           <div class="row">
-          <!--   <div class="col-6">
+            <!--   <div class="col-6">
               <mat-form-field color="primary">
                 <mat-label>Secteur</mat-label>
                 <mat-select formControlName="SectorID">
@@ -237,8 +242,13 @@
             </div>
           </div>
           <mat-action-row>
-            <button mat-button matStepperNext color="primary" type="button">
-              Suivant
+            <button
+              mat-raised-button
+              matStepperNext
+              color="primary"
+              type="button"
+            >
+              Next
             </button>
           </mat-action-row>
         </div>
@@ -380,11 +390,21 @@
             </div>
           </div>
           <mat-action-row>
-            <button mat-button matStepperPrevious type="button" color="warn">
-              Précédent
+            <button
+              mat-raised-button
+              matStepperPrevious
+              type="button"
+              color="warn"
+            >
+              Previous
             </button>
-            <button mat-button matStepperNext color="primary" type="button">
-              Suivant
+            <button
+              mat-raised-button
+              matStepperNext
+              color="primary"
+              type="button"
+            >
+              Next
             </button>
           </mat-action-row>
         </div>
@@ -392,10 +412,12 @@
 
       <mat-step [stepControl]="_addForm['controls'].cotation" errorMessage="">
         <div formGroupName="cotation">
-          <ng-template matStepLabel>Cotation</ng-template>
+          <ng-template matStepLabel>Quotation</ng-template>
           <div class="row">
-            <div class="col-6">
-              <mat-checkbox formControlName="Quotation">Cotation</mat-checkbox>
+            <div class="col-2" style="margin-top: 14x">
+              <mat-checkbox formControlName="Quotation" color="primary"
+                >Quotation</mat-checkbox
+              >
               <mat-error
                 *ngIf="
                   _cotationGroup.controls['Quotation'].hasError(
@@ -406,7 +428,7 @@
                 <div *ngFor="let err of errors.Quotation">- {{ err }}</div>
               </mat-error>
             </div>
-            <div class="col-6">
+            <div class="col">
               <mat-form-field color="primary">
                 <mat-label>Mode Cotation</mat-label>
                 <mat-select formControlName="QuotationModeID">
@@ -427,9 +449,7 @@
                 </mat-error>
               </mat-form-field>
             </div>
-          </div>
-          <div class="row">
-            <div class="col-6">
+            <div class="col">
               <mat-form-field color="primary">
                 <mat-label>Place Cotation</mat-label>
                 <mat-select formControlName="StockExchangeID">
@@ -450,7 +470,9 @@
                 </mat-error>
               </mat-form-field>
             </div>
-            <div class="col-6">
+          </div>
+          <div class="row">
+            <div class="col-2" style="margin-top: 14px">
               <mat-checkbox formControlName="IsDelisted"
                 >Est Radié</mat-checkbox
               >
@@ -464,9 +486,7 @@
                 <div *ngFor="let err of errors.IsDelisted">- {{ err }}</div>
               </mat-error>
             </div>
-          </div>
-          <div>
-            <div class="col-6">
+            <div class="col">
               <mat-form-field color="accent">
                 <mat-label>Date Radiation</mat-label>
                 <input
@@ -496,11 +516,21 @@
             </div>
           </div>
           <mat-action-row>
-            <button mat-button matStepperPrevious type="button" color="warn">
-              Précédent
+            <button
+              mat-raised-button
+              matStepperPrevious
+              type="button"
+              color="warn"
+            >
+              Previous
             </button>
-            <button mat-button matStepperNext color="primary" type="button">
-              Suivant
+            <button
+              mat-raised-button
+              matStepperNext
+              color="primary"
+              type="button"
+            >
+              Next
             </button>
           </mat-action-row>
         </div>
@@ -508,7 +538,7 @@
 
       <mat-step [stepControl]="_addForm['controls'].other" errorMessage="">
         <div formGroupName="other">
-          <ng-template matStepLabel>Autre</ng-template>
+          <ng-template matStepLabel>Other</ng-template>
           <div class="row">
             <div class="col-6">
               <mat-form-field color="primary">
@@ -587,18 +617,28 @@
             </div>
           </div>
           <mat-action-row>
-            <button mat-button matStepperPrevious type="button" color="warn">
-              Précédent
+            <button
+              mat-raised-button
+              matStepperPrevious
+              type="button"
+              color="warn"
+            >
+              Previous
             </button>
-            <button mat-button matStepperNext color="primary" type="button">
-              Suivant
+            <button
+              mat-raised-button
+              matStepperNext
+              color="primary"
+              type="button"
+            >
+              Next
             </button>
           </mat-action-row>
         </div>
       </mat-step>
 
       <mat-step>
-        <ng-template matStepLabel>Récap</ng-template>
+        <ng-template matStepLabel>Summary</ng-template>
         <div class="alert alert-danger" *ngIf="errors != null">
           <div *ngFor="let err of flattenErrors(errors)" class="text-muted">
             - {{ err }}
@@ -633,9 +673,9 @@
           </ul>
         </div>
         <mat-action-row>
-          <button mat-button matStepperPrevious>Annuler</button>
+          <button mat-raised-button matStepperPrevious>Annuler</button>
           <button
-            mat-button
+            mat-raised-button
             color="primary"
             [type]="submit"
             [disabled]="!_addForm.valid"
@@ -646,10 +686,10 @@
       </mat-step>
 
       <!-- <div mat-dialog-actions align="end">
-            <button mat-button [type]="submit" [disabled]="!_addForm.valid">
+            <button mat-raised-button [type]="submit" [disabled]="!_addForm.valid">
               Save
             </button>
-            <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+            <button mat-raised-button (click)="onNoClick()" tabindex="-1">Cancel</button>
           </div> -->
     </mat-horizontal-stepper>
   </form>

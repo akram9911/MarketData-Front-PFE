@@ -160,6 +160,23 @@ export class AddComponent extends TerminateComponent implements OnInit {
       cotation: this._cotationGroup,
       other: this._otherGroup,
     });
+
+    this._addForm.get("cotation.Quotation").valueChanges.subscribe((v) => {
+      if (v) {
+        this._addForm.get("cotation.QuotationModeID").enable();
+        this._addForm.get("cotation.StockExchangeID").enable();
+      } else {
+        this._addForm.get("cotation.QuotationModeID").disable();
+        this._addForm.get("cotation.StockExchangeID").disable();
+      }
+    });
+    this._addForm.get("cotation.IsDelisted").valueChanges.subscribe((v) => {
+      if (v) {
+        this._addForm.get("cotation.DelistingDate").enable();
+      } else {
+        this._addForm.get("cotation.DelistingDate").disable();
+      }
+    });
   }
 
   fillLists() {
