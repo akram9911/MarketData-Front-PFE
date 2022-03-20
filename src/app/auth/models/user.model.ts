@@ -16,6 +16,7 @@ export class LocalUser {
   debug: boolean;
 
   claims: SecurityClaim[];
+  projects : string[] = []
 
   public constructor(init?: Partial<LocalUser>) {
     Object.assign(this, init);

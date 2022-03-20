@@ -23,7 +23,6 @@ export class HomeComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    console.log('Home ')
     this._sss.setIsNavDisabled(true);
     this.authService.currentUser.subscribe((res) => {
       this.currentUser = res;

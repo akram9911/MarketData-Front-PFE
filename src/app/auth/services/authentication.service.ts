@@ -16,7 +16,7 @@ import * as Strings from "projects/QuantitativeResearch/src/app/_helpers/helpers
   providedIn: "root",
 })
 export class AuthenticationService {
-  private currentUserSubject: BehaviorSubject<LocalUser>;
+  public currentUserSubject: BehaviorSubject<LocalUser>;
   public currentUser: Observable<LocalUser>;
 
   constructor(
@@ -86,6 +86,7 @@ export class AuthenticationService {
         u.QR = { roles: this.getQRRoles(claims) };
         u.claims = claims;
         u.debug = true;
+        u.projects = [...new Set( claims.map((x) => x.ClaimProject.Name))]
         localStorage.setItem("currentUser", JSON.stringify(u));
         this.currentUserSubject.next(u);
         return u;

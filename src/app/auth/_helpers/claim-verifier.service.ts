@@ -22,7 +22,9 @@ export class ClaimVerifier {
   }
 
   extractProjects(claims): string[] {
-    if (claims != null) { return claims.map((x) => x.ClaimProject.Name); }
+    if (claims != null) {
+      return claims.map((x) => x.ClaimProject.Name);
+    }
     return [];
   }
 
@@ -33,7 +35,7 @@ export class ClaimVerifier {
   }
 
   Verifiy(projects: string[], claims = []): boolean {
-    this.projects = this.extractProjects(claims);
+    this.projects = [...new Set(this.extractProjects(this.currentUserClaims))];
     if (projects.length > 0) {
       return projects.some((p) => this.projects.includes(p));
     } else {

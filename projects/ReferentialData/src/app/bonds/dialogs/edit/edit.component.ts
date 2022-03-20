@@ -525,7 +525,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
         this._generalGroup.patchValue({
           IssuerID: this.issuers.find(
             (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
-          ).ID,
+          )?.ID,
         });
       });
     this._guarantorService
@@ -1050,61 +1050,62 @@ export class EditComponent extends TerminateComponent implements OnInit {
   // Form Value Getters
   getValueFromForm() {
     //  return new BondDto(flattenObject(this._editForm.value))
+    const updateFormRawValue = this._editForm.getRawValue()
     return new BondDto({
-      Isin: this._generalGroup.value.Isin,
-      AssetClassID: this._generalGroup.value.AssetClassID,
-      BondSubClassID: this._generalGroup.value.BondSubClassID,
-      FpctActif: this._generalGroup.value.FpctActif,
-      Name: this._generalGroup.value.Name,
-      IssuerID: this._generalGroup.value.IssuerID,
-      CurrencyID: this._generalGroup.value.CurrencyID,
-      SectorID: this._generalGroup.value.SectorID,
-      FormID: this._generalGroup.value.FormID,
-      Quotation: this._generalGroup.value.Quotation,
-      ExchangeID: this._generalGroup.value.ExchangeID,
-      SeniorityID: this._generalGroup.value.SeniorityID,
-      Guaranty: this._generalGroup.value.Guaranty,
-      GuarantorID: this._generalGroup.value.GuarantorID,
-      Collateral: this._generalGroup.value.Collateral,
-      CentralizingAgentID: this._generalGroup.value.CentralizingAgentID,
-      IsDematerialized: this._generalGroup.value.IsDematerialized,
-      IssueDate: SHORTDATE(this._emissionGroup.value.IssueDate),
-      MaturityDate: SHORTDATE(this._emissionGroup.value.MaturityDate),
-      IsPerpetual: this._emissionGroup.value.IsPerpetual,
-      FaceValue: this._emissionGroup.value.FaceValue,
-      IssuedAmmount: this._emissionGroup.value.IssuedAmmount,
-      IssuedQuantity: this._emissionGroup.value.IssuedQuantity,
-      SpreadAtIssueDate: this._emissionGroup.value.SpreadAtIssueDate,
-      IssuePrice: this._emissionGroup.value.IssuePrice,
-      CountryID: this._emissionGroup.value.CountryID,
-      CouponFrequencyID: this._couponGroup.value.CouponFrequencyID,
-      CouponRate: this._couponGroup.value.CouponRate,
-      IsFloating: this._couponGroup.value.IsFloating,
-      InterestAdjustment: this._couponGroup.value.InterestAdjustment,
-      ReferenceDate: this._couponGroup.value.ReferenceDate,
-      IrregularCoupon: this._couponGroup.value.IrregularCoupon,
-      InterestStartDate: SHORTDATE(this._couponGroup.value.InterestStartDate),
-      CouponMethod: this._couponGroup.value.CouponMethod,
-      AmortizationModeID: this._couponGroup.value.AmortizationModeID,
-      AmortizationFrequencyID: this._couponGroup.value.AmortizationFrequencyID,
+      Isin: updateFormRawValue.general.Isin,
+      AssetClassID: updateFormRawValue.general.AssetClassID,
+      BondSubClassID: updateFormRawValue.general.BondSubClassID,
+      FpctActif: updateFormRawValue.general.FpctActif,
+      Name: updateFormRawValue.general.Name,
+      IssuerID: updateFormRawValue.general.IssuerID,
+      CurrencyID: updateFormRawValue.general.CurrencyID,
+      SectorID: updateFormRawValue.general.SectorID,
+      FormID: updateFormRawValue.general.FormID,
+      Quotation: updateFormRawValue.general.Quotation,
+      ExchangeID: updateFormRawValue.general.ExchangeID,
+      SeniorityID: updateFormRawValue.general.SeniorityID,
+      Guaranty: updateFormRawValue.general.Guaranty,
+      GuarantorID: updateFormRawValue.general.GuarantorID,
+      Collateral: updateFormRawValue.general.Collateral,
+      CentralizingAgentID: updateFormRawValue.general.CentralizingAgentID,
+      IsDematerialized: updateFormRawValue.general.IsDematerialized,
+      IssueDate: SHORTDATE(updateFormRawValue.emission.IssueDate),
+      MaturityDate: SHORTDATE(updateFormRawValue.emission.MaturityDate),
+      IsPerpetual: updateFormRawValue.emission.IsPerpetual,
+      FaceValue: updateFormRawValue.emission.FaceValue,
+      IssuedAmmount: updateFormRawValue.emission.IssuedAmmount,
+      IssuedQuantity: updateFormRawValue.emission.IssuedQuantity,
+      SpreadAtIssueDate: updateFormRawValue.emission.SpreadAtIssueDate,
+      IssuePrice: updateFormRawValue.emission.IssuePrice,
+      CountryID: updateFormRawValue.emission.CountryID,
+      CouponFrequencyID: updateFormRawValue.coupon.CouponFrequencyID,
+      CouponRate: updateFormRawValue.coupon.CouponRate,
+      IsFloating: updateFormRawValue.coupon.IsFloating,
+      InterestAdjustment: updateFormRawValue.coupon.InterestAdjustment,
+      ReferenceDate: updateFormRawValue.coupon.ReferenceDate,
+      IrregularCoupon: updateFormRawValue.coupon.IrregularCoupon,
+      InterestStartDate: SHORTDATE(updateFormRawValue.coupon.InterestStartDate),
+      CouponMethod: updateFormRawValue.coupon.CouponMethod,
+      AmortizationModeID: updateFormRawValue.coupon.AmortizationModeID,
+      AmortizationFrequencyID: updateFormRawValue.coupon.AmortizationFrequencyID,
       FirstRedemptionDate: SHORTDATE(
-        this._couponGroup.value.FirstRedemptionDate
+        updateFormRawValue.coupon.FirstRedemptionDate
       ),
-      CalendarID: this._conventionsGroup.value.CalendarID,
-      MaturityDateRollingID: this._conventionsGroup.value.MaturityDateRollingID,
-      DayCountID: this._conventionsGroup.value.DayCountID,
-      DateRollingID: this._conventionsGroup.value.DateRollingID,
-      AccruedDayCountID: this._conventionsGroup.value.AccruedDayCountID,
-      CouponRounding: this._conventionsGroup.value.CouponRounding,
-      AccruedRounding: this._conventionsGroup.value.AccruedRounding,
-      AmortizationRounding: this._conventionsGroup.value.AmortizationRounding,
-      PriceRounding: this._conventionsGroup.value.PriceRounding,
-      HasExDividend: this._conventionsGroup.value.HasExDividend,
-      NumberExDvdDays: this._conventionsGroup.value.NumberExDvdDays,
-      TypeOfExDvdDaysID: this._conventionsGroup.value.TypeOfExDvdDaysID,
-      PaymentLag: this._conventionsGroup.value.PaymentLag,
+      CalendarID: updateFormRawValue.conventions.CalendarID,
+      MaturityDateRollingID: updateFormRawValue.conventions.MaturityDateRollingID,
+      DayCountID: updateFormRawValue.conventions.DayCountID,
+      DateRollingID: updateFormRawValue.conventions.DateRollingID,
+      AccruedDayCountID: updateFormRawValue.conventions.AccruedDayCountID,
+      CouponRounding: updateFormRawValue.conventions.CouponRounding,
+      AccruedRounding: updateFormRawValue.conventions.AccruedRounding,
+      AmortizationRounding: updateFormRawValue.conventions.AmortizationRounding,
+      PriceRounding: updateFormRawValue.conventions.PriceRounding,
+      HasExDividend: updateFormRawValue.conventions.HasExDividend,
+      NumberExDvdDays: updateFormRawValue.conventions.NumberExDvdDays,
+      TypeOfExDvdDaysID: updateFormRawValue.conventions.TypeOfExDvdDaysID,
+      PaymentLag: updateFormRawValue.conventions.PaymentLag,
       TypeOfPaymentLagDaysID:
-        this._conventionsGroup.value.TypeOfPaymentLagDaysID,
+        updateFormRawValue.conventions.TypeOfPaymentLagDaysID,
       IsCallable: this._optionaliteGroup.value.IsCallable,
       IsPuttable: this._optionaliteGroup.value.IsPuttable,
       IsConvertible: this._convertibiliteGroup.value.IsConvertible,
@@ -1207,7 +1208,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
   // display function for autocomplete label
   displayFn(e: Issuer): string | undefined {
-    return e.ShortName;
+    return e?.ShortName;
   }
   getLabelFromArray(id: number, arr: BasicModel[]): BasicModel {
     return arr.find((x) => x.ID == id);
@@ -1329,7 +1330,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
 
   onNoClick() {
-    this.dialogRef.close();
+    this.dialogRef.close({status : DialogResponseStatus.Cancel});
   }
 
   flattenErrors(obj) {

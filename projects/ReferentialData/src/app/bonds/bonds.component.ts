@@ -300,7 +300,8 @@ export class BondsComponent extends PswCRUDComponent {
           // this.ShowNotification(result.message)
         }
       },
-      "80%"
+      "80%",
+
     );
   }
 

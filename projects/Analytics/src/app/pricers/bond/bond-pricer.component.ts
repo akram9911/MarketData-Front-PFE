@@ -86,7 +86,8 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
     criteria.IsValid = true;
     this.bondService.Search(criteria, 1, 99999).subscribe(
       (res) => {
-        this.bonds = res.body.filter((bond) => this.isins.includes(bond.Isin));
+        this.bonds = res.body
+        /* .filter((bond) => this.isins.includes(bond.Isin)); */
         this.isLoading = false;
       },
       (err) => {

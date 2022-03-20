@@ -10,7 +10,7 @@ export class HomeComponent implements OnInit {
   constructor(private _sss: SidebarStateService, private router: Router) {}
 
   ngOnInit() {
-    this._sss.setIsNavDisabled(false);
+    this._sss.setIsNavDisabled(true);
   }
 
   navigateTo(route) {

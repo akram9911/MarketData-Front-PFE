@@ -20,18 +20,19 @@ import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
   selector: "app-header",
   templateUrl: "./header.component.html",
   styleUrls: ["./header.component.scss"],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderComponent implements OnInit {
   @Input() currentUser: LocalUser;
   @Input() navDisabled;
   @Output() toggleSidebar = new EventEmitter<string>();
+
+  hiddenMenus = true;
   constructor(
     private claimVerifier: ClaimVerifier,
     private authService: AuthenticationService,
     private dialog: MatDialog,
     private notification: MatSnackBar,
-    private _router : Router
+    private _router: Router
   ) {}
 
   menus = [
@@ -53,7 +54,7 @@ export class HeaderComponent implements OnInit {
           routerLink: ["/deals"],
         },
       ],
-      projects: ["referential", "marketdata", "pricingdata", "deals"],
+      projects: ["referential", "marketdata", "pricingdata"],
       active: false,
     },
     {
@@ -97,24 +98,32 @@ export class HeaderComponent implements OnInit {
     },
   ];
 
-  verifyMenus(claims): void {
+  verifyMenus(): void {
     this.menus.forEach((menu) => {
-      menu.active = this.claimVerifier.Verifiy(menu.projects, claims);
+      menu.active =
+        menu.projects.length > 0
+          ? this.currentUser?.projects.some((p) => menu.projects.includes(p))
+          : true;
     });
     this.rightMenus.forEach((menu) => {
-      menu.active = this.claimVerifier.Verifiy(menu.projects, claims);
+      menu.active =
+        menu.projects.length > 0
+          ? this.currentUser?.projects.some((p) => menu.projects.includes(p))
+          : true;
     });
+    console.log(this.menus)
   }
 
   ngOnInit() {
     this.authService.currentUser.subscribe(
       (user) => {
-        if (user != null) {
-          this.verifyMenus(user.claims);
-        }
+        this.currentUser = user;
+        this.verifyMenus();
+        this.hiddenMenus = user === null;
       },
       (err) => {
         console.log("User Claims Unavailable");
+        this.hiddenMenus = true;
       }
     );
   }
