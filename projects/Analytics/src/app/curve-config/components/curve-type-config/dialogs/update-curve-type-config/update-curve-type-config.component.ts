@@ -12,6 +12,7 @@ import {
   CurveConfigTenorMap,
   CurveType,
 } from "../../../../common/enums";
+import { TenorConfigService } from "../../../curve-tenor-config/services/tenor-config.service";
 import { CurveResult } from "../../models/curve-result.model";
 import { CurveResultService } from "../../services/curve-result.service";
 
@@ -24,49 +25,40 @@ export class UpdateCurveTypeConfigComponent implements OnInit {
   updateForm: FormGroup;
   errors;
   curveType = CurveType;
-  countries = CurveConfigCountry;
   currencies = CurveConfigCurrency;
-  tenors = CurveConfigTenor;
+  tenors = [];
 
   constructor(
     public dialogRef: MatDialogRef<UpdateCurveTypeConfigComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
-    private curveTypeConfigService: CurveResultService
+    private curveTypeConfigService: CurveResultService,
+    private tenorService: TenorConfigService
   ) {}
 
   ngOnInit(): void {
     this.initForm();
+    this.fillLists();
+  }
+
+  fillLists(): void {
+    this.tenorService.GetAll().subscribe(
+      (res) => {
+        this.tenors = res;
+      },
+      (err) => {
+        this.tenors = [];
+      }
+    );
   }
 
   initForm(): void {
     this.updateForm = this.fb.group({
       Name: [this.data.element?.Name, [ServerValidation]],
       CurveType: [this.data.element?.CurveType, [ServerValidation]],
-      CurrencyOne: [this.data.element?.CurrencyOne, [ServerValidation]],
-      CurrencyTwo: [this.data.element?.CurrencyTwo, [ServerValidation]],
-      Tenor: [this.data.element?.Tenor, [ServerValidation]],
-      Issuer: [this.data.element?.Issuer, [ServerValidation]],
-      Country: [this.data.element?.Country, [ServerValidation]],
+      Currency: [this.data.element?.Currency, [ServerValidation]],
+      Origin: [this.data.element?.Origin || "UserInput"],
     });
-
-    this.updateForm.get("CurveType").valueChanges.subscribe((v) => {
-      if (!this.checkCurveType()) {
-        this.updateForm.get("Country").enable();
-        this.updateForm.get("Issuer").enable();
-      } else {
-        this.updateForm.get("Country").disable();
-        this.updateForm.get("Issuer").disable();
-      }
-    });
-  }
-
-  checkCurveType() {
-    return (
-      ["BOND", "BAMCurveZC", "BAMCurveTenors"].indexOf(
-        this.updateForm.value.CurveType
-      ) > -1
-    );
   }
 
   submit(): void {

@@ -2,6 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { CommonComponent } from "./components/common/common.component";
 import { PricingConfigurationService } from "./services/pricing-configuration.service";
 import { UpdateConfigurationComponent } from "./wizards/update-configuration/update-configuration.component";
 
@@ -64,5 +65,12 @@ export class CurveConfigComponent implements OnInit {
       .subscribe(() => {
         this.getAll();
       });
+  }
+
+  OpenCommonConfiguration() : void {
+    this.dialog.open(CommonComponent,{
+      width : '70%',
+      maxHeight : "80vh"
+    })
   }
 }

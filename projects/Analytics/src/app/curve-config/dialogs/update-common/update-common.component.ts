@@ -8,6 +8,8 @@ import { PricingConfigurationService } from "../../services/pricing-configuratio
 import { CurveConfigFolderService } from "../../services/curve-config-folder.service";
 import { DeskService } from "../../services/desk.service";
 import { FixingService } from "../../services/fixing.service";
+import { TenorConfigService } from "../../components/curve-tenor-config/services/tenor-config.service";
+import { CurveConfigTenor } from "../../common/enums";
 
 @Component({
   selector: "app-update-common",
@@ -17,13 +19,15 @@ import { FixingService } from "../../services/fixing.service";
 export class UpdateCommonComponent implements OnInit {
   errors;
   name;
+  tenors = CurveConfigTenor;
   constructor(
     public dialogRef: MatDialogRef<UpdateCommonComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private deskService: DeskService,
     private configService: PricingConfigurationService,
     private folderService: CurveConfigFolderService,
-    private fixingService: FixingService
+    private tenorService: TenorConfigService,
+    private fixingService: FixingService,
   ) {}
 
   ngOnInit(): void {
@@ -40,8 +44,8 @@ export class UpdateCommonComponent implements OnInit {
       case "Folder":
         service = this.folderService;
         break;
-      case "Configuration":
-        service = this.configService;
+      case "Tenor":
+        service = this.tenorService;
         break;
       case "Fixing":
         service = this.fixingService;
@@ -61,6 +65,7 @@ export class UpdateCommonComponent implements OnInit {
         },
         (err) => {
           this.errors = err;
+          console.log(this.errors);
         }
       );
     }

@@ -10,7 +10,7 @@ import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.c
 import { NOTIFICATION_ADDED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { CurveConfigCurrencyMap, CurveTypeMap } from "../../common/enums";
-import { TenorConfigComponent } from "./dialogs/tenor-config/tenor-config.component";
+import { TenorConfigComponent } from "../common/dialogs/tenor-config/tenor-config.component";
 import { UpdateCurveTenorConfigComponent } from "./dialogs/update-curve-tenor-config/update-curve-tenor-config.component";
 import { CurveTenorConfigService } from "./services/curve-tenor-config.service";
 

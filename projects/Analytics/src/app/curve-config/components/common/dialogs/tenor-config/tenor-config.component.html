@@ -1,0 +1,43 @@
+<h1 mat-dialog-title>Tenor Configuration</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <div class="alert alert-danger" *ngIf="errors">
+    {{ errors | json }}
+  </div>
+  <div class="row">
+    <div class="col">
+      <table class="table table-striped table-hover">
+        <tbody>
+          <tr>
+            <td>{{ data?.Name }}</td>
+            <td>{{ data?.Currency }}</td>
+            <td>{{ data?.CurveType }}</td>
+            <td>{{ data?.Origin }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <mat-form-field appearance="outline">
+        <mat-select [(ngModel)]="selectedTenors" multiple>
+          <mat-option *ngFor="let item of tenorConfigs" [value]="item.ID">
+            {{ item.Name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <mat-action-row>
+    <button
+      mat-raised-button
+      type="button"
+      (click)="updateTenors()"
+      color="primary"
+    >
+      Save
+    </button>
+  </mat-action-row>
+</div>

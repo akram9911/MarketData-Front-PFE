@@ -56,7 +56,7 @@ import { UpdateBondCurveComponent } from './curve-config/wizards/update-configur
 import { FxforwardCurveTypeComponent } from './curve-config/components/fxforward-curve-type/fxforward-curve-type.component';
 import { CurveTenorConfigComponent } from './curve-config/components/curve-tenor-config/curve-tenor-config.component';
 import { UpdateCurveTenorConfigComponent } from './curve-config/components/curve-tenor-config/dialogs/update-curve-tenor-config/update-curve-tenor-config.component';
-import { TenorConfigComponent } from './curve-config/components/curve-tenor-config/dialogs/tenor-config/tenor-config.component';
+import { TenorConfigComponent } from './curve-config/components/common/dialogs/tenor-config/tenor-config.component';
 import { UpdateFxforwardCurveTypeComponent } from './curve-config/wizards/update-configuration/instrument-dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component';
 import { DetailsInstrumentComponent } from './curve-config/components/instrument-configuration/dialogs/details-instrument/details-instrument.component';
 import { SpecificConfigComponent } from './curve-config/components/specific-config/specific-config.component';
