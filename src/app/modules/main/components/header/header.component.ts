@@ -32,7 +32,7 @@ export class HeaderComponent implements OnInit {
     private authService: AuthenticationService,
     private dialog: MatDialog,
     private notification: MatSnackBar,
-    private _router: Router
+    private _router: Router,
   ) {}
 
   menus = [
@@ -111,7 +111,6 @@ export class HeaderComponent implements OnInit {
           ? this.currentUser?.projects.some((p) => menu.projects.includes(p))
           : true;
     });
-    console.log(this.menus)
   }
 
   ngOnInit() {

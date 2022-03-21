@@ -32,6 +32,8 @@ import { NgApexchartsModule } from "ng-apexcharts";
 import { CoreModule } from "./core/core.module";
 import { MAT_SNACK_BAR_DATA } from "@angular/material/snack-bar";
 import { BusinessWorkspaceModule } from "./modules/cdgk/business-workspace/business-workspace.module";
+import { StoreModule } from "@ngrx/store";
+import { reducers } from './store/app.state';
 
 @NgModule({
   declarations: [AppComponent, PswCRUDComponent],
@@ -60,7 +62,9 @@ import { BusinessWorkspaceModule } from "./modules/cdgk/business-workspace/busin
     AnalyticsSharedModule,
 
     //CDGK Modules
-    BusinessWorkspaceModule
+    BusinessWorkspaceModule,
+
+    StoreModule.forRoot(reducers, {}),
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [

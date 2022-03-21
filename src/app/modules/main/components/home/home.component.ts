@@ -6,6 +6,8 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { environment } from "src/environments/environment";
 import { UrlRedirectionService } from "src/app/core/services/url-redirection.service";
+import { Store } from "@ngrx/store";
+import { selectAuthState } from "src/app/store/app.state";
 
 declare const ParticleNetwork: any;
 
@@ -19,9 +21,10 @@ export class HomeComponent implements OnInit {
   constructor(
     private _sss: SidebarStateService,
     private authService: AuthenticationService,
-    public _url: UrlRedirectionService
+    public _url: UrlRedirectionService,
+    private store : Store
   ) {}
-
+    authState
   ngOnInit() {
     this._sss.setIsNavDisabled(true);
     this.authService.currentUser.subscribe((res) => {
@@ -37,6 +40,11 @@ export class HomeComponent implements OnInit {
       density: "high",
     };
     const particleCanvas = new ParticleNetwork(canvasDiv, options);
+
+    this.authState = this.store.select(selectAuthState);
+    this.authState.subscribe((state) => {
+      console.log(state)
+    });
   }
 
   downloadAddin() {
