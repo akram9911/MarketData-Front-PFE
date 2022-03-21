@@ -49,10 +49,7 @@ export class HeaderComponent implements OnInit {
         },
         {
           routerLink: ["/market-data"],
-        },
-        {
-          routerLink: ["/deals"],
-        },
+        }
       ],
       projects: ["referential", "marketdata", "pricingdata"],
       active: false,
