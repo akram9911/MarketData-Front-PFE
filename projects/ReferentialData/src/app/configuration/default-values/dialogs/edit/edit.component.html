@@ -6,7 +6,7 @@
     (ngSubmit)="submit()"
     [formGroup]="_editForm"
   >
-    <mat-form-field color="accent">
+    <mat-form-field color="primary">
       <mat-label>Table</mat-label>
       <mat-select formControlName="Tables">
         <mat-option *ngFor="let e of tables | keyvalue" [value]="e.value">
@@ -19,8 +19,8 @@
         <div *ngFor="let err of errors.Tables">- {{ err }}</div>
       </mat-error>
     </mat-form-field>
-    <mat-form-field color="accent">
-      <mat-label>Propriété Navigation</mat-label>
+    <mat-form-field color="primary">
+      <mat-label>Navigation field</mat-label>
       <mat-select formControlName="Navfields">
         <mat-option *ngFor="let e of navfields | keyvalue" [value]="e.value">
           {{ e.value }}
@@ -32,8 +32,8 @@
         <div *ngFor="let err of errors.Navfields">- {{ err }}</div>
       </mat-error>
     </mat-form-field>
-    <mat-form-field color="accent">
-      <mat-label>Valeur par Défau</mat-label>
+    <mat-form-field color="primary">
+      <mat-label>Default value</mat-label>
       <input matInput type="text" formControlName="DefaultValue" />
       <mat-error
         *ngIf="_editForm.controls['DefaultValue'].hasError('ServerValidation')"
@@ -49,7 +49,7 @@
         color="primary"
         [disabled]="!_editForm.valid"
       >
-        <mat-icon>edit</mat-icon> Modifier
+        <mat-icon>edit</mat-icon> Update
       </button>
     </div>
   </form>

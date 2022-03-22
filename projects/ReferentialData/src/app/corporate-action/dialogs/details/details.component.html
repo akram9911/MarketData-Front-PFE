@@ -9,7 +9,7 @@
           <td>{{ detailedCorpAction?.SwiftCode.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Type OST</b></td>
+          <td><b>Corp action type</b></td>
           <td>{{ detailedCorpAction?.CorpActionType.ShortName }}</td>
         </tr>
         <tr>
@@ -17,15 +17,15 @@
           <td>{{ detailedCorpAction?.UnderlyingSecurityIsin }}</td>
         </tr>
         <tr>
-          <td><b>Devise</b></td>
+          <td><b>Currency</b></td>
           <td>{{ detailedCorpAction?.Currency.ShortName }}</td>
         </tr>
         <tr>
-          <td><b>Code Marché</b></td>
+          <td><b>Market code</b></td>
           <td>{{ detailedCorpAction?.MarketCode }}</td>
         </tr>
         <tr>
-          <td><b>Centralisateur</b></td>
+          <td><b>Centralizing agent</b></td>
           <td>{{ detailedCorpAction?.CentralizingAgent.ShortName }}</td>
         </tr>
       </table>
@@ -41,23 +41,23 @@
           <td>{{ detailedCorpAction?.ExDate | date: "dd/MM/yyyy" }}</td>
         </tr>
         <tr>
-          <td><b>Date Paiement</b></td>
+          <td><b>Payment date</b></td>
           <td>{{ detailedCorpAction?.PaymentDate | date: "dd/MM/yyyy" }}</td>
         </tr>
         <tr>
-          <td><b>Début Période Option</b></td>
+          <td><b>Option period start</b></td>
           <td>
             {{ detailedCorpAction?.OptionPeriodStart | date: "dd/MM/yyyy" }}
           </td>
         </tr>
         <tr>
-          <td><b>Fin Période Option</b></td>
+          <td><b>Option period end</b></td>
           <td>
             {{ detailedCorpAction?.OptionPeriodEnd | date: "dd/MM/yyyy" }}
           </td>
         </tr>
         <tr>
-          <td><b>Date Dernière Cotation</b></td>
+          <td><b>Last trading date</b></td>
           <td>
             {{ detailedCorpAction?.LastTradingDate | date: "dd/MM/yyyy" }}
           </td>
@@ -67,7 +67,7 @@
     <mat-tab label="Prix/Ratio/Changement">
       <table class="table table-hover">
         <tr>
-          <td><b>Prix</b></td>
+          <td><b>Price</b></td>
           <td>{{ detailedCorpAction?.Price | number: ".8":"fr-FR" }}</td>
         </tr>
         <tr>
@@ -79,15 +79,15 @@
           <td>{{ detailedCorpAction?.ParityOut | number: ".8":"fr-FR" }}</td>
         </tr>
         <tr>
-          <td><b>Nouveau ISIN</b></td>
+          <td><b>New ISIN</b></td>
           <td>{{ detailedCorpAction?.NewIsin }}</td>
         </tr>
         <tr>
-          <td><b>Ancien Nom</b></td>
+          <td><b>Old name</b></td>
           <td>{{ detailedCorpAction?.OldName }}</td>
         </tr>
         <tr>
-          <td><b>Nouveau Nom</b></td>
+          <td><b>New name</b></td>
           <td>{{ detailedCorpAction?.NewName }}</td>
         </tr>
         <tr>

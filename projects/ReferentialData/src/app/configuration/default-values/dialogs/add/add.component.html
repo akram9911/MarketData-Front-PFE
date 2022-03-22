@@ -2,7 +2,7 @@
 
 <div class="container-fluid" mat-dialog-content>
   <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="_addForm">
-    <mat-form-field color="accent">
+    <mat-form-field color="primary">
       <mat-label>Table</mat-label>
       <mat-select formControlName="Tables">
         <mat-option *ngFor="let e of tables | keyvalue" [value]="e.value">
@@ -15,8 +15,8 @@
         <div *ngFor="let err of errors.Tables">- {{ err }}</div>
       </mat-error>
     </mat-form-field>
-    <mat-form-field color="accent">
-      <mat-label>Propriété Navigation</mat-label>
+    <mat-form-field color="primary">
+      <mat-label>Navigation field</mat-label>
       <mat-select formControlName="Navfields">
         <mat-option *ngFor="let e of navfields | keyvalue" [value]="e.value">
           {{ e.value }}
@@ -28,8 +28,8 @@
         <div *ngFor="let err of errors.Navfields">- {{ err }}</div>
       </mat-error>
     </mat-form-field>
-    <mat-form-field color="accent">
-      <mat-label>Valeur par Défau</mat-label>
+    <mat-form-field color="primary">
+      <mat-label>Default value</mat-label>
       <input matInput type="text" formControlName="DefaultValue" />
       <mat-error
         *ngIf="_addForm.controls['DefaultValue'].hasError('ServerValidation')"
@@ -45,7 +45,7 @@
         color="primary"
         [disabled]="!_addForm.valid"
       >
-        <mat-icon>add</mat-icon> Ajouter
+        <mat-icon>add</mat-icon> Save
       </button>
     </div>
   </form>

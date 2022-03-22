@@ -266,7 +266,7 @@
       </ng-container>
       <ng-container matColumnDef="CorpActionType.ShortName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Type OST
+          Corp action type
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
           {{ element?.CorpActionType.ShortName }}
@@ -336,28 +336,28 @@
         <mat-cell *matCellDef="let element">
           <div class="desktop-operations">
             <button
-              matTooltip="Détails"
+              matTooltip="Details"
               (click)="Details(element)"
               mat-icon-button
             >
               <mat-icon>dehaze</mat-icon>
             </button>
             <button
-              matTooltip="Auditer"
+              matTooltip="Audit"
               mat-icon-button
               (click)="Audit(element)"
             >
               <mat-icon>history</mat-icon>
             </button>
             <button
-              matTooltip="Modifier"
+              matTooltip="Update"
               mat-icon-button
               (click)="Edit(element)"
             >
               <mat-icon>border_color</mat-icon>
             </button>
             <button
-              matTooltip="Supprimer"
+              matTooltip="Delete"
               mat-icon-button
               (click)="Delete(element)"
             >
@@ -373,28 +373,28 @@
           >
             <mat-menu #opmenu="matMenu">
               <button
-                matTooltip="Détails"
+                matTooltip="Details"
                 (click)="Details(element)"
                 mat-icon-button
               >
                 <mat-icon>dehaze</mat-icon>
               </button>
               <button
-                matTooltip="Auditer"
+                matTooltip="Audit"
                 mat-icon-button
                 (click)="Audit(element)"
               >
                 <mat-icon>history</mat-icon>
               </button>
               <button
-                matTooltip="Modifier"
+                matTooltip="Update"
                 mat-icon-button
                 (click)="Edit(element)"
               >
                 <mat-icon>border_color</mat-icon>
               </button>
               <button
-                matTooltip="Supprimer"
+                matTooltip="Delete"
                 mat-icon-button
                 (click)="Delete(element)"
               >

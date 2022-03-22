@@ -92,21 +92,21 @@
         <mat-cell *matCellDef="let element">
           <div class="desktop-operations" *ngIf="isAdmin">
             <button
-              matTooltip="Auditer"
+              matTooltip="Audit"
               mat-icon-button
               (click)="Audit(element)"
             >
               <mat-icon>history</mat-icon>
             </button>
             <button
-              matTooltip="Modifier"
+              matTooltip="Update"
               mat-icon-button
               (click)="Edit(element)"
             >
               <mat-icon>border_color</mat-icon>
             </button>
             <button
-              matTooltip="Supprimer"
+              matTooltip="Delete"
               mat-icon-button
               (click)="Delete(element)"
             >
@@ -122,21 +122,21 @@
           >
             <mat-menu #opmenu="matMenu">
               <button
-                matTooltip="Auditer"
+                matTooltip="Audit"
                 mat-icon-button
                 (click)="Audit(element)"
               >
                 <mat-icon>history</mat-icon>
               </button>
               <button
-                matTooltip="Modifier"
+                matTooltip="Update"
                 mat-icon-button
                 (click)="Edit(element)"
               >
                 <mat-icon>border_color</mat-icon>
               </button>
               <button
-                matTooltip="Supprimer"
+                matTooltip="Delete"
                 mat-icon-button
                 (click)="Delete(element)"
               >

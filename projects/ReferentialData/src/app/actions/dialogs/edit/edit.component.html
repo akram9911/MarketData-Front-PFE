@@ -1,14 +1,14 @@
-<h1 mat-dialog-title>Edit Action</h1>
+<h1 mat-dialog-title>Edit Equity</h1>
 
 <div class="container-fluid" mat-dialog-content>
   <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="_addForm">
     <mat-horizontal-stepper #stepper>
       <mat-step [stepControl]="_addForm['controls'].general" errorMessage="">
         <div formGroupName="general">
-          <ng-template matStepLabel>Général</ng-template>
+          <ng-template matStepLabel>General</ng-template>
           <div class="row">
             <div class="col-6">
-              <mat-form-field color="accent">
+              <mat-form-field color="primary">
                 <mat-label>ISIN</mat-label>
                 <input matInput type="text" formControlName="Isin" />
                 <mat-error
@@ -21,7 +21,7 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field color="accent">
+              <mat-form-field color="primary">
                 <mat-label>Ticker</mat-label>
                 <input matInput type="text" formControlName="Ticker" />
                 <mat-error
@@ -38,8 +38,8 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <mat-form-field color="accent">
-                <mat-label>Nom</mat-label>
+              <mat-form-field color="primary">
+                <mat-label>Description</mat-label>
                 <input matInput type="text" formControlName="Description" />
                 <mat-error
                   *ngIf="
@@ -54,7 +54,7 @@
             </div>
             <div class="col-6">
               <mat-form-field color="primary">
-                <mat-label>Classe Actif</mat-label>
+                <mat-label>Asset class</mat-label>
                 <mat-select formControlName="AssetClassID">
                   <mat-option *ngFor="let sc of assetClasses" [value]="sc.ID">
                     {{ sc.ShortName }}
@@ -75,7 +75,7 @@
           <div class="row">
             <div class="col-6">
               <mat-form-field color="primary">
-                <mat-label>Class Action</mat-label>
+                <mat-label>Equity class</mat-label>
                 <mat-select formControlName="EquityClassID">
                   <mat-option *ngFor="let sc of equityClasses" [value]="sc.ID">
                     {{ sc.ShortName }}
@@ -95,8 +95,8 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field color="accent">
-                <mat-label>Type Action</mat-label>
+              <mat-form-field color="primary">
+                <mat-label>Equity type</mat-label>
                 <mat-select formControlName="EquityTypeID">
                   <mat-option *ngFor="let ost of equityTypes" [value]="ost.ID">
                     {{ ost.ShortName }}
@@ -115,7 +115,7 @@
             </div>
           </div>
           <div class="row">
-            <div class="col-6">
+            <!--   <div class="col-6">
               <mat-form-field color="primary">
                 <mat-label>Secteur</mat-label>
                 <mat-select formControlName="SectorID">
@@ -133,10 +133,10 @@
                   <div *ngFor="let err of errors.SectorID">- {{ err }}</div>
                 </mat-error>
               </mat-form-field>
-            </div>
+            </div> -->
             <div class="col-6">
-              <mat-form-field color="accent">
-                <mat-label>Emetteur</mat-label>
+              <mat-form-field color="primary">
+                <mat-label>Issuer</mat-label>
                 <mat-select formControlName="IssuerID">
                   <mat-option *ngFor="let ost of issuers" [value]="ost.ID">
                     {{ ost.ShortName }}
@@ -157,7 +157,7 @@
           <div class="row">
             <div class="col-6">
               <mat-form-field color="primary">
-                <mat-label>Devise</mat-label>
+                <mat-label>Currency</mat-label>
                 <mat-select formControlName="CurrencyID">
                   <mat-option *ngFor="let sc of currencies" [value]="sc.ID">
                     {{ sc.ShortName }}
@@ -175,8 +175,8 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field color="accent">
-                <mat-label>Centralisateur</mat-label>
+              <mat-form-field color="primary">
+                <mat-label>Centralizing agent</mat-label>
                 <mat-select formControlName="CentralizingAgentID">
                   <mat-option
                     *ngFor="let ost of centralizingAgents"
@@ -221,7 +221,7 @@
             </div>
             <div class="col-6">
               <mat-checkbox formControlName="IsDematerialized"
-                >Est Dématérialisé</mat-checkbox
+                >Is dematerialized</mat-checkbox
               >
               <mat-error
                 *ngIf="
@@ -237,8 +237,13 @@
             </div>
           </div>
           <mat-action-row>
-            <button mat-button matStepperNext color="primary" type="button">
-              Suivant
+            <button
+              mat-raised-button
+              matStepperNext
+              color="primary"
+              type="button"
+            >
+              Next
             </button>
           </mat-action-row>
         </div>
@@ -246,11 +251,11 @@
 
       <mat-step [stepControl]="_addForm['controls'].emission" errorMessage="">
         <div formGroupName="emission">
-          <ng-template matStepLabel>Emission</ng-template>
+          <ng-template matStepLabel>Issuance</ng-template>
           <div class="row">
             <div class="col-6">
-              <mat-form-field color="accent">
-                <mat-label>Date Introduction</mat-label>
+              <mat-form-field color="primary">
+                <mat-label>Introduction date</mat-label>
                 <input
                   matInput
                   [matDatepicker]="IntroductionDate"
@@ -277,8 +282,8 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field color="accent">
-                <mat-label>Date Première Cotation</mat-label>
+              <mat-form-field color="primary">
+                <mat-label>First quotation date</mat-label>
                 <input
                   matInput
                   [matDatepicker]="FirstQuotationDate"
@@ -307,8 +312,8 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <mat-form-field color="accent">
-                <mat-label>Valeur Nominale Initiale</mat-label>
+              <mat-form-field color="primary">
+                <mat-label>Initial face value</mat-label>
                 <input
                   matInput
                   type="number"
@@ -328,8 +333,8 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field color="accent">
-                <mat-label>Nombre Initial d'Actions</mat-label>
+              <mat-form-field color="primary">
+                <mat-label>Initial number of shares</mat-label>
                 <input
                   matInput
                   type="number"
@@ -351,8 +356,8 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <mat-form-field color="accent">
-                <mat-label>Date Jouissance</mat-label>
+              <mat-form-field color="primary">
+                <mat-label>Entitlement date</mat-label>
                 <input
                   matInput
                   [matDatepicker]="EntitlementDate"
@@ -380,11 +385,21 @@
             </div>
           </div>
           <mat-action-row>
-            <button mat-button matStepperPrevious type="button" color="warn">
-              Précédent
+            <button
+              mat-raised-button
+              matStepperPrevious
+              type="button"
+              color="warn"
+            >
+              Previous
             </button>
-            <button mat-button matStepperNext color="primary" type="button">
-              Suivant
+            <button
+              mat-raised-button
+              matStepperNext
+              color="primary"
+              type="button"
+            >
+              Next
             </button>
           </mat-action-row>
         </div>
@@ -392,10 +407,12 @@
 
       <mat-step [stepControl]="_addForm['controls'].cotation" errorMessage="">
         <div formGroupName="cotation">
-          <ng-template matStepLabel>Cotation</ng-template>
-          <div class="row">
-            <div class="col-6">
-              <mat-checkbox formControlName="Quotation">Cotation</mat-checkbox>
+          <ng-template matStepLabel>Quotation</ng-template>
+          <div class="row" style="display: flex; align-items: center;">
+            <div class="col-2" style="margin-top: 14x">
+              <mat-checkbox formControlName="Quotation" color="primary"
+                >Quotation</mat-checkbox
+              >
               <mat-error
                 *ngIf="
                   _cotationGroup.controls['Quotation'].hasError(
@@ -406,9 +423,9 @@
                 <div *ngFor="let err of errors.Quotation">- {{ err }}</div>
               </mat-error>
             </div>
-            <div class="col-6">
+            <div class="col">
               <mat-form-field color="primary">
-                <mat-label>Mode Cotation</mat-label>
+                <mat-label>Quotation mode</mat-label>
                 <mat-select formControlName="QuotationModeID">
                   <mat-option *ngFor="let sc of quotationModes" [value]="sc.ID">
                     {{ sc.ShortName }}
@@ -427,11 +444,9 @@
                 </mat-error>
               </mat-form-field>
             </div>
-          </div>
-          <div class="row">
-            <div class="col-6">
+            <div class="col">
               <mat-form-field color="primary">
-                <mat-label>Place Cotation</mat-label>
+                <mat-label>Stock exchange</mat-label>
                 <mat-select formControlName="StockExchangeID">
                   <mat-option *ngFor="let sc of stockExchanges" [value]="sc.ID">
                     {{ sc.ShortName }}
@@ -450,9 +465,11 @@
                 </mat-error>
               </mat-form-field>
             </div>
-            <div class="col-6">
+          </div>
+          <div class="row" style="display: flex; align-items: center;">
+            <div class="col-2" style="margin-top: 14px">
               <mat-checkbox formControlName="IsDelisted"
-                >Est Radié</mat-checkbox
+                >Is delisted</mat-checkbox
               >
               <mat-error
                 *ngIf="
@@ -464,11 +481,9 @@
                 <div *ngFor="let err of errors.IsDelisted">- {{ err }}</div>
               </mat-error>
             </div>
-          </div>
-          <div class="row">
-            <div class="col-6">
-              <mat-form-field color="accent">
-                <mat-label>Date Radiation</mat-label>
+            <div class="col">
+              <mat-form-field color="primary">
+                <mat-label>Delisting date</mat-label>
                 <input
                   matInput
                   [matDatepicker]="DelistingDate"
@@ -496,11 +511,21 @@
             </div>
           </div>
           <mat-action-row>
-            <button mat-button matStepperPrevious type="button" color="warn">
-              Précédent
+            <button
+              mat-raised-button
+              matStepperPrevious
+              type="button"
+              color="warn"
+            >
+              Previous
             </button>
-            <button mat-button matStepperNext color="primary" type="button">
-              Suivant
+            <button
+              mat-raised-button
+              matStepperNext
+              color="primary"
+              type="button"
+            >
+              Next
             </button>
           </mat-action-row>
         </div>
@@ -508,11 +533,11 @@
 
       <mat-step [stepControl]="_addForm['controls'].other" errorMessage="">
         <div formGroupName="other">
-          <ng-template matStepLabel>Autre</ng-template>
+          <ng-template matStepLabel>Other</ng-template>
           <div class="row">
             <div class="col-6">
               <mat-form-field color="primary">
-                <mat-label>Fréquence Dividende</mat-label>
+                <mat-label>Dividend frequency</mat-label>
                 <mat-select formControlName="DividendFrequencyID">
                   <mat-option
                     *ngFor="let sc of dividendFrequencies"
@@ -535,8 +560,8 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field color="accent">
-                <mat-label>Valeur Nominale Actuelle </mat-label>
+              <mat-form-field color="primary">
+                <mat-label>Current face value </mat-label>
                 <input
                   matInput
                   type="number"
@@ -558,8 +583,8 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <mat-form-field color="accent">
-                <mat-label>Date Valeur Nominale Actuelle</mat-label>
+              <mat-form-field color="primary">
+                <mat-label>Current face value date</mat-label>
                 <input
                   matInput
                   [matDatepicker]="CurrentFaceValueDate"
@@ -587,18 +612,28 @@
             </div>
           </div>
           <mat-action-row>
-            <button mat-button matStepperPrevious type="button" color="warn">
-              Précédent
+            <button
+              mat-raised-button
+              matStepperPrevious
+              type="button"
+              color="warn"
+            >
+              Previous
             </button>
-            <button mat-button matStepperNext color="primary" type="button">
-              Suivant
+            <button
+              mat-raised-button
+              matStepperNext
+              color="primary"
+              type="button"
+            >
+              Next
             </button>
           </mat-action-row>
         </div>
       </mat-step>
 
       <mat-step>
-        <ng-template matStepLabel>Récap</ng-template>
+        <ng-template matStepLabel>Summary</ng-template>
         <div class="alert alert-danger" *ngIf="errors != null">
           <div *ngFor="let err of flattenErrors(errors)" class="text-muted">
             - {{ err }}
@@ -610,7 +645,7 @@
               ISIN : {{ _generalGroup.controls["Isin"]?.value }}
             </li>
             <li class="list-group-item">
-              Name : {{ _generalGroup.controls["Description"]?.value }}
+              Name : {{ _generalGroup.controls["Name"]?.value }}
             </li>
             <li class="list-group-item">
               Issuer :
@@ -622,7 +657,7 @@
               }}
             </li>
             <li class="list-group-item">
-              Devise :
+              Currrency :
               {{
                 getLabelFromArray(
                   _generalGroup.controls["CurrencyID"].value,
@@ -633,19 +668,24 @@
           </ul>
         </div>
         <mat-action-row>
-          <button mat-button (click)="onNoClick()">Annuler</button>
-          <button mat-button color="primary" [type]="submit">
-            <mat-icon>edit</mat-icon> Modifier
+          <button mat-raised-button matStepperPrevious>Annuler</button>
+          <button
+            mat-raised-button
+            color="primary"
+            [type]="submit"
+            [disabled]="!_addForm.valid"
+          >
+            <mat-icon>add</mat-icon> Save
           </button>
         </mat-action-row>
       </mat-step>
 
       <!-- <div mat-dialog-actions align="end">
-                  <button mat-button [type]="submit" [disabled]="!_addForm.valid">
-                    Save
-                  </button>
-                  <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
-                </div> -->
+            <button mat-raised-button [type]="submit" [disabled]="!_addForm.valid">
+              Save
+            </button>
+            <button mat-raised-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+          </div> -->
     </mat-horizontal-stepper>
   </form>
 </div>
