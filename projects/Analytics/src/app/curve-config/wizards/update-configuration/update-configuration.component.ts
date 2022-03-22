@@ -175,7 +175,7 @@ export class UpdateConfigurationComponent implements OnInit {
         }
       });
   }
-  
+
   deleteDealsConfiguration(i) {
     this.SpecificConfigurations.removeAt(i);
   }
@@ -229,19 +229,25 @@ export class UpdateConfigurationComponent implements OnInit {
       .afterClosed()
       .subscribe((res) => {
         if (res.status === DialogResponseStatus.Success) {
-          if (this.allSelectedDealsIds.some((x) => res.deals.includes(x))) {
+          if (
+            res.data.deals
+              .map((x) => x.ExternalID)
+              .some((x) => this.allSelectedDealsIds.indexOf(x) > -1)
+          ) {
             this.snackbar.open(
-              "Some of the selected deals are already included in previous configurations ! ",
+              "Some or all of the selected deals are already included in previous configurations ! ",
               "Ok",
               { duration: 2000 }
             );
           } else {
-            this.allSelectedDealsIds.push(res.deals)
+            this.allSelectedDealsIds = this.allSelectedDealsIds.concat(
+              ...res.data.deals.map((x) => x.ExternalID)
+            );
             this.SpecificConfigurations.push(
               this.fb.group({
                 ID: 0,
-                Instrument: [res.instrument],
-                Deals: [res.deals],
+                Instrument: [res.data.instrument],
+                Deals: [res.data.deals],
                 InstrumentCurveResult: [],
               })
             );
@@ -358,6 +364,7 @@ export class UpdateConfigurationComponent implements OnInit {
     if (specificConfigurations) {
       this.SpecificConfigurations.clear();
       specificConfigurations.map((x) => {
+        this.allSelectedDealsIds.push(x.Deals.map((deal) => deal.ExternalID));
         this.SpecificConfigurations.push(
           this.fb.group({
             ID: x?.ID,
