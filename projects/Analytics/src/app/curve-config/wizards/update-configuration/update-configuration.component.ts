@@ -46,6 +46,9 @@ export class UpdateConfigurationComponent implements OnInit {
   addFolderDisabled = false;
   folderStepLoading = false;
 
+  //deals step
+  allSelectedDealsIds = [];
+
   //lists
   desks = [];
 
@@ -108,57 +111,6 @@ export class UpdateConfigurationComponent implements OnInit {
     ) as FormArray;
   }
 
-  /* getInstrumentResultsValue(
-    indexes,
-    configurationType: InstrumentConfigurationType
-  ) {
-    switch (configurationType) {
-      case InstrumentConfigurationType.Folder:
-        return this.Folders.get(
-          `${indexes.folderIdx}.InstrumentConfigurations.${indexes.instrumentIdx}.InstrumentCurveResult`
-        ).value;
-      case InstrumentConfigurationType.DealsIds:
-        return this.updateForm.get(`DealsGroup.Deals.${indexes.dealsIdx}`)
-          .value;
-      case InstrumentConfigurationType.All:
-        return this.updateForm.get(
-          `InstrumentsGroup.${indexes.instrumentIdx}.InstrumentCurveResult`
-        ).value;
-    }
-  } */
-
-  /* setInstrumentResultsValue(
-    indexes,
-    results,
-    configurationType: InstrumentConfigurationType
-  ) {
-    if (configurationType === InstrumentConfigurationType.Folder) {
-      let e = this.Folders.get(
-        `${indexes.folderIdx}.InstrumentConfigurations.${indexes.instrumentIdx}.InstrumentCurveResult`
-      ) as FormArray;
-      e.clear();
-      results.map((r) => {
-        e.push(
-          this.fb.group({
-            result: r,
-          })
-        );
-      });
-    } else if (configurationType === InstrumentConfigurationType.All) {
-      let e = this.updateForm.get(
-        `InstrumentsGroup.${indexes.instrumentIdx}.InstrumentCurveResult`
-      ) as FormArray;
-      e.clear();
-      results.map((r) => {
-        e.push(
-          this.fb.group({
-            result: r,
-          })
-        );
-      });
-    }
-  } */
-
   AddFolder(folders: any[]): void {
     if (!this.selectedFolders.includes(folders.map((x) => x.Name))) {
       this.selectedFolders = this.selectedFolders.concat(
@@ -176,7 +128,7 @@ export class UpdateConfigurationComponent implements OnInit {
 
         this.GlobalConfigurations.push(
           this.fb.group({
-            ID : 0,
+            ID: 0,
             Folders: [
               folders.map((x) => {
                 return { ID: x.ID, Name: x.Name };
@@ -223,6 +175,7 @@ export class UpdateConfigurationComponent implements OnInit {
         }
       });
   }
+  
   deleteDealsConfiguration(i) {
     this.SpecificConfigurations.removeAt(i);
   }
@@ -275,14 +228,25 @@ export class UpdateConfigurationComponent implements OnInit {
       })
       .afterClosed()
       .subscribe((res) => {
-        this.SpecificConfigurations.push(
-          this.fb.group({
-            ID: 0,
-            Instrument: [res.instrument],
-            Deals: [res.deals],
-            InstrumentCurveResult: [],
-          })
-        );
+        if (res.status === DialogResponseStatus.Success) {
+          if (this.allSelectedDealsIds.some((x) => res.deals.includes(x))) {
+            this.snackbar.open(
+              "Some of the selected deals are already included in previous configurations ! ",
+              "Ok",
+              { duration: 2000 }
+            );
+          } else {
+            this.allSelectedDealsIds.push(res.deals)
+            this.SpecificConfigurations.push(
+              this.fb.group({
+                ID: 0,
+                Instrument: [res.instrument],
+                Deals: [res.deals],
+                InstrumentCurveResult: [],
+              })
+            );
+          }
+        }
       });
   }
 

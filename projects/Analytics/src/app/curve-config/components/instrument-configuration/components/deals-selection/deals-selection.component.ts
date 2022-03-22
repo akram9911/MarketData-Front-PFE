@@ -43,6 +43,8 @@ export class DealsSelectionComponent implements OnInit {
     Isin: "",
     Folder: "",
     Currency: "",
+    CurrencyOne: "",
+    CurrencyTwo: "",
     DealType: "",
     DealStatus: "",
     Cpty: "",

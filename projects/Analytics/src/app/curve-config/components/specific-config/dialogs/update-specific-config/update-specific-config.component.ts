@@ -31,6 +31,9 @@ export class UpdateSpecificConfigComponent implements OnInit {
   }
 
   submitToWizard(): void {
-    this.dialogRef.close(this.deals);
+    this.dialogRef.close({
+      status : DialogResponseStatus.Success,
+      deals : this.deals
+    });
   }
 }

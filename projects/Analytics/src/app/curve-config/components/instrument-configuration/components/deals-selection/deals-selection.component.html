@@ -1,266 +1,299 @@
 <div class="container-fluid">
- <div class="row">
-   <div class="col"> <div class="search-form">
-    <div class="row">
-      <div class="col">
-        <mat-form-field appearance="outline">
-          <mat-label>Instrument</mat-label>
-          <mat-select
-            [(ngModel)]="instrument"
-            placeholder="Select Intrument ..."
+  <div class="row">
+    <div class="col">
+      <div class="search-form">
+        <div class="row">
+          <div class="col">
+            <mat-form-field appearance="outline">
+              <mat-label>Instrument</mat-label>
+              <mat-select
+                [(ngModel)]="instrument"
+                placeholder="Select Intrument ..."
+              >
+                <mat-option
+                  [value]="instrument.name"
+                  *ngFor="let instrument of instruments | enumToArray"
+                >
+                  {{ instrument.name }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col" *ngIf="advancedSearch">
+            <mat-form-field appearance="outline">
+              <mat-label>KPlus ID</mat-label>
+              <input matInput [(ngModel)]="searchCriteria.KPlusID" />
+            </mat-form-field>
+          </div>
+        </div>
+        <div *ngIf="!advancedSearch">
+          <div class="row">
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>ISIN</mat-label>
+                <input matInput [(ngModel)]="searchCriteria.Isin" type="text" />
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Folder</mat-label>
+                <mat-select
+                  [(ngModel)]="searchCriteria.Folder"
+                  placeholder="Folder"
+                >
+                  <mat-option
+                    *ngFor="let item of dealFolders"
+                    [value]="item.ShortName"
+                    >{{ item.ShortName }}</mat-option
+                  >
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col" *ngIf="instrument === 'FxForwardDeal'">
+              <mat-form-field appearance="outline">
+                <mat-label>Currency One</mat-label>
+                <mat-select [(ngModel)]="searchCriteria.CurrencyOne">
+                  <mat-option
+                    *ngFor="let item of dealCurrencies"
+                    [value]="item.ShortName"
+                    >{{ item.ShortName }}</mat-option
+                  >
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col" *ngIf="instrument === 'FxForwardDeal'">
+              <mat-form-field appearance="outline">
+                <mat-label>Currency Two</mat-label>
+                <mat-select [(ngModel)]="searchCriteria.CurrencyTwo">
+                  <mat-option
+                    *ngFor="let item of dealCurrencies"
+                    [value]="item.ShortName"
+                    >{{ item.ShortName }}</mat-option
+                  >
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col" *ngIf="instrument !== 'FxForwardDeal'">
+              <mat-form-field appearance="outline">
+                <mat-label>Currency</mat-label>
+                <mat-select [(ngModel)]="searchCriteria.Currency">
+                  <mat-option
+                    *ngFor="let item of dealCurrencies"
+                    [value]="item.ShortName"
+                    >{{ item.ShortName }}</mat-option
+                  >
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Deal Status</mat-label>
+                <mat-select [(ngModel)]="searchCriteria.DealStatus">
+                  <mat-option
+                    *ngFor="let item of dealStatuses"
+                    [value]="item.ShortName"
+                    >{{ item.ShortName }}</mat-option
+                  >
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Deal Type</mat-label>
+                <mat-select [(ngModel)]="searchCriteria.DealType">
+                  <mat-option
+                    *ngFor="let item of dealTypes"
+                    [value]="item.ShortName"
+                    >{{ item.ShortName }}</mat-option
+                  >
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Counterparty</mat-label>
+                <mat-select [(ngModel)]="searchCriteria.Cpty">
+                  <mat-option
+                    *ngFor="let item of dealCounterparties"
+                    [value]="item.ShortName"
+                    >{{ item.ShortName }}</mat-option
+                  >
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+        <mat-progress-bar
+          mode="indeterminate"
+          color="primary"
+          *ngIf="isLoading"
+        ></mat-progress-bar>
+        <mat-divider style="margin-bottom: 10px"></mat-divider>
+        <mat-action-row class="float-right">
+          <button
+            mat-button
+            color="primary"
+            type="button"
+            style="font-size: 12px !important"
+            (click)="advancedSearch = !advancedSearch"
           >
-            <mat-option
-              [value]="instrument.name"
-              *ngFor="let instrument of instruments | enumToArray"
-            >
-              {{ instrument.name }}
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
-      </div>
-      <div class="col" *ngIf="advancedSearch">
-        <mat-form-field appearance="outline">
-          <mat-label>KPlus ID</mat-label>
-          <input matInput [(ngModel)]="searchCriteria.KPlusID" />
-        </mat-form-field>
-      </div>
-    </div>
-    <div *ngIf="!advancedSearch">
-      <div class="row">
-        <div class="col">
-          <mat-form-field appearance="outline">
-            <mat-label>ISIN</mat-label>
-            <input matInput [(ngModel)]="searchCriteria.Isin" type="text" />
-          </mat-form-field>
-        </div>
-        <div class="col">
-          <mat-form-field appearance="outline">
-            <mat-label>Folder</mat-label>
-            <mat-select
-              [(ngModel)]="searchCriteria.Folder"
-              placeholder="Folder"
-            >
-              <mat-option
-                *ngFor="let item of dealFolders"
-                [value]="item.ShortName"
-                >{{ item.ShortName }}</mat-option
-              >
-            </mat-select>
-          </mat-form-field>
-        </div>
-        <div class="col">
-          <mat-form-field appearance="outline">
-            <mat-label>Currency</mat-label>
-            <mat-select [(ngModel)]="searchCriteria.Currency">
-              <mat-option
-                *ngFor="let item of dealCurrencies"
-                [value]="item.ShortName"
-                >{{ item.ShortName }}</mat-option
-              >
-            </mat-select>
-          </mat-form-field>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col">
-          <mat-form-field appearance="outline">
-            <mat-label>Deal Status</mat-label>
-            <mat-select [(ngModel)]="searchCriteria.DealStatus">
-              <mat-option
-                *ngFor="let item of dealStatuses"
-                [value]="item.ShortName"
-                >{{ item.ShortName }}</mat-option
-              >
-            </mat-select>
-          </mat-form-field>
-        </div>
-        <div class="col">
-          <mat-form-field appearance="outline">
-            <mat-label>Deal Type</mat-label>
-            <mat-select [(ngModel)]="searchCriteria.DealType">
-              <mat-option
-                *ngFor="let item of dealTypes"
-                [value]="item.ShortName"
-                >{{ item.ShortName }}</mat-option
-              >
-            </mat-select>
-          </mat-form-field>
-        </div>
-        <div class="col">
-          <mat-form-field appearance="outline">
-            <mat-label>Counterparty</mat-label>
-            <mat-select [(ngModel)]="searchCriteria.Cpty">
-              <mat-option
-                *ngFor="let item of dealCounterparties"
-                [value]="item.ShortName"
-                >{{ item.ShortName }}</mat-option
-              >
-            </mat-select>
-          </mat-form-field>
-        </div>
+            <mat-icon *ngIf="!advancedSearch">add</mat-icon
+            ><mat-icon *ngIf="advancedSearch">remove</mat-icon>
+            K+ Search
+          </button>
+          <button
+            mat-raised-button
+            color="primary"
+            type="button"
+            style="font-size: 12px !important"
+            (click)="search()"
+          >
+            <mat-icon>manage_search</mat-icon>
+            Search
+          </button>
+        </mat-action-row>
       </div>
     </div>
-    <mat-progress-bar
-      mode="indeterminate"
-      color="primary"
-      *ngIf="isLoading"
-    ></mat-progress-bar>
-    <mat-divider style="margin-bottom: 10px"></mat-divider>
-    <mat-action-row class="float-right">
-      <button
-        mat-button
-        color="primary"
-        type="button"
-        style="font-size: 12px !important"
-        (click)="advancedSearch = !advancedSearch"
-      >
-        <mat-icon *ngIf="!advancedSearch">add</mat-icon
-        ><mat-icon *ngIf="advancedSearch">remove</mat-icon>
-        K+ Search
-      </button>
-      <button
-        mat-raised-button
-        color="primary"
-        type="button"
-        style="font-size: 12px !important"
-        (click)="search()"
-      >
-        <mat-icon>manage_search</mat-icon>
-        Search
-      </button>
-    </mat-action-row>
-  </div></div>
+  </div>
 
- </div>
-
-  <div class="row ">
+  <div class="row">
     <mat-table
-    mat-table
-    [dataSource]="deals"
-    class="ptf_table_hover col"
-    *ngIf="!isEmptyResults"
-  >
-    <ng-container matColumnDef="Selection">
-      <mat-header-cell *matHeaderCellDef>
-        <mat-checkbox
-          (change)="toggleSelection($event)"
-          color="primary"
-        ></mat-checkbox>
-      </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let element">
-        <mat-checkbox
-          [(ngModel)]="element.selected"
-          color="primary"
-          (change)="emitDeals()"
-        ></mat-checkbox>
-      </mat-cell>
-    </ng-container>
-    <ng-container matColumnDef="BondISIN">
-      <mat-header-cell *matHeaderCellDef> Bond ISIN </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let element">
-        {{ element.BondISIN }}
-      </mat-cell>
-    </ng-container>
-    <ng-container matColumnDef="BondDealKPLUSID">
-      <mat-header-cell *matHeaderCellDef> Bond Deal KPLUS ID </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let element">
-        {{ element.BondDealKPLUSID }}
-      </mat-cell>
-    </ng-container>
-    <ng-container matColumnDef="Quantity">
-      <mat-header-cell *matHeaderCellDef> Quantity </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let element">
-        {{ element.Quantity }}
-      </mat-cell>
-    </ng-container>
-    <ng-container matColumnDef="Price">
-      <mat-header-cell *matHeaderCellDef> Price </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let element">
-        {{ element.Price }}
-      </mat-cell>
-    </ng-container>
-
-    <ng-container matColumnDef="DealStatus.ShortName">
-      <mat-header-cell *matHeaderCellDef> Deal Status </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let element">
-        <mat-chip-list>
-          <mat-chip> {{ element.DealStatus.ShortName }}</mat-chip>
-        </mat-chip-list>
-      </mat-cell>
-    </ng-container>
-
-    <ng-container matColumnDef="KPLUSDealId">
-      <mat-header-cell *matHeaderCellDef> Swap Deal KPLUS ID </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let element">
-        {{ element.KPLUSDealId }}
-      </mat-cell>
-    </ng-container>
-
-    <ng-container matColumnDef="LiquidationDate">
-      <mat-header-cell *matHeaderCellDef> Deal Status </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let element">
-        {{ element.DealStatus.ShortName }}
-      </mat-cell>
-    </ng-container>
-
-    <ng-container matColumnDef="TradeDate">
-      <mat-header-cell *matHeaderCellDef> Trade Date </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let element">
-        {{ element.TradeDate | date: "dd/MM/yyyy" }}
-      </mat-cell>
-    </ng-container>
-
-    <ng-container matColumnDef="ForwardDealKPLUSID">
-      <mat-header-cell *matHeaderCellDef>
-        Forward Deal KPLUS ID
-      </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let element">
-        {{ element.ForwardDealKPLUSID }}
-      </mat-cell>
-    </ng-container>
-    <ng-container matColumnDef="SpotRate">
-      <mat-header-cell *matHeaderCellDef> Spot Rate </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let element">
-        {{ element.SpotRate }}
-      </mat-cell>
-    </ng-container>
-    <ng-container matColumnDef="AmountCcy1">
-      <mat-header-cell *matHeaderCellDef> AmountCcy1 </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let element">
-        {{ element.AmountCcy1 }}
-      </mat-cell>
-    </ng-container>
-
-    <ng-container matColumnDef="ValueDate">
-      <mat-header-cell *matHeaderCellDef> Value Date </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let element">
-        {{ element.ValueDate | date: "dd/MM/yyyy" }}
-      </mat-cell>
-    </ng-container>
-    <ng-container matColumnDef="Operations">
-      <mat-header-cell *matHeaderCellDef> # </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let element">
-        <button matTooltip="Details" (click)="Details(element)" mat-icon-button>
-          <mat-icon>dehaze</mat-icon>
-        </button>
-      </mat-cell>
-    </ng-container>
-
-    <mat-header-row *matHeaderRowDef="displayColumns"></mat-header-row>
-
-    <mat-row
-      *matRowDef="let row; columns: displayColumns; let i = index"
-      class="hover-element-row"
-      [ngClass]="row.selected ? 'selected-row' : 'not-selected-row'"
+      mat-table
+      [dataSource]="deals"
+      class="ptf_table_hover col"
+      *ngIf="!isEmptyResults"
     >
-    </mat-row>
-  </mat-table>
-  <ng-container *ngIf="isEmptyResults">
-    <div class="no-data-info">
-      <br />
-      <mat-icon>info</mat-icon>
-      <p>No records</p>
-    </div>
-  </ng-container>
+      <ng-container matColumnDef="Selection">
+        <mat-header-cell *matHeaderCellDef>
+          <mat-checkbox
+            (change)="toggleSelection($event)"
+            color="primary"
+          ></mat-checkbox>
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          <mat-checkbox
+            [(ngModel)]="element.selected"
+            color="primary"
+            (change)="emitDeals()"
+          ></mat-checkbox>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="BondISIN">
+        <mat-header-cell *matHeaderCellDef> Bond ISIN </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.BondISIN }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="BondDealKPLUSID">
+        <mat-header-cell *matHeaderCellDef>
+          Bond Deal KPLUS ID
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.BondDealKPLUSID }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="Quantity">
+        <mat-header-cell *matHeaderCellDef> Quantity </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.Quantity }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="Price">
+        <mat-header-cell *matHeaderCellDef> Price </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.Price }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="DealStatus.ShortName">
+        <mat-header-cell *matHeaderCellDef> Deal Status </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          <mat-chip-list>
+            <mat-chip> {{ element.DealStatus.ShortName }}</mat-chip>
+          </mat-chip-list>
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="KPLUSDealId">
+        <mat-header-cell *matHeaderCellDef>
+          Swap Deal KPLUS ID
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.KPLUSDealId }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="LiquidationDate">
+        <mat-header-cell *matHeaderCellDef> Deal Status </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.DealStatus.ShortName }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="TradeDate">
+        <mat-header-cell *matHeaderCellDef> Trade Date </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.TradeDate | date: "dd/MM/yyyy" }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="ForwardDealKPLUSID">
+        <mat-header-cell *matHeaderCellDef>
+          Forward Deal KPLUS ID
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.ForwardDealKPLUSID }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="SpotRate">
+        <mat-header-cell *matHeaderCellDef> Spot Rate </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.SpotRate }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="AmountCcy1">
+        <mat-header-cell *matHeaderCellDef> AmountCcy1 </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.AmountCcy1 }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="ValueDate">
+        <mat-header-cell *matHeaderCellDef> Value Date </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.ValueDate | date: "dd/MM/yyyy" }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="Operations">
+        <mat-header-cell *matHeaderCellDef> # </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          <button
+            matTooltip="Details"
+            (click)="Details(element)"
+            mat-icon-button
+          >
+            <mat-icon>dehaze</mat-icon>
+          </button>
+        </mat-cell>
+      </ng-container>
+
+      <mat-header-row *matHeaderRowDef="displayColumns"></mat-header-row>
+
+      <mat-row
+        *matRowDef="let row; columns: displayColumns; let i = index"
+        class="hover-element-row"
+        [ngClass]="row.selected ? 'selected-row' : 'not-selected-row'"
+      >
+      </mat-row>
+    </mat-table>
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <p>No records</p>
+      </div>
+    </ng-container>
   </div>
 </div>

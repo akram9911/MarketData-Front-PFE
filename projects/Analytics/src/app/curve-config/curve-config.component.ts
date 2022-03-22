@@ -2,6 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { CommonComponent } from "./components/common/common.component";
 import { PricingConfigurationService } from "./services/pricing-configuration.service";
 import { UpdateConfigurationComponent } from "./wizards/update-configuration/update-configuration.component";
@@ -48,10 +49,13 @@ export class CurveConfigComponent implements OnInit {
         data: { element, update },
         width: "95%",
         height: "95%",
+        disableClose : true
       })
       .afterClosed()
-      .subscribe(() => {
-        this.getAll();
+      .subscribe((response) => {
+        if(response.status === DialogResponseStatus.Success){
+          this.getAll();
+        }
       });
   }
 
@@ -60,6 +64,7 @@ export class CurveConfigComponent implements OnInit {
       .open(DeleteComponent, {
         data: { service: this.configService, id: element.ID },
         width: "40%",
+        disableClose : true
       })
       .afterClosed()
       .subscribe(() => {
