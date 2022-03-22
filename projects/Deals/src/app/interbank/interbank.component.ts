@@ -265,11 +265,12 @@ export class InterbankComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export InterBank Deals",
+        project : "deals",
         FieldGroups: [
           {
             Label: "InterBank Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            SubGroups: this.groupLabels("IamDeal"),
+            SubGroups: [{Label : 'IamDeal'}],
           },
         ],
       },

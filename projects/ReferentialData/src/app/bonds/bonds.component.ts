@@ -39,6 +39,7 @@ import {
 } from "src/app/core/ui/helpers/notification-messages";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-bonds",
@@ -221,8 +222,8 @@ export class BondsComponent extends PswCRUDComponent {
   Audit(element: Bond) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 6),
+        project : CONSTS.REFERENTIAL_PROJECT_NAME,
+        entity : 'BondAudit',
         service: this._bondAuditService,
         id: element.ID,
         title: this.title,
@@ -309,26 +310,27 @@ export class BondsComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Bonds",
+        project : 'referential',
         FieldGroups: [
           {
             Label: "Bonds",
             GroupName: "BondFieldsNameList",
-            SubGroups: this.groupLabels("Bond"),
+            SubGroups : [{Label : "Bond"}]
           },
           {
             Label: "Bonds European Options",
             GroupName: "BondEuropeanOptionsFieldsNameList",
-            SubGroups: this.groupLabels("BondEuropeanOption"),
+            SubGroups : [{Label : "BondEuropeanOption"}]
           },
           {
             Label: "Bonds Convertibility Options",
             GroupName: "BondConvertibilityOptionsFieldsNameList",
-            SubGroups: this.groupLabels("BondConvertibilityOption"),
+            SubGroups : [{Label : "BondConvertibilityOption"}]
           },
           {
             Label: "Bonds Cashflows",
             GroupName: "BondCashFlowFieldsNameList",
-            SubGroups: this.groupLabels("BondCashFlow"),
+            SubGroups : [{Label : "BondCashFlow"}]
           },
         ],
       },

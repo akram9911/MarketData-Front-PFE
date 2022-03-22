@@ -103,7 +103,6 @@ export class PswCRUDComponent
   /*
    * Labels for display & export
    */
-  labels: LabelConfig[] = [];
   auditLabels: string[] = [];
   /**
    * Dialog Default Callback
@@ -143,7 +142,6 @@ export class PswCRUDComponent
   ngOnInit() {
     this._ssService.setIsNavDisabled(false);
     this._titleService.setTitle(`CDG Capital - ${this.title}`);
-    this.labels = this.route.snapshot.data.labels;
     this.auditLabels = this.route.snapshot.data.auditLabels;
   }
   /**
@@ -228,38 +226,6 @@ export class PswCRUDComponent
       return this.paginator.pageIndex + 1;
     }
     return 1;
-  }
-
-  groupLabels(baseModel: string, subModel: string = null) {
-    if (baseModel != "") {
-      const groups = this.labels
-        .filter(
-          (x) =>
-            x.BaseModel.Name == baseModel &&
-            x.BaseModel.Description === subModel
-        )
-        .reduce((groups, curr) => {
-          if (!groups[curr.Group]) {
-            groups[curr.Group] = {
-              Label: curr.Group,
-              Fields: [],
-            };
-          }
-          groups[curr.Group].Fields.push({
-            FieldName: curr.Name,
-            Label: curr.DisplayName,
-            IsChecked: curr.IsChecked,
-          } as Field);
-          return groups;
-        }, []);
-
-      return Object.keys(groups).map((group) => {
-        return {
-          Label: group,
-          Fields: groups[group].Fields,
-        };
-      });
-    }
   }
 
   Dialog(

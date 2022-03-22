@@ -20,6 +20,7 @@ import {
 } from "src/app/core/ui/helpers/notification-messages";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-transaction-curve-source-api",
@@ -133,8 +134,8 @@ export class TransactionCurveSourceApiComponent extends PswCRUDComponent {
   Audit(element: TransactionCurveSourceApi) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 4),
+      project : CONSTS.MARKET_PROJECT_NAME,
+      entity : 'TransactionCurveAudit',
         service: this._curveSourceAuditService,
         id: element.ID,
         title: "Transaction Curve Source API",

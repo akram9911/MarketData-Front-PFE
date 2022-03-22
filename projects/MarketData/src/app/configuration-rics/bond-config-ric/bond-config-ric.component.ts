@@ -21,6 +21,7 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { BondConfigRic } from "./models/bond-config-ric.model";
 import { BondConfigRicAuditService } from "./services/audit/bond-config-ric-audit.service";
 import { BondConfigRicService } from "./services/bond-config-ric.service";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-bond-config-ric",
@@ -133,8 +134,8 @@ export class BondConfigRicComponent extends PswCRUDComponent {
   Audit(config: BondConfigRic) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 4),
+        project : CONSTS.MARKET_PROJECT_NAME,
+        entity : 'BondAudit',
         service: this.bondConfigAuditService,
         id: config.ID,
         title: "Bond Configuration",

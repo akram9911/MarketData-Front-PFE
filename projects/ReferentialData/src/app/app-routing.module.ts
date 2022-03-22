@@ -19,8 +19,6 @@ import { TechnicalDashboardComponent } from "./technical-dashboard/technical-das
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
-import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
-import { AuditLabelsResolver } from "src/app/core/resolvers/audit-resolver.resolver";
 import { CONSTS } from "src/environments/environment.consts";
 
 const routes: Routes = [
@@ -62,11 +60,6 @@ const routes: Routes = [
       project: CONSTS.REFERENTIAL_PROJECT_NAME,
       areas: [],
       envurl: environment.REFERENTIAL_API_URL,
-      entity: "BondAudit",
-    },
-    resolve: {
-      labels: LabelResolverService,
-      auditLabels: AuditLabelsResolver,
     },
   },
   {
@@ -87,11 +80,6 @@ const routes: Routes = [
       project: CONSTS.REFERENTIAL_PROJECT_NAME,
       areas: [],
       envurl: environment.REFERENTIAL_API_URL,
-      entity: "EquityAudit",
-    },
-    resolve: {
-      labels: LabelResolverService,
-      auditLabels: AuditLabelsResolver,
     },
   },
   {
@@ -112,11 +100,6 @@ const routes: Routes = [
       project: CONSTS.REFERENTIAL_PROJECT_NAME,
       areas: [],
       envurl: environment.REFERENTIAL_API_URL,
-      entity: "CorporateActionAudit",
-    },
-    resolve: {
-      labels: LabelResolverService,
-      auditLabels: AuditLabelsResolver,
     },
   },
   {
@@ -155,9 +138,6 @@ const routes: Routes = [
       envurl: environment.REFERENTIAL_API_URL,
       entity: "DefaultValuesConfigurationAudit",
     },
-    resolve: {
-      auditLabels: AuditLabelsResolver,
-    },
   },
   {
     path: "ref-data/configuration/holidays-rule",
@@ -179,9 +159,6 @@ const routes: Routes = [
       envurl: environment.REFERENTIAL_API_URL,
       entity: "HolidaysRuleAudit",
     },
-    resolve: {
-      auditLabels: AuditLabelsResolver,
-    },
   },
   {
     path: "ref-data/configuration/required-fields",
@@ -202,9 +179,6 @@ const routes: Routes = [
       areas: ["administration"],
       envurl: environment.REFERENTIAL_API_URL,
       entity: "CaRequiredFieldAudit",
-    },
-    resolve: {
-      auditLabels: AuditLabelsResolver,
     },
   },
   {

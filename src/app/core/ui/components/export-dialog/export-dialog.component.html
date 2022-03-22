@@ -2,7 +2,7 @@
 <mat-dialog-content id="export-dialog">
   <mat-accordion>
     <mat-expansion-panel
-      *ngFor="let grp of Config.FieldGroups; let i = index"
+      *ngFor="let grp of groupedConfigs; let i = index"
       [expanded]="i == 0"
       class="export-group"
     >

@@ -297,11 +297,12 @@ export class FxspotsComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export FxSopt Deals",
+        project : "deals",
         FieldGroups: [
           {
             Label: "FxSopt Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            SubGroups: this.groupLabels("FXSpot"),
+            SubGroups: [{Label : "FXSpot"}],
           },
         ],
       },

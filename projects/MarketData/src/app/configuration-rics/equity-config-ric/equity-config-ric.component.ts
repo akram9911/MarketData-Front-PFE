@@ -21,6 +21,7 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { EquityConfigRic } from "./models/equity-config-ric.model";
 import { EquityConfigRicAuditService } from "./services/audit/equity-config-ric-audit.service";
 import { EquityConfigRicService } from "./services/equity-config-ric.service";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-equity-config-ric",
@@ -131,8 +132,8 @@ export class EquityConfigRicComponent extends PswCRUDComponent {
   Audit(config: EquityConfigRic) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 4),
+        project : CONSTS.MARKET_PROJECT_NAME,
+        entity : 'EquityAudit',
         service: this.configAuditService,
         id: config.ID,
         title: "Equity Configuration",

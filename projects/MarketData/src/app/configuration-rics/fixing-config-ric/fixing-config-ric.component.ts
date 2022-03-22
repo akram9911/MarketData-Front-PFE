@@ -32,6 +32,7 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { FixingConfigRic } from "./models/fixing-config-ric.model";
 import { FixingConfigRicAuditService } from "./services/audit/fixing-config-ric-audit.service";
 import { FixingConfigRicService } from "./services/fixing-config-ric.service";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-fixing-config-ric",
@@ -167,8 +168,8 @@ export class FixingConfigRicComponent extends PswCRUDComponent {
   Audit(config: FixingConfigRic) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 4),
+        project : CONSTS.MARKET_PROJECT_NAME,
+        entity : 'FixingAudit',
         service: this.fixingConfigAuditService,
         id: config.ID,
         title: "Fixing Configuration",

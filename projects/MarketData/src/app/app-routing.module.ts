@@ -22,8 +22,6 @@ import { ForexConfigRicComponent } from "./configuration-rics/forex-config-ric/f
 import { EquityConfigRicComponent } from "./configuration-rics/equity-config-ric/equity-config-ric.component";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
-import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
-import { AuditLabelsResolver } from "src/app/core/resolvers/audit-resolver.resolver";
 import { CONSTS } from "src/environments/environment.consts";
 import { ImportCurveComponent } from "./import-curve/import-curve.component";
 
@@ -72,9 +70,6 @@ const routes: Routes = [
       areas: [],
       envurl: environment.MARKET_API_URL,
     },
-    resolve: {
-      labels: LabelResolverService,
-    },
     children: [
       {
         path: "",
@@ -94,9 +89,6 @@ const routes: Routes = [
       project: CONSTS.MARKET_PROJECT_NAME,
       areas: [],
       envurl: environment.MARKET_API_URL,
-    },
-    resolve: {
-      labels: LabelResolverService,
     },
     children: [
       {
@@ -118,9 +110,6 @@ const routes: Routes = [
       areas: [],
       envurl: environment.MARKET_API_URL,
     },
-    resolve: {
-      labels: LabelResolverService,
-    },
     children: [
       {
         path: "",
@@ -140,9 +129,6 @@ const routes: Routes = [
       project: CONSTS.MARKET_PROJECT_NAME,
       areas: [],
       envurl: environment.MARKET_API_URL,
-    },
-    resolve: {
-      labels: LabelResolverService,
     },
     children: [
       {
@@ -181,9 +167,6 @@ const routes: Routes = [
       envurl: environment.MARKET_API_URL,
       entity: "DssFieldAudit",
     },
-    resolve: {
-      auditLabels: AuditLabelsResolver,
-    },
     children: [
       {
         path: "",
@@ -204,9 +187,6 @@ const routes: Routes = [
       areas: ["config"],
       envurl: environment.MARKET_API_URL,
       entity: "TransactionCurveAudit",
-    },
-    resolve: {
-      auditLabels: AuditLabelsResolver,
     },
     children: [
       {
@@ -245,9 +225,6 @@ const routes: Routes = [
       envurl: environment.MARKET_API_URL,
       entity: "BondAudit",
     },
-    resolve: {
-      auditLabels: AuditLabelsResolver,
-    },
     children: [
       {
         path: "",
@@ -267,10 +244,6 @@ const routes: Routes = [
       project: CONSTS.MARKET_PROJECT_NAME,
       areas: ["config"],
       envurl: environment.MARKET_API_URL,
-      entity: "CurveAudit",
-    },
-    resolve: {
-      auditLabels: AuditLabelsResolver,
     },
     children: [
       {
@@ -291,10 +264,6 @@ const routes: Routes = [
       project: CONSTS.MARKET_PROJECT_NAME,
       areas: ["config"],
       envurl: environment.MARKET_API_URL,
-      entity: "FixingAudit",
-    },
-    resolve: {
-      auditLabels: AuditLabelsResolver,
     },
     children: [
       {
@@ -315,11 +284,8 @@ const routes: Routes = [
       project: CONSTS.MARKET_PROJECT_NAME,
       areas: ["config"],
       envurl: environment.MARKET_API_URL,
-      entity: "ForexAudit",
     },
-    resolve: {
-      auditLabels: AuditLabelsResolver,
-    },
+
     children: [
       {
         path: "",
@@ -339,11 +305,8 @@ const routes: Routes = [
       project: CONSTS.MARKET_PROJECT_NAME,
       areas: ["config"],
       envurl: environment.MARKET_API_URL,
-      entity: "EquityAudit",
     },
-    resolve: {
-      auditLabels: AuditLabelsResolver,
-    },
+
     children: [
       {
         path: "",

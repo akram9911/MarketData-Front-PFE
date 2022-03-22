@@ -238,11 +238,12 @@ export class ReposComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Repo Deals",
+        project : "deals",
         FieldGroups: [
           {
             Label: "Repo Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            SubGroups: this.groupLabels("RepoDeal"),
+            SubGroups: [{Label : "RepoDeal"}],
           },
         ],
       },

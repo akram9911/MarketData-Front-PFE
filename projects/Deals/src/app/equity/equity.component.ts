@@ -305,11 +305,12 @@ export class EquityComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Equity Deals",
+        project: "deals",
         FieldGroups: [
           {
             Label: "Equity Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            SubGroups: this.groupLabels("EquityDeal"),
+            SubGroups: [{Label : "EquityDeal"}],
           },
         ],
       },

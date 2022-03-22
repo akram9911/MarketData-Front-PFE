@@ -34,6 +34,7 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { CurveConfigRic } from "./models/curve-config-ric.model";
 import { CurveConfigRicAuditService } from "./services/audit/curve-config-ric-audit.service";
 import { CurveConfigRicService } from "./services/curve-config-ric.service";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-curve-config-ric",
@@ -174,8 +175,8 @@ export class CurveConfigRicComponent extends PswCRUDComponent {
   Audit(config: CurveConfigRic) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 4),
+        project : CONSTS.MARKET_PROJECT_NAME,
+        entity : 'CurveAudit',
         service: this.curveConfigAuditService,
         id: config.ID,
         title: "Curve Configuration",

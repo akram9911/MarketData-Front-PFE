@@ -70,7 +70,6 @@ export class EntitiesComponent extends PswCRUDComponent {
     this._entityAuditService = this._entityAuditFactory.GetAudit(
       this.selectedEntity
     );
-    this.getAuditLabels();
     if(this.selectedEntity === EntityType.Issuer){
       this.displayedColumns = this.columns = [
         "ShortName",
@@ -90,22 +89,7 @@ export class EntitiesComponent extends PswCRUDComponent {
 
   }
 
-  getAuditLabels(): void {
-    this.auditLabelService
-    .GetAll(
-      CONSTS.REFERENTIAL_PROJECT_NAME,
-        EntityTypeMap.get(this.selectedEntity) +
-        "Audit"
-    )
-    .subscribe(
-      (res) => {
-        this.auditLabels = res;
-      },
-      (err) => {
-        this.auditLabels = [];
-      }
-    );
-  }
+
 
   /**
    * Get paginated result set of BAM Curve.
@@ -130,7 +114,6 @@ export class EntitiesComponent extends PswCRUDComponent {
       ];
     }
     this._entityService = this._entityFactory.Get(this.selectedEntity);
-    this.getAuditLabels();
     this._entityService
       .GetPagedList(this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
@@ -192,8 +175,8 @@ export class EntitiesComponent extends PswCRUDComponent {
   Audit(element: any) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 6),
+        project : CONSTS.REFERENTIAL_PROJECT_NAME,
+        entity :  EntityTypeMap.get(this.selectedEntity) + "Audit",
         service: this._entityAuditService,
         id: element.ID,
         title: this.title,

@@ -16,7 +16,6 @@ import { BasicComponent } from "./basic/basic.component";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
-import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
 import { CurveConfigurationComponent } from "./curve-configuration/curve-configuration.component";
 import { GlobalMarketSidebarComponent } from "src/app/modules/cdgk/business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
 
@@ -45,9 +44,6 @@ const routes: Routes = [
     path: "deals/bonds",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
-    resolve: {
-      labels: LabelResolverService,
-    },
     children: [
       {
         path: "",
@@ -64,9 +60,6 @@ const routes: Routes = [
     path: "deals/equity",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
-    resolve: {
-      labels: LabelResolverService,
-    },
     children: [
       {
         path: "",
@@ -83,9 +76,6 @@ const routes: Routes = [
     path: "deals/fxforwards",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
-    resolve: {
-      labels: LabelResolverService,
-    },
     children: [
       {
         path: "",
@@ -102,9 +92,6 @@ const routes: Routes = [
     path: "deals/fxspots",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
-    resolve: {
-      labels: LabelResolverService,
-    },
     children: [
       {
         path: "",
@@ -121,9 +108,6 @@ const routes: Routes = [
     path: "deals/swaps",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
-    resolve: {
-      labels: LabelResolverService,
-    },
     children: [
       {
         path: "",
@@ -140,9 +124,6 @@ const routes: Routes = [
     path: "deals/repos",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
-    resolve: {
-      labels: LabelResolverService,
-    },
     children: [
       {
         path: "",
@@ -159,9 +140,6 @@ const routes: Routes = [
     path: "deals/iams",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
-    resolve: {
-      labels: LabelResolverService,
-    },
     children: [
       {
         path: "",

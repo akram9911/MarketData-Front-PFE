@@ -276,21 +276,22 @@ export class SwapsComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Swap Deals",
+        project: "deals",
         FieldGroups: [
           {
             Label: "Swap Deals",
             GroupName: "SwapDealFieldsNameList",
-            SubGroups: this.groupLabels("SwapDeal"),
+            SubGroups: [{ Label: "SwapDeal" }],
           },
           {
             Label: "Swap Legs",
             GroupName: "SwapLegFieldsNameList",
-            SubGroups: this.groupLabels("SwapLeg"),
+            SubGroups: [{ Label: "SwapLeg" }],
           },
           {
             Label: "Swap Schedule",
             GroupName: "SwapScheduleFieldsNameList",
-            SubGroups: this.groupLabels("SwapSchedule"),
+            SubGroups: [{ Label: "SwapSchedule" }],
           },
         ],
       },
@@ -384,7 +385,7 @@ export class SwapsComponent extends PswCRUDComponent {
         }
       },
       "80%",
-      "90%",
+      "90%"
     );
   }
 

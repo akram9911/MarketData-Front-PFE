@@ -303,11 +303,12 @@ export class FxforwardsComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export FXForward Deals",
+        project: "deals",
         FieldGroups: [
           {
             Label: "FxForward Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            SubGroups: this.groupLabels("FXForward"),
+            SubGroups: [{Label : "FXForward"}],
           },
         ],
       },

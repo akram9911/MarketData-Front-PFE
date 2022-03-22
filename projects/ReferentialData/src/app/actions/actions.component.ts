@@ -263,8 +263,8 @@ export class ActionsComponent extends PswCRUDComponent {
   Audit(element: Equity) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 6),
+        project: "referential",
+        entity: "EquityAudit",
         service: this._equityAuditService,
         id: element.ID,
         title: "Equity",
@@ -314,7 +314,7 @@ export class ActionsComponent extends PswCRUDComponent {
   Delete(element: Equity) {
     super.Dialog(
       {
-        id : element.ID,
+        id: element.ID,
         service: this._equityService,
       },
       DeleteComponent,
@@ -356,11 +356,12 @@ export class ActionsComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Equities",
+        project: "referential",
         FieldGroups: [
           {
             Label: "Equities",
             GroupName: "EquityFieldsNameList",
-            SubGroups: this.groupLabels("Equity"),
+            SubGroups: [{ Label: "Equity" }],
           },
         ],
       },

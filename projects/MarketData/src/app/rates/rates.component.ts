@@ -33,6 +33,7 @@ import {
   TRANSACTION_COLUMNS,
 } from "./columns";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-rates",
@@ -464,13 +465,14 @@ export class RatesComponent extends PswCRUDComponent {
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.selectedCurve === InternalCurveType.MoroccanBondCurve
-        ? this.groupLabels("TransactionCurve")
+        ? [{Label : "TransactionCurve" }]
         : this.criteria.InstrumentTemplate == "IntraDay"
-        ? this.groupLabels("IntraDay", "Fixing")
-        : this.groupLabels("EndOfDay", "Fixing");
+        ? [{Label : "IntraDay", SubModel : "Fixing"  }]
+        : [{Label :  "EndOfDay", SubModel : "Fixing" }]
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: `Export ${InternalCurveTypeMap.get(this.selectedCurve)}`,
+        project : CONSTS.MARKET_PROJECT_NAME,
         FieldGroups: [
           {
             Label: this.criteria.InstrumentTemplate,

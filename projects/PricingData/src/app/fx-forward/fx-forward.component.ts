@@ -30,6 +30,7 @@ import {
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import * as moment from "moment";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-fx-forward",
@@ -295,11 +296,12 @@ export class FxForwardComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export FxFowards",
+        project : CONSTS.PRICING_PROJECT_NAME,
         FieldGroups: [
           {
             Label: "FxForward",
             GroupName: "FXForwardFieldsNameList",
-            SubGroups: this.groupLabels("FXForward"),
+            SubGroups:  [{Label: 'FXForward'}],
           },
         ],
       },
@@ -337,8 +339,8 @@ export class FxForwardComponent extends PswCRUDComponent {
   Audit(element: FXForward) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 4),
+        project : CONSTS.PRICING_PROJECT_NAME,
+        entity : 'FXForwardAudit',
         service: this._fxforwardAuditService,
         id: element.ID,
         title: "Fx Forward",

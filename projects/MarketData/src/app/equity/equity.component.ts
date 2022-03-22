@@ -27,6 +27,7 @@ import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { SNAP_TIME_VALUES } from "../helpers/consts";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { MatTableDataSource } from "@angular/material/table";
+import { CONSTS } from "src/environments/environment.consts";
 
 export const STOCK_INTRADAY_COLUMNS = [
   "Ric",
@@ -301,11 +302,12 @@ export class EquityComponent extends PswCRUDComponent {
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.criteria.InstrumentTemplate == "IntraDay"
-        ? this.groupLabels("IntraDay", "Equity")
-        : this.groupLabels("EndOfDay", "Equity");
+        ? [{Label : 'IntraDay', SubModel : "Equity" }]
+        :  [{Label : 'EndOfDay', SubModel : "Equity" }]
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: `Export ${InternalEquityTypeMap.get(this.selectedEquity)}`,
+        project : CONSTS.MARKET_PROJECT_NAME,
         FieldGroups: [
           {
             Label: InternalEquityTypeMap.get(this.selectedEquity),

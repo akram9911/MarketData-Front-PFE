@@ -318,11 +318,12 @@ export class FundingCurveComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export FundingCurve",
+        project : CONSTS.PRICING_PROJECT_NAME,
         FieldGroups: [
           {
             Label: "Funding Curve",
             GroupName: "Fields",
-            SubGroups: this.groupLabels("FundingCurveUSD"),
+            SubGroups: [{Label: 'FundingCurveUSD'}],
           },
         ],
       },
@@ -375,8 +376,8 @@ export class FundingCurveComponent extends PswCRUDComponent {
   Audit(element: any) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 4),
+        project : CONSTS.PRICING_PROJECT_NAME,
+        entity : 'FundingCurveEURAudit',
         service: this._fundingCurveAuditService,
         id: element.ID,
         title: "FundingCurve",

@@ -13,8 +13,6 @@ import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
-import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
-import { AuditLabelsResolver } from "src/app/core/resolvers/audit-resolver.resolver";
 import { CONSTS } from "src/environments/environment.consts";
 import { TenorConfig } from "./tenor-config/models/tenorconfig.model";
 import { ZeroCouponComponent } from "./zero-coupon/zero-coupon.component";
@@ -30,9 +28,6 @@ const routes: Routes = [
       project: CONSTS.PRICING_PROJECT_NAME,
       areas: [],
       envurl: environment.PRICING_URL,
-    },
-    resolve: {
-      labels: LabelResolverService,
     },
     children: [
       {
@@ -70,10 +65,6 @@ const routes: Routes = [
       areas: [],
       envurl: environment.PRICING_URL,
       entity: "FXForwardAudit",
-    },
-    resolve: {
-      labels: LabelResolverService,
-      auditLabels: AuditLabelsResolver,
     },
     children: [
       {
@@ -117,10 +108,7 @@ const routes: Routes = [
       envurl: environment.PRICING_URL,
       entity: "BamCurveAudit",
     },
-    resolve: {
-      labels: LabelResolverService,
-      auditLabels: AuditLabelsResolver,
-    },
+
     children: [
       {
         path: "",
@@ -142,10 +130,7 @@ const routes: Routes = [
       envurl: environment.PRICING_URL,
       entity: "BamCurveZCAudit",
     },
-    resolve: {
-      labels: LabelResolverService,
-      auditLabels: AuditLabelsResolver,
-    },
+
     children: [
       {
         path: "",
@@ -167,10 +152,7 @@ const routes: Routes = [
       envurl: environment.PRICING_URL,
       entity: "BamCurveExtendedAudit",
     },
-    resolve: {
-      labels: LabelResolverService,
-      auditLabels: AuditLabelsResolver,
-    },
+
     children: [
       {
         path: "",
@@ -189,12 +171,9 @@ const routes: Routes = [
     data: {
       project: CONSTS.PRICING_PROJECT_NAME,
       areas: ["config"],
-      entity: "TenorAudit",
       envurl: environment.PRICING_URL,
     },
-    resolve: {
-      auditLabels: AuditLabelsResolver,
-    },
+
     children: [
       {
         path: "",
@@ -213,12 +192,9 @@ const routes: Routes = [
     data: {
       project: CONSTS.PRICING_PROJECT_NAME,
       areas: ["config"],
-      entity: "TenorConfigAudit",
       envurl: environment.PRICING_URL,
     },
-    resolve: {
-      auditLabels: AuditLabelsResolver,
-    },
+
     children: [
       {
         path: "",

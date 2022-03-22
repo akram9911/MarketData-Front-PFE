@@ -8,6 +8,7 @@ export class ExportDialogConfig {
   FieldGroups: FieldGroup[];
   Criteria: any;
   $Service: any;
+  project;
 }
 
 export class Field {
@@ -26,6 +27,7 @@ export class FieldGroup {
 export class FieldSubGroup {
   Label: string;
   Fields: Field[] = [];
+  SubModel: string;
   LastCheckedState = false;
 }
 
@@ -42,14 +44,80 @@ export class ExportDialogComponent implements OnInit {
   fieldGroups: FieldGroup[] = [];
   FieldsForm;
 
+  loading = false;
+  configs = [];
+  groupedConfigs = [];
+
   constructor(
     public dialogRef: MatDialogRef<ExportDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: ExportDialogConfig,
     private _fb: FormBuilder,
+    private labelService: LabelConfigService
   ) {}
 
   ngOnInit(): void {
     this.Config = { ...this.data };
+    this.labelService.setAPIUrl(this.data.project);
+    this.getConfigs();
+  }
+
+  getConfigs() {
+    this.loading = true;
+    this.labelService.GetAll().subscribe(
+      (res) => {
+        this.configs = res;
+        this.groupConfigs();
+        this.loading = false;
+      },
+      (err) => {
+        this.configs = [];
+        this.loading = false;
+      }
+    );
+  }
+
+  groupConfigs() {
+    this.Config.FieldGroups.map((g) => {
+      this.groupedConfigs.push({
+        ...g,
+        SubGroups:
+          g.SubGroups.length > 0
+            ? this.groupLabels(g.SubGroups[0]?.Label, g.SubGroups[0]?.SubModel)
+            : [],
+      });
+    });
+  }
+
+  groupLabels(baseModel: string, subModel: string = null) {
+    if (baseModel != "") {
+      const groups = this.configs
+        .filter(
+          (x) =>
+            x.BaseModel.Name == baseModel &&
+            x.BaseModel.Description === subModel
+        )
+        .reduce((groups, curr) => {
+          if (!groups[curr.Group]) {
+            groups[curr.Group] = {
+              Label: curr.Group,
+              Fields: [],
+            };
+          }
+          groups[curr.Group].Fields.push({
+            FieldName: curr.Name,
+            Label: curr.DisplayName,
+            IsChecked: curr.IsChecked,
+          } as Field);
+          return groups;
+        }, []);
+
+      return Object.keys(groups).map((group) => {
+        return {
+          Label: group,
+          Fields: groups[group].Fields,
+        };
+      });
+    }
   }
 
   toggleSubgroup(subgrp: FieldSubGroup) {

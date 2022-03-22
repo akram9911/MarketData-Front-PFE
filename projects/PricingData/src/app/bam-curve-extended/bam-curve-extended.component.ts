@@ -26,6 +26,7 @@ import { EditComponent } from './dialogs/edit/edit.component';
 import { DetailsComponent } from './dialogs/details/details.component';
 import { BamCurveExtendedAuditService } from './services/audit/bam-curve-extended-audit.service';
 import { ExportDialogComponent } from 'src/app/core/ui/components/export-dialog/export-dialog.component';
+import { CONSTS } from 'src/environments/environment.consts';
 
 @Component({
   selector: 'app-bam-curve-extended',
@@ -254,11 +255,12 @@ export class BamCurveExtendedComponent extends PswCRUDComponent {
       super.Dialog(
       {
         Title: "Export Bam Curve Extended",
+        project : CONSTS.PRICING_PROJECT_NAME,
         FieldGroups: [
           {
             Label: "Bam Curve Extended",
             GroupName: "BamCurveExtendedFieldsNameList",
-            SubGroups: this.groupLabels("BamCurveExtended"),
+            SubGroups:[{Label : 'BamCurveExtended'}],
           },
         ],
       },
@@ -330,8 +332,8 @@ export class BamCurveExtendedComponent extends PswCRUDComponent {
 
   Audit(model: ZeroCoupon): void {
     super.Dialog({
-      allColumns: this.auditLabels,
-      initialColumns: this.auditLabels.slice(0, 6),
+      project : CONSTS.PRICING_PROJECT_NAME,
+      entity : 'BamCurveExtendedAudit',
       service: this.auditService,
       id: model.ID,
       title: this.title,

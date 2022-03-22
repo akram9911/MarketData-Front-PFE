@@ -21,6 +21,7 @@ import {
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { FieldMappingAuditService } from "./services/audit/field-mapping-audit.service";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-field-mapping",
@@ -142,7 +143,8 @@ export class FieldMappingComponent extends PswCRUDComponent {
   Audit(element: DssField) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
+        project : CONSTS.MARKET_PROJECT_NAME,
+        entity : "DssFieldAudit",
         initialColumns: this.auditLabels.slice(0, 4),
         service: this._dssAuditService,
         id: element.ID,

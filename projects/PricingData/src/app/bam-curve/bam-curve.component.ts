@@ -28,6 +28,7 @@ import {
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import * as moment from "moment";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-bam-curve",
@@ -276,11 +277,12 @@ export class BamCurveComponent extends PswCRUDComponent {
     super.Dialog(
       {
         Title: "Export BamCurve",
+        project : CONSTS.PRICING_PROJECT_NAME,
         FieldGroups: [
           {
             Label: "BAM Curve",
             GroupName: "BamCurveFieldsNameList",
-            SubGroups: this.groupLabels("BamCurve"),
+            SubGroups: [{Label : 'BamCurve'}],
           },
         ],
       },
@@ -325,8 +327,8 @@ export class BamCurveComponent extends PswCRUDComponent {
   Audit(element: BAMCurve) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 4),
+        project : CONSTS.PRICING_PROJECT_NAME,
+        entity : 'BamCurveAudit',
         service: this.auditService,
         id: element.ID,
         title: "BamCurve",

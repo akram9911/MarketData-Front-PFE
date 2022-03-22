@@ -24,6 +24,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
 import { MatTableDataSource } from "@angular/material/table";
+import { CONSTS } from "src/environments/environment.consts";
 
 export const BOND_INTRADAY_COLUMNS = [
   "Ric",
@@ -188,11 +189,12 @@ export class BondComponent extends PswCRUDComponent {
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.criteria.InstrumentTemplate == "IntraDay"
-        ? this.groupLabels("IntraDay", "Bond")
-        : this.groupLabels("EndOfDay", "Bond");
+        ? [{Label : 'IntraDay', SubModel : "Bond" }]
+        :  [{Label : 'EndOfDay' ,SubModel : "Bond" }]
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: `Export Bonds`,
+        project : CONSTS.MARKET_PROJECT_NAME,
         FieldGroups: [
           {
             Label: this.criteria.InstrumentTemplate,

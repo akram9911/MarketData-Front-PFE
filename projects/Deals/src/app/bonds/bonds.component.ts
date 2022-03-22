@@ -312,11 +312,12 @@ export class BondsComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Bond Deals",
+        project: "deals",
         FieldGroups: [
           {
             Label: "Bond Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            SubGroups: this.groupLabels("BondDeal"),
+            SubGroups: [{Label : "BondDeal"}],
           },
         ],
       },

@@ -71,25 +71,9 @@ export class BasicComponent extends PswCRUDComponent {
   ngOnInit() {
     // base ngOnInit
     super.ngOnInit();
-
     this.route.paramMap.subscribe((params) => {
       this._basicType = +params.get("type");
       this.title = this._basicTypesNames.get(this._basicType);
-      this.auditLabelService
-        .GetAll(
-         CONSTS.REFERENTIAL_PROJECT_NAME,
-            this.title +
-            "Audit"
-        )
-        .subscribe(
-          (res) => {
-            this.auditLabels = res;
-          },
-          (err) => {
-            // Raise an error
-            this.auditLabels = [];
-          }
-        );
       this._basicService = this._serviceFactory.Get(this._basicType);
       this._basicAuditService = this._serviceAuditFactory.Get(this._basicType);
       if (this._basicService) {
@@ -157,8 +141,8 @@ export class BasicComponent extends PswCRUDComponent {
   Audit(element: any) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 6),
+        project: CONSTS.REFERENTIAL_PROJECT_NAME,
+        entity: this.title + "Audit",
         service: this._basicAuditService,
         id: element.ID,
         title: this.title,

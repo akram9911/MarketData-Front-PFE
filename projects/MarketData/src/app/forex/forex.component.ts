@@ -37,6 +37,7 @@ import {
   SPOT_INTRADAY_COLUMNS,
 } from "./columns";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-forex",
@@ -387,11 +388,12 @@ export class ForexComponent extends PswCRUDComponent {
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.criteria.InstrumentTemplate == "IntraDay"
-        ? this.groupLabels("IntraDay", "Forex")
-        : this.groupLabels("EndOfDay", "Forex");
+        ? [{Label : 'IntraDay', SubModel : "Forex" }]
+        : [{Label : 'EndOfDay', SubModel : "Forex" }]
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: `Export ${InternalForexTypeMap.get(this.selectedForex)}`,
+        project : CONSTS.MARKET_PROJECT_NAME,
         FieldGroups: [
           {
             Label: InternalForexTypeMap.get(this.selectedForex),

@@ -23,6 +23,7 @@ import {
   NOTIFICATION_RESTORED_ELEMENT,
 } from "src/app/core/ui/helpers/notification-messages";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-required-fields",
@@ -133,8 +134,8 @@ export class RequiredFieldsComponent extends PswCRUDComponent {
   Audit(element: RequiredFields) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 6),
+        project : CONSTS.REFERENTIAL_PROJECT_NAME,
+        entity : 'CaRequiredFieldAudit',
         service: this._requiredFieldAuditService,
         id: element.ID,
         title: this.title,
