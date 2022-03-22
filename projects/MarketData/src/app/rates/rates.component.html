@@ -68,8 +68,8 @@
       <br />
       <form [formGroup]="searchForm" (ngSubmit)="getCurves(null)">
         <div *ngIf="selectedCurve !== CURVES.MoroccanBondCurve">
-          <div class="row">
-            <div class="col-6">
+          <div class="row" style="display: flex; align-items: center">
+            <div class="col">
               <mat-form-field>
                 <input
                   type="text"
@@ -92,7 +92,7 @@
                 <mat-icon matSuffix (click)="resetRics()">clear</mat-icon>
               </mat-form-field>
             </div>
-            <div class="col-6">
+            <div class="col" *ngIf="selectedCurve !== CURVES.Fixing">
               <mat-form-field>
                 <mat-select
                   placeholder="Instrument Template"
@@ -103,63 +103,62 @@
                 </mat-select>
               </mat-form-field>
             </div>
-          </div>
-          <div *ngIf="!snapInterval">
-            <div class="row">
-              <div class="col-6">
-                <mat-form-field>
-                  <input
-                    matInput
-                    [matDatepicker]="DssSnapTime"
-                    (focus)="DssSnapTime.open()"
-                    placeholder="Snap Date"
-                    name="DssSnapTime"
-                    formControlName="DssSnapTime"
-                  />
-                  <mat-datepicker-toggle
-                    matSuffix
-                    [for]="DssSnapTime"
-                  ></mat-datepicker-toggle>
-                  <mat-datepicker #DssSnapTime></mat-datepicker>
-                </mat-form-field>
-              </div>
-
-              <div class="col-6">
-                <mat-form-field>
-                  <input
-                    matInput
-                    [matDatepicker]="TradeDate"
-                    (focus)="TradeDate.open()"
-                    placeholder="Trade Date"
-                    name="TradeDate"
-                    formControlName="TradeDate"
-                  />
-                  <mat-datepicker-toggle
-                    matSuffix
-                    [for]="TradeDate"
-                  ></mat-datepicker-toggle>
-                  <mat-datepicker #TradeDate></mat-datepicker>
-                </mat-form-field>
-              </div>
+            <div class="col-2">
+              <mat-checkbox
+                (change)="snapInterval = !snapInterval"
+                color="primary"
+                >Search history</mat-checkbox
+              >
             </div>
+          </div>
 
-            <div class="row">
-              <div class="col-6">
-                <mat-form-field>
-                  <mat-select
-                    placeholder="Snap Time"
-                    formControlName="SnapTime"
-                  >
-                    <mat-option *ngFor="let e of snapTimeValues" [value]="e">{{
-                      e
-                    }}</mat-option>
-                  </mat-select>
-                </mat-form-field>
-              </div>
+          <div class="row" *ngIf="!snapInterval">
+            <div class="col">
+              <mat-form-field>
+                <input
+                  matInput
+                  [matDatepicker]="TradeDate"
+                  (focus)="TradeDate.open()"
+                  placeholder="Trade Date"
+                  name="TradeDate"
+                  formControlName="TradeDate"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="TradeDate"
+                ></mat-datepicker-toggle>
+                <mat-datepicker #TradeDate></mat-datepicker>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field>
+                <input
+                  matInput
+                  [matDatepicker]="DssSnapTime"
+                  (focus)="DssSnapTime.open()"
+                  placeholder="Snap Date"
+                  name="DssSnapTime"
+                  formControlName="DssSnapTime"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="DssSnapTime"
+                ></mat-datepicker-toggle>
+                <mat-datepicker #DssSnapTime></mat-datepicker>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field>
+                <mat-select placeholder="Snap Time" formControlName="SnapTime">
+                  <mat-option *ngFor="let e of snapTimeValues" [value]="e">{{
+                    e
+                  }}</mat-option>
+                </mat-select>
+              </mat-form-field>
             </div>
           </div>
           <div *ngIf="snapInterval">
-            <div class="row">
+            <div class="row snap-row">
               <div class="col-6">
                 <mat-form-field>
                   <input
@@ -199,7 +198,7 @@
                 </mat-form-field>
               </div>
             </div>
-            <div class="row">
+            <div class="row trade-row">
               <div class="col-6">
                 <mat-form-field>
                   <input
@@ -250,7 +249,7 @@
               >
                 <mat-icon>search</mat-icon> Search
               </button>
-              <button
+              <!-- <button
                 mat-stroked-button
                 color="primary"
                 class="float-right"
@@ -261,7 +260,7 @@
                 <span *ngIf="!snapInterval">Snap Time Interval</span>
                 <mat-icon *ngIf="snapInterval">remove</mat-icon>
                 <span *ngIf="snapInterval">Default</span>
-              </button>
+              </button> -->
             </div>
           </div>
         </div>
@@ -362,43 +361,6 @@
       [(expanded)]="graphExpanded"
       class="expansion-area expansion-area-graph"
     >
-      <!--  <div class="row justify-content-md-center">
-        <div class="col">
-          <div *ngIf="series.length > 0" style="height: 100%">
-            <h4 class="chart-header">
-              <mat-slide-toggle
-                color="primary"
-                (change)="ToggleSeries()"
-                [disabled]="SeriesDisabled"
-                [checked]="rateChecked"
-                >{{ SelectedSeries }}</mat-slide-toggle
-              >
-            </h4>
-            <ngx-charts-area-chart
-              [results]="series"
-              [gradient]="gradient"
-              [xAxis]="xAxis"
-              [yAxis]="yAxis"
-              [scheme]="colorScheme"
-              [timeline]="timeline"
-              [xAxisTickFormatting]="xtickformat"
-            >
-              <ng-template #tooltipTemplate let-model="model">
-                <p>
-                  {{ model.series }} ● {{ model.name | date: "dd/MM/yyyy" }}
-                </p>
-                <b>{{ model.value }}</b>
-              </ng-template>
-            </ngx-charts-area-chart>
-          </div>
-          <div class="no-data-info" *ngIf="series.length == 0">
-            <br />
-            <mat-icon>info</mat-icon>
-            <h5>No data</h5>
-          </div>
-        </div>
-      </div> -->
-
       <div
         class="row justify-content-md-center"
         *ngIf="chartOptions != null"

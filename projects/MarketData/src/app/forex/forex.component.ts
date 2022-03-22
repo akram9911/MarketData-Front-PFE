@@ -100,7 +100,7 @@ export class ForexComponent extends PswCRUDComponent {
   initSearchForm(): void {
     this.searchForm = this.fb.group({
       ChainRic: [],
-      InstrumentTemplate: ["IntraDay"],
+      InstrumentTemplate: [this.selectedForex === this.internalForexType.BAMFixing ? 'EndOfDay' : "IntraDay"],
       DssSnapTime: [],
       TradeDate: [],
       SnapTime: [],

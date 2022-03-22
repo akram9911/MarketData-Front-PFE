@@ -64,7 +64,7 @@ export class SidebarComponent implements OnInit {
       icon: "account_balance",
       children: [
         {
-          name: "Bond Curves",
+          name: "Bond curves",
           route: "market-data/rates/" + InternalCurveType.BondCurve,
           icon: "",
           active: true,
@@ -75,7 +75,7 @@ export class SidebarComponent implements OnInit {
           children: [],
         },
         {
-          name: "Swap Curves",
+          name: "Swap curves",
           route: "market-data/rates/" + InternalCurveType.SwapCurve,
           icon: "",
           active: true,
@@ -86,7 +86,7 @@ export class SidebarComponent implements OnInit {
           children: [],
         },
         {
-          name: "Currency Basis Curves",
+          name: "Currency basis curves",
           route: "market-data/rates/" + InternalCurveType.CurrencyBasisCurve,
           icon: "",
           active: true,
@@ -97,7 +97,7 @@ export class SidebarComponent implements OnInit {
           children: [],
         },
         {
-          name: "Moroccan Curve",
+          name: "Moroccan curve",
           route: "market-data/rates/" + InternalCurveType.MoroccanBondCurve,
           icon: "",
           active: true,
@@ -142,7 +142,7 @@ export class SidebarComponent implements OnInit {
           children: [],
         },
         {
-          name: "Indices",
+          name: "Indexes",
           route: "market-data/equities/" + InternalEquityType.Index,
           icon: "",
           active: true,
@@ -221,7 +221,7 @@ export class SidebarComponent implements OnInit {
       icon: "build",
       children: [
         {
-          name: "Jobs Management",
+          name: "Jobs management",
           route: "market-data/jobs",
           icon: "schedule",
           children: [],
@@ -232,7 +232,7 @@ export class SidebarComponent implements OnInit {
           areas: ["config"],
         },
         {
-          name: "Field Mapping",
+          name: "Field mapping",
           route: "market-data/dss-fields",
           icon: "list",
           children: [],
@@ -243,7 +243,7 @@ export class SidebarComponent implements OnInit {
           areas: ["config"],
         },
         {
-          name: "Transaction Curve Source",
+          name: "Transaction curve source",
           route: "market-data/transaction-curve-source-api",
           icon: "cloud_download",
           children: [],
@@ -254,7 +254,7 @@ export class SidebarComponent implements OnInit {
           areas: ["config"],
         },
         {
-          name: "Label Configuration",
+          name: "Label configuration",
           route: "market-data/label-config",
           icon: "cloud_download",
           children: [],
@@ -265,7 +265,7 @@ export class SidebarComponent implements OnInit {
           areas: ["config"],
         },
         {
-          name: "Import Curves",
+          name: "Import curves",
           route: "market-data/import-curve",
           icon: "cloud_download",
           children: [],
@@ -283,7 +283,7 @@ export class SidebarComponent implements OnInit {
       areas: ["config"],
     },
     {
-      name: "Configuration Rics",
+      name: "Configuration rics",
       route: "",
       icon: "build",
       children: [

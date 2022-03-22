@@ -107,7 +107,7 @@ export class RatesComponent extends PswCRUDComponent {
   initSearchForm(): void {
     this.searchForm = this.fb.group({
       ChainRic: [],
-      InstrumentTemplate: ["IntraDay"],
+      InstrumentTemplate: [this.selectedCurve === this.CURVES.Fixing ? "EndOfDay" :"IntraDay"],
       DssSnapTime: [],
       TradeDate: [],
       SnapTime: [],
