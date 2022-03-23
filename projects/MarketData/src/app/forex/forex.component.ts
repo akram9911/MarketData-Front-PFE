@@ -145,6 +145,7 @@ export class ForexComponent extends PswCRUDComponent {
           this.rics = res.filter(
             (x) => x.Type == InternalForexTypeMap.get(this.selectedForex)
           );
+
           if (this.selectedForex == InternalForexType.Forward) {
             this.groupByCurrency();
             this.rics = this.rics.filter((x) => x.IsActive);

@@ -28,9 +28,9 @@ export enum InternalForexType {
   BAMFixing,
 }
 export const InternalForexTypeMap = new Map<number, string>([
-  [InternalForexType.Spot, "Spots"],
-  [InternalForexType.BAMFixing, "BAM Fixings"],
-  [InternalForexType.Forward, "Forwards"],
+  [InternalForexType.Spot, "Spot"],
+  [InternalForexType.BAMFixing, "BAMFixing"],
+  [InternalForexType.Forward, "Forward"],
 ]);
 
 export enum CurveType {

@@ -8,6 +8,8 @@ export class MenuNode {
   ext: boolean;
   project: string;
   areas: string[];
+  tag? : string = ''
+  tagLevel? : string = 'info'
 }
 export interface FlatNode {
   expandable: boolean;

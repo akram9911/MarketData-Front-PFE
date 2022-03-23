@@ -60,7 +60,32 @@
                   </mat-form-field>
                 </div>
                 <div class="col">
-                  <mat-form-field color="primary" appearance="outline">
+                  <mat-form-field appearance="outline" color="primary">
+                    <input
+                      type="text"
+                      placeholder="Discounting Curve Result"
+                      matInput
+                      formControlName="_searchDiscountingCurve"
+                      [matAutocomplete]="autoCurve"
+                    />
+                    <mat-autocomplete
+                      #autoCurve="matAutocomplete"
+                      [displayWith]="displayFn"
+                      (optionSelected)="selectDiscountCurve(idx, $event)"
+                    >
+                      <mat-option
+                        *ngFor="let e of filteredDiscountingCurves[idx] | async"
+                        [value]="e"
+                        class="autocomplete-option"
+                        sle
+                        >{{ e.Name }}</mat-option
+                      >
+                    </mat-autocomplete>
+                    <mat-icon matSuffix (click)="resetCurves(idx)"
+                      >clear</mat-icon
+                    >
+                  </mat-form-field>
+                  <!--  <mat-form-field color="primary" appearance="outline">
                     <mat-label>Curve input</mat-label>
                     <mat-select formControlName="DiscountingCurveID">
                       <mat-option [value]="null">None</mat-option>
@@ -71,7 +96,7 @@
                         {{ item.Name }}
                       </mat-option>
                     </mat-select>
-                  </mat-form-field>
+                  </mat-form-field> -->
                 </div>
                 <div class="col-1">
                   <button
@@ -97,7 +122,6 @@
             </div>
             <div
               class="container-fluid"
-
               *ngIf="data?.CurveConfigurationType === 'DealsIds'"
             >
               <div
@@ -107,7 +131,32 @@
                 style="margin-top: 20px; margin-bottom: 10px"
               >
                 <div class="col">
-                  <mat-form-field color="primary" appearance="outline">
+                  <mat-form-field appearance="outline" color="primary">
+                    <input
+                      type="text"
+                      placeholder="Discounting Curve Result"
+                      matInput
+                      formControlName="_searchDiscountingCurve"
+                      [matAutocomplete]="autoCurve"
+                    />
+                    <mat-autocomplete
+                      #autoCurve="matAutocomplete"
+                      [displayWith]="displayFn"
+                      (optionSelected)="selectDiscountCurve(idx, $event)"
+                    >
+                      <mat-option
+                        *ngFor="let e of filteredDiscountingCurves[idx] | async"
+                        [value]="e"
+                        class="autocomplete-option"
+                        sle
+                        >{{ e.Name }}</mat-option
+                      >
+                    </mat-autocomplete>
+                    <mat-icon matSuffix (click)="resetCurves(idx)"
+                      >clear</mat-icon
+                    >
+                  </mat-form-field>
+                  <!-- <mat-form-field color="primary" appearance="outline">
                     <mat-label>Curve input</mat-label>
                     <mat-select formControlName="DiscountingCurveID">
                       <mat-option [value]="null">None</mat-option>
@@ -118,7 +167,7 @@
                         {{ item.Name }}
                       </mat-option>
                     </mat-select>
-                  </mat-form-field>
+                  </mat-form-field> -->
                 </div>
               </div>
             </div>
@@ -143,7 +192,32 @@
                   </mat-form-field>
                 </div>
                 <div class="col">
-                  <mat-form-field color="primary" appearance="outline">
+                  <mat-form-field appearance="outline" color="primary">
+                    <input
+                      type="text"
+                      placeholder="Projection Curve Result"
+                      matInput
+                      formControlName="_searchProjectionCurve"
+                      [matAutocomplete]="autoProjectionCurve"
+                    />
+                    <mat-autocomplete
+                      #autoProjectionCurve="matAutocomplete"
+                      [displayWith]="displayFn"
+                      (optionSelected)="selectProjectionCurve(i, $event)"
+                    >
+                      <mat-option
+                        *ngFor="let e of filteredProjectionCurves[i] | async"
+                        [value]="e"
+                        class="autocomplete-option"
+                        sle
+                        >{{ e.Name }}</mat-option
+                      >
+                    </mat-autocomplete>
+                    <mat-icon matSuffix (click)="resetProjectionCurves(i)"
+                      >clear</mat-icon
+                    >
+                  </mat-form-field>
+                  <!--   <mat-form-field color="primary" appearance="outline">
                     <mat-label>Curve Type</mat-label>
                     <mat-select formControlName="ProjectionCurveID">
                       <mat-option
@@ -153,7 +227,7 @@
                         {{ item.Name }}
                       </mat-option>
                     </mat-select>
-                  </mat-form-field>
+                  </mat-form-field> -->
                 </div>
               </div>
             </div>

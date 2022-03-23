@@ -35,6 +35,7 @@ import { InstrumentConfigurationService } from "../../../../components/instrumen
 import { BondCurveResult } from "../../../../components/bond-curve-type/models/bond-curve-result.model";
 import { BondCurveResultService } from "../../../../components/bond-curve-type/services/bond-curve-result.service";
 import { BondFixingService } from "../../../../components/bond-curve-type/services/bond-fixing.service";
+import { CurveResult } from "../../../../components/curve-type-config/models/curve-result.model";
 
 @Component({
   selector: "app-update-bond-curve",
@@ -63,6 +64,10 @@ export class UpdateBondCurveComponent implements OnInit {
   searchIsinControl = new FormControl("");
   filteredIsins: Observable<any>;
   isinsToUpdate = [];
+
+  //search curve results
+  filteredDiscountingCurves: Observable<CurveResult[]>[] = [];
+  filteredProjectionCurves: Observable<CurveResult[]>[] = [];
   constructor(
     public dialogRef: MatDialogRef<UpdateBondCurveComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -84,10 +89,6 @@ export class UpdateBondCurveComponent implements OnInit {
       DiscountingResults: this.fb.array([]),
       ProjectionResults: this.fb.array([]),
     });
-
-    if (this.data.element?.ProjectionResults.length > 0) {
-      this.addFixings(this.data.element.ProjectionResults);
-    }
 
     //TODO : Add specific isins for autocompelete
     this.chargeFixings();
@@ -117,16 +118,61 @@ export class UpdateBondCurveComponent implements OnInit {
     return this.updateForm.get("ProjectionResults") as FormArray;
   }
 
+  private _filterCurves(value: string): CurveResult[] {
+    if (typeof value == "string") {
+      const filterValue = value.toLowerCase();
+      return this.curveTypes.filter((x) =>
+        x.Name.toLowerCase().includes(filterValue)
+      );
+    }
+  }
+
+  displayFn(e: CurveResult): string | undefined {
+    return e.Name;
+  }
+
+  resetCurves(idx) {
+    this.updateForm
+      .get(`DiscountingResults.${idx}._searchDiscountingCurve`)
+      .patchValue("");
+  }
+  resetProjectionCurves(idx) {
+    this.updateForm
+      .get(`ProjectionResults.${idx}._searchProjectionCurve`)
+      .patchValue("");
+  }
+
   AddDiscountItem(element) {
-    (this.updateForm.get("DiscountingResults") as FormArray).push(
-      this.fb.group({
-        ID: element?.ID || 0,
-        BondCurveResultID: this.data?.element?.ID || 0,
-        Currency: [element?.Currency],
-        Issuer: [element?.Issuer],
-        DiscountingCurveID: [element?.DiscountingCurveID],
-      })
+    const discountItem = this.fb.group({
+      ID: element?.ID || 0,
+      BondCurveResultID: this.data?.element?.ID || 0,
+      Currency: [element?.Currency],
+      Issuer: [element?.Issuer],
+      DiscountingCurveID: [element?.DiscountingCurveID],
+      _searchDiscountingCurve: [""],
+    });
+    discountItem.get("_searchDiscountingCurve").setValue({
+      Name: element?.DiscountingCurve?.Name || "",
+    });
+    this.filteredDiscountingCurves.push(
+      discountItem.get("_searchDiscountingCurve").valueChanges.pipe(
+        startWith(""),
+        map((value) => this._filterCurves(value))
+      )
     );
+
+    this.DiscountCurve.push(discountItem);
+  }
+
+  selectDiscountCurve(idx, event) {
+    this.DiscountCurve.at(idx).patchValue({
+      DiscountingCurveID: event.option.value.ID,
+    });
+  }
+  selectProjectionCurve(idx, event) {
+    this.ProjectionCurve.at(idx).patchValue({
+      ProjectionCurveID: event.option.value.ID,
+    });
   }
 
   deleteDiscountCurve(idx) {
@@ -171,7 +217,7 @@ export class UpdateBondCurveComponent implements OnInit {
     } else {
       if (this.data.CurveConfigurationType === "DealsIds") {
         this.bondctService
-          .getFixingsByDealIds(this.data.deals.map(x => x.ExternalID))
+          .getFixingsByDealIds(this.data.deals.map((x) => x.ExternalID))
           .subscribe((res) => {
             res.map((fixing) => {
               this.AddFixing({ Fixing: fixing });
@@ -211,41 +257,39 @@ export class UpdateBondCurveComponent implements OnInit {
   }
 
   AddFixing(item) {
-    this.ProjectionCurve.push(
-      this.fb.group({
-        ID: item.ID || 0,
-        BondCurveResultID: this.data?.element?.ID || 0,
-        Fixing: { value: item.Fixing || null, disabled: true },
-        ProjectionCurveID: item.ProjectionCurveID || null,
-      })
+    const fixingItem = this.fb.group({
+      ID: item.ID || 0,
+      BondCurveResultID: this.data?.element?.ID || 0,
+      Fixing: { value: item.Fixing || null, disabled: true },
+      ProjectionCurveID: item.ProjectionCurveID || null,
+      _searchProjectionCurve: [""],
+    });
+    fixingItem.get("_searchProjectionCurve").setValue({
+      Name: item?.ProjectionCurve?.Name || "",
+    });
+    this.filteredProjectionCurves.push(
+      fixingItem.get("_searchProjectionCurve").valueChanges.pipe(
+        startWith(""),
+        map((value) => this._filterCurves(value))
+      )
     );
-  }
-
-  addFixings(fixings): void {
-    if (fixings.length > 0) {
-      fixings.map((fixing) => {
-        this.ProjectionCurve.push(
-          this.fb.group({
-            ID: fixing?.ID,
-            BondCurveResultID: this.data?.element?.ID,
-            Fixing: { value: fixing.Fixing, disabled: true },
-            ProjectionCurveID: [fixing.ProjectionCurveID],
-          })
-        );
-      });
-    }
+    this.ProjectionCurve.push(fixingItem);
   }
 
   createDiscount() {
-    this.DiscountCurve.push(
+    this.AddDiscountItem({
+      DiscountingCurveID: this.data?.element?.DiscountingCurveID || null,
+      DiscountingCurve: this.data?.element?.DiscountingCurve || null,
+    });
+    /* this.DiscountCurve.push(
       this.fb.group({
         DiscountingCurveID: this.data?.element?.DiscountingCurveID || null,
       })
-    );
+    ); */
   }
 
   submitToWizard(): void {
-    const rawFormValue = this.updateForm.getRawValue()
+    const rawFormValue = this.updateForm.getRawValue();
     this.dialogRef.close({
       status: DialogResponseStatus.Success,
       data:
@@ -260,7 +304,7 @@ export class UpdateBondCurveComponent implements OnInit {
               }),
             }
           : {
-            ID : rawFormValue.ID,
+              ID: rawFormValue.ID,
               DiscountingCurveID:
                 this.DiscountCurve.at(0).value.DiscountingCurveID,
               ProjectionResults: this.ProjectionCurve.getRawValue(),
@@ -288,7 +332,9 @@ export class UpdateBondCurveComponent implements OnInit {
   private _filterIsins(value: any): any[] {
     if (typeof value == "string") {
       const filterValue = value.toLowerCase();
-      return this.isins.filter((x) => x.toLowerCase().includes(filterValue));
+      return this.isins
+        .filter((x) => !this.selectedIsins.includes(x))
+        .filter((x) => x.toLowerCase().includes(filterValue));
     } else {
       this.updateForm.patchValue({
         SpecificBonds: value,

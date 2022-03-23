@@ -23,7 +23,15 @@
   >
     <!-- use a disabled button to provide padding for tree leaf -->
     <button mat-icon-button disabled></button>
-    {{ node.name }}
+
+    <span class="menu-title">{{ node.name }}</span>
+
+    <span
+      *ngIf="node.node.tag !== ''"
+      class="float-right badge badge-{{ node.node.tagLevel }}"
+      style="margin-left: 10px;"
+      >{{ node.node.tag }}</span
+    >
   </mat-tree-node>
 
   <!-- This is the tree node template for expandable nodes -->
@@ -48,7 +56,14 @@
         </mat-icon>
       </button>
 
-      {{ node.name }}
+      <span class="menu-title">{{ node.name }}</span>
+
+      <span
+        *ngIf="node.node.tag !== ''"
+        class="float-right badge badge-{{ node.node.tagLevel }}"
+        style="margin-left: 10px;"
+        >{{ node.node.tag }}</span
+      >
     </div>
   </mat-tree-node>
 </mat-tree>
