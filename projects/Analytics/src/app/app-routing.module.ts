@@ -24,6 +24,9 @@ import { CurveTenorConfigComponent } from "./curve-config/components/curve-tenor
 import { FxforwardCurveTypeComponent } from "./curve-config/components/fxforward-curve-type/fxforward-curve-type.component";
 import { CommonComponent } from "./curve-config/components/common/common.component";
 import { GlobalMarketSidebarComponent } from "src/app/modules/cdgk/business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
+import { BondValuation } from "./valuation/bond-valuation/models/bond-valuation.model";
+import { BondValuationComponent } from "./valuation/bond-valuation/bond-valuation.component";
+import { ValuationJobsComponent } from "./valuation/valuation-jobs/valuation-jobs.component";
 
 const routes: Routes = [
   {
@@ -88,6 +91,24 @@ const routes: Routes = [
       {
         path: "swap",
         component: SwapPricerComponent,
+      },
+      {
+        path: "",
+        component: GlobalMarketSidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+  },
+  {
+    path: "platform-reporting",
+    children: [
+      {
+        path: "bond-valuation",
+        component: BondValuationComponent,
+      },
+      {
+        path: "jobs",
+        component: ValuationJobsComponent,
       },
       {
         path: "",

@@ -1,0 +1,132 @@
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>{{ title }}</h3>
+    <span class="spacer"></span>
+    &nbsp;
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <div class="actions-banner">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Filter"
+      (click)="expanded = !expanded"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+  </div>
+
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <div class="mat-elevation-z8 table-area">
+    <mat-table
+      mat-table
+      [dataSource]="listData"
+      class="ptf_table_hover"
+      id="datatable"
+      matSort
+    >
+      <div class="ptf-loading-shade" *ngIf="isLoadingResults">
+        <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+      </div>
+
+      <ng-container matColumnDef="Isin">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          ISIN
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.Isin }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="ValuationDate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Valuation Date
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element.ValuationDate | date: "dd/MM/yyyy" }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container
+        [matColumnDef]="col"
+        *ngFor="
+          let col of [
+            'Accrued',
+            'Price',
+            'PricePercentBasis',
+            'PriceMAD',
+            'PricePercentBasisMAD',
+            'Quantity'
+          ]
+        "
+      >
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          {{ col }}
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <i>{{ element[col] }}</i></mat-cell
+        >
+      </ng-container>
+      <ng-container
+        [matColumnDef]="col"
+        *ngFor="let col of ['CurveName', 'Folder', 'Desk']"
+      >
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          {{ col }}
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <mat-chip-list>
+            <mat-chip> {{ element[col] }}</mat-chip>
+          </mat-chip-list></mat-cell
+        >
+      </ng-container>
+
+      <ng-container matColumnDef="Operations">
+        <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <div class="desktop-operations">
+            <!--    <button
+              matTooltip="Details"
+              (click)="Details(element)"
+              mat-icon-button
+            >
+              <mat-icon>dehaze</mat-icon>
+            </button> -->
+          </div>
+        </mat-cell>
+      </ng-container>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
+
+      <mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        class="hover-element-row"
+        [ngClass]="{ 'simulated-row': row.DataSourceType === 'Simulation' }"
+      >
+      </mat-row>
+    </mat-table>
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h3>No records</h3>
+      </div>
+    </ng-container>
+    <mat-paginator
+      [length]="length"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="pageEvent = pagination($event)"
+      showFirstLastButtons
+    ></mat-paginator>
+  </div>
+</div>

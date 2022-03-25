@@ -50,22 +50,27 @@ import { CurveTypeConfigComponent } from "./curve-config/components/curve-type-c
 import { UpdateCurveTypeConfigComponent } from "./curve-config/components/curve-type-config/dialogs/update-curve-type-config/update-curve-type-config.component";
 import { SwapCurveTypeComponent } from "./curve-config/components/swap-curve-type/swap-curve-type.component";
 import { UpdateSwapCurveComponent } from "./curve-config/wizards/update-configuration/instrument-dialogs/update-swap-curve/update-swap-curve.component";
-import { SwapFixingComponent } from './curve-config/components/swap-curve-type/dialogs/swap-fixing/swap-fixing.component';
-import { BondCurveTypeComponent } from './curve-config/components/bond-curve-type/bond-curve-type.component';
-import { UpdateBondCurveComponent } from './curve-config/wizards/update-configuration/instrument-dialogs/update-bond-curve/update-bond-curve.component';
-import { FxforwardCurveTypeComponent } from './curve-config/components/fxforward-curve-type/fxforward-curve-type.component';
-import { CurveTenorConfigComponent } from './curve-config/components/curve-tenor-config/curve-tenor-config.component';
-import { UpdateCurveTenorConfigComponent } from './curve-config/components/curve-tenor-config/dialogs/update-curve-tenor-config/update-curve-tenor-config.component';
-import { TenorConfigComponent } from './curve-config/components/common/dialogs/tenor-config/tenor-config.component';
-import { UpdateFxforwardCurveTypeComponent } from './curve-config/wizards/update-configuration/instrument-dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component';
-import { DetailsInstrumentComponent } from './curve-config/components/instrument-configuration/dialogs/details-instrument/details-instrument.component';
-import { SpecificConfigComponent } from './curve-config/components/specific-config/specific-config.component';
-import { UpdateSpecificConfigComponent } from './curve-config/components/specific-config/dialogs/update-specific-config/update-specific-config.component';
-import { DealsSelectionComponent } from './curve-config/components/instrument-configuration/components/deals-selection/deals-selection.component';
-import { CommonComponent } from './curve-config/components/common/common.component';
-import { UpdateConfigurationComponent } from './curve-config/wizards/update-configuration/update-configuration.component';
-import { SelectFolderComponent } from './curve-config/dialogs/select-folder/select-folder.component';
-import { InstrumentResultsDetailsComponent } from './curve-config/dialogs/instrument-results-details/instrument-results-details.component';
+import { SwapFixingComponent } from "./curve-config/components/swap-curve-type/dialogs/swap-fixing/swap-fixing.component";
+import { BondCurveTypeComponent } from "./curve-config/components/bond-curve-type/bond-curve-type.component";
+import { UpdateBondCurveComponent } from "./curve-config/wizards/update-configuration/instrument-dialogs/update-bond-curve/update-bond-curve.component";
+import { FxforwardCurveTypeComponent } from "./curve-config/components/fxforward-curve-type/fxforward-curve-type.component";
+import { CurveTenorConfigComponent } from "./curve-config/components/curve-tenor-config/curve-tenor-config.component";
+import { UpdateCurveTenorConfigComponent } from "./curve-config/components/curve-tenor-config/dialogs/update-curve-tenor-config/update-curve-tenor-config.component";
+import { TenorConfigComponent } from "./curve-config/components/common/dialogs/tenor-config/tenor-config.component";
+import { UpdateFxforwardCurveTypeComponent } from "./curve-config/wizards/update-configuration/instrument-dialogs/update-fxforward-curve-type/update-fxforward-curve-type.component";
+import { DetailsInstrumentComponent } from "./curve-config/components/instrument-configuration/dialogs/details-instrument/details-instrument.component";
+import { SpecificConfigComponent } from "./curve-config/components/specific-config/specific-config.component";
+import { UpdateSpecificConfigComponent } from "./curve-config/components/specific-config/dialogs/update-specific-config/update-specific-config.component";
+import { DealsSelectionComponent } from "./curve-config/components/instrument-configuration/components/deals-selection/deals-selection.component";
+import { CommonComponent } from "./curve-config/components/common/common.component";
+import { UpdateConfigurationComponent } from "./curve-config/wizards/update-configuration/update-configuration.component";
+import { SelectFolderComponent } from "./curve-config/dialogs/select-folder/select-folder.component";
+import { InstrumentResultsDetailsComponent } from "./curve-config/dialogs/instrument-results-details/instrument-results-details.component";
+import { BondValuationComponent } from "./valuation/bond-valuation/bond-valuation.component";
+import { ValuationJobsComponent } from "./valuation/valuation-jobs/valuation-jobs.component";
+import { DetailsComponent as ValuationJobDetails } from "./valuation/valuation-jobs/dialogs/details/details.component";
+import { HistoryComponent as ValuationJobHistory } from "./valuation/valuation-jobs/dialogs/history/history.component";
+import { RescheduleComponent as ValuationJobReschedule } from "./valuation/valuation-jobs/dialogs/reschedule/reschedule.component";
 
 @NgModule({
   declarations: [
@@ -123,6 +128,11 @@ import { InstrumentResultsDetailsComponent } from './curve-config/dialogs/instru
     UpdateConfigurationComponent,
     SelectFolderComponent,
     InstrumentResultsDetailsComponent,
+    BondValuationComponent,
+    ValuationJobsComponent,
+    ValuationJobDetails,
+    ValuationJobHistory,
+    ValuationJobReschedule,
   ],
   imports: [
     BrowserModule,

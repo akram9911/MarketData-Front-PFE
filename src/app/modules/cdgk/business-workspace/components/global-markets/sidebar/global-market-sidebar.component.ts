@@ -569,7 +569,7 @@ export class GlobalMarketSidebarComponent {
           children: [
             {
               name: "Valuation reporting",
-              route: "",
+              route: "platform-reporting/bond-valuation",
               icon: "attach_money",
               children: [],
               active: true,
@@ -632,7 +632,7 @@ export class GlobalMarketSidebarComponent {
                 },
                 {
                   name: "Valuation jobs",
-                  route: "",
+                  route: "platform-reporting/jobs",
                   icon: "attach_money",
                   children: [],
                   active: true,
