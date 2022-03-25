@@ -49,7 +49,7 @@
     class="nav-node"
     [class]="'level-' + node.level"
   >
-    <div matTreeNodeToggle [attr.aria-label]="'Toggle ' + node.name">
+    <div matTreeNodeToggle [attr.aria-label]="'Toggle ' + node.name" style="display: flex; align-items: center;">
       <button mat-icon-button>
         <mat-icon class="mat-icon-rtl-mirror">
           {{ treeControl.isExpanded(node) ? "expand_more" : "chevron_right" }}

@@ -75,6 +75,8 @@ export class GlobalMarketSidebarComponent {
           ext: false,
           project: null,
           areas: null,
+          tag: "beta",
+          tagLevel: "warning",
         },
         {
           name: "Pnl analyzers",
@@ -142,6 +144,8 @@ export class GlobalMarketSidebarComponent {
           ext: false,
           project: null,
           areas: null,
+          tag: "beta",
+          tagLevel: "warning",
         },
       ],
       active: true,
@@ -155,6 +159,19 @@ export class GlobalMarketSidebarComponent {
       route: "deals/home",
       icon: "folder",
       children: [
+        {
+          name: "Deals Hub",
+          route: "deals/hub",
+          icon: "folder",
+          children: [],
+          active: false,
+          sidebar: this.sidebar,
+          ext: false,
+          project: null,
+          areas: null,
+          tag: "beta",
+          tagLevel: "warning",
+        },
         {
           name: "Bonds",
           route: "deals/bonds",
@@ -560,6 +577,8 @@ export class GlobalMarketSidebarComponent {
               ext: false,
               project: null,
               areas: null,
+              tag: "new",
+              tagLevel: "success",
             },
             {
               name: "Configuration",

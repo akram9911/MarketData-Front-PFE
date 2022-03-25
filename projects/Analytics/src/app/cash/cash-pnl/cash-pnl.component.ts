@@ -55,7 +55,7 @@ export class CashPnlComponent implements OnInit {
     "Folder",
   ];
   criteria = {
-    operationDate: moment("20-09-2020", "DD-MM-YYYY").toDate(),
+    operationDate: new Date(),
   };
   isLoadingResults = false;
   expanded = true;

@@ -18,6 +18,7 @@ import { LabelConfigComponent } from "src/app/core/ui/components/label-config/la
 import { environment } from "src/environments/environment";
 import { CurveConfigurationComponent } from "./curve-configuration/curve-configuration.component";
 import { GlobalMarketSidebarComponent } from "src/app/modules/cdgk/business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
+import { DealsHubComponent } from "./deals-hub/deals-hub.component";
 
 const routes: Routes = [
   {
@@ -48,6 +49,22 @@ const routes: Routes = [
       {
         path: "",
         component: BondsComponent,
+      },
+      {
+        path: "",
+        component: GlobalMarketSidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+  },
+  {
+    path: "deals/hub",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
+    children: [
+      {
+        path: "",
+        component: DealsHubComponent,
       },
       {
         path: "",

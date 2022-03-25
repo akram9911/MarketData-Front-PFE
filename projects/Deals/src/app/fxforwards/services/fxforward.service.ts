@@ -53,7 +53,7 @@ export class FxForwardService extends ApiService<FxForward> {
   }
 
   public Search(
-    criteria: fxforwardCriteria
+    criteria: any
   ): Observable<HttpResponse<FxForward[]>> {
     return super.postPagedList(
       Routes.api_fxforward_prefix + Routes.api_search_suffix,

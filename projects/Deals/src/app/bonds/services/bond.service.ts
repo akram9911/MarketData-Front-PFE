@@ -45,7 +45,7 @@ export class BondService extends ApiService<Bond> {
     return super.count(Routes.api_bond_prefix + Routes.api_count_suffix);
   }
 
-  public Search(criteria: bondCriteria): Observable<HttpResponse<Bond[]>> {
+  public Search(criteria: any): Observable<HttpResponse<Bond[]>> {
     return super.postPagedList(
       Routes.api_bond_prefix + Routes.api_search_suffix,
       criteria
