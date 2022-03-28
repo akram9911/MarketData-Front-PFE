@@ -640,6 +640,8 @@ export class GlobalMarketSidebarComponent {
                   ext: false,
                   project: null,
                   areas: null,
+                  tag: "new",
+                  tagLevel: "success",
                 },
               ],
               active: true,

@@ -76,7 +76,7 @@ export class SwapPricerComponent implements OnInit {
       },
       (err) => {
         this.errors = err;
-        this.results = null;
+        this.results = [];
         this.isLoading = false;
       },
       () => {}

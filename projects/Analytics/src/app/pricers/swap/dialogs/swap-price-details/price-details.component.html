@@ -50,27 +50,22 @@
       </mat-card>
     </div>
   </div>
-  <div class="row" style="margin-top: 10px">
-    <div class="col" *ngIf="discountingCurveSensiChart">
-      <apx-chart
-        [series]="discountingCurveSensiChart.series"
-        [chart]="discountingCurveSensiChart.chart"
-        [plotOptions]="discountingCurveSensiChart.plotOptions"
-        [noData]="discountingCurveSensiChart.noData"
-        [stroke]="discountingCurveSensiChart.stroke"
-        [title]="discountingCurveSensiChart.title"
-        [xaxis]="discountingCurveSensiChart.xaxis"
-        [yaxis]="discountingCurveSensiChart.yaxis"
-        [title]="discountingCurveSensiChart.title"
-        [dataLabels]="discountingCurveSensiChart.dataLabels"
-      ></apx-chart>
-    </div>
-  </div>
+
   <mat-tab-group (selectedTabChange)="refreshSeries()">
     <mat-tab label="First Leg">
       <div class="tab-container">
         <div class="row">
-          <div class="col-12">
+          <div class="col-2">
+            <mat-chip-list>
+              <mat-chip>
+                Discounting Curve : {{data?.FirstLegResult?.DiscountingCurve}}
+              </mat-chip>
+              <mat-chip>
+                Projection Curve : {{data?.FirstLegResult?.ProjectionCurve}}
+              </mat-chip>
+            </mat-chip-list>
+          </div>
+          <div class="col">
             <button
               mat-raised-button
               (click)="exportData(dataSourceFirstLeg, 'FirstLeg')"
@@ -183,6 +178,22 @@
               >
               </mat-row>
             </mat-table>
+          </div>
+        </div>
+        <div class="row" style="margin-top: 10px">
+          <div class="col" *ngIf="discountingCurveSensiChart">
+            <apx-chart
+              [series]="discountingCurveSensiChart.series"
+              [chart]="discountingCurveSensiChart.chart"
+              [plotOptions]="discountingCurveSensiChart.plotOptions"
+              [noData]="discountingCurveSensiChart.noData"
+              [stroke]="discountingCurveSensiChart.stroke"
+              [title]="discountingCurveSensiChart.title"
+              [xaxis]="discountingCurveSensiChart.xaxis"
+              [yaxis]="discountingCurveSensiChart.yaxis"
+              [title]="discountingCurveSensiChart.title"
+              [dataLabels]="discountingCurveSensiChart.dataLabels"
+            ></apx-chart>
           </div>
         </div>
       </div>

@@ -32,7 +32,7 @@ export class SwapPricerService extends ApiService<any> {
       )}&pricingDateEnd=${this.datePipe.transform(
         criteria.PricingDateEnd,
         this._dateFormat
-      )}`
+      )}&calculateSensi=${criteria.calculateSensi}`
     );
   }
 }

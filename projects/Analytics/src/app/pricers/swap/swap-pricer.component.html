@@ -17,7 +17,7 @@
       *ngIf="criteria != null"
     >
       <br />
-      <div class="row">
+      <div class="row" style="display: flex;align-items: baseline;">
         <div class="col">
           <mat-form-field>
             <input
@@ -26,6 +26,9 @@
               [(ngModel)]="criteria.IdKplus"
             />
           </mat-form-field>
+        </div>
+        <div class="col-2">
+          <mat-checkbox [(ngModel)]="criteria.calculateSensi">Calculate sensis</mat-checkbox>
         </div>
       </div>
       <div class="row">
@@ -59,9 +62,10 @@
               matSuffix
               [for]="PricingDateEnd"
             ></mat-datepicker-toggle>
-            <mat-datepicker #PricingDateEnd></mat-datepicker>
+            <mat-datepicker #PricingDateEnd [startAt]="criteria.PricingDateStart"></mat-datepicker>
           </mat-form-field>
         </div>
+
       </div>
       <div class="row">
         <div class="col button-group">
@@ -82,7 +86,7 @@
     <div class="alert alert-danger" *ngIf="errors">
       {{ errors?.Message || errors | json }}
     </div>
-    <mat-tab-group *ngIf="results.length > 0">
+    <mat-tab-group *ngIf="results?.length > 0">
       <mat-tab label="Price Evolution">
         <div class="container-fluid" style="padding: 10px;">
           <div class="row">

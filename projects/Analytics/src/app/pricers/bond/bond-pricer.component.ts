@@ -32,32 +32,6 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
   results = [];
   bondPriceData = [];
 
-  isins = [
-    "MA0002008128",
-    "MA0002015578",
-    "MA0002016436",
-    "MA0002015636",
-    "MA0002015719",
-    "MA0002016626",
-    "MA0002014944",
-    "MA0002016352",
-    "MA0002015073",
-    "MA0002012922",
-    "MA0002016527",
-    "MA0002015263",
-    "MA0002016741",
-    "MA0002007096",
-    "MA0002007922",
-    "MA0002016576",
-    "MA0002016717",
-    "MA0002015198",
-    "MA0002015529",
-    "MA0002016519",
-    "MA0002014324",
-    "MA0002015362",
-    "MA0002015545",
-  ];
-
   criteria;
   constructor(
     private bondService: BondService,

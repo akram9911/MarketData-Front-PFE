@@ -219,10 +219,10 @@ export class BondPriceDetailsComponent implements OnInit {
   fillChartsData(obj: BondPricingResult): void {
     this.sensiChartOptions.series = [
       {
-        data: obj.Sensitivities.map((x) => {
+        data: Object.keys(obj.TenorSensitivities).map((key) => {
           return {
-            x: x.Tenor,
-            y: x.Price,
+            x: key,
+            y: obj.TenorSensitivities[key],
           };
         }),
         name: "Bond Price Sensibilities",

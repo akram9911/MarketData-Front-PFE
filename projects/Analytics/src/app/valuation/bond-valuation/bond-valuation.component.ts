@@ -1,3 +1,10 @@
+import {
+  animate,
+  state,
+  style,
+  transition,
+  trigger,
+} from "@angular/animations";
 import { Component, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { PageEvent } from "@angular/material/paginator";
@@ -14,8 +21,21 @@ import { BondValuationService } from "./services/bond-valuation.service";
   selector: "app-bond-valuation",
   templateUrl: "./bond-valuation.component.html",
   styleUrls: ["./bond-valuation.component.scss"],
+  animations: [
+    trigger("detailExpand", [
+      state("collapsed", style({ height: "0px", minHeight: "0" })),
+      state("expanded", style({ height: "*" })),
+      transition(
+        "expanded <=> collapsed",
+        animate("225ms cubic-bezier(0.4, 0.0, 0.2, 1)")
+      ),
+    ]),
+  ],
 })
 export class BondValuationComponent extends PswCRUDComponent {
+  expandedBondValuation = false;
+  bondDealDetails = null;
+
   constructor(
     private bondValuationService: BondValuationService,
     private dialog: MatDialog,
@@ -27,20 +47,17 @@ export class BondValuationComponent extends PswCRUDComponent {
     super(dialog, _sss, _title, snackbarService, route);
     this.title = "Bond valuation";
     this.displayedColumns = this.columns = [
-      "ValuationDate",
       "Isin",
-      "Accrued",
+      "ValuationDate",
+      "Quantity",
       "Price",
-      "PricePercentBasis",
       "PriceMAD",
-      "PricePercentBasisMAD",
       "CurveName",
       "Folder",
-      "Quantity",
       "Desk",
-      "Operations"
     ];
     this.IsPagedComponent = true;
+    this.SEARCH_CONTRAINT = () => {}
   }
 
   ngOnInit(): void {
@@ -89,5 +106,23 @@ export class BondValuationComponent extends PswCRUDComponent {
         }
       );
     return event;
+  }
+
+  getBondDealValuations(element: any): void {
+    if (this.expandedBondValuation !== element) {
+      this.expandedBondValuation = element;
+      this.isLoadingResults = true;
+      this.bondValuationService.GetById(element.ID).subscribe(
+        (res) => {
+          this.bondDealDetails = res;
+          this.isLoadingResults = false;
+        },
+        (err) => {
+          this.bondDealDetails = null;
+        }
+      );
+    } else {
+      this.expandedBondValuation = null;
+    }
   }
 }
