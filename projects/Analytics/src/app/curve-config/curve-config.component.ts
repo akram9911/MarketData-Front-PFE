@@ -16,7 +16,7 @@ export class CurveConfigComponent implements OnInit {
   isLoadingResults = false;
   configurations = [];
 
-  displayColumns = ["ID", "Name", "Desk", "Default", "Operations"];
+  displayColumns = [ "Name", "Desk", "Default", "Operations"];
   constructor(
     private dialog: MatDialog,
     private sss: SidebarStateService,

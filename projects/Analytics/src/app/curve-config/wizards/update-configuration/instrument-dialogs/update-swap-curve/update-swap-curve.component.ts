@@ -2,30 +2,19 @@ import { Component, Inject, OnInit } from "@angular/core";
 import { FormArray, FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { CurveTypeMap } from "projects/MarketData/src/app/common/enums.enum";
-import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 import { forkJoin, Observable } from "rxjs";
+import { map, startWith } from "rxjs/operators";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import {
   Curve,
-  CurveConfigCountry,
   CurveConfigCountryMap,
   CurveConfigCurrency,
   CurveConfigCurrencyMap,
-  CurveConfigTenor,
   CurveConfigTenorMap,
-  CurveMap,
-  CurveType,
 } from "../../../../common/enums";
 import { CurveResult } from "../../../../components/curve-type-config/models/curve-result.model";
 import { CurveResultService } from "../../../../components/curve-type-config/services/curve-result.service";
-import {
-  Instrument,
-  InstrumentMap,
-} from "../../../../components/instrument-configuration/models/instrument-configuration.model";
-import { InstrumentConfigurationService } from "../../../../components/instrument-configuration/services/instrument-configuration.service";
-import { SwapCurveResult } from "../../../../components/swap-curve-type/models/swap-curve-result.model";
 import { SwapCurveResultService } from "../../../../components/swap-curve-type/services/swap-curve-result.service";
-import { SwapFixingService } from "../../../../components/swap-curve-type/services/swap-fixing.service";
 
 @Component({
   selector: "app-update-swap-curve",
@@ -49,6 +38,10 @@ export class UpdateSwapCurveComponent implements OnInit {
 
   fixingSelection = false;
   fixingsLoading = false;
+
+  //search curve results
+  filteredDiscountingCurves: Observable<CurveResult[]>[] = [];
+  filteredProjectionCurves: Observable<CurveResult[]>[] = [];
 
   constructor(
     public dialogRef: MatDialogRef<UpdateSwapCurveComponent>,
@@ -87,14 +80,10 @@ export class UpdateSwapCurveComponent implements OnInit {
       }
     } else {
       // Deals ids specific configuration
-      this.DiscountCurve.push(
-        this.fb.group({
-          DiscountingCurveID: this.data?.element?.DiscountingCurveID,
-        })
-      );
-
-      this.DiscountCurve.at(0).valueChanges.subscribe((res) => {
-        this.loadDealsSpreads();
+      this.AddDiscountItem({
+        DiscountingCurveID: this.data?.element?.DiscountingCurveID,
+        DiscountingCurve: this.data?.element?.DiscountingCurve,
+        SwapSpreads : []
       });
 
       if (this.data?.element !== null) {
@@ -138,6 +127,46 @@ export class UpdateSwapCurveComponent implements OnInit {
       },
       (err) => (this.curveTypes = [])
     );
+  }
+
+  private _filterCurves(value: string): CurveResult[] {
+    if (typeof value == "string") {
+      const filterValue = value.toLowerCase();
+      return this.curveTypes.filter((x) =>
+        x.Name.toLowerCase().includes(filterValue)
+      );
+    }
+  }
+  displayFn(e: CurveResult): string | undefined {
+    return e.Name;
+  }
+
+  resetDiscountingCurves(idx) {
+    this.updateForm
+      .get(`DiscountingResults.${idx}._searchDiscountingCurve`)
+      .patchValue("");
+  }
+  resetProjectionCurves(idx) {
+    this.updateForm
+      .get(`ProjectionResults.${idx}._searchProjectionCurve`)
+      .patchValue("");
+  }
+
+  selectDiscountCurve(idx, event) {
+    this.DiscountCurve.at(idx).patchValue({
+      DiscountingCurveID: event.option.value.ID,
+    });
+
+    if (this.data.CurveConfigurationType === "Folder") {
+      this.loadSpreads( event.option.value.ID , idx)
+    }else {
+      this.loadDealsSpreads()
+    }
+  }
+  selectProjectionCurve(idx, event) {
+    this.ProjectionCurve.at(idx).patchValue({
+      ProjectionCurveID: event.option.value.ID,
+    });
   }
 
   chargeFixings(): void {
@@ -210,8 +239,8 @@ export class UpdateSwapCurveComponent implements OnInit {
               this.fb.group({
                 Tenor: [{ value: t.Name, disabled: true }],
                 Spread: [, [Validators.required]],
-                ID : 0,
-                SpecificSwapCurveResultID : this.data?.element?.ID
+                ID: 0,
+                SpecificSwapCurveResultID: this.data?.element?.ID,
               })
             );
           });
@@ -220,39 +249,58 @@ export class UpdateSwapCurveComponent implements OnInit {
   }
 
   AddFixing(item) {
-    this.ProjectionCurve.push(
-      this.fb.group({
-        ID: item.ID || 0,
-        SwapCurveResultID: this.data?.element?.ID || 0,
-        SpecificSwapCurveResultID: this.data?.element?.ID,
-        Fixing: { value: item.Fixing || null, disabled: true },
-        ProjectionCurveID: item.ProjectionCurveID || null,
-      })
+    const projectionItem = this.fb.group({
+      ID: item.ID || 0,
+      SwapCurveResultID: this.data?.element?.ID || 0,
+      SpecificSwapCurveResultID: this.data?.element?.ID,
+      Fixing: { value: item.Fixing || null, disabled: true },
+      ProjectionCurveID: item.ProjectionCurveID || null,
+      _searchProjectionCurve: [""],
+    });
+    projectionItem.get("_searchProjectionCurve").setValue({
+      Name: item?.ProjectionCurve?.Name || "",
+    });
+    this.filteredProjectionCurves.push(
+      projectionItem.get("_searchProjectionCurve").valueChanges.pipe(
+        startWith(""),
+        map((value) => this._filterCurves(value))
+      )
     );
+    this.ProjectionCurve.push(projectionItem);
   }
 
   AddDiscountItem(element) {
-    this.DiscountCurve.push(
-      this.fb.group({
-        ID: element?.ID || 0,
-        SwapCurveResultID: this.data?.element?.ID || 0,
-        Currency: [element?.Currency],
-        DiscountingCurveID: [element?.DiscountingCurveID],
-        SwapSpreads:
-          element !== null
-            ? this.fb.array(
-                element?.SwapSpreads.map((s) => {
-                  return this.fb.group({
-                    ID: s?.ID || 0,
-                    SwapDiscountingResultID: element?.ID || 0,
-                    Tenor: [{ value: s.Tenor, disabled: true }],
-                    Spread: [s.Spread, [Validators.required]],
-                  });
-                })
-              )
-            : this.fb.array([]),
-      })
+    const discountItem = this.fb.group({
+      ID: element?.ID || 0,
+      SwapCurveResultID: this.data?.element?.ID || 0,
+      Currency: [element?.Currency],
+      DiscountingCurveID: [element?.DiscountingCurveID],
+      SwapSpreads:
+        element !== null
+          ? this.fb.array(
+              element?.SwapSpreads.map((s) => {
+                return this.fb.group({
+                  ID: s?.ID || 0,
+                  SwapDiscountingResultID: element?.ID || 0,
+                  Tenor: [{ value: s.Tenor, disabled: true }],
+                  Spread: [s.Spread, [Validators.required]],
+                });
+              })
+            )
+          : this.fb.array([]),
+          _searchDiscountingCurve: [""],
+    });
+
+    discountItem.get("_searchDiscountingCurve").setValue({
+      Name: element?.DiscountingCurve?.Name || "",
+    });
+    this.filteredDiscountingCurves.push(
+      discountItem.get("_searchDiscountingCurve").valueChanges.pipe(
+        startWith(""),
+        map((value) => this._filterCurves(value))
+      )
     );
+    this.DiscountCurve.push(discountItem);
   }
 
   deleteDiscountCurve(idx) {

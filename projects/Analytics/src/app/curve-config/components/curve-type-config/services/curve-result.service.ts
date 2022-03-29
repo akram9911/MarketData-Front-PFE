@@ -41,6 +41,6 @@ export class CurveResultService extends ApiService<CurveResult> {
   }
 
   public UpdateTenors(id: number, tenors: number[]): Observable<any> {
-    return this.put(`${Routes.api_curve_result_prefix}?id=${id}`);
+    return this.put(`${Routes.api_curve_result_prefix}?id=${id}` , tenors);
   }
 }
