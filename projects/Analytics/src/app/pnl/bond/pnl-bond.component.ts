@@ -61,6 +61,7 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
   counterParties: CounterParty[] = [];
 
   bonds: Map<string, Bond>;
+  noDataError = false
 
   constructor(
     private bondPnlService: PnlBondService,
@@ -302,66 +303,73 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
 
     this.bondPnlService.GetBondPnl(this.criteria).subscribe(
       (res) => {
-        Object.keys(res.PnlStates).map((key) => {
-          const Marketcharts = this.initCharts([
-            "Market Pnl Explain",
-            "Market Sensis at Pnl Date",
-          ]);
-          const Timecharts = this.initCharts([
-            "Time Pnl Explain",
-            "Time Sensis at Pnl Date",
-          ]);
-          Marketcharts[0].series = [
-            {
-              name: "Market Pnl Explain",
-              data: extractMapDataToApexSeriesData(res.PnlStates[key].MarketPnlExplain),
-              color: "#333F48",
-            },
-          ];
-          Marketcharts[1].series = [
-            {
-              name: "Market Sensis at Pnl Date",
-              data: extractMapDataToApexSeriesData(
-                res.PnlStates[key].MarketSensiAtPnlDate
-              ),
-              color: "#658D1B",
-            },
-          ];
-          Timecharts[0].series = [
-            {
-              name: "Time Pnl Explain",
-              data: extractMapDataToApexSeriesData(res.PnlStates[key].TimePnlExplain),
-              color: "#333F48",
-            },
-          ];
-          Timecharts[1].series = [
-            {
-              name: "Time Sensis at Pnl Date",
-              data: extractMapDataToApexSeriesData(res.PnlStates[key].TimeSensiAtPnlDate),
-              color: "#658D1B",
-            },
-          ];
-          this.bondDealService.GetById(+key).subscribe(
-            (bond) => {
-              this.results.push({
-                bond,
-                pnl: res.PnlStates[key],
-                Marketcharts,
-                Timecharts,
-              });
-            },
-            (err) => {
-              this.results.push({
-                bond: null,
-                pnl: res.PnlStates[key],
-                Marketcharts,
-                Timecharts,
-              });
-            }
-          );
-        });
-        // Getting Bond positions
-        this.getBondFromRefData(res.Position);
+        const keys = Object.keys(res.PnlStates)
+        if(keys.length > 0){
+          Object.keys(res.PnlStates).map((key) => {
+            const Marketcharts = this.initCharts([
+              "Market Pnl Explain",
+              "Market Sensis at Pnl Date",
+            ]);
+            const Timecharts = this.initCharts([
+              "Time Pnl Explain",
+              "Time Sensis at Pnl Date",
+            ]);
+            Marketcharts[0].series = [
+              {
+                name: "Market Pnl Explain",
+                data: extractMapDataToApexSeriesData(res.PnlStates[key].MarketPnlExplain),
+                color: "#333F48",
+              },
+            ];
+            Marketcharts[1].series = [
+              {
+                name: "Market Sensis at Pnl Date",
+                data: extractMapDataToApexSeriesData(
+                  res.PnlStates[key].MarketSensiAtPnlDate
+                ),
+                color: "#658D1B",
+              },
+            ];
+            Timecharts[0].series = [
+              {
+                name: "Time Pnl Explain",
+                data: extractMapDataToApexSeriesData(res.PnlStates[key].TimePnlExplain),
+                color: "#333F48",
+              },
+            ];
+            Timecharts[1].series = [
+              {
+                name: "Time Sensis at Pnl Date",
+                data: extractMapDataToApexSeriesData(res.PnlStates[key].TimeSensiAtPnlDate),
+                color: "#658D1B",
+              },
+            ];
+            this.bondDealService.GetById(+key).subscribe(
+              (bond) => {
+                this.results.push({
+                  bond,
+                  pnl: res.PnlStates[key],
+                  Marketcharts,
+                  Timecharts,
+                });
+              },
+              (err) => {
+                this.results.push({
+                  bond: null,
+                  pnl: res.PnlStates[key],
+                  Marketcharts,
+                  Timecharts,
+                });
+              }
+            );
+          });
+          // Getting Bond positions
+          this.getBondFromRefData(res.Position);
+        }else {
+          this.noDataError = true
+          this.isLoading = false
+        }
+
       },
       (err) => {
         this.results = [];

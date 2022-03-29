@@ -251,11 +251,12 @@
     </mat-expansion-panel>
   </mat-accordion>
 
-  <div
-    class="mat-elevation-z8 table-area"
-    *ngIf="(results.length > 0 || errors) && !isLoading"
-  >
-    <div class="container-fluid" style="padding-top: 10px">
+  <div class="mat-elevation-z8 table-area">
+    <div
+      class="container-fluid"
+      style="padding-top: 10px"
+      *ngIf="(results.length > 0 || errors) && !isLoading"
+    >
       <div class="alert alert-danger" *ngIf="errors">
         <mat-icon class="bi flex-shrink-0 me-2" style="vertical-align: bottom"
           >report_problem</mat-icon
@@ -289,7 +290,7 @@
             <mat-expansion-panel *ngFor="let pnlequity of results">
               <mat-expansion-panel-header style="padding: 30px !important">
                 <div class="row" style="width: 100%">
-                  <div class="col ">
+                  <div class="col">
                     <b>
                       {{
                         getEquityDetails(pnlequity?.equity.EquityISIN)
@@ -297,9 +298,7 @@
                       }}</b
                     >
                   </div>
-                  <div class="col">
-                   &nbsp;
-                  </div>
+                  <div class="col">&nbsp;</div>
                   <div class="col">
                     {{ pnlequity.pnl.Pnl | number: ".5-5":"fr" }}
                     {{ pnlequity?.equity.Currency.ShortName }}
@@ -392,7 +391,7 @@
                                 }}</span>
                               </span>
                             </div>
-                            <div class="col ">
+                            <div class="col">
                               <span class="kpi-title"> Interest </span>
                               <span class="kpi-content">
                                 <span
@@ -406,7 +405,6 @@
                                 }}</span>
                               </span>
                             </div>
-
                           </div>
                         </mat-card>
                       </div>
@@ -415,7 +413,6 @@
                       <div class="col">
                         <mat-card style="margin: 5px">
                           <div class="row">
-
                             <div class="col right-border">
                               <span class="kpi-title"> Gross carry </span>
                               <span class="kpi-content">
@@ -451,7 +448,8 @@
                                 <span
                                   style="font-size: 25px; line-height: 37px"
                                   >{{
-                                    pnlequity.pnl.Netbrokerage | number: ".5-5":"fr"
+                                    pnlequity.pnl.Netbrokerage
+                                      | number: ".5-5":"fr"
                                   }}</span
                                 >
                               </span>
@@ -563,7 +561,7 @@
                 </mat-tab>
               </mat-tab-group>
             </mat-expansion-panel>
-           <!--  <mat-expansion-panel
+            <!--  <mat-expansion-panel
               hideToggle
               *ngIf="results.length > 0"
               [disabled]="true"
@@ -581,6 +579,13 @@
             </mat-expansion-panel> -->
           </mat-accordion>
         </div>
+      </div>
+    </div>
+    <div *ngIf="noDataError">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h3>No records</h3>
       </div>
     </div>
   </div>

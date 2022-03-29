@@ -60,6 +60,7 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
   filteredCounterparties: Observable<CounterParty[]>;
 
   equities: Map<string, Equity>;
+  noDataError = false
 
   constructor(
     private pnlEquityService: PnlEquityService,
@@ -180,8 +181,10 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
     this.errors = null;
     this.pnlEquityService.GetEquityPnl(this.criteria).subscribe(
       (res) => {
-        // Getting Equity deals details
-        Object.keys(res.PnlStates).map((key) => {
+        const keys = Object.keys(res.PnlStates)
+        if(keys.length > 0 ){
+          // Getting Equity deals details
+        keys.map((key) => {
           this.equityService.GetById(+key).subscribe(
             (equity) => {
               this.results.push({ pnl: res.PnlStates[key], equity });
@@ -193,6 +196,10 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
         });
         // getting isin details from RefData Api using isin
         this.getEquityFromRefData(res.Position);
+        }else{
+          this.noDataError = true
+          this.isLoading = false
+        }
       },
       (err) => {
         this.results = [];
