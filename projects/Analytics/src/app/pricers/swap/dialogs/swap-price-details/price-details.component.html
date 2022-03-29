@@ -50,12 +50,72 @@
       </mat-card>
     </div>
   </div>
+  <div class="row" style="margin-top: 10px">
+    <div class="col-6" *ngIf="discountingCurveSensiChart">
+      <apx-chart
+        [series]="discountingCurveSensiChart.series"
+        [chart]="discountingCurveSensiChart.chart"
+        [plotOptions]="discountingCurveSensiChart.plotOptions"
+        [noData]="discountingCurveSensiChart.noData"
+        [stroke]="discountingCurveSensiChart.stroke"
+        [title]="discountingCurveSensiChart.title"
+        [xaxis]="discountingCurveSensiChart.xaxis"
+        [yaxis]="discountingCurveSensiChart.yaxis"
+        [title]="discountingCurveSensiChart.title"
+        [dataLabels]="discountingCurveSensiChart.dataLabels"
+      ></apx-chart>
+    </div>
+    <div class="col-6" *ngIf="projectionCurveSensiChart">
+      <apx-chart
+        [series]="projectionCurveSensiChart.series"
+        [chart]="projectionCurveSensiChart.chart"
+        [plotOptions]="projectionCurveSensiChart.plotOptions"
+        [noData]="projectionCurveSensiChart.noData"
+        [stroke]="projectionCurveSensiChart.stroke"
+        [title]="projectionCurveSensiChart.title"
+        [xaxis]="projectionCurveSensiChart.xaxis"
+        [yaxis]="projectionCurveSensiChart.yaxis"
+        [title]="projectionCurveSensiChart.title"
+        [dataLabels]="projectionCurveSensiChart.dataLabels"
+      ></apx-chart>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-6" *ngIf="discountingCurveChart">
+      <apx-chart
+        [series]="discountingCurveChart.series"
+        [chart]="discountingCurveChart.chart"
+        [plotOptions]="discountingCurveChart.plotOptions"
+        [noData]="discountingCurveChart.noData"
+        [stroke]="discountingCurveChart.stroke"
+        [title]="discountingCurveChart.title"
+        [xaxis]="discountingCurveChart.xaxis"
+        [yaxis]="discountingCurveChart.yaxis"
+        [title]="discountingCurveChart.title"
+        [dataLabels]="discountingCurveChart.dataLabels"
+      ></apx-chart>
+    </div>
+    <div class="col-6" *ngIf="projectionCurveChart">
+      <apx-chart
+        [series]="projectionCurveChart.series"
+        [chart]="projectionCurveChart.chart"
+        [plotOptions]="projectionCurveChart.plotOptions"
+        [noData]="projectionCurveChart.noData"
+        [stroke]="projectionCurveChart.stroke"
+        [title]="projectionCurveChart.title"
+        [xaxis]="projectionCurveChart.xaxis"
+        [yaxis]="projectionCurveChart.yaxis"
+        [title]="projectionCurveChart.title"
+        [dataLabels]="projectionCurveChart.dataLabels"
+      ></apx-chart>
+    </div>
+  </div>
 
   <mat-tab-group (selectedTabChange)="refreshSeries()">
     <mat-tab label="First Leg">
       <div class="tab-container">
         <div class="row">
-          <div class="col-2">
+          <div class="col">
             <mat-chip-list>
               <mat-chip>
                 Discounting Curve : {{data?.FirstLegResult?.DiscountingCurve}}
@@ -65,7 +125,7 @@
               </mat-chip>
             </mat-chip-list>
           </div>
-          <div class="col">
+          <div class="col-2">
             <button
               mat-raised-button
               (click)="exportData(dataSourceFirstLeg, 'FirstLeg')"
@@ -180,28 +240,23 @@
             </mat-table>
           </div>
         </div>
-        <div class="row" style="margin-top: 10px">
-          <div class="col" *ngIf="discountingCurveSensiChart">
-            <apx-chart
-              [series]="discountingCurveSensiChart.series"
-              [chart]="discountingCurveSensiChart.chart"
-              [plotOptions]="discountingCurveSensiChart.plotOptions"
-              [noData]="discountingCurveSensiChart.noData"
-              [stroke]="discountingCurveSensiChart.stroke"
-              [title]="discountingCurveSensiChart.title"
-              [xaxis]="discountingCurveSensiChart.xaxis"
-              [yaxis]="discountingCurveSensiChart.yaxis"
-              [title]="discountingCurveSensiChart.title"
-              [dataLabels]="discountingCurveSensiChart.dataLabels"
-            ></apx-chart>
-          </div>
-        </div>
+
       </div>
     </mat-tab>
     <mat-tab label="Second Leg">
       <div class="tab-container">
         <div class="row">
-          <div class="col-12">
+          <div class="col">
+            <mat-chip-list>
+              <mat-chip>
+                Discounting Curve : {{data?.SecondLegResults?.DiscountingCurve}}
+              </mat-chip>
+              <mat-chip>
+                Projection Curve : {{data?.SecondLegResults?.ProjectionCurve}}
+              </mat-chip>
+            </mat-chip-list>
+          </div>
+          <div class="col-2">
             <button
               mat-raised-button
               (click)="exportData(dataSourceSecondLeg, 'SecondLeg')"

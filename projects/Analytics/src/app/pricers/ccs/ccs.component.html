@@ -17,7 +17,7 @@
       *ngIf="criteria != null"
     >
       <br />
-      <div class="row">
+      <div class="row" style="display: flex;align-items: center;">
         <div class="col">
           <mat-form-field>
             <input
@@ -26,6 +26,9 @@
               [(ngModel)]="criteria.KplusId"
             />
           </mat-form-field>
+        </div>
+        <div class="col-2">
+          <mat-checkbox [(ngModel)]="criteria.calculateSensi" color="primary">Calculate sensis</mat-checkbox>
         </div>
       </div>
       <div class="row">
@@ -85,7 +88,7 @@
     <div
       class="container-fluid"
       style="padding: 10px"
-      *ngIf="results.length > 0"
+      *ngIf="results?.length > 0"
     >
       <div class="row">
         <div

@@ -10,4 +10,5 @@ export interface FxForwardPricingResult {
   Ccy1DiscountingPricingCurve: Map<TenorEnum, number>;
   Ccy2DiscountingPricingCurve: Map<TenorEnum, number>;
   SpotSensis: number;
+  Spot_ccy1_ccy2: number;
 }

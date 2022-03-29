@@ -153,7 +153,7 @@ export class FxForwardPricerComponent extends TerminateComponent implements OnIn
       },
       (err) => {
         this.errors = err;
-        this.results = null;
+        this.results = [];
         this.isLoading = false;
       },
       () => {}

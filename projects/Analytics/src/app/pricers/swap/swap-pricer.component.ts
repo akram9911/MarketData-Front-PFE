@@ -44,9 +44,6 @@ export class SwapPricerComponent implements OnInit {
 
   ngOnInit(): void {
     this.criteria = new SwapPricingSearchCriteria();
-    this.criteria.IdKplus = 104;
-    this.criteria.PricingDateStart = moment("2020-09-01").toString();
-    this.criteria.PricingDateEnd = moment("2020-09-30").toString();
     this.initChart();
     this.sss.NavToogle$.asObservable().subscribe((res) => {
       this.refreshSeries();
