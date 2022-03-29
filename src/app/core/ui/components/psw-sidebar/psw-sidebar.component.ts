@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from "@angular/core";
+import { Component, OnInit, Input, AfterViewChecked, AfterViewInit } from "@angular/core";
 import { MenuNode } from "src/app/core/ui/models/tree.model";
 import { Router } from "@angular/router";
 import { FlatTreeControl } from "@angular/cdk/tree";
@@ -12,13 +12,16 @@ import {
   templateUrl: "./psw-sidebar.component.html",
   styleUrls: ["./psw-sidebar.component.scss"],
 })
-export class PswSidebarComponent implements OnInit {
+export class PswSidebarComponent implements OnInit  {
   @Input() dataSource: MenuNode[] = [];
   @Input() title = "";
   @Input() backButton = true;
   @Input() fa = false;
 
+  currentUrl
+
   ngOnInit() {
+
     /*
     this.dataSource.map(x => {
       x.children = x.children.filter(c => c.active);

@@ -188,8 +188,8 @@ export class UpdateBondCurveComponent implements OnInit {
       (err) => (this.curveTypes = [])
     );
     this.bondctService.getIssuersByFolder(this.data.folders).subscribe(
-      (res) => {
-        this.issuers = res;
+      (res : any[]) => {
+        this.issuers = res
       },
       (err) => {
         this.issuers = [];
