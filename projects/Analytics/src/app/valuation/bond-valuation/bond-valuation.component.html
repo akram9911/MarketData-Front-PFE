@@ -62,8 +62,7 @@
             'Price',
             'PricePercentBasis',
             'PriceMAD',
-            'PricePercentBasisMAD',
-            'Quantity'
+            'PricePercentBasisMAD'
           ]
         "
       >
@@ -71,9 +70,19 @@
           {{ col }}
         </th>
         <td mat-cell *matCellDef="let element">
-          <i>{{ element[col] }}</i>
+          <i>{{ element[col] | number:'0.8':'fr-FR' }}</i>
         </td>
       </ng-container>
+      <ng-container
+      [matColumnDef]="col"
+      *ngFor="let col of ['Quantity']"
+    >
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        {{ col }}
+      </th>
+      <td mat-cell *matCellDef="let element">{{ element[col] }}
+      </td>
+    </ng-container>
       <ng-container
         [matColumnDef]="col"
         *ngFor="let col of ['CurveName', 'Folder', 'Desk']"

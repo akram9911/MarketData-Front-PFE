@@ -52,9 +52,8 @@ export class BondValuationComponent extends PswCRUDComponent {
       "Quantity",
       "Price",
       "PriceMAD",
-      "CurveName",
       "Folder",
-      "Desk",
+
     ];
     this.IsPagedComponent = true;
     this.SEARCH_CONTRAINT = () => {}

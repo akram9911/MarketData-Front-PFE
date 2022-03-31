@@ -1,20 +1,17 @@
-import { T } from "@angular/cdk/keycodes";
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormArray, FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
-import { forkJoin, Observable } from "rxjs";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { CurveConfigCurrency } from "../../../../common/enums";
-import { CurveTenorConfig } from "../../../../components/curve-tenor-config/models/curve-tenor-config.model";
 import { CurveTenorConfigService } from "../../../../components/curve-tenor-config/services/curve-tenor-config.service";
 import { CurveResultService } from "../../../../components/curve-type-config/services/curve-result.service";
-import { InstrumentConfigurationService } from "../../../../components/instrument-configuration/services/instrument-configuration.service";
-import { FxForwardCurveResult } from "../../../../components/fxforward-curve-type/models/fxforward-curve-result.model";
-import { FxForwardSpread } from "../../../../components/fxforward-curve-type/models/fxforward-spread.model";
 import { FxForwardCurveResultService } from "../../../../components/fxforward-curve-type/services/fxforward-curve-result.service";
 import { FxforwardSpreadService } from "../../../../components/fxforward-curve-type/services/fxforward-spread.service";
-
+export enum CurrencyFlag {
+  CCY1,
+  CCY2,
+}
 @Component({
   selector: "app-update-fxforward-curve-type",
   templateUrl: "./update-fxforward-curve-type.component.html",
@@ -28,6 +25,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   AllcurveTypes = [];
   curveTypes = [];
   curveTenorConfigs = [];
+  currencyFlags = CurrencyFlag;
 
   constructor(
     public dialogRef: MatDialogRef<UpdateFxforwardCurveTypeComponent>,
@@ -41,29 +39,28 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    console.log(this.data);
     this.initForm();
     this.fillLists();
   }
 
   initForm(): void {
     this.updateForm = this.fb.group({
-      ID: this.data?.element?.ID ||0,
+      ID: this.data?.element?.ID || 0,
       DiscountingResults: this.fb.array([]),
     });
 
-    if (this.data.CurveConfigurationType === "DealsIds") {
-      if (this.data.element !== null) {
-        this.AddDiscountItem({
-          DiscountingCurveID: this.data.element?.DiscountingCurveID,
-          FxForwardSpreads: this.data.element?.SpecificFxForwardSpreads,
-        });
-      } else {
-        this.AddDiscountItem(null);
-      }
-    } else {
+    if (this.data.element !== null) {
       this.data.element?.DiscountingResults.map((x) => {
         this.AddDiscountItem(x);
       });
+    } else {
+     if(this.data.CurveConfigurationType === "DealsIds"){
+      this.AddDiscountItem({CurrencyFlag : "CCY1" ,SpecificFxForwardSpreads : []})
+      this.AddDiscountItem({CurrencyFlag : "CCY2" ,SpecificFxForwardSpreads : []})
+     }else{
+      this.AddDiscountItem(null)
+     }
     }
   }
 
@@ -72,46 +69,86 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   }
 
   AddDiscountItem(element) {
-    this.DiscountCurve.push(
-      this.fb.group({
-        ID: element?.ID || 0,
-        FxForwardCurveResultID: this.data?.element?.ID || 0,
-        Currency: [element?.Currency],
-        DiscountingCurveID: [element?.DiscountingCurveID],
-        FxForwardSpreads:
-          element?.FxForwardSpreads.length > 0
-            ? this.fb.array(
-                element?.FxForwardSpreads.map((s) => {
-                  return this.fb.group({
-                    ID: s?.ID || 0,
-                    FxForwardDiscountingResultID: s?.FxForwardDiscountingResultID  || 0,
-                    SpecificFxForwardCurveResultID: s?.SpecificFxForwardCurveResultID  || 0,
-                    Tenor: [{ value: s.Tenor, disabled: true }],
-                    Spread: [s.Spread, [Validators.required]],
-                  });
-                })
-              )
-            : this.fb.array([]),
-      })
-    );
+    if (this.data.CurveConfigurationType === "DealsIds") {
+      this.DiscountCurve.push(
+        this.fb.group({
+          ID: element?.ID || 0,
+          SpecificFxForwardCurveResultID: this.data?.element?.ID || 0,
+          Currency: [element?.Currency],
+          CurrencyFlag: [element?.CurrencyFlag],
+          DiscountingCurveID: [element?.DiscountingCurveID],
+          SpecificFxForwardSpreads:
+            element?.SpecificFxForwardSpreads?.length > 0
+              ? this.fb.array(
+                  element?.SpecificFxForwardSpreads.map((s) => {
+                    return this.fb.group({
+                      ID: s?.ID || 0,
+                      /* FxForwardDiscountingResultID: s?.FxForwardDiscountingResultID  || 0, */
+                      SpecificFxForwardCurveCCYResultID:
+                        s?.SpecificFxForwardCurveCCYResultID || 0,
+                      Tenor: [{ value: s.Tenor, disabled: true }],
+                      Spread: [s.Spread, [Validators.required]],
+                    });
+                  })
+                )
+              : this.fb.array([]),
+        })
+      );
+    } else {
+      this.DiscountCurve.push(
+        this.fb.group({
+          ID: element?.ID || 0,
+          FxForwardCurveResultID: this.data?.element?.ID || 0,
+          CCY1: [element?.CCY1],
+          CCY2: [element?.CCY2],
+          DiscountingCurveID: [element?.DiscountingCurveID],
+          FxForwardSpreads:
+            element?.FxForwardSpreads.length > 0
+              ? this.fb.array(
+                  element?.FxForwardSpreads.map((s) => {
+                    return this.fb.group({
+                      ID: s?.ID || 0,
+                      FxForwardDiscountingResultID:
+                        s?.FxForwardDiscountingResultID || 0,
+                      SpecificFxForwardCurveResultID:
+                        s?.SpecificFxForwardCurveResultID || 0,
+                      Tenor: [{ value: s.Tenor, disabled: true }],
+                      Spread: [s.Spread, [Validators.required]],
+                    });
+                  })
+                )
+              : this.fb.array([]),
+        })
+      );
+    }
   }
 
   deleteDiscountCurve(idx): void {
     this.DiscountCurve.removeAt(idx);
   }
 
-  loadSpreads(curveResultId, configItemId, fxForwardResultId , manualLoad = false): void {
-    const spreadsArray = this.updateForm.get(
-      `DiscountingResults.${configItemId}.FxForwardSpreads`
-    ) as FormArray;
+  loadSpreads(
+    curveResultId,
+    configItemId,
+    fxForwardResultId,
+    manualLoad = false
+  ): void {
+    const spreadsArray =
+      this.data.CurveConfigurationType === "DealsIds"
+        ? (this.updateForm.get(
+            `DiscountingResults.${configItemId}.SpecificFxForwardSpreads`
+          ) as FormArray)
+        : (this.updateForm.get(
+            `DiscountingResults.${configItemId}.FxForwardSpreads`
+          ) as FormArray);
     if (manualLoad || spreadsArray.length > 0) {
       spreadsArray.clear();
       this.curveResultService.GetById(curveResultId).subscribe((res) => {
         res.Tenors.map((t) => {
           spreadsArray.push(
             this.fb.group({
-              ID : 0,
-              FxForwardDiscountingResultID :fxForwardResultId || 0,
+              ID: 0,
+              FxForwardDiscountingResultID: fxForwardResultId || 0,
               Tenor: [{ value: t.Name, disabled: true }],
               Spread: [, [Validators.required]],
             })
@@ -181,18 +218,9 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
     const updateFormValue = this.updateForm.getRawValue();
     this.dialogRef.close({
       status: DialogResponseStatus.Success,
-      data:
-        this.data?.CurveConfigurationType === "Folder"
-          ? {
-              ...this.updateForm.getRawValue(),
-            }
-          : {
-              ID: this.data?.element?.ID,
-              DiscountingCurveID:
-                updateFormValue.DiscountingResults[0].DiscountingCurveID,
-              SpecificFxForwardSpreads:
-                updateFormValue.DiscountingResults[0].FxForwardSpreads,
-            },
+      data: {
+        ...this.updateForm.getRawValue(),
+      },
     });
   }
 

@@ -497,7 +497,7 @@ export class GlobalMarketSidebarComponent {
       children: [
         {
           name: "PnL reporting",
-          route: "solutions/deal-checker",
+          route: "pnl-reporting",
           icon: "dashboard",
           children: [],
           active: true,

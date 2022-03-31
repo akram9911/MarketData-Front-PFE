@@ -221,7 +221,7 @@ export class UpdateSwapCurveComponent implements OnInit {
         spreadsArray.push(
           this.fb.group({
             Tenor: [{ value: t.Name, disabled: true }],
-            Spread: [, [Validators.required]],
+            Spread: [0, [Validators.required]],
           })
         );
       });
@@ -238,7 +238,7 @@ export class UpdateSwapCurveComponent implements OnInit {
             this.SpecificSwapSpreads.push(
               this.fb.group({
                 Tenor: [{ value: t.Name, disabled: true }],
-                Spread: [, [Validators.required]],
+                Spread: [0, [Validators.required]],
                 ID: 0,
                 SpecificSwapCurveResultID: this.data?.element?.ID,
               })
@@ -283,7 +283,7 @@ export class UpdateSwapCurveComponent implements OnInit {
                   ID: s?.ID || 0,
                   SwapDiscountingResultID: element?.ID || 0,
                   Tenor: [{ value: s.Tenor, disabled: true }],
-                  Spread: [s.Spread, [Validators.required]],
+                  Spread: [s.Spread || 0, [Validators.required]],
                 });
               })
             )

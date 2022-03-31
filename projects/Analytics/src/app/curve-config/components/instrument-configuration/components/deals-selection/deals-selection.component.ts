@@ -161,6 +161,7 @@ export class DealsSelectionComponent implements OnInit {
 
   emitDeals(): void {
     this.dealSelected.emit({
+      searchCriteria : this.searchCriteria,
       instrument: this.instrument,
       deals: this.deals
         .filter((x) => x.selected)

@@ -249,6 +249,7 @@ export class UpdateConfigurationComponent implements OnInit {
                 Instrument: [res.data.instrument],
                 Deals: [res.data.deals],
                 InstrumentCurveResult: [],
+
               })
             );
           }

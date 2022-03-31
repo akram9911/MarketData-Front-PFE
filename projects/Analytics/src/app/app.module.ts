@@ -71,6 +71,7 @@ import { ValuationJobsComponent } from "./valuation/valuation-jobs/valuation-job
 import { DetailsComponent as ValuationJobDetails } from "./valuation/valuation-jobs/dialogs/details/details.component";
 import { HistoryComponent as ValuationJobHistory } from "./valuation/valuation-jobs/dialogs/history/history.component";
 import { RescheduleComponent as ValuationJobReschedule } from "./valuation/valuation-jobs/dialogs/reschedule/reschedule.component";
+import { PnlReportingComponent } from './pnl-reporting/pnl-reporting.component';
 
 @NgModule({
   declarations: [
@@ -133,6 +134,7 @@ import { RescheduleComponent as ValuationJobReschedule } from "./valuation/valua
     ValuationJobDetails,
     ValuationJobHistory,
     ValuationJobReschedule,
+    PnlReportingComponent,
   ],
   imports: [
     BrowserModule,

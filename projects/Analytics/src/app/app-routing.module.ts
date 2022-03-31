@@ -27,6 +27,7 @@ import { GlobalMarketSidebarComponent } from "src/app/modules/cdgk/business-work
 import { BondValuation } from "./valuation/bond-valuation/models/bond-valuation.model";
 import { BondValuationComponent } from "./valuation/bond-valuation/bond-valuation.component";
 import { ValuationJobsComponent } from "./valuation/valuation-jobs/valuation-jobs.component";
+import { PnlReportingComponent } from "./pnl-reporting/pnl-reporting.component";
 
 const routes: Routes = [
   {
@@ -109,6 +110,20 @@ const routes: Routes = [
       {
         path: "jobs",
         component: ValuationJobsComponent,
+      },
+      {
+        path: "",
+        component: GlobalMarketSidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+  },
+  {
+    path: "pnl-reporting",
+    children: [
+      {
+        path: "",
+        component: PnlReportingComponent,
       },
       {
         path: "",

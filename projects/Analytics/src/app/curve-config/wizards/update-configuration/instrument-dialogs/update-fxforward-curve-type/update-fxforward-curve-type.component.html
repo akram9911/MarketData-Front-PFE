@@ -35,10 +35,49 @@
             class="discount-item"
           >
             <div class="row">
-              <div class="col" *ngIf="data.CurveConfigurationType === 'Folder'">
+              <div class="col" *ngIf="data.CurveConfigurationType === 'DealsIds'">
                 <mat-form-field color="primary" appearance="outline">
                   <mat-label>Currency </mat-label>
                   <mat-select formControlName="Currency">
+                    <mat-option
+                      *ngFor="let item of currencies | enumToArray"
+                      [value]="item.name"
+                    >
+                      {{ item.name }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div class="col" *ngIf="data.CurveConfigurationType === 'DealsIds'">
+                <mat-form-field color="primary" appearance="outline">
+                  <mat-label>Currency Flag</mat-label>
+                  <mat-select formControlName="CurrencyFlag">
+                    <mat-option
+                      *ngFor="let item of currencyFlags | enumToArray"
+                      [value]="item.name"
+                    >
+                      {{ item.name }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div class="col" *ngIf="data.CurveConfigurationType === 'Folder'">
+                <mat-form-field color="primary" appearance="outline">
+                  <mat-label>Currency One</mat-label>
+                  <mat-select formControlName="CCY1">
+                    <mat-option
+                      *ngFor="let item of currencies | enumToArray"
+                      [value]="item.name"
+                    >
+                      {{ item.name }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div class="col" *ngIf="data.CurveConfigurationType === 'Folder'">
+                <mat-form-field color="primary" appearance="outline">
+                  <mat-label>Currency Two</mat-label>
+                  <mat-select formControlName="CCY2">
                     <mat-option
                       *ngFor="let item of currencies | enumToArray"
                       [value]="item.name"
@@ -103,7 +142,46 @@
                 </button>
               </div>
             </div>
-            <div class="row">
+            <div class="row" *ngIf="data.CurveConfigurationType === 'DealsIds'">
+              <div class="col">
+                <mat-accordion
+                  *ngIf="
+                    item.controls['SpecificFxForwardSpreads']['controls'].length > 0
+                  "
+                  formArrayName="SpecificFxForwardSpreads"
+                >
+                  <mat-expansion-panel>
+                    <mat-expansion-panel-header
+                      style="padding: 0 24px !important"
+                    >
+                      <mat-panel-title> Spreads </mat-panel-title>
+                    </mat-expansion-panel-header>
+
+                    <div
+                      class="row"
+                      *ngFor="
+                        let spread of item.controls['SpecificFxForwardSpreads']
+                          .controls;
+                        let spreadIdx = index
+                      "
+                      [formGroupName]="spreadIdx"
+                    >
+                      <div class="col">
+                        <mat-form-field appearance="outline">
+                          <input matInput formControlName="Tenor" />
+                        </mat-form-field>
+                      </div>
+                      <div class="col">
+                        <mat-form-field appearance="outline">
+                          <input matInput formControlName="Spread" />
+                        </mat-form-field>
+                      </div>
+                    </div>
+                  </mat-expansion-panel>
+                </mat-accordion>
+              </div>
+            </div>
+            <div class="row" *ngIf="data.CurveConfigurationType === 'Folder'">
               <div class="col">
                 <mat-accordion
                   *ngIf="
