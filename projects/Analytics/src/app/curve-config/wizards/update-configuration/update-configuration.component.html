@@ -90,6 +90,18 @@
             formArrayName="GlobalConfigurations"
           >
             <div class="step-container">
+              <div
+                class="row"
+                *ngIf="errors?.GlobalConfigurations?.length > 0"
+              >
+                <div class="col">
+                  <div class="alert alert-danger">
+                    <span *ngFor="let e of errors?.GlobalConfigurations">
+                      {{ e | json }}
+                    </span>
+                  </div>
+                </div>
+              </div>
               <div class="row">
                 <div class="col">
                   <div class="alert alert-info">
@@ -226,13 +238,25 @@
               >
                 <mat-icon
                   color="warn"
-                  *ngIf="formGroupErrors.SpecificConfigurations"
+                  *ngIf="errors?.SpecificConfigurations?.length > 0"
                   >warning</mat-icon
                 >
                 Specific deals configurations
               </div>
             </ng-template>
             <div class="step-container">
+              <div
+                class="row"
+                *ngIf="errors?.SpecificConfigurations?.length > 0"
+              >
+                <div class="col">
+                  <div class="alert alert-danger">
+                    <span *ngFor="let e of errors?.SpecificConfigurations">
+                      {{ e | json }}
+                    </span>
+                  </div>
+                </div>
+              </div>
               <div class="row">
                 <div class="col">
                   <div class="alert alert-info">

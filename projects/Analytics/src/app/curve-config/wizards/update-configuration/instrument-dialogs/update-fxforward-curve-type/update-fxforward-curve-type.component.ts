@@ -99,8 +99,8 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
         this.fb.group({
           ID: element?.ID || 0,
           FxForwardCurveResultID: this.data?.element?.ID || 0,
-          CCY1: [element?.CCY1],
-          CCY2: [element?.CCY2],
+          CCY1: [{value : element?.CCY1 , disabled : true}],
+          CCY2: [{value : element?.CCY2 , disabled : true}],
           DiscountingCurveID: [element?.DiscountingCurveID],
           FxForwardSpreads:
             element?.FxForwardSpreads.length > 0

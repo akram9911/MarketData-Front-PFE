@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 
 @Component({
   selector: 'app-pnl-reporting',
@@ -8,7 +9,9 @@ import { Component, OnInit } from '@angular/core';
 export class PnlReportingComponent implements OnInit {
   isLoading = false
   expanded = false
-  constructor() { }
+  constructor(private sss : SidebarStateService) {
+    this.sss.setIsNavDisabled(false)
+   }
 
   ngOnInit(): void {
   }

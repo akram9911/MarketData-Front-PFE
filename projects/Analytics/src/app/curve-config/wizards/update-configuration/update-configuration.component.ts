@@ -403,7 +403,7 @@ export class UpdateConfigurationComponent implements OnInit {
           },
           (err) => {
             this.errors = err;
-            this.matchErrorsWithForm();
+            //this.matchErrorsWithForm();
           }
         );
     } else {
