@@ -554,7 +554,7 @@ export class GlobalMarketSidebarComponent {
               children: [
                 {
                   name: "Pricing configuration jobs",
-                  route: "analytics/curve-config/instrument",
+                  route: "analytics/curve-config/jobs",
                   icon: "attach_money",
                   children: [],
                   active: true,

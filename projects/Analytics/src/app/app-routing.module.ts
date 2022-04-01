@@ -28,6 +28,7 @@ import { BondValuation } from "./valuation/bond-valuation/models/bond-valuation.
 import { BondValuationComponent } from "./valuation/bond-valuation/bond-valuation.component";
 import { ValuationJobsComponent } from "./valuation/valuation-jobs/valuation-jobs.component";
 import { PnlReportingComponent } from "./pnl-reporting/pnl-reporting.component";
+import { JobsComponent } from "./curve-config/jobs/jobs.component";
 
 const routes: Routes = [
   {
@@ -58,6 +59,10 @@ const routes: Routes = [
       {
         path: "instrument",
         component: CurveConfigComponent,
+      },
+      {
+        path: "jobs",
+        component: JobsComponent,
       },
       {
         path: "curve-type",

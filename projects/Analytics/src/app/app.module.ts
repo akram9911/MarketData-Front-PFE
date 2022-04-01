@@ -72,6 +72,10 @@ import { DetailsComponent as ValuationJobDetails } from "./valuation/valuation-j
 import { HistoryComponent as ValuationJobHistory } from "./valuation/valuation-jobs/dialogs/history/history.component";
 import { RescheduleComponent as ValuationJobReschedule } from "./valuation/valuation-jobs/dialogs/reschedule/reschedule.component";
 import { PnlReportingComponent } from './pnl-reporting/pnl-reporting.component';
+import { JobsComponent } from './curve-config/jobs/jobs.component';
+import { DetailsComponent as CurveConfigJobDetails } from "./curve-config/jobs/dialogs/details/details.component";
+import { HistoryComponent as CurveConfigJobHistory } from "./curve-config/jobs/dialogs/history/history.component";
+import { RescheduleComponent as CurveConfigJobReschedule } from "./curve-config/jobs/dialogs/reschedule/reschedule.component";
 
 @NgModule({
   declarations: [
@@ -135,6 +139,11 @@ import { PnlReportingComponent } from './pnl-reporting/pnl-reporting.component';
     ValuationJobHistory,
     ValuationJobReschedule,
     PnlReportingComponent,
+    //CurveConfig Jobs Dialogs and components
+    JobsComponent,
+    CurveConfigJobDetails,
+    CurveConfigJobHistory,
+    CurveConfigJobReschedule,
   ],
   imports: [
     BrowserModule,
