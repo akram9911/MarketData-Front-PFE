@@ -16,7 +16,7 @@ export class BondValuationService extends ApiService<BondValuation> {
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically("platform-reporting");
+    super.loadApiUrlDynamically("cashpnl");
   }
 
   public Count(): Observable<number> {

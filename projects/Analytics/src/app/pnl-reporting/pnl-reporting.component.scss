@@ -2,10 +2,28 @@
   padding: 20px;
 }
 .expansion-title {
-  font-weight: 200;
-  font-size: 1.2rem;
+font-weight: 200;
+  // font-size: 1.2rem;
 }
 
 .expansion-header {
   padding: 0 24px !important
+}
+.mat-card {
+
+  padding: inherit !important;
+  font-size: medium !important;
+  justify-content: center !important;
+}
+.mat-card-header .mat-card-title {
+  font-size: small !important;
+}
+
+.mat-card-actions, .mat-card-subtitle, .mat-card-content {
+
+  margin-bottom: auto !important;
+}
+.bottom-buffer { margin-bottom:15px !important; }
+table {
+  width: 100%;
 }

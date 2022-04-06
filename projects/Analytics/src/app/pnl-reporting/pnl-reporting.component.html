@@ -23,12 +23,79 @@
 
   <mat-accordion>
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <br />
+      <div class="row" *ngIf="advancedSearch">
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Folders</mat-label>
+            <mat-select [ngModel]="searchCriteria.FoldersList" 
+            (ngModelChane)="searchCriteria.FoldersList" placeholder="Folders" multiple>
+              <mat-option *ngFor="let folder of allFolders" [value]="folder.ShortName">{{
+                folder.ShortName
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <!-- <div class="col-4" *ngIf="seedForm.controls['Folders'] != null">
+          <mat-form-field appearance="outline">
+            <mat-label>Folders</mat-label>
+            <mat-select placeholder="Folders" formControlName="Folders" multiple>
+              <mat-option *ngFor="let c of folders" [value]="c.ID">{{
+                c.ShortName
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div> -->
+        <!-- <mat-form-field class="col-4">
+          <input
+            type="text"
+            name="Folder"
+            placeholder="Folder"
+            aria-label="Number"
+            matInput
+            [formControl]="searchFolderControl"
+            [matAutocomplete]="autoFolder"
+            [(ngModel)]="searchCriteria.Folder"
+          />
+          <mat-autocomplete #autoFolder="matAutocomplete">
+            <mat-option
+              *ngFor="let c of filteredFolders | async"
+              [value]="c.ShortName"
+              >{{ c.ShortName }}</mat-option
+            >
+          </mat-autocomplete>
+          <mat-icon matSuffix (click)="resetFolders()">clear</mat-icon>
+        </mat-form-field> -->
+        <mat-form-field class="col">
+          <input matInput [matDatepicker]="OperationDateStart" (focus)="OperationDateStart.open()" placeholder="Operation Date Start"
+            name="OperationDateStart" [(ngModel)]="searchCriteria.OperationDate" />
+          <mat-datepicker-toggle matSuffix [for]="OperationDateStart"></mat-datepicker-toggle>
+          <mat-datepicker #OperationDateStart></mat-datepicker>
+        </mat-form-field>
+        <div class="col">
+          <button
+            mat-flat-button
+            
+            color="primary"
+            (click)="applySearchCriteria()"
+          >
+            <mat-icon>search</mat-icon> Search
+          </button>
+          <!-- <button mat-stroked-button
+            color="primary"
+            class="float-right btnadvancedSearch"
+            (click)="advancedSearch = !advancedSearch"
+          >
+            <span *ngIf="!advancedSearch">Advanced Search</span>           
+          </button> -->
+        </div>
+      </div>
     </mat-expansion-panel>
   </mat-accordion>
 
   <div class="mat-elevation-z8 dashboard-container table-area">
     <div class="container-fluid">
-      <div class="row" style="margin-bottom: 15px">
+      <!-- <div class="row bottom-buffer">
         <div class="col">
           <mat-card>
             <mat-card-header>
@@ -53,8 +120,8 @@
             </mat-card-header>
           </mat-card>
         </div>
-      </div>
-      <div class="row">
+      </div> -->
+      <!-- <div class="row">
         <div class="col">
           <mat-accordion displayMode="flat" [multi]="true">
             <mat-expansion-panel>
@@ -62,9 +129,8 @@
                 <mat-panel-title>
                   <div class="expansion-title">Securities</div>
                 </mat-panel-title>
-                <mat-panel-description> 15 000 MAD </mat-panel-description>
+                <mat-panel-description>15 000 MAD</mat-panel-description>
               </mat-expansion-panel-header>
-
               <mat-accordion displayMode="flat" [multi]="true">
                 <mat-expansion-panel>
                   <mat-expansion-panel-header class="expansion-header">
@@ -91,12 +157,64 @@
                 <mat-panel-title>
                   <div class="expansion-title">Derivatives</div>
                 </mat-panel-title>
-                <mat-panel-description> 15 000 MAD </mat-panel-description>
+                <mat-panel-description>15 000 MAD</mat-panel-description>
               </mat-expansion-panel-header>
             </mat-expansion-panel>
           </mat-accordion>
         </div>
+      </div> -->
+
+      <div class="row">
+        <div class="col">
+          
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8 table-hover">
+  <ng-container matColumnDef="Name">
+    <th mat-header-cell *matHeaderCellDef> 
+      <span [style.paddingLeft.px]="40">  </span>
+    </th>
+    <td mat-cell *matCellDef="let data"> 
+      <button mat-icon-button 
+              [style.visibility]="!data.expandable ? 'hidden' : ''"
+              [style.marginLeft.px]="data.level * 32"
+              (click)="treeControl.toggle(data)">
+        <mat-icon class="mat-icon-rtl-mirror">
+          {{treeControl.isExpanded(data) ? 'expand_more' : 'chevron_right'}}
+        </mat-icon>
+      </button>
+
+      {{data.Name}}
+    </td>
+  </ng-container> 
+
+  <ng-container matColumnDef="Daily">
+    <th mat-header-cell *matHeaderCellDef> Daily </th>
+    <td mat-cell [style.color]="data.Daily < 0 ? 'red' : 'green'"  *matCellDef="let data"> {{data.Daily}} </td>
+  </ng-container> 
+  <ng-container matColumnDef="MonthToDate">
+    <th mat-header-cell *matHeaderCellDef> Month To Date </th>
+    <td mat-cell [style.color]="data.MonthToDate < 0 ? 'red' : 'green'" *matCellDef="let data"> {{data.MonthToDate}} </td>
+  </ng-container> 
+  <ng-container matColumnDef="YearToDate">
+    <th mat-header-cell *matHeaderCellDef> Year To Date </th>
+    <td mat-cell [style.color]="data.YearToDate < 0 ? 'red' : 'green'"  *matCellDef="let data"> {{data.YearToDate}} </td>
+  </ng-container> 
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+        </div>
       </div>
     </div>
   </div>
+
+
+
 </div>
+
+
+
+
+
+<!-- Copyright 2018 Google Inc. All Rights Reserved.
+    Use of this source code is governed by an MIT-style license that
+    can be found in the LICENSE file at http://angular.io/license -->
