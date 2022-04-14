@@ -16,8 +16,7 @@ export class SwapValuationService extends ApiService<SwapValuation> {
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    //super.loadApiUrlDynamically("cash");
-    this.api_url="http://localhost:53589/api/v1/"
+    super.loadApiUrlDynamically("cash");
   }
 
   public Count(): Observable<number> {

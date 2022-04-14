@@ -19,7 +19,6 @@ export class PnlReportingService  extends ApiService<any>{
   ) {
     super(http, datePipe, env);
     super.loadApiUrlDynamically("cash");
-    // this.api_url="http://localhost:53589/api/v1/"
   }
 
   public GetDefaultView(
