@@ -19,7 +19,7 @@ export class CashJobService extends ApiService<CashJob> {
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically("cashpnl");
+    super.loadApiUrlDynamically("cash");
   }
 
   GetJobs(): Observable<CashJob[]> {

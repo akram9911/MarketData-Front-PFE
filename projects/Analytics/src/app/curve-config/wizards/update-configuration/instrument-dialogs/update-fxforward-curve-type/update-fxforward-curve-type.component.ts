@@ -39,7 +39,6 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    console.log(this.data);
     this.initForm();
     this.fillLists();
   }
@@ -99,8 +98,8 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
         this.fb.group({
           ID: element?.ID || 0,
           FxForwardCurveResultID: this.data?.element?.ID || 0,
-          CCY1: [{value : element?.CCY1 , disabled : true}],
-          CCY2: [{value : element?.CCY2 , disabled : true}],
+          CCY1: [{value : element?.CCY1 , disabled : element!==null}],
+          CCY2: [{value : element?.CCY2 , disabled : element!==null}],
           DiscountingCurveID: [element?.DiscountingCurveID],
           FxForwardSpreads:
             element?.FxForwardSpreads.length > 0

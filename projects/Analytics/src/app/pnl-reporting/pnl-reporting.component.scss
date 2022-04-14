@@ -27,3 +27,16 @@ font-weight: 200;
 table {
   width: 100%;
 }
+.mat-expansion-panel-body {
+  padding: 0 4px 0 !important;
+}
+
+.head-banner {
+  min-height: 110px !important;
+}
+.actions-banner {
+  top: 130px !important;
+}
+.container-fluid.header-background{
+  background:  linear-gradient(90deg, #658d1b 0%, #8bb937 54%, #c2d0a9 100%);
+}

@@ -139,11 +139,12 @@ export class ExportDialogComponent implements OnInit {
 
   submit() {
     this.dialogRef.close(
-      this.Config.FieldGroups.map((x) => {
+      this.groupedConfigs.map((x) => {
         const obj = {};
         const arr = x.SubGroups.map((grp) => {
           return grp.Fields.filter((x) => x.IsChecked).map((x) => x.FieldName);
         });
+        
         obj[x.GroupName] = [].concat(...arr);
         return obj;
       })

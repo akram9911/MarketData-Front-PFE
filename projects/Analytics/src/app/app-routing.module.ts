@@ -26,6 +26,8 @@ import { CommonComponent } from "./curve-config/components/common/common.compone
 import { GlobalMarketSidebarComponent } from "src/app/modules/cdgk/business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
 import { BondValuation } from "./valuation/bond-valuation/models/bond-valuation.model";
 import { BondValuationComponent } from "./valuation/bond-valuation/bond-valuation.component";
+import { FxForwardValuationComponent } from "./valuation/fxforward-valuation/fxforward-valuation.component";
+import { SwapValuationComponent } from "./valuation/swap-valuation/swap-valuation.component";
 import { ValuationJobsComponent } from "./valuation/valuation-jobs/valuation-jobs.component";
 import { PnlReportingComponent } from "./pnl-reporting/pnl-reporting.component";
 import { JobsComponent } from "./curve-config/jobs/jobs.component";
@@ -111,6 +113,14 @@ const routes: Routes = [
       {
         path: "bond-valuation",
         component: BondValuationComponent,
+      },
+      {
+        path: "fxforward-valuation",
+        component: FxForwardValuationComponent,
+      },
+      {
+        path: "swap-valuation",
+        component: SwapValuationComponent,
       },
       {
         path: "jobs",

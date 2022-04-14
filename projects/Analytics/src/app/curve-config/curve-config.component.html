@@ -48,7 +48,7 @@
         <th mat-header-cell *matHeaderCellDef>Default</th>
         <td mat-cell *matCellDef="let element">
           <mat-icon *ngIf="element.IsDefault">done</mat-icon>
-          <mat-icon *ngIf="!element.IsDefault">clear</mat-icon>
+          <!-- <mat-icon *ngIf="!element.IsDefault">clear</mat-icon> -->
         </td>
       </ng-container>
       <ng-container matColumnDef="Operations">
@@ -63,6 +63,9 @@
           </button>
           <button matTooltip="Delete" mat-icon-button (click)="Delete(element)">
             <mat-icon>delete_outline</mat-icon>
+          </button>
+          <button matTooltip="Activate" *ngIf="!element.IsDefault" mat-icon-button (click)="Activate(element)">
+            <mat-icon>done</mat-icon>
           </button>
         </td>
       </ng-container>

@@ -17,7 +17,7 @@ export class ValuationJobHistoryService extends ApiService<ValuationJobHistory> 
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically("cashpnl");
+    super.loadApiUrlDynamically("cash");
   }
 
   public GetById(jobName: string): Observable<ValuationJobHistory> {

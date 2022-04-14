@@ -17,7 +17,7 @@ export class CashService extends ApiService<Cash> {
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically("cashpnl");
+    super.loadApiUrlDynamically("cash");
   }
 
   GetByOperationDate(operationDate): Observable<Cash[]> {

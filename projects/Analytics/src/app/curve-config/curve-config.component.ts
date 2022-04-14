@@ -1,6 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { ConfirmationDialogComponent } from "src/app/core/ui/components/confirmation-dialog/confirmation-dialog.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { CommonComponent } from "./components/common/common.component";
@@ -70,6 +71,42 @@ export class CurveConfigComponent implements OnInit {
       .subscribe(() => {
         this.getAll();
       });
+  }
+  
+  Activate(element) {
+    this.dialog
+    .open(ConfirmationDialogComponent, {
+      data: {
+        message: "Are you sure you want to activate this configuration ?",
+      },
+      disableClose: true,
+    })
+    .afterClosed()
+    .subscribe((res) => {
+      if (res) {
+        this.configService.Activate(element.ID).subscribe(
+          (res) => {
+           this.getAll();
+          },
+          (err) => {
+            // this.dialogRef.close({
+            //   status: DialogResponseStatus.Error,
+            //   message: err,
+            // } as DialogResponse);
+          }
+        );
+      }
+    });
+    // this.dialog
+    //   .open(DeleteComponent, {
+    //     data: { service: this.configService, id: element.ID },
+    //     width: "40%",
+    //     disableClose : true
+    //   })
+    //   .afterClosed()
+    //   .subscribe(() => {
+    //     this.getAll();
+    //   });
   }
 
   OpenCommonConfiguration() : void {

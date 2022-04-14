@@ -17,6 +17,7 @@ const api_bond_fixing_config_prefix = "/BondFixings/";
 const api_swap_fixing_config_prefix = "/SwapFixings/";
 
 const api_specific_config_prefix = "/SpecificConfigs/";
+const api_pricing_configuration_activate_prefix = "/Activate?id=";
 
 export default {
   api_instrument_configuration_prefix,
@@ -34,4 +35,5 @@ export default {
   api_tenor_config_prefix,
   api_fxforward_spread_prefix,
   api_specific_config_prefix,
+  api_pricing_configuration_activate_prefix
 };

@@ -18,7 +18,7 @@ export class CashJobHistoryService extends ApiService<CashJobHistory> {
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically("cashpnl");
+    super.loadApiUrlDynamically("cash");
   }
 
   public GetById(jobName: string): Observable<CashJobHistory> {

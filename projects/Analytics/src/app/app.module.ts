@@ -67,6 +67,8 @@ import { UpdateConfigurationComponent } from "./curve-config/wizards/update-conf
 import { SelectFolderComponent } from "./curve-config/dialogs/select-folder/select-folder.component";
 import { InstrumentResultsDetailsComponent } from "./curve-config/dialogs/instrument-results-details/instrument-results-details.component";
 import { BondValuationComponent } from "./valuation/bond-valuation/bond-valuation.component";
+import { FxForwardValuationComponent } from "./valuation/fxforward-valuation/fxforward-valuation.component";
+import { SwapValuationComponent } from "./valuation/swap-valuation/swap-valuation.component";
 import { ValuationJobsComponent } from "./valuation/valuation-jobs/valuation-jobs.component";
 import { DetailsComponent as ValuationJobDetails } from "./valuation/valuation-jobs/dialogs/details/details.component";
 import { HistoryComponent as ValuationJobHistory } from "./valuation/valuation-jobs/dialogs/history/history.component";
@@ -134,6 +136,8 @@ import { RescheduleComponent as CurveConfigJobReschedule } from "./curve-config/
     SelectFolderComponent,
     InstrumentResultsDetailsComponent,
     BondValuationComponent,
+    FxForwardValuationComponent,
+    SwapValuationComponent,
     ValuationJobsComponent,
     ValuationJobDetails,
     ValuationJobHistory,

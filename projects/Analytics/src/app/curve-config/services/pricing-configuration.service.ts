@@ -18,7 +18,8 @@ export class PricingConfigurationService extends ApiService<Configuration> {
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically("instrumentchoice");
+    //super.loadApiUrlDynamically("instrumentchoice");
+    this.api_url="http://localhost:39770/api/v1";
   }
 
   public GetPagedList(
@@ -68,4 +69,8 @@ export class PricingConfigurationService extends ApiService<Configuration> {
       model
     );
   }
+  public Activate(id: number): Observable<Configuration> {
+    return super.put( Routes.api_configuration_prefix + Routes.api_pricing_configuration_activate_prefix + id);
+  }
+
 }

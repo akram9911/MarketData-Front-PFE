@@ -1,14 +1,51 @@
-<div>
+<!-- <div> -->
   <mat-progress-bar
     mode="indeterminate"
     color="primary"
-    *ngIf="isLoading"
+    *ngIf="isLoadingResults"
   ></mat-progress-bar>
   <mat-toolbar class="head-banner-controls">
-    <div>PnL Reporting</div>
+    <!-- <div>PnL Reporting</div>
     <span class="spacer"></span>
-    &nbsp;
+    &nbsp; -->
+    <div class="row">
+      <div class="col">PnL Reporting</div>
+    </div>
+   
   </mat-toolbar>
+  <div class="container-fluid header-background">
+   
+    <div class="row">
+     
+      <div class="col-2 offset-3">
+               <div class="card card-stats">
+                   <div class="card-header card-header-warning card-header-icon">
+                       <div class="card-icon">
+                        <i class="material-icons">info_outline</i> <b> Cash jobs</b>
+                       </div>
+                   </div>
+               </div>
+           </div>
+       <div class="col-2">
+               <div class="card card-stats">
+                   <div class="card-header card-header-success card-header-icon">
+                       <div class="card-icon">
+                        <i class="material-icons">info_outline</i> <b> Valuation Jobs</b>
+                       </div>
+                   </div>
+               </div>
+           </div>
+           <div class="col-2">
+               <div class="card card-stats">
+                   <div class="card-header card-header-danger card-header-icon">
+                       <div class="card-icon">
+                           <i class="material-icons">info_outline</i> <b> Reporting Jobs</b>
+                       </div>
+                   </div>
+               </div>
+           </div>
+   </div>
+   </div>
   <div class="head-banner"></div>
   <div class="actions-banner">
     <button
@@ -207,9 +244,9 @@
     </div>
   </div>
 
+<!-- 
 
-
-</div>
+</div> -->
 
 
 

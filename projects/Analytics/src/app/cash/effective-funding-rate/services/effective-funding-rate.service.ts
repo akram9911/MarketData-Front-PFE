@@ -17,7 +17,7 @@ export class EffectiveFundingRateService extends ApiService<EffectiveFundingRate
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically("cashpnl");
+    super.loadApiUrlDynamically("cash");
   }
 
   public GetPagedList(
