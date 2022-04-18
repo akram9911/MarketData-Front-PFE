@@ -267,7 +267,7 @@
 
         <div *ngIf="selectedCurve == CURVES.MoroccanBondCurve">
           <div class="row">
-            <div class="col-6">
+            <div class="col" *ngIf="!snapInterval">
               <mat-form-field>
                 <input
                   matInput
@@ -284,7 +284,7 @@
                 <mat-datepicker #TD></mat-datepicker>
               </mat-form-field>
             </div>
-            <div class="col-6">
+            <div class="col" *ngIf="!snapInterval">
               <mat-form-field>
                 <input
                   matInput
@@ -301,9 +301,7 @@
                 <mat-datepicker #CreatedOn></mat-datepicker>
               </mat-form-field>
             </div>
-          </div>
-          <div class="row">
-            <div class="col-6">
+            <div class="col" *ngIf="snapInterval">
               <mat-form-field>
                 <input
                   matInput
@@ -320,7 +318,7 @@
                 <mat-datepicker #TradeDateStart></mat-datepicker>
               </mat-form-field>
             </div>
-            <div class="col-6">
+            <div class="col" *ngIf="snapInterval">
               <mat-form-field>
                 <input
                   matInput
@@ -341,7 +339,17 @@
                 ></mat-datepicker>
               </mat-form-field>
             </div>
+            <div class="col-2 checkboxHist">
+              <mat-checkbox
+              (change)="onChkSwapFilterChange($event)"                
+                color="primary"
+                >Search history</mat-checkbox
+              >
+            </div>
           </div>
+          <!-- <div class="row" *ngIf="snapInterval">
+            
+          </div> -->
           <div class="row">
             <div class="col button-group">
               <button
