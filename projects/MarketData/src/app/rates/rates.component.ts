@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, ViewChild } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { InternalCurveType, InternalCurveTypeMap } from "../common/enums.enum";
 import { Curve } from "../configuration/models/curve/curve.model";
@@ -34,6 +34,10 @@ import {
 } from "./columns";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { CONSTS } from "src/environments/environment.consts";
+import { MatCheckboxChange } from "@angular/material/checkbox";
+import { MatInput } from "@angular/material/input";
+import { MatDatepicker } from "@angular/material/datepicker";
+import { Moment } from "moment";
 
 @Component({
   selector: "app-rates",
@@ -571,4 +575,28 @@ export class RatesComponent extends PswCRUDComponent {
       "70%"
     );
   }
+
+  @ViewChild(MatDatepicker)
+  TD: MatDatepicker<Moment>;
+  @ViewChild(MatDatepicker)
+  TradeDateStart: MatDatepicker<Moment>;
+  @ViewChild(MatDatepicker)
+  TradeDateEnd: MatDatepicker<Moment>;
+  
+  
+   resetDatePicker(swap : boolean) {
+    if(!swap)
+    {
+    this.TradeDateStart.select(undefined);
+    this.TradeDateEnd.select(undefined);
+  }
+    else
+    {
+      this.TD.select(undefined);
+    }
+  }
+  onChkSwapFilterChange(ob: MatCheckboxChange) {
+    this.snapInterval = !this.snapInterval;
+    this.resetDatePicker(ob.checked);
+ }
 }

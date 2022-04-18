@@ -580,7 +580,10 @@
       <mat-step [stepControl]="_addForm['controls'].coupon" errorMessage="">
         <div formGroupName="coupon">
           <ng-template matStepLabel>Coupon</ng-template>
-
+         
+          <div class="hr-sect"><b>
+            Interest
+          </b></div>
           <div class="row">
             <div class="col-6">
               <mat-form-field color="accent">
@@ -602,7 +605,9 @@
                   </div>
                 </mat-error>
               </mat-form-field>
-            </div>
+            </div>           
+          </div>
+          <div class="row">
             <div class="col-6">
               <mat-form-field color="accent">
                 <mat-label> Coupon Rate</mat-label>
@@ -615,6 +620,54 @@
                   "
                 >
                   <div *ngFor="let err of errors.CouponRate">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+           
+            <div class="col-2 checkbox-col">
+              <mat-checkbox formControlName="IsFloating"
+                >Is Floating</mat-checkbox
+              >
+              <mat-error
+                *ngIf="
+                  _couponGroup.controls['IsFloating'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.IsFloating">- {{ err }}</div>
+              </mat-error>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Indexation Rate</mat-label>
+                <mat-select formControlName="IndexationRateID">
+                  <mat-option *ngFor="let b of indexations" [value]="b.ID">
+                    {{ b.ShortName }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Spread at Issue date (Bps)</mat-label>
+                <input
+                  matInput
+                  type="number"
+                  formControlName="SpreadAtIssueDate"
+                />
+                <mat-error
+                  *ngIf="
+                    _couponGroup.controls['SpreadAtIssueDate'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.SpreadAtIssueDate">
+                    - {{ err }}
+                  </div>
                 </mat-error>
               </mat-form-field>
             </div>
@@ -690,35 +743,7 @@
                 </mat-error>
               </mat-form-field>
             </div>
-          </div>
-
-          <div class="row">
-            <div class="col-2 checkbox-col">
-              <mat-checkbox formControlName="IsFloating"
-                >Is Floating</mat-checkbox
-              >
-              <mat-error
-                *ngIf="
-                  _couponGroup.controls['IsFloating'].hasError(
-                    'ServerValidation'
-                  )
-                "
-              >
-                <div *ngFor="let err of errors.IsFloating">- {{ err }}</div>
-              </mat-error>
-            </div>
-
-            <div class="col">
-              <mat-form-field color="accent">
-                <mat-label>Taux Indexation</mat-label>
-                <mat-select formControlName="IndexationRateID">
-                  <mat-option *ngFor="let b of indexations" [value]="b.ID">
-                    {{ b.ShortName }}
-                  </mat-option>
-                </mat-select>
-              </mat-form-field>
-            </div>
-          </div>
+          </div>         
           <div class="row">
             <div class="col-2 checkbox-col">
               <mat-checkbox formControlName="InterestAdjustment"
@@ -765,6 +790,10 @@
               </mat-form-field>
             </div>
           </div>
+          
+          <div class="hr-sect"><b>
+            Principal
+          </b></div>
           <div class="row">
             <div class="col">
               <mat-form-field color="accent">
@@ -840,30 +869,6 @@
               </mat-form-field>
             </div>
           </div>
-
-          <div class="row">
-            <div class="col">
-              <mat-form-field color="accent">
-                <mat-label>Spread at Issue date (Bps)</mat-label>
-                <input
-                  matInput
-                  type="number"
-                  formControlName="SpreadAtIssueDate"
-                />
-                <mat-error
-                  *ngIf="
-                    _couponGroup.controls['SpreadAtIssueDate'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.SpreadAtIssueDate">
-                    - {{ err }}
-                  </div>
-                </mat-error>
-              </mat-form-field>
-            </div>
-          </div>
         </div>
         <mat-action-row>
           <button
@@ -915,6 +920,25 @@
             </div>
             <div class="col-6">
               <mat-form-field color="accent">
+                <mat-label>Day count</mat-label>
+                <mat-select formControlName="DayCountID">
+                  <mat-option *ngFor="let ost of dayCounts" [value]="ost.ID">
+                    {{ ost.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _conventionsGroup.controls['DayCountID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.DayCountID">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <!-- <div class="col-6">
+              <mat-form-field color="accent">
                 <mat-label>Maturity date rolling</mat-label>
                 <mat-select formControlName="MaturityDateRollingID">
                   <mat-option *ngFor="let ost of dateRollings" [value]="ost.ID">
@@ -933,26 +957,28 @@
                   </div>
                 </mat-error>
               </mat-form-field>
-            </div>
+            </div> -->
           </div>
 
           <div class="row">
             <div class="col-6">
               <mat-form-field color="accent">
-                <mat-label>Day count</mat-label>
-                <mat-select formControlName="DayCountID">
+                <mat-label>Accrued day count</mat-label>
+                <mat-select formControlName="AccruedDayCountID">
                   <mat-option *ngFor="let ost of dayCounts" [value]="ost.ID">
                     {{ ost.ShortName }}
                   </mat-option>
                 </mat-select>
                 <mat-error
                   *ngIf="
-                    _conventionsGroup.controls['DayCountID'].hasError(
+                    _conventionsGroup.controls['AccruedDayCountID'].hasError(
                       'ServerValidation'
                     )
                   "
                 >
-                  <div *ngFor="let err of errors.DayCountID">- {{ err }}</div>
+                  <div *ngFor="let err of errors.AccruedDayCountID">
+                    - {{ err }}
+                  </div>
                 </mat-error>
               </mat-form-field>
             </div>
@@ -978,24 +1004,23 @@
               </mat-form-field>
             </div>
           </div>
-
           <div class="row">
             <div class="col-6">
               <mat-form-field color="accent">
-                <mat-label>Accrued day count</mat-label>
-                <mat-select formControlName="AccruedDayCountID">
-                  <mat-option *ngFor="let ost of dayCounts" [value]="ost.ID">
-                    {{ ost.ShortName }}
-                  </mat-option>
-                </mat-select>
+                <mat-label>Accrued coupon rounding</mat-label>
+                <input
+                  matInput
+                  type="number"
+                  formControlName="AccruedRounding"
+                />
                 <mat-error
                   *ngIf="
-                    _conventionsGroup.controls['AccruedDayCountID'].hasError(
+                    _conventionsGroup.controls['AccruedRounding'].hasError(
                       'ServerValidation'
                     )
                   "
                 >
-                  <div *ngFor="let err of errors.AccruedDayCountID">
+                  <div *ngFor="let err of errors.AccruedRounding">
                     - {{ err }}
                   </div>
                 </mat-error>
@@ -1023,24 +1048,19 @@
               </mat-form-field>
             </div>
           </div>
-
           <div class="row">
             <div class="col-6">
               <mat-form-field color="accent">
-                <mat-label>Accrued coupon rounding</mat-label>
-                <input
-                  matInput
-                  type="number"
-                  formControlName="AccruedRounding"
-                />
+                <mat-label>Price rounding</mat-label>
+                <input matInput type="number" formControlName="PriceRounding" />
                 <mat-error
                   *ngIf="
-                    _conventionsGroup.controls['AccruedRounding'].hasError(
+                    _conventionsGroup.controls['PriceRounding'].hasError(
                       'ServerValidation'
                     )
                   "
                 >
-                  <div *ngFor="let err of errors.AccruedRounding">
+                  <div *ngFor="let err of errors.PriceRounding">
                     - {{ err }}
                   </div>
                 </mat-error>
@@ -1068,28 +1088,10 @@
               </mat-form-field>
             </div>
           </div>
-
           <div class="row">
-            <div class="col-6">
-              <mat-form-field color="accent">
-                <mat-label>Price rounding</mat-label>
-                <input matInput type="number" formControlName="PriceRounding" />
-                <mat-error
-                  *ngIf="
-                    _conventionsGroup.controls['PriceRounding'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.PriceRounding">
-                    - {{ err }}
-                  </div>
-                </mat-error>
-              </mat-form-field>
-            </div>
             <div class="col-6 checkbox-col">
               <mat-checkbox formControlName="HasExDividend"
-                >Has ex-dividend</mat-checkbox
+                >Has ex-coupon</mat-checkbox
               >
               <mat-error
                 *ngIf="
@@ -1102,11 +1104,10 @@
               </mat-error>
             </div>
           </div>
-
           <div class="row">
             <div class="col-6">
               <mat-form-field color="accent">
-                <mat-label>Number ex-dividend days</mat-label>
+                <mat-label>Ex-coupon days number</mat-label>
                 <input
                   matInput
                   type="number"
@@ -1127,7 +1128,7 @@
             </div>
             <div class="col-6">
               <mat-form-field color="accent">
-                <mat-label>Ex-dividend day type</mat-label>
+                <mat-label>Ex-coupon day type</mat-label>
                 <mat-select formControlName="TypeOfExDvdDaysID">
                   <mat-option *ngFor="let ost of dayTypes" [value]="ost.ID">
                     {{ ost.ShortName }}
@@ -1148,7 +1149,7 @@
             </div>
           </div>
 
-          <div class="row">
+          <!-- <div class="row">
             <div class="col-6">
               <mat-form-field color="accent">
                 <mat-label>Payment lag</mat-label>
@@ -1185,7 +1186,7 @@
                 </mat-error>
               </mat-form-field>
             </div>
-          </div>
+          </div> -->
 
           <div class="row">
             <div class="col-6">

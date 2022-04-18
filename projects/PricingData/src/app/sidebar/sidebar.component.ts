@@ -41,34 +41,23 @@ export class SidebarComponent implements OnInit {
     });
   }
   sidebar = "pricing-data-sidebar";
-  TREE_DATA: MenuNode[] = [
-    {
-      name: "Dashboard",
-      route: "pricing-data/home",
-      icon: "dashboard",
-      children: [],
-      active: false,
-      sidebar: this.sidebar,
-      ext: false,
-      project: CONSTS.PRICING_PROJECT_NAME,
-      areas: null,
-    },
-    {
-      name: "Discounted exchange rates",
-      route: "",
-      icon: "dashboard",
-      children: [],
-      active: false,
-      sidebar: this.sidebar,
-      ext: false,
-      project: CONSTS.PRICING_PROJECT_NAME,
-      areas: null,
-    },
+  TREE_DATA: MenuNode[] = [   
     {
       name: "Funding Curve",
       route: "",
       icon: "account_balance",
       children: [
+        {
+          name: "Dashboard",
+          route: "pricing-data/home",
+          icon: "dashboard",
+          children: [],
+          active: false,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.PRICING_PROJECT_NAME,
+          areas: null,
+        },
         {
           name: "Funding pricing curve",
           route: "pricing-data/funding-curve",
@@ -98,7 +87,6 @@ export class SidebarComponent implements OnInit {
       project: CONSTS.PRICING_PROJECT_NAME,
       areas: null,
     },
-
     {
       name: "Moroccan treasury Curves",
       route: "",
@@ -145,7 +133,18 @@ export class SidebarComponent implements OnInit {
       areas: null,
     },
     {
-      name: "Tenor",
+      name: "Discounted exchange rates",
+      route: "",
+      icon: "dashboard",
+      children: [],
+      active: false,
+      sidebar: this.sidebar,
+      ext: false,
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: null,
+    },
+    {
+      name: "Configuration",
       route: "",
       icon: "content_paste",
       children: [

@@ -319,7 +319,10 @@ export class AddComponent extends TerminateComponent implements OnInit {
       convertibilite: this._convertibiliteGroup,
       DynamicCashflows: this._fb.array([]),
     });
-
+    this._addForm.get("coupon.IndexationRateID").disable();
+    this._addForm.get("coupon.SpreadAtIssueDate").disable();
+    this._addForm.get("coupon.InterestStartDate").disable();
+    
     //general step event handlers
     this._addForm.get("general.BondSubClassID").valueChanges.subscribe((v) => {
       if (this.bondSubClasses.find((x) => x.ID === v).ShortName === "FPCT") {
@@ -343,6 +346,18 @@ export class AddComponent extends TerminateComponent implements OnInit {
         this._addForm.get("general.GuarantorID").disable();
       }
     });
+    this._addForm.get("conventions.NumberExDvdDays").disable();
+    this._addForm.get("conventions.TypeOfExDvdDaysID").disable();
+    this._addForm.get("conventions.HasExDividend").valueChanges.subscribe((v) => {
+      if (v) {
+        this._addForm.get("conventions.NumberExDvdDays").enable();
+        this._addForm.get("conventions.TypeOfExDvdDaysID").enable();
+      } else {
+        this._addForm.get("conventions.NumberExDvdDays").disable();
+        this._addForm.get("conventions.TypeOfExDvdDaysID").disable();
+      }
+    });
+    
     this._addForm
       .get("general.IsCollateralized")
       .valueChanges.subscribe((v) => {
@@ -375,8 +390,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
       this._addForm.get("coupon.IsFloating").valueChanges.subscribe((v) => {
         if (v) {
           this._addForm.get("coupon.IndexationRateID").enable();
+          this._addForm.get("coupon.SpreadAtIssueDate").enable();
+          this._addForm.get("coupon.CouponRate").disable();   
         } else {
           this._addForm.get("coupon.IndexationRateID").disable();
+          this._addForm.get("coupon.SpreadAtIssueDate").disable();
+          this._addForm.get("coupon.CouponRate").enable();
         }
       });
       this._addForm.get("coupon.InterestAdjustment").valueChanges.subscribe((v) => {

@@ -512,7 +512,7 @@ export class GlobalMarketSidebarComponent {
           icon: "attach_money",
           children: [
             {
-              name: "Securities & Derivatives reporting",
+              name: "Securities Valuation",
               route: "platform-reporting/bond-valuation",
               icon: "attach_money",
               children: [],
@@ -525,7 +525,7 @@ export class GlobalMarketSidebarComponent {
               tagLevel: "success",
             },
             {
-              name: "FxForward Valuation",
+              name: "FxSpot & Forward Valuation",
               route: "platform-reporting/fxforward-valuation",
               icon: "attach_money",
               children: [],
