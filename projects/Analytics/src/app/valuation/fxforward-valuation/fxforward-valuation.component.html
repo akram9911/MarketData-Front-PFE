@@ -23,6 +23,50 @@
 
   <mat-accordion>
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <br />
+      <div class="row">
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>K+ ID</mat-label>
+            <input matInput [(ngModel)]="searchCriteria.ExternalID" />
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Folders</mat-label>
+            <mat-select [(ngModel)]="searchCriteria.Folder" multiple>
+              <mat-option *ngFor="let f of folders" [value]="f.ShortName">{{
+                f.ShortName
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Valuation Date</mat-label>
+            <input
+              matInput
+              [matDatepicker]="ValuationDate"
+              (focus)="ValuationDate.open()"
+              placeholder="Valuation Date"
+              [(ngModel)]="searchCriteria.ValuationDate"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="ValuationDate"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #ValuationDate></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </div>
+      <button
+        mat-raised-button
+        color="primary"
+        class="float-right"
+        (click)="search()"
+      >
+        Search
+      </button>
     </mat-expansion-panel>
   </mat-accordion>
 

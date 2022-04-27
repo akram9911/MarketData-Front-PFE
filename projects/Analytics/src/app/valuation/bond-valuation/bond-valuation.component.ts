@@ -45,7 +45,7 @@ export class BondValuationComponent extends PswCRUDComponent {
     route: ActivatedRoute
   ) {
     super(dialog, _sss, _title, snackbarService, route);
-    this.title = "Bond valuation";
+    this.title = "Securities valuation";
     this.displayedColumns = this.columns = [
       "Isin",
       "ValuationDate",

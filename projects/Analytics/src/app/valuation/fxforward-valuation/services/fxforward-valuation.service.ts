@@ -38,4 +38,10 @@ export class FxForwardValuationService extends ApiService<FxForwardValuation> {
       "/FxForwardValuations" + "?pageNo=" + pageNo + "&pageSize=" + pageSize
     );
   }
+
+  public Search(model, pageNo , pageSize): Observable<HttpResponse<FxForwardValuation[]>> {
+    return super.postPagedList("/FxForwardValuations/SearchCriteria", {
+      ...model, pageNo , pageSize
+    });
+  }
 }

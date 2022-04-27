@@ -12,6 +12,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 import { MatTableDataSource } from "@angular/material/table";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
+import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { takeUntil } from "rxjs/operators";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
@@ -20,11 +21,16 @@ import { SwapValuationService } from "./services/swap-valuation.service";
 @Component({
   selector: "app-swap-valuation",
   templateUrl: "./swap-valuation.component.html",
-  styleUrls: ["./swap-valuation.component.scss"]
+  styleUrls: ["./swap-valuation.component.scss"],
 })
 export class SwapValuationComponent extends PswCRUDComponent {
-
   swapDealDetails = null;
+  folders = [];
+  searchCriteria = {
+    Folder: [],
+    ExternalID: "",
+    ValuationDate: new Date(),
+  };
 
   constructor(
     private swapValuationService: SwapValuationService,
@@ -32,26 +38,37 @@ export class SwapValuationComponent extends PswCRUDComponent {
     private _sss: SidebarStateService,
     private _title: Title,
     private snackbarService: MatSnackBar,
-    route: ActivatedRoute
+    route: ActivatedRoute,
+    private folderService: FolderService
   ) {
     super(dialog, _sss, _title, snackbarService, route);
     this.title = "Swap valuation";
     this.displayedColumns = this.columns = [
       "ExternalID",
-      "ValuationDate",      
+      "ValuationDate",
       "Price",
       "PriceMAD",
-      "Folder"
-
+      "Folder",
     ];
-	 
+
     this.IsPagedComponent = true;
-    this.SEARCH_CONTRAINT = () => {}
+    this.SEARCH_CONTRAINT = () => {};
   }
 
   ngOnInit(): void {
     super.ngOnInit();
+    this.fillLists();
     this.getPagedList(null);
+  }
+  fillLists(): void {
+    this.folderService.getAll().subscribe(
+      (res) => {
+        this.folders = res;
+      },
+      (err) => {
+        this.folders = [];
+      }
+    );
   }
 
   getAll(): void {
@@ -95,5 +112,22 @@ export class SwapValuationComponent extends PswCRUDComponent {
         }
       );
     return event;
+  }
+
+  search() {
+    if (this.searchCriteria) {
+      this.isLoadingResults = true;
+      this.swapValuationService.Search(this.searchCriteria).subscribe(
+        (res) => {
+          this.listData.data = res;
+          this.isLoadingResults = false;
+        },
+        (err) => {
+          this.listData.data = [];
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
+    }
   }
 }

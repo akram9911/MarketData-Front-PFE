@@ -12,6 +12,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 import { MatTableDataSource } from "@angular/material/table";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
+import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { takeUntil } from "rxjs/operators";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
@@ -20,11 +21,18 @@ import { FxForwardValuationService } from "./services/fxforward-valuation.servic
 @Component({
   selector: "app-fxforward-valuation",
   templateUrl: "./fxforward-valuation.component.html",
-  styleUrls: ["./fxforward-valuation.component.scss"]
+  styleUrls: ["./fxforward-valuation.component.scss"],
 })
 export class FxForwardValuationComponent extends PswCRUDComponent {
-
   fxforwardDealDetails = null;
+  folders = [];
+  searchCriteria = {
+    Folder: [],
+    ExternalID: 0,
+    ValuationDate:null,
+    pageNo : 1,
+    pageSize : 25
+  };
 
   constructor(
     private fxforwardValuationService: FxForwardValuationService,
@@ -32,7 +40,8 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
     private _sss: SidebarStateService,
     private _title: Title,
     private snackbarService: MatSnackBar,
-    route: ActivatedRoute
+    route: ActivatedRoute,
+    private folderService: FolderService
   ) {
     super(dialog, _sss, _title, snackbarService, route);
     this.title = "FxForward valuation";
@@ -42,17 +51,30 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
       "Quantity",
       "Price",
       "PriceMAD",
-      "Folder"
-
+      "Folder",
     ];
-	 
+
     this.IsPagedComponent = true;
-    this.SEARCH_CONTRAINT = () => {}
+    this.SEARCH_CONTRAINT = () => {
+      return this.searchCriteria.ExternalID != 0 || this.searchCriteria.Folder.length > 0 || this.searchCriteria.ValuationDate != null
+    };
   }
 
   ngOnInit(): void {
     super.ngOnInit();
+    this.fillLists();
     this.getPagedList(null);
+  }
+
+  fillLists(): void {
+    this.folderService.getAll().subscribe(
+      (res) => {
+        this.folders = res;
+      },
+      (err) => {
+        this.folders = [];
+      }
+    );
   }
 
   getAll(): void {
@@ -98,21 +120,25 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
     return event;
   }
 
-  // getFxForwardDealValuations(element: any): void {
-    // if (this.expandedFxForwardValuation !== element) {
-      // this.expandedFxForwardValuation = element;
-      // this.isLoadingResults = true;
-      // this.fxforwardValuationService.GetById(element.ID).subscribe(
-        // (res) => {
-          // this.fxforwardDealDetails = res;
-          // this.isLoadingResults = false;
-        // },
-        // (err) => {
-          // this.fxforwardDealDetails = null;
-        // }
-      // );
-    // } else {
-      // this.expandedFxForwardValuation = null;
-    // }
-  // }
+  search(event) {
+    if (this.searchCriteria) {
+      this.isLoadingResults = true;
+      if (event != null) {
+        this.pageSize = event.pageSize;
+      }
+      this.fxforwardValuationService.Search(this.searchCriteria,this.pageIndex(), this.pageSize).subscribe(
+        (res) => {
+          this.listData.data = res.body;
+          this.updateLength(res.headers, this.fxforwardValuationService);
+
+          this.isLoadingResults = false;
+        },
+        (err) => {
+          this.listData.data = [];
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
+    }
+  }
 }
