@@ -12,6 +12,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 import { MatTableDataSource } from "@angular/material/table";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
+import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { takeUntil } from "rxjs/operators";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
@@ -35,6 +36,12 @@ import { BondValuationService } from "./services/bond-valuation.service";
 export class BondValuationComponent extends PswCRUDComponent {
   expandedBondValuation = false;
   bondDealDetails = null;
+  folders = [];
+  searchCriteria = {
+    Folder: [],
+    Isin: "",
+    ValuationDate: null,
+  };
 
   constructor(
     private bondValuationService: BondValuationService,
@@ -42,7 +49,8 @@ export class BondValuationComponent extends PswCRUDComponent {
     private _sss: SidebarStateService,
     private _title: Title,
     private snackbarService: MatSnackBar,
-    route: ActivatedRoute
+    route: ActivatedRoute,
+    private folderService: FolderService
   ) {
     super(dialog, _sss, _title, snackbarService, route);
     this.title = "Securities valuation";
@@ -53,14 +61,20 @@ export class BondValuationComponent extends PswCRUDComponent {
       "Price",
       "PriceMAD",
       "Folder",
-
     ];
     this.IsPagedComponent = true;
-    this.SEARCH_CONTRAINT = () => {}
+    this.SEARCH_CONTRAINT = () => {
+      return (
+        this.searchCriteria.Isin !== "" ||
+        this.searchCriteria.Folder.length > 0 ||
+        this.searchCriteria.ValuationDate !== null
+      );
+    };
   }
 
   ngOnInit(): void {
     super.ngOnInit();
+    this.fillLists()
     this.getPagedList(null);
   }
 
@@ -75,6 +89,17 @@ export class BondValuationComponent extends PswCRUDComponent {
       (err) => {
         this.isLoadingResults = false;
         this.isEmptyResults = true;
+      }
+    );
+  }
+
+  fillLists(): void {
+    this.folderService.getAll().subscribe(
+      (res) => {
+        this.folders = res;
+      },
+      (err) => {
+        this.folders = [];
       }
     );
   }
@@ -122,6 +147,34 @@ export class BondValuationComponent extends PswCRUDComponent {
       );
     } else {
       this.expandedBondValuation = null;
+    }
+  }
+
+  applySearchCriteria(event?: PageEvent, firstCallIndex?: any): void {
+    if (this.searchCriteria) {
+      super.applySearchCriteria(event, firstCallIndex);
+      this.isLoadingResults = true;
+      if (event != null) {
+        this.pageSize = event.pageSize;
+      }
+      this.bondValuationService
+        .Search(
+          this.searchCriteria,
+          firstCallIndex || this.pageIndex(),
+          this.pageSize
+        )
+        .subscribe(
+          (res) => {
+            this.listData.data = res.body;
+            this.updateLength(res.headers, this.bondValuationService);
+            this.isLoadingResults = false;
+          },
+          (err) => {
+            this.listData.data = [];
+            this.isEmptyResults = true;
+            this.isLoadingResults = false;
+          }
+        );
     }
   }
 }

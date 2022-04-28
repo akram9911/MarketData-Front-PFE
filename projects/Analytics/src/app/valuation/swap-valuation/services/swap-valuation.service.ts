@@ -39,13 +39,15 @@ export class SwapValuationService extends ApiService<SwapValuation> {
     );
   }
 
-  public Search(model): Observable<SwapValuation[]> {
-    return super.postAny("/SwapValuations/SearchCriteria", {
+  public Search(
+    model,
+    pageNo,
+    pageSize
+  ): Observable<HttpResponse<SwapValuation[]>> {
+    return super.postPagedList("/SwapValuations/SearchCriteria", {
       ...model,
-      ValuationDate: this.datePipe.transform(
-        model.ValuationDate,
-        this._shortDateFormat
-      ),
+      pageNo,
+      pageSize,
     });
   }
 }

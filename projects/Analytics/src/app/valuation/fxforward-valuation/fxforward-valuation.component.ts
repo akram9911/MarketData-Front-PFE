@@ -29,9 +29,7 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
   searchCriteria = {
     Folder: [],
     ExternalID: 0,
-    ValuationDate:null,
-    pageNo : 1,
-    pageSize : 25
+    ValuationDate: null
   };
 
   constructor(
@@ -56,7 +54,11 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
 
     this.IsPagedComponent = true;
     this.SEARCH_CONTRAINT = () => {
-      return this.searchCriteria.ExternalID != 0 || this.searchCriteria.Folder.length > 0 || this.searchCriteria.ValuationDate != null
+      return (
+        this.searchCriteria.ExternalID != 0 ||
+        this.searchCriteria.Folder.length > 0 ||
+        this.searchCriteria.ValuationDate != null
+      );
     };
   }
 
@@ -120,25 +122,31 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
     return event;
   }
 
-  search(event) {
+  applySearchCriteria(event?: PageEvent, firstCallIndex?: any): void {
     if (this.searchCriteria) {
+      super.applySearchCriteria(event, firstCallIndex);
       this.isLoadingResults = true;
       if (event != null) {
         this.pageSize = event.pageSize;
       }
-      this.fxforwardValuationService.Search(this.searchCriteria,this.pageIndex(), this.pageSize).subscribe(
-        (res) => {
-          this.listData.data = res.body;
-          this.updateLength(res.headers, this.fxforwardValuationService);
-
-          this.isLoadingResults = false;
-        },
-        (err) => {
-          this.listData.data = [];
-          this.isEmptyResults = true;
-          this.isLoadingResults = false;
-        }
-      );
+      this.fxforwardValuationService
+        .Search(
+          this.searchCriteria,
+          firstCallIndex || this.pageIndex(),
+          this.pageSize
+        )
+        .subscribe(
+          (res) => {
+            this.listData.data = res.body;
+            this.updateLength(res.headers, this.fxforwardValuationService);
+            this.isLoadingResults = false;
+          },
+          (err) => {
+            this.listData.data = [];
+            this.isEmptyResults = true;
+            this.isLoadingResults = false;
+          }
+        );
     }
   }
 }

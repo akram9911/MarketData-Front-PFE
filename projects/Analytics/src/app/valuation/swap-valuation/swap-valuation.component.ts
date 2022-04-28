@@ -28,7 +28,7 @@ export class SwapValuationComponent extends PswCRUDComponent {
   folders = [];
   searchCriteria = {
     Folder: [],
-    ExternalID: "",
+    ExternalID: 0,
     ValuationDate: new Date(),
   };
 
@@ -52,7 +52,13 @@ export class SwapValuationComponent extends PswCRUDComponent {
     ];
 
     this.IsPagedComponent = true;
-    this.SEARCH_CONTRAINT = () => {};
+    this.SEARCH_CONTRAINT = () => {
+      return (
+        this.searchCriteria.ExternalID !== 0 ||
+        this.searchCriteria.Folder.length > 0 ||
+        this.searchCriteria.ValuationDate !== null
+      );
+    };
   }
 
   ngOnInit(): void {
@@ -114,20 +120,31 @@ export class SwapValuationComponent extends PswCRUDComponent {
     return event;
   }
 
-  search() {
+  applySearchCriteria(event?: PageEvent, firstCallIndex?: any): void {
     if (this.searchCriteria) {
+      super.applySearchCriteria(event, firstCallIndex);
       this.isLoadingResults = true;
-      this.swapValuationService.Search(this.searchCriteria).subscribe(
-        (res) => {
-          this.listData.data = res;
-          this.isLoadingResults = false;
-        },
-        (err) => {
-          this.listData.data = [];
-          this.isEmptyResults = true;
-          this.isLoadingResults = false;
-        }
-      );
+      if (event != null) {
+        this.pageSize = event.pageSize;
+      }
+      this.swapValuationService
+        .Search(
+          this.searchCriteria,
+          firstCallIndex || this.pageIndex(),
+          this.pageSize
+        )
+        .subscribe(
+          (res) => {
+            this.listData.data = res.body;
+            this.updateLength(res.headers, this.swapValuationService);
+            this.isLoadingResults = false;
+          },
+          (err) => {
+            this.listData.data = [];
+            this.isEmptyResults = true;
+            this.isLoadingResults = false;
+          }
+        );
     }
   }
 }
