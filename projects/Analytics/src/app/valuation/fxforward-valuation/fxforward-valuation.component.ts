@@ -14,6 +14,7 @@ import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
 import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { takeUntil } from "rxjs/operators";
+import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { FxForwardValuationService } from "./services/fxforward-valuation.service";
@@ -29,7 +30,7 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
   searchCriteria = {
     Folder: [],
     ExternalID: 0,
-    ValuationDate: null
+    ValuationDate: null,
   };
 
   constructor(
@@ -39,10 +40,11 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
     private _title: Title,
     private snackbarService: MatSnackBar,
     route: ActivatedRoute,
-    private folderService: FolderService
+    private folderService: FolderService,
+    private excelService: ExcelService
   ) {
     super(dialog, _sss, _title, snackbarService, route);
-    this.title = "FxForward valuation";
+    this.title = "FxSpot & FxForward valuation";
     this.displayedColumns = this.columns = [
       "ExternalID",
       "ValuationDate",
@@ -148,5 +150,9 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
           }
         );
     }
+  }
+
+  Export() {
+    this.excelService.exportAsExcelFile(this.listData.data, this.title);
   }
 }

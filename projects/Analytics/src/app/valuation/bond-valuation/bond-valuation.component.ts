@@ -14,6 +14,7 @@ import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
 import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { takeUntil } from "rxjs/operators";
+import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { BondValuationService } from "./services/bond-valuation.service";
@@ -50,7 +51,8 @@ export class BondValuationComponent extends PswCRUDComponent {
     private _title: Title,
     private snackbarService: MatSnackBar,
     route: ActivatedRoute,
-    private folderService: FolderService
+    private folderService: FolderService,
+    private excelService: ExcelService
   ) {
     super(dialog, _sss, _title, snackbarService, route);
     this.title = "Securities valuation";
@@ -74,7 +76,7 @@ export class BondValuationComponent extends PswCRUDComponent {
 
   ngOnInit(): void {
     super.ngOnInit();
-    this.fillLists()
+    this.fillLists();
     this.getPagedList(null);
   }
 
@@ -176,5 +178,9 @@ export class BondValuationComponent extends PswCRUDComponent {
           }
         );
     }
+  }
+
+  Export() {
+    this.excelService.exportAsExcelFile(this.listData.data, this.title);
   }
 }
