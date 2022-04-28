@@ -322,7 +322,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     this._addForm.get("coupon.IndexationRateID").disable();
     this._addForm.get("coupon.SpreadAtIssueDate").disable();
     this._addForm.get("coupon.InterestStartDate").disable();
-    
+
     //general step event handlers
     this._addForm.get("general.BondSubClassID").valueChanges.subscribe((v) => {
       if (this.bondSubClasses.find((x) => x.ID === v).ShortName === "FPCT") {
@@ -357,7 +357,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
         this._addForm.get("conventions.TypeOfExDvdDaysID").disable();
       }
     });
-    
+
     this._addForm
       .get("general.IsCollateralized")
       .valueChanges.subscribe((v) => {
@@ -367,6 +367,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
           this._addForm.get("general.Collateral").disable();
         }
       });
+
+
 
     this._addForm
       .get("coupon.AmortizationModeID")
@@ -391,7 +393,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
         if (v) {
           this._addForm.get("coupon.IndexationRateID").enable();
           this._addForm.get("coupon.SpreadAtIssueDate").enable();
-          this._addForm.get("coupon.CouponRate").disable();   
+          this._addForm.get("coupon.CouponRate").disable();
         } else {
           this._addForm.get("coupon.IndexationRateID").disable();
           this._addForm.get("coupon.SpreadAtIssueDate").disable();

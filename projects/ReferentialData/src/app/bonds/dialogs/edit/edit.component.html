@@ -581,6 +581,9 @@
         <div formGroupName="coupon">
           <ng-template matStepLabel>Coupon</ng-template>
 
+          <div class="hr-sect"><b>
+            Interest
+          </b></div>
           <div class="row">
             <div class="col-6">
               <mat-form-field color="accent">
@@ -603,6 +606,8 @@
                 </mat-error>
               </mat-form-field>
             </div>
+          </div>
+          <div class="row">
             <div class="col-6">
               <mat-form-field color="accent">
                 <mat-label> Coupon Rate</mat-label>
@@ -615,6 +620,54 @@
                   "
                 >
                   <div *ngFor="let err of errors.CouponRate">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+
+            <div class="col-2 checkbox-col">
+              <mat-checkbox formControlName="IsFloating"
+                >Is Floating</mat-checkbox
+              >
+              <mat-error
+                *ngIf="
+                  _couponGroup.controls['IsFloating'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.IsFloating">- {{ err }}</div>
+              </mat-error>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Indexation Rate</mat-label>
+                <mat-select formControlName="IndexationRateID">
+                  <mat-option *ngFor="let b of indexations" [value]="b.ID">
+                    {{ b.ShortName }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Spread at Issue date (Bps)</mat-label>
+                <input
+                  matInput
+                  type="number"
+                  formControlName="SpreadAtIssueDate"
+                />
+                <mat-error
+                  *ngIf="
+                    _couponGroup.controls['SpreadAtIssueDate'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.SpreadAtIssueDate">
+                    - {{ err }}
+                  </div>
                 </mat-error>
               </mat-form-field>
             </div>
@@ -691,34 +744,6 @@
               </mat-form-field>
             </div>
           </div>
-
-          <div class="row">
-            <div class="col-2 checkbox-col">
-              <mat-checkbox formControlName="IsFloating"
-                >Is Floating</mat-checkbox
-              >
-              <mat-error
-                *ngIf="
-                  _couponGroup.controls['IsFloating'].hasError(
-                    'ServerValidation'
-                  )
-                "
-              >
-                <div *ngFor="let err of errors.IsFloating">- {{ err }}</div>
-              </mat-error>
-            </div>
-
-            <div class="col">
-              <mat-form-field color="accent">
-                <mat-label>Taux Indexation</mat-label>
-                <mat-select formControlName="IndexationRateID">
-                  <mat-option *ngFor="let b of indexations" [value]="b.ID">
-                    {{ b.ShortName }}
-                  </mat-option>
-                </mat-select>
-              </mat-form-field>
-            </div>
-          </div>
           <div class="row">
             <div class="col-2 checkbox-col">
               <mat-checkbox formControlName="InterestAdjustment"
@@ -765,6 +790,10 @@
               </mat-form-field>
             </div>
           </div>
+
+          <div class="hr-sect"><b>
+            Principal
+          </b></div>
           <div class="row">
             <div class="col">
               <mat-form-field color="accent">
@@ -840,30 +869,6 @@
               </mat-form-field>
             </div>
           </div>
-
-          <div class="row">
-            <div class="col">
-              <mat-form-field color="accent">
-                <mat-label>Spread at Issue date (Bps)</mat-label>
-                <input
-                  matInput
-                  type="number"
-                  formControlName="SpreadAtIssueDate"
-                />
-                <mat-error
-                  *ngIf="
-                    _couponGroup.controls['SpreadAtIssueDate'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.SpreadAtIssueDate">
-                    - {{ err }}
-                  </div>
-                </mat-error>
-              </mat-form-field>
-            </div>
-          </div>
         </div>
         <mat-action-row>
           <button
@@ -884,7 +889,6 @@
           </button>
         </mat-action-row>
       </mat-step>
-
       <!--Conventions Step -->
       <mat-step
         [stepControl]="_editForm['controls'].conventions"

@@ -367,8 +367,22 @@ export class EditComponent extends TerminateComponent implements OnInit {
     this._editForm.get("coupon.IsFloating").valueChanges.subscribe((v) => {
       if (v) {
         this._editForm.get("coupon.IndexationRateID").enable();
+        this._editForm.get("coupon.SpreadAtIssueDate").enable();
+        this._editForm.get("coupon.CouponRate").disable();
       } else {
         this._editForm.get("coupon.IndexationRateID").disable();
+        this._editForm.get("coupon.SpreadAtIssueDate").disable();
+        this._editForm.get("coupon.CouponRate").enable();
+      }
+    });
+
+    this._editForm.get("conventions.HasExDividend").valueChanges.subscribe((v) => {
+      if (v) {
+        this._editForm.get("conventions.NumberExDvdDays").enable();
+        this._editForm.get("conventions.TypeOfExDvdDaysID").enable();
+      } else {
+        this._editForm.get("conventions.NumberExDvdDays").disable();
+        this._editForm.get("conventions.TypeOfExDvdDaysID").disable();
       }
     });
     this._editForm
@@ -1050,7 +1064,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   // Form Value Getters
   getValueFromForm() {
     //  return new BondDto(flattenObject(this._editForm.value))
-    const updateFormRawValue = this._editForm.getRawValue()
+    const updateFormRawValue = this._editForm.getRawValue();
     return new BondDto({
       Isin: updateFormRawValue.general.Isin,
       AssetClassID: updateFormRawValue.general.AssetClassID,
@@ -1087,12 +1101,14 @@ export class EditComponent extends TerminateComponent implements OnInit {
       InterestStartDate: SHORTDATE(updateFormRawValue.coupon.InterestStartDate),
       CouponMethod: updateFormRawValue.coupon.CouponMethod,
       AmortizationModeID: updateFormRawValue.coupon.AmortizationModeID,
-      AmortizationFrequencyID: updateFormRawValue.coupon.AmortizationFrequencyID,
+      AmortizationFrequencyID:
+        updateFormRawValue.coupon.AmortizationFrequencyID,
       FirstRedemptionDate: SHORTDATE(
         updateFormRawValue.coupon.FirstRedemptionDate
       ),
       CalendarID: updateFormRawValue.conventions.CalendarID,
-      MaturityDateRollingID: updateFormRawValue.conventions.MaturityDateRollingID,
+      MaturityDateRollingID:
+        updateFormRawValue.conventions.MaturityDateRollingID,
       DayCountID: updateFormRawValue.conventions.DayCountID,
       DateRollingID: updateFormRawValue.conventions.DateRollingID,
       AccruedDayCountID: updateFormRawValue.conventions.AccruedDayCountID,
@@ -1330,7 +1346,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
 
   onNoClick() {
-    this.dialogRef.close({status : DialogResponseStatus.Cancel});
+    this.dialogRef.close({ status: DialogResponseStatus.Cancel });
   }
 
   flattenErrors(obj) {
