@@ -1,5 +1,5 @@
 import { DatePipe } from "@angular/common";
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpResponse } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { ApiService } from "src/app/core/services/api.service";
@@ -29,30 +29,21 @@ export class CashService extends ApiService<Cash> {
     );
   }
 
-  GetFundings(operationDate): Observable<CashflowFunding[]> {
-    return this.getAnyList(
-      `/Cashs/Fundings?operationDate=${this.datePipe.transform(
-        operationDate,
-        this._shortDateFormat
-      )}`
+  GetCashflows(criteria): Observable<HttpResponse<Cash[]>> {
+    return this.postPagedList(
+      `/Cashs/CashFlows/SearchCriteria`, criteria
+    );
+  }
+  GetFundings(criteria): Observable<HttpResponse<CashflowFunding[]>> {
+    return this.postPagedList(
+      `/Cashs/Fundings/SearchCriteria`, criteria
+    );
+  }
+  GetFundingDetails(criteria): Observable<HttpResponse<Cash[]>> {
+    return this.postPagedList(
+      `/Cashs/Fundings/SearchFundingGroupBy`, criteria
     );
   }
 
-  GetCashflows(operationDate): Observable<Cash[]> {
-    return this.getAnyList(
-      `/Cashs/CashFlows?operationDate=${this.datePipe.transform(
-        operationDate,
-        this._shortDateFormat
-      )}`
-    );
-  }
 
-  GetFundingsDetails(operationDate, currency, folder): Observable<Cash[]> {
-    return this.getAnyList(
-      `/Cashs/Fundings?operationDate=${this.datePipe.transform(
-        operationDate,
-        this._shortDateFormat
-      )}&currency=${currency}&folder=${folder}`
-    );
-  }
 }

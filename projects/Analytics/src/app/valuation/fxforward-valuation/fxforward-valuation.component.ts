@@ -12,6 +12,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 import { MatTableDataSource } from "@angular/material/table";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
+import * as moment from "moment";
 import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
@@ -30,7 +31,7 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
   searchCriteria = {
     Folder: [],
     ExternalID: 0,
-    ValuationDate: null,
+    ValuationDate: "",
   };
 
   constructor(
@@ -57,9 +58,9 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
     this.IsPagedComponent = true;
     this.SEARCH_CONTRAINT = () => {
       return (
-        this.searchCriteria.ExternalID != 0 ||
+        this.searchCriteria.ExternalID !== 0 ||
         this.searchCriteria.Folder.length > 0 ||
-        this.searchCriteria.ValuationDate != null
+        this.searchCriteria.ValuationDate !== ""
       );
     };
   }
@@ -133,7 +134,12 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
       }
       this.fxforwardValuationService
         .Search(
-          this.searchCriteria,
+          {
+            ...this.searchCriteria,
+            ValuationDate: this.searchCriteria.ValuationDate
+              ? moment(this.searchCriteria.ValuationDate).format("YYYY-MM-DD")
+              : null,
+          },
           firstCallIndex || this.pageIndex(),
           this.pageSize
         )
@@ -142,6 +148,7 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
             this.listData.data = res.body;
             this.updateLength(res.headers, this.fxforwardValuationService);
             this.isLoadingResults = false;
+            this.isEmptyResults = false
           },
           (err) => {
             this.listData.data = [];

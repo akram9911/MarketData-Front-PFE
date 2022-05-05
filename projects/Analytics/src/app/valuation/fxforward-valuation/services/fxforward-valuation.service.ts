@@ -29,6 +29,7 @@ export class FxForwardValuationService extends ApiService<FxForwardValuation> {
   public GetById(id: number): Observable<FxForwardValuation> {
     return super.get("/FxForwardValuations/" + id + "/2");
   }
+  //update format like deals
 
   public GetPagedList(
     pageNo: number,
@@ -39,9 +40,9 @@ export class FxForwardValuationService extends ApiService<FxForwardValuation> {
     );
   }
 
-  public Search(model, pageNo , pageSize): Observable<HttpResponse<FxForwardValuation[]>> {
+  public Search(model, pageNumber , pageSize): Observable<HttpResponse<FxForwardValuation[]>> {
     return super.postPagedList("/FxForwardValuations/SearchCriteria", {
-      ...model, pageNo , pageSize
+      ...model, pageNumber , pageSize
     });
   }
 }

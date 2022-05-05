@@ -12,6 +12,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 import { MatTableDataSource } from "@angular/material/table";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
+import * as moment from "moment";
 import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
@@ -41,7 +42,7 @@ export class BondValuationComponent extends PswCRUDComponent {
   searchCriteria = {
     Folder: [],
     Isin: "",
-    ValuationDate: null,
+    ValuationDate: "",
   };
 
   constructor(
@@ -69,7 +70,7 @@ export class BondValuationComponent extends PswCRUDComponent {
       return (
         this.searchCriteria.Isin !== "" ||
         this.searchCriteria.Folder.length > 0 ||
-        this.searchCriteria.ValuationDate !== null
+        this.searchCriteria.ValuationDate !== ""
       );
     };
   }
@@ -161,7 +162,12 @@ export class BondValuationComponent extends PswCRUDComponent {
       }
       this.bondValuationService
         .Search(
-          this.searchCriteria,
+          {
+            ...this.searchCriteria,
+            ValuationDate: this.searchCriteria.ValuationDate
+              ? moment(this.searchCriteria.ValuationDate).format("YYYY-MM-DD")
+              : null,
+          },
           firstCallIndex || this.pageIndex(),
           this.pageSize
         )
@@ -170,6 +176,7 @@ export class BondValuationComponent extends PswCRUDComponent {
             this.listData.data = res.body;
             this.updateLength(res.headers, this.bondValuationService);
             this.isLoadingResults = false;
+            this.isEmptyResults = false;
           },
           (err) => {
             this.listData.data = [];

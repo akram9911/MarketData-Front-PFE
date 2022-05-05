@@ -10,6 +10,7 @@ import { MatTableDataSource } from "@angular/material/table";
 import { Title } from "@angular/platform-browser";
 import { toJSDate } from "@ng-bootstrap/ng-bootstrap/datepicker/ngb-calendar";
 import * as moment from "moment";
+import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { forkJoin } from "rxjs";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
@@ -55,21 +56,29 @@ export class CashPnlComponent implements OnInit {
     "Folder",
   ];
   criteria = {
-    operationDate: new Date(),
+    OperationDate: new Date(),
+    Folder: [],
+    Isin: "",
+    PageNumber: 1,
+    PageSize: 25,
   };
   isLoadingResults = false;
   expanded = true;
-  decimals = 2
+  decimals = 2;
   errors;
 
   expandedFunding;
   fundingDetails: Cash[] = [];
 
+  folders = [];
+
   constructor(
     private cashService: CashService,
     private sss: SidebarStateService,
     private title: Title,
-    private excelService: ExcelService
+    private excelService: ExcelService,
+
+    private folderService: FolderService
   ) {
     this.sss.setIsNavDisabled(false);
     this.title.setTitle("CDG Capital - Cash Pnl");
@@ -78,16 +87,28 @@ export class CashPnlComponent implements OnInit {
   ngOnInit(): void {
     this.cashsData = new MatTableDataSource<Cash>([]);
     this.fundingsData = new MatTableDataSource<CashflowFunding>([]);
-    this.getByOperationDate();
+    this.fillLists();
+    this.search();
   }
 
-  getByOperationDate(): void {
+  fillLists(): void {
+    this.folderService.getAll().subscribe(
+      (res) => {
+        this.folders = res;
+      },
+      (err) => {
+        this.folders = [];
+      }
+    );
+  }
+
+  search(): void {
     this.isLoadingResults = true;
     this.fundingDataEmpty = false;
     this.cashDataEmpty = false;
-    this.cashService.GetCashflows(this.criteria.operationDate).subscribe(
+    this.cashService.GetCashflows(this.criteria).subscribe(
       (res) => {
-        this.cashsData.data = res;
+        this.cashsData.data = res.body;
       },
       (err) => {
         this.cashsData.data = [];
@@ -95,9 +116,9 @@ export class CashPnlComponent implements OnInit {
         this.cashDataEmpty = true;
       }
     );
-    this.cashService.GetFundings(this.criteria.operationDate).subscribe(
+    this.cashService.GetFundings(this.criteria).subscribe(
       (res) => {
-        this.fundingsData.data = res;
+        this.fundingsData.data = res.body;
         this.isLoadingResults = false;
       },
       (err) => {
@@ -113,14 +134,14 @@ export class CashPnlComponent implements OnInit {
       this.expandedFunding = element;
       this.isLoadingResults = true;
       this.cashService
-        .GetFundingsDetails(
-          element.OperationDate,
-          element.Currency,
-          element.Folder
-        )
+        .GetFundingDetails({
+          OperationDate: element.OperationDate,
+          Currency: element.Currency,
+          Folder: [element.Folder],
+        })
         .subscribe(
           (res) => {
-            this.fundingDetails = res;
+            this.fundingDetails = res.body;
             this.isLoadingResults = false;
           },
           (err) => {
@@ -136,12 +157,12 @@ export class CashPnlComponent implements OnInit {
     if (dataSource.data.length > 0) {
       this.excelService.exportAsExcelFile(
         dataSource.data,
-        filename + moment(this.criteria.operationDate).format("DD-MM-YYYY")
+        filename + moment(this.criteria.OperationDate).format("DD-MM-YYYY")
       );
     }
   }
 
-  digitsInfo() : string {
-    return `.${this.decimals}-${this.decimals}`
+  digitsInfo(): string {
+    return `.${this.decimals}-${this.decimals}`;
   }
 }
