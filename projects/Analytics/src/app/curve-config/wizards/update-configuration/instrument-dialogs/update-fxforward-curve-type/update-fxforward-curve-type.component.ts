@@ -94,15 +94,15 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
         })
       );
     } else {
+      console.log(element)
       this.DiscountCurve.push(
         this.fb.group({
           ID: element?.ID || 0,
           FxForwardCurveResultID: this.data?.element?.ID || 0,
-          CCY1: [{value : element?.CCY1 , disabled : element!==null}],
-          CCY2: [{value : element?.CCY2 , disabled : element!==null}],
+          Currency: [{value : element?.Currency , disabled : element!==null}],
           DiscountingCurveID: [element?.DiscountingCurveID],
           FxForwardSpreads:
-            element?.FxForwardSpreads.length > 0
+            element?.FxForwardSpreads?.length > 0
               ? this.fb.array(
                   element?.FxForwardSpreads.map((s) => {
                     return this.fb.group({

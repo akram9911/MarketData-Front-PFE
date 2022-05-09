@@ -31,17 +31,17 @@ export class CashService extends ApiService<Cash> {
 
   GetCashflows(criteria): Observable<HttpResponse<Cash[]>> {
     return this.postPagedList(
-      `/Cashs/CashFlows/SearchCriteria`, criteria
+      `/Cashs/CashFlows`, criteria
     );
   }
   GetFundings(criteria): Observable<HttpResponse<CashflowFunding[]>> {
     return this.postPagedList(
-      `/Cashs/Fundings/SearchCriteria`, criteria
+      `/Cashs/Fundings`, criteria
     );
   }
   GetFundingDetails(criteria): Observable<HttpResponse<Cash[]>> {
     return this.postPagedList(
-      `/Cashs/Fundings/SearchFundingGroupBy`, criteria
+      `/Cashs/Fundings/details`, criteria
     );
   }
 

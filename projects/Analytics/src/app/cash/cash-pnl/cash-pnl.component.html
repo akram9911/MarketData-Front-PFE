@@ -171,6 +171,14 @@
         <h3>No records</h3>
       </div>
     </ng-container>
+    <mat-paginator
+      #CashPaginator
+      [length]="cashsLength"
+      [pageSize]="cashsPageSize"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="getCashs($event)"
+      showFirstLastButtons
+    ></mat-paginator>
     <h4 class="section-title">
       <mat-icon [matMenuTriggerFor]="cashMenu" style="cursor: pointer"
         >more_vert</mat-icon

@@ -5,7 +5,8 @@ import {
   transition,
   trigger,
 } from "@angular/animations";
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ViewChild } from "@angular/core";
+import { MatPaginator, PageEvent } from "@angular/material/paginator";
 import { MatTableDataSource } from "@angular/material/table";
 import { Title } from "@angular/platform-browser";
 import { toJSDate } from "@ng-bootstrap/ng-bootstrap/datepicker/ngb-calendar";
@@ -56,7 +57,7 @@ export class CashPnlComponent implements OnInit {
     "Folder",
   ];
   criteria = {
-    OperationDate: new Date(),
+    OperationDate: "",
     Folder: [],
     Isin: "",
     PageNumber: 1,
@@ -71,6 +72,8 @@ export class CashPnlComponent implements OnInit {
   fundingDetails: Cash[] = [];
 
   folders = [];
+
+  pageSizeOptions = [10, 25, 50, 100];
 
   constructor(
     private cashService: CashService,
@@ -106,9 +109,20 @@ export class CashPnlComponent implements OnInit {
     this.isLoadingResults = true;
     this.fundingDataEmpty = false;
     this.cashDataEmpty = false;
-    this.cashService.GetCashflows(this.criteria).subscribe(
+    const searchCriteria = {
+      ...this.criteria,
+      OperationDate:
+        this.criteria.OperationDate !== ""
+          ? moment(this.criteria.OperationDate).format("YYYY-MM-DD")
+          : null,
+    };
+    this.cashService.GetCashflows(searchCriteria).subscribe(
       (res) => {
         this.cashsData.data = res.body;
+        this.isLoadingResults = false;
+        this.cashDataEmpty = false;
+        //this.cashsLength = Number(res.headers.get('"X-Total-Count-Found'))
+        this.cashsLength = 100
       },
       (err) => {
         this.cashsData.data = [];
@@ -116,10 +130,11 @@ export class CashPnlComponent implements OnInit {
         this.cashDataEmpty = true;
       }
     );
-    this.cashService.GetFundings(this.criteria).subscribe(
+    this.cashService.GetFundings(searchCriteria).subscribe(
       (res) => {
         this.fundingsData.data = res.body;
         this.isLoadingResults = false;
+        this.fundingDataEmpty = false;
       },
       (err) => {
         this.fundingsData.data = [];
@@ -129,15 +144,57 @@ export class CashPnlComponent implements OnInit {
     );
   }
 
+  cashsPageSize = 25;
+  cashsLength = 0;
+
+  @ViewChild("CashPaginator") cashPaginator: MatPaginator;
+
+  protected cashPageIndex(): number {
+    if (this.cashPaginator.pageIndex != null) {
+      return this.cashPaginator.pageIndex + 1;
+    }
+    return 1;
+  }
+
+  getCashs(event?: PageEvent): PageEvent {
+    this.isLoadingResults = true;
+    if (event != null) {
+      this.cashsPageSize = event.pageSize;
+    }
+    this.cashService
+      .GetCashflows({
+        ...this.criteria,
+        OperationDate:
+          this.criteria.OperationDate !== ""
+            ? moment(this.criteria.OperationDate).format("YYYY-MM-DD")
+            : null,
+        PageSize: this.cashsPageSize,
+        PageNumber: this.cashPageIndex(),
+      })
+      .subscribe(
+        (res) => {
+          this.cashsData.data = res.body;
+        },
+        (err) => {
+          this.cashsData.data = [];
+          this.isLoadingResults = false;
+          this.cashDataEmpty = true;
+        }
+      );
+
+    return event;
+  }
+
   getFundingDetails(element: CashflowFunding): void {
     if (this.expandedFunding !== element) {
       this.expandedFunding = element;
       this.isLoadingResults = true;
       this.cashService
         .GetFundingDetails({
-          OperationDate: element.OperationDate,
+          OperationDate: moment(element.OperationDate).format("YYYY-MM-DD"),
           Currency: element.Currency,
           Folder: [element.Folder],
+          PageNumber : 1 , PageSize : 25
         })
         .subscribe(
           (res) => {

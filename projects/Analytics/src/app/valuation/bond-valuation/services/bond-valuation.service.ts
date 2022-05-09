@@ -39,9 +39,9 @@ export class BondValuationService extends ApiService<BondValuation> {
     );
   }
 
-  public Search(model, pageNo , pageSize): Observable<HttpResponse<BondValuation[]>> {
+  public Search(model, pageNumber , pageSize): Observable<HttpResponse<BondValuation[]>> {
     return super.postPagedList("/BondValuations/SearchCriteria", {
-      ...model, pageNo , pageSize
+      ...model, pageNumber , pageSize
     });
   }
 }
