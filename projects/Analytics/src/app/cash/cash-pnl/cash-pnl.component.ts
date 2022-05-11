@@ -122,7 +122,7 @@ export class CashPnlComponent implements OnInit {
         this.isLoadingResults = false;
         this.cashDataEmpty = false;
         //this.cashsLength = Number(res.headers.get('"X-Total-Count-Found'))
-        this.cashsLength = 100
+        this.cashsLength = 100;
       },
       (err) => {
         this.cashsData.data = [];
@@ -185,6 +185,45 @@ export class CashPnlComponent implements OnInit {
     return event;
   }
 
+  fundingsPageSize = 25;
+  fundingsLength = 0;
+  @ViewChild("FundingsPaginator") fundingPaginator: MatPaginator;
+
+  protected fundingPageIndex(): number {
+    if (this.cashPaginator.pageIndex != null) {
+      return this.cashPaginator.pageIndex + 1;
+    }
+    return 1;
+  }
+  getFundings(event?: PageEvent): PageEvent {
+    this.isLoadingResults = true;
+    if (event != null) {
+      this.fundingsPageSize = event.pageSize;
+    }
+    this.cashService
+      .GetFundings({
+        ...this.criteria,
+        OperationDate:
+          this.criteria.OperationDate !== ""
+            ? moment(this.criteria.OperationDate).format("YYYY-MM-DD")
+            : null,
+        PageSize: this.fundingsPageSize,
+        PageNumber: this.cashPageIndex(),
+      })
+      .subscribe(
+        (res) => {
+          this.fundingsData.data = res.body;
+        },
+        (err) => {
+          this.fundingsData.data = [];
+          this.isLoadingResults = false;
+          this.cashDataEmpty = true;
+        }
+      );
+
+    return event;
+  }
+
   getFundingDetails(element: CashflowFunding): void {
     if (this.expandedFunding !== element) {
       this.expandedFunding = element;
@@ -194,7 +233,8 @@ export class CashPnlComponent implements OnInit {
           OperationDate: moment(element.OperationDate).format("YYYY-MM-DD"),
           Currency: element.Currency,
           Folder: [element.Folder],
-          PageNumber : 1 , PageSize : 25
+          PageNumber: 1,
+          PageSize: 25,
         })
         .subscribe(
           (res) => {

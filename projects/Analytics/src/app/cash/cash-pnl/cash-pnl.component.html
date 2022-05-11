@@ -324,6 +324,14 @@
         class="funding-detail-row"
       ></tr>
     </table>
+    <mat-paginator
+      #FundingsPaginator
+      [length]="fundingsLength"
+      [pageSize]="fundingsPageSize"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="getFundings($event)"
+      showFirstLastButtons
+    ></mat-paginator>
     <ng-container *ngIf="fundingDataEmpty">
       <div class="no-data-info">
         <br />

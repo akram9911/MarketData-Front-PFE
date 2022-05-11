@@ -48,7 +48,7 @@ export class FxSpotService extends ApiService<FxSpot> {
     return super.put(Routes.api_fxspot_prefix + id, model);
   }
 
-  public Search(criteria: fxspotCriteria): Observable<HttpResponse<FxSpot[]>> {
+  public Search(criteria: any): Observable<HttpResponse<FxSpot[]>> {
     return super.postPagedList(
       Routes.api_fxspot_prefix + Routes.api_search_suffix,
       criteria

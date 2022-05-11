@@ -1,5 +1,5 @@
 import { ApiService } from "src/app/core/services/api.service";
-import { BasicModel } from "./basic.model";
+import { BasicModel, Folder } from "./basic.model";
 import { Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
@@ -86,6 +86,10 @@ export class FolderService extends BasicService {
 
   GetInstruments(folder): Observable<string[]> {
     return this.getAnyList(`${Routes.api_folders_prefix}?folder=${folder}`);
+  }
+
+  GetAllWithoutToken() : Observable<Folder[]> {
+    return this.getAnyList(Routes.api_folders_prefix)
   }
 }
 

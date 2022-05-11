@@ -20,7 +20,9 @@ import {
   FolderService,
   UserService,
 } from "../common/basic.service";
+import { EquityService } from "../equity/services/equity.service";
 import { FxForwardService } from "../fxforwards/services/fxforward.service";
+import { FxSpotService } from "../fxspots/services/fxspot.service";
 import { SwapDealService } from "../swaps/services/swap.service";
 
 @Component({
@@ -52,12 +54,14 @@ export class DealsHubComponent implements OnInit {
 
   expanded = true;
   isLoadingResults = false;
-  advancedSearch = false;
+  advancedSearch = true;
 
   constructor(
     private bondDealService: BondService,
     private swapDealService: SwapDealService,
     private fxForwardDealService: FxForwardService,
+    private fxSpotService: FxSpotService,
+    private equityService: EquityService,
     private _currencyService: CurrenciesService,
     private _dealTypeService: DealTypeService,
     private _dealStatusService: DealStatusService,
@@ -78,7 +82,7 @@ export class DealsHubComponent implements OnInit {
     this._dealStatusService
       .getAll()
       .subscribe((res) => (this.dealstatus = res));
-    this._folderService.getAll().subscribe((res) => {
+    this._folderService.GetAllWithoutToken().subscribe((res) => {
       this.folders = res;
     });
     this._userService.getAll().subscribe((res) => {
@@ -90,7 +94,7 @@ export class DealsHubComponent implements OnInit {
   }
 
   search() {
-    this.isLoadingResults = true
+    this.isLoadingResults = true;
     const obs = [
       this.bondDealService.Search(this.searchCriteria).pipe(
         map((res) => {
@@ -133,11 +137,42 @@ export class DealsHubComponent implements OnInit {
           };
         })
       ),
+      this.fxSpotService.Search(this.searchCriteria).pipe(
+        map((res) => {
+          return {
+            data: res.body,
+            instrument: "FxSpot deals",
+            displayColumns: [
+              "SpotDealKPLUSID",
+              "SpotRate",
+              "AmountCcy1",
+              "ValueDate",
+              "TradeDate",
+            ],
+          };
+        })
+      ),
+      this.equityService.Search(this.searchCriteria).pipe(
+        map((res) => {
+          return {
+            data: res.body,
+            instrument: "Equity deals",
+            displayColumns: [
+              "EquityDealKPLUSID",
+              "EquityISIN",
+              "Quantity",
+              "Price",
+              "SettlementDate",
+              "TradeDate",
+            ],
+          };
+        })
+      ),
     ];
 
     forkJoin(obs).subscribe((res) => {
-      this.listData = res.filter(x => x.data.length > 0 );
-      this.isLoadingResults = false
+      this.listData = res.filter((x) => x.data.length > 0);
+      this.isLoadingResults = false;
     });
   }
 
