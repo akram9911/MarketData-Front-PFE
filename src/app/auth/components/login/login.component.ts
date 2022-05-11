@@ -25,7 +25,7 @@ export class LoginComponent implements OnInit {
     public dialogRef: MatDialogRef<LoginComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private notification: MatSnackBar,
-    private store : Store
+    private store: Store
   ) {}
 
   ngOnInit() {}
@@ -41,7 +41,7 @@ export class LoginComponent implements OnInit {
             (u) => {
               this.authenticationService.updateClaims(u.Id).subscribe(
                 (user) => {
-                  this.store.dispatch(new LogIn(user))
+                  this.store.dispatch(new LogIn(user));
                   this.isLoading = false;
                   this.notification.open("Vous êtes bien connecté ! ", "Ok", {
                     duration: 5000,

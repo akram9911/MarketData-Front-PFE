@@ -54,19 +54,15 @@ export class ApiService<T extends IModel> {
   }
 
   protected formatErrors(error: any) {
-    // let errorMessage;
-    // if (error.error instanceof ErrorEvent) {
-    //   errorMessage = error.error;
-    // } else if (error instanceof HttpErrorResponse) {
-    //   errorMessage = {
-    //     message : error.message,
-    //     status : error.status,
-    //     statusText  : error.statusText
-    //   };
-    // } else {
-    //   errorMessage = `Error Code: ${error.status}\nMessage: ${error.message}`;
-    // }
-    return throwError(error.error);
+    if (error instanceof HttpErrorResponse) {
+      return throwError({
+        message : error.error?.Message || error?.statusText,
+        status : error?.status,
+        statusText : error?.statusText
+      })
+    }else {
+      return throwError(error.error)
+    }
   }
 
   protected formatDate(d: Date): string {

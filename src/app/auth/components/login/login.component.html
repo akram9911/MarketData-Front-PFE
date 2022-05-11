@@ -1,7 +1,7 @@
 <div class="modal-cont">
   <h1 class="display-3">Login</h1>
   <div class="alert alert-danger" *ngIf="error">
-    {{ error.error_description }}
+    {{ error.error_description || error?.message }}
   </div>
   <mat-form-field>
     <input
