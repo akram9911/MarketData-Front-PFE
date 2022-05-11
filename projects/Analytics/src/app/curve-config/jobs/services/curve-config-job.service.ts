@@ -19,7 +19,7 @@ export class CurveConfigJobService extends ApiService<CurveConfigJob> {
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically("instrumentchoice");
+    super.loadApiUrlDynamically("deals");
   }
 
   GetJobs(): Observable<CurveConfigJob[]> {
@@ -30,7 +30,7 @@ export class CurveConfigJobService extends ApiService<CurveConfigJob> {
     return this.get(`/Jobs?jobName=${jobName}`);
   }
 
-  public RunManually(query: PricingDataManualQuery): Observable<CurveConfigJob> {
+/*   public RunManually(query: PricingDataManualQuery): Observable<CurveConfigJob> {
     return super.post(
       Routes.JOB_ROUTE +
         `?jobName=${query.jobName}&executionDateTime=${this.datePipe.transform(
@@ -39,7 +39,7 @@ export class CurveConfigJobService extends ApiService<CurveConfigJob> {
         )}&isImmediate=${query.isImmediate}`,
       {}
     );
-  }
+  } */
 
   public ReSchedule(query: PricingDataReScheduleQuery): Observable<CurveConfigJob> {
     return super.put(

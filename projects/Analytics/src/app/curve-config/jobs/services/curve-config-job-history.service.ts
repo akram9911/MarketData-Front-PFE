@@ -18,7 +18,7 @@ export class CurveConfigJobHistoryService extends ApiService<CurveConfigJobHisto
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically("instrumentchoice");
+    super.loadApiUrlDynamically("deals");
   }
 
   public GetById(jobName: string): Observable<CurveConfigJobHistory> {
@@ -31,8 +31,8 @@ export class CurveConfigJobHistoryService extends ApiService<CurveConfigJobHisto
 
   public GetPagedListByJobName(
     criteria: CurveConfigJobHistoryCriteria
-  ): Observable<CurveConfigJobHistory[]> {
-    return super.getAnyList<CurveConfigJobHistory>(
+  ): Observable<HttpResponse<CurveConfigJobHistory[]>> {
+    return super.getPagedList(
       `/JobHistories?jobName=${criteria.jobName}&pageNo=${criteria.pageNo}&pageSize=${criteria.pageSize}`
     );
   }

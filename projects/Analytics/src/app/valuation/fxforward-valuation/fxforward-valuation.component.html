@@ -109,13 +109,13 @@
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Price
         </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{ element.Price }}</mat-cell>
+        <mat-cell *matCellDef="let element"> {{ element.Price  | number:'0.8':'fr-FR'}}</mat-cell>
       </ng-container>
       <ng-container matColumnDef="PriceMAD">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Price MAD
         </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{ element.PriceMAD }}</mat-cell>
+        <mat-cell *matCellDef="let element"> {{ element.PriceMAD | number:'0.8':'fr-FR' }}</mat-cell>
       </ng-container>
       <ng-container matColumnDef="Folder">
         <mat-header-cell *matHeaderCellDef mat-sort-header>

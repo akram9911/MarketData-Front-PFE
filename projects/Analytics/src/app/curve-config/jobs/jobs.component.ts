@@ -73,7 +73,7 @@ export class JobsComponent extends PswCRUDComponent {
     });
   }
 
-  RunManually(element: CurveConfigJob) {
+ /*  RunManually(element: CurveConfigJob) {
     const query = new PricingDataManualQuery();
     query.jobName = element.EndUserFriendlyName;
     query.isImmediate = true;
@@ -87,7 +87,7 @@ export class JobsComponent extends PswCRUDComponent {
         this.errors = err;
       }
     );
-  }
+  } */
 
   Reschedule(element: CurveConfigJob) {
     const dialogRef = this.dialog.open(RescheduleComponent, {

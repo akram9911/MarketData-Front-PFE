@@ -72,11 +72,11 @@ export class HistoryComponent implements OnInit {
     this._jobHistoryService.GetPagedListByJobName(criteria).subscribe(
       (response) => {
         this.isEmptyResults = false;
-        this.listData = new MatTableDataSource(response);
-        this.data = response;
+        this.listData = new MatTableDataSource(response.body);
+        this.data = response.body;
         this.listData.sort = this.sort;
         this.isLoadingResults = false;
-        this.updateLength();
+        this.updateLength(response.headers);
       },
       (err) => {
         this.listData.data = [];
@@ -92,16 +92,11 @@ export class HistoryComponent implements OnInit {
    * update the count of the total list (for pagination usage)
    * @param headers
    */
-  private updateLength() {
-    const criteria = new CurveConfigJobHistoryCriteria();
-    criteria.jobName = this.selectedJob.EndUserFriendlyName;
-    criteria.pageNo = 1;
-    criteria.pageSize = 99999999;
-    this._jobHistoryService
-      .GetPagedListByJobName(criteria)
-      .subscribe((data) => {
-        this.length = data.length;
-      });
+  private updateLength(headers) {
+    if (headers.has("X-Total-Count-Found")) {
+      this.length = Number(headers.get("X-Total-Count-Found"));
+      this.pageSizeOptions.concat(this.length);
+    }
   }
 
   /**
