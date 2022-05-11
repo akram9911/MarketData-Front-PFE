@@ -17,6 +17,7 @@ import { SpecificConfigService } from "../../services/specific-config.service";
 })
 export class UpdateSpecificConfigComponent implements OnInit {
   deals = [];
+  criteria = null
 
   errors;
   constructor(
@@ -29,11 +30,15 @@ export class UpdateSpecificConfigComponent implements OnInit {
   selectDeals(deals): void {
     this.deals = deals;
   }
+  selectCriteria(criteria): void {
+    this.criteria = criteria;
+  }
 
   submitToWizard(): void {
     this.dialogRef.close({
       status : DialogResponseStatus.Success,
-      data : this.deals
+      data : this.deals,
+      criteria : this.criteria
     });
   }
 }

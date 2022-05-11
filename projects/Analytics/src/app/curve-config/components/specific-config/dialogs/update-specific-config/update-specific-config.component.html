@@ -4,7 +4,7 @@
   <div class="alert alert-danger" *ngIf="errors">
     {{ errors | json }}
   </div>
-  <app-deals-selection (dealSelected)="selectDeals($event)">
+  <app-deals-selection (dealSelected)="selectDeals($event)"  (searchCriteriaSelected)="selectCriteria($event)">
   </app-deals-selection>
 
   <mat-divider style="margin-bottom: 10px;"></mat-divider>

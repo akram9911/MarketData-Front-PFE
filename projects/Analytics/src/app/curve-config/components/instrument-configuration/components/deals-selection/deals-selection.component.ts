@@ -36,6 +36,7 @@ export class DealsSelectionComponent implements OnInit {
   instruments = Instrument;
   @Input() InitialDeals = [];
   @Output() dealSelected = new EventEmitter<any>();
+  @Output() searchCriteriaSelected = new EventEmitter<any>()
   advancedSearch = false;
   dealService;
 

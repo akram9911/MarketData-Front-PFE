@@ -249,7 +249,7 @@ export class UpdateConfigurationComponent implements OnInit {
                 Instrument: [res.data.instrument],
                 Deals: [res.data.deals],
                 InstrumentCurveResult: [],
-
+                Criteria :  [res.data.searchCriteria]
               })
             );
           }
@@ -279,7 +279,8 @@ export class UpdateConfigurationComponent implements OnInit {
     indexes,
     configurationType: InstrumentConfigurationType,
     folders,
-    deals
+    deals,
+    criteria = null
   ): void {
     this.dialog
       .open(this.getInstrumentDialog(element.Instrument), {
@@ -292,6 +293,7 @@ export class UpdateConfigurationComponent implements OnInit {
             configurationType === InstrumentConfigurationType.DealsIds
               ? "DealsIds"
               : "Folder",
+          criteria
         },
         width: "90%",
         disableClose: true,

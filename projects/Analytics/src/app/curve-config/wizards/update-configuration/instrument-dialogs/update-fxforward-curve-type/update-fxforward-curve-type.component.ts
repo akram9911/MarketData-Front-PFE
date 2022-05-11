@@ -54,12 +54,20 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
         this.AddDiscountItem(x);
       });
     } else {
-     if(this.data.CurveConfigurationType === "DealsIds"){
-      this.AddDiscountItem({CurrencyFlag : "CCY1" ,SpecificFxForwardSpreads : []})
-      this.AddDiscountItem({CurrencyFlag : "CCY2" ,SpecificFxForwardSpreads : []})
-     }else{
-      this.AddDiscountItem(null)
-     }
+      if (this.data.CurveConfigurationType === "DealsIds") {
+        this.AddDiscountItem({
+          Currency: this.data?.criteria?.CurrencyOne,
+          CurrencyFlag: "CCY1",
+          SpecificFxForwardSpreads: [],
+        });
+        this.AddDiscountItem({
+          Currency: this.data?.criteria?.CurrencyTwo,
+          CurrencyFlag: "CCY2",
+          SpecificFxForwardSpreads: [],
+        });
+      } else {
+        this.AddDiscountItem(null);
+      }
     }
   }
 
@@ -74,7 +82,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
           ID: element?.ID || 0,
           SpecificFxForwardCurveResultID: this.data?.element?.ID || 0,
           Currency: [element?.Currency],
-          CurrencyFlag: [element?.CurrencyFlag],
+          CurrencyFlag: [{value : element?.CurrencyFlag , disabled : true}],
           DiscountingCurveID: [element?.DiscountingCurveID],
           SpecificFxForwardSpreads:
             element?.SpecificFxForwardSpreads?.length > 0
@@ -94,12 +102,11 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
         })
       );
     } else {
-      console.log(element)
       this.DiscountCurve.push(
         this.fb.group({
           ID: element?.ID || 0,
           FxForwardCurveResultID: this.data?.element?.ID || 0,
-          Currency: [{value : element?.Currency , disabled : element!==null}],
+          Currency: [{ value: element?.Currency, disabled: element !== null }],
           DiscountingCurveID: [element?.DiscountingCurveID],
           FxForwardSpreads:
             element?.FxForwardSpreads?.length > 0
