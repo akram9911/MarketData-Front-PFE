@@ -63,7 +63,7 @@ export class JobsComponent extends PswCRUDComponent {
         element,
       },
       width: "80%",
-      maxHeight: "80%",
+      height: "80%",
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -95,7 +95,7 @@ export class JobsComponent extends PswCRUDComponent {
         element,
       },
       width: "60%",
-      maxHeight: "80%",
+      height: "80%",
     });
 
     dialogRef.afterClosed().subscribe((result) => {

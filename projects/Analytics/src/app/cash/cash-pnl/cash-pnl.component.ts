@@ -174,6 +174,8 @@ export class CashPnlComponent implements OnInit {
       .subscribe(
         (res) => {
           this.cashsData.data = res.body;
+          this.isLoadingResults = false
+          this.cashDataEmpty = false
         },
         (err) => {
           this.cashsData.data = [];
