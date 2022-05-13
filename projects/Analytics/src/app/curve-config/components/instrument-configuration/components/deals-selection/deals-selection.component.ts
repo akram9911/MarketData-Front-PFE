@@ -36,7 +36,7 @@ export class DealsSelectionComponent implements OnInit {
   instruments = Instrument;
   @Input() InitialDeals = [];
   @Output() dealSelected = new EventEmitter<any>();
-  @Output() searchCriteriaSelected = new EventEmitter<any>()
+  @Output() searchCriteriaSelected = new EventEmitter<any>();
   advancedSearch = false;
   dealService;
 
@@ -86,6 +86,7 @@ export class DealsSelectionComponent implements OnInit {
   displayColumns;
   isEmptyResults = true;
   isLoading = false;
+  errors;
   constructor(
     private dealFolderService: FolderService,
     private dealCurrencyService: CurrenciesService,
@@ -162,7 +163,7 @@ export class DealsSelectionComponent implements OnInit {
 
   emitDeals(): void {
     this.dealSelected.emit({
-      searchCriteria : this.searchCriteria,
+      searchCriteria: this.searchCriteria,
       instrument: this.instrument,
       deals: this.deals
         .filter((x) => x.selected)
@@ -173,6 +174,15 @@ export class DealsSelectionComponent implements OnInit {
   }
 
   search(): void {
+    if (
+      this.instrument === 'FxForwardDeal' &&
+      (this.searchCriteria.CurrencyOne === "" ||
+        this.searchCriteria.CurrencyTwo === "")
+    ) {
+      this.errors = "Please choose currencies when searching FxForwards."
+      return;
+    }
+    this.errors = null
     this.dealService = this.getService();
 
     if (this.dealService) {

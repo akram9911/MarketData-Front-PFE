@@ -1,13 +1,9 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormArray, FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { MatSnackBar } from "@angular/material/snack-bar";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { CurveConfigCurrency } from "../../../../common/enums";
-import { CurveTenorConfigService } from "../../../../components/curve-tenor-config/services/curve-tenor-config.service";
 import { CurveResultService } from "../../../../components/curve-type-config/services/curve-result.service";
-import { FxForwardCurveResultService } from "../../../../components/fxforward-curve-type/services/fxforward-curve-result.service";
-import { FxforwardSpreadService } from "../../../../components/fxforward-curve-type/services/fxforward-spread.service";
 export enum CurrencyFlag {
   CCY1,
   CCY2,
@@ -32,10 +28,6 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
     private curveResultService: CurveResultService,
-    private curveTenorService: CurveTenorConfigService,
-    private fxforwardCurveTypeService: FxForwardCurveResultService,
-    private fxForwardSpreadService: FxforwardSpreadService,
-    private snackbar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
@@ -66,13 +58,27 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
           SpecificFxForwardSpreads: [],
         });
       } else {
-        this.AddDiscountItem(null);
+        this.AddDiscountItem({CurrencyFlag: "CCY1",});
+        this.AddDiscountItem({CurrencyFlag: "CCY2",});
       }
     }
   }
 
   get DiscountCurve(): FormArray {
     return this.updateForm.get("DiscountingResults") as FormArray;
+  }
+
+  AddGlobalConfiguration() {
+    this.AddDiscountItem({
+      CurrencyFlag: "CCY1",
+      Currency : null,
+      DiscountingCurveID : null
+    });
+    this.AddDiscountItem({
+      CurrencyFlag: "CCY2",
+      Currency : null,
+      DiscountingCurveID : null
+    });
   }
 
   AddDiscountItem(element) {
@@ -106,7 +112,8 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
         this.fb.group({
           ID: element?.ID || 0,
           FxForwardCurveResultID: this.data?.element?.ID || 0,
-          Currency: [{ value: element?.Currency, disabled: element !== null }],
+          Currency: [{ value: element?.Currency, disabled: element?.Currency !== null }],
+          CurrencyFlag: [{value : element?.CurrencyFlag , disabled : true}],
           DiscountingCurveID: [element?.DiscountingCurveID],
           FxForwardSpreads:
             element?.FxForwardSpreads?.length > 0

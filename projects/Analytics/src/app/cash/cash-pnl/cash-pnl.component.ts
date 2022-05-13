@@ -121,8 +121,7 @@ export class CashPnlComponent implements OnInit {
         this.cashsData.data = res.body;
         this.isLoadingResults = false;
         this.cashDataEmpty = false;
-        //this.cashsLength = Number(res.headers.get('"X-Total-Count-Found'))
-        this.cashsLength = 100;
+        this.cashsLength = Number(res.headers.get('X-Total-Count-Found'))
       },
       (err) => {
         this.cashsData.data = [];
@@ -135,6 +134,7 @@ export class CashPnlComponent implements OnInit {
         this.fundingsData.data = res.body;
         this.isLoadingResults = false;
         this.fundingDataEmpty = false;
+        this.fundingsLength = Number(res.headers.get('X-Total-Count-Found'))
       },
       (err) => {
         this.fundingsData.data = [];
@@ -210,11 +210,13 @@ export class CashPnlComponent implements OnInit {
             ? moment(this.criteria.OperationDate).format("YYYY-MM-DD")
             : null,
         PageSize: this.fundingsPageSize,
-        PageNumber: this.cashPageIndex(),
+        PageNumber: this.fundingPageIndex(),
       })
       .subscribe(
         (res) => {
           this.fundingsData.data = res.body;
+          this.isLoadingResults = false
+          this.fundingDataEmpty = false
         },
         (err) => {
           this.fundingsData.data = [];

@@ -1,4 +1,7 @@
 <div class="container-fluid">
+  <div class="alert alert-danger" *ngIf="errors">
+    {{ errors }}
+  </div>
   <div class="row">
     <div class="col">
       <div class="search-form">
@@ -52,7 +55,10 @@
             <div class="col" *ngIf="instrument === 'FxForwardDeal'">
               <mat-form-field appearance="outline">
                 <mat-label>Currency One</mat-label>
-                <mat-select [(ngModel)]="searchCriteria.CurrencyOne">
+                <mat-select
+                  [(ngModel)]="searchCriteria.CurrencyOne"
+                  [required]="instrument === 'FxForwardDeal'"
+                >
                   <mat-option
                     *ngFor="let item of dealCurrencies"
                     [value]="item.ShortName"
@@ -64,7 +70,10 @@
             <div class="col" *ngIf="instrument === 'FxForwardDeal'">
               <mat-form-field appearance="outline">
                 <mat-label>Currency Two</mat-label>
-                <mat-select [(ngModel)]="searchCriteria.CurrencyTwo">
+                <mat-select
+                  [(ngModel)]="searchCriteria.CurrencyTwo"
+                  [required]="instrument === 'FxForwardDeal'"
+                >
                   <mat-option
                     *ngFor="let item of dealCurrencies"
                     [value]="item.ShortName"

@@ -16,11 +16,15 @@
           class="container-fluid"
           style="margin-top: 20px; margin-bottom: 10px"
         >
-          <div class="row" *ngIf="data.CurveConfigurationType === 'Folder'">
+          <div
+            class="row"
+            *ngIf="data.CurveConfigurationType === 'Folder'"
+            style="margin-bottom: 15px"
+          >
             <div class="col">
               <button
                 mat-raised-button
-                (click)="AddDiscountItem(null)"
+                (click)="AddGlobalConfiguration()"
                 color="primary"
                 class="float-right"
                 type="button"
@@ -35,8 +39,8 @@
             class="discount-item"
           >
             <div class="row">
-              <div class="col" *ngIf="data.CurveConfigurationType === 'DealsIds'">
-                <mat-form-field color="primary" appearance="outline" >
+              <div class="col">
+                <mat-form-field color="primary" appearance="outline">
                   <mat-label>Currency Flag</mat-label>
                   <mat-select formControlName="CurrencyFlag">
                     <mat-option
@@ -48,21 +52,7 @@
                   </mat-select>
                 </mat-form-field>
               </div>
-              <div class="col" *ngIf="data.CurveConfigurationType === 'DealsIds'">
-                <mat-form-field color="primary" appearance="outline">
-                  <mat-label>Currency </mat-label>
-                  <mat-select formControlName="Currency">
-                    <mat-option
-                      *ngFor="let item of currencies | enumToArray"
-                      [value]="item.name"
-                    >
-                      {{ item.name }}
-                    </mat-option>
-                  </mat-select>
-                </mat-form-field>
-              </div>
-
-              <div class="col" *ngIf="data.CurveConfigurationType === 'Folder'">
+              <div class="col">
                 <mat-form-field color="primary" appearance="outline">
                   <mat-label>Currency</mat-label>
                   <mat-select formControlName="Currency">
@@ -134,7 +124,8 @@
               <div class="col">
                 <mat-accordion
                   *ngIf="
-                    item.controls['SpecificFxForwardSpreads']['controls'].length > 0
+                    item.controls['SpecificFxForwardSpreads']['controls']
+                      .length > 0
                   "
                   formArrayName="SpecificFxForwardSpreads"
                 >
@@ -209,7 +200,6 @@
               </div>
             </div>
           </div>
-
           <div *ngIf="DiscountCurve.controls.length === 0" class="fixing-error">
             <mat-icon>error_outline</mat-icon>
             <p>No Discount configuration detected for this folder selection.</p>
