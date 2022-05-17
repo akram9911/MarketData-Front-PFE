@@ -44,4 +44,12 @@ export class BondValuationService extends ApiService<BondValuation> {
       ...model, pageNumber , pageSize
     });
   }
+
+  public Download(obj: any, filename: string) {
+    return super.download(
+      "/BondValuations/download",
+      filename,
+      obj
+    );
+  }
 }

@@ -29,7 +29,8 @@ export const CONSTS = {
   DEALS_ETL_PROJECT_NAME : "dealsetl",
   PLATFORMDOCS_PROJECT_NAME : "platformdocs",
   QUANTHUB_PROJECT_NAME : "quanthub",
-  DEALCHECKER_PROJECT_NAME : "dealcheck"
+  DEALCHECKER_PROJECT_NAME : "dealcheck",
+  CASH_PROJECT_NAME : "cash"
 };
 
 export const CdgkProdConsts = {

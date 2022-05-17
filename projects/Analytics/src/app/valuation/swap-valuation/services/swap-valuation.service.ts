@@ -50,4 +50,12 @@ export class SwapValuationService extends ApiService<SwapValuation> {
       pageSize,
     });
   }
+
+  public Download(obj: any, filename: string) {
+    return super.download(
+      "/SwapValuations/download",
+      filename,
+      obj
+    );
+  }
 }

@@ -17,7 +17,9 @@ import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
+import { CONSTS } from "src/environments/environment.consts";
 import { SwapValuationService } from "./services/swap-valuation.service";
 
 @Component({
@@ -158,6 +160,36 @@ export class SwapValuationComponent extends PswCRUDComponent {
   }
 
   Export() {
-    this.excelService.exportAsExcelFile(this.listData.data, this.title);
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export Swap Valuations",
+        project : CONSTS.CASH_PROJECT_NAME,
+        FieldGroups: [
+          {
+            Label: "Swap Valuation",
+            GroupName: "FieldsNameList",
+            SubGroups : [{Label : "SwapValuation"}]
+          },
+        ],
+      },
+      width: "70%",
+      autoFocus: false,
+      maxHeight: "90vh",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        const model = Object.assign({}, this.searchCriteria, ...result);
+        this.swapValuationService.Download(model, "SwapValuations.xlsx").subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackbarService.open(err.Message);
+          }
+        );
+      }
+    });
   }
 }

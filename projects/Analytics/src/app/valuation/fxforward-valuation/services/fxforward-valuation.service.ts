@@ -45,4 +45,12 @@ export class FxForwardValuationService extends ApiService<FxForwardValuation> {
       ...model, pageNumber , pageSize
     });
   }
+
+  public Download(obj: any, filename: string) {
+    return super.download(
+      "/FxForwardValuations/download",
+      filename,
+      obj
+    );
+  }
 }

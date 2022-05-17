@@ -17,7 +17,9 @@ import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
+import { CONSTS } from "src/environments/environment.consts";
 import { FxForwardValuationService } from "./services/fxforward-valuation.service";
 
 @Component({
@@ -160,6 +162,36 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
   }
 
   Export() {
-    this.excelService.exportAsExcelFile(this.listData.data, this.title);
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export FxForward Valuations",
+        project : CONSTS.CASH_PROJECT_NAME,
+        FieldGroups: [
+          {
+            Label: "FxForward Valuation",
+            GroupName: "FieldsNameList",
+            SubGroups : [{Label : "FxForwardValuation"}]
+          },
+        ],
+      },
+      width: "70%",
+      autoFocus: false,
+      maxHeight: "90vh",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        const model = Object.assign({}, this.searchCriteria, ...result);
+        this.fxforwardValuationService.Download(model, "FxForwardValuations.xlsx").subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackbarService.open(err.Message);
+          }
+        );
+      }
+    });
   }
 }

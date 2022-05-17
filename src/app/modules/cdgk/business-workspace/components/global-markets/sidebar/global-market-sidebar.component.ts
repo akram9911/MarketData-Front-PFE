@@ -684,6 +684,18 @@ export class GlobalMarketSidebarComponent {
           project: null,
           areas: null,
         },
+
+        {
+          name: "Administration",
+          route: "cash/label-config",
+          icon: "dashboard",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: null,
+          areas: null,
+        },
       ],
       active: true,
       sidebar: this.sidebar,

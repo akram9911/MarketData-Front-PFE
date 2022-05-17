@@ -89,6 +89,14 @@ export class ExportDialogComponent implements OnInit {
   }
 
   groupLabels(baseModel: string, subModel: string = null) {
+    console.log(this.configs
+      .filter(
+        (x) =>
+          x.BaseModel.Name == baseModel &&
+          x.BaseModel.Description === subModel
+      ))
+      console.log(baseModel)
+      console.log(subModel)
     if (baseModel != "") {
       const groups = this.configs
         .filter(
@@ -144,7 +152,7 @@ export class ExportDialogComponent implements OnInit {
         const arr = x.SubGroups.map((grp) => {
           return grp.Fields.filter((x) => x.IsChecked).map((x) => x.FieldName);
         });
-        
+
         obj[x.GroupName] = [].concat(...arr);
         return obj;
       })

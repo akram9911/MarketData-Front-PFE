@@ -31,6 +31,9 @@ import { SwapValuationComponent } from "./valuation/swap-valuation/swap-valuatio
 import { ValuationJobsComponent } from "./valuation/valuation-jobs/valuation-jobs.component";
 import { PnlReportingComponent } from "./pnl-reporting/pnl-reporting.component";
 import { JobsComponent } from "./curve-config/jobs/jobs.component";
+import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
+import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
+import { CONSTS } from "src/environments/environment.consts";
 
 const routes: Routes = [
   {
@@ -202,6 +205,24 @@ const routes: Routes = [
         outlet: "sidebar",
       },
     ],
+  },
+  {
+    path: "cash/label-config",
+    children: [
+      {
+        path: "",
+        component: LabelConfigComponent,
+      },
+      {
+        path: "",
+        component: GlobalMarketSidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+    canActivate: [AuthGuard],
+    data: {
+      project: CONSTS.CASH_PROJECT_NAME,
+    },
   },
 ];
 
