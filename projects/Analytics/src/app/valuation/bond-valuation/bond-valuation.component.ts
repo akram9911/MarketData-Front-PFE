@@ -209,11 +209,11 @@ export class BondValuationComponent extends PswCRUDComponent {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
-        this.downloadLoading = true;
+        this.isLoadingResults = true;
         const model = Object.assign({}, this.searchCriteria, ...result);
         this.bondValuationService.Download(model, "BondValuations.xlsx").subscribe(
           (response) => {
-            this.downloadLoading = false;
+            this.isLoadingResults = false;
           },
           (err) => {
             this.snackbarService.open(err.Message);

@@ -88,15 +88,7 @@ export class ExportDialogComponent implements OnInit {
     });
   }
 
-  groupLabels(baseModel: string, subModel: string = null) {
-    console.log(this.configs
-      .filter(
-        (x) =>
-          x.BaseModel.Name == baseModel &&
-          x.BaseModel.Description === subModel
-      ))
-      console.log(baseModel)
-      console.log(subModel)
+  groupLabels(baseModel: string, subModel: string = "") {
     if (baseModel != "") {
       const groups = this.configs
         .filter(

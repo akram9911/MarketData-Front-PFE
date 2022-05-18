@@ -179,11 +179,11 @@ export class SwapValuationComponent extends PswCRUDComponent {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
-        this.downloadLoading = true;
+        this.isLoadingResults = true;
         const model = Object.assign({}, this.searchCriteria, ...result);
         this.swapValuationService.Download(model, "SwapValuations.xlsx").subscribe(
           (response) => {
-            this.downloadLoading = false;
+            this.isLoadingResults = false;
           },
           (err) => {
             this.snackbarService.open(err.Message);
