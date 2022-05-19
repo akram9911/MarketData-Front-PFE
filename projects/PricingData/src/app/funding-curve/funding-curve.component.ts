@@ -84,14 +84,10 @@ export class FundingCurveComponent extends PswCRUDComponent {
     this.searchCriteria = new FundingCurveSearchCriteria();
     this.expanded = true;
     this.SEARCH_CONTRAINT = () => {
-      if (this.advancedSearch) {
-        return (
-          this.searchCriteria.tradeDateEnd != null ||
-          this.searchCriteria.tradeDateStart != null
-        );
-      } else {
-        return this.searchCriteria.tradeDateStart != null;
-      }
+      return (
+        this.searchCriteria.tradeDateEnd != null ||
+        this.searchCriteria.tradeDateStart != null
+      );
     };
   }
 

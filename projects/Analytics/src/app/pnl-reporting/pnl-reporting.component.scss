@@ -40,3 +40,26 @@ table {
 .container-fluid.header-background{
   background:  linear-gradient(90deg, #658d1b 0%, #8bb937 54%, #c2d0a9 100%);
 }
+
+.kpis {
+  margin: 0 30px;
+  height: 60px;
+}
+
+.icon-wrapper {
+  width: 55px;
+  height: 55px;
+  right: 30px;
+  top: 20px;
+  position: absolute;
+  background-color: #127480;
+  border-radius: 27px;
+
+  mat-icon {
+    font-size: 40px;
+    color: white;
+    position: relative;
+    right: -14%;
+    top: 10%;
+  }
+}

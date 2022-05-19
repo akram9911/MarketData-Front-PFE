@@ -109,7 +109,7 @@
             (focus)="TradeDate.open()"
             placeholder="Trade Date"
             name="TradeDate"
-            (dateChange)="updateDates($event)"
+            [(ngModel)]="searchCriteria.tradeDateStart"
           />
           <mat-datepicker-toggle
             matSuffix
