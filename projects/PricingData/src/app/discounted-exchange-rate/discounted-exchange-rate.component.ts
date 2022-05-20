@@ -131,8 +131,8 @@ export class DiscountedExchangeRateComponent extends PswCRUDComponent {
     super.applySearchCriteria(event, firstCallIndex);
     this.searchCriteria.pageSize = this.pageSize;
     this.searchCriteria.pageNo = this.pageIndex();
-    this.searchCriteria.currency1 = this.currencyCombo.CC1;
-    this.searchCriteria.cuurrency2 = this.currencyCombo.CC2;
+    this.searchCriteria.Currency1 = this.currencyCombo.CC1;
+    this.searchCriteria.Currency2 = this.currencyCombo.CC2;
     this.discountedExchangeRateService.Search(this.searchCriteria).subscribe(
       (response) => {
         this.isEmptyResults = false;
