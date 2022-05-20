@@ -1,187 +1,106 @@
-<!-- <div> -->
-<mat-progress-bar
-  mode="indeterminate"
-  color="primary"
-  *ngIf="isLoadingResults"
-></mat-progress-bar>
-<mat-toolbar class="head-banner-controls">
-  <!-- <div>PnL Reporting</div>
-    <span class="spacer"></span>
-    &nbsp; -->
-  <div class="row">
-    <div class="col">PnL Reporting</div>
-  </div>
-</mat-toolbar>
-<div class="head-banner">
-  <div class="row" style="margin: 15px;">
-    <div class="col-3">
-      <mat-card>
-        <mat-card-header>
-          <mat-card-title>20</mat-card-title>
-          <mat-card-subtitle>Jobs</mat-card-subtitle>
-        </mat-card-header>
-        <div class="icon-wrapper">
-          <mat-icon>folder</mat-icon>
-        </div>
-      </mat-card>
-    </div>
-    <div class="col-3">
-      <mat-card>
-        <mat-card-header>
-          <mat-card-title>30</mat-card-title>
-          <mat-card-subtitle>Jobs</mat-card-subtitle>
-        </mat-card-header>
-        <div class="icon-wrapper">
-          <mat-icon>folder</mat-icon>
-        </div>
-      </mat-card>
-    </div>
-  </div>
-</div>
-<div class="actions-banner">
-  <button
-    mat-fab
-    class="add-button"
-    matTooltip="Filter"
-    (click)="expanded = !expanded"
-  >
-    <mat-icon>search</mat-icon>
-  </button>
-</div>
-
-<mat-accordion>
-  <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
-    <br />
-    <div class="row" *ngIf="advancedSearch">
-      <div class="col">
-        <mat-form-field appearance="outline">
-          <mat-label>Folders</mat-label>
-          <mat-select
-            [ngModel]="searchCriteria.FoldersList"
-            (ngModelChane)="(searchCriteria.FoldersList)"
-            placeholder="Folders"
-            multiple
-          >
-            <mat-option
-              *ngFor="let folder of allFolders"
-              [value]="folder.ShortName"
-              >{{ folder.ShortName }}</mat-option
+<div class="dashboard-container">
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <div class="header-area">
+    <h3 i18n>PnL Reporting</h3>
+    <div class="row kpis">
+      <div class="col-4 kpi-card">
+        <mat-card
+          [ngClass]="cashJobStatus?.allExecuted ? 'kpi-card-ok' : 'kpi-card-ko'"
+        >
+          <mat-card-header>
+            <mat-card-title>{{ cashJobStatus?.jobsCount }} </mat-card-title>
+            <mat-card-subtitle i18n>Cash Jobs</mat-card-subtitle>
+            <div class="icon-wrapper">
+              <mat-icon *ngIf="cashJobStatus?.allExecuted"
+                >published_with_changes</mat-icon
+              >
+              <mat-icon *ngIf="!cashJobStatus?.allExecuted">error</mat-icon>
+            </div>
+          </mat-card-header>
+        </mat-card>
+      </div>
+      <div class="col-4 kpi-card">
+        <mat-card
+          [ngClass]="
+            dealsJobStatus?.allExecuted ? 'kpi-card-ok' : 'kpi-card-ko'
+          "
+        >
+          <mat-card-header>
+            <mat-card-title>{{ dealsJobStatus?.jobsCount }} </mat-card-title>
+            <mat-card-subtitle i18n
+              >Pricing Configuration Jobs</mat-card-subtitle
             >
-          </mat-select>
-        </mat-form-field>
-      </div>
-      <div class="col">
-        <mat-form-field appearance="outline">
-          <input
-            matInput
-            [matDatepicker]="OperationDateStart"
-            (focus)="OperationDateStart.open()"
-            placeholder="Operation Date Start"
-            name="OperationDateStart"
-            [(ngModel)]="searchCriteria.OperationDate"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="OperationDateStart"
-          ></mat-datepicker-toggle>
-          <mat-datepicker #OperationDateStart></mat-datepicker>
-        </mat-form-field>
+            <div class="icon-wrapper">
+              <mat-icon *ngIf="dealsJobStatus?.allExecuted"
+                >published_with_changes</mat-icon
+              >
+              <mat-icon *ngIf="!dealsJobStatus?.allExecuted">error</mat-icon>
+            </div>
+          </mat-card-header>
+        </mat-card>
       </div>
     </div>
+  </div>
+  <div class="row content-area" id="latest-bonds">
+    <div class="col-12">
+      <mat-card>
+        <div class="row" *ngIf="advancedSearch">
+          <div class="col">
+            <mat-form-field appearance="outline">
+              <mat-label>Folders</mat-label>
+              <mat-select
+                [ngModel]="searchCriteria.FoldersList"
+                (ngModelChane)="(searchCriteria.FoldersList)"
+                placeholder="Folders"
+                multiple
+              >
+                <mat-option
+                  *ngFor="let folder of allFolders"
+                  [value]="folder.ShortName"
+                  >{{ folder.ShortName }}</mat-option
+                >
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col">
+            <mat-form-field appearance="outline">
+              <input
+                matInput
+                [matDatepicker]="OperationDateStart"
+                (focus)="OperationDateStart.open()"
+                placeholder="Operation Date Start"
+                name="OperationDateStart"
+                [(ngModel)]="searchCriteria.OperationDate"
+              />
+              <mat-datepicker-toggle
+                matSuffix
+                [for]="OperationDateStart"
+              ></mat-datepicker-toggle>
+              <mat-datepicker #OperationDateStart></mat-datepicker>
+            </mat-form-field>
+          </div>
+        </div>
 
-    <div class="row">
-      <div class="col">
-        <button
-          mat-flat-button
-          color="primary"
-          (click)="applySearchCriteria()"
-          class="float-right"
-        >
-          <mat-icon>search</mat-icon> Search
-        </button>
-      </div>
-    </div>
-  </mat-expansion-panel>
-</mat-accordion>
+        <div class="row">
+          <div class="col">
+            <button
+              mat-flat-button
+              color="primary"
+              (click)="applySearchCriteria()"
+              class="float-right"
+            >
+              <mat-icon>search</mat-icon> Search
+            </button>
+          </div>
+        </div>
 
-<div class="mat-elevation-z8 dashboard-container table-area">
-  <div class="container-fluid">
-    <!-- <div class="row bottom-buffer">
-        <div class="col">
-          <mat-card>
-            <mat-card-header>
-              <mat-card-title>15 000 MAD</mat-card-title>
-              <mat-card-subtitle i18n>DAILY</mat-card-subtitle>
-            </mat-card-header>
-          </mat-card>
-        </div>
-        <div class="col">
-          <mat-card>
-            <mat-card-header>
-              <mat-card-title>15 000 MAD</mat-card-title>
-              <mat-card-subtitle i18n>MONTH TO DATE</mat-card-subtitle>
-            </mat-card-header>
-          </mat-card>
-        </div>
-        <div class="col">
-          <mat-card>
-            <mat-card-header>
-              <mat-card-title>15 000 MAD</mat-card-title>
-              <mat-card-subtitle i18n>YEAR TO DATE</mat-card-subtitle>
-            </mat-card-header>
-          </mat-card>
-        </div>
-      </div> -->
-    <!-- <div class="row">
-        <div class="col">
-          <mat-accordion displayMode="flat" [multi]="true">
-            <mat-expansion-panel>
-              <mat-expansion-panel-header class="expansion-header">
-                <mat-panel-title>
-                  <div class="expansion-title">Securities</div>
-                </mat-panel-title>
-                <mat-panel-description>15 000 MAD</mat-panel-description>
-              </mat-expansion-panel-header>
-              <mat-accordion displayMode="flat" [multi]="true">
-                <mat-expansion-panel>
-                  <mat-expansion-panel-header class="expansion-header">
-                    <mat-panel-title> Valuation </mat-panel-title>
-                    <mat-panel-description> 20 000 MAD </mat-panel-description>
-                  </mat-expansion-panel-header>
-                </mat-expansion-panel>
-                <mat-expansion-panel>
-                  <mat-expansion-panel-header class="expansion-header">
-                    <mat-panel-title> Cash </mat-panel-title>
-                    <mat-panel-description> 23 000 MAD </mat-panel-description>
-                  </mat-expansion-panel-header>
-                </mat-expansion-panel>
-                <mat-expansion-panel>
-                  <mat-expansion-panel-header class="expansion-header">
-                    <mat-panel-title> Funding Cost </mat-panel-title>
-                    <mat-panel-description> 25 000 MAD </mat-panel-description>
-                  </mat-expansion-panel-header>
-                </mat-expansion-panel>
-              </mat-accordion>
-            </mat-expansion-panel>
-            <mat-expansion-panel>
-              <mat-expansion-panel-header class="expansion-header">
-                <mat-panel-title>
-                  <div class="expansion-title">Derivatives</div>
-                </mat-panel-title>
-                <mat-panel-description>15 000 MAD</mat-panel-description>
-              </mat-expansion-panel-header>
-            </mat-expansion-panel>
-          </mat-accordion>
-        </div>
-      </div> -->
+        <hr />
 
-    <div class="row">
-      <div class="col">
-        <table
-          mat-table
-          [dataSource]="dataSource"
-          class="mat-elevation-z8 table-hover"
-        >
+        <table mat-table [dataSource]="dataSource" class="table-hover">
           <ng-container matColumnDef="Name">
             <th mat-header-cell *matHeaderCellDef>
               <span [style.paddingLeft.px]="40"> </span>
@@ -240,15 +159,7 @@
           <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
           <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
         </table>
-      </div>
+      </mat-card>
     </div>
   </div>
 </div>
-
-<!--
-
-</div> -->
-
-<!-- Copyright 2018 Google Inc. All Rights Reserved.
-    Use of this source code is governed by an MIT-style license that
-    can be found in the LICENSE file at http://angular.io/license -->

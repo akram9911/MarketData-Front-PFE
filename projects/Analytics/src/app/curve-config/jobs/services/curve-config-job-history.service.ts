@@ -64,4 +64,7 @@ export class CurveConfigJobHistoryService extends ApiService<CurveConfigJobHisto
       params
     );
   }
+  public Status() : Observable<CurveConfigJobHistory[]> {
+    return this.getAnyList<CurveConfigJobHistory>(Routes.JOB_HISTORY_ROUTE +'/Status')
+  }
 }

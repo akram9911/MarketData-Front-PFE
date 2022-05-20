@@ -61,4 +61,8 @@ export class CashJobHistoryService extends ApiService<CashJobHistory> {
       .append("pageSize", criteria.pageSize.toString() || "999999999");
     return super.getAnyList<CashJobHistory>(Routes.JOB_HISTORY_ROUTE, params);
   }
+
+  public Status() : Observable<CashJobHistory[]> {
+    return this.getAnyList<CashJobHistory>(Routes.JOB_HISTORY_ROUTE +'/Status')
+  }
 }
