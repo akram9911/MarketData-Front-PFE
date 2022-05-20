@@ -193,12 +193,12 @@ export class BondValuationComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Bond Valuations",
-        project : CONSTS.CASH_PROJECT_NAME,
+        project: CONSTS.CASH_PROJECT_NAME,
         FieldGroups: [
           {
             Label: "Bond Valuation",
             GroupName: "FieldsNameList",
-            SubGroups : [{Label : "BondValuation"}]
+            SubGroups: [{ Label: "BondValuation" , SubModel :""}],
           },
         ],
       },
@@ -210,15 +210,26 @@ export class BondValuationComponent extends PswCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.isLoadingResults = true;
-        const model = Object.assign({}, this.searchCriteria, ...result);
-        this.bondValuationService.Download(model, "BondValuations.xlsx").subscribe(
-          (response) => {
-            this.isLoadingResults = false;
+        const model = Object.assign(
+          {},
+          {
+            ...this.searchCriteria,
+            ValuationDate: this.searchCriteria.ValuationDate
+              ? moment(this.searchCriteria.ValuationDate).format("YYYY-MM-DD")
+              : null,
           },
-          (err) => {
-            this.snackbarService.open(err.Message);
-          }
+          ...result
         );
+        this.bondValuationService
+          .Download(model, "BondValuations.xlsx")
+          .subscribe(
+            (response) => {
+              this.isLoadingResults = false;
+            },
+            (err) => {
+              this.snackbarService.open(err.Message);
+            }
+          );
       }
     });
   }

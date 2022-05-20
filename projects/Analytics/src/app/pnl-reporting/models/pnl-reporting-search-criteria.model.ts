@@ -1,6 +1,6 @@
 export class PnlReportingSearchCriteria {
     FoldersList: string[];
-    OperationDate: Date;
+    OperationDate: string;
     public constructor(init?: Partial<PnlReportingSearchCriteria>) {
         Object.assign(this, init);
     }

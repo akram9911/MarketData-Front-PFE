@@ -163,12 +163,12 @@ export class SwapValuationComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Swap Valuations",
-        project : CONSTS.CASH_PROJECT_NAME,
+        project: CONSTS.CASH_PROJECT_NAME,
         FieldGroups: [
           {
             Label: "Swap Valuation",
             GroupName: "FieldsNameList",
-            SubGroups : [{Label : "SwapValuation"}]
+            SubGroups: [{ Label: "SwapValuation" , SubModel :""}],
           },
         ],
       },
@@ -180,15 +180,26 @@ export class SwapValuationComponent extends PswCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.isLoadingResults = true;
-        const model = Object.assign({}, this.searchCriteria, ...result);
-        this.swapValuationService.Download(model, "SwapValuations.xlsx").subscribe(
-          (response) => {
-            this.isLoadingResults = false;
+        const model = Object.assign(
+          {},
+          {
+            ...this.searchCriteria,
+            ValuationDate: this.searchCriteria.ValuationDate
+              ? moment(this.searchCriteria.ValuationDate).format("YYYY-MM-DD")
+              : null,
           },
-          (err) => {
-            this.snackbarService.open(err.Message);
-          }
+          ...result
         );
+        this.swapValuationService
+          .Download(model, "SwapValuations.xlsx")
+          .subscribe(
+            (response) => {
+              this.isLoadingResults = false;
+            },
+            (err) => {
+              this.snackbarService.open(err.Message);
+            }
+          );
       }
     });
   }

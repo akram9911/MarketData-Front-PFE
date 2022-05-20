@@ -150,7 +150,7 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
             this.listData.data = res.body;
             this.updateLength(res.headers, this.fxforwardValuationService);
             this.isLoadingResults = false;
-            this.isEmptyResults = false
+            this.isEmptyResults = false;
           },
           (err) => {
             this.listData.data = [];
@@ -165,12 +165,12 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export FxForward Valuations",
-        project : CONSTS.CASH_PROJECT_NAME,
+        project: CONSTS.CASH_PROJECT_NAME,
         FieldGroups: [
           {
             Label: "FxForward Valuation",
             GroupName: "FieldsNameList",
-            SubGroups : [{Label : "FxForwardValuation"}]
+            SubGroups: [{ Label: "FxForwardValuation" , SubModel :""}],
           },
         ],
       },
@@ -182,15 +182,26 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.isLoadingResults = true;
-        const model = Object.assign({}, this.searchCriteria, ...result);
-        this.fxforwardValuationService.Download(model, "FxForwardValuations.xlsx").subscribe(
-          (response) => {
-            this.isLoadingResults = false;
+        const model = Object.assign(
+          {},
+          {
+            ...this.searchCriteria,
+            ValuationDate: this.searchCriteria.ValuationDate
+              ? moment(this.searchCriteria.ValuationDate).format("YYYY-MM-DD")
+              : null,
           },
-          (err) => {
-            this.snackbarService.open(err.Message);
-          }
+          ...result
         );
+        this.fxforwardValuationService
+          .Download(model, "FxForwardValuations.xlsx")
+          .subscribe(
+            (response) => {
+              this.isLoadingResults = false;
+            },
+            (err) => {
+              this.snackbarService.open(err.Message);
+            }
+          );
       }
     });
   }

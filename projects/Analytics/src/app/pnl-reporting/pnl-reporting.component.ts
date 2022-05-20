@@ -24,6 +24,7 @@ import { FormControl } from "@angular/forms";
 import { CashJobHistoryService } from "../cash/cash-jobs/services/cash-job-history.service";
 import { DealsJobHistoryService } from "projects/Deals/src/app/jobs/services/deals-job-history.service";
 import { CurveConfigJobHistoryService } from "../curve-config/jobs/services/curve-config-job-history.service";
+import * as moment from "moment";
 @Component({
   selector: "app-pnl-reporting",
   templateUrl: "./pnl-reporting.component.html",
@@ -54,12 +55,17 @@ export class PnlReportingComponent extends PswCRUDComponent {
     super(dialog, _sss, titleService, snackBarNotification, route);
 
     this.searchCriteria = new PnlReportingSearchCriteria();
-    this.searchCriteria.OperationDate = new Date();
+    this.searchCriteria.OperationDate = moment().format("YYYY-MM-DD");
     // this.searchCriteria.OperationDate="";
     this.getDefaultView(null);
     this.expanded = true;
     this.title = "PnL Reporting";
-    this.displayedColumns = this.columns =  ["Name", "Daily", "MonthToDate", "YearToDate"];
+    this.displayedColumns = this.columns = [
+      "Name",
+      "Daily",
+      "MonthToDate",
+      "YearToDate",
+    ];
   }
 
   treeControl = new FlatTreeControl<PnlReportingResultFlatNode>(
@@ -136,7 +142,12 @@ export class PnlReportingComponent extends PswCRUDComponent {
     // this.searchCriteria.Bond.Isin = this.searchIsinControl.value;
     this.isLoadingResults = true;
     this._pnlReportingService
-      .getSearchReportingResult(this.searchCriteria)
+      .getSearchReportingResult({
+        ...this.searchCriteria,
+        OperationDate: moment(this.searchCriteria.OperationDate).format(
+          "YYYY-MM-DD"
+        ),
+      })
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
