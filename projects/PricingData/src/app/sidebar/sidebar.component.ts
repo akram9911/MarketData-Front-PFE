@@ -41,7 +41,7 @@ export class SidebarComponent implements OnInit {
     });
   }
   sidebar = "pricing-data-sidebar";
-  TREE_DATA: MenuNode[] = [   
+  TREE_DATA: MenuNode[] = [
     {
       name: "Funding Curve",
       route: "",
@@ -69,7 +69,7 @@ export class SidebarComponent implements OnInit {
           project: CONSTS.PRICING_PROJECT_NAME,
           areas: null,
         },
-        {
+        /* {
           name: "FX forward",
           route: "pricing-data/fx-forward",
           icon: "attach_money",
@@ -79,7 +79,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.PRICING_PROJECT_NAME,
           areas: null,
-        },
+        }, */
       ],
       active: false,
       sidebar: this.sidebar,
@@ -134,7 +134,7 @@ export class SidebarComponent implements OnInit {
     },
     {
       name: "Discounted exchange rates",
-      route: "",
+      route: "pricing-data/discounted-exchange-rates",
       icon: "dashboard",
       children: [],
       active: false,
