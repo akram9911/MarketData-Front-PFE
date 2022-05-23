@@ -15,6 +15,7 @@ import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { Currency, CurrencyMap } from "../common/enums/currency.enum";
 import { ChartComponent } from "ng-apexcharts";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { BAMCurveService } from "../bam-curve/services/bamcurve.service";
 
 @Component({
   selector: "app-home",
@@ -27,15 +28,15 @@ export class HomeComponent implements OnInit {
     private _fcServiceMAD: FundingCurveMADService,
     private _fcServiceEUR: FundingCurveEURService,
     private _fcServiceUSD: FundingCurveUSDService,
-    private _fxService: FxforwardService,
+    private _bamService: BAMCurveService,
     private _sss: SidebarStateService
   ) {
     this._sss.NavToogle$.asObservable().subscribe((res) => {
       this.FundingCurveChartOptions.series = [
         ...this.FundingCurveChartOptions.series,
       ];
-      this.FxForwardChartOptions.series = [
-        ...this.FxForwardChartOptions.series,
+      this.BamCurveChartOptions.series = [
+        ...this.BamCurveChartOptions.series,
       ];
     });
   }
@@ -73,7 +74,7 @@ export class HomeComponent implements OnInit {
   SeriesDisabled = true;
 
   public FundingCurveChartOptions: Partial<ApexChartOptions>;
-  public FxForwardChartOptions: Partial<ApexChartOptions>;
+  public BamCurveChartOptions: Partial<ApexChartOptions>;
 
   @ViewChild("FundingCurveChart") FundingCurveChart: ChartComponent;
 
@@ -83,7 +84,7 @@ export class HomeComponent implements OnInit {
     this.currencyCombo = this.COMBOS[0];
     this.initChartOptions();
     this.populateFundingCurveData();
-    this.populateFxForwardData();
+    this.populateBAMCurveData();
   }
 
   initChartOptions(): void {
@@ -138,7 +139,7 @@ export class HomeComponent implements OnInit {
       },
     };
 
-    this.FxForwardChartOptions = {
+    this.BamCurveChartOptions = {
       chart: {
         height: 400,
         type: "area",
@@ -322,9 +323,46 @@ export class HomeComponent implements OnInit {
                   y: element.Rate,
                 });
               });
-              this.FxForwardChartOptions.series = [
+              this.BamCurveChartOptions.series = [
                 {
                   name: "Rate",
+                  data: this.fxfRateData,
+                  color: "#6d101d",
+                },
+              ];
+              this.loadingFx = false;
+            },
+            (err) => {
+              this.emptyFx = true;
+            }
+          );
+        },
+        (err) => {
+          this.emptyFx = true;
+        }
+      );
+  }
+
+
+  populateBAMCurveData() {
+    this.loadingFx = true;
+    this.fxfRateData = [];
+    this._bamService
+      .GetPagedList(1, 1)
+      .subscribe(
+        (data) => {
+          this.fxForwardTradedate = data.body[0].TradeDate;
+          this._bamService.Search(SHORTDATE(data.body[0].TradeDate) ,SHORTDATE(data.body[0].TradeDate),1,9999).subscribe(
+            (res) => {
+              res.body.forEach((element) => {
+                this.fxfRateData.push({
+                  x: new Date(element.MaturityDate),
+                  y: element.Rate,
+                });
+              });
+              this.BamCurveChartOptions.series = [
+                {
+                  name: "BAM Curve",
                   data: this.fxfRateData,
                   color: "#6d101d",
                 },
