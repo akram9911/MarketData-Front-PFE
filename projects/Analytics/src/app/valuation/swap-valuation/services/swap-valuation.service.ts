@@ -41,12 +41,12 @@ export class SwapValuationService extends ApiService<SwapValuation> {
 
   public Search(
     model,
-    pageNo,
+    pageNumber,
     pageSize
   ): Observable<HttpResponse<SwapValuation[]>> {
     return super.postPagedList("/SwapValuations/SearchCriteria", {
       ...model,
-      pageNo,
+      pageNumber,
       pageSize,
     });
   }
