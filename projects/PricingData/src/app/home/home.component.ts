@@ -299,7 +299,7 @@ export class HomeComponent implements OnInit {
     }
   }
 
-  populateFxForwardData() {
+/*   populateFxForwardData() {
     this.loadingFx = true;
     this.fxfRateData = [];
     this._fxService
@@ -341,7 +341,7 @@ export class HomeComponent implements OnInit {
           this.emptyFx = true;
         }
       );
-  }
+  } */
 
 
   populateBAMCurveData() {
