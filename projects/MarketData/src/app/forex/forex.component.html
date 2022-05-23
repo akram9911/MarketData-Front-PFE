@@ -54,109 +54,53 @@
     >
       <br />
       <form [formGroup]="searchForm" (ngSubmit)="getCurves(null)">
-        <div class="row">
-          <!--     <div class="col-6" *ngIf="selectedForex == internalForexType.Forward">
-            <mat-form-field>
-              <mat-select
-                placeholder="Instrument Description"
-                formControlName="ChainRic"
-              >
-                <span *ngFor="let group of forwards">
-                  <mat-option class="parent-option" [value]="group.ChainRic"
-                    ><div
-                      class="currency-flag currency-flag-{{
-                        group.Currency.ShortName | lowercase
-                      }}"
-                    ></div>
-                    <div
-                      class="currency-flag currency-flag-{{
-                        group.CurrencyDest.ShortName | lowercase
-                      }} second-curr"
-                    ></div>
-                    {{ group.Label }}
-                  </mat-option>
-                  <mat-option
-                    class="child-option"
-                    *ngFor="let cr of group.Children"
-                    [value]="cr.Ric"
-                    >{{ cr.Description }}
-                  </mat-option>
-                </span>
-              </mat-select>
-            </mat-form-field>
-          </div> -->
-          <div class="col-6">
-            <mat-form-field>
-              <input
-                type="text"
-                placeholder="Instrument Description"
-                matInput
-                [formControl]="searchRicControl"
-                [matAutocomplete]="autocompleteRic"
-              />
-              <mat-autocomplete
-                #autocompleteRic="matAutocomplete"
-                [displayWith]="displayFn"
-              >
-                <mat-option
-                  *ngFor="let e of filteredRics | async"
-                  [value]="e"
-                  class="autocomplete-option"
-                  [ngClass]="{
-                    'child-option': e.ID != null,
-                    'parent-option': e.ID == null
-                  }"
-                  >{{ e.Description }}</mat-option
-                >
-              </mat-autocomplete>
-
-              <mat-icon matSuffix (click)="resetRics()">clear</mat-icon>
-            </mat-form-field>
-            <!--    <mat-form-field>
-              <mat-select
-                placeholder="Instrument Description"
-                formControlName="ChainRic"
-              >
-                <mat-option *ngFor="let cr of rics" [value]="cr.Ric"
-                  >{{ cr.Description }}
-                </mat-option>
-              </mat-select>
-            </mat-form-field> -->
-          </div>
-          <div class="col-6">
-            <mat-form-field>
-              <mat-select
-                placeholder="Insturment Template"
-                formControlName="InstrumentTemplate"
-              >
-                <mat-option value="IntraDay">IntraDay</mat-option>
-                <mat-option value="EndOfDay">EndOfDay</mat-option>
-              </mat-select>
-            </mat-form-field>
-          </div>
-        </div>
-
-        <div *ngIf="!snapInterval">
-          <div class="row">
-            <div class="col-6">
+        <div >
+          <div class="row" style="display: flex; align-items: center">
+            <div class="col">
               <mat-form-field>
                 <input
+                  type="text"
+                  placeholder="Instrument Description"
                   matInput
-                  [matDatepicker]="DssSnapTime"
-                  (focus)="DssSnapTime.open()"
-                  placeholder="Snap Date"
-                  name="DssSnapTime"
-                  formControlName="DssSnapTime"
+                  [formControl]="searchRicControl"
+                  [matAutocomplete]="autocompleteRic"
                 />
-                <mat-datepicker-toggle
-                  matSuffix
-                  [for]="DssSnapTime"
-                ></mat-datepicker-toggle>
-                <mat-datepicker #DssSnapTime></mat-datepicker>
+                <mat-autocomplete
+                  #autocompleteRic="matAutocomplete"
+                  [displayWith]="displayFn"
+                >
+                  <mat-option
+                    *ngFor="let e of filteredRics | async"
+                    [value]="e"
+                    class="autocomplete-option"
+                    >{{ e.Description }}</mat-option
+                  >
+                </mat-autocomplete>
+                <mat-icon matSuffix (click)="resetRics()">clear</mat-icon>
               </mat-form-field>
             </div>
+            <div class="col" *ngIf="selectedForex !== internalForexType.BAMFixing ">
+              <mat-form-field>
+                <mat-select
+                  placeholder="Instrument Template"
+                  formControlName="InstrumentTemplate"
+                >
+                  <mat-option value="IntraDay">IntraDay</mat-option>
+                  <mat-option value="EndOfDay">EndOfDay</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col-2">
+              <mat-checkbox
+                (change)="snapInterval = !snapInterval"
+                color="primary"
+                >Search history</mat-checkbox
+              >
+            </div>
+          </div>
 
-            <div class="col-6">
+          <div class="row" *ngIf="!snapInterval">
+            <div class="col">
               <mat-form-field>
                 <input
                   matInput
@@ -173,10 +117,24 @@
                 <mat-datepicker #TradeDate></mat-datepicker>
               </mat-form-field>
             </div>
-          </div>
-
-          <div class="row">
-            <div class="col-6">
+            <div class="col">
+              <mat-form-field>
+                <input
+                  matInput
+                  [matDatepicker]="DssSnapTime"
+                  (focus)="DssSnapTime.open()"
+                  placeholder="Snap Date"
+                  name="DssSnapTime"
+                  formControlName="DssSnapTime"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="DssSnapTime"
+                ></mat-datepicker-toggle>
+                <mat-datepicker #DssSnapTime></mat-datepicker>
+              </mat-form-field>
+            </div>
+            <div class="col">
               <mat-form-field>
                 <mat-select placeholder="Snap Time" formControlName="SnapTime">
                   <mat-option *ngFor="let e of snapTimeValues" [value]="e">{{
@@ -186,113 +144,99 @@
               </mat-form-field>
             </div>
           </div>
-        </div>
-
-        <div *ngIf="snapInterval">
-          <div class="row">
-            <div class="col-6">
-              <mat-form-field>
-                <input
-                  matInput
-                  [matDatepicker]="SnapDateStart"
-                  (focus)="SnapDateStart.open()"
-                  placeholder="Snap Date Start"
-                  name="SnapDateStart"
-                  formControlName="SnapDateStart"
-                />
-                <mat-datepicker-toggle
-                  matSuffix
-                  [for]="SnapDateStart"
-                ></mat-datepicker-toggle>
-                <mat-datepicker #SnapDateStart></mat-datepicker>
-              </mat-form-field>
+          <div *ngIf="snapInterval">
+            <div class="row snap-row">
+              <div class="col-6">
+                <mat-form-field>
+                  <input
+                    matInput
+                    [matDatepicker]="SnapDateStart"
+                    (focus)="SnapDateStart.open()"
+                    placeholder="Snap Date Start"
+                    name="SnapDateStart"
+                    formControlName="SnapDateStart"
+                  />
+                  <mat-datepicker-toggle
+                    matSuffix
+                    [for]="SnapDateStart"
+                  ></mat-datepicker-toggle>
+                  <mat-datepicker #SnapDateStart></mat-datepicker>
+                </mat-form-field>
+              </div>
+              <div class="col-6">
+                <mat-form-field>
+                  <input
+                    matInput
+                    [matDatepicker]="SnapDateEnd"
+                    (focus)="SnapDateEnd.open()"
+                    placeholder="Snap Date End"
+                    name="SnapDateEnd"
+                    [min]="criteria.SnapDateStart"
+                    formControlName="SnapDateEnd"
+                  />
+                  <mat-datepicker-toggle
+                    matSuffix
+                    [for]="SnapDateEnd"
+                  ></mat-datepicker-toggle>
+                  <mat-datepicker
+                    #SnapDateEnd
+                    [startAt]="criteria.SnapDateStart"
+                  ></mat-datepicker>
+                </mat-form-field>
+              </div>
             </div>
-            <div class="col-6">
-              <mat-form-field>
-                <input
-                  matInput
-                  [matDatepicker]="SnapDateEnd"
-                  (focus)="SnapDateEnd.open()"
-                  placeholder="Snap Date End"
-                  name="SnapDateEnd"
-                  [min]="criteria.SnapDateStart"
-                  formControlName="SnapDateEnd"
-                />
-                <mat-datepicker-toggle
-                  matSuffix
-                  [for]="SnapDateEnd"
-                ></mat-datepicker-toggle>
-                <mat-datepicker
-                  #SnapDateEnd
-                  [startAt]="criteria.SnapDateStart"
-                ></mat-datepicker>
-              </mat-form-field>
+            <div class="row trade-row">
+              <div class="col-6">
+                <mat-form-field>
+                  <input
+                    matInput
+                    [matDatepicker]="TradeDateStart"
+                    (focus)="TradeDateStart.open()"
+                    placeholder="Trade Date Start"
+                    name="Trade Date Start"
+                    formControlName="TradeDateStart"
+                  />
+                  <mat-datepicker-toggle
+                    matSuffix
+                    [for]="TradeDateStart"
+                  ></mat-datepicker-toggle>
+                  <mat-datepicker #TradeDateStart></mat-datepicker>
+                </mat-form-field>
+              </div>
+              <div class="col-6">
+                <mat-form-field>
+                  <input
+                    matInput
+                    [matDatepicker]="TradeDateEnd"
+                    (focus)="TradeDateEnd.open()"
+                    placeholder="Trade Date End"
+                    name="Trade Date End"
+                    [min]="criteria.TradeDateStart"
+                    formControlName="TradeDateEnd"
+                  />
+                  <mat-datepicker-toggle
+                    matSuffix
+                    [for]="TradeDateEnd"
+                  ></mat-datepicker-toggle>
+                  <mat-datepicker
+                    #TradeDateEnd
+                    [startAt]="criteria.TradeDateStart"
+                  ></mat-datepicker>
+                </mat-form-field>
+              </div>
             </div>
           </div>
           <div class="row">
-            <div class="col-6">
-              <mat-form-field>
-                <input
-                  matInput
-                  [matDatepicker]="TradeDateStart"
-                  (focus)="TradeDateStart.open()"
-                  placeholder="Trade Date Start"
-                  name="Trade Date Start"
-                  formControlName="TradeDateStart"
-                />
-                <mat-datepicker-toggle
-                  matSuffix
-                  [for]="TradeDateStart"
-                ></mat-datepicker-toggle>
-                <mat-datepicker #TradeDateStart></mat-datepicker>
-              </mat-form-field>
+            <div class="col button-group">
+              <button
+                mat-flat-button
+                class="float-right"
+                color="primary"
+                type="submit"
+              >
+                <mat-icon>search</mat-icon> Search
+              </button>
             </div>
-            <div class="col-6">
-              <mat-form-field>
-                <input
-                  matInput
-                  [matDatepicker]="TradeDateEnd"
-                  (focus)="TradeDateEnd.open()"
-                  placeholder="Trade Date End"
-                  name="Trade Date End"
-                  [min]="criteria.TradeDateStart"
-                  formControlName="TradeDateEnd"
-                />
-                <mat-datepicker-toggle
-                  matSuffix
-                  [for]="TradeDateEnd"
-                ></mat-datepicker-toggle>
-                <mat-datepicker
-                  #TradeDateEnd
-                  [startAt]="criteria.TradeDateStart"
-                ></mat-datepicker>
-              </mat-form-field>
-            </div>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col button-group">
-            <button
-              mat-flat-button
-              class="float-right"
-              color="primary"
-              type="submit"
-            >
-              <mat-icon>search</mat-icon> Search
-            </button>
-            <button
-              mat-stroked-button
-              color="primary"
-              class="float-right"
-              (click)="snapInterval = !snapInterval"
-              type="button"
-            >
-              <mat-icon *ngIf="!snapInterval">add</mat-icon>
-              <span *ngIf="!snapInterval">Snap Time Interval</span>
-              <mat-icon *ngIf="snapInterval">remove</mat-icon>
-              <span *ngIf="snapInterval">Default</span>
-            </button>
           </div>
         </div>
       </form>
@@ -422,7 +366,7 @@
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
           <button
-            matTooltip="Détails"
+            matTooltip="Details"
             (click)="Details(element)"
             mat-icon-button
           >

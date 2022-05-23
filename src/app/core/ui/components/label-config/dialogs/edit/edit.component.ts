@@ -33,7 +33,7 @@ export class EditComponent implements OnInit {
     this.labelConfig = { ...this.data.element } as LabelConfig;
     this.initForm();
     this.fillLists();
-    this.modelService.setAPIUrl(this.data.project)
+    this.modelService.setAPIUrl(this.data.project);
   }
 
   initForm(): void {

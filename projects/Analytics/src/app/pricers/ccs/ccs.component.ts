@@ -5,6 +5,7 @@ import * as moment from "moment";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { PriceDetailsComponent } from "../swap/dialogs/swap-price-details/price-details.component";
 import { CcsPriceDetailsComponent } from "./dialogs/ccs-price-details/ccs-price-details.component";
 import { CCSPricingCriteria } from "./models/ccs-pricing-criteria.model";
 import { CcsPricerService } from "./services/ccs-pricer.service";
@@ -37,9 +38,6 @@ export class CCSPricerComponent extends TerminateComponent implements OnInit {
 
   ngOnInit(): void {
     this.criteria = new CCSPricingCriteria();
-    this.criteria.KplusId = 87;
-    this.criteria.PricingDateStart = moment("2019-06-10").toDate();
-    this.criteria.PricingDateEnd = moment("2019-06-12").toDate();
     this.initChart();
     this.sss.NavToogle$.asObservable().subscribe((res) => {
       this.refreshSeries();
@@ -103,7 +101,7 @@ export class CCSPricerComponent extends TerminateComponent implements OnInit {
       yaxis: {
         labels: {
           show: true,
-          formatter: function (value: number) {
+          formatter(value: number) {
             return value.toFixed(4);
           },
         },
@@ -149,7 +147,7 @@ export class CCSPricerComponent extends TerminateComponent implements OnInit {
       },
       (err) => {
         this.errors = err;
-        this.results = null;
+        this.results = [];
         this.isLoading = false;
       },
       () => {}
@@ -173,7 +171,7 @@ export class CCSPricerComponent extends TerminateComponent implements OnInit {
     this.results.map((x, idx) => {
       x.FirstLegResult.mergedArrays = [];
       x.SecondLegResults.mergedArrays = [];
-      //first Leg result arrays merge
+      // first Leg result arrays merge
       [
         x.FirstLegResult.FixStarts,
         x.FirstLegResult.FixEnds,
@@ -212,7 +210,7 @@ export class CCSPricerComponent extends TerminateComponent implements OnInit {
         }
       });
 
-      //second Leg result arrays merge
+      // second Leg result arrays merge
       [
         x.SecondLegResults.FixStarts,
         x.SecondLegResults.FixEnds,
@@ -234,7 +232,7 @@ export class CCSPricerComponent extends TerminateComponent implements OnInit {
               Notional: x.SecondLegResults.Notionals[idx],
               PeriodStart: x.SecondLegResults.PeriodStarts[idx],
               PeriodEnd: x.SecondLegResults.PeriodEnds[idx],
-              //Forward: x.SecondLegResults.Forwards[idx],
+              // Forward: x.SecondLegResults.Forwards[idx],
               Spot: x.SecondLegResults.Spots[idx],
               ValuationAdj: x.SecondLegResults.ValuationAdjs[idx],
               ResetAdj: x.SecondLegResults.ResetAdjs[idx],
@@ -259,7 +257,7 @@ export class CCSPricerComponent extends TerminateComponent implements OnInit {
   }
 
   showMarkerDialog(idx): void {
-    const dialogRef = this.dialog.open(CcsPriceDetailsComponent, {
+    const dialogRef = this.dialog.open(PriceDetailsComponent, {
       data: { price: this.evolutionData[idx].element , idKplus : this.criteria.KplusId},
       width: "80%",
       height: "90%",

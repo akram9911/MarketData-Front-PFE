@@ -1,29 +1,29 @@
-//Security Endpoints
+// Security Endpoints
 
-export const api_user_prefix: string = "/User/";
-export const api_addin_prefix: string = "/Addin/";
-export const api_role_prefix: string = "/Role/";
+export const api_user_prefix = "/User/";
+export const api_addin_prefix = "/Addin/";
+export const api_role_prefix = "/Role/";
 
-//Claims
-export const api_claim_operation_prefix: string = "/ClaimOperation/";
-export const api_claim_area_prefix: string = "/ClaimArea/";
-export const api_claim_project_prefix: string = "/ClaimProject/";
-export const api_security_claim_prefix: string = "/SecurityClaim/";
-export const api_security_claim_data_prefix: string = "/SecurityClaimData/";
+// Claims
+export const api_claim_operation_prefix = "/ClaimOperation/";
+export const api_claim_area_prefix = "/ClaimArea/";
+export const api_claim_project_prefix = "/ClaimProject/";
+export const api_security_claim_prefix = "/SecurityClaim/";
+export const api_security_claim_data_prefix = "/SecurityClaimData/";
 
-//Account Endpoints
-export const api_token_prefix: string = "/token";
-export const api_adtoken_prefix: string = "/adtoken";
-export const api_account_prefix: string = "/Account/";
-export const api_account_info_prefix: string = "/Account/CurrentUserInfo";
-export const api_reset_password_prefix: string = "/Account/ResetPassword";
+// Account Endpoints
+export const api_token_prefix = "/token";
+export const api_adtoken_prefix = "/adtoken";
+export const api_account_prefix = "/Account/";
+export const api_account_info_prefix = "/Account/CurrentUserInfo";
+export const api_reset_password_prefix = "/Account/ResetPassword";
 
 
-//Entity Endpoints
-export const api_entity_prefix: string = "/Entity/";
+// Entity Endpoints
+export const api_entity_prefix = "/Entity/";
 
-//Permission Endpoints
-export const api_permission_prefix: string = "/Permission";
+// Permission Endpoints
+export const api_permission_prefix = "/Permission";
 
-//Property Endpoints
-export const api_property_prefix: string = "/Property/";
+// Property Endpoints
+export const api_property_prefix = "/Property/";

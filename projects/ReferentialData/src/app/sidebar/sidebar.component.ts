@@ -8,10 +8,10 @@ import { AuthenticationService } from "src/app/auth/services/authentication.serv
 @Component({
   selector: "app-sidebar",
   template: `
-    <app-cmd-sidebar
+    <app-psw-sidebar
       [dataSource]="TREE_DATA"
       title="Referential Data"
-    ></app-cmd-sidebar>
+    ></app-psw-sidebar>
   `,
 })
 export class SidebarComponent implements OnInit {
@@ -112,6 +112,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
           areas: null,
+          children: []
         },
         {
           name: "Frequencies",
@@ -122,6 +123,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
           areas: null,
+          children: []
         },
         {
           name: "Date Rollings",
@@ -132,6 +134,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Day Counts",
@@ -142,6 +145,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Day Types",
@@ -152,6 +156,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
           areas: null,
+          children: [],
         },
       ],
       active: false,
@@ -174,6 +179,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Bond Sub Classes",
@@ -184,6 +190,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Forms",
@@ -194,6 +201,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Equity Classes",
@@ -204,6 +212,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Equity Types",
@@ -214,6 +223,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Countries",
@@ -224,6 +234,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Currencies",
@@ -234,6 +245,7 @@ export class SidebarComponent implements OnInit {
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Sectors",
@@ -243,7 +255,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
-          areas: null,
+          areas: null,children: [],
         },
         {
           name: "Seniorities",
@@ -253,7 +265,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
-          areas: null,
+          areas: null,children: [],
         },
         {
           name: "Indexations",
@@ -263,7 +275,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
-          areas: null,
+          areas: null,children: [],
         },
         {
           name: "Modes",
@@ -273,7 +285,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
-          areas: null,
+          areas: null,children: [],
         },
         {
           name: "Amortization Modes",
@@ -283,7 +295,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
-          areas: null,
+          areas: null,children: [],
         },
         {
           name: "CorpAction Types",
@@ -293,7 +305,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
-          areas: null,
+          areas: null,children: [],
         },
         {
           name: "Swift Codes",
@@ -303,7 +315,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
-          areas: null,
+          areas: null,children: [],
         },
         {
           name: "Option Styles",
@@ -313,7 +325,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
-          areas: null,
+          areas: null,children: [],
         },
         {
           name: "Settlements",
@@ -323,7 +335,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
-          areas: null,
+          areas: null,children: [],
         },
         {
           name: "Quotation Modes",
@@ -333,7 +345,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
-          areas: null,
+          areas: null,children: [],
         },
         {
           name: "Stock Exchanges",
@@ -343,7 +355,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
-          areas: null,
+          areas: null,children: [],
         },
       ],
       active: false,
@@ -365,7 +377,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
-          areas: ["config"],
+          areas: ["config"],children: [],
         },
       ],
       active: false,
@@ -388,7 +400,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
-          areas: ["administration"],
+          areas: ["administration"],children: [],
         },
         {
           name: "Required Fields (CorpActions)",
@@ -398,7 +410,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           ext: false,
           project: CONSTS.REFERENTIAL_PROJECT_NAME,
-          areas: ["administration"],
+          areas: ["administration"],children: [],
         },
         {
           name: "Mock Data",

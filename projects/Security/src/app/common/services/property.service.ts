@@ -23,7 +23,7 @@ export class PropertyService extends ApiService<Property>{
     this.api_url = environment.SECURITY_API_URL;
   }
 
-  public GetByEntityId(entityId : number): Observable<Property[]> {
+  public GetByEntityId(entityId: number): Observable<Property[]> {
     return super.getAnyList<Property>(Routes.api_property_prefix + entityId);
   }
 

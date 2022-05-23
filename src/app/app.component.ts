@@ -30,7 +30,7 @@ export class AppComponent {
   currentUser: LocalUser;
 
   pswVersion = environment.VERSION;
-  debug: boolean = false;
+  debug = false;
 
   @ViewChild("sidenav", { static: true }) sidenav: MatSidenav;
 

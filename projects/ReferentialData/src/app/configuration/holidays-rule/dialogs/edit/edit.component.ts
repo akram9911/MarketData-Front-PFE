@@ -104,7 +104,7 @@ export class EditComponent implements OnInit {
           CalendarID: res.CalendarID,
         });
 
-        //to update the holiday list flag after form value patched
+        // to update the holiday list flag after form value patched
         this.changeStepFlag();
 
         this.dayOfYearSelectorFormGroup.patchValue({
@@ -131,14 +131,14 @@ export class EditComponent implements OnInit {
   }
 
   getByValue(map, searchValue) {
-    for (let [key, value] of map.entries()) {
-      if (value === searchValue) return key;
+    for (const [key, value] of map.entries()) {
+      if (value === searchValue) { return key; }
     }
   }
 
-  //Holiday list dynamic form array functions
+  // Holiday list dynamic form array functions
   get HolidaysListArray() {
-    return this._editForm.controls["HolidaysList"] as FormArray;
+    return this._editForm.controls.HolidaysList as FormArray;
   }
   addHoliday() {
     this.HolidaysListArray.push(
@@ -189,14 +189,14 @@ export class EditComponent implements OnInit {
     } else {
       this.HolidaysListArray.patchValue([]);
     }
-    let val = this.getHolidayRuleFromForm();
+    const val = this.getHolidayRuleFromForm();
     val.StartDate = SHORTDATE(val.StartDate);
     val.EndDate = SHORTDATE(val.EndDate);
 
     this._holidayRuleService.Update(this.data.ID, val).subscribe(
       (res) => {
         if (this.holidayListOn && this.HolidaysListArray.value.length > 0) {
-          let obs = [];
+          const obs = [];
           this.HolidaysListArray.value.forEach((h) => {
             if (h.ID == null) {
               obs.push(
@@ -232,7 +232,7 @@ export class EditComponent implements OnInit {
           );
         } else {
           if (this.editedHolidayRule.Holidays.length > 0) {
-            let obs = [];
+            const obs = [];
             this.editedHolidayRule.Holidays.map((x) => {
               obs.push(this._holidayService.Delete(x.ID));
             });
@@ -292,6 +292,6 @@ export class EditComponent implements OnInit {
         });
       }
     });
-    //this._cdr.detectChanges();
+    // this._cdr.detectChanges();
   }
 }

@@ -85,9 +85,9 @@ export class AddComponent implements OnInit {
     });
   }
 
-  //Holiday list dynamic form array functions
+  // Holiday list dynamic form array functions
   get HolidaysListArray() {
-    return this._addForm.controls["HolidaysList"] as FormArray;
+    return this._addForm.controls.HolidaysList as FormArray;
   }
   addHoliday() {
     this.HolidaysListArray.push(
@@ -121,7 +121,7 @@ export class AddComponent implements OnInit {
   }
 
   submit() {
-    let val = this.getHolidayRuleFromForm();
+    const val = this.getHolidayRuleFromForm();
     val.StartDate = SHORTDATE(val.StartDate);
     val.EndDate = SHORTDATE(val.EndDate);
     this._holidayRuleService.Add(val).subscribe(
@@ -192,6 +192,6 @@ export class AddComponent implements OnInit {
         });
       }
     });
-    //this._cdr.detectChanges();
+    // this._cdr.detectChanges();
   }
 }

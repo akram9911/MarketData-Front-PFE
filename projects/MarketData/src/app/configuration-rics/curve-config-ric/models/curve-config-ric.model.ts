@@ -10,6 +10,7 @@ export interface CurveConfigRic {
   RowVersion: number;
   CreatedOn: Date;
   ChainRic: string;
+  Name : string;
   InternalCurveType: string;
   Type: string;
   PriceHistoryTemplate: boolean;

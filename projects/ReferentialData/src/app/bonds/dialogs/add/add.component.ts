@@ -122,41 +122,41 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
   ],
 })
 export class AddComponent extends TerminateComponent implements OnInit {
-  //Lists for general step
+  // Lists for general step
   assetClasses: AssetClass[] = [];
   bondSubClasses: BondSubClass[] = [];
   issuers: Issuer[] = [];
   currencies: Currency[] = [];
   sectors: Sector[] = [];
   forms: Form[] = [];
-  stockExchanges: StockExchange[] = []; //place Cotation
+  stockExchanges: StockExchange[] = []; // place Cotation
   seniorities: Seniority[] = [];
   guarantors: Guarantor[] = [];
   centralizingAgents: CentralizingAgent[] = [];
 
-  //Lists for Emisison step
+  // Lists for Emisison step
   countries: Country[] = [];
 
-  //Lists for Coupon step
+  // Lists for Coupon step
   frequencies: Frequency[] = [];
   dateReferences = ReferenceDateMap; // ENUM
   typeCouponIrreguliers = IrregularCouponMap; // Enum
   methodesCalculCoupons = CouponMethodMap; // Enum
   amortizationModes: AmortizationMode[] = [];
 
-  //Lists for Conventions
+  // Lists for Conventions
   calendars: Calendar[] = [];
   dateRollings: DateRolling[] = [];
   dayCounts: DayCount[] = [];
   dayTypes: DayType[] = [];
 
-  //Lists for Optionalité
+  // Lists for Optionalité
   optionStyles: OptionStyle[] = [];
 
-  //Lists for Convertibilité
+  // Lists for Convertibilité
   settelements: Settlement[] = [];
 
-  //Lists for Cashflows
+  // Lists for Cashflows
   indexations: Indexation[] = [];
   modes: Mode[] = [];
 
@@ -172,14 +172,14 @@ export class AddComponent extends TerminateComponent implements OnInit {
   errors: any;
   cashflowGenerationErrors: any;
 
-  //submit Bond
-  createdFlag: boolean = false;
+  // submit Bond
+  createdFlag = false;
   createdBond: Bond;
 
-  //validations flags and props
+  // validations flags and props
   validationResponse: any;
 
-  //AutoComplete Isin controls
+  // AutoComplete Isin controls
   searchIssuerControl = new FormControl("");
   filteredIssuers: Observable<Issuer[]>;
 
@@ -235,11 +235,18 @@ export class AddComponent extends TerminateComponent implements OnInit {
       SectorID: ["", [Validators.required, ServerValidation]],
       FormID: ["", [ServerValidation]],
       Quotation: [false, [ServerValidation]],
-      ExchangeID: ["", [Validators.required, ServerValidation]],
+      ExchangeID: [
+        { value: "", disabled: true },
+        [Validators.required, ServerValidation],
+      ],
       SeniorityID: ["", [Validators.required, ServerValidation]],
       Guaranty: [false, [ServerValidation]],
-      GuarantorID: ["", [Validators.required, ServerValidation]],
-      Collateral: ["", [ServerValidation]],
+      GuarantorID: [
+        { value: "", disabled: true },
+        [Validators.required, ServerValidation],
+      ],
+      Collateral: [{ value: "", disabled: true }, [ServerValidation]],
+      IsCollateralized: [false, [ServerValidation]],
       CentralizingAgentID: ["", [Validators.required, ServerValidation]],
       IsDematerialized: [false, [Validators.required, ServerValidation]],
     });
@@ -250,7 +257,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       FaceValue: [100000, [Validators.required, ServerValidation]],
       IssuedAmmount: [0, [Validators.required, ServerValidation]],
       IssuedQuantity: [0, [Validators.required, ServerValidation]],
-      SpreadAtIssueDate: [0, [Validators.required, ServerValidation]],
       IssuePrice: [0, [Validators.required, ServerValidation]],
       CountryID: ["", [Validators.required, ServerValidation]],
     });
@@ -258,6 +264,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CouponFrequencyID: ["", [Validators.required, ServerValidation]],
       CouponRate: [0, [Validators.required, ServerValidation]],
       IsFloating: [false, [ServerValidation]],
+      IndexationRateID: ["", [ServerValidation]],
+      SpreadAtIssueDate: [0, [Validators.required, ServerValidation]],
       InterestAdjustment: [false, [ServerValidation]],
       ReferenceDate: [
         BondDtoDefaultValues.get("ReferenceDate"),
@@ -311,22 +319,107 @@ export class AddComponent extends TerminateComponent implements OnInit {
       convertibilite: this._convertibiliteGroup,
       DynamicCashflows: this._fb.array([]),
     });
+    this._addForm.get("coupon.IndexationRateID").disable();
+    this._addForm.get("coupon.SpreadAtIssueDate").disable();
+    this._addForm.get("coupon.InterestStartDate").disable();
 
-    //events
+    //general step event handlers
+    this._addForm.get("general.BondSubClassID").valueChanges.subscribe((v) => {
+      if (this.bondSubClasses.find((x) => x.ID === v).ShortName === "FPCT") {
+        this._addForm.get("general.FpctActif").enable();
+      } else {
+        this._addForm.get("general.FpctActif").disable();
+      }
+    });
 
-    this._emissionGroup.controls["FaceValue"].valueChanges.subscribe((v) => {
+    this._addForm.get("general.Quotation").valueChanges.subscribe((v) => {
+      if (v) {
+        this._addForm.get("general.ExchangeID").enable();
+      } else {
+        this._addForm.get("general.ExchangeID").disable();
+      }
+    });
+    this._addForm.get("general.Guaranty").valueChanges.subscribe((v) => {
+      if (v) {
+        this._addForm.get("general.GuarantorID").enable();
+      } else {
+        this._addForm.get("general.GuarantorID").disable();
+      }
+    });
+    this._addForm.get("conventions.NumberExDvdDays").disable();
+    this._addForm.get("conventions.TypeOfExDvdDaysID").disable();
+    this._addForm.get("conventions.HasExDividend").valueChanges.subscribe((v) => {
+      if (v) {
+        this._addForm.get("conventions.NumberExDvdDays").enable();
+        this._addForm.get("conventions.TypeOfExDvdDaysID").enable();
+      } else {
+        this._addForm.get("conventions.NumberExDvdDays").disable();
+        this._addForm.get("conventions.TypeOfExDvdDaysID").disable();
+      }
+    });
+
+    this._addForm
+      .get("general.IsCollateralized")
+      .valueChanges.subscribe((v) => {
+        if (v) {
+          this._addForm.get("general.Collateral").enable();
+        } else {
+          this._addForm.get("general.Collateral").disable();
+        }
+      });
+
+
+
+    this._addForm
+      .get("coupon.AmortizationModeID")
+      .valueChanges.subscribe((v) => {
+        if (
+          this.amortizationModes.find((x) => x.ID === v).ShortName === "INFINE"
+        ) {
+          this._addForm
+            .get("coupon.AmortizationFrequencyID")
+            .patchValue(
+              this.frequencies.find((x) => x.ShortName === "INFINE")?.ID
+            );
+          this._addForm.get("coupon.AmortizationFrequencyID").disable();
+          this._addForm.get("coupon.FirstRedemptionDate").disable();
+        } else {
+          this._addForm.get("coupon.AmortizationFrequencyID").enable();
+          this._addForm.get("coupon.FirstRedemptionDate").enable();
+        }
+      });
+
+      this._addForm.get("coupon.IsFloating").valueChanges.subscribe((v) => {
+        if (v) {
+          this._addForm.get("coupon.IndexationRateID").enable();
+          this._addForm.get("coupon.SpreadAtIssueDate").enable();
+          this._addForm.get("coupon.CouponRate").disable();
+        } else {
+          this._addForm.get("coupon.IndexationRateID").disable();
+          this._addForm.get("coupon.SpreadAtIssueDate").disable();
+          this._addForm.get("coupon.CouponRate").enable();
+        }
+      });
+      this._addForm.get("coupon.InterestAdjustment").valueChanges.subscribe((v) => {
+        if (v) {
+          this._addForm.get("coupon.InterestStartDate").enable();
+        } else {
+          this._addForm.get("coupon.InterestStartDate").disable();
+        }
+      });
+    // events
+
+    this._emissionGroup.controls.FaceValue.valueChanges.subscribe((v) => {
       this._emissionGroup.patchValue({
-        IssuedAmmount: v * this._emissionGroup.controls["IssuedQuantity"].value,
+        IssuedAmmount: v * this._emissionGroup.controls.IssuedQuantity.value,
       });
     });
 
-    this._emissionGroup.controls["IssuedQuantity"].valueChanges.subscribe(
-      (v) => {
-        this._emissionGroup.patchValue({
-          IssuedAmmount: v * this._emissionGroup.controls["FaceValue"].value,
-        });
-      }
-    );
+    this._emissionGroup.controls.IssuedQuantity.valueChanges.subscribe((v) => {
+      this._emissionGroup.patchValue({
+        IssuedAmmount: v * this._emissionGroup.controls.FaceValue.value,
+      });
+    });
   }
 
   fillLists() {
@@ -375,7 +468,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
                 (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
               )
             );
-            //This is redundant just for the sake of kepping the integrity of the general form group, it has nothing todo with the form value, because the the issuer ID is taken from the autocomplete form control.
+            // This is redundant just for the sake of kepping the integrity of the general form group, it has nothing todo with the form value, because the the issuer ID is taken from the autocomplete form control.
             this._generalGroup.patchValue({
               IssuerID: this.issuers.find(
                 (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
@@ -570,17 +663,16 @@ export class AddComponent extends TerminateComponent implements OnInit {
       });
   }
 
-  //Form Array Getters
+  // Form Array Getters
   get DynamicBondOptions() {
-    return this._optionaliteGroup.controls["DynamicBondOptions"] as FormArray;
+    return this._optionaliteGroup.controls.DynamicBondOptions as FormArray;
   }
   get DynamicBondConvertibilityOptions() {
-    return this._convertibiliteGroup.controls[
-      "DynamicBondConvertibilityOptions"
-    ] as FormArray;
+    return this._convertibiliteGroup.controls
+      .DynamicBondConvertibilityOptions as FormArray;
   }
   get DynamicCashflows() {
-    return this._addForm.controls["DynamicCashflows"] as FormArray;
+    return this._addForm.controls.DynamicCashflows as FormArray;
   }
 
   addBondOption() {
@@ -711,24 +803,24 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   getValueFromCashflowForm() {
-    let vs = this.DynamicCashflows.value.map((element) => {
+    const vs = this.DynamicCashflows.value.map((element) => {
       return flattenObject(element);
     });
   }
 
   prospectus: TermSheet;
-  //Upload prospectus
+  // Upload prospectus
   onFileChange(event) {
     const reader = new FileReader();
 
     if (event.target.files && event.target.files.length) {
       const [file] = event.target.files;
       reader.readAsArrayBuffer(file);
-      let fileByteArray = [];
+      const fileByteArray = [];
 
       reader.onload = () => {
-        let arr = new Uint8Array(reader.result as ArrayBuffer);
-        for (var i = 0; i < arr.length; i++) {
+        const arr = new Uint8Array(reader.result as ArrayBuffer);
+        for (let i = 0; i < arr.length; i++) {
           fileByteArray.push(arr[i]);
         }
         this.prospectus = new TermSheet(fileByteArray);
@@ -773,7 +865,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       );
   }
 
-  //flags to detect changes in dynamics form arrays
+  // flags to detect changes in dynamics form arrays
   bondOptionsValidationchangedFlag = false;
   bondConvertibilityOptionsValidationchangedFlag = false;
   bondCashflowsValidationchangedFlag = false;
@@ -795,32 +887,35 @@ export class AddComponent extends TerminateComponent implements OnInit {
       });
     }
 
-    let bond = this.getValueFromForm();
+    const bond = this.getValueFromForm();
     this._bondService
       .Edit(this.createdBond.ID, bond)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         bond.IsValid = true;
 
-        let optionsObs: Observable<any>[] = [];
-        if (this.bondOptionsValidationchangedFlag)
+        const optionsObs: Observable<any>[] = [];
+        if (this.bondOptionsValidationchangedFlag) {
           optionsObs.push(
             this._bondOptionservice.AddItems(
               this.getBondOptionsFromForm(this.createdBond.ID)
             )
           );
-        if (this.bondConvertibilityOptionsValidationchangedFlag)
+        }
+        if (this.bondConvertibilityOptionsValidationchangedFlag) {
           optionsObs.push(
             this._bondCOptionService.AddItems(
               this.getBondConvertibilityFromForm(this.createdBond.ID)
             )
           );
-        if (this.bondCashflowsValidationchangedFlag)
+        }
+        if (this.bondCashflowsValidationchangedFlag) {
           optionsObs.push(
             this._cashflowService.AddItems(
               this.getBondCashflowsFromForm(this.createdBond.ID)
             )
           );
+        }
 
         optionsObs.push(of(1)); // the Bond options, convertibility and cashflows could be all empty at some point, and forkjoin needs at least on obesrvable to execute, so we add this empty obervable to garantee that we will have at least one observable to execute .
         forkJoin(optionsObs)
@@ -843,7 +938,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
               this.errors = err;
             },
             () => {
-              //complete callback in both cases (success / error) to invalidate the options flags
+              // complete callback in both cases (success / error) to invalidate the options flags
               this.bondOptionsValidationchangedFlag = false;
               this.bondConvertibilityOptionsValidationchangedFlag = false;
               this.bondCashflowsValidationchangedFlag = false;
@@ -852,67 +947,68 @@ export class AddComponent extends TerminateComponent implements OnInit {
       });
   }
 
-  //Form Value Getters
+  // Form Value Getters
   getValueFromForm() {
     //  return new BondDto(flattenObject(this._addForm.value))
+    const addFormRawValue = this._addForm.getRawValue()
     if (this.prospectus) {
-      this.prospectus.Isin = this._generalGroup.value.Isin;
+      this.prospectus.Isin = addFormRawValue.general.Isin;
     }
     return new BondDto({
-      Isin: this._generalGroup.value.Isin,
-      AssetClassID: this._generalGroup.value.AssetClassID,
-      BondSubClassID: this._generalGroup.value.BondSubClassID,
-      FpctActif: this._generalGroup.value.FpctActif,
-      Name: this._generalGroup.value.Name,
-      IssuerID: this.searchIssuerControl.value.ID, //Autocomplete form control
-      CurrencyID: this._generalGroup.value.CurrencyID,
-      SectorID: this._generalGroup.value.SectorID,
-      FormID: this._generalGroup.value.FormID,
-      Quotation: this._generalGroup.value.Quotation,
-      ExchangeID: this._generalGroup.value.ExchangeID,
-      SeniorityID: this._generalGroup.value.SeniorityID,
-      Guaranty: this._generalGroup.value.Guaranty,
-      GuarantorID: this._generalGroup.value.GuarantorID,
-      Collateral: this._generalGroup.value.Collateral,
-      CentralizingAgentID: this._generalGroup.value.CentralizingAgentID,
-      IsDematerialized: this._generalGroup.value.IsDematerialized,
-      IssueDate: SHORTDATE(this._emissionGroup.value.IssueDate),
-      MaturityDate: SHORTDATE(this._emissionGroup.value.MaturityDate),
-      IsPerpetual: this._emissionGroup.value.IsPerpetual,
-      FaceValue: this._emissionGroup.value.FaceValue,
-      IssuedAmmount: this._emissionGroup.value.IssuedAmmount,
-      IssuedQuantity: this._emissionGroup.value.IssuedQuantity,
-      SpreadAtIssueDate: this._emissionGroup.value.SpreadAtIssueDate,
-      IssuePrice: this._emissionGroup.value.IssuePrice,
-      CountryID: this._emissionGroup.value.CountryID,
-      CouponFrequencyID: this._couponGroup.value.CouponFrequencyID,
-      CouponRate: this._couponGroup.value.CouponRate,
-      IsFloating: this._couponGroup.value.IsFloating,
-      InterestAdjustment: this._couponGroup.value.InterestAdjustment,
-      ReferenceDate: this._couponGroup.value.ReferenceDate,
-      IrregularCoupon: this._couponGroup.value.IrregularCoupon,
-      InterestStartDate: SHORTDATE(this._couponGroup.value.InterestStartDate),
-      CouponMethod: this._couponGroup.value.CouponMethod,
-      AmortizationModeID: this._couponGroup.value.AmortizationModeID,
-      AmortizationFrequencyID: this._couponGroup.value.AmortizationFrequencyID,
+      Isin: addFormRawValue.general.Isin,
+      AssetClassID: addFormRawValue.general.AssetClassID,
+      BondSubClassID: addFormRawValue.general.BondSubClassID,
+      FpctActif: addFormRawValue.general.FpctActif,
+      Name: addFormRawValue.general.Name,
+      IssuerID: this.searchIssuerControl.value.ID, // Autocomplete form control
+      CurrencyID: addFormRawValue.general.CurrencyID,
+      SectorID: addFormRawValue.general.SectorID,
+      FormID: addFormRawValue.general.FormID,
+      Quotation: addFormRawValue.general.Quotation,
+      ExchangeID: addFormRawValue.general.ExchangeID,
+      SeniorityID: addFormRawValue.general.SeniorityID,
+      Guaranty: addFormRawValue.general.Guaranty,
+      GuarantorID: addFormRawValue.general.GuarantorID,
+      Collateral: addFormRawValue.general.Collateral,
+      CentralizingAgentID: addFormRawValue.general.CentralizingAgentID,
+      IsDematerialized: addFormRawValue.general.IsDematerialized,
+      IssueDate: SHORTDATE(addFormRawValue.emission.IssueDate),
+      MaturityDate: SHORTDATE(addFormRawValue.emission.MaturityDate),
+      IsPerpetual: addFormRawValue.emission.IsPerpetual,
+      FaceValue: addFormRawValue.emission.FaceValue,
+      IssuedAmmount: addFormRawValue.emission.IssuedAmmount,
+      IssuedQuantity: addFormRawValue.emission.IssuedQuantity,
+      SpreadAtIssueDate: addFormRawValue.emission.SpreadAtIssueDate,
+      IssuePrice: addFormRawValue.emission.IssuePrice,
+      CountryID: addFormRawValue.emission.CountryID,
+      CouponFrequencyID: addFormRawValue.coupon.CouponFrequencyID,
+      CouponRate: addFormRawValue.coupon.CouponRate,
+      IsFloating: addFormRawValue.coupon.IsFloating,
+      InterestAdjustment: addFormRawValue.coupon.InterestAdjustment,
+      ReferenceDate: addFormRawValue.coupon.ReferenceDate,
+      IrregularCoupon: addFormRawValue.coupon.IrregularCoupon,
+      InterestStartDate: SHORTDATE(addFormRawValue.coupon.InterestStartDate),
+      CouponMethod: addFormRawValue.coupon.CouponMethod,
+      AmortizationModeID: addFormRawValue.coupon.AmortizationModeID,
+      AmortizationFrequencyID: addFormRawValue.coupon.AmortizationFrequencyID,
       FirstRedemptionDate: SHORTDATE(
-        this._couponGroup.value.FirstRedemptionDate
+        addFormRawValue.coupon.FirstRedemptionDate
       ),
-      CalendarID: this._conventionsGroup.value.CalendarID,
-      MaturityDateRollingID: this._conventionsGroup.value.MaturityDateRollingID,
-      DayCountID: this._conventionsGroup.value.DayCountID,
-      DateRollingID: this._conventionsGroup.value.DateRollingID,
-      AccruedDayCountID: this._conventionsGroup.value.AccruedDayCountID,
-      CouponRounding: this._conventionsGroup.value.CouponRounding,
-      AccruedRounding: this._conventionsGroup.value.AccruedRounding,
-      AmortizationRounding: this._conventionsGroup.value.AmortizationRounding,
-      PriceRounding: this._conventionsGroup.value.PriceRounding,
-      HasExDividend: this._conventionsGroup.value.HasExDividend,
-      NumberExDvdDays: this._conventionsGroup.value.NumberExDvdDays,
-      TypeOfExDvdDaysID: this._conventionsGroup.value.TypeOfExDvdDaysID,
-      PaymentLag: this._conventionsGroup.value.PaymentLag,
+      CalendarID: addFormRawValue.conventions.CalendarID,
+      MaturityDateRollingID: addFormRawValue.conventions.MaturityDateRollingID,
+      DayCountID: addFormRawValue.conventions.DayCountID,
+      DateRollingID: addFormRawValue.conventions.DateRollingID,
+      AccruedDayCountID: addFormRawValue.conventions.AccruedDayCountID,
+      CouponRounding: addFormRawValue.conventions.CouponRounding,
+      AccruedRounding: addFormRawValue.conventions.AccruedRounding,
+      AmortizationRounding: addFormRawValue.conventions.AmortizationRounding,
+      PriceRounding: addFormRawValue.conventions.PriceRounding,
+      HasExDividend: addFormRawValue.conventions.HasExDividend,
+      NumberExDvdDays: addFormRawValue.conventions.NumberExDvdDays,
+      TypeOfExDvdDaysID: addFormRawValue.conventions.TypeOfExDvdDaysID,
+      PaymentLag: addFormRawValue.conventions.PaymentLag,
       TypeOfPaymentLagDaysID:
-        this._conventionsGroup.value.TypeOfPaymentLagDaysID,
+        addFormRawValue.conventions.TypeOfPaymentLagDaysID,
       IsCallable: this._optionaliteGroup.value.IsCallable,
       IsPuttable: this._optionaliteGroup.value.IsPuttable,
       IsConvertible: this._convertibiliteGroup.value.IsConvertible,
@@ -987,7 +1083,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   getTypeOptions() {
-    let optionTypes = new Map<string, number>();
+    const optionTypes = new Map<string, number>();
     if (this._optionaliteGroup.value.IsCallable) {
       optionTypes.set("Call", OptionTypes.Call);
     }
@@ -1007,7 +1103,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     return this._convertibiliteGroup.value.IsConvertible;
   }
 
-  //Autocomplete filtering method
+  // Autocomplete filtering method
   private _filterIssuers(value: string | Issuer): Issuer[] {
     if (typeof value == "string") {
       const filterValue = value.toLowerCase();
@@ -1023,7 +1119,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   resetIssuers() {
     this.searchIssuerControl.patchValue("");
   }
-  //display function for autocomplete label
+  // display function for autocomplete label
   displayFn(e: Issuer): string | undefined {
     return e.ShortName;
   }
@@ -1148,7 +1244,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   onNoClick() {
-    this.dialogRef.close();
+    this.dialogRef.close({status : DialogResponseStatus.Cancel});
   }
 
   flattenErrors(obj) {

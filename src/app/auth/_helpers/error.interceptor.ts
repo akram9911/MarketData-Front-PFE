@@ -36,7 +36,7 @@ export class ErrorInterceptor implements HttpInterceptor {
               this.authenticationService.currentUserValue.expiresIn
             )
           ) {
-            let interc = new JwtInterceptor(this.authenticationService);
+            const interc = new JwtInterceptor(this.authenticationService);
             return interc.handle401Error(request, next);
           } else if (this.authenticationService.currentUserValue != null) {
             this._notification.open(

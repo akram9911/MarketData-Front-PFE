@@ -1,0 +1,17 @@
+<h2 mat-dialog-title>Instrument Configuration Details</h2>
+
+<div class="container-fluid" mat-dialog-content>
+  <app-bond-curve-type
+    [instrumentConfig]="instrumentConfig"
+    *ngIf="isBondInstrument"
+  ></app-bond-curve-type>
+  <app-swap-curve-type
+    [instrumentConfig]="instrumentConfig"
+    *ngIf="isSwapInstrument"
+  ></app-swap-curve-type>
+
+  <app-fxforward-curve-type
+    [instrumentConfig]="instrumentConfig"
+    *ngIf="isFxforwardInstrument"
+  ></app-fxforward-curve-type>
+</div>

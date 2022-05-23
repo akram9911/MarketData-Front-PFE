@@ -56,7 +56,7 @@ export class SeedService extends ApiService<any> {
     return this.postAny("//data/seediam", seed);
   }
 
-  //Excel service calls
+  // Excel service calls
   public seedBondsExcel(seed: BondSeedDto): Observable<any> {
     return this.download("/data/seedbondexport", "seedbond.xlsx", seed);
   }

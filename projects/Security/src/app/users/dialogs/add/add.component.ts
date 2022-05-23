@@ -39,8 +39,8 @@ export class AddComponent implements OnInit {
       this._accountService
         .GenerateEmailConfirmationToken(user.Id)
         .subscribe((token) => {
-          let subject = "Confirmation de compte";
-          let body = `<!DOCTYPE html>
+          const subject = "Confirmation de compte";
+          const body = `<!DOCTYPE html>
       <html>
         <head>
           <meta name="viewport" content="width=device-width" />

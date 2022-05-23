@@ -1,6 +1,7 @@
 export interface LegPricingResults {
   PricingDate: Date;
   Price: number;
+  Currency: string;
   NPVs: number[];
   PeriodStarts: Date[];
   PeriodEnds: Date[];
@@ -13,14 +14,39 @@ export interface LegPricingResults {
   Notionals: number[];
   DiscountingCurveSensis: [{ key: TenorEnum; value: number }];
   SpotSensis: number;
-  mergedArrays : any[]
+  mergedArrays: any[];
+}
+
+export interface LegPricing {
+  DiscountingCurve: string;
+  ProjectionCurve: string;
+  PricingDate: Date;
+  Price: number;
+  Currency: string;
+  NPVs: number[];
+  PeriodStarts: Date[];
+  PeriodEnds: Date[];
+  PaymentDates: Date[];
+  CashFlows: number[];
+  DiscountFactors: number[];
+  Rates: number[];
+  Spreads: number[];
+  FixStarts: Date[];
+  FixEnds: Date[];
+  Notionals: number[];
+  DiscountingCurveSensis: Map<TenorEnum, number>;
+  ProjectionCurveSensis: Map<TenorEnum, number>;
+  DiscountingPricingCurve: Map<TenorEnum, number>;
+  ProjectionPricingCurve: Map<TenorEnum, number>;
+
+  mergedArrays: any[];
 }
 
 export interface SwapPricingResults {
   PricingDate: Date;
   Price: number;
-  FirstLegResult: LegPricingResults;
-  SecondLegResults: LegPricingResults;
+  FirstLegResult: LegPricing;
+  SecondLegResults: LegPricing;
 }
 
 export enum TenorEnum {

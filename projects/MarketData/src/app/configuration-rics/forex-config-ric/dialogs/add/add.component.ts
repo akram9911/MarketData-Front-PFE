@@ -75,7 +75,7 @@ export class AddComponent implements OnInit {
       IsActive: [false, [Validators.required, ServerValidation]],
       CurrencyID: ["", [Validators.required, ServerValidation]],
       CurrencyDestID: ["", [ServerValidation]],
-      //CurveDescriptionID: ["", [Validators.required, ServerValidation]],
+      // CurveDescriptionID: ["", [Validators.required, ServerValidation]],
       Type: ["", [Validators.required, ServerValidation]],
       TenorDescriptionID: ["", [ServerValidation]],
       SourceApi: ["", [ServerValidation]],

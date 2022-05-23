@@ -15,13 +15,13 @@ import { MatTableDataSource } from "@angular/material/table";
   styleUrls: ["./addins.component.scss"],
 })
 export class AddinsComponent implements OnInit {
-  //Data Table Props
+  // Data Table Props
   listData: MatTableDataSource<Addin>;
-  isLoadingResults: boolean = true;
-  isEmptyResults: boolean = false;
+  isLoadingResults = true;
+  isEmptyResults = false;
   displayedColumns: string[] = ["Id", "Name", "Version", "Operations"];
 
-  expanded: boolean = false;
+  expanded = false;
 
   constructor(
     private _addinService: AddinService,
@@ -76,7 +76,7 @@ export class AddinsComponent implements OnInit {
   Edit(element: Addin) {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "40%",
     });
@@ -91,7 +91,7 @@ export class AddinsComponent implements OnInit {
   Delete(element: Addin) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "40%",
     });

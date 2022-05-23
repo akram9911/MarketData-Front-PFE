@@ -1,5 +1,5 @@
 export const extractMapDataToApexSeriesData = (enumMap) => {
-  let data = [];
+  const data = [];
   Object.keys(enumMap).map((key) => {
     data.push({
       x: key,

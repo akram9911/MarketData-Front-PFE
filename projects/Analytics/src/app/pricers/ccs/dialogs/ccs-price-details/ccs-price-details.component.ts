@@ -59,9 +59,9 @@ export class CcsPriceDetailsComponent implements OnInit {
   ngOnInit(): void {
     this.initCharts();
     this.initDataSource();
-    //legs charts
+    // legs charts
     this.getCCSPrice();
-    //Legs datatables
+    // Legs datatables
     this.dataSourceFirstLeg.data = this.data.price.FirstLegResult.mergedArrays;
     this.dataSourceSecondLeg.data =
       this.data.price.SecondLegResults.mergedArrays;
@@ -74,7 +74,7 @@ export class CcsPriceDetailsComponent implements OnInit {
   }
 
   getCCSPrice(): void {
-    let criteria = new CCSPricingCriteria();
+    const criteria = new CCSPricingCriteria();
     criteria.KplusId = this.data.idKplus;
     criteria.PricingDate = this.data.price.PricingDate;
     criteria.calculateSensi = true;
@@ -111,13 +111,13 @@ export class CcsPriceDetailsComponent implements OnInit {
   }
 
   filterEmptyColumns(data): string[] {
-    let cols = [];
+    const cols = [];
     this.displayCols.map((key) => {
       let flag = false;
       data.forEach((element) => {
         flag = element[key] != null || flag;
       });
-      if (flag) cols.push(key);
+      if (flag) { cols.push(key); }
     });
     return cols;
   }
@@ -215,7 +215,7 @@ export class CcsPriceDetailsComponent implements OnInit {
             },
           },
         },
-        animations :{
+        animations : {
           enabled : false
         }
 
@@ -261,7 +261,7 @@ export class CcsPriceDetailsComponent implements OnInit {
       },
       yaxis: {
         labels: {
-          formatter: function (value) {
+          formatter(value) {
             return value.toFixed(2);
           },
         },

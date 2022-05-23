@@ -11,4 +11,5 @@ export class DealsJobHistory implements IModel {
   StartDate: Date;
   EndDate: Date;
   PeriodMinutes: string;
+  ExceptionOccured : string
 }

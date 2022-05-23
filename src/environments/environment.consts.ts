@@ -3,7 +3,7 @@
 
 export const CONSTS = {
   BASE_URL_VPS : "http://151.106.35.191",
-  //BASE_URL_VPS : "security-api:5000",
+  // BASE_URL_VPS : "security-api:5000",
   BASE_URL_CDGC_PROD : "http://172.23.23.238",
   BASE_URL_CDGK_TEST : "http://172.23.23.239",
 
@@ -29,8 +29,9 @@ export const CONSTS = {
   DEALS_ETL_PROJECT_NAME : "dealsetl",
   PLATFORMDOCS_PROJECT_NAME : "platformdocs",
   QUANTHUB_PROJECT_NAME : "quanthub",
-  DEALCHECKER_PROJECT_NAME : "dealcheck"
-}
+  DEALCHECKER_PROJECT_NAME : "dealcheck",
+  CASH_PROJECT_NAME : "cash"
+};
 
 export const CdgkProdConsts = {
   PRICING_API_NAME : ":1107/",
@@ -42,4 +43,4 @@ export const CdgkProdConsts = {
   DEALS_ETL_API_NAME : ":1109/",
   PLATFORMDOCS_API_NAME : ":1110/",
   QUANTHUB_API_NAME : ":1111/",
-}
+};

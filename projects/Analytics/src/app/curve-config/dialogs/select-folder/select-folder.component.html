@@ -1,0 +1,20 @@
+<mat-form-field appearance="outline">
+  <mat-label>Folder</mat-label>
+
+  <mat-select
+    [(ngModel)]="selectedFolders"
+    placeholder="Choose folders to configure .."
+    multiple
+  >
+    <mat-option *ngFor="let folder of folders" [value]="folder">{{
+      folder.Name
+    }}</mat-option>
+  </mat-select>
+</mat-form-field>
+
+<mat-action-row>
+  <button mat-button (click)="dialogRef.close({ selection: false })">
+    Cancel
+  </button>
+  <button mat-raised-button (click)="submit()">Select Folder</button>
+</mat-action-row>

@@ -69,11 +69,11 @@ export class FundingCurveAEDService extends ApiService<FundingCurveAED> {
       Routes.api_fundingCurveAED_prefix +
         CommonRoutes.api_search_suffix +
         "?tradeDateStart=" +
-        this.datePipe.transform(
+        (this.datePipe.transform(
           criteria.tradeDateStart,
           this._shortDateFormat
         ) ||
-        "" +
+        "") +
           "&tradeDateEnd=" +
           (criteria.tradeDateEnd != null
             ? this.datePipe.transform(

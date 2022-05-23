@@ -1,0 +1,33 @@
+<h1 mat-dialog-title>{{ data?.type }}</h1>
+<div class="container-fluid" mat-dialog-content>
+  <div class="alert alert-danger" *ngIf="errors != null">
+    {{ errors | json }}
+  </div>
+  <div class="row">
+    <div class="col">
+      <mat-form-field appearance="outline" *ngIf="data?.type !== 'Tenor'">
+        <input matInput [(ngModel)]="name" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-select [(ngModel)]="name" *ngIf="data?.type === 'Tenor'">
+          <mat-option
+            *ngFor="let item of tenors | enumToArray"
+            [value]="item.name"
+          >
+            {{ item.name }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="errors">
+          <div *ngFor="let e of errors['Name']">
+            {{ e }}
+          </div>
+        </mat-error>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div mat-dialog-actions align="end">
+    <button mat-raised-button (click)="submit()" color="primary">Save</button>
+    <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+  </div>
+</div>

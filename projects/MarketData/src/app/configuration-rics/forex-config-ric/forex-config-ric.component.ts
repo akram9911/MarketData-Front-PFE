@@ -27,6 +27,7 @@ import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { ForexConfigRicAuditService } from "./services/audit/forex-config-ric-audit.service";
 import { ForexConfigRicService } from "./services/forex-config-ric.service";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-forex-config-ric",
@@ -107,7 +108,7 @@ export class ForexConfigRicComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "60%"
@@ -128,7 +129,7 @@ export class ForexConfigRicComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "60%"
@@ -148,7 +149,7 @@ export class ForexConfigRicComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -158,8 +159,8 @@ export class ForexConfigRicComponent extends PswCRUDComponent {
   Audit(config: CurveConfigRic) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 4),
+       project : CONSTS.MARKET_PROJECT_NAME,
+       entity : 'ForexAudit',
         service: this.forexConfigAuditService,
         id: config.ID,
         title: "Forex Configuration",
@@ -171,7 +172,7 @@ export class ForexConfigRicComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "90%"

@@ -127,7 +127,7 @@ export class TransactionCurveService extends ApiService<TransactionCurve> {
     );
   }
 
-  //Import csv file from bkam website
+  // Import csv file from bkam website
   UploadTransactionCurve(model: any, files): Observable<any> {
     const formData: FormData = new FormData();
     for (let i = 0; i < files.length; i++) {

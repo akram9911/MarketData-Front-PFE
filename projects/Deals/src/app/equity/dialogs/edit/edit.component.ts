@@ -127,7 +127,7 @@ export class EditComponent implements OnInit {
   }
 
   submit(): void {
-    let equityDeal = this.editForm.value;
+    const equityDeal = this.editForm.value;
     equityDeal.LastModification = new Date();
     this.equityDealService.Edit(equityDeal, this.data.element.ID).subscribe(
       (res) => {

@@ -29,7 +29,7 @@ export class BaseModelComponent implements OnInit {
   ngOnInit(): void {
     this.initForm();
     this.getAll();
-    this.modelService.setAPIUrl(this.data.project)
+    this.modelService.setAPIUrl(this.data.project);
   }
 
   initForm(): void {

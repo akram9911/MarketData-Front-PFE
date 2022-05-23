@@ -20,7 +20,7 @@ import { TerminateComponent } from "../terminate/terminate.component";
 })
 export class PswCRUDComponent extends TerminateComponent implements OnInit {
   @Input()
-  Title: string = "";
+  Title = "";
 
   @Input()
   Options: DatatableOptions;
@@ -48,10 +48,10 @@ export class PswCRUDComponent extends TerminateComponent implements OnInit {
   columnsNames: string[] = [];
 
   // Accordion bools
-  filter_expansion: boolean = false;
+  filter_expansion = false;
 
   constructor() {
-    super()
+    super();
   }
 
   ngOnInit() {
@@ -84,13 +84,13 @@ export class PswCRUDComponent extends TerminateComponent implements OnInit {
 }
 
 export class DatatableOptions {
-  hasFilter: boolean = true;
-  hasAnalytics: boolean = false;
-  hasAdd: boolean = true;
-  hasExport: boolean = true;
-  hasCRUDOps: boolean = false;
-  hasPagination: boolean = true;
-  hasSort: boolean = false;
+  hasFilter = true;
+  hasAnalytics = false;
+  hasAdd = true;
+  hasExport = true;
+  hasCRUDOps = false;
+  hasPagination = true;
+  hasSort = false;
 }
 
 export class Column {

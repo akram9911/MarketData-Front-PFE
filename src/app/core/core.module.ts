@@ -6,7 +6,7 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { HttpClientModule } from "@angular/common/http";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
-import { CMDSidebarComponent } from "./ui/components/cmd-sidebar/cmd-sidebar.component";
+import { PswSidebarComponent } from "./ui/components/psw-sidebar/psw-sidebar.component";
 
 import { RouterModule } from "@angular/router";
 import { PswFaqComponent } from "./ui/components/psw-faq/psw-faq.component";
@@ -32,6 +32,8 @@ import { AuditComponent } from "./ui/components/crud/audit/audit.component";
 import { ApexModule } from "../modules/apex/apex.module";
 import { NotFoundComponent } from "./errors/pages/not-found/not-found.component";
 import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.component';
+import { DisableControlDirective } from './directives/disable-control.directive';
+import { ConfirmationDialogComponent } from './ui/components/confirmation-dialog/confirmation-dialog.component';
 
 
 /**
@@ -43,7 +45,7 @@ import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.
     EnumToArrayPipe,
     ENumAsStringPipe,
     PswCRUDComponent,
-    CMDSidebarComponent,
+    PswSidebarComponent,
     PswFaqComponent,
     DragDropDirective,
     NotFoundComponent,
@@ -63,6 +65,8 @@ import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.
     TechnicalErrorComponent,
     AuditComponent,
     PswUploadComponent,
+    DisableControlDirective,
+    ConfirmationDialogComponent,
   ],
   imports: [
     BrowserModule,
@@ -77,20 +81,20 @@ import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.
     ApexModule,
   ],
   exports: [
-    //Pipes
+    // Pipes
     EnumToArrayPipe,
     ENumAsStringPipe,
     MinifyPipe,
 
-    //Components
+    // Components
     PswCRUDComponent,
-    CMDSidebarComponent,
+    PswSidebarComponent,
     PswFaqComponent,
     ProgressComponent,
     AuditComponent,
     PswUploadComponent,
 
-    //Modules
+    // Modules
     FormsModule,
     ReactiveFormsModule,
     AngularMaterialModule,
@@ -98,11 +102,11 @@ import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.
     NgbModule,
     ApexModule,
 
-    //Directives
+    // Directives
     DndDirective,
+    DisableControlDirective
   ],
   providers: [SidebarStateService],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  entryComponents: [PdfDialogComponent, ErrorDialogComponent],
 })
 export class CoreModule {}

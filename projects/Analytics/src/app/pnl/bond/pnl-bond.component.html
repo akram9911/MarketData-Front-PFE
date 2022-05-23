@@ -251,8 +251,8 @@
     </mat-expansion-panel>
   </mat-accordion>
 
-  <div class="mat-elevation-z8 table-area" *ngIf="results.length > 0 || errors">
-    <div class="container-fluid" style="padding: 10px">
+  <div class="mat-elevation-z8 table-area" >
+    <div class="container-fluid" style="padding: 10px" *ngIf="results.length > 0 || errors">
       <div class="alert alert-danger" *ngIf="errors">
         <mat-icon class="bi flex-shrink-0 me-2" style="vertical-align: bottom"
           >report_problem</mat-icon
@@ -609,6 +609,13 @@
             </mat-expansion-panel> -->
           </mat-accordion>
         </div>
+      </div>
+    </div>
+    <div *ngIf="noDataError">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h3>No records</h3>
       </div>
     </div>
   </div>

@@ -14,7 +14,7 @@ export const environment = {
   QR_API_URL:  `${BASE_URL}:1280/${CONSTS.API_VERSION_SUFFIX}`,
   REFERENTIAL_API_URL: `${BASE_URL}:1238/${CONSTS.API_VERSION_SUFFIX}`,
   MARKET_API_URL: `${BASE_URL}:1220/${CONSTS.API_VERSION_SUFFIX}`,
-  SECURITY_API_URL : `http://platform.cdg.com:1103/${CONSTS.API_VERSION_SUFFIX}`,
+  SECURITY_API_URL : `${BASE_URL}:1240/${CONSTS.API_VERSION_SUFFIX}`,
   DEALS_API_URL: `${BASE_URL}:1260/${CONSTS.API_VERSION_SUFFIX}`,
   DEALS_ETL_API_URL: `${BASE_URL}:1109/${CONSTS.API_VERSION_SUFFIX}`,
   DOCUMENTATION_API_URL: `${BASE_URL}:3002/${CONSTS.API_VERSION_SUFFIX}`,
@@ -22,11 +22,11 @@ export const environment = {
 
   ADDIN_URL : `${BASE_URL}/downloads/addin.zip`,
 
-  //PSW Version
+  // PSW Version
   VERSION: require('../../package.json').version,
   APP_EMAIL: "platform@cdgcapital.ma",
 
-  //the url to the deployed psw
+  // the url to the deployed psw
   WIRIS_PLUGIN_PATH: `${BASE_URL}/assets/scripts/plugin.min.js`,
 };
 

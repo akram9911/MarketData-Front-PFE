@@ -23,13 +23,13 @@ import { MatTableDataSource } from "@angular/material/table";
   styleUrls: ["./home.component.scss"],
 })
 export class HomeComponent implements OnInit {
-  isEmptyResults: boolean = false;
+  isEmptyResults = false;
   failedJobs: DealsJobHistory[] = [];
   successfulJobs: DealsJobHistory[] = [];
   listData: MatTableDataSource<Validation>;
   bondCount = 0;
   equityCount = 0;
-  isLoadingResults: boolean = true;
+  isLoadingResults = true;
   lastValidations: MatTableDataSource<Validation>;
   validationCols = ["KplusId", "EntityName", "Message", "Folder", "Operations"];
 
@@ -61,8 +61,8 @@ export class HomeComponent implements OnInit {
 
   ngOnInit() {
     this.initCount();
-    //this.getKpis()
-    //this.getPagedList(null);
+    // this.getKpis()
+    // this.getPagedList(null);
   }
 
   initCount() {
@@ -147,12 +147,12 @@ export class HomeComponent implements OnInit {
          console.log(res);
          this.entity = res;
       });*/
-    var dialogRef;
+    let dialogRef;
     switch (element.EntityName) {
       case "BondDeal":
         dialogRef = this.dialog.open(BondDetailsComponent, {
           data: {
-            element: element,
+            element,
             source: "home",
           },
           width: "40%",
@@ -162,7 +162,7 @@ export class HomeComponent implements OnInit {
       case "EquityDeal":
         dialogRef = this.dialog.open(EquityDetailsComponent, {
           data: {
-            element: element,
+            element,
             source: "home",
           },
           width: "40%",

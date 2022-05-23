@@ -38,6 +38,7 @@ import {
 } from "src/app/core/ui/helpers/notification-messages";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-corporate-action",
@@ -45,7 +46,7 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
   styleUrls: ["./corporate-action.component.scss"],
 })
 export class CorporateActionComponent extends PswCRUDComponent {
-  //Search
+  // Search
   searchCriteria: CorporateActionSearchCriteria;
   currencies: Currency[] = [];
   swiftCodes: SwiftCode[] = [];
@@ -199,8 +200,8 @@ export class CorporateActionComponent extends PswCRUDComponent {
   Audit(element: CorporateAction) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 6),
+        project : CONSTS.REFERENTIAL_PROJECT_NAME,
+        entity : 'CorporateActionAudit',
         service: this._ostAuditService,
         id: element.ID,
         title: this.title,
@@ -212,7 +213,7 @@ export class CorporateActionComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "90%"
@@ -233,7 +234,7 @@ export class CorporateActionComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "80%"
@@ -257,7 +258,7 @@ export class CorporateActionComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -277,7 +278,7 @@ export class CorporateActionComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "80%"
@@ -288,11 +289,12 @@ export class CorporateActionComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Corporate Actions",
+        project : 'referential',
         FieldGroups: [
           {
             Label: "Corporate Actions",
             GroupName: "CorporateActionFieldsNameList",
-            SubGroups: this.groupLabels("CorporateAction"),
+            SubGroups: [{Label : "CorporateAction"}],
           },
         ],
       },
@@ -304,7 +306,7 @@ export class CorporateActionComponent extends PswCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.transformCriteria(), ...result);
+        const model = Object.assign({}, this.transformCriteria(), ...result);
         this._ostService.Download(model, "CorporateActions.xlsx").subscribe(
           (response) => {
             this.downloadLoading = false;

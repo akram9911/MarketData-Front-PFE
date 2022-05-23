@@ -34,11 +34,11 @@ import { ZeroCouponAuditService } from "./services/audit/zero-coupon-audit.servi
 })
 export class ZeroCouponComponent extends PswCRUDComponent {
   data;
-  //Apex chart config
+  // Apex chart config
   chartOptions: Partial<ApexChartOptions>;
 
   searchCriteria: ZeroCouponSearchCriteria;
-  advancedSearch: boolean = false;
+  advancedSearch = false;
 
   constructor(
     private titleService: Title,
@@ -47,7 +47,7 @@ export class ZeroCouponComponent extends PswCRUDComponent {
     private _sss: SidebarStateService,
     route: ActivatedRoute,
     private zcService: ZeroCouponService,
-    private auditService : ZeroCouponAuditService
+    private auditService: ZeroCouponAuditService
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.zeroCouponTitle;
@@ -107,7 +107,7 @@ export class ZeroCouponComponent extends PswCRUDComponent {
       yaxis: {
         labels: {
           show: true,
-          formatter: function (value: number) {
+          formatter(value: number) {
             return value.toFixed(2);
           },
         },
@@ -205,7 +205,7 @@ export class ZeroCouponComponent extends PswCRUDComponent {
    * Generate graph series from the result data
    */
   populateChartSeries(start = null, end = null): void {
-    let criteria = new ZeroCouponSearchCriteria();
+    const criteria = new ZeroCouponSearchCriteria();
     criteria.TradeDateStart = start;
     criteria.TradeDateEnd = end || criteria.TradeDateStart;
     this.zcService
@@ -321,7 +321,7 @@ export class ZeroCouponComponent extends PswCRUDComponent {
       model,
       DetailsComponent,
       (res) => {
-        //nothing for now
+        // nothing for now
       },
       "60%"
     );
@@ -334,14 +334,14 @@ export class ZeroCouponComponent extends PswCRUDComponent {
       service: this.auditService,
       id: model.ID,
       title: this.title,
-    }, AuditComponent,(res => {
+    }, AuditComponent, (res => {
       if (res.status === DialogResponseStatus.Success) {
         this.getPagedList(null);
         this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
       }
       if (res.status == DialogResponseStatus.Error) {
-        //this.ShowNotification(result.message)
+        // this.ShowNotification(result.message)
       }
-    }), '70%')
+    }), '70%');
   }
 }

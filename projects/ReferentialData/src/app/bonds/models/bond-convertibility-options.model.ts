@@ -33,14 +33,14 @@ export class BondConvertibilityOptions {
 }
 
 export class BondConvertibilityOptionsDto {
-  //Général
+  // Général
   StartDate: string;
   EndDate: string;
   ConvertedSecurityAssetClassID: number;
   ConvertedSecurityIsin: string;
   ConversionRatio: number;
   AccruedOnConversion: boolean;
-  //Option
+  // Option
   ConversionTypeID: number;
   ConversionFrequencyID: number;
   SettlementID: number;

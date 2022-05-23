@@ -1,0 +1,25 @@
+table {
+  width: 100%;
+}
+.bondValuation-detail {
+  overflow: hidden;
+  background-color: whitesmoke;
+}
+.bondValuation-detail-row {
+  //min-height: 0 !important;
+  height: 0 !important;
+}
+.expanded-detail-cell {
+  padding: 0 !important;
+}
+.expanded-detail-td {
+  vertical-align: middle;
+}
+
+td , th{
+  text-align: center;
+}
+
+::ng-deep .mat-sort-header-container{
+  justify-content: center;
+}

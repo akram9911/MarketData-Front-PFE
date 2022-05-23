@@ -2,7 +2,6 @@ import { SeedComponent } from "./seed/seed.component";
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { HomeComponent } from "./home/home.component";
-import { SidebarComponent } from "./sidebar/sidebar.component";
 import { BondsComponent } from "./bonds/bonds.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { EquityComponent } from "./equity/equity.component";
@@ -17,8 +16,9 @@ import { BasicComponent } from "./basic/basic.component";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
-import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
 import { CurveConfigurationComponent } from "./curve-configuration/curve-configuration.component";
+import { GlobalMarketSidebarComponent } from "src/app/modules/cdgk/business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
+import { DealsHubComponent } from "./deals-hub/deals-hub.component";
 
 const routes: Routes = [
   {
@@ -32,22 +32,19 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
   },
   {
     path: "deals-sidebar",
-    component: SidebarComponent,
+    component: GlobalMarketSidebarComponent,
   },
   {
     path: "deals/bonds",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
-    resolve: {
-      labels: LabelResolverService,
-    },
     children: [
       {
         path: "",
@@ -55,7 +52,23 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+  },
+  {
+    path: "deals/hub",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
+    children: [
+      {
+        path: "",
+        component: DealsHubComponent,
+      },
+      {
+        path: "",
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -64,9 +77,6 @@ const routes: Routes = [
     path: "deals/equity",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
-    resolve: {
-      labels: LabelResolverService,
-    },
     children: [
       {
         path: "",
@@ -74,7 +84,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -83,9 +93,6 @@ const routes: Routes = [
     path: "deals/fxforwards",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
-    resolve: {
-      labels: LabelResolverService,
-    },
     children: [
       {
         path: "",
@@ -93,7 +100,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -102,9 +109,6 @@ const routes: Routes = [
     path: "deals/fxspots",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
-    resolve: {
-      labels: LabelResolverService,
-    },
     children: [
       {
         path: "",
@@ -112,7 +116,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -121,9 +125,6 @@ const routes: Routes = [
     path: "deals/swaps",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
-    resolve: {
-      labels: LabelResolverService,
-    },
     children: [
       {
         path: "",
@@ -131,7 +132,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -140,9 +141,6 @@ const routes: Routes = [
     path: "deals/repos",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
-    resolve: {
-      labels: LabelResolverService,
-    },
     children: [
       {
         path: "",
@@ -150,7 +148,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -159,9 +157,6 @@ const routes: Routes = [
     path: "deals/iams",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
-    resolve: {
-      labels: LabelResolverService,
-    },
     children: [
       {
         path: "",
@@ -169,7 +164,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -185,7 +180,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -201,7 +196,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -217,7 +212,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -233,7 +228,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -254,7 +249,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],
@@ -269,7 +264,7 @@ const routes: Routes = [
       },
       {
         path: "",
-        component: SidebarComponent,
+        component: GlobalMarketSidebarComponent,
         outlet: "sidebar",
       },
     ],

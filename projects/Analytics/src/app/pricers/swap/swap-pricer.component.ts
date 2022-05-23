@@ -25,7 +25,7 @@ export class SwapPricerComponent implements OnInit {
   displayedColumns: string[] = ["StartDate", "MaturityDate"];
   criteria: SwapPricingSearchCriteria;
   isLoading = false;
-  expanded: boolean = true;
+  expanded = true;
 
   evolutionData = [];
 
@@ -44,9 +44,6 @@ export class SwapPricerComponent implements OnInit {
 
   ngOnInit(): void {
     this.criteria = new SwapPricingSearchCriteria();
-    this.criteria.IdKplus = 104;
-    this.criteria.PricingDateStart = moment("2020-09-01").toString();
-    this.criteria.PricingDateEnd = moment("2020-09-30").toString();
     this.initChart();
     this.sss.NavToogle$.asObservable().subscribe((res) => {
       this.refreshSeries();
@@ -76,7 +73,7 @@ export class SwapPricerComponent implements OnInit {
       },
       (err) => {
         this.errors = err;
-        this.results = null;
+        this.results = [];
         this.isLoading = false;
       },
       () => {}
@@ -87,7 +84,7 @@ export class SwapPricerComponent implements OnInit {
     this.results.map((x, idx) => {
       x.FirstLegResult.mergedArrays = [];
       x.SecondLegResults.mergedArrays = [];
-      //first Leg result arrays merge
+      // first Leg result arrays merge
       [
         x.FirstLegResult.FixStarts,
         x.FirstLegResult.FixEnds,
@@ -115,7 +112,7 @@ export class SwapPricerComponent implements OnInit {
         }
       });
 
-      //second Leg result arrays merge
+      // second Leg result arrays merge
       [
         x.SecondLegResults.FixStarts,
         x.SecondLegResults.FixEnds,
@@ -169,8 +166,8 @@ export class SwapPricerComponent implements OnInit {
               filename : 'DiscountingCurve',
               columnDelimiter : ',',
               headerCategory : 'Pricing Date',
-              dateFormatter(timestamp) : string {
-                return new Date(timestamp).toDateString()
+              dateFormatter(timestamp): string {
+                return new Date(timestamp).toDateString();
               }
             }
           }
@@ -202,7 +199,7 @@ export class SwapPricerComponent implements OnInit {
       yaxis: {
         labels: {
           show: true,
-          formatter: function (value: number) {
+          formatter(value: number) {
             return value.toFixed(4);
           },
         },
@@ -217,7 +214,7 @@ export class SwapPricerComponent implements OnInit {
       },
       stroke: {
         width: 3,
-        curve :'straight'
+        curve : 'straight'
       },
       noData: {
         text: "No Data",

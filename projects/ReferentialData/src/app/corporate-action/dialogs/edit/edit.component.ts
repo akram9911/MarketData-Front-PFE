@@ -183,7 +183,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           .GetAll()
           .pipe(takeUntil(this._destroyed$))
           .subscribe((res) => {
-            let swiftRules: RequiredFields = res.filter(
+            const swiftRules: RequiredFields = res.filter(
               (x) => x.SwiftCodeID == SwiftCode
             )[0];
             console.log(swiftRules);

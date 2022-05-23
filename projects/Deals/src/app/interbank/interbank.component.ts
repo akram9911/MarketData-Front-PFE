@@ -190,7 +190,7 @@ export class InterbankComponent extends PswCRUDComponent {
 
   applySearchCriteria(event?: PageEvent) {
     super.applySearchCriteria(event);
-    let criteria = { ...this.searchCriteria };
+    const criteria = { ...this.searchCriteria };
     criteria.PageNumber = this.pageIndex();
     criteria.PageSize = this.pageSize;
     criteria.TradeDateStart = SHORTDATE(criteria.TradeDateStart);
@@ -252,7 +252,7 @@ export class InterbankComponent extends PswCRUDComponent {
   Details(element: IamDeal) {
     super.Dialog(
       {
-        element: element,
+        element,
       },
       DetailsComponent,
       (result) => {},
@@ -265,11 +265,12 @@ export class InterbankComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export InterBank Deals",
+        project : "deals",
         FieldGroups: [
           {
             Label: "InterBank Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            SubGroups: this.groupLabels("IamDeal"),
+            SubGroups: [{Label : 'IamDeal'}],
           },
         ],
       },
@@ -279,7 +280,7 @@ export class InterbankComponent extends PswCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.transformCriteria(), ...result);
+        const model = Object.assign({}, this.transformCriteria(), ...result);
         this._iamDealService.Download(model, "Interbanks.xlsx").subscribe(
           (response) => {
             this.downloadLoading = false;
@@ -352,7 +353,7 @@ export class InterbankComponent extends PswCRUDComponent {
   Edit(element: IamDeal) {
     super.Dialog(
       {
-        element: element,
+        element,
       },
       EditComponent,
       (result) => {
@@ -361,7 +362,7 @@ export class InterbankComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "70%",

@@ -1,0 +1,112 @@
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>{{ title }}</h3>
+    <span class="spacer"></span>
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <div class="mat-elevation-z8 table-area">
+    <mat-table
+      mat-table
+      [dataSource]="listData"
+      class="ptf_table_hover"
+      matSort
+    >
+      <ng-container matColumnDef="EndUserFriendlyName">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Name
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.EndUserFriendlyName }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="IsRunning">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Running
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <mat-icon *ngIf="element.State.IsRunning">autorenew</mat-icon>
+          <mat-icon *ngIf="!element.State.IsRunning">clear</mat-icon>
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="IsScheduled">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Scheduled
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <mat-icon *ngIf="element.IsScheduled">done</mat-icon>
+          <mat-icon *ngIf="!element.IsScheduled">clear</mat-icon>
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="LastRunDate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Last Execution
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element.State.LastRunDate | date: "dd/MM/yyyy HH:mm" }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Operations">
+        <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <button
+            matTooltip="Details"
+            (click)="Details(element)"
+            mat-icon-button
+          >
+            <mat-icon>dehaze</mat-icon>
+          </button>
+          <button
+            matTooltip="Job History"
+            (click)="History(element)"
+            mat-icon-button
+          >
+            <mat-icon>history</mat-icon>
+          </button>
+
+          <button
+            matTooltip="Run Manually"
+            (click)="RunManually(element)"
+            mat-icon-button
+          >
+            <mat-icon>play_arrow</mat-icon>
+          </button>
+
+          <button
+            matTooltip="Re-Schedule"
+            (click)="Reschedule(element)"
+            mat-icon-button
+          >
+            <mat-icon>calendar_today</mat-icon>
+          </button>
+        </mat-cell>
+      </ng-container>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
+
+      <mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        class="hover-element-row"
+        [ngClass]="{ 'running-row': row?.State.IsRunning }"
+      >
+      </mat-row>
+    </mat-table>
+
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h3>No records</h3>
+      </div>
+    </ng-container>
+  </div>
+</div>

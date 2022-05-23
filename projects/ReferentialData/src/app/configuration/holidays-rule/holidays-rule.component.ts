@@ -25,6 +25,7 @@ import {
   NOTIFICATION_RESTORED_ELEMENT,
 } from "src/app/core/ui/helpers/notification-messages";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-holidays-rule",
@@ -136,7 +137,7 @@ export class HolidaysRuleComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "70%"
@@ -150,8 +151,8 @@ export class HolidaysRuleComponent extends PswCRUDComponent {
   Audit(element: HolidayRule) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 6),
+        project : CONSTS.REFERENTIAL_PROJECT_NAME,
+        entity : 'HolidaysRuleAudit',
         service: this._holidayRuleAuditService,
         id: element.ID,
         title: this.title,
@@ -163,7 +164,7 @@ export class HolidaysRuleComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "90%"
@@ -184,7 +185,7 @@ export class HolidaysRuleComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "70%"
@@ -205,7 +206,7 @@ export class HolidaysRuleComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -225,7 +226,7 @@ export class HolidaysRuleComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "70%"

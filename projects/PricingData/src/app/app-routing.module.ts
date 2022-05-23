@@ -13,12 +13,13 @@ import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
-import { LabelResolverService } from "src/app/core/resolvers/label-resolver.service";
-import { AuditLabelsResolver } from "src/app/core/resolvers/audit-resolver.resolver";
 import { CONSTS } from "src/environments/environment.consts";
 import { TenorConfig } from "./tenor-config/models/tenorconfig.model";
 import { ZeroCouponComponent } from "./zero-coupon/zero-coupon.component";
 import { BamCurveExtendedComponent } from "./bam-curve-extended/bam-curve-extended.component";
+import { BondSpreadSettingComponent } from "./bond-spread-setting/bond-spread-setting.component";
+import { GlobalMarketSidebarComponent } from "src/app/modules/cdgk/business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
+import { DiscountedExchangeRateComponent } from "./discounted-exchange-rate/discounted-exchange-rate.component";
 
 const routes: Routes = [
   {
@@ -28,9 +29,6 @@ const routes: Routes = [
       project: CONSTS.PRICING_PROJECT_NAME,
       areas: [],
       envurl: environment.PRICING_URL,
-    },
-    resolve: {
-      labels: LabelResolverService,
     },
     children: [
       {
@@ -69,10 +67,6 @@ const routes: Routes = [
       envurl: environment.PRICING_URL,
       entity: "FXForwardAudit",
     },
-    resolve: {
-      labels: LabelResolverService,
-      auditLabels: AuditLabelsResolver,
-    },
     children: [
       {
         path: "",
@@ -86,6 +80,47 @@ const routes: Routes = [
     ],
   },
   {
+    path: "pricing-data/discounted-exchange-rates",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: {
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: [],
+      envurl: environment.PRICING_URL,
+    },
+    children: [
+      {
+        path: "",
+        component: DiscountedExchangeRateComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+  },
+  {
+    path: "pricing-data/bond-spread",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: {
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: [],
+      envurl: environment.PRICING_URL,
+      entity: "",
+    },
+    children: [
+      {
+        path: "",
+        component: BondSpreadSettingComponent,
+      },
+      {
+        path: "",
+        component: GlobalMarketSidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+  },
+  {
     path: "pricing-data/bam-curve",
     canActivate: [AuthGuard, ClaimGuard],
     data: {
@@ -94,10 +129,7 @@ const routes: Routes = [
       envurl: environment.PRICING_URL,
       entity: "BamCurveAudit",
     },
-    resolve: {
-      labels: LabelResolverService,
-      auditLabels: AuditLabelsResolver,
-    },
+
     children: [
       {
         path: "",
@@ -119,10 +151,7 @@ const routes: Routes = [
       envurl: environment.PRICING_URL,
       entity: "BamCurveZCAudit",
     },
-    resolve: {
-      labels: LabelResolverService,
-      auditLabels: AuditLabelsResolver,
-    },
+
     children: [
       {
         path: "",
@@ -144,10 +173,7 @@ const routes: Routes = [
       envurl: environment.PRICING_URL,
       entity: "BamCurveExtendedAudit",
     },
-    resolve: {
-      labels: LabelResolverService,
-      auditLabels: AuditLabelsResolver,
-    },
+
     children: [
       {
         path: "",
@@ -166,12 +192,9 @@ const routes: Routes = [
     data: {
       project: CONSTS.PRICING_PROJECT_NAME,
       areas: ["config"],
-      entity: "TenorAudit",
       envurl: environment.PRICING_URL,
     },
-    resolve: {
-      auditLabels: AuditLabelsResolver,
-    },
+
     children: [
       {
         path: "",
@@ -190,12 +213,9 @@ const routes: Routes = [
     data: {
       project: CONSTS.PRICING_PROJECT_NAME,
       areas: ["config"],
-      entity: "TenorConfigAudit",
       envurl: environment.PRICING_URL,
     },
-    resolve: {
-      auditLabels: AuditLabelsResolver,
-    },
+
     children: [
       {
         path: "",

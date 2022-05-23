@@ -22,7 +22,7 @@ export class DetailsComponent implements OnInit {
         this.selectedIamDeal = res;
       },
       (err) => {
-        //TODO
+        // TODO
       }
     );
   }

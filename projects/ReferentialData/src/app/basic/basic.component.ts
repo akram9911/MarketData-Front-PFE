@@ -69,27 +69,11 @@ export class BasicComponent extends PswCRUDComponent {
   }
 
   ngOnInit() {
-    //base ngOnInit
+    // base ngOnInit
     super.ngOnInit();
-
     this.route.paramMap.subscribe((params) => {
       this._basicType = +params.get("type");
       this.title = this._basicTypesNames.get(this._basicType);
-      this.auditLabelService
-        .GetAll(
-         CONSTS.REFERENTIAL_PROJECT_NAME,
-            this.title +
-            "Audit"
-        )
-        .subscribe(
-          (res) => {
-            this.auditLabels = res;
-          },
-          (err) => {
-            //Raise an error
-            this.auditLabels = [];
-          }
-        );
       this._basicService = this._serviceFactory.Get(this._basicType);
       this._basicAuditService = this._serviceAuditFactory.Get(this._basicType);
       if (this._basicService) {
@@ -141,7 +125,7 @@ export class BasicComponent extends PswCRUDComponent {
   Details(element: any) {
     super.Dialog(
       {
-        element: element,
+        element,
         title: this.title,
         type: this._basicType,
       },
@@ -157,8 +141,8 @@ export class BasicComponent extends PswCRUDComponent {
   Audit(element: any) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 6),
+        project: CONSTS.REFERENTIAL_PROJECT_NAME,
+        entity: this.title + "Audit",
         service: this._basicAuditService,
         id: element.ID,
         title: this.title,
@@ -170,7 +154,7 @@ export class BasicComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "90%"
@@ -184,7 +168,7 @@ export class BasicComponent extends PswCRUDComponent {
   Edit(element: any) {
     super.Dialog(
       {
-        element: element,
+        element,
         title: this.title,
         type: this._basicType,
       },
@@ -195,7 +179,7 @@ export class BasicComponent extends PswCRUDComponent {
           this.getPagedList(null);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       }
     );
@@ -218,7 +202,7 @@ export class BasicComponent extends PswCRUDComponent {
           this.getPagedList(null);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       }
     );
@@ -234,7 +218,7 @@ export class BasicComponent extends PswCRUDComponent {
           this.getPagedList(null);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       }
     );

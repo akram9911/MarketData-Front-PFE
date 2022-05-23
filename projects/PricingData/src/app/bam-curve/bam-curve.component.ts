@@ -28,6 +28,7 @@ import {
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import * as moment from "moment";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-bam-curve",
@@ -41,7 +42,7 @@ export class BamCurveComponent extends PswCRUDComponent {
   data: BAMCurve[] = [];
 
   searchCriteria: BAMCurveSearchCriteria;
-  advancedSearch: boolean = false;
+  advancedSearch = false;
 
   public chartOptions: Partial<ApexChartOptions>;
 
@@ -109,7 +110,7 @@ export class BamCurveComponent extends PswCRUDComponent {
       yaxis: {
         labels: {
           show: true,
-          formatter: function (value: number) {
+          formatter(value: number) {
             return value.toFixed(2);
           },
         },
@@ -181,7 +182,7 @@ export class BamCurveComponent extends PswCRUDComponent {
    * Generate graph series from the result data
    */
   populateChartSeries(start = null, end = null): void {
-    let criteria = new BAMCurveSearchCriteria();
+    const criteria = new BAMCurveSearchCriteria();
     criteria.tradeDateStart = start;
     criteria.tradeDateEnd = end || criteria.tradeDateStart;
     this._bamCurveService
@@ -276,11 +277,12 @@ export class BamCurveComponent extends PswCRUDComponent {
     super.Dialog(
       {
         Title: "Export BamCurve",
+        project : CONSTS.PRICING_PROJECT_NAME,
         FieldGroups: [
           {
             Label: "BAM Curve",
             GroupName: "BamCurveFieldsNameList",
-            SubGroups: this.groupLabels("BamCurve"),
+            SubGroups: [{Label : 'BamCurve'}],
           },
         ],
       },
@@ -288,7 +290,7 @@ export class BamCurveComponent extends PswCRUDComponent {
       (result) => {
         if (result != null) {
           this.downloadLoading = true;
-          let model = Object.assign({}, this.searchCriteria, ...result);
+          const model = Object.assign({}, this.searchCriteria, ...result);
           this._bamCurveService
             .Download(model, "BAMCurve.xlsx")
             .subscribe((res) => {
@@ -307,7 +309,7 @@ export class BamCurveComponent extends PswCRUDComponent {
   Details(element: BAMCurve) {
     super.Dialog(
       {
-        element: element,
+        element,
         columns: this.displayedColumns,
       },
       DetailsComponent,
@@ -325,8 +327,8 @@ export class BamCurveComponent extends PswCRUDComponent {
   Audit(element: BAMCurve) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 4),
+        project : CONSTS.PRICING_PROJECT_NAME,
+        entity : 'BamCurveAudit',
         service: this.auditService,
         id: element.ID,
         title: "BamCurve",
@@ -338,7 +340,7 @@ export class BamCurveComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "90%"
@@ -352,7 +354,7 @@ export class BamCurveComponent extends PswCRUDComponent {
   Edit(element: BAMCurve) {
     super.Dialog(
       {
-        element: element,
+        element,
       },
       EditComponent,
       (result) => {
@@ -361,7 +363,7 @@ export class BamCurveComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -385,7 +387,7 @@ export class BamCurveComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -405,7 +407,7 @@ export class BamCurveComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"

@@ -31,6 +31,9 @@ import { EnvService } from "./core/services/settings/env.service";
 import { NgApexchartsModule } from "ng-apexcharts";
 import { CoreModule } from "./core/core.module";
 import { MAT_SNACK_BAR_DATA } from "@angular/material/snack-bar";
+import { BusinessWorkspaceModule } from "./modules/cdgk/business-workspace/business-workspace.module";
+import { StoreModule } from "@ngrx/store";
+import { reducers } from './store/app.state';
 
 @NgModule({
   declarations: [AppComponent, PswCRUDComponent],
@@ -38,7 +41,7 @@ import { MAT_SNACK_BAR_DATA } from "@angular/material/snack-bar";
     BrowserModule,
     BrowserAnimationsModule,
     AppRoutingModule,
-    //Main Modules
+    // Main Modules
     CoreModule,
     MainModule,
     AuthModule,
@@ -57,6 +60,11 @@ import { MAT_SNACK_BAR_DATA } from "@angular/material/snack-bar";
     DocumentationSharedModule,
     DataSharedModule,
     AnalyticsSharedModule,
+
+    //CDGK Modules
+    BusinessWorkspaceModule,
+
+    StoreModule.forRoot(reducers, {}),
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
@@ -73,7 +81,7 @@ import { MAT_SNACK_BAR_DATA } from "@angular/material/snack-bar";
     {
       provide: APP_INITIALIZER,
       useFactory: (setting: EnvService) =>
-        function () {
+        function() {
           return setting.getSetting();
         },
       deps: [EnvService],

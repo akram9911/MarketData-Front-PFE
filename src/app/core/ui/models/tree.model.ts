@@ -3,11 +3,13 @@ export class MenuNode {
   route: string;
   sidebar: string;
   icon: string;
-  children?: MenuNode[];
+  children?: MenuNode[] = [];
   active: boolean;
   ext: boolean;
   project: string;
   areas: string[];
+  tag? : string = ''
+  tagLevel? : string = 'info'
 }
 export interface FlatNode {
   expandable: boolean;

@@ -34,6 +34,7 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { CurveConfigRic } from "./models/curve-config-ric.model";
 import { CurveConfigRicAuditService } from "./services/audit/curve-config-ric-audit.service";
 import { CurveConfigRicService } from "./services/curve-config-ric.service";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-curve-config-ric",
@@ -64,6 +65,7 @@ export class CurveConfigRicComponent extends PswCRUDComponent {
     this.title = "Curves Ric Configuration";
     this.displayedColumns = this.columns = [
       "ChainRic",
+      "Name",
       "InternalCurveType",
       "Type",
       "IsActive",
@@ -122,7 +124,7 @@ export class CurveConfigRicComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "60%"
@@ -143,7 +145,7 @@ export class CurveConfigRicComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "60%"
@@ -163,7 +165,7 @@ export class CurveConfigRicComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -173,8 +175,8 @@ export class CurveConfigRicComponent extends PswCRUDComponent {
   Audit(config: CurveConfigRic) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 4),
+        project : CONSTS.MARKET_PROJECT_NAME,
+        entity : 'CurveAudit',
         service: this.curveConfigAuditService,
         id: config.ID,
         title: "Curve Configuration",
@@ -186,7 +188,7 @@ export class CurveConfigRicComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "90%"

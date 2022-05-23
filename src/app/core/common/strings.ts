@@ -1,3 +1,3 @@
 
 
-export const APP_TITLE = "PSW"
+export const APP_TITLE = "PSW";

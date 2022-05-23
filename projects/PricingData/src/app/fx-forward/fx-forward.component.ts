@@ -30,6 +30,7 @@ import {
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import * as moment from "moment";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-fx-forward",
@@ -39,7 +40,7 @@ import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options
 export class FxForwardComponent extends PswCRUDComponent {
   data: FXForward[] = [];
 
-  //Currency Selections
+  // Currency Selections
   CC1: Currency;
   CC2: Currency;
   currencies = Currency;
@@ -66,11 +67,11 @@ export class FxForwardComponent extends PswCRUDComponent {
     return a.TradeDate > b.TradeDate || a.MaturityDate > b.MaturityDate
       ? 1
       : -1;
-  };
+  }
 
   public chartOptions: Partial<ApexChartOptions>;
 
-  advancedSearch: boolean = false;
+  advancedSearch = false;
   /**
    * Fx Forward Component constructor
    * @param _fxforwardService
@@ -140,7 +141,7 @@ export class FxForwardComponent extends PswCRUDComponent {
       yaxis: {
         labels: {
           show: true,
-          formatter: function (value: number) {
+          formatter(value: number) {
             return value.toFixed(2);
           },
         },
@@ -210,7 +211,7 @@ export class FxForwardComponent extends PswCRUDComponent {
    * Generate graph series from the result data
    */
   populateChartSeries(start = null, end = null): void {
-    let criteria = { ...this.searchCriteria };
+    const criteria = { ...this.searchCriteria };
     criteria.pageNo = 1;
     criteria.pageSize = 999999;
     criteria.ccy1 = this.currencyCombo.CC1;
@@ -295,11 +296,12 @@ export class FxForwardComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export FxFowards",
+        project : CONSTS.PRICING_PROJECT_NAME,
         FieldGroups: [
           {
             Label: "FxForward",
             GroupName: "FXForwardFieldsNameList",
-            SubGroups: this.groupLabels("FXForward"),
+            SubGroups:  [{Label: 'FXForward'}],
           },
         ],
       },
@@ -309,7 +311,7 @@ export class FxForwardComponent extends PswCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.searchCriteria, ...result);
+        const model = Object.assign({}, this.searchCriteria, ...result);
         this._fxforwardService
           .Download(model, "FxFowards.xlsx")
           .subscribe((res) => {
@@ -322,7 +324,7 @@ export class FxForwardComponent extends PswCRUDComponent {
   Details(element: FXForward) {
     super.Dialog(
       {
-        element: element,
+        element,
         currency: this.currencyCombo,
         columns: this.displayedColumns,
       },
@@ -337,8 +339,8 @@ export class FxForwardComponent extends PswCRUDComponent {
   Audit(element: FXForward) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 4),
+        project : CONSTS.PRICING_PROJECT_NAME,
+        entity : 'FXForwardAudit',
         service: this._fxforwardAuditService,
         id: element.ID,
         title: "Fx Forward",
@@ -350,7 +352,7 @@ export class FxForwardComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "90%"
@@ -360,7 +362,7 @@ export class FxForwardComponent extends PswCRUDComponent {
   Edit(element: FXForward) {
     super.Dialog(
       {
-        element: element,
+        element,
         currency: this.currencyCombo,
         columns: this.displayedColumns,
       },
@@ -371,7 +373,7 @@ export class FxForwardComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -391,7 +393,7 @@ export class FxForwardComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -411,7 +413,7 @@ export class FxForwardComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"

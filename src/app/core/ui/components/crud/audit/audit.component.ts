@@ -5,6 +5,7 @@ import { MatSort } from "@angular/material/sort";
 import { MatTableDataSource } from "@angular/material/table";
 import * as moment from "moment";
 import { takeUntil } from "rxjs/operators";
+import { AuditLabelService } from "src/app/core/resolvers/audit-resolver.resolver";
 import {
   DialogResponse,
   DialogResponseStatus,
@@ -36,22 +37,36 @@ export class AuditComponent extends TerminateComponent {
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
+
+  auditLabels= []
   constructor(
     public dialogRef: MatDialogRef<AuditComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private auditLabelService: AuditLabelService,
   ) {
     super();
-    this.displayedColumns = this.data.allColumns;
-    this.columnsToBeDisplayed = this.data.initialColumns;
-    this.displayedColumns.push("Operations");
-    this.columnsToBeDisplayed.push("Operations");
+
   }
 
   ngOnInit() {
     this.listAudit();
-    this.auditId = (this.data.allColumns as string[]).find((x) => {
-      return x.indexOf("AuditID") !== -1;
-    });
+    this.getAuditLabels()
+
+  }
+
+  getAuditLabels() {
+    this.auditLabelService.GetAll(this.data.project, this.data.entity).subscribe(res => {
+      this.auditLabels = res
+      this.displayedColumns = this.auditLabels;
+      this.columnsToBeDisplayed = this.auditLabels.splice(0,6);
+      this.displayedColumns.push("Operations");
+      this.columnsToBeDisplayed.push("Operations");
+      this.auditId = (this.auditLabels as string[]).find((x) => {
+        return x.indexOf("AuditID") !== -1;
+      });
+    }, err => {
+      this.auditLabels = []
+    })
   }
 
   readColumn(obj, path: string) {

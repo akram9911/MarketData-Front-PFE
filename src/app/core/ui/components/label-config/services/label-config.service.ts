@@ -7,7 +7,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
 import { LabelConfigDto } from "../models/label-config-dto.config";
 import { LabelConfig } from "../models/label-config.model";
 
-export const CONFIG_PREFIX = "/Configs"
+export const CONFIG_PREFIX = "/Configs";
 @Injectable({
   providedIn: "root",
 })
@@ -20,8 +20,8 @@ export class LabelConfigService extends ApiService<LabelConfig> {
     super(http, datePipe, env);
   }
 
-  setAPIUrl(projectName) : void {
-    this.loadApiUrlDynamically(projectName)
+  setAPIUrl(projectName): void {
+    this.loadApiUrlDynamically(projectName);
   }
 
   public GetAll(): Observable<LabelConfig[]> {

@@ -10,8 +10,8 @@ import { PositionDetail } from "../models/position.model";
   providedIn: "root",
 })
 export class DealCheckService {
-  //API_URL: string = "http://172.23.23.239:5020/api/v1/";
-  API_URL: string = "http://platform.cdg.com:5001/api/v1/";
+  // API_URL: string = "http://172.23.23.239:5020/api/v1/";
+  API_URL = "http://platform.cdg.com:5001/api/v1/";
   dealcheck_endpoint = "dealcheck";
 
   yesterDayPositionRepo_endpoint = "RepoDealCheck/YesterDayPositionRepo";

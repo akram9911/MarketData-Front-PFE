@@ -72,16 +72,16 @@ export class DocumentationSummaryComponent implements OnChanges {
     }
   }
 
-  //Document Tree settings
+  // Document Tree settings
   private _transformer = (node: GroupedDocument, level: number) => {
     return {
       expandable: !!node.children && node.children.length > 0,
       name: node.title,
       level,
       id: node.id,
-      //content: node.,
+      // content: node.,
     };
-  };
+  }
   treeControl = new FlatTreeControl<DocumentNode>(
     (node) => node.level,
     (node) => node.expandable

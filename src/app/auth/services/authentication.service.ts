@@ -16,7 +16,7 @@ import * as Strings from "projects/QuantitativeResearch/src/app/_helpers/helpers
   providedIn: "root",
 })
 export class AuthenticationService {
-  private currentUserSubject: BehaviorSubject<LocalUser>;
+  public currentUserSubject: BehaviorSubject<LocalUser>;
   public currentUser: Observable<LocalUser>;
 
   constructor(
@@ -37,11 +37,11 @@ export class AuthenticationService {
   }
 
   public login(username, password, ad: boolean) {
-    let custom_headers = new HttpHeaders({
+    const custom_headers = new HttpHeaders({
       "Content-Type": "application/x-www-form-urlencoded",
     });
-    let grant_type = "password";
-    let body = `username=${username}&password=${password}&grant_type=${grant_type}`;
+    const grant_type = "password";
+    const body = `username=${username}&password=${password}&grant_type=${grant_type}`;
 
     return this.http
       .post<any>(
@@ -81,17 +81,18 @@ export class AuthenticationService {
   updateClaims(userId: number) {
     return this._accountServiec.GetCurrentUserClaims().pipe(
       map((claims) => {
-        let u = this.currentUserValue;
+        const u = this.currentUserValue;
 
         u.QR = { roles: this.getQRRoles(claims) };
         u.claims = claims;
         u.debug = true;
+        u.projects = [...new Set( claims.map((x) => x.ClaimProject.Name))]
         localStorage.setItem("currentUser", JSON.stringify(u));
         this.currentUserSubject.next(u);
         return u;
       }),
       catchError((err, caught) => {
-        let u = this.currentUserValue;
+        const u = this.currentUserValue;
         u.claims = [];
         localStorage.setItem("currentUser", JSON.stringify(u));
         this.currentUserSubject.next(u);
@@ -101,7 +102,7 @@ export class AuthenticationService {
   }
 
   getQRRoles(claims): any {
-    let roles = [];
+    const roles = [];
     if (claims !== []) {
       claims.forEach((element) => {
         if (element.Datas.find((y) => y.Key === Strings.Role)) {
@@ -113,7 +114,7 @@ export class AuthenticationService {
   }
 
   accountInfo(tokenObj: any, ad: boolean): Observable<LocalUser> {
-    let custom_headers = new HttpHeaders({
+    const custom_headers = new HttpHeaders({
       Authorization: `Bearer ${tokenObj.access_token}`,
     });
     return this.http
@@ -126,7 +127,7 @@ export class AuthenticationService {
       )
       .pipe(
         map((user) => {
-          let u = new LocalUser();
+          const u = new LocalUser();
           u.Id = user.Id;
           u.firstName = user.FirstName;
           u.lastName = user.LastName;
@@ -145,11 +146,11 @@ export class AuthenticationService {
   }
 
   refreshToken() {
-    let user = this.currentUserValue;
-    let custom_headers = new HttpHeaders({
+    const user = this.currentUserValue;
+    const custom_headers = new HttpHeaders({
       "Content-Type": "application/x-www-form-urlencoded",
     });
-    let body = `refresh_token=${user.refreshToken}&client_id=PlatformWeb&grant_type=refresh_token`;
+    const body = `refresh_token=${user.refreshToken}&client_id=PlatformWeb&grant_type=refresh_token`;
     return this.http.post<any>(
       `${environment.SECURITY_API_URL}${Routes.api_token_prefix}`,
       body,

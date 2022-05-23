@@ -53,7 +53,7 @@ export class MarketDataJobsHistoryService extends ApiService<MarketDataJobHistor
   public Search(
     criteria: MarketDataJobHistorySearchCriteria
   ): Observable<MarketDataJobHistory[]> {
-    let params = new HttpParams()
+    const params = new HttpParams()
       .append("jobName", criteria.jobName || "")
       .append("isExceptionOccured", String(criteria.isExceptionOccured))
       .append("extractionTemplate", String(criteria.extractionTemplate) || "")

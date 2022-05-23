@@ -24,6 +24,7 @@ import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.comp
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { CompoundingMap } from "../common/enums/compounding.enum";
 import { CurveTableMap } from "../common/enums/curve-table.enum";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-tenor-config",
@@ -31,7 +32,7 @@ import { CurveTableMap } from "../common/enums/curve-table.enum";
   styleUrls: ["./tenor-config.component.scss"],
 })
 export class TenorConfigComponent extends PswCRUDComponent {
-  //Enums Maps
+  // Enums Maps
   compoundingMap = CompoundingMap;
   curveTableMap = CurveTableMap;
 
@@ -93,7 +94,7 @@ export class TenorConfigComponent extends PswCRUDComponent {
   Details(element: TenorConfig) {
     const dialogRef = this.dialog.open(DetailsComponent, {
       data: {
-        element: element,
+        element,
         columns: this.displayedColumns,
       },
       width: "40%",
@@ -109,8 +110,8 @@ export class TenorConfigComponent extends PswCRUDComponent {
   Audit(element: TenorConfig) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 4),
+        project : CONSTS.PRICING_PROJECT_NAME,
+        entity : 'TenorConfigAudit',
         service: this._tcAuditService,
         id: element.ID,
         title: "Tenor Configuration",
@@ -122,7 +123,7 @@ export class TenorConfigComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "80%"
@@ -132,7 +133,7 @@ export class TenorConfigComponent extends PswCRUDComponent {
   Edit(element: TenorConfig) {
     super.Dialog(
       {
-        element: element,
+        element,
         columns: this.displayedColumns,
       },
       EditComponent,
@@ -142,7 +143,7 @@ export class TenorConfigComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -162,7 +163,7 @@ export class TenorConfigComponent extends PswCRUDComponent {
           this.getPagedList(null);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -181,7 +182,7 @@ export class TenorConfigComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"

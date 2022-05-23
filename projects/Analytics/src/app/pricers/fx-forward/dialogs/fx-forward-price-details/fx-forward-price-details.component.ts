@@ -53,7 +53,7 @@ export class FxForwardPriceDetailsComponent implements OnInit {
     this.isLoading = true;
     this.errors = null;
     this.result = null;
-    let criteria = new FxForwardPricingCriteria();
+    const criteria = new FxForwardPricingCriteria();
     criteria.KplusId = this.data.idKplus;
     criteria.PricingDate = this.data.price.PricingDate;
     criteria.calculateSensi = true;
@@ -169,7 +169,7 @@ export class FxForwardPriceDetailsComponent implements OnInit {
       },
       yaxis: {
         labels: {
-          formatter: function (value) {
+          formatter(value) {
             return value.toFixed(2);
           },
         },

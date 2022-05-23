@@ -16,40 +16,40 @@ import { BamCurveExtendedService } from '../../services/bam-curve-extended.servi
 export class EditComponent implements OnInit {
 
   errors;
-  editForm : FormGroup;
+  editForm: FormGroup;
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: BamCurveExtended,
     private bamCurveExtendedService: BamCurveExtendedService,
-    private fb : FormBuilder
+    private fb: FormBuilder
   ) {}
 
   ngOnInit(): void {
     this.initForm();
   }
 
-  initForm() : void {
+  initForm(): void {
     this.editForm = this.fb.group({
       TradeDate : [this.data.TradeDate , [Validators.required , ServerValidation]],
       MaturityDate : [this.data.MaturityDate , [Validators.required , ServerValidation]],
       Rate : [this.data.Rate , [Validators.required , ServerValidation]],
-    })
+    });
   }
 
-  submit() : void {
-    if(this.editForm.valid) {
+  submit(): void {
+    if (this.editForm.valid) {
       this.bamCurveExtendedService.Update(this.data.ID, this.editForm.value).subscribe(res => {
         this.dialogRef.close({
           status : DialogResponseStatus.Success
-        })
+        });
       }, err => {
-        this.errors = err
-      })
+        this.errors = err;
+      });
     }
   }
 
-  onNoClick() : void {
-    this.dialogRef.close(null)
+  onNoClick(): void {
+    this.dialogRef.close(null);
   }
 
 }

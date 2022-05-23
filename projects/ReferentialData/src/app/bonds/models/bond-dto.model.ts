@@ -8,7 +8,7 @@ import { DefaultValuesService } from "../../configuration/default-values/service
 import { IModel } from "src/app/core/models/model";
 
 export class BondDto implements IModel {
-  //General Step
+  // General Step
   Isin: string = null;
   AssetClassID: number = null;
   BondSubClassID: number = null;
@@ -27,7 +27,7 @@ export class BondDto implements IModel {
   CentralizingAgentID: number = null;
   IsDematerialized: boolean = null;
 
-  //Emisison Step
+  // Emisison Step
   IssueDate: string;
   MaturityDate: string;
   IsPerpetual: boolean = null;
@@ -38,7 +38,7 @@ export class BondDto implements IModel {
   IssuePrice: number = null;
   CountryID: number = null;
 
-  //Coupon Step
+  // Coupon Step
   CouponFrequencyID: number = null;
   CouponRate: number = null;
   IsFloating: boolean = null;
@@ -46,12 +46,12 @@ export class BondDto implements IModel {
   ReferenceDate: string = null; // Enum
   IrregularCoupon: string = null; // Enum
   InterestStartDate: string;
-  CouponMethod: string = null; //Enum
+  CouponMethod: string = null; // Enum
   AmortizationModeID: number = null;
   AmortizationFrequencyID: number = null;
   FirstRedemptionDate: string;
 
-  //Conventions Step
+  // Conventions Step
   CalendarID: number = null;
   MaturityDateRollingID: number = null;
   DayCountID: number = null;
@@ -67,13 +67,13 @@ export class BondDto implements IModel {
   PaymentLag: number = null;
   TypeOfPaymentLagDaysID: number = null;
 
-  //Optionnalité Step
+  // Optionnalité Step
   IsCallable: boolean = null;
   IsPuttable: boolean = null;
 
-  //Convetibilité Step
+  // Convetibilité Step
   IsConvertible: boolean = null;
-  IsValid: boolean = false;
+  IsValid = false;
 
   public constructor(init?: Partial<BondDto | Bond>) {
     Object.assign(this, init);

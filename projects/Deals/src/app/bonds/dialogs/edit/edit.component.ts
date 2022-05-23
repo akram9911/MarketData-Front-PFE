@@ -18,8 +18,8 @@ import { BondService } from "../../services/bond.service";
 export class EditComponent implements OnInit {
   editForm: FormGroup;
   basicListsMap: Map<number, BasicModel[]>;
-  BasicTypes = BasicTypes
-  errors
+  BasicTypes = BasicTypes;
+  errors;
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
@@ -121,19 +121,19 @@ export class EditComponent implements OnInit {
     });
   }
 
-  onNoClick() : void {
+  onNoClick(): void {
     this.dialogRef.close();
   }
 
 
 
   submit(): void {
-    let bondDeal = this.editForm.value
-    bondDeal.LastModification = new Date()
+    const bondDeal = this.editForm.value;
+    bondDeal.LastModification = new Date();
     this.bondDealService.Edit(bondDeal, this.data.element.ID).subscribe(res => {
-      this.dialogRef.close({ status : DialogResponseStatus.Success} as DialogResponse)
+      this.dialogRef.close({ status : DialogResponseStatus.Success} as DialogResponse);
     }, err => {
-      this.errors = err
-    })
+      this.errors = err;
+    });
   }
 }

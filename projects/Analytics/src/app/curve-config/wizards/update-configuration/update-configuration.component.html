@@ -1,0 +1,365 @@
+<h3 mat-dialog-title>Pricing Configuration</h3>
+<div class="container-fluid" mat-dialog-content>
+  <div class="row">
+    <div class="col">
+      <form [formGroup]="updateForm" (ngSubmit)="wizardSubmit()">
+        <mat-tab-group>
+          <mat-tab>
+            <ng-template mat-tab-label>
+              <div
+                class="tab-label-container"
+                [ngClass]="{ 'tab-label-error': formGroupErrors.General }"
+              >
+                <mat-icon color="warn" *ngIf="formGroupErrors.General"
+                  >warning</mat-icon
+                >
+                Configuration info
+              </div>
+            </ng-template>
+            <div class="step-container">
+              <div class="row">
+                <div class="col">
+                  <div class="alert alert-info">
+                    <mat-icon>info</mat-icon>
+                    <p>
+                      Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+                      Unde quis aut accusantium possimus dicta, veniam obcaecati
+                      dolor, harum tenetur dolores tempore accusamus! Cupiditate
+                      facilis officia quas? Nostrum amet unde sed.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col">
+                  <mat-form-field appearance="outline">
+                    <mat-label>Name</mat-label>
+                    <input matInput formControlName="Name" />
+                    <mat-error
+                      *ngIf="
+                        updateForm.controls['Name'].hasError('ServerValidation')
+                      "
+                    >
+                      <div *ngFor="let err of errors?.Name">- {{ err }}</div>
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+                <div class="col-2 checkbox-col">
+                  <mat-checkbox formControlName="IsDefault" color="primary" [disabled]="true"
+                    >Default</mat-checkbox
+                  >
+                  <mat-error
+                    *ngIf="
+                      updateForm.controls['IsDefault'].hasError(
+                        'ServerValidation'
+                      )
+                    "
+                  >
+                    <div *ngFor="let err of errors?.IsDefault">- {{ err }}</div>
+                  </mat-error>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col">
+                  <mat-form-field appearance="outline">
+                    <mat-label>Desk</mat-label>
+                    <mat-select formControlName="DeskID">
+                      <mat-option
+                        *ngFor="let item of desks"
+                        [value]="item.ID"
+                        >{{ item.Name }}</mat-option
+                      >
+                    </mat-select>
+                    <mat-error
+                      *ngIf="
+                        updateForm.controls['DeskID'].hasError(
+                          'ServerValidation'
+                        )
+                      "
+                    >
+                      <div *ngFor="let err of errors?.DeskID">- {{ err }}</div>
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="spacer"></div>
+            </div>
+          </mat-tab>
+          <mat-tab
+            label="Pricing configuration"
+            formArrayName="GlobalConfigurations"
+          >
+            <div class="step-container">
+              <div
+                class="row"
+                *ngIf="errors?.GlobalConfigurations?.length > 0"
+              >
+                <div class="col">
+                  <div class="alert alert-danger">
+                    <span *ngFor="let e of errors?.GlobalConfigurations">
+                      {{ e | json }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col">
+                  <div class="alert alert-info">
+                    <mat-icon>info</mat-icon>
+                    <p>
+                      Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+                      Unde quis aut accusantium possimus dicta, veniam obcaecati
+                      dolor, harum tenetur dolores tempore accusamus!
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col">
+                  <button
+                    mat-raised-button
+                    type="button"
+                    class="float-right"
+                    color="primary"
+                    (click)="SelectFolderDialog()"
+                    [disabled]="addFolderDisabled"
+                  >
+                    <mat-icon>add</mat-icon> Add Folder
+                  </button>
+                </div>
+              </div>
+              <div class="row folders-container">
+                <div class="col">
+                  <mat-accordion>
+                    <mat-expansion-panel
+                      *ngFor="
+                        let folder of GlobalConfigurations.controls;
+                        let i = index
+                      "
+                      hideToggle
+                    >
+                      <mat-expansion-panel-header
+                        style="padding: 0 24px !important"
+                      >
+                        <mat-panel-title style="align-items: center">
+                          <span
+                            *ngFor="let fn of folder.value.Folders"
+                            class="badge badge-info"
+                            style="margin-right: 5px; height: fit-content"
+                            >{{ fn?.Name }}</span
+                          >
+                        </mat-panel-title>
+
+                        <button
+                          mat-icon-button
+                          color="warn"
+                          class="float-right"
+                          style="margin-left: 5px"
+                          (click)="deleteFolder($event, i)"
+                          type="button"
+                        >
+                          <mat-icon>delete</mat-icon>
+                        </button>
+                      </mat-expansion-panel-header>
+                      <div class="container-fluid">
+                        <div class="row" style="margin-top: 5vh">
+                          <div class="col">
+                            <table class="table table-hover">
+                              <tbody
+                                *ngFor="
+                                  let instrumentConfig of getInstrumentConfigs(
+                                    i
+                                  ).controls;
+                                  let instrumentIdx = index
+                                "
+                              >
+                                <tr>
+                                  <td>
+                                    <mat-chip-list>
+                                      <mat-chip>
+                                        {{ instrumentConfig.value.Instrument }}
+                                      </mat-chip>
+                                    </mat-chip-list>
+                                  </td>
+
+                                  <td>
+                                    <button
+                                      mat-icon-button
+                                      type="button"
+                                      (click)="
+                                        OpenInstrumentConfiguration(
+                                          instrumentConfig.value,
+                                          {
+                                            folderIdx: i,
+                                            instrumentIdx: this.instrumentIdx
+                                          },
+                                          configurationTypes.Folder,
+                                          folder.value.Folders,
+                                          []
+                                        )
+                                      "
+                                    >
+                                      <mat-icon>settings</mat-icon>
+                                    </button>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      </div>
+                    </mat-expansion-panel>
+                  </mat-accordion>
+                  <div *ngIf="folderStepLoading" class="loading-overlay">
+                    <mat-spinner
+                      mode="indeterminate"
+                      strokeWidth="5"
+                    ></mat-spinner>
+                  </div>
+                  <div
+                    *ngIf="GlobalConfigurations.controls.length === 0"
+                    class="empty-error"
+                  >
+                    <mat-icon>error_outline</mat-icon>
+                    <p>No folders selected for this configuration</p>
+                  </div>
+                </div>
+              </div>
+              <div class="spacer"></div>
+            </div>
+          </mat-tab>
+          <mat-tab formArrayName="SpecificConfigurations">
+            <ng-template mat-tab-label>
+              <div
+                class="tab-label-container"
+                [ngClass]="{
+                  'tab-label-error': formGroupErrors.SpecificConfigurations
+                }"
+              >
+                <mat-icon
+                  color="warn"
+                  *ngIf="errors?.SpecificConfigurations?.length > 0"
+                  >warning</mat-icon
+                >
+                Specific deals configurations
+              </div>
+            </ng-template>
+            <div class="step-container">
+              <div
+                class="row"
+                *ngIf="errors?.SpecificConfigurations?.length > 0"
+              >
+                <div class="col">
+                  <div class="alert alert-danger">
+                    <span *ngFor="let e of errors?.SpecificConfigurations">
+                      {{ e | json }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col">
+                  <div class="alert alert-info">
+                    <mat-icon>info</mat-icon>
+                    <p>
+                      Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+                      Unde quis aut accusantium possimus dicta, veniam obcaecati
+                      dolor, harum tenetur dolores tempore accusamus!
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col">
+                  <button
+                    mat-raised-button
+                    type="button"
+                    color="primary"
+                    class="float-right"
+                    (click)="AddSpecificConfiguration()"
+                  >
+                    <mat-icon>add</mat-icon> Add Deals
+                  </button>
+                </div>
+              </div>
+              <div class="row folders-container" style="margin-top: 20px">
+                <div class="col">
+                  <table class="table table-hover">
+                    <tbody>
+                      <tr
+                        *ngFor="
+                          let dealConfiguration of SpecificConfigurations.controls;
+                          let i = index
+                        "
+                      >
+                        <td>
+                          <mat-chip-list>
+                            <mat-chip>{{
+                              dealConfiguration.value.Instrument
+                            }}</mat-chip>
+                          </mat-chip-list>
+                        </td>
+                        <td>
+                          <mat-chip-list>
+                            <mat-chip
+                              >{{
+                                dealConfiguration.value.Deals.length
+                              }}
+                              Deals</mat-chip
+                            >
+                          </mat-chip-list>
+                        </td>
+                        <td>
+                          <button
+                            mat-icon-button
+                            type="button"
+                            (click)="
+                              OpenInstrumentConfiguration(
+                                dealConfiguration.value,
+                                { dealsIdx: i },
+                                configurationTypes.DealsIds,
+                                [],
+                                dealConfiguration.value.Deals,
+                          dealConfiguration.value.Criteria
+                              )
+                            "
+                          >
+                            <mat-icon>settings</mat-icon>
+                          </button>
+                          <button
+                            mat-icon-button
+                            color="warn"
+                            type="button"
+                            (click)="deleteDealsConfiguration(i)"
+                          >
+                            <mat-icon>delete</mat-icon>
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <div
+                    *ngIf="SpecificConfigurations.controls.length === 0"
+                    class="empty-error"
+                  >
+                    <mat-icon>error_outline</mat-icon>
+                    <p>No deals selected for this configuration</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </mat-tab>
+        </mat-tab-group>
+
+        <mat-divider></mat-divider>
+        <mat-action-row class="float-right">
+          <button mat-button (click)="dialogRef.close()" type="button">
+            Cancel
+          </button>
+          <button mat-raised-button type="submit" color="primary">Save</button>
+        </mat-action-row>
+      </form>
+    </div>
+  </div>
+</div>

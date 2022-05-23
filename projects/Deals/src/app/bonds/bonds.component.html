@@ -294,7 +294,7 @@
           Price
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          {{ element.Price }}
+          {{ element.Price | number:'0.8':'fr-FR' }}
         </mat-cell>
       </ng-container>
 
@@ -332,7 +332,7 @@
         <mat-cell *matCellDef="let element">
           <div class="desktop-operations">
             <button
-              matTooltip="Détails"
+              matTooltip="Details"
               (click)="Details(element)"
               mat-icon-button
             >
@@ -355,7 +355,7 @@
           >
             <mat-menu #opmenu="matMenu">
               <button
-                matTooltip="Détails"
+                matTooltip="Details"
                 (click)="Details(element)"
                 mat-icon-button
               >

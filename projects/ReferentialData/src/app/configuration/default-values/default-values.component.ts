@@ -26,6 +26,7 @@ import {
 import { DefaultValueAuditService } from "./services/audit/default-value-audit.service";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-default-values",
@@ -125,8 +126,8 @@ export class DefaultValuesComponent extends PswCRUDComponent {
   Audit(element: DefaultValuesConfiguration) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 6),
+        project : CONSTS.REFERENTIAL_PROJECT_NAME,
+        entity : 'DefaultValuesConfigurationAudit',
         service: this._defaultAuditService,
         id: element.ID,
         title: this.title,
@@ -138,7 +139,7 @@ export class DefaultValuesComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "90%"
@@ -159,7 +160,7 @@ export class DefaultValuesComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -183,7 +184,7 @@ export class DefaultValuesComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -203,7 +204,7 @@ export class DefaultValuesComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"

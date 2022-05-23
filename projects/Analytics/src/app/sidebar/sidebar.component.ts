@@ -8,10 +8,10 @@ import { CONSTS } from "src/environments/environment.consts";
 @Component({
   selector: "app-sidebar",
   template: `
-    <app-cmd-sidebar
+    <app-psw-sidebar
       [dataSource]="TREE_DATA"
       title="Analytics"
-    ></app-cmd-sidebar>
+    ></app-psw-sidebar>
   `,
 })
 export class SidebarComponent implements OnInit {
@@ -37,8 +37,7 @@ export class SidebarComponent implements OnInit {
 
         {
           name: "Swap Pricer",
-          //route: "analytics/pricers/swap",
-          route: "",
+          route: "analytics/pricers/swap",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -50,8 +49,7 @@ export class SidebarComponent implements OnInit {
 
         {
           name: "CCS Pricer",
-          //route: "analytics/pricers/ccs",
-          route: "",
+          route: "analytics/pricers/ccs",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -62,8 +60,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "FxForward Pricer",
-          //route: "analytics/pricers/fx-forward",
-          route: "",
+          route: "analytics/pricers/fx-forward",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -86,8 +83,7 @@ export class SidebarComponent implements OnInit {
       children: [
         {
           name: "Bond Pnl analysis",
-          route: "",
-          //route: "analytics/pnl/bond",
+          route: "analytics/pnl/bond",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -98,8 +94,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Swap Pnl analysis",
-          //route: "analytics/pnl/swap",
-          route: "",
+          route: "analytics/pnl/swap",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -110,8 +105,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Equity Pnl analysis",
-          //route: "analytics/pnl/equity",
-          route: "",
+          route: "analytics/pnl/equity",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -122,8 +116,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "FxForward Pnl analysis",
-          //route: "analytics/pnl/fx-forward",
-          route: "",
+          route: "analytics/pnl/fx-forward",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -134,8 +127,74 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "FxSpot Pnl analysis",
-          //route: "analytics/pnl/fx-spot",
-          route: "",
+          route: "analytics/pnl/fx-spot",
+          icon: "corporate_fare",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.QUANTHUB_PROJECT_NAME,
+          areas: null,
+        },
+      ],
+      active: true,
+      sidebar: this.sidebar,
+      ext: false,
+      project: CONSTS.QUANTHUB_PROJECT_NAME,
+      areas: null,
+    },
+    /* {
+      name: "PNL Simulation",
+      route: "pnl-simulation",
+      icon: "corporate_fare",
+      children: [],
+      active: true,
+      sidebar: this.sidebar,
+      ext: false,
+      project: CONSTS.QUANTHUB_PROJECT_NAME,
+      areas: null,
+    }, */
+    {
+      name: "Cash Management",
+      route: "",
+      icon: "analytics",
+      children: [
+        {
+          name: "Cash Consumption",
+          route: "analytics/cash/pnl",
+          icon: "corporate_fare",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.QUANTHUB_PROJECT_NAME,
+          areas: null,
+        },
+        {
+          name: "Effective Funding Rate",
+          route: "analytics/cash/effective-funding-rate",
+          icon: "corporate_fare",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.QUANTHUB_PROJECT_NAME,
+          areas: null,
+        },
+        {
+          name: "Funding Rate Configuration",
+          route: "analytics/cash/funding-rate-config",
+          icon: "corporate_fare",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.QUANTHUB_PROJECT_NAME,
+          areas: null,
+        },
+        {
+          name: "Job Management",
+          route: "analytics/cash/jobs",
           icon: "corporate_fare",
           children: [],
           active: true,
@@ -152,10 +211,33 @@ export class SidebarComponent implements OnInit {
       areas: null,
     },
     {
-      name: "PNL Simulation",
-      route: "pnl-simulation",
-      icon: "corporate_fare",
-      children: [],
+      name: "Configuration",
+      route: "",
+      icon: "settings",
+      children: [
+        {
+          name: "Common Configuration",
+          route: "analytics/curve-config",
+          icon: "corporate_fare",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.QUANTHUB_PROJECT_NAME,
+          areas: null,
+        },
+        {
+          name: "Pricing Data Configuration",
+          route: "analytics/curve-config/instrument",
+          icon: "corporate_fare",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.QUANTHUB_PROJECT_NAME,
+          areas: null,
+        },
+      ],
       active: true,
       sidebar: this.sidebar,
       ext: false,
@@ -163,6 +245,7 @@ export class SidebarComponent implements OnInit {
       areas: null,
     },
   ];
+
   constructor(
     private claimVerifier: ClaimVerifier,
     private authService: AuthenticationService

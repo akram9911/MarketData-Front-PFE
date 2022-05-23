@@ -17,13 +17,13 @@ import { MatTableDataSource } from "@angular/material/table";
 export class RolesComponent implements OnInit {
   title = "Roles";
 
-  //Data Table Props
+  // Data Table Props
   listData: MatTableDataSource<Role>;
-  isLoadingResults: boolean = true;
-  isEmptyResults: boolean = false;
+  isLoadingResults = true;
+  isEmptyResults = false;
   displayedColumns: string[] = ["Id", "Name", "Operations"];
 
-  expanded: boolean = false;
+  expanded = false;
 
   constructor(
     private _roleService: RoleService,
@@ -65,7 +65,7 @@ export class RolesComponent implements OnInit {
   Edit(element: Role) {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "40%",
     });
@@ -80,7 +80,7 @@ export class RolesComponent implements OnInit {
   Delete(element: Role) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "40%",
     });

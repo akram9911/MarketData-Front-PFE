@@ -54,18 +54,18 @@ export class RequestComponent implements OnInit {
   assignedListData: MatTableDataSource<Request>;
   finishedListData: MatTableDataSource<Request>;
   searchResultListData: MatTableDataSource<Request>;
-  isLoadingResults: boolean = true;
-  isEmptyResults: boolean = false;
+  isLoadingResults = true;
+  isEmptyResults = false;
   requestNotAssignedColumns: string[] = [];
   requestAssignedColumns: string[] = [];
   resolvedRequestColumns: string[] = [];
   searchResultColumns: string[] = [];
   securityClaim: SecurityClaim[] = [];
-  show: boolean = false;
-  Isclosed: boolean = false;
-  countNotAssigned: number = 0;
-  countsubmitted: number = 0;
-  countfinished: number = 0;
+  show = false;
+  Isclosed = false;
+  countNotAssigned = 0;
+  countsubmitted = 0;
+  countfinished = 0;
   requestStatusMap = RequestStatusMap;
   IsSearch: boolean;
   startDate: Date;
@@ -104,7 +104,7 @@ export class RequestComponent implements OnInit {
   role: string;
   state = Strings.NewRequests;
 
-  expanded: boolean = false;
+  expanded = false;
 
   selectedTypeID: number;
   selectedValue: string;
@@ -196,7 +196,7 @@ export class RequestComponent implements OnInit {
     });
   }
 
-  //Tabs Tab changed Event Handler
+  // Tabs Tab changed Event Handler
   loadTable(event) {
     if (event) {
       this.label = event.tab.textLabel;
@@ -207,7 +207,7 @@ export class RequestComponent implements OnInit {
   }
 
   loadFilterItem() {
-    //this.GetAllStatus();
+    // this.GetAllStatus();
     this._emergencylevelService.GetAll().subscribe((res) => {
       this.emergencylevels = res;
     });
@@ -526,7 +526,7 @@ export class RequestComponent implements OnInit {
   exportDataset() {
     switch (this.tabs_group.selectedIndex) {
       case 0:
-        //Case : New Requests
+        // Case : New Requests
         this._excelService.exportAsExcelFile(
           this.notAssignedListData.data.map((x) => {
             if (x.RequestType.DisplayName === Strings.Support) {
@@ -558,7 +558,7 @@ export class RequestComponent implements OnInit {
         );
         break;
       case 1:
-        //Case : Requests in progress
+        // Case : Requests in progress
         this._excelService.exportAsExcelFile(
           this.assignedListData.data.map((x) => {
             if (x.RequestType.DisplayName === Strings.Support) {
@@ -592,7 +592,7 @@ export class RequestComponent implements OnInit {
         );
         break;
       case 2:
-        //Case : Finished requests
+        // Case : Finished requests
         this._excelService.exportAsExcelFile(
           this.finishedListData.data.map((x) => {
             if (x.RequestType.DisplayName === Strings.Support) {
@@ -648,7 +648,7 @@ export class RequestComponent implements OnInit {
   Details(element: Request) {
     const dialogRef = this.dialog.open(DetailsComponent, {
       data: {
-        element: element,
+        element,
         columns: this.requestNotAssignedColumns,
       },
       width: "80%",
@@ -665,7 +665,7 @@ export class RequestComponent implements OnInit {
   Affecter(element: Request) {
     const dialogRef = this.dialog.open(AssigneComponent, {
       data: {
-        element: element,
+        element,
         columns: this.requestNotAssignedColumns,
       },
       width: "40%",
@@ -686,7 +686,7 @@ export class RequestComponent implements OnInit {
   Rejecter(element: Request) {
     const dialogRef = this.dialog.open(RejectComponent, {
       data: {
-        element: element,
+        element,
       },
       autoFocus: false,
       width: "40%",
@@ -725,7 +725,7 @@ export class RequestComponent implements OnInit {
   Repondre(element: Request) {
     const dialogRef = this.dialog.open(ReplyComponent, {
       data: {
-        element: element,
+        element,
       },
       autoFocus: false,
       width: "40%",
@@ -742,7 +742,7 @@ export class RequestComponent implements OnInit {
   Audit(element: Request) {
     const dialogRef = this.dialog.open(AuditComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "98%",
       height: "80%",
@@ -759,7 +759,7 @@ export class RequestComponent implements OnInit {
   Edit(element: Request) {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
-        element: element,
+        element,
         columns: this.requestNotAssignedColumns,
       },
       autoFocus: false,
@@ -777,7 +777,7 @@ export class RequestComponent implements OnInit {
   Delete(element: Request) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element,
+        element,
       },
       autoFocus: false,
       width: "40%",
@@ -810,7 +810,7 @@ export class RequestComponent implements OnInit {
     });
   }
 
-  //Toast
+  // Toast
   showNotification(message) {
     this.snackBarNotification.open(message, "Ok", {
       duration: 3000,

@@ -23,7 +23,7 @@ import { ActivatedRoute } from "@angular/router";
   styleUrls: ["./emergency-level.component.scss"],
 })
 export class EmergencyLevelComponent extends PswCRUDComponent {
-  IssuperAdmin: boolean = false;
+  IssuperAdmin = false;
 
   constructor(
     private _elService: EmergencyLevelService,
@@ -83,7 +83,7 @@ export class EmergencyLevelComponent extends PswCRUDComponent {
   Details(element: EmergencyLevel) {
     const dialogRef = this.dialog.open(DetailsComponent, {
       data: {
-        element: element,
+        element,
         columns: this.displayedColumns,
       },
       width: "40%",
@@ -99,7 +99,7 @@ export class EmergencyLevelComponent extends PswCRUDComponent {
   Audit(element: EmergencyLevel) {
     const dialogRef = this.dialog.open(AuditComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "80%",
     });
@@ -117,7 +117,7 @@ export class EmergencyLevelComponent extends PswCRUDComponent {
   Edit(element: EmergencyLevel) {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
-        element: element,
+        element,
         columns: this.displayedColumns,
       },
       autoFocus: false,
@@ -136,7 +136,7 @@ export class EmergencyLevelComponent extends PswCRUDComponent {
   Delete(element: EmergencyLevel) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element,
+        element,
       },
       autoFocus: false,
       width: "40%",

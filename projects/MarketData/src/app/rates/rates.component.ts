@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, ViewChild } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { InternalCurveType, InternalCurveTypeMap } from "../common/enums.enum";
 import { Curve } from "../configuration/models/curve/curve.model";
@@ -33,6 +33,11 @@ import {
   TRANSACTION_COLUMNS,
 } from "./columns";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { CONSTS } from "src/environments/environment.consts";
+import { MatCheckboxChange } from "@angular/material/checkbox";
+import { MatInput } from "@angular/material/input";
+import { MatDatepicker } from "@angular/material/datepicker";
+import { Moment } from "moment";
 
 @Component({
   selector: "app-rates",
@@ -44,7 +49,7 @@ export class RatesComponent extends PswCRUDComponent {
   rics: any[] = [];
   fixings: Fixing[] = [];
 
-  //search
+  // search
   criteria: CurveSearchCriteria;
 
   snapTimeValues = SNAP_TIME_VALUES;
@@ -59,7 +64,7 @@ export class RatesComponent extends PswCRUDComponent {
 
   tableExpanded = false;
 
-  //Apex charts
+  // Apex charts
   public chartOptions: Partial<ApexChartOptions>;
 
   constructor(
@@ -106,7 +111,7 @@ export class RatesComponent extends PswCRUDComponent {
   initSearchForm(): void {
     this.searchForm = this.fb.group({
       ChainRic: [],
-      InstrumentTemplate: ["IntraDay"],
+      InstrumentTemplate: [this.selectedCurve === this.CURVES.Fixing ? "EndOfDay" :"IntraDay"],
       DssSnapTime: [],
       TradeDate: [],
       SnapTime: [],
@@ -159,7 +164,7 @@ export class RatesComponent extends PswCRUDComponent {
         },
         y: {
           title: {
-            formatter: function () {
+            formatter() {
               return "";
             },
           },
@@ -229,7 +234,7 @@ export class RatesComponent extends PswCRUDComponent {
    * init search form lists
    */
   fillLists() {
-    //depth issues
+    // depth issues
     if (this.selectedCurve == InternalCurveType.Fixing) {
       this._fixingService.GetAll().subscribe(
         (res) => {
@@ -279,7 +284,7 @@ export class RatesComponent extends PswCRUDComponent {
     this.criteria = this.transformCriteria();
     this.criteria.pageNo = this.pageIndex();
     this.criteria.pageSize = this.pageSize;
-    //Cancel inactive criteria interface
+    // Cancel inactive criteria interface
     if (this.selectedCurve != InternalCurveType.MoroccanBondCurve) {
       this.criteria.toggleCriteria(!this.snapInterval);
     }
@@ -350,7 +355,7 @@ export class RatesComponent extends PswCRUDComponent {
    * @returns CurveSearchCriteria
    */
   transformCriteria(): CurveSearchCriteria {
-    let formValue = { ...this.searchForm.value };
+    const formValue = { ...this.searchForm.value };
     if (this.selectedCurve === InternalCurveType.Fixing) {
       formValue.ChainRic = Array.isArray(this.searchRicControl.value.Ric)
         ? this.searchRicControl.value.Ric
@@ -464,13 +469,14 @@ export class RatesComponent extends PswCRUDComponent {
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.selectedCurve === InternalCurveType.MoroccanBondCurve
-        ? this.groupLabels("TransactionCurve")
+        ? [{Label : "TransactionCurve" }]
         : this.criteria.InstrumentTemplate == "IntraDay"
-        ? this.groupLabels("IntraDay", "Fixing")
-        : this.groupLabels("EndOfDay", "Fixing");
+        ? [{Label : "IntraDay", SubModel : "Fixing"  }]
+        : [{Label :  "EndOfDay", SubModel : "Fixing" }]
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: `Export ${InternalCurveTypeMap.get(this.selectedCurve)}`,
+        project : CONSTS.MARKET_PROJECT_NAME,
         FieldGroups: [
           {
             Label: this.criteria.InstrumentTemplate,
@@ -523,7 +529,7 @@ export class RatesComponent extends PswCRUDComponent {
                 }
               );
           } else {
-            //error
+            // error
           }
         } else {
           this._rateExportService
@@ -553,7 +559,7 @@ export class RatesComponent extends PswCRUDComponent {
   Details(element: Curve) {
     super.Dialog(
       {
-        element: element,
+        element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
         moroccanCurve:
           this.selectedCurve == InternalCurveType.MoroccanBondCurve
@@ -569,4 +575,28 @@ export class RatesComponent extends PswCRUDComponent {
       "70%"
     );
   }
+
+  @ViewChild(MatDatepicker)
+  TD: MatDatepicker<Moment>;
+  @ViewChild(MatDatepicker)
+  TradeDateStart: MatDatepicker<Moment>;
+  @ViewChild(MatDatepicker)
+  TradeDateEnd: MatDatepicker<Moment>;
+  
+  
+   resetDatePicker(swap : boolean) {
+    if(!swap)
+    {
+    this.TradeDateStart.select(undefined);
+    this.TradeDateEnd.select(undefined);
+  }
+    else
+    {
+      this.TD.select(undefined);
+    }
+  }
+  onChkSwapFilterChange(ob: MatCheckboxChange) {
+    this.snapInterval = !this.snapInterval;
+    this.resetDatePicker(ob.checked);
+ }
 }

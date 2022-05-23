@@ -19,7 +19,7 @@ export class NotAuthorizedComponent implements OnInit {
   ) {
     this._sss.setIsNavDisabled(true);
     this.route.queryParams.subscribe((params) => {
-      this.returnURL = params["returnUrl"];
+      this.returnURL = params.returnUrl;
     });
   }
 

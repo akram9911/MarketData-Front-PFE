@@ -24,7 +24,7 @@ import { ActivatedRoute } from "@angular/router";
   styleUrls: ["./type-request.component.scss"],
 })
 export class TypeRequestComponent extends PswCRUDComponent {
-  IssuperAdmin: boolean = false;
+  IssuperAdmin = false;
 
   constructor(
     private _trService: RequestTypeService,
@@ -84,7 +84,7 @@ export class TypeRequestComponent extends PswCRUDComponent {
   Details(element: RequestType) {
     const dialogRef = this.dialog.open(DetailsComponent, {
       data: {
-        element: element,
+        element,
         columns: this.displayedColumns,
       },
       width: "40%",
@@ -100,7 +100,7 @@ export class TypeRequestComponent extends PswCRUDComponent {
   Audit(element: RequestType) {
     const dialogRef = this.dialog.open(AuditComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "80%",
     });
@@ -116,7 +116,7 @@ export class TypeRequestComponent extends PswCRUDComponent {
   Edit(element: RequestType) {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
-        element: element,
+        element,
         columns: this.displayedColumns,
       },
       autoFocus: false,
@@ -133,7 +133,7 @@ export class TypeRequestComponent extends PswCRUDComponent {
   Delete(element: RequestType) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element,
+        element,
       },
       autoFocus: false,
       width: "40%",

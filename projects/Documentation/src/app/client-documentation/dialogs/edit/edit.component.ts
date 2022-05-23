@@ -69,10 +69,10 @@ declare let tinymce: any;
 })
 export class EditComponent implements OnInit {
   tinyConfig = null;
-  editorLoading: boolean = true;
+  editorLoading = true;
   editForm: FormGroup;
 
-  //tags props
+  // tags props
   visible = true;
   selectable = true;
   removable = true;
@@ -120,7 +120,7 @@ export class EditComponent implements OnInit {
     private router: Router
   ) {
     this.sub = this.route.params.subscribe((params) => {
-      this.id = +params["id"];
+      this.id = +params.id;
     });
     // super(dialog, _sss, _title, _snackBar);
   }
@@ -129,12 +129,12 @@ export class EditComponent implements OnInit {
     return {
       expandable: !!node.children && node.children.length > 0,
       name: node.title,
-      level: level,
+      level,
       id: node.id,
     };
-  };
+  }
 
-  //Document Tree settings
+  // Document Tree settings
   treeControl = new FlatTreeControl<DocumentNode>(
     (node) => node.level,
     (node) => node.expandable
@@ -233,7 +233,7 @@ export class EditComponent implements OnInit {
       )
     );
 
-    this.editForm.controls["CategoryId"].valueChanges.subscribe((v) => {
+    this.editForm.controls.CategoryId.valueChanges.subscribe((v) => {
       console.log(v);
       this.fillDocumentTree(v);
     });
@@ -390,14 +390,14 @@ export class EditComponent implements OnInit {
   }
 
   submit(): void {
-    //Add new tags
-    let tagobs: Observable<Tag>[] = [];
+    // Add new tags
+    const tagobs: Observable<Tag>[] = [];
     this.tags.map((t) => {
       if (t.Id == null && !this.checkTagExists(t)) {
-        //new tag written
+        // new tag written
         tagobs.push(this._tagService.Add(t));
       } else if (t.Id == null && this.checkTagExists(t)) {
-        //new tag but already exists to eliminate duplicates
+        // new tag but already exists to eliminate duplicates
         tagobs.push(
           of(
             this.allTags.find(
@@ -418,7 +418,7 @@ export class EditComponent implements OnInit {
         (tags) => {
           // Create the documentContent
           const tagIds = tags.filter((x) => x !== null).map((x) => x.Id);
-          let currentContent = this.documentContent.filter(
+          const currentContent = this.documentContent.filter(
             (p) => p.IsActiveContent === true
           )[0];
           this.existingDocumentContentByVersion = this.documentContent.find(
@@ -484,7 +484,7 @@ export class EditComponent implements OnInit {
                                     (resultContent) => {
                                       if (this.files.length > 0) {
                                         this.files.map((x) => {
-                                          let formData = new FormData();
+                                          const formData = new FormData();
                                           formData.append("File", x);
                                           this.attachmentService
                                             .Add(formData, resultContent.Id)
@@ -579,7 +579,7 @@ export class EditComponent implements OnInit {
                                     (resultContent) => {
                                       if (this.files.length > 0) {
                                         this.files.map((x) => {
-                                          let formData = new FormData();
+                                          const formData = new FormData();
                                           formData.append("File", x);
                                           this.attachmentService
                                             .Add(formData, resultContent.Id)
@@ -649,7 +649,7 @@ export class EditComponent implements OnInit {
         },
         (err) => {
           this.errors = { tags: err.Name };
-          this.editForm.controls["tags"].setErrors({ ServerValidation: true });
+          this.editForm.controls.tags.setErrors({ ServerValidation: true });
           this.onNoClick();
           this.showNotification("Error");
         }
@@ -669,7 +669,7 @@ export class EditComponent implements OnInit {
    */
   DIALOG_CALLBACK = (res: DialogResponse) => {
     this.showNotification(res.message);
-  };
+  }
 
   Dialog(data: any, dialog, result_callback, width = "40%", height = null) {
     const dialogRef = this.dialog.open(dialog, {
@@ -815,7 +815,7 @@ export class EditComponent implements OnInit {
     this.Dialog(
       {
         title: this.titleAttachment,
-        attachmentId: attachmentId,
+        attachmentId,
       },
 
       DeleteAttachmentComponent,
@@ -830,7 +830,7 @@ export class EditComponent implements OnInit {
 
   downloandAttachment(data) {
     const attachment = data.Name;
-    var docFile = attachment.slice(0, -4);
+    const docFile = attachment.slice(0, -4);
     this.attachmentService.GetAttachments(data.Id).subscribe(
       (res) => {
         importedSaveAs(res, docFile);

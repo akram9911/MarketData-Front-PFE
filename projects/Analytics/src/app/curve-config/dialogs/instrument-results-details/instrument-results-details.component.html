@@ -1,0 +1,107 @@
+<h3 mat-dialog-title>
+  <span
+    class="badge badge-info"
+    *ngFor="let f of data.folders"
+    style="margin-right: 5px"
+    >{{ f.Name }}</span
+  >
+</h3>
+
+<div mat-dialog-content class="container-fluid">
+  <mat-table
+    mat-table
+    matTableExporter
+    [dataSource]="configurationResults"
+    class="ptf_table_hover"
+  >
+    <ng-container matColumnDef="Curve">
+      <mat-header-cell *matHeaderCellDef> Curve </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        <div>
+          {{ element?.Curve || "-" }}
+        </div>
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="Currency">
+      <mat-header-cell *matHeaderCellDef> Currency </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        <mat-chip-list>
+          <mat-chip>
+            <div
+              class="currency-flag currency-flag-{{
+                element?.Currency | lowercase
+              }}"
+            ></div>
+            &nbsp;&nbsp;
+            {{ element?.Currency }}
+          </mat-chip>
+        </mat-chip-list>
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="CurveResult">
+      <mat-header-cell *matHeaderCellDef> CurveResult </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        <mat-chip-list *ngIf="element.CurveResult">
+          <mat-chip style="font-size: 0.6rem; overflow-wrap: anywhere">{{
+            element.CurveResult?.Name || "-"
+          }}</mat-chip>
+        </mat-chip-list>
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="IsBasedOnCustomFixing">
+      <mat-header-cell *matHeaderCellDef>
+        IsBasedOnCustomFixing
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        <mat-icon *ngIf="element.IsBasedOnCustomFixing">done</mat-icon>
+        <mat-icon *ngIf="!element.IsBasedOnCustomFixing">clear</mat-icon>
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="IsBDT">
+      <mat-header-cell *matHeaderCellDef> IsBDT </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        <mat-icon *ngIf="element.IsBDT">done</mat-icon>
+        <mat-icon *ngIf="!element.IsBDT">clear</mat-icon>
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="Indexation">
+      <mat-header-cell *matHeaderCellDef> Indexation </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.Indexation }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="Operations">
+      <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+      <mat-cell *matCellDef="let element; let i = index">
+        <div class="desktop-operations">
+          <button
+            matTooltip="Update"
+            mat-icon-button
+            (click)="OpenDetails(element, i)"
+          >
+            <mat-icon>border_color</mat-icon>
+          </button>
+          <button matTooltip="Delete" mat-icon-button (click)="DeleteItem(i)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </mat-cell>
+    </ng-container>
+    <mat-header-row
+      *matHeaderRowDef="displayCols; sticky: true"
+    ></mat-header-row>
+
+    <mat-row
+      *matRowDef="let row; columns: displayCols"
+      class="hover-element-row"
+    >
+    </mat-row>
+  </mat-table>
+</div>
+
+<mat-action-row>
+  <button mat-raised-button color="primary" (click)="ok()">Ok</button>
+  <button mat-button color="primary" (click)="cancel()">Cancel</button>
+</mat-action-row>

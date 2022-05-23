@@ -180,10 +180,10 @@ export class HomeComponent implements OnInit {
     },
   ];
 
-  categoriesCount: number = 0;
-  tagsCount: number = 0;
-  versionsCount: number = 0;
-  documentsCount: number = 0;
+  categoriesCount = 0;
+  tagsCount = 0;
+  versionsCount = 0;
+  documentsCount = 0;
 
   errorMessage;
 

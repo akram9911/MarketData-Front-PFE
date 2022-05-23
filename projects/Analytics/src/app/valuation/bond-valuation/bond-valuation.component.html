@@ -1,0 +1,220 @@
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <div class="download-spinner" *ngIf="downloadLoading">
+    <mat-progress-spinner
+      mode="indeterminate"
+      color="primary"
+    ></mat-progress-spinner>
+    <b>Download in progress ...</b>
+  </div>
+  <mat-toolbar class="head-banner-controls">
+    <h3>{{ title }}</h3>
+    <span class="spacer"></span>
+    &nbsp;
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <div class="actions-banner">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Filter"
+      (click)="expanded = !expanded"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+    &nbsp;
+    <button mat-fab class="add-button" matTooltip="Export" (click)="Export()">
+      <mat-icon>cloud_download</mat-icon>
+    </button>
+  </div>
+
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <br />
+      <div class="row">
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>ISIN</mat-label>
+            <input matInput [(ngModel)]="searchCriteria.Isin" />
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Folders</mat-label>
+            <mat-select [(ngModel)]="searchCriteria.Folder" multiple>
+              <mat-option *ngFor="let f of folders" [value]="f.ShortName">{{
+                f.ShortName
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Valuation Date</mat-label>
+            <input
+              matInput
+              [matDatepicker]="ValuationDate"
+              (focus)="ValuationDate.open()"
+              placeholder="Valuation Date"
+              [(ngModel)]="searchCriteria.ValuationDate"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="ValuationDate"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #ValuationDate></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </div>
+      <button
+        mat-raised-button
+        color="primary"
+        class="float-right"
+        (click)="applySearchCriteria()"
+      >
+        Search
+      </button>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <div class="mat-elevation-z8 table-area">
+    <table
+      mat-table
+      [dataSource]="listData"
+      class="ptf_table_hover"
+      id="datatable"
+      matSort
+      multiTemplateDataRows
+    >
+      <div class="ptf-loading-shade" *ngIf="isLoadingResults">
+        <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+      </div>
+
+      <ng-container matColumnDef="Isin">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>ISIN</th>
+        <td mat-cell mat-cell *matCellDef="let element">
+          {{ element.Isin }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="ValuationDate">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Valuation Date
+        </th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.ValuationDate | date: "dd/MM/yyyy" }}
+        </td>
+      </ng-container>
+
+      <ng-container
+        [matColumnDef]="col"
+        *ngFor="
+          let col of [
+            'Accrued',
+            'Price',
+            'PricePercentBasis',
+            'PriceMAD',
+            'PricePercentBasisMAD'
+          ]
+        "
+      >
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          {{ col }}
+        </th>
+        <td mat-cell *matCellDef="let element">
+          <i>{{ element[col] | number:'0.8':'fr-FR' }}</i>
+        </td>
+      </ng-container>
+      <ng-container
+      [matColumnDef]="col"
+      *ngFor="let col of ['Quantity']"
+    >
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        {{ col }}
+      </th>
+      <td mat-cell *matCellDef="let element">{{ element[col] }}
+      </td>
+    </ng-container>
+      <ng-container
+        [matColumnDef]="col"
+        *ngFor="let col of ['CurveName', 'Folder', 'Desk']"
+      >
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          {{ col }}
+        </th>
+        <td mat-cell *matCellDef="let element">
+          <mat-chip-list>
+            <mat-chip> {{ element[col] }}</mat-chip>
+          </mat-chip-list>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="expandedDetail">
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [attr.colspan]="displayedColumns.length"
+          class="expanded-detail-cell"
+        >
+          <div
+            class="bondValuation-detail"
+            [@detailExpand]="
+              element == expandedBondValuation ? 'expanded' : 'collapsed'
+            "
+          >
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>K+ID</th>
+                  <th>Quantity</th>
+                  <th>Valuation</th>
+                  <th>MAD Valuation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of bondDealDetails?.DealValuations">
+                  <td>{{ item?.ExternalID }}</td>
+                  <td>{{ item?.Quantity }}</td>
+                  <td>{{ item?.Price }}</td>
+                  <td>{{ item?.PriceMAD }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+
+      <tr
+        mat-row
+        *matRowDef="let element; let row; columns: displayedColumns"
+        [class.example-expanded-row]="expandedBondValuation === element"
+        (click)="getBondDealValuations(element)"
+        class="hover-element-row"
+      ></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: ['expandedDetail']"
+        class="bondValuation-detail-row"
+      ></tr>
+    </table>
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h3>No records</h3>
+      </div>
+    </ng-container>
+    <mat-paginator
+      [length]="length"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="pageEvent = pagination($event)"
+      showFirstLastButtons
+    ></mat-paginator>
+  </div>
+</div>

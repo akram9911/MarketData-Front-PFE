@@ -17,10 +17,10 @@ import { MatTableDataSource } from "@angular/material/table";
   styleUrls: ["./users.component.scss"],
 })
 export class UsersComponent implements OnInit {
-  //Data Table Props
+  // Data Table Props
   listData: MatTableDataSource<User>;
-  isLoadingResults: boolean = true;
-  isEmptyResults: boolean = false;
+  isLoadingResults = true;
+  isEmptyResults = false;
   displayedColumns: string[] = [
     "Id",
     "UserName",
@@ -31,7 +31,7 @@ export class UsersComponent implements OnInit {
     "Operations",
   ];
 
-  expanded: boolean = false;
+  expanded = false;
 
   applicationTypesMap = ApplicationTypeMap;
 
@@ -71,7 +71,7 @@ export class UsersComponent implements OnInit {
   Addins(element: User) {
     const dialogRef = this.dialog.open(AddinsComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "70%",
       height: "80%",
@@ -102,7 +102,7 @@ export class UsersComponent implements OnInit {
   Edit(element: User) {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "70%",
       height: "80%",
@@ -118,7 +118,7 @@ export class UsersComponent implements OnInit {
   Delete(element: User) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "40%",
     });
@@ -145,7 +145,7 @@ export class UsersComponent implements OnInit {
   Claims(element: User) {
     const dialogRef = this.dialog.open(ClaimsManagementComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "70%",
       height: "80%",

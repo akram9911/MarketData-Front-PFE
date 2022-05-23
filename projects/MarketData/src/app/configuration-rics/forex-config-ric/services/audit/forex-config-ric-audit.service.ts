@@ -12,7 +12,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
 })
 export class ForexConfigRicAuditService extends ApiAuditService<ForexConfigRicAudit> {
 
-  constructor(protected http: HttpClient, protected env : EnvService) {
+  constructor(protected http: HttpClient, protected env: EnvService) {
     super(http, env);
     super.loadApiUrlDynamically("marketdata");
   }

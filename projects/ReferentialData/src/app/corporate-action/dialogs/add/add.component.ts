@@ -134,7 +134,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
           .GetAll()
           .pipe(takeUntil(this._destroyed$))
           .subscribe((res) => {
-            let swiftRules: RequiredFields = res.filter(
+            const swiftRules: RequiredFields = res.filter(
               (x) => x.SwiftCodeID == SwiftCode
             )[0];
             if (swiftRules) {
@@ -175,7 +175,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
           });
       });
   }
-  //TODO : add in common helpers
+  // TODO : add in common helpers
   getRequired(b: boolean) {
     return b ? [Validators.required, ServerValidation] : [ServerValidation];
   }

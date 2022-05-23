@@ -22,6 +22,7 @@ import { LabelConfig } from "../label-config/models/label-config.model";
 import { ActivatedRoute } from "@angular/router";
 import { Field } from "../export-dialog/export-dialog.component";
 import { MatSort } from "@angular/material/sort";
+import { LabelConfigService } from "../label-config/services/label-config.service";
 
 /**
  * This is the Generic CRUD Compoenents with the major lifecycle hooks implements accordignly to the needs of PSW.
@@ -35,7 +36,7 @@ export class PswCRUDComponent
   extends TerminateComponent
   implements OnInit, OnDestroy, AfterViewInit
 {
-  title: string = "";
+  title = "";
   /**
    * Mat Table DataSource
    */
@@ -43,15 +44,15 @@ export class PswCRUDComponent
   /**
    * Spinner running boolean flag
    */
-  isLoadingResults: boolean = true;
+  isLoadingResults = true;
   /**
    * Empty data boolean flag
    */
-  isEmptyResults: boolean = false;
+  isEmptyResults = false;
   /**
    * Spinner Export boolean flag
    */
-  downloadLoading: boolean = false;
+  downloadLoading = false;
   /**
    * Displayed columns in the MAT Table
    */
@@ -90,19 +91,18 @@ export class PswCRUDComponent
   /**
    * Search accordion expanded flag
    */
-  expanded: boolean = false;
+  expanded = false;
   /**
    * Graph accordion expanded flag
    */
-  graphExpanded: boolean = false;
+  graphExpanded = false;
   /**
    * Paged component flag for dialog callbacks condition to call wether getPagedList or getAll
    */
-  IsPagedComponent: boolean = true;
+  IsPagedComponent = true;
   /*
    * Labels for display & export
    */
-  labels: LabelConfig[] = [];
   auditLabels: string[] = [];
   /**
    * Dialog Default Callback
@@ -142,8 +142,7 @@ export class PswCRUDComponent
   ngOnInit() {
     this._ssService.setIsNavDisabled(false);
     this._titleService.setTitle(`CDG Capital - ${this.title}`);
-    this.labels = this.route.snapshot.data["labels"];
-    this.auditLabels = this.route.snapshot.data["auditLabels"];
+    this.auditLabels = this.route.snapshot.data.auditLabels;
   }
   /**
    * AfterViewInit Implementation
@@ -229,45 +228,13 @@ export class PswCRUDComponent
     return 1;
   }
 
-  groupLabels(baseModel: string, subModel: string = null) {
-    if (baseModel != "") {
-      const groups = this.labels
-        .filter(
-          (x) =>
-            x.BaseModel.Name == baseModel &&
-            x.BaseModel.Description === subModel
-        )
-        .reduce((groups, curr) => {
-          if (!groups[curr.Group]) {
-            groups[curr.Group] = {
-              Label: curr.Group,
-              Fields: [],
-            };
-          }
-          groups[curr.Group].Fields.push({
-            FieldName: curr.Name,
-            Label: curr.DisplayName,
-            IsChecked: curr.IsChecked,
-          } as Field);
-          return groups;
-        }, []);
-
-      return Object.keys(groups).map((group) => {
-        return {
-          Label: group,
-          Fields: groups[group].Fields,
-        };
-      });
-    }
-  }
-
   Dialog(
     data: any,
     dialog,
     result_callback,
     width = "40%",
     height = null,
-    disableClose = false
+    disableClose = true
   ) {
     const dialogRef = this._dialogService.open(dialog, {
       data,

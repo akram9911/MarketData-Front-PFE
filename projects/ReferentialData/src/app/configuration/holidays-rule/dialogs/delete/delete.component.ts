@@ -39,7 +39,7 @@ export class DeleteComponent implements OnInit {
   }
 
   delete() {
-    let obs = [];
+    const obs = [];
     this.holidayRule.Holidays.map((x) => {
       obs.push(this._holidayService.Delete(x.ID));
     });

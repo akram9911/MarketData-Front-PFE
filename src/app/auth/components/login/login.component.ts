@@ -4,6 +4,8 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { AccountService } from "projects/Security/src/app/users/services/account.service";
 import Swal from "sweetalert2";
 import { MatSnackBar } from "@angular/material/snack-bar";
+import { Store } from "@ngrx/store";
+import { LogIn } from "src/app/store/actions/auth.action";
 
 @Component({
   selector: "app-login",
@@ -13,16 +15,17 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 export class LoginComponent implements OnInit {
   username: string;
   password: string;
-  showSpinner: boolean = true;
-  AD: boolean = false;
-  isLoading: boolean = false;
+  showSpinner = true;
+  AD = false;
+  isLoading = false;
   error;
   constructor(
     private authenticationService: AuthenticationService,
     private accountService: AccountService,
     public dialogRef: MatDialogRef<LoginComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private notification: MatSnackBar
+    private notification: MatSnackBar,
+    private store: Store
   ) {}
 
   ngOnInit() {}
@@ -37,7 +40,8 @@ export class LoginComponent implements OnInit {
           this.authenticationService.accountInfo(res, this.AD).subscribe(
             (u) => {
               this.authenticationService.updateClaims(u.Id).subscribe(
-                (u) => {
+                (user) => {
+                  this.store.dispatch(new LogIn(user));
                   this.isLoading = false;
                   this.notification.open("Vous êtes bien connecté ! ", "Ok", {
                     duration: 5000,

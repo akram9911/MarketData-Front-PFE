@@ -4,7 +4,7 @@
     <mat-horizontal-stepper #stepper>
       <mat-step [stepControl]="_addForm['controls'].general" errorMessage="">
         <div formGroupName="general">
-          <ng-template matStepLabel>Général</ng-template>
+          <ng-template matStepLabel>General</ng-template>
 
           <div class="row">
             <div class="col-6">
@@ -35,7 +35,7 @@
             </div>
             <div class="col-6">
               <mat-form-field color="accent">
-                <mat-label>Type OST</mat-label>
+                <mat-label>Corp action type</mat-label>
                 <mat-select
                   formControlName="CorpActionTypeID"
                   [required]="
@@ -91,7 +91,7 @@
             </div>
             <div class="col-6">
               <mat-form-field color="accent">
-                <mat-label>Devise</mat-label>
+                <mat-label>Currency</mat-label>
                 <mat-select
                   formControlName="CurrencyID"
                   [required]="
@@ -119,7 +119,7 @@
           <div class="row">
             <div class="col-6">
               <mat-form-field color="accent">
-                <mat-label>Code Marché</mat-label>
+                <mat-label>Market code</mat-label>
                 <input
                   matInput
                   type="text"
@@ -143,7 +143,7 @@
             </div>
             <div class="col-6">
               <mat-form-field color="accent">
-                <mat-label>Centralisateur</mat-label>
+                <mat-label>Centralizing agent</mat-label>
                 <mat-select
                   formControlName="CentralizingAgentID"
                   [required]="
@@ -173,7 +173,7 @@
 
           <mat-action-row>
             <button mat-button matStepperNext color="primary" type="button">
-              Suivant
+              Next
             </button>
           </mat-action-row>
         </div>
@@ -186,7 +186,7 @@
           <div class="row">
             <div class="col-6">
               <mat-form-field color="accent">
-                <mat-label>Record Date</mat-label>
+                <mat-label>Record date</mat-label>
                 <input
                   matInput
                   [matDatepicker]="RecordDate"
@@ -216,7 +216,7 @@
             </div>
             <div class="col-6">
               <mat-form-field color="accent">
-                <mat-label>Ex Date</mat-label>
+                <mat-label>Ex date</mat-label>
                 <input
                   matInput
                   [matDatepicker]="ExDate"
@@ -245,12 +245,12 @@
           <div class="row">
             <div class="col-6">
               <mat-form-field color="accent">
-                <mat-label>Payment Date</mat-label>
+                <mat-label>Payment date</mat-label>
                 <input
                   matInput
                   [matDatepicker]="PaymentDate"
                   (focus)="PaymentDate.open()"
-                  placeholder="Ex Date"
+                  placeholder="Payment Date"
                   formControlName="PaymentDate"
                   [required]="
                     _datesGroup.get('PaymentDate').validator(emptyControl)
@@ -275,12 +275,12 @@
             </div>
             <div class="col-6">
               <mat-form-field color="accent">
-                <mat-label>Début Période Option</mat-label>
+                <mat-label>Option period start</mat-label>
                 <input
                   matInput
                   [matDatepicker]="OptionPeriodStart"
                   (focus)="OptionPeriodStart.open()"
-                  placeholder="Ex Date"
+                  placeholder="OptionPeriodStart"
                   formControlName="OptionPeriodStart"
                   [required]="
                     _datesGroup.get('OptionPeriodStart').validator(emptyControl)
@@ -310,12 +310,12 @@
           <div class="row">
             <div class="col-6">
               <mat-form-field color="accent">
-                <mat-label>Fin Période Option</mat-label>
+                <mat-label>Option period end</mat-label>
                 <input
                   matInput
                   [matDatepicker]="OptionPeriodEnd"
                   (focus)="OptionPeriodEnd.open()"
-                  placeholder="Ex Date"
+                  placeholder="Option Period End"
                   formControlName="OptionPeriodEnd"
                   [required]="
                     _datesGroup.get('OptionPeriodEnd').validator(emptyControl)
@@ -342,12 +342,12 @@
             </div>
             <div class="col-6">
               <mat-form-field color="accent">
-                <mat-label>Date Dernière Cotation</mat-label>
+                <mat-label>Last trading date</mat-label>
                 <input
                   matInput
                   [matDatepicker]="LastTradingDate"
                   (focus)="LastTradingDate.open()"
-                  placeholder="Ex Date"
+                  placeholder="Last Trading Date"
                   formControlName="LastTradingDate"
                   [required]="
                     _datesGroup.get('LastTradingDate').validator(emptyControl)
@@ -376,10 +376,10 @@
 
           <mat-action-row>
             <button mat-button matStepperPrevious type="button" color="warn">
-              Précédent
+              Previous
             </button>
             <button mat-button matStepperNext color="primary" type="button">
-              Suivant
+              Next
             </button>
           </mat-action-row>
         </div>
@@ -387,12 +387,12 @@
 
       <mat-step [stepControl]="_addForm['controls'].price" errorMessage="">
         <div formGroupName="price">
-          <ng-template matStepLabel>Prix/Ratio/Changement</ng-template>
+          <ng-template matStepLabel>Price/Ratio/Change</ng-template>
 
           <div class="row">
             <div class="col-6">
               <mat-form-field color="primary">
-                <mat-label>Prix</mat-label>
+                <mat-label>Price</mat-label>
                 <input
                   matInput
                   type="number"
@@ -460,7 +460,7 @@
             </div>
             <div class="col-6">
               <mat-form-field color="primary">
-                <mat-label>Nouveau ISIN</mat-label>
+                <mat-label>New ISIN</mat-label>
                 <input
                   matInput
                   type="text"
@@ -482,7 +482,7 @@
           <div class="row">
             <div class="col-6">
               <mat-form-field color="primary">
-                <mat-label>Ancien Nom</mat-label>
+                <mat-label>Old name</mat-label>
                 <input
                   matInput
                   type="text"
@@ -502,7 +502,7 @@
             </div>
             <div class="col-6">
               <mat-form-field color="primary">
-                <mat-label>Nouveau Nom</mat-label>
+                <mat-label>New name</mat-label>
                 <input
                   matInput
                   type="text"
@@ -524,17 +524,17 @@
 
           <mat-action-row>
             <button mat-button matStepperPrevious type="button" color="warn">
-              Précédent
+              Previous
             </button>
             <button mat-button matStepperNext color="primary" type="button">
-              Suivant
+              Next
             </button>
           </mat-action-row>
         </div>
       </mat-step>
 
       <mat-step>
-        <ng-template matStepLabel>Récap</ng-template>
+        <ng-template matStepLabel>Summary</ng-template>
         <div class="alert alert-danger" *ngIf="errors != null">
           <div *ngFor="let err of flattenErrors(errors)" class="text-muted">
             - {{ err }}
@@ -556,7 +556,7 @@
               }}
             </li>
             <li class="list-group-item">
-              Devise :
+              Currency :
               {{
                 getLabelFromArray(
                   _generalGroup.controls["CurrencyID"].value,
@@ -574,7 +574,7 @@
             [type]="submit"
             [disabled]="!_addForm.valid"
           >
-            <mat-icon>add</mat-icon> Ajouter
+            <mat-icon>add</mat-icon> Save
           </button>
         </mat-action-row>
       </mat-step>

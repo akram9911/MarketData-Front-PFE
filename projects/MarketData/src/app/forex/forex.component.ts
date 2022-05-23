@@ -37,6 +37,7 @@ import {
   SPOT_INTRADAY_COLUMNS,
 } from "./columns";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-forex",
@@ -48,7 +49,7 @@ export class ForexComponent extends PswCRUDComponent {
   rics: Forex[] = [];
   internalForexType = InternalForexType;
 
-  //search
+  // search
   criteria: CurveSearchCriteria;
 
   snapTimeValues = SNAP_TIME_VALUES;
@@ -60,7 +61,7 @@ export class ForexComponent extends PswCRUDComponent {
   searchRicControl = new FormControl("");
   filteredRics;
 
-  //Apex props
+  // Apex props
   @ViewChild("chart", { static: false }) chart: ChartComponent;
   public chartOptions: Partial<ApexChartOptions>;
 
@@ -99,7 +100,7 @@ export class ForexComponent extends PswCRUDComponent {
   initSearchForm(): void {
     this.searchForm = this.fb.group({
       ChainRic: [],
-      InstrumentTemplate: ["IntraDay"],
+      InstrumentTemplate: [this.selectedForex === this.internalForexType.BAMFixing ? 'EndOfDay' : "IntraDay"],
       DssSnapTime: [],
       TradeDate: [],
       SnapTime: [],
@@ -110,7 +111,7 @@ export class ForexComponent extends PswCRUDComponent {
     });
   }
 
-  //Autocomplete filtering method
+  // Autocomplete filtering method
   private _filterRics(value: string): Forex[] {
     if (typeof value == "string") {
       const filterValue = value.toLowerCase();
@@ -128,13 +129,13 @@ export class ForexComponent extends PswCRUDComponent {
     this.searchRicControl.patchValue("");
   }
 
-  //display function for autocomplete label
+  // display function for autocomplete label
   displayFn(e: Forex): string | undefined {
     return e.Description;
   }
 
   fillLists() {
-    //depth issues
+    // depth issues
     this._forexService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
@@ -144,11 +145,12 @@ export class ForexComponent extends PswCRUDComponent {
           this.rics = res.filter(
             (x) => x.Type == InternalForexTypeMap.get(this.selectedForex)
           );
+
           if (this.selectedForex == InternalForexType.Forward) {
             this.groupByCurrency();
             this.rics = this.rics.filter((x) => x.IsActive);
           }
-          //this.criteria.ChainRic = [this.rics[0].Ric];
+          // this.criteria.ChainRic = [this.rics[0].Ric];
 
           this.filteredRics = this.searchRicControl.valueChanges.pipe(
             startWith(""),
@@ -216,7 +218,7 @@ export class ForexComponent extends PswCRUDComponent {
   generateChartData(): void {
     this.isLoadingResults = true;
     this.chartOptions.series = [];
-    //[[Timestamp], [O, H, L, C]]
+    // [[Timestamp], [O, H, L, C]]
     this.criteria.pageSize = 9999;
     this._rateService
       .GetFixingsCurves(this.criteria)
@@ -312,14 +314,14 @@ export class ForexComponent extends PswCRUDComponent {
       tooltip: {
         shared: true,
         custom: [
-          function ({ seriesIndex, dataPointIndex, w }) {
+          function({ seriesIndex, dataPointIndex, w }) {
             return w.globals.series[seriesIndex][dataPointIndex];
           },
-          function ({ seriesIndex, dataPointIndex, w }) {
-            var o = w.globals.seriesCandleO[seriesIndex][dataPointIndex];
-            var h = w.globals.seriesCandleH[seriesIndex][dataPointIndex];
-            var l = w.globals.seriesCandleL[seriesIndex][dataPointIndex];
-            var c = w.globals.seriesCandleC[seriesIndex][dataPointIndex];
+          function({ seriesIndex, dataPointIndex, w }) {
+            const o = w.globals.seriesCandleO[seriesIndex][dataPointIndex];
+            const h = w.globals.seriesCandleH[seriesIndex][dataPointIndex];
+            const l = w.globals.seriesCandleL[seriesIndex][dataPointIndex];
+            const c = w.globals.seriesCandleC[seriesIndex][dataPointIndex];
             return "";
           },
         ],
@@ -328,7 +330,7 @@ export class ForexComponent extends PswCRUDComponent {
   }
 
   transformCriteria(): CurveSearchCriteria {
-    let formValue = { ...this.searchForm.value };
+    const formValue = { ...this.searchForm.value };
     formValue.ChainRic = Array.isArray(this.searchRicControl.value.Ric)
       ? this.searchRicControl.value.Ric
       : [this.searchRicControl.value.Ric];
@@ -379,7 +381,7 @@ export class ForexComponent extends PswCRUDComponent {
         CurrencyDest: groups[group].CurrencyDest,
       };
     });
-    //TODO : Init the search Form with first rics Group Label
+    // TODO : Init the search Form with first rics Group Label
   }
 
   Export() {
@@ -387,11 +389,12 @@ export class ForexComponent extends PswCRUDComponent {
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.criteria.InstrumentTemplate == "IntraDay"
-        ? this.groupLabels("IntraDay", "Forex")
-        : this.groupLabels("EndOfDay", "Forex");
+        ? [{Label : 'IntraDay', SubModel : "Forex" }]
+        : [{Label : 'EndOfDay', SubModel : "Forex" }]
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: `Export ${InternalForexTypeMap.get(this.selectedForex)}`,
+        project : CONSTS.MARKET_PROJECT_NAME,
         FieldGroups: [
           {
             Label: InternalForexTypeMap.get(this.selectedForex),
@@ -431,7 +434,7 @@ export class ForexComponent extends PswCRUDComponent {
   Details(element: IntraDay | EndOfDay) {
     super.Dialog(
       {
-        element: element,
+        element,
         instrumentTemplate: this.criteria.InstrumentTemplate,
         selectedForex: this.selectedForex,
       },

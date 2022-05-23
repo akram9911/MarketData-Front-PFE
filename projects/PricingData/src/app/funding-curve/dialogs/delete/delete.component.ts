@@ -52,7 +52,7 @@ export class DeleteComponent implements OnInit {
   }
 
   Delete() {
-    //Call to the service
+    // Call to the service
   }
 
   onNoClick(): void {

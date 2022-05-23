@@ -73,7 +73,7 @@ export class AddComponent implements OnInit {
     if (this.addForm.valid) {
       this.envService.Add(this.addForm.value).subscribe(
         (res) => {
-          let obs: Observable<any>[] = [];
+          const obs: Observable<any>[] = [];
           this.addForm.value.Endpoints.forEach((element) => {
             obs.push(
               this.platformService.Add({

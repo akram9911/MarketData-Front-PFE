@@ -31,6 +31,6 @@ export class EquityPnlCriteria {
   User: string;
   Cpty: string;
 
-  StartDate : Date;
-  EndDate : Date;
+  StartDate: Date;
+  EndDate: Date;
 }

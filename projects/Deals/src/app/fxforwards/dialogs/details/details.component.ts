@@ -22,7 +22,7 @@ export class DetailsComponent implements OnInit {
         this.selectedForward = res;
       },
       (err) => {
-        //TODO
+        // TODO
       }
     );
   }

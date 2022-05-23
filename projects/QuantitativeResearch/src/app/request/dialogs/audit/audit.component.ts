@@ -22,7 +22,7 @@ export class AuditComponent implements OnInit {
   dataSource: MatTableDataSource<RequestAudit>;
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
-  show: boolean = false;
+  show = false;
   claims: SecurityClaim[] = [];
   claimsData: SecurityClaimData = null;
 

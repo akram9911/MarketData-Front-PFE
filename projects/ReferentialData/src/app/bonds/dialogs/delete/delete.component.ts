@@ -21,7 +21,7 @@ import {
 })
 export class DeleteComponent implements OnInit {
   errors;
-  deleteAttached: boolean = false;
+  deleteAttached = false;
 
   bondOptions: BondEuropeanOption[] = [];
   cashflows: BondCashFlows[] = [];
@@ -66,7 +66,7 @@ export class DeleteComponent implements OnInit {
 
   delete() {
     if (this.deleteAttached) {
-      let obs: Observable<any>[] = [];
+      const obs: Observable<any>[] = [];
       this.cashflows.map((x) => {
         obs.push(this._cashflowService.Delete(x.ID));
       });
@@ -79,7 +79,7 @@ export class DeleteComponent implements OnInit {
         obs.push(this._bondOptionservice.Delete(x.ID));
       });
 
-      obs.push(of(1)); //cheating tip, see add dialog (Validate)
+      obs.push(of(1)); // cheating tip, see add dialog (Validate)
 
       forkJoin(obs).subscribe(
         (res) => {

@@ -56,7 +56,7 @@ export class FundingCurveComponent extends PswCRUDComponent {
 
   searchCriteria: FundingCurveSearchCriteria;
 
-  advancedSearch: boolean = false;
+  advancedSearch = false;
 
   public chartOptions: Partial<ApexChartOptions>;
 
@@ -84,14 +84,10 @@ export class FundingCurveComponent extends PswCRUDComponent {
     this.searchCriteria = new FundingCurveSearchCriteria();
     this.expanded = true;
     this.SEARCH_CONTRAINT = () => {
-      if (this.advancedSearch) {
-        return (
-          this.searchCriteria.tradeDateEnd != null ||
-          this.searchCriteria.tradeDateStart != null
-        );
-      } else {
-        return this.searchCriteria.tradeDateStart != null;
-      }
+      return (
+        this.searchCriteria.tradeDateEnd != null ||
+        this.searchCriteria.tradeDateStart != null
+      );
     };
   }
 
@@ -124,7 +120,7 @@ export class FundingCurveComponent extends PswCRUDComponent {
     ];
     this._fundingCurveService = this.factory.Get(this.currency);
     this._fundingCurveAuditService = this.auditFactory.Get(this.currency);
-    if (this.currency == Currency.MAD)
+    if (this.currency == Currency.MAD) {
       this.displayedColumns = this.columns = [
         "Rate",
         "TradeDate",
@@ -132,6 +128,7 @@ export class FundingCurveComponent extends PswCRUDComponent {
         "CreatedOn",
         "Operations",
       ];
+    }
   }
 
   initChartOptions(): void {
@@ -156,7 +153,7 @@ export class FundingCurveComponent extends PswCRUDComponent {
       yaxis: {
         labels: {
           show: true,
-          formatter: function (value: number) {
+          formatter(value: number) {
             return value.toFixed(2);
           },
         },
@@ -201,7 +198,7 @@ export class FundingCurveComponent extends PswCRUDComponent {
 
   getPagedList(event?: PageEvent) {
     this.isLoadingResults = true;
-    if (event != null) this.pageSize = event.pageSize;
+    if (event != null) { this.pageSize = event.pageSize; }
     this._fundingCurveService
       .GetPagedList(this.pageIndex(), this.pageSize)
       .subscribe(
@@ -229,7 +226,7 @@ export class FundingCurveComponent extends PswCRUDComponent {
   }
 
   populateChartSeries(start: Date = null, end: Date = null): void {
-    let criteria = new FundingCurveSearchCriteria();
+    const criteria = new FundingCurveSearchCriteria();
     criteria.pageNo = 1;
     criteria.pageSize = 999999;
     criteria.tradeDateStart = start;
@@ -317,11 +314,12 @@ export class FundingCurveComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export FundingCurve",
+        project : CONSTS.PRICING_PROJECT_NAME,
         FieldGroups: [
           {
             Label: "Funding Curve",
             GroupName: "Fields",
-            SubGroups: this.groupLabels("FundingCurveUSD"),
+            SubGroups: [{Label: 'FundingCurveUSD'}],
           },
         ],
       },
@@ -331,7 +329,7 @@ export class FundingCurveComponent extends PswCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = this.transformFieldsResult(result[0].Fields);
+        const model = this.transformFieldsResult(result[0].Fields);
         this._curveService
           .Download(model, "FundingCurve.xlsx")
           .subscribe((res) => {
@@ -355,11 +353,11 @@ export class FundingCurveComponent extends PswCRUDComponent {
     };
   }
 
-  //CRUD Dialog injections
+  // CRUD Dialog injections
   Details(element: any) {
     super.Dialog(
       {
-        element: element,
+        element,
         currency: this.currency,
         columns: this.displayedColumns,
       },
@@ -374,8 +372,8 @@ export class FundingCurveComponent extends PswCRUDComponent {
   Audit(element: any) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 4),
+        project : CONSTS.PRICING_PROJECT_NAME,
+        entity : 'FundingCurveEURAudit',
         service: this._fundingCurveAuditService,
         id: element.ID,
         title: "FundingCurve",
@@ -387,7 +385,7 @@ export class FundingCurveComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "80%"
@@ -414,7 +412,7 @@ export class FundingCurveComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -434,7 +432,7 @@ export class FundingCurveComponent extends PswCRUDComponent {
           this.getPagedList(null);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -454,7 +452,7 @@ export class FundingCurveComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"

@@ -112,40 +112,16 @@
             <a
               [routerLink]="[
                 '',
-                { outlets: { primary: 'pricing-data/fx-forward' } }
+                { outlets: { primary: 'pricing-data/bam-curve' } }
               ]"
             >
-              Fx Forward
+              BAM Curve
             </a>
           </mat-card-title>
           <mat-card-subtitle>
             {{ fxForwardTradedate | date: "dd/MM/yyyy" }}
           </mat-card-subtitle>
-          <span class="spacer"></span>
-          <mat-select
-            [(ngModel)]="currencyCombo"
-            name="currencyCombo"
-            (ngModelChange)="populateFxForwardData()"
-          >
-            <mat-option *ngFor="let combo of COMBOS" [value]="combo">
-              <div
-                class="currency-flag currency-flag-{{
-                  currenciesMap.get(combo.CC1) | lowercase
-                }}"
-              ></div>
-              <div
-                class="currency-flag currency-flag-{{
-                  currenciesMap.get(combo.CC2) | lowercase
-                }} second-curr"
-              ></div>
-              &nbsp;
-              <span class="combo-text"
-                >{{ currenciesMap.get(combo.CC1) }}/{{
-                  currenciesMap.get(combo.CC2)
-                }}</span
-              >
-            </mat-option>
-          </mat-select>
+
         </mat-card-header>
 
         <mat-card-content>
@@ -165,16 +141,16 @@
           </div>
 
           <div class="row">
-            <div class="col" *ngIf="FxForwardChartOptions != null">
+            <div class="col" *ngIf="BamCurveChartOptions != null">
               <apx-chart
-                *ngIf="FxForwardChartOptions.series.length > 0"
-                [series]="FxForwardChartOptions.series"
-                [chart]="FxForwardChartOptions.chart"
-                [xaxis]="FxForwardChartOptions.xaxis"
-                [title]="FxForwardChartOptions.title"
-                [yaxis]="FxForwardChartOptions.yaxis"
-                [stroke]="FxForwardChartOptions.stroke"
-                [dataLabels]="FxForwardChartOptions.dataLabels"
+                *ngIf="BamCurveChartOptions.series.length > 0"
+                [series]="BamCurveChartOptions.series"
+                [chart]="BamCurveChartOptions.chart"
+                [xaxis]="BamCurveChartOptions.xaxis"
+                [title]="BamCurveChartOptions.title"
+                [yaxis]="BamCurveChartOptions.yaxis"
+                [stroke]="BamCurveChartOptions.stroke"
+                [dataLabels]="BamCurveChartOptions.dataLabels"
                 [tooltip]="FundingCurveChartOptions.tooltip"
               ></apx-chart>
             </div>

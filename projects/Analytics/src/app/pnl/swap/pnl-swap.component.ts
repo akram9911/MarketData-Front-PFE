@@ -65,9 +65,9 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
     private _folderService: FolderService,
     private _counterPartyService: CounterPartyService,
     private _userService: UserService,
-    private dialog : MatDialog
+    private dialog: MatDialog
   ) {
-    //call for terminate super coonstructor
+    // call for terminate super coonstructor
     super();
     this.sss.setIsNavDisabled(false);
     this.title.setTitle("CDG Capital - PnL");
@@ -81,7 +81,7 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
     this.fillSearchLists();
   }
 
-  initSensiChart(seriesTitle : string) : ApexChartOptions {
+  initSensiChart(seriesTitle: string): ApexChartOptions {
     return {
       title: {
         text: seriesTitle,
@@ -120,12 +120,12 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
       xaxis: {},
       yaxis: {
         labels: {
-          formatter: function (value) {
+          formatter(value) {
             return value.toFixed(2);
           },
         },
       },
-    } as ApexChartOptions
+    } as ApexChartOptions;
   }
 
   fillSearchLists() {
@@ -169,7 +169,7 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
       });
   }
 
-  //AutoComplete Related methods
+  // AutoComplete Related methods
 
   private _filterFolder(value: string): Folder[] {
     const filterValue = value.toLowerCase();
@@ -204,7 +204,7 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
 
   getPnlSwap(): void {
     this.isLoading = true;
-    this.results = []
+    this.results = [];
     this.swapPnlService.GetSwapPnl(this.criteria).subscribe(
       (res) => {
         Object.keys(res.PnlStates).map((key) => {
@@ -217,7 +217,7 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
             }
           );
         });
-        this.expanded = false
+        this.expanded = false;
         this.isLoading = false;
       },
       (err) => {
@@ -228,18 +228,18 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
   }
 
 
-  pnlSearchTotal() : number {
-    return this.results.reduce((partial_sum, item) => partial_sum + item.pnl.Pnl,0);
+  pnlSearchTotal(): number {
+    return this.results.reduce((partial_sum, item) => partial_sum + item.pnl.Pnl, 0);
   }
 
 
-  OpenPnlExplain(pnl) : void{
+  OpenPnlExplain(pnl): void{
     this.dialog.open(PnlExplainComponent, {
       data : pnl,
       width : "70%",
       height: "90%",
       maxHeight: '100vh',
 
-    })
+    });
   }
 }

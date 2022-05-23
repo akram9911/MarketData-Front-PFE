@@ -205,7 +205,7 @@ export class SwapsComponent extends PswCRUDComponent {
 
   applySearchCriteria(event?: PageEvent) {
     super.applySearchCriteria(event);
-    let criteria = { ...this.searchCriteria };
+    const criteria = { ...this.searchCriteria };
     criteria.PageNumber = this.pageIndex();
     criteria.PageSize = this.pageSize;
     criteria.TradeDateStart = SHORTDATE(criteria.TradeDateStart);
@@ -263,7 +263,7 @@ export class SwapsComponent extends PswCRUDComponent {
   Details(element: SwapDeal) {
     super.Dialog(
       {
-        element: element,
+        element,
       },
       DetailsComponent,
       (result) => {},
@@ -276,21 +276,22 @@ export class SwapsComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Swap Deals",
+        project: "deals",
         FieldGroups: [
           {
             Label: "Swap Deals",
             GroupName: "SwapDealFieldsNameList",
-            SubGroups: this.groupLabels("SwapDeal"),
+            SubGroups: [{ Label: "SwapDeal" }],
           },
           {
             Label: "Swap Legs",
             GroupName: "SwapLegFieldsNameList",
-            SubGroups: this.groupLabels("SwapLeg"),
+            SubGroups: [{ Label: "SwapLeg" }],
           },
           {
             Label: "Swap Schedule",
             GroupName: "SwapScheduleFieldsNameList",
-            SubGroups: this.groupLabels("SwapSchedule"),
+            SubGroups: [{ Label: "SwapSchedule" }],
           },
         ],
       },
@@ -301,7 +302,7 @@ export class SwapsComponent extends PswCRUDComponent {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
-        let model = Object.assign({}, this.transformCriteria(), ...result);
+        const model = Object.assign({}, this.transformCriteria(), ...result);
         this.downloadLoading = true;
         this._swapDealService.Download(model, "Swaps.xlsx").subscribe(
           (response) => {
@@ -371,7 +372,7 @@ export class SwapsComponent extends PswCRUDComponent {
   Edit(element: SwapDeal) {
     super.Dialog(
       {
-        element: element,
+        element,
       },
       EditComponent,
       (result) => {
@@ -380,11 +381,11 @@ export class SwapsComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "80%",
-      "90%",
+      "90%"
     );
   }
 

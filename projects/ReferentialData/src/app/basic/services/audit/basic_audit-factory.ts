@@ -33,7 +33,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
   providedIn: "root",
 })
 export class BasicAuditServiceFactory {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe , protected env : EnvService) {}
+  constructor(protected http: HttpClient, protected datePipe: DatePipe , protected env: EnvService) {}
 
   Get(t: BasicTypes) {
     switch (t) {

@@ -22,7 +22,7 @@ import { ActivatedRoute } from "@angular/router";
   styleUrls: ["./qr-type.component.scss"],
 })
 export class QuantitativeResearchTypeComponent extends PswCRUDComponent {
-  IssuperAdmin: boolean = false;
+  IssuperAdmin = false;
 
   constructor(
     private _qrTypeService: QuantitativeResearchTypeService,
@@ -82,7 +82,7 @@ export class QuantitativeResearchTypeComponent extends PswCRUDComponent {
   Edit(element: QuantitativeResearchType) {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
-        element: element,
+        element,
         columns: this.displayedColumns,
       },
       autoFocus: false,
@@ -101,7 +101,7 @@ export class QuantitativeResearchTypeComponent extends PswCRUDComponent {
   Delete(element: QuantitativeResearchType) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element,
+        element,
       },
       autoFocus: false,
       width: "40%",

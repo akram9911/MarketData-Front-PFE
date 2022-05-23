@@ -42,7 +42,7 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
   results: any = [];
   positions: any = [];
 
-  //search props
+  // search props
   currencies: Currency[] = [];
   dealtypes: DealType[] = [];
   dealstatus: DealStatus[] = [];
@@ -59,7 +59,8 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
   searchCounterpartyControl = new FormControl("");
   filteredCounterparties: Observable<CounterParty[]>;
 
-  equities : Map<string, Equity>;
+  equities: Map<string, Equity>;
+  noDataError = false
 
   constructor(
     private pnlEquityService: PnlEquityService,
@@ -175,13 +176,15 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
   getPnlEquity(): void {
     this.isLoading = true;
     this.results = [];
-    this.positions = []
+    this.positions = [];
     this.equities.clear();
-    this.errors = null
+    this.errors = null;
     this.pnlEquityService.GetEquityPnl(this.criteria).subscribe(
       (res) => {
-        //Getting Equity deals details
-        Object.keys(res.PnlStates).map((key) => {
+        const keys = Object.keys(res.PnlStates)
+        if(keys.length > 0 ){
+          // Getting Equity deals details
+        keys.map((key) => {
           this.equityService.GetById(+key).subscribe(
             (equity) => {
               this.results.push({ pnl: res.PnlStates[key], equity });
@@ -191,32 +194,36 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
             }
           );
         });
-        //getting isin details from RefData Api using isin
+        // getting isin details from RefData Api using isin
         this.getEquityFromRefData(res.Position);
+        }else{
+          this.noDataError = true
+          this.isLoading = false
+        }
       },
       (err) => {
         this.results = [];
-        this.positions = []
+        this.positions = [];
         this.errors = err;
         this.isLoading = false;
       }
     );
   }
 
-  getEquityFromRefData( position ) : void {
+  getEquityFromRefData( position ): void {
     Object.keys(position).map((isin) => {
       const equityRefCriteria = new EquitySearchCriteria();
       equityRefCriteria.Equity.Isin = isin;
       this.equityRefService.Search(equityRefCriteria, 1, 1).subscribe(
         (equity) => {
-          //check if ref data has any equity with the same isin
+          // check if ref data has any equity with the same isin
           if (equity.body.length == 1) {
             this.positions.push({
               equity: equity.body[0],
               position: position[isin],
               isin,
             });
-            this.equities.set(isin, equity.body[0])
+            this.equities.set(isin, equity.body[0]);
           } else {
             this.positions.push({
               equity: null,
@@ -241,11 +248,11 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
     });
   }
 
-  getEquityDetails(isin) : Equity {
+  getEquityDetails(isin): Equity {
     return this.equities.get(isin);
   }
 
   pnlSearchTotal(): number {
-    return this.results.reduce((partial_sum, item) => partial_sum + item.pnl.Pnl,0);
+    return this.results.reduce((partial_sum, item) => partial_sum + item.pnl.Pnl, 0);
   }
 }

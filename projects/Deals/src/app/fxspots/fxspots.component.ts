@@ -226,7 +226,7 @@ export class FxspotsComponent extends PswCRUDComponent {
 
   applySearchCriteria(event?: PageEvent) {
     super.applySearchCriteria(event);
-    let criteria = { ...this.searchCriteria };
+    const criteria = { ...this.searchCriteria };
     criteria.PageNumber = this.pageIndex();
     criteria.PageSize = this.pageSize;
     criteria.TradeDateStart = SHORTDATE(criteria.TradeDateStart);
@@ -284,7 +284,7 @@ export class FxspotsComponent extends PswCRUDComponent {
   Details(element: FxSpot) {
     super.Dialog(
       {
-        element: element,
+        element,
       },
       DetailsComponent,
       (result) => {},
@@ -297,11 +297,12 @@ export class FxspotsComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export FxSopt Deals",
+        project : "deals",
         FieldGroups: [
           {
             Label: "FxSopt Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            SubGroups: this.groupLabels("FXSpot"),
+            SubGroups: [{Label : "FXSpot"}],
           },
         ],
       },
@@ -311,7 +312,7 @@ export class FxspotsComponent extends PswCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.transformCriteria(), ...result);
+        const model = Object.assign({}, this.transformCriteria(), ...result);
         this._fxSpotService.Download(model, "FxSpots.xlsx").subscribe(
           (response) => {
             this.downloadLoading = false;
@@ -395,7 +396,7 @@ export class FxspotsComponent extends PswCRUDComponent {
   Edit(element: FxSpot) {
     super.Dialog(
       {
-        element: element,
+        element,
       },
       EditComponent,
       (result) => {
@@ -404,7 +405,7 @@ export class FxspotsComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "70%",

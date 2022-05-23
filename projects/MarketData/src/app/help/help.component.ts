@@ -9,5 +9,5 @@ export class HelpComponent {
   constructor() {}
 
   faqs: FAQ[] = [];
-  title: string = "Market Data";
+  title = "Market Data";
 }

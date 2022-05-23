@@ -14,7 +14,7 @@ import {
   styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-  //the new model to be added
+  // the new model to be added
   t: Tenor = new Tenor();
 
   tenorUnits = TenorUnit;

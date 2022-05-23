@@ -42,7 +42,7 @@ export class UserService extends ApiService<User> {
     return super.delete(Routes.api_user_prefix + id);
   }
 
-  //Addins operations
+  // Addins operations
 
   public AffectAddin(
     userId: number,

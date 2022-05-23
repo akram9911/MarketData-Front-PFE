@@ -109,7 +109,7 @@
             (focus)="TradeDate.open()"
             placeholder="Trade Date"
             name="TradeDate"
-            (dateChange)="updateDates($event)"
+            [(ngModel)]="searchCriteria.tradeDateStart"
           />
           <mat-datepicker-toggle
             matSuffix
@@ -260,7 +260,7 @@
           >
             <mat-menu #opmenu="matMenu">
               <button
-                matTooltip="Détails"
+                matTooltip="Details"
                 (click)="Details(element)"
                 mat-menu-item
               >
@@ -268,7 +268,7 @@
                 Details
               </button>
               <button
-                matTooltip="Auditer"
+                matTooltip="Audit"
                 mat-menu-item
                 (click)="Audit(element)"
               >
@@ -276,7 +276,7 @@
                 Audit
               </button>
               <button
-                matTooltip="Modifier"
+                matTooltip="Update"
                 mat-menu-item
                 (click)="Edit(element)"
               >
@@ -284,7 +284,7 @@
                 Edit
               </button>
               <button
-                matTooltip="Supprimer"
+                matTooltip="Delete"
                 mat-menu-item
                 (click)="Delete(element)"
               >
@@ -295,7 +295,7 @@
             <mat-icon>more_vert</mat-icon>
           </button>
           <button
-            matTooltip="Détails"
+            matTooltip="Details"
             (click)="Details(element)"
             mat-icon-button
             class="not-responsive"
@@ -303,7 +303,7 @@
             <mat-icon>dehaze</mat-icon>
           </button>
           <button
-            matTooltip="Auditer"
+            matTooltip="Audit"
             mat-icon-button
             (click)="Audit(element)"
             class="not-responsive"
@@ -311,7 +311,7 @@
             <mat-icon>history</mat-icon>
           </button>
           <button
-            matTooltip="Modifier"
+            matTooltip="Update"
             mat-icon-button
             (click)="Edit(element)"
             class="not-responsive"
@@ -319,7 +319,7 @@
             <mat-icon>border_color</mat-icon>
           </button>
           <button
-            matTooltip="Supprimer"
+            matTooltip="Delete"
             mat-icon-button
             (click)="Delete(element)"
             class="not-responsive"

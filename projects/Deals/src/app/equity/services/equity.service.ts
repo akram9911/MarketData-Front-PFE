@@ -40,7 +40,7 @@ export class EquityService extends ApiService<Equity> {
     return super.get(Routes.api_equity_prefix + id + "/2");
   }
 
-  public Search(criteria: equityCriteria): Observable<HttpResponse<Equity[]>> {
+  public Search(criteria: any): Observable<HttpResponse<Equity[]>> {
     return super.postPagedList(
       Routes.api_equity_prefix + Routes.api_search_suffix,
       criteria

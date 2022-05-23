@@ -13,35 +13,35 @@ import { ZeroCouponService } from "../../services/zero-coupon.service";
 })
 export class AddComponent implements OnInit {
   errors;
-  addForm : FormGroup;
+  addForm: FormGroup;
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: ZeroCoupon,
     private zcService: ZeroCouponService,
-    private fb : FormBuilder
+    private fb: FormBuilder
   ) {}
 
   ngOnInit(): void {
     this.initForm();
   }
 
-  initForm() : void {
+  initForm(): void {
     this.addForm = this.fb.group({
       MaturityDate : [ , [Validators.required, ServerValidation]],
-      TradeDate : [,[Validators.required, ServerValidation]],
+      TradeDate : [, [Validators.required, ServerValidation]],
       Rate : [0 , [Validators.required, ServerValidation]]
-    })
+    });
   }
 
-  submit() : void {
-    if(this.addForm.valid){
+  submit(): void {
+    if (this.addForm.valid){
       this.zcService.Add(this.addForm.value).subscribe(res => {
         this.dialogRef.close({
           status : DialogResponseStatus.Success
-        } as DialogResponse)
+        } as DialogResponse);
       }, err => {
-        this.errors = err
-      })
+        this.errors = err;
+      });
     }
   }
 

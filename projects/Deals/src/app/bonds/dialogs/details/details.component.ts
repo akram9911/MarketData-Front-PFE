@@ -35,7 +35,7 @@ export class DetailsComponent implements OnInit {
           this.selectedBond = res;
         },
         (err) => {
-          //TODO
+          // TODO
         }
       );
     }

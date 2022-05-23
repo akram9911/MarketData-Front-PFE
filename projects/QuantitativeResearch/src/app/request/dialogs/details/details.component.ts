@@ -20,13 +20,13 @@ import { Attachment } from "../../../attachment/models/attachment.model";
 export class DetailsComponent implements OnInit {
   requestStatusMap = RequestStatusMap;
   demande: Request;
-  show: boolean = false;
-  hasPj: boolean = false;
+  show = false;
+  hasPj = false;
   Responses: Response[] = [];
   Attachments: any;
-  size: number = 0;
-  showResponse: boolean = false;
-  showAttachment: boolean = false;
+  size = 0;
+  showResponse = false;
+  showAttachment = false;
   panelOpenState = false;
 
   constructor(

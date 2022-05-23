@@ -9,7 +9,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
   styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-  //the new model to be added
+  // the new model to be added
   u: User = null;
   roleList = [];
   SelectedRole: string;
@@ -32,7 +32,7 @@ export class AddComponent implements OnInit {
   }
 
   submit() {
-    //this.u.Role = Role[this.SelectedRole];
+    // this.u.Role = Role[this.SelectedRole];
     this.u.ApplicationType = 2;
     this.u.IsActif = false;
     this._uService.Add(this.u).subscribe(

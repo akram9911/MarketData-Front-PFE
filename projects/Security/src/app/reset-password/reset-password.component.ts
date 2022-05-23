@@ -14,9 +14,10 @@ import Swal from "sweetalert2";
 export const passwordMatchValidator: ValidatorFn = (
   formGroup: FormGroup
 ): ValidationErrors | null => {
-  if (formGroup.get("password").value === formGroup.get("password2").value)
+  if (formGroup.get("password").value === formGroup.get("password2").value) {
     return null;
-  else return { passwordMismatch: true };
+  }
+  else { return { passwordMismatch: true }; }
 };
 
 @Component({
@@ -65,9 +66,10 @@ export class ResetPasswordComponent implements OnInit {
   }
 
   onPasswordInput() {
-    if (this.formGroup.hasError("passwordMismatch"))
+    if (this.formGroup.hasError("passwordMismatch")) {
       this.password2.setErrors([{ passwordMismatch: true }]);
-    else this.password2.setErrors(null);
+    }
+    else { this.password2.setErrors(null); }
   }
 
   submit() {

@@ -1,0 +1,30 @@
+.selected-row {
+  background-color: #b8d387;
+}
+
+.not-selected-row {
+  background-color: white;
+}
+.search-form {
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+.no-data-info {
+  p {
+    font-size: 0.7rem !important;
+    font-weight: 100 !important;
+  }
+  mat-icon {
+    transform: none !important;
+  }
+}
+mat-cell {
+  font-size: 11px !important;
+}
+
+
+.spinner {
+  position: absolute;
+  margin-left: 45%;
+  margin-top: 10%;
+}

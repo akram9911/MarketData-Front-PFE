@@ -96,7 +96,7 @@ export class EditComponent implements OnInit {
   submit() {
     this._scService.Add(this.securityClaim).subscribe(
       (res) => {
-        let datasObs: Observable<any>[] = [];
+        const datasObs: Observable<any>[] = [];
         this.selectedData.forEach((d) => {
           datasObs.push(this._scService.AddData(res.Id, d));
         });

@@ -228,7 +228,7 @@ export class FxforwardsComponent extends PswCRUDComponent {
 
   applySearchCriteria(event?: PageEvent) {
     super.applySearchCriteria(event);
-    let criteria = { ...this.searchCriteria };
+    const criteria = { ...this.searchCriteria };
     criteria.PageNumber = this.pageIndex();
     criteria.PageSize = this.pageSize;
     criteria.TradeDateStart = SHORTDATE(criteria.TradeDateStart);
@@ -290,7 +290,7 @@ export class FxforwardsComponent extends PswCRUDComponent {
   Details(element: FxForward) {
     super.Dialog(
       {
-        element: element,
+        element,
       },
       DetailsComponent,
       (result) => {},
@@ -303,11 +303,12 @@ export class FxforwardsComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export FXForward Deals",
+        project: "deals",
         FieldGroups: [
           {
             Label: "FxForward Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            SubGroups: this.groupLabels("FXForward"),
+            SubGroups: [{Label : "FXForward"}],
           },
         ],
       },
@@ -317,7 +318,7 @@ export class FxforwardsComponent extends PswCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.transformCriteria(), ...result);
+        const model = Object.assign({}, this.transformCriteria(), ...result);
         this._fxforwardService.Download(model, "FxForwards.xlsx").subscribe(
           (response) => {
             this.downloadLoading = false;
@@ -406,7 +407,7 @@ export class FxforwardsComponent extends PswCRUDComponent {
   Edit(element: FxForward) {
     super.Dialog(
       {
-        element: element,
+        element,
       },
       EditComponent,
       (result) => {
@@ -415,7 +416,7 @@ export class FxforwardsComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "70%",

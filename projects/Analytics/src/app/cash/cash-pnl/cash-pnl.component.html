@@ -1,0 +1,343 @@
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <mat-toolbar class="head-banner-controls">
+    <h3>Cash balance</h3>
+    <span class="spacer"></span>
+    &nbsp;
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <div class="actions-banner">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Filter"
+      (click)="expanded = !expanded"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+  </div>
+
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <br />
+      <div class="row">
+        <mat-form-field class="col" appearance="outline">
+          <mat-label>ISIN</mat-label>
+          <input matInput [(ngModel)]="criteria.Isin" />
+        </mat-form-field>
+        <mat-form-field class="col" appearance="outline">
+          <input
+            matInput
+            [matDatepicker]="OperationDate"
+            (focus)="OperationDate.open()"
+            placeholder="Operation Date"
+            [(ngModel)]="criteria.OperationDate"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="OperationDate"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #OperationDate></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="col">
+          <mat-label>Folders</mat-label>
+          <mat-select [(ngModel)]="criteria.Folder" multiple>
+            <mat-option
+              *ngFor="let folder of folders"
+              [value]="folder.ShortName"
+              >{{ folder.ShortName }}</mat-option
+            >
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <button
+            mat-flat-button
+            class="float-right"
+            color="primary"
+            (click)="search()"
+          >
+            <mat-icon>search</mat-icon> Search
+          </button>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <div class="mat-elevation-z8 table-area">
+    <h4 class="section-title">
+      <mat-icon [matMenuTriggerFor]="cashMenu" style="cursor: pointer"
+        >more_vert</mat-icon
+      >
+      &nbsp;Cashflows
+    </h4>
+    <mat-menu #cashMenu="matMenu">
+      <button mat-menu-item (click)="exportData(cashsData, 'cashflows-')">
+        <mat-icon>cloud_download</mat-icon> Export XLS
+      </button>
+    </mat-menu>
+    <table
+      mat-table
+      [dataSource]="cashsData"
+      class="ptf_table_hover"
+      id="datatable"
+      matSort
+    >
+      <ng-container matColumnDef="DealType">
+        <th mat-header-cell *matHeaderCellDef>Deal Type</th>
+        <td mat-cell *matCellDef="let element">
+          <mat-chip-list>
+            <mat-chip>
+              {{ element?.DealType }} # {{ element.DealId }}
+            </mat-chip>
+          </mat-chip-list>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="OperationDate">
+        <th mat-header-cell *matHeaderCellDef>Operation Date</th>
+        <td mat-cell *matCellDef="let element">
+          <i>{{ element.OperationDate | date: "dd/MM/yyyy" }}</i>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="CashFlowDate">
+        <th mat-header-cell *matHeaderCellDef>CashFlow Date</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.CashFlowDate | date: "dd/MM/yyyy" }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="CashFlowType">
+        <th mat-header-cell *matHeaderCellDef>CashFlowType</th>
+        <td mat-cell *matCellDef="let element">
+          <mat-chip-list>
+            <mat-chip>
+              {{ element?.CashFlowType }}
+            </mat-chip>
+          </mat-chip-list>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="InitialCashFlow">
+        <th mat-header-cell *matHeaderCellDef>Initial CashFlow</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element?.InitialCashFlow | number: digitsInfo():"fr" }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="Currency">
+        <th mat-header-cell *matHeaderCellDef>Currency</th>
+        <td mat-cell *matCellDef="let element">
+          <mat-chip-list>
+            <mat-chip>
+              <div
+                class="currency-flag currency-flag-{{
+                  element?.Currency | lowercase
+                }}"
+              ></div>
+              &nbsp;&nbsp;
+              {{ element?.Currency }}
+            </mat-chip>
+          </mat-chip-list>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="Folder">
+        <th mat-header-cell *matHeaderCellDef>Folder</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.Folder }}
+        </td>
+      </ng-container>
+
+      <tr
+        mat-header-row
+        *matHeaderRowDef="cashsDisplayColumns; sticky: true"
+      ></tr>
+
+      <tr
+        mat-row
+        *matRowDef="let element; let row; columns: cashsDisplayColumns"
+        [ngClass]="{
+          'out-cashflow': element.InitialCashFlow < 0,
+          'in-cashflow': element.InitialCashFlow > 0
+        }"
+      ></tr>
+    </table>
+    <ng-container *ngIf="cashDataEmpty">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h3>No records</h3>
+      </div>
+    </ng-container>
+    <mat-paginator
+      #CashPaginator
+      [length]="cashsLength"
+      [pageSize]="cashsPageSize"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="getCashs($event)"
+      showFirstLastButtons
+    ></mat-paginator>
+    <h4 class="section-title">
+      <mat-icon [matMenuTriggerFor]="cashMenu" style="cursor: pointer"
+        >more_vert</mat-icon
+      >
+      &nbsp;Fundings
+    </h4>
+    <mat-menu #cashMenu="matMenu">
+      <button mat-menu-item (click)="exportData(fundingsData, 'fundings-')">
+        <mat-icon>cloud_download</mat-icon> Export XLS
+      </button>
+    </mat-menu>
+    <table
+      mat-table
+      [dataSource]="fundingsData"
+      class="ptf_table_hover"
+      id="datatable"
+      multiTemplateDataRows
+    >
+      <ng-container matColumnDef="OperationDate">
+        <th mat-header-cell *matHeaderCellDef>Operation Date</th>
+        <td mat-cell *matCellDef="let element">
+          <i>{{ element.OperationDate | date: "dd/MM/yyyy" }}</i>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="CumulatedFunding">
+        <th mat-header-cell *matHeaderCellDef>Cumulated Funding</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.CumulatedFunding | number: digitsInfo():"fr" }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="FundingCost">
+        <th mat-header-cell *matHeaderCellDef>Funding Cost</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.FundingCost | number: digitsInfo():"fr" }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="Currency">
+        <th mat-header-cell *matHeaderCellDef>Currency</th>
+        <td mat-cell *matCellDef="let element">
+          <mat-chip-list>
+            <mat-chip>
+              <div
+                class="currency-flag currency-flag-{{
+                  element?.Currency | lowercase
+                }}"
+              ></div>
+              &nbsp;&nbsp;
+              {{ element?.Currency }}
+            </mat-chip>
+          </mat-chip-list>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="Folder">
+        <th mat-header-cell *matHeaderCellDef>Folder</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.Folder }}
+        </td>
+      </ng-container>
+
+      <!-- Expanded funding details row -->
+      <ng-container matColumnDef="expandedDetail">
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [attr.colspan]="cashsDisplayColumns.length"
+          class="expanded-detail-cell"
+        >
+          <div
+            class="funding-detail"
+            [@detailExpand]="
+              element == expandedFunding ? 'expanded' : 'collapsed'
+            "
+          >
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Deal Type</th>
+                  <th>Operation Date</th>
+                  <th>CashFlow Date</th>
+                  <th>Initial CashFlow</th>
+                  <th>Cumulated Funding</th>
+                  <th>Funding Cost</th>
+                  <th>Currency</th>
+                  <th>Folder</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let funding of fundingDetails">
+                  <td class="expanded-details-cell">
+                    <mat-chip-list>
+                      <mat-chip>{{
+                        funding.DealType + " #" + funding.DealId
+                      }}</mat-chip>
+                    </mat-chip-list>
+                  </td>
+                  <td class="expanded-details-td">
+                    {{ funding.OperationDate | date: "dd-MM-yyyy" }}
+                  </td>
+                  <td class="expanded-details-td">
+                    {{ funding.CashFlowDate | date: "dd-MM-yyyy" }}
+                  </td>
+                  <td class="expanded-details-td">
+                    {{ funding.InitialCashFlow | number: digitsInfo():"fr" }}
+                  </td>
+                  <td class="expanded-details-td">
+                    {{ funding.CumulatedFunding | number: digitsInfo():"fr" }}
+                  </td>
+                  <td class="expanded-details-td">
+                    {{ funding.FundingCost | number: digitsInfo():"fr" }}
+                  </td>
+                  <td class="expanded-details-td">
+                    <mat-chip-list>
+                      <mat-chip>{{ funding.Currency }}</mat-chip>
+                    </mat-chip-list>
+                  </td>
+                  <td class="expanded-details-td">
+                    <mat-chip-list>
+                      <mat-chip>{{ funding.Folder }}</mat-chip>
+                    </mat-chip-list>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </td>
+      </ng-container>
+
+      <tr
+        mat-header-row
+        *matHeaderRowDef="fundingsDisplayColumns; sticky: true"
+      ></tr>
+
+      <tr
+        mat-row
+        *matRowDef="let element; let row; columns: fundingsDisplayColumns"
+        [class.example-expanded-row]="expandedFunding === element"
+        (click)="getFundingDetails(element)"
+        class="hover-element-row"
+      ></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: ['expandedDetail']"
+        class="funding-detail-row"
+      ></tr>
+    </table>
+    <mat-paginator
+      #FundingsPaginator
+      [length]="fundingsLength"
+      [pageSize]="fundingsPageSize"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="getFundings($event)"
+      showFirstLastButtons
+    ></mat-paginator>
+    <ng-container *ngIf="fundingDataEmpty">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h3>No records</h3>
+      </div>
+    </ng-container>
+  </div>
+</div>

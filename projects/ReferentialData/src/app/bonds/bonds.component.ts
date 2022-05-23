@@ -39,6 +39,7 @@ import {
 } from "src/app/core/ui/helpers/notification-messages";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-bonds",
@@ -221,8 +222,8 @@ export class BondsComponent extends PswCRUDComponent {
   Audit(element: Bond) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 6),
+        project : CONSTS.REFERENTIAL_PROJECT_NAME,
+        entity : 'BondAudit',
         service: this._bondAuditService,
         id: element.ID,
         title: this.title,
@@ -234,7 +235,7 @@ export class BondsComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "90%"
@@ -255,7 +256,7 @@ export class BondsComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "80%",
@@ -277,7 +278,7 @@ export class BondsComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -297,10 +298,11 @@ export class BondsComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
-      "80%"
+      "80%",
+
     );
   }
 
@@ -308,26 +310,27 @@ export class BondsComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Bonds",
+        project : 'referential',
         FieldGroups: [
           {
             Label: "Bonds",
             GroupName: "BondFieldsNameList",
-            SubGroups: this.groupLabels("Bond"),
+            SubGroups : [{Label : "Bond"}]
           },
           {
             Label: "Bonds European Options",
             GroupName: "BondEuropeanOptionsFieldsNameList",
-            SubGroups: this.groupLabels("BondEuropeanOption"),
+            SubGroups : [{Label : "BondEuropeanOption"}]
           },
           {
             Label: "Bonds Convertibility Options",
             GroupName: "BondConvertibilityOptionsFieldsNameList",
-            SubGroups: this.groupLabels("BondConvertibilityOption"),
+            SubGroups : [{Label : "BondConvertibilityOption"}]
           },
           {
             Label: "Bonds Cashflows",
             GroupName: "BondCashFlowFieldsNameList",
-            SubGroups: this.groupLabels("BondCashFlow"),
+            SubGroups : [{Label : "BondCashFlow"}]
           },
         ],
       },
@@ -339,7 +342,7 @@ export class BondsComponent extends PswCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.transformCriteria(), ...result);
+        const model = Object.assign({}, this.transformCriteria(), ...result);
         this._bondService.Download(model, "Bonds.xlsx").subscribe(
           (response) => {
             this.downloadLoading = false;

@@ -40,9 +40,9 @@ export class HomeComponent implements OnInit {
   Support: string = Strings.Support;
   Recherche: string = Strings.Recherche;
   notAssignedListData: MatTableDataSource<Request> = new MatTableDataSource();
-  isLoadingResults: boolean = true;
-  isEmptyResults: boolean = false;
-  length: number = 0;
+  isLoadingResults = true;
+  isEmptyResults = false;
+  length = 0;
   status: Status[] = [];
   requestType: RequestType[] = [];
   requestOpen = new RequestSearch();
@@ -91,7 +91,7 @@ export class HomeComponent implements OnInit {
           }
         });
       });
-      //this.claimsDataRole = this.claims.find(x => x.Datas.find(y => y.Key === Strings.Role)).Datas.find(res => res.Key === Strings.Role);
+      // this.claimsDataRole = this.claims.find(x => x.Datas.find(y => y.Key === Strings.Role)).Datas.find(res => res.Key === Strings.Role);
     }
     this.seuil = this.claimsData.Value;
 
@@ -248,7 +248,7 @@ export class HomeComponent implements OnInit {
   Affecter(element: Request) {
     const dialogRef = this.dialog.open(AssigneComponent, {
       data: {
-        element: element,
+        element,
         columns: this.requestNotAssignedColumns,
       },
       width: "40%",
@@ -269,7 +269,7 @@ export class HomeComponent implements OnInit {
   Rejecter(element: Request) {
     const dialogRef = this.dialog.open(RejectComponent, {
       data: {
-        element: element,
+        element,
       },
       autoFocus: false,
       width: "40%",
@@ -285,7 +285,7 @@ export class HomeComponent implements OnInit {
   Details(element: Request) {
     const dialogRef = this.dialog.open(DetailsComponent, {
       data: {
-        element: element,
+        element,
         columns: this.requestNotAssignedColumns,
       },
       width: "40%",

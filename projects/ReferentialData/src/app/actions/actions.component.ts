@@ -56,7 +56,7 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
 export class ActionsComponent extends PswCRUDComponent {
   searchCriteria: EquitySearchCriteria;
 
-  //Lists
+  // Lists
   currencies: Currency[] = [];
   equityClasses: EquityClass[] = [];
   equityTypes: EquityType[] = [];
@@ -64,13 +64,13 @@ export class ActionsComponent extends PswCRUDComponent {
   sectors: Sector[] = [];
   stockExchanges: StockExchange[] = [];
 
-  //AutoComplete props
-  //Isin autocomplete form control
+  // AutoComplete props
+  // Isin autocomplete form control
   searchIsinControl = new FormControl("");
-  //filtered isins returned by api
+  // filtered isins returned by api
   isins: string[];
 
-  //Issuers form control
+  // Issuers form control
   searchIssuerControl = new FormControl("");
   filteredIssuers: Observable<Issuer[]>;
 
@@ -247,7 +247,7 @@ export class ActionsComponent extends PswCRUDComponent {
   Details(element: Equity) {
     super.Dialog(
       {
-        element: element,
+        element,
       },
       DetailsComponent,
       (result) => {},
@@ -263,8 +263,8 @@ export class ActionsComponent extends PswCRUDComponent {
   Audit(element: Equity) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 6),
+        project: "referential",
+        entity: "EquityAudit",
         service: this._equityAuditService,
         id: element.ID,
         title: "Equity",
@@ -276,7 +276,7 @@ export class ActionsComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "80%"
@@ -290,7 +290,7 @@ export class ActionsComponent extends PswCRUDComponent {
   Edit(element: Equity) {
     super.Dialog(
       {
-        element: element,
+        element,
       },
       EditComponent,
       (result) => {
@@ -299,7 +299,7 @@ export class ActionsComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "80%",
@@ -314,7 +314,7 @@ export class ActionsComponent extends PswCRUDComponent {
   Delete(element: Equity) {
     super.Dialog(
       {
-        id : element.ID,
+        id: element.ID,
         service: this._equityService,
       },
       DeleteComponent,
@@ -324,7 +324,7 @@ export class ActionsComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -344,7 +344,7 @@ export class ActionsComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "80%",
@@ -356,11 +356,12 @@ export class ActionsComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Equities",
+        project: "referential",
         FieldGroups: [
           {
             Label: "Equities",
             GroupName: "EquityFieldsNameList",
-            SubGroups: this.groupLabels("Equity"),
+            SubGroups: [{ Label: "Equity" }],
           },
         ],
       },
@@ -372,7 +373,7 @@ export class ActionsComponent extends PswCRUDComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.downloadLoading = true;
-        let model = Object.assign({}, this.transformCriteria(), ...result);
+        const model = Object.assign({}, this.transformCriteria(), ...result);
         this._equityService.Download(model, "Equities.xlsx").subscribe(
           (response) => {
             this.downloadLoading = false;

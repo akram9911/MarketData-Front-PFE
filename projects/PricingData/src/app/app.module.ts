@@ -55,7 +55,7 @@ import { EditComponent as TenorEditComponent } from "./tenor/dialogs/edit/edit.c
 import { AuditComponent as TenorAuditComponent } from "./tenor/dialogs/audit/audit.component";
 import { DetailsComponent as TenorDetailsComponent } from "./tenor/dialogs/details/details.component";
 
-//Tenor Configuration Component + Dialogs
+// Tenor Configuration Component + Dialogs
 import { TenorConfigComponent } from "./tenor-config/tenor-config.component";
 import { DetailsComponent as TenorConfigDetailsComponent } from "./tenor-config/dialogs/details/details.component";
 import { AddComponent as TenorConfigAddComponent } from "./tenor-config/dialogs/add/add.component";
@@ -77,7 +77,11 @@ import { BamCurveExtendedComponent } from "./bam-curve-extended/bam-curve-extend
 import { DetailsComponent as BCEDetailsComponent } from "./bam-curve-extended/dialogs/details/details.component";
 import { AddComponent as BCEAddComponent } from "./bam-curve-extended/dialogs/add/add.component";
 import { EditComponent as BCEEditComponent } from "./bam-curve-extended/dialogs/edit/edit.component";
-
+import { IssuerSpreadComponent } from './issuer-spread/issuer-spread.component';
+import { UpdateComponent } from './issuer-spread/dialogs/update/update.component';
+import { BondSpreadSettingComponent } from './bond-spread-setting/bond-spread-setting.component';
+import { UpdateComponent as BondSpreadSettingUpdateDialog } from './bond-spread-setting/dialogs/update/update.component';
+import { DiscountedExchangeRateComponent } from './discounted-exchange-rate/discounted-exchange-rate.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -126,6 +130,11 @@ import { EditComponent as BCEEditComponent } from "./bam-curve-extended/dialogs/
     BCEDetailsComponent,
     BCEAddComponent,
     BCEEditComponent,
+    IssuerSpreadComponent,
+    UpdateComponent,
+    BondSpreadSettingComponent,
+    BondSpreadSettingUpdateDialog,
+    DiscountedExchangeRateComponent
   ],
   imports: [
     BrowserModule,

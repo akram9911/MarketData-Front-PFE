@@ -54,19 +54,15 @@ export class ApiService<T extends IModel> {
   }
 
   protected formatErrors(error: any) {
-    // let errorMessage;
-    // if (error.error instanceof ErrorEvent) {
-    //   errorMessage = error.error;
-    // } else if (error instanceof HttpErrorResponse) {
-    //   errorMessage = {
-    //     message : error.message,
-    //     status : error.status,
-    //     statusText  : error.statusText
-    //   };
-    // } else {
-    //   errorMessage = `Error Code: ${error.status}\nMessage: ${error.message}`;
-    // }
-    return throwError(error.error);
+    if (error instanceof HttpErrorResponse) {
+      return throwError({
+        message : error.error?.Message || error?.statusText,
+        status : error?.status,
+        statusText : error?.statusText
+      })
+    }else {
+      return throwError(error.error)
+    }
   }
 
   protected formatDate(d: Date): string {
@@ -80,7 +76,7 @@ export class ApiService<T extends IModel> {
     return this.http
       .get<T>(`${this.api_url}${path}`, {
         headers: this.headers,
-        params: params,
+        params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -99,7 +95,7 @@ export class ApiService<T extends IModel> {
     return this.http
       .get<T>(`${this.api_url}${path1 + "&" + path2}`, {
         headers: this.headers,
-        params: params,
+        params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -111,7 +107,7 @@ export class ApiService<T extends IModel> {
     return this.http
       .get<ST>(`${this.api_url}${path}`, {
         headers: this.headers,
-        params: params,
+        params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -126,7 +122,7 @@ export class ApiService<T extends IModel> {
       this.list = this.http
         .get<T[]>(`${this.api_url}${path}`, {
           headers: this.headers,
-          params: params,
+          params,
         })
         .pipe(catchError(this.formatErrors));
     }
@@ -153,9 +149,24 @@ export class ApiService<T extends IModel> {
     return this.http
       .get<ST[]>(`${this.api_url}${path}`, {
         headers: this.headers,
-        params: params,
+        params,
       })
       .pipe(catchError(this.formatErrors));
+  }
+
+  protected getCommon<ST>(
+    path: string,
+    params: HttpParams = new HttpParams()
+  ): Observable<ST[]> {
+    return this.http
+      .get<ST[]>(`${this.api_url}${path}`, {
+        headers: this.headers,
+        params,
+      })
+      .pipe(
+        shareReplay({ bufferSize: 1, refCount: true }),
+        catchError(this.formatErrors)
+      );
   }
 
   protected put(
@@ -168,8 +179,8 @@ export class ApiService<T extends IModel> {
       .set("Accept", "application/json");
     return this.http
       .put<any>(`${this.api_url}${path}`, JSON.stringify(body), {
-        headers: headers,
-        params: params,
+        headers,
+        params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -180,15 +191,15 @@ export class ApiService<T extends IModel> {
       .set("Accept", "application/json");
     return this.http
       .post<T>(`${this.api_url}${path}`, JSON.stringify(body), {
-        headers: headers,
+        headers,
       })
       .pipe(catchError(this.formatErrors));
   }
 
   postAttachments(path: string, data: FormData): Observable<Attachment> {
-    let headers = new HttpHeaders();
+    const headers = new HttpHeaders();
     headers.append("Content-Type", "application/json");
-    const httpOptions = { headers: headers };
+    const httpOptions = { headers };
     return this.http.post<Attachment>(
       `${this.api_url}${path}`,
       data,
@@ -206,8 +217,8 @@ export class ApiService<T extends IModel> {
       .set("Accept", "application/json");
     return this.http
       .post<ST[]>(`${this.api_url}${path}`, JSON.stringify(body), {
-        headers: headers,
-        params: params,
+        headers,
+        params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -217,12 +228,12 @@ export class ApiService<T extends IModel> {
     body: Object = {},
     params = {}
   ): Observable<any> {
-    //.set("Content-Type","multipart/form-data")
+    // .set("Content-Type","multipart/form-data")
     const headers = new HttpHeaders().set("Accept", "application/json");
     return this.http
       .post(`${this.api_url}${path}`, body, {
-        headers: headers,
-        params: params,
+        headers,
+        params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -267,7 +278,7 @@ export class ApiService<T extends IModel> {
     return this.http
       .get<number>(`${this.api_url}${path}`, {
         headers: this.headers,
-        params: params,
+        params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -292,7 +303,7 @@ export class ApiService<T extends IModel> {
     return this.http
       .get<T[]>(`${this.api_url}${path}`, {
         headers: this.headers,
-        params: params,
+        params,
       })
       .pipe(catchError(this.formatErrors));
   }
@@ -326,15 +337,17 @@ export class ApiService<T extends IModel> {
       .pipe(
         catchError(this.formatErrors),
         map((res) => {
-          let binaryData = [];
+          const binaryData = [];
           binaryData.push(res);
-          let downloadLink = document.createElement("a");
+          const downloadLink = document.createElement("a");
           downloadLink.href = window.URL.createObjectURL(
             new Blob(binaryData, {
               type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             })
           );
-          if (filename) downloadLink.setAttribute("download", filename);
+          if (filename) {
+            downloadLink.setAttribute("download", filename);
+          }
           document.body.appendChild(downloadLink);
           downloadLink.click();
           return of(true);
@@ -352,15 +365,17 @@ export class ApiService<T extends IModel> {
       .pipe(
         catchError(this.formatErrors),
         map((res) => {
-          let binaryData = [];
+          const binaryData = [];
           binaryData.push(res);
-          let downloadLink = document.createElement("a");
+          const downloadLink = document.createElement("a");
           downloadLink.href = window.URL.createObjectURL(
             new Blob(binaryData, {
               type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             })
           );
-          if (filename) downloadLink.setAttribute("download", filename);
+          if (filename) {
+            downloadLink.setAttribute("download", filename);
+          }
           document.body.appendChild(downloadLink);
           downloadLink.click();
           return of(true);

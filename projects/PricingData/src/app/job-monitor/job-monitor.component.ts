@@ -72,7 +72,7 @@ export class JobMonitorComponent extends PswCRUDComponent {
   History(element: PricingDataJob) {
     const dialogRef = this.dialog.open(HistoryComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "80%",
     });
@@ -85,7 +85,7 @@ export class JobMonitorComponent extends PswCRUDComponent {
   }
 
   RunManually(element: PricingDataJob) {
-    let query = new PricingDataManualQuery();
+    const query = new PricingDataManualQuery();
     query.jobName = element.EndUserFriendlyName;
     query.isImmediate = true;
     query.executionDateTime = new Date();
@@ -103,7 +103,7 @@ export class JobMonitorComponent extends PswCRUDComponent {
   Reschedule(element: PricingDataJob) {
     const dialogRef = this.dialog.open(RescheduleComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "60%",
     });
@@ -118,7 +118,7 @@ export class JobMonitorComponent extends PswCRUDComponent {
   Details(element: PricingDataJob) {
     const dialogRef = this.dialog.open(DetailsComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "60%",
     });

@@ -47,7 +47,7 @@ export class AuditComponent extends TerminateComponent implements OnInit {
   }
 
   displayedColumns() {
-    let arr = Object.assign([], this.columnsToBeDisplayed);
+    const arr = Object.assign([], this.columnsToBeDisplayed);
     arr.push("Operations");
     return arr;
   }
@@ -77,7 +77,7 @@ export class AuditComponent extends TerminateComponent implements OnInit {
       );
   }
 
-  //TODO : REmove this to the CRUD Basic Component
+  // TODO : REmove this to the CRUD Basic Component
   isDate(e) {
     return (
       moment(e, "YYYY-MM-DDTHH:mm:ss.SSSSSSS", true).isValid() ||

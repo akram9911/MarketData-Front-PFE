@@ -26,10 +26,10 @@ export class ClaimGuard implements CanActivate {
     | Promise<boolean | UrlTree>
     | boolean
     | UrlTree {
-    let project = next.data.project as string;
-    let areas = next.data.areas as Array<string>;
+    const project = next.data.project as string;
+    const areas = next.data.areas as Array<string>;
     const currentUser = this.authenticationService.currentUserValue;
-    let currentUserAreas =
+    const currentUserAreas =
       currentUser.claims
         .filter((x) => x.ClaimProject.Name == project)
         .map((x) => {
@@ -55,7 +55,7 @@ export class ClaimGuard implements CanActivate {
       return false;
     }
     // not logged in so redirect to login page with the return url
-    //Show snackbar alert
+    // Show snackbar alert
     this.router.navigate(["/not-authorized"], {
       queryParams: { returnUrl: state.url },
     });

@@ -76,7 +76,7 @@ export class JobsComponent extends PswCRUDComponent {
   failedJobs: MarketDataJobHistory[] = [];
   successfulJobs: MarketDataJobHistory[] = [];
   getKpis() {
-    let criteria = new MarketDataJobHistorySearchCriteria();
+    const criteria = new MarketDataJobHistorySearchCriteria();
     criteria.pageSize = 99999999;
     criteria.pageNo = 1;
     criteria.isExceptionOccured = true;
@@ -93,9 +93,10 @@ export class JobsComponent extends PswCRUDComponent {
   Details(element: MarketDataJob) {
     const dialogRef = this.dialog.open(DetailsComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "40%",
+      maxHeight : '80%'
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -108,9 +109,10 @@ export class JobsComponent extends PswCRUDComponent {
   History(element: MarketDataJob) {
     const dialogRef = this.dialog.open(HistoryComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "80%",
+      maxHeight : '80%'
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -121,7 +123,7 @@ export class JobsComponent extends PswCRUDComponent {
   }
 
   RunManually(element: MarketDataJob) {
-    let query = new MarketDataManualQuery();
+    const query = new MarketDataManualQuery();
     query.jobName = element.EndUserFriendlyName;
     query.isImmediate = true;
     query.executionDateTime = new Date();
@@ -139,9 +141,10 @@ export class JobsComponent extends PswCRUDComponent {
   Reschedule(element: MarketDataJob) {
     const dialogRef = this.dialog.open(RescheduleComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "40%",
+      maxHeight : '80%'
     });
 
     dialogRef.afterClosed().subscribe((result) => {

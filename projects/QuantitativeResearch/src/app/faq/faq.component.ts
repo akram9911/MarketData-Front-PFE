@@ -23,7 +23,7 @@ import { ActivatedRoute } from "@angular/router";
   styleUrls: ["./faq.component.scss"],
 })
 export class FaqComponent extends PswCRUDComponent {
-  IssuperAdmin: boolean = false;
+  IssuperAdmin = false;
 
   constructor(
     private _faqService: FaqService,
@@ -86,7 +86,7 @@ export class FaqComponent extends PswCRUDComponent {
   Edit(element: Faq) {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
-        element: element,
+        element,
         columns: this.displayedColumns,
       },
       autoFocus: false,
@@ -105,7 +105,7 @@ export class FaqComponent extends PswCRUDComponent {
   Delete(element: Faq) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element,
+        element,
       },
       autoFocus: false,
       width: "40%",
@@ -121,7 +121,7 @@ export class FaqComponent extends PswCRUDComponent {
   Details(element: Faq) {
     const dialogRef = this.dialog.open(DetailComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "40%",
       height: "90%",

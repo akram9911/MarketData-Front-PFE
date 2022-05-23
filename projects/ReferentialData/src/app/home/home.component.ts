@@ -73,7 +73,7 @@ export class HomeComponent extends TerminateComponent implements OnInit {
 
   majorStats: MajorStats;
 
-  //TODO : Jhandle erros and progress bars + Memory leaks
+  // TODO : Jhandle erros and progress bars + Memory leaks
 
   ngOnInit() {
     this._sss.setIsNavDisabled(false);
@@ -220,7 +220,7 @@ export class HomeComponent extends TerminateComponent implements OnInit {
   DetailsAction(element: Equity) {
     const dialogRef = this.dialog.open(ActionDetailsComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "60%",
       height: "80%",
@@ -258,7 +258,7 @@ export class HomeComponent extends TerminateComponent implements OnInit {
   EditAction(element: Equity) {
     const dialogRef = this.dialog.open(ActionEditComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "80%",
       height: "80%",
@@ -278,7 +278,7 @@ export class HomeComponent extends TerminateComponent implements OnInit {
   DeleteAction(element: Equity) {
     const dialogRef = this.dialog.open(ActionDeleteComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "40%",
     });

@@ -78,7 +78,7 @@ export class AttachmentService extends ApiService<Attachment> {
       .set("Accept", "application/json");
     return this.http
       .post<Attachment>(`${this.api_url}${path}`, JSON.stringify(body), {
-        headers: headers,
+        headers,
       })
       .pipe(catchError(this.formatErrors));
   }

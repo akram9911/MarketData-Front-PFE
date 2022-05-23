@@ -8,7 +8,7 @@ import { CONSTS } from "src/environments/environment.consts";
 @Component({
   selector: "app-sidebar",
   template: `
-    <app-cmd-sidebar [dataSource]="TREE_DATA" title="Deals"></app-cmd-sidebar>
+    <app-psw-sidebar [dataSource]="TREE_DATA" title="Deals"></app-psw-sidebar>
   `,
 })
 export class SidebarComponent {
@@ -115,7 +115,7 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
-
+          children: [],
           project: CONSTS.DEALS_PROJECT_NAME,
           areas: null,
         },
@@ -128,6 +128,7 @@ export class SidebarComponent {
           ext: false,
           project: CONSTS.DEALS_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "CounterParty",
@@ -138,6 +139,7 @@ export class SidebarComponent {
           ext: false,
           project: CONSTS.DEALS_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Leg Types",
@@ -148,6 +150,7 @@ export class SidebarComponent {
           ext: false,
           project: CONSTS.DEALS_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Floating Rates",
@@ -158,6 +161,7 @@ export class SidebarComponent {
           ext: false,
           project: CONSTS.DEALS_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Users",
@@ -166,6 +170,7 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          children: [],
           project: CONSTS.DEALS_PROJECT_NAME,
           areas: null,
         },
@@ -176,6 +181,7 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          children: [],
           project: CONSTS.DEALS_PROJECT_NAME,
           areas: null,
         },
@@ -186,6 +192,7 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          children: [],
           project: CONSTS.DEALS_PROJECT_NAME,
           areas: null,
         },
@@ -196,6 +203,7 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          children: [],
           project: CONSTS.DEALS_PROJECT_NAME,
           areas: null,
         },
@@ -206,6 +214,7 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          children: [],
           project: CONSTS.DEALS_PROJECT_NAME,
           areas: null,
         },
@@ -216,6 +225,7 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          children: [],
           project: CONSTS.DEALS_PROJECT_NAME,
           areas: null,
         },
@@ -224,6 +234,7 @@ export class SidebarComponent {
           route: "deals/basic/" + BasicTypes.DealType,
           icon: "keyboard_arrow_right",
           active: true,
+          children: [],
           sidebar: this.sidebar,
           ext: false,
           project: CONSTS.DEALS_PROJECT_NAME,
@@ -236,6 +247,7 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          children: [],
           project: CONSTS.DEALS_PROJECT_NAME,
           areas: null,
         },
@@ -246,6 +258,7 @@ export class SidebarComponent {
           active: true,
           sidebar: this.sidebar,
           ext: false,
+          children: [],
           project: CONSTS.DEALS_PROJECT_NAME,
           areas: null,
         },
@@ -345,10 +358,14 @@ export class SidebarComponent {
   verifyMenus(claims): void {
     this.TREE_DATA.forEach((menu) => {
       menu.active = this.claimVerifier.Verifiy([menu.project], claims);
-      if(menu.children.length > 0 ){
-        menu.children.map(x => {
-          x.active = this.claimVerifier.VerifiyWithArea(menu.project , x.areas, claims)
-        })
+      if (menu.children.length > 0) {
+        menu.children.map((x) => {
+          x.active = this.claimVerifier.VerifiyWithArea(
+            menu.project,
+            x.areas,
+            claims
+          );
+        });
       }
     });
   }

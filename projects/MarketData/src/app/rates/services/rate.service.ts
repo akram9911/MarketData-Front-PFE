@@ -22,11 +22,11 @@ export class RateService {
 
   GetFixingsCurves(criteria: CurveSearchCriteria): Observable<any> {
     // SnapTime Interval
-    let isIntraDaySnapTimeInterval =
+    const isIntraDaySnapTimeInterval =
       criteria.InstrumentTemplate == criteria.InstrumentTemplate &&
       (criteria.SnapDateStart != null || criteria.SnapDateEnd != null);
 
-    let isEndOfDaySnapTimeInterval =
+    const isEndOfDaySnapTimeInterval =
       criteria.InstrumentTemplate == criteria.InstrumentTemplate &&
       (criteria.SnapDateStart != null || criteria.SnapDateEnd != null);
     if (isIntraDaySnapTimeInterval) {
@@ -55,7 +55,7 @@ export class RateService {
       );
     }
 
-    let snapTime = MarketDataHelpers.buildSnapTime(criteria);
+    const snapTime = MarketDataHelpers.buildSnapTime(criteria);
 
     if (criteria.InstrumentTemplate == "EndOfDay") {
       if (criteria.TradeDate != null || criteria.TradeDateStart != null) {
@@ -216,10 +216,10 @@ export class RateService {
 
   GetFixingsCurvesRics(criteria: CurveSearchCriteriaRics): Observable<any> {
     // SnapTime Interval
-    let isIntraDaySnapTimeInterval =
+    const isIntraDaySnapTimeInterval =
       criteria.InstrumentTemplate == criteria.InstrumentTemplate &&
       (criteria.SnapDateStart != null || criteria.SnapDateEnd != null);
-    let isEndOfDaySnapTimeInterval =
+    const isEndOfDaySnapTimeInterval =
       criteria.InstrumentTemplate == criteria.InstrumentTemplate &&
       (criteria.SnapDateStart != null || criteria.SnapDateEnd != null);
     if (isIntraDaySnapTimeInterval) {
@@ -248,7 +248,7 @@ export class RateService {
       );
     }
 
-    let snapTime = MarketDataHelpers.buildSnapTime(criteria);
+    const snapTime = MarketDataHelpers.buildSnapTime(criteria);
 
     if (criteria.InstrumentTemplate == "EndOfDay") {
       if (criteria.TradeDate != null || criteria.TradeDateStart != null) {
@@ -408,11 +408,11 @@ export class RateService {
   }
 
   GetOtherCurves(criteria: CurveSearchCriteria): Observable<any> {
-    let isIntraDaySnapTimeInterval =
+    const isIntraDaySnapTimeInterval =
       criteria.InstrumentTemplate == "IntraDay" &&
       (criteria.SnapDateStart != null || criteria.SnapDateEnd != null);
 
-    let isEndOfDaySnapTimeInterval =
+    const isEndOfDaySnapTimeInterval =
       criteria.InstrumentTemplate == "EndOfDay" &&
       (criteria.SnapDateStart != null || criteria.SnapDateEnd != null);
 
@@ -442,7 +442,7 @@ export class RateService {
       );
     }
 
-    let snapTime = MarketDataHelpers.buildSnapTime(criteria);
+    const snapTime = MarketDataHelpers.buildSnapTime(criteria);
     if (criteria.InstrumentTemplate == "EndOfDay") {
       if (criteria.TradeDate != null || criteria.TradeDateStart != null) {
         if (snapTime != null) {

@@ -11,11 +11,12 @@ export class LocalUser {
   token: string;
   refreshToken: string;
   expiresIn: moment.Moment;
-  AD: boolean = false;
+  AD = false;
   QR: any;
   debug: boolean;
 
   claims: SecurityClaim[];
+  projects : string[] = []
 
   public constructor(init?: Partial<LocalUser>) {
     Object.assign(this, init);

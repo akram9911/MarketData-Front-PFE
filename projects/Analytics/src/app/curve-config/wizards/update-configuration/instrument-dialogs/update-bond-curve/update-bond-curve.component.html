@@ -1,0 +1,324 @@
+<h1 mat-dialog-title>Bond Configuration</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <div class="alert alert-danger" *ngIf="errors">
+    {{ errors | json }}
+  </div>
+  <div class="row">
+    <div class="col">
+      <form
+        class="mat-dialog-content"
+        (ngSubmit)="submitToWizard()"
+        [formGroup]="updateForm"
+      >
+        <mat-tab-group>
+          <mat-tab label="Discounting Curve" formArrayName="DiscountingResults">
+            <div
+              class="container-fluid"
+              *ngIf="data?.CurveConfigurationType === 'Folder'"
+            >
+              <div class="row" style="margin-top: 20px; margin-bottom: 10px">
+                <div class="col">
+                  <button
+                    mat-raised-button
+                    (click)="AddDiscountItem(null)"
+                    color="primary"
+                    class="float-right"
+                    type="button"
+                  >
+                    <mat-icon>add</mat-icon> Add Configuration
+                  </button>
+                </div>
+              </div>
+              <div
+                class="row"
+                *ngFor="let item of DiscountCurve.controls; let idx = index"
+                [formGroupName]="idx"
+              >
+                <div class="col">
+                  <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Currency </mat-label>
+                    <mat-select formControlName="Currency">
+                      <mat-option
+                        *ngFor="let item of currencies | enumToArray"
+                        [value]="item.name"
+                      >
+                        {{ item.name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col">
+                  <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Issuer </mat-label>
+                    <mat-select formControlName="Issuer">
+                      <mat-option [value]="null">All Issuers</mat-option>
+                      <mat-option *ngFor="let item of issuers" [value]="item">
+                        {{ item }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col">
+                  <mat-form-field appearance="outline" color="primary">
+                    <input
+                      type="text"
+                      placeholder="Discounting Curve Result"
+                      matInput
+                      formControlName="_searchDiscountingCurve"
+                      [matAutocomplete]="autoCurve"
+                    />
+                    <mat-autocomplete
+                      #autoCurve="matAutocomplete"
+                      [displayWith]="displayFn"
+                      (optionSelected)="selectDiscountCurve(idx, $event)"
+                    >
+                      <mat-option
+                        *ngFor="let e of filteredDiscountingCurves[idx] | async"
+                        [value]="e"
+                        class="autocomplete-option"
+                        sle
+                        >{{ e.Name }}</mat-option
+                      >
+                    </mat-autocomplete>
+                    <mat-icon matSuffix (click)="resetCurves(idx)"
+                      >clear</mat-icon
+                    >
+                  </mat-form-field>
+                  <!--  <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Curve input</mat-label>
+                    <mat-select formControlName="DiscountingCurveID">
+                      <mat-option [value]="null">None</mat-option>
+                      <mat-option
+                        *ngFor="let item of curveTypes"
+                        [value]="item.ID"
+                      >
+                        {{ item.Name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field> -->
+                </div>
+                <div class="col-1">
+                  <button
+                    mat-raised-button
+                    type="button"
+                    color="warn"
+                    style="margin: 0.25rem 0; height: 60%"
+                    (click)="deleteDiscountCurve(idx)"
+                  >
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </div>
+              <div
+                *ngIf="DiscountCurve.controls.length === 0"
+                class="fixing-error"
+              >
+                <mat-icon>error_outline</mat-icon>
+                <p>
+                  No Discount configuration detected for this folder selection.
+                </p>
+              </div>
+            </div>
+            <div
+              class="container-fluid"
+              *ngIf="data?.CurveConfigurationType === 'DealsIds'"
+            >
+              <div
+                class="row"
+                *ngFor="let item of DiscountCurve.controls; let idx = index"
+                [formGroupName]="idx"
+                style="margin-top: 20px; margin-bottom: 10px"
+              >
+                <div class="col">
+                  <mat-form-field appearance="outline" color="primary">
+                    <input
+                      type="text"
+                      placeholder="Discounting Curve Result"
+                      matInput
+                      formControlName="_searchDiscountingCurve"
+                      [matAutocomplete]="autoCurve"
+                    />
+                    <mat-autocomplete
+                      #autoCurve="matAutocomplete"
+                      [displayWith]="displayFn"
+                      (optionSelected)="selectDiscountCurve(idx, $event)"
+                    >
+                      <mat-option
+                        *ngFor="let e of filteredDiscountingCurves[idx] | async"
+                        [value]="e"
+                        class="autocomplete-option"
+                        sle
+                        >{{ e.Name }}</mat-option
+                      >
+                    </mat-autocomplete>
+                    <mat-icon matSuffix (click)="resetCurves(idx)"
+                      >clear</mat-icon
+                    >
+                  </mat-form-field>
+                  <!-- <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Curve input</mat-label>
+                    <mat-select formControlName="DiscountingCurveID">
+                      <mat-option [value]="null">None</mat-option>
+                      <mat-option
+                        *ngFor="let item of curveTypes"
+                        [value]="item.ID"
+                      >
+                        {{ item.Name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field> -->
+                </div>
+              </div>
+            </div>
+          </mat-tab>
+          <mat-tab label="Projection Curve" formArrayName="ProjectionResults">
+            <div
+              class="container-fluid"
+              *ngIf="fixingSelection"
+              style="margin-top: 20px"
+            >
+              <div
+                *ngFor="
+                  let bondFixing of ProjectionCurve.controls;
+                  let i = index
+                "
+                class="row"
+                [formGroup]="bondFixing"
+              >
+                <div class="col">
+                  <mat-form-field appearance="outline">
+                    <input matInput formControlName="Fixing" />
+                  </mat-form-field>
+                </div>
+                <div class="col">
+                  <mat-form-field appearance="outline" color="primary">
+                    <input
+                      type="text"
+                      placeholder="Projection Curve Result"
+                      matInput
+                      formControlName="_searchProjectionCurve"
+                      [matAutocomplete]="autoProjectionCurve"
+                    />
+                    <mat-autocomplete
+                      #autoProjectionCurve="matAutocomplete"
+                      [displayWith]="displayFn"
+                      (optionSelected)="selectProjectionCurve(i, $event)"
+                    >
+                      <mat-option
+                        *ngFor="let e of filteredProjectionCurves[i] | async"
+                        [value]="e"
+                        class="autocomplete-option"
+                        sle
+                        >{{ e.Name }}</mat-option
+                      >
+                    </mat-autocomplete>
+                    <mat-icon matSuffix (click)="resetProjectionCurves(i)"
+                      >clear</mat-icon
+                    >
+                  </mat-form-field>
+                  <!--   <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Curve Type</mat-label>
+                    <mat-select formControlName="ProjectionCurveID">
+                      <mat-option
+                        *ngFor="let item of curveTypes"
+                        [value]="item.ID"
+                      >
+                        {{ item.Name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field> -->
+                </div>
+              </div>
+            </div>
+            <div *ngIf="fixingsLoading" class="loading-overlay">
+              <mat-spinner mode="indeterminate" strokeWidth="2"></mat-spinner>
+              <p>Loading fixing related to the folders selection ...</p>
+            </div>
+            <div
+              *ngIf="
+                !fixingsLoading &&
+                (!fixingSelection || ProjectionCurve.length === 0)
+              "
+              class="fixing-error"
+            >
+              <mat-icon>error_outline</mat-icon>
+              <p>No fixing detected for this folder selection.</p>
+            </div>
+          </mat-tab>
+          <mat-tab
+            label="Specific Bonds"
+            *ngIf="data?.CurveConfigurationType === 'Folder'"
+          >
+            <div class="container-fluid">
+              <br />
+              <div class="row">
+                <div class="col">
+                  <div
+                    class="alert alert-info"
+                    style="display: flex; align-items: center"
+                  >
+                    <mat-icon style="margin-right: 15px">info</mat-icon>
+                    Select all the isins that you would like to be priced using
+                    the 'Market Data' prices.
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col">
+                  <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Isins</mat-label>
+                    <mat-chip-list #chipList>
+                      <mat-chip *ngFor="let isin of selectedIsins">
+                        {{ isin }}
+                        <button mat-icon-button (click)="removeIsin(isin)">
+                          <mat-icon>cancel</mat-icon>
+                        </button>
+                      </mat-chip>
+                      <input
+                        #IsinInput
+                        [formControl]="searchIsinControl"
+                        [matAutocomplete]="autocompleteIsins"
+                        [matChipInputFor]="chipList"
+                        [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                        (matChipInputTokenEnd)="add($event)"
+                      />
+                    </mat-chip-list>
+                    <mat-autocomplete
+                      #autocompleteIsins="matAutocomplete"
+                      (optionSelected)="selected($event)"
+                    >
+                      <mat-option
+                        *ngFor="let e of filteredIsins | async"
+                        [value]="e"
+                        class="autocomplete-option"
+                        >{{ e }}</mat-option
+                      >
+                    </mat-autocomplete>
+                    <mat-icon matSuffix (click)="resetIsins()"
+                      >clear</mat-icon
+                    ></mat-form-field
+                  >
+                  <!-- <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Isins</mat-label>
+                    <mat-select formControlName="SpecificBonds" multiple>
+                      <mat-option *ngFor="let item of isins" [value]="item">
+                        {{ item }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field> -->
+                </div>
+              </div>
+            </div>
+          </mat-tab>
+        </mat-tab-group>
+
+        <mat-divider style="margin-bottom: 10px"></mat-divider>
+        <mat-action-row class="float-right">
+          <button mat-button type="button" (click)="onNoClick()">Cancel</button>
+          <button mat-raised-button type="submit" color="primary">Save</button>
+        </mat-action-row>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,165 @@
+<div class="dashboard-container">
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <div class="header-area">
+    <h3 i18n>PnL Reporting</h3>
+    <div class="row kpis">
+      <div class="col-4 kpi-card">
+        <mat-card
+          [ngClass]="cashJobStatus?.allExecuted ? 'kpi-card-ok' : 'kpi-card-ko'"
+        >
+          <mat-card-header>
+            <mat-card-title>{{ cashJobStatus?.jobsCount }} </mat-card-title>
+            <mat-card-subtitle i18n>Cash Jobs </mat-card-subtitle>
+            <div class="icon-wrapper">
+              <mat-icon *ngIf="cashJobStatus?.allExecuted"
+                >published_with_changes</mat-icon
+              >
+              <mat-icon *ngIf="!cashJobStatus?.allExecuted">error</mat-icon>
+            </div>
+          </mat-card-header>
+        </mat-card>
+      </div>
+      <div class="col-4 kpi-card">
+        <mat-card
+          [ngClass]="
+            dealsJobStatus?.allExecuted ? 'kpi-card-ok' : 'kpi-card-ko'
+          "
+        >
+          <mat-card-header>
+            <mat-card-title>{{ dealsJobStatus?.jobsCount }} </mat-card-title>
+            <mat-card-subtitle i18n
+              >Pricing Configuration Jobs</mat-card-subtitle
+            >
+            <div class="icon-wrapper">
+              <mat-icon *ngIf="dealsJobStatus?.allExecuted"
+                >published_with_changes</mat-icon
+              >
+              <mat-icon *ngIf="!dealsJobStatus?.allExecuted">error</mat-icon>
+            </div>
+          </mat-card-header>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+  <div class="row content-area" id="latest-bonds">
+    <div class="col-12">
+      <mat-card>
+        <div class="row" *ngIf="advancedSearch">
+          <div class="col">
+            <mat-form-field appearance="outline">
+              <mat-label>Folders</mat-label>
+              <mat-select
+               [(ngModel)]="searchCriteria.FoldersList"
+                (ngModelChane)="(searchCriteria.FoldersList)"
+                placeholder="Folders"
+                multiple
+              >
+                <mat-option
+                  *ngFor="let folder of allFolders"
+                  [value]="folder.ShortName"
+                  >{{ folder.ShortName }}</mat-option
+                >
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col">
+            <mat-form-field appearance="outline">
+              <input
+                matInput
+                [matDatepicker]="OperationDateStart"
+                (focus)="OperationDateStart.open()"
+                placeholder="Operation Date Start"
+                name="OperationDateStart"
+                [(ngModel)]="searchCriteria.OperationDate"
+              />
+              <mat-datepicker-toggle
+                matSuffix
+                [for]="OperationDateStart"
+              ></mat-datepicker-toggle>
+              <mat-datepicker #OperationDateStart></mat-datepicker>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <button
+              mat-flat-button
+              color="primary"
+              (click)="applySearchCriteria()"
+              class="float-right"
+            >
+              <mat-icon>search</mat-icon> Search
+            </button>
+          </div>
+        </div>
+
+        <hr />
+
+        <table mat-table [dataSource]="dataSource" class="table-hover">
+          <ng-container matColumnDef="Name">
+            <th mat-header-cell *matHeaderCellDef>
+              <span [style.paddingLeft.px]="40"> </span>
+            </th>
+            <td mat-cell *matCellDef="let data">
+              <button
+                mat-icon-button
+                [style.visibility]="!data.expandable ? 'hidden' : ''"
+                [style.marginLeft.px]="data.level * 32"
+                (click)="treeControl.toggle(data)"
+              >
+                <mat-icon class="mat-icon-rtl-mirror">
+                  {{
+                    treeControl.isExpanded(data)
+                      ? "expand_more"
+                      : "chevron_right"
+                  }}
+                </mat-icon>
+              </button>
+
+              {{ data.Name }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="Daily">
+            <th mat-header-cell *matHeaderCellDef>Daily</th>
+            <td
+              mat-cell
+              [style.color]="data.Daily < 0 ? 'red' : 'green'"
+              *matCellDef="let data"
+            >
+              {{ data.Daily | number: "0.8":"fr-FR" }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="MonthToDate">
+            <th mat-header-cell *matHeaderCellDef>Month To Date</th>
+            <td
+              mat-cell
+              [style.color]="data.MonthToDate < 0 ? 'red' : 'green'"
+              *matCellDef="let data"
+            >
+              {{ data.MonthToDate | number: "0.8":"fr-FR" }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="YearToDate">
+            <th mat-header-cell *matHeaderCellDef>Year To Date</th>
+            <td
+              mat-cell
+              [style.color]="data.YearToDate < 0 ? 'red' : 'green'"
+              *matCellDef="let data"
+            >
+              {{ data.YearToDate | number: "0.8":"fr-FR" }}
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      </mat-card>
+    </div>
+  </div>
+</div>

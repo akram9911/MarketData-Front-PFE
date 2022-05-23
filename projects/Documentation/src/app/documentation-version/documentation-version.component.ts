@@ -44,7 +44,7 @@ export class DocumentationVersionComponent extends PswCRUDComponent {
   }
 
   ngOnInit() {
-    //base ngOnInit
+    // base ngOnInit
     super.ngOnInit();
     this.getAll();
     this.IsPagedComponent = false;
@@ -83,7 +83,7 @@ export class DocumentationVersionComponent extends PswCRUDComponent {
   Edit(element: any) {
     super.Dialog(
       {
-        element: element,
+        element,
         title: this.title,
       },
       EditComponent,
@@ -102,7 +102,7 @@ export class DocumentationVersionComponent extends PswCRUDComponent {
   Audit(element: any) {
     super.Dialog(
       {
-        element: element,
+        element,
         title: this.title,
       },
       AuditComponent,
@@ -122,7 +122,7 @@ export class DocumentationVersionComponent extends PswCRUDComponent {
   Delete(element: any) {
     super.Dialog(
       {
-        element: element,
+        element,
         title: this.title,
       },
       DeleteComponent,

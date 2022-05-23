@@ -1,0 +1,114 @@
+<div class="back">
+  <button mat-button (click)="navigateHome()" class="back-button">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+  <button mat-button disabled class="back-title">{{ title }}</button>
+</div>
+
+<mat-tree [dataSource]="treeData" [treeControl]="treeControl" class="nav-tree">
+  <!-- This is the tree node template for leaf nodes -->
+  <mat-tree-node
+    *matTreeNodeDef="let node"
+    matTreeNodePadding
+    matTreeNodePaddingIndent="10"
+    [routerLink]="
+      node.node.children.length == 0
+        ? ['', { outlets: { primary: node.node.route } }]
+        : null
+    "
+    [routerLinkActive]="node.node.children.length == 0 ? ['active'] : ''"
+    [routerLinkActiveOptions]="{ exact: true }"
+    class="nav-node"
+    [class]="'level-' + node.level"
+  >
+    <!-- use a disabled button to provide padding for tree leaf -->
+    <button mat-icon-button disabled></button>
+
+    <span class="menu-title">{{ node.name }}</span>
+
+    <span
+      *ngIf="node.node.tag !== ''"
+      class="float-right badge badge-{{ node.node.tagLevel }}"
+      style="margin-left: 10px;"
+      >{{ node.node.tag }}</span
+    >
+  </mat-tree-node>
+
+  <!-- This is the tree node template for expandable nodes -->
+  <mat-tree-node
+    *matTreeNodeDef="let node; when: hasChild"
+    matTreeNodePadding
+    matTreeNodePaddingIndent="10"
+    [routerLink]="
+      node.node.children.length == 0
+        ? ['', { outlets: { primary: node.node.route } }]
+        : null
+    "
+    [routerLinkActive]="node.node.children.length == 0 ? ['active'] : ''"
+    [routerLinkActiveOptions]="{ exact: true }"
+    class="nav-node"
+    [class]="'level-' + node.level"
+  >
+    <div matTreeNodeToggle [attr.aria-label]="'Toggle ' + node.name" style="display: flex; align-items: center;">
+      <button mat-icon-button>
+        <mat-icon class="mat-icon-rtl-mirror">
+          {{ treeControl.isExpanded(node) ? "expand_more" : "chevron_right" }}
+        </mat-icon>
+      </button>
+
+      <span class="menu-title">{{ node.name }}</span>
+
+      <span
+        *ngIf="node.node.tag !== ''"
+        class="float-right badge badge-{{ node.node.tagLevel }}"
+        style="margin-left: 10px;"
+        >{{ node.node.tag }}</span
+      >
+    </div>
+  </mat-tree-node>
+</mat-tree>
+
+<!--
+<mat-accordion>
+  <mat-expansion-panel
+    *ngFor="let node of dataSource"
+    [hideToggle]="node.children.length == 0 || !node.active"
+    [disabled]="node.children.length == 0"
+    class="parent-node"
+  >
+    <mat-expansion-panel-header
+      [routerLink]="
+        node.children.length == 0
+          ? ['', { outlets: { primary: node.route } }]
+          : null
+      "
+      [routerLinkActive]="node.children.length == 0 ? ['active'] : ''"
+      [routerLinkActiveOptions]="{ exact: true }"
+      [ngClass]="{
+        'node-header-disabled': !node.active,
+        'node-header': node.active
+      }"
+    >
+      <mat-panel-title>
+        <span class="nav-node-icon"
+          ><mat-icon *ngIf="!fa">{{ node.icon }}</mat-icon>
+          <i [class]="node.icon" *ngIf="fa"></i
+        ></span>
+        <span class="nav-node-title">{{ node.name }}</span>
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+    <mat-nav-list>
+      <mat-list-item
+        *ngFor="let child of node.children"
+        class="nav-node"
+        [routerLink]="['', { outlets: { primary: child.route } }]"
+        [routerLinkActive]="['active']"
+        [routerLinkActiveOptions]="{ exact: true }"
+        [disabled]="!child.active"
+      >
+        {{ child.name }}
+      </mat-list-item>
+    </mat-nav-list>
+  </mat-expansion-panel>
+</mat-accordion>
+ -->

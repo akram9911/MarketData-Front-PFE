@@ -23,6 +23,7 @@ import {
 } from "src/app/core/ui/helpers/notification-messages";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-tenor",
@@ -90,7 +91,7 @@ export class TenorComponent extends PswCRUDComponent {
   Details(element: Tenor) {
     const dialogRef = this.dialog.open(DetailsComponent, {
       data: {
-        element: element,
+        element,
         columns: this.displayedColumns,
       },
       width: "40%",
@@ -106,8 +107,8 @@ export class TenorComponent extends PswCRUDComponent {
   Audit(element: Tenor) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 4),
+        project : CONSTS.PRICING_PROJECT_NAME,
+        entity : 'TenorAudit',
         service: this._tenorAuditService,
         id: element.ID,
         title: "Tenor",
@@ -119,7 +120,7 @@ export class TenorComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "80%"
@@ -129,7 +130,7 @@ export class TenorComponent extends PswCRUDComponent {
   Edit(element: Tenor) {
     super.Dialog(
       {
-        element: element,
+        element,
         columns: this.displayedColumns,
       },
       EditComponent,
@@ -139,7 +140,7 @@ export class TenorComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -159,7 +160,7 @@ export class TenorComponent extends PswCRUDComponent {
           this.getPagedList(null);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -178,7 +179,7 @@ export class TenorComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"

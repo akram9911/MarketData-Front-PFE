@@ -44,7 +44,7 @@ export class SwapDealService extends ApiService<SwapDeal> {
     return super.count(Routes.api_swapDeal_prefix + Routes.api_count_suffix);
   }
 
-  public Search(criteria: swapCriteria): Observable<HttpResponse<SwapDeal[]>> {
+  public Search(criteria: any): Observable<HttpResponse<SwapDeal[]>> {
     return super.postPagedList(
       Routes.api_swapDeal_prefix + Routes.api_search_suffix,
       criteria

@@ -1,0 +1,131 @@
+<h1 mat-dialog-title>Valuation Jobs History</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <mat-table
+    mat-table
+    matTableExporter
+    [dataSource]="listData"
+    class="ptf_table_hover"
+    matSort
+  >
+    <div class="ptf-loading-shade" *ngIf="isLoadingResults">
+      <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+    </div>
+
+    <ng-container matColumnDef="Name">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Name
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        <span class="name-cell">{{ element.EndUserFriendlyName }}</span>
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="StartDate">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Start Date
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.StartDate | date: "dd/MM/yyyy HH:mm:SS" }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="EndDate">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        End Date
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.EndDate | date: "dd/MM/yyyy HH:mm:SS" }}
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="Cancelled">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Cancelled
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        <mat-icon *ngIf="element.IsCancelled">done</mat-icon>
+        <mat-icon *ngIf="!element.IsCancelled">clear</mat-icon>
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="SingleRecurrence">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Single Recurrence
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        <mat-icon *ngIf="element.IsSingleRecurrence">done</mat-icon>
+        <mat-icon *ngIf="!element.IsSingleRecurrence">clear</mat-icon>
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="PeriodMinutes">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Period Minutes
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.PeriodMinutes }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="TimeoutMinutes">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Timeout Minutes
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.TimeOutMinutes }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="Exception">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Exception
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        <button
+          mat-stroked-button
+          color="warn"
+          type="button"
+          placement="bottom"
+          [ngbPopover]="popContent"
+          popoverTitle="Exeption body"
+          *ngIf="element.ExceptionOccured != null"
+        >
+          <mat-icon>error</mat-icon>
+        </button>
+        <button
+          mat-stroked-button
+          type="button"
+          *ngIf="element.ExceptionOccured == null"
+          disabled
+        >
+          <mat-icon>done_all</mat-icon>
+        </button>
+        <ng-template #popContent>
+          <div class="lead" style="font-size: 15px">
+            {{ element.ExceptionOccured }}
+          </div>
+        </ng-template>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+
+    <mat-row
+      *matRowDef="let row; columns: displayedColumns"
+      class="hover-element-row"
+    >
+    </mat-row>
+  </mat-table>
+  <ng-container *ngIf="isEmptyResults">
+    <div class="no-data-info">
+      <br />
+      <mat-icon>info</mat-icon>
+      <h5>No records</h5>
+    </div>
+  </ng-container>
+  <mat-paginator
+    [length]="length"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="pageSizeOptions"
+    (page)="pageEvent = getPagedList($event)"
+    showFirstLastButtons
+  ></mat-paginator>
+</div>

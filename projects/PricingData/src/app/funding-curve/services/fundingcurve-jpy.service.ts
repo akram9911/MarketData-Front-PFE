@@ -69,11 +69,10 @@ export class FundingCurveJPYService extends ApiService<FundingCurveJPY> {
       Routes.api_fundingCurveJPY_prefix +
         CommonRoutes.api_search_suffix +
         "?tradeDateStart=" +
-        this.datePipe.transform(
+       (this.datePipe.transform(
           criteria.tradeDateStart,
           this._shortDateFormat
-        ) ||
-        "" +
+        ) || "") +
           "&tradeDateEnd=" +
           (criteria.tradeDateEnd != null
             ? this.datePipe.transform(

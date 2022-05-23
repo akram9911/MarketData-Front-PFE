@@ -61,7 +61,7 @@ export class PricingDataJobHistoryService extends ApiService<PricingDataJobHisto
   public Search(
     criteria: PricingDataJobHistorySearchCriteria
   ): Observable<PricingDataJobHistory[]> {
-    let params = new HttpParams()
+    const params = new HttpParams()
       .append("isExceptionOccured", String(criteria.isExceptionOccured))
       .append("pageNo", criteria.pageNo.toString() || "1")
       .append("pageSize", criteria.pageSize.toString() || "999999999");

@@ -6,6 +6,8 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { environment } from "src/environments/environment";
 import { UrlRedirectionService } from "src/app/core/services/url-redirection.service";
+import { Store } from "@ngrx/store";
+import { selectAuthState } from "src/app/store/app.state";
 
 declare const ParticleNetwork: any;
 
@@ -19,24 +21,30 @@ export class HomeComponent implements OnInit {
   constructor(
     private _sss: SidebarStateService,
     private authService: AuthenticationService,
-    public _url: UrlRedirectionService
+    public _url: UrlRedirectionService,
+    private store : Store
   ) {}
-
+    authState
   ngOnInit() {
     this._sss.setIsNavDisabled(true);
     this.authService.currentUser.subscribe((res) => {
       this.currentUser = res;
     });
 
-    var canvasDiv = document.getElementById("particle-canvas");
-    var options = {
+    const canvasDiv = document.getElementById("particle-canvas");
+    const options = {
       particleColor: "#fff",
       background: "assets/imgs/backgrounds/bg.png",
       interactive: true,
       speed: "medium",
       density: "high",
     };
-    var particleCanvas = new ParticleNetwork(canvasDiv, options);
+    const particleCanvas = new ParticleNetwork(canvasDiv, options);
+
+    this.authState = this.store.select(selectAuthState);
+    this.authState.subscribe((state) => {
+      console.log(state)
+    });
   }
 
   downloadAddin() {
@@ -46,21 +54,21 @@ export class HomeComponent implements OnInit {
   circularSlideJqueryCode(): void {
     let i = 2;
 
-    $(document).ready(function () {
-      var radius = 200;
-      var fields = $(".itemDot");
-      var container = $(".dotCircle");
-      var width = container.width();
+    $(document).ready(function() {
+      let radius = 200;
+      const fields = $(".itemDot");
+      const container = $(".dotCircle");
+      const width = container.width();
       radius = width / 2.5;
 
-      var height = container.height();
-      var angle = 0,
+      const height = container.height();
+      let angle = 0,
         step = (2 * Math.PI) / fields.length;
-      fields.each(function () {
-        var x = Math.round(
+      fields.each(function() {
+        const x = Math.round(
           width / 2 + radius * Math.cos(angle) - $(this).width() / 2
         );
-        var y = Math.round(
+        const y = Math.round(
           height / 2 + radius * Math.sin(angle) - $(this).height() / 2
         );
 
@@ -71,8 +79,8 @@ export class HomeComponent implements OnInit {
         angle += step;
       });
 
-      $(".itemDot").click(function () {
-        var dataTab = $(this).data("tab");
+      $(".itemDot").click(function() {
+        const dataTab = $(this).data("tab");
         $(".itemDot").removeClass("active");
         $(this).addClass("active");
         $(".CirItem").removeClass("active");
@@ -89,8 +97,8 @@ export class HomeComponent implements OnInit {
         });
       });
 
-      setInterval(function () {
-        var dataTab = $(".itemDot.active").data("tab");
+      setInterval(function() {
+        let dataTab = $(".itemDot.active").data("tab");
         if (dataTab > 6 || i > 6) {
           dataTab = 1;
           i = 1;

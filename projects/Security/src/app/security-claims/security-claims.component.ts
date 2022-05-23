@@ -30,10 +30,10 @@ import { MatSort } from "@angular/material/sort";
   styleUrls: ["./security-claims.component.scss"],
 })
 export class SecurityClaimsComponent implements OnInit {
-  //Data Table Props
+  // Data Table Props
   listData: MatTableDataSource<SecurityClaim>;
-  isLoadingResults: boolean = true;
-  isEmptyResults: boolean = false;
+  isLoadingResults = true;
+  isEmptyResults = false;
   displayedColumns: string[] = [
     "Id",
     "Project",
@@ -43,7 +43,7 @@ export class SecurityClaimsComponent implements OnInit {
     "Operations",
   ];
 
-  expanded: boolean = false;
+  expanded = false;
 
   operations: ClaimOperation[] = [];
   projects: ClaimProject[] = [];
@@ -144,7 +144,7 @@ export class SecurityClaimsComponent implements OnInit {
   Edit(element: SecurityClaim) {
     const dialogRef = this.dialog.open(EditComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "40%",
     });
@@ -158,7 +158,7 @@ export class SecurityClaimsComponent implements OnInit {
   Delete(element: SecurityClaim) {
     const dialogRef = this.dialog.open(DeleteComponent, {
       data: {
-        element: element,
+        element,
       },
       width: "40%",
     });

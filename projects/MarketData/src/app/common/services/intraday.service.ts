@@ -31,17 +31,17 @@ export class IntradayService extends ApiService<IntraDay> {
     pageNo: number,
     pageSize: number
   ): Observable<HttpResponse<IntraDay[]>> {
-    let f_tradeDateStart =
+    const f_tradeDateStart =
       this.datePipe.transform(tradeDateStart, this._dateFormat) || "";
-    let f_tradeDateEnd =
+    const f_tradeDateEnd =
       this.datePipe.transform(tradeDateEnd, this._dateFormat) || "";
-    let f_snapDateStart =
+    const f_snapDateStart =
       this.datePipe.transform(SnapDateStart, this._dateFormat) || "";
-    let f_snapDateEnd =
+    const f_snapDateEnd =
       this.datePipe.transform(SnapDateEnd, this._dateFormat) || "";
-    let f_maturityDateStart =
+    const f_maturityDateStart =
       this.datePipe.transform(maturityDateStart, this._dateFormat) || "";
-    let f_maturityDateEnd =
+    const f_maturityDateEnd =
       this.datePipe.transform(maturityDateEnd, this._dateFormat) || "";
 
     return super.postPagedList(
@@ -59,9 +59,9 @@ export class IntradayService extends ApiService<IntraDay> {
     pageNo: number,
     pageSize: number
   ): Observable<HttpResponse<IntraDay[]>> {
-    let f_snapTimeStart =
+    const f_snapTimeStart =
       this.datePipe.transform(snapTimeStart, this._dateFormat) || "";
-    let f_snapTimeEnd =
+    const f_snapTimeEnd =
       this.datePipe.transform(snapTimeEnd, this._dateFormat) || "";
 
     return super.postPagedList(
@@ -79,9 +79,9 @@ export class IntradayService extends ApiService<IntraDay> {
     pageNo: number,
     pageSize: number
   ): Observable<HttpResponse<IntraDay[]>> {
-    let f_snapTimeStart =
+    const f_snapTimeStart =
       this.datePipe.transform(snapTimeStart, this._dateFormat) || "";
-    let f_snapTimeEnd =
+    const f_snapTimeEnd =
       this.datePipe.transform(snapTimeEnd, this._dateFormat) || "";
 
     return super.postPagedList(
@@ -117,7 +117,7 @@ export class IntradayService extends ApiService<IntraDay> {
     snapTimeStart: Date,
     snapTimeEnd: Date
   ): Observable<IntraDay> {
-    let params = `?snapTimeStart=${this.formatDate(
+    const params = `?snapTimeStart=${this.formatDate(
       snapTimeStart
     )}&snapTimeEnd=${this.formatDate(snapTimeEnd)}&ric=${ric}`;
     return super.get(Routes.api_intradays_prefix + "LastSnapTime" + params);
@@ -232,7 +232,7 @@ export class IntradayService extends ApiService<IntraDay> {
     return super.get(Routes.api_intradays_prefix + id + "/2");
   }
 
-  //Import csv file from bkam website
+  // Import csv file from bkam website
   UploadTMPBkamCurve(model: any, files): Observable<any> {
     const formData: FormData = new FormData();
     for (let i = 0; i < files.length; i++) {

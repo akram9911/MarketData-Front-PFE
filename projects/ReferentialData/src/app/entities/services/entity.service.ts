@@ -11,11 +11,12 @@ import {
   Guarantor,
   Issuer,
   CentralizingAgent,
+  EconomicAgent,
 } from "../../common/models/common-models.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
 export class EntityService<T> extends ApiService<T> {
-  endpoint: string = "";
+  endpoint = "";
   constructor(
     protected env: EnvService,
     protected http: HttpClient,
@@ -91,5 +92,17 @@ export class CentralizingAgentService extends EntityService<CentralizingAgent> {
     protected env: EnvService
   ) {
     super(env, http, datePipe, Routes.api_centralizing_agent_prefix);
+  }
+}
+@Injectable({
+  providedIn: "root",
+})
+export class EconomicAgentService extends EntityService<EconomicAgent> {
+  constructor(
+    protected http: HttpClient,
+    protected datePipe: DatePipe,
+    protected env: EnvService
+  ) {
+    super(env, http, datePipe, Routes.api_economic_agent_prefix);
   }
 }

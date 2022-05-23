@@ -67,7 +67,7 @@ export class EditComponent implements OnInit {
         (this.editForm.get("Endpoints") as FormArray).push(
           this.fb.group({
             Id: [x.Id],
-            UrlEndPoint: [x.UrlEndPoint, [Validators.required]],
+            UrlEndPoint: [x.UrlEndPoint.trim(), [Validators.required]],
             ProjectId: [x.ProjectId, [Validators.required, ServerValidation]],
           })
         );
@@ -107,7 +107,7 @@ export class EditComponent implements OnInit {
     if (this.editForm.valid) {
       this.envService.Edit(this.config.Id, this.editForm.value).subscribe(
         (res) => {
-          let obs: Observable<any>[] = [];
+          const obs: Observable<any>[] = [];
           this.editForm.value.Endpoints.forEach((element) => {
             if (element.Id == null) {
               obs.push(

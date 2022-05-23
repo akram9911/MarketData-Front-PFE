@@ -126,7 +126,7 @@ export class EditComponent implements OnInit {
   }
 
   submit(): void {
-    let fxForwardDeal = this.editForm.value;
+    const fxForwardDeal = this.editForm.value;
     fxForwardDeal.LastModification = new Date();
     this.fxForwardService.Edit(fxForwardDeal, this.data.element.ID).subscribe(
       (res) => {

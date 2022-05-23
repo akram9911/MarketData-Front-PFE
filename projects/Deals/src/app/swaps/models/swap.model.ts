@@ -117,7 +117,7 @@ export class SwapLegDto {
   CptyId: number;
   SwapDealId: number;
   LegTypeId: number;
-  //unnecessary props
+  // unnecessary props
   Floor: number;
   Cap: number;
   LockoutDate: Date;

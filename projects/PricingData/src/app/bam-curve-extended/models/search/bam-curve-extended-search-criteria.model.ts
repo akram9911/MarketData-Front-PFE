@@ -1,4 +1,4 @@
 export class BamCurveExtendedSearchCriteria {
-  TradeDateStart : string;
-  TradeDateEnd : string;
+  TradeDateStart: string;
+  TradeDateEnd: string;
 }

@@ -53,7 +53,7 @@ export class StockKpiComponent implements OnInit {
 
   getStockKpis() {
     this.loading = true;
-    let obs: Observable<any>[] = [];
+    const obs: Observable<any>[] = [];
     this.rics.map((x) => {
       const criteria = new CurveSearchCriteria();
       criteria.ChainRic = x.Ric;

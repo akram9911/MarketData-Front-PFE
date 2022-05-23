@@ -33,4 +33,7 @@ export class DealsJobService extends ApiService<DealsJob> {
       Routes.api_jobs_prefix + "?pageNo=" + pageNo + "&pageSize=" + pageSize
     );
   }
+
+
+
 }

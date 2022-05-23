@@ -7,10 +7,10 @@ import { CONSTS } from "src/environments/environment.consts";
 @Component({
   selector: "app-sidebar",
   template: `
-    <app-cmd-sidebar
+    <app-psw-sidebar
       [dataSource]="TREE_DATA"
       title="Documentation"
-    ></app-cmd-sidebar>
+    ></app-psw-sidebar>
   `,
 })
 export class SidebarComponent {

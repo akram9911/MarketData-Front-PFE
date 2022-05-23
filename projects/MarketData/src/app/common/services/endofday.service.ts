@@ -32,7 +32,7 @@ export class EndOfDayService extends ApiService<EndOfDay> {
     pageNo: number,
     pageSize: number
   ): Observable<HttpResponse<EndOfDay[]>> {
-    let params = new HttpParams()
+    const params = new HttpParams()
       .append("tradeDateStart", this.formatDate(tradeDateStart))
       .append("tradeDateEnd", this.formatDate(tradeDateEnd))
       .append("createdOnStart", this.formatDate(createdOnStart))
@@ -126,7 +126,7 @@ export class EndOfDayService extends ApiService<EndOfDay> {
     pageNo: number,
     pageSize: number
   ): Observable<HttpResponse<EndOfDay[]>> {
-    let params = new HttpParams()
+    const params = new HttpParams()
       .append("tradeDateStart", this.formatDate(tradeDateStart))
       .append("tradeDateEnd", this.formatDate(tradeDateEnd))
       .append("createdOnStart", this.formatDate(createdOnStart))

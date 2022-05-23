@@ -66,12 +66,12 @@ export class PnlExplainComponent implements OnInit {
       },
       xaxis: {
        tickAmount: 10,
-       tickPlacement  :'on',
+       tickPlacement  : 'on',
         categories : Object.keys(enumMap).filter(k => isNaN(Number(k)))
       },
       yaxis: {
         labels: {
-          formatter: function (value) {
+          formatter(value) {
             return value.toFixed(2);
           },
         },

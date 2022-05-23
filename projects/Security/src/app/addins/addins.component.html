@@ -77,11 +77,11 @@
       <ng-container matColumnDef="Operations">
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
-          <button matTooltip="Modifier" mat-icon-button (click)="Edit(element)">
+          <button matTooltip="Update" mat-icon-button (click)="Edit(element)">
             <mat-icon>border_color</mat-icon>
           </button>
           <button
-            matTooltip="Supprimer"
+            matTooltip="Delete"
             mat-icon-button
             (click)="Delete(element)"
           >

@@ -40,7 +40,7 @@ export class AuditComponent extends TerminateComponent implements OnInit {
       .GetAudit(this.data.element.ID)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
-        //TODO : Needs a check, res[0] could be null
+        // TODO : Needs a check, res[0] could be null
         this.displayedColumns = BasicModelAudit.describe(res[0]).filter(
           (x) => x !== "DataSourceType"
         );

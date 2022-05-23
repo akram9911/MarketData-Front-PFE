@@ -6,12 +6,12 @@ import { SecurityClaimData } from "projects/Security/src/app/security-claims/mod
 import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
 import { CONSTS } from "src/environments/environment.consts";
 
-const ROUTING_PREFIX: string = "support/";
+const ROUTING_PREFIX = "support/";
 
 @Component({
   selector: "app-sidebar",
   template: `
-    <app-cmd-sidebar [dataSource]="TREE_DATA" title="Support"></app-cmd-sidebar>
+    <app-psw-sidebar [dataSource]="TREE_DATA" title="Support"></app-psw-sidebar>
   `,
 })
 export class SidebarComponent implements OnInit {
@@ -42,6 +42,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           project: CONSTS.QR_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Quantitative research",
@@ -52,6 +53,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           project: CONSTS.QR_PROJECT_NAME,
           areas: null,
+          children: [],
         },
       ],
       active: true,
@@ -74,6 +76,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           project: CONSTS.QR_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Department",
@@ -84,6 +87,7 @@ export class SidebarComponent implements OnInit {
           sidebar: this.sidebar,
           project: CONSTS.QR_PROJECT_NAME,
           areas: null,
+          children: [],
         },
         {
           name: "Ticket Type",
@@ -91,6 +95,7 @@ export class SidebarComponent implements OnInit {
           icon: "library_books",
           active: true,
           ext: false,
+          children: [],
           sidebar: this.sidebar,
           project: CONSTS.QR_PROJECT_NAME,
           areas: null,
@@ -100,6 +105,7 @@ export class SidebarComponent implements OnInit {
           route: ROUTING_PREFIX + "users",
           icon: "people",
           active: true,
+          children: [],
           ext: false,
           sidebar: this.sidebar,
           project: CONSTS.QR_PROJECT_NAME,
@@ -110,6 +116,7 @@ export class SidebarComponent implements OnInit {
           route: ROUTING_PREFIX + "roles",
           icon: "people",
           active: true,
+          children: [],
           ext: false,
           sidebar: this.sidebar,
           project: CONSTS.QR_PROJECT_NAME,
@@ -121,6 +128,7 @@ export class SidebarComponent implements OnInit {
           icon: "people",
           active: true,
           ext: false,
+          children: [],
           sidebar: this.sidebar,
           project: CONSTS.QR_PROJECT_NAME,
           areas: null,
@@ -131,6 +139,7 @@ export class SidebarComponent implements OnInit {
           icon: "people",
           active: true,
           ext: false,
+          children: [],
           sidebar: this.sidebar,
           project: CONSTS.QR_PROJECT_NAME,
           areas: null,
@@ -139,6 +148,7 @@ export class SidebarComponent implements OnInit {
           name: "Status",
           route: ROUTING_PREFIX + "status",
           icon: "people",
+          children: [],
           active: true,
           ext: false,
           sidebar: this.sidebar,
@@ -151,6 +161,7 @@ export class SidebarComponent implements OnInit {
           icon: "people",
           active: true,
           ext: false,
+          children: [],
           sidebar: this.sidebar,
           project: CONSTS.QR_PROJECT_NAME,
           areas: null,
@@ -163,6 +174,7 @@ export class SidebarComponent implements OnInit {
           active: true,
           ext: false,
           sidebar: this.sidebar,
+          children: [],
           project: CONSTS.QR_PROJECT_NAME,
           areas: null,
         },
@@ -170,6 +182,7 @@ export class SidebarComponent implements OnInit {
           name: "FAQs Management",
           route: ROUTING_PREFIX + "faqs",
           icon: "people",
+          children: [],
           active: true,
           ext: false,
           sidebar: this.sidebar,
@@ -235,7 +248,7 @@ export class SidebarComponent implements OnInit {
       (user) => {
         if (user != null) {
           this.verifyMenus(user.claims);
-          //deactivate config based on roles instead of areas
+          // deactivate config based on roles instead of areas
           if ((user.QR.roles as string[]).indexOf("Admin") === -1) {
             this.TREE_DATA.find((x) => x.name === "Configuration").active =
               false;

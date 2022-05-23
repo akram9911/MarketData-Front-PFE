@@ -133,11 +133,11 @@ export class AddComponent implements OnInit {
     if (this.newAttachement != null) {
       const reader = new FileReader();
       reader.readAsArrayBuffer(this.file);
-      let bytearr = [];
+      const bytearr = [];
       reader.onloadend = (e) => {
         this.newAttachement.Descriptive = this.description;
         this.newAttachement.RequestID = this.r.ID;
-        let arr = new Uint8Array(reader.result as ArrayBuffer);
+        const arr = new Uint8Array(reader.result as ArrayBuffer);
         for (let index = 0; index < arr.length; index++) {
           bytearr.push(arr[index]);
         }

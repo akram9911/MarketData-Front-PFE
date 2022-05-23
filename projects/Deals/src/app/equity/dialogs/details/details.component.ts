@@ -35,7 +35,7 @@ export class DetailsComponent implements OnInit {
           this.selectedEquity = res;
         },
         (err) => {
-          //TODO
+          // TODO
         }
       );
     }

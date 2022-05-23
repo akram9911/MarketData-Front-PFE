@@ -1,4 +1,4 @@
-import { TenorEnum } from "../../swap/models/swap-pricing.model";
+import { LegPricing, TenorEnum } from "../../swap/models/swap-pricing.model";
 
 export interface CCSNotionalExchangeResults {
   NPVs: any[];
@@ -44,12 +44,12 @@ export interface CCSLegResults {
   ProjectionPricingCurve: Map<TenorEnum, number>;
 
 
-  mergedArrays : any[]
+  mergedArrays: any[];
 }
 
 export interface CCSPricingResult {
   PricingDate: Date;
   Price: number;
-  FirstLegResult: CCSLegResults;
-  SecondLegResults: CCSLegResults;
+  FirstLegResult: LegPricing;
+  SecondLegResults: LegPricing;
 }

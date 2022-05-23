@@ -45,9 +45,15 @@ export class BondService extends ApiService<Bond> {
     return super.count(Routes.api_bond_prefix + Routes.api_count_suffix);
   }
 
-  public Search(criteria: bondCriteria): Observable<HttpResponse<Bond[]>> {
+  public Search(criteria: any): Observable<HttpResponse<Bond[]>> {
     return super.postPagedList(
       Routes.api_bond_prefix + Routes.api_search_suffix,
+      criteria
+    );
+  }
+  public SearchByIds(criteria): Observable<Bond[]> {
+    return super.postAny(
+      Routes.api_bond_prefix + "SearchCriteriaList",
       criteria
     );
   }
@@ -56,6 +62,10 @@ export class BondService extends ApiService<Bond> {
     return super.get(
       Routes.api_bond_prefix + Routes.api_Kplus_suffix + KplusId
     );
+  }
+
+  public getIsinsByFolders(folders: string[]): Observable<any> {
+    return super.postAny<any>(Routes.api_bond_prefix + "Folders", folders);
   }
 
   public Edit(model: BondDealDto, id: number): Observable<BondDeal> {

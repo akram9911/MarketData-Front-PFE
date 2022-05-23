@@ -75,8 +75,8 @@ export class DealCheckComponent implements OnInit {
   expandedElement: any | null;
   expandedElementFlag = false;
 
-  //Filter accordion flag
-  expanded: boolean = true;
+  // Filter accordion flag
+  expanded = true;
   selectedTabIndex = 0;
 
   detailsData: any[] = [];
@@ -108,10 +108,12 @@ export class DealCheckComponent implements OnInit {
         this.data = res;
         this.isEmptyResults = this.data.length <= 0;
         this.data.forEach((x) => {
-          if (x.TombeesToDayPET)
+          if (x.TombeesToDayPET) {
             x.TombeesToDayPET.Quantity = -x.TombeesToDayPET.Quantity;
-          if (x.TombeesToDayRepo)
+          }
+          if (x.TombeesToDayRepo) {
             x.TombeesToDayRepo.Quantity = -x.TombeesToDayRepo.Quantity;
+          }
         });
         this.datasource = new MatTableDataSource(
           this.data.sort((a, b) =>
@@ -193,7 +195,7 @@ export class DealCheckComponent implements OnInit {
       default:
         return item[prop];
     }
-  };
+  }
 
   applyFilter(v) {
     this.selectedDate = v;
@@ -203,10 +205,12 @@ export class DealCheckComponent implements OnInit {
       .subscribe((res) => {
         this.data = res;
         this.data.forEach((x) => {
-          if (x.TombeesToDayPET)
+          if (x.TombeesToDayPET) {
             x.TombeesToDayPET.Quantity = -x.TombeesToDayPET.Quantity;
-          if (x.TombeesToDayRepo)
+          }
+          if (x.TombeesToDayRepo) {
             x.TombeesToDayRepo.Quantity = -x.TombeesToDayRepo.Quantity;
+          }
         });
         this.datasource = new MatTableDataSource(
           this.data.sort((a, b) =>

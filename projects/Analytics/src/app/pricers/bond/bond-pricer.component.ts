@@ -58,9 +58,10 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
     this.isLoading = true;
     const criteria = new BondSearchCriteria();
     criteria.IsValid = true;
-    this.bondService.Search(criteria, 1, 100).subscribe(
+    this.bondService.Search(criteria, 1, 99999).subscribe(
       (res) => {
-        this.bonds = res.body;
+        this.bonds = res.body
+        /* .filter((bond) => this.isins.includes(bond.Isin)); */
         this.isLoading = false;
       },
       (err) => {
@@ -132,7 +133,7 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
       yaxis: {
         labels: {
           show: true,
-          formatter: function (value: number) {
+          formatter(value: number) {
             return value.toFixed(4);
           },
         },
@@ -168,7 +169,7 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
   }
 
   getBondPricingEvolution(): void {
-    if(this.ytm){
+    if (this.ytm) {
       this.getBondPriceYTM();
       return;
     }

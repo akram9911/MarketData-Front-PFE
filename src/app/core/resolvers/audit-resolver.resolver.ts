@@ -26,7 +26,7 @@ export class AuditLabelsResolver implements Resolve<any> {
 
   resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
     return this.service
-      .GetAll(route.data["project"], route.data["entity"])
+      .GetAll(route.data.project, route.data.entity)
       .pipe(
         catchError((error) => {
           return [];

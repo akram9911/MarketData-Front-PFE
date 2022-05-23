@@ -42,6 +42,6 @@ export class BondPnlCriteria {
   DealStatus: string;
   User: string;
   Cpty: string;
-  StartDate : Date;
+  StartDate: Date;
   EndDate: Date;
 }

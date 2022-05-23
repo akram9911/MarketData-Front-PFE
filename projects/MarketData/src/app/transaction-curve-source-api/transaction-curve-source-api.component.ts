@@ -20,6 +20,7 @@ import {
 } from "src/app/core/ui/helpers/notification-messages";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { CONSTS } from "src/environments/environment.consts";
 
 @Component({
   selector: "app-transaction-curve-source-api",
@@ -84,7 +85,7 @@ export class TransactionCurveSourceApiComponent extends PswCRUDComponent {
           this.getPagedList(null);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -104,7 +105,7 @@ export class TransactionCurveSourceApiComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -114,7 +115,7 @@ export class TransactionCurveSourceApiComponent extends PswCRUDComponent {
   Edit(element: TransactionCurveSourceApi) {
     super.Dialog(
       {
-        element: element,
+        element,
       },
       EditComponent,
       (result) => {
@@ -123,7 +124,7 @@ export class TransactionCurveSourceApiComponent extends PswCRUDComponent {
           this.getAll();
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "40%"
@@ -133,8 +134,8 @@ export class TransactionCurveSourceApiComponent extends PswCRUDComponent {
   Audit(element: TransactionCurveSourceApi) {
     super.Dialog(
       {
-        allColumns: this.auditLabels,
-        initialColumns: this.auditLabels.slice(0, 4),
+      project : CONSTS.MARKET_PROJECT_NAME,
+      entity : 'TransactionCurveAudit',
         service: this._curveSourceAuditService,
         id: element.ID,
         title: "Transaction Curve Source API",
@@ -146,7 +147,7 @@ export class TransactionCurveSourceApiComponent extends PswCRUDComponent {
           this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
         }
         if (result.status == DialogResponseStatus.Error) {
-          //this.ShowNotification(result.message)
+          // this.ShowNotification(result.message)
         }
       },
       "90%"

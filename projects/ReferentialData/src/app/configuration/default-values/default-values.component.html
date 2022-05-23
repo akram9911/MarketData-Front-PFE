@@ -66,7 +66,7 @@
 
       <ng-container matColumnDef="Navfields">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Propriété Navigation
+          Navigation field
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
           {{ element.Navfields }}
@@ -74,7 +74,7 @@
       </ng-container>
       <ng-container matColumnDef="DefaultValue">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Valeur Par Défaut
+          Default value
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
           <i>{{ element.DefaultValue }}</i></mat-cell
@@ -85,21 +85,21 @@
         <mat-cell *matCellDef="let element">
           <div class="desktop-operations">
             <button
-              matTooltip="Auditer"
+              matTooltip="Audit"
               mat-icon-button
               (click)="Audit(element)"
             >
               <mat-icon>history</mat-icon>
             </button>
             <button
-              matTooltip="Modifier"
+              matTooltip="Update"
               mat-icon-button
               (click)="Edit(element)"
             >
               <mat-icon>border_color</mat-icon>
             </button>
             <button
-              matTooltip="Supprimer"
+              matTooltip="Delete"
               mat-icon-button
               (click)="Delete(element)"
             >
@@ -115,21 +115,21 @@
           >
             <mat-menu #opmenu="matMenu">
               <button
-                matTooltip="Auditer"
+                matTooltip="Audit"
                 mat-icon-button
                 (click)="Audit(element)"
               >
                 <mat-icon>history</mat-icon>
               </button>
               <button
-                matTooltip="Modifier"
+                matTooltip="Update"
                 mat-icon-button
                 (click)="Edit(element)"
               >
                 <mat-icon>border_color</mat-icon>
               </button>
               <button
-                matTooltip="Supprimer"
+                matTooltip="Delete"
                 mat-icon-button
                 (click)="Delete(element)"
               >

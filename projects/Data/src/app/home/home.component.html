@@ -1,4 +1,4 @@
-<div class="jumbotron">
+<div class="jumbotron" style="height: 100%">
   <h1 class="display-4">Data Lake</h1>
   <p class="lead">
     Serves as central repositories and shared infrastructure for all
@@ -10,18 +10,9 @@
   <div class="features">
     <div class="row" style="margin-bottom: 30px">
       <div
-        class="col-3 feature"
+        class="col feature"
         style="text-align: center"
-        (click)="
-          navigateTo([
-            {
-              outlets: {
-                sidebar: 'ref-data-sidebar',
-                primary: 'ref-data/home'
-              }
-            }
-          ])
-        "
+        routerLink="/ref-data/home"
       >
         <i class="fa fa-2x fa-file-invoice-dollar"></i>
         <h4>Referential Data</h4>
@@ -31,18 +22,9 @@
         </p>
       </div>
       <div
-        class="col-3 feature"
+        class="col feature"
         style="text-align: center"
-        (click)="
-          navigateTo([
-            {
-              outlets: {
-                sidebar: 'market-data-sidebar',
-                primary: 'market-data/home'
-              }
-            }
-          ])
-        "
+        routerLink="/market-data/home"
       >
         <i class="fa fa-2x fa-university"></i>
         <h4>Market Data</h4>
@@ -52,45 +34,15 @@
         </p>
       </div>
       <div
-        class="col-3 feature"
+        class="col feature"
         style="text-align: center"
-        (click)="
-          navigateTo([
-            {
-              outlets: {
-                sidebar: 'pricing-data-sidebar',
-                primary: 'pricing-data/home'
-              }
-            }
-          ])
-        "
+        routerLink="/pricing-data/home"
       >
         <i class="fa fa-2x fa-chart-line"></i>
         <h4>Pricing Data</h4>
         <p>
           Gives you access to in-house constructed data. <br />
           Your source for funding curves, MAD processed curves (ZC, tenors..)
-        </p>
-      </div>
-      <div
-        class="col-3 feature"
-        style="text-align: center"
-        (click)="
-          navigateTo([
-            {
-              outlets: {
-                sidebar: 'deals-sidebar',
-                primary: 'deals/home'
-              }
-            }
-          ])
-        "
-      >
-        <i class="fa fa-2x fa-handshake"></i>
-        <h4>Deals</h4>
-        <p>
-          Serves as a secure central repository for transactional data, analysis
-          results and reportings historization
         </p>
       </div>
     </div>

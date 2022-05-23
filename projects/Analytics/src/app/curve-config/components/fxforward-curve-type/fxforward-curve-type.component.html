@@ -1,0 +1,115 @@
+<mat-progress-bar
+    mode="indeterminate"
+    *ngIf="isLoadingResults"
+    color="primary"
+  ></mat-progress-bar>
+  <mat-table
+  mat-table
+  matTableExporter
+  [dataSource]="listData"
+  class="ptf_table_hover"
+  matSort
+>
+  <ng-container matColumnDef="Currency">
+    <mat-header-cell *matHeaderCellDef mat-sort-header>
+      Currency
+    </mat-header-cell>
+    <mat-cell mat-cell *matCellDef="let element">
+      <mat-chip-list>
+        <mat-chip>
+          <div
+            class="currency-flag currency-flag-{{
+              element?.Currency | lowercase
+            }}"
+          ></div>
+          &nbsp;&nbsp;
+          {{ element?.Currency }}
+        </mat-chip>
+      </mat-chip-list>
+    </mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="CurveTypeConfig">
+    <mat-header-cell *matHeaderCellDef mat-sort-header>
+      CurveTypeConfig
+    </mat-header-cell>
+    <mat-cell mat-cell *matCellDef="let element">
+      <mat-chip-list *ngIf="element.CurveTypeConfig">
+        <mat-chip>{{
+          element.CurveTypeConfig.CurveType +
+            "_" +
+            element.CurveTypeConfig.CurrencyOne +
+            element.CurveTypeConfig.Tenor ||
+            "" + "_" + element.CurveTypeConfig?.Issuer
+        }}</mat-chip>
+      </mat-chip-list>
+    </mat-cell>
+  </ng-container>
+  <ng-container matColumnDef="InsturmentConfig">
+    <mat-header-cell *matHeaderCellDef mat-sort-header>
+      InstrumentConfig
+    </mat-header-cell>
+    <mat-cell mat-cell *matCellDef="let element">
+      {{ element.InstrumentConfig?.Name }}</mat-cell
+    >
+  </ng-container>
+
+  <ng-container matColumnDef="Operations">
+    <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+    <mat-cell *matCellDef="let element">
+      <div class="desktop-operations">
+        <button
+          matTooltip="Update"
+          mat-icon-button
+          (click)="Update(element, true)"
+        >
+          <mat-icon>border_color</mat-icon>
+        </button>
+
+        <button
+          matTooltip="Delete"
+          mat-icon-button
+          (click)="Delete(element)"
+        >
+          <mat-icon>delete_outline</mat-icon>
+        </button>
+      </div>
+
+      <button
+        mat-icon-button
+        id="responsive-operations"
+        [matMenuTriggerFor]="opmenu"
+        matTooltip="operations"
+      >
+        <mat-menu #opmenu="matMenu">
+          <button matTooltip="Audit" mat-icon-button>
+            <mat-icon>history</mat-icon>
+          </button>
+          <button matTooltip="Update" mat-icon-button>
+            <mat-icon>border_color</mat-icon>
+          </button>
+          <button matTooltip="Delete" mat-icon-button>
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </mat-menu>
+        <mat-icon>more_vert</mat-icon>
+      </button>
+    </mat-cell>
+  </ng-container>
+  <mat-header-row
+    *matHeaderRowDef="displayedColumns; sticky: true"
+  ></mat-header-row>
+
+  <mat-row
+    *matRowDef="let row; columns: displayedColumns"
+    class="hover-element-row"
+  >
+  </mat-row>
+</mat-table>
+<ng-container *ngIf="isEmptyResults">
+  <div class="no-data-info">
+    <br />
+    <mat-icon>info</mat-icon>
+    <h3>No records</h3>
+  </div>
+</ng-container>

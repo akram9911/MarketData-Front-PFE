@@ -11,7 +11,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
   providedIn: "root",
 })
 export class EquityConfigRicAuditService extends ApiAuditService<EquityConfigRicAudit> {
-  constructor(protected http: HttpClient, protected env : EnvService) {
+  constructor(protected http: HttpClient, protected env: EnvService) {
     super(http, env);
     super.loadApiUrlDynamically("marketdata");
   }
