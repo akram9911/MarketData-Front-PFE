@@ -7,9 +7,11 @@
   <div class="header-area">
     <h3 i18n>PnL Reporting</h3>
     <div class="row kpis">
-      <div class="col-4 kpi-card">
+      <div class="col-4">
         <mat-card
+          class="kpi-card"
           [ngClass]="cashJobStatus?.allExecuted ? 'kpi-card-ok' : 'kpi-card-ko'"
+          (click)="showJobsDetails(cashJobStatus.jobs)"
         >
           <mat-card-header>
             <mat-card-title>{{ cashJobStatus?.jobsCount }} </mat-card-title>
@@ -23,11 +25,13 @@
           </mat-card-header>
         </mat-card>
       </div>
-      <div class="col-4 kpi-card">
+      <div class="col-4">
         <mat-card
+          class="kpi-card"
           [ngClass]="
             dealsJobStatus?.allExecuted ? 'kpi-card-ok' : 'kpi-card-ko'
           "
+          (click)="showJobsDetails(dealsJobStatus.jobs)"
         >
           <mat-card-header>
             <mat-card-title>{{ dealsJobStatus?.jobsCount }} </mat-card-title>
@@ -53,7 +57,7 @@
             <mat-form-field appearance="outline">
               <mat-label>Folders</mat-label>
               <mat-select
-               [(ngModel)]="searchCriteria.FoldersList"
+                [(ngModel)]="searchCriteria.FoldersList"
                 (ngModelChane)="(searchCriteria.FoldersList)"
                 placeholder="Folders"
                 multiple

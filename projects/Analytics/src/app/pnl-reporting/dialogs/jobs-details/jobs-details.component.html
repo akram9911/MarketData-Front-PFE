@@ -1,0 +1,24 @@
+<div
+  *ngFor="let job of jobs"
+  [ngClass]="job.ExceptionOccured != null ? 'ko' : 'ok'"
+  class="job-history"
+>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col">
+        <b>{{ job?.EndUserFriendlyName }}</b>
+      </div>
+      <div class="col">
+        Last Execution at : {{ job?.StartDate | date: "dd/MM/yyyy HH:mm:SS" }}
+      </div>
+    </div>
+    <div class="row" *ngIf="job.ExceptionOccured != null">
+      <div class="col">
+        <div class="alert alert-danger alert-job" >
+          <mat-icon>warning</mat-icon>
+          <p style="float: right;">{{ job.ExceptionOccured }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

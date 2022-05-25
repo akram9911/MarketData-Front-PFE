@@ -78,6 +78,7 @@ import { JobsComponent } from './curve-config/jobs/jobs.component';
 import { DetailsComponent as CurveConfigJobDetails } from "./curve-config/jobs/dialogs/details/details.component";
 import { HistoryComponent as CurveConfigJobHistory } from "./curve-config/jobs/dialogs/history/history.component";
 import { RescheduleComponent as CurveConfigJobReschedule } from "./curve-config/jobs/dialogs/reschedule/reschedule.component";
+import { JobsDetailsComponent } from './pnl-reporting/dialogs/jobs-details/jobs-details.component';
 
 @NgModule({
   declarations: [
@@ -148,6 +149,7 @@ import { RescheduleComponent as CurveConfigJobReschedule } from "./curve-config/
     CurveConfigJobDetails,
     CurveConfigJobHistory,
     CurveConfigJobReschedule,
+    JobsDetailsComponent,
   ],
   imports: [
     BrowserModule,

@@ -1,8 +1,6 @@
-
 .header-area {
   position: relative;
   padding-bottom: 4.5rem;
-  z-index: -999;
   height: auto !important;
   background: rgb(18, 116, 128);
   background: linear-gradient(
@@ -54,6 +52,7 @@
 
 mat-card {
   height: 100%;
+  cursor: pointer;
 }
 
 mat-chip {
@@ -81,15 +80,17 @@ mat-chip {
   margin-right: 3px;
 }
 
-
 table {
   width: 100%;
 }
-
 
 .kpi-card-ok {
   background-color: #89ff89;
 }
 .kpi-card-ko {
   background-color: #ff8989;
+}
+
+.kpi-card:hover {
+  background-color: #bdc8d0;
 }

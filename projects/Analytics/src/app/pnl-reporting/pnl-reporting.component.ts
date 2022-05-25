@@ -25,6 +25,7 @@ import { CashJobHistoryService } from "../cash/cash-jobs/services/cash-job-histo
 import { DealsJobHistoryService } from "projects/Deals/src/app/jobs/services/deals-job-history.service";
 import { CurveConfigJobHistoryService } from "../curve-config/jobs/services/curve-config-job-history.service";
 import * as moment from "moment";
+import { JobsDetailsComponent } from "./dialogs/jobs-details/jobs-details.component";
 @Component({
   selector: "app-pnl-reporting",
   templateUrl: "./pnl-reporting.component.html",
@@ -198,4 +199,9 @@ export class PnlReportingComponent extends PswCRUDComponent {
       }
     );
   }
+
+  showJobsDetails(jobs) : void {
+    this.dialog.open(JobsDetailsComponent , {data : jobs, width : "60%"})
+  }
+
 }
