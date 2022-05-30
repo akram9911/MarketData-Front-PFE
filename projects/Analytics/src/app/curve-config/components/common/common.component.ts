@@ -9,7 +9,7 @@ import { DeskService } from "../../services/desk.service";
 import { TenorConfigComponent } from "./dialogs/tenor-config/tenor-config.component";
 import { TenorConfigService } from "../curve-tenor-config/services/tenor-config.service";
 import { CurveResultService } from "../curve-type-config/services/curve-result.service";
-import { UpdateCurveTypeConfigComponent } from "../curve-type-config/dialogs/update-curve-type-config/update-curve-type-config.component";
+import { UpdateCurveTypeConfigComponent } from "./dialogs/update-curve-type-config/update-curve-type-config.component";
 
 @Component({
   selector: "app-common",

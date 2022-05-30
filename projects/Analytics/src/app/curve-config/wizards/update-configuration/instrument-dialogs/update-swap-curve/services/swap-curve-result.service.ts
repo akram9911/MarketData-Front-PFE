@@ -5,7 +5,7 @@ import { Observable } from "rxjs";
 import { ApiService } from "src/app/core/services/api.service";
 import { EnvService } from "src/app/core/services/settings/env.service";
 import { SwapCurveResult } from "../models/swap-curve-result.model";
-import Routes from "../../../common/routes";
+import Routes from "../../../../../common/routes";
 
 @Injectable({
   providedIn: "root",

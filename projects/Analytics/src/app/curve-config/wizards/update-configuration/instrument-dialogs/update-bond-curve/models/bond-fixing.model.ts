@@ -1,5 +1,4 @@
-import { Fixing } from "../../../models/configuration.model";
-import { CurveResult } from "../../curve-type-config/models/curve-result.model";
+import { CurveResult } from "projects/Analytics/src/app/curve-config/components/curve-type-config/models/curve-result.model";
 import { BondCurveResult } from "./bond-curve-result.model";
 
 export class BondFixing {

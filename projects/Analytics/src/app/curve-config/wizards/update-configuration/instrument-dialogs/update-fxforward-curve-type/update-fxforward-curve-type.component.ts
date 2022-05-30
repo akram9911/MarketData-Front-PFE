@@ -23,11 +23,13 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   curveTenorConfigs = [];
   currencyFlags = CurrencyFlag;
 
+  fxForwardResult = {};
+
   constructor(
     public dialogRef: MatDialogRef<UpdateFxforwardCurveTypeComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
-    private curveResultService: CurveResultService,
+    private curveResultService: CurveResultService
   ) {}
 
   ngOnInit(): void {
@@ -58,10 +60,77 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
           SpecificFxForwardSpreads: [],
         });
       } else {
-        this.AddDiscountItem({CurrencyFlag: "CCY1",});
-        this.AddDiscountItem({CurrencyFlag: "CCY2",});
+        this.AddCCYCouple(
+          { CurrencyFlag: "CCY1", Currency: null },
+          { CurrencyFlag: "CCY2", Currency: null }
+        );
       }
     }
+  }
+
+  AddCCYCouple(element1, element2): void {
+    this.DiscountCurve.push(
+      this.fb.group({
+        FxForwardDiscountingCCYResults: this.fb.array([
+          this.fb.group({
+            ID: element1?.ID || 0,
+            FxForwardCurveResultID: this.data?.element1?.ID || 0,
+            Currency: [
+              {
+                value: element1?.Currency,
+                disabled: element1?.Currency !== null,
+              },
+            ],
+            CurrencyFlag: [{ value: element1?.CurrencyFlag, disabled: true }],
+            DiscountingCurveID: [element1?.DiscountingCurveID],
+            FxForwardSpreads:
+              element1?.FxForwardSpreads?.length > 0
+                ? this.fb.array(
+                    element1?.FxForwardSpreads.map((s) => {
+                      return this.fb.group({
+                        ID: s?.ID || 0,
+                        FxForwardDiscountingResultID:
+                          s?.FxForwardDiscountingResultID || 0,
+                        SpecificFxForwardCurveResultID:
+                          s?.SpecificFxForwardCurveResultID || 0,
+                        Tenor: [{ value: s.Tenor, disabled: true }],
+                        Spread: [s.Spread, [Validators.required]],
+                      });
+                    })
+                  )
+                : this.fb.array([]),
+          }),
+          this.fb.group({
+            ID: element2?.ID || 0,
+            FxForwardCurveResultID: this.data?.element2?.ID || 0,
+            Currency: [
+              {
+                value: element2?.Currency,
+                disabled: element2?.Currency !== null,
+              },
+            ],
+            CurrencyFlag: [{ value: element2?.CurrencyFlag, disabled: true }],
+            DiscountingCurveID: [element2?.DiscountingCurveID],
+            FxForwardSpreads:
+              element2?.FxForwardSpreads?.length > 0
+                ? this.fb.array(
+                    element2?.FxForwardSpreads.map((s) => {
+                      return this.fb.group({
+                        ID: s?.ID || 0,
+                        FxForwardDiscountingResultID:
+                          s?.FxForwardDiscountingResultID || 0,
+                        SpecificFxForwardCurveResultID:
+                          s?.SpecificFxForwardCurveResultID || 0,
+                        Tenor: [{ value: s.Tenor, disabled: true }],
+                        Spread: [s.Spread, [Validators.required]],
+                      });
+                    })
+                  )
+                : this.fb.array([]),
+          }),
+        ]),
+      })
+    );
   }
 
   get DiscountCurve(): FormArray {
@@ -69,16 +138,10 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   }
 
   AddGlobalConfiguration() {
-    this.AddDiscountItem({
-      CurrencyFlag: "CCY1",
-      Currency : null,
-      DiscountingCurveID : null
-    });
-    this.AddDiscountItem({
-      CurrencyFlag: "CCY2",
-      Currency : null,
-      DiscountingCurveID : null
-    });
+    this.AddCCYCouple(
+      { CurrencyFlag: "CCY1", Currency: null, DiscountingCurveID: null },
+      { CurrencyFlag: "CCY1", Currency: null, DiscountingCurveID: null }
+    );
   }
 
   AddDiscountItem(element) {
@@ -88,7 +151,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
           ID: element?.ID || 0,
           SpecificFxForwardCurveResultID: this.data?.element?.ID || 0,
           Currency: [element?.Currency],
-          CurrencyFlag: [{value : element?.CurrencyFlag , disabled : true}],
+          CurrencyFlag: [{ value: element?.CurrencyFlag, disabled: true }],
           DiscountingCurveID: [element?.DiscountingCurveID],
           SpecificFxForwardSpreads:
             element?.SpecificFxForwardSpreads?.length > 0
@@ -112,8 +175,10 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
         this.fb.group({
           ID: element?.ID || 0,
           FxForwardCurveResultID: this.data?.element?.ID || 0,
-          Currency: [{ value: element?.Currency, disabled: element?.Currency !== null }],
-          CurrencyFlag: [{value : element?.CurrencyFlag , disabled : true}],
+          Currency: [
+            { value: element?.Currency, disabled: element?.Currency !== null },
+          ],
+          CurrencyFlag: [{ value: element?.CurrencyFlag, disabled: true }],
           DiscountingCurveID: [element?.DiscountingCurveID],
           FxForwardSpreads:
             element?.FxForwardSpreads?.length > 0
@@ -143,6 +208,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   loadSpreads(
     curveResultId,
     configItemId,
+    resultItemId,
     fxForwardResultId,
     manualLoad = false
   ): void {
@@ -152,7 +218,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
             `DiscountingResults.${configItemId}.SpecificFxForwardSpreads`
           ) as FormArray)
         : (this.updateForm.get(
-            `DiscountingResults.${configItemId}.FxForwardSpreads`
+            `DiscountingResults.${configItemId}.FxForwardDiscountingCCYResults.${resultItemId}.FxForwardSpreads`
           ) as FormArray);
     if (manualLoad || spreadsArray.length > 0) {
       spreadsArray.clear();
@@ -228,13 +294,13 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   }
 
   submitToWizard(): void {
-    const updateFormValue = this.updateForm.getRawValue();
-    this.dialogRef.close({
+    console.log(this.updateForm.getRawValue());
+    /*   this.dialogRef.close({
       status: DialogResponseStatus.Success,
       data: {
         ...this.updateForm.getRawValue(),
       },
-    });
+    }); */
   }
 
   onNoClick(): void {

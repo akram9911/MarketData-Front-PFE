@@ -27,6 +27,27 @@ export class DiscountedExchangeRateComponent extends PswCRUDComponent {
   COMBOS = [
     {
       CC1: Currency.EUR,
+      CC2: Currency.MAD,
+    },
+    {
+      CC1: Currency.USD,
+      CC2: Currency.MAD,
+    },
+    {
+      CC1: Currency.GBP,
+      CC2: Currency.MAD,
+    },
+    {
+      CC1: Currency.JPY,
+      CC2: Currency.MAD,
+    },
+    {
+      CC1: Currency.AED,
+      CC2: Currency.MAD,
+    },
+
+    {
+      CC1: Currency.EUR,
       CC2: Currency.USD,
     },
     {

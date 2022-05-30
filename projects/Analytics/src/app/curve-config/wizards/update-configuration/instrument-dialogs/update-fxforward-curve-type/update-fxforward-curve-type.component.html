@@ -33,11 +33,479 @@
               </button>
             </div>
           </div>
-          <div
-            *ngFor="let item of DiscountCurve.controls; let idx = index"
-            [formGroupName]="idx"
-            class="discount-item"
-          >
+          <div *ngIf="data.CurveConfigurationType === 'DealsIds'">
+            <div
+              *ngFor="let item of DiscountCurve.controls; let idx = index"
+              [formGroupName]="idx"
+              class="discount-item"
+            >
+              <div class="row">
+                <div class="col">
+                  <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Currency Flag</mat-label>
+                    <mat-select formControlName="CurrencyFlag">
+                      <mat-option
+                        *ngFor="let item of currencyFlags | enumToArray"
+                        [value]="item.name"
+                      >
+                        {{ item.name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col">
+                  <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Currency</mat-label>
+                    <mat-select formControlName="Currency">
+                      <mat-option
+                        *ngFor="let item of currencies | enumToArray"
+                        [value]="item.name"
+                      >
+                        {{ item.name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col">
+                  <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Curve input</mat-label>
+                    <mat-select
+                      formControlName="DiscountingCurveID"
+                      (selectionChange)="
+                        loadSpreads($event.value, idx, null,item.value.ID)
+                      "
+                    >
+                      <mat-option [value]="null">None</mat-option>
+                      <mat-option
+                        *ngFor="let item of curveTypes"
+                        [value]="item.ID"
+                      >
+                        {{ item.Name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div
+                  class="col-2"
+                  style="
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: center;
+                  "
+                >
+                  <button
+                    mat-raised-button
+                    type="button"
+                    color="warn"
+                    style="margin: 0.25rem 0; height: 60%; margin-right: 5px"
+                    (click)="deleteDiscountCurve(idx)"
+                    *ngIf="data.CurveConfigurationType === 'Folder'"
+                  >
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                  <button
+                    mat-raised-button
+                    type="button"
+                    color="primary"
+                    style="margin: 0.25rem 0; height: 60%"
+                    (click)="
+                      loadSpreads(
+                        item.controls['DiscountingCurveID'].value,
+                        idx,
+                        item.value.ID,
+                        true
+                      )
+                    "
+                  >
+                    <mat-icon>legend_toggle</mat-icon>
+                  </button>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col">
+                  <mat-accordion
+                    *ngIf="
+                      item.controls['SpecificFxForwardSpreads']['controls']
+                        .length > 0
+                    "
+                    formArrayName="SpecificFxForwardSpreads"
+                  >
+                    <mat-expansion-panel>
+                      <mat-expansion-panel-header
+                        style="padding: 0 24px !important"
+                      >
+                        <mat-panel-title> Spreads </mat-panel-title>
+                      </mat-expansion-panel-header>
+
+                      <div
+                        class="row"
+                        *ngFor="
+                          let spread of item.controls[
+                            'SpecificFxForwardSpreads'
+                          ].controls;
+                          let spreadIdx = index
+                        "
+                        [formGroupName]="spreadIdx"
+                      >
+                        <div class="col">
+                          <mat-form-field appearance="outline">
+                            <input matInput formControlName="Tenor" />
+                          </mat-form-field>
+                        </div>
+                        <div class="col">
+                          <mat-form-field appearance="outline">
+                            <input matInput formControlName="Spread" />
+                          </mat-form-field>
+                        </div>
+                      </div>
+                    </mat-expansion-panel>
+                  </mat-accordion>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="data.CurveConfigurationType === 'Folder'">
+            <div
+              *ngFor="let item of DiscountCurve.controls; let idx = index"
+              [formGroupName]="idx"
+              class="discount-item"
+            >
+              <div formArrayName="FxForwardDiscountingCCYResults">
+                <div
+                  *ngFor="
+                    let ccy of item.get('FxForwardDiscountingCCYResults')
+                      .controls;
+                    let ccyIdx = index
+                  "
+                  [formGroupName]="ccyIdx"
+                >
+                  <div class="row">
+                    <div class="col">
+                      <mat-form-field color="primary" appearance="outline">
+                        <mat-label>Currency Flag</mat-label>
+                        <mat-select formControlName="CurrencyFlag">
+                          <mat-option
+                            *ngFor="let item of currencyFlags | enumToArray"
+                            [value]="item.name"
+                          >
+                            {{ item.name }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="primary" appearance="outline">
+                        <mat-label>Currency</mat-label>
+                        <mat-select formControlName="Currency">
+                          <mat-option
+                            *ngFor="let item of currencies | enumToArray"
+                            [value]="item.name"
+                          >
+                            {{ item.name }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                    <div class="col">
+                      <mat-form-field color="primary" appearance="outline">
+                        <mat-label>Curve input</mat-label>
+                        <mat-select
+                          formControlName="DiscountingCurveID"
+                          (selectionChange)="
+                            loadSpreads($event.value, idx,ccyIdx, item.value.ID)
+                          "
+                        >
+                          <mat-option [value]="null">None</mat-option>
+                          <mat-option
+                            *ngFor="let item of curveTypes"
+                            [value]="item.ID"
+                          >
+                            {{ item.Name }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                    <div
+                      class="col-2"
+                      style="
+                        display: flex;
+                        flex-direction: row;
+                        justify-content: center;
+                      "
+                    >
+
+                      <button
+                        mat-raised-button
+                        type="button"
+                        color="primary"
+                        style="margin: 0.25rem 0; height: 60%"
+                        (click)="
+                          loadSpreads(
+                            ccy.controls['DiscountingCurveID'].value,
+                            idx,
+                            ccyIdx,
+                            item.value.ID,
+                            true
+                          )
+                        "
+                      >
+                        <mat-icon>legend_toggle</mat-icon>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="row" >
+                    <div class="col">
+                      <mat-accordion
+                        *ngIf="
+                          ccy.controls['FxForwardSpreads']['controls'].length > 0
+                        "
+                        formArrayName="FxForwardSpreads"
+                      >
+                        <mat-expansion-panel>
+                          <mat-expansion-panel-header
+                            style="padding: 0 24px !important"
+                          >
+                            <mat-panel-title> Spreads </mat-panel-title>
+                          </mat-expansion-panel-header>
+
+                          <div
+                            class="row"
+                            *ngFor="
+                              let spread of ccy.controls['FxForwardSpreads']
+                                .controls;
+                              let spreadIdx = index
+                            "
+                            [formGroupName]="spreadIdx"
+                          >
+                            <div class="col">
+                              <mat-form-field appearance="outline">
+                                <input matInput formControlName="Tenor" />
+                              </mat-form-field>
+                            </div>
+                            <div class="col">
+                              <mat-form-field appearance="outline">
+                                <input matInput formControlName="Spread" />
+                              </mat-form-field>
+                            </div>
+                          </div>
+                        </mat-expansion-panel>
+                      </mat-accordion>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!--      <div class="row">
+                <div class="col">
+                  <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Currency Flag</mat-label>
+                    <mat-select formControlName="CurrencyFlag">
+                      <mat-option
+                        *ngFor="let item of currencyFlags | enumToArray"
+                        [value]="item.name"
+                      >
+                        {{ item.name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col">
+                  <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Currency</mat-label>
+                    <mat-select formControlName="Currency">
+                      <mat-option
+                        *ngFor="let item of currencies | enumToArray"
+                        [value]="item.name"
+                      >
+                        {{ item.name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col">
+                  <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Curve input</mat-label>
+                    <mat-select
+                      formControlName="DiscountingCurveID"
+                      (selectionChange)="
+                        loadSpreads($event.value, idx, item.value.ID)
+                      "
+                    >
+                      <mat-option [value]="null">None</mat-option>
+                      <mat-option
+                        *ngFor="let item of curveTypes"
+                        [value]="item.ID"
+                      >
+                        {{ item.Name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div
+                  class="col-2"
+                  style="
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: center;
+                  "
+                >
+                  <button
+                    mat-raised-button
+                    type="button"
+                    color="warn"
+                    style="margin: 0.25rem 0; height: 60%; margin-right: 5px"
+                    (click)="deleteDiscountCurve(idx)"
+                    *ngIf="data.CurveConfigurationType === 'Folder'"
+                  >
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                  <button
+                    mat-raised-button
+                    type="button"
+                    color="primary"
+                    style="margin: 0.25rem 0; height: 60%"
+                    (click)="
+                      loadSpreads(
+                        item.controls['DiscountingCurveID'].value,
+                        idx,
+                        item.value.ID,
+                        true
+                      )
+                    "
+                  >
+                    <mat-icon>legend_toggle</mat-icon>
+                  </button>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col">
+                  <mat-accordion
+                    *ngIf="
+                      item.controls['SpecificFxForwardSpreads']['controls']
+                        .length > 0
+                    "
+                    formArrayName="SpecificFxForwardSpreads"
+                  >
+                    <mat-expansion-panel>
+                      <mat-expansion-panel-header
+                        style="padding: 0 24px !important"
+                      >
+                        <mat-panel-title> Spreads </mat-panel-title>
+                      </mat-expansion-panel-header>
+
+                      <div
+                        class="row"
+                        *ngFor="
+                          let spread of item.controls[
+                            'SpecificFxForwardSpreads'
+                          ].controls;
+                          let spreadIdx = index
+                        "
+                        [formGroupName]="spreadIdx"
+                      >
+                        <div class="col">
+                          <mat-form-field appearance="outline">
+                            <input matInput formControlName="Tenor" />
+                          </mat-form-field>
+                        </div>
+                        <div class="col">
+                          <mat-form-field appearance="outline">
+                            <input matInput formControlName="Spread" />
+                          </mat-form-field>
+                        </div>
+                      </div>
+                    </mat-expansion-panel>
+                  </mat-accordion>
+                </div>
+              </div> -->
+            </div>
+          </div>
+
+          <!--      <div class="row" *ngIf="data.CurveConfigurationType === 'DealsIds'">
+              <div class="col">
+                <mat-form-field color="primary" appearance="outline">
+                  <mat-label>Currency Flag</mat-label>
+                  <mat-select formControlName="CurrencyFlag">
+                    <mat-option
+                      *ngFor="let item of currencyFlags | enumToArray"
+                      [value]="item.name"
+                    >
+                      {{ item.name }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div class="col">
+                <mat-form-field color="primary" appearance="outline">
+                  <mat-label>Currency</mat-label>
+                  <mat-select formControlName="Currency">
+                    <mat-option
+                      *ngFor="let item of currencies | enumToArray"
+                      [value]="item.name"
+                    >
+                      {{ item.name }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div class="col">
+                <mat-form-field color="primary" appearance="outline">
+                  <mat-label>Curve input</mat-label>
+                  <mat-select
+                    formControlName="DiscountingCurveID"
+                    (selectionChange)="
+                      loadSpreads($event.value, idx, item.value.ID)
+                    "
+                  >
+                    <mat-option [value]="null">None</mat-option>
+                    <mat-option
+                      *ngFor="let item of curveTypes"
+                      [value]="item.ID"
+                    >
+                      {{ item.Name }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div
+                class="col-2"
+                style="
+                  display: flex;
+                  flex-direction: row;
+                  justify-content: center;
+                "
+              >
+                <button
+                  mat-raised-button
+                  type="button"
+                  color="warn"
+                  style="margin: 0.25rem 0; height: 60%; margin-right: 5px"
+                  (click)="deleteDiscountCurve(idx)"
+                  *ngIf="data.CurveConfigurationType === 'Folder'"
+                >
+                  <mat-icon>delete</mat-icon>
+                </button>
+                <button
+                  mat-raised-button
+                  type="button"
+                  color="primary"
+                  style="margin: 0.25rem 0; height: 60%"
+                  (click)="
+                    loadSpreads(
+                      item.controls['DiscountingCurveID'].value,
+                      idx,
+                      item.value.ID,
+                      true
+                    )
+                  "
+                >
+                  <mat-icon>legend_toggle</mat-icon>
+                </button>
+              </div>
+            </div>
+
             <div class="row">
               <div class="col">
                 <mat-form-field color="primary" appearance="outline">
@@ -160,7 +628,7 @@
                 </mat-accordion>
               </div>
             </div>
-            <div class="row" *ngIf="data.CurveConfigurationType === 'Folder'">
+            <div class="row" >
               <div class="col">
                 <mat-accordion
                   *ngIf="
@@ -199,7 +667,7 @@
                 </mat-accordion>
               </div>
             </div>
-          </div>
+          </div> -->
           <div *ngIf="DiscountCurve.controls.length === 0" class="fixing-error">
             <mat-icon>error_outline</mat-icon>
             <p>No Discount configuration detected for this folder selection.</p>

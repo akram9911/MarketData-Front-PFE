@@ -47,13 +47,9 @@ import { InstrumentConfigurationComponent } from "./curve-config/components/inst
 import { UpdateCommonComponent } from "./curve-config/dialogs/update-common/update-common.component";
 import { AddInstrumentConfigComponent } from "./curve-config/components/instrument-configuration/dialogs/add-instrument-config/add-instrument-config.component";
 import { CurveTypeConfigComponent } from "./curve-config/components/curve-type-config/curve-type-config.component";
-import { UpdateCurveTypeConfigComponent } from "./curve-config/components/curve-type-config/dialogs/update-curve-type-config/update-curve-type-config.component";
-import { SwapCurveTypeComponent } from "./curve-config/components/swap-curve-type/swap-curve-type.component";
+import { UpdateCurveTypeConfigComponent } from "./curve-config/components/common/dialogs/update-curve-type-config/update-curve-type-config.component";
 import { UpdateSwapCurveComponent } from "./curve-config/wizards/update-configuration/instrument-dialogs/update-swap-curve/update-swap-curve.component";
-import { SwapFixingComponent } from "./curve-config/components/swap-curve-type/dialogs/swap-fixing/swap-fixing.component";
-import { BondCurveTypeComponent } from "./curve-config/components/bond-curve-type/bond-curve-type.component";
 import { UpdateBondCurveComponent } from "./curve-config/wizards/update-configuration/instrument-dialogs/update-bond-curve/update-bond-curve.component";
-import { FxforwardCurveTypeComponent } from "./curve-config/components/fxforward-curve-type/fxforward-curve-type.component";
 import { CurveTenorConfigComponent } from "./curve-config/components/curve-tenor-config/curve-tenor-config.component";
 import { UpdateCurveTenorConfigComponent } from "./curve-config/components/curve-tenor-config/dialogs/update-curve-tenor-config/update-curve-tenor-config.component";
 import { TenorConfigComponent } from "./curve-config/components/common/dialogs/tenor-config/tenor-config.component";
@@ -118,12 +114,8 @@ import { JobsDetailsComponent } from './pnl-reporting/dialogs/jobs-details/jobs-
     AddInstrumentConfigComponent,
     CurveTypeConfigComponent,
     UpdateCurveTypeConfigComponent,
-    SwapCurveTypeComponent,
     UpdateSwapCurveComponent,
-    SwapFixingComponent,
-    BondCurveTypeComponent,
     UpdateBondCurveComponent,
-    FxforwardCurveTypeComponent,
     CurveTenorConfigComponent,
     UpdateCurveTenorConfigComponent,
     TenorConfigComponent,

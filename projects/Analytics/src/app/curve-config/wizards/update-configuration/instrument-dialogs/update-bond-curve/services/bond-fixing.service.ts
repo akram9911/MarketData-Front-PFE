@@ -2,8 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from 'src/app/core/services/api.service';
-import { BondFixing } from '../models/bond-fixing-config.model';
-import Routes from '../../../common/routes'
+import { BondFixing } from '../models/bond-fixing.model';
+import Routes from '../../../../../common/routes'
 import { EnvService } from 'src/app/core/services/settings/env.service';
 import { DatePipe } from '@angular/common';
 

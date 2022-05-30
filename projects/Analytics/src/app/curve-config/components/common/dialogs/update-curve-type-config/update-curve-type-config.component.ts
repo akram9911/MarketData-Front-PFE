@@ -13,8 +13,8 @@ import {
   CurveType,
 } from "../../../../common/enums";
 import { TenorConfigService } from "../../../curve-tenor-config/services/tenor-config.service";
-import { CurveResult } from "../../models/curve-result.model";
-import { CurveResultService } from "../../services/curve-result.service";
+import { CurveResult } from "../../../curve-type-config/models/curve-result.model";
+import { CurveResultService } from "../../../curve-type-config/services/curve-result.service";
 
 @Component({
   selector: "app-update-curve-type-config",

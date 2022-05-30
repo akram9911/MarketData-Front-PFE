@@ -15,7 +15,7 @@ import {
   CurveConfigTenorMap,
   CurveTypeMap,
 } from "../../common/enums";
-import { UpdateCurveTypeConfigComponent } from "./dialogs/update-curve-type-config/update-curve-type-config.component";
+import { UpdateCurveTypeConfigComponent } from "../common/dialogs/update-curve-type-config/update-curve-type-config.component";
 import { CurveResultService } from "./services/curve-result.service";
 
 @Component({

@@ -14,7 +14,7 @@ import {
 } from "../../../../common/enums";
 import { CurveResult } from "../../../../components/curve-type-config/models/curve-result.model";
 import { CurveResultService } from "../../../../components/curve-type-config/services/curve-result.service";
-import { SwapCurveResultService } from "../../../../components/swap-curve-type/services/swap-curve-result.service";
+import { SwapCurveResultService } from "./services/swap-curve-result.service";
 
 @Component({
   selector: "app-update-swap-curve",

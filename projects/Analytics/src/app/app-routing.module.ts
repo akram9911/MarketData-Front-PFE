@@ -16,15 +16,7 @@ import { FundingRateConfigComponent } from "./cash/funding-rate-config/funding-r
 import { EffectiveFundingRateComponent } from "./cash/effective-funding-rate/effective-funding-rate.component";
 import { CashJobsComponent } from "./cash/cash-jobs/cash-jobs.component";
 import { CurveConfigComponent } from "./curve-config/curve-config.component";
-import { CurveTypeConfigComponent } from "./curve-config/components/curve-type-config/curve-type-config.component";
-import { SwapCurveTypeComponent } from "./curve-config/components/swap-curve-type/swap-curve-type.component";
-import { InstrumentConfigurationComponent } from "./curve-config/components/instrument-configuration/instrument-configuration.component";
-import { BondCurveTypeComponent } from "./curve-config/components/bond-curve-type/bond-curve-type.component";
-import { CurveTenorConfigComponent } from "./curve-config/components/curve-tenor-config/curve-tenor-config.component";
-import { FxforwardCurveTypeComponent } from "./curve-config/components/fxforward-curve-type/fxforward-curve-type.component";
-import { CommonComponent } from "./curve-config/components/common/common.component";
 import { GlobalMarketSidebarComponent } from "src/app/modules/cdgk/business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
-import { BondValuation } from "./valuation/bond-valuation/models/bond-valuation.model";
 import { BondValuationComponent } from "./valuation/bond-valuation/bond-valuation.component";
 import { FxForwardValuationComponent } from "./valuation/fxforward-valuation/fxforward-valuation.component";
 import { SwapValuationComponent } from "./valuation/swap-valuation/swap-valuation.component";
@@ -59,23 +51,11 @@ const routes: Routes = [
     children: [
       {
         path: "",
-        component: CommonComponent,
-      },
-      {
-        path: "instrument",
         component: CurveConfigComponent,
       },
       {
         path: "jobs",
         component: JobsComponent,
-      },
-      {
-        path: "curve-type",
-        component: CurveTypeConfigComponent,
-      },
-      {
-        path: "curve-tenor",
-        component: CurveTenorConfigComponent,
       },
       {
         path: "",

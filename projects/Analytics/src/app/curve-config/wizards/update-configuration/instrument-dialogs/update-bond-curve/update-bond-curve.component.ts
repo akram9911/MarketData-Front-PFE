@@ -11,8 +11,6 @@ import { MatAutocompleteSelectedEvent } from "@angular/material/autocomplete";
 import { MatChipInputEvent } from "@angular/material/chips";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { BondService } from "projects/Deals/src/app/bonds/services/bond.service";
-import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
-import { IssuerService } from "projects/ReferentialData/src/app/entities/services/entity.service";
 import { forkJoin, Observable } from "rxjs";
 import { map, startWith } from "rxjs/operators";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
@@ -26,15 +24,9 @@ import {
   SwapLegIndexation,
 } from "../../../../common/enums";
 import { CurveResultService } from "../../../../components/curve-type-config/services/curve-result.service";
-import {
-  Instrument,
-  InstrumentConfiguration,
-  InstrumentMap,
-} from "../../../../components/instrument-configuration/models/instrument-configuration.model";
-import { InstrumentConfigurationService } from "../../../../components/instrument-configuration/services/instrument-configuration.service";
-import { BondCurveResult } from "../../../../components/bond-curve-type/models/bond-curve-result.model";
-import { BondCurveResultService } from "../../../../components/bond-curve-type/services/bond-curve-result.service";
-import { BondFixingService } from "../../../../components/bond-curve-type/services/bond-fixing.service";
+
+import { BondCurveResultService } from "./services/bond-curve-result.service";
+import { BondFixingService } from "./services/bond-fixing.service";
 import { CurveResult } from "../../../../components/curve-type-config/models/curve-result.model";
 
 @Component({

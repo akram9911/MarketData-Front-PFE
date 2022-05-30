@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { BondCurveResult } from "../models/bond-curve-result.model";
-import Routes from "../../../common/routes";
+import Routes from "../../../../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { DatePipe } from "@angular/common";
 import { Observable } from "rxjs";

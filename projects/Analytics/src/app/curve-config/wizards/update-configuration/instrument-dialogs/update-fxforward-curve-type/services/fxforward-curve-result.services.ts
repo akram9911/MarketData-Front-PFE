@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { FxForwardCurveResult } from "../models/fxforward-curve-result.model";
-import Routes from "../../../common/routes";
+import Routes from "../../../../../common/routes";
 import { DatePipe } from "@angular/common";
 import { Observable } from "rxjs";
 import { ApiService } from "src/app/core/services/api.service";

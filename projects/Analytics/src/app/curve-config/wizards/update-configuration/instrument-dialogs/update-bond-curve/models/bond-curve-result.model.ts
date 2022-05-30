@@ -1,6 +1,6 @@
-import { CurveResult } from "../../curve-type-config/models/curve-result.model";
-import { InstrumentConfiguration } from "../../instrument-configuration/models/instrument-configuration.model";
-import { BondFixing } from "./bond-fixing-config.model";
+import { CurveResult } from "projects/Analytics/src/app/curve-config/components/curve-type-config/models/curve-result.model";
+import { InstrumentConfiguration } from "projects/Analytics/src/app/curve-config/components/instrument-configuration/models/instrument-configuration.model";
+import { BondFixing } from "./bond-fixing.model";
 
 export class BondCurveResult {
   ID: number;

@@ -557,7 +557,7 @@ export class GlobalMarketSidebarComponent {
               children: [
                 {
                   name: "Pricing configuration",
-                  route: "analytics/curve-config/instrument",
+                  route: "analytics/curve-config",
                   icon: "attach_money",
                   children: [],
                   active: true,
