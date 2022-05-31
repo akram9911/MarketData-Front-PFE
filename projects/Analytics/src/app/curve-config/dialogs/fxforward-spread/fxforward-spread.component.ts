@@ -1,0 +1,70 @@
+import { Component, Inject, OnInit } from "@angular/core";
+import { FormArray, FormBuilder } from "@angular/forms";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
+import { CurveResultService } from "../../components/curve-type-config/services/curve-result.service";
+
+@Component({
+  selector: "app-fxforward-spread",
+  templateUrl: "./fxforward-spread.component.html",
+  styleUrls: ["./fxforward-spread.component.scss"],
+})
+export class FxforwardSpreadComponent implements OnInit {
+  spreadsForm: FormArray;
+  loading = true;
+  constructor(
+    public dialogRef: MatDialogRef<FxforwardSpreadComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private fb: FormBuilder,
+    private curveResultService: CurveResultService
+  ) {}
+
+  ngOnInit(): void {
+    if (this.data.spreads.length > 0) {
+      this.spreadsForm = this.fb.array(
+        this.data.spreads.map((x) => {
+          return this.fb.group({
+            Tenor: [{ value: x?.Name, disabled: true }],
+            Spread: x?.Spread,
+          });
+        })
+      );
+      this.loading = false;
+    } else {
+      this.curveResultService.GetById(this.data?.curveResultId).subscribe(
+        (res) => {
+          this.spreadsForm = this.fb.array(
+            res.Tenors.map((x) => {
+              return this.fb.group({
+                Tenor: [{ value: x?.Name, disabled: true }],
+                Spread: null,
+              });
+            })
+          );
+          this.loading = false;
+        },
+        (err) => {
+          this.spreadsForm = this.fb.array([]);
+        }
+      );
+    }
+  }
+
+  fillSpreads(spread):  void {
+    this.spreadsForm.controls.map(x => x.patchValue({Spread : spread}))
+  }
+
+  save(): void {
+    this.dialogRef.close({
+      status: DialogResponseStatus.Success,
+      data: this.spreadsForm.getRawValue(),
+    });
+  }
+
+  cancel(): void {
+    this.dialogRef.close({ status: DialogResponseStatus.Cancel });
+  }
+}

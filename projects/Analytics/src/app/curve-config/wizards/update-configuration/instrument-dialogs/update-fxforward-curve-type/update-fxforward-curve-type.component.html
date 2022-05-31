@@ -72,7 +72,7 @@
                     <mat-select
                       formControlName="DiscountingCurveID"
                       (selectionChange)="
-                        loadSpreads($event.value, idx, null,item.value.ID)
+                        loadSpreads($event.value, idx, null, item.value.ID)
                       "
                     >
                       <mat-option [value]="null">None</mat-option>
@@ -213,7 +213,12 @@
                         <mat-select
                           formControlName="DiscountingCurveID"
                           (selectionChange)="
-                            loadSpreads($event.value, idx,ccyIdx, item.value.ID)
+                            loadSpreads(
+                              $event.value,
+                              idx,
+                              ccyIdx,
+                              item.value.ID
+                            )
                           "
                         >
                           <mat-option [value]="null">None</mat-option>
@@ -227,21 +232,23 @@
                       </mat-form-field>
                     </div>
                     <div
-                      class="col-2"
+                      class="col-1"
                       style="
                         display: flex;
                         flex-direction: row;
                         justify-content: center;
                       "
                     >
-
                       <button
                         mat-raised-button
                         type="button"
                         color="primary"
                         style="margin: 0.25rem 0; height: 60%"
+                        [disabled]="
+                          ccy.controls['DiscountingCurveID'].value === null
+                        "
                         (click)="
-                          loadSpreads(
+                          loadSpreadsDialog(
                             ccy.controls['DiscountingCurveID'].value,
                             idx,
                             ccyIdx,
@@ -254,7 +261,7 @@
                       </button>
                     </div>
                   </div>
-
+                  <!--
                   <div class="row" >
                     <div class="col">
                       <mat-accordion
@@ -293,7 +300,7 @@
                         </mat-expansion-panel>
                       </mat-accordion>
                     </div>
-                  </div>
+                  </div> -->
                 </div>
               </div>
 

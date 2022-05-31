@@ -1,0 +1,42 @@
+<h3 mat-dialog-title>Configure FxForward Spreads</h3>
+
+<div mat-dialog-content class="container-fluid">
+  <mat-progress-spinner
+    *ngIf="loading"
+    color="primary"
+    mode="indeterminate"
+    style="margin : 50px auto"
+  ></mat-progress-spinner>
+  <div *ngIf="!loading && spreadsForm.controls.length > 0" [formGroup]="$any(spreadsForm)">
+    <div class="row">
+      <div class="col-md-6  offset-md-6">
+        <mat-form-field appearance="outline">
+          <mat-label>Spread</mat-label>
+          <input matInput (keyup)="fillSpreads($event.target.value)"/>
+        </mat-form-field>
+      </div>
+    </div>
+    <div
+      class="row"
+      *ngFor="let item of spreadsForm.controls; let idx = index"
+      [formGroupName]="idx"
+    >
+      <div class="col">
+        <mat-form-field appearance="outline">
+          <input matInput formControlName="Tenor" />
+        </mat-form-field>
+      </div>
+      <div class="col">
+        <mat-form-field appearance="outline">
+          <input matInput formControlName="Spread" />
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+
+  <mat-action-row>
+
+    <button mat-button  (click)="cancel()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="save()">Save</button>
+  </mat-action-row>
+</div>

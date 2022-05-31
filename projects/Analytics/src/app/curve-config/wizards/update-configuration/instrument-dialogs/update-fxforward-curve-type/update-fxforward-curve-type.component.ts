@@ -1,9 +1,14 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormArray, FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import {
+  MatDialog,
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+} from "@angular/material/dialog";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { CurveConfigCurrency } from "../../../../common/enums";
 import { CurveResultService } from "../../../../components/curve-type-config/services/curve-result.service";
+import { FxforwardSpreadComponent } from "../../../../dialogs/fxforward-spread/fxforward-spread.component";
 export enum CurrencyFlag {
   CCY1,
   CCY2,
@@ -29,7 +34,8 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
     public dialogRef: MatDialogRef<UpdateFxforwardCurveTypeComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
-    private curveResultService: CurveResultService
+    private curveResultService: CurveResultService,
+    private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -203,6 +209,47 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
 
   deleteDiscountCurve(idx): void {
     this.DiscountCurve.removeAt(idx);
+  }
+
+  loadSpreadsDialog(
+    curveResultId,
+    configItemId,
+    resultItemId,
+    fxForwardResultId,
+    manualLoad = false
+  ) {
+    const spreadsArray =
+      this.data.CurveConfigurationType === "DealsIds"
+        ? (this.updateForm.get(
+            `DiscountingResults.${configItemId}.SpecificFxForwardSpreads`
+          ) as FormArray)
+        : (this.updateForm.get(
+            `DiscountingResults.${configItemId}.FxForwardDiscountingCCYResults.${resultItemId}.FxForwardSpreads`
+          ) as FormArray);
+
+    this.dialog
+      .open(FxforwardSpreadComponent, {
+        data: { spreads: spreadsArray.getRawValue(), curveResultId },
+        height: "90%",
+        disableClose: true,
+      })
+      .afterClosed()
+      .subscribe((spreadsResult) => {
+        if (spreadsResult.status === DialogResponseStatus.Success) {
+          spreadsArray.clear();
+
+          spreadsResult.data.map((x) => {
+            spreadsArray.push(
+              this.fb.group({
+                ID: 0,
+                FxForwardDiscountingResultID: fxForwardResultId || 0,
+                Tenor: [{ value: x.Tenor, disabled: true }],
+                Spread: [x.Spread, [Validators.required]],
+              })
+            );
+          });
+        }
+      });
   }
 
   loadSpreads(
