@@ -48,16 +48,10 @@ registerLocaleData(Localfr, "fr");
   styleUrls: ["./funding-curve.component.scss"],
 })
 export class FundingCurveComponent extends PswCRUDComponent {
-  currency: Currency = Currency.EUR;
   currencies = Currency;
   currenciesMap = CurrencyMap;
-  _fundingCurveService;
-  _fundingCurveAuditService;
-
   searchCriteria: FundingCurveSearchCriteria;
-
   advancedSearch = false;
-
   public chartOptions: Partial<ApexChartOptions>;
 
   constructor(
@@ -65,11 +59,8 @@ export class FundingCurveComponent extends PswCRUDComponent {
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
-    private _curveService: CurveService,
-    private factory: FundingCurveServiceFactory,
-    private auditFactory: FundingCurveAuditServiceFactory,
-    private auditLabelService: AuditLabelService,
-    private _sss: SidebarStateService
+    private _sss: SidebarStateService,
+    private _curveService: CurveService
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.fundingCurveTitle;
@@ -82,6 +73,7 @@ export class FundingCurveComponent extends PswCRUDComponent {
       "Operations",
     ];
     this.searchCriteria = new FundingCurveSearchCriteria();
+    this.searchCriteria.currency = Currency.EUR;
     this.expanded = true;
     this.SEARCH_CONTRAINT = () => {
       return (
@@ -93,8 +85,6 @@ export class FundingCurveComponent extends PswCRUDComponent {
 
   ngOnInit() {
     super.ngOnInit();
-    this.getFundingService();
-    this.getAuditLabels();
     this.getPagedList(null);
     this.initChartOptions();
     this.refreshSeries();
@@ -109,20 +99,19 @@ export class FundingCurveComponent extends PswCRUDComponent {
     });
   }
 
-  getFundingService() {
-    this.displayedColumns = this.columns = [
-      "Rate",
-      "DiscountFactor",
-      "TradeDate",
-      "MaturityDate",
-      "CreatedOn",
-      "Operations",
-    ];
-    this._fundingCurveService = this.factory.Get(this.currency);
-    this._fundingCurveAuditService = this.auditFactory.Get(this.currency);
-    if (this.currency == Currency.MAD) {
+  changeDisplayColumns() {
+    if (this.searchCriteria.currency == Currency.MAD) {
       this.displayedColumns = this.columns = [
         "Rate",
+        "TradeDate",
+        "MaturityDate",
+        "CreatedOn",
+        "Operations",
+      ];
+    } else {
+      this.displayedColumns = this.columns = [
+        "Rate",
+        "DiscountFactor",
         "TradeDate",
         "MaturityDate",
         "CreatedOn",
@@ -176,38 +165,25 @@ export class FundingCurveComponent extends PswCRUDComponent {
     };
   }
 
-  getAuditLabels() {
-    this.route.data.subscribe((v) => {
-      const entity = "FundingCurve" + CurrencyMap.get(this.currency) + "Audit";
-      this.auditLabelService
-        .GetAll(CONSTS.PRICING_PROJECT_NAME, entity)
-        .subscribe((res) => (this.auditLabels = res));
-    });
-  }
-
-  changeCurrencySelection() {
-    this.getFundingService();
-    this.getAuditLabels();
-    if (this._fundingCurveService != null) {
-      this.pagination(this.pageEvent);
-    } else {
-      this.isLoadingResults = false;
-      this.isEmptyResults = true;
-    }
-  }
-
   getPagedList(event?: PageEvent) {
     this.isLoadingResults = true;
-    if (event != null) { this.pageSize = event.pageSize; }
-    this._fundingCurveService
-      .GetPagedList(this.pageIndex(), this.pageSize)
+    if (event != null) {
+      this.pageSize = event.pageSize;
+    }
+    this._curveService
+      .GetPagedList({
+        currency: this.searchCriteria.currency,
+        pageNo: this.pageIndex(),
+        pageSize: this.pageSize,
+      })
       .subscribe(
         (response) => {
+          this.changeDisplayColumns();
           this.isEmptyResults = false;
           this.listData.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
-          this.updateLength(response.headers, this._fundingCurveService);
+          this.updateLength(response.headers, this._curveService);
           this.populateChartSeries(response.body[0].TradeDate);
         },
         (err) => {
@@ -231,7 +207,8 @@ export class FundingCurveComponent extends PswCRUDComponent {
     criteria.pageSize = 999999;
     criteria.tradeDateStart = start;
     criteria.tradeDateEnd = end || criteria.tradeDateStart;
-    this._fundingCurveService.Search(criteria).subscribe(
+    criteria.currency = this.searchCriteria.currency;
+    this._curveService.Search(criteria).subscribe(
       (response: HttpResponse<any[]>) => {
         const seriesByTradeDate = response.body.reduce((groups, curr) => {
           const grp = curr.TradeDate;
@@ -282,13 +259,14 @@ export class FundingCurveComponent extends PswCRUDComponent {
       this.searchCriteria.pageSize = this.pageSize;
       this.searchCriteria.tradeDateEnd =
         this.searchCriteria.tradeDateEnd || this.searchCriteria.tradeDateStart;
-      this._fundingCurveService.Search(this.searchCriteria).subscribe(
+      this._curveService.Search(this.searchCriteria).subscribe(
         (response: HttpResponse<any[]>) => {
+          this.changeDisplayColumns();
           this.listData.data = response.body;
           this.listData.sort = this.sort;
           this.isLoadingResults = false;
           this.isEmptyResults = false;
-          this.updateLength(response.headers, this._fundingCurveService);
+          this.updateLength(response.headers, this._curveService);
           this.populateChartSeries(
             this.searchCriteria.tradeDateStart,
             this.searchCriteria.tradeDateEnd
@@ -307,6 +285,8 @@ export class FundingCurveComponent extends PswCRUDComponent {
         }
       );
       return event;
+    } else {
+      this.getPagedList(event);
     }
   }
 
@@ -314,12 +294,12 @@ export class FundingCurveComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export FundingCurve",
-        project : CONSTS.PRICING_PROJECT_NAME,
+        project: CONSTS.PRICING_PROJECT_NAME,
         FieldGroups: [
           {
             Label: "Funding Curve",
             GroupName: "Fields",
-            SubGroups: [{Label: 'FundingCurveUSD'}],
+            SubGroups: [{ Label: "FundingCurveUSD" }],
           },
         ],
       },
@@ -341,7 +321,7 @@ export class FundingCurveComponent extends PswCRUDComponent {
 
   transformFieldsResult(fields) {
     return {
-      CurrencyIdList: [this.currency],
+      CurrencyIdList: [this.searchCriteria.currency],
       tradeDateStart: SHORTDATE(this.searchCriteria.tradeDateStart),
       tradeDateEnd: SHORTDATE(this.searchCriteria.tradeDateEnd),
       FundingCurveEURFieldsNameList: fields,
@@ -358,102 +338,12 @@ export class FundingCurveComponent extends PswCRUDComponent {
     super.Dialog(
       {
         element,
-        currency: this.currency,
+        currency: this.searchCriteria.currency,
         columns: this.displayedColumns,
       },
       DetailsComponent,
       (result) => {
-        this.getPagedList(null);
-      },
-      "40%"
-    );
-  }
-
-  Audit(element: any) {
-    super.Dialog(
-      {
-        project : CONSTS.PRICING_PROJECT_NAME,
-        entity : 'FundingCurveEURAudit',
-        service: this._fundingCurveAuditService,
-        id: element.ID,
-        title: "FundingCurve",
-      },
-      AuditComponent,
-      (result) => {
-        if (result.status === DialogResponseStatus.Success) {
-          this.getPagedList(null);
-          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
-        }
-        if (result.status == DialogResponseStatus.Error) {
-          // this.ShowNotification(result.message)
-        }
-      },
-      "80%"
-    );
-  }
-
-  Edit(element: any) {
-    super.Dialog(
-      {
-        element: {
-          ID: element.ID,
-          DiscountFactor: element.DiscountFactor,
-          TradeDate: element.TradeDate,
-          MaturityDate: element.MaturityDate,
-          Rate: element.Rate,
-        },
-        currency: this.currency,
-        columns: this.displayedColumns,
-      },
-      EditComponent,
-      (result) => {
-        if (result.status === DialogResponseStatus.Success) {
-          this.getPagedList(null);
-          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
-        }
-        if (result.status == DialogResponseStatus.Error) {
-          // this.ShowNotification(result.message)
-        }
-      },
-      "40%"
-    );
-  }
-
-  Delete(element: any) {
-    super.Dialog(
-      {
-        id: element.ID,
-        service: this._fundingCurveAuditService,
-      },
-      DeleteComponent,
-      (result) => {
-        if (result.status == DialogResponseStatus.Success) {
-          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
-          this.getPagedList(null);
-        }
-        if (result.status == DialogResponseStatus.Error) {
-          // this.ShowNotification(result.message)
-        }
-      },
-      "40%"
-    );
-  }
-
-  Add() {
-    super.Dialog(
-      {
-        currency: this.currency,
-        columns: this.displayedColumns,
-      },
-      AddComponent,
-      (result) => {
-        if (result.status === DialogResponseStatus.Success) {
-          this.getPagedList(null);
-          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
-        }
-        if (result.status == DialogResponseStatus.Error) {
-          // this.ShowNotification(result.message)
-        }
+        //this.getPagedList(null);
       },
       "40%"
     );

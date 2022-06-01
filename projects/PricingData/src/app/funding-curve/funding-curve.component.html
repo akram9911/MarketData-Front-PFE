@@ -32,10 +32,7 @@
           <mat-icon>search</mat-icon>
           Filter
         </button>
-        <button mat-menu-item (click)="Add()" matTooltip="Add">
-          <mat-icon>add</mat-icon>
-          Add
-        </button>
+
       </mat-menu>
       <mat-icon>more_vert</mat-icon>
     </button>
@@ -72,10 +69,6 @@
         <mat-icon>cloud_download</mat-icon>
       </button>
       &nbsp;
-      <button mat-fab class="add-button" (click)="Add()" matTooltip="Add">
-        <mat-icon>add</mat-icon>
-      </button>
-      &nbsp;
     </div>
   </div>
 
@@ -84,11 +77,7 @@
       <br />
       <div class="row">
         <mat-form-field class="col">
-          <mat-select
-            [(ngModel)]="currency"
-            name="currency"
-            (ngModelChange)="changeCurrencySelection()"
-          >
+          <mat-select [(ngModel)]="searchCriteria.currency">
             <mat-option
               *ngFor="let c of currencies | enumToArray"
               [value]="c.index"
@@ -267,30 +256,6 @@
                 <mat-icon>dehaze</mat-icon>
                 Details
               </button>
-              <button
-                matTooltip="Audit"
-                mat-menu-item
-                (click)="Audit(element)"
-              >
-                <mat-icon>history</mat-icon>
-                Audit
-              </button>
-              <button
-                matTooltip="Update"
-                mat-menu-item
-                (click)="Edit(element)"
-              >
-                <mat-icon>border_color</mat-icon>
-                Edit
-              </button>
-              <button
-                matTooltip="Delete"
-                mat-menu-item
-                (click)="Delete(element)"
-              >
-                <mat-icon>delete_outline</mat-icon>
-                Delete
-              </button>
             </mat-menu>
             <mat-icon>more_vert</mat-icon>
           </button>
@@ -301,30 +266,6 @@
             class="not-responsive"
           >
             <mat-icon>dehaze</mat-icon>
-          </button>
-          <button
-            matTooltip="Audit"
-            mat-icon-button
-            (click)="Audit(element)"
-            class="not-responsive"
-          >
-            <mat-icon>history</mat-icon>
-          </button>
-          <button
-            matTooltip="Update"
-            mat-icon-button
-            (click)="Edit(element)"
-            class="not-responsive"
-          >
-            <mat-icon>border_color</mat-icon>
-          </button>
-          <button
-            matTooltip="Delete"
-            mat-icon-button
-            (click)="Delete(element)"
-            class="not-responsive"
-          >
-            <mat-icon>delete_outline</mat-icon>
           </button>
         </mat-cell>
       </ng-container>

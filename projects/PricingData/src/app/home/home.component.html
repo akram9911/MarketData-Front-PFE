@@ -1,33 +1,6 @@
 <div>
   <div class="header-area">
     <h3>Pricing Data Dashboard</h3>
-    <!-- <div class="row kpis">
-      <div class="col-4">
-        <mat-card>
-          <mat-card-header>
-            <mat-card-title>{{ successfulJobs.length }}</mat-card-title>
-            <mat-card-subtitle>Successful Jobs</mat-card-subtitle>
-            <div class="icon-wrapper">
-              <mat-icon>done_all</mat-icon>
-            </div>
-          </mat-card-header>
-        </mat-card>
-
-      </div>
-      <div class="col-4">
-        <mat-card>
-          <mat-card-header>
-            <mat-card-title>{{ failedJobs.length }}</mat-card-title>
-            <mat-card-subtitle>Failed Jobs</mat-card-subtitle>
-            <div class="icon-wrapper red">
-              <mat-icon>warning</mat-icon>
-            </div>
-          </mat-card-header>
-        </mat-card>
-
-
-      </div>
-    </div> -->
   </div>
   <div class="row content-area">
     <div class="col-md-6">
@@ -40,7 +13,7 @@
                 { outlets: { primary: 'pricing-data/funding-curve' } }
               ]"
             >
-              Funding Curve
+              Funding Curve [{{ currenciesMap.get(currency) }}]
             </a>
           </mat-card-title>
           <mat-card-subtitle>
@@ -51,17 +24,14 @@
             [(ngModel)]="currency"
             (ngModelChange)="populateFundingCurveData()"
           >
-            <mat-option value="MAD">
-              <div class="currency-flag currency-flag-mad"></div>
-              MAD
-            </mat-option>
-            <mat-option value="EUR">
-              <div class="currency-flag currency-flag-eur"></div>
-              EUR
-            </mat-option>
-            <mat-option value="USD">
-              <div class="currency-flag currency-flag-usd"></div>
-              USD
+            <mat-option
+              *ngFor="let c of currencies | enumToArray"
+              [value]="c.index"
+            >
+              <div
+                class="currency-flag currency-flag-{{ c.name | lowercase }}"
+              ></div>
+              {{ c.name }}
             </mat-option>
           </mat-select>
         </mat-card-header>
@@ -121,7 +91,6 @@
           <mat-card-subtitle>
             {{ fxForwardTradedate | date: "dd/MM/yyyy" }}
           </mat-card-subtitle>
-
         </mat-card-header>
 
         <mat-card-content>

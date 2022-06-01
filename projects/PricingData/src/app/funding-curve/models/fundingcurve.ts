@@ -1,3 +1,16 @@
+export class Curve {
+  ID: number;
+  RowVersion: number;
+  CreatedOn: Date;
+  Tenor: string;
+  DiscountFactor: number;
+  DiscountFactorToValueDate: number;
+  ValueDate: Date;
+  MaturityDate: Date;
+  Rate: number;
+  TradeDate: Date;
+}
+
 export class FundingCurve {
   ID: number;
   RowVersion: number;
@@ -12,6 +25,8 @@ export class FundingCurve {
     this.Rate = rate || null;
   }
 }
+
+
 
 /**
  * Funding Curve Model for MAD
