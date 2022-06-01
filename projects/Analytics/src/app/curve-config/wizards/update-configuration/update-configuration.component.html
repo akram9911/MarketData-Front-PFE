@@ -247,12 +247,12 @@
             <div class="step-container">
               <div
                 class="row"
-                *ngIf="errors?.SpecificConfigurations?.length > 0"
+                *ngIf="specificErrors.length > 0"
               >
                 <div class="col">
                   <div class="alert alert-danger">
-                    <span *ngFor="let e of errors?.SpecificConfigurations">
-                      {{ e | json }}
+                    <span *ngFor="let e of specificErrors">
+                      - {{ e }}
                     </span>
                   </div>
                 </div>

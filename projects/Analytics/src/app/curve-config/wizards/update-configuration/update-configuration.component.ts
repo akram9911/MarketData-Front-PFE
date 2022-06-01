@@ -249,7 +249,7 @@ export class UpdateConfigurationComponent implements OnInit {
                 Instrument: [res.data.instrument],
                 Deals: [res.data.deals],
                 InstrumentCurveResult: [],
-                Criteria :  [res.data.searchCriteria]
+                Criteria: [res.data.searchCriteria],
               })
             );
           }
@@ -293,7 +293,7 @@ export class UpdateConfigurationComponent implements OnInit {
             configurationType === InstrumentConfigurationType.DealsIds
               ? "DealsIds"
               : "Folder",
-          criteria
+          criteria,
         },
         width: "90%",
         disableClose: true,
@@ -406,6 +406,7 @@ export class UpdateConfigurationComponent implements OnInit {
           (err) => {
             this.errors = err;
             //this.matchErrorsWithForm();
+            this.matchErrorsWithForm(err.message);
           }
         );
     } else {
@@ -417,7 +418,7 @@ export class UpdateConfigurationComponent implements OnInit {
           },
           (err) => {
             this.errors = err;
-            this.matchErrorsWithForm();
+            this.matchErrorsWithForm(err.message);
           }
         );
     }
@@ -483,13 +484,16 @@ export class UpdateConfigurationComponent implements OnInit {
     };
   }
 
-  matchErrorsWithForm() {
-    Object.keys(this.errors).map((key) => {
-      if (["DeskID", "Name", "IsDefault"]) {
-        this.updateForm.controls[key].setErrors({
-          ServerValidation: true,
-        });
-        this.formGroupErrors.General = true;
+  specificErrors = [];
+  globalErrors = [];
+  matchErrorsWithForm(err) {
+    Object.keys(err).map((key) => {
+      if (key.includes("pricingConfig.SpecificConfigurations")) {
+        this.specificErrors.push(err[key]);
+        this.formGroupErrors.SpecificConfigurations = true;
+      } else if (key.includes("pricingConfig.GlobalConfigurations")) {
+        this.globalErrors.push(err[key]);
+        this.formGroupErrors.GeneralConfigurations = true;
       }
     });
   }

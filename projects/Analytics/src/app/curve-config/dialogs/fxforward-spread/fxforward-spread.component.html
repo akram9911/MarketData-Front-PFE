@@ -34,6 +34,11 @@
     </div>
   </div>
 
+  <div *ngIf="!loading && spreadsForm.controls.length  === 0" class="empty-error">
+    <mat-icon>error_outline</mat-icon>
+    <p>No spread configuration detected for this curve selection.</p>
+  </div>
+
   <mat-action-row>
 
     <button mat-button  (click)="cancel()">Cancel</button>

@@ -56,7 +56,7 @@ export class ApiService<T extends IModel> {
   protected formatErrors(error: any) {
     if (error instanceof HttpErrorResponse) {
       return throwError({
-        message : error.error?.Message || error?.statusText,
+        message : error.error,
         status : error?.status,
         statusText : error?.statusText
       })

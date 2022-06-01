@@ -30,6 +30,8 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
 
   fxForwardResult = {};
 
+  loading = true;
+
   constructor(
     public dialogRef: MatDialogRef<UpdateFxforwardCurveTypeComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -50,9 +52,17 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
     });
 
     if (this.data.element !== null) {
-      this.data.element?.DiscountingResults.map((x) => {
-        this.AddDiscountItem(x);
-      });
+      if (this.data.CurveConfigurationType === "DealsIds") {
+        this.data.element?.DiscountingResults.map((x) => {
+          this.AddDiscountItem(x);
+        });
+      } else {
+        this.data.element?.DiscountingResults.map((x) => {
+          if (x.FxForwardDiscountingCCYResults.length > 0) {
+            this.AddCCYCouple(x.FxForwardDiscountingCCYResults);
+          }
+        });
+      }
     } else {
       if (this.data.CurveConfigurationType === "DealsIds") {
         this.AddDiscountItem({
@@ -66,75 +76,49 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
           SpecificFxForwardSpreads: [],
         });
       } else {
-        this.AddCCYCouple(
+        this.AddCCYCouple([
           { CurrencyFlag: "CCY1", Currency: null },
-          { CurrencyFlag: "CCY2", Currency: null }
-        );
+          { CurrencyFlag: "CCY2", Currency: null },
+        ]);
       }
     }
   }
 
-  AddCCYCouple(element1, element2): void {
+  AddCCYCouple(elements: any[]): void {
     this.DiscountCurve.push(
       this.fb.group({
-        FxForwardDiscountingCCYResults: this.fb.array([
-          this.fb.group({
-            ID: element1?.ID || 0,
-            FxForwardCurveResultID: this.data?.element1?.ID || 0,
-            Currency: [
-              {
-                value: element1?.Currency,
-                disabled: element1?.Currency !== null,
-              },
-            ],
-            CurrencyFlag: [{ value: element1?.CurrencyFlag, disabled: true }],
-            DiscountingCurveID: [element1?.DiscountingCurveID],
-            FxForwardSpreads:
-              element1?.FxForwardSpreads?.length > 0
-                ? this.fb.array(
-                    element1?.FxForwardSpreads.map((s) => {
-                      return this.fb.group({
-                        ID: s?.ID || 0,
-                        FxForwardDiscountingResultID:
-                          s?.FxForwardDiscountingResultID || 0,
-                        SpecificFxForwardCurveResultID:
-                          s?.SpecificFxForwardCurveResultID || 0,
-                        Tenor: [{ value: s.Tenor, disabled: true }],
-                        Spread: [s.Spread, [Validators.required]],
-                      });
-                    })
-                  )
-                : this.fb.array([]),
-          }),
-          this.fb.group({
-            ID: element2?.ID || 0,
-            FxForwardCurveResultID: this.data?.element2?.ID || 0,
-            Currency: [
-              {
-                value: element2?.Currency,
-                disabled: element2?.Currency !== null,
-              },
-            ],
-            CurrencyFlag: [{ value: element2?.CurrencyFlag, disabled: true }],
-            DiscountingCurveID: [element2?.DiscountingCurveID],
-            FxForwardSpreads:
-              element2?.FxForwardSpreads?.length > 0
-                ? this.fb.array(
-                    element2?.FxForwardSpreads.map((s) => {
-                      return this.fb.group({
-                        ID: s?.ID || 0,
-                        FxForwardDiscountingResultID:
-                          s?.FxForwardDiscountingResultID || 0,
-                        SpecificFxForwardCurveResultID:
-                          s?.SpecificFxForwardCurveResultID || 0,
-                        Tenor: [{ value: s.Tenor, disabled: true }],
-                        Spread: [s.Spread, [Validators.required]],
-                      });
-                    })
-                  )
-                : this.fb.array([]),
-          }),
-        ]),
+        FxForwardDiscountingCCYResults: this.fb.array(
+          elements.map((element) => {
+            return this.fb.group({
+              ID: element?.ID || 0,
+              FxForwardCurveResultID: this.data?.element?.ID || 0,
+              Currency: [
+                {
+                  value: element?.Currency,
+                  disabled: element?.Currency !== null,
+                },
+              ],
+              CurrencyFlag: [{ value: element?.CurrencyFlag, disabled: true }],
+              DiscountingCurveID: [element?.DiscountingCurveID],
+              FxForwardSpreads:
+                element?.FxForwardSpreads?.length > 0
+                  ? this.fb.array(
+                      element?.FxForwardSpreads.map((s) => {
+                        return this.fb.group({
+                          ID: s?.ID || 0,
+                          FxForwardDiscountingResultID:
+                            s?.FxForwardDiscountingResultID || 0,
+                          SpecificFxForwardCurveResultID:
+                            s?.SpecificFxForwardCurveResultID || 0,
+                          Tenor: [{ value: s.Tenor, disabled: true }],
+                          Spread: [s.Spread, [Validators.required]],
+                        });
+                      })
+                    )
+                  : this.fb.array([]),
+            });
+          })
+        ),
       })
     );
   }
@@ -144,10 +128,10 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   }
 
   AddGlobalConfiguration() {
-    this.AddCCYCouple(
+    this.AddCCYCouple([
       { CurrencyFlag: "CCY1", Currency: null, DiscountingCurveID: null },
-      { CurrencyFlag: "CCY1", Currency: null, DiscountingCurveID: null }
-    );
+      { CurrencyFlag: "CCY1", Currency: null, DiscountingCurveID: null },
+    ]);
   }
 
   AddDiscountItem(element) {
@@ -230,19 +214,19 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
     this.dialog
       .open(FxforwardSpreadComponent, {
         data: { spreads: spreadsArray.getRawValue(), curveResultId },
-        height: "90%",
+        height: "80%",
         disableClose: true,
       })
       .afterClosed()
       .subscribe((spreadsResult) => {
         if (spreadsResult.status === DialogResponseStatus.Success) {
           spreadsArray.clear();
-
           spreadsResult.data.map((x) => {
             spreadsArray.push(
               this.fb.group({
                 ID: 0,
                 FxForwardDiscountingResultID: fxForwardResultId || 0,
+                SpecificFxForwardCurveCCYResultID: fxForwardResultId || 0,
                 Tenor: [{ value: x.Tenor, disabled: true }],
                 Spread: [x.Spread, [Validators.required]],
               })
@@ -335,19 +319,22 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
       (res) => {
         this.AllcurveTypes = res;
         this.curveTypes = res;
+        this.loading = false;
       },
-      (err) => (this.curveTypes = [])
+      (err) => {
+        this.curveTypes = [];
+        this.loading = false;
+      }
     );
   }
 
   submitToWizard(): void {
-    console.log(this.updateForm.getRawValue());
-    /*   this.dialogRef.close({
+    this.dialogRef.close({
       status: DialogResponseStatus.Success,
       data: {
         ...this.updateForm.getRawValue(),
       },
-    }); */
+    });
   }
 
   onNoClick(): void {

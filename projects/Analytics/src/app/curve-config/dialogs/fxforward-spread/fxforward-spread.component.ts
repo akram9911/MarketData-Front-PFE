@@ -27,7 +27,7 @@ export class FxforwardSpreadComponent implements OnInit {
       this.spreadsForm = this.fb.array(
         this.data.spreads.map((x) => {
           return this.fb.group({
-            Tenor: [{ value: x?.Name, disabled: true }],
+            Tenor: [{ value: x?.Tenor, disabled: true }],
             Spread: x?.Spread,
           });
         })
