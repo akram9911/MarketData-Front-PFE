@@ -21,8 +21,8 @@
   </div>
   <mat-accordion>
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
-      <br />
-      <div class="row" *ngIf="!advancedSearch">
+      <br>
+      <div class="row">
         <mat-form-field class="col" appearance="outline">
           <input
             matInput
@@ -33,9 +33,7 @@
           />
           <mat-icon matSuffix>search</mat-icon>
         </mat-form-field>
-      </div>
-      <div class="row" *ngIf="advancedSearch">
-        <mat-form-field class="col-4" appearance="outline">
+        <mat-form-field class="col" appearance="outline">
           <input
             matInput
             placeholder="ISIN"
@@ -45,11 +43,24 @@
           />
           <mat-icon matSuffix>search</mat-icon>
         </mat-form-field>
-        <mat-form-field class="col-4" appearance="outline">
+        <mat-form-field class="col" appearance="outline">
+          <mat-label>Folder</mat-label>
+          <mat-select [(ngModel)]="searchCriteria.Folder" multiple>
+            <mat-option
+              *ngFor="let folder of folders"
+              [value]="folder.ShortName"
+              >{{ folder?.ShortName }}</mat-option
+            >
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field class="col" appearance="outline">
           <mat-label>Currency</mat-label>
           <mat-select
             placeholder="Currency"
             [(ngModel)]="searchCriteria.Currency"
+            multiple
           >
             <mat-option value="" selected>None</mat-option>
             <mat-option *ngFor="let c of currencies" [value]="c.ShortName">{{
@@ -57,11 +68,12 @@
             }}</mat-option>
           </mat-select>
         </mat-form-field>
-        <mat-form-field class="col-4" appearance="outline">
+        <mat-form-field class="col" appearance="outline">
           <mat-label>Deal Type</mat-label>
           <mat-select
             placeholder="Deal Type"
             [(ngModel)]="searchCriteria.DealType"
+            multiple
           >
             <mat-option value="" selected>None</mat-option>
 
@@ -70,34 +82,23 @@
             }}</mat-option>
           </mat-select>
         </mat-form-field>
-      </div>
-      <div class="row" *ngIf="advancedSearch">
         <mat-form-field class="col" appearance="outline">
           <mat-label>Deal Status</mat-label>
           <mat-select
             placeholder="DealStatus"
             [(ngModel)]="searchCriteria.DealStatus"
+            multiple
           >
             <mat-option value="" selected>None</mat-option>
-
             <mat-option *ngFor="let c of dealstatus" [value]="c.ShortName">{{
               c.ShortName
             }}</mat-option>
           </mat-select>
         </mat-form-field>
-        <mat-form-field class="col" appearance="outline">
-          <mat-label>Folder</mat-label>
-          <mat-select [(ngModel)]="searchCriteria.Folder">
-            <mat-option
-              *ngFor="let folder of folders"
-              [value]="folder.ShortName"
-              >{{ folder?.ShortName }}</mat-option
-            >
-          </mat-select>
-        </mat-form-field>
+
         <mat-form-field class="col" appearance="outline">
           <mat-label>User</mat-label>
-          <mat-select [(ngModel)]="searchCriteria.User">
+          <mat-select [(ngModel)]="searchCriteria.User" multiple>
             <mat-option *ngFor="let u of users" [value]="u.ShortName">{{
               u?.ShortName
             }}</mat-option>
@@ -106,7 +107,7 @@
 
         <mat-form-field class="col" appearance="outline">
           <mat-label>CounterParty</mat-label>
-          <mat-select [(ngModel)]="searchCriteria.Cpty">
+          <mat-select [(ngModel)]="searchCriteria.Cpty" multiple>
             <mat-option
               *ngFor="let cpty of counterParties"
               [value]="cpty.ShortName"
@@ -124,16 +125,6 @@
             (click)="search()"
           >
             <mat-icon>search</mat-icon> Search
-          </button>
-          &nbsp;
-          <button
-            mat-stroked-button
-            color="primary"
-            class="float-right btnadvancedSearch"
-            (click)="advancedSearch = !advancedSearch"
-          >
-            <span *ngIf="!advancedSearch">Advanced Search</span> &nbsp;
-            <span *ngIf="advancedSearch">Search By Kplus Id</span>
           </button>
         </div>
       </div>

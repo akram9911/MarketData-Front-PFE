@@ -339,26 +339,55 @@ export class UpdateConfigurationComponent implements OnInit {
         this.selectedFolders = this.selectedFolders.concat(
           folderGroups[key][0].Folders.map((x) => x?.Name)
         );
-        //add global config form group
-        this.GlobalConfigurations.push(
-          this.fb.group({
-            Folders: [folderGroups[key][0].Folders],
-            InstrumentConfigurations: this.fb.array(
-              folderGroups[key].map((item) => {
-                return this.fb.group({
-                  ID: item?.ID,
-                  Instrument: item.Instrument,
-                  InstrumentCurveResult:
-                    item.Instrument === "BondDeal"
-                      ? item.BondCurveResult
-                      : item.Instrument === "SwapDeal"
-                      ? item.SwapCurveResult
-                      : item.FxForwardCurveResult,
-                });
-              })
-            ),
-          })
-        );
+
+        //update folder selection instruments
+        const savedInstruments: any[] = folderGroups[key].map((item) => {
+          return item.Instrument;
+        });
+        forkJoin(
+          folderGroups[key][0].Folders.map((x) =>
+            this.dealsFolderService.GetInstruments(x.Name)
+          )
+        ).subscribe((res) => {
+          const instruments: any = res.reduce((p: any[], c: any[]) => {
+            return p.concat(
+              c.filter(
+                (x) => p.indexOf(x) < 0 && savedInstruments.indexOf(x) < 0
+              )
+            );
+          }, []);
+
+          //add global config form group
+          this.GlobalConfigurations.push(
+            this.fb.group({
+              Folders: [folderGroups[key][0].Folders],
+              InstrumentConfigurations: this.fb.array(
+                folderGroups[key]
+                  .map((item) => {
+                    return this.fb.group({
+                      ID: item?.ID,
+                      Instrument: item.Instrument,
+                      InstrumentCurveResult:
+                        item.Instrument === "BondDeal"
+                          ? item.BondCurveResult
+                          : item.Instrument === "SwapDeal"
+                          ? item.SwapCurveResult
+                          : item.FxForwardCurveResult,
+                    });
+                  })
+                  .concat(
+                    instruments.map((nitem) => {
+                      return this.fb.group({
+                        ID: 0,
+                        Instrument: nitem,
+                        InstrumentCurveResult: null,
+                      });
+                    })
+                  )
+              ),
+            })
+          );
+        });
       });
     }
   }
