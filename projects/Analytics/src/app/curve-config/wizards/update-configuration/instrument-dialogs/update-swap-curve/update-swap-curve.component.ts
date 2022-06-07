@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormArray, FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { CurveTypeMap } from "projects/MarketData/src/app/common/enums.enum";
 import { forkJoin, Observable } from "rxjs";
 import { map, startWith } from "rxjs/operators";
@@ -14,6 +14,7 @@ import {
 } from "../../../../common/enums";
 import { CurveResult } from "../../../../components/curve-type-config/models/curve-result.model";
 import { CurveResultService } from "../../../../components/curve-type-config/services/curve-result.service";
+import { FxforwardSpreadComponent } from "../../../../dialogs/fxforward-spread/fxforward-spread.component";
 import { SwapCurveResultService } from "./services/swap-curve-result.service";
 
 @Component({
@@ -48,7 +49,8 @@ export class UpdateSwapCurveComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
     private swapCurveService: SwapCurveResultService,
-    private curveTypeService: CurveResultService
+    private curveTypeService: CurveResultService,
+    private dialog : MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -215,16 +217,26 @@ export class UpdateSwapCurveComponent implements OnInit {
     const spreadsArray = this.updateForm.get(
       `DiscountingResults.${configItemId}.SwapSpreads`
     ) as FormArray;
-    spreadsArray.clear();
-    this.curveTypeService.GetById(curveResultId).subscribe((res) => {
-      res.Tenors.map((t) => {
-        spreadsArray.push(
-          this.fb.group({
-            Tenor: [{ value: t.Name, disabled: true }],
-            Spread: [0, [Validators.required]],
-          })
-        );
-      });
+
+    this.dialog
+    .open(FxforwardSpreadComponent, {
+      data: { spreads: spreadsArray.getRawValue(), curveResultId },
+      height: "80%",
+      disableClose: true,
+    })
+    .afterClosed()
+    .subscribe((spreadsResult) => {
+      if (spreadsResult.status === DialogResponseStatus.Success) {
+        spreadsArray.clear();
+        spreadsResult.data.map((x) => {
+          spreadsArray.push(
+            this.fb.group({
+              Tenor: [{ value: x.Tenor, disabled: true }],
+              Spread: [x.Spread, [Validators.required]],
+            })
+          );
+        });
+      }
     });
   }
 
@@ -240,7 +252,7 @@ export class UpdateSwapCurveComponent implements OnInit {
                 Tenor: [{ value: t.Name, disabled: true }],
                 Spread: [0, [Validators.required]],
                 ID: 0,
-                SpecificSwapCurveResultID: this.data?.element?.ID,
+                SpecificSwapCurveResultID: this.data?.element?.ID || 0,
               })
             );
           });
@@ -252,9 +264,9 @@ export class UpdateSwapCurveComponent implements OnInit {
     const projectionItem = this.fb.group({
       ID: item.ID || 0,
       SwapCurveResultID: this.data?.element?.ID || 0,
-      SpecificSwapCurveResultID: this.data?.element?.ID,
+      SpecificSwapCurveResultID: this.data?.element?.ID || 0,
       Fixing: { value: item.Fixing || null, disabled: true },
-      ProjectionCurveID: item.ProjectionCurveID || null,
+      ProjectionCurveID: item.ProjectionCurveID || 0,
       _searchProjectionCurve: [""],
     });
     projectionItem.get("_searchProjectionCurve").setValue({
