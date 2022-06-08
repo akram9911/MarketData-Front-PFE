@@ -192,8 +192,8 @@ export class CashPnlComponent implements OnInit {
   @ViewChild("FundingsPaginator") fundingPaginator: MatPaginator;
 
   protected fundingPageIndex(): number {
-    if (this.cashPaginator.pageIndex != null) {
-      return this.cashPaginator.pageIndex + 1;
+    if (this.fundingPaginator.pageIndex != null) {
+      return this.fundingPaginator.pageIndex + 1;
     }
     return 1;
   }

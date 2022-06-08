@@ -9,19 +9,10 @@
     <span class="spacer"></span>
   </mat-toolbar>
   <div class="head-banner"></div>
-  <div class="actions-banner">
-    <button
-      mat-fab
-      class="add-button"
-      matTooltip="Filter"
-      (click)="expanded = !expanded"
-    >
-      <mat-icon>search</mat-icon>
-    </button>
-  </div>
+  <div class="actions-banner"></div>
   <mat-accordion>
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
-      <br>
+      <br />
       <div class="row">
         <mat-form-field class="col" appearance="outline">
           <input
@@ -33,16 +24,41 @@
           />
           <mat-icon matSuffix>search</mat-icon>
         </mat-form-field>
-        <mat-form-field class="col" appearance="outline">
-          <input
-            matInput
-            placeholder="ISIN"
-            type="text"
-            name="Isin"
-            [(ngModel)]="searchCriteria.Isin"
-          />
-          <mat-icon matSuffix>search</mat-icon>
-        </mat-form-field>
+        <div class="col">
+          <mat-form-field color="primary" appearance="outline">
+            <mat-label>Isins</mat-label>
+            <mat-chip-list #chipList>
+              <mat-chip *ngFor="let isin of selectedIsins">
+                {{ isin }}
+                <button mat-icon-button (click)="removeIsin(isin)">
+                  <mat-icon>cancel</mat-icon>
+                </button>
+              </mat-chip>
+              <input
+                #IsinInput
+                [formControl]="searchIsinControl"
+                [matAutocomplete]="autocompleteIsins"
+                [matChipInputFor]="chipList"
+                [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                (matChipInputTokenEnd)="add($event)"
+              />
+            </mat-chip-list>
+            <mat-autocomplete
+              #autocompleteIsins="matAutocomplete"
+              (optionSelected)="selected($event)"
+            >
+              <mat-option
+                *ngFor="let e of isins"
+                [value]="e"
+                class="autocomplete-option"
+                >{{ e }}</mat-option
+              >
+            </mat-autocomplete>
+            <mat-icon matSuffix (click)="resetIsins()"
+              >clear</mat-icon
+            ></mat-form-field
+          >
+        </div>
         <mat-form-field class="col" appearance="outline">
           <mat-label>Folder</mat-label>
           <mat-select [(ngModel)]="searchCriteria.Folder" multiple>
@@ -62,7 +78,6 @@
             [(ngModel)]="searchCriteria.Currency"
             multiple
           >
-            <mat-option value="" selected>None</mat-option>
             <mat-option *ngFor="let c of currencies" [value]="c.ShortName">{{
               c.ShortName
             }}</mat-option>
@@ -75,8 +90,6 @@
             [(ngModel)]="searchCriteria.DealType"
             multiple
           >
-            <mat-option value="" selected>None</mat-option>
-
             <mat-option *ngFor="let c of dealtypes" [value]="c.ShortName">{{
               c.ShortName
             }}</mat-option>
@@ -89,7 +102,6 @@
             [(ngModel)]="searchCriteria.DealStatus"
             multiple
           >
-            <mat-option value="" selected>None</mat-option>
             <mat-option *ngFor="let c of dealstatus" [value]="c.ShortName">{{
               c.ShortName
             }}</mat-option>
@@ -130,7 +142,6 @@
       </div>
     </mat-expansion-panel>
   </mat-accordion>
-
   <div class="mat-elevation-z8 table-area">
     <mat-accordion *ngIf="listData.length > 0">
       <mat-expansion-panel *ngFor="let instrumentData of listData">

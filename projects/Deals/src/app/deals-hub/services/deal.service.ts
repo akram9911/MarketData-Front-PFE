@@ -1,0 +1,24 @@
+import { DatePipe } from "@angular/common";
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { Observable } from "rxjs";
+import { ApiService } from "src/app/core/services/api.service";
+import { EnvService } from "src/app/core/services/settings/env.service";
+
+@Injectable({
+  providedIn: "root",
+})
+export class DealService extends ApiService<any> {
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("deals");
+  }
+
+  Search(criteria): Observable<any> {
+    return this.post("", criteria);
+  }
+}

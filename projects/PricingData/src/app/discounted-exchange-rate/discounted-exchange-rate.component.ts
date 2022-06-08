@@ -45,7 +45,13 @@ export class DiscountedExchangeRateComponent extends PswCRUDComponent {
       CC1: Currency.AED,
       CC2: Currency.MAD,
     },
-
+    { CC1: Currency.CAD, CC2: Currency.MAD },
+    { CC1: Currency.CHF, CC2: Currency.MAD },
+    { CC1: Currency.KWD, CC2: Currency.MAD },
+    { CC1: Currency.DKK, CC2: Currency.MAD },
+    { CC1: Currency.NOK, CC2: Currency.MAD },
+    { CC1: Currency.SAR, CC2: Currency.MAD },
+    { CC1: Currency.TND, CC2: Currency.MAD },
     {
       CC1: Currency.EUR,
       CC2: Currency.USD,
@@ -62,6 +68,13 @@ export class DiscountedExchangeRateComponent extends PswCRUDComponent {
       CC1: Currency.USD,
       CC2: Currency.GBP,
     },
+    { CC1: Currency.USD, CC2: Currency.CAD },
+    { CC1: Currency.USD, CC2: Currency.CHF },
+    { CC1: Currency.USD, CC2: Currency.KWD },
+    { CC1: Currency.USD, CC2: Currency.DKK },
+    { CC1: Currency.USD, CC2: Currency.NOK },
+    { CC1: Currency.USD, CC2: Currency.SAR },
+    { CC1: Currency.USD, CC2: Currency.TND },
   ];
   currencyCombo;
 
@@ -142,7 +155,6 @@ export class DiscountedExchangeRateComponent extends PswCRUDComponent {
           this.listData.data = [];
           this.isEmptyResults = true;
           this.isLoadingResults = false;
-
         }
       );
     return event;
