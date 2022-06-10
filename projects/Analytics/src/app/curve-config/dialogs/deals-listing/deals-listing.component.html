@@ -1,0 +1,147 @@
+<h3 mat-dialog-title>Deals selection</h3>
+
+<div mat-dialog-content class="container-fluid">
+
+
+  <mat-table mat-table [dataSource]="deals" class="ptf_table_hover" matSort>
+    <ng-container matColumnDef="ForwardDealKPLUSID">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Forward Deal KPLUS ID
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.ForwardDealKPLUSID }}
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="SpotRate">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Spot Rate
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.SpotRate }}
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="AmountCcy1">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        AmountCcy1
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.AmountCcy1 }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="ValueDate">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Value Date
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.ValueDate | date: "dd/MM/yyyy" }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="TradeDate">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Trade Date
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.TradeDate | date: "dd/MM/yyyy" }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="BondISIN">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Bond ISIN
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.BondISIN }}
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="BondDealKPLUSID">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Bond Deal KPLUS ID
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.BondDealKPLUSID }}
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="Quantity">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Quantity
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.Quantity }}
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="Price">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Price
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.Price | number: "0.8":"fr-FR" }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="DealStatus.ShortName">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Deal Status
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        <mat-chip-list>
+          <mat-chip> {{ element.DealStatus.ShortName }}</mat-chip>
+        </mat-chip-list>
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="KPLUSDealId">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Swap Deal KPLUS ID
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.KPLUSDealId }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="LiquidationDate">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        Liquidation Date
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        {{ element.LiquidationDate | date: "dd/MM/yyyy" }}
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="Operations">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>
+        #
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let element">
+        <button
+                matTooltip="Details"
+                (click)="Details(element)"
+                mat-icon-button
+              >
+                <mat-icon>dehaze</mat-icon>
+              </button>
+      </mat-cell>
+    </ng-container>
+    <mat-header-row *matHeaderRowDef="displayColumns"></mat-header-row>
+
+    <mat-row
+      *matRowDef="let row; columns: displayColumns"
+      class="hover-element-row"
+      [ngClass]="{ 'simulated-row': row.DataSourceType === 'Simulation' }"
+    >
+    </mat-row>
+  </mat-table>
+  <ng-container *ngIf="isEmptyResults">
+    <div class="no-data-info">
+      <br />
+      <mat-icon>info</mat-icon>
+      <h3>No records</h3>
+    </div>
+  </ng-container>
+  <mat-progress-spinner
+    *ngIf="loading"
+    color="primary"
+    mode="indeterminate"
+    style="margin: 50px auto"
+  ></mat-progress-spinner>
+</div>

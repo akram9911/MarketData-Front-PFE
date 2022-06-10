@@ -51,6 +51,13 @@ export class SwapDealService extends ApiService<SwapDeal> {
     );
   }
 
+  public SearchByIds(criteria): Observable<SwapDeal[]> {
+    return super.postAny(
+      Routes.api_swapDeal_prefix + "SearchCriteriaList",
+      criteria
+    );
+  }
+
   public GetByKplusId(KplusId: Number): Observable<SwapDeal> {
     return super.get(
       Routes.api_swapDeal_prefix + Routes.api_Kplus_suffix + KplusId

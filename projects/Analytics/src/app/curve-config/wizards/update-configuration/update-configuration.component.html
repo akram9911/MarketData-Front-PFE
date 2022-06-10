@@ -45,7 +45,10 @@
                   </mat-form-field>
                 </div>
                 <div class="col-2 checkbox-col">
-                  <mat-checkbox formControlName="IsDefault" color="primary" [disabled]="true"
+                  <mat-checkbox
+                    formControlName="IsDefault"
+                    color="primary"
+                    [disabled]="true"
                     >Default</mat-checkbox
                   >
                   <mat-error
@@ -90,10 +93,7 @@
             formArrayName="GlobalConfigurations"
           >
             <div class="step-container">
-              <div
-                class="row"
-                *ngIf="errors?.GlobalConfigurations?.length > 0"
-              >
+              <div class="row" *ngIf="errors?.GlobalConfigurations?.length > 0">
                 <div class="col">
                   <div class="alert alert-danger">
                     <span *ngFor="let e of errors?.GlobalConfigurations">
@@ -245,15 +245,10 @@
               </div>
             </ng-template>
             <div class="step-container">
-              <div
-                class="row"
-                *ngIf="specificErrors.length > 0"
-              >
+              <div class="row" *ngIf="specificErrors.length > 0">
                 <div class="col">
                   <div class="alert alert-danger">
-                    <span *ngFor="let e of specificErrors">
-                      - {{ e }}
-                    </span>
+                    <span *ngFor="let e of specificErrors"> - {{ e }} </span>
                   </div>
                 </div>
               </div>
@@ -320,7 +315,7 @@
                                 configurationTypes.DealsIds,
                                 [],
                                 dealConfiguration.value.Deals,
-                          dealConfiguration.value.Criteria
+                                dealConfiguration.value.Criteria
                               )
                             "
                           >
@@ -328,7 +323,19 @@
                           </button>
                           <button
                             mat-icon-button
-                            color="warn"
+                            type="button"
+                            (click)="
+                              OpenDealSelection(
+                                dealConfiguration.value.Instrument,
+                                dealConfiguration.value.Deals
+                              )
+                            "
+                            matTooltip="View deals"
+                          >
+                            <mat-icon>dehaze</mat-icon>
+                          </button>
+                          <button
+                            mat-icon-button
                             type="button"
                             (click)="deleteDealsConfiguration(i)"
                           >

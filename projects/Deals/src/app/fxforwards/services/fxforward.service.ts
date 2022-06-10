@@ -52,11 +52,16 @@ export class FxForwardService extends ApiService<FxForward> {
     return super.put(Routes.api_fxforward_prefix + id, model);
   }
 
-  public Search(
-    criteria: any
-  ): Observable<HttpResponse<FxForward[]>> {
+  public Search(criteria: any): Observable<HttpResponse<FxForward[]>> {
     return super.postPagedList(
       Routes.api_fxforward_prefix + Routes.api_search_suffix,
+      criteria
+    );
+  }
+
+  public SearchByIds(criteria): Observable<FxForward[]> {
+    return super.postAny(
+      Routes.api_fxforward_prefix + "SearchCriteriaList",
       criteria
     );
   }

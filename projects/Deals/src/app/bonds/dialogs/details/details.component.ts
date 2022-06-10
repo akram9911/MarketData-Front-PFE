@@ -39,7 +39,6 @@ export class DetailsComponent implements OnInit {
         }
       );
     }
-    console.log(this.data);
   }
   onNoClick(): void {
     this.dialogRef.close();

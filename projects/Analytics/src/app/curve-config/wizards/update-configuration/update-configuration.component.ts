@@ -22,6 +22,8 @@ import { CurveConfigFolderService } from "../../services/curve-config-folder.ser
 import { DeskService } from "../../services/desk.service";
 import { PricingConfigurationService } from "../../services/pricing-configuration.service";
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import { DealsSelectionComponent } from "../../components/instrument-configuration/components/deals-selection/deals-selection.component";
+import { DealsListingComponent } from "../../dialogs/deals-listing/deals-listing.component";
 
 @Component({
   selector: "app-update-configuration",
@@ -417,6 +419,16 @@ export class UpdateConfigurationComponent implements OnInit {
         );
       });
     }
+  }
+
+  OpenDealSelection(instrument, deals) {
+    this.dialog.open(DealsListingComponent, {
+      data: {
+        instrument,
+        deals,
+      },
+      width: "70%",
+    });
   }
 
   wizardSubmit() {
