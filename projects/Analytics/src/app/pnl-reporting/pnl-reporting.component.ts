@@ -200,8 +200,13 @@ export class PnlReportingComponent extends PswCRUDComponent {
     );
   }
 
-  showJobsDetails(jobs) : void {
-    this.dialog.open(JobsDetailsComponent , {data : jobs, width : "60%"})
+  Export(): void {
+    this._pnlReportingService.Export(this.searchCriteria).subscribe((res) => {
+      console.log("download done ");
+    });
   }
 
+  showJobsDetails(jobs): void {
+    this.dialog.open(JobsDetailsComponent, { data: jobs, width: "60%" });
+  }
 }
