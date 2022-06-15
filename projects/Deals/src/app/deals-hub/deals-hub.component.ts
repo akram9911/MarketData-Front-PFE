@@ -1,4 +1,4 @@
-import { COMMA, ENTER } from "@angular/cdk/keycodes";
+import { COMMA, ENTER, N } from "@angular/cdk/keycodes";
 import { Component, ElementRef, OnInit, ViewChild } from "@angular/core";
 import { FormControl } from "@angular/forms";
 import { MatAutocompleteSelectedEvent } from "@angular/material/autocomplete";
@@ -32,6 +32,14 @@ import { FxForwardService } from "../fxforwards/services/fxforward.service";
 import { FxSpotService } from "../fxspots/services/fxspot.service";
 import { SwapDealService } from "../swaps/services/swap.service";
 import { DealService } from "./services/deal.service";
+import { DetailsComponent as BondDetails } from "../bonds/dialogs/details/details.component";
+import { DetailsComponent as EquityDetails } from "../equity/dialogs/details/details.component";
+import { DetailsComponent as SwapDetails } from "../swaps/dialogs/details/details.component";
+import { DetailsComponent as FxForwardDetails } from "../fxforwards/dialogs/details/details.component";
+import { DetailsComponent as FxSpotDetails } from "../fxspots/dialogs/details/details.component";
+import { DetailsComponent as RepoDetails } from "../repos/dialogs/details/details.component";
+import { DetailsComponent as IamDetails } from "../interbank/dialogs/details/details.component";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-deals-hub",
@@ -62,46 +70,98 @@ export class DealsHubComponent implements OnInit {
   isLoadingResults = false;
   advancedSearch = true;
 
-  displayColumns = new Map<string, string[]>([
+  INSTRUMENT_CONFIGS = new Map<string, any>([
     [
       "BondDeal",
-      [
-        "BondDealKPLUSID",
-        "BondISIN",
-        "Quantity",
-        "Price",
-        "ValueDate",
-        "TradeDate",
-      ],
+      {
+        cols: [
+          "BondDealKPLUSID",
+          "BondISIN",
+          "Quantity",
+          "Price",
+          "ValueDate",
+          "TradeDate",
+          "Operations",
+        ],
+        detailsDialog: BondDetails,
+      },
     ],
     [
       "EquityDeal",
-      [
-        "EquityDealKPLUSID",
-        "EquityISIN",
-        "Quantity",
-        "Price",
-        "SettlementDate",
-        "TradeDate",
-      ],
+      {
+        cols: [
+          "EquityDealKPLUSID",
+          "EquityISIN",
+          "Quantity",
+          "Price",
+          "SettlementDate",
+          "TradeDate",
+          "Operations",
+        ],
+        detailsDialog: EquityDetails,
+      },
     ],
-    ["SwapDeal", ["KPLUSDealId", "TradeDate", "LiquidationDate"]],
+    [
+      "SwapDeal",
+      {
+        cols: ["KPLUSDealId", "TradeDate", "LiquidationDate", "Operations"],
+        detailsDialog: SwapDetails,
+      },
+    ],
     [
       "FXForward",
-      [
-        "ForwardDealKPLUSID",
-        "SpotRate",
-        "AmountCcy1",
-        "ValueDate",
-        "TradeDate",
-      ],
+      {
+        cols: [
+          "ForwardDealKPLUSID",
+          "SpotRate",
+          "AmountCcy1",
+          "ValueDate",
+          "TradeDate",
+          "Operations",
+        ],
+        detailsDialog: FxForwardDetails,
+      },
     ],
     [
       "FXSpot",
-      ["SpotDealKPLUSID", "SpotRate", "AmountCcy1", "ValueDate", "TradeDate"],
+      {
+        cols: [
+          "SpotDealKPLUSID",
+          "SpotRate",
+          "AmountCcy1",
+          "ValueDate",
+          "TradeDate",
+          "Operations",
+        ],
+        detailsDialog: FxSpotDetails,
+      },
     ],
-    ["RepoDeal", ["RepoDealKPLUSId", "BondISIN", "TradeDate", "ValueDate"]],
-    ["IamDeal", ["IamDealKPLUSId", "Amount", "TradeDate", "ValueDate"]],
+    [
+      "RepoDeal",
+      {
+        cols: [
+          "RepoDealKPLUSId",
+          "BondISIN",
+          "TradeDate",
+          "ValueDate",
+          "Operations",
+        ],
+        detailsDialog: RepoDetails,
+      },
+    ],
+    [
+      "IamDeal",
+      {
+        cols: [
+          "IamDealKPLUSId",
+          "Amount",
+          "TradeDate",
+          "ValueDate",
+          "Operations",
+        ],
+        detailsDialog: IamDetails,
+      },
+    ],
   ]);
   constructor(
     private dealService: DealService,
@@ -114,7 +174,8 @@ export class DealsHubComponent implements OnInit {
     private sss: SidebarStateService,
     private _bondService: BondService,
     private _equityService: EquityService,
-    private _ostService: CorporateActionService
+    private _ostService: CorporateActionService,
+    private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -150,7 +211,8 @@ export class DealsHubComponent implements OnInit {
 
   search() {
     this.isLoadingResults = true;
-    this.searchCriteria.Isin = this.selectedIsins;
+    this.searchCriteria.Isin =
+      this.selectedIsins.length > 0 ? this.selectedIsins : null;
     this.dealService.Search(this.searchCriteria).subscribe((res) => {
       this.listData = [];
       Object.keys(res).map((k) => {
@@ -159,7 +221,8 @@ export class DealsHubComponent implements OnInit {
             instrument: k.replace("Result", ""),
             data: res[k][k.replace("Result", "List")],
             count: res[k].Count,
-            displayColumns: this.displayColumns.get(k.replace("Result", "")),
+            displayColumns: this.INSTRUMENT_CONFIGS.get(k.replace("Result", ""))
+              .cols,
           });
         }
       });
@@ -213,5 +276,16 @@ export class DealsHubComponent implements OnInit {
       this.selectedIsins.push(value);
     }
     this.searchIsinControl.setValue(null);
+  }
+
+  //Dialogs
+  Details(element, instrument) {
+    this.dialog.open(this.INSTRUMENT_CONFIGS.get(instrument).detailsDialog, {
+      width: "70%",
+      height: "80%",
+      data: {
+        element,
+      },
+    });
   }
 }

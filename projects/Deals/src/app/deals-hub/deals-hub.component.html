@@ -5,11 +5,15 @@
     *ngIf="isLoadingResults"
   ></mat-progress-bar>
   <mat-toolbar class="head-banner-controls">
-    <h3>Deals hub</h3>
+    <h3>Deals Hub</h3>
     <span class="spacer"></span>
   </mat-toolbar>
   <div class="head-banner"></div>
-  <div class="actions-banner"></div>
+  <div class="actions-banner">
+    <button mat-fab>
+      <mat-icon>cloud_download</mat-icon>
+    </button>
+  </div>
   <mat-accordion>
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
       <br />
@@ -161,10 +165,13 @@
               {{ col }}
             </mat-header-cell>
             <mat-cell mat-cell *matCellDef="let element">
-              <span *ngIf="isDate(element[col])">
+              <span *ngIf="col === 'Operations'">
+                <button mat-icon-button (click)='Details(element , instrumentData.instrument)'><mat-icon>dehaze</mat-icon></button>
+              </span>
+              <span *ngIf="col !== 'Operations' && isDate(element[col])">
                 {{ element[col] | date: "dd/MM/yyyy" }}
               </span>
-              <span *ngIf="!isDate(element[col])">
+              <span *ngIf="col !== 'Operations' && !isDate(element[col])">
                 {{ element[col] }}
               </span>
             </mat-cell>
