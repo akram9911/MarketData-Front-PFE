@@ -10,7 +10,7 @@
   </mat-toolbar>
   <div class="head-banner"></div>
   <div class="actions-banner">
-    <button mat-fab>
+    <button mat-fab (click)="Export()" class="add-button">
       <mat-icon>cloud_download</mat-icon>
     </button>
   </div>
@@ -166,7 +166,12 @@
             </mat-header-cell>
             <mat-cell mat-cell *matCellDef="let element">
               <span *ngIf="col === 'Operations'">
-                <button mat-icon-button (click)='Details(element , instrumentData.instrument)'><mat-icon>dehaze</mat-icon></button>
+                <button
+                  mat-icon-button
+                  (click)="Details(element, instrumentData.instrument)"
+                >
+                  <mat-icon>dehaze</mat-icon>
+                </button>
               </span>
               <span *ngIf="col !== 'Operations' && isDate(element[col])">
                 {{ element[col] | date: "dd/MM/yyyy" }}

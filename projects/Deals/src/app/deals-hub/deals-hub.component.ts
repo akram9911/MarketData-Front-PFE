@@ -40,6 +40,7 @@ import { DetailsComponent as FxSpotDetails } from "../fxspots/dialogs/details/de
 import { DetailsComponent as RepoDetails } from "../repos/dialogs/details/details.component";
 import { DetailsComponent as IamDetails } from "../interbank/dialogs/details/details.component";
 import { MatDialog } from "@angular/material/dialog";
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 
 @Component({
   selector: "app-deals-hub",
@@ -286,6 +287,42 @@ export class DealsHubComponent implements OnInit {
       data: {
         element,
       },
+    });
+  }
+
+  Export() {
+    const FieldGroups = this.listData.map((d) => {
+      return {
+        Label: d.instrument,
+        GroupName: d.instrument + "FieldsNameList",
+        SubGroups: [{ Label: d.instrument }],
+      };
+    });
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export Deals",
+        project: "deals",
+        FieldGroups,
+      },
+      width: "70%",
+      autoFocus: false,
+      maxHeight: "90vh",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.isLoadingResults = true;
+        const model = Object.assign({}, this.searchCriteria, ...result);
+        this._bondService.Download(model, "Deals.xlsx").subscribe(
+          (response) => {
+            this.isLoadingResults = false;
+          },
+          (err) => {
+            //error
+            this.isLoadingResults = false;
+          }
+        );
+      }
     });
   }
 }
