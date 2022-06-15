@@ -18,7 +18,10 @@ export class DealService extends ApiService<any> {
     super.loadApiUrlDynamically("deals");
   }
 
-  Search(criteria): Observable<any> {
-    return this.post("", criteria);
+  Search(criteria, pageNo = 1, pageSize = 25): Observable<any> {
+    return this.post(
+      `/Deals/SearchCriteria?pageNo=${pageNo}&pageSize=${pageSize}`,
+      criteria
+    );
   }
 }
