@@ -24,4 +24,18 @@ export class DealService extends ApiService<any> {
       criteria
     );
   }
+
+  GetById(id, instrument): Observable<any> {
+    return this.get(`/Deals/${id}/${instrument}`);
+  }
+}
+
+export enum DealHubType {
+  Bond = 1,
+  Equity,
+  Swap,
+  FXForward,
+  FXSpot,
+  Repo,
+  Iam,
 }

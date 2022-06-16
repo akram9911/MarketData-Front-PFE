@@ -4,6 +4,7 @@ import { BondService } from "../../services/bond.service";
 import { Bond } from "../../models/bond.model";
 import { HomeService } from "../../../home/services/home.service";
 import { Validation } from "../../../common/validation.model";
+import { DealService } from "../../../deals-hub/services/deal.service";
 
 @Component({
   selector: "app-details",
@@ -16,6 +17,7 @@ export class DetailsComponent implements OnInit {
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _bondService: BondService,
+    private dealHubService: DealService,
     private _homeService: HomeService
   ) {}
 
@@ -28,6 +30,17 @@ export class DetailsComponent implements OnInit {
             this.selectedBond = res;
           },
           (err) => {}
+        );
+    } else if (this.data.source == "dealHub") {
+      this.dealHubService
+        .GetById(this.data.element.ID, this.data.instrument)
+        .subscribe(
+          (res) => {
+            this.selectedBond = res;
+          },
+          (err) => {
+            // TODO
+          }
         );
     } else {
       this._bondService.GetById(this.data.element.ID).subscribe(

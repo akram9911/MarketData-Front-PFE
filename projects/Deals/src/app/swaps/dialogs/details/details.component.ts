@@ -2,6 +2,7 @@ import { Component, OnInit, Inject } from "@angular/core";
 import { SwapDeal, SwapLeg, SwapSchedule } from "../../models/swap.model";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { SwapDealService } from "../../services/swap.service";
+import { DealHubType, DealService } from "../../../deals-hub/services/deal.service";
 
 @Component({
   selector: "app-details",
@@ -39,28 +40,50 @@ export class DetailsComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private _SwapDealService: SwapDealService
+    private _SwapDealService: SwapDealService,
+    private dealHubService: DealService
   ) {}
 
   ngOnInit() {
     const data: SwapSchedule[] = [];
-    this._SwapDealService.GetById(this.data.element.ID).subscribe(
-      (res) => {
-        this.selectedSwapDeal = res;
-        this.swapLegs = res.SwapLegs;
-        res.SwapLegs.forEach((swapLeg) => {
-          for (let i = 0; i < swapLeg.SwapSchedules.length; i++) {
-            swapLeg.SwapSchedules[i].SwapLeg = swapLeg;
-            data.push(swapLeg.SwapSchedules[i]);
+    if (this.data.source == "dealHub") {
+      this.dealHubService
+        .GetById(this.data.element.ID, DealHubType.Swap)
+        .subscribe(
+          (res) => {
+            this.selectedSwapDeal = res;
+            this.swapLegs = res.SwapLegs;
+            res.SwapLegs.forEach((swapLeg) => {
+              for (let i = 0; i < swapLeg.SwapSchedules.length; i++) {
+                swapLeg.SwapSchedules[i].SwapLeg = swapLeg;
+                data.push(swapLeg.SwapSchedules[i]);
+              }
+            });
+            this.swapSchedules = data;
+          },
+          (err) => {
+            // TODO
           }
-        });
-        this.swapSchedules = data;
-        console.log("swapSchedule : " + this.swapSchedules);
-      },
-      (err) => {
-        // TODO
-      }
-    );
+        );
+    } else {
+      this._SwapDealService.GetById(this.data.element.ID).subscribe(
+        (res) => {
+          this.selectedSwapDeal = res;
+          this.swapLegs = res.SwapLegs;
+          res.SwapLegs.forEach((swapLeg) => {
+            for (let i = 0; i < swapLeg.SwapSchedules.length; i++) {
+              swapLeg.SwapSchedules[i].SwapLeg = swapLeg;
+              data.push(swapLeg.SwapSchedules[i]);
+            }
+          });
+          this.swapSchedules = data;
+        },
+        (err) => {
+          // TODO
+        }
+      );
+    }
+
     //  console.log(this.selectedSwapDeal);
   }
   onNoClick(): void {

@@ -1,5 +1,9 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import {
+  DealHubType,
+  DealService,
+} from "../../../deals-hub/services/deal.service";
 import { FxForward } from "../../models/fxforward.model";
 import { FxForwardService } from "../../services/fxforward.service";
 
@@ -9,23 +13,40 @@ import { FxForwardService } from "../../services/fxforward.service";
   styleUrls: ["./details.component.scss"],
 })
 export class DetailsComponent implements OnInit {
+  errors;
   selectedForward: FxForward;
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private _FXForwardService: FxForwardService
+    private _FXForwardService: FxForwardService,
+    private dealService: DealService
   ) {}
 
   ngOnInit() {
-    this._FXForwardService.GetById(this.data.element.ID).subscribe(
-      (res) => {
-        this.selectedForward = res;
-      },
-      (err) => {
-        // TODO
-      }
-    );
+    if (this.data.source == "dealHub") {
+      this.dealService
+        .GetById(this.data.element.ID, DealHubType.FXForward)
+        .subscribe(
+          (res) => {
+            this.selectedForward = res;
+          },
+          (err) => {
+            // TODO
+            this.errors = err;
+          }
+        );
+    } else {
+      this._FXForwardService.GetById(this.data.element.ID).subscribe(
+        (res) => {
+          this.selectedForward = res;
+        },
+        (err) => {
+          // TODO
+        }
+      );
+    }
   }
+
   onNoClick(): void {
     this.dialogRef.close();
   }

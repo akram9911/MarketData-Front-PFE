@@ -31,7 +31,7 @@ import { EquityService as EquityDealService } from "../equity/services/equity.se
 import { FxForwardService } from "../fxforwards/services/fxforward.service";
 import { FxSpotService } from "../fxspots/services/fxspot.service";
 import { SwapDealService } from "../swaps/services/swap.service";
-import { DealService } from "./services/deal.service";
+import { DealHubType, DealService } from "./services/deal.service";
 import { DetailsComponent as BondDetails } from "../bonds/dialogs/details/details.component";
 import { DetailsComponent as EquityDetails } from "../equity/dialogs/details/details.component";
 import { DetailsComponent as SwapDetails } from "../swaps/dialogs/details/details.component";
@@ -85,6 +85,7 @@ export class DealsHubComponent implements OnInit {
           "Operations",
         ],
         detailsDialog: BondDetails,
+        type: DealHubType.Bond,
       },
     ],
     [
@@ -100,6 +101,7 @@ export class DealsHubComponent implements OnInit {
           "Operations",
         ],
         detailsDialog: EquityDetails,
+        type: DealHubType.Equity,
       },
     ],
     [
@@ -107,6 +109,7 @@ export class DealsHubComponent implements OnInit {
       {
         cols: ["KPLUSDealId", "TradeDate", "LiquidationDate", "Operations"],
         detailsDialog: SwapDetails,
+        type: DealHubType.Swap,
       },
     ],
     [
@@ -121,6 +124,7 @@ export class DealsHubComponent implements OnInit {
           "Operations",
         ],
         detailsDialog: FxForwardDetails,
+        type: DealHubType.FXForward,
       },
     ],
     [
@@ -135,6 +139,7 @@ export class DealsHubComponent implements OnInit {
           "Operations",
         ],
         detailsDialog: FxSpotDetails,
+        type: DealHubType.FXSpot,
       },
     ],
     [
@@ -148,6 +153,7 @@ export class DealsHubComponent implements OnInit {
           "Operations",
         ],
         detailsDialog: RepoDetails,
+        type: DealHubType.Repo,
       },
     ],
     [
@@ -161,6 +167,7 @@ export class DealsHubComponent implements OnInit {
           "Operations",
         ],
         detailsDialog: IamDetails,
+        type: DealHubType.Iam,
       },
     ],
   ]);
@@ -220,15 +227,13 @@ export class DealsHubComponent implements OnInit {
         if (res[k].Count) {
           this.listData.push({
             instrument: k.replace("Result", ""),
-            data: res[k][k.replace("Result", "List")],
+            data: res[k].List,
             count: res[k].Count,
             displayColumns: this.INSTRUMENT_CONFIGS.get(k.replace("Result", ""))
               .cols,
           });
         }
       });
-      console.log(res);
-      console.log(this.listData);
       this.isLoadingResults = false;
     });
   }
@@ -281,11 +286,14 @@ export class DealsHubComponent implements OnInit {
 
   //Dialogs
   Details(element, instrument) {
-    this.dialog.open(this.INSTRUMENT_CONFIGS.get(instrument).detailsDialog, {
+    const { detailsDialog, type } = this.INSTRUMENT_CONFIGS.get(instrument);
+    this.dialog.open(detailsDialog, {
       width: "70%",
       height: "80%",
       data: {
         element,
+        source: "dealHub",
+        instrument: type,
       },
     });
   }
