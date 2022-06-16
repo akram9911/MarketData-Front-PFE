@@ -118,12 +118,13 @@
                           idx
                         )
                       "
+                      [disabled]="item.controls['SwapSpreads'].value.length === 0"
                     >
                       <mat-icon>legend_toggle</mat-icon>
                     </button>
                   </div>
                 </div>
-         <!--        <div class="row">
+                <!--        <div class="row">
                   <div class="col">
                     <mat-accordion
                       *ngIf="

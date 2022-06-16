@@ -88,16 +88,28 @@
               <div class="spacer"></div>
             </div>
           </mat-tab>
-          <mat-tab
-            label="Pricing configuration"
-            formArrayName="GlobalConfigurations"
-          >
+          <mat-tab formArrayName="GlobalConfigurations">
+            <ng-template mat-tab-label>
+              <div
+                class="tab-label-container"
+                [ngClass]="{
+                  'tab-label-error': formGroupErrors.GeneralConfigurations
+                }"
+              >
+                <mat-icon
+                  color="warn"
+                  *ngIf="formGroupErrors.GeneralConfigurations"
+                  >warning</mat-icon
+                >
+                Pricing configuration
+              </div>
+            </ng-template>
             <div class="step-container">
-              <div class="row" *ngIf="errors?.GlobalConfigurations?.length > 0">
+              <div class="row" *ngIf="globalErrors?.length > 0">
                 <div class="col">
                   <div class="alert alert-danger">
-                    <span *ngFor="let e of errors?.GlobalConfigurations">
-                      {{ e | json }}
+                    <span *ngFor="let e of globalErrors">
+                      {{ e.error  }}
                     </span>
                   </div>
                 </div>
@@ -238,7 +250,7 @@
               >
                 <mat-icon
                   color="warn"
-                  *ngIf="errors?.SpecificConfigurations?.length > 0"
+                  *ngIf="specificErrors?.length > 0"
                   >warning</mat-icon
                 >
                 Specific deals configurations

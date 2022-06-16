@@ -28,6 +28,7 @@ import { CurveResultService } from "../../../../components/curve-type-config/ser
 import { BondCurveResultService } from "./services/bond-curve-result.service";
 import { BondFixingService } from "./services/bond-fixing.service";
 import { CurveResult } from "../../../../components/curve-type-config/models/curve-result.model";
+import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 
 @Component({
   selector: "app-update-bond-curve",
@@ -137,10 +138,10 @@ export class UpdateBondCurveComponent implements OnInit {
   AddDiscountItem(element) {
     const discountItem = this.fb.group({
       ID: element?.ID || 0,
-      BondCurveResultID: this.data?.element?.ID || 0,
-      Currency: [element?.Currency],
-      Issuer: [element?.Issuer],
-      DiscountingCurveID: [element?.DiscountingCurveID],
+      BondCurveResultID: [this.data?.element?.ID || 0, [ServerValidation]],
+      Currency: [element?.Currency, [ServerValidation]],
+      Issuer: [element?.Issuer, [ServerValidation]],
+      DiscountingCurveID: [element?.DiscountingCurveID, [ServerValidation]],
       _searchDiscountingCurve: [""],
     });
     discountItem.get("_searchDiscountingCurve").setValue({
@@ -180,8 +181,8 @@ export class UpdateBondCurveComponent implements OnInit {
       (err) => (this.curveTypes = [])
     );
     this.bondctService.getIssuersByFolder(this.data.folders).subscribe(
-      (res : any[]) => {
-        this.issuers = res
+      (res: any[]) => {
+        this.issuers = res;
       },
       (err) => {
         this.issuers = [];
@@ -251,9 +252,12 @@ export class UpdateBondCurveComponent implements OnInit {
   AddFixing(item) {
     const fixingItem = this.fb.group({
       ID: item.ID || 0,
-      BondCurveResultID: this.data?.element?.ID || 0,
-      Fixing: { value: item.Fixing || null, disabled: true },
-      ProjectionCurveID: item.ProjectionCurveID || null,
+      BondCurveResultID: [this.data?.element?.ID || 0, [ServerValidation]],
+      Fixing: [
+        { value: item.Fixing || null, disabled: true },
+        [ServerValidation],
+      ],
+      ProjectionCurveID: [item.ProjectionCurveID || null, [ServerValidation]],
       _searchProjectionCurve: [""],
     });
     fixingItem.get("_searchProjectionCurve").setValue({
@@ -355,5 +359,16 @@ export class UpdateBondCurveComponent implements OnInit {
       this.selectedIsins.push(value);
     }
     this.searchIsinControl.setValue(null);
+  }
+
+  //Errors state from wizard
+  loadErrorState() {
+    this.data.errors.map((e) => {
+      const key = e.key.replace("[", ".").replace("]", "");
+      console.info(key);
+      this.updateForm.get(key).setErrors({
+        ServerValidation:true,
+      });
+    });
   }
 }

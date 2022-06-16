@@ -348,6 +348,8 @@ export class BondsComponent extends PswCRUDComponent {
             this.downloadLoading = false;
           },
           (err) => {
+            this.downloadLoading = false;
+            console.log(err)
             this.snackBarNotification.open(err.Message);
           }
         );

@@ -34,27 +34,31 @@ export class FxforwardSpreadComponent implements OnInit {
       );
       this.loading = false;
     } else {
-      this.curveResultService.GetById(this.data?.curveResultId).subscribe(
-        (res) => {
-          this.spreadsForm = this.fb.array(
-            res.Tenors.map((x) => {
-              return this.fb.group({
-                Tenor: [{ value: x?.Name, disabled: true }],
-                Spread: null,
-              });
-            })
-          );
-          this.loading = false;
-        },
-        (err) => {
-          this.spreadsForm = this.fb.array([]);
-        }
-      );
+      if (this.data.source !== "SwapDeal") {
+        this.curveResultService.GetById(this.data?.curveResultId).subscribe(
+          (res) => {
+            this.spreadsForm = this.fb.array(
+              res.Tenors.map((x) => {
+                return this.fb.group({
+                  Tenor: [{ value: x?.Name, disabled: true }],
+                  Spread: null,
+                });
+              })
+            );
+            this.loading = false;
+          },
+          (err) => {
+            this.spreadsForm = this.fb.array([]);
+          }
+        );
+      } else {
+        this.loading = false;
+      }
     }
   }
 
-  fillSpreads(spread):  void {
-    this.spreadsForm.controls.map(x => x.patchValue({Spread : spread}))
+  fillSpreads(spread): void {
+    this.spreadsForm.controls.map((x) => x.patchValue({ Spread: spread }));
   }
 
   save(): void {

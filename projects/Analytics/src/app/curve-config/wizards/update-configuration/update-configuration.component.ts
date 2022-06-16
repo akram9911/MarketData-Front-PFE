@@ -24,6 +24,7 @@ import { PricingConfigurationService } from "../../services/pricing-configuratio
 import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
 import { DealsSelectionComponent } from "../../components/instrument-configuration/components/deals-selection/deals-selection.component";
 import { DealsListingComponent } from "../../dialogs/deals-listing/deals-listing.component";
+import { includes } from "lodash";
 
 @Component({
   selector: "app-update-configuration",
@@ -296,6 +297,21 @@ export class UpdateConfigurationComponent implements OnInit {
               ? "DealsIds"
               : "Folder",
           criteria,
+          errors: this.globalErrors
+            .filter((key) =>
+              key.key.search(
+                `pricingConfig.GlobalConfigurations[${indexes.folderIdx}].BondCurveResult`
+              )
+            )
+            .map((e) => {
+              return {
+                ...e,
+                key: e.key.replace(
+                  `pricingConfig.GlobalConfigurations[${indexes.folderIdx}].BondCurveResult.`,
+                  ""
+                ),
+              };
+            }),
         },
         width: "90%",
         disableClose: true,
@@ -458,7 +474,7 @@ export class UpdateConfigurationComponent implements OnInit {
             this.dialogRef.close({ status: DialogResponseStatus.Success });
           },
           (err) => {
-            this.errors = err;
+            this.errors = err.message;
             this.matchErrorsWithForm(err.message);
           }
         );
@@ -529,12 +545,18 @@ export class UpdateConfigurationComponent implements OnInit {
   globalErrors = [];
   matchErrorsWithForm(err) {
     Object.keys(err).map((key) => {
-      if (key.includes("pricingConfig.SpecificConfigurations")) {
+      if (["DeskID", "Name"].includes(key)) {
+        this.formGroupErrors.General = true;
+        this.updateForm.get(key).setErrors({ ServerValidation: true });
+        return;
+      } else if (key.search("SpecificConfigurations") > 0) {
         this.specificErrors.push(err[key]);
         this.formGroupErrors.SpecificConfigurations = true;
-      } else if (key.includes("pricingConfig.GlobalConfigurations")) {
-        this.globalErrors.push(err[key]);
+        return;
+      } else if (key.search("GlobalConfigurations") > 0) {
+        this.globalErrors.push({ key, error: err[key] });
         this.formGroupErrors.GeneralConfigurations = true;
+        return;
       }
     });
   }

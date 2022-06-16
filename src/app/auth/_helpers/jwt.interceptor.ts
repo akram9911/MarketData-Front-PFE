@@ -31,7 +31,7 @@ export class JwtInterceptor implements HttpInterceptor {
     }
     return next.handle(request).pipe(
       catchError((err) => {
-        if (err instanceof HttpErrorResponse && err.status == 401) {
+        if (err instanceof HttpErrorResponse && err.status == 401 && !this.refreshFlag) {
           return this.handle401Error(request, next);
         } else {
           return throwError(err);
@@ -50,14 +50,14 @@ export class JwtInterceptor implements HttpInterceptor {
 
   // handle refresh token
   public handle401Error(request: HttpRequest<any>, next: HttpHandler) {
-    console.log("Refresh Token");
+
     if (!this.refreshFlag) {
       this.refreshFlag = true;
       this.refreshTokenSubject.next(null);
 
       return this.authenticationService.refreshToken().pipe(
         switchMap((token: any) => {
-          this.refreshFlag = false;
+
 
           const u = this.authenticationService.currentUserValue;
           u.token = token.access_token;
@@ -66,6 +66,7 @@ export class JwtInterceptor implements HttpInterceptor {
           localStorage.setItem("currentUser", JSON.stringify(u));
 
           this.refreshTokenSubject.next(token.access_token);
+          this.refreshFlag = false;
           return next.handle(this.addBearerToken(request, token.access_token));
         })
       );

@@ -130,7 +130,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   AddGlobalConfiguration() {
     this.AddCCYCouple([
       { CurrencyFlag: "CCY1", Currency: null, DiscountingCurveID: null },
-      { CurrencyFlag: "CCY1", Currency: null, DiscountingCurveID: null },
+      { CurrencyFlag: "CCY2", Currency: null, DiscountingCurveID: null },
     ]);
   }
 
@@ -213,7 +213,11 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
 
     this.dialog
       .open(FxforwardSpreadComponent, {
-        data: { spreads: spreadsArray.getRawValue(), curveResultId },
+        data: {
+          spreads: spreadsArray.getRawValue(),
+          curveResultId,
+          source: "FxForwardDeal",
+        },
         height: "80%",
         disableClose: true,
       })
