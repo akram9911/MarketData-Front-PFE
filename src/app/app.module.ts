@@ -33,7 +33,8 @@ import { CoreModule } from "./core/core.module";
 import { MAT_SNACK_BAR_DATA } from "@angular/material/snack-bar";
 import { BusinessWorkspaceModule } from "./modules/cdgk/business-workspace/business-workspace.module";
 import { StoreModule } from "@ngrx/store";
-import { reducers } from './store/app.state';
+import { reducers } from "./store/app.state";
+import { CacheInterceptor } from "./core/interceptors/cache.interceptor";
 
 @NgModule({
   declarations: [AppComponent, PswCRUDComponent],
@@ -75,13 +76,18 @@ import { reducers } from './store/app.state';
     },
     {
       provide: HTTP_INTERCEPTORS,
+      useClass: CacheInterceptor,
+      multi: true,
+    },
+    {
+      provide: HTTP_INTERCEPTORS,
       useClass: ErrorInterceptor,
       multi: true,
     },
     {
       provide: APP_INITIALIZER,
       useFactory: (setting: EnvService) =>
-        function() {
+        function () {
           return setting.getSetting();
         },
       deps: [EnvService],

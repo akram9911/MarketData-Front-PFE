@@ -119,22 +119,16 @@ export class HomeComponent extends TerminateComponent implements OnInit {
 
   initCounts() {
     this.isLoadingResults = true;
-    forkJoin([
-      this._bondService.Count(),
-      this._equityservice.Count(),
-      this._ostService.Count(),
-      this._generalInfoService.GetMajorStats(),
-    ])
+    this._generalInfoService.GetMajorStats()
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
-          this.bondCount = res[0];
-          this.equityCount = res[1];
-          this.ostCount = res[2];
-          this.majorStats = res[3];
+          this.majorStats = res;
+          console.log(this.majorStats)
         },
         (err) => {
           this.error = err;
+          this.isLoadingResults = false;
         },
         () => {
           this.isLoadingResults = false;

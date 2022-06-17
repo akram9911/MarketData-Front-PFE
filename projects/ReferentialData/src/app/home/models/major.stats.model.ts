@@ -25,4 +25,5 @@ export class MajorStats {
   NbrMergersCA: number;
   NbrInterestsCA: number;
   NbrStockSplitCA: number;
+
 }

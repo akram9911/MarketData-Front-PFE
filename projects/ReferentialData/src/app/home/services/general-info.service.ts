@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
-import { ApiService } from "src/app/core/services/api.service";
-import { HttpClient, HttpParams } from "@angular/common/http";
+import { ApiService, CACHED_ROUTE } from "src/app/core/services/api.service";
+import { HttpClient, HttpContext, HttpParams } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
@@ -24,7 +24,11 @@ export class GeneralInfoService extends ApiService<any> {
   }
 
   GetMajorStats(): Observable<MajorStats> {
-    return super.getAny<MajorStats>(Routes.api_gi_major_stats_prefix);
+    return super.getCommon<MajorStats>(
+      Routes.api_gi_major_stats_prefix,
+      null,
+      new HttpContext().set(CACHED_ROUTE, true)
+    );
   }
 
   GetApiStatus(): Observable<any> {

@@ -1,7 +1,7 @@
-import { ApiService } from "src/app/core/services/api.service";
+import { ApiService, CACHED_ROUTE } from "src/app/core/services/api.service";
 import { BasicModel, Folder } from "./basic.model";
 import { Injectable } from "@angular/core";
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpContext, HttpParams } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
@@ -24,7 +24,11 @@ export class BasicService extends ApiService<BasicModel> {
   }
 
   public getAll(): Observable<BasicModel[]> {
-    return super.getCommon(this.class_endpoint);
+    return super.getCommon(
+      this.class_endpoint,
+      null,
+      new HttpContext().set(CACHED_ROUTE, true)
+    );
   }
 }
 
@@ -88,8 +92,8 @@ export class FolderService extends BasicService {
     return this.getAnyList(`${Routes.api_folders_prefix}?folder=${folder}`);
   }
 
-  GetAllWithoutToken() : Observable<Folder[]> {
-    return this.getAnyList(Routes.api_folders_prefix)
+  GetAllWithoutToken(): Observable<Folder[]> {
+    return this.getAnyList(Routes.api_folders_prefix);
   }
 }
 

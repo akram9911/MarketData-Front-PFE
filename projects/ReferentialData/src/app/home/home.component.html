@@ -10,7 +10,7 @@
       <div class="col-4 kpi-card">
         <mat-card>
           <mat-card-header>
-            <mat-card-title>{{ bondCount }}</mat-card-title>
+            <mat-card-title>{{ majorStats?.NbrBonds }}</mat-card-title>
             <mat-card-subtitle i18n>Bonds</mat-card-subtitle>
             <div class="icon-wrapper">
               <mat-icon>folder</mat-icon>
@@ -21,7 +21,7 @@
       <div class="col-4  kpi-card">
         <mat-card>
           <mat-card-header>
-            <mat-card-title>{{ equityCount }}</mat-card-title>
+            <mat-card-title>{{ majorStats?.NbrEquities }}</mat-card-title>
             <mat-card-subtitle i18n>Equities</mat-card-subtitle>
             <div class="icon-wrapper">
               <mat-icon>attach_money</mat-icon>
@@ -32,7 +32,7 @@
       <div class="col-4  kpi-card">
         <mat-card>
           <mat-card-header>
-            <mat-card-title>{{ ostCount }}</mat-card-title>
+            <mat-card-title>{{ majorStats?.NbrCA }}</mat-card-title>
             <mat-card-subtitle i18n>Corporate Actions</mat-card-subtitle>
             <div class="icon-wrapper">
               <mat-icon>visibility</mat-icon>

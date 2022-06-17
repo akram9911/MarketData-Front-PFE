@@ -5,6 +5,8 @@ import {
   HttpParams,
   HttpErrorResponse,
   HttpResponse,
+  HttpContext,
+  HttpContextToken,
 } from "@angular/common/http";
 import { Observable, of, throwError } from "rxjs";
 
@@ -22,6 +24,9 @@ import { Attachment } from "projects/QuantitativeResearch/src/app/attachment/mod
 import { AnyMxRecord } from "dns";
 import { DeploymentEnvironmentService } from "projects/Security/src/app/deployment-environment/services/deployment-environment.service";
 import { EnvService } from "./settings/env.service";
+
+
+export const CACHED_ROUTE = new HttpContextToken(() => false);
 
 @Injectable()
 export class ApiService<T extends IModel> {
@@ -156,12 +161,14 @@ export class ApiService<T extends IModel> {
 
   protected getCommon<ST>(
     path: string,
-    params: HttpParams = new HttpParams()
-  ): Observable<ST[]> {
+    params: HttpParams = new HttpParams(),
+    context : HttpContext = null
+  ): Observable<ST> {
     return this.http
-      .get<ST[]>(`${this.api_url}${path}`, {
+      .get<ST>(`${this.api_url}${path}`, {
         headers: this.headers,
         params,
+        context
       })
       .pipe(
         shareReplay({ bufferSize: 1, refCount: true }),

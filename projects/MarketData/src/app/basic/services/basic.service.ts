@@ -1,8 +1,8 @@
 import { DatePipe } from "@angular/common";
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpContext } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
-import { ApiService } from "src/app/core/services/api.service";
+import { ApiService, CACHED_ROUTE } from "src/app/core/services/api.service";
 import { environment } from "src/environments/environment";
 import { BasicModel } from "../../common/basic.model";
 import * as Routes from "../../common/routes";
@@ -24,7 +24,11 @@ export class BasicService extends ApiService<any> {
   }
 
   public getAll(): Observable<any[]> {
-    return super.getList(this.class_endpoint);
+    return super.getCommon(
+      this.class_endpoint,
+      null,
+      new HttpContext().set(CACHED_ROUTE, true)
+    );
   }
 }
 
