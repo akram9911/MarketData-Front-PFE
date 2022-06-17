@@ -171,6 +171,8 @@ export class DealsHubComponent implements OnInit {
       },
     ],
   ]);
+
+  pageSizeOptions = [10, 25, 50, 100];
   constructor(
     private dealService: DealService,
     private _currencyService: CurrenciesService,
@@ -224,18 +226,48 @@ export class DealsHubComponent implements OnInit {
     this.dealService.Search(this.searchCriteria).subscribe((res) => {
       this.listData = [];
       Object.keys(res).map((k) => {
+        const i = this.INSTRUMENT_CONFIGS.get(k.replace("Result", ""));
         if (res[k].Count) {
           this.listData.push({
             instrument: k.replace("Result", ""),
             data: res[k].List,
             count: res[k].Count,
-            displayColumns: this.INSTRUMENT_CONFIGS.get(k.replace("Result", ""))
-              .cols,
+            displayColumns: i.cols,
+            dealHubType: i.type,
+            pageSize: 25,
+            pIndex: 0,
+            pageIndex: function () {
+              return ++this.pIndex;
+            },
           });
         }
       });
       this.isLoadingResults = false;
     });
+  }
+
+  getPaginatedList(event, idx) {
+    const { pageIndex, pageSize } = event;
+    this.isLoadingResults = true;
+    this.listData[idx].pageSize = event?.pageSize;
+    this.searchCriteria.Isin =
+      this.selectedIsins.length > 0 ? this.selectedIsins : null;
+    this.dealService
+      .GetPaginateList({
+        ...this.searchCriteria,
+        DealHubType: this.listData[idx].dealHubType,
+        PageNo: pageIndex+1,
+        PageSize: this.listData[idx].pageSize,
+      })
+      .subscribe(
+        (res) => {
+          this.listData[idx].data = res.List;
+          this.isLoadingResults = false;
+        },
+        (err) => {
+          this.isLoadingResults = false;
+        }
+      );
   }
 
   isDate(e) {

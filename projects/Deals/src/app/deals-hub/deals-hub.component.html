@@ -144,7 +144,9 @@
   </mat-accordion>
   <div class="mat-elevation-z8 table-area">
     <mat-accordion *ngIf="listData.length > 0">
-      <mat-expansion-panel *ngFor="let instrumentData of listData">
+      <mat-expansion-panel
+        *ngFor="let instrumentData of listData; let i = index"
+      >
         <mat-expansion-panel-header style="padding: 0 24px !important">
           {{ instrumentData.instrument }}
           <span class="badge badge-info" style="margin-left: 15px"
@@ -193,6 +195,13 @@
           >
           </mat-row>
         </mat-table>
+        <mat-paginator
+          [length]="instrumentData.count"
+          [pageSize]="instrumentData.pageSize"
+          [pageSizeOptions]="pageSizeOptions"
+          (page)="getPaginatedList($event, i)"
+          showFirstLastButtons
+        ></mat-paginator>
       </mat-expansion-panel>
     </mat-accordion>
   </div>

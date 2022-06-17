@@ -25,6 +25,10 @@ export class DealService extends ApiService<any> {
     );
   }
 
+  GetPaginateList(criteria): Observable<any> {
+    return this.post("/Deals/DealPaginations", criteria);
+  }
+
   GetById(id, instrument): Observable<any> {
     return this.get(`/Deals/${id}/${instrument}`);
   }
