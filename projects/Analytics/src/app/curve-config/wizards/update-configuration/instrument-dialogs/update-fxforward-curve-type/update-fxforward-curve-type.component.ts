@@ -240,6 +240,13 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
       });
   }
 
+  curveSelected(e, idx, itemID) {
+    this.loadSpreads(e.ID, idx, null, itemID);
+    this.DiscountCurve.at(idx).patchValue({
+      DiscountingCurveID: e.ID,
+    });
+  }
+
   loadSpreads(
     curveResultId,
     configItemId,

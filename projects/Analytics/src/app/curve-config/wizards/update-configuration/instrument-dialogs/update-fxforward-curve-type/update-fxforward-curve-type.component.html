@@ -76,7 +76,15 @@
                   </mat-form-field>
                 </div>
                 <div class="col">
-                  <mat-form-field color="primary" appearance="outline">
+                  <psw-autocomplete
+                    [items]="curveTypes"
+                    appearance="outline"
+                    displayProp="Name"
+                    valueProp="ID"
+                    [initialValue]="item.value.DiscountingCurveID"
+                    (selected)="curveSelected($event, idx, item.value.ID)"
+                  ></psw-autocomplete>
+                  <!--  <mat-form-field color="primary" appearance="outline">
                     <mat-label>Curve input</mat-label>
                     <mat-select
                       formControlName="DiscountingCurveID"
@@ -92,7 +100,7 @@
                         {{ item.Name }}
                       </mat-option>
                     </mat-select>
-                  </mat-form-field>
+                  </mat-form-field> -->
                 </div>
                 <div
                   class="col-2"

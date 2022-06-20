@@ -1,0 +1,28 @@
+<mat-form-field [appearance]="appearance" color="primary">
+  <input
+    type="text"
+    matInput
+    [formControl]="searchControl"
+    [matAutocomplete]="autoCurve"
+  />
+  <mat-autocomplete
+    #autoCurve="matAutocomplete"
+    (optionSelected)="selectItem($event)"
+    [displayWith]="displayFn"
+    [aria-label]="displayProp"
+  >
+    <mat-option
+      *ngFor="let e of filteredItems | async"
+      [value]="e"
+      class="autocomplete-option"
+      sle
+    >
+      <span
+        class="currency-flag currency-flag-{{ e[displayProp] | lowercase }}"
+        *ngIf="isCurrency"
+      ></span
+      >&nbsp; {{ e[displayProp] }}</mat-option
+    >
+  </mat-autocomplete>
+  <mat-icon matSuffix (click)="resetSelectedItems()">clear</mat-icon>
+</mat-form-field>

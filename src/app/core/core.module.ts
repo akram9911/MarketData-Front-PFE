@@ -34,6 +34,7 @@ import { NotFoundComponent } from "./errors/pages/not-found/not-found.component"
 import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.component';
 import { DisableControlDirective } from './directives/disable-control.directive';
 import { ConfirmationDialogComponent } from './ui/components/confirmation-dialog/confirmation-dialog.component';
+import { PswAutocompleteComponent } from './ui/components/psw-autocomplete/psw-autocomplete.component';
 
 
 /**
@@ -67,6 +68,7 @@ import { ConfirmationDialogComponent } from './ui/components/confirmation-dialog
     PswUploadComponent,
     DisableControlDirective,
     ConfirmationDialogComponent,
+    PswAutocompleteComponent,
   ],
   imports: [
     BrowserModule,
@@ -104,7 +106,9 @@ import { ConfirmationDialogComponent } from './ui/components/confirmation-dialog
 
     // Directives
     DndDirective,
-    DisableControlDirective
+    DisableControlDirective,
+
+    PswAutocompleteComponent
   ],
   providers: [SidebarStateService],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

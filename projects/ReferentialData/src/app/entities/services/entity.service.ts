@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
-import { ApiService } from "src/app/core/services/api.service";
-import { HttpClient, HttpResponse } from "@angular/common/http";
+import { ApiService, CACHED_ROUTE } from "src/app/core/services/api.service";
+import { HttpClient, HttpContext, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { Observable } from "rxjs";
 import * as Routes from "../../common/routes";
@@ -38,7 +38,11 @@ export class EntityService<T> extends ApiService<T> {
   }
 
   public GetAll(): Observable<T[]> {
-    return super.getAnyList(this.endpoint);
+    return super.getCommon(
+      this.endpoint,
+      null,
+      new HttpContext().set(CACHED_ROUTE, true)
+    );
   }
 
   public Count(): Observable<number> {
