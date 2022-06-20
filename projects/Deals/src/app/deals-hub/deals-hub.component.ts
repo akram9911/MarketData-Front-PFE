@@ -256,7 +256,7 @@ export class DealsHubComponent implements OnInit {
       .GetPaginateList({
         ...this.searchCriteria,
         DealHubType: this.listData[idx].dealHubType,
-        PageNo: pageIndex+1,
+        PageNo: pageIndex + 1,
         PageSize: this.listData[idx].pageSize,
       })
       .subscribe(
@@ -338,6 +338,16 @@ export class DealsHubComponent implements OnInit {
         SubGroups: [{ Label: d.instrument }],
       };
     });
+
+    const AllFieldGroups = [
+      "BondDealFieldsNameList",
+      "EquityDealFieldsNameList",
+      "IamDealFieldsNameList",
+      "RepoDealFieldsNameList",
+      "SwapDealFieldsNameList",
+      "FXForwardFieldsNameList",
+      "FXSpotFieldsNameList",
+    ];
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Deals",
@@ -352,8 +362,17 @@ export class DealsHubComponent implements OnInit {
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
         this.isLoadingResults = true;
-        const model = Object.assign({}, this.searchCriteria, ...result);
-        this._bondService.Download(model, "Deals.xlsx").subscribe(
+        const model = Object.assign(
+          {},
+          this.searchCriteria,
+          ...result,
+          ...AllFieldGroups.filter(
+            (x) => !Object.keys(Object.assign({}, ...result)).includes(x)
+          ).map((x) => {
+            return { [x]: [] };
+          })
+        );
+        this.dealService.Download(model, "Deals.xlsx").subscribe(
           (response) => {
             this.isLoadingResults = false;
           },

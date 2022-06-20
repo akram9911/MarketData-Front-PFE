@@ -32,6 +32,10 @@ export class DealService extends ApiService<any> {
   GetById(id, instrument): Observable<any> {
     return this.get(`/Deals/${id}/${instrument}`);
   }
+
+  Download(criteria, filename) {
+    return this.download("/Deals/download", filename, criteria);
+  }
 }
 
 export enum DealHubType {

@@ -1,8 +1,8 @@
 import { DatePipe } from "@angular/common";
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpContext } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
-import { ApiService } from "src/app/core/services/api.service";
+import { ApiService, CACHED_ROUTE } from "src/app/core/services/api.service";
 import { EnvService } from "src/app/core/services/settings/env.service";
 import { LabelConfigDto } from "../models/label-config-dto.config";
 import { LabelConfig } from "../models/label-config.model";
@@ -25,7 +25,7 @@ export class LabelConfigService extends ApiService<LabelConfig> {
   }
 
   public GetAll(): Observable<LabelConfig[]> {
-    return this.getAnyList(CONFIG_PREFIX);
+    return this.getCommon(CONFIG_PREFIX , null , new HttpContext().set(CACHED_ROUTE, true));
   }
 
   public Add(model: LabelConfigDto): Observable<LabelConfig> {
