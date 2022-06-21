@@ -1,5 +1,11 @@
 <h1 mat-dialog-title>{{ Config?.Title }}</h1>
 <mat-dialog-content id="export-dialog">
+  <mat-progress-spinner
+    *ngIf="loading"
+    color="primary"
+    mode="indeterminate"
+    style="margin: 50px auto"
+  ></mat-progress-spinner>
   <mat-accordion>
     <mat-expansion-panel
       *ngFor="let grp of groupedConfigs; let i = index"
@@ -38,6 +44,11 @@
       </div>
     </mat-expansion-panel>
   </mat-accordion>
+  <div class="no-data-info" *ngIf="!loading && groupedConfigs.length === 0">
+    <br />
+    <mat-icon>info</mat-icon>
+    <h3>No models to export.</h3>
+  </div>
   <mat-divider></mat-divider>
   <div mat-dialog-actions align="end" class="dialog-actions">
     <button
@@ -47,6 +58,7 @@
       color="primary"
       id="export"
       cdkFocusInitial
+      [disabled]="groupedConfigs.length === 0"
     >
       <mat-icon>cloud_download</mat-icon> Export
     </button>

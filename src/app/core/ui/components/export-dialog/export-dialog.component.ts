@@ -62,18 +62,20 @@ export class ExportDialogComponent implements OnInit {
   }
 
   getConfigs() {
-    this.loading = true;
-    this.labelService.GetAll().subscribe(
-      (res) => {
-        this.configs = res;
-        this.groupConfigs();
-        this.loading = false;
-      },
-      (err) => {
-        this.configs = [];
-        this.loading = false;
-      }
-    );
+    if (this.Config.FieldGroups.length > 0) {
+      this.loading = true;
+      this.labelService.GetAll().subscribe(
+        (res) => {
+          this.configs = res;
+          this.groupConfigs();
+          this.loading = false;
+        },
+        (err) => {
+          this.configs = [];
+          this.loading = false;
+        }
+      );
+    }
   }
 
   groupConfigs() {
@@ -89,12 +91,13 @@ export class ExportDialogComponent implements OnInit {
   }
 
   groupLabels(baseModel: string, subModel: string = null) {
-    if (baseModel != "" ) {
+    if (baseModel != "") {
       const groups = this.configs
         .filter(
           (x) =>
-            x.BaseModel.Name == baseModel &&
-            x.BaseModel.Description === subModel || ""
+            (x.BaseModel.Name == baseModel &&
+              x.BaseModel.Description === subModel) ||
+            ""
         )
         .reduce((groups, curr) => {
           if (!groups[curr.Group]) {
