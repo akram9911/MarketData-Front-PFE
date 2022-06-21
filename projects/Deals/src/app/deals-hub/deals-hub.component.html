@@ -29,39 +29,9 @@
           <mat-icon matSuffix>search</mat-icon>
         </mat-form-field>
         <div class="col">
-          <mat-form-field color="primary" appearance="outline">
-            <mat-label>Isins</mat-label>
-            <mat-chip-list #chipList>
-              <mat-chip *ngFor="let isin of selectedIsins">
-                {{ isin }}
-                <button mat-icon-button (click)="removeIsin(isin)">
-                  <mat-icon>cancel</mat-icon>
-                </button>
-              </mat-chip>
-              <input
-                #IsinInput
-                [formControl]="searchIsinControl"
-                [matAutocomplete]="autocompleteIsins"
-                [matChipInputFor]="chipList"
-                [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
-                (matChipInputTokenEnd)="add($event)"
-              />
-            </mat-chip-list>
-            <mat-autocomplete
-              #autocompleteIsins="matAutocomplete"
-              (optionSelected)="selected($event)"
-            >
-              <mat-option
-                *ngFor="let e of isins"
-                [value]="e"
-                class="autocomplete-option"
-                >{{ e }}</mat-option
-              >
-            </mat-autocomplete>
-            <mat-icon matSuffix (click)="resetIsins()"
-              >clear</mat-icon
-            ></mat-form-field
-          >
+          <isin-autocomplete
+            (isinSelected)="selectIsin($event)"
+          ></isin-autocomplete>
         </div>
         <mat-form-field class="col" appearance="outline">
           <mat-label>Folder</mat-label>

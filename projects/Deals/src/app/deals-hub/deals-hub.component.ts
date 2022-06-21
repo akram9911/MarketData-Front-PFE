@@ -7,10 +7,8 @@ import * as moment from "moment";
 import { EquityService } from "projects/ReferentialData/src/app/actions/services/equity.service";
 import { BondService } from "projects/ReferentialData/src/app/bonds/services/bond.service";
 import { CorporateActionService } from "projects/ReferentialData/src/app/corporate-action/services/corporate-action.service";
-import { forkJoin, Observable } from "rxjs";
-import { map } from "rxjs/operators";
+import { forkJoin } from "rxjs";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { BondService as BondDealService } from "../bonds/services/bond.service";
 import {
   CounterParty,
   Currency,
@@ -27,10 +25,6 @@ import {
   FolderService,
   UserService,
 } from "../common/basic.service";
-import { EquityService as EquityDealService } from "../equity/services/equity.service";
-import { FxForwardService } from "../fxforwards/services/fxforward.service";
-import { FxSpotService } from "../fxspots/services/fxspot.service";
-import { SwapDealService } from "../swaps/services/swap.service";
 import { DealHubType, DealService } from "./services/deal.service";
 import { DetailsComponent as BondDetails } from "../bonds/dialogs/details/details.component";
 import { DetailsComponent as EquityDetails } from "../equity/dialogs/details/details.component";
@@ -182,24 +176,12 @@ export class DealsHubComponent implements OnInit {
     private _counterPartyService: CounterPartyService,
     private _userService: UserService,
     private sss: SidebarStateService,
-    private _bondService: BondService,
-    private _equityService: EquityService,
-    private _ostService: CorporateActionService,
     private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
     this.sss.setIsNavDisabled(false);
     this.fillLists();
-    this.searchIsinControl.valueChanges.subscribe((v) => {
-      forkJoin([
-        this._bondService.AutoCompleteISIN(v),
-        this._equityService.AutoCompleteISIN(v),
-        this._ostService.AutoCompleteISIN(v),
-      ]).subscribe((res: any) => {
-        this.isins = res.flat();
-      });
-    });
   }
 
   fillLists() {
@@ -221,8 +203,6 @@ export class DealsHubComponent implements OnInit {
 
   search() {
     this.isLoadingResults = true;
-    this.searchCriteria.Isin =
-      this.selectedIsins.length > 0 ? this.selectedIsins : null;
     this.dealService.Search(this.searchCriteria).subscribe((res) => {
       this.listData = [];
       Object.keys(res).map((k) => {
@@ -250,8 +230,6 @@ export class DealsHubComponent implements OnInit {
     const { pageIndex, pageSize } = event;
     this.isLoadingResults = true;
     this.listData[idx].pageSize = event?.pageSize;
-    this.searchCriteria.Isin =
-      this.selectedIsins.length > 0 ? this.selectedIsins : null;
     this.dealService
       .GetPaginateList({
         ...this.searchCriteria,
@@ -277,45 +255,9 @@ export class DealsHubComponent implements OnInit {
     );
   }
 
-  // Autocomplete filtering method
-  selectedIsins = [];
-  separatorKeysCodes: number[] = [ENTER, COMMA];
-  @ViewChild("IsinInput") isinInput: ElementRef<HTMLInputElement>;
-  searchIsinControl = new FormControl("");
-  filteredIsins;
-  isinsToUpdate = [];
-  isins;
-
-  private _filterIsins(value: any): any[] {
-    const filterValue = value.toLowerCase();
-    return this.isins
-      .filter((x) => !this.selectedIsins.includes(x))
-      .filter((x) => x.toLowerCase().includes(filterValue));
+  selectIsin(isins) {
+    this.searchCriteria.Isin = isins;
   }
-  selected(event: MatAutocompleteSelectedEvent): void {
-    this.selectedIsins.push(event.option.viewValue);
-    this.isinInput.nativeElement.value = "";
-    this.searchIsinControl.setValue(null);
-  }
-  resetIsins() {
-    this.searchIsinControl.patchValue("");
-    this.selectedIsins = [];
-  }
-  removeIsin(isin): void {
-    const index = this.selectedIsins.indexOf(isin);
-    if (index >= 0) {
-      this.selectedIsins.splice(index, 1);
-    }
-  }
-  add(event: MatChipInputEvent): void {
-    const value = (event.value || "").trim();
-    // Add our fruit
-    if (value) {
-      this.selectedIsins.push(value);
-    }
-    this.searchIsinControl.setValue(null);
-  }
-
   //Dialogs
   Details(element, instrument) {
     const { detailsDialog, type } = this.INSTRUMENT_CONFIGS.get(instrument);

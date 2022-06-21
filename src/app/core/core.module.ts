@@ -35,6 +35,7 @@ import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.
 import { DisableControlDirective } from './directives/disable-control.directive';
 import { ConfirmationDialogComponent } from './ui/components/confirmation-dialog/confirmation-dialog.component';
 import { PswAutocompleteComponent } from './ui/components/psw-autocomplete/psw-autocomplete.component';
+import { IsinAutocompleteComponent } from "./ui/components/isin-autocomplete/isin-autocomplete.component";
 
 
 /**
@@ -69,6 +70,7 @@ import { PswAutocompleteComponent } from './ui/components/psw-autocomplete/psw-a
     DisableControlDirective,
     ConfirmationDialogComponent,
     PswAutocompleteComponent,
+    IsinAutocompleteComponent
   ],
   imports: [
     BrowserModule,
@@ -108,7 +110,7 @@ import { PswAutocompleteComponent } from './ui/components/psw-autocomplete/psw-a
     DndDirective,
     DisableControlDirective,
 
-    PswAutocompleteComponent
+    PswAutocompleteComponent,IsinAutocompleteComponent
   ],
   providers: [SidebarStateService],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
