@@ -6,7 +6,9 @@ import {
   trigger,
 } from "@angular/animations";
 import { Component, OnInit, ViewChild } from "@angular/core";
+import { MatDialog } from "@angular/material/dialog";
 import { MatPaginator, PageEvent } from "@angular/material/paginator";
+import { MatSnackBar } from "@angular/material/snack-bar";
 import { MatTableDataSource } from "@angular/material/table";
 import { Title } from "@angular/platform-browser";
 import { toJSDate } from "@ng-bootstrap/ng-bootstrap/datepicker/ngb-calendar";
@@ -15,6 +17,8 @@ import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { forkJoin } from "rxjs";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { CONSTS } from "src/environments/environment.consts";
 import { Cash } from "./models/cash.model";
 import { CashflowFunding } from "./models/cashflow-funding.model";
 import { CashService } from "./services/cash.service";
@@ -59,7 +63,7 @@ export class CashPnlComponent implements OnInit {
   criteria = {
     OperationDate: "",
     Folder: [],
-    Isin: "",
+    Isin: null,
     PageNumber: 1,
     PageSize: 25,
   };
@@ -80,8 +84,9 @@ export class CashPnlComponent implements OnInit {
     private sss: SidebarStateService,
     private title: Title,
     private excelService: ExcelService,
-
-    private folderService: FolderService
+    private dialog: MatDialog,
+    private folderService: FolderService,
+    private snackbarService: MatSnackBar
   ) {
     this.sss.setIsNavDisabled(false);
     this.title.setTitle("CDG Capital - Cash Pnl");
@@ -121,7 +126,7 @@ export class CashPnlComponent implements OnInit {
         this.cashsData.data = res.body;
         this.isLoadingResults = false;
         this.cashDataEmpty = false;
-        this.cashsLength = Number(res.headers.get('X-Total-Count-Found'))
+        this.cashsLength = Number(res.headers.get("X-Total-Count-Found"));
       },
       (err) => {
         this.cashsData.data = [];
@@ -134,7 +139,7 @@ export class CashPnlComponent implements OnInit {
         this.fundingsData.data = res.body;
         this.isLoadingResults = false;
         this.fundingDataEmpty = false;
-        this.fundingsLength = Number(res.headers.get('X-Total-Count-Found'))
+        this.fundingsLength = Number(res.headers.get("X-Total-Count-Found"));
       },
       (err) => {
         this.fundingsData.data = [];
@@ -174,8 +179,8 @@ export class CashPnlComponent implements OnInit {
       .subscribe(
         (res) => {
           this.cashsData.data = res.body;
-          this.isLoadingResults = false
-          this.cashDataEmpty = false
+          this.isLoadingResults = false;
+          this.cashDataEmpty = false;
         },
         (err) => {
           this.cashsData.data = [];
@@ -215,8 +220,8 @@ export class CashPnlComponent implements OnInit {
       .subscribe(
         (res) => {
           this.fundingsData.data = res.body;
-          this.isLoadingResults = false
-          this.fundingDataEmpty = false
+          this.isLoadingResults = false;
+          this.fundingDataEmpty = false;
         },
         (err) => {
           this.fundingsData.data = [];
@@ -265,5 +270,61 @@ export class CashPnlComponent implements OnInit {
 
   digitsInfo(): string {
     return `.${this.decimals}-${this.decimals}`;
+  }
+
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export Cash & Fundings",
+        project: CONSTS.CASH_PROJECT_NAME,
+        FieldGroups: [
+          {
+            Label: "Cash",
+            GroupName: "CashFlowsdisplayNameList",
+            SubGroups: [{ Label: "Cash", SubModel: "" }],
+          },
+          {
+            Label: "Funding",
+            GroupName: "FundingFieldsNameList",
+            SubGroups: [{ Label: "CashFlowFunding", SubModel: "" }],
+          },
+          {
+            Label: "Funding Details",
+            GroupName: "FundingDetailsFieldsNameList",
+            SubGroups: [{ Label: "Cash", SubModel: "" }],
+          },
+        ],
+      },
+      width: "70%",
+      autoFocus: false,
+      maxHeight: "90vh",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.isLoadingResults = true;
+        const model = Object.assign(
+          {},
+
+          {
+            ...this.criteria,
+            OperationDate:
+              this.criteria.OperationDate !== ""
+                ? moment(this.criteria.OperationDate).format("YYYY-MM-DD")
+                : null,
+          },
+          ...result
+        );
+        this.cashService.Download(model, "cashpnl.xlsx").subscribe(
+          (response) => {
+            this.isLoadingResults = false;
+          },
+          (err) => {
+            this.isLoadingResults = false;
+            this.snackbarService.open(err.message, "Ok", { duration: 2000 });
+          }
+        );
+      }
+    });
   }
 }

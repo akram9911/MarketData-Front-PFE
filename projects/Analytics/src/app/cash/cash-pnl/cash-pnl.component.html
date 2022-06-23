@@ -17,7 +17,10 @@
       matTooltip="Filter"
       (click)="expanded = !expanded"
     >
-      <mat-icon>search</mat-icon>
+      <mat-icon>search</mat-icon></button
+    >&nbsp;
+    <button mat-fab class="add-button" matTooltip="Export" (click)="Export()">
+      <mat-icon>cloud_download</mat-icon>
     </button>
   </div>
 
@@ -71,17 +74,8 @@
   </mat-accordion>
 
   <div class="mat-elevation-z8 table-area">
-    <h4 class="section-title">
-      <mat-icon [matMenuTriggerFor]="cashMenu" style="cursor: pointer"
-        >more_vert</mat-icon
-      >
-      &nbsp;Cashflows
-    </h4>
-    <mat-menu #cashMenu="matMenu">
-      <button mat-menu-item (click)="exportData(cashsData, 'cashflows-')">
-        <mat-icon>cloud_download</mat-icon> Export XLS
-      </button>
-    </mat-menu>
+    <h4 class="section-title">Cashflows</h4>
+
     <table
       mat-table
       [dataSource]="cashsData"
@@ -179,17 +173,8 @@
       (page)="getCashs($event)"
       showFirstLastButtons
     ></mat-paginator>
-    <h4 class="section-title">
-      <mat-icon [matMenuTriggerFor]="cashMenu" style="cursor: pointer"
-        >more_vert</mat-icon
-      >
-      &nbsp;Fundings
-    </h4>
-    <mat-menu #cashMenu="matMenu">
-      <button mat-menu-item (click)="exportData(fundingsData, 'fundings-')">
-        <mat-icon>cloud_download</mat-icon> Export XLS
-      </button>
-    </mat-menu>
+    <h4 class="section-title">&nbsp;Fundings</h4>
+
     <table
       mat-table
       [dataSource]="fundingsData"

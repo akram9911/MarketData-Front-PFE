@@ -43,7 +43,11 @@ export class PnlReportingService extends ApiService<any> {
     );
   }
 
-  Export(criteria: PnlReportingSearchCriteria) {
-    return this.download("/Reporting/Download", "pnl-reporting", criteria);
+  public Download(obj: any, filename: string) {
+    return super.download(
+      "/Reporting/Download",
+      filename,
+      obj
+    );
   }
 }

@@ -26,6 +26,9 @@ import { DealsJobHistoryService } from "projects/Deals/src/app/jobs/services/dea
 import { CurveConfigJobHistoryService } from "../curve-config/jobs/services/curve-config-job-history.service";
 import * as moment from "moment";
 import { JobsDetailsComponent } from "./dialogs/jobs-details/jobs-details.component";
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
+import { CONSTS } from "src/environments/environment.consts";
+import { LabelConfigService } from "src/app/core/ui/components/label-config/services/label-config.service";
 @Component({
   selector: "app-pnl-reporting",
   templateUrl: "./pnl-reporting.component.html",
@@ -51,7 +54,9 @@ export class PnlReportingComponent extends PswCRUDComponent {
     private snackBarNotification: MatSnackBar,
     route: ActivatedRoute,
     private cashJobHistoryService: CashJobHistoryService,
-    private curveJobService: CurveConfigJobHistoryService
+    private curveJobService: CurveConfigJobHistoryService,
+    private snackbarService: MatSnackBar,
+    private labelService: LabelConfigService
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
 
@@ -101,6 +106,7 @@ export class PnlReportingComponent extends PswCRUDComponent {
     this.cashStatus();
     this.dealsStatus();
   }
+
   initLists(): void {
     this._folderService
       .getAll()
@@ -200,9 +206,69 @@ export class PnlReportingComponent extends PswCRUDComponent {
     );
   }
 
-  Export(): void {
-    this._pnlReportingService.Export(this.searchCriteria).subscribe((res) => {
-      console.log("download done ");
+  Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export PnL Reporting",
+        project: CONSTS.CASH_PROJECT_NAME,
+        FieldGroups: [
+          {
+            Label: "Pnl Reporting",
+            GroupName: "FieldsNameList",
+            SubGroups: [{ Label: "CashReportingFlatModel", SubModel: "" }],
+          },
+        ],
+      },
+      width: "70%",
+      autoFocus: false,
+      maxHeight: "90vh",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.isLoadingResults = true;
+        const model = Object.assign(
+          {},
+
+          {
+            ...this.searchCriteria,
+            OperationDate: moment(this.searchCriteria.OperationDate).format(
+              "YYYY-MM-DD"
+            ),
+          },
+          ...result
+        );
+        this._pnlReportingService
+          .Download(model, "pnl-reporting.xlsx")
+          .subscribe(
+            (response) => {
+              this.isLoadingResults = false;
+            },
+            (err) => {
+              this.isLoadingResults = false;
+              this.snackbarService.open(err.message, "Ok", { duration: 2000 });
+            }
+          );
+      }
+    });
+  }
+
+  generateLabels() {
+    this.labelService.setAPIUrl(CONSTS.CASH_PROJECT_NAME);
+    this.labelService.GetProperties("CashFlowFunding").subscribe((res) => {
+      res.map((prop) => {
+        this.labelService
+          .Add({
+            DisplayName: prop,
+            Group: "General",
+            Name: prop,
+            BaseModelId: 7,
+            IsChecked: true,
+          })
+          .subscribe((d) => {
+            console.log(prop + " has been saved !");
+          });
+      });
     });
   }
 

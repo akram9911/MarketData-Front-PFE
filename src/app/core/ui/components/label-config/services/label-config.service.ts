@@ -1,5 +1,5 @@
 import { DatePipe } from "@angular/common";
-import { HttpClient, HttpContext } from "@angular/common/http";
+import { HttpClient, HttpContext, HttpParams } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { ApiService, CACHED_ROUTE } from "src/app/core/services/api.service";
@@ -25,21 +25,30 @@ export class LabelConfigService extends ApiService<LabelConfig> {
   }
 
   public GetAll(): Observable<LabelConfig[]> {
-    return this.getCommon(CONFIG_PREFIX , null , new HttpContext().set(CACHED_ROUTE, true));
+    return this.getCommon(
+      CONFIG_PREFIX,
+      null,
+      new HttpContext().set(CACHED_ROUTE, true)
+    );
   }
 
   public Add(model: LabelConfigDto): Observable<LabelConfig> {
     return this.post(CONFIG_PREFIX, model);
   }
 
-  public Edit(
-    id,
-    model: LabelConfigDto
-  ): Observable<LabelConfig> {
+  public GetProperties(model: string): Observable<string[]> {
+    return this.getCommon(
+      `${CONFIG_PREFIX}/Properties`,
+      new HttpParams().append("entity", model),
+      new HttpContext().set(CACHED_ROUTE , true)
+    );
+  }
+
+  public Edit(id, model: LabelConfigDto): Observable<LabelConfig> {
     return this.put(`${CONFIG_PREFIX}/${id}`, model);
   }
 
-  public Delete( id: number): Observable<any> {
+  public Delete(id: number): Observable<any> {
     return this.delete(`${CONFIG_PREFIX}/${id}`);
   }
 }

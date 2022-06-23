@@ -1,6 +1,7 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormArray, FormBuilder } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { forkJoin } from "rxjs";
 import { LabelConfigService } from "../label-config/services/label-config.service";
 
 export class ExportDialogConfig {
@@ -9,6 +10,7 @@ export class ExportDialogConfig {
   Criteria: any;
   $Service: any;
   project;
+  automaticPropertiesLoading: boolean = false;
 }
 
 export class Field {
@@ -62,7 +64,10 @@ export class ExportDialogComponent implements OnInit {
   }
 
   getConfigs() {
-    if (this.Config.FieldGroups.length > 0) {
+    if (
+      this.Config.FieldGroups.length > 0 &&
+      !this.Config.automaticPropertiesLoading
+    ) {
       this.loading = true;
       this.labelService.GetAll().subscribe(
         (res) => {
@@ -75,6 +80,32 @@ export class ExportDialogComponent implements OnInit {
           this.loading = false;
         }
       );
+    } else if (
+      this.Config.FieldGroups.length > 0 &&
+      this.Config.automaticPropertiesLoading
+    ) {
+      this.loading = true;
+      this.Config.FieldGroups.map((grp, index) => {
+        this.labelService.GetProperties(grp.SubGroups[0].Label).subscribe((props) => {
+          this.groupedConfigs.push({
+            Label: grp.Label,
+            GroupName: grp.GroupName,
+            SubGroups: [
+              {
+                Label: grp.SubGroups[0].Label,
+                Fields: props.map((p) => {
+                  return { Label: p, FieldName: p, IsChecked: true };
+                }),
+                SubModel: "",
+                LastCheckedState: false,
+              },
+            ],
+            LastCheckedState: false,
+          });
+
+          this.loading = index === this.Config.FieldGroups.length + 1;
+        });
+      });
     }
   }
 

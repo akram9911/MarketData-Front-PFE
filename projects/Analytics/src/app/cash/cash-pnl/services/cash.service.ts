@@ -45,5 +45,11 @@ export class CashService extends ApiService<Cash> {
     );
   }
 
-
+  public Download(obj: any, filename: string) {
+    return super.download(
+      "/Cashs/download",
+      filename,
+      obj
+    );
+  }
 }
