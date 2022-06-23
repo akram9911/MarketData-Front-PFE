@@ -51,7 +51,6 @@ export class FxForwardValuationComponent extends PswCRUDComponent {
     this.displayedColumns = this.columns = [
       "ExternalID",
       "ValuationDate",
-      "Quantity",
       "Price",
       "PriceMAD",
       "Folder",

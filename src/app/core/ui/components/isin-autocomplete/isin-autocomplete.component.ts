@@ -28,7 +28,7 @@ export class IsinAutocompleteComponent implements OnInit {
   searchIsinControl = new FormControl("");
   filteredIsins;
   isinsToUpdate = [];
-  isins;
+  isins : string[];
 
   @Output() isinSelected = new EventEmitter();
 
@@ -74,9 +74,9 @@ export class IsinAutocompleteComponent implements OnInit {
   add(event: MatChipInputEvent): void {
     const value = (event.value || "").trim();
     // Add our fruit
-    if (value) {
+    if (this.isins.includes(value)) {
       this.selectedIsins.push(value);
+
     }
-    this.searchIsinControl.setValue(null);
   }
 }

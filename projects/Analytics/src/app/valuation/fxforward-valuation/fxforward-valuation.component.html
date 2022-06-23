@@ -99,23 +99,18 @@
           {{ element.ValuationDate | date: "dd/MM/yyyy" }}
         </mat-cell>
       </ng-container>
-      <ng-container matColumnDef="Quantity">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Quantity
-        </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{ element.Quantity }}</mat-cell>
-      </ng-container>
+
       <ng-container matColumnDef="Price">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Price
         </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{ element.Price  | number:'0.8':'fr-FR'}}</mat-cell>
+        <mat-cell *matCellDef="let element"> {{ element.UnitPrice  | number:'0.8':'fr-FR'}}</mat-cell>
       </ng-container>
       <ng-container matColumnDef="PriceMAD">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Price MAD
         </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{ element.PriceMAD | number:'0.8':'fr-FR' }}</mat-cell>
+        <mat-cell *matCellDef="let element"> {{ element.UnitPriceMAD | number:'0.8':'fr-FR' }}</mat-cell>
       </ng-container>
       <ng-container matColumnDef="Folder">
         <mat-header-cell *matHeaderCellDef mat-sort-header>

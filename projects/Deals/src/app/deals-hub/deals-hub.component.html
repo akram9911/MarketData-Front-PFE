@@ -174,5 +174,14 @@
         ></mat-paginator>
       </mat-expansion-panel>
     </mat-accordion>
+
+    <div
+      class="no-data-info"
+      *ngIf="!isLoadingResults && listData.length === 0"
+    >
+      <br />
+      <mat-icon>info</mat-icon>
+      <p>No deals found !</p>
+    </div>
   </div>
 </div>
