@@ -7,6 +7,7 @@ import {
   NOTIFICATION_DELETED_ELEMENT,
 } from "src/app/core/ui/helpers/notification-messages";
 import { BaseModel } from "../../models/label-config.model";
+import { LabelConfigService } from "../../services/label-config.service";
 import { BaseModelService } from "../../services/model.service";
 
 @Component({
@@ -22,6 +23,7 @@ export class BaseModelComponent implements OnInit {
     public dialogRef: MatDialogRef<BaseModelComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private modelService: BaseModelService,
+    private labelService: LabelConfigService,
     private fb: FormBuilder,
     private _snackbar: MatSnackBar
   ) {}
@@ -30,6 +32,7 @@ export class BaseModelComponent implements OnInit {
     this.initForm();
     this.getAll();
     this.modelService.setAPIUrl(this.data.project);
+    this.labelService.setAPIUrl(this.data.project);
   }
 
   initForm(): void {
@@ -73,6 +76,24 @@ export class BaseModelComponent implements OnInit {
         duration: 3000,
       });
       this.getAll();
+    });
+  }
+
+  generateLabels(entity ) {
+    this.labelService.GetProperties(entity.Name).subscribe((res) => {
+      res.map((prop) => {
+        this.labelService
+          .Add({
+            DisplayName: prop,
+            Group: "General",
+            Name: prop,
+            BaseModelId: entity.ID,
+            IsChecked: true,
+          })
+          .subscribe((d) => {
+            console.log(prop + " has been saved !");
+          });
+      });
     });
   }
 }
