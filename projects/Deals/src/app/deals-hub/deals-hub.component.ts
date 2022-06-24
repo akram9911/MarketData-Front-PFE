@@ -203,27 +203,32 @@ export class DealsHubComponent implements OnInit {
 
   search() {
     this.isLoadingResults = true;
-    this.dealService.Search(this.searchCriteria).subscribe((res) => {
-      this.listData = [];
-      Object.keys(res).map((k) => {
-        const i = this.INSTRUMENT_CONFIGS.get(k.replace("Result", ""));
-        if (res[k].Count) {
-          this.listData.push({
-            instrument: k.replace("Result", ""),
-            data: res[k].List,
-            count: res[k].Count,
-            displayColumns: i.cols,
-            dealHubType: i.type,
-            pageSize: 25,
-            pIndex: 0,
-            pageIndex: function () {
-              return ++this.pIndex;
-            },
-          });
-        }
+    this.dealService
+      .Search({
+        ...this.searchCriteria,
+        KPlusID: [this.searchCriteria.KPlusID],
+      })
+      .subscribe((res) => {
+        this.listData = [];
+        Object.keys(res).map((k) => {
+          const i = this.INSTRUMENT_CONFIGS.get(k.replace("Result", ""));
+          if (res[k].Count) {
+            this.listData.push({
+              instrument: k.replace("Result", ""),
+              data: res[k].List,
+              count: res[k].Count,
+              displayColumns: i.cols,
+              dealHubType: i.type,
+              pageSize: 25,
+              pIndex: 0,
+              pageIndex: function () {
+                return ++this.pIndex;
+              },
+            });
+          }
+        });
+        this.isLoadingResults = false;
       });
-      this.isLoadingResults = false;
-    });
   }
 
   getPaginatedList(event, idx) {
@@ -233,6 +238,7 @@ export class DealsHubComponent implements OnInit {
     this.dealService
       .GetPaginateList({
         ...this.searchCriteria,
+        KPlusID: [this.searchCriteria.KPlusID],
         DealHubType: this.listData[idx].dealHubType,
         PageNo: pageIndex + 1,
         PageSize: this.listData[idx].pageSize,
@@ -303,6 +309,7 @@ export class DealsHubComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result != null) {
+        this.searchCriteria.KPlusID = [this.searchCriteria.KPlusID];
         this.isLoadingResults = true;
         const model = Object.assign(
           {},

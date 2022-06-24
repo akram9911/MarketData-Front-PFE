@@ -33,6 +33,10 @@ export class DealService extends ApiService<any> {
     return this.get(`/Deals/${id}/${instrument}`);
   }
 
+  AutoCompleteISIN(isin: string): Observable<string[]> {
+    return this.get(`/Deals/AutoComplete?isin=${isin}`);
+  }
+
   Download(criteria, filename) {
     return this.download("/Deals/download", filename, criteria);
   }

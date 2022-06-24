@@ -53,12 +53,6 @@ export class BondsComponent extends PswCRUDComponent {
 
   searchCriteria: BondSearchCriteria;
 
-  searchIssuerControl = new FormControl("");
-  filteredIssuers: Observable<Issuer[]>;
-
-  searchIsinControl = new FormControl("");
-  isins: string[];
-
   /**
    *  Bonds Component Constructor
    * @param _bondService
@@ -99,20 +93,11 @@ export class BondsComponent extends PswCRUDComponent {
     super.ngOnInit();
     this.getPagedList(null);
     this.fillSearchLists();
-    this.searchIsinControl.valueChanges.subscribe((v) => {
-      this._bondService.AutoCompleteISIN(v).subscribe((res) => {
-        this.isins = res;
-      });
-    });
   }
 
   fillSearchLists() {
     this._issuerService.GetAll().subscribe((res) => {
       this.issuers = res.sort(SORTSTRING);
-      this.filteredIssuers = this.searchIssuerControl.valueChanges.pipe(
-        startWith(""),
-        map((value) => this._filterIssuers(value))
-      );
     });
     this._currencyService
       .getAll()
@@ -122,9 +107,6 @@ export class BondsComponent extends PswCRUDComponent {
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.bondSubClasses = res.sort(SORTSTRING)));
-    this._bondService
-      .AutoCompleteISIN("")
-      .subscribe((res) => (this.isins = res));
   }
 
   /**
@@ -158,8 +140,6 @@ export class BondsComponent extends PswCRUDComponent {
 
   applySearchCriteria(event?: PageEvent) {
     super.applySearchCriteria(event);
-    this.searchCriteria.Bond.IssuerID = this.searchIssuerControl.value.ID;
-    this.searchCriteria.Bond.Isin = this.searchIsinControl.value;
     this._bondService
       .Search(this.searchCriteria, this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
@@ -179,24 +159,11 @@ export class BondsComponent extends PswCRUDComponent {
       );
   }
 
-  private _filterIssuers(value: string): Issuer[] {
-    if (typeof value == "string") {
-      const filterValue = value.toLowerCase();
-      return this.issuers.filter((x) =>
-        x.ShortName.toLowerCase().includes(filterValue)
-      );
-    }
+  selectIsin(e) {
+    this.searchCriteria.Bond.Isin = e;
   }
-
-  resetIssuers() {
-    this.searchIssuerControl.patchValue("");
-  }
-  displayFn(e: Issuer): string | undefined {
-    return e.ShortName;
-  }
-
-  private _filterIsins(value: string) {
-    const filterValue = value.toLowerCase();
+  selectIssuer(e) {
+    this.searchCriteria.Bond.IssuerID = e.ID;
   }
 
   /**
@@ -222,8 +189,8 @@ export class BondsComponent extends PswCRUDComponent {
   Audit(element: Bond) {
     super.Dialog(
       {
-        project : CONSTS.REFERENTIAL_PROJECT_NAME,
-        entity : 'BondAudit',
+        project: CONSTS.REFERENTIAL_PROJECT_NAME,
+        entity: "BondAudit",
         service: this._bondAuditService,
         id: element.ID,
         title: this.title,
@@ -301,8 +268,7 @@ export class BondsComponent extends PswCRUDComponent {
           // this.ShowNotification(result.message)
         }
       },
-      "80%",
-
+      "80%"
     );
   }
 
@@ -310,27 +276,27 @@ export class BondsComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Bonds",
-        project : 'referential',
+        project: "referential",
         FieldGroups: [
           {
             Label: "Bonds",
             GroupName: "BondFieldsNameList",
-            SubGroups : [{Label : "Bond"}]
+            SubGroups: [{ Label: "Bond" }],
           },
           {
             Label: "Bonds European Options",
             GroupName: "BondEuropeanOptionsFieldsNameList",
-            SubGroups : [{Label : "BondEuropeanOption"}]
+            SubGroups: [{ Label: "BondEuropeanOption" }],
           },
           {
             Label: "Bonds Convertibility Options",
             GroupName: "BondConvertibilityOptionsFieldsNameList",
-            SubGroups : [{Label : "BondConvertibilityOption"}]
+            SubGroups: [{ Label: "BondConvertibilityOption" }],
           },
           {
             Label: "Bonds Cashflows",
             GroupName: "BondCashFlowFieldsNameList",
-            SubGroups : [{Label : "BondCashFlow"}]
+            SubGroups: [{ Label: "BondCashFlow" }],
           },
         ],
       },
@@ -349,7 +315,7 @@ export class BondsComponent extends PswCRUDComponent {
           },
           (err) => {
             this.downloadLoading = false;
-            console.log(err)
+            console.log(err);
             this.snackBarNotification.open(err.Message);
           }
         );

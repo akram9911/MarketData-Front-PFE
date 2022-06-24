@@ -47,126 +47,98 @@
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
       <br />
       <div class="row">
-        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
-          <input
-            type="text"
-            name="ISIN"
-            placeholder="ISIN"
-            aria-label="Number"
-            matInput
-            [formControl]="searchIsinControl"
-            [matAutocomplete]="autoIsin"
-          />
-          <mat-autocomplete #autoIsin="matAutocomplete">
-            <mat-option
-              *ngFor="let e of isins"
-              [value]="e"
-              class="autocomplete-option"
-              >{{ e }}</mat-option
+        <div class="col">
+          <isin-autocomplete
+            (isinSelected)="selectIsin($event)"
+            type="bond"
+            [multiple]="false"
+            appearance="outline"
+          ></isin-autocomplete>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-select
+              placeholder="Currency"
+              [(ngModel)]="searchCriteria?.Bond.CurrencyID"
             >
-          </mat-autocomplete>
-        </mat-form-field>
-        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
-          <mat-select
-            placeholder="Currency"
-            [(ngModel)]="searchCriteria?.Bond.CurrencyID"
-          >
-            <mat-option [value]="null" selected>None</mat-option>
+              <mat-option [value]="null" selected>None</mat-option>
 
-            <mat-option *ngFor="let c of currencies" [value]="c.ID">
-              <span
-                class="currency-flag currency-flag-{{
-                  c.ShortName | lowercase
-                }}"
-              ></span
-              >&nbsp;{{ c.ShortName }}</mat-option
-            >
-          </mat-select>
-        </mat-form-field>
+              <mat-option *ngFor="let c of currencies" [value]="c.ID">
+                <span
+                  class="currency-flag currency-flag-{{
+                    c.ShortName | lowercase
+                  }}"
+                ></span
+                >&nbsp;{{ c.ShortName }}</mat-option
+              >
+            </mat-select>
+          </mat-form-field>
+        </div>
       </div>
       <div class="row">
-        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
-          <mat-select
-            placeholder="Classe Obligation"
-            [(ngModel)]="searchCriteria?.Bond.BondSubClassID"
-          >
-            <mat-option [value]="null" selected>None</mat-option>
-            <mat-option *ngFor="let bsc of bondSubClasses" [value]="bsc.ID">{{
-              bsc.ShortName
-            }}</mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
-          <input
-            type="text"
-            name="Emetteur"
-            placeholder="Emetteur"
-            aria-label="Number"
-            matInput
-            [formControl]="searchIssuerControl"
-            [matAutocomplete]="autoIssuer"
-          />
-          <mat-autocomplete
-            #autoIssuer="matAutocomplete"
-            [displayWith]="displayFn"
-          >
-            <mat-option
-              *ngFor="let e of filteredIssuers | async"
-              [value]="e"
-              class="autocomplete-option"
-              >{{ e.ShortName }}</mat-option
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-select
+              placeholder="Classe Obligation"
+              [(ngModel)]="searchCriteria?.Bond.BondSubClassID"
             >
-          </mat-autocomplete>
-          <mat-icon matSuffix (click)="resetIssuers()">clear</mat-icon>
-
-          <!-- <mat-select
-            placeholder="Emetteur"
-            [(ngModel)]="searchCriteria?.Bond.IssuerID"
-          >
-            <mat-option value="" selected>None</mat-option>
-            <mat-option *ngFor="let e of issuers" [value]="e.ID">{{
-              e.ShortName
-            }}</mat-option>
-          </mat-select> -->
-        </mat-form-field>
+              <mat-option [value]="null" selected>None</mat-option>
+              <mat-option *ngFor="let bsc of bondSubClasses" [value]="bsc.ID">{{
+                bsc.ShortName
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <psw-autocomplete
+            [items]="issuers"
+            displayProp="ShortName"
+            appearance="outline"
+            label="Issuers"
+            (selected)="selectIssuer($event)"
+          ></psw-autocomplete>
+        </div>
       </div>
 
       <div class="row">
-        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
-          <input
-            matInput
-            [matDatepicker]="StartMaturityDate"
-            (focus)="StartMaturityDate.open()"
-            placeholder="Date Maturité Début"
-            name="StartMaturityDate"
-            [(ngModel)]="searchCriteria.StartMaturityDate"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="StartMaturityDate"
-          ></mat-datepicker-toggle>
-          <mat-datepicker #StartMaturityDate></mat-datepicker>
-        </mat-form-field>
-        <mat-form-field class="col-md-12 col-lg-6 col-xs-12">
-          <input
-            matInput
-            [matDatepicker]="EndMaturityDate"
-            (focus)="EndMaturityDate.open()"
-            placeholder="Date Maturité Fin"
-            name="EndMaturityDate"
-            [min]="searchCriteria.StartMaturityDate"
-            [(ngModel)]="searchCriteria.EndMaturityDate"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="EndMaturityDate"
-          ></mat-datepicker-toggle>
-          <mat-datepicker
-            #EndMaturityDate
-            [startAt]="searchCriteria.StartMaturityDate"
-          ></mat-datepicker>
-        </mat-form-field>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <input
+              matInput
+              [matDatepicker]="StartMaturityDate"
+              (focus)="StartMaturityDate.open()"
+              placeholder="Date Maturité Début"
+              name="StartMaturityDate"
+              [(ngModel)]="searchCriteria.StartMaturityDate"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="StartMaturityDate"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #StartMaturityDate></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <input
+              matInput
+              [matDatepicker]="EndMaturityDate"
+              (focus)="EndMaturityDate.open()"
+              placeholder="Date Maturité Fin"
+              name="EndMaturityDate"
+              [min]="searchCriteria.StartMaturityDate"
+              [(ngModel)]="searchCriteria.EndMaturityDate"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="EndMaturityDate"
+            ></mat-datepicker-toggle>
+            <mat-datepicker
+              #EndMaturityDate
+              [startAt]="searchCriteria.StartMaturityDate"
+            ></mat-datepicker>
+          </mat-form-field>
+        </div>
       </div>
       <div class="row">
         <mat-checkbox
@@ -302,18 +274,10 @@
             >
               <mat-icon>dehaze</mat-icon>
             </button>
-            <button
-              matTooltip="Audit"
-              mat-icon-button
-              (click)="Audit(element)"
-            >
+            <button matTooltip="Audit" mat-icon-button (click)="Audit(element)">
               <mat-icon>history</mat-icon>
             </button>
-            <button
-              matTooltip="Update"
-              mat-icon-button
-              (click)="Edit(element)"
-            >
+            <button matTooltip="Update" mat-icon-button (click)="Edit(element)">
               <mat-icon>border_color</mat-icon>
             </button>
             <button
@@ -341,18 +305,10 @@
             >
               <mat-icon>dehaze</mat-icon>
             </button>
-            <button
-              matTooltip="Audit"
-              mat-icon-button
-              (click)="Audit(element)"
-            >
+            <button matTooltip="Audit" mat-icon-button (click)="Audit(element)">
               <mat-icon>history</mat-icon>
             </button>
-            <button
-              matTooltip="Update"
-              mat-icon-button
-              (click)="Edit(element)"
-            >
+            <button matTooltip="Update" mat-icon-button (click)="Edit(element)">
               <mat-icon>border_color</mat-icon>
             </button>
             <button

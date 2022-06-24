@@ -16,6 +16,7 @@ export class PswAutocompleteComponent implements OnInit {
   @Input() isCurrency = false;
   @Input() multiple = false;
   @Input() initialValue;
+  @Input() label = ""
   @Output() selected = new EventEmitter();
 
   searchControl: FormControl;
