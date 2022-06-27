@@ -36,6 +36,7 @@ export class IsinAutocompleteComponent implements OnInit {
   @Input() type: "dealHub" | "bond" | "equity" | "corporateAction" = "bond";
   @Input() appearance: "outline" | "standard" = "standard";
   @Input() multiple: boolean = false;
+  @Input() label = 'Isins'
 
   service;
 

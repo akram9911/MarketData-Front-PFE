@@ -47,38 +47,27 @@
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
       <br />
       <div class="row">
-        <mat-form-field class="col-3">
-          <input
-            type="text"
-            name="ISIN"
-            placeholder="ISIN"
-            aria-label="Number"
-            matInput
-            [formControl]="searchIsinControl"
-            [matAutocomplete]="autoIsin"
-          />
-          <mat-autocomplete #autoIsin="matAutocomplete">
-            <mat-option
-              *ngFor="let e of isins"
-              [value]="e"
-              class="autocomplete-option"
-              >{{ e }}</mat-option
-            >
-          </mat-autocomplete>
-        </mat-form-field>
+        <div class="col-3">
+          <isin-autocomplete
+            (isinSelected)="selectIsin($event, 'UnderlyingSecurityIsin')"
+            type="corporateAction"
+            [multiple]="false"
+            appearance="outline"
+            label='Isin'
+          ></isin-autocomplete>
+        </div>
 
-        <mat-form-field class="col-3">
-          <input
-            matInput
-            placeholder="Nouveau ISIN"
-            type="text"
-            name="NewIsin"
-            [(ngModel)]="searchCriteria.CorporateAction.NewIsin"
-          />
-          <mat-icon matSuffix>search</mat-icon>
-        </mat-form-field>
+        <div class="col-3">
+          <isin-autocomplete
+            (isinSelected)="selectIsin($event, 'NewIsin')"
+            type="corporateAction"
+            [multiple]="false"
+            appearance="outline"
+            label='New Isin'
+          ></isin-autocomplete>
+        </div>
 
-        <mat-form-field class="col-6">
+        <mat-form-field class="col-6" appearance="outline">
           <mat-select
             placeholder="Currency"
             [(ngModel)]="searchCriteria.CorporateAction.CurrencyID"
@@ -96,7 +85,7 @@
         </mat-form-field>
       </div>
       <div class="row">
-        <mat-form-field class="col-6">
+        <mat-form-field class="col-6" appearance="outline">
           <mat-select
             placeholder="Swift Code"
             [(ngModel)]="searchCriteria.CorporateAction.SwiftCodeID"
@@ -107,7 +96,7 @@
             }}</mat-option>
           </mat-select>
         </mat-form-field>
-        <mat-form-field class="col-6">
+        <mat-form-field class="col-6" appearance="outline">
           <mat-select
             placeholder="Type OST"
             [(ngModel)]="searchCriteria.CorporateAction.CorpActionTypeID"
@@ -120,113 +109,68 @@
         </mat-form-field>
       </div>
       <div class="row">
-        <mat-form-field class="col-6">
-          <input
-            matInput
-            [matDatepicker]="StartRecordDate"
-            (focus)="StartRecordDate.open()"
-            placeholder="Record Date Début"
-            name="StartRecordDate"
-            [(ngModel)]="searchCriteria.StartRecordDate"
-          />
+        <mat-form-field class="col" appearance="outline">
+          <mat-label>Record Date</mat-label>
+          <mat-date-range-input [rangePicker]="RecordDatePicker">
+            <input
+              matStartDate
+              placeholder="Start date"
+              [(ngModel)]="searchCriteria.StartRecordDate"
+            />
+            <input
+              matEndDate
+              placeholder="End date"
+              [(ngModel)]="searchCriteria.EndRecordDate"
+            />
+          </mat-date-range-input>
           <mat-datepicker-toggle
             matSuffix
-            [for]="StartRecordDate"
+            [for]="RecordDatePicker"
           ></mat-datepicker-toggle>
-          <mat-datepicker #StartRecordDate></mat-datepicker>
+          <mat-date-range-picker #RecordDatePicker></mat-date-range-picker>
         </mat-form-field>
-        <mat-form-field class="col-6">
-          <input
-            matInput
-            [matDatepicker]="EndRecordDate"
-            (focus)="EndRecordDate.open()"
-            placeholder="Record Date Fin"
-            name="EndRecordDate"
-            [min]="searchCriteria.StartRecordDate"
-            [(ngModel)]="searchCriteria.EndRecordDate"
-          />
+        <mat-form-field class="col" appearance="outline">
+          <mat-label>Ex Date</mat-label>
+          <mat-date-range-input [rangePicker]="ExDatePicker">
+            <input
+              matStartDate
+              placeholder="Start date"
+              [(ngModel)]="searchCriteria.StartExDate"
+            />
+            <input
+              matEndDate
+              placeholder="End date"
+              [(ngModel)]="searchCriteria.EndExDate"
+            />
+          </mat-date-range-input>
           <mat-datepicker-toggle
             matSuffix
-            [for]="EndRecordDate"
+            [for]="ExDatePicker"
           ></mat-datepicker-toggle>
-          <mat-datepicker
-            #EndRecordDate
-            [startAt]="searchCriteria.StartRecordDate"
-          ></mat-datepicker>
+          <mat-date-range-picker #ExDatePicker></mat-date-range-picker>
         </mat-form-field>
-      </div>
-      <div class="row">
-        <mat-form-field class="col-6">
-          <input
-            matInput
-            [matDatepicker]="StartExDate"
-            (focus)="StartExDate.open()"
-            placeholder="Ex Date Début"
-            name="StartExDate"
-            [(ngModel)]="searchCriteria.StartExDate"
-          />
+        <mat-form-field class="col" appearance="outline">
+          <mat-label>Payment Date</mat-label>
+          <mat-date-range-input [rangePicker]="PaymentDatePicker">
+            <input
+              matStartDate
+              placeholder="Start date"
+              [(ngModel)]="searchCriteria.StartPaymentDate"
+            />
+            <input
+              matEndDate
+              placeholder="End date"
+              [(ngModel)]="searchCriteria.EndPaymentDate"
+            />
+          </mat-date-range-input>
           <mat-datepicker-toggle
             matSuffix
-            [for]="StartExDate"
+            [for]="PaymentDatePicker"
           ></mat-datepicker-toggle>
-          <mat-datepicker #StartExDate></mat-datepicker>
-        </mat-form-field>
-        <mat-form-field class="col-6">
-          <input
-            matInput
-            [matDatepicker]="EndExDate"
-            (focus)="EndExDate.open()"
-            placeholder="Ex Date Fin"
-            name="EndExDate"
-            [min]="searchCriteria.StartExDate"
-            [(ngModel)]="searchCriteria.EndExDate"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="EndExDate"
-          ></mat-datepicker-toggle>
-          <mat-datepicker
-            #EndExDate
-            [startAt]="searchCriteria.StartExDate"
-          ></mat-datepicker>
+          <mat-date-range-picker #PaymentDatePicker></mat-date-range-picker>
         </mat-form-field>
       </div>
-      <div class="row">
-        <mat-form-field class="col-6">
-          <input
-            matInput
-            [matDatepicker]="StartPaymentDate"
-            (focus)="StartPaymentDate.open()"
-            placeholder="Date Paiement Début"
-            name="StartPaymentDate"
-            [(ngModel)]="searchCriteria.StartPaymentDate"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="StartPaymentDate"
-          ></mat-datepicker-toggle>
-          <mat-datepicker #StartPaymentDate></mat-datepicker>
-        </mat-form-field>
-        <mat-form-field class="col-6">
-          <input
-            matInput
-            [matDatepicker]="EndPaymentDate"
-            (focus)="EndPaymentDate.open()"
-            placeholder="Date Paiement Fin"
-            name="EndPaymentDate"
-            [min]="searchCriteria.StartPaymentDate"
-            [(ngModel)]="searchCriteria.EndPaymentDate"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="EndPaymentDate"
-          ></mat-datepicker-toggle>
-          <mat-datepicker
-            #EndPaymentDate
-            [startAt]="searchCriteria.StartPaymentDate"
-          ></mat-datepicker>
-        </mat-form-field>
-      </div>
+
       <div class="row">
         <div class="col">
           <button
@@ -342,18 +286,10 @@
             >
               <mat-icon>dehaze</mat-icon>
             </button>
-            <button
-              matTooltip="Audit"
-              mat-icon-button
-              (click)="Audit(element)"
-            >
+            <button matTooltip="Audit" mat-icon-button (click)="Audit(element)">
               <mat-icon>history</mat-icon>
             </button>
-            <button
-              matTooltip="Update"
-              mat-icon-button
-              (click)="Edit(element)"
-            >
+            <button matTooltip="Update" mat-icon-button (click)="Edit(element)">
               <mat-icon>border_color</mat-icon>
             </button>
             <button

@@ -64,16 +64,6 @@ export class ActionsComponent extends PswCRUDComponent {
   sectors: Sector[] = [];
   stockExchanges: StockExchange[] = [];
 
-  // AutoComplete props
-  // Isin autocomplete form control
-  searchIsinControl = new FormControl("");
-  // filtered isins returned by api
-  isins: string[];
-
-  // Issuers form control
-  searchIssuerControl = new FormControl("");
-  filteredIssuers: Observable<Issuer[]>;
-
   /**
    *  Equity Component Constructor
    * @param _bondService
@@ -118,11 +108,6 @@ export class ActionsComponent extends PswCRUDComponent {
     super.ngOnInit();
     this.getPagedList(null);
     this.fillSearchLists();
-    this.searchIsinControl.valueChanges.subscribe((v) => {
-      this._equityService.AutoCompleteISIN(v).subscribe((res) => {
-        this.isins = res;
-      });
-    });
   }
 
   fillSearchLists() {
@@ -131,12 +116,6 @@ export class ActionsComponent extends PswCRUDComponent {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.equityClasses = res;
-      });
-    this._equityService
-      .AutoCompleteISIN("")
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.isins = res;
       });
 
     this._currencyService
@@ -163,10 +142,7 @@ export class ActionsComponent extends PswCRUDComponent {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.issuers = res.sort(SORTSTRING);
-        this.filteredIssuers = this.searchIssuerControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterIssuers(value))
-        );
+
       });
     this._stockEService
       .getAll()
@@ -206,8 +182,6 @@ export class ActionsComponent extends PswCRUDComponent {
 
   applySearchCriteria(event?: PageEvent) {
     super.applySearchCriteria(event);
-    this.searchCriteria.Equity.IssuerID = this.searchIssuerControl.value.ID;
-    this.searchCriteria.Equity.Isin = this.searchIsinControl.value;
     this._equityService
       .Search(this.searchCriteria, this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
@@ -227,17 +201,12 @@ export class ActionsComponent extends PswCRUDComponent {
     return event;
   }
 
-  private _filterIssuers(value: string): Issuer[] {
-    const filterValue = value.toString().toLowerCase();
-    return this.issuers.filter((x) =>
-      x.ShortName.toLowerCase().includes(filterValue)
-    );
+
+  selectIsin(e) {
+    this.searchCriteria.Equity.Isin = e
   }
-  resetIssuers() {
-    this.searchIssuerControl.patchValue("");
-  }
-  displayFn(e: Issuer): string | undefined {
-    return e.ShortName;
+  selectIssuer(e) {
+    this.searchCriteria.Equity.IssuerID = e.ID
   }
 
   /**

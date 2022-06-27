@@ -49,185 +49,164 @@
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
       <br />
       <div class="row">
-        <mat-form-field class="col-4">
-          <input
-            type="text"
-            name="ISIN"
-            placeholder="ISIN"
-            aria-label="Number"
-            matInput
-            [formControl]="searchIsinControl"
-            [matAutocomplete]="autoIsin"
-          />
-          <mat-autocomplete #autoIsin="matAutocomplete">
-            <mat-option
-              *ngFor="let e of isins"
-              [value]="e"
-              class="autocomplete-option"
-              >{{ e }}</mat-option
+        <div class="col">
+          <isin-autocomplete
+            (isinSelected)="selectIsin($event)"
+            type="equity"
+            [multiple]="false"
+            appearance="outline"
+          ></isin-autocomplete>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <input
+              matInput
+              placeholder="Ticker"
+              type="text"
+              name="Ticker"
+              [(ngModel)]="searchCriteria?.Equity.Ticker"
+            />
+            <mat-icon matSuffix>search</mat-icon>
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <input
+              matInput
+              placeholder="Nom"
+              type="text"
+              name="Description"
+              [(ngModel)]="searchCriteria?.Equity.Description"
+            />
+            <mat-icon matSuffix>search</mat-icon>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-select
+              placeholder="Classe Action"
+              [(ngModel)]="searchCriteria?.Equity.EquityClassID"
             >
-          </mat-autocomplete>
-        </mat-form-field>
-        <mat-form-field class="col-4">
-          <input
-            matInput
-            placeholder="Ticker"
-            type="text"
-            name="Ticker"
-            [(ngModel)]="searchCriteria?.Equity.Ticker"
-          />
-          <mat-icon matSuffix>search</mat-icon>
-        </mat-form-field>
-        <mat-form-field class="col-4">
-          <input
-            matInput
-            placeholder="Nom"
-            type="text"
-            name="Description"
-            [(ngModel)]="searchCriteria?.Equity.Description"
-          />
-          <mat-icon matSuffix>search</mat-icon>
-        </mat-form-field>
-      </div>
-      <div class="row">
-        <mat-form-field class="col-4">
-          <mat-select
-            placeholder="Classe Action"
-            [(ngModel)]="searchCriteria?.Equity.EquityClassID"
-          >
-            <mat-option [value]="null" selected>None</mat-option>
-            <mat-option *ngFor="let bsc of equityClasses" [value]="bsc.ID">{{
-              bsc.ShortName
-            }}</mat-option>
-          </mat-select>
-        </mat-form-field>
-        <mat-form-field class="col-4">
-          <mat-select
-            placeholder="Type Action"
-            [(ngModel)]="searchCriteria?.Equity.EquityTypeID"
-          >
-            <mat-option [value]="null" selected>None</mat-option>
-            <mat-option *ngFor="let bsc of equityTypes" [value]="bsc.ID">{{
-              bsc.ShortName
-            }}</mat-option>
-          </mat-select>
-        </mat-form-field>
-        <mat-form-field class="col-4">
-          <mat-select
-            placeholder="Place Cotation"
-            [(ngModel)]="searchCriteria?.Equity.StockExchangeID"
-          >
-            <mat-option [value]="null" selected>None</mat-option>
-            <mat-option *ngFor="let bsc of stockExchanges" [value]="bsc.ID">{{
-              bsc.ShortName
-            }}</mat-option>
-          </mat-select>
-        </mat-form-field>
-      </div>
-      <div class="row">
-        <mat-form-field class="col-4">
-          <mat-select
-            placeholder="Devise"
-            [(ngModel)]="searchCriteria?.Equity.CurrencyID"
-          >
-            <mat-option [value]="null" selected>None</mat-option>
-            <mat-option *ngFor="let c of currencies" [value]="c.ID">
-              <span
-                class="currency-flag currency-flag-{{
-                  c.ShortName | lowercase
-                }}"
-              ></span
-              >&nbsp; {{ c.ShortName }}</mat-option
+              <mat-option [value]="null" selected>None</mat-option>
+              <mat-option *ngFor="let bsc of equityClasses" [value]="bsc.ID">{{
+                bsc.ShortName
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-select
+              placeholder="Type Action"
+              [(ngModel)]="searchCriteria?.Equity.EquityTypeID"
             >
-          </mat-select>
-        </mat-form-field>
-        <mat-form-field class="col-4">
-          <mat-select
-            placeholder="Secteur"
-            [(ngModel)]="searchCriteria?.Equity.SectorID"
-          >
-            <mat-option [value]="null" selected>None</mat-option>
-            <mat-option *ngFor="let bsc of sectors" [value]="bsc.ID">{{
-              bsc.ShortName
-            }}</mat-option>
-          </mat-select>
-        </mat-form-field>
-        <mat-form-field class="col-4">
-          <input
-            type="text"
-            name="Emetteur"
-            placeholder="Emetteur"
-            matInput
-            [formControl]="searchIssuerControl"
-            [matAutocomplete]="autoIssuer"
-          />
-          <mat-autocomplete
-            #autoIssuer="matAutocomplete"
-            [displayWith]="displayFn"
-          >
-            <mat-option
-              *ngFor="let e of filteredIssuers | async"
-              [value]="e"
-              class="autocomplete-option"
-              >{{ e.ShortName }}</mat-option
+              <mat-option [value]="null" selected>None</mat-option>
+              <mat-option *ngFor="let bsc of equityTypes" [value]="bsc.ID">{{
+                bsc.ShortName
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-select
+              placeholder="Place Cotation"
+              [(ngModel)]="searchCriteria?.Equity.StockExchangeID"
             >
-          </mat-autocomplete>
-          <mat-icon matSuffix (click)="resetIssuers()">clear</mat-icon>
-        </mat-form-field>
+              <mat-option [value]="null" selected>None</mat-option>
+              <mat-option *ngFor="let bsc of stockExchanges" [value]="bsc.ID">{{
+                bsc.ShortName
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
       </div>
       <div class="row">
-        <mat-form-field class="col-6">
-          <input
-            matInput
-            [matDatepicker]="StartIntroductionDate"
-            (focus)="StartIntroductionDate.open()"
-            placeholder="Date Introduction Début"
-            name="StartIntroductionDate"
-            [(ngModel)]="searchCriteria.StartIntroductionDate"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="StartIntroductionDate"
-          ></mat-datepicker-toggle>
-          <mat-datepicker #StartIntroductionDate></mat-datepicker>
-        </mat-form-field>
-        <mat-form-field class="col-6">
-          <input
-            matInput
-            [matDatepicker]="EndIntroductionDate"
-            (focus)="EndIntroductionDate.open()"
-            placeholder="Date Introduction Fin"
-            name="EndIntroductionDate"
-            [min]="searchCriteria.StartIntroductionDate"
-            [(ngModel)]="searchCriteria.EndIntroductionDate"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="EndIntroductionDate"
-          ></mat-datepicker-toggle>
-          <mat-datepicker
-            #EndIntroductionDate
-            [startAt]="searchCriteria.StartIntroductionDate"
-          ></mat-datepicker>
-        </mat-form-field>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-select
+              placeholder="Devise"
+              [(ngModel)]="searchCriteria?.Equity.CurrencyID"
+            >
+              <mat-option [value]="null" selected>None</mat-option>
+              <mat-option *ngFor="let c of currencies" [value]="c.ID">
+                <span
+                  class="currency-flag currency-flag-{{
+                    c.ShortName | lowercase
+                  }}"
+                ></span
+                >&nbsp; {{ c.ShortName }}</mat-option
+              >
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-select
+              placeholder="Secteur"
+              [(ngModel)]="searchCriteria?.Equity.SectorID"
+            >
+              <mat-option [value]="null" selected>None</mat-option>
+              <mat-option *ngFor="let bsc of sectors" [value]="bsc.ID">{{
+                bsc.ShortName
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <psw-autocomplete
+            [items]="issuers"
+            displayProp="ShortName"
+            appearance="outline"
+            label="Issuers"
+            (selected)="selectIssuer($event)"
+          ></psw-autocomplete>
+        </div>
       </div>
-
       <div class="row">
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Introduction Date</mat-label>
+            <mat-date-range-input [rangePicker]="IntroductionDatePicker">
+              <input
+                matStartDate
+                placeholder="Start date"
+                [(ngModel)]="searchCriteria.StartIntroductionDate"
+              />
+              <input
+                matEndDate
+                placeholder="End date"
+                [(ngModel)]="searchCriteria.EndIntroductionDate"
+              />
+            </mat-date-range-input>
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="IntroductionDatePicker"
+            ></mat-datepicker-toggle>
+            <mat-date-range-picker
+              #IntroductionDatePicker
+            ></mat-date-range-picker>
+          </mat-form-field>
+        </div>
         <mat-checkbox
-          class="col-4"
+          class="col-2 centered-checkbox"
           [(ngModel)]="searchCriteria.IsDelisted"
           color="primary"
         >
           Est Radiée
         </mat-checkbox>
         <mat-checkbox
-          class="col-4"
+          class="col-2 centered-checkbox"
           [(ngModel)]="searchCriteria.Quotation"
           color="primary"
         >
           Cotation
         </mat-checkbox>
       </div>
+
+      <div class="row"></div>
       <div class="row">
         <div class="col">
           <button

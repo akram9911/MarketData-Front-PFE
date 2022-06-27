@@ -103,40 +103,24 @@
       <div class="row">
         <div class="col">
           <mat-form-field appearance="outline">
-            <input
-              matInput
-              [matDatepicker]="StartMaturityDate"
-              (focus)="StartMaturityDate.open()"
-              placeholder="Date Maturité Début"
-              name="StartMaturityDate"
-              [(ngModel)]="searchCriteria.StartMaturityDate"
-            />
+            <mat-label>Maturity Date</mat-label>
+            <mat-date-range-input [rangePicker]="MaturityDatePicker">
+              <input
+                matStartDate
+                placeholder="Start date"
+                [(ngModel)]="searchCriteria.StartMaturityDate"
+              />
+              <input
+                matEndDate
+                placeholder="End date"
+                [(ngModel)]="searchCriteria.EndMaturityDate"
+              />
+            </mat-date-range-input>
             <mat-datepicker-toggle
               matSuffix
-              [for]="StartMaturityDate"
+              [for]="MaturityDatePicker"
             ></mat-datepicker-toggle>
-            <mat-datepicker #StartMaturityDate></mat-datepicker>
-          </mat-form-field>
-        </div>
-        <div class="col">
-          <mat-form-field appearance="outline">
-            <input
-              matInput
-              [matDatepicker]="EndMaturityDate"
-              (focus)="EndMaturityDate.open()"
-              placeholder="Date Maturité Fin"
-              name="EndMaturityDate"
-              [min]="searchCriteria.StartMaturityDate"
-              [(ngModel)]="searchCriteria.EndMaturityDate"
-            />
-            <mat-datepicker-toggle
-              matSuffix
-              [for]="EndMaturityDate"
-            ></mat-datepicker-toggle>
-            <mat-datepicker
-              #EndMaturityDate
-              [startAt]="searchCriteria.StartMaturityDate"
-            ></mat-datepicker>
+            <mat-date-range-picker #MaturityDatePicker></mat-date-range-picker>
           </mat-form-field>
         </div>
       </div>

@@ -39,7 +39,8 @@
   </div>
   <mat-accordion>
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
-      <mat-form-field class="expansion-filter-field">
+      <br />
+      <mat-form-field class="expansion-filter-field" appearance="outline">
         <input
           matInput
           placeholder="Search"
@@ -98,18 +99,10 @@
             >
               <mat-icon>dehaze</mat-icon>
             </button>
-            <button
-              matTooltip="Audit"
-              mat-icon-button
-              (click)="Audit(element)"
-            >
+            <button matTooltip="Audit" mat-icon-button (click)="Audit(element)">
               <mat-icon>history</mat-icon>
             </button>
-            <button
-              matTooltip="Update"
-              mat-icon-button
-              (click)="Edit(element)"
-            >
+            <button matTooltip="Update" mat-icon-button (click)="Edit(element)">
               <mat-icon>border_color</mat-icon>
             </button>
             <button

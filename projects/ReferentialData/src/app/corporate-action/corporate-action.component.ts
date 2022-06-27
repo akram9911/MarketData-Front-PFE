@@ -178,6 +178,10 @@ export class CorporateActionComponent extends PswCRUDComponent {
       );
   }
 
+  selectIsin(e , prop) {
+    this.searchCriteria.CorporateAction[prop] = e
+  }
+
   /**
    * Details Dialog
    * @param element
