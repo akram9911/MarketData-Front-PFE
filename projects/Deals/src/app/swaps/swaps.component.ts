@@ -33,15 +33,6 @@ import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.mod
   styleUrls: ["./swaps.component.scss"],
 })
 export class SwapsComponent extends PswCRUDComponent {
-  searchFolderControl = new FormControl("");
-  filteredFolders: Observable<Folder[]>;
-
-  searchUserControl = new FormControl("");
-  filteredUsers: Observable<User[]>;
-
-  searchCounterpartyControl = new FormControl("");
-  filteredCounterparties: Observable<CounterParty[]>;
-
   advancedSearch = true;
   KplusId: Number;
   searchCriteria: swapCriteria;
@@ -101,37 +92,6 @@ export class SwapsComponent extends PswCRUDComponent {
     this.fillSearchLists();
   }
 
-  private _filterFolder(value: string): Folder[] {
-    const filterValue = value.toLowerCase();
-    return this.folders.filter((x) =>
-      x.ShortName.toLowerCase().includes(filterValue)
-    );
-  }
-
-  private _filterUser(value: string): User[] {
-    const filterValue = value.toLowerCase();
-    return this.users.filter((x) => x.Name.toLowerCase().includes(filterValue));
-  }
-
-  private _filterCounterparties(value: string): CounterParty[] {
-    const filterValue = value.toLowerCase();
-    return this.counterParties.filter((x) =>
-      x.Name.toLowerCase().includes(filterValue)
-    );
-  }
-
-  resetFolders() {
-    this.searchFolderControl.patchValue("");
-  }
-
-  resetUsers() {
-    this.searchUserControl.patchValue("");
-  }
-
-  resetCounterparties() {
-    this.searchCounterpartyControl.patchValue("");
-  }
-
   fillSearchLists() {
     this._dealStatusService
       .getAll()
@@ -142,34 +102,18 @@ export class SwapsComponent extends PswCRUDComponent {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.folders = res;
-        this.filteredFolders = of(this.folders);
-        this.filteredFolders = this.searchFolderControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterFolder(value))
-        );
       });
     this._userService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.users = res;
-        this.filteredUsers = of(this.users);
-        this.filteredUsers = this.searchUserControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterUser(value))
-        );
       });
     this._counterPartyService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.counterParties = res;
-        this.filteredCounterparties = of(this.counterParties);
-        this.filteredCounterparties =
-          this.searchCounterpartyControl.valueChanges.pipe(
-            startWith(""),
-            map((value) => this._filterCounterparties(value))
-          );
       });
   }
 
@@ -357,6 +301,10 @@ export class SwapsComponent extends PswCRUDComponent {
         this.searchCriteria.TradeDateEnd || this.searchCriteria.TradeDateStart
       ),
     };
+  }
+
+  selectItem(value, key) {
+    this.searchCriteria[key] = value["ShortName"];
   }
 
   /**

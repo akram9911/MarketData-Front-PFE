@@ -238,12 +238,12 @@ export class ReposComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export Repo Deals",
-        project : "deals",
+        project: "deals",
         FieldGroups: [
           {
             Label: "Repo Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            SubGroups: [{Label : "RepoDeal"}],
+            SubGroups: [{ Label: "RepoDeal" }],
           },
         ],
       },
@@ -308,6 +308,10 @@ export class ReposComponent extends PswCRUDComponent {
         this.searchCriteria.TradeDateEnd || this.searchCriteria.TradeDateStart
       ),
     };
+  }
+
+  selectItem(value, key) {
+    this.searchCriteria[key] = value["ShortName"];
   }
 
   /**

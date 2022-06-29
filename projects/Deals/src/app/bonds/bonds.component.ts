@@ -128,36 +128,8 @@ export class BondsComponent extends PswCRUDComponent {
     this.fillSearchLists();
   }
 
-  private _filterFolder(value: string): Folder[] {
-    const filterValue = value.toLowerCase();
-    return this.folders.filter((x) =>
-      x.ShortName.toLowerCase().includes(filterValue)
-    );
-  }
 
-  private _filterUser(value: string): User[] {
-    const filterValue = value.toLowerCase();
-    return this.users.filter((x) => x.Name.toLowerCase().includes(filterValue));
-  }
 
-  private _filterCounterparties(value: string): CounterParty[] {
-    const filterValue = value.toLowerCase();
-    return this.counterParties.filter((x) =>
-      x.Name.toLowerCase().includes(filterValue)
-    );
-  }
-
-  resetFolders() {
-    this.searchFolderControl.patchValue("");
-  }
-
-  resetUsers() {
-    this.searchUserControl.patchValue("");
-  }
-
-  resetCounterparties() {
-    this.searchCounterpartyControl.patchValue("");
-  }
 
   fillSearchLists() {
     this._currencyService
@@ -177,34 +149,21 @@ export class BondsComponent extends PswCRUDComponent {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.folders = res;
-        this.filteredFolders = of(this.folders);
-        this.filteredFolders = this.searchFolderControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterFolder(value))
-        );
+
       });
     this._userService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.users = res;
-        this.filteredUsers = of(this.users);
-        this.filteredUsers = this.searchUserControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterUser(value))
-        );
+
       });
     this._counterPartyService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.counterParties = res;
-        this.filteredCounterparties = of(this.counterParties);
-        this.filteredCounterparties =
-          this.searchCounterpartyControl.valueChanges.pipe(
-            startWith(""),
-            map((value) => this._filterCounterparties(value))
-          );
+
       });
   }
 
@@ -292,6 +251,10 @@ export class BondsComponent extends PswCRUDComponent {
     }
   }
 
+  selectItem(value, key) {
+    this.searchCriteria[key] = value['ShortName'];
+  }
+
   /**
    * Details Dialog
    * @param element
@@ -317,7 +280,7 @@ export class BondsComponent extends PswCRUDComponent {
           {
             Label: "Bond Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            SubGroups: [{Label : "BondDeal"}],
+            SubGroups: [{ Label: "BondDeal" }],
           },
         ],
       },

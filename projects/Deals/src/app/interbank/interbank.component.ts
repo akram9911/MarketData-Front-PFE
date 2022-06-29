@@ -36,11 +36,7 @@ import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.mod
   styleUrls: ["./interbank.component.scss"],
 })
 export class InterbankComponent extends PswCRUDComponent {
-  searchFolderControl = new FormControl("");
-  filteredFolders: Observable<Folder[]>;
 
-  searchUserControl = new FormControl("");
-  filteredUsers: Observable<User[]>;
 
   advancedSearch = true;
   searchCriteria: iamDealCriteria;
@@ -104,26 +100,6 @@ export class InterbankComponent extends PswCRUDComponent {
     this.fillSearchLists();
   }
 
-  private _filterFolder(value: string): Folder[] {
-    const filterValue = value.toLowerCase();
-    return this.folders.filter((x) =>
-      x.ShortName.toLowerCase().includes(filterValue)
-    );
-  }
-
-  private _filterUser(value: string): User[] {
-    const filterValue = value.toLowerCase();
-    return this.users.filter((x) => x.Name.toLowerCase().includes(filterValue));
-  }
-
-  resetFolders() {
-    this.searchFolderControl.patchValue("");
-  }
-
-  resetUsers() {
-    this.searchUserControl.patchValue("");
-  }
-
   fillSearchLists() {
     this._currencyService
       .getAll()
@@ -138,22 +114,12 @@ export class InterbankComponent extends PswCRUDComponent {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.folders = res;
-        this.filteredFolders = of(this.folders);
-        this.filteredFolders = this.searchFolderControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterFolder(value))
-        );
       });
     this._userService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.users = res;
-        this.filteredUsers = of(this.users);
-        this.filteredUsers = this.searchUserControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterUser(value))
-        );
       });
   }
 
@@ -265,12 +231,12 @@ export class InterbankComponent extends PswCRUDComponent {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: "Export InterBank Deals",
-        project : "deals",
+        project: "deals",
         FieldGroups: [
           {
             Label: "InterBank Deals",
             GroupName: FIELDSNAMELIST_SUFFIX,
-            SubGroups: [{Label : 'IamDeal'}],
+            SubGroups: [{ Label: "IamDeal" }],
           },
         ],
       },
@@ -338,6 +304,9 @@ export class InterbankComponent extends PswCRUDComponent {
           this.searchCriteria.MaturityDateStart
       ),
     };
+  }
+  selectItem(value, key) {
+    this.searchCriteria[key] = value["ShortName"];
   }
 
   /**

@@ -28,7 +28,7 @@
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
       <br />
       <div class="row" *ngIf="!advancedSearch">
-        <mat-form-field class="col-12">
+        <mat-form-field class="col-12" appearance="outline">
           <input
             matInput
             placeholder="Equity Deal Kplus Id"
@@ -40,17 +40,17 @@
         </mat-form-field>
       </div>
       <div class="row" *ngIf="advancedSearch">
-        <mat-form-field class="col-4">
+        <mat-form-field class="col-8" appearance="outline">
           <input
             matInput
-            placeholder="Equity Short Name"
+            placeholder="Equity ISIN"
             type="text"
             name="Isin"
             [(ngModel)]="searchCriteria.Isin"
           />
           <mat-icon matSuffix>search</mat-icon>
         </mat-form-field>
-        <mat-form-field class="col-4">
+        <mat-form-field class="col-4" appearance="outline">
           <mat-select
             placeholder="Currency"
             [(ngModel)]="searchCriteria.Currency"
@@ -61,7 +61,9 @@
             }}</mat-option>
           </mat-select>
         </mat-form-field>
-        <mat-form-field class="col-4">
+      </div>
+      <div class="row">
+        <mat-form-field class="col" appearance="outline">
           <mat-select
             placeholder="Deal Type"
             [(ngModel)]="searchCriteria.DealType"
@@ -73,9 +75,7 @@
             }}</mat-option>
           </mat-select>
         </mat-form-field>
-      </div>
-      <div class="row" *ngIf="advancedSearch">
-        <mat-form-field class="col-4">
+        <mat-form-field class="col" appearance="outline">
           <mat-select
             placeholder="DealStatus"
             [(ngModel)]="searchCriteria.DealStatus"
@@ -87,137 +87,77 @@
             }}</mat-option>
           </mat-select>
         </mat-form-field>
-        <mat-form-field class="col-4">
-          <input
-            type="text"
-            name="Folder"
-            placeholder="Folder"
-            aria-label="Number"
-            matInput
-            [formControl]="searchFolderControl"
-            [matAutocomplete]="autoFolder"
-            [(ngModel)]="searchCriteria.Folder"
-          />
-          <mat-autocomplete #autoFolder="matAutocomplete">
-            <mat-option
-              *ngFor="let c of filteredFolders | async"
-              [value]="c.ShortName"
-              >{{ c.ShortName }}</mat-option
-            >
-          </mat-autocomplete>
-          <mat-icon matSuffix (click)="resetFolders()">clear</mat-icon>
-        </mat-form-field>
-        <mat-form-field class="col-4">
-          <input
-            type="text"
-            name="User"
-            placeholder="User"
-            aria-label="Number"
-            matInput
-            [formControl]="searchUserControl"
-            [matAutocomplete]="autoUser"
-            [(ngModel)]="searchCriteria.User"
-          />
-          <mat-autocomplete #autoUser="matAutocomplete">
-            <mat-option
-              *ngFor="let c of filteredUsers | async"
-              [value]="c.Name"
-              >{{ c.Name }}</mat-option
-            >
-          </mat-autocomplete>
-          <mat-icon matSuffix (click)="resetUsers()">clear</mat-icon>
-        </mat-form-field>
+        <psw-autocomplete
+          class="col"
+          label="Folders"
+          [items]="folders"
+          (selected)="selectItem($event, 'Folder')"
+          appearance="outline"
+          valueProp="ShortName"
+          displayProp="ShortName"
+        ></psw-autocomplete>
+
+        <psw-autocomplete
+          class="col"
+          label="Users"
+          [items]="users"
+          (selected)="selectItem($event, 'User')"
+          appearance="outline"
+          valueProp="ShortName"
+          displayProp="ShortName"
+        ></psw-autocomplete>
+
+        <psw-autocomplete
+          class="col"
+          label="Counterparties"
+          [items]="counterParties"
+          (selected)="selectItem($event, 'Cpty')"
+          appearance="outline"
+          valueProp="ShortName"
+          displayProp="ShortName"
+        ></psw-autocomplete>
       </div>
-      <div class="row" *ngIf="advancedSearch">
-        <mat-form-field class="col-4">
-          <input
-            type="text"
-            name="CounterParty"
-            placeholder="Counterparty"
-            aria-label="Number"
-            matInput
-            [formControl]="searchCounterpartyControl"
-            [matAutocomplete]="autoCounterParty"
-            [(ngModel)]="searchCriteria.Cpty"
-          />
-          <mat-autocomplete #autoCounterParty="matAutocomplete">
-            <mat-option
-              *ngFor="let c of filteredCounterparties | async"
-              [value]="c.ShortName"
-              >{{ c.Name }}</mat-option
-            >
-          </mat-autocomplete>
-          <mat-icon matSuffix (click)="resetCounterparties()">clear</mat-icon>
-        </mat-form-field>
-        <mat-form-field class="col-4">
-          <input
-            matInput
-            [matDatepicker]="TradeDateStart"
-            (focus)="TradeDateStart.open()"
-            placeholder="Trade Date Start"
-            name="TradeDateStart"
-            [(ngModel)]="searchCriteria.TradeDateStart"
-          />
+      <div class="row">
+        <mat-form-field appearance="outline" class="col">
+          <mat-label>Trade Date</mat-label>
+          <mat-date-range-input [rangePicker]="TradeDatePicker">
+            <input
+              matStartDate
+              placeholder="Start date"
+              [(ngModel)]="searchCriteria.TradeDateStart"
+            />
+            <input
+              matEndDate
+              placeholder="End date"
+              [(ngModel)]="searchCriteria.TradeDateEnd"
+            />
+          </mat-date-range-input>
           <mat-datepicker-toggle
             matSuffix
-            [for]="TradeDateStart"
+            [for]="TradeDatePicker"
           ></mat-datepicker-toggle>
-          <mat-datepicker #TradeDateStart></mat-datepicker>
+          <mat-date-range-picker #TradeDatePicker></mat-date-range-picker>
         </mat-form-field>
-        <mat-form-field class="col-4">
-          <input
-            matInput
-            [matDatepicker]="TradeDateFin"
-            (focus)="TradeDateFin.open()"
-            placeholder="Trade Date End"
-            name="TradeDateFin"
-            [min]="searchCriteria.TradeDateStart"
-            [(ngModel)]="searchCriteria.TradeDateEnd"
-          />
+
+        <mat-form-field appearance="outline" class="col">
+          <mat-label>Settlement Date</mat-label>
+          <mat-date-range-input [rangePicker]="SettlementDatePicker">
+            <input
+              matStartDate
+              placeholder="Start date"
+              [(ngModel)]="searchCriteria.SettlementDateStart"
+            />
+            <input
+              matEndDate
+              placeholder="End date"
+              [(ngModel)]="searchCriteria.SettlementDateEnd"
+            />
+          </mat-date-range-input>
           <mat-datepicker-toggle
             matSuffix
-            [for]="TradeDateFin"
+            [for]="SettlementDatePicker"
           ></mat-datepicker-toggle>
-          <mat-datepicker
-            #TradeDateFin
-            [startAt]="searchCriteria.TradeDateStart"
-          ></mat-datepicker>
-        </mat-form-field>
-      </div>
-      <div class="row" *ngIf="advancedSearch">
-        <mat-form-field class="col-4">
-          <input
-            matInput
-            [matDatepicker]="SettlementDateStart"
-            (focus)="SettlementDateStart.open()"
-            placeholder="Settlement Date Start"
-            name="SettlementDateStart"
-            [(ngModel)]="searchCriteria.SettlementDateStart"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="SettlementDateStart"
-          ></mat-datepicker-toggle>
-          <mat-datepicker #SettlementDateStart></mat-datepicker>
-        </mat-form-field>
-        <mat-form-field class="col-4">
-          <input
-            matInput
-            [matDatepicker]="SettlementDateFin"
-            (focus)="SettlementDateFin.open()"
-            placeholder="Settlement Date End"
-            name="SettlementDateFin"
-            [min]="searchCriteria.SettlementDateStart"
-            [(ngModel)]="searchCriteria.SettlementDateEnd"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="SettlementDateFin"
-          ></mat-datepicker-toggle>
-          <mat-datepicker
-            #SettlementDateFin
-            [startAt]="searchCriteria.SettlementDateStart"
-          ></mat-datepicker>
+          <mat-date-range-picker #SettlementDatePicker></mat-date-range-picker>
         </mat-form-field>
       </div>
       <div class="row">
@@ -265,7 +205,7 @@
       </ng-container>
       <ng-container matColumnDef="EquityISIN">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Equity Short Name
+          Equity ISIN
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
           {{ element.EquityISIN }}
@@ -284,7 +224,7 @@
           Price
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          {{ element.Price | number:'0.8':'fr-FR'}}
+          {{ element.Price | number: "0.8":"fr-FR" }}
         </mat-cell>
       </ng-container>
       <ng-container matColumnDef="TradeDate">
@@ -315,7 +255,7 @@
             >
               <mat-icon>dehaze</mat-icon>
             </button>
-           <!--  <button matTooltip="Edit" (click)="Edit(element)" mat-icon-button>
+            <!--  <button matTooltip="Edit" (click)="Edit(element)" mat-icon-button>
               <mat-icon>border_color</mat-icon>
             </button> -->
           </div>

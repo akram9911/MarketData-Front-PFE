@@ -44,14 +44,7 @@ import { NOTIFICATION_EDITED_ELEMENT } from "src/app/core/ui/helpers/notificatio
   styleUrls: ["./equity.component.scss"],
 })
 export class EquityComponent extends PswCRUDComponent {
-  searchFolderControl = new FormControl("");
-  filteredFolders: Observable<Folder[]>;
 
-  searchUserControl = new FormControl("");
-  filteredUsers: Observable<User[]>;
-
-  searchCounterpartyControl = new FormControl("");
-  filteredCounterparties: Observable<CounterParty[]>;
 
   advancedSearch = true;
   KplusId: Number;
@@ -122,17 +115,7 @@ export class EquityComponent extends PswCRUDComponent {
     this.fillSearchLists();
   }
 
-  resetFolders() {
-    this.searchFolderControl.patchValue("");
-  }
 
-  resetUsers() {
-    this.searchUserControl.patchValue("");
-  }
-
-  resetCounterparties() {
-    this.searchCounterpartyControl.patchValue("");
-  }
 
   fillSearchLists() {
     this._currencyService
@@ -152,34 +135,21 @@ export class EquityComponent extends PswCRUDComponent {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.folders = res;
-        this.filteredFolders = of(this.folders);
-        this.filteredFolders = this.searchFolderControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterFolder(value))
-        );
+
       });
     this._userService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.users = res;
-        this.filteredUsers = of(this.users);
-        this.filteredUsers = this.searchUserControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterUser(value))
-        );
+
       });
     this._counterPartyService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.counterParties = res;
-        this.filteredCounterparties = of(this.counterParties);
-        this.filteredCounterparties =
-          this.searchCounterpartyControl.valueChanges.pipe(
-            startWith(""),
-            map((value) => this._filterCounterparties(value))
-          );
+
       });
   }
 
@@ -213,24 +183,7 @@ export class EquityComponent extends PswCRUDComponent {
       );
     return event;
   }
-  private _filterFolder(value: string): Folder[] {
-    const filterValue = value.toLowerCase();
-    return this.folders.filter((x) =>
-      x.ShortName.toLowerCase().includes(filterValue)
-    );
-  }
 
-  private _filterUser(value: string): User[] {
-    const filterValue = value.toLowerCase();
-    return this.users.filter((x) => x.Name.toLowerCase().includes(filterValue));
-  }
-
-  private _filterCounterparties(value: string): CounterParty[] {
-    const filterValue = value.toLowerCase();
-    return this.counterParties.filter((x) =>
-      x.Name.toLowerCase().includes(filterValue)
-    );
-  }
 
   applySearchCriteria(event?: PageEvent) {
     super.applySearchCriteria(event);
@@ -331,6 +284,10 @@ export class EquityComponent extends PswCRUDComponent {
         );
       }
     });
+  }
+
+  selectItem(value, key) {
+    this.searchCriteria[key] = value['ShortName'];
   }
 
   transformCriteria() {
