@@ -57,7 +57,7 @@
         <div >
           <div class="row" style="display: flex; align-items: center">
             <div class="col">
-              <mat-form-field>
+              <mat-form-field appearance="outline">
                 <input
                   type="text"
                   placeholder="Instrument Description"
@@ -80,7 +80,7 @@
               </mat-form-field>
             </div>
             <div class="col" *ngIf="selectedForex !== internalForexType.BAMFixing ">
-              <mat-form-field>
+              <mat-form-field appearance="outline">
                 <mat-select
                   placeholder="Instrument Template"
                   formControlName="InstrumentTemplate"
@@ -101,7 +101,7 @@
 
           <div class="row" *ngIf="!snapInterval">
             <div class="col">
-              <mat-form-field>
+              <mat-form-field appearance="outline">
                 <input
                   matInput
                   [matDatepicker]="TradeDate"
@@ -118,7 +118,7 @@
               </mat-form-field>
             </div>
             <div class="col">
-              <mat-form-field>
+              <mat-form-field appearance="outline">
                 <input
                   matInput
                   [matDatepicker]="DssSnapTime"
@@ -135,7 +135,7 @@
               </mat-form-field>
             </div>
             <div class="col">
-              <mat-form-field>
+              <mat-form-field appearance="outline">
                 <mat-select placeholder="Snap Time" formControlName="SnapTime">
                   <mat-option *ngFor="let e of snapTimeValues" [value]="e">{{
                     e
@@ -147,7 +147,7 @@
           <div *ngIf="snapInterval">
             <div class="row snap-row">
               <div class="col-6">
-                <mat-form-field>
+                <mat-form-field appearance="outline">
                   <input
                     matInput
                     [matDatepicker]="SnapDateStart"
@@ -164,7 +164,7 @@
                 </mat-form-field>
               </div>
               <div class="col-6">
-                <mat-form-field>
+                <mat-form-field appearance="outline">
                   <input
                     matInput
                     [matDatepicker]="SnapDateEnd"
@@ -187,7 +187,7 @@
             </div>
             <div class="row trade-row">
               <div class="col-6">
-                <mat-form-field>
+                <mat-form-field appearance="outline">
                   <input
                     matInput
                     [matDatepicker]="TradeDateStart"
@@ -204,7 +204,7 @@
                 </mat-form-field>
               </div>
               <div class="col-6">
-                <mat-form-field>
+                <mat-form-field appearance="outline">
                   <input
                     matInput
                     [matDatepicker]="TradeDateEnd"
