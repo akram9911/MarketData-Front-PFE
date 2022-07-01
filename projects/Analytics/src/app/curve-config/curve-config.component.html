@@ -64,7 +64,12 @@
           <button matTooltip="Delete" mat-icon-button (click)="Delete(element)">
             <mat-icon>delete_outline</mat-icon>
           </button>
-          <button matTooltip="Activate" *ngIf="!element.IsDefault" mat-icon-button (click)="Activate(element)">
+          <button
+            matTooltip="Activate"
+            *ngIf="!element.IsDefault"
+            mat-icon-button
+            (click)="Activate(element)"
+          >
             <mat-icon>done</mat-icon>
           </button>
         </td>

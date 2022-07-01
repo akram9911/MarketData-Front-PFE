@@ -50,17 +50,8 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
   users: User[] = [];
   counterParties: CounterParty[] = [];
 
-  searchFolderControl = new FormControl("");
-  filteredFolders: Observable<Folder[]>;
-
-  searchUserControl = new FormControl("");
-  filteredUsers: Observable<User[]>;
-
-  searchCounterpartyControl = new FormControl("");
-  filteredCounterparties: Observable<CounterParty[]>;
-
   equities: Map<string, Equity>;
-  noDataError = false
+  noDataError = false;
 
   constructor(
     private pnlEquityService: PnlEquityService,
@@ -84,10 +75,6 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
     this.fillSearchLists();
     this.criteria = new EquityPnlCriteria();
     this.equities = new Map<string, Equity>();
-    this.criteria.Folder = "Folder 1";
-    this.criteria.Currency = "MAD";
-    this.criteria.StartDate = moment("2020-01-01").toDate();
-    this.criteria.EndDate = moment("2020-04-30").toDate();
   }
 
   fillSearchLists() {
@@ -108,66 +95,23 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.folders = res;
-        this.filteredFolders = of(this.folders);
-        this.filteredFolders = this.searchFolderControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterFolder(value))
-        );
       });
     this._userService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.users = res;
-        this.filteredUsers = of(this.users);
-        this.filteredUsers = this.searchUserControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterUser(value))
-        );
       });
     this._counterPartyService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.counterParties = res;
-        this.filteredCounterparties = of(this.counterParties);
-        this.filteredCounterparties =
-          this.searchCounterpartyControl.valueChanges.pipe(
-            startWith(""),
-            map((value) => this._filterCounterparties(value))
-          );
       });
   }
 
-  private _filterFolder(value: string): Folder[] {
-    const filterValue = value.toLowerCase();
-    return this.folders.filter((x) =>
-      x.ShortName.toLowerCase().includes(filterValue)
-    );
-  }
-
-  private _filterUser(value: string): User[] {
-    const filterValue = value.toLowerCase();
-    return this.users.filter((x) => x.Name.toLowerCase().includes(filterValue));
-  }
-
-  private _filterCounterparties(value: string): CounterParty[] {
-    const filterValue = value.toLowerCase();
-    return this.counterParties.filter((x) =>
-      x.Name.toLowerCase().includes(filterValue)
-    );
-  }
-
-  resetFolders() {
-    this.searchFolderControl.patchValue("");
-  }
-
-  resetUsers() {
-    this.searchUserControl.patchValue("");
-  }
-
-  resetCounterparties() {
-    this.searchCounterpartyControl.patchValue("");
+  selectItem(value, key) {
+    this.criteria[key] = value;
   }
 
   /**
@@ -181,24 +125,24 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
     this.errors = null;
     this.pnlEquityService.GetEquityPnl(this.criteria).subscribe(
       (res) => {
-        const keys = Object.keys(res.PnlStates)
-        if(keys.length > 0 ){
+        const keys = Object.keys(res.PnlStates);
+        if (keys.length > 0) {
           // Getting Equity deals details
-        keys.map((key) => {
-          this.equityService.GetById(+key).subscribe(
-            (equity) => {
-              this.results.push({ pnl: res.PnlStates[key], equity });
-            },
-            (err) => {
-              this.results.push({ pnl: res.PnlStates[key], equity: null });
-            }
-          );
-        });
-        // getting isin details from RefData Api using isin
-        this.getEquityFromRefData(res.Position);
-        }else{
-          this.noDataError = true
-          this.isLoading = false
+          keys.map((key) => {
+            this.equityService.GetById(+key).subscribe(
+              (equity) => {
+                this.results.push({ pnl: res.PnlStates[key], equity });
+              },
+              (err) => {
+                this.results.push({ pnl: res.PnlStates[key], equity: null });
+              }
+            );
+          });
+          // getting isin details from RefData Api using isin
+          this.getEquityFromRefData(res.Position);
+        } else {
+          this.noDataError = true;
+          this.isLoading = false;
         }
       },
       (err) => {
@@ -210,7 +154,7 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
     );
   }
 
-  getEquityFromRefData( position ): void {
+  getEquityFromRefData(position): void {
     Object.keys(position).map((isin) => {
       const equityRefCriteria = new EquitySearchCriteria();
       equityRefCriteria.Equity.Isin = isin;
@@ -238,7 +182,6 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
             position: position[isin],
             isin,
           });
-
         },
         () => {
           this.expanded = false;
@@ -253,6 +196,9 @@ export class PnlEquityComponent extends TerminateComponent implements OnInit {
   }
 
   pnlSearchTotal(): number {
-    return this.results.reduce((partial_sum, item) => partial_sum + item.pnl.Pnl, 0);
+    return this.results.reduce(
+      (partial_sum, item) => partial_sum + item.pnl.Pnl,
+      0
+    );
   }
 }

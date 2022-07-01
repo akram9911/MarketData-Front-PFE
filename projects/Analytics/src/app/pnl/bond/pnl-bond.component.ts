@@ -44,15 +44,6 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
   results: any = [];
   positions: any = [];
 
-  searchFolderControl = new FormControl("");
-  filteredFolders: Observable<Folder[]>;
-
-  searchUserControl = new FormControl("");
-  filteredUsers: Observable<User[]>;
-
-  searchCounterpartyControl = new FormControl("");
-  filteredCounterparties: Observable<CounterParty[]>;
-
   currencies: Currency[] = [];
   dealtypes: DealType[] = [];
   dealstatus: DealStatus[] = [];
@@ -61,7 +52,7 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
   counterParties: CounterParty[] = [];
 
   bonds: Map<string, Bond>;
-  noDataError = false
+  noDataError = false;
 
   constructor(
     private bondPnlService: PnlBondService,
@@ -84,10 +75,6 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
   ngOnInit(): void {
     this.criteria = new BondPnlCriteria();
     this.bonds = new Map<string, Bond>();
-    this.criteria.Folder = "Folder 1";
-    this.criteria.Currency = "MAD";
-    this.criteria.StartDate = moment("2020-09-01").toDate();
-    this.criteria.EndDate = moment("2020-09-30").toDate();
     this.fillSearchLists();
     this.sss.NavToogle$.subscribe((res) => {
       this.refreshSeries();
@@ -112,34 +99,18 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.folders = res;
-        this.filteredFolders = of(this.folders);
-        this.filteredFolders = this.searchFolderControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterFolder(value))
-        );
       });
     this._userService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.users = res;
-        this.filteredUsers = of(this.users);
-        this.filteredUsers = this.searchUserControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterUser(value))
-        );
       });
     this._counterPartyService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.counterParties = res;
-        this.filteredCounterparties = of(this.counterParties);
-        this.filteredCounterparties =
-          this.searchCounterpartyControl.valueChanges.pipe(
-            startWith(""),
-            map((value) => this._filterCounterparties(value))
-          );
       });
   }
 
@@ -261,38 +232,9 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
     ];
   }
 
-  //#region Autocomplete form control methods
-  private _filterFolder(value: string): Folder[] {
-    const filterValue = value.toLowerCase();
-    return this.folders.filter((x) =>
-      x.ShortName.toLowerCase().includes(filterValue)
-    );
+  selectItem(value, key) {
+    this.criteria[key] = value;
   }
-
-  private _filterUser(value: string): User[] {
-    const filterValue = value.toLowerCase();
-    return this.users.filter((x) => x.Name.toLowerCase().includes(filterValue));
-  }
-
-  private _filterCounterparties(value: string): CounterParty[] {
-    const filterValue = value.toLowerCase();
-    return this.counterParties.filter((x) =>
-      x.Name.toLowerCase().includes(filterValue)
-    );
-  }
-
-  resetFolders() {
-    this.searchFolderControl.patchValue("");
-  }
-
-  resetUsers() {
-    this.searchUserControl.patchValue("");
-  }
-
-  resetCounterparties() {
-    this.searchCounterpartyControl.patchValue("");
-  }
-  //#endregion
 
   getBondPnl(): void {
     this.errors = null;
@@ -303,8 +245,8 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
 
     this.bondPnlService.GetBondPnl(this.criteria).subscribe(
       (res) => {
-        const keys = Object.keys(res.PnlStates)
-        if(keys.length > 0){
+        const keys = Object.keys(res.PnlStates);
+        if (keys.length > 0) {
           Object.keys(res.PnlStates).map((key) => {
             const Marketcharts = this.initCharts([
               "Market Pnl Explain",
@@ -317,7 +259,9 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
             Marketcharts[0].series = [
               {
                 name: "Market Pnl Explain",
-                data: extractMapDataToApexSeriesData(res.PnlStates[key].MarketPnlExplain),
+                data: extractMapDataToApexSeriesData(
+                  res.PnlStates[key].MarketPnlExplain
+                ),
                 color: "#333F48",
               },
             ];
@@ -333,14 +277,18 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
             Timecharts[0].series = [
               {
                 name: "Time Pnl Explain",
-                data: extractMapDataToApexSeriesData(res.PnlStates[key].TimePnlExplain),
+                data: extractMapDataToApexSeriesData(
+                  res.PnlStates[key].TimePnlExplain
+                ),
                 color: "#333F48",
               },
             ];
             Timecharts[1].series = [
               {
                 name: "Time Sensis at Pnl Date",
-                data: extractMapDataToApexSeriesData(res.PnlStates[key].TimeSensiAtPnlDate),
+                data: extractMapDataToApexSeriesData(
+                  res.PnlStates[key].TimeSensiAtPnlDate
+                ),
                 color: "#658D1B",
               },
             ];
@@ -365,11 +313,10 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
           });
           // Getting Bond positions
           this.getBondFromRefData(res.Position);
-        }else {
-          this.noDataError = true
-          this.isLoading = false
+        } else {
+          this.noDataError = true;
+          this.isLoading = false;
         }
-
       },
       (err) => {
         this.results = [];
@@ -427,8 +374,6 @@ export class PnlBondComponent extends TerminateComponent implements OnInit {
   getBond(isin): string {
     return this.bonds.get(isin)?.Name || isin;
   }
-
-
 
   refreshSeries(): void {
     // refresh all series in the results object [Charts property]

@@ -22,7 +22,7 @@ export class PnlReportingService extends ApiService<any> {
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically("cash");
+    super.loadApiUrlDynamically("reporting");
   }
 
   public GetDefaultView(): Observable<HttpResponse<PnlReportingResultNode[]>> {

@@ -17,7 +17,7 @@ export class FundingRateConfigService extends ApiService<FundingRateConfiguratio
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically("cash");
+    super.loadApiUrlDynamically("reporting");
   }
 
   public GetPagedList(

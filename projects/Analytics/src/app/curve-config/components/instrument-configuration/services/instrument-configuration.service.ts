@@ -16,7 +16,7 @@ export class InstrumentConfigurationService extends ApiService<InstrumentConfigu
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically("instrumentchoice");
+    super.loadApiUrlDynamically("curveChoices");
   }
 
   public GetById(id: number): Observable<InstrumentConfiguration> {

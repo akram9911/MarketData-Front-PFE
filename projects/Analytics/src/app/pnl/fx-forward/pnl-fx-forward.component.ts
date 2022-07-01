@@ -80,15 +80,10 @@ export class PnlFxForwardComponent
 
   ngOnInit(): void {
     this.criteria = new FxForwardPnlCriteria();
-    this.criteria.CurrencyOne = "EUR";
-    this.criteria.CurrencyTwo = "USD";
-    this.criteria.Folder = "Folder 1";
-    this.criteria.StartDate = moment("2019-02-10").toDate();
-    this.criteria.EndDate = moment("2019-04-10").toDate();
     this.initCharts();
     this.fillSearchLists();
 
-    this.sss.NavToogle$.subscribe(res => {
+    this.sss.NavToogle$.subscribe((res) => {
       this.refreshSeries();
     });
   }
@@ -316,21 +311,33 @@ export class PnlFxForwardComponent
     );
   }
 
+  selectItem(value, key) {
+    this.criteria[key] = value;
+  }
+
   generateChartsData(data: FxForwardPnlExplain): void {
-    this.Ccy1DiscountingMarketExplainChart.series = [{
-      name : "CCy1 Discounting Market Explain ",
-      data : extractMapDataToApexSeriesData(data.Ccy1DiscountingMarketExplain),
-      color : "#333f48"
-    }];
-    this.Ccy2DiscountingMarketExplainChart.series = [{
-      name : "CCy2 Discounting Market Explain ",
-      data : extractMapDataToApexSeriesData(data.Ccy2DiscountingMarketExplain),
-      color : "#658d1b"
-    }];
+    this.Ccy1DiscountingMarketExplainChart.series = [
+      {
+        name: "CCy1 Discounting Market Explain ",
+        data: extractMapDataToApexSeriesData(data.Ccy1DiscountingMarketExplain),
+        color: "#333f48",
+      },
+    ];
+    this.Ccy2DiscountingMarketExplainChart.series = [
+      {
+        name: "CCy2 Discounting Market Explain ",
+        data: extractMapDataToApexSeriesData(data.Ccy2DiscountingMarketExplain),
+        color: "#658d1b",
+      },
+    ];
   }
 
   refreshSeries(): void {
-    this.Ccy1DiscountingMarketExplainChart.series  = [...this.Ccy1DiscountingMarketExplainChart.series];
-    this.Ccy2DiscountingMarketExplainChart.series  = [...this.Ccy2DiscountingMarketExplainChart.series];
+    this.Ccy1DiscountingMarketExplainChart.series = [
+      ...this.Ccy1DiscountingMarketExplainChart.series,
+    ];
+    this.Ccy2DiscountingMarketExplainChart.series = [
+      ...this.Ccy2DiscountingMarketExplainChart.series,
+    ];
   }
 }

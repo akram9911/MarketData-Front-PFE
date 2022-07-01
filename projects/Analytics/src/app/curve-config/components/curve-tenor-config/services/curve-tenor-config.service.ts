@@ -17,7 +17,7 @@ export class CurveTenorConfigService extends ApiService<CurveTenorConfig> {
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically("instrumentchoice");
+    super.loadApiUrlDynamically("curveChoices");
   }
 
   public GetById(id: number): Observable<CurveTenorConfig> {

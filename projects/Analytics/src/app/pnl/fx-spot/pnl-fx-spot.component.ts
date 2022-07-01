@@ -43,15 +43,6 @@ export class PnlFxSpotComponent extends TerminateComponent implements OnInit {
   users: User[] = [];
   counterparties: CounterParty[] = [];
 
-  searchFolderControl = new FormControl("");
-  filteredFolders: Observable<Folder[]>;
-
-  searchUserControl = new FormControl("");
-  filteredUsers: Observable<User[]>;
-
-  searchCounterpartyControl = new FormControl("");
-  filteredCounterparties: Observable<CounterParty[]>;
-
   constructor(
     private pnlService: PnlFxSpotService,
     private fxSpotService: FxSpotService,
@@ -70,9 +61,6 @@ export class PnlFxSpotComponent extends TerminateComponent implements OnInit {
 
   ngOnInit(): void {
     this.criteria = new FxSpotPnlCriteria();
-    this.criteria.Folder = "Folder 1";
-    this.criteria.StartDate = moment("2019-02-10").toDate();
-    this.criteria.EndDate = moment("2019-04-10").toDate();
     this.fillSearchLists();
   }
 
@@ -90,63 +78,23 @@ export class PnlFxSpotComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.folders = res;
-        this.filteredFolders = of(this.folders);
-        this.filteredFolders = this.searchFolderControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterFolder(value))
-        );
       });
     this.userService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.users = res;
-        this.filteredUsers = of(this.users);
-        this.filteredUsers = this.searchUserControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterUser(value))
-        );
       });
     this.counterpartyService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.counterparties = res;
-        this.filteredCounterparties = of(this.counterparties);
-        this.filteredCounterparties =
-          this.searchCounterpartyControl.valueChanges.pipe(
-            startWith(""),
-            map((value) => this._filterCounterparties(value))
-          );
       });
   }
 
-  private _filterFolder(value: string): Folder[] {
-    const filterValue = value.toLowerCase();
-    return this.folders.filter((x) =>
-      x.ShortName.toLowerCase().includes(filterValue)
-    );
-  }
-  private _filterUser(value: string): User[] {
-    const filterValue = value.toLowerCase();
-    return this.users.filter((x) => x.Name.toLowerCase().includes(filterValue));
-  }
-  private _filterCounterparties(value: string): CounterParty[] {
-    const filterValue = value.toLowerCase();
-    return this.counterparties.filter((x) =>
-      x.Name.toLowerCase().includes(filterValue)
-    );
-  }
-  resetFolders() {
-    this.searchFolderControl.patchValue("");
-  }
-
-  resetUsers() {
-    this.searchUserControl.patchValue("");
-  }
-
-  resetCounterparties() {
-    this.searchCounterpartyControl.patchValue("");
+  selectItem(value, key) {
+    this.criteria[key] = value;
   }
 
   getPnlFxSpot(): void {

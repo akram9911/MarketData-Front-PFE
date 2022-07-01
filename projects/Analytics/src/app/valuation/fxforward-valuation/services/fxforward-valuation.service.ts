@@ -16,7 +16,7 @@ export class FxForwardValuationService extends ApiService<FxForwardValuation> {
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically("cash");
+    super.loadApiUrlDynamically("reporting");
   }
 
   public Count(): Observable<number> {

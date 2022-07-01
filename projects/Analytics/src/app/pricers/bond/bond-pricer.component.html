@@ -28,7 +28,7 @@
       <br />
       <div class="row" *ngIf="!ytm">
         <div class="col-5">
-          <mat-form-field>
+          <mat-form-field appearance="outline">
             <mat-select placeholder="ISIN" [(ngModel)]="criteria.isin">
               <mat-option *ngFor="let bond of bonds" [value]="bond.Isin">{{
                 bond.Name + ' - ' + bond.Isin

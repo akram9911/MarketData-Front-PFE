@@ -24,7 +24,7 @@
       <br />
 
       <div class="row">
-        <mat-form-field class="col-4">
+        <mat-form-field class="col-8" appearance="outline">
           <input
             matInput
             placeholder="ISIN"
@@ -34,7 +34,7 @@
           />
           <mat-icon matSuffix>search</mat-icon>
         </mat-form-field>
-        <mat-form-field class="col-4">
+        <mat-form-field class="col-4" appearance="outline">
           <mat-select placeholder="Currency" [(ngModel)]="criteria.Currency">
             <mat-option value="" selected>None</mat-option>
 
@@ -43,7 +43,9 @@
             }}</mat-option>
           </mat-select>
         </mat-form-field>
-        <mat-form-field class="col-4">
+      </div>
+      <div class="row">
+        <mat-form-field class="col" appearance="outline">
           <mat-select placeholder="Deal Type" [(ngModel)]="criteria.DealType">
             <mat-option [value]="null" selected>None</mat-option>
 
@@ -52,9 +54,7 @@
             }}</mat-option>
           </mat-select>
         </mat-form-field>
-      </div>
-      <div class="row">
-        <mat-form-field class="col-4">
+        <mat-form-field class="col" appearance="outline">
           <mat-select
             placeholder="Deal Status"
             [(ngModel)]="criteria.DealStatus"
@@ -66,174 +66,97 @@
             }}</mat-option>
           </mat-select>
         </mat-form-field>
-        <mat-form-field class="col-4">
-          <input
-            type="text"
-            name="Folder"
-            placeholder="Folder"
-            aria-label="Number"
-            matInput
-            [formControl]="searchFolderControl"
-            [matAutocomplete]="autoFolder"
-            [(ngModel)]="criteria.Folder"
-          />
-          <mat-autocomplete #autoFolder="matAutocomplete">
-            <mat-option
-              *ngFor="let c of filteredFolders | async"
-              [value]="c.ShortName"
-              >{{ c.ShortName }}</mat-option
-            >
-          </mat-autocomplete>
-          <mat-icon matSuffix (click)="resetFolders()">clear</mat-icon>
-        </mat-form-field>
-        <mat-form-field class="col-4">
-          <input
-            type="text"
-            name="User"
-            placeholder="User"
-            aria-label="Number"
-            matInput
-            [formControl]="searchUserControl"
-            [matAutocomplete]="autoUser"
-            [(ngModel)]="criteria.User"
-          />
-          <mat-autocomplete #autoUser="matAutocomplete">
-            <mat-option
-              *ngFor="let c of filteredUsers | async"
-              [value]="c.Name"
-              >{{ c.Name }}</mat-option
-            >
-          </mat-autocomplete>
-          <mat-icon matSuffix (click)="resetUsers()">clear</mat-icon>
-        </mat-form-field>
+        <psw-autocomplete
+          class="col"
+          label="Folders"
+          [items]="folders"
+          (selected)="selectItem($event, 'Folder')"
+          appearance="outline"
+          valueProp="ShortName"
+          displayProp="ShortName"
+        ></psw-autocomplete>
+        <psw-autocomplete
+          class="col"
+          label="Users"
+          [items]="users"
+          (selected)="selectItem($event, 'User')"
+          appearance="outline"
+          valueProp="ShortName"
+          displayProp="ShortName"
+        ></psw-autocomplete>
+        <psw-autocomplete
+          class="col"
+          label="Counterparties"
+          [items]="counterParties"
+          (selected)="selectItem($event, 'Cpty')"
+          appearance="outline"
+          valueProp="ShortName"
+          displayProp="ShortName"
+        ></psw-autocomplete>
       </div>
       <div class="row">
-        <mat-form-field class="col-4">
-          <input
-            type="text"
-            name="Counterparty"
-            placeholder="Counterparty"
-            aria-label="Number"
-            matInput
-            [formControl]="searchCounterpartyControl"
-            [matAutocomplete]="autoCounterParty"
-            [(ngModel)]="criteria.Cpty"
-          />
-          <mat-autocomplete #autoCounterParty="matAutocomplete">
-            <mat-option
-              *ngFor="let c of filteredCounterparties | async"
-              [value]="c.ShortName"
-              >{{ c.Name }}</mat-option
-            >
-          </mat-autocomplete>
-          <mat-icon matSuffix (click)="resetCounterparties()">clear</mat-icon>
-        </mat-form-field>
-        <mat-form-field class="col-4">
-          <input
-            matInput
-            [matDatepicker]="TradeDateStart"
-            (focus)="TradeDateStart.open()"
-            placeholder="Trade Date Start"
-            name="TradeDateStart"
-            [(ngModel)]="criteria.TradeDateStart"
-          />
+        <mat-form-field appearance="outline" class="col">
+          <mat-label>Trade Date</mat-label>
+          <mat-date-range-input [rangePicker]="TradeDatePicker">
+            <input
+              matStartDate
+              placeholder="Start date"
+              [(ngModel)]="criteria.TradeDateStart"
+            />
+            <input
+              matEndDate
+              placeholder="End date"
+              [(ngModel)]="criteria.TradeDateEnd"
+            />
+          </mat-date-range-input>
           <mat-datepicker-toggle
             matSuffix
-            [for]="TradeDateStart"
+            [for]="TradeDatePicker"
           ></mat-datepicker-toggle>
-          <mat-datepicker #TradeDateStart></mat-datepicker>
+          <mat-date-range-picker #TradeDatePicker></mat-date-range-picker>
         </mat-form-field>
-        <mat-form-field class="col-4">
-          <input
-            matInput
-            [matDatepicker]="TradeDateFin"
-            (focus)="TradeDateFin.open()"
-            placeholder="Trade Date End"
-            name="TradeDateFin"
-            [min]="criteria.TradeDateStart"
-            [(ngModel)]="criteria.TradeDateEnd"
-          />
+        <mat-form-field appearance="outline" class="col">
+          <mat-label>Value Date</mat-label>
+          <mat-date-range-input [rangePicker]="ValueDatePicker">
+            <input
+              matStartDate
+              placeholder="Start date"
+              [(ngModel)]="criteria.ValueDateStart"
+            />
+            <input
+              matEndDate
+              placeholder="End date"
+              [(ngModel)]="criteria.ValueDateEnd"
+            />
+          </mat-date-range-input>
           <mat-datepicker-toggle
             matSuffix
-            [for]="TradeDateFin"
+            [for]="ValueDatePicker"
           ></mat-datepicker-toggle>
-          <mat-datepicker
-            #TradeDateFin
-            [startAt]="criteria.TradeDateStart"
-          ></mat-datepicker>
-        </mat-form-field>
-      </div>
-      <div class="row">
-        <mat-form-field class="col-4">
-          <input
-            matInput
-            [matDatepicker]="ValueDateStart"
-            (focus)="ValueDateStart.open()"
-            placeholder="Value Date Start"
-            name="ValueDateStart"
-            [(ngModel)]="criteria.ValueDateStart"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="ValueDateStart"
-          ></mat-datepicker-toggle>
-          <mat-datepicker #ValueDateStart></mat-datepicker>
-        </mat-form-field>
-        <mat-form-field class="col-4">
-          <input
-            matInput
-            [matDatepicker]="ValueDateFin"
-            (focus)="ValueDateFin.open()"
-            placeholder="Value Date End"
-            name="ValueDateFin"
-            [min]="criteria.ValueDateStart"
-            [(ngModel)]="criteria.ValueDateEnd"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="ValueDateFin"
-          ></mat-datepicker-toggle>
-          <mat-datepicker
-            #ValueDateFin
-            [startAt]="criteria.ValueDateStart"
-          ></mat-datepicker>
+          <mat-date-range-picker #ValueDatePicker></mat-date-range-picker>
         </mat-form-field>
       </div>
       <hr />
       <div class="row">
-        <mat-form-field class="col-6">
-          <input
-            matInput
-            [matDatepicker]="StartDate"
-            (focus)="StartDate.open()"
-            placeholder="PNL Start Date Interval"
-            name="StartDate"
-            [(ngModel)]="criteria.StartDate"
-          />
+        <mat-form-field appearance="outline" class="col">
+          <mat-label>PnL Date</mat-label>
+          <mat-date-range-input [rangePicker]="PnLDatePicker">
+            <input
+              matStartDate
+              placeholder="Start date"
+              [(ngModel)]="criteria.StartDate"
+            />
+            <input
+              matEndDate
+              placeholder="End date"
+              [(ngModel)]="criteria.EndDate"
+            />
+          </mat-date-range-input>
           <mat-datepicker-toggle
             matSuffix
-            [for]="StartDate"
+            [for]="PnLDatePicker"
           ></mat-datepicker-toggle>
-          <mat-datepicker #StartDate></mat-datepicker>
-        </mat-form-field>
-        <mat-form-field class="col-6">
-          <input
-            matInput
-            [matDatepicker]="EndDate"
-            (focus)="EndDate.open()"
-            placeholder="PNL End Date Interval"
-            name="EndDate"
-            [min]="criteria.StartDate"
-            [(ngModel)]="criteria.EndDate"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="EndDate"
-          ></mat-datepicker-toggle>
-          <mat-datepicker
-            #EndDate
-            [startAt]="criteria.StartDate"
-          ></mat-datepicker>
+          <mat-date-range-picker #PnLDatePicker></mat-date-range-picker>
         </mat-form-field>
       </div>
       <div class="row">
@@ -251,8 +174,12 @@
     </mat-expansion-panel>
   </mat-accordion>
 
-  <div class="mat-elevation-z8 table-area" >
-    <div class="container-fluid" style="padding: 10px" *ngIf="results.length > 0 || errors">
+  <div class="mat-elevation-z8 table-area">
+    <div
+      class="container-fluid"
+      style="padding: 10px"
+      *ngIf="results.length > 0 || errors"
+    >
       <div class="alert alert-danger" *ngIf="errors">
         <mat-icon class="bi flex-shrink-0 me-2" style="vertical-align: bottom"
           >report_problem</mat-icon
@@ -264,12 +191,12 @@
       <div class="row" style="margin: 20px; padding-top: 20px">
         <div class="col" *ngFor="let pos of positions">
           <mat-card style="margin: 5px">
-              <span class="kpi-title" *ngIf="pos.bond != null">
-                {{ pos?.bond.Name || pos.isin }}
-              </span>
-              <span class="badge" *ngIf="pos.bond == null">
-                {{ pos?.isin }}
-              </span>
+            <span class="kpi-title" *ngIf="pos.bond != null">
+              {{ pos?.bond.Name || pos.isin }}
+            </span>
+            <span class="badge" *ngIf="pos.bond == null">
+              {{ pos?.isin }}
+            </span>
             <span class="kpi-content">
               <span style="font-size: 32px; line-height: 37px">{{
                 pos.position | number: ".5-5":"fr"
@@ -284,10 +211,10 @@
             <mat-expansion-panel *ngFor="let pnlbond of results">
               <mat-expansion-panel-header style="padding: 30px !important">
                 <div class="row" style="width: 100%">
-                  <div class="col ">
+                  <div class="col">
                     <b> {{ getBond(pnlbond?.bond.BondISIN) }}</b>
                   </div>
-                  <div class="col ">
+                  <div class="col">
                     <!-- [KPlusID : {{ pnlbond?.bond.BondDealKPLUSID }}] -->
                     &nbsp;
                   </div>
@@ -365,20 +292,6 @@
                                 >
                               </span>
                             </div>
-                            <!--  <div class="col">
-                        <span class="kpi-title">
-                          Cash from Nominal Exchange
-                          <mat-icon class="kpi-info-icon"
-                            >info_outline</mat-icon
-                          ></span
-                        >
-                        <span class="kpi-content">
-                          <span style="font-size: 25px; line-height: 37px">{{
-                            pnlbond.pnl.CashFromNominalExchange || 0
-                              | number: "4.5-5":"fr"
-                          }}</span>
-                        </span>
-                      </div> -->
                             <div class="col right-border">
                               <span class="kpi-title"> Cash </span>
                               <span class="kpi-content">
@@ -592,21 +505,6 @@
                 </mat-tab>
               </mat-tab-group>
             </mat-expansion-panel>
-            <!--      <mat-expansion-panel
-              hideToggle
-              *ngIf="results.length > 0"
-              [disabled]="true"
-              class="pnl-sum-expansion"
-            >
-              <mat-expansion-panel-header style="color: white !important">
-                <mat-panel-description>
-                  <span
-                    >Total PnL :
-                    {{ pnlSearchTotal() | number: "4.5-5":"fr" }}</span
-                  >
-                </mat-panel-description>
-              </mat-expansion-panel-header>
-            </mat-expansion-panel> -->
           </mat-accordion>
         </div>
       </div>

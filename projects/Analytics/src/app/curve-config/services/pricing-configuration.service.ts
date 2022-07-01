@@ -18,7 +18,7 @@ export class PricingConfigurationService extends ApiService<Configuration> {
     protected datePipe: DatePipe
   ) {
     super(http, datePipe, env);
-    super.loadApiUrlDynamically("instrumentchoice");
+    super.loadApiUrlDynamically("curveChoices");
   }
 
   public GetPagedList(

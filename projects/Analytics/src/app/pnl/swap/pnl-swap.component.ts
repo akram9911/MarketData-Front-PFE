@@ -38,7 +38,6 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
 
   displayedColumns: string[] = ["StartDate", "MaturityDate"];
 
-
   criteria: SwapPnlCriteria;
   results: any = [];
 
@@ -46,15 +45,6 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
   folders: Folder[] = [];
   users: User[] = [];
   counterParties: CounterParty[] = [];
-
-  searchFolderControl = new FormControl("");
-  filteredFolders: Observable<Folder[]>;
-
-  searchUserControl = new FormControl("");
-  filteredUsers: Observable<User[]>;
-
-  searchCounterpartyControl = new FormControl("");
-  filteredCounterparties: Observable<CounterParty[]>;
 
   constructor(
     private sss: SidebarStateService,
@@ -75,9 +65,6 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
 
   ngOnInit(): void {
     this.criteria = new SwapPnlCriteria();
-    this.criteria.Folder = "Folder 1";
-    this.criteria.StartDate = moment("2020-09-01").toDate();
-    this.criteria.EndDate = moment("2020-09-30").toDate();
     this.fillSearchLists();
   }
 
@@ -138,68 +125,19 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.folders = res;
-        this.filteredFolders = of(this.folders);
-        this.filteredFolders = this.searchFolderControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterFolder(value))
-        );
       });
     this._userService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.users = res;
-        this.filteredUsers = of(this.users);
-        this.filteredUsers = this.searchUserControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterUser(value))
-        );
       });
     this._counterPartyService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.counterParties = res;
-        this.filteredCounterparties = of(this.counterParties);
-        this.filteredCounterparties =
-          this.searchCounterpartyControl.valueChanges.pipe(
-            startWith(""),
-            map((value) => this._filterCounterparties(value))
-          );
       });
-  }
-
-  // AutoComplete Related methods
-
-  private _filterFolder(value: string): Folder[] {
-    const filterValue = value.toLowerCase();
-    return this.folders.filter((x) =>
-      x.ShortName.toLowerCase().includes(filterValue)
-    );
-  }
-
-  private _filterUser(value: string): User[] {
-    const filterValue = value.toLowerCase();
-    return this.users.filter((x) => x.Name.toLowerCase().includes(filterValue));
-  }
-
-  private _filterCounterparties(value: string): CounterParty[] {
-    const filterValue = value.toLowerCase();
-    return this.counterParties.filter((x) =>
-      x.Name.toLowerCase().includes(filterValue)
-    );
-  }
-
-  resetFolders() {
-    this.searchFolderControl.patchValue("");
-  }
-
-  resetUsers() {
-    this.searchUserControl.patchValue("");
-  }
-
-  resetCounterparties() {
-    this.searchCounterpartyControl.patchValue("");
   }
 
   getPnlSwap(): void {
@@ -227,19 +165,23 @@ export class PnlSwapComponent extends TerminateComponent implements OnInit {
     );
   }
 
-
-  pnlSearchTotal(): number {
-    return this.results.reduce((partial_sum, item) => partial_sum + item.pnl.Pnl, 0);
+  selectItem(value, key) {
+    this.criteria[key] = value;
   }
 
+  pnlSearchTotal(): number {
+    return this.results.reduce(
+      (partial_sum, item) => partial_sum + item.pnl.Pnl,
+      0
+    );
+  }
 
-  OpenPnlExplain(pnl): void{
+  OpenPnlExplain(pnl): void {
     this.dialog.open(PnlExplainComponent, {
-      data : pnl,
-      width : "70%",
+      data: pnl,
+      width: "70%",
       height: "90%",
-      maxHeight: '100vh',
-
+      maxHeight: "100vh",
     });
   }
 }
