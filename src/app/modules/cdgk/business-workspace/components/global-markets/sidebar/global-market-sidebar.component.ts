@@ -8,6 +8,8 @@ import { BasicTypes } from "projects/Deals/src/app/basic/services/basic-factory.
     <app-psw-sidebar
       [dataSource]="TREE_DATA"
       title="Global Markets"
+      tag='NEW'
+      tagLevel='warning'
     ></app-psw-sidebar>
   `,
 })

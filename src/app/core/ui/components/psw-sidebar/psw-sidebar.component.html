@@ -2,7 +2,10 @@
   <button mat-button (click)="navigateHome()" class="back-button">
     <mat-icon>arrow_back</mat-icon>
   </button>
-  <button mat-button disabled class="back-title">{{ title }}</button>
+  <button mat-button disabled class="back-title">{{ title }}</button
+  ><span *ngIf="tag" class="float-right badge badge-{{ tagLevel }}">{{
+    tag
+  }}</span>
 </div>
 
 <mat-tree [dataSource]="treeData" [treeControl]="treeControl" class="nav-tree">
@@ -29,7 +32,7 @@
     <span
       *ngIf="node.node.tag !== ''"
       class="float-right badge badge-{{ node.node.tagLevel }}"
-      style="margin-left: 10px;"
+      style="margin-left: 10px"
       >{{ node.node.tag }}</span
     >
   </mat-tree-node>
@@ -49,7 +52,11 @@
     class="nav-node"
     [class]="'level-' + node.level"
   >
-    <div matTreeNodeToggle [attr.aria-label]="'Toggle ' + node.name" style="display: flex; align-items: center;">
+    <div
+      matTreeNodeToggle
+      [attr.aria-label]="'Toggle ' + node.name"
+      style="display: flex; align-items: center"
+    >
       <button mat-icon-button>
         <mat-icon class="mat-icon-rtl-mirror">
           {{ treeControl.isExpanded(node) ? "expand_more" : "chevron_right" }}
@@ -61,7 +68,7 @@
       <span
         *ngIf="node.node.tag !== ''"
         class="float-right badge badge-{{ node.node.tagLevel }}"
-        style="margin-left: 10px;"
+        style="margin-left: 10px"
         >{{ node.node.tag }}</span
       >
     </div>

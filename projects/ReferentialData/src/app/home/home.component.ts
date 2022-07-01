@@ -100,31 +100,16 @@ export class HomeComponent extends TerminateComponent implements OnInit {
           this.isLoadingResults = false;
         }
       );
-
-    // this.generalInfoService
-    //   .GetTopContributors(
-    //     new ContributorDto({
-    //       Instrument: ["CorporateAction"],
-    //       Operation: ["INSERT"],
-    //       startDate: "20200818T000000",
-    //       endDate: "20200819T000000",
-    //       NumberOfOutputUsers: 5,
-    //     })
-    //   )
-    //   .pipe(takeUntil(this._destroyed$))
-    //   .subscribe((res) => {
-    //     console.log(res);
-    //   });
   }
 
   initCounts() {
     this.isLoadingResults = true;
-    this._generalInfoService.GetMajorStats()
+    this._generalInfoService
+      .GetMajorStats()
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
           this.majorStats = res;
-          console.log(this.majorStats)
         },
         (err) => {
           this.error = err;

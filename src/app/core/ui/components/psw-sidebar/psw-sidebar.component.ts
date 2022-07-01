@@ -17,6 +17,8 @@ export class PswSidebarComponent implements OnInit  {
   @Input() title = "";
   @Input() backButton = true;
   @Input() fa = false;
+  @Input() tag = null
+  @Input() tagLevel = null
 
   currentUrl
 

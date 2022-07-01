@@ -38,7 +38,8 @@
     <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
       <br />
       <div class="row">
-        <mat-form-field class="col">
+        <mat-form-field class="col" appearance="outline">
+          <mat-label>Currency Combination</mat-label>
           <mat-select [(ngModel)]="currencyCombo" name="currencyCombo">
             <mat-option *ngFor="let combo of COMBOS" [value]="combo">
               <div
@@ -59,56 +60,25 @@
             </mat-option>
           </mat-select>
         </mat-form-field>
-        <mat-form-field class="col-6" *ngIf="!advancedSearch">
-          <input
-            matInput
-            [matDatepicker]="TradeDate"
-            (focus)="TradeDate.open()"
-            placeholder="Trade Date"
-            name="TradeDate"
-            (dateChange)="updateDates($event)"
-          />
+        <mat-form-field appearance="outline" class="col">
+          <mat-label>Trade Date</mat-label>
+          <mat-date-range-input [rangePicker]="TradeDatePicker">
+            <input
+              matStartDate
+              placeholder="Start date"
+              [(ngModel)]="searchCriteria.tradeDateStart"
+            />
+            <input
+              matEndDate
+              placeholder="End date"
+              [(ngModel)]="searchCriteria.tradeDateEnd"
+            />
+          </mat-date-range-input>
           <mat-datepicker-toggle
             matSuffix
-            [for]="TradeDate"
+            [for]="TradeDatePicker"
           ></mat-datepicker-toggle>
-          <mat-datepicker #TradeDate></mat-datepicker>
-        </mat-form-field>
-      </div>
-      <div class="row" *ngIf="advancedSearch">
-        <mat-form-field class="col-6">
-          <input
-            matInput
-            [matDatepicker]="StartTradeDate"
-            (focus)="StartTradeDate.open()"
-            placeholder="Start Trade Date"
-            name="StartTradeDate"
-            [(ngModel)]="searchCriteria.TradeDateStart"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="StartTradeDate"
-          ></mat-datepicker-toggle>
-          <mat-datepicker #StartTradeDate></mat-datepicker>
-        </mat-form-field>
-        <mat-form-field class="col-6">
-          <input
-            matInput
-            [matDatepicker]="EndTradeDate"
-            (focus)="EndTradeDate.open()"
-            placeholder="End Trade Date"
-            name="EndTradeDate"
-            [min]="searchCriteria.TradeDateStart"
-            [(ngModel)]="searchCriteria.TradeDateEnd"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="EndTradeDate"
-          ></mat-datepicker-toggle>
-          <mat-datepicker
-            #EndTradeDate
-            [startAt]="searchCriteria.TradeDateStart"
-          ></mat-datepicker>
+          <mat-date-range-picker #TradeDatePicker></mat-date-range-picker>
         </mat-form-field>
       </div>
 
@@ -121,14 +91,6 @@
             (click)="applySearchCriteria()"
           >
             <mat-icon>search</mat-icon> Search
-          </button>
-
-          <button
-            mat-flat-button
-            class="float-right"
-            (click)="advancedSearch = !advancedSearch"
-          >
-            <mat-icon>add</mat-icon> Advanced
           </button>
         </div>
       </div>

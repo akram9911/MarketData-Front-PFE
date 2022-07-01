@@ -24,7 +24,6 @@ export class CurveService extends ApiService<any> {
   }
 
   public Search(criteria): Observable<HttpResponse<Curve[]>> {
-    console.log(criteria);
     return super.getPagedList(
       `/Curve/Search?currency=${
         criteria.currency
