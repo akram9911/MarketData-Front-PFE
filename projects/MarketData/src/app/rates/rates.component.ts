@@ -111,7 +111,9 @@ export class RatesComponent extends PswCRUDComponent {
   initSearchForm(): void {
     this.searchForm = this.fb.group({
       ChainRic: [],
-      InstrumentTemplate: [this.selectedCurve === this.CURVES.Fixing ? "EndOfDay" :"IntraDay"],
+      InstrumentTemplate: [
+        this.selectedCurve === this.CURVES.Fixing ? "EndOfDay" : "IntraDay",
+      ],
       DssSnapTime: [],
       TradeDate: [],
       SnapTime: [],
@@ -373,91 +375,99 @@ export class RatesComponent extends PswCRUDComponent {
    * generate series for Apex Charts
    */
   generateChartData(): void {
-    this.isLoadingResults = true;
-    this.criteria.pageSize = 99999;
-    if (this.selectedCurve == InternalCurveType.Fixing) {
-      this._rateService.GetFixingsCurves(this.criteria).subscribe(
-        (response) => {
-          const rateData = response.body.map((x) => {
-            return {
-              x: new Date(x.MaturityDate),
-              y:
-                this.selectedCurve == InternalCurveType.MoroccanBondCurve
-                  ? x.Rate
-                  : this.criteria.InstrumentTemplate == "IntraDay"
-                  ? x.PrimaryActivity
-                  : x.Yield,
-            };
-          });
+    console.log(this.criteria);
+    if (
+      this.criteria.InstrumentTemplate !== null ||
+      this.criteria.TradeDate !== null ||
+      this.criteria.TradeDateStart !== null ||
+      this.criteria.CreatedOn
+    ) {
+      this.isLoadingResults = true;
+      this.criteria.pageSize = 99999;
+      if (this.selectedCurve == InternalCurveType.Fixing) {
+        this._rateService.GetFixingsCurves(this.criteria).subscribe(
+          (response) => {
+            const rateData = response.body.map((x) => {
+              return {
+                x: new Date(x.MaturityDate),
+                y:
+                  this.selectedCurve == InternalCurveType.MoroccanBondCurve
+                    ? x.Rate
+                    : this.criteria.InstrumentTemplate == "IntraDay"
+                    ? x.PrimaryActivity
+                    : x.Yield,
+              };
+            });
 
-          this.chartOptions.series = [
-            {
-              name: this.searchRicControl.value.Description + " Rate",
-              data: rateData,
-              type: "line",
-              color: "#008FFB",
-            },
-          ];
+            this.chartOptions.series = [
+              {
+                name: this.searchRicControl.value.Description + " Rate",
+                data: rateData,
+                type: "line",
+                color: "#008FFB",
+              },
+            ];
 
-          this.isLoadingResults = false;
-        },
-        (err) => {
-          this.isLoadingResults = false;
-        }
-      );
-    } else if (this.selectedCurve === InternalCurveType.MoroccanBondCurve) {
-      this._rateService.GetTransactionCurves(this.criteria).subscribe(
-        (response) => {
-          const rateData = response.body.map((x) => {
-            return {
-              x: new Date(x.MaturityDate),
-              y: x.Rate,
-            };
-          });
+            this.isLoadingResults = false;
+          },
+          (err) => {
+            this.isLoadingResults = false;
+          }
+        );
+      } else if (this.selectedCurve === InternalCurveType.MoroccanBondCurve) {
+        this._rateService.GetTransactionCurves(this.criteria).subscribe(
+          (response) => {
+            const rateData = response.body.map((x) => {
+              return {
+                x: new Date(x.MaturityDate),
+                y: x.Rate,
+              };
+            });
 
-          this.chartOptions.series = [
-            {
-              name: this.searchRicControl.value.Description + " Rate",
-              data: rateData,
-              type: "line",
-              color: "#008FFB",
-            },
-          ];
+            this.chartOptions.series = [
+              {
+                name: this.searchRicControl.value.Description + " Rate",
+                data: rateData,
+                type: "line",
+                color: "#008FFB",
+              },
+            ];
 
-          this.isLoadingResults = false;
-        },
-        (err) => {
-          this.isLoadingResults = false;
-        }
-      );
-    } else {
-      this._rateService.GetOtherCurves(this.criteria).subscribe(
-        (response: HttpResponse<any>) => {
-          const rateData = response.body.map((x) => {
-            return {
-              x: new Date(x.MaturityDate),
-              y:
-                this.selectedCurve == InternalCurveType.MoroccanBondCurve
-                  ? x.Rate
-                  : this.criteria.InstrumentTemplate == "IntraDay"
-                  ? x.PrimaryActivity
-                  : x.Yield,
-            };
-          });
+            this.isLoadingResults = false;
+          },
+          (err) => {
+            this.isLoadingResults = false;
+          }
+        );
+      } else {
+        this._rateService.GetOtherCurves(this.criteria).subscribe(
+          (response: HttpResponse<any>) => {
+            const rateData = response.body.map((x) => {
+              return {
+                x: new Date(x.MaturityDate),
+                y:
+                  this.selectedCurve == InternalCurveType.MoroccanBondCurve
+                    ? x.Rate
+                    : this.criteria.InstrumentTemplate == "IntraDay"
+                    ? x.PrimaryActivity
+                    : x.Yield,
+              };
+            });
 
-          this.chartOptions.series = [
-            {
-              name: this.searchRicControl.value.Description + " Rate",
-              data: rateData,
-              type: "line",
-              color: "#008FFB",
-            },
-          ];
-        },
-        (err) => {
-          this.isLoadingResults = false;
-        }
-      );
+            this.chartOptions.series = [
+              {
+                name: this.searchRicControl.value.Description + " Rate",
+                data: rateData,
+                type: "line",
+                color: "#008FFB",
+              },
+            ];
+          },
+          (err) => {
+            this.isLoadingResults = false;
+          }
+        );
+      }
     }
   }
 
@@ -469,14 +479,14 @@ export class RatesComponent extends PswCRUDComponent {
     this.criteria.toggleCriteria(!this.snapInterval);
     const fieldsList =
       this.selectedCurve === InternalCurveType.MoroccanBondCurve
-        ? [{Label : "TransactionCurve" }]
+        ? [{ Label: "TransactionCurve" }]
         : this.criteria.InstrumentTemplate == "IntraDay"
-        ? [{Label : "IntraDay", SubModel : "Fixing"  }]
-        : [{Label :  "EndOfDay", SubModel : "Fixing" }]
+        ? [{ Label: "IntraDay", SubModel: "Fixing" }]
+        : [{ Label: "EndOfDay", SubModel: "Fixing" }];
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
         Title: `Export ${InternalCurveTypeMap.get(this.selectedCurve)}`,
-        project : CONSTS.MARKET_PROJECT_NAME,
+        project: CONSTS.MARKET_PROJECT_NAME,
         FieldGroups: [
           {
             Label: this.criteria.InstrumentTemplate,
@@ -582,21 +592,17 @@ export class RatesComponent extends PswCRUDComponent {
   TradeDateStart: MatDatepicker<Moment>;
   @ViewChild(MatDatepicker)
   TradeDateEnd: MatDatepicker<Moment>;
-  
-  
-   resetDatePicker(swap : boolean) {
-    if(!swap)
-    {
-    this.TradeDateStart.select(undefined);
-    this.TradeDateEnd.select(undefined);
-  }
-    else
-    {
+
+  resetDatePicker(swap: boolean) {
+    if (!swap) {
+      this.TradeDateStart.select(undefined);
+      this.TradeDateEnd.select(undefined);
+    } else {
       this.TD.select(undefined);
     }
   }
   onChkSwapFilterChange(ob: MatCheckboxChange) {
     this.snapInterval = !this.snapInterval;
     this.resetDatePicker(ob.checked);
- }
+  }
 }

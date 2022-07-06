@@ -30,7 +30,8 @@ export const CONSTS = {
   PLATFORMDOCS_PROJECT_NAME : "platformdocs",
   QUANTHUB_PROJECT_NAME : "quanthub",
   DEALCHECKER_PROJECT_NAME : "dealcheck",
-  CASH_PROJECT_NAME : "reporting"
+  CASH_PROJECT_NAME : "reporting",
+  CURVECHOICES : "curveChoices"
 };
 
 export const CdgkProdConsts = {

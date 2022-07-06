@@ -22,9 +22,9 @@ export class HomeComponent implements OnInit {
     private _sss: SidebarStateService,
     private authService: AuthenticationService,
     public _url: UrlRedirectionService,
-    private store : Store
+    private store: Store
   ) {}
-    authState
+  authState;
   ngOnInit() {
     this._sss.setIsNavDisabled(true);
     this.authService.currentUser.subscribe((res) => {
@@ -40,11 +40,7 @@ export class HomeComponent implements OnInit {
       density: "high",
     };
     const particleCanvas = new ParticleNetwork(canvasDiv, options);
-
     this.authState = this.store.select(selectAuthState);
-    this.authState.subscribe((state) => {
-      console.log(state)
-    });
   }
 
   downloadAddin() {
@@ -54,7 +50,7 @@ export class HomeComponent implements OnInit {
   circularSlideJqueryCode(): void {
     let i = 2;
 
-    $(document).ready(function() {
+    $(document).ready(function () {
       let radius = 200;
       const fields = $(".itemDot");
       const container = $(".dotCircle");
@@ -64,7 +60,7 @@ export class HomeComponent implements OnInit {
       const height = container.height();
       let angle = 0,
         step = (2 * Math.PI) / fields.length;
-      fields.each(function() {
+      fields.each(function () {
         const x = Math.round(
           width / 2 + radius * Math.cos(angle) - $(this).width() / 2
         );
@@ -79,7 +75,7 @@ export class HomeComponent implements OnInit {
         angle += step;
       });
 
-      $(".itemDot").click(function() {
+      $(".itemDot").click(function () {
         const dataTab = $(this).data("tab");
         $(".itemDot").removeClass("active");
         $(this).addClass("active");
@@ -97,7 +93,7 @@ export class HomeComponent implements OnInit {
         });
       });
 
-      setInterval(function() {
+      setInterval(function () {
         let dataTab = $(".itemDot.active").data("tab");
         if (dataTab > 6 || i > 6) {
           dataTab = 1;
