@@ -6,7 +6,7 @@ import { EnvService } from 'src/app/core/services/settings/env.service';
 import { BamCurveExtended } from '../models/bam-curve-extended.model';
 import * as Routes from '../../common/routes';
 import * as CommonRoutes from 'src/app/core/common/routes';
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -79,6 +79,20 @@ export class BamCurveExtendedService extends ApiService<BamCurveExtended>{
         "&pageSize=" +
         pageSize
     );
+  }
+
+  public GenerateHistory(criteria): Observable<any> {
+    const params = new HttpParams()
+      .append(
+        "tradeDateStart",
+        this.datePipe.transform(criteria.tradeDateStart, this._shortDateFormat)
+      )
+      .append(
+        "tradeDateEnd",
+        this.datePipe.transform(criteria?.tradeDateEnd, this._shortDateFormat)
+      )
+      .append("forceUpdate", criteria?.forceUpdate);
+    return super.post(Routes.api_bamCurveExtended_prefix, {}, params);
   }
 
   public Download(obj: any, filename: string) {

@@ -82,6 +82,7 @@ import { UpdateComponent } from './issuer-spread/dialogs/update/update.component
 import { BondSpreadSettingComponent } from './bond-spread-setting/bond-spread-setting.component';
 import { UpdateComponent as BondSpreadSettingUpdateDialog } from './bond-spread-setting/dialogs/update/update.component';
 import { DiscountedExchangeRateComponent } from './discounted-exchange-rate/discounted-exchange-rate.component';
+import { HistoryGenerationComponent } from './history-generation/history-generation.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -134,7 +135,8 @@ import { DiscountedExchangeRateComponent } from './discounted-exchange-rate/disc
     UpdateComponent,
     BondSpreadSettingComponent,
     BondSpreadSettingUpdateDialog,
-    DiscountedExchangeRateComponent
+    DiscountedExchangeRateComponent,
+    HistoryGenerationComponent
   ],
   imports: [
     BrowserModule,

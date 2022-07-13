@@ -1,0 +1,138 @@
+<mat-progress-bar
+  mode="indeterminate"
+  color="primary"
+  *ngIf="loading"
+></mat-progress-bar>
+<div class="header-area">
+  <h3>Pricing Data History Generation</h3>
+</div>
+<div class="row content-area">
+  <div class="col">
+    <mat-card>
+      <mat-card-content>
+        <div class="container-fluid">
+          <div class="row" *ngIf="errors">
+            <div class="col alert alert-danger">
+              {{ errors.Message }}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Curve</mat-label>
+                <mat-select
+                  (valueChange)="changeCurve($event)"
+                  [(ngModel)]="selectedCurve"
+                >
+                  <mat-option [value]="c" *ngFor="let c of curves">{{
+                    c
+                  }}</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row" *ngIf="isFunding">
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Currency</mat-label>
+                <mat-select (valueChange)="loadService($event)">
+                  <mat-option
+                    *ngFor="let c of currencies | enumToArray"
+                    [value]="c.index"
+                  >
+                    <div
+                      class="currency-flag currency-flag-{{
+                        c.name | lowercase
+                      }}"
+                    ></div>
+                    {{ c.name }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row" *ngIf="isDER">
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Currency One</mat-label>
+                <mat-select [(ngModel)]="criteria.currency1">
+                  <mat-option
+                    *ngFor="let c of currencies | enumToArray"
+                    [value]="c.index"
+                  >
+                    <div
+                      class="currency-flag currency-flag-{{
+                        c.name | lowercase
+                      }}"
+                    ></div>
+                    {{ c.name }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Currency Two</mat-label>
+                <mat-select [(ngModel)]="criteria.currency2">
+                  <mat-option
+                    *ngFor="let c of currencies | enumToArray"
+                    [value]="c.index"
+                  >
+                    <div
+                      class="currency-flag currency-flag-{{
+                        c.name | lowercase
+                      }}"
+                    ></div>
+                    {{ c.name }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row" style="display: flex; align-items: center">
+            <div class="col-10">
+              <mat-form-field appearance="outline">
+                <mat-label>Trade Date</mat-label>
+                <mat-date-range-input [rangePicker]="TradeDatePicker">
+                  <input
+                    matStartDate
+                    placeholder="Start date"
+                    [(ngModel)]="criteria.tradeDateStart"
+                  />
+                  <input
+                    matEndDate
+                    placeholder="End date"
+                    [(ngModel)]="criteria.tradeDateEnd"
+                  />
+                </mat-date-range-input>
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="TradeDatePicker"
+                ></mat-datepicker-toggle>
+                <mat-date-range-picker #TradeDatePicker></mat-date-range-picker>
+              </mat-form-field>
+            </div>
+            <div class="col-1">
+              <mat-checkbox [(ngModel)]="criteria.forceUpdate" color="primary"
+                >Force Update</mat-checkbox
+              >
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <button
+                mat-flat-button
+                class="float-right"
+                color="primary"
+                (click)="generateHistory()"
+              >
+                Generate
+              </button>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

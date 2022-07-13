@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { ApiService } from "src/app/core/services/api.service";
 import { FundingCurveGBP } from "../models/fundingcurve";
-import { HttpClient, HttpResponse } from "@angular/common/http";
+import { HttpClient, HttpParams, HttpResponse } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { DatePipe } from "@angular/common";
 import * as CommonRoutes from "src/app/core/common/routes";
@@ -88,5 +88,19 @@ export class FundingCurveGBPService extends ApiService<FundingCurveGBP> {
           (criteria.pageNo != null ? "&pageNo=" + criteria.pageNo : "") +
           (criteria.pageSize != null ? "&pageSize=" + criteria.pageSize : "")
     );
+  }
+
+  public GenerateHistory(criteria): Observable<any> {
+    const params = new HttpParams()
+      .append(
+        "tradeDateStart",
+        this.datePipe.transform(criteria.tradeDateStart, this._shortDateFormat)
+      )
+      .append(
+        "tradeDateEnd",
+        this.datePipe.transform(criteria?.tradeDateEnd, this._shortDateFormat)
+      )
+      .append("forceUpdate", criteria?.forceUpdate);
+    return super.post(Routes.api_fundingCurveGBP_prefix, {}, params);
   }
 }

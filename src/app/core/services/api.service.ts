@@ -192,13 +192,14 @@ export class ApiService<T extends IModel> {
       .pipe(catchError(this.formatErrors));
   }
 
-  protected post(path: string, body: Object = {}): Observable<T> {
+  protected post(path: string, body: Object = {} , params: HttpParams = new HttpParams()): Observable<T> {
     const headers = new HttpHeaders()
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");
     return this.http
       .post<T>(`${this.api_url}${path}`, JSON.stringify(body), {
         headers,
+        params
       })
       .pipe(catchError(this.formatErrors));
   }

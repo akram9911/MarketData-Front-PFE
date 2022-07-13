@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { BAMCurve } from "../models/bamcurve.model";
 import { ApiService } from "src/app/core/services/api.service";
-import { HttpClient, HttpResponse } from "@angular/common/http";
+import { HttpClient, HttpParams, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { Observable } from "rxjs";
 import * as CommonRoutes from "src/app/core/common/routes";
@@ -79,6 +79,20 @@ export class BAMCurveService extends ApiService<BAMCurve> {
         "&pageSize=" +
         pageSize
     );
+  }
+
+  public GenerateHistory(criteria): Observable<any> {
+    const params = new HttpParams()
+      .append(
+        "tradeDateStart",
+        this.datePipe.transform(criteria.tradeDateStart, this._shortDateFormat)
+      )
+      .append(
+        "tradeDateEnd",
+        this.datePipe.transform(criteria?.tradeDateEnd, this._shortDateFormat)
+      )
+      .append("forceUpdate", criteria?.forceUpdate);
+    return super.post(Routes.api_bamCurves_prefix, {}, params);
   }
 
   public Download(obj: any, filename: string) {

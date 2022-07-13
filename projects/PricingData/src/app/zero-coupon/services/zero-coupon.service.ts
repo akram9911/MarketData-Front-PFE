@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from 'src/app/core/services/api.service';
@@ -54,6 +54,20 @@ export class ZeroCouponService extends ApiService<ZeroCoupon> {
         "&pageSize=" +
         pageSize
     );
+  }
+
+  public GenerateHistory(criteria): Observable<any> {
+    const params = new HttpParams()
+      .append(
+        "tradeDateStart",
+        this.datePipe.transform(criteria.tradeDateStart, this._shortDateFormat)
+      )
+      .append(
+        "tradeDateEnd",
+        this.datePipe.transform(criteria?.tradeDateEnd, this._shortDateFormat)
+      )
+      .append("forceUpdate", criteria?.forceUpdate);
+    return super.post(Routes.api_zeroCoupon_prefix, {}, params);
   }
 
   public Count(): Observable<number> {

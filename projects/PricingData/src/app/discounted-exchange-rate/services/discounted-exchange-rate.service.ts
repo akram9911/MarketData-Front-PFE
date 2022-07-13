@@ -5,7 +5,7 @@ import * as Routes from "../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { Observable } from "rxjs";
 import { EnvService } from "src/app/core/services/settings/env.service";
-import { HttpClient, HttpResponse } from "@angular/common/http";
+import { HttpClient, HttpParams, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { Currency } from "../../common/enums/currency.enum";
 
@@ -108,6 +108,22 @@ export class DiscountedExchangeRateService extends ApiService<DiscountedExchange
           ? "&pageSize=" + criteria.pageSize
           : "")
     );
+  }
+
+  public GenerateHistory(criteria): Observable<any> {
+    const params = new HttpParams()
+      .append(
+        "tradeDateStart",
+        this.datePipe.transform(criteria.tradeDateStart, this._shortDateFormat)
+      )
+      .append(
+        "tradeDateEnd",
+        this.datePipe.transform(criteria?.tradeDateEnd, this._shortDateFormat)
+      )
+      .append("currency1", criteria?.currency1)
+      .append("currency2", criteria?.currency2)
+      .append("forceUpdate", criteria?.forceUpdate);
+    return super.post(Routes.api_discounted_exchange_rates_prefix, {}, params);
   }
 
   public Count(): Observable<number> {

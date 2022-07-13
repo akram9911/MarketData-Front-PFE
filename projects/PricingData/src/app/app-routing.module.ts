@@ -20,6 +20,7 @@ import { BamCurveExtendedComponent } from "./bam-curve-extended/bam-curve-extend
 import { BondSpreadSettingComponent } from "./bond-spread-setting/bond-spread-setting.component";
 import { GlobalMarketSidebarComponent } from "src/app/modules/cdgk/business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
 import { DiscountedExchangeRateComponent } from "./discounted-exchange-rate/discounted-exchange-rate.component";
+import { HistoryGenerationComponent } from "./history-generation/history-generation.component";
 
 const routes: Routes = [
   {
@@ -236,6 +237,22 @@ const routes: Routes = [
       {
         path: "",
         component: JobMonitorComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+  },
+  {
+    path: "pricing-data/history-generation",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: CONSTS.PRICING_PROJECT_NAME, areas: ["config"] },
+    children: [
+      {
+        path: "",
+        component: HistoryGenerationComponent,
       },
       {
         path: "",
