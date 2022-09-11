@@ -1,0 +1,15 @@
+table {
+    width: 100%;
+  }
+  .table-container {
+    height: 400px;
+    max-width: 100%;
+    overflow: auto;
+  }
+  /*This will work on every browser*/
+.table-fixed thead th {
+    position: sticky;
+    position: -webkit-sticky;
+    top: 0;
+
+}

@@ -234,7 +234,7 @@ export class EditComponent implements OnInit {
     );
 
     this.editForm.controls.CategoryId.valueChanges.subscribe((v) => {
-      console.log(v);
+      // console.log(v);
       this.fillDocumentTree(v);
     });
   }
@@ -269,7 +269,7 @@ export class EditComponent implements OnInit {
           });
       },
       (err) => {
-        console.log(err);
+        // console.log(err);
       }
     );
 
@@ -278,7 +278,7 @@ export class EditComponent implements OnInit {
         this.tags = resultContent.find((t) => t.DocumentID === documentId).Tags;
       },
       (err) => {
-        console.log(err);
+        // console.log(err);
       }
     );
   }
@@ -331,7 +331,7 @@ export class EditComponent implements OnInit {
           this.categories = res;
         },
         (err) => {
-          console.log("Error loading categories !");
+          // console.log("Error loading categories !");
         }
       );
 

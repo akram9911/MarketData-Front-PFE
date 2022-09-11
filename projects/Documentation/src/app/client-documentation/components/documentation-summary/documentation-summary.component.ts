@@ -110,7 +110,7 @@ export class DocumentationSummaryComponent implements OnChanges {
         },
         (err) => {
           this.emptyResults = true;
-          console.log(err);
+          // console.log(err);
         }
       );
   }

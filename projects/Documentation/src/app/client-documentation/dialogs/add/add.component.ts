@@ -285,7 +285,7 @@ export class AddComponent implements OnInit {
           this.categories = res;
         },
         (err) => {
-          console.log("Error loading categories !");
+          // console.log("Error loading categories !");
         }
       );
 
@@ -297,7 +297,7 @@ export class AddComponent implements OnInit {
           this.versions = res;
         },
         (err) => {
-          console.log("Error loading versions !");
+          // console.log("Error loading versions !");
         }
       );
 
@@ -309,7 +309,7 @@ export class AddComponent implements OnInit {
           this.allTags = res;
         },
         (err) => {
-          console.log("Error loading tags !");
+          // console.log("Error loading tags !");
         }
       );
   }
@@ -330,7 +330,7 @@ export class AddComponent implements OnInit {
           this.dataSource.data = [this.documentsTree];
         },
         (err) => {
-          console.log(err);
+          // console.log(err);
         }
       );
   }

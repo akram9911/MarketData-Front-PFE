@@ -136,7 +136,7 @@ export class HomeComponent implements OnInit {
     this._homeService
       .RefreshByKplusId(element.KplusId, element.EntityName)
       .subscribe((res) => {
-        console.log(res);
+        // console.log(res);
       });
   }
 

@@ -70,7 +70,7 @@ export class AddInstrumentConfigComponent implements OnInit {
   }
 
   initForm(): void {
-    console.log(this.data);
+    // console.log(this.data);
     this.addForm = this.fb.group({
       Name: [this.data.element?.Name || ""],
       FolderID: [this.data.element?.FolderID],

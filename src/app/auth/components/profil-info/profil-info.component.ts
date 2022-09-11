@@ -29,13 +29,13 @@ export class ProfilInfoComponent implements OnInit {
       this.claimOps = res.sort((a, b) => (a.Id > b.Id ? -1 : 1));
     });
     this.connectedUser = this._authService.currentUserValue;
-    const claims = this.connectedUser.claims;
-    claims.forEach((x) => {
-      if (x.ClaimArea == null) {
-        x.ClaimArea = new ClaimArea();
-        x.ClaimArea.Name = "DEFAULT";
-      }
-    });
+    let claims = this.connectedUser.claims;
+    // claims.forEach((x) => {
+    // if (x.ClaimArea == null) {
+    //     x.ClaimArea = new ClaimArea();
+    //     x.ClaimArea.Name = " - ";
+    //   }
+    //  });
     const projects = new Map<string, any>([]);
     from(this.connectedUser.claims)
       .pipe(
@@ -45,7 +45,7 @@ export class ProfilInfoComponent implements OnInit {
         }),
         mergeMap((arr) => {
           return from(arr).pipe(
-            groupBy((x) => x.ClaimArea.Name),
+            groupBy((x) => x.ClaimArea==null ? "DEFAULT" : x.ClaimArea.Name),
             mergeMap((group) => {
               return group.pipe(toArray());
             })
@@ -55,7 +55,7 @@ export class ProfilInfoComponent implements OnInit {
       .subscribe((res) => {
         this.groupedProjects.push({
           Project: res[0].ClaimProject.Name,
-          Area: res[0].ClaimArea.Name,
+          Area: res[0].ClaimArea==null ? "DEFAULT" : res[0].ClaimArea.Name,
           Claims: res,
         });
       });

@@ -13,7 +13,7 @@ import { ApplicationTypeMap } from "../../models/user.model";
 export class AddComponent implements OnInit {
   _addForm: FormGroup;
   applicationTypes = ApplicationTypeMap;
-  errors;
+  errors: any;
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
@@ -313,6 +313,11 @@ export class AddComponent implements OnInit {
               this.dialogRef.close(1);
             });
         });
-    });
+    }
+    ,
+            (err) => {
+              this.errors = err;
+            }
+    );
   }
 }

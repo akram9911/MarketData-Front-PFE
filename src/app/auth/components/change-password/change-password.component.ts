@@ -37,8 +37,7 @@ export class ChangePasswordComponent implements OnInit {
           });
         },
         (err) => {
-          console.log(err);
-          this.errors = err;
+          this.errors = err.message;
         }
       );
   }

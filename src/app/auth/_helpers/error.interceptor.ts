@@ -30,15 +30,23 @@ export class ErrorInterceptor implements HttpInterceptor {
     return next.handle(request).pipe(
       catchError((err) => {
         if (err.status === 401) {
-          if (
-            this.authenticationService.currentUserValue != null &&
-            moment().isAfter(
-              this.authenticationService.currentUserValue.expiresIn
-            )
-          ) {
-            const interc = new JwtInterceptor(this.authenticationService);
-            return interc.handle401Error(request, next);
-          } else if (this.authenticationService.currentUserValue != null) {
+           if (
+             this.authenticationService.currentUserValue != null &&
+             moment().isAfter(
+               this.authenticationService.currentUserValue.expiresIn
+             )
+           ) {
+            this._notification.open(
+              "Token expired! Refreshing token...",
+              "Ok",
+              {
+                duration: 5000,
+              }
+            );
+            const error = err.error.message || err.statusText;
+            return throwError(err);
+          } else 
+          if (this.authenticationService.currentUserValue != null) {
             this._notification.open(
               "Vous n'êtes pas autorisé(e) pour effectuer cette opération !",
               "Ok",
@@ -66,7 +74,7 @@ export class ErrorInterceptor implements HttpInterceptor {
             err.error.message || err.error.Message || err.statusText;
           return throwError(err);
         } else {
-          const error = err.error.message || err.error.Message;
+          let error = err.error.message || err.error.Message || err.statusText;        
           this.toast.Open(err.status, err.error);
           return throwError(err);
         }

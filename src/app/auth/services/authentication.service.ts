@@ -35,7 +35,12 @@ export class AuthenticationService {
   public get currentUserValue(): LocalUser {
     return this.currentUserSubject.value;
   }
-
+  public getJwtToken() {
+    return this.currentUserValue?.token;
+  }
+  public getJwtRefreshToken() {
+    return this.currentUserValue?.refreshToken;
+  }
   public login(username, password, ad: boolean) {
     const custom_headers = new HttpHeaders({
       "Content-Type": "application/x-www-form-urlencoded",
@@ -155,6 +160,54 @@ export class AuthenticationService {
       `${environment.SECURITY_API_URL}${Routes.api_token_prefix}`,
       body,
       { headers: custom_headers }
-    );
+    )
+    // .//pipe(
+    //     subscribe((tokenObj) => {
+    //       // const u = new LocalUser();
+    //       // u.Id = user.Id;
+    //       // u.firstName = user.FirstName;
+    //       // u.lastName = user.LastName;
+    //       // u.username = user.UserName;
+    //       // u.email = user.Email;
+    //       user.token = tokenObj.access_token;
+    //       user.refreshToken = tokenObj.refresh_token;
+    //       user.expiresIn = moment().add(tokenObj.expires_in, "seconds");
+    //       // u.AD = ad;
+
+    //       localStorage.setItem("currentUser", JSON.stringify(user));
+    //       this.currentUserSubject.next(user);
+    //       return user;
+    //     })
+    //   //)
+      ;
   }
+  public refreshLogin() {
+    const user = this.currentUserValue;
+    const custom_headers = new HttpHeaders({
+      "Content-Type": "application/x-www-form-urlencoded",
+    });
+    const grant_type = "refresh_token";
+    const body = `refresh_token=${user.refreshToken}&client_id=PlatformWeb&grant_type=${grant_type}`;
+
+    return this.http
+      .post<any>(
+        `${environment.SECURITY_API_URL}${Routes.api_token_prefix}`,
+        body,
+        { headers: custom_headers }
+      )
+      .pipe(
+        map((tokenObj) => {
+          user.token = tokenObj.access_token;
+          user.refreshToken = tokenObj.refresh_token;
+          user.expiresIn = moment().add(tokenObj.expires_in, "seconds");
+          // u.AD = ad;
+
+          localStorage.setItem("currentUser", JSON.stringify(user));
+          this.currentUserSubject.next(user);
+          return user;
+         
+        })
+      );
+  }
+
 }

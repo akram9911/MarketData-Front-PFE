@@ -162,7 +162,7 @@ export class DetailsComponent implements OnInit {
         });
       },
       (err) => {
-        console.log(err);
+        // console.log(err);
       }
     );
   }
@@ -186,7 +186,7 @@ export class DetailsComponent implements OnInit {
         };
       },
       (err) => {
-        console.log(err);
+        // console.log(err);
       }
     );
   }
@@ -200,7 +200,7 @@ export class DetailsComponent implements OnInit {
         });
       },
       (err) => {
-        console.log(err);
+        // console.log(err);
       }
     );
   }
@@ -225,12 +225,12 @@ export class DetailsComponent implements OnInit {
                 this.ngOnInit();
               },
               (err) => {
-                console.log(err);
+                // console.log(err);
               }
             );
         },
         (err) => {
-          console.log("err", err);
+          // console.log("err", err);
           this.showNotification("Error");
           this.ngOnInit();
         }
@@ -273,7 +273,7 @@ export class DetailsComponent implements OnInit {
   }
 
   Edit() {
-    console.log("clicked");
+    // console.log("clicked");
     this.router.navigate(["documentation/editDocument/" + this.id]);
   }
 

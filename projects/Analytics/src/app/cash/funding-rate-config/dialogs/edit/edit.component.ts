@@ -96,7 +96,7 @@ export class EditComponent implements OnInit {
   }
 
   submit() {
-    console.log(this.data);
+    // console.log(this.data);
     if (this.editForm.valid) {
       this.fundingRateConfigService
         .Edit(this.editForm.value, this.data.ID)

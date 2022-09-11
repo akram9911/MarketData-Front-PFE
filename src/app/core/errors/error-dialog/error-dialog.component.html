@@ -3,7 +3,26 @@
   <p *ngIf="data.status">
     <b>Status Code: {{ data.status }}</b>
   </p>
-  <p class="error-message">
-    {{ data | json | minify }}
+  <!-- <p class="error-message" *ngIf="data.message.error else genericMessage" >
+    {{ data.message.error }}   
   </p>
+  <p class="error-message" *ngIf="data.message.error_description else genericMessage" >
+    {{ data.message.error_description }}   
+  </p>
+  <p class="error-message" *ngIf="data.error.Message else genericMessage" >
+    {{ data.message.Message }}   
+  </p>
+  <ng-template #genericMessage>
+    <p class="error-message">
+      {{ data | json | minify }}
+    </p>
+   </ng-template> -->
+
+
+   <ng-container *ngIf="data.message.error; then t13"></ng-container>
+   <ng-template #t13> <p class="error-message">{{ data.message.error }}</p></ng-template>
+   <ng-container *ngIf="data.message.error_description; then t14"></ng-container>
+   <ng-template #t14><p class="error-message">{{ data.message.error_description }}</p></ng-template>
+   <!-- <ng-container *ngIf="data.error.Message; then t15"></ng-container>
+   <ng-template #t15><p class="error-message">{{ data.error.Message }}</p></ng-template> -->
 </div>

@@ -65,7 +65,7 @@ export class UpdateCommonComponent implements OnInit {
         },
         (err) => {
           this.errors = err;
-          console.log(this.errors);
+          // console.log(this.errors);
         }
       );
     }

@@ -266,7 +266,7 @@ export class PnlReportingComponent extends PswCRUDComponent {
             IsChecked: true,
           })
           .subscribe((d) => {
-            console.log(prop + " has been saved !");
+            // console.log(prop + " has been saved !");
           });
       });
     });

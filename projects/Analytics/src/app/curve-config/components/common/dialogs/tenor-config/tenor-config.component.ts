@@ -33,7 +33,7 @@ export class TenorConfigComponent implements OnInit {
 
   ngOnInit(): void {
     this.getAll();
-    console.log(this.data)
+    // console.log(this.data)
     this.selectedTenors = this.data.Tenors.map((x) => x.ID);
   }
 

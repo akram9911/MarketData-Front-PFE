@@ -38,7 +38,7 @@ export class InstrumentResultsDetailsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    console.log(this.data);
+    // console.log(this.data);
     this.displayCols = this.getColumns(this.data.instrument);
     this.curveResultService.GetAll().subscribe((res) => {
       this.curveResults = res;
@@ -79,7 +79,7 @@ export class InstrumentResultsDetailsComponent implements OnInit {
           })
           .afterClosed()
           .subscribe((res) => {
-            console.log(res)
+            // console.log(res)
             if (res.status === DialogResponseStatus.Success) {
               this.configurationResults[index] = {
                 ...res.data,
