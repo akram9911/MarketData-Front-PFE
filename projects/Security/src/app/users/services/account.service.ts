@@ -70,7 +70,40 @@ export class AccountService extends ApiService<any> {
     return super.get(Routes.api_account_info_prefix + "?email=" + email);
   }
 
-  ResetPassword(userId: number): Observable<any> {
+  // ResetPassword(userId: number): Observable<any> {
+  //   let pswPrefix = "";
+  //   let local = true;
+  //   switch (environment.environmentName) {
+  //     case VPSProdEnv.environment.environmentName:
+  //       pswPrefix = "/PSW";
+  //       local = false;
+  //       break;
+  //     case VPSTestEnv.environment.environmentName:
+  //       pswPrefix = "/PSW";
+  //       local = false;
+  //       break;
+  //     case CDGKProdEnv.environment.environmentName:
+  //       pswPrefix = "";
+  //       local = false;
+  //       break;
+  //     case CDGKTestEnv.environment.environmentName:
+  //       pswPrefix = ":5005";
+  //       local = false;
+  //       break;
+  //   }
+  //   let resetUrl = "";
+  //   if (environment.environmentName == "") {
+  //     resetUrl = "http://localhost:4200/security/reset-password";
+  //   } else {
+  //     resetUrl = BASE_URL + pswPrefix + "/security/reset-password";
+  //   }
+  //   return super.get(
+  //     Routes.api_reset_password_prefix +
+  //       `?userId=${userId}&resetUrl=${resetUrl}`
+  //   );
+  // }
+
+  ResetPassword(email: string): Observable<any> {
     let pswPrefix = "";
     let local = true;
     switch (environment.environmentName) {
@@ -99,7 +132,7 @@ export class AccountService extends ApiService<any> {
     }
     return super.get(
       Routes.api_reset_password_prefix +
-        `?userId=${userId}&resetUrl=${resetUrl}`
+        `?userId=${email}&resetUrl=${resetUrl}`
     );
   }
 

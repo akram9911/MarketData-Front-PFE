@@ -66,6 +66,34 @@ export class LoginComponent implements OnInit {
       );
   }
 
+  // forgetPassword() {
+  //   Swal.fire({
+  //     title: "Submit your email",
+  //     input: "email",
+  //     inputAttributes: {
+  //       autocapitalize: "off",
+  //     },
+  //     showCancelButton: true,
+  //     confirmButtonText: "Ok",
+  //     showLoaderOnConfirm: true,
+
+  //     allowOutsideClick: () => !Swal.isLoading(),
+  //   }).then((result) => {
+  //     if (result.value != null) {
+  //       this.accountService
+  //         .GetUserInfoFromEmail(result.value)
+  //         .subscribe((res) => {
+  //           this.accountService.ResetPassword(res.Id).subscribe((res) => {
+  //             Swal.fire(
+  //               "Success",
+  //               "A confirmation email has been sent to your email account.",
+  //               "success"
+  //             );
+  //           });
+  //         });
+  //     }
+  //   });
+  // }
   forgetPassword() {
     Swal.fire({
       title: "Submit your email",
@@ -80,17 +108,13 @@ export class LoginComponent implements OnInit {
       allowOutsideClick: () => !Swal.isLoading(),
     }).then((result) => {
       if (result.value != null) {
-        this.accountService
-          .GetUserInfoFromEmail(result.value)
-          .subscribe((res) => {
-            this.accountService.ResetPassword(res.Id).subscribe((res) => {
-              Swal.fire(
-                "Success",
-                "A confirmation email has been sent to your email account.",
-                "success"
-              );
-            });
-          });
+        this.accountService.ResetPassword(result.value).subscribe((res) => {
+          Swal.fire(
+            "Success",
+            "A confirmation email has been sent to your email account.",
+            "success"
+          );
+        });
       }
     });
   }
