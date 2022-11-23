@@ -19,4 +19,5 @@ export const api_bond_spread_setting_prefix = "/BondSpread/";
 export const api_issuer_prefix = "/Issuers/";
 export const api_jobs_prefix = "/Jobs/";
 export const api_job_history_prefix = "/JobHistories/";
-export const api_discounted_exchange_rates_prefix = "/DiscountedExchangeRates"
+export const api_discounted_exchange_rates_prefix = "/DiscountedExchangeRates";
+export const api_euro_bond_config_prefix = "/EuroBonds/";

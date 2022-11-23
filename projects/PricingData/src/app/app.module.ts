@@ -83,6 +83,8 @@ import { BondSpreadSettingComponent } from './bond-spread-setting/bond-spread-se
 import { UpdateComponent as BondSpreadSettingUpdateDialog } from './bond-spread-setting/dialogs/update/update.component';
 import { DiscountedExchangeRateComponent } from './discounted-exchange-rate/discounted-exchange-rate.component';
 import { HistoryGenerationComponent } from './history-generation/history-generation.component';
+import { EuroBondZcSettingComponent } from './euro-bond-zc-setting/euro-bond-zc-setting.component';
+import { UpdateComponent as EuroBondZcSettingUpdateDialog } from './euro-bond-zc-setting/dialogs/update/update.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -136,7 +138,9 @@ import { HistoryGenerationComponent } from './history-generation/history-generat
     BondSpreadSettingComponent,
     BondSpreadSettingUpdateDialog,
     DiscountedExchangeRateComponent,
-    HistoryGenerationComponent
+    HistoryGenerationComponent,
+    EuroBondZcSettingComponent,
+    EuroBondZcSettingUpdateDialog
   ],
   imports: [
     BrowserModule,

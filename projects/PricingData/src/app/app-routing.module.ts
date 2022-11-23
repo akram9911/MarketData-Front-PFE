@@ -21,6 +21,7 @@ import { BondSpreadSettingComponent } from "./bond-spread-setting/bond-spread-se
 import { GlobalMarketSidebarComponent } from "src/app/modules/cdgk/business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
 import { DiscountedExchangeRateComponent } from "./discounted-exchange-rate/discounted-exchange-rate.component";
 import { HistoryGenerationComponent } from "./history-generation/history-generation.component";
+import { EuroBondZcSettingComponent } from "./euro-bond-zc-setting/euro-bond-zc-setting.component";
 
 const routes: Routes = [
   {
@@ -229,6 +230,27 @@ const routes: Routes = [
       },
     ],
   },
+  {
+    path: "pricing-data/euro-bond-zc/config",
+    canActivate: [AuthGuard, ClaimGuard],
+    data: {
+      project: CONSTS.PRICING_PROJECT_NAME,
+      areas: ["config"],
+      envurl: environment.PRICING_URL,
+    },
+
+    children: [
+      {
+        path: "",
+        component: EuroBondZcSettingComponent,
+      },
+      {
+        path: "",
+        component: SidebarComponent,
+        outlet: "sidebar",
+      },
+    ],
+  }, 
   {
     path: "pricing-data/jobs",
     canActivate: [AuthGuard, ClaimGuard],

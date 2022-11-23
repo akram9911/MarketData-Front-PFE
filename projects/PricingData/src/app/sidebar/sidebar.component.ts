@@ -170,6 +170,17 @@ export class SidebarComponent implements OnInit {
           areas: ["config"],
           children: [],
         },
+        {
+          name: "Euro bonds configuration",
+          route: "pricing-data/euro-bond-zc/config",
+          icon: "build",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.PRICING_PROJECT_NAME,
+          areas: ["config"],
+          children: [],
+        }
       ],
       active: false,
       sidebar: this.sidebar,

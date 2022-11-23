@@ -1,0 +1,71 @@
+<h1 mat-dialog-title>Euro Bond ZC</h1>
+<div class="container-fluid" mat-dialog-content>
+  <div class="alert alert-danger" *ngIf="errors">
+    {{ errors | json }}
+  </div>
+  <form (submit)="submit()" [formGroup]="updateForm">
+    <div class="row">
+      <div class="col">
+        <mat-form-field color="accent">
+            <mat-label>Isin</mat-label>
+            <mat-select [(value)]="selectedIsin" name="Isin" (selectionChange)="onIsinChange($event)" *ngIf="!data.update">
+              <mat-option
+                *ngFor="let isinObj of bondsReferentialList"
+                [value]="isinObj.Isin"
+              >
+                {{ isinObj.Isin }}
+              </mat-option>
+            </mat-select>
+            <input matInput formControlName="Isin" *ngIf="data.update" />
+          </mat-form-field>
+      </div>
+      <div class="col">
+        <mat-form-field appearance="outline" color="primary">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="Name" />
+        </mat-form-field>
+      </div>
+      <div class="col">
+        <mat-form-field appearance="outline" color="primary">
+          <mat-label>Maturity Date</mat-label>
+          <input matInput formControlName="MaturityDate" />
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <mat-form-field appearance="outline" color="primary">
+          <mat-label>Coupon Rate</mat-label>
+          <input matInput formControlName="CouponRate" />
+        </mat-form-field>
+      </div>
+      <div class="col">
+        <mat-form-field appearance="outline" color="primary">
+          <mat-label>Issued Amount</mat-label>
+          <input matInput formControlName="IssuedAmount" />
+        </mat-form-field>
+      </div>
+      <div class="col">
+        <mat-form-field color="accent">
+            <mat-label>Curve Maturity</mat-label>
+            <mat-select  [(value)]="selectedCurveMaturity" name="CurveMaturity" >
+                <mat-option [value]="null">None</mat-option>
+                <mat-option
+                *ngFor="let cm of CurveMaturityEnum"
+                [value]="cm"
+              >
+                {{ getOptionLabel(cm) }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+      </div>
+    </div>
+    <mat-action-row>
+      <button mat-button type="button" (click)="dialogRef.close()">
+        Cancel
+      </button>
+      <button mat-raised-button type="submit" color="primary" [disabled]="!updateForm.valid">Save</button>
+    </mat-action-row>
+  </form>
+</div>
+
