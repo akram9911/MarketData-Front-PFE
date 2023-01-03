@@ -25,7 +25,7 @@ import { EuroBondZcSettingComponent } from "./euro-bond-zc-setting/euro-bond-zc-
 
 const routes: Routes = [
   {
-    path: "pricing-data/funding-curve",
+    path: "old-pricing-data/funding-curve",
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.PRICING_PROJECT_NAME,
@@ -45,7 +45,7 @@ const routes: Routes = [
     ],
   },
   {
-    path: "pricing-data/home",
+    path: "old-pricing-data/home",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PRICING_PROJECT_NAME, areas: [] },
     children: [
@@ -61,7 +61,7 @@ const routes: Routes = [
     ],
   },
   {
-    path: "pricing-data/fx-forward",
+    path: "old-pricing-data/fx-forward",
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.PRICING_PROJECT_NAME,
@@ -82,7 +82,7 @@ const routes: Routes = [
     ],
   },
   {
-    path: "pricing-data/discounted-exchange-rates",
+    path: "old-pricing-data/discounted-exchange-rates",
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.PRICING_PROJECT_NAME,
@@ -102,7 +102,7 @@ const routes: Routes = [
     ],
   },
   {
-    path: "pricing-data/bond-spread",
+    path: "old-pricing-data/bond-spread",
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.PRICING_PROJECT_NAME,
@@ -123,7 +123,7 @@ const routes: Routes = [
     ],
   },
   {
-    path: "pricing-data/bam-curve",
+    path: "old-pricing-data/bam-curve",
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.PRICING_PROJECT_NAME,
@@ -145,7 +145,7 @@ const routes: Routes = [
     ],
   },
   {
-    path: "pricing-data/zero-coupon",
+    path: "old-pricing-data/zero-coupon",
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.PRICING_PROJECT_NAME,
@@ -167,7 +167,7 @@ const routes: Routes = [
     ],
   },
   {
-    path: "pricing-data/bam-curve-extended",
+    path: "old-pricing-data/bam-curve-extended",
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.PRICING_PROJECT_NAME,
@@ -189,7 +189,7 @@ const routes: Routes = [
     ],
   },
   {
-    path: "pricing-data/tenor",
+    path: "old-pricing-data/tenor",
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.PRICING_PROJECT_NAME,
@@ -210,7 +210,7 @@ const routes: Routes = [
     ],
   },
   {
-    path: "pricing-data/tenor/config",
+    path: "old-pricing-data/tenor/config",
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.PRICING_PROJECT_NAME,
@@ -231,7 +231,7 @@ const routes: Routes = [
     ],
   },
   {
-    path: "pricing-data/euro-bond-zc/config",
+    path: "old-pricing-data/euro-bond-zc/config",
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       project: CONSTS.PRICING_PROJECT_NAME,
@@ -250,9 +250,9 @@ const routes: Routes = [
         outlet: "sidebar",
       },
     ],
-  }, 
+  },
   {
-    path: "pricing-data/jobs",
+    path: "old-pricing-data/jobs",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PRICING_PROJECT_NAME, areas: ["config"] },
     children: [
@@ -268,7 +268,7 @@ const routes: Routes = [
     ],
   },
   {
-    path: "pricing-data/history-generation",
+    path: "old-pricing-data/history-generation",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PRICING_PROJECT_NAME, areas: ["config"] },
     children: [
@@ -284,7 +284,7 @@ const routes: Routes = [
     ],
   },
   {
-    path: "pricing-data/help",
+    path: "old-pricing-data/help",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PRICING_PROJECT_NAME, areas: [] },
     children: [
@@ -300,7 +300,7 @@ const routes: Routes = [
     ],
   },
   {
-    path: "pricing-data/label-config",
+    path: "old-pricing-data/label-config",
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       path: environment.PRICING_URL + "/Configs",

@@ -35,6 +35,7 @@ import { BusinessWorkspaceModule } from "./modules/cdgk/business-workspace/busin
 import { StoreModule } from "@ngrx/store";
 import { reducers } from "./store/app.state";
 import { CacheInterceptor } from "./core/interceptors/cache.interceptor";
+import { PricingDataModule } from "./business-modules/pricing-data/pricing-data.module";
 
 @NgModule({
   declarations: [AppComponent, PswCRUDComponent],
@@ -51,7 +52,7 @@ import { CacheInterceptor } from "./core/interceptors/cache.interceptor";
     NgApexchartsModule,
 
     // Shared Project Modules
-    PricingDataSharedModule,
+    PricingDataModule,
     QuantitativeResearchSharedModule,
     ReferentialDataSharedModule,
     MarketDataSharedModule,

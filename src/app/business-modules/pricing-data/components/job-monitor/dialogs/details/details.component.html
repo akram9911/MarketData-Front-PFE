@@ -1,0 +1,85 @@
+<h1 mat-dialog-title>Details</h1>
+<div class="container-fluid" mat-dialog-content>
+  <table class="table table-hover table-stripped">
+    <tr>
+      <td><b>Name</b></td>
+      <td>{{ selectedJob?.EndUserFriendlyName }}</td>
+    </tr>
+    <tr>
+      <td><b>Due Time</b></td>
+      <td>{{ selectedJob?.DueTime }}</td>
+    </tr>
+    <tr>
+      <td><b>Period</b></td>
+      <td>{{ selectedJob?.Period }}</td>
+    </tr>
+    <tr>
+      <td><b>Timeout</b></td>
+      <td>{{ selectedJob?.TimeOut }}</td>
+    </tr>
+    <tr>
+      <td><b>Scheduled</b></td>
+      <td>
+        <mat-icon *ngIf="selectedJob?.IsScheduled">done</mat-icon>
+        <mat-icon *ngIf="!selectedJob?.IsScheduled">clear</mat-icon>
+      </td>
+    </tr>
+    <tr>
+      <td><b>Single Recurrence</b></td>
+      <td>
+        <mat-icon *ngIf="selectedJob?.IsSingleRecurrence">done</mat-icon>
+        <mat-icon *ngIf="!selectedJob?.IsSingleRecurrence">clear</mat-icon>
+      </td>
+    </tr>
+    <tr>
+      <td><b>Running</b></td>
+      <td>
+        <mat-icon *ngIf="selectedJob?.State?.IsRunning">done</mat-icon>
+        <mat-icon *ngIf="!selectedJob?.State?.IsRunning">clear</mat-icon>
+      </td>
+    </tr>
+    <tr>
+      <td><b>Cancelled</b></td>
+      <td>
+        <mat-icon *ngIf="selectedJob?.State?.IsCancelled">done</mat-icon>
+        <mat-icon *ngIf="!selectedJob?.State?.IsCancelled">clear</mat-icon>
+      </td>
+    </tr>
+    <tr>
+      <td><b>First Execution</b></td>
+      <td>{{ selectedJob?.FirstExecution | date: "dd/MM/yyyy HH:mm:SS" }}</td>
+    </tr>
+    <tr>
+      <td><b>Last Run Date</b></td>
+      <td>
+        {{ selectedJob?.State?.LastRunDate | date: "dd/MM/yyyy HH:mm:SS" }}
+      </td>
+    </tr>
+    <tr>
+      <td><b>Last End Date</b></td>
+      <td>
+        {{ selectedJob?.State?.LastEndDate | date: "dd/MM/yyyy HH:mm:SS" }}
+      </td>
+    </tr>
+    <tr>
+      <td><b>Last Exception Description</b></td>
+      <td>
+        <button
+          mat-stroked-button
+          type="button"
+          placement="bottom"
+          [ngbPopover]="popContent"
+          popoverTitle="Exception body"
+          [disabled]="selectedJob?.State?.LastExceptionDescription == null"
+        >
+          <mat-icon>error</mat-icon>
+        </button>
+        <ng-template #popContent>
+          <div class="lead" style="font-size: 15px">
+            {{ selectedJob?.State?.LastExceptionDescription }}
+          </div>
+        </ng-template>
+      </td>
+    </tr>
+  </table>
+</div>

@@ -1,0 +1,12 @@
+.responsive-button {
+  display: none;
+}
+
+@media only screen and (max-width: 768px) {
+  .responsive-button {
+    display: inline;
+  }
+  .not-responsive {
+    display: none;
+  }
+}

@@ -27,13 +27,14 @@ import { AuthGuard } from "./auth/_helpers/auth.guard";
 import { ClaimGuard } from "./auth/_helpers/claim.guard";
 import { NotFoundComponent } from "./core/errors/pages/not-found/not-found.component";
 import { BusinessWorkspaceModule } from "./modules/cdgk/business-workspace/business-workspace.module";
+import { PricingDataModule } from "./business-modules/pricing-data/pricing-data.module";
 
 const routes: Routes = [
   {
     path: "pricing-data",
     loadChildren: () =>
-      import("../../projects/PricingData/src/app/app.module").then(
-        (m) => m.PricingDataSharedModule
+      import("./business-modules/pricing-data/pricing-data.module").then(
+        (m) => m.PricingDataModule
       ),
   },
   {
@@ -113,9 +114,9 @@ const routes: Routes = [
   {
     path: "pricing-data-sidebar",
     loadChildren: () =>
-      import("../../projects/PricingData/src/app/app.module").then(
-        (m) => m.PricingDataSharedModule
-      ),
+    import("./business-modules/pricing-data/pricing-data.module").then(
+      (m) => m.PricingDataModule
+    ),
     component: PDSidebar,
     outlet: "sidebar",
   },
@@ -227,7 +228,7 @@ const routes: Routes = [
 @NgModule({
   imports: [
     RouterModule.forRoot(routes, { relativeLinkResolution: 'legacy' }),
-    PricingDataSharedModule.forRoot(),
+    PricingDataModule,
     QuantitativeResearchSharedModule.forRoot(),
     SolutionsSharedModule.forRoot(),
     DataSharedModule.forRoot(),

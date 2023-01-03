@@ -1,0 +1,131 @@
+<div>
+  <div class="header-area">
+    <h3>Pricing Data Dashboard</h3>
+  </div>
+  <div class="row content-area">
+    <div class="col-md-6">
+      <mat-card class="dashboard-card">
+        <mat-card-header>
+          <mat-card-title>
+            <a
+              [routerLink]="[
+                '',
+                { outlets: { primary: 'pricing-data/funding-curve' } }
+              ]"
+            >
+              Funding Curve [{{ currenciesMap.get(currency) }}]
+            </a>
+          </mat-card-title>
+          <mat-card-subtitle>
+            {{ fundingCurveTradeDate | date: "dd/MM/yyyy" }}
+          </mat-card-subtitle>
+          <span class="spacer"></span>
+          <mat-select
+            [(ngModel)]="currency"
+            (ngModelChange)="populateFundingCurveData()"
+          >
+            <mat-option
+              *ngFor="let c of currencies | enumToArray"
+              [value]="c.index"
+            >
+              <div
+                class="currency-flag currency-flag-{{ c.name | lowercase }}"
+              ></div>
+              {{ c.name }}
+            </mat-option>
+          </mat-select>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="kpi-spinner" *ngIf="loadingFunding">
+            <mat-progress-spinner
+              mode="indeterminate"
+              diameter="30"
+              color="primary"
+            >
+            </mat-progress-spinner>
+            <p>Gathering data ...</p>
+          </div>
+          <div class="no-data-info" *ngIf="emptyFunding">
+            <br />
+            <mat-icon>info</mat-icon>
+            <h3>No data</h3>
+          </div>
+
+          <div class="row">
+            <div
+              class="col"
+              *ngIf="
+                FundingCurveChartOptions != null &&
+                FundingCurveChartOptions.series.length > 0
+              "
+            >
+              <apx-chart
+                #FundingCurveChart
+                [series]="FundingCurveChartOptions.series"
+                [chart]="FundingCurveChartOptions.chart"
+                [xaxis]="FundingCurveChartOptions.xaxis"
+                [title]="FundingCurveChartOptions.title"
+                [yaxis]="FundingCurveChartOptions.yaxis"
+                [stroke]="FundingCurveChartOptions.stroke"
+                [dataLabels]="FundingCurveChartOptions.dataLabels"
+                [tooltip]="FundingCurveChartOptions.tooltip"
+              ></apx-chart>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <div class="col-md-6">
+      <mat-card class="dashboard-card">
+        <mat-card-header>
+          <mat-card-title>
+            <a
+              [routerLink]="[
+                '',
+                { outlets: { primary: 'pricing-data/bam-curve' } }
+              ]"
+            >
+              BAM Curve
+            </a>
+          </mat-card-title>
+          <mat-card-subtitle>
+            {{ fxForwardTradedate | date: "dd/MM/yyyy" }}
+          </mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <div class="kpi-spinner" *ngIf="loadingFx">
+            <mat-progress-spinner
+              mode="indeterminate"
+              diameter="30"
+              color="primary"
+            >
+            </mat-progress-spinner>
+            <p>Gathering data ...</p>
+          </div>
+          <div class="no-data-info" *ngIf="emptyFx">
+            <br />
+            <mat-icon>info</mat-icon>
+            <h3>No data</h3>
+          </div>
+
+          <div class="row">
+            <div class="col" *ngIf="BamCurveChartOptions != null">
+              <apx-chart
+                *ngIf="BamCurveChartOptions.series.length > 0"
+                [series]="BamCurveChartOptions.series"
+                [chart]="BamCurveChartOptions.chart"
+                [xaxis]="BamCurveChartOptions.xaxis"
+                [title]="BamCurveChartOptions.title"
+                [yaxis]="BamCurveChartOptions.yaxis"
+                [stroke]="BamCurveChartOptions.stroke"
+                [dataLabels]="BamCurveChartOptions.dataLabels"
+                [tooltip]="FundingCurveChartOptions.tooltip"
+              ></apx-chart>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

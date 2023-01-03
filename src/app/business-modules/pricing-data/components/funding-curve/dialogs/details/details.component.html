@@ -1,0 +1,35 @@
+<h1 mat-dialog-title>
+  Details Funding Curve [{{ currenciesMap.get(data.currency) }}]
+</h1>
+<div class="container-fluid" mat-dialog-content>
+  <table class="table table-hover table-stripped">
+    <tr *ngIf="data.columns.indexOf('DiscountFactor') > -1">
+      <td>Discount Factor</td>
+      <td>{{ data.element.DiscountFactor }}</td>
+    </tr>
+    <tr *ngIf="data.columns.indexOf('TradeDate') > -1">
+      <td>Trade Date</td>
+      <td>{{ data.element.TradeDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+    </tr>
+    <tr *ngIf="data.columns.indexOf('MaturityDate') > -1">
+      <td>Maturity Date</td>
+      <td>{{ data.element.MaturityDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+    </tr>
+    <tr *ngIf="data.columns.indexOf('Rate') > -1">
+      <td>Rate</td>
+      <td>{{ data.element.Rate }}</td>
+    </tr>
+    <tr *ngIf="data.columns.indexOf('RowVersion') > -1">
+      <td>Row Version</td>
+      <td>{{ data.element.RowVersion }}</td>
+    </tr>
+    <tr *ngIf="data.columns.indexOf('CreatedOn') > -1">
+      <td>Created On</td>
+      <td>{{ data.element.CreatedOn | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+    </tr>
+  </table>
+
+  <div mat-dialog-actions align="end">
+    <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+  </div>
+</div>
