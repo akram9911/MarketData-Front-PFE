@@ -1,0 +1,84 @@
+<h1 mat-dialog-title class="seed-title">
+  Mock Data - Bonds
+
+  <mat-slide-toggle
+    color="primary"
+    class="seed-toggle"
+    [(ngModel)]="saveToDBFlag"
+    >Save to Database</mat-slide-toggle
+  >
+</h1>
+
+<mat-spinner
+  mode="indeterminate"
+  color="primary"
+  class="dialog-spinner"
+  *ngIf="isLoadingResults"
+></mat-spinner>
+
+<div class="container-fluid" mat-dialog-content>
+  <div class="alert alert-danger" *ngIf="errors != null">
+    {{ errors | json }}
+  </div>
+  <form [formGroup]="seedBondForm" (ngSubmit)="submit()" id="seedBondForm">
+    <div class="row">
+      <div class="col">
+        <mat-form-field appearance="outline">
+          <mat-label>Bond Count</mat-label>
+          <input matInput formControlName="bondCount" type="number" />
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-6">
+        <mat-form-field appearance="outline">
+          <mat-label>Issue Date Year Start</mat-label>
+          <input matInput formControlName="issueDateYearStart" type="number" />
+        </mat-form-field>
+      </div>
+      <div class="col-6">
+        <mat-form-field appearance="outline">
+          <mat-label>Issue Date Year End</mat-label>
+          <input matInput formControlName="issueDateYearEnd" type="number" />
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-6">
+        <mat-form-field appearance="outline">
+          <mat-label>Maturity Start Step By Year</mat-label>
+          <input
+            matInput
+            formControlName="maturityStartStepByYear"
+            type="number"
+          />
+        </mat-form-field>
+      </div>
+      <div class="col-6">
+        <mat-form-field appearance="outline">
+          <mat-label>Maturity End Step By Year</mat-label>
+          <input
+            matInput
+            formControlName="maturityEndStepByYear"
+            type="number"
+          />
+        </mat-form-field>
+      </div>
+    </div>
+  </form>
+</div>
+<mat-divider class="divider"></mat-divider>
+<div mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-button mat-dialog-close color="primary" (click)="onNoClick()">
+    Cancel
+  </button>
+  <button
+    mat-flat-button
+    color="primary"
+    cdkFocusInitial
+    form="seedBondForm"
+    type="submit"
+  >
+    Seed
+  </button>
+</div>

@@ -28,6 +28,7 @@ import { ClaimGuard } from "./auth/_helpers/claim.guard";
 import { NotFoundComponent } from "./core/errors/pages/not-found/not-found.component";
 import { BusinessWorkspaceModule } from "./modules/cdgk/business-workspace/business-workspace.module";
 import { PricingDataModule } from "./business-modules/pricing-data/pricing-data.module";
+import { ReferentialDataModule } from "./business-modules/referential-data/referential-data.module";
 
 const routes: Routes = [
   {
@@ -35,6 +36,13 @@ const routes: Routes = [
     loadChildren: () =>
       import("./business-modules/pricing-data/pricing-data.module").then(
         (m) => m.PricingDataModule
+      ),
+  },
+  {
+    path: "ref-data",
+    loadChildren: () =>
+      import("./business-modules/referential-data/referential-data.module").then(
+        (m) => m.ReferentialDataModule
       ),
   },
   {
@@ -74,13 +82,13 @@ const routes: Routes = [
         (m) => m.DataSharedModule
       ),
   },
-  {
+  /* {
     path: "ref-data",
     loadChildren: () =>
       import("../../projects/ReferentialData/src/app/app.module").then(
         (m) => m.ReferentialDataSharedModule
       ),
-  },
+  }, */
   {
     path: "deals",
     loadChildren: () =>
@@ -105,8 +113,8 @@ const routes: Routes = [
   {
     path: "ref-data-sidebar",
     loadChildren: () =>
-      import("../../projects/ReferentialData/src/app/app.module").then(
-        (m) => m.ReferentialDataSharedModule
+      import("./business-modules/referential-data/referential-data.module").then(
+        (m) => m.ReferentialDataModule
       ),
     component: RSidebar,
     outlet: "sidebar",
@@ -229,10 +237,10 @@ const routes: Routes = [
   imports: [
     RouterModule.forRoot(routes, { relativeLinkResolution: 'legacy' }),
     PricingDataModule,
+    ReferentialDataModule,
     QuantitativeResearchSharedModule.forRoot(),
     SolutionsSharedModule.forRoot(),
     DataSharedModule.forRoot(),
-    ReferentialDataSharedModule.forRoot(),
     MarketDataSharedModule.forRoot(),
     DealsSharedModule.forRoot(),
     SecuritySharedModule.forRoot(),

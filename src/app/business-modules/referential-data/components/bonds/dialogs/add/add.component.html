@@ -1,0 +1,2305 @@
+<h1 mat-dialog-title>Add Bond</h1>
+
+<div class="container-fluid" mat-dialog-content id="bond-add-dialog">
+  <form
+    class="mat-dialog-content"
+    (ngSubmit)="submit()"
+    [formGroup]="_addForm"
+    id="bond-add-form"
+  >
+    <mat-horizontal-stepper #stepper>
+      <!--General Step -->
+      <mat-step [stepControl]="_addForm['controls'].general" errorMessage="">
+        <div formGroupName="general">
+          <ng-template matStepLabel>General</ng-template>
+
+          <div class="row">
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>ISIN</mat-label>
+                <input matInput type="text" formControlName="Isin" />
+                <mat-error
+                  *ngIf="
+                    _generalGroup.controls['Isin'].hasError('ServerValidation')
+                  "
+                >
+                  <div *ngFor="let err of errors.Isin">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Name</mat-label>
+                <input matInput type="text" formControlName="Name" />
+                <mat-error
+                  *ngIf="
+                    _generalGroup.controls['Name'].hasError('ServerValidation')
+                  "
+                >
+                  <div *ngFor="let err of errors.Name">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <!--   <div class="col-6">
+              <mat-form-field color="primary">
+                <mat-label>Classe Actif</mat-label>
+                <mat-select formControlName="AssetClassID">
+                  <mat-option *ngFor="let sc of assetClasses" [value]="sc.ID">
+                    {{ sc.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _generalGroup.controls['AssetClassID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.AssetClassID">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div> -->
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Bond type</mat-label>
+                <mat-select formControlName="BondSubClassID">
+                  <mat-option
+                    *ngFor="let ost of bondSubClasses"
+                    [value]="ost.ID"
+                  >
+                    {{ ost.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _generalGroup.controls['BondSubClassID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.BondSubClassID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label> FCPT Actif</mat-label>
+                <input matInput type="text" formControlName="FpctActif" />
+                <mat-error
+                  *ngIf="
+                    _generalGroup.controls['FpctActif'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.FpctActif">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <input
+                  type="text"
+                  name="Emetteur"
+                  placeholder="Issuer"
+                  matInput
+                  [formControl]="searchIssuerControl"
+                  [matAutocomplete]="autoIssuer"
+                />
+                <mat-autocomplete
+                  #autoIssuer="matAutocomplete"
+                  [displayWith]="displayFn"
+                >
+                  <mat-option
+                    *ngFor="let e of filteredIssuers | async"
+                    [value]="e"
+                    class="autocomplete-option"
+                    >{{ e.ShortName }}</mat-option
+                  >
+                </mat-autocomplete>
+                <mat-icon matSuffix (click)="resetIssuers()">clear</mat-icon>
+                <!--
+                <mat-label>Emetteur</mat-label>
+                <mat-select formControlName="IssuerID">
+                  <mat-option *ngFor="let c of issuers" [value]="c.ID">
+                    {{ c.ShortName }}
+                  </mat-option>
+                </mat-select> -->
+                <mat-error
+                  *ngIf="
+                    _generalGroup.controls['IssuerID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.IssuerID">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Currency</mat-label>
+                <mat-select formControlName="CurrencyID">
+                  <mat-option *ngFor="let c of currencies" [value]="c.ID">
+                    {{ c.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _generalGroup.controls['CurrencyID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.CurrencyID">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <!--       <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Secteur</mat-label>
+                <mat-select formControlName="SectorID">
+                  <mat-option *ngFor="let c of sectors" [value]="c.ID">
+                    {{ c.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _generalGroup.controls['SectorID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.SectorID">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div> -->
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Form</mat-label>
+                <mat-select formControlName="FormID">
+                  <mat-option *ngFor="let c of forms" [value]="c.ID">
+                    {{ c.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _generalGroup.controls['FormID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.FormID">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Seniority</mat-label>
+                <mat-select formControlName="SeniorityID">
+                  <mat-option *ngFor="let c of seniorities" [value]="c.ID">
+                    {{ c.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _generalGroup.controls['SeniorityID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.SeniorityID">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Centralizing Agent</mat-label>
+                <mat-select formControlName="CentralizingAgentID">
+                  <mat-option
+                    *ngFor="let c of centralizingAgents"
+                    [value]="c.ID"
+                  >
+                    {{ c.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _generalGroup.controls['CentralizingAgentID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.CentralizingAgentID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-2 checkbox-col">
+              <mat-checkbox formControlName="Quotation">Quotation</mat-checkbox>
+              <mat-error
+                *ngIf="
+                  _generalGroup.controls['Quotation'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.Quotation">- {{ err }}</div>
+              </mat-error>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Exchange</mat-label>
+                <mat-select formControlName="ExchangeID">
+                  <mat-option *ngFor="let c of stockExchanges" [value]="c.ID">
+                    {{ c.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _generalGroup.controls['ExchangeID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.ExchangeID">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-2 checkbox-col">
+              <mat-checkbox formControlName="Guaranty">Guaranty</mat-checkbox>
+              <mat-error
+                *ngIf="
+                  _generalGroup.controls['Guaranty'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.Guaranty">- {{ err }}</div>
+              </mat-error>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Guarantor</mat-label>
+                <mat-select formControlName="GuarantorID">
+                  <mat-option *ngFor="let c of guarantors" [value]="c.ID">
+                    {{ c.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _generalGroup.controls['GuarantorID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.GuarantorID">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-2 checkbox-col">
+              <mat-checkbox formControlName="IsCollateralized"
+                >Is Collateralized</mat-checkbox
+              >
+              <mat-error
+                *ngIf="
+                  _generalGroup.controls['IsCollateralized'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.IsCollateralized">
+                  - {{ err }}
+                </div>
+              </mat-error>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Collateral</mat-label>
+                <input matInput type="text" formControlName="Collateral" />
+                <mat-error
+                  *ngIf="
+                    _generalGroup.controls['Collateral'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.Collateral">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-6 checkbox-col">
+              <mat-checkbox formControlName="IsDematerialized"
+                >Is Dematerialized</mat-checkbox
+              >
+              <mat-error
+                *ngIf="
+                  _generalGroup.controls['IsDematerialized'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.IsDematerialized">
+                  - {{ err }}
+                </div>
+              </mat-error>
+            </div>
+          </div>
+          <div class="row col"></div>
+          <mat-action-row>
+            <button
+              mat-raised-button
+              matStepperNext
+              color="primary"
+              type="button"
+            >
+              Suivant
+            </button>
+          </mat-action-row>
+        </div>
+      </mat-step>
+
+      <!--Emission Step -->
+      <mat-step [stepControl]="_addForm['controls'].emission" errorMessage="">
+        <div formGroupName="emission">
+          <ng-template matStepLabel>Issuance</ng-template>
+
+          <div class="row">
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label> Issue Date</mat-label>
+                <input
+                  matInput
+                  [matDatepicker]="IssueDate"
+                  (focus)="IssueDate.open()"
+                  placeholder="Date Emission"
+                  formControlName="IssueDate"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="IssueDate"
+                ></mat-datepicker-toggle>
+                <mat-datepicker #IssueDate></mat-datepicker>
+                <mat-error
+                  *ngIf="
+                    _emissionGroup.controls['IssueDate'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.IssueDate">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Maturity Date</mat-label>
+                <input
+                  matInput
+                  [matDatepicker]="MaturityDate"
+                  (focus)="MaturityDate.open()"
+                  placeholder="Ex Date"
+                  formControlName="MaturityDate"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="MaturityDate"
+                ></mat-datepicker-toggle>
+                <mat-datepicker #MaturityDate></mat-datepicker>
+                <mat-error
+                  *ngIf="
+                    _emissionGroup.controls['MaturityDate'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.MaturityDate">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-6 checkbox-col">
+              <mat-checkbox formControlName="IsPerpetual">
+                Perpetual Emission</mat-checkbox
+              >
+              <mat-error
+                *ngIf="
+                  _emissionGroup.controls['IsPerpetual'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.IsPerpetual">- {{ err }}</div>
+              </mat-error>
+            </div>
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Face Value</mat-label>
+                <input matInput type="number" formControlName="FaceValue" />
+                <mat-error
+                  *ngIf="
+                    _emissionGroup.controls['FaceValue'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.FaceValue">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Issued Quantity</mat-label>
+                <input
+                  matInput
+                  type="number"
+                  formControlName="IssuedQuantity"
+                />
+                <mat-error
+                  *ngIf="
+                    _emissionGroup.controls['IssuedQuantity'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.IssuedQuantity">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Issued Amount</mat-label>
+                <input matInput type="number" formControlName="IssuedAmmount" />
+                <mat-error
+                  *ngIf="
+                    _emissionGroup.controls['IssuedAmmount'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.IssuedAmmount">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Issue Price</mat-label>
+                <input matInput type="number" formControlName="IssuePrice" />
+                <mat-error
+                  *ngIf="
+                    _emissionGroup.controls['IssuePrice'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.IssuePrice">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Country</mat-label>
+                <mat-select formControlName="CountryID">
+                  <mat-option *ngFor="let ost of countries" [value]="ost.ID">
+                    {{ ost.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _emissionGroup.controls['CountryID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.CountryID">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+        <mat-action-row>
+          <button
+            mat-raised-button
+            matStepperPrevious
+            type="button"
+            color="warn"
+          >
+            Previous
+          </button>
+          <button
+            mat-raised-button
+            matStepperNext
+            color="primary"
+            type="button"
+          >
+            Next
+          </button>
+        </mat-action-row>
+      </mat-step>
+
+      <!--Coupon Step -->
+      <mat-step [stepControl]="_addForm['controls'].coupon" errorMessage="">
+        <div formGroupName="coupon">
+          <ng-template matStepLabel>Coupon</ng-template>
+         
+          <div class="hr-sect"><b>
+            Interest
+          </b></div>
+          <div class="row">
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label> Coupon Frequency</mat-label>
+                <mat-select formControlName="CouponFrequencyID">
+                  <mat-option *ngFor="let ost of frequencies" [value]="ost.ID">
+                    {{ ost.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _couponGroup.controls['CouponFrequencyID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.CouponFrequencyID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>           
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label> Coupon Rate</mat-label>
+                <input matInput type="number" formControlName="CouponRate" />
+                <mat-error
+                  *ngIf="
+                    _couponGroup.controls['CouponRate'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.CouponRate">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+           
+            <div class="col-2 checkbox-col">
+              <mat-checkbox formControlName="IsFloating"
+                >Is Floating</mat-checkbox
+              >
+              <mat-error
+                *ngIf="
+                  _couponGroup.controls['IsFloating'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.IsFloating">- {{ err }}</div>
+              </mat-error>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Indexation Rate</mat-label>
+                <mat-select formControlName="IndexationRateID">
+                  <mat-option *ngFor="let b of indexations" [value]="b.ID">
+                    {{ b.ShortName }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Spread at Issue date (Bps)</mat-label>
+                <input
+                  matInput
+                  type="number"
+                  formControlName="SpreadAtIssueDate"
+                />
+                <mat-error
+                  *ngIf="
+                    _couponGroup.controls['SpreadAtIssueDate'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.SpreadAtIssueDate">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Reference Date</mat-label>
+                <mat-select formControlName="ReferenceDate">
+                  <mat-option
+                    *ngFor="let e of dateReferences | keyvalue"
+                    [value]="e.key"
+                  >
+                    {{ e.value }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _couponGroup.controls['ReferenceDate'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.ReferenceDate">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Coupon Method</mat-label>
+                <mat-select formControlName="CouponMethod">
+                  <mat-option
+                    *ngFor="let e of methodesCalculCoupons | keyvalue"
+                    [value]="e.key"
+                  >
+                    {{ e.value }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _couponGroup.controls['CouponMethod'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.CouponMethod">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Irregular Coupon Type</mat-label>
+                <mat-select formControlName="IrregularCoupon">
+                  <mat-option
+                    *ngFor="let e of typeCouponIrreguliers | keyvalue"
+                    [value]="e.key"
+                  >
+                    {{ e.value }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _couponGroup.controls['IrregularCoupon'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.IrregularCoupon">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>         
+          <div class="row">
+            <div class="col-2 checkbox-col">
+              <mat-checkbox formControlName="InterestAdjustment"
+                >Interest Adjustment</mat-checkbox
+              >
+              <mat-error
+                *ngIf="
+                  _couponGroup.controls['InterestAdjustment'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.InterestAdjustment">
+                  - {{ err }}
+                </div>
+              </mat-error>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Interest Start Date</mat-label>
+                <input
+                  matInput
+                  [matDatepicker]="InterestStartDate"
+                  (focus)="InterestStartDate.open()"
+                  placeholder="Date Début Calcul Interêt"
+                  formControlName="InterestStartDate"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="InterestStartDate"
+                ></mat-datepicker-toggle>
+                <mat-datepicker #InterestStartDate></mat-datepicker>
+                <mat-error
+                  *ngIf="
+                    _couponGroup.controls['InterestStartDate'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.InterestStartDate">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+          
+          <div class="hr-sect"><b>
+            Principal
+          </b></div>
+          <div class="row">
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Amortization Mode</mat-label>
+                <mat-select formControlName="AmortizationModeID">
+                  <mat-option
+                    *ngFor="let ost of amortizationModes"
+                    [value]="ost.ID"
+                  >
+                    {{ ost.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _couponGroup.controls['AmortizationModeID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.AmortizationModeID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>Amortization Frequency</mat-label>
+                <mat-select formControlName="AmortizationFrequencyID">
+                  <mat-option *ngFor="let ost of frequencies" [value]="ost.ID">
+                    {{ ost.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _couponGroup.controls['AmortizationFrequencyID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.AmortizationFrequencyID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field color="accent">
+                <mat-label>First Redemption Date</mat-label>
+                <input
+                  matInput
+                  [matDatepicker]="FirstRedemptionDate"
+                  (focus)="FirstRedemptionDate.open()"
+                  placeholder="Date Premier Amortissement"
+                  formControlName="FirstRedemptionDate"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="FirstRedemptionDate"
+                ></mat-datepicker-toggle>
+                <mat-datepicker #FirstRedemptionDate></mat-datepicker>
+                <mat-error
+                  *ngIf="
+                    _couponGroup.controls['FirstRedemptionDate'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.FirstRedemptionDate">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+        <mat-action-row>
+          <button
+            mat-raised-button
+            matStepperPrevious
+            type="button"
+            color="warn"
+          >
+            Previous
+          </button>
+          <button
+            mat-raised-button
+            matStepperNext
+            color="primary"
+            type="button"
+          >
+            Next
+          </button>
+        </mat-action-row>
+      </mat-step>
+
+      <!--Conventions Step -->
+      <mat-step
+        [stepControl]="_addForm['controls'].conventions"
+        errorMessage=""
+      >
+        <div formGroupName="conventions">
+          <ng-template matStepLabel>Conventions</ng-template>
+
+          <div class="row">
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Calendar</mat-label>
+                <mat-select formControlName="CalendarID">
+                  <mat-option *ngFor="let ost of calendars" [value]="ost.ID">
+                    {{ ost.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _conventionsGroup.controls['CalendarID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.CalendarID">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Day count</mat-label>
+                <mat-select formControlName="DayCountID">
+                  <mat-option *ngFor="let ost of dayCounts" [value]="ost.ID">
+                    {{ ost.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _conventionsGroup.controls['DayCountID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.DayCountID">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <!-- <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Maturity date rolling</mat-label>
+                <mat-select formControlName="MaturityDateRollingID">
+                  <mat-option *ngFor="let ost of dateRollings" [value]="ost.ID">
+                    {{ ost.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _conventionsGroup.controls[
+                      'MaturityDateRollingID'
+                    ].hasError('ServerValidation')
+                  "
+                >
+                  <div *ngFor="let err of errors.MaturityDateRollingID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div> -->
+          </div>
+
+          <div class="row">
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Accrued day count</mat-label>
+                <mat-select formControlName="AccruedDayCountID">
+                  <mat-option *ngFor="let ost of dayCounts" [value]="ost.ID">
+                    {{ ost.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _conventionsGroup.controls['AccruedDayCountID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.AccruedDayCountID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Date rolling</mat-label>
+                <mat-select formControlName="DateRollingID">
+                  <mat-option *ngFor="let ost of dateRollings" [value]="ost.ID">
+                    {{ ost.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _conventionsGroup.controls['DateRollingID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.DateRollingID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Accrued coupon rounding</mat-label>
+                <input
+                  matInput
+                  type="number"
+                  formControlName="AccruedRounding"
+                />
+                <mat-error
+                  *ngIf="
+                    _conventionsGroup.controls['AccruedRounding'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.AccruedRounding">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Coupon rounding</mat-label>
+                <input
+                  matInput
+                  type="number"
+                  formControlName="CouponRounding"
+                />
+                <mat-error
+                  *ngIf="
+                    _conventionsGroup.controls['CouponRounding'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.CouponRounding">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Price rounding</mat-label>
+                <input matInput type="number" formControlName="PriceRounding" />
+                <mat-error
+                  *ngIf="
+                    _conventionsGroup.controls['PriceRounding'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.PriceRounding">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Amortization rounding</mat-label>
+                <input
+                  matInput
+                  type="number"
+                  formControlName="AmortizationRounding"
+                />
+                <mat-error
+                  *ngIf="
+                    _conventionsGroup.controls['AmortizationRounding'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.AmortizationRounding">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6 checkbox-col">
+              <mat-checkbox formControlName="HasExDividend"
+                >Has ex-coupon</mat-checkbox
+              >
+              <mat-error
+                *ngIf="
+                  _conventionsGroup.controls['HasExDividend'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.HasExDividend">- {{ err }}</div>
+              </mat-error>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Ex-coupon days number</mat-label>
+                <input
+                  matInput
+                  type="number"
+                  formControlName="NumberExDvdDays"
+                />
+                <mat-error
+                  *ngIf="
+                    _conventionsGroup.controls['NumberExDvdDays'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.NumberExDvdDays">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Ex-coupon day type</mat-label>
+                <mat-select formControlName="TypeOfExDvdDaysID">
+                  <mat-option *ngFor="let ost of dayTypes" [value]="ost.ID">
+                    {{ ost.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _conventionsGroup.controls['TypeOfExDvdDaysID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.TypeOfExDvdDaysID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <!-- <div class="row">
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Payment lag</mat-label>
+                <input matInput type="number" formControlName="PaymentLag" />
+                <mat-error
+                  *ngIf="
+                    _conventionsGroup.controls['PaymentLag'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.PaymentLag">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-6">
+              <mat-form-field color="accent">
+                <mat-label>Type of payment lag days</mat-label>
+                <mat-select formControlName="TypeOfPaymentLagDaysID">
+                  <mat-option *ngFor="let ost of dayTypes" [value]="ost.ID">
+                    {{ ost.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _conventionsGroup.controls[
+                      'TypeOfPaymentLagDaysID'
+                    ].hasError('ServerValidation')
+                  "
+                >
+                  <div *ngFor="let err of errors.TypeOfPaymentLagDaysID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div> -->
+
+          <div class="row">
+            <div class="col-6">
+              <input type="file" (change)="onFileChange($event)" />
+            </div>
+          </div>
+        </div>
+        <mat-action-row>
+          <button
+            mat-raised-button
+            matStepperPrevious
+            type="button"
+            color="warn"
+          >
+            Previous
+          </button>
+          <button
+            mat-raised-button
+            matStepperNext
+            color="primary"
+            type="button"
+          >
+            Next
+          </button>
+        </mat-action-row>
+      </mat-step>
+
+      <!--CashFlows Step -->
+      <mat-step
+        [stepControl]="_addForm['controls'].DynamicCashflows"
+        errorMessage=""
+      >
+        <div formGroupName="DynamicCashflows">
+          <ng-template matStepLabel>Cashflow</ng-template>
+
+          <div class="jumbotron">
+            <button
+              mat-raised-button
+              type="button"
+              (click)="addCashflow()"
+              color="primary"
+            >
+              <mat-icon>create_new_folder</mat-icon>
+              Add new cashflow
+            </button>
+            &nbsp;
+            <button
+              mat-raised-button
+              type="button"
+              (click)="generateCashflow()"
+              color="accent"
+            >
+              <mat-icon>sync</mat-icon>
+              Generate cashflows
+            </button>
+            <hr />
+            <div
+              class="alert alert-danger"
+              role="alert"
+              *ngIf="cashflowGenerationErrors != null"
+            >
+              <div class="lead">{{ cashflowGenerationErrors?.Message }}</div>
+            </div>
+
+            <mat-accordion>
+              <mat-expansion-panel disabled>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <tr class="expansion-header">
+                      <td>Period start</td>
+                      <td>Period end</td>
+                      <td>Effective rate</td>
+                      <td>Payment date</td>
+                      <td>Cashflow interest</td>
+                      <td>CashFlow redemption</td>
+                      <td>Indexation rate</td>
+                      <td>#</td>
+                    </tr>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+              </mat-expansion-panel>
+              <mat-expansion-panel
+                *ngFor="
+                  let cashflow of DynamicCashflows.controls;
+                  let i = index
+                "
+                hideToggle
+              >
+                <mat-expansion-panel-header style="padding: 0 24px !important">
+                  <mat-panel-title>
+                    <tr class="expansion-header lead">
+                      <td>
+                        {{
+                          DynamicCashflows.value[i].periode_montant.PeriodStart
+                            | date: "dd/MM/yyyy"
+                        }}
+                      </td>
+                      <td>
+                        {{
+                          DynamicCashflows.value[i].periode_montant.PeriodEnd
+                            | date: "dd/MM/yyyy"
+                        }}
+                      </td>
+                      <td>
+                        {{
+                          DynamicCashflows.value[i].fixing_taux.EffectiveRate
+                        }}
+                      </td>
+                      <td>
+                        {{
+                          DynamicCashflows.value[i].periode_montant.PaymentDate
+                            | date: "dd/MM/yyyy"
+                        }}
+                      </td>
+                      <td>
+                        {{
+                          DynamicCashflows.value[i].periode_montant
+                            .InterestCashFlow
+                        }}
+                      </td>
+                      <td>
+                        {{
+                          DynamicCashflows.value[i].periode_montant
+                            .RedemptionCashFlow
+                        }}
+                      </td>
+                      <td>
+                        {{
+                          DynamicCashflows.value[i].fixing_taux.IndexationRateID
+                        }}
+                      </td>
+                      <td>
+                        <mat-icon (click)="deleteCashflow(i)" color="warn"
+                          >delete</mat-icon
+                        >
+                      </td>
+                    </tr>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <mat-tab-group class="collapsed-mat-tab-group">
+                  <mat-tab
+                    label="Period/Amount"
+                    [formGroup]="
+                      DynamicCashflows.controls[i]['controls'].periode_montant
+                    "
+                  >
+                    <div class="container-fluid">
+                      <br />
+
+                      <div class="row">
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Period start</mat-label>
+                            <input
+                              matInput
+                              [matDatepicker]="PeriodStart"
+                              (focus)="PeriodStart.open()"
+                              placeholder="Date Emission"
+                              formControlName="PeriodStart"
+                            />
+                            <mat-datepicker-toggle
+                              matSuffix
+                              [for]="PeriodStart"
+                            ></mat-datepicker-toggle>
+                            <mat-datepicker #PeriodStart></mat-datepicker>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Period end</mat-label>
+                            <input
+                              matInput
+                              [matDatepicker]="PeriodEnd"
+                              (focus)="PeriodEnd.open()"
+                              placeholder="PeriodEnd"
+                              formControlName="PeriodEnd"
+                            />
+                            <mat-datepicker-toggle
+                              matSuffix
+                              [for]="PeriodEnd"
+                            ></mat-datepicker-toggle>
+                            <mat-datepicker #PeriodEnd></mat-datepicker>
+                          </mat-form-field>
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Payment date</mat-label>
+                            <input
+                              matInput
+                              [matDatepicker]="PaymentDate"
+                              (focus)="PaymentDate.open()"
+                              placeholder="PaymentDate"
+                              formControlName="PaymentDate"
+                            />
+                            <mat-datepicker-toggle
+                              matSuffix
+                              [for]="PaymentDate"
+                            ></mat-datepicker-toggle>
+                            <mat-datepicker #PaymentDate></mat-datepicker>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>CashFlow interest</mat-label>
+                            <input
+                              matInput
+                              type="number"
+                              placeholder="InterestCashFlow"
+                              formControlName="InterestCashFlow"
+                            />
+                          </mat-form-field>
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-md-4">
+                          <mat-form-field color="accent">
+                            <mat-label>CashFlow redemption</mat-label>
+                            <input
+                              matInput
+                              type="number"
+                              placeholder="RedemptionCashFlow"
+                              formControlName="RedemptionCashFlow"
+                            />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-4">
+                          <mat-form-field color="accent">
+                            <mat-label>Reimbursed nominal</mat-label>
+                            <input
+                              matInput
+                              type="number"
+                              placeholder="ReimbursedNominal"
+                              formControlName="ReimbursedNominal"
+                            />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-4">
+                          <mat-form-field color="accent">
+                            <mat-label>Remaining nominal</mat-label>
+                            <input
+                              matInput
+                              type="number"
+                              placeholder="RemainingNominal"
+                              formControlName="RemainingNominal"
+                            />
+                          </mat-form-field>
+                        </div>
+                      </div>
+                    </div>
+                  </mat-tab>
+                  <mat-tab
+                    label="Fixing rate"
+                    [formGroup]="
+                      DynamicCashflows.controls[i]['controls'].fixing_taux
+                    "
+                  >
+                    <div class="container-fluid">
+                      <br />
+
+                      <div class="row">
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Fixing period start </mat-label>
+                            <input
+                              matInput
+                              [matDatepicker]="FixStart"
+                              (focus)="FixStart.open()"
+                              placeholder="FixStart"
+                              formControlName="FixStart"
+                            />
+                            <mat-datepicker-toggle
+                              matSuffix
+                              [for]="FixStart"
+                            ></mat-datepicker-toggle>
+                            <mat-datepicker #FixStart></mat-datepicker>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Fixing period end</mat-label>
+                            <input
+                              matInput
+                              [matDatepicker]="FixEnd"
+                              (focus)="FixEnd.open()"
+                              placeholder="FixEnd"
+                              formControlName="FixEnd"
+                            />
+                            <mat-datepicker-toggle
+                              matSuffix
+                              [for]="FixEnd"
+                            ></mat-datepicker-toggle>
+                            <mat-datepicker #FixEnd></mat-datepicker>
+                          </mat-form-field>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Indexation rate</mat-label>
+                            <mat-select formControlName="IndexationRateID">
+                              <mat-option
+                                *ngFor="let b of indexations"
+                                [value]="b.ID"
+                              >
+                                {{ b.ShortName }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Mode</mat-label>
+                            <mat-select formControlName="ModeID">
+                              <mat-option
+                                *ngFor="let b of modes"
+                                [value]="b.ID"
+                              >
+                                {{ b.ShortName }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Additive margin</mat-label>
+                            <input
+                              matInput
+                              type="number"
+                              placeholder="AdditiveMargin"
+                              formControlName="AdditiveMargin"
+                            />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Multiplicative margin</mat-label>
+                            <input
+                              matInput
+                              type="number"
+                              placeholder="MultiplicativeMargin"
+                              formControlName="MultiplicativeMargin"
+                            />
+                          </mat-form-field>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Cap</mat-label>
+                            <input
+                              matInput
+                              type="number"
+                              placeholder="Cap"
+                              formControlName="Cap"
+                            />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Floor</mat-label>
+                            <input
+                              matInput
+                              type="number"
+                              placeholder="Floor"
+                              formControlName="Floor"
+                            />
+                          </mat-form-field>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Effective rate</mat-label>
+                            <input
+                              matInput
+                              type="number"
+                              placeholder="EffectiveRate"
+                              formControlName="EffectiveRate"
+                            />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Reset frequency</mat-label>
+                            <mat-select formControlName="ResetFrequencyID">
+                              <mat-option
+                                *ngFor="let b of frequencies"
+                                [value]="b.ID"
+                              >
+                                {{ b.ShortName }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                      </div>
+                    </div>
+                  </mat-tab>
+                </mat-tab-group>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </div>
+          <br /><br />
+        </div>
+        <mat-action-row>
+          <button
+            mat-raised-button
+            matStepperPrevious
+            type="button"
+            color="warn"
+          >
+            Previous
+          </button>
+          <button
+            mat-raised-button
+            matStepperNext
+            color="primary"
+            type="button"
+          >
+            Next
+          </button>
+        </mat-action-row>
+      </mat-step>
+
+      <!--Optionalité Step -->
+      <mat-step
+        [stepControl]="_addForm['controls'].optionalite"
+        errorMessage=""
+      >
+        <div formGroupName="optionalite">
+          <ng-template matStepLabel>Optionality</ng-template>
+
+          <div class="row">
+            <div class="col-6 checkbox-col">
+              <mat-checkbox color="primary" formControlName="IsCallable"
+                >Callable</mat-checkbox
+              >
+              <mat-error
+                *ngIf="
+                  _optionaliteGroup.controls['IsCallable'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.IsCallable">- {{ err }}</div>
+              </mat-error>
+            </div>
+            <div class="col-6 checkbox-col">
+              <mat-checkbox color="primary" formControlName="IsPuttable"
+                >Puttable</mat-checkbox
+              >
+              <mat-error
+                *ngIf="
+                  _optionaliteGroup.controls['IsPuttable'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.IsPuttable">- {{ err }}</div>
+              </mat-error>
+            </div>
+          </div>
+
+          <div class="jumbotron" *ngIf="showOptions()">
+            <button
+              mat-raised-button
+              type="button"
+              (click)="addBondOption()"
+              color="primary"
+            >
+              <mat-icon>create_new_folder</mat-icon>
+              Add new bond option
+            </button>
+
+            <hr />
+
+            <mat-accordion>
+              <mat-expansion-panel disabled>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <tr class="expansion-header">
+                      <td>Option type</td>
+                      <td>Start date</td>
+                      <td>End date</td>
+                      <td>Strike</td>
+                      <td>Option style</td>
+                      <td>#</td>
+                    </tr>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+              </mat-expansion-panel>
+              <mat-expansion-panel
+                *ngFor="let bond of DynamicBondOptions.controls; let i = index"
+                hideToggle
+              >
+                <mat-expansion-panel-header style="padding: 0 24px !important">
+                  <mat-panel-title>
+                    <tr class="expansion-header lead">
+                      <td>
+                        {{ DynamicBondOptions.value[i].general.OptionType }}
+                      </td>
+                      <td>
+                        {{
+                          DynamicBondOptions.value[i].general.StartDate
+                            | date: "dd/MM/yyyy"
+                        }}
+                      </td>
+                      <td>
+                        {{
+                          DynamicBondOptions.value[i].general.EndDate
+                            | date: "dd/MM/yyyy"
+                        }}
+                      </td>
+                      <td>{{ DynamicBondOptions.value[i].general.Strike }}</td>
+                      <td>
+                        {{
+                          getLabelFromArray(
+                            DynamicBondOptions.value[i].general.OptionStyleID,
+                            optionStyles
+                          )?.ShortName
+                        }}
+                      </td>
+                      <td>
+                        <mat-icon (click)="deleteBondOption(i)" color="warn"
+                          >delete</mat-icon
+                        >
+                      </td>
+                    </tr>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <mat-tab-group>
+                  <mat-tab
+                    label="General"
+                    [formGroup]="
+                      DynamicBondOptions.controls[i]['controls'].general
+                    "
+                  >
+                    <div class="container-fluid">
+                      <br />
+                      <div class="row">
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Start date</mat-label>
+                            <input
+                              matInput
+                              [matDatepicker]="StartDate"
+                              (focus)="StartDate.open()"
+                              placeholder="Date Emission"
+                              formControlName="StartDate"
+                            />
+                            <mat-datepicker-toggle
+                              matSuffix
+                              [for]="StartDate"
+                            ></mat-datepicker-toggle>
+                            <mat-datepicker #StartDate></mat-datepicker>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>End date</mat-label>
+                            <input
+                              matInput
+                              [matDatepicker]="EndDate"
+                              (focus)="EndDate.open()"
+                              placeholder="Date Emission"
+                              formControlName="EndDate"
+                            />
+                            <mat-datepicker-toggle
+                              matSuffix
+                              [for]="EndDate"
+                            ></mat-datepicker-toggle>
+                            <mat-datepicker #EndDate></mat-datepicker>
+                          </mat-form-field>
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Strike</mat-label>
+                            <input
+                              matInput
+                              type="number"
+                              placeholder="Strike"
+                              formControlName="Strike"
+                            />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-6">
+                          <mat-form-field color="primary">
+                            <mat-label>Option type</mat-label>
+                            <mat-select formControlName="OptionType">
+                              <mat-option
+                                *ngFor="let to of getTypeOptions() | keyvalue"
+                                [value]="to.value"
+                              >
+                                {{ to.key }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Option style</mat-label>
+                            <mat-select formControlName="OptionStyleID">
+                              <mat-option
+                                *ngFor="let b of optionStyles"
+                                [value]="b.ID"
+                              >
+                                {{ b.ShortName }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                      </div>
+                    </div>
+                  </mat-tab>
+                  <mat-tab
+                    label="Conventions"
+                    [formGroup]="
+                      DynamicBondOptions.controls[i]['controls'].conventions
+                    "
+                  >
+                    <div class="container-fluid">
+                      <br />
+                      <div class="row">
+                        <div class="col-6">
+                          <mat-form-field color="accent">
+                            <mat-label> Option frequency</mat-label>
+                            <mat-select formControlName="OptionFrequencyID">
+                              <mat-option
+                                *ngFor="let b of frequencies"
+                                [value]="b.ID"
+                              >
+                                {{ b.ShortName }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-6">
+                          <mat-form-field color="accent">
+                            <mat-label> Date rolling</mat-label>
+                            <mat-select formControlName="DateRollingID">
+                              <mat-option
+                                *ngFor="let b of dateRollings"
+                                [value]="b.ID"
+                              >
+                                {{ b.ShortName }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-6">
+                          <mat-form-field color="accent">
+                            <mat-label> Notification period</mat-label>
+                            <input
+                              matInput
+                              type="number"
+                              placeholder="Période Notification"
+                              formControlName="NotificationPeriod"
+                            />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Notification day type </mat-label>
+                            <mat-select formControlName="DayTypeID">
+                              <mat-option
+                                *ngFor="let b of dayTypes"
+                                [value]="b.ID"
+                              >
+                                {{ b.ShortName }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                      </div>
+                    </div>
+                  </mat-tab>
+                </mat-tab-group>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </div>
+
+          <br /><br />
+        </div>
+        <mat-action-row>
+          <button
+            mat-raised-button
+            matStepperPrevious
+            type="button"
+            color="warn"
+          >
+            Previous
+          </button>
+          <button
+            mat-raised-button
+            matStepperNext
+            color="primary"
+            type="button"
+          >
+            Next
+          </button>
+        </mat-action-row>
+      </mat-step>
+
+      <!--Convertibilité Step -->
+      <mat-step
+        [stepControl]="_addForm['controls'].convertibilite"
+        errorMessage=""
+      >
+        <div formGroupName="convertibilite">
+          <ng-template matStepLabel>Convertibility</ng-template>
+          <div class="row">
+            <div class="col-6 checkbox-col">
+              <mat-checkbox color="primary" formControlName="IsConvertible"
+                >Convertible</mat-checkbox
+              >
+              <mat-error
+                *ngIf="
+                  _convertibiliteGroup.controls['IsConvertible'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.IsConvertible">- {{ err }}</div>
+              </mat-error>
+            </div>
+          </div>
+
+          <div class="jumbotron" *ngIf="showConvertibilityOptions()">
+            <button
+              mat-raised-button
+              type="button"
+              (click)="addBondConvertibilityOption()"
+              color="primary"
+            >
+              <mat-icon>create_new_folder</mat-icon>
+              Add new convertibility option
+            </button>
+            <hr />
+
+            <mat-accordion>
+              <mat-expansion-panel disabled>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <tr class="expansion-header">
+                      <td>Start date</td>
+                      <td>End date</td>
+                      <td>Converted security asset class </td>
+                      <td>Converted security isin</td>
+                      <td>Conversion ratio</td>
+                      <td>#</td>
+                    </tr>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+              </mat-expansion-panel>
+              <mat-expansion-panel
+                *ngFor="
+                  let bond of DynamicBondConvertibilityOptions.controls;
+                  let i = index
+                "
+                hideToggle
+              >
+                <mat-expansion-panel-header style="padding: 0 24px !important">
+                  <mat-panel-title>
+                    <tr class="expansion-header lead">
+                      <td>
+                        {{
+                          DynamicBondConvertibilityOptions.value[i].general
+                            .StartDate | date: "dd/MM/yyyy"
+                        }}
+                      </td>
+                      <td>
+                        {{
+                          DynamicBondConvertibilityOptions.value[i].general
+                            .EndDate | date: "dd/MM/yyyy"
+                        }}
+                      </td>
+                      <td>
+                        {{
+                          getLabelFromArray(
+                            DynamicBondConvertibilityOptions.value[i].general
+                              .ConvertedSecurityAssetClassID,
+                            assetClasses
+                          )?.ShortName
+                        }}
+                      </td>
+                      <td>
+                        {{
+                          DynamicBondConvertibilityOptions.value[i].general
+                            .ConvertedSecurityIsin
+                        }}
+                      </td>
+                      <td>
+                        {{
+                          DynamicBondConvertibilityOptions.value[i].general
+                            .ConversionRatio
+                        }}
+                      </td>
+                      <td>
+                        <mat-icon
+                          (click)="deleteBondConvertibilityOption(i)"
+                          color="warn"
+                          >delete</mat-icon
+                        >
+                      </td>
+                    </tr>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <mat-tab-group>
+                  <mat-tab
+                    label="General"
+                    [formGroup]="
+                      DynamicBondConvertibilityOptions.controls[i]['controls']
+                        .general
+                    "
+                  >
+                    <div class="container-fluid">
+                      <br />
+                      <div class="row">
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Start date</mat-label>
+                            <input
+                              matInput
+                              [matDatepicker]="StartDate"
+                              (focus)="StartDate.open()"
+                              placeholder="Date Emission"
+                              formControlName="StartDate"
+                            />
+                            <mat-datepicker-toggle
+                              matSuffix
+                              [for]="StartDate"
+                            ></mat-datepicker-toggle>
+                            <mat-datepicker #StartDate></mat-datepicker>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>End date</mat-label>
+                            <input
+                              matInput
+                              [matDatepicker]="EndDate"
+                              (focus)="EndDate.open()"
+                              placeholder="Date Emission"
+                              formControlName="EndDate"
+                            />
+                            <mat-datepicker-toggle
+                              matSuffix
+                              [for]="EndDate"
+                            ></mat-datepicker-toggle>
+                            <mat-datepicker #EndDate></mat-datepicker>
+                          </mat-form-field>
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-md-6">
+                          <mat-form-field color="primary">
+                            <mat-label>Converted security asset class</mat-label>
+                            <mat-select
+                              formControlName="ConvertedSecurityAssetClassID"
+                            >
+                              <mat-option
+                                *ngFor="let b of assetClasses"
+                                [value]="b.ID"
+                              >
+                                {{ b.ShortName }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Converted security isin</mat-label>
+                            <input
+                              matInput
+                              type="text"
+                              placeholder="ConvertedSecurityIsin"
+                              formControlName="ConvertedSecurityIsin"
+                            />
+                          </mat-form-field>
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-md-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Conversion ratio</mat-label>
+                            <input
+                              matInput
+                              type="number"
+                              placeholder="ConversionRatio"
+                              formControlName="ConversionRatio"
+                            />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-6 checkbox-col">
+                          <mat-checkbox
+                            color="primary"
+                            formControlName="AccruedOnConversion"
+                            >Accrued on conversion</mat-checkbox
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </mat-tab>
+                  <mat-tab
+                    label="Option"
+                    [formGroup]="
+                      DynamicBondConvertibilityOptions.controls[i]['controls']
+                        .option
+                    "
+                  >
+                    <div class="container-fluid">
+                      <br />
+                      <div class="row">
+                        <div class="col-6">
+                          <mat-form-field color="accent">
+                            <mat-label> Option type</mat-label>
+                            <mat-select formControlName="ConversionTypeID">
+                              <mat-option
+                                *ngFor="let b of optionStyles"
+                                [value]="b.ID"
+                              >
+                                {{ b.ShortName }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-6">
+                          <mat-form-field color="accent">
+                            <mat-label> Option frequency</mat-label>
+                            <mat-select formControlName="ConversionFrequencyID">
+                              <mat-option
+                                *ngFor="let b of frequencies"
+                                [value]="b.ID"
+                              >
+                                {{ b.ShortName }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Settlement type</mat-label>
+                            <mat-select formControlName="SettlementID">
+                              <mat-option
+                                *ngFor="let b of settelements"
+                                [value]="b.ID"
+                              >
+                                {{ b.ShortName }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                        <div class="col-6">
+                          <mat-form-field color="accent">
+                            <mat-label>Date rolling</mat-label>
+                            <mat-select formControlName="DateRollingID">
+                              <mat-option
+                                *ngFor="let b of dateRollings"
+                                [value]="b.ID"
+                              >
+                                {{ b.ShortName }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-6">
+                          <mat-form-field color="accent">
+                            <mat-label> Notification period</mat-label>
+                            <input
+                              matInput
+                              type="number"
+                              placeholder="Période Notification"
+                              formControlName="NotificationPeriod"
+                            />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-6">
+                          <mat-form-field color="accent">
+                            <mat-label
+                              >Notification day type</mat-label
+                            >
+                            <mat-select formControlName="DayTypeID">
+                              <mat-option
+                                *ngFor="let b of dayTypes"
+                                [value]="b.ID"
+                              >
+                                {{ b.ShortName }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                      </div>
+                    </div>
+                  </mat-tab>
+                </mat-tab-group>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </div>
+
+          <br /><br />
+        </div>
+        <mat-action-row>
+          <button
+            mat-raised-button
+            matStepperPrevious
+            type="button"
+            color="warn"
+          >
+            Previous
+          </button>
+          <button
+            mat-raised-button
+            matStepperNext
+            color="primary"
+            type="button"
+          >
+            Next
+          </button>
+        </mat-action-row>
+      </mat-step>
+
+      <mat-step>
+        <ng-template matStepLabel>Summary</ng-template>
+        <div class="bd-callout bd-callout-warning">
+          <ul class="list-group">
+            <li class="list-group-item">
+              ISIN : {{ _generalGroup.controls["Isin"].value }}
+            </li>
+            <li class="list-group-item">
+              Name : {{ _generalGroup.controls["Name"].value }}
+            </li>
+            <li class="list-group-item">
+              Issuer : {{ searchIssuerControl.value?.ShortName }}
+            </li>
+            <li class="list-group-item">
+              Devise :
+              {{
+                getLabelFromArray(
+                  _generalGroup.controls["CurrencyID"].value,
+                  currencies
+                )?.ShortName
+              }}
+            </li>
+          </ul>
+        </div>
+        <div class="alert alert-danger" *ngIf="errors != null">
+          <div *ngFor="let err of flattenErrors(errors)" class="text-muted">
+            - {{ err }}
+          </div>
+        </div>
+        <div
+          class="alert alert-success"
+          *ngIf="createdFlag && validationResponse == null"
+        >
+          The bond has been created successfully.
+        </div>
+        <div class="alert alert-success" *ngIf="validationResponse">
+          <h5>Validation errors</h5>
+          <ul>
+            <li *ngFor="let i of validationResponse[createdBond.Isin]">
+              {{ i }}
+            </li>
+          </ul>
+        </div>
+        <mat-action-row>
+          <button mat-raised-button matStepperPrevious type="button" color="warn">
+            Cancel
+          </button>
+          <button
+            mat-raised-button
+            matStepperNext
+            color="primary"
+            *ngIf="!createdFlag"
+            type="submit"
+          >
+            <mat-icon>add</mat-icon>
+            Save
+          </button>
+
+          <button
+            *ngIf="createdFlag"
+            mat-raised-button
+            matStepperNext
+            color="primary"
+            type="button"
+            (click)="valider()"
+          >
+            <mat-icon>done_all</mat-icon> Validate
+          </button>
+        </mat-action-row>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </form>
+</div>

@@ -1,0 +1,146 @@
+import {
+  CalendarService,
+  DateRollingService,
+  DayCountService,
+  DayTypeService,
+  FrequencyService,
+  AssetClassesService,
+  BondSubClassService,
+  FormsService,
+  EquityClassesService,
+  EquityTypesService,
+  CountriesService,
+  CurrenciesService,
+  SectorsService,
+  SenioritiesService,
+  IndexationsService,
+  ModesService,
+  AmortizationModesService,
+  CorpActionTypesService,
+  SwiftCodesService,
+  OptionStylesService,
+  SettlementsService,
+  QuotationModesService,
+  StockExchangeService,
+} from "./basic.service";
+import { HttpClient } from "@angular/common/http";
+import { DatePipe } from "@angular/common";
+import { Injectable } from "@angular/core";
+import { EnvService } from "src/app/core/services/settings/env.service";
+
+export enum BasicTypes {
+  Calendar,
+  Frequency,
+  DateRolling,
+  DayCount,
+  DayType,
+
+  AssetClasses,
+  BondSubClass,
+  Forms,
+  EquityClasses,
+  EquityTypes,
+  Countries,
+  Currencies,
+  Sectors,
+  Seniorities,
+  Indexations,
+  Modes,
+  AmortizationModes,
+  CorpActionTypes,
+  SwiftCodes,
+  OptionStyles,
+  Settlements,
+  QuotationModes,
+  StockExchange,
+}
+
+export const BasicTypesMap = new Map<number, string>([
+  [BasicTypes.Calendar, "Calendar"],
+  [BasicTypes.Frequency, "Frequency"],
+  [BasicTypes.DateRolling, "DateRolling"],
+  [BasicTypes.DayCount, "DayCount"],
+  [BasicTypes.DayType, "DayType"],
+  [BasicTypes.AssetClasses, "AssetClass"],
+  [BasicTypes.BondSubClass, "BondSubClass"],
+  [BasicTypes.Forms, "Form"],
+  [BasicTypes.EquityClasses, "EquityClass"],
+  [BasicTypes.EquityTypes, "EquityType"],
+  [BasicTypes.Countries, "Country"],
+  [BasicTypes.Currencies, "Currency"],
+  [BasicTypes.Sectors, "Sector"],
+  [BasicTypes.Seniorities, "Seniority"],
+  [BasicTypes.Indexations, "Indexation"],
+  [BasicTypes.Modes, "Mode"],
+  [BasicTypes.AmortizationModes, "AmortizationMode"],
+  [BasicTypes.CorpActionTypes, "CorpActionType"],
+  [BasicTypes.SwiftCodes, "SwiftCode"],
+  [BasicTypes.OptionStyles, "OptionStyle"],
+  [BasicTypes.Settlements, "Settlement"],
+  [BasicTypes.QuotationModes, "QuotationMode"],
+  [BasicTypes.StockExchange, "StockExchange"],
+]);
+
+@Injectable({
+  providedIn: "root",
+})
+export class BasicServiceFactory {
+  constructor(
+    private env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {}
+
+  Get(t: BasicTypes) {
+    switch (t) {
+      case BasicTypes.Calendar:
+        return new CalendarService(this.env, this.http, this.datePipe);
+      case BasicTypes.DateRolling:
+        return new DateRollingService(this.env, this.http, this.datePipe);
+      case BasicTypes.DayCount:
+        return new DayCountService(this.env, this.http, this.datePipe);
+      case BasicTypes.DayType:
+        return new DayTypeService(this.env, this.http, this.datePipe);
+      case BasicTypes.Frequency:
+        return new FrequencyService(this.env, this.http, this.datePipe);
+      case BasicTypes.AssetClasses:
+        return new AssetClassesService(this.env, this.http, this.datePipe);
+      case BasicTypes.BondSubClass:
+        return new BondSubClassService(this.env, this.http, this.datePipe);
+      case BasicTypes.Forms:
+        return new FormsService(this.env, this.http, this.datePipe);
+      case BasicTypes.EquityClasses:
+        return new EquityClassesService(this.env, this.http, this.datePipe);
+      case BasicTypes.EquityTypes:
+        return new EquityTypesService(this.env, this.http, this.datePipe);
+      case BasicTypes.Countries:
+        return new CountriesService(this.env, this.http, this.datePipe);
+      case BasicTypes.Currencies:
+        return new CurrenciesService(this.env, this.http, this.datePipe);
+      case BasicTypes.Sectors:
+        return new SectorsService(this.env, this.http, this.datePipe);
+      case BasicTypes.Seniorities:
+        return new SenioritiesService(this.env, this.http, this.datePipe);
+      case BasicTypes.Indexations:
+        return new IndexationsService(this.env, this.http, this.datePipe);
+      case BasicTypes.Modes:
+        return new ModesService(this.env, this.http, this.datePipe);
+      case BasicTypes.AmortizationModes:
+        return new AmortizationModesService(this.env, this.http, this.datePipe);
+      case BasicTypes.CorpActionTypes:
+        return new CorpActionTypesService(this.env, this.http, this.datePipe);
+      case BasicTypes.SwiftCodes:
+        return new SwiftCodesService(this.env, this.http, this.datePipe);
+      case BasicTypes.OptionStyles:
+        return new OptionStylesService(this.env, this.http, this.datePipe);
+      case BasicTypes.Settlements:
+        return new SettlementsService(this.env, this.http, this.datePipe);
+      case BasicTypes.QuotationModes:
+        return new QuotationModesService(this.env, this.http, this.datePipe);
+      case BasicTypes.StockExchange:
+        return new StockExchangeService(this.env, this.http, this.datePipe);
+      default:
+        return null;
+    }
+  }
+}

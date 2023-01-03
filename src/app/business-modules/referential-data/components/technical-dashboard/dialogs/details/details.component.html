@@ -1,0 +1,31 @@
+<h1 mat-dialog-title>Error Details</h1>
+
+<mat-spinner
+  mode="indeterminate"
+  color="primary"
+  class="dialog-spinner"
+  *ngIf="isLoadingResults"
+></mat-spinner>
+
+<div class="container-fluid" mat-dialog-content>
+  <table class="table table-hover">
+    <tr>
+      <td><b>DataSource Type</b></td>
+      <td>{{ error?.DataSourceType }}</td>
+    </tr>
+    <tr>
+      <td><b>Type</b></td>
+      <td>{{ error?.Type }}</td>
+    </tr>
+
+    <tr>
+      <td><b>Description</b></td>
+      <td>{{ error?.Description }}</td>
+    </tr>
+
+    <tr>
+      <td><b>Stack</b></td>
+      <td>{{ error?.Stack }}</td>
+    </tr>
+  </table>
+</div>

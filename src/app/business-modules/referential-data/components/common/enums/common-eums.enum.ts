@@ -1,0 +1,40 @@
+export enum ReferenceDate {
+  IssueDate,
+  MaturityDate,
+}
+
+export const ReferenceDateMap = new Map<number, string>([
+  [ReferenceDate.IssueDate, "IssueDate"],
+  [ReferenceDate.MaturityDate, "MaturityDate"],
+]);
+
+export enum CouponMethod {
+  MoneyMethod,
+  BondMethod,
+  MoroccanBondMethod,
+}
+
+export const CouponMethodMap = new Map<number, string>([
+  [CouponMethod.BondMethod, "BondMethod"],
+  [CouponMethod.MoneyMethod, "MoneyMethod"],
+  [CouponMethod.MoroccanBondMethod, "MoroccanBondMethod"],
+]);
+
+export enum IrregularCoupon {
+  Short,
+  Long,
+}
+
+export const IrregularCouponMap = new Map<number, string>([
+  [IrregularCoupon.Long, "Long"],
+  [IrregularCoupon.Short, "Short"],
+]);
+
+export enum OptionTypes {
+  Put = 1,
+  Call,
+}
+export const OptionTypesMap = new Map<number, string>([
+  [OptionTypes.Put, "Put"],
+  [OptionTypes.Call, "Call"],
+]);

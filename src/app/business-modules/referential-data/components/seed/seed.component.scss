@@ -1,0 +1,25 @@
+@import "../../../../../variables.scss";
+
+h4 {
+  font-weight: 200;
+}
+
+.jumbotron {
+  height: 100%;
+  margin-bottom: 0 !important;
+}
+
+.features {
+  padding-top: 5%;
+}
+
+.feature:hover {
+  background-color: $color-primary-dark;
+  color: white;
+  border-radius: 5px;
+  border: 15px solid #e9ecef;
+}
+.feature {
+  cursor: pointer;
+  padding: 15px;
+}

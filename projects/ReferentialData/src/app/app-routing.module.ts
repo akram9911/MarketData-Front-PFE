@@ -23,11 +23,11 @@ import { CONSTS } from "src/environments/environment.consts";
 
 const routes: Routes = [
   {
-    path: "ref-data-sidebar",
+    path: "old-ref-data-sidebar",
     component: SidebarComponent,
   },
   {
-    path: "ref-data/home",
+    path: "old-ref-data/home",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.REFERENTIAL_PROJECT_NAME, areas: [] },
     children: [
@@ -43,7 +43,7 @@ const routes: Routes = [
     ],
   },
   {
-    path: "ref-data/bonds",
+    path: "old-ref-data/bonds",
     children: [
       {
         path: "",
@@ -63,7 +63,7 @@ const routes: Routes = [
     },
   },
   {
-    path: "ref-data/actions",
+    path: "old-ref-data/actions",
     children: [
       {
         path: "",
@@ -83,7 +83,7 @@ const routes: Routes = [
     },
   },
   {
-    path: "ref-data/ost",
+    path: "old-ref-data/ost",
     children: [
       {
         path: "",
@@ -103,7 +103,7 @@ const routes: Routes = [
     },
   },
   {
-    path: "ref-data/tiers",
+    path: "old-ref-data/tiers",
     children: [
       {
         path: "",
@@ -119,7 +119,7 @@ const routes: Routes = [
     data: { project: CONSTS.REFERENTIAL_PROJECT_NAME, areas: [] },
   },
   {
-    path: "ref-data/configuration/default-values",
+    path: "old-ref-data/configuration/default-values",
     children: [
       {
         path: "",
@@ -140,7 +140,7 @@ const routes: Routes = [
     },
   },
   {
-    path: "ref-data/configuration/holidays-rule",
+    path: "old-ref-data/configuration/holidays-rule",
     children: [
       {
         path: "",
@@ -161,7 +161,7 @@ const routes: Routes = [
     },
   },
   {
-    path: "ref-data/configuration/required-fields",
+    path: "old-ref-data/configuration/required-fields",
     children: [
       {
         path: "",
@@ -182,7 +182,7 @@ const routes: Routes = [
     },
   },
   {
-    path: "ref-data/basic/:type",
+    path: "old-ref-data/basic/:type",
     children: [
       {
         path: "",
@@ -202,7 +202,7 @@ const routes: Routes = [
     },
   },
   {
-    path: "ref-data/import",
+    path: "old-ref-data/import",
     children: [
       {
         path: "",
@@ -221,7 +221,7 @@ const routes: Routes = [
     },
   },
   {
-    path: "ref-data/seed",
+    path: "old-ref-data/seed",
     children: [
       {
         path: "",
@@ -237,7 +237,7 @@ const routes: Routes = [
     data: { project: CONSTS.REFERENTIAL_PROJECT_NAME, areas: ["seed"] },
   },
   {
-    path: "ref-data/tech-dashboard",
+    path: "old-ref-data/tech-dashboard",
     children: [
       {
         path: "",
@@ -256,7 +256,7 @@ const routes: Routes = [
     },
   },
   {
-    path: "ref-data/label-config",
+    path: "old-ref-data/label-config",
     children: [
       {
         path: "",
@@ -277,7 +277,7 @@ const routes: Routes = [
     },
   },
   {
-    path: "ref-data/help",
+    path: "old-ref-data/help",
     children: [
       {
         path: "",

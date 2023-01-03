@@ -1,0 +1,18 @@
+<h1 mat-dialog-title>Details {{ data.title }}</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <table class="table table-hover">
+    <tr>
+      <td>Name</td>
+      <td>{{ data.element.ShortName }}</td>
+    </tr>
+    <tr>
+      <td>Description</td>
+      <td>{{ data.element.Description }}</td>
+    </tr>
+  </table>
+</div>
+<br />
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+</div>

@@ -1,0 +1,130 @@
+<h1 mat-dialog-title>Details Action</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <mat-tab-group>
+    <mat-tab label="General">
+      <table class="table table-hover">
+        <tr>
+          <td><b>ISIN</b></td>
+          <td>{{ detailedAction?.Isin }}</td>
+        </tr>
+        <tr>
+          <td><b>Ticker</b></td>
+          <td>{{ detailedAction?.Ticker }}</td>
+        </tr>
+        <tr>
+          <td><b>Description</b></td>
+          <td>{{ detailedAction?.Description }}</td>
+        </tr>
+        <tr>
+          <td><b>Asset class</b></td>
+          <td>{{ detailedAction.AssetClass?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Equity class</b></td>
+          <td>{{ detailedAction.EquityClass?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Issuer</b></td>
+          <td>{{ detailedAction.Issuer?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Currency</b></td>
+          <td>{{ detailedAction.Currency?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Centralizing agent</b></td>
+          <td>{{ detailedAction.CentralizingAgent?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Form</b></td>
+          <td>{{ detailedAction.Form?.ShortName }}</td>
+        </tr>
+
+        <tr>
+          <td><b>Is dematerialized</b></td>
+          <td>
+            <mat-icon *ngIf="detailedAction.IsDematerialized">done</mat-icon>
+            <mat-icon *ngIf="!detailedAction.IsDematerialized">clear</mat-icon>
+          </td>
+        </tr>
+      </table>
+    </mat-tab>
+    <mat-tab label="Issuance">
+      <table class="table table-hover">
+        <tr>
+          <td><b>Introduction date</b></td>
+          <td>{{ detailedAction.IntroductionDate | date: "dd/MM/yyyy" }}</td>
+        </tr>
+        <tr>
+          <td><b>Initial face value</b></td>
+          <td>{{ detailedAction.InitialFaceValue | number: ".8":"fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>Initial number of shares</b></td>
+          <td>{{ detailedAction.InitialNumberOfShares }}</td>
+        </tr>
+        <tr>
+          <td><b>First quotation date</b></td>
+          <td>
+            {{ detailedAction.FirstQuotationDate | date: "dd/MM/yyyy" }}
+          </td>
+        </tr>
+        <tr>
+          <td><b>Entitlement date</b></td>
+          <td>
+            {{ detailedAction.EntitlementDate | date: "dd/MM/yyyy" }}
+          </td>
+        </tr>
+      </table>
+    </mat-tab>
+    <mat-tab label="Quotation">
+      <table class="table table-hover">
+        <tr>
+          <td><b>Quotation</b></td>
+          <td>
+            <mat-icon *ngIf="detailedAction.Quotation">done</mat-icon>
+            <mat-icon *ngIf="!detailedAction.Quotation">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Quotation mode</b></td>
+          <td>{{ detailedAction.QuotationMode?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Stock exchange</b></td>
+          <td>{{ detailedAction.StockExchange?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Is delisted</b></td>
+          <td>
+            <mat-icon *ngIf="detailedAction.IsDelisted">done</mat-icon>
+            <mat-icon *ngIf="!detailedAction.IsDelisted">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Delisting date</b></td>
+          <td>{{ detailedAction.DelistingDate | date: "dd/MM/yyyy" }}</td>
+        </tr>
+      </table>
+    </mat-tab>
+    <mat-tab label="Other">
+      <table class="table table-hover">
+        <tr>
+          <td><b>Dividend frequency</b></td>
+          <td>{{ detailedAction.DividendFrequency?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Current face value</b></td>
+          <td>{{ detailedAction?.CurrentFaceValue | number: ".8":"fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>Current face value date</b></td>
+          <td>
+            {{ detailedAction?.CurrentFaceValueDate | date: "dd/MM/yyyy" }}
+          </td>
+        </tr>
+      </table>
+    </mat-tab>
+  </mat-tab-group>
+</div>

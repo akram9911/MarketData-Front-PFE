@@ -1,0 +1,59 @@
+import {
+  AssetClass,
+  EquityClass,
+  Currency,
+  EquityType,
+  Issuer,
+  Sector,
+  QuotationMode,
+  CentralizingAgent,
+  Form,
+  StockExchange,
+  Frequency,
+} from "../../common/models/common-models.model";
+import { IModel } from "src/app/core/models/model";
+import { EquityTermSheet } from "./equity-term-sheet.model";
+
+export class Equity implements IModel {
+  ID: number;
+  RowVersion: number;
+  CreatedOn: Date;
+  Isin: string;
+  Ticker: string;
+  Quotation: boolean;
+  Description: string;
+  IntroductionDate: Date;
+  EntitlementDate: Date;
+  FirstQuotationDate: Date;
+  InitialFaceValue: number;
+  InitialNumberOfShares: number;
+  IsDelisted: boolean;
+  DelistingDate: Date;
+  CurrentFaceValue: number;
+  CurrentFaceValueDate: Date;
+  AssetClassID: number;
+  AssetClass: AssetClass;
+  EquityClassID: number;
+  EquityClass: EquityClass;
+  EquityTypeID: number;
+  EquityType: EquityType;
+  CurrencyID: number;
+  Currency: Currency;
+  IssuerID: number;
+  Issuer: Issuer;
+  SectorID: number;
+  Sector: Sector;
+  StockExchangeID: number;
+  StockExchange: StockExchange;
+  QuotationModeID: number;
+  QuotationMode: QuotationMode;
+  CentralizingAgentID: number;
+  CentralizingAgent: CentralizingAgent;
+  DividendFrequencyID: number;
+  DividendFrequency: Frequency;
+  FormID: number;
+  Form: Form;
+  IsDematerialized: boolean;
+  DataSourceType: string;
+  EquityTermSheet: EquityTermSheet;
+}

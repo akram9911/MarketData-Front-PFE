@@ -1,0 +1,334 @@
+<div>
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+  ></mat-progress-bar>
+  <div class="download-spinner" *ngIf="downloadLoading">
+    <mat-progress-spinner
+      mode="indeterminate"
+      color="primary"
+    ></mat-progress-spinner>
+    <b>Download in progress ...</b>
+  </div>
+  <mat-toolbar class="head-banner-controls">
+    <h3>{{ title }}</h3>
+    <span class="spacer"></span>
+  </mat-toolbar>
+  <div class="head-banner"></div>
+
+  <div class="actions-banner">
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Filter"
+      (click)="expanded = !expanded"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+    &nbsp;
+    <button
+      mat-fab
+      class="add-button"
+      matTooltip="Refresh"
+      (click)="pagination(null)"
+    >
+      <mat-icon>refresh</mat-icon></button
+    >&nbsp;
+    <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
+      <mat-icon>cloud_download</mat-icon>
+    </button>
+    &nbsp;
+    <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <br />
+      <div class="row">
+        <div class="col">
+          <isin-autocomplete
+            (isinSelected)="selectIsin($event)"
+            type="bond"
+            [multiple]="false"
+            appearance="outline"
+          ></isin-autocomplete>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-select
+              placeholder="Currency"
+              [(ngModel)]="searchCriteria?.Bond.CurrencyID"
+            >
+              <mat-option [value]="null" selected>None</mat-option>
+
+              <mat-option *ngFor="let c of currencies" [value]="c.ID">
+                <span
+                  class="currency-flag currency-flag-{{
+                    c.ShortName | lowercase
+                  }}"
+                ></span
+                >&nbsp;{{ c.ShortName }}</mat-option
+              >
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-select
+              placeholder="Classe Obligation"
+              [(ngModel)]="searchCriteria?.Bond.BondSubClassID"
+            >
+              <mat-option [value]="null" selected>None</mat-option>
+              <mat-option *ngFor="let bsc of bondSubClasses" [value]="bsc.ID">{{
+                bsc.ShortName
+              }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <psw-autocomplete
+            [items]="issuers"
+            displayProp="ShortName"
+            appearance="outline"
+            label="Issuers"
+            (selected)="selectIssuer($event)"
+          ></psw-autocomplete>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Maturity Date</mat-label>
+            <mat-date-range-input [rangePicker]="MaturityDatePicker">
+              <input
+                matStartDate
+                placeholder="Start date"
+                [(ngModel)]="searchCriteria.StartMaturityDate"
+              />
+              <input
+                matEndDate
+                placeholder="End date"
+                [(ngModel)]="searchCriteria.EndMaturityDate"
+              />
+            </mat-date-range-input>
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="MaturityDatePicker"
+            ></mat-datepicker-toggle>
+            <mat-date-range-picker #MaturityDatePicker></mat-date-range-picker>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <mat-checkbox
+          class="col-md-6 col-lg-2 col-xs-6"
+          [(ngModel)]="searchCriteria.IsPerpetual"
+          color="primary"
+        >
+          Emission Perpetuelle
+        </mat-checkbox>
+        <mat-checkbox
+          class="col-md-6 col-lg-2 col-xs-6"
+          [(ngModel)]="searchCriteria.IsFloating"
+          color="primary"
+        >
+          Taux Variable
+        </mat-checkbox>
+        <mat-checkbox
+          class="col-md-6 col-lg-2 col-xs-6"
+          [(ngModel)]="searchCriteria.IsPuttable"
+          color="primary"
+        >
+          Puttable
+        </mat-checkbox>
+        <mat-checkbox
+          class="col-md-6 col-lg-2 col-xs-6"
+          [(ngModel)]="searchCriteria.IsConvertible"
+          color="primary"
+        >
+          Convertible
+        </mat-checkbox>
+        <mat-checkbox
+          class="col-md-6 col-lg-2 col-xs-6"
+          [(ngModel)]="searchCriteria.IsCallable"
+          color="primary"
+        >
+          Callable
+        </mat-checkbox>
+        <mat-checkbox
+          class="col-md-6 col-lg-2 col-xs-6"
+          [(ngModel)]="searchCriteria.IsValid"
+          color="primary"
+        >
+          Valide
+        </mat-checkbox>
+      </div>
+      <div class="row">
+        <div class="col">
+          <button
+            mat-flat-button
+            class="float-right"
+            color="primary"
+            (click)="applySearchCriteria()"
+          >
+            <mat-icon>search</mat-icon> Search
+          </button>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <div class="mat-elevation-z8 table-area">
+    <mat-table
+      mat-table
+      [dataSource]="listData"
+      class="ptf_table_hover"
+      id="datatable"
+      matSort
+    >
+      <div class="ptf-loading-shade" *ngIf="isLoadingResults">
+        <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+      </div>
+
+      <ng-container matColumnDef="Isin">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          ISIN
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.Isin }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Name">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Name
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{ element.Name }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Issuer.ShortName">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Issuer
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element?.Issuer.ShortName }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="CouponRate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Coupon Rate
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element.CouponRate }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="MaturityDate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Maturity Date
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element.MaturityDate | date: "dd/MM/yyyy" }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="IsValid">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          IsValid
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <mat-icon *ngIf="element.IsValid">done</mat-icon>
+          <mat-icon *ngIf="!element.IsValid">clear</mat-icon>
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="Operations">
+        <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <div class="desktop-operations">
+            <button
+              matTooltip="Details"
+              (click)="Details(element)"
+              mat-icon-button
+            >
+              <mat-icon>dehaze</mat-icon>
+            </button>
+            <button matTooltip="Audit" mat-icon-button (click)="Audit(element)">
+              <mat-icon>history</mat-icon>
+            </button>
+            <button matTooltip="Update" mat-icon-button (click)="Edit(element)">
+              <mat-icon>border_color</mat-icon>
+            </button>
+            <button
+              matTooltip="Delete"
+              mat-icon-button
+              (click)="Delete(element)"
+            >
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+
+          <button
+            mat-button
+            id="responsive-operations"
+            [matMenuTriggerFor]="opmenu"
+            matTooltip="operations"
+          >
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #opmenu="matMenu">
+            <button
+              matTooltip="Details"
+              (click)="Details(element)"
+              mat-icon-button
+            >
+              <mat-icon>dehaze</mat-icon>
+            </button>
+            <button matTooltip="Audit" mat-icon-button (click)="Audit(element)">
+              <mat-icon>history</mat-icon>
+            </button>
+            <button matTooltip="Update" mat-icon-button (click)="Edit(element)">
+              <mat-icon>border_color</mat-icon>
+            </button>
+            <button
+              matTooltip="Delete"
+              mat-icon-button
+              (click)="Delete(element)"
+            >
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </mat-menu>
+        </mat-cell>
+      </ng-container>
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
+
+      <mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        class="hover-element-row"
+        [ngClass]="{ 'simulated-row': row.DataSourceType === 'Simulation' }"
+      >
+      </mat-row>
+    </mat-table>
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h3>No records</h3>
+      </div>
+    </ng-container>
+    <mat-paginator
+      [length]="length"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="pagination($event)"
+      showFirstLastButtons
+    ></mat-paginator>
+  </div>
+</div>

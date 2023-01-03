@@ -1,0 +1,56 @@
+<h1 mat-dialog-title>Edit Default Value</h1>
+
+<div class="container-fluid" mat-dialog-content>
+  <form
+    class="mat-dialog-content"
+    (ngSubmit)="submit()"
+    [formGroup]="_editForm"
+  >
+    <mat-form-field color="primary">
+      <mat-label>Table</mat-label>
+      <mat-select formControlName="Tables">
+        <mat-option *ngFor="let e of tables | keyvalue" [value]="e.value">
+          {{ e.value }}
+        </mat-option>
+      </mat-select>
+      <mat-error
+        *ngIf="_editForm.controls['Tables'].hasError('ServerValidation')"
+      >
+        <div *ngFor="let err of errors.Tables">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field color="primary">
+      <mat-label>Navigation field</mat-label>
+      <mat-select formControlName="Navfields">
+        <mat-option *ngFor="let e of navfields | keyvalue" [value]="e.value">
+          {{ e.value }}
+        </mat-option>
+      </mat-select>
+      <mat-error
+        *ngIf="_editForm.controls['Navfields'].hasError('ServerValidation')"
+      >
+        <div *ngFor="let err of errors.Navfields">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field color="primary">
+      <mat-label>Default value</mat-label>
+      <input matInput type="text" formControlName="DefaultValue" />
+      <mat-error
+        *ngIf="_editForm.controls['DefaultValue'].hasError('ServerValidation')"
+      >
+        <div *ngFor="let err of errors.DefaultValue">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+
+    <div mat-dialog-actions align="end">
+      <button
+        mat-flat-button
+        type="submit"
+        color="primary"
+        [disabled]="!_editForm.valid"
+      >
+        <mat-icon>edit</mat-icon> Update
+      </button>
+    </div>
+  </form>
+</div>
