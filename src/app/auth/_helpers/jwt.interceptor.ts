@@ -138,8 +138,8 @@ export class JwtInterceptor implements HttpInterceptor {
                  u.expiresIn = moment().add(token.expires_in, "seconds");
            u.claims = user.claims;
            u.projects = user.projects;
-          
-           
+
+
            localStorage.setItem("currentUser", JSON.stringify(u));
 
             this.refreshTokenSubject.next(token.access_token);
@@ -148,7 +148,7 @@ export class JwtInterceptor implements HttpInterceptor {
           }),
           catchError((err) => {
             this.isRefreshing = false;
-            
+
             this.authService.logout();
             return throwError(err);
           })

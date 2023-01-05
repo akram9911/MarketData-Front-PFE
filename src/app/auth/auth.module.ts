@@ -10,29 +10,24 @@ import { CoreModule } from "../core/core.module";
 import { CookieModule } from "ngx-cookie";
 
 @NgModule({
-  declarations: [
-    LoginComponent,
-    ChangePasswordComponent,
-    NotAuthorizedComponent,
-    ProfilInfoComponent,
-  ],
-  imports: [
-    CommonModule,
-    BrowserModule,
-    RouterModule,
-    CoreModule,
-    CookieModule.forRoot(),
-  ],
-  exports: [
-    LoginComponent,
-    ChangePasswordComponent,
-    NotAuthorizedComponent,
-    ProfilInfoComponent,
-  ],
-  entryComponents: [
-    LoginComponent,
-    ChangePasswordComponent,
-    ProfilInfoComponent,
-  ],
+    declarations: [
+        LoginComponent,
+        ChangePasswordComponent,
+        NotAuthorizedComponent,
+        ProfilInfoComponent,
+    ],
+    imports: [
+        CommonModule,
+        BrowserModule,
+        RouterModule,
+        CoreModule,
+        CookieModule.forRoot(),
+    ],
+    exports: [
+        LoginComponent,
+        ChangePasswordComponent,
+        NotAuthorizedComponent,
+        ProfilInfoComponent,
+    ]
 })
 export class AuthModule {}

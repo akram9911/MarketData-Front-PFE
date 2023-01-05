@@ -9,13 +9,11 @@ import {
 
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
-import { PricingDataSharedModule } from "projects/PricingData/src/app/app.module";
 import { QuantitativeResearchSharedModule } from "projects/QuantitativeResearch/src/app/app.module";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { DataSharedModule } from "projects/Data/src/app/app.module";
 import { ReferentialDataSharedModule } from "projects/ReferentialData/src/app/app.module";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
-import bootstrap from "bootstrap";
 import { HTTP_INTERCEPTORS, HttpClientModule } from "@angular/common/http";
 import { JwtInterceptor } from "./auth/_helpers/jwt.interceptor";
 import { ErrorInterceptor } from "./auth/_helpers/error.interceptor";

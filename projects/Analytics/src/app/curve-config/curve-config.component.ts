@@ -72,7 +72,7 @@ export class CurveConfigComponent implements OnInit {
         this.getAll();
       });
   }
-  
+
   Activate(element) {
     this.dialog
     .open(ConfirmationDialogComponent, {

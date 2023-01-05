@@ -14,18 +14,17 @@ import { CoreModule } from "src/app/core/core.module";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 
 @NgModule({
-  declarations: [AppComponent, SidebarComponent, HomeComponent],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    BrowserModule,
-    HttpClientModule,
-    CoreModule,
-  ],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  providers: [SidebarStateService],
-  bootstrap: [AppComponent],
-  entryComponents: [],
+    declarations: [AppComponent, SidebarComponent, HomeComponent],
+    imports: [
+        BrowserModule,
+        AppRoutingModule,
+        BrowserModule,
+        HttpClientModule,
+        CoreModule,
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+    providers: [SidebarStateService],
+    bootstrap: [AppComponent]
 })
 export class AppModule {}
 

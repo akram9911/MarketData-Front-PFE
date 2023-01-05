@@ -1,9 +1,5 @@
 import { BrowserModule } from "@angular/platform-browser";
-import {
-  NgModule,
-  ModuleWithProviders,
-  CUSTOM_ELEMENTS_SCHEMA,
-} from "@angular/core";
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 import { ReferentialDataRoutingModule } from "./referential-data-routing.module";
 import { CoreModule } from "src/app/core/core.module";
 import { HomeComponent } from "./components/home/home.component";
@@ -69,6 +65,7 @@ import { SeedEquityComponent } from "./components/seed/dialogs/seed-equity/seed-
 import { SeedCorpActionComponent } from "./components/seed/dialogs/seed-corp-action/seed-corp-action.component";
 import { TechnicalDashboardComponent } from "./components/technical-dashboard/technical-dashboard.component";
 import { DetailsComponent } from "./components/technical-dashboard/dialogs/details/details.component";
+
 @NgModule({
   declarations: [
     HomeComponent,
@@ -134,4 +131,4 @@ import { DetailsComponent } from "./components/technical-dashboard/dialogs/detai
     // {provide: MAT_DATE_LOCALE, useValue: 'fr-FR'},
   ],
 })
-export class ReferentialDataModule { }
+export class ReferentialDataModule {}

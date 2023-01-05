@@ -45,7 +45,7 @@ export class ErrorInterceptor implements HttpInterceptor {
             );
             const error = err.error.message || err.statusText;
             return throwError(err);
-          } else 
+          } else
           if (this.authenticationService.currentUserValue != null) {
             this._notification.open(
               "Vous n'êtes pas autorisé(e) pour effectuer cette opération !",
@@ -74,7 +74,7 @@ export class ErrorInterceptor implements HttpInterceptor {
             err.error.message || err.error.Message || err.statusText;
           return throwError(err);
         } else {
-          let error = err.error.message || err.error.Message || err.statusText;        
+          let error = err.error.message || err.error.Message || err.statusText;
           this.toast.Open(err.status, err.error);
           return throwError(err);
         }

@@ -69,7 +69,7 @@ export class UpdateComponent implements OnInit, AfterViewInit {
       MaturityDate: [{ value: this.data?.element?.MaturityDate, disabled: true },[Validators.required]],
       IssuedAmount: [{ value: this.data?.element?.IssuedAmount, disabled: true },[Validators.required]],
       CurveMaturity : [this.data?.element?.CurveMaturity ]
-      
+
     });
   }
 
@@ -88,18 +88,18 @@ export class UpdateComponent implements OnInit, AfterViewInit {
     if(!this.data.update)
     {
       let e=this.bondsReferentialList.filter(p=>p.Isin==this.selectedIsin)[0];
-            this.updateForm.patchValue({         
-              Isin: e.Isin,           
+            this.updateForm.patchValue({
+              Isin: e.Isin,
               Name: e.Name,
               CouponRate: e.CouponRate,
               MaturityDate: e.MaturityDate,
               IssuedAmount: e.IssuedAmmount
               //  CurveMaturity : this.selectedCurveMaturity
-            
+
       });
     }
   }
-  onCurveMaturityChange(ev) {   
+  onCurveMaturityChange(ev) {
         this.updateForm.patchValue({
         CurveMaturity : this.selectedCurveMaturity
     });
@@ -114,7 +114,7 @@ export class UpdateComponent implements OnInit, AfterViewInit {
     console.log(this.selectedCurveMaturity);
     if(this.updateForm.valid)
     {
-      
+
     if (this.data.update) {
       let objData=new EuroBond(); objData=this.updateForm.getRawValue();
       objData.CurveMaturity=this.selectedCurveMaturity;
@@ -131,7 +131,7 @@ export class UpdateComponent implements OnInit, AfterViewInit {
           }
         );
     } else {
-      
+
       let objData =new EuroBond(); objData={
         ...this.updateForm.getRawValue(),
         Id: 0,

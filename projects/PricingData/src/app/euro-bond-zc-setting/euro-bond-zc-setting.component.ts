@@ -34,7 +34,7 @@ export class EuroBondZcSettingComponent extends PswCRUDComponent {
       "Isin",
       "Name",
       "MaturityDate",
-      "CouponRate",      
+      "CouponRate",
       "IssuedAmount",
       "CurveMaturity",
       "Operations",

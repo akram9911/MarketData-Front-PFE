@@ -73,7 +73,7 @@ export class EuroBondZcSettingService  extends ApiService<EuroBond> {
     return this.get(`${Routes.api_euro_bond_config_prefix}/IsIsinExists?isin=${isin}`)
   }
 
- 
+
   public GetReferentialEuroBonds(): Observable<Bond[]> {
     return super.getAnyList<Bond>(`${Routes.api_euro_bond_config_prefix}Foreign` );
   }
