@@ -22,6 +22,7 @@ import {
   SettlementsService,
   QuotationModesService,
   StockExchangeService,
+  DepositaireService,
 } from "./basic.service";
 import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
@@ -53,6 +54,7 @@ export enum BasicTypes {
   Settlements,
   QuotationModes,
   StockExchange,
+  Depositaire,
 }
 
 export const BasicTypesMap = new Map<number, string>([
@@ -79,6 +81,7 @@ export const BasicTypesMap = new Map<number, string>([
   [BasicTypes.Settlements, "Settlement"],
   [BasicTypes.QuotationModes, "QuotationMode"],
   [BasicTypes.StockExchange, "StockExchange"],
+  [BasicTypes.Depositaire, "Depositaire"],
 ]);
 
 @Injectable({
@@ -139,6 +142,8 @@ export class BasicServiceFactory {
         return new QuotationModesService(this.env, this.http, this.datePipe);
       case BasicTypes.StockExchange:
         return new StockExchangeService(this.env, this.http, this.datePipe);
+      case BasicTypes.Depositaire:
+        return new DepositaireService(this.env, this.http, this.datePipe);
       default:
         return null;
     }

@@ -43,6 +43,7 @@ export const api_option_styles_prefix = "/OptionStyles/";
 export const api_settlements_prefix = "/Settlements/";
 export const api_quotation_modes_prefix = "/QuotationModes/";
 export const api_stock_exchange_prefix = "/StockExchanges/";
+export const api_depositaires_prefix = "/Depositaires/";
 
 // Actions - Equities
 export const api_equities_prefix = "/Equities/";

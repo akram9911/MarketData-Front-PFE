@@ -27,6 +27,7 @@ import {
   Settlement,
   Indexation,
   Mode,
+  Depositaire,
 } from "../../../common/models/common-models.model";
 import {
   ReferenceDate,
@@ -61,6 +62,7 @@ import {
   SettlementsService,
   IndexationsService,
   ModesService,
+  DepositaireService,
 } from "../../../basic/services/basic.service";
 import {
   EntityService,
@@ -160,11 +162,15 @@ export class AddComponent extends TerminateComponent implements OnInit {
   indexations: Indexation[] = [];
   modes: Mode[] = [];
 
+  // Lists for extra fields
+  depositaires: Depositaire[] = [];
+
   _addForm: FormGroup;
   _generalGroup: FormGroup;
   _emissionGroup: FormGroup;
   _couponGroup: FormGroup;
   _conventionsGroup: FormGroup;
+  _extrasGroup: FormGroup;
   _optionaliteGroup: FormGroup;
   _convertibiliteGroup: FormGroup;
   _cashflowGroup: FormGroup;
@@ -212,6 +218,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     private _indexationService: IndexationsService,
     private _modeService: ModesService,
     private _defaultvalueService: DefaultValuesService,
+    private _depositairesService: DepositaireService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -300,6 +307,29 @@ export class AddComponent extends TerminateComponent implements OnInit {
       PaymentLag: [0, [Validators.required, ServerValidation]],
       TypeOfPaymentLagDaysID: ["", [ServerValidation]],
     });
+    this._extrasGroup = this._fb.group({
+      DepositaireID: [,[ServerValidation , Validators.required]],
+      IsTaxExemption: [,[ServerValidation]],
+      IsDiscounted: [,[ServerValidation]],
+      FaceValueDate: [,[ServerValidation,  Validators.required]],
+      SettlementDate: [,[ServerValidation]],
+      DelistingDate: [,[ServerValidation]],
+      CurrentFaceValue: [,[ServerValidation, Validators.required]],
+      IssueYield: [,[ServerValidation, Validators.required]],
+      CapitalizationRouding: [,[ServerValidation]],
+      YieldRounding: [,[ServerValidation]],
+      NominalDecimalCount: [,[ServerValidation]],
+      DecimalCount: [,[ServerValidation]],
+      RedemptionPrice: [,[ServerValidation, Validators.required]],
+      RiskPremium: [,[ServerValidation]],
+      LongName: [,[ServerValidation]],
+      PairRedemption: [,[ServerValidation]],
+      LastCouponDate: [,[ServerValidation]],
+      DateReglement: [,[ServerValidation]],
+      IsSubordonne: [,[ServerValidation, Validators.required]],
+      IsDelisted: [,[ServerValidation, Validators.required]],
+      IsIndex: [,[ServerValidation, Validators.required]],
+    });
     this._optionaliteGroup = this._fb.group({
       IsCallable: [false, [Validators.required, ServerValidation]],
       IsPuttable: [false, [Validators.required, ServerValidation]],
@@ -315,6 +345,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       emission: this._emissionGroup,
       coupon: this._couponGroup,
       conventions: this._conventionsGroup,
+      extras: this._extrasGroup,
       optionalite: this._optionaliteGroup,
       convertibilite: this._convertibiliteGroup,
       DynamicCashflows: this._fb.array([]),
@@ -659,6 +690,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
           .pipe(takeUntil(this._destroyed$))
           .subscribe((res) => {
             this.modes = res;
+          });
+        this._depositairesService
+          .getAll()
+          .pipe(takeUntil(this._destroyed$))
+          .subscribe((res) => {
+            this.depositaires = res;
           });
       });
   }

@@ -21,6 +21,7 @@ import {
   Seniority,
   TypeOfPaymentLagDays,
   TypeOfExDvdDays,
+  Depositaire,
 } from "../../common/models/common-models.model";
 import {
   ReferenceDate,
@@ -111,4 +112,28 @@ export class Bond implements IModel {
   FirstRedemptionDate: Date;
   InterestStartDate: Date;
   DataSourceType: string;
+
+  //New Fields
+  DepositaireID: number;
+  Depositaire: Depositaire;
+  IsTaxExemption: boolean;
+  IsDiscounted: boolean;
+  FaceValueDate: Date;
+  SettlementDate: Date;
+  DelistingDate: Date;
+  CurrentFaceValue: number;
+  IssueYield: number;
+  CapitalizationRouding: number;
+  YieldRounding: number;
+  NominalDecimalCount: number;
+  DecimalCount: number;
+  RedemptionPrice: Number;
+  RiskPremium: number;
+  LongName: string;
+  PairRedemption: string;
+  LastCouponDate: Date;
+  DateReglement: Date;
+  IsSubordonne: boolean;
+  IsDelisted: boolean;
+  IsIndex: boolean;
 }

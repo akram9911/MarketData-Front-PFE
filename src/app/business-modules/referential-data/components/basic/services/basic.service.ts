@@ -374,3 +374,16 @@ export class StockExchangeService extends BasicService {
     this.class_endpoint = Routes.api_stock_exchange_prefix;
   }
 }
+@Injectable({
+  providedIn: "root",
+})
+export class DepositaireService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_depositaires_prefix;
+  }
+}

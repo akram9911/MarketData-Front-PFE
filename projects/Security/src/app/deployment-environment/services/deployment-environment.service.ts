@@ -55,8 +55,7 @@ export class DeploymentEnvironmentService {
 
   public Delete(id: number): Observable<any> {
     return this.http.delete(
-      environment.SECURITY_API_URL + `/DeploymentEnvironment/${id}`,
-      { headers: this.headers }
+      environment.SECURITY_API_URL + `/DeploymentEnvironment/${id}`, { headers: this.headers }
     );
   }
 }

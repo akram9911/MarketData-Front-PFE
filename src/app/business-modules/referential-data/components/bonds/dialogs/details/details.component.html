@@ -1,4 +1,4 @@
-<h1 mat-dialog-title> Bond details</h1>
+<h1 mat-dialog-title>Bond details</h1>
 
 <div class="container-fluid" mat-dialog-content>
   <mat-tab-group>
@@ -38,7 +38,6 @@
             <mat-icon *ngIf="selectedBond?.Quotation">done</mat-icon>
             <mat-icon *ngIf="!selectedBond?.Quotation">clear</mat-icon>
           </td>
-
         </tr>
         <tr>
           <td><b>Exchange</b></td>
@@ -54,7 +53,6 @@
             <mat-icon *ngIf="selectedBond?.Guaranty">done</mat-icon>
             <mat-icon *ngIf="!selectedBond?.Guaranty">clear</mat-icon>
           </td>
-
         </tr>
         <tr>
           <td><b>Guarantor</b></td>
@@ -81,11 +79,11 @@
       <table class="table table-hover">
         <tr>
           <td><b>Issue date</b></td>
-          <td>{{ selectedBond?.IssueDate | date: "dd/MM/yyyy" }}</td>
+          <td>{{ selectedBond?.IssueDate | date : "dd/MM/yyyy" }}</td>
         </tr>
         <tr>
           <td><b>Maturity date</b></td>
-          <td>{{ selectedBond?.MaturityDate | date: "dd/MM/yyyy" }}</td>
+          <td>{{ selectedBond?.MaturityDate | date : "dd/MM/yyyy" }}</td>
         </tr>
         <tr>
           <td><b> Perpetual</b></td>
@@ -102,19 +100,21 @@
         </tr>
         <tr>
           <td><b>Issued quantity</b></td>
-          <td>{{ selectedBond?.IssuedQuantity | number: ".8":"fr-FR" }}</td>
+          <td>{{ selectedBond?.IssuedQuantity | number : ".8" : "fr-FR" }}</td>
         </tr>
         <tr>
           <td><b>Issued ammount</b></td>
-          <td>{{ selectedBond?.IssuedAmmount | number: ".8":"fr-FR" }}</td>
+          <td>{{ selectedBond?.IssuedAmmount | number : ".8" : "fr-FR" }}</td>
         </tr>
         <tr>
           <td><b>Spread at issue date (Bps)</b></td>
-          <td>{{ selectedBond?.SpreadAtIssueDate | number: ".8":"fr-FR" }}</td>
+          <td>
+            {{ selectedBond?.SpreadAtIssueDate | number : ".8" : "fr-FR" }}
+          </td>
         </tr>
         <tr>
           <td><b>Issue price</b></td>
-          <td>{{ selectedBond?.IssuePrice | number: ".8":"fr-FR" }}</td>
+          <td>{{ selectedBond?.IssuePrice | number : ".8" : "fr-FR" }}</td>
         </tr>
         <tr>
           <td><b>Country</b></td>
@@ -130,7 +130,7 @@
         </tr>
         <tr>
           <td><b>Coupon rate</b></td>
-          <td>{{ selectedBond?.CouponRate | number: ".8":"fr-FR" }}</td>
+          <td>{{ selectedBond?.CouponRate | number : ".8" : "fr-FR" }}</td>
         </tr>
         <tr>
           <td><b>Floating</b></td>
@@ -156,7 +156,7 @@
         </tr>
         <tr>
           <td><b>Interest start date</b></td>
-          <td>{{ selectedBond?.InterestStartDate | date: "dd/MM/yyyy" }}</td>
+          <td>{{ selectedBond?.InterestStartDate | date : "dd/MM/yyyy" }}</td>
         </tr>
         <tr>
           <td><b>Coupon method</b></td>
@@ -172,7 +172,7 @@
         </tr>
         <tr>
           <td><b>First redemption date</b></td>
-          <td>{{ selectedBond?.FirstRedemptionDate | date: "dd/MM/yyyy" }}</td>
+          <td>{{ selectedBond?.FirstRedemptionDate | date : "dd/MM/yyyy" }}</td>
         </tr>
       </table>
     </mat-tab>
@@ -263,6 +263,116 @@
         </tr>
       </table>
     </mat-tab>
+    <mat-tab label="Extra Informations">
+      <table class="table table-hover">
+        <tr>
+          <td><b>Depositaire</b></td>
+          <td>{{ selectedBond?.Depositaire?.ShortName }}</td>
+        </tr>
+
+        <tr>
+          <td><b>Tax Exemption</b></td>
+          <td>
+            <mat-icon *ngIf="selectedBond?.IsTaxExemption">done</mat-icon>
+            <mat-icon *ngIf="!selectedBond?.IsTaxExemption">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Discounted</b></td>
+          <td>
+            <mat-icon *ngIf="selectedBond?.IsDiscounted">done</mat-icon>
+            <mat-icon *ngIf="!selectedBond?.IsDiscounted">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>FaceValueDate</b></td>
+          <td>{{ selectedBond?.FaceValueDate | date : "dd/MM/yyyy" }}</td>
+        </tr>
+        <tr>
+          <td><b>SettlementDate</b></td>
+          <td>{{ selectedBond?.SettlementDate | date : "dd/MM/yyyy" }}</td>
+        </tr>
+        <tr>
+          <td><b>DelistingDate</b></td>
+          <td>{{ selectedBond?.DelistingDate | date : "dd/MM/yyyy" }}</td>
+        </tr>
+        <tr>
+          <td><b>CurrentFaceValue</b></td>
+          <td>
+            {{ selectedBond?.CurrentFaceValue | number : ".8" : "fr-FR" }}
+          </td>
+        </tr>
+        <tr>
+          <td><b>IssueYield</b></td>
+          <td>{{ selectedBond?.IssueYield | number : ".8" : "fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>CapitalizationRouding</b></td>
+          <td>
+            {{ selectedBond?.CapitalizationRouding | number : ".8" : "fr-FR" }}
+          </td>
+        </tr>
+        <tr>
+          <td><b>YieldRounding</b></td>
+          <td>{{ selectedBond?.YieldRounding | number : ".8" : "fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>NominalDecimalCount</b></td>
+          <td>
+            {{ selectedBond?.NominalDecimalCount | number : ".8" : "fr-FR" }}
+          </td>
+        </tr>
+        <tr>
+          <td><b>DecimalCount</b></td>
+          <td>{{ selectedBond?.DecimalCount | number : ".8" : "fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>RedemptionPrice</b></td>
+          <td>{{ selectedBond?.RedemptionPrice | number : ".8" : "fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>RiskPremium</b></td>
+          <td>{{ selectedBond?.RiskPremium | number : ".8" : "fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>LongName</b></td>
+          <td>{{ selectedBond?.LongName }}</td>
+        </tr>
+        <tr>
+          <td><b>PairRedemption</b></td>
+          <td>{{ selectedBond?.PairRedemption }}</td>
+        </tr>
+        <tr>
+          <td><b>LastCouponDate</b></td>
+          <td>{{ selectedBond?.LastCouponDate | date : "dd/MM/yyyy" }}</td>
+        </tr>
+        <tr>
+          <td><b>DateReglement</b></td>
+          <td>{{ selectedBond?.DateReglement | date : "dd/MM/yyyy" }}</td>
+        </tr>
+        <tr>
+          <td><b>Subordonne</b></td>
+          <td>
+            <mat-icon *ngIf="selectedBond?.IsSubordonne">done</mat-icon>
+            <mat-icon *ngIf="!selectedBond?.IsSubordonne">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Delisted</b></td>
+          <td>
+            <mat-icon *ngIf="selectedBond?.IsDelisted">done</mat-icon>
+            <mat-icon *ngIf="!selectedBond?.IsDelisted">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Index</b></td>
+          <td>
+            <mat-icon *ngIf="selectedBond?.IsIndex">done</mat-icon>
+            <mat-icon *ngIf="!selectedBond?.IsIndex">clear</mat-icon>
+          </td>
+        </tr>
+      </table>
+    </mat-tab>
     <mat-tab label="Bond Optionality">
       <table class="table table-hover">
         <tr>
@@ -293,13 +403,13 @@
         <ng-container matColumnDef="StartDate">
           <th mat-header-cell *matHeaderCellDef>Date Début</th>
           <td mat-cell *matCellDef="let element">
-            {{ element.StartDate | date: "dd/MM/yyyy" }}
+            {{ element.StartDate | date : "dd/MM/yyyy" }}
           </td>
         </ng-container>
         <ng-container matColumnDef="EndDate">
           <th mat-header-cell *matHeaderCellDef>Date Fin</th>
           <td mat-cell *matCellDef="let element">
-            {{ element.EndDate | date: "dd/MM/yyyy" }}
+            {{ element.EndDate | date : "dd/MM/yyyy" }}
           </td>
         </ng-container>
         <ng-container matColumnDef="Strike">
@@ -364,13 +474,13 @@
         <ng-container matColumnDef="StartDate">
           <th mat-header-cell *matHeaderCellDef>Date Début</th>
           <td mat-cell *matCellDef="let element">
-            {{ element.StartDate | date: "dd/MM/yyyy" }}
+            {{ element.StartDate | date : "dd/MM/yyyy" }}
           </td>
         </ng-container>
         <ng-container matColumnDef="EndDate">
           <th mat-header-cell *matHeaderCellDef>Date Fin</th>
           <td mat-cell *matCellDef="let element">
-            {{ element.EndDate | date: "dd/MM/yyyy" }}
+            {{ element.EndDate | date : "dd/MM/yyyy" }}
           </td>
         </ng-container>
         <ng-container matColumnDef="ConvertedSecurityAssetClass">
@@ -467,7 +577,7 @@
             Period Start
           </mat-header-cell>
           <mat-cell mat-cell *matCellDef="let element">
-            {{ element.PeriodStart | date: "dd/MM/yyyy" }}
+            {{ element.PeriodStart | date : "dd/MM/yyyy" }}
           </mat-cell>
         </ng-container>
         <ng-container matColumnDef="PeriodEnd">
@@ -475,7 +585,7 @@
             Period End
           </mat-header-cell>
           <mat-cell mat-cell *matCellDef="let element">
-            {{ element.PeriodEnd | date: "dd/MM/yyyy" }}
+            {{ element.PeriodEnd | date : "dd/MM/yyyy" }}
           </mat-cell>
         </ng-container>
         <ng-container matColumnDef="EffectiveRate">
@@ -491,7 +601,7 @@
             PaymentDate
           </mat-header-cell>
           <mat-cell mat-cell *matCellDef="let element">
-            {{ element.PaymentDate | date: "dd/MM/yyyy" }}
+            {{ element.PaymentDate | date : "dd/MM/yyyy" }}
           </mat-cell>
         </ng-container>
         <ng-container matColumnDef="InterestCashFlow">
@@ -539,7 +649,7 @@
             FixStart
           </mat-header-cell>
           <mat-cell mat-cell *matCellDef="let element">
-            {{ element.FixStart | date: "dd/MM/yyyy" }}
+            {{ element.FixStart | date : "dd/MM/yyyy" }}
           </mat-cell>
         </ng-container>
         <ng-container matColumnDef="FixEnd">
@@ -547,7 +657,7 @@
             FixEnd
           </mat-header-cell>
           <mat-cell mat-cell *matCellDef="let element">
-            {{ element.FixEnd | date: "dd/MM/yyyy" }}
+            {{ element.FixEnd | date : "dd/MM/yyyy" }}
           </mat-cell>
         </ng-container>
         <ng-container matColumnDef="IndexationRate">

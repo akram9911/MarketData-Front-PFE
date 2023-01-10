@@ -179,3 +179,9 @@ export class StockExchange extends BasicModel {}
 export class StockExchangeAudit extends BasicModelAudit {
   StockExchangeAuditID: number;
 }
+
+
+export class Depositaire extends BasicModel {}
+export class DepositaireAudit extends BasicModelAudit {
+  DepositaireAuditID: number;
+}

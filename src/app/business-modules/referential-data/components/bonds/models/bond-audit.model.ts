@@ -63,4 +63,27 @@ export class BondAudit implements IModelAudit {
   IsDematerialized: boolean;
   FirstRedemptionDate: Date;
   InterestStartDate: Date;
+
+  //New Fields
+  DepositaireID: number;
+  IsTaxExemption: boolean;
+  IsDiscounted: boolean;
+  FaceValueDate: Date;
+  SettlementDate: Date;
+  DelistingDate: Date;
+  CurrentFaceValue: number;
+  IssueYield: number;
+  CapitalizationRouding: number;
+  YieldRounding: number;
+  NominalDecimalCount: number;
+  DecimalCount: number;
+  RedemptionPrice: Number;
+  RiskPremium: number;
+  LongName: string;
+  PairRedemption: string;
+  LastCouponDate: Date;
+  DateReglement: Date;
+  IsSubordonne: boolean;
+  IsDelisted: boolean;
+  IsIndex: boolean;
 }

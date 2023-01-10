@@ -10,21 +10,11 @@ import {
 } from "@angular/common/http";
 import { Observable, of, throwError } from "rxjs";
 
-import {
-  catchError,
-  map,
-  publishReplay,
-  refCount,
-  shareReplay,
-} from "rxjs/operators";
+import { catchError, map, shareReplay } from "rxjs/operators";
 import { DatePipe } from "@angular/common";
 import { IModel } from "../models/model";
-import { environment } from "src/environments/environment";
 import { Attachment } from "projects/QuantitativeResearch/src/app/attachment/models/attachment.model";
-import { AnyMxRecord } from "dns";
-import { DeploymentEnvironmentService } from "projects/Security/src/app/deployment-environment/services/deployment-environment.service";
 import { EnvService } from "./settings/env.service";
-
 
 export const CACHED_ROUTE = new HttpContextToken(() => false);
 
@@ -51,22 +41,26 @@ export class ApiService<T extends IModel> {
    * @param projectName  : the releated project to load
    */
   async loadApiUrlDynamically(projectName: string) {
-    await this.envService.Deps$.subscribe((res) => {
-      this.api_url = res.PlatformEnvironmentEndPoints.find(
-        (x) => x.Project.Name == projectName
-      ).UrlEndPoint.trimRight();
-    });
+    if (projectName == "referential") {
+      this.api_url = "http://localhost:65462/api/v1";
+    } else {
+      await this.envService.Deps$.subscribe((res) => {
+        this.api_url = res.PlatformEnvironmentEndPoints.find(
+          (x) => x.Project.Name == projectName
+        ).UrlEndPoint.trimRight();
+      });
+    }
   }
 
   protected formatErrors(error: any) {
     if (error instanceof HttpErrorResponse) {
       return throwError({
-        message : error.error,
-        status : error?.status,
-        statusText : error?.statusText
-      })
-    }else {
-      return throwError(error.error)
+        message: error.error,
+        status: error?.status,
+        statusText: error?.statusText,
+      });
+    } else {
+      return throwError(error.error);
     }
   }
 
@@ -162,13 +156,13 @@ export class ApiService<T extends IModel> {
   protected getCommon<ST>(
     path: string,
     params: HttpParams = new HttpParams(),
-    context : HttpContext = null
+    context: HttpContext = null
   ): Observable<ST> {
     return this.http
       .get<ST>(`${this.api_url}${path}`, {
         headers: this.headers,
         params,
-        context
+        context,
       })
       .pipe(
         shareReplay({ bufferSize: 1, refCount: true }),
@@ -192,14 +186,18 @@ export class ApiService<T extends IModel> {
       .pipe(catchError(this.formatErrors));
   }
 
-  protected post(path: string, body: Object = {} , params: HttpParams = new HttpParams()): Observable<T> {
+  protected post(
+    path: string,
+    body: Object = {},
+    params: HttpParams = new HttpParams()
+  ): Observable<T> {
     const headers = new HttpHeaders()
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");
     return this.http
       .post<T>(`${this.api_url}${path}`, JSON.stringify(body), {
         headers,
-        params
+        params,
       })
       .pipe(catchError(this.formatErrors));
   }
