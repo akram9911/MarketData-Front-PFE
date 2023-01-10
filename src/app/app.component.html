@@ -10,7 +10,7 @@
     (openedChange)="toggleNavIsDisabled($event)"
   >
     <router-outlet name="sidebar"> </router-outlet>
-    <h4 class="version-number" *ngIf="debug">Version {{ pswVersion }}</h4>
+    <h4 class="version-number" >Platform.PSW@{{ pswVersion }}</h4>
     <div class="responsive-menu">
       <app-header></app-header>
     </div>
