@@ -356,7 +356,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
     //general step event handlers
     this._addForm.get("general.BondSubClassID").valueChanges.subscribe((v) => {
-      if (this.bondSubClasses.find((x) => x.ID === v).ShortName === "FPCT") {
+      if (this.bondSubClasses.find((x) => x.ID === v)?.ShortName === "FPCT") {
         this._addForm.get("general.FpctActif").enable();
       } else {
         this._addForm.get("general.FpctActif").disable();
@@ -463,241 +463,247 @@ export class AddComponent extends TerminateComponent implements OnInit {
           .map((x) => {
             BondDtoDefaultValues.set(x.Navfields + "ID", x.DefaultValue);
           });
-        this._assetClassService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.assetClasses = res;
-            this._generalGroup.patchValue({
-              AssetClassID: this.assetClasses.find(
-                (x) => x.ShortName == BondDtoDefaultValues.get("AssetClassID")
-              ).ID,
-            });
-          });
-        this._bondSubClassService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.bondSubClasses = res;
-            this._generalGroup.patchValue({
-              BondSubClassID: this.bondSubClasses.find(
-                (x) => x.ShortName == BondDtoDefaultValues.get("BondSubClassID")
-              ).ID,
-            });
-          });
-        this._issuerService
-          .GetAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.issuers = res.sort(SORTSTRING);
-            this.filteredIssuers = this.searchIssuerControl.valueChanges.pipe(
-              startWith(""),
-              map((value) => this._filterIssuers(value))
-            );
-            this.searchIssuerControl.patchValue(
-              this.issuers.find(
-                (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
-              )
-            );
-            // This is redundant just for the sake of kepping the integrity of the general form group, it has nothing todo with the form value, because the the issuer ID is taken from the autocomplete form control.
-            this._generalGroup.patchValue({
-              IssuerID: this.issuers.find(
-                (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
-              ).ID,
-            });
-          });
-        this._guarantorService
-          .GetAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.guarantors = res;
-            this._generalGroup.patchValue({
-              GuarantorID: this.guarantors.find(
-                (x) => x.ShortName == BondDtoDefaultValues.get("GuarantorID")
-              ).ID,
-            });
-          });
-        this._centralizingAgentService
-          .GetAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.centralizingAgents = res;
-            this._generalGroup.patchValue({
-              CentralizingAgentID: this.centralizingAgents.find(
-                (x) =>
-                  x.ShortName == BondDtoDefaultValues.get("CentralizingAgentID")
-              ).ID,
-            });
-          });
-        this._currencyService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.currencies = res;
-            this._generalGroup.patchValue({
-              CurrencyID: this.currencies.find(
-                (x) => x.ShortName == BondDtoDefaultValues.get("CurrencyID")
-              ).ID,
-            });
-          });
-        this._sectorService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.sectors = res;
-            this._generalGroup.patchValue({
-              SectorID: this.sectors.find(
-                (x) => x.ShortName == BondDtoDefaultValues.get("SectorID")
-              ).ID,
-            });
-          });
-        this._formService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.forms = res;
-            this._generalGroup.patchValue({
-              FormID: this.forms.find(
-                (x) => x.ShortName == BondDtoDefaultValues.get("FormID")
-              ).ID,
-            });
-          });
-        this._stockExchangeService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.stockExchanges = res;
-            this._generalGroup.patchValue({
-              ExchangeID: this.stockExchanges.find(
-                (x) => x.ShortName == BondDtoDefaultValues.get("ExchangeID")
-              ).ID,
-            });
-          });
-        this._seniorityService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.seniorities = res;
-            this._generalGroup.patchValue({
-              SeniorityID: this.seniorities.find(
-                (x) => x.ShortName == BondDtoDefaultValues.get("SeniorityID")
-              ).ID,
-            });
-          });
-        this._countryService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.countries = res;
-            this._emissionGroup.patchValue({
-              CountryID: this.countries.find(
-                (x) => x.ShortName == BondDtoDefaultValues.get("CountryID")
-              ).ID,
-            });
-          });
-        this._frequencyService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.frequencies = res;
-            this._couponGroup.patchValue({
-              CouponFrequencyID: this.frequencies.find(
-                (x) =>
-                  x.ShortName == BondDtoDefaultValues.get("CouponFrequencyID")
-              ).ID,
-              AmortizationFrequencyID: this.frequencies.find(
-                (x) =>
-                  x.ShortName ==
-                  BondDtoDefaultValues.get("AmortizationFrequencyID")
-              ).ID,
-            });
-          });
-        this._amortizationModeService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.amortizationModes = res;
-            this._couponGroup.patchValue({
-              AmortizationModeID: this.amortizationModes.find(
-                (x) =>
-                  x.ShortName == BondDtoDefaultValues.get("AmortizationModeID")
-              ).ID,
-            });
-          });
-        this._calendarService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.calendars = res;
-          });
-        this._dateRollingService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.dateRollings = res;
-            this._conventionsGroup.patchValue({
-              MaturityDateRollingID: this.dateRollings.find(
-                (x) =>
-                  x.ShortName ==
-                  BondDtoDefaultValues.get("MaturityDateRollingID")
-              ).ID,
-              DateRollingID: this.dateRollings.find(
-                (x) => x.ShortName == BondDtoDefaultValues.get("DateRollingID")
-              ).ID,
-            });
-          });
-        this._dayCountService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.dayCounts = res;
-            this._conventionsGroup.patchValue({
-              DayCountID: this.dayCounts.find(
-                (x) => x.ShortName == BondDtoDefaultValues.get("DayCountID")
-              ).ID,
-              AccruedDayCountID: this.dayCounts.find(
-                (x) =>
-                  x.ShortName == BondDtoDefaultValues.get("AccruedDayCountID")
-              ).ID,
-            });
-          });
-        this._dayTypeService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.dayTypes = res;
-          });
-        this._optionStyleService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.optionStyles = res;
-          });
-        this._settelementService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.settelements = res;
-          });
-        this._indexationService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.indexations = res;
-          });
-        this._modeService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.modes = res;
-          });
-        this._depositairesService
-          .getAll()
-          .pipe(takeUntil(this._destroyed$))
-          .subscribe((res) => {
-            this.depositaires = res;
-          });
+          this.loadValues()
+      }, err => {
+        this.loadValues()
       });
+  }
+
+  loadValues(){
+      this._assetClassService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.assetClasses = res;
+          this._generalGroup.patchValue({
+            AssetClassID: this.assetClasses.find(
+              (x) => x.ShortName == BondDtoDefaultValues.get("AssetClassID")
+            ).ID,
+          });
+        });
+      this._bondSubClassService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.bondSubClasses = res;
+          this._generalGroup.patchValue({
+            BondSubClassID: this.bondSubClasses.find(
+              (x) => x.ShortName == BondDtoDefaultValues.get("BondSubClassID")
+            )?.ID,
+          });
+        });
+      this._issuerService
+        .GetAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.issuers = res.sort(SORTSTRING);
+          this.filteredIssuers = this.searchIssuerControl.valueChanges.pipe(
+            startWith(""),
+            map((value) => this._filterIssuers(value))
+          );
+          this.searchIssuerControl.patchValue(
+            this.issuers.find(
+              (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
+            )
+          );
+          // This is redundant just for the sake of kepping the integrity of the general form group, it has nothing todo with the form value, because the the issuer ID is taken from the autocomplete form control.
+          this._generalGroup.patchValue({
+            IssuerID: this.issuers.find(
+              (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
+            )?.ID,
+          });
+        });
+      this._guarantorService
+        .GetAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.guarantors = res;
+          this._generalGroup.patchValue({
+            GuarantorID: this.guarantors.find(
+              (x) => x.ShortName == BondDtoDefaultValues.get("GuarantorID")
+            )?.ID,
+          });
+        });
+      this._centralizingAgentService
+        .GetAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.centralizingAgents = res;
+          this._generalGroup.patchValue({
+            CentralizingAgentID: this.centralizingAgents.find(
+              (x) =>
+                x.ShortName == BondDtoDefaultValues.get("CentralizingAgentID")
+            )?.ID,
+          });
+        });
+      this._currencyService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.currencies = res;
+          this._generalGroup.patchValue({
+            CurrencyID: this.currencies.find(
+              (x) => x.ShortName == BondDtoDefaultValues.get("CurrencyID")
+            )?.ID,
+          });
+        });
+      this._sectorService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.sectors = res;
+          this._generalGroup.patchValue({
+            SectorID: this.sectors.find(
+              (x) => x.ShortName == BondDtoDefaultValues.get("SectorID")
+            )?.ID,
+          });
+        });
+      this._formService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.forms = res;
+          this._generalGroup.patchValue({
+            FormID: this.forms.find(
+              (x) => x.ShortName == BondDtoDefaultValues.get("FormID")
+            )?.ID,
+          });
+        });
+      this._stockExchangeService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.stockExchanges = res;
+          this._generalGroup.patchValue({
+            ExchangeID: this.stockExchanges.find(
+              (x) => x.ShortName == BondDtoDefaultValues.get("ExchangeID")
+            )?.ID,
+          });
+        });
+      this._seniorityService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.seniorities = res;
+          this._generalGroup.patchValue({
+            SeniorityID: this.seniorities.find(
+              (x) => x.ShortName == BondDtoDefaultValues.get("SeniorityID")
+            )?.ID,
+          });
+        });
+      this._countryService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.countries = res;
+          this._emissionGroup.patchValue({
+            CountryID: this.countries.find(
+              (x) => x.ShortName == BondDtoDefaultValues.get("CountryID")
+            )?.ID,
+          });
+        });
+      this._frequencyService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.frequencies = res;
+          this._couponGroup.patchValue({
+            CouponFrequencyID: this.frequencies.find(
+              (x) =>
+                x.ShortName == BondDtoDefaultValues.get("CouponFrequencyID")
+            ).ID,
+            AmortizationFrequencyID: this.frequencies.find(
+              (x) =>
+                x.ShortName ==
+                BondDtoDefaultValues.get("AmortizationFrequencyID")
+            )?.ID,
+          });
+        });
+      this._amortizationModeService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.amortizationModes = res;
+          this._couponGroup.patchValue({
+            AmortizationModeID: this.amortizationModes.find(
+              (x) =>
+                x.ShortName == BondDtoDefaultValues.get("AmortizationModeID")
+            )?.ID,
+          });
+        });
+      this._calendarService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.calendars = res;
+        });
+      this._dateRollingService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.dateRollings = res;
+          this._conventionsGroup.patchValue({
+            MaturityDateRollingID: this.dateRollings.find(
+              (x) =>
+                x.ShortName ==
+                BondDtoDefaultValues.get("MaturityDateRollingID")
+            ).ID,
+            DateRollingID: this.dateRollings.find(
+              (x) => x.ShortName == BondDtoDefaultValues.get("DateRollingID")
+            )?.ID,
+          });
+        });
+      this._dayCountService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.dayCounts = res;
+          this._conventionsGroup.patchValue({
+            DayCountID: this.dayCounts.find(
+              (x) => x.ShortName == BondDtoDefaultValues.get("DayCountID")
+            ).ID,
+            AccruedDayCountID: this.dayCounts.find(
+              (x) =>
+                x.ShortName == BondDtoDefaultValues.get("AccruedDayCountID")
+            )?.ID,
+          });
+        });
+      this._dayTypeService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.dayTypes = res;
+        });
+      this._optionStyleService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.optionStyles = res;
+        });
+      this._settelementService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.settelements = res;
+        });
+      this._indexationService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.indexations = res;
+        });
+      this._modeService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.modes = res;
+        });
+      this._depositairesService
+        .getAll()
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => {
+          this.depositaires = res;
+        });
   }
 
   // Form Array Getters
@@ -1050,6 +1056,28 @@ export class AddComponent extends TerminateComponent implements OnInit {
       IsPuttable: this._optionaliteGroup.value.IsPuttable,
       IsConvertible: this._convertibiliteGroup.value.IsConvertible,
       TermSheet: this.prospectus,
+
+      DepositaireID: this._extrasGroup.value.DepositaireID,
+      IsTaxExemption: this._extrasGroup.value.IsTaxExemption,
+      IsDiscounted: this._extrasGroup.value.IsDiscounted,
+      FaceValueDate: SHORTDATE(this._extrasGroup.value.FaceValueDate),
+      SettlementDate: SHORTDATE(this._extrasGroup.value.SettlementDate),
+      DelistingDate: SHORTDATE(this._extrasGroup.value.DelistingDate),
+      CurrentFaceValue: this._extrasGroup.value.CurrentFaceValue,
+      IssueYield: this._extrasGroup.value.IssueYield,
+      CapitalizationRouding: this._extrasGroup.value.CapitalizationRouding,
+      YieldRounding: this._extrasGroup.value.YieldRounding,
+      NominalDecimalCount: this._extrasGroup.value.NominalDecimalCount,
+      DecimalCount: this._extrasGroup.value.DecimalCount,
+      RedemptionPrice: this._extrasGroup.value.RedemptionPrice,
+      RiskPremium: this._extrasGroup.value.RiskPremium,
+      LongName: this._extrasGroup.value.LongName,
+      PairRedemption: this._extrasGroup.value.PairRedemption,
+      LastCouponDate: SHORTDATE(this._extrasGroup.value.LastCouponDate),
+      DateReglement: SHORTDATE(this._extrasGroup.value.DateReglement),
+      IsSubordonne: this._extrasGroup.value.IsSubordonne,
+      IsDelisted: this._extrasGroup.value.IsDelisted,
+      IsIndex: this._extrasGroup.value.IsIndex,
     });
   }
   getBondOptionsFromForm(bondId: number): BondEuropeanOptionDto[] {
@@ -1158,7 +1186,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
   // display function for autocomplete label
   displayFn(e: Issuer): string | undefined {
-    return e.ShortName;
+    return e?.ShortName;
   }
 
   getLabelFromArray(id: number, arr: BasicModel[]): BasicModel {

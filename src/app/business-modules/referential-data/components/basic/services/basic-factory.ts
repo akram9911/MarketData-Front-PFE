@@ -23,6 +23,18 @@ import {
   QuotationModesService,
   StockExchangeService,
   DepositaireService,
+  InterestTypeService,
+  LegalStatusService,
+  MarketTypeService,
+  MaturityCodeService,
+  PriceQuotationModeService,
+  QuantityTypeService,
+  QuotationTypeService,
+  RateTypeService,
+  ReferenceRateTypeService,
+  RiskCategoryService,
+  RoundingMethodService,
+  YieldFormulaService,
 } from "./basic.service";
 import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
@@ -54,7 +66,20 @@ export enum BasicTypes {
   Settlements,
   QuotationModes,
   StockExchange,
+
   Depositaire,
+  InterestType,
+  LegalStatus,
+  MarketType,
+  MaturityCode,
+  PriceQuotationMode,
+  QuotationType,
+  RateType,
+  ReferenceRateType,
+  RoundingMethod,
+  RiskCategory,
+  YieldFormula,
+  QuantityType,
 }
 
 export const BasicTypesMap = new Map<number, string>([
@@ -81,7 +106,20 @@ export const BasicTypesMap = new Map<number, string>([
   [BasicTypes.Settlements, "Settlement"],
   [BasicTypes.QuotationModes, "QuotationMode"],
   [BasicTypes.StockExchange, "StockExchange"],
-  [BasicTypes.Depositaire, "Depositaire"],
+  //new fields implementation
+  [BasicTypes.Depositaire, "Depositaires"],
+  [BasicTypes.InterestType, "Interest Types"],
+  [BasicTypes.LegalStatus, "Legal Statuses"],
+  [BasicTypes.MarketType, "Market Types"],
+  [BasicTypes.MaturityCode, "Maturity Codes"],
+  [BasicTypes.PriceQuotationMode, "Price Quotation Modes"],
+  [BasicTypes.QuotationType, "Quotation Types"],
+  [BasicTypes.RateType, "Rate Types"],
+  [BasicTypes.ReferenceRateType, "Reference Rate Types"],
+  [BasicTypes.RoundingMethod, "Rounding Methods"],
+  [BasicTypes.RiskCategory, "Risk Categoryies"],
+  [BasicTypes.YieldFormula, "Yield Formulas"],
+  [BasicTypes.QuantityType, "Quantity Types"],
 ]);
 
 @Injectable({
@@ -144,6 +182,34 @@ export class BasicServiceFactory {
         return new StockExchangeService(this.env, this.http, this.datePipe);
       case BasicTypes.Depositaire:
         return new DepositaireService(this.env, this.http, this.datePipe);
+      case BasicTypes.InterestType:
+        return new InterestTypeService(this.env, this.http, this.datePipe);
+      case BasicTypes.LegalStatus:
+        return new LegalStatusService(this.env, this.http, this.datePipe);
+      case BasicTypes.MarketType:
+        return new MarketTypeService(this.env, this.http, this.datePipe);
+      case BasicTypes.MaturityCode:
+        return new MaturityCodeService(this.env, this.http, this.datePipe);
+      case BasicTypes.PriceQuotationMode:
+        return new PriceQuotationModeService(
+          this.env,
+          this.http,
+          this.datePipe
+        );
+      case BasicTypes.QuotationType:
+        return new QuotationTypeService(this.env, this.http, this.datePipe);
+      case BasicTypes.RateType:
+        return new RateTypeService(this.env, this.http, this.datePipe);
+      case BasicTypes.ReferenceRateType:
+        return new ReferenceRateTypeService(this.env, this.http, this.datePipe);
+      case BasicTypes.RoundingMethod:
+        return new RoundingMethodService(this.env, this.http, this.datePipe);
+      case BasicTypes.RiskCategory:
+        return new RiskCategoryService(this.env, this.http, this.datePipe);
+      case BasicTypes.YieldFormula:
+        return new YieldFormulaService(this.env, this.http, this.datePipe);
+      case BasicTypes.QuantityType:
+        return new QuantityTypeService(this.env, this.http, this.datePipe);
       default:
         return null;
     }

@@ -75,6 +75,45 @@ export class BondDto implements IModel {
   IsConvertible: boolean = null;
   IsValid = false;
 
+  //new fields
+  DepositaireID: number = null;
+  IsTaxExemption: boolean = false;
+  IsDiscounted: boolean = false;
+  FaceValueDate: string = null;
+  SettlementDate: string = null;
+  DelistingDate: string = null;
+  CurrentFaceValue: number = null;
+  IssueYield: number = null;
+  CapitalizationRouding: number = null;
+  YieldRounding: number = null;
+  NominalDecimalCount: number = null;
+  DecimalCount: number = null;
+  RedemptionPrice: number = null;
+  RiskPremium: number = null;
+  LongName: string = "";
+  PairRedemption: string = "";
+  LastCouponDate: string = null;
+  DateReglement: string = null;
+  IsSubordonne: boolean = false;
+  IsDelisted: boolean = false;
+  IsIndex: boolean = false;
+  InterestTypeID: number = null;
+  LegalStatusID: number = null;
+  MarketTypeID: number = null;
+  MaturityCodeID: number = null;
+  PriceQuotationModeID: number = null;
+  QuotationTypeID: number = null;
+  RateTypeID: number = null;
+  ReferenceRateTypeID: number = null;
+  CouponRateRoundingMethodID: number = null;
+  CapitalizationRoundingMethodID: number = null;
+  YieldRoundingMethodID: number = null;
+  PriceRoundingMethodID: number = null;
+  AmortizationRoundingMethodID: number = null;
+  RiskCategoryID: number = null;
+  YieldFormulaID: number = null;
+  QuantityTypeID: number = null;
+
   public constructor(init?: Partial<BondDto | Bond>) {
     Object.assign(this, init);
   }

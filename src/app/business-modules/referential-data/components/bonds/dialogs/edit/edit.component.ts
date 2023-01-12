@@ -22,6 +22,18 @@ import {
   Settlement,
   Indexation,
   Mode,
+  InterestType,
+  LegalStatus,
+  MarketType,
+  MaturityCode,
+  PriceQuotationMode,
+  QuantityType,
+  QuotationType,
+  RateType,
+  ReferenceRateType,
+  RiskCategory,
+  RoundingMethod,
+  YieldFormula,
 } from "../../../common/models/common-models.model";
 import {
   ReferenceDateMap,
@@ -55,6 +67,7 @@ import {
   SettlementsService,
   IndexationsService,
   ModesService,
+  DepositaireService,
 } from "../../../basic/services/basic.service";
 import {
   EntityService,
@@ -102,6 +115,8 @@ import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
+import { BasicTypeGetterService } from "../../../basic/services/basic-type-getter.service";
+import { BasicTypes } from "../../../basic/services/basic-factory";
 
 @Component({
   selector: "app-edit",
@@ -153,11 +168,27 @@ export class EditComponent extends TerminateComponent implements OnInit {
   indexations: Indexation[] = [];
   modes: Mode[] = [];
 
+  //new fields implementation
+  depositaires: Mode[] = [];
+  interestTypes: InterestType[] = [];
+  legalStatuses: LegalStatus[] = [];
+  marketTypes: MarketType[] = [];
+  maturityCodes: MaturityCode[] = [];
+  priceQuotationModes: PriceQuotationMode[] = [];
+  quotationTypes: QuotationType[] = [];
+  rateTypes: RateType[] = [];
+  referenceRateTypes: ReferenceRateType[] = [];
+  roundingMethods: RoundingMethod[] = [];
+  riskCategorys: RiskCategory[] = [];
+  yieldFormulas: YieldFormula[] = [];
+  quantityTypes: QuantityType[] = [];
+
   _editForm: FormGroup;
   _generalGroup: FormGroup;
   _emissionGroup: FormGroup;
   _couponGroup: FormGroup;
   _conventionsGroup: FormGroup;
+  _extrasGroup: FormGroup;
   _optionaliteGroup: FormGroup;
   _convertibiliteGroup: FormGroup;
   _cashflowGroup: FormGroup;
@@ -183,27 +214,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _bondOptionservice: BondOptionService,
     private _bondCOptionService: BondConvertibilityOptionService,
     private _cashflowService: CashflowService,
-    private _assetClassService: AssetClassesService,
-    private _bondSubClassService: BondSubClassService,
     private _issuerService: IssuerService,
-    private _centralizingAgentService: CentralizingAgentService,
     private _guarantorService: GuarantorService,
-    private _currencyService: CurrenciesService,
-    private _sectorService: SectorsService,
-    private _formService: FormsService,
-    private _stockExchangeService: StockExchangeService,
-    private _seniorityService: SenioritiesService,
-    private _countryService: CountriesService,
-    private _frequencyService: FrequencyService,
-    private _amortizationModeService: AmortizationModesService,
-    private _calendarService: CalendarService,
-    private _dateRollingService: DateRollingService,
-    private _dayCountService: DayCountService,
-    private _dayTypeService: DayTypeService,
-    private _optionStyleService: OptionStylesService,
-    private _settelementService: SettlementsService,
-    private _indexationService: IndexationsService,
-    private _modeService: ModesService,
+    private _basicTypeGetterService: BasicTypeGetterService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -293,6 +306,45 @@ export class EditComponent extends TerminateComponent implements OnInit {
       PaymentLag: [0, [Validators.required, ServerValidation]],
       TypeOfPaymentLagDaysID: ["", [ServerValidation]],
     });
+    this._extrasGroup = this._fb.group({
+      DepositaireID: [, [ServerValidation, Validators.required]],
+      IsTaxExemption: [, [ServerValidation]],
+      IsDiscounted: [, [ServerValidation]],
+      FaceValueDate: [, [ServerValidation, Validators.required]],
+      SettlementDate: [, [ServerValidation]],
+      DelistingDate: [, [ServerValidation]],
+      CurrentFaceValue: [, [ServerValidation, Validators.required]],
+      IssueYield: [, [ServerValidation, Validators.required]],
+      CapitalizationRouding: [, [ServerValidation]],
+      YieldRounding: [, [ServerValidation]],
+      NominalDecimalCount: [, [ServerValidation]],
+      DecimalCount: [, [ServerValidation]],
+      RedemptionPrice: [, [ServerValidation, Validators.required]],
+      RiskPremium: [, [ServerValidation]],
+      LongName: [, [ServerValidation]],
+      PairRedemption: [, [ServerValidation]],
+      LastCouponDate: [, [ServerValidation]],
+      DateReglement: [, [ServerValidation]],
+      IsSubordonne: [, [ServerValidation, Validators.required]],
+      IsDelisted: [, [ServerValidation, Validators.required]],
+      IsIndex: [, [ServerValidation, Validators.required]],
+      InterestTypeID: [null, [ServerValidation, Validators.required]],
+      LegalStatusID: [null, [ServerValidation]],
+      MarketTypeID: [null, [ServerValidation]],
+      MaturityCodeID: [null, [ServerValidation]],
+      PriceQuotationModeID: [null, [ServerValidation, Validators.required]],
+      QuotationTypeID: [null, [ServerValidation, Validators.required]],
+      RateTypeID: [null, [ServerValidation, Validators.required]],
+      ReferenceRateTypeID: [null, [ServerValidation, Validators.required]],
+      CouponRateRoundingMethodID: [null, [ServerValidation]],
+      CapitalizationRoundingMethodID: [null, [ServerValidation]],
+      YieldRoundingMethodID: [null, [ServerValidation]],
+      PriceRoundingMethodID: [null, [ServerValidation]],
+      AmortizationRoundingMethodID: [null, [ServerValidation]],
+      RiskCategoryID: [null, [ServerValidation]],
+      YieldFormulaID: [null, [ServerValidation]],
+      QuantityTypeID: [null, [ServerValidation]],
+    });
     this._optionaliteGroup = this._fb.group({
       IsCallable: [false, [Validators.required, ServerValidation]],
       IsPuttable: [false, [Validators.required, ServerValidation]],
@@ -308,6 +360,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       emission: this._emissionGroup,
       coupon: this._couponGroup,
       conventions: this._conventionsGroup,
+      extras: this._extrasGroup,
       optionalite: this._optionaliteGroup,
       convertibilite: this._convertibiliteGroup,
       DynamicCashflows: this._fb.array([]),
@@ -350,7 +403,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .get("coupon.AmortizationModeID")
       .valueChanges.subscribe((v) => {
         if (
-          this.amortizationModes.find((x) => x.ID === v).ShortName === "INFINE"
+          this.amortizationModes.find((x) => x.ID === v)?.ShortName === "INFINE"
         ) {
           this._editForm
             .get("coupon.AmortizationFrequencyID")
@@ -376,15 +429,17 @@ export class EditComponent extends TerminateComponent implements OnInit {
       }
     });
 
-    this._editForm.get("conventions.HasExDividend").valueChanges.subscribe((v) => {
-      if (v) {
-        this._editForm.get("conventions.NumberExDvdDays").enable();
-        this._editForm.get("conventions.TypeOfExDvdDaysID").enable();
-      } else {
-        this._editForm.get("conventions.NumberExDvdDays").disable();
-        this._editForm.get("conventions.TypeOfExDvdDaysID").disable();
-      }
-    });
+    this._editForm
+      .get("conventions.HasExDividend")
+      .valueChanges.subscribe((v) => {
+        if (v) {
+          this._editForm.get("conventions.NumberExDvdDays").enable();
+          this._editForm.get("conventions.TypeOfExDvdDaysID").enable();
+        } else {
+          this._editForm.get("conventions.NumberExDvdDays").disable();
+          this._editForm.get("conventions.TypeOfExDvdDaysID").disable();
+        }
+      });
     this._editForm
       .get("coupon.InterestAdjustment")
       .valueChanges.subscribe((v) => {
@@ -467,6 +522,30 @@ export class EditComponent extends TerminateComponent implements OnInit {
           TypeOfPaymentLagDaysID: bond.TypeOfPaymentLagDaysID,
         });
 
+        this._extrasGroup.patchValue({
+          DepositaireID: bond.DepositaireID,
+          IsTaxExemption: bond.IsTaxExemption,
+          IsDiscounted: bond.IsDiscounted,
+          FaceValueDate: bond.FaceValueDate,
+          SettlementDate: bond.SettlementDate,
+          DelistingDate: bond.DelistingDate,
+          CurrentFaceValue: bond.CurrentFaceValue,
+          IssueYield: bond.IssueYield,
+          CapitalizationRouding: bond.CapitalizationRouding,
+          YieldRounding: bond.YieldRounding,
+          NominalDecimalCount: bond.NominalDecimalCount,
+          DecimalCount: bond.DecimalCount,
+          RedemptionPrice: bond.RedemptionPrice,
+          RiskPremium: bond.RiskPremium,
+          LongName: bond.LongName,
+          PairRedemption: bond.PairRedemption,
+          LastCouponDate: bond.LastCouponDate,
+          DateReglement: bond.DateReglement,
+          IsSubordonne: bond.IsSubordonne,
+          IsDelisted: bond.IsDelisted,
+          IsIndex: bond.IsIndex,
+        });
+
         this._optionaliteGroup.patchValue({
           IsCallable: bond.IsCallable,
           IsPuttable: bond.IsPuttable,
@@ -509,18 +588,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
 
   fillLists() {
-    this._assetClassService
-      .getAll()
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.assetClasses = res;
-      });
-    this._bondSubClassService
-      .getAll()
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.bondSubClasses = res;
-      });
     this._issuerService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
@@ -535,12 +602,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
             (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
           )
         );
-        // This is redundant just for the sake of kepping the integrity of the general form group, it has nothing todo with the form value, because the the issuer ID is taken from the autocomplete form control.
-        this._generalGroup.patchValue({
-          IssuerID: this.issuers.find(
-            (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
-          )?.ID,
-        });
       });
     this._guarantorService
       .GetAll()
@@ -548,108 +609,132 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.guarantors = res;
       });
-    this._centralizingAgentService
-      .GetAll()
+
+    this._basicTypeGetterService
+      .getAll(BasicTypes.AssetClasses)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.centralizingAgents = res;
-      });
-    this._currencyService
-      .getAll()
+      .subscribe((res) => (this.assetClasses = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.BondSubClass)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.currencies = res;
-      });
-    this._sectorService
-      .getAll()
+      .subscribe((res) => (this.bondSubClasses = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Currencies)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.sectors = res;
-      });
-    this._formService
-      .getAll()
+      .subscribe((res) => (this.currencies = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Sectors)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.forms = res;
-      });
-    this._stockExchangeService
-      .getAll()
+      .subscribe((res) => (this.sectors = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Forms)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.stockExchanges = res;
-      });
-    this._seniorityService
-      .getAll()
+      .subscribe((res) => (this.forms = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.StockExchange)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.seniorities = res;
-      });
-    this._countryService
-      .getAll()
+      .subscribe((res) => (this.stockExchanges = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Seniorities)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.countries = res;
-      });
-    this._frequencyService
-      .getAll()
+      .subscribe((res) => (this.seniorities = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Countries)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.frequencies = res;
-      });
-    this._amortizationModeService
-      .getAll()
+      .subscribe((res) => (this.countries = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Frequency)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.amortizationModes = res;
-      });
-    this._calendarService
-      .getAll()
+      .subscribe((res) => (this.frequencies = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.AmortizationModes)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.calendars = res;
-      });
-    this._dateRollingService
-      .getAll()
+      .subscribe((res) => (this.amortizationModes = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Calendar)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.dateRollings = res;
-      });
-    this._dayCountService
-      .getAll()
+      .subscribe((res) => (this.calendars = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.DateRolling)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.dayCounts = res;
-      });
-    this._dayTypeService
-      .getAll()
+      .subscribe((res) => (this.dateRollings = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.DayCount)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.dayTypes = res;
-      });
-    this._optionStyleService
-      .getAll()
+      .subscribe((res) => (this.dayCounts = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.DayType)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.optionStyles = res;
-      });
-    this._settelementService
-      .getAll()
+      .subscribe((res) => (this.dayTypes = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.OptionStyles)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.settelements = res;
-      });
-    this._indexationService
-      .getAll()
+      .subscribe((res) => (this.optionStyles = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Settlements)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.indexations = res;
-      });
-    this._modeService
-      .getAll()
+      .subscribe((res) => (this.settelements = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Indexations)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.modes = res;
-      });
+      .subscribe((res) => (this.indexations = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Modes)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.modes = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Depositaire)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.depositaires = res));
+
+    this._basicTypeGetterService
+      .getAll(BasicTypes.InterestType)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.interestTypes = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.LegalStatus)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.legalStatuses = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.MarketType)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.marketTypes = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.MaturityCode)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.maturityCodes = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.PriceQuotationMode)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.priceQuotationModes = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.QuantityType)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.quotationTypes = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.RateType)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.rateTypes = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.ReferenceRateType)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.referenceRateTypes = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.RoundingMethod)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.roundingMethods = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.RiskCategory)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.riskCategorys = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.YieldFormula)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.yieldFormulas = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.QuantityType)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.quantityTypes = res));
   }
 
   // Form Array Getters
@@ -1126,8 +1211,48 @@ export class EditComponent extends TerminateComponent implements OnInit {
       IsPuttable: this._optionaliteGroup.value.IsPuttable,
       IsConvertible: this._convertibiliteGroup.value.IsConvertible,
       IsValid: this.editedBond.IsValid,
+
+      //new fields
+      DepositaireID: this._extrasGroup.value.DepositaireID,
+      IsTaxExemption: this._extrasGroup.value.IsTaxExemption,
+      IsDiscounted: this._extrasGroup.value.IsDiscounted,
+      FaceValueDate: SHORTDATE(this._extrasGroup.value.FaceValueDate),
+      SettlementDate: SHORTDATE(this._extrasGroup.value.SettlementDate),
+      DelistingDate: SHORTDATE(this._extrasGroup.value.DelistingDate),
+      CurrentFaceValue: this._extrasGroup.value.CurrentFaceValue,
+      IssueYield: this._extrasGroup.value.IssueYield,
+      CapitalizationRouding: this._extrasGroup.value.CapitalizationRouding,
+      YieldRounding: this._extrasGroup.value.YieldRounding,
+      NominalDecimalCount: this._extrasGroup.value.NominalDecimalCount,
+      DecimalCount: this._extrasGroup.value.DecimalCount,
+      RedemptionPrice: this._extrasGroup.value.RedemptionPrice,
+      RiskPremium: this._extrasGroup.value.RiskPremium,
+      LongName: this._extrasGroup.value.LongName,
+      PairRedemption: this._extrasGroup.value.PairRedemption,
+      LastCouponDate: SHORTDATE(this._extrasGroup.value.LastCouponDate),
+      DateReglement: SHORTDATE(this._extrasGroup.value.DateReglement),
+      IsSubordonne: this._extrasGroup.value.IsSubordonne,
+      IsDelisted: this._extrasGroup.value.IsDelisted,
+      IsIndex: this._extrasGroup.value.IsIndex,
+      InterestTypeID : this._extrasGroup.value.InterestTypeID,
+      LegalStatusID : this._extrasGroup.value.LegalStatusID,
+      MarketTypeID : this._extrasGroup.value.MarketTypeID,
+      MaturityCodeID : this._extrasGroup.value.MaturityCodeID,
+      PriceQuotationModeID : this._extrasGroup.value.PriceQuotationModeID,
+      QuotationTypeID : this._extrasGroup.value.QuotationTypeID,
+      RateTypeID : this._extrasGroup.value.RateTypeID,
+      ReferenceRateTypeID : this._extrasGroup.value.ReferenceRateTypeID,
+      CouponRateRoundingMethodID : this._extrasGroup.value.CouponRateRoundingMethodID,
+      CapitalizationRoundingMethodID : this._extrasGroup.value.CapitalizationRoundingMethodID,
+      YieldRoundingMethodID : this._extrasGroup.value.YieldRoundingMethodID,
+      PriceRoundingMethodID : this._extrasGroup.value.PriceRoundingMethodID,
+      AmortizationRoundingMethodID : this._extrasGroup.value.AmortizationRoundingMethodID,
+      RiskCategoryID : this._extrasGroup.value.RiskCategoryID,
+      YieldFormulaID : this._extrasGroup.value.YieldFormulaID,
+      QuantityTypeID : this._extrasGroup.value.QuantityTypeID,
     });
   }
+  
   getBondOptionsFromForm(bondId: number, bond: any): BondEuropeanOptionDto {
     return new BondEuropeanOptionDto({
       BondID: bondId,

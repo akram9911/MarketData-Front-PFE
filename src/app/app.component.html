@@ -9,8 +9,12 @@
     [fixedTopGap]
     (openedChange)="toggleNavIsDisabled($event)"
   >
-    <router-outlet name="sidebar"> </router-outlet>
-    <h4 class="version-number" >Platform.PSW@{{ pswVersion }}</h4>
+    <div class="d-flex flex-column justify-content-between ">
+      <div class="h-90">
+        <router-outlet name="sidebar"> </router-outlet>
+      </div>
+      <h4 class="version-number">Platform.PSW@{{ pswVersion }}</h4>
+    </div>
     <div class="responsive-menu">
       <app-header></app-header>
     </div>

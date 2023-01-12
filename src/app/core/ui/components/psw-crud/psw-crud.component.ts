@@ -242,7 +242,7 @@ export class PswCRUDComponent
       height,
       autoFocus: false,
       maxHeight: "90vh",
-      disableClose: false,
+      disableClose: disableClose,
     });
     dialogRef.afterClosed().subscribe(result_callback || this.DIALOG_CALLBACK);
   }

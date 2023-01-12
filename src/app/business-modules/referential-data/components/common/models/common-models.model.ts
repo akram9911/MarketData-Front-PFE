@@ -185,3 +185,63 @@ export class Depositaire extends BasicModel {}
 export class DepositaireAudit extends BasicModelAudit {
   DepositaireAuditID: number;
 }
+
+export class InterestType extends BasicModel {}
+export class InterestTypeAudit extends BasicModelAudit {
+  InterestTypeAuditID: number;
+}
+
+export class LegalStatus extends BasicModel {}
+export class LegalStatusAudit extends BasicModelAudit {
+  LegalStatusAuditID: number;
+}
+
+export class MarketType extends BasicModel {}
+export class MarketTypeAudit extends BasicModelAudit {
+  MarketTypeAuditID: number;
+}
+
+export class MaturityCode extends BasicModel {}
+export class MaturityCodeAudit extends BasicModelAudit {
+  MaturityCodeAuditID: number;
+}
+
+export class PriceQuotationMode extends BasicModel {}
+export class PriceQuotationModeAudit extends BasicModelAudit {
+  PriceQuotationModeAuditID: number;
+}
+
+export class QuotationType extends BasicModel {}
+export class QuotationTypeAudit extends BasicModelAudit {
+  QuotationTypeAuditID: number;
+}
+;
+export class RateType extends BasicModel {}
+export class RateTypeAudit extends BasicModelAudit {
+  RateTypeAuditID: number;
+}
+
+export class ReferenceRateType extends BasicModel {}
+export class ReferenceRateTypeAudit extends BasicModelAudit {
+  ReferenceRateTypeAuditID: number;
+}
+
+export class RoundingMethod extends BasicModel {}
+export class RoundingMethodAudit extends BasicModelAudit {
+  RoundingMethodAuditID: number;
+}
+
+export class RiskCategory extends BasicModel {}
+export class RiskCategoryAudit extends BasicModelAudit {
+  RiskCategoryAuditID: number;
+}
+
+export class YieldFormula extends BasicModel {}
+export class YieldFormulaAudit extends BasicModelAudit {
+  YieldFormulaAuditID: number;
+}
+
+export class QuantityType extends BasicModel {}
+export class QuantityTypeAudit extends BasicModelAudit {
+  QuantityTypeAuditID: number;
+}

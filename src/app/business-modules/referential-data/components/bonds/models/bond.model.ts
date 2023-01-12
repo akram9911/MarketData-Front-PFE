@@ -22,6 +22,18 @@ import {
   TypeOfPaymentLagDays,
   TypeOfExDvdDays,
   Depositaire,
+  InterestType,
+  LegalStatus,
+  MarketType,
+  MaturityCode,
+  PriceQuotationMode,
+  QuantityType,
+  QuotationType,
+  RateType,
+  ReferenceRateType,
+  RiskCategory,
+  RoundingMethod,
+  YieldFormula,
 } from "../../common/models/common-models.model";
 import {
   ReferenceDate,
@@ -136,4 +148,38 @@ export class Bond implements IModel {
   IsSubordonne: boolean;
   IsDelisted: boolean;
   IsIndex: boolean;
+
+  InterestTypeID: number;
+  InterestType: InterestType;
+  LegalStatusID: number;
+  LegalStatus: LegalStatus;
+  MarketTypeID: number;
+  MarketType: MarketType;
+  MaturityCodeID: number;
+  MaturityCode: MaturityCode;
+  PriceQuotationModeID: number;
+  PriceQuotationMode: PriceQuotationMode;
+  QuotationTypeID: number;
+  QuotationType: QuotationType;
+  RateTypeID: number;
+  RateType: RateType;
+  ReferenceRateTypeID: number;
+  ReferenceRateType: ReferenceRateType;
+  CouponRateRoundingMethodID: number;
+  CouponRateRoundingMethod: RoundingMethod;
+  CapitalizationRoundingMethodID: number;
+  CapitalizationRoundingMethod: RoundingMethod;
+  YieldRoundingMethodID: number;
+  YieldRoundingMethod: RoundingMethod;
+  PriceRoundingMethodID: number;
+  PriceRoundingMethod: RoundingMethod;
+  AmortizationRoundingMethodID: number;
+  AmortizationRoundingMethod: RoundingMethod;
+  RiskCategoryID: number;
+  RiskCategory: RiskCategory;
+  YieldFormulaID: number;
+  YieldFormula: YieldFormula;
+  QuantityTypeID: number;
+  QuantityType: QuantityType;
+
 }

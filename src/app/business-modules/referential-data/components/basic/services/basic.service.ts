@@ -387,3 +387,174 @@ export class DepositaireService extends BasicService {
     this.class_endpoint = Routes.api_depositaires_prefix;
   }
 }
+
+
+@Injectable({
+  providedIn: "root",
+})
+export class InterestTypeService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_interesttype_prefix;
+  }
+}
+
+@Injectable({
+  providedIn: "root",
+})
+export class LegalStatusService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_legalstatus_prefix;
+  }
+}
+
+@Injectable({
+  providedIn: "root",
+})
+export class MarketTypeService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_markettype_prefix;
+  }
+}
+
+@Injectable({
+  providedIn: "root",
+})
+export class MaturityCodeService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_maturitycode_prefix;
+  }
+}
+
+@Injectable({
+  providedIn: "root",
+})
+export class PriceQuotationModeService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_pricequotationmode_prefix;
+  }
+}
+
+@Injectable({
+  providedIn: "root",
+})
+export class QuotationTypeService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_quotationtype_prefix;
+  }
+}
+
+@Injectable({
+  providedIn: "root",
+})
+export class RateTypeService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_ratetype_prefix;
+  }
+}
+
+@Injectable({
+  providedIn: "root",
+})
+export class ReferenceRateTypeService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_referenceratetype_prefix;
+  }
+}
+
+@Injectable({
+  providedIn: "root",
+})
+export class RoundingMethodService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_roundingmethod_prefix;
+  }
+}
+
+@Injectable({
+  providedIn: "root",
+})
+export class RiskCategoryService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_riskcategory_prefix;
+  }
+}
+
+@Injectable({
+  providedIn: "root",
+})
+export class YieldFormulaService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_yieldformula_prefix;
+  }
+}
+
+@Injectable({
+  providedIn: "root",
+})
+export class QuantityTypeService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_quantitytype_prefix;
+  }
+}
+
+
