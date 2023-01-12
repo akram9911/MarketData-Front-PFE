@@ -18,7 +18,7 @@ steps:
 - script: |
     npm install -g @angular/cli
     npm install --legacy-peer-deps
-    npm run build-prod
+    npm run build-prodCdgk
   displayName: 'npm install and build'
 
 - task: ArchiveFiles@1
