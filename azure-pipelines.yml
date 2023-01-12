@@ -18,6 +18,7 @@ steps:
 - script: |
     npm install -g @angular/cli
     npm install --legacy-peer-deps
+    npm version patch
     npm run build-prod
   displayName: 'npm install and build'
 
