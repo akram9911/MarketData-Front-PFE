@@ -27,6 +27,9 @@ steps:
     rootFolderOrFile: 'dist'
     archiveType: zip
     archiveFile: '$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip'
+    includeRootFolder: false
+    replaceExistingArchive: true
+    
     
 - task: PublishBuildArtifacts@1
   inputs:
