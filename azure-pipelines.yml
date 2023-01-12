@@ -21,11 +21,14 @@ steps:
     npm run build-prodCdgk
   displayName: 'npm install and build'
 
-- task: ArchiveFiles@1
+- task: ArchiveFiles@2
   inputs:
-    rootFolder: 'dist'
-    archiveType: 7z
+    rootFolderOrFile: 'dist'
+    archiveType: zip
     archiveFile: '$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip'
+    includeRootFolder: false
+    replaceExistingArchive: true
+    
     
 - task: PublishBuildArtifacts@1
   inputs:
