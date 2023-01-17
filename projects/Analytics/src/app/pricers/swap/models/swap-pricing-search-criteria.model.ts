@@ -1,6 +1,7 @@
 export class SwapPricingSearchCriteria {
   IdKplus: number;
-  PricingDateStart: string;
-  PricingDateEnd: string;
+  PricingDate: string;
+  PricingDateStart?: string;
+  PricingDateEnd?: string;
   calculateSensi : boolean
 }

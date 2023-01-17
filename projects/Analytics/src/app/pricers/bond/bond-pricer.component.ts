@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, NgZone, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { MatGridTileHeaderCssMatStyler } from "@angular/material/grid-list";
 import { Title } from "@angular/platform-browser";
@@ -38,7 +38,8 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
     private pricerService: BondPricerService,
     private title: Title,
     private sss: SidebarStateService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private _ngZone : NgZone
   ) {
     super();
     this.sss.setIsNavDisabled(false);
@@ -225,16 +226,18 @@ export class BondPricerComponent extends TerminateComponent implements OnInit {
   }
 
   showMarkerDialog(idx): void {
-    this.dialog.open(BondPriceDetailsComponent, {
-      data: {
-        isin: this.criteria.isin,
-        curveType: this.criteria.curveType,
-        element: this.bondPriceData[idx].element,
-        criteria: this.criteria,
-        ytm: this.ytm,
-      },
-      width: "80%",
-      height: "90%",
-    });
+    this._ngZone.run(() => {
+      this.dialog.open(BondPriceDetailsComponent, {
+        data: {
+          isin: this.criteria.isin,
+          curveType: this.criteria.curveType,
+          element: this.bondPriceData[idx].element,
+          criteria: this.criteria,
+          ytm: this.ytm,
+        },
+        width: "80%",
+        height: "90%",
+      });
+    })
   }
 }

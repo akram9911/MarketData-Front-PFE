@@ -1,5 +1,6 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { extractMapDataToApexSeriesData, extractTenorDataToApexSeriesData } from "projects/Analytics/src/app/helpers/helpers";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { BondPricingSearchCriteria } from "../../models/bond-pricer-criteria.model";
 import { BondPricingResult } from "../../models/bond-pricing-result.model";
@@ -217,21 +218,17 @@ export class BondPriceDetailsComponent implements OnInit {
   }
 
   fillChartsData(obj: BondPricingResult): void {
+    console.log(obj.Sensitivities)
     this.sensiChartOptions.series = [
       {
-        data: Object.keys(obj.TenorSensitivities).map((key) => {
-          return {
-            x: key,
-            y: obj.TenorSensitivities[key],
-          };
-        }),
-        name: "Bond Price Sensibilities",
+        data: extractTenorDataToApexSeriesData(obj.Sensitivities),
+        name: "Bond Price Sensitivities",
         color: "#333F48",
       },
     ];
     this.pricingCurveChartOptions.series = [
       {
-        data: this.getChartData(obj.PricingCurve),
+        data: extractMapDataToApexSeriesData(obj.PricingCurve),
         name: "Bond Pricing Curve",
         color: "#658D1B",
       },

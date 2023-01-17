@@ -8,3 +8,16 @@ export const extractMapDataToApexSeriesData = (enumMap) => {
   });
   return data;
 };
+
+
+export const extractTenorDataToApexSeriesData = (tenorData) => {
+  const data = [];
+  tenorData.map((x) => {
+    data.push({
+      x: x.Tenor,
+      y: x.Price,
+    });
+  });
+  return data;
+};
+
