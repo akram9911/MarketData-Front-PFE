@@ -37,7 +37,7 @@
           </mat-form-field>
         </div>
         <div class="col-5">
-          <mat-form-field>
+          <mat-form-field appearance="outline">
             <mat-select
               placeholder="Curve Type"
               [(ngModel)]="criteria.curveType"
@@ -57,7 +57,7 @@
       </div>
       <div class="row" *ngIf="!ytm">
         <div class="col-6">
-          <mat-form-field>
+          <mat-form-field appearance="outline">
             <input
               matInput
               [matDatepicker]="PricingDateStart"
@@ -74,7 +74,7 @@
           </mat-form-field>
         </div>
         <div class="col-6">
-          <mat-form-field>
+          <mat-form-field appearance="outline">
             <input
               matInput
               [matDatepicker]="PricingDateEnd"
@@ -97,7 +97,7 @@
       </div>
       <div class="row" *ngIf="ytm">
         <div class="col-4">
-          <mat-form-field>
+          <mat-form-field appearance="outline">
             <mat-select placeholder="ISIN" [(ngModel)]="criteria.isin">
               <mat-option *ngFor="let bond of bonds" [value]="bond.Isin">{{
                 bond.Name
@@ -106,7 +106,7 @@
           </mat-form-field>
         </div>
         <div class="col-4">
-          <mat-form-field>
+          <mat-form-field appearance="outline">
             <mat-label> Yield to Maturity </mat-label>
             <input
               matInput
@@ -116,7 +116,7 @@
           </mat-form-field>
         </div>
         <div class="col-4">
-          <mat-form-field>
+          <mat-form-field appearance="outline">
             <input
               matInput
               [matDatepicker]="PricingDate"

@@ -35,4 +35,18 @@ export class SwapPricerService extends ApiService<any> {
       )}&calculateSensi=${criteria.calculateSensi}`
     );
   }
+
+
+  getSwapPricingDetails(
+    criteria: SwapPricingSearchCriteria
+  ): Observable<SwapPricingResults> {
+    return super.get(
+      `/Pricers/swap?idKplus=${
+        criteria.IdKplus
+      }&PricingDate=${this.datePipe.transform(
+        criteria.PricingDate,
+        this._dateFormat
+      )}&calculateSensi=${criteria.calculateSensi}`
+    );
+  }
 }

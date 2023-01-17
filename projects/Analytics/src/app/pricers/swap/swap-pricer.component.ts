@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, NgZone, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { Title } from "@angular/platform-browser";
 import * as moment from "moment";
@@ -36,7 +36,8 @@ export class SwapPricerComponent implements OnInit {
     private swapService: SwapDealService,
     private dialog: MatDialog,
     private sss: SidebarStateService,
-    private title: Title
+    private title: Title,
+    private _ngZone: NgZone
   ) {
     this.sss.setIsNavDisabled(false);
     this.title.setTitle("CDG Capital - Swap Pricer");
@@ -68,7 +69,7 @@ export class SwapPricerComponent implements OnInit {
         this.results = res;
         this.getSwapDetails(this.criteria.IdKplus);
         this.generateGraphData(res);
-        this.mergeArrays();
+        //this.mergeArrays();
         this.isLoading = false;
       },
       (err) => {
@@ -252,10 +253,12 @@ export class SwapPricerComponent implements OnInit {
   }
 
   showMarkerDialog(idx: number): void {
-    const dialogRef = this.dialog.open(PriceDetailsComponent, {
-      data: { price: this.evolutionData[idx].element, swap: this.swapDetails },
-      width: "80%",
-      height: "90%",
-    });
+    this._ngZone.run(() => {
+      const dialogRef = this.dialog.open(PriceDetailsComponent, {
+        data: { price: this.evolutionData[idx].element, swap: this.swapDetails , calculateSensi : this.criteria.calculateSensi },
+        width: "80%",
+        height: "90%",
+      });
+    })
   }
 }
