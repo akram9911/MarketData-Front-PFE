@@ -64,6 +64,7 @@ export class PriceDetailsComponent implements OnInit {
         (res) => {
           this.initCharts(res);
           this.mergeArrays(res);
+          this.loading = false;
         },
         (err) => {
           this.errors = err;

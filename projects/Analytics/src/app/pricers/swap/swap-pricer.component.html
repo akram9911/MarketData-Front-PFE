@@ -27,11 +27,33 @@
             />
           </mat-form-field>
         </div>
+        <div class="col">
+          <mat-form-field appearance="outline" class="col">
+            <mat-label>Pricing Date</mat-label>
+            <mat-date-range-input [rangePicker]="PricingDatePicker">
+              <input
+                matStartDate
+                placeholder="Start date"
+                [(ngModel)]="criteria.PricingDateStart"
+              />
+              <input
+                matEndDate
+                placeholder="End date"
+                [(ngModel)]="criteria.PricingDateEnd"
+              />
+            </mat-date-range-input>
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="PricingDatePicker"
+            ></mat-datepicker-toggle>
+            <mat-date-range-picker #PricingDatePicker></mat-date-range-picker>
+          </mat-form-field>
+        </div>
         <div class="col-2">
           <mat-checkbox [(ngModel)]="criteria.calculateSensi" color="primary">Calculate sensis</mat-checkbox>
         </div>
       </div>
-      <div class="row">
+  <!--     <div class="row">
         <div class="col-6">
           <mat-form-field appearance="outline">
             <input
@@ -66,7 +88,7 @@
           </mat-form-field>
         </div>
 
-      </div>
+      </div> -->
       <div class="row">
         <div class="col button-group">
           <button
