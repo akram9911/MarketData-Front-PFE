@@ -65,6 +65,7 @@ import { SeedEquityComponent } from "./components/seed/dialogs/seed-equity/seed-
 import { SeedCorpActionComponent } from "./components/seed/dialogs/seed-corp-action/seed-corp-action.component";
 import { TechnicalDashboardComponent } from "./components/technical-dashboard/technical-dashboard.component";
 import { DetailsComponent } from "./components/technical-dashboard/dialogs/details/details.component";
+import { BasicModelChipComponent } from './components/shared/basic-model-chip/basic-model-chip.component';
 
 @NgModule({
   declarations: [
@@ -124,6 +125,7 @@ import { DetailsComponent } from "./components/technical-dashboard/dialogs/detai
     SeedCorpActionComponent,
     TechnicalDashboardComponent,
     DetailsComponent,
+    BasicModelChipComponent,
   ],
   imports: [BrowserModule, ReferentialDataRoutingModule, CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

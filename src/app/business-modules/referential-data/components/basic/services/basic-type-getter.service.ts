@@ -12,4 +12,10 @@ export class BasicTypeGetterService {
     const basicService = this._basicFactory.Get(type);
     return basicService.getAll();
   }
+
+
+  getById(type : BasicTypes , id : number) {
+    const basicService = this._basicFactory.Get(type);
+    return basicService.GetById(id);
+  }
 }
