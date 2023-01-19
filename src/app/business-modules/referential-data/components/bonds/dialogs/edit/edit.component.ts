@@ -179,7 +179,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   rateTypes: RateType[] = [];
   referenceRateTypes: ReferenceRateType[] = [];
   roundingMethods: RoundingMethod[] = [];
-  riskCategorys: RiskCategory[] = [];
+  riskCategories: RiskCategory[] = [];
   yieldFormulas: YieldFormula[] = [];
   quantityTypes: QuantityType[] = [];
 
@@ -206,6 +206,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
   // AutoComplete Isin controls
   searchIssuerControl = new FormControl("");
   filteredIssuers: Observable<Issuer[]>;
+
+  loading = false
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
@@ -238,7 +240,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       Name: ["", [Validators.required, ServerValidation]],
       IssuerID: ["", [Validators.required, ServerValidation]],
       CurrencyID: ["", [Validators.required, ServerValidation]],
-      SectorID: ["", [Validators.required, ServerValidation]],
+      //SectorID: ["", [Validators.required, ServerValidation]],
       FormID: ["", [ServerValidation]],
       Quotation: [false, [ServerValidation]],
       ExchangeID: [
@@ -341,9 +343,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
       YieldRoundingMethodID: [null, [ServerValidation]],
       PriceRoundingMethodID: [null, [ServerValidation]],
       AmortizationRoundingMethodID: [null, [ServerValidation]],
-      RiskCategoryID: [null, [ServerValidation]],
+      RiskCategoryID: [null, [ServerValidation , Validators.required]],
       YieldFormulaID: [null, [ServerValidation]],
-      QuantityTypeID: [null, [ServerValidation]],
+      QuantityTypeID: [null, [ServerValidation,Validators.required]],
     });
     this._optionaliteGroup = this._fb.group({
       IsCallable: [false, [Validators.required, ServerValidation]],
@@ -467,7 +469,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           Name: bond.Name,
           IssuerID: bond.IssuerID, // unused but needed for step validation
           CurrencyID: bond.CurrencyID,
-          SectorID: bond.SectorID,
+          //SectorID: bond.SectorID,
           FormID: bond.FormID,
           Quotation: bond.Quotation,
           ExchangeID: bond.ExchangeID,
@@ -554,6 +556,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
         this._convertibiliteGroup.patchValue({
           IsConvertible: bond.IsConvertible,
         });
+
+        console.log(this._generalGroup)
 
         // add optionalite
         this._bondService
@@ -726,7 +730,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     this._basicTypeGetterService
       .getAll(BasicTypes.RiskCategory)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.riskCategorys = res));
+      .subscribe((res) => (this.riskCategories = res));
     this._basicTypeGetterService
       .getAll(BasicTypes.YieldFormula)
       .pipe(takeUntil(this._destroyed$))
@@ -956,6 +960,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
 
   submit() {
+    this.loading = true
+    this.updatedFlag = false
+    this.errors = null
     this._bondService
       .Edit(this.data.ID, this.getValueFromForm())
       .pipe(takeUntil(this._destroyed$))
@@ -1011,21 +1018,27 @@ export class EditComponent extends TerminateComponent implements OnInit {
               );
             }
           });
-
+          if(obs.length == 0){
+            this.loading = false;
+            this.updatedFlag = true;
+          }
           forkJoin(obs)
             .pipe(takeUntil(this._destroyed$))
             .subscribe(
               (res) => {
                 this.updatedFlag = true;
                 this.errors = null;
+                this.loading = false
               },
               (err) => {
                 this.errors = err;
+                this.loading = false
               }
             );
         },
         (err) => {
-          this.errors = err;
+          this.loading = false
+          this.errors = err.message;
           this.matchErrorsWithFormControls();
         }
       );
@@ -1037,6 +1050,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
   bondCashflowsValidationchangedFlag = false;
 
   valider(validation: boolean) {
+    this.loading = true
+    this.updatedFlag = false
+    this.errors = null
     if (
       !this.bondOptionsValidationchangedFlag &&
       !this.bondConvertibilityOptionsValidationchangedFlag &&
@@ -1113,6 +1129,10 @@ export class EditComponent extends TerminateComponent implements OnInit {
           }
         });
       }
+
+      if(obs.length == 0){
+        this.loading = false
+      }
       /*the Bond options, convertibility and cashflows could be all empty at some point,
       and forkjoin needs at least on obesrvable to execute, so we add this empty obervable
       to garantee that we will have at least one observable to execute .*/
@@ -1127,20 +1147,24 @@ export class EditComponent extends TerminateComponent implements OnInit {
                 this.dialogRef.close({
                   status: DialogResponseStatus.Success,
                 } as DialogResponse);
+                this.loading = false;
               },
               (err) => {
-                this.errors = err;
+                this.errors = err.message;
+                this.loading = false;
               }
             );
           },
           (err) => {
-            this.errors = err;
+            this.errors = err.message;
+            this.loading = false;
           },
           () => {
             // complete callback in both cases (success / error) to invalidate the options flags
             this.bondOptionsValidationchangedFlag = false;
             this.bondConvertibilityOptionsValidationchangedFlag = false;
             this.bondCashflowsValidationchangedFlag = false;
+            this.loading = false;
           }
         );
     });
@@ -1158,7 +1182,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       Name: updateFormRawValue.general.Name,
       IssuerID: updateFormRawValue.general.IssuerID,
       CurrencyID: updateFormRawValue.general.CurrencyID,
-      SectorID: updateFormRawValue.general.SectorID,
+      //SectorID: updateFormRawValue.general.SectorID,
       FormID: updateFormRawValue.general.FormID,
       Quotation: updateFormRawValue.general.Quotation,
       ExchangeID: updateFormRawValue.general.ExchangeID,
@@ -1252,7 +1276,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       QuantityTypeID : this._extrasGroup.value.QuantityTypeID,
     });
   }
-  
+
   getBondOptionsFromForm(bondId: number, bond: any): BondEuropeanOptionDto {
     return new BondEuropeanOptionDto({
       BondID: bondId,
@@ -1366,7 +1390,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "Name",
           "IssuerID",
           "CurrencyID",
-          "SectorID",
+          //"SectorID",
           "FormID",
           "Quotation",
           "ExchangeID",
@@ -1395,6 +1419,50 @@ export class EditComponent extends TerminateComponent implements OnInit {
         ].includes(key)
       ) {
         this._emissionGroup.controls[key].setErrors({
+          ServerValidation: true,
+        });
+      } else if (
+        [
+          "DepositaireID",
+          "IsTaxExemption",
+          "IsDiscounted",
+          "FaceValueDate",
+          "SettlementDate",
+          "DelistingDate",
+          "CurrentFaceValue",
+          "IssueYield",
+          "CapitalizationRouding",
+          "YieldRounding",
+          "NominalDecimalCount",
+          "DecimalCount",
+          "RedemptionPrice",
+          "RiskPremium",
+          "LongName",
+          "PairRedemption",
+          "LastCouponDate",
+          "DateReglement",
+          "IsSubordonne",
+          "IsDelisted",
+          "IsIndex",
+          "InterestTypeID",
+          "LegalStatusID",
+          "MarketTypeID",
+          "MaturityCodeID",
+          "PriceQuotationModeID",
+          "QuotationTypeID",
+          "RateTypeID",
+          "ReferenceRateTypeID",
+          "CouponRateRoundingMethodID",
+          "CapitalizationRoundingMethodID",
+          "YieldRoundingMethodID",
+          "PriceRoundingMethodID",
+          "AmortizationRoundingMethodID",
+          "RiskCategoryID",
+          "YieldFormulaID",
+          "QuantityTypeID",
+        ].includes(key)
+      ) {
+        this._extrasGroup.controls[key].setErrors({
           ServerValidation: true,
         });
       } else if (
@@ -1457,7 +1525,51 @@ export class EditComponent extends TerminateComponent implements OnInit {
         this._couponGroup.controls[key].setErrors({
           ServerValidation: true,
         });
-      } else if (["IsCallable", "IsPuttable"].includes(key)) {
+      } else if (
+        [
+          "DepositaireID",
+          "IsTaxExemption",
+          "IsDiscounted",
+          "FaceValueDate",
+          "SettlementDate",
+          "DelistingDate",
+          "CurrentFaceValue",
+          "IssueYield",
+          "CapitalizationRouding",
+          "YieldRounding",
+          "NominalDecimalCount",
+          "DecimalCount",
+          "RedemptionPrice",
+          "RiskPremium",
+          "LongName",
+          "PairRedemption",
+          "LastCouponDate",
+          "DateReglement",
+          "IsSubordonne",
+          "IsDelisted",
+          "IsIndex",
+          "InterestTypeID",
+          "LegalStatusID",
+          "MarketTypeID",
+          "MaturityCodeID",
+          "PriceQuotationModeID",
+          "QuotationTypeID",
+          "RateTypeID",
+          "ReferenceRateTypeID",
+          "CouponRateRoundingMethodID",
+          "CapitalizationRoundingMethodID",
+          "YieldRoundingMethodID",
+          "PriceRoundingMethodID",
+          "AmortizationRoundingMethodID",
+          "RiskCategoryID",
+          "YieldFormulaID",
+          "QuantityTypeID",
+        ].includes(key)
+      ) {
+        this._extrasGroup.controls[key].setErrors({
+          ServerValidation: true,
+        });
+      }else if (["IsCallable", "IsPuttable"].includes(key)) {
         this._optionaliteGroup.controls[key].setErrors({
           ServerValidation: true,
         });

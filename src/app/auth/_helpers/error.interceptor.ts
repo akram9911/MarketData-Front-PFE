@@ -9,7 +9,6 @@ import {
 import { Observable, throwError } from "rxjs";
 import { catchError } from "rxjs/operators";
 import { AuthenticationService } from "../services/authentication.service";
-import { JwtInterceptor } from "./jwt.interceptor";
 import { Router, RouterStateSnapshot } from "@angular/router";
 import * as moment from "moment";
 import { MatSnackBar } from "@angular/material/snack-bar";
@@ -20,7 +19,7 @@ export class ErrorInterceptor implements HttpInterceptor {
     private authenticationService: AuthenticationService,
     private _notification: MatSnackBar,
     private router: Router,
-    private toast: ToastService
+    private toast: ToastService,
   ) {}
 
   intercept(

@@ -1,6 +1,11 @@
 <div mat-dialog-title class="dialog-title">
   <h1>Edit Bond</h1>
-  <button mat-icon-button aria-label="close dialog" mat-dialog-close (click)="onNoClick()">
+  <button
+    mat-icon-button
+    aria-label="close dialog"
+    mat-dialog-close
+    (click)="onNoClick()"
+  >
     <mat-icon>close</mat-icon>
   </button>
 </div>
@@ -1296,9 +1301,7 @@
                     )
                   "
                 >
-                  <div *ngFor="let err of errors.MarketTypeID">
-                    - {{ err }}
-                  </div>
+                  <div *ngFor="let err of errors.MarketTypeID">- {{ err }}</div>
                 </mat-error>
               </mat-form-field>
             </div>
@@ -1330,7 +1333,10 @@
               <mat-form-field appearance="outline">
                 <mat-label>Price Quotation Mode</mat-label>
                 <mat-select formControlName="PriceQuotationModeID">
-                  <mat-option *ngFor="let d of priceQuotationModes" [value]="d.ID">
+                  <mat-option
+                    *ngFor="let d of priceQuotationModes"
+                    [value]="d.ID"
+                  >
                     {{ d.ShortName }}
                   </mat-option>
                 </mat-select>
@@ -1383,9 +1389,7 @@
                     )
                   "
                 >
-                  <div *ngFor="let err of errors.RateTypeID">
-                    - {{ err }}
-                  </div>
+                  <div *ngFor="let err of errors.RateTypeID">- {{ err }}</div>
                 </mat-error>
               </mat-form-field>
             </div>
@@ -1393,7 +1397,10 @@
               <mat-form-field appearance="outline">
                 <mat-label>Reference Rate Type</mat-label>
                 <mat-select formControlName="ReferenceRateTypeID">
-                  <mat-option *ngFor="let d of referenceRateTypes" [value]="d.ID">
+                  <mat-option
+                    *ngFor="let d of referenceRateTypes"
+                    [value]="d.ID"
+                  >
                     {{ d.ShortName }}
                   </mat-option>
                 </mat-select>
@@ -1420,12 +1427,166 @@
                 </mat-select>
                 <mat-error
                   *ngIf="
-                    _extrasGroup.controls['CouponRateRoundingMethodID'].hasError(
+                    _extrasGroup.controls[
+                      'CouponRateRoundingMethodID'
+                    ].hasError('ServerValidation')
+                  "
+                >
+                  <div *ngFor="let err of errors.CouponRateRoundingMethodID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Capitalization Rounding Method</mat-label>
+                <mat-select formControlName="CapitalizationRoundingMethodID">
+                  <mat-option *ngFor="let d of roundingMethods" [value]="d.ID">
+                    {{ d.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _extrasGroup.controls[
+                      'CapitalizationRoundingMethodID'
+                    ].hasError('ServerValidation')
+                  "
+                >
+                  <div
+                    *ngFor="let err of errors.CapitalizationRoundingMethodID"
+                  >
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Yield Rounding Method</mat-label>
+                <mat-select formControlName="YieldRoundingMethodID">
+                  <mat-option *ngFor="let d of roundingMethods" [value]="d.ID">
+                    {{ d.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _extrasGroup.controls['YieldRoundingMethodID'].hasError(
                       'ServerValidation'
                     )
                   "
                 >
-                  <div *ngFor="let err of errors.CouponRateRoundingMethodID">
+                  <div *ngFor="let err of errors.YieldRoundingMethodID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Price Rounding Method</mat-label>
+                <mat-select formControlName="PriceRoundingMethodID">
+                  <mat-option *ngFor="let d of roundingMethods" [value]="d.ID">
+                    {{ d.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _extrasGroup.controls['PriceRoundingMethodID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.PriceRoundingMethodID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Amortization Rounding Method</mat-label>
+                <mat-select formControlName="AmortizationRoundingMethodID">
+                  <mat-option *ngFor="let d of roundingMethods" [value]="d.ID">
+                    {{ d.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _extrasGroup.controls[
+                      'AmortizationRoundingMethodID'
+                    ].hasError('ServerValidation')
+                  "
+                >
+                  <div *ngFor="let err of errors.AmortizationRoundingMethodID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Risk Category</mat-label>
+                <mat-select formControlName="RiskCategoryID">
+                  <mat-option *ngFor="let d of riskCategories" [value]="d.ID">
+                    {{ d.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _extrasGroup.controls['RiskCategoryID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.RiskCategoryID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Yield Formula</mat-label>
+                <mat-select formControlName="YieldFormulaID">
+                  <mat-option *ngFor="let d of yieldFormulas" [value]="d.ID">
+                    {{ d.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _extrasGroup.controls['YieldFormulaID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.YieldFormulaID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Quantity Type</mat-label>
+                <mat-select formControlName="QuantityTypeID">
+                  <mat-option *ngFor="let d of quantityTypes" [value]="d.ID">
+                    {{ d.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _extrasGroup.controls['QuantityTypeID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.QuantityTypeID">
                     - {{ err }}
                   </div>
                 </mat-error>
@@ -1451,7 +1612,7 @@
 
             <div class="col">
               <mat-checkbox formControlName="IsDiscounted" color="primary"
-                >Is Tax Exemption</mat-checkbox
+                >Is Discounted</mat-checkbox
               >
               <mat-error
                 *ngIf="
@@ -1493,7 +1654,9 @@
               </mat-error>
             </div>
             <div class="col">
-              <mat-checkbox formControlName="IsIndex" color="primary">Is Index</mat-checkbox>
+              <mat-checkbox formControlName="IsIndex" color="primary"
+                >Is Index</mat-checkbox
+              >
               <mat-error
                 *ngIf="
                   _extrasGroup.controls['IsIndex'].hasError('ServerValidation')
@@ -2882,49 +3045,52 @@
       <mat-step>
         <ng-template matStepLabel>Summary</ng-template>
 
-        <div class="alert alert-danger" *ngIf="errors != null">
-          <div *ngFor="let err of flattenErrors(errors)" class="text-muted">
-            - {{ err }}
+
+        <div >
+          <div class="alert alert-danger" *ngIf="errors != null">
+            <div *ngFor="let err of flattenErrors(errors)" class="text-muted">
+              - {{ err }}
+            </div>
+          </div>
+          <div
+            class="alert alert-success"
+            *ngIf="updatedFlag && validationResponse == null"
+          >
+            L'obligation est bien modifiée.
+          </div>
+          <div class="alert alert-success" *ngIf="validationResponse">
+            <h5>Errors de validations</h5>
+            <ul>
+              <li *ngFor="let i of validationResponse[editedBond.Isin]">
+                {{ i }}
+              </li>
+            </ul>
+          </div>
+          <div class="bd-callout bd-callout-warning">
+            <ul class="list-group">
+              <li class="list-group-item">
+                ISIN : {{ _generalGroup.controls["Isin"].value }}
+              </li>
+              <li class="list-group-item">
+                Name : {{ _generalGroup.controls["Name"].value }}
+              </li>
+              <li class="list-group-item">
+                Issuer : {{ searchIssuerControl.value?.ShortName }}
+              </li>
+              <li class="list-group-item">
+                Devise :
+                {{
+                  getLabelFromArray(
+                    _generalGroup.controls["CurrencyID"].value,
+                    currencies
+                  )?.ShortName
+                }}
+              </li>
+            </ul>
           </div>
         </div>
-        <div
-          class="alert alert-success"
-          *ngIf="updatedFlag && validationResponse == null"
-        >
-          L'obligation est bien modifiée.
-        </div>
-        <div class="alert alert-success" *ngIf="validationResponse">
-          <h5>Errors de validations</h5>
-          <ul>
-            <li *ngFor="let i of validationResponse[editedBond.Isin]">
-              {{ i }}
-            </li>
-          </ul>
-        </div>
-        <div class="bd-callout bd-callout-warning">
-          <ul class="list-group">
-            <li class="list-group-item">
-              ISIN : {{ _generalGroup.controls["Isin"].value }}
-            </li>
-            <li class="list-group-item">
-              Name : {{ _generalGroup.controls["Name"].value }}
-            </li>
-            <li class="list-group-item">
-              Issuer : {{ searchIssuerControl.value?.ShortName }}
-            </li>
-            <li class="list-group-item">
-              Devise :
-              {{
-                getLabelFromArray(
-                  _generalGroup.controls["CurrencyID"].value,
-                  currencies
-                )?.ShortName
-              }}
-            </li>
-          </ul>
-        </div>
         <mat-action-row>
-          <button mat-button color="primary" [type]="submit">
+          <button mat-button color="primary" [type]="submit" [disabled]="loading">
             <mat-icon>edit</mat-icon>
             Update
           </button>
@@ -2933,6 +3099,7 @@
             mat-button
             [color]="editedBond.IsValid ? 'warn' : 'primary'"
             type="button"
+            [disabled]="loading"
             (click)="valider(!editedBond.IsValid)"
           >
             <mat-icon *ngIf="!editedBond.IsValid">done_all</mat-icon>&nbsp;<span
@@ -2948,4 +3115,6 @@
       </mat-step>
     </mat-horizontal-stepper>
   </form>
+
+
 </div>

@@ -64,7 +64,7 @@ import { PricingDataModule } from "./business-modules/pricing-data/pricing-data.
     //CDGK Modules
     BusinessWorkspaceModule,
 
-    StoreModule.forRoot(reducers, {}),
+    StoreModule.forRoot(reducers, {})
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
