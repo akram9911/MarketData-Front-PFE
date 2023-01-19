@@ -33,17 +33,11 @@ import { ReferentialDataModule } from "./business-modules/referential-data/refer
 const routes: Routes = [
   {
     path: "pricing-data",
-    loadChildren: () =>
-      import("./business-modules/pricing-data/pricing-data.module").then(
-        (m) => m.PricingDataModule
-      ),
+    loadChildren: () => PricingDataModule
   },
   {
     path: "ref-data",
-    loadChildren: () =>
-      import("./business-modules/referential-data/referential-data.module").then(
-        (m) => m.ReferentialDataModule
-      ),
+    loadChildren: () => ReferentialDataModule,
   },
   {
     path: "market-data",
@@ -113,18 +107,18 @@ const routes: Routes = [
   {
     path: "ref-data-sidebar",
     loadChildren: () =>
-      import("./business-modules/referential-data/referential-data.module").then(
-        (m) => m.ReferentialDataModule
-      ),
+      import(
+        "./business-modules/referential-data/referential-data.module"
+      ).then((m) => m.ReferentialDataModule),
     component: RSidebar,
     outlet: "sidebar",
   },
   {
     path: "pricing-data-sidebar",
     loadChildren: () =>
-    import("./business-modules/pricing-data/pricing-data.module").then(
-      (m) => m.PricingDataModule
-    ),
+      import("./business-modules/pricing-data/pricing-data.module").then(
+        (m) => m.PricingDataModule
+      ),
     component: PDSidebar,
     outlet: "sidebar",
   },
@@ -223,9 +217,9 @@ const routes: Routes = [
   {
     path: "business-workspace",
     loadChildren: () =>
-      import("./modules/cdgk/business-workspace/business-workspace.module").then(
-        (m) => m.BusinessWorkspaceModule.forRoot()
-      ),
+      import(
+        "./modules/cdgk/business-workspace/business-workspace.module"
+      ).then((m) => m.BusinessWorkspaceModule.forRoot()),
   },
   {
     path: "**",
@@ -235,7 +229,7 @@ const routes: Routes = [
 
 @NgModule({
   imports: [
-    RouterModule.forRoot(routes, { relativeLinkResolution: 'legacy' }),
+    RouterModule.forRoot(routes, { relativeLinkResolution: "legacy" }),
     PricingDataModule,
     ReferentialDataModule,
     QuantitativeResearchSharedModule.forRoot(),
@@ -247,7 +241,7 @@ const routes: Routes = [
     DocumentationSharedModule.forRoot(),
     AnalyticsSharedModule.forRoot(),
     //CDGK business components
-    BusinessWorkspaceModule
+    BusinessWorkspaceModule,
   ],
   exports: [RouterModule],
 })
