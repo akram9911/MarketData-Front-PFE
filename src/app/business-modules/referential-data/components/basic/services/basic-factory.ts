@@ -35,6 +35,8 @@ import {
   RiskCategoryService,
   RoundingMethodService,
   YieldFormulaService,
+  ValidationStatusService,
+  SocieteGestionService,
 } from "./basic.service";
 import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
@@ -80,6 +82,9 @@ export enum BasicTypes {
   RiskCategory,
   YieldFormula,
   QuantityType,
+
+  ValidationStatus,
+  SocieteGestion
 }
 
 export const BasicTypesMap = new Map<number, string>([
@@ -120,6 +125,8 @@ export const BasicTypesMap = new Map<number, string>([
   [BasicTypes.RiskCategory, "Risk Categoryies"],
   [BasicTypes.YieldFormula, "Yield Formulas"],
   [BasicTypes.QuantityType, "Quantity Types"],
+  [BasicTypes.ValidationStatus, "Validation Statuses"],
+  [BasicTypes.SocieteGestion, "Societes Gestion"],
 ]);
 
 @Injectable({
@@ -210,6 +217,10 @@ export class BasicServiceFactory {
         return new YieldFormulaService(this.env, this.http, this.datePipe);
       case BasicTypes.QuantityType:
         return new QuantityTypeService(this.env, this.http, this.datePipe);
+      case BasicTypes.ValidationStatus:
+        return new ValidationStatusService(this.env, this.http, this.datePipe);
+      case BasicTypes.SocieteGestion:
+        return new SocieteGestionService(this.env, this.http, this.datePipe);
       default:
         return null;
     }

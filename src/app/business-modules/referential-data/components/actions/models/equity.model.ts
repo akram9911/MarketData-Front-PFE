@@ -10,6 +10,13 @@ import {
   Form,
   StockExchange,
   Frequency,
+  PriceQuotationMode,
+  QuantityType,
+  Country,
+  MaturityCode,
+  MarketType,
+  ValidationStatus,
+  SocieteGestion,
 } from "../../common/models/common-models.model";
 import { IModel } from "src/app/core/models/model";
 import { EquityTermSheet } from "./equity-term-sheet.model";
@@ -56,4 +63,29 @@ export class Equity implements IModel {
   IsDematerialized: boolean;
   DataSourceType: string;
   EquityTermSheet: EquityTermSheet;
+
+  //New fields
+  IsPayDevidend: boolean;
+  IsTaxExemption: boolean;
+  MaturityDate: Date;
+  TradingSize: number;
+  IssuePrice: number;
+  IssueYield: number;
+  DecimalCount: number;
+  CusipCode: string;
+  LongName: string;
+  PriceQuotationModeID: number;
+  PriceQuotationMode: PriceQuotationMode;
+  QuantityTypeID: number;
+  QuantityType: QuantityType;
+  CountryID: number;
+  Country: Country;
+  MaturityCodeID: number;
+  MaturityCode: MaturityCode;
+  ValidationStatusID: number;
+  ValidationStatus: ValidationStatus;
+  MarketTypeID: number;
+  MarketType: MarketType;
+  SocieteGestionID: number;
+  SocieteGestion: SocieteGestion;
 }

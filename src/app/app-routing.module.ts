@@ -104,7 +104,7 @@ const routes: Routes = [
         (m) => m.DocumentationSharedModule
       ),
   },
-  {
+  /* {
     path: "ref-data-sidebar",
     loadChildren: () =>
       import(
@@ -112,7 +112,7 @@ const routes: Routes = [
       ).then((m) => m.ReferentialDataModule),
     component: RSidebar,
     outlet: "sidebar",
-  },
+  }, */
   {
     path: "pricing-data-sidebar",
     loadChildren: () =>

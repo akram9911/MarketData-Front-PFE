@@ -1,5 +1,14 @@
-<h1 mat-dialog-title>Details Action</h1>
-
+<div mat-dialog-title class="dialog-title">
+  <h1>Equity details</h1>
+  <button
+    mat-icon-button
+    aria-label="close dialog"
+    mat-dialog-close
+    (click)="onNoClick()"
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
 <div class="container-fluid" mat-dialog-content>
   <mat-tab-group>
     <mat-tab label="General">

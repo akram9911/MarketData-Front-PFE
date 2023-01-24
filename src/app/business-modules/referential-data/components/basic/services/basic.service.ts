@@ -556,5 +556,31 @@ export class QuantityTypeService extends BasicService {
     this.class_endpoint = Routes.api_quantitytype_prefix;
   }
 }
+@Injectable({
+  providedIn: "root",
+})
+export class ValidationStatusService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_validation_status_prefix;
+  }
+}
+@Injectable({
+  providedIn: "root",
+})
+export class SocieteGestionService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_societe_gestion_prefix;
+  }
+}
 
 

@@ -245,3 +245,11 @@ export class QuantityType extends BasicModel {}
 export class QuantityTypeAudit extends BasicModelAudit {
   QuantityTypeAuditID: number;
 }
+export class ValidationStatus extends BasicModel {}
+export class ValidationStatusAudit extends BasicModelAudit {
+  QuantityTypeAuditID: number;
+}
+export class SocieteGestion extends BasicModel {}
+export class SocieteGestionAudit extends BasicModelAudit {
+  QuantityTypeAuditID: number;
+}

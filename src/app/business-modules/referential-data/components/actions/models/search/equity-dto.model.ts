@@ -31,6 +31,24 @@ export class EquityDto {
   CurrentFaceValueDate: string;
   EquityTermSheet: EquityTermSheet;
 
+  //new fields
+  IsPayDevidend: boolean;
+  IsTaxExemption: boolean;
+  MaturityDate: string;
+  TradingSize: number;
+  IssuePrice: number;
+  IssueYield: number;
+  DecimalCount: number;
+  CusipCode: string;
+  LongName: string;
+  PriceQuotationModeID: number;
+  QuantityTypeID: number;
+  CountryID: number;
+  MaturityCodeID: number;
+  ValidationStatusID: number;
+  MarketTypeID: number;
+  SocieteGestionID: number;
+
   public constructor(init?: Partial<EquityDto>) {
     Object.assign(this, init);
   }

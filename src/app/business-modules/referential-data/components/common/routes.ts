@@ -57,6 +57,8 @@ export const api_roundingmethod_prefix = "/RoundingMethods/";
 export const api_riskcategory_prefix = "/RiskCategories/";
 export const api_yieldformula_prefix = "/YieldFormulas/";
 export const api_quantitytype_prefix = "/QuantityTypes/";
+export const api_validation_status_prefix = "/ValidationStatus/";
+export const api_societe_gestion_prefix = "/SocieteGestions/";
 
 // Actions - Equities
 export const api_equities_prefix = "/Equities/";
