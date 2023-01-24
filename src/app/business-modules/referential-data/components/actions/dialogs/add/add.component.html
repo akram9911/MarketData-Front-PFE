@@ -1,4 +1,14 @@
-<h1 mat-dialog-title>Add Equity</h1>
+<div mat-dialog-title class="dialog-title">
+  <h1>Add Equity</h1>
+  <button
+    mat-icon-button
+    aria-label="close dialog"
+    mat-dialog-close
+    (click)="onNoClick()"
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
 
 <div class="container-fluid" mat-dialog-content id="add-dialog">
   <form
@@ -967,7 +977,7 @@
               ISIN : {{ _generalGroup.controls["Isin"]?.value }}
             </li>
             <li class="list-group-item">
-              Name : {{ _generalGroup.controls["Name"]?.value }}
+              Name : {{ _generalGroup.controls["Description"]?.value }}
             </li>
             <li class="list-group-item">
               Issuer :

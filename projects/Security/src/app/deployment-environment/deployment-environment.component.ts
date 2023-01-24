@@ -17,6 +17,9 @@ import { AddComponent } from "./dialogs/add/add.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { DeploymentEnvironmentService } from "./services/deployment-environment.service";
+import { DeploymentEnvironment } from "./models/deployment-environment.model";
+import { PlatformEnvironmentEndpointService } from "./services/platform-environment-endpoint.service";
+import { forkJoin } from "rxjs";
 
 @Component({
   selector: "app-deployment-environment",
@@ -31,6 +34,7 @@ export class DeploymentEnvironmentComponent extends PswCRUDComponent {
     private _title: Title,
     private snackbarService: MatSnackBar,
     private _excelService: ExcelService,
+    private endpointService: PlatformEnvironmentEndpointService,
     route: ActivatedRoute
   ) {
     super(dialog, _sss, _title, snackbarService, route);
@@ -97,6 +101,43 @@ export class DeploymentEnvironmentComponent extends PswCRUDComponent {
       },
       "80%"
     );
+  }
+
+  Duplicate(model: DeploymentEnvironment) {
+    const copy = { ...model };
+    copy.Name += " (copy)";
+    copy.ShortName += " (copy)";
+
+    this.depService
+      .Add({ ShortName: copy.ShortName, Name: copy.Name })
+      .subscribe(
+        (res) => {
+          let obs = [];
+          copy.PlatformEnvironmentEndPoints.forEach((element) => {
+            obs.push(
+              this.endpointService.Add({
+                PlatformEnvironmentId: res.Id,
+                UrlEndPoint: element.UrlEndPoint.trim(),
+                ProjectId: element.ProjectId,
+              })
+            );
+          });
+
+          forkJoin(obs).subscribe(
+            (res) => {
+              this.ShowNotification(
+                "Deployment environment duplicated successfully! "
+              );
+            },
+            (err) => {
+              this.ShowNotification(err);
+            }
+          );
+        },
+        (err) => {
+          this.ShowNotification(err);
+        }
+      );
   }
 
   Delete(model) {

@@ -234,7 +234,7 @@ export class PswCRUDComponent
     result_callback,
     width = "40%",
     height = null,
-    disableClose = true
+    disableClose = false
   ) {
     const dialogRef = this._dialogService.open(dialog, {
       data,

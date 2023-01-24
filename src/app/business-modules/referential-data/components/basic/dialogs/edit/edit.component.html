@@ -12,7 +12,7 @@
     </div>
 
     <div class="form">
-      <mat-form-field color="accent">
+      <mat-form-field color="primary" appearance="outline">
         <input
           matInput
           placeholder="Name"
@@ -23,7 +23,7 @@
       </mat-form-field>
     </div>
     <div class="form">
-      <mat-form-field color="accent">
+      <mat-form-field color="primary" appearance="outline">
         <input
           matInput
           placeholder="Description"
@@ -35,10 +35,17 @@
     </div>
 
     <div mat-dialog-actions align="end">
-      <button mat-button [type]="submit" [disabled]="!formControl.valid">
+      <button mat-button (click)="onNoClick()" tabindex="-1" color="warn">
+        Cancel
+      </button>
+      <button
+        mat-raised-button
+        [type]="submit"
+        [disabled]="!formControl.valid"
+        color="primary"
+      >
         Save
       </button>
-      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
     </div>
   </form>
 </div>

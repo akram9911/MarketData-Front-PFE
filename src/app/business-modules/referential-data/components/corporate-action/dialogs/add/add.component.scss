@@ -1,3 +1,13 @@
 .form-tab {
   font-size: 14px;
 }
+
+.dialog-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  mat-icon{
+    font-size: 2rem;
+  }
+}

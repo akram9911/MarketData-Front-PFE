@@ -9,6 +9,7 @@
     <mat-icon>close</mat-icon>
   </button>
 </div>
+
 <div class="container-fluid" mat-dialog-content>
   <mat-tab-group>
     <mat-tab label="General">
@@ -63,11 +64,13 @@
       <table class="table table-hover">
         <tr>
           <td><b>Introduction date</b></td>
-          <td>{{ detailedAction.IntroductionDate | date: "dd/MM/yyyy" }}</td>
+          <td>{{ detailedAction.IntroductionDate | date : "dd/MM/yyyy" }}</td>
         </tr>
         <tr>
           <td><b>Initial face value</b></td>
-          <td>{{ detailedAction.InitialFaceValue | number: ".8":"fr-FR" }}</td>
+          <td>
+            {{ detailedAction.InitialFaceValue | number : ".8" : "fr-FR" }}
+          </td>
         </tr>
         <tr>
           <td><b>Initial number of shares</b></td>
@@ -76,13 +79,13 @@
         <tr>
           <td><b>First quotation date</b></td>
           <td>
-            {{ detailedAction.FirstQuotationDate | date: "dd/MM/yyyy" }}
+            {{ detailedAction.FirstQuotationDate | date : "dd/MM/yyyy" }}
           </td>
         </tr>
         <tr>
           <td><b>Entitlement date</b></td>
           <td>
-            {{ detailedAction.EntitlementDate | date: "dd/MM/yyyy" }}
+            {{ detailedAction.EntitlementDate | date : "dd/MM/yyyy" }}
           </td>
         </tr>
       </table>
@@ -113,7 +116,7 @@
         </tr>
         <tr>
           <td><b>Delisting date</b></td>
-          <td>{{ detailedAction.DelistingDate | date: "dd/MM/yyyy" }}</td>
+          <td>{{ detailedAction.DelistingDate | date : "dd/MM/yyyy" }}</td>
         </tr>
       </table>
     </mat-tab>
@@ -125,12 +128,113 @@
         </tr>
         <tr>
           <td><b>Current face value</b></td>
-          <td>{{ detailedAction?.CurrentFaceValue | number: ".8":"fr-FR" }}</td>
+          <td>
+            {{ detailedAction?.CurrentFaceValue | number : ".8" : "fr-FR" }}
+          </td>
         </tr>
         <tr>
           <td><b>Current face value date</b></td>
           <td>
-            {{ detailedAction?.CurrentFaceValueDate | date: "dd/MM/yyyy" }}
+            {{ detailedAction?.CurrentFaceValueDate | date : "dd/MM/yyyy" }}
+          </td>
+        </tr>
+
+        <tr>
+          <td><b>IsPayDevidend</b></td>
+          <td>
+            <mat-icon *ngIf="detailedAction.IsPayDevidend">done</mat-icon>
+            <mat-icon *ngIf="!detailedAction.IsPayDevidend">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>IsTaxExemption</b></td>
+          <td>
+            <mat-icon *ngIf="detailedAction.IsTaxExemption">done</mat-icon>
+            <mat-icon *ngIf="!detailedAction.IsTaxExemption">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>MaturityDate</b></td>
+          <td>{{ detailedAction?.MaturityDate | date : "dd/MM/yyyy" }}</td>
+        </tr>
+        <tr>
+          <td><b>TradingSize</b></td>
+          <td>{{ detailedAction?.TradingSize | number : ".8" : "fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>IssuePrice</b></td>
+          <td>{{ detailedAction?.IssuePrice | number : ".8" : "fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>IssueYield</b></td>
+          <td>{{ detailedAction?.IssueYield | number : ".8" : "fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>DecimalCount</b></td>
+          <td>{{ detailedAction?.DecimalCount | number : ".8" : "fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>CusipCode</b></td>
+          <td>{{ detailedAction?.CusipCode }}</td>
+        </tr>
+        <tr>
+          <td><b>LongName</b></td>
+          <td>{{ detailedAction?.LongName }}</td>
+        </tr>
+        <tr>
+          <td><b>PriceQuotationModeID</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedAction?.PriceQuotationMode"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>QuantityTypeID</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedAction?.QuantityType"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>CountryID</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedAction?.Country"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>MaturityCodeID</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedAction?.MaturityCode"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>ValidationStatusID</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedAction?.ValidationStatus"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>MarketTypeID</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedAction?.MarketType"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>SocieteGestionID</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedAction?.SocieteGestion"
+            ></basic-model-chip>
           </td>
         </tr>
       </table>

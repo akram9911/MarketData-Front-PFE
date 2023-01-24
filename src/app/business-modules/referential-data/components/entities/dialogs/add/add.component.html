@@ -17,7 +17,7 @@
     </div>
 
     <div class="form">
-      <mat-form-field color="primary">
+      <mat-form-field color="primary" appearance="outline">
         <input
           matInput
           placeholder="Name"
@@ -28,7 +28,7 @@
       </mat-form-field>
     </div>
     <div class="form">
-      <mat-form-field color="primary">
+      <mat-form-field color="primary" appearance="outline">
         <input
           matInput
           placeholder="Description"
@@ -39,7 +39,7 @@
       </mat-form-field>
     </div>
     <div class="form" *ngIf="data.entityType == entityTypes.Issuer">
-      <mat-form-field color="primary">
+      <mat-form-field color="primary" appearance="outline">
         <input
           matInput
           placeholder="Code"
@@ -50,7 +50,7 @@
       </mat-form-field>
     </div>
     <div class="form" *ngIf="data.entityType == entityTypes.Issuer">
-      <mat-form-field color="primary">
+      <mat-form-field color="primary" appearance="outline">
         <mat-label>Sector</mat-label>
         <mat-select [(ngModel)]="_entityElement.SectorID" name="SectorID">
           <mat-option *ngFor="let e of sectors" [value]="e.ID">
@@ -60,7 +60,7 @@
       </mat-form-field>
     </div>
     <div class="form" *ngIf="data.entityType == entityTypes.Issuer">
-      <mat-form-field color="primary">
+      <mat-form-field color="primary" appearance="outline">
         <mat-label>Economic agent</mat-label>
         <mat-select [(ngModel)]="_entityElement.EconomicAgentID" name="EconomicAgentID">
           <mat-option *ngFor="let e of economicAgents" [value]="e.ID">
@@ -73,7 +73,7 @@
 </div>
 <div mat-dialog-actions align="end">
   <button
-    mat-button
+    mat-raised-button
     [type]="submit"
     [disabled]="!formControl.valid"
     color="primary"

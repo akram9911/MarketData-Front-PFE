@@ -180,6 +180,7 @@ export class StockExchangeAudit extends BasicModelAudit {
   StockExchangeAuditID: number;
 }
 
+//new fields
 
 export class Depositaire extends BasicModel {}
 export class DepositaireAudit extends BasicModelAudit {

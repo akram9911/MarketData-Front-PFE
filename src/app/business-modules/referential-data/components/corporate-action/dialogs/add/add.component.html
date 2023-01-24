@@ -1,6 +1,21 @@
-<h1 mat-dialog-title>Add Corporate Action</h1>
+<div mat-dialog-title class="dialog-title">
+  <h1>Add Corporate Action</h1>
+  <button
+    mat-icon-button
+    aria-label="close dialog"
+    mat-dialog-close
+    (click)="onNoClick()"
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
 <div class="container-fluid" mat-dialog-content id="ost-add-dialog">
-  <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="_addForm" id="ost-add-form">
+  <form
+    class="mat-dialog-content"
+    (ngSubmit)="submit()"
+    [formGroup]="_addForm"
+    id="ost-add-form"
+  >
     <mat-horizontal-stepper #stepper>
       <mat-step [stepControl]="_addForm['controls'].general" errorMessage="">
         <div formGroupName="general">
@@ -8,7 +23,7 @@
 
           <div class="row">
             <div class="col-6">
-              <mat-form-field color="primary">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Swift Code</mat-label>
                 <mat-select
                   formControlName="SwiftCodeID"
@@ -34,7 +49,7 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field color="accent">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Corp action type</mat-label>
                 <mat-select
                   formControlName="CorpActionTypeID"
@@ -64,7 +79,7 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <mat-form-field color="accent">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>ISIN</mat-label>
                 <input
                   matInput
@@ -90,7 +105,7 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field color="accent">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Currency</mat-label>
                 <mat-select
                   formControlName="CurrencyID"
@@ -118,7 +133,7 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <mat-form-field color="accent">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Market code</mat-label>
                 <input
                   matInput
@@ -142,7 +157,7 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field color="accent">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Centralizing agent</mat-label>
                 <mat-select
                   formControlName="CentralizingAgentID"
@@ -172,7 +187,12 @@
           </div>
 
           <mat-action-row>
-            <button mat-button matStepperNext color="primary" type="button">
+            <button
+              mat-raised-button
+              matStepperNext
+              color="primary"
+              type="button"
+            >
               Next
             </button>
           </mat-action-row>
@@ -185,7 +205,7 @@
 
           <div class="row">
             <div class="col-6">
-              <mat-form-field color="accent">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Record date</mat-label>
                 <input
                   matInput
@@ -215,7 +235,7 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field color="accent">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Ex date</mat-label>
                 <input
                   matInput
@@ -244,7 +264,7 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <mat-form-field color="accent">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Payment date</mat-label>
                 <input
                   matInput
@@ -274,7 +294,7 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field color="accent">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Option period start</mat-label>
                 <input
                   matInput
@@ -309,7 +329,7 @@
 
           <div class="row">
             <div class="col-6">
-              <mat-form-field color="accent">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Option period end</mat-label>
                 <input
                   matInput
@@ -341,7 +361,7 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field color="accent">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Last trading date</mat-label>
                 <input
                   matInput
@@ -375,10 +395,20 @@
           </div>
 
           <mat-action-row>
-            <button mat-button matStepperPrevious type="button" color="warn">
+            <button
+              mat-raised-button
+              matStepperPrevious
+              type="button"
+              color="warn"
+            >
               Previous
             </button>
-            <button mat-button matStepperNext color="primary" type="button">
+            <button
+              mat-raised-button
+              matStepperNext
+              color="primary"
+              type="button"
+            >
               Next
             </button>
           </mat-action-row>
@@ -391,7 +421,7 @@
 
           <div class="row">
             <div class="col-6">
-              <mat-form-field color="primary">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Price</mat-label>
                 <input
                   matInput
@@ -411,7 +441,7 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field color="primary">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Parity In</mat-label>
                 <input
                   matInput
@@ -436,7 +466,7 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <mat-form-field color="primary">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Parity Out</mat-label>
                 <input
                   matInput
@@ -459,7 +489,7 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field color="primary">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>New ISIN</mat-label>
                 <input
                   matInput
@@ -481,7 +511,7 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <mat-form-field color="primary">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Old name</mat-label>
                 <input
                   matInput
@@ -501,7 +531,7 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field color="primary">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>New name</mat-label>
                 <input
                   matInput
@@ -523,10 +553,20 @@
           </div>
 
           <mat-action-row>
-            <button mat-button matStepperPrevious type="button" color="warn">
+            <button
+              mat-raised-button
+              matStepperPrevious
+              type="button"
+              color="warn"
+            >
               Previous
             </button>
-            <button mat-button matStepperNext color="primary" type="button">
+            <button
+              mat-raised-button
+              matStepperNext
+              color="primary"
+              type="button"
+            >
               Next
             </button>
           </mat-action-row>
@@ -567,9 +607,11 @@
           </ul>
         </div>
         <mat-action-row>
-          <button mat-button matStepperPrevious>Annuler</button>
+          <button mat-raised-button (click)="onNoClick()" color="warn">
+            Cancel
+          </button>
           <button
-            mat-button
+            mat-raised-button
             color="primary"
             [type]="submit"
             [disabled]="!_addForm.valid"
@@ -578,13 +620,6 @@
           </button>
         </mat-action-row>
       </mat-step>
-
-      <!-- <div mat-dialog-actions align="end">
-      <button mat-button [type]="submit" [disabled]="!_addForm.valid">
-        Save
-      </button>
-      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
-    </div> -->
     </mat-horizontal-stepper>
   </form>
 </div>

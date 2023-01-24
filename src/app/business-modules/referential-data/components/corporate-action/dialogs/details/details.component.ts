@@ -22,4 +22,8 @@ export class DetailsComponent implements OnInit {
       this.detailedCorpAction = res;
     });
   }
+
+  onNoClick() {
+    this.dialogRef.close();
+  }
 }

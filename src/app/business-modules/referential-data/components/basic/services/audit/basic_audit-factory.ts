@@ -26,6 +26,21 @@ import {
   QuotationModeAuditService,
   AssetClassAuditService,
   StockExchangeAuditService,
+  DepositaireAuditService,
+  InterestTypeAuditService,
+  LegalStatusAuditService,
+  MarketTypeAuditService,
+  MaturityCodeAuditService,
+  PriceQuotationModeAuditService,
+  QuantityTypeAuditService,
+  QuotationTypeAuditService,
+  RateTypeAuditService,
+  ReferenceRateTypeAuditService,
+  RiskCategoryAuditService,
+  RoundingMethodAuditService,
+  SocieteGestionAuditService,
+  ValidationStatusAuditService,
+  YieldFormulaAuditService,
 } from "./basic-audit.service";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
@@ -33,7 +48,11 @@ import { EnvService } from "src/app/core/services/settings/env.service";
   providedIn: "root",
 })
 export class BasicAuditServiceFactory {
-  constructor(protected http: HttpClient, protected datePipe: DatePipe , protected env: EnvService) {}
+  constructor(
+    protected http: HttpClient,
+    protected datePipe: DatePipe,
+    protected env: EnvService
+  ) {}
 
   Get(t: BasicTypes) {
     switch (t) {
@@ -83,6 +102,36 @@ export class BasicAuditServiceFactory {
         return new QuotationModeAuditService(this.http, this.env);
       case BasicTypes.StockExchange:
         return new StockExchangeAuditService(this.http, this.env);
+      case BasicTypes.Depositaire:
+        return new DepositaireAuditService(this.http, this.env);
+      case BasicTypes.InterestType:
+        return new InterestTypeAuditService(this.http, this.env);
+      case BasicTypes.LegalStatus:
+        return new LegalStatusAuditService(this.http, this.env);
+      case BasicTypes.MarketType:
+        return new MarketTypeAuditService(this.http, this.env);
+      case BasicTypes.MaturityCode:
+        return new MaturityCodeAuditService(this.http, this.env);
+      case BasicTypes.PriceQuotationMode:
+        return new PriceQuotationModeAuditService(this.http, this.env);
+      case BasicTypes.QuotationType:
+        return new QuotationTypeAuditService(this.http, this.env);
+      case BasicTypes.RateType:
+        return new RateTypeAuditService(this.http, this.env);
+      case BasicTypes.ReferenceRateType:
+        return new ReferenceRateTypeAuditService(this.http, this.env);
+      case BasicTypes.RoundingMethod:
+        return new RoundingMethodAuditService(this.http, this.env);
+      case BasicTypes.RiskCategory:
+        return new RiskCategoryAuditService(this.http, this.env);
+      case BasicTypes.YieldFormula:
+        return new YieldFormulaAuditService(this.http, this.env);
+      case BasicTypes.QuantityType:
+        return new QuantityTypeAuditService(this.http, this.env);
+      case BasicTypes.ValidationStatus:
+        return new ValidationStatusAuditService(this.http, this.env);
+      case BasicTypes.SocieteGestion:
+        return new SocieteGestionAuditService(this.http, this.env);
       default:
         return null;
     }
@@ -136,6 +185,38 @@ export class BasicAuditServiceFactory {
         return "QuotationModeAuditID";
       case BasicTypes.StockExchange:
         return "StockExchangeAuditID";
+
+      //New Fields
+      case BasicTypes.Depositaire:
+        return "DepositaireAuditID";
+      case BasicTypes.InterestType:
+        return "InterestTypeAuditID";
+      case BasicTypes.LegalStatus:
+        return "LegalStatusAuditID";
+      case BasicTypes.MarketType:
+        return "MarketTypeAuditID";
+      case BasicTypes.MaturityCode:
+        return "MaturityCodeAuditID";
+      case BasicTypes.PriceQuotationMode:
+        return "PriceQuotationModeAuditID";
+      case BasicTypes.QuotationType:
+        return "QuotationTypeAuditID";
+      case BasicTypes.RateType:
+        return "RateTypeAuditID";
+      case BasicTypes.ReferenceRateType:
+        return "ReferenceRateTypeAuditID";
+      case BasicTypes.RoundingMethod:
+        return "RoundingMethodAuditID";
+      case BasicTypes.RiskCategory:
+        return "RiskCategoryAuditID";
+      case BasicTypes.YieldFormula:
+        return "YieldFormulaAuditID";
+      case BasicTypes.QuantityType:
+        return "QuantityTypeAuditID";
+      case BasicTypes.ValidationStatus:
+        return "ValidationStatusAuditID";
+      case BasicTypes.SocieteGestion:
+        return "SocieteGestionAuditID";
       default:
         return null;
     }

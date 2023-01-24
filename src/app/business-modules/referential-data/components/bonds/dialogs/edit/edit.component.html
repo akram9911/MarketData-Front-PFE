@@ -3045,8 +3045,7 @@
       <mat-step>
         <ng-template matStepLabel>Summary</ng-template>
 
-
-        <div >
+        <div>
           <div class="alert alert-danger" *ngIf="errors != null">
             <div *ngFor="let err of flattenErrors(errors)" class="text-muted">
               - {{ err }}
@@ -3090,13 +3089,18 @@
           </div>
         </div>
         <mat-action-row>
-          <button mat-button color="primary" [type]="submit" [disabled]="loading">
+          <button
+            mat-raised-button
+            color="primary"
+            [type]="submit"
+            [disabled]="loading"
+          >
             <mat-icon>edit</mat-icon>
             Update
           </button>
 
           <button
-            mat-button
+            mat-raised-button
             [color]="editedBond.IsValid ? 'warn' : 'primary'"
             type="button"
             [disabled]="loading"
@@ -3115,6 +3119,4 @@
       </mat-step>
     </mat-horizontal-stepper>
   </form>
-
-
 </div>

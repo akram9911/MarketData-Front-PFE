@@ -28,8 +28,24 @@ import {
   SwiftCodeAudit,
   QuotationModeAudit,
   StockExchangeAudit,
+  DepositaireAudit,
+  InterestTypeAudit,
+  LegalStatusAudit,
+  MarketTypeAudit,
+  MaturityCodeAudit,
+  PriceQuotationModeAudit,
+  QuotationTypeAudit,
+  RateTypeAudit,
+  ReferenceRateTypeAudit,
+  RoundingMethodAudit,
+  RiskCategoryAudit,
+  YieldFormulaAudit,
+  QuantityTypeAudit,
+  ValidationStatusAudit,
+  SocieteGestionAudit,
 } from "../../../common/models/common-models.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
+import { extend } from "lodash";
 
 @Injectable({
   providedIn: "root",
@@ -38,7 +54,6 @@ export class BasicAuditService<T> extends ApiAuditService<T> {
   class_endpoint = "";
 
   constructor(protected http: HttpClient, protected env: EnvService) {
-
     super(http, env);
 
     super.loadApiUrlDynamically("referential");
@@ -67,7 +82,7 @@ export class BasicAuditService<T> extends ApiAuditService<T> {
  * Conventions Auditing Services
  */
 export class CalendarAuditService extends BasicAuditService<CalendarAudit> {
-  constructor(protected http: HttpClient, protected  env: EnvService) {
+  constructor(protected http: HttpClient, protected env: EnvService) {
     super(http, env);
     this.class_endpoint = Routes.api_calendars_prefix;
   }
@@ -209,5 +224,96 @@ export class StockExchangeAuditService extends BasicAuditService<StockExchangeAu
   constructor(protected http: HttpClient, protected env: EnvService) {
     super(http, env);
     this.class_endpoint = Routes.api_stock_exchange_prefix;
+  }
+}
+
+export class DepositaireAuditService extends BasicAuditService<DepositaireAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_depositaires_prefix;
+  }
+}
+export class InterestTypeAuditService extends BasicAuditService<InterestTypeAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_interesttype_prefix;
+  }
+}
+export class LegalStatusAuditService extends BasicAuditService<LegalStatusAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_legalstatus_prefix;
+  }
+}
+export class MarketTypeAuditService extends BasicAuditService<MarketTypeAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_markettype_prefix;
+  }
+}
+export class MaturityCodeAuditService extends BasicAuditService<MaturityCodeAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_maturitycode_prefix;
+  }
+}
+export class PriceQuotationModeAuditService extends BasicAuditService<PriceQuotationModeAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_pricequotationmode_prefix;
+  }
+}
+export class QuotationTypeAuditService extends BasicAuditService<QuotationTypeAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_quotationtype_prefix;
+  }
+}
+export class RateTypeAuditService extends BasicAuditService<RateTypeAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_ratetype_prefix;
+  }
+}
+export class ReferenceRateTypeAuditService extends BasicAuditService<ReferenceRateTypeAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_referenceratetype_prefix;
+  }
+}
+export class RoundingMethodAuditService extends BasicAuditService<RoundingMethodAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_roundingmethod_prefix;
+  }
+}
+export class RiskCategoryAuditService extends BasicAuditService<RiskCategoryAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_riskcategory_prefix;
+  }
+}
+export class YieldFormulaAuditService extends BasicAuditService<YieldFormulaAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_yieldformula_prefix;
+  }
+}
+export class QuantityTypeAuditService extends BasicAuditService<QuantityTypeAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_quantitytype_prefix;
+  }
+}
+export class ValidationStatusAuditService extends BasicAuditService<ValidationStatusAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_validation_status_prefix;
+  }
+}
+export class SocieteGestionAuditService extends BasicAuditService<SocieteGestionAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_societe_gestion_prefix;
   }
 }
