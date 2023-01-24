@@ -43,6 +43,7 @@ import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { Tables, TablesMap } from "../../../common/enums/tables.enum";
 import { BasicTypeGetterService } from "../../../basic/services/basic-type-getter.service";
 import { BasicTypes } from "../../../basic/services/basic-factory";
+import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-add",
@@ -352,10 +353,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
-          this.dialogRef.close(1);
+          this.dialogRef.close({
+            status : DialogResponseStatus.Success
+          } as DialogResponse);
         },
         (err) => {
-          this.errors = err;
+          this.errors = err.message;
           this.matchErrorsWithFormControls();
         }
       );
