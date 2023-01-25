@@ -3,7 +3,7 @@
   <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="addForm">
     <div class="row">
       <div class="col">
-        <mat-form-field color="accent">
+        <mat-form-field color="primary" appearance="outline">
           <mat-label>Name</mat-label>
           <input matInput type="text" formControlName="Name" />
         </mat-form-field>
@@ -11,7 +11,7 @@
     </div>
     <div class="row">
       <div class="col">
-        <mat-form-field color="accent">
+        <mat-form-field color="primary" appearance="outline">
           <mat-label>Display Name</mat-label>
           <input matInput type="text" formControlName="DisplayName" />
         </mat-form-field>
@@ -19,7 +19,7 @@
     </div>
     <div class="row">
       <div class="col">
-        <mat-form-field color="accent">
+        <mat-form-field color="primary" appearance="outline">
           <mat-label>Group Name</mat-label>
           <input matInput type="text" formControlName="Group" />
         </mat-form-field>
@@ -28,7 +28,7 @@
 
     <div class="row">
       <div class="col">
-        <mat-form-field color="accent">
+        <mat-form-field color="primary" appearance="outline">
           <mat-label>Model</mat-label>
           <mat-select formControlName="BaseModelId">
             <mat-option *ngFor="let e of models" [value]="e.ID">
@@ -43,12 +43,13 @@
         <mat-checkbox formControlName="IsChecked">IsChecked</mat-checkbox>
       </div>
     </div>
-
+    <hr>
     <div mat-dialog-actions align="end">
-      <button mat-button [type]="submit" [disabled]="!addForm.valid">
+      <button mat-button (click)="onNoClick()" color="warn" tabindex="-1">Cancel</button>
+      <button mat-raised-button [type]="submit" [disabled]="!addForm.valid">
         Save
       </button>
-      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+
     </div>
   </form>
 </div>

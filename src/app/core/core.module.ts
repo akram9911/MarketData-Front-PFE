@@ -1,4 +1,9 @@
-import { NgModule, CUSTOM_ELEMENTS_SCHEMA, APP_INITIALIZER } from "@angular/core";
+import {
+  NgModule,
+  CUSTOM_ELEMENTS_SCHEMA,
+  APP_INITIALIZER,
+  ErrorHandler,
+} from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { EnumToArrayPipe, ENumAsStringPipe } from "./common/pipes";
 import { PswCRUDComponent } from "./ui/components/cdgc-datatable/psw-crud.component";
@@ -31,13 +36,13 @@ import { TechnicalErrorComponent } from "./errors/pages/technical-error/technica
 import { AuditComponent } from "./ui/components/crud/audit/audit.component";
 import { ApexModule } from "../modules/apex/apex.module";
 import { NotFoundComponent } from "./errors/pages/not-found/not-found.component";
-import { PswUploadComponent } from '../core/ui/components/psw-upload/psw-upload.component';
-import { DisableControlDirective } from './directives/disable-control.directive';
-import { ConfirmationDialogComponent } from './ui/components/confirmation-dialog/confirmation-dialog.component';
-import { PswAutocompleteComponent } from './ui/components/psw-autocomplete/psw-autocomplete.component';
+import { PswUploadComponent } from "../core/ui/components/psw-upload/psw-upload.component";
+import { DisableControlDirective } from "./directives/disable-control.directive";
+import { ConfirmationDialogComponent } from "./ui/components/confirmation-dialog/confirmation-dialog.component";
+import { PswAutocompleteComponent } from "./ui/components/psw-autocomplete/psw-autocomplete.component";
 import { IsinAutocompleteComponent } from "./ui/components/isin-autocomplete/isin-autocomplete.component";
 import { StorageEncryptionService } from "./services/singelton/storage-encryption.service";
-
+import { GlobalErrorHandler } from "./errors/error-handler/global-error-handler";
 
 /**
  * This Module Contains all the major shared components and services between the main projects, it serves as a Shared Module.
@@ -71,7 +76,7 @@ import { StorageEncryptionService } from "./services/singelton/storage-encryptio
     DisableControlDirective,
     ConfirmationDialogComponent,
     PswAutocompleteComponent,
-    IsinAutocompleteComponent
+    IsinAutocompleteComponent,
   ],
   imports: [
     BrowserModule,
@@ -111,9 +116,13 @@ import { StorageEncryptionService } from "./services/singelton/storage-encryptio
     DndDirective,
     DisableControlDirective,
 
-    PswAutocompleteComponent,IsinAutocompleteComponent
+    PswAutocompleteComponent,
+    IsinAutocompleteComponent,
   ],
-  providers: [SidebarStateService],
+  providers: [
+    SidebarStateService,
+    { provide: ErrorHandler, useClass: GlobalErrorHandler },
+  ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class CoreModule {}

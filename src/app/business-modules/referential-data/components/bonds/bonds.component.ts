@@ -197,12 +197,12 @@ export class BondsComponent extends PswCRUDComponent {
       },
       AuditComponent,
       (result) => {
-        if (result.status === DialogResponseStatus.Success) {
-          this.getPagedList(null);
-          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
-        }
-        if (result.status == DialogResponseStatus.Error) {
-          // this.ShowNotification(result.message)
+        if (result  ) {
+          switch (result.status){
+            case DialogResponseStatus.Success:
+            this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+            this.getPagedList(null);
+          }
         }
       },
       "90%"
@@ -218,12 +218,12 @@ export class BondsComponent extends PswCRUDComponent {
       element,
       EditComponent,
       (result) => {
-        if (result.status === DialogResponseStatus.Success) {
-          this.getPagedList(null);
-          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
-        }
-        if (result.status == DialogResponseStatus.Error) {
-          // this.ShowNotification(result.message)
+        if (result  ) {
+          switch (result.status){
+            case DialogResponseStatus.Success:
+            this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+            this.getPagedList(null);
+          }
         }
       },
       "80%",
@@ -240,12 +240,12 @@ export class BondsComponent extends PswCRUDComponent {
       element,
       DeleteComponent,
       (result) => {
-        if (result.status === DialogResponseStatus.Success) {
-          this.getPagedList(null);
-          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
-        }
-        if (result.status == DialogResponseStatus.Error) {
-          // this.ShowNotification(result.message)
+        if (result  ) {
+          switch (result.status){
+            case DialogResponseStatus.Success:
+            this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+            this.getPagedList(null);
+          }
         }
       },
       "40%"
@@ -260,13 +260,14 @@ export class BondsComponent extends PswCRUDComponent {
       {},
       AddComponent,
       (result) => {
-        if (result.status === DialogResponseStatus.Success) {
-          this.getPagedList(null);
-          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+        if (result  ) {
+          switch (result.status){
+            case DialogResponseStatus.Success:
+            this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+            this.getPagedList(null);
+          }
         }
-        if (result.status == DialogResponseStatus.Error) {
-          // this.ShowNotification(result.message)
-        }
+
       },
       "80%"
     );

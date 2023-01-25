@@ -18,7 +18,7 @@
           <ng-template matStepLabel>General</ng-template>
           <div class="row">
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>ISIN</mat-label>
                 <input matInput type="text" formControlName="Isin" />
                 <mat-error
@@ -31,7 +31,7 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Ticker</mat-label>
                 <input matInput type="text" formControlName="Ticker" />
                 <mat-error
@@ -48,7 +48,7 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Description</mat-label>
                 <input matInput type="text" formControlName="Description" />
                 <mat-error
@@ -63,7 +63,7 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Asset class</mat-label>
                 <mat-select formControlName="AssetClassID">
                   <mat-option *ngFor="let sc of assetClasses" [value]="sc.ID">
@@ -84,7 +84,7 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Equity class</mat-label>
                 <mat-select formControlName="EquityClassID">
                   <mat-option *ngFor="let sc of equityClasses" [value]="sc.ID">
@@ -105,7 +105,7 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Equity type</mat-label>
                 <mat-select formControlName="EquityTypeID">
                   <mat-option *ngFor="let ost of equityTypes" [value]="ost.ID">
@@ -145,7 +145,7 @@
               </mat-form-field>
             </div> -->
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Issuer</mat-label>
                 <mat-select formControlName="IssuerID">
                   <mat-option *ngFor="let ost of issuers" [value]="ost.ID">
@@ -166,7 +166,7 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Currency</mat-label>
                 <mat-select formControlName="CurrencyID">
                   <mat-option *ngFor="let sc of currencies" [value]="sc.ID">
@@ -185,7 +185,7 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Centralizing agent</mat-label>
                 <mat-select formControlName="CentralizingAgentID">
                   <mat-option
@@ -211,7 +211,7 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Form</mat-label>
                 <mat-select formControlName="FormID">
                   <mat-option *ngFor="let sc of forms" [value]="sc.ID">
@@ -264,7 +264,7 @@
           <ng-template matStepLabel>Issuance</ng-template>
           <div class="row">
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Introduction date</mat-label>
                 <input
                   matInput
@@ -292,7 +292,7 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>First quotation date</mat-label>
                 <input
                   matInput
@@ -322,7 +322,7 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Initial face value</mat-label>
                 <input
                   matInput
@@ -343,7 +343,7 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Initial number of shares</mat-label>
                 <input
                   matInput
@@ -366,7 +366,7 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Entitlement date</mat-label>
                 <input
                   matInput
@@ -418,8 +418,8 @@
       <mat-step [stepControl]="_addForm['controls'].cotation" errorMessage="">
         <div formGroupName="cotation">
           <ng-template matStepLabel>Quotation</ng-template>
-          <div class="row" style="display: flex; align-items: center;">
-            <div class="col-2 py-4 px-2" >
+          <div class="row" style="display: flex; align-items: center">
+            <div class="col-2 py-4 px-2">
               <mat-checkbox formControlName="Quotation" color="primary"
                 >Quotation</mat-checkbox
               >
@@ -434,7 +434,7 @@
               </mat-error>
             </div>
             <div class="col">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Quotation mode</mat-label>
                 <mat-select formControlName="QuotationModeID">
                   <mat-option *ngFor="let sc of quotationModes" [value]="sc.ID">
@@ -455,7 +455,7 @@
               </mat-form-field>
             </div>
             <div class="col">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Stock exchange</mat-label>
                 <mat-select formControlName="StockExchangeID">
                   <mat-option *ngFor="let sc of stockExchanges" [value]="sc.ID">
@@ -476,8 +476,8 @@
               </mat-form-field>
             </div>
           </div>
-          <div class="row" style="display: flex; align-items: center;">
-            <div class="col-2 py-4 px-2" >
+          <div class="row" style="display: flex; align-items: center">
+            <div class="col-2 py-4 px-2">
               <mat-checkbox formControlName="IsDelisted" color="primary"
                 >Is delisted</mat-checkbox
               >
@@ -492,7 +492,7 @@
               </mat-error>
             </div>
             <div class="col">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Delisting date</mat-label>
                 <input
                   matInput
@@ -546,7 +546,7 @@
           <ng-template matStepLabel>Other</ng-template>
           <div class="row">
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Dividend frequency</mat-label>
                 <mat-select formControlName="DividendFrequencyID">
                   <mat-option
@@ -570,7 +570,7 @@
               </mat-form-field>
             </div>
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Current face value </mat-label>
                 <input
                   matInput
@@ -593,7 +593,7 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <mat-form-field  color="primary" appearance="outline">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Current face value date</mat-label>
                 <input
                   matInput
@@ -995,7 +995,7 @@
           </ul>
         </div>
         <mat-action-row>
-          <button mat-raised-button matStepperPrevious>Annuler</button>
+          <button mat-raised-button matStepperPrevious  color="warn">Cancel</button>
           <button
             mat-raised-button
             color="primary"
@@ -1006,13 +1006,6 @@
           </button>
         </mat-action-row>
       </mat-step>
-
-      <!-- <div mat-dialog-actions align="end">
-            <button mat-raised-button [type]="submit" [disabled]="!_addForm.valid">
-              Save
-            </button>
-            <button mat-raised-button (click)="onNoClick()" tabindex="-1">Cancel</button>
-          </div> -->
     </mat-horizontal-stepper>
   </form>
 </div>

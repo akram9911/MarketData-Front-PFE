@@ -6,7 +6,7 @@
     (ngSubmit)="submit()"
     [formGroup]="_editForm"
   >
-    <mat-form-field color="primary">
+    <mat-form-field color="primary" appearance="outline">
       <mat-label>Table</mat-label>
       <mat-select formControlName="Tables">
         <mat-option *ngFor="let e of tables | keyvalue" [value]="e.value">
@@ -19,7 +19,7 @@
         <div *ngFor="let err of errors.Tables">- {{ err }}</div>
       </mat-error>
     </mat-form-field>
-    <mat-form-field color="primary">
+    <mat-form-field color="primary" appearance="outline">
       <mat-label>Navigation field</mat-label>
       <mat-select formControlName="Navfields">
         <mat-option *ngFor="let e of navfields | keyvalue" [value]="e.value">
@@ -32,7 +32,7 @@
         <div *ngFor="let err of errors.Navfields">- {{ err }}</div>
       </mat-error>
     </mat-form-field>
-    <mat-form-field color="primary">
+    <mat-form-field color="primary" appearance="outline">
       <mat-label>Default value</mat-label>
       <input matInput type="text" formControlName="DefaultValue" />
       <mat-error
@@ -41,10 +41,13 @@
         <div *ngFor="let err of errors.DefaultValue">- {{ err }}</div>
       </mat-error>
     </mat-form-field>
-
+    <hr>
     <div mat-dialog-actions align="end">
+      <button mat-button (click)="onNoClick()" tabindex="-1" color="warn" type="button">
+        Cancel
+      </button>
       <button
-        mat-flat-button
+        mat-raised-button
         type="submit"
         color="primary"
         [disabled]="!_editForm.valid"

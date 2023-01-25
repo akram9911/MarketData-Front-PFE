@@ -29,161 +29,54 @@ import { NotFoundComponent } from "./core/errors/pages/not-found/not-found.compo
 import { BusinessWorkspaceModule } from "./modules/cdgk/business-workspace/business-workspace.module";
 import { PricingDataModule } from "./business-modules/pricing-data/pricing-data.module";
 import { ReferentialDataModule } from "./business-modules/referential-data/referential-data.module";
+import { CONSTS } from "src/environments/environment.consts";
 
 const routes: Routes = [
   {
     path: "pricing-data",
-    loadChildren: () => PricingDataModule
+    loadChildren: () => PricingDataModule,
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: CONSTS.PRICING_PROJECT_NAME, areas: [] },
   },
   {
     path: "ref-data",
     loadChildren: () => ReferentialDataModule,
+    canActivate: [AuthGuard, ClaimGuard],
+    data: { project: CONSTS.REFERENTIAL_PROJECT_NAME, areas: [] },
   },
   {
     path: "market-data",
-    loadChildren: () =>
-      import("../../projects/MarketData/src/app/app.module").then(
-        (m) => m.MarketDataSharedModule
-      ),
+    loadChildren: () => MarketDataSharedModule,
     canActivate: [AuthGuard, ClaimGuard],
-    data: { project: "marketdata", areas: [] },
+    data: { project: CONSTS.MARKET_PROJECT_NAME, areas: [] },
   },
   {
     path: "support",
-    loadChildren: () =>
-      import("../../projects/QuantitativeResearch/src/app/app.module").then(
-        (m) => m.QuantitativeResearchSharedModule
-      ),
+    loadChildren: () => QuantitativeResearchSharedModule,
   },
   {
     path: "solutions",
-    loadChildren: () =>
-      import("../../projects/Solutions/src/app/app.module").then(
-        (m) => m.SolutionsSharedModule
-      ),
+    loadChildren: () => SolutionsSharedModule,
   },
   {
     path: "analytics",
-    loadChildren: () =>
-      import("../../projects/Analytics/src/app/app.module").then(
-        (m) => m.AnalyticsSharedModule
-      ),
+    loadChildren: () => AnalyticsSharedModule,
   },
   {
     path: "data",
-    loadChildren: () =>
-      import("../../projects/Data/src/app/app.module").then(
-        (m) => m.DataSharedModule
-      ),
+    loadChildren: () => DataSharedModule,
   },
-  /* {
-    path: "ref-data",
-    loadChildren: () =>
-      import("../../projects/ReferentialData/src/app/app.module").then(
-        (m) => m.ReferentialDataSharedModule
-      ),
-  }, */
   {
     path: "deals",
-    loadChildren: () =>
-      import("../../projects/Deals/src/app/app.module").then(
-        (m) => m.DealsSharedModule
-      ),
+    loadChildren: () => DealsSharedModule,
   },
   {
     path: "security",
-    loadChildren: () =>
-      import("../../projects/Security/src/app/app.module").then(
-        (m) => m.SecuritySharedModule
-      ),
+    loadChildren: () => SecuritySharedModule,
   },
   {
     path: "documentation",
-    loadChildren: () =>
-      import("../../projects/Documentation/src/app/app.module").then(
-        (m) => m.DocumentationSharedModule
-      ),
-  },
-  /* {
-    path: "ref-data-sidebar",
-    loadChildren: () =>
-      import(
-        "./business-modules/referential-data/referential-data.module"
-      ).then((m) => m.ReferentialDataModule),
-    component: RSidebar,
-    outlet: "sidebar",
-  }, */
-  {
-    path: "pricing-data-sidebar",
-    loadChildren: () =>
-      import("./business-modules/pricing-data/pricing-data.module").then(
-        (m) => m.PricingDataModule
-      ),
-    component: PDSidebar,
-    outlet: "sidebar",
-  },
-  {
-    path: "support-sidebar",
-    loadChildren: () =>
-      import("../../projects/QuantitativeResearch/src/app/app.module").then(
-        (m) => m.QuantitativeResearchSharedModule
-      ),
-    component: QRSidebar,
-    outlet: "sidebar",
-  },
-  {
-    path: "analytics-sidebar",
-    loadChildren: () =>
-      import("../../projects/Analytics/src/app/app.module").then(
-        (m) => m.AnalyticsSharedModule
-      ),
-    component: AnalyticsSidebarComponent,
-    outlet: "sidebar",
-  },
-  {
-    path: "solutions-sidebar",
-    loadChildren: () =>
-      import("../../projects/Solutions/src/app/app.module").then(
-        (m) => m.SolutionsSharedModule
-      ),
-    component: SolutionsSidebarComponent,
-    outlet: "sidebar",
-  },
-  {
-    path: "market-data-sidebar",
-    loadChildren: () =>
-      import("../../projects/MarketData/src/app/app.module").then(
-        (m) => m.MarketDataSharedModule
-      ),
-    component: MDSidebar,
-    outlet: "sidebar",
-  },
-  {
-    path: "deals-sidebar",
-    loadChildren: () =>
-      import("../../projects/Deals/src/app/app.module").then(
-        (m) => m.DealsSharedModule
-      ),
-    component: DealsSidebar,
-    outlet: "sidebar",
-  },
-  {
-    path: "security-sidebar",
-    loadChildren: () =>
-      import("../../projects/Security/src/app/app.module").then(
-        (m) => m.SecuritySharedModule
-      ),
-    component: SecuritySidebar,
-    outlet: "sidebar",
-  },
-  {
-    path: "documentation-sidebar",
-    loadChildren: () =>
-      import("../../projects/Documentation/src/app/app.module").then(
-        (m) => m.DocumentationSharedModule
-      ),
-    component: DocumentationSidebar,
-    outlet: "sidebar",
+    loadChildren: () => DocumentationSharedModule,
   },
   {
     path: "home",
@@ -206,20 +99,8 @@ const routes: Routes = [
     data: { project: null, areas: [] },
   },
   {
-    path: "data-sidebar",
-    loadChildren: () =>
-      import("../../projects/Data/src/app/app.module").then(
-        (m) => m.DataSharedModule
-      ),
-    component: DSidebar,
-    outlet: "sidebar",
-  },
-  {
     path: "business-workspace",
-    loadChildren: () =>
-      import(
-        "./modules/cdgk/business-workspace/business-workspace.module"
-      ).then((m) => m.BusinessWorkspaceModule.forRoot()),
+    loadChildren: async () => await BusinessWorkspaceModule.forRoot(),
   },
   {
     path: "**",

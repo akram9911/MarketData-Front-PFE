@@ -18,6 +18,7 @@ export class LoginComponent implements OnInit {
   showSpinner = true;
   AD = false;
   isLoading = false;
+  hidePassword = true
   error;
   constructor(
     private authenticationService: AuthenticationService,

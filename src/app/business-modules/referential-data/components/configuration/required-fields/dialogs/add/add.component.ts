@@ -78,4 +78,10 @@ export class AddComponent implements OnInit {
     });
     this._cdr.detectChanges();
   }
+
+  onNoClick() {
+    this.dialogRef.close({
+      status: DialogResponseStatus.Cancel
+    });
+  }
 }

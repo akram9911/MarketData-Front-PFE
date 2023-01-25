@@ -3,7 +3,7 @@
   <div class="alert alert-danger" *ngIf="error">
     {{ error.error_description || error?.message }}
   </div>
-  <mat-form-field>
+  <mat-form-field color="primary" appearance="outline">
     <input
       type="text"
       matInput
@@ -14,10 +14,11 @@
       id="username"
       required
     />
+    <mat-icon matSuffix>account_circle</mat-icon>
   </mat-form-field>
-  <mat-form-field>
+  <mat-form-field color="primary" appearance="outline">
     <input
-      type="password"
+      [type]="!hidePassword ? 'text' : 'password'"
       matInput
       [(ngModel)]="password"
       name="password"
@@ -26,14 +27,17 @@
       id="password"
       required
     />
+    <mat-icon matSuffix (click)="hidePassword = !hidePassword">{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
   </mat-form-field>
 
-  <mat-checkbox [(ngModel)]="AD" color="primary">Active Directory</mat-checkbox
-  ><br />
-  <a (click)="forgetPassword()" color="primary" class="forget-link"
-    >Forgot my password</a
-  >
-  <br />
+  <div class="d-flex justify-content-between">
+    <mat-checkbox [(ngModel)]="AD" color="primary" >
+      Active Directory
+    </mat-checkbox>
+    <a (click)="forgetPassword()" color="primary" class="forget-link">
+      Forgot my password
+    </a>
+  </div>
   <button mat-raised-button color="primary" (click)="login()">Login</button>
 </div>
 <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>

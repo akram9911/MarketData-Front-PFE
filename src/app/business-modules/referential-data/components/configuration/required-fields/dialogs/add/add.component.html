@@ -1,7 +1,7 @@
 <h1 mat-dialog-title>Add Required Field</h1>
 <div class="container-fluid" mat-dialog-content>
   <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="_addForm">
-    <mat-form-field color="primary">
+    <mat-form-field color="primary" appearance="outline">
       <mat-label>Swift Code</mat-label>
       <mat-select formControlName="SwiftCodeID">
         <mat-option *ngFor="let e of swifCodes" [value]="e.ID">
@@ -14,48 +14,56 @@
         <div *ngFor="let err of errors.SwiftCodeID">- {{ err }}</div>
       </mat-error>
     </mat-form-field>
-    <div color="primary">
-      <mat-checkbox formControlName="NewIsin">New Isin</mat-checkbox>
+    <div>
+      <mat-checkbox color="primary" formControlName="NewIsin"
+        >New Isin</mat-checkbox
+      >
       <mat-error
         *ngIf="_addForm.controls['NewIsin'].hasError('ServerValidation')"
       >
         <div *ngFor="let err of errors.NewIsin">- {{ err }}</div>
       </mat-error>
     </div>
-    <div color="primary">
-      <mat-checkbox formControlName="ParityIn">ParityIn</mat-checkbox>
+    <div>
+      <mat-checkbox color="primary" formControlName="ParityIn"
+        >ParityIn</mat-checkbox
+      >
       <mat-error
         *ngIf="_addForm.controls['ParityIn'].hasError('ServerValidation')"
       >
         <div *ngFor="let err of errors.ParityIn">- {{ err }}</div>
       </mat-error>
     </div>
-    <div color="primary">
-      <mat-checkbox formControlName="ParityOut">ParityOut</mat-checkbox>
+    <div>
+      <mat-checkbox color="primary" formControlName="ParityOut"
+        >ParityOut</mat-checkbox
+      >
       <mat-error
         *ngIf="_addForm.controls['ParityOut'].hasError('ServerValidation')"
       >
         <div *ngFor="let err of errors.ParityOut">- {{ err }}</div>
       </mat-error>
     </div>
-    <div color="primary">
-      <mat-checkbox formControlName="Price">Price</mat-checkbox>
+    <div>
+      <mat-checkbox color="primary" formControlName="Price">Price</mat-checkbox>
       <mat-error
         *ngIf="_addForm.controls['Price'].hasError('ServerValidation')"
       >
         <div *ngFor="let err of errors.Price">- {{ err }}</div>
       </mat-error>
     </div>
-    <div color="primary">
-      <mat-checkbox formControlName="ExDate">ExDate</mat-checkbox>
+    <div>
+      <mat-checkbox color="primary" formControlName="ExDate"
+        >ExDate</mat-checkbox
+      >
       <mat-error
         *ngIf="_addForm.controls['ExDate'].hasError('ServerValidation')"
       >
         <div *ngFor="let err of errors.ExDate">- {{ err }}</div>
       </mat-error>
     </div>
-    <div color="primary">
-      <mat-checkbox formControlName="LastTradingDate"
+    <div>
+      <mat-checkbox color="primary" formControlName="LastTradingDate"
         >LastTradingDate</mat-checkbox
       >
       <mat-error
@@ -66,8 +74,8 @@
         <div *ngFor="let err of errors.LastTradingDate">- {{ err }}</div>
       </mat-error>
     </div>
-    <div color="primary">
-      <mat-checkbox formControlName="OptionPeriodStart"
+    <div>
+      <mat-checkbox color="primary" formControlName="OptionPeriodStart"
         >OptionPeriodStart</mat-checkbox
       >
       <mat-error
@@ -78,8 +86,8 @@
         <div *ngFor="let err of errors.OptionPeriodStart">- {{ err }}</div>
       </mat-error>
     </div>
-    <div color="primary">
-      <mat-checkbox formControlName="OptionPeriodEnd"
+    <div>
+      <mat-checkbox color="primary" formControlName="OptionPeriodEnd"
         >OptionPeriodEnd</mat-checkbox
       >
       <mat-error
@@ -90,31 +98,38 @@
         <div *ngFor="let err of errors.OptionPeriodEnd">- {{ err }}</div>
       </mat-error>
     </div>
-    <div color="primary">
-      <mat-checkbox formControlName="OldName">OldName</mat-checkbox>
+    <div>
+      <mat-checkbox color="primary" formControlName="OldName"
+        >OldName</mat-checkbox
+      >
       <mat-error
         *ngIf="_addForm.controls['OldName'].hasError('ServerValidation')"
       >
         <div *ngFor="let err of errors.OldName">- {{ err }}</div>
       </mat-error>
     </div>
-    <div color="primary">
-      <mat-checkbox formControlName="NewName">NewName</mat-checkbox>
+    <div>
+      <mat-checkbox color="primary" formControlName="NewName"
+        >NewName</mat-checkbox
+      >
       <mat-error
         *ngIf="_addForm.controls['NewName'].hasError('ServerValidation')"
       >
         <div *ngFor="let err of errors.NewName">- {{ err }}</div>
       </mat-error>
     </div>
-
+    <hr>
     <div mat-dialog-actions align="end">
+      <button mat-button (click)="onNoClick()" tabindex="-1" color="warn" type="button">
+        Cancel
+      </button>
       <button
-        mat-flat-button
+        mat-raised-button
         type="submit"
         color="primary"
         [disabled]="!_addForm.valid"
       >
-        <mat-icon>add</mat-icon> Ajouter
+        <mat-icon>add</mat-icon> Ad
       </button>
     </div>
   </form>

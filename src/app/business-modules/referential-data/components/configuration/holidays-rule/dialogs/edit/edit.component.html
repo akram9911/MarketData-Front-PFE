@@ -1,5 +1,14 @@
-<h1 mat-dialog-title>Edit Holiday Rule</h1>
-
+<div mat-dialog-title class="dialog-title">
+  <h1>Edit Holiday Rule</h1>
+  <button
+    mat-icon-button
+    aria-label="close dialog"
+    mat-dialog-close
+    (click)="onNoClick()"
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
 <div class="container-fluid" mat-dialog-content>
   <form
     class="mat-dialog-content"
@@ -15,7 +24,7 @@
       >
         <ng-template matStepLabel>General</ng-template>
         <div formGroupName="GeneralGroup">
-          <mat-form-field color="accent">
+          <mat-form-field color="primary" appearance="outline">
             <mat-label>Start Date</mat-label>
             <input
               matInput
@@ -39,7 +48,7 @@
               <div *ngFor="let err of errors.StartDate">- {{ err }}</div>
             </mat-error>
           </mat-form-field>
-          <mat-form-field color="accent">
+          <mat-form-field color="primary" appearance="outline">
             <mat-label>End Date</mat-label>
             <input
               matInput
@@ -65,7 +74,7 @@
               <div *ngFor="let err of errors.EndDate">- {{ err }}</div>
             </mat-error>
           </mat-form-field>
-          <mat-form-field color="accent">
+          <mat-form-field color="primary" appearance="outline">
             <mat-label>Holiday Recurrence</mat-label>
             <mat-select
               formControlName="HolidayRecurrence"
@@ -90,7 +99,7 @@
               </div>
             </mat-error>
           </mat-form-field>
-          <mat-form-field color="accent">
+          <mat-form-field color="primary" appearance="outline">
             <mat-label>Calendar</mat-label>
             <mat-select formControlName="CalendarID">
               <mat-option *ngFor="let e of calendars" [value]="e.ID">
@@ -107,7 +116,7 @@
               <div *ngFor="let err of errors.CalendarID">- {{ err }}</div>
             </mat-error>
           </mat-form-field>
-          <mat-form-field color="accent">
+          <mat-form-field color="primary" appearance="outline">
             <mat-label>Description</mat-label>
             <input matInput type="text" formControlName="Description" />
             <mat-error
@@ -125,10 +134,10 @@
         <div class="spacer"></div>
 
         <mat-action-row>
-          <button mat-button matStepperPrevious type="button" color="warn">
+          <button mat-raised-button matStepperPrevious type="button" color="warn">
             Previous
           </button>
-          <button mat-button matStepperNext color="primary" type="button">
+          <button mat-raised-button matStepperNext color="primary" type="button">
             Next
           </button>
         </mat-action-row>
@@ -156,7 +165,7 @@
             *ngFor="let holiday of HolidaysListArray.controls; let i = index"
           >
             <div class="col-10" [formGroupName]="i">
-              <mat-form-field color="accent">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Date </mat-label>
                 <input
                   matInput
@@ -190,10 +199,10 @@
         </div>
         <br /><br />
         <mat-action-row>
-          <button mat-button matStepperPrevious type="button" color="warn">
+          <button mat-raised-button matStepperPrevious type="button" color="warn">
             Previous
           </button>
-          <button mat-button matStepperNext color="primary" type="button">
+          <button mat-raised-button matStepperNext color="primary" type="button">
             Next
           </button>
         </mat-action-row>
@@ -210,7 +219,7 @@
           <div [formGroup]="dayOfYearSelectorFormGroup">
             <div class="row">
               <div class="col">
-                <mat-form-field color="accent">
+                <mat-form-field color="primary" appearance="outline">
                   <mat-label>Day</mat-label>
                   <mat-select formControlName="Day">
                     <mat-option [value]="null">None</mat-option>
@@ -230,7 +239,7 @@
                 </mat-form-field>
               </div>
               <div class="col">
-                <mat-form-field color="accent">
+                <mat-form-field color="primary" appearance="outline">
                   <mat-label>Month</mat-label>
                   <mat-select formControlName="Month">
                     <mat-option [value]="null">None</mat-option>
@@ -253,7 +262,7 @@
                 </mat-form-field>
               </div>
               <div class="col">
-                <mat-form-field color="accent">
+                <mat-form-field color="primary" appearance="outline">
                   <mat-label>Year</mat-label>
                   <mat-select formControlName="Year">
                     <mat-option [value]="null">None</mat-option>
@@ -275,7 +284,7 @@
             </div>
             <div class="row">
               <div class="col-8">
-                <mat-form-field color="accent">
+                <mat-form-field color="primary" appearance="outline">
                   <mat-label>Day of the week</mat-label>
                   <mat-select formControlName="DayOfWeek">
                     <mat-option [value]="null">None</mat-option>
@@ -298,7 +307,7 @@
                 </mat-form-field>
               </div>
               <div class="col-4">
-                <mat-form-field>
+                <mat-form-field color="primary" appearance="outline">
                   <mat-label>Day Order</mat-label>
                   <mat-select formControlName="DayOrder">
                     <mat-option [value]="null">None</mat-option>
@@ -331,10 +340,10 @@
         </div>
 
         <mat-action-row>
-          <button mat-button matStepperPrevious type="button" color="warn">
+          <button mat-raised-button matStepperPrevious type="button" color="warn">
             Previous
           </button>
-          <button mat-button matStepperNext color="primary" type="button">
+          <button mat-raised-button matStepperNext color="primary" type="button">
             Next
           </button>
         </mat-action-row>

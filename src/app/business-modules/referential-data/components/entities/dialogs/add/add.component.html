@@ -71,7 +71,9 @@
     </div>
   </form>
 </div>
+<hr>
 <div mat-dialog-actions align="end">
+  <button mat-button (click)="onNoClick()" tabindex="-1" color="warn">Cancel</button>
   <button
     mat-raised-button
     [type]="submit"
@@ -81,5 +83,5 @@
   >
     Save
   </button>
-  <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+
 </div>

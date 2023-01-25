@@ -13,15 +13,6 @@
     <button
       mat-fab
       class="add-button"
-      matTooltip="Filter"
-      (click)="expanded = !expanded"
-    >
-      <mat-icon>search</mat-icon>
-    </button>
-    &nbsp;
-    <button
-      mat-fab
-      class="add-button"
       matTooltip="Refresh"
       (click)="pagination(null)"
     >
@@ -36,11 +27,6 @@
     </button>
     &nbsp;
   </div>
-  <mat-accordion>
-    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
-      Search
-    </mat-expansion-panel>
-  </mat-accordion>
 
   <div class="mat-elevation-z8 table-area">
     <mat-table

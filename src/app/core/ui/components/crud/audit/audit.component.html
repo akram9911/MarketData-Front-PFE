@@ -48,10 +48,10 @@
               <span
                 *ngIf="isDate(readColumn(element, c))"
                 matTooltip="{{
-                  readColumn(element, c) | date: 'dd/MM/yyyy HH:mm:ss'
+                  readColumn(element, c) | date : 'dd/MM/yyyy HH:mm:ss'
                 }}"
                 >{{
-                  readColumn(element, c) | date: "dd/MM/yyyy HH:mm:ss"
+                  readColumn(element, c) | date : "dd/MM/yyyy HH:mm:ss"
                 }}</span
               >
               <span
@@ -87,9 +87,9 @@
   </div>
 </div>
 
-<mat-divider class="divider"></mat-divider>
+<hr>
 <div mat-dialog-actions align="end" class="dialog-actions">
-  <button mat-button mat-dialog-close color="primary" (click)="onNoClick()">
+  <button mat-raised-button mat-dialog-close color="warn" (click)="onNoClick()">
     Cancel
   </button>
 </div>

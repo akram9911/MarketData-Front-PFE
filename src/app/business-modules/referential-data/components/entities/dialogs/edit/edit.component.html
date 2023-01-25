@@ -62,7 +62,10 @@
     <div class="form" *ngIf="data.entityType == entityTypes.Issuer">
       <mat-form-field color="primary" appearance="outline">
         <mat-label>Economic agent</mat-label>
-        <mat-select [(ngModel)]="_entityElement.EconomicAgentID" name="EconomicAgentID">
+        <mat-select
+          [(ngModel)]="_entityElement.EconomicAgentID"
+          name="EconomicAgentID"
+        >
           <mat-option *ngFor="let e of economicAgents" [value]="e.ID">
             {{ e.ShortName }}
           </mat-option>
@@ -78,7 +81,7 @@
             </div> -->
   </form>
 </div>
-
+<hr />
 <div mat-dialog-actions align="end">
   <button mat-button mat-dialog-close color="warn" (click)="onNoClick()">
     Cancel

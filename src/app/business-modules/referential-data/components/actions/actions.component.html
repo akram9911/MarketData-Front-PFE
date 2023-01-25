@@ -195,14 +195,14 @@
           [(ngModel)]="searchCriteria.IsDelisted"
           color="primary"
         >
-          Est Radiée
+          Is Delisted
         </mat-checkbox>
         <mat-checkbox
           class="col-2 centered-checkbox"
           [(ngModel)]="searchCriteria.Quotation"
           color="primary"
         >
-          Cotation
+          Quotation
         </mat-checkbox>
       </div>
 
@@ -283,7 +283,9 @@
           Issuer
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
-          {{ element?.Issuer.ShortName }}
+          <mat-chip-list>
+            <mat-chip>{{ element?.Issuer.ShortName }}</mat-chip>
+          </mat-chip-list>
         </mat-cell>
       </ng-container>
 
@@ -292,7 +294,9 @@
           ActionType
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
-          {{ element?.EquityType.ShortName }}
+          <mat-chip-list>
+            <mat-chip>{{ element?.EquityType.ShortName }}</mat-chip>
+          </mat-chip-list>
         </mat-cell>
       </ng-container>
 

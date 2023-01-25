@@ -130,11 +130,7 @@ export class BasicComponent extends PswCRUDComponent {
         type: this._basicType,
       },
       DetailsComponent,
-      (result) => {
-        if (result === 1) {
-          this.getPagedList(null);
-        }
-      }
+      (result) => { }
     );
   }
 
@@ -149,12 +145,12 @@ export class BasicComponent extends PswCRUDComponent {
       },
       AuditComponent,
       (result) => {
-        if (result.status === DialogResponseStatus.Success) {
-          this.getPagedList(null);
-          this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
-        }
-        if (result.status == DialogResponseStatus.Error) {
-          // this.ShowNotification(result.message)
+        if (result  ) {
+          switch (result.status){
+            case DialogResponseStatus.Success:
+            this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+            this.getPagedList(null);
+          }
         }
       },
       "90%"
@@ -174,12 +170,12 @@ export class BasicComponent extends PswCRUDComponent {
       },
       EditComponent,
       (result) => {
-        if (result.status == DialogResponseStatus.Success) {
-          this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
-          this.getPagedList(null);
-        }
-        if (result.status == DialogResponseStatus.Error) {
-          // this.ShowNotification(result.message)
+        if (result  ) {
+          switch (result.status){
+            case DialogResponseStatus.Success:
+            this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+            this.getPagedList(null);
+          }
         }
       }
     );
@@ -197,12 +193,12 @@ export class BasicComponent extends PswCRUDComponent {
       },
       DeleteComponent,
       (result) => {
-        if (result.status == DialogResponseStatus.Success) {
-          this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
-          this.getPagedList(null);
-        }
-        if (result.status == DialogResponseStatus.Error) {
-          // this.ShowNotification(result.message)
+        if (result  ) {
+          switch (result.status){
+            case DialogResponseStatus.Success:
+            this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+            this.getPagedList(null);
+          }
         }
       }
     );
@@ -213,12 +209,12 @@ export class BasicComponent extends PswCRUDComponent {
       { title: this.title, type: this._basicType },
       AddComponent,
       (result) => {
-        if (result.status == DialogResponseStatus.Success) {
-          this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
-          this.getPagedList(null);
-        }
-        if (result.status == DialogResponseStatus.Error) {
-          // this.ShowNotification(result.message)
+        if (result  ) {
+          switch (result.status){
+            case DialogResponseStatus.Success:
+            this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+            this.getPagedList(null);
+          }
         }
       }
     );

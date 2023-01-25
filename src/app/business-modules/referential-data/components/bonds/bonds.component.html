@@ -216,7 +216,9 @@
           Issuer
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
-          {{ element?.Issuer.ShortName }}
+          <mat-chip-list>
+            <mat-chip>{{ element?.Issuer.ShortName }}</mat-chip>
+          </mat-chip-list>
         </mat-cell>
       </ng-container>
       <ng-container matColumnDef="CouponRate">
