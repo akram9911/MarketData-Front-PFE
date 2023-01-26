@@ -16,6 +16,10 @@ steps:
   displayName: 'Install Node.js'
 
 - script: |
+    npm version patch -m '[skip ci] version update'
+  displayName: 'bump version'
+
+- script: |
     npm install -g @angular/cli
   displayName: 'npm install @angular/cli'
 
