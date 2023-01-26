@@ -17,9 +17,15 @@ steps:
 
 - script: |
     npm install -g @angular/cli
+  displayName: 'npm install @angular/cli'
+
+- script: |
     npm install --legacy-peer-deps
+  displayName: 'npm install '
+
+- script: |
     npm run build-prodCdgk
-  displayName: 'npm install and build'
+  displayName: 'build'
 
 - task: ArchiveFiles@2
   inputs:
@@ -28,8 +34,8 @@ steps:
     archiveFile: '$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip'
     includeRootFolder: false
     replaceExistingArchive: true
-    
-    
+
+
 - task: PublishBuildArtifacts@1
   inputs:
     targetPath: '$(Build.ArtifactStagingDirectory)'
