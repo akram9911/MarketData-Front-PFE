@@ -22,7 +22,7 @@ steps:
 
 - script: |
     npm version patch -m '[skip ci] version update' &&
-    git push 
+    git push origine remote
   displayName: 'bump version'
 
 - script: |
