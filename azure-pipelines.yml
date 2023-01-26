@@ -21,7 +21,8 @@ steps:
   displayName: 'Set Git credentials'
 
 - script: |
-    npm version patch -m '[skip ci] version update' --force
+    npm version patch -m '[skip ci] version update' &&
+    git push 
   displayName: 'bump version'
 
 - script: |
