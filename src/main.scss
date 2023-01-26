@@ -9,13 +9,22 @@
 @import '../src/app/stylesheets/flags.scss';
 
 //Fonts
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@200&display=swap');
-@import url('https://fonts.googleapis.com/css?family=Roboto:300,400,500&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Jura:wght@300&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
-
-// Material Icons Styles
-@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@font-face {
+  font-family: 'Roboto';
+  src: url('./assets/fonts/roboto/Roboto-Light.ttf');
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('./assets/fonts/montserrat/Montserrat-Thin.ttf');
+}
+@font-face {
+  font-family: 'Jura';
+  src: url('./assets/fonts/jura/Jura-Medium.ttf');
+}
+@font-face {
+  font-family: 'Open Sans';
+  src: url('./assets/fonts/Open_Sans/static/OpenSans/OpenSans-Medium.ttf');
+}
 
 html,
 body {
