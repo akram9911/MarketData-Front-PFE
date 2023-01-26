@@ -83,14 +83,12 @@ import { DiscountedExchangeRateComponent } from './components/discounted-exchang
 import { HistoryGenerationComponent } from './components/history-generation/history-generation.component';
 import { EuroBondZcSettingComponent } from './components/euro-bond-zc-setting/euro-bond-zc-setting.component';
 import { UpdateComponent as EuroBondZcSettingUpdateDialog } from './components/euro-bond-zc-setting/dialogs/update/update.component';
-import { PricingDataComponent } from "./pricing-data.component";
 import { PricingDataRoutingModule } from "./pricing-data-routing.module";
 
 
 
 @NgModule({
   declarations: [
-    PricingDataComponent,
     FundingCurveComponent,
     SidebarComponent,
     HomeComponent,
@@ -146,11 +144,10 @@ import { PricingDataRoutingModule } from "./pricing-data-routing.module";
     EuroBondZcSettingUpdateDialog
   ],
   imports: [
-    CommonModule,
-    HttpClientModule,
+    BrowserModule,
     PricingDataRoutingModule,
-    CoreModule,
     NgApexchartsModule,
+    CoreModule,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [

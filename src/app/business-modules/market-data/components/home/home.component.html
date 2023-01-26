@@ -1,0 +1,79 @@
+<div class="dashboard-container">
+  <div class="header-area">
+    <h3>Market Data Dashboard - new modules</h3>
+    <div class="row kpis">
+      <div class="col">
+        <app-forex-kpi ric="MAD="></app-forex-kpi>
+      </div>
+      <div class="col">
+        <app-forex-kpi ric="EUR="></app-forex-kpi>
+      </div>
+      <div class="col">
+        <app-forex-kpi ric="GBP="></app-forex-kpi>
+      </div>
+    </div>
+  </div>
+  <br />
+  <div class="content-area justify-content-md-center">
+    <mat-card>
+      <div class="row" *ngIf="chainRics.length > 0">
+        <div class="col">
+          <mat-form-field>
+            <mat-select
+              placeholder="Curve Description"
+              [(ngModel)]="criteria.ChainRic"
+              (selectionChange)="getCurves()"
+              [disabled]="isLoading"
+            >
+              <mat-option
+                *ngFor="let cr of chainRics"
+                [value]="[cr.ChainRic]"
+                >{{ cr.Description }}</mat-option
+              >
+            </mat-select>
+          </mat-form-field>
+          <!--  <mat-slide-toggle
+            color="primary"
+            (change)="ToggleSeries()"
+            [disabled]="SeriesDisabled"
+            [checked]="rateChecked"
+            [disabled]="isLoading"
+            >{{ SelectedSeries }}</mat-slide-toggle
+          > -->
+        </div>
+      </div>
+      <div class="graph-spinner" *ngIf="isLoading">
+        <mat-progress-spinner
+          mode="indeterminate"
+          diameter="30"
+          color="primary"
+        >
+        </mat-progress-spinner>
+        <p>Gathering data ...</p>
+      </div>
+      <div class="row justify-content-md-center" *ngIf="chartOptions != null">
+        <div class="col">
+          <apx-chart
+            *ngIf="chartOptions.series.length > 0"
+            id="chart"
+            [series]="chartOptions.series"
+            [chart]="chartOptions.chart"
+            [xaxis]="chartOptions.xaxis"
+            [yaxis]="chartOptions.yaxis"
+            [title]="chartOptions.title"
+            [dataLabels]="chartOptions.dataLabels"
+          ></apx-chart>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+  <br />
+  <div class="content">
+    <div class="row">
+      <div class="col-12">
+        <stock-kpi></stock-kpi>
+      </div>
+    </div>
+  </div>
+  <br />
+</div>

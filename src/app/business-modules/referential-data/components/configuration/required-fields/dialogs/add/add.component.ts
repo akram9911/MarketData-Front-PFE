@@ -1,10 +1,10 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
-import { SwiftCode } from "projects/ReferentialData/src/app/common/models/common-models.model";
+import { ServerValidation } from "../../../../corporate-action/dialogs/add/add.component";
+import { SwiftCode } from "../../../../common/models/common-models.model";
 import { RequiredFieldsService } from "../../services/required-fields.service";
-import { SwiftCodesService } from "projects/ReferentialData/src/app/basic/services/basic.service";
+import { SwiftCodesService } from "../../../../basic/services/basic.service";
 import {
   DialogResponse,
   DialogResponseStatus,

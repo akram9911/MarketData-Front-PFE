@@ -5,7 +5,7 @@ import {
   MatDialogRef,
   MAT_DIALOG_DATA,
 } from "@angular/material/dialog";
-import { CurveTypeMap } from "projects/MarketData/src/app/common/enums.enum";
+import { CurveTypeMap } from "src/app/business-modules/market-data/components/common/enums.enum";
 import { forkJoin, Observable } from "rxjs";
 import { map, startWith } from "rxjs/operators";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";

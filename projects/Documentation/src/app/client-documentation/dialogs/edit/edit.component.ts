@@ -17,7 +17,7 @@ import { Validation } from "projects/Deals/src/app/common/validation.model";
 import { COMMA, ENTER } from "@angular/cdk/keycodes";
 import { CategoryService } from "../../../documentation-categories/services/category.service";
 import { Category } from "../../../documentation-categories/models/category.model";
-import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import { ServerValidation } from "src/app/business-modules/referential-data/components/corporate-action/dialogs/add/add.component";
 import { TagService } from "../../../documentation-tags/service/tag.service";
 import { Tag } from "../../../documentation-tags/models/tag.model";
 import { Attachment } from "../../../client-documentation/models/attachment.model";

@@ -149,7 +149,7 @@ then we can lazy load the sub-project module using a path.
  {
     path: "market-data",
     loadChildren: () =>
-      import("../../projects/MarketData/src/app/app.module").then(
+      import("../../src/app/business-modules/market-data/components/app.module").then(
         (m) => m.MarketDataSharedModule
       ),
     canActivate: [AuthGuard, ClaimGuard],

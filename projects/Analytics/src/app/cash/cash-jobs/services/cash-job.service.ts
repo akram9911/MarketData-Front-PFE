@@ -6,8 +6,8 @@ import { ApiService } from "src/app/core/services/api.service";
 import { EnvService } from "src/app/core/services/settings/env.service";
 import { CashJob } from "../models/cash-job.model";
 import * as Routes from "../../../common/routes";
-import { PricingDataManualQuery } from "projects/PricingData/src/app/job-monitor/services/models/pricing-data-manual-query.model";
-import { PricingDataReScheduleQuery } from "projects/PricingData/src/app/job-monitor/services/models/pricing-data-reschedule-query.model";
+import { PricingDataManualQuery } from "src/app/business-modules/pricing-data/components/job-monitor/services/models/pricing-data-manual-query.model";
+import { PricingDataReScheduleQuery } from "src/app/business-modules/pricing-data/components/job-monitor/services/models/pricing-data-reschedule-query.model";
 
 @Injectable({
   providedIn: "root",

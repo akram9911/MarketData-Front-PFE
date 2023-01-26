@@ -1,6 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { MenuNode } from "src/app/core/ui/models/tree.model";
-import { InternalCurveType } from "projects/MarketData/src/app/common/enums.enum";
+import { InternalCurveType } from "src/app/business-modules/market-data/components/common/enums.enum";
 import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { CONSTS } from "src/environments/environment.consts";

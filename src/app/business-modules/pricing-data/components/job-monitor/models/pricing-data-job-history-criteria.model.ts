@@ -1,4 +1,3 @@
-import { ExtractionTemplate } from "projects/MarketData/src/app/common/enums.enum";
 
 export class PricingDataJobHistorySearchCriteria {
   jobName: string;

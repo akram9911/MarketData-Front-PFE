@@ -4,11 +4,6 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 import { MatTableDataSource } from "@angular/material/table";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
-import {
-  ENDOFDAY_FIELDNAMES,
-  INTRADAY_FIELDNAMES,
-  TRANSACTIONCURVE_FIELDNAMES,
-} from "projects/MarketData/src/app/common/fieldnames";
 import { forkJoin, Observable } from "rxjs";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import {
@@ -162,7 +157,7 @@ export class LabelConfigComponent extends PswCRUDComponent {
   }
 
   LoadLocalFiles() {
-    const obs: Observable<any>[] = [];
+   /*  const obs: Observable<any>[] = [];
     TRANSACTIONCURVE_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {
         obs.push(
@@ -283,7 +278,7 @@ export class LabelConfigComponent extends PswCRUDComponent {
 
     forkJoin(obs).subscribe((res) => {
       this.ShowNotification(`${res.length} Records created`);
-    });
+    }); */
   }
 
   Delete(config: LabelConfig) {

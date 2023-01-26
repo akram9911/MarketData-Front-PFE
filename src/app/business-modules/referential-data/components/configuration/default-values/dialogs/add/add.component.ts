@@ -2,13 +2,13 @@ import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { DefaultValuesService } from "../../services/default-values.service";
-import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
-import { NavfieldsMap } from "projects/ReferentialData/src/app/common/enums/nav-fields.enum";
-import { TablesMap } from "projects/ReferentialData/src/app/common/enums/tables.enum";
 import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
+import { NavfieldsMap } from "../../../../common/enums/nav-fields.enum";
+import { TablesMap } from "../../../../common/enums/tables.enum";
+import { ServerValidation } from "../../../../corporate-action/dialogs/add/add.component";
 
 @Component({
   selector: "app-add",

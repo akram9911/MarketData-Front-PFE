@@ -1,24 +1,24 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
 import { FormGroup, FormBuilder, Validators, FormArray } from "@angular/forms";
 import { HolidaysRuleService } from "../../services/holidays-rule.service";
-import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import { ServerValidation } from "../../../../corporate-action/dialogs/add/add.component";
 import {
   HolidayRecurrence,
   HolidayRecurrenceMap,
-} from "projects/ReferentialData/src/app/common/enums/holiday-recurrence.enum";
-import { Calendar } from "projects/ReferentialData/src/app/common/models/common-models.model";
-import { CalendarService } from "projects/ReferentialData/src/app/basic/services/basic.service";
+} from "../../../../common/enums/holiday-recurrence.enum";
+import { Calendar } from "../../../../common/models/common-models.model";
+import { CalendarService } from "../../../../basic/services/basic.service";
 import { SHORTDATE, SORTSTRING } from "src/app/core/common/helpers/helpers";
 import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
-import { MonthMap } from "projects/ReferentialData/src/app/common/enums/month.enum";
-import { DayOfWeekMap } from "projects/ReferentialData/src/app/common/enums/day-of-week.enum";
 import { HolidayDto, HolidaysRuleDto } from "../../models/holiday-rule.model";
 import { HolidayService } from "../../services/holiday.service";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MonthMap } from "../../../../common/enums/month.enum";
+import { DayOfWeekMap } from "../../../../common/enums/day-of-week.enum";
 
 @Component({
   selector: "app-add",

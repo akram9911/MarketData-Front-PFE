@@ -3,8 +3,8 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { Folder } from "projects/Deals/src/app/common/basic.model";
 import { FolderService } from "projects/Deals/src/app/common/basic.service";
-import { FixingService } from "projects/MarketData/src/app/configuration/services/fixing/fixing.service";
-import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import { FixingService } from "src/app/business-modules/market-data/components/configuration/services/fixing/fixing.service";
+import { ServerValidation } from "src/app/business-modules/referential-data/components/corporate-action/dialogs/add/add.component";
 import {
   DialogResponse,
   DialogResponseStatus,

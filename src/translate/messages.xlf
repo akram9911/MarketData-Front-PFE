@@ -238,42 +238,42 @@
       <trans-unit id="d45e80d32d5f176d1333ed4bcdee0b2958aea2d2" datatype="html">
         <source>Referential Data Dashboard</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">projects/ReferentialData/src/app/home/home.component.html</context>
+          <context context-type="sourcefile">src/app/business-modules/referential-data/components/home/home.component.html</context>
           <context context-type="linenumber">8</context>
         </context-group>
       </trans-unit>
       <trans-unit id="e4753a304100a662fbabbfd3d5554277fb2e7856" datatype="html">
         <source>Obligations</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">projects/ReferentialData/src/app/home/home.component.html</context>
+          <context context-type="sourcefile">src/app/business-modules/referential-data/components/home/home.component.html</context>
           <context context-type="linenumber">14</context>
         </context-group>
       </trans-unit>
       <trans-unit id="030b4423b92167200e39519599f9b863b4f7c62c" datatype="html">
         <source>Actions</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">projects/ReferentialData/src/app/home/home.component.html</context>
+          <context context-type="sourcefile">src/app/business-modules/referential-data/components/home/home.component.html</context>
           <context context-type="linenumber">25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="50cc960890862e8e76767558f6d1c2b3533de9a0" datatype="html">
         <source>Opérations sur Titres</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">projects/ReferentialData/src/app/home/home.component.html</context>
+          <context context-type="sourcefile">src/app/business-modules/referential-data/components/home/home.component.html</context>
           <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7f63e64757cc0637cc3373f96b7da2b439e20f15" datatype="html">
         <source>Dernières Obligations crées</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">projects/ReferentialData/src/app/home/home.component.html</context>
+          <context context-type="sourcefile">src/app/business-modules/referential-data/components/home/home.component.html</context>
           <context context-type="linenumber">153</context>
         </context-group>
       </trans-unit>
       <trans-unit id="f087e8839f28792a138763153b6a05f97fe4814f" datatype="html">
         <source>Dernières Actions crées</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">projects/ReferentialData/src/app/home/home.component.html</context>
+          <context context-type="sourcefile">src/app/business-modules/referential-data/components/home/home.component.html</context>
           <context context-type="linenumber">263</context>
         </context-group>
       </trans-unit>

@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { TagService } from "../../service/tag.service";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
-import { ServerValidation } from "projects/ReferentialData/src/app/corporate-action/dialogs/add/add.component";
+import { ServerValidation } from "src/app/business-modules/referential-data/components/corporate-action/dialogs/add/add.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 

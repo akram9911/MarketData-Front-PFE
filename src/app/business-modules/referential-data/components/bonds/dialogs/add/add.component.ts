@@ -109,10 +109,6 @@ import { BondOptionService } from "../../services/bond-option.service";
 import { BondEuropeanOptionDto } from "../../models/bond-european-option.model";
 import { BondConvertibilityOptionService } from "../../services/bond-convertibility-option.service";
 import { BondConvertibilityOptionsDto } from "../../models/bond-convertibility-options.model";
-import {
-  Tables,
-  TablesMap,
-} from "projects/ReferentialData/src/app/common/enums/tables.enum";
 import { DefaultValuesService } from "../../../configuration/default-values/services/default-values.service";
 import { BasicModel } from "../../../common/models/basic-model.model";
 import { TermSheet } from "../../../common/models/termsheet.model";
@@ -125,6 +121,7 @@ import {
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { BasicTypeGetterService } from "../../../basic/services/basic-type-getter.service";
 import { BasicTypes } from "../../../basic/services/basic-factory";
+import { Tables, TablesMap } from "../../../common/enums/tables.enum";
 
 @Component({
   selector: "app-add",

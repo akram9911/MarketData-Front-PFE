@@ -546,6 +546,22 @@ export class EditComponent extends TerminateComponent implements OnInit {
           IsSubordonne: bond.IsSubordonne,
           IsDelisted: bond.IsDelisted,
           IsIndex: bond.IsIndex,
+          InterestTypeID : bond.InterestTypeID,
+          LegalStatusID : bond.LegalStatusID,
+          MarketTypeID : bond.MarketTypeID,
+          MaturityCodeID : bond.MaturityCodeID,
+          PriceQuotationModeID : bond.PriceQuotationModeID,
+          QuotationTypeID : bond.QuotationTypeID,
+          RateTypeID : bond.RateTypeID,
+          ReferenceRateTypeID : bond.ReferenceRateTypeID,
+          CouponRateRoundingMethodID : bond.CouponRateRoundingMethodID,
+          CapitalizationRoundingMethodID : bond.CapitalizationRoundingMethodID,
+          YieldRoundingMethodID : bond.YieldRoundingMethodID,
+          PriceRoundingMethodID : bond.PriceRoundingMethodID,
+          AmortizationRoundingMethodID : bond.AmortizationRoundingMethodID,
+          RiskCategoryID : bond.RiskCategoryID,
+          YieldFormulaID : bond.YieldFormulaID,
+          QuantityTypeID : bond.QuantityTypeID,
         });
 
         this._optionaliteGroup.patchValue({

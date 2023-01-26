@@ -12,12 +12,10 @@ import { AppComponent } from "./app.component";
 import { QuantitativeResearchSharedModule } from "projects/QuantitativeResearch/src/app/app.module";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { DataSharedModule } from "projects/Data/src/app/app.module";
-import { ReferentialDataSharedModule } from "projects/ReferentialData/src/app/app.module";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { HTTP_INTERCEPTORS, HttpClientModule } from "@angular/common/http";
 import { JwtInterceptor } from "./auth/_helpers/jwt.interceptor";
 import { ErrorInterceptor } from "./auth/_helpers/error.interceptor";
-import { MarketDataSharedModule } from "projects/MarketData/src/app/app.module";
 import { DealsSharedModule } from "projects/Deals/src/app/app.module";
 import { SecuritySharedModule } from "projects/Security/src/app/app.module";
 import { PswCRUDComponent } from "./core/ui/components/psw-crud/psw-crud.component";
@@ -34,6 +32,8 @@ import { StoreModule } from "@ngrx/store";
 import { reducers } from "./store/app.state";
 import { CacheInterceptor } from "./core/interceptors/cache.interceptor";
 import { PricingDataModule } from "./business-modules/pricing-data/pricing-data.module";
+import { MarketDataModule } from "./business-modules/market-data/market-data.module";
+import { ReferentialDataModule } from "./business-modules/referential-data/referential-data.module";
 
 @NgModule({
   declarations: [AppComponent, PswCRUDComponent],
@@ -51,9 +51,10 @@ import { PricingDataModule } from "./business-modules/pricing-data/pricing-data.
 
     // Shared Project Modules
     PricingDataModule,
+    MarketDataModule,
+    ReferentialDataModule,
+
     QuantitativeResearchSharedModule,
-    ReferentialDataSharedModule,
-    MarketDataSharedModule,
     DealsSharedModule,
     SecuritySharedModule,
     SolutionsSharedModule,

@@ -7,7 +7,6 @@ import { PageEvent } from "@angular/material/paginator";
 import { HolidaysRuleService } from "./services/holidays-rule.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { HolidayRecurrenceMap } from "projects/ReferentialData/src/app/common/enums/holiday-recurrence.enum";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
@@ -26,6 +25,7 @@ import {
 } from "src/app/core/ui/helpers/notification-messages";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { CONSTS } from "src/environments/environment.consts";
+import { HolidayRecurrenceMap } from "../../common/enums/holiday-recurrence.enum";
 
 @Component({
   selector: "app-holidays-rule",

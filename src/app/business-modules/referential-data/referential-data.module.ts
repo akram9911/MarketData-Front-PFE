@@ -66,6 +66,26 @@ import { SeedCorpActionComponent } from "./components/seed/dialogs/seed-corp-act
 import { TechnicalDashboardComponent } from "./components/technical-dashboard/technical-dashboard.component";
 import { DetailsComponent } from "./components/technical-dashboard/dialogs/details/details.component";
 import { BasicModelChipComponent } from './components/shared/basic-model-chip/basic-model-chip.component';
+import { EquityService } from "./components/actions/services/equity.service";
+import { BasicServiceFactory } from "./components/basic/services/basic-factory";
+import { CashflowService } from "./components/bonds/services/cashflow.service";
+import { BondConvertibilityOptionService } from "./components/bonds/services/bond-convertibility-option.service";
+import { BondOptionService } from "./components/bonds/services/bond-option.service";
+import { BondService } from "./components/bonds/services/bond.service";
+import { DefaultValueAuditService } from "./components/configuration/default-values/services/audit/default-value-audit.service";
+import { DefaultValuesService } from "./components/configuration/default-values/services/default-values.service";
+import { BasicAuditServiceFactory } from "./components/basic/services/audit/basic_audit-factory";
+import { EquityAuditService } from "./components/actions/services/audit/equity-audit.service";
+import { HolidayRuleAuditService } from "./components/configuration/holidays-rule/services/audit/holiday-rule-audit.service";
+import { HolidayService } from "./components/configuration/holidays-rule/services/holiday.service";
+import { RequiredFieldsAuditService } from "./components/configuration/required-fields/services/audit/required-fields-audit.service";
+import { RequiredFieldsService } from "./components/configuration/required-fields/services/required-fields.service";
+import { CorporateActionAuditService } from "./components/corporate-action/services/audit/corporate-action-audit.service";
+import { CorporateActionService } from "./components/corporate-action/services/corporate-action.service";
+import { IssuerService, GuarantorService, CentralizingAgentService, EconomicAgentService } from "./components/entities/services/entity.service";
+import { IssuerAuditService, GuarantorAuditService, CentralizingAgentAuditService } from "./components/entities/services/audit/entities-audit.service";
+import { DataService } from "./components/import/services/import-factory.service";
+import { SeedService } from "./components/seed/services/seed.service";
 
 @NgModule({
   declarations: [
@@ -127,10 +147,43 @@ import { BasicModelChipComponent } from './components/shared/basic-model-chip/ba
     DetailsComponent,
     BasicModelChipComponent,
   ],
-  imports: [BrowserModule, ReferentialDataRoutingModule, CoreModule],
+  imports: [BrowserModule, ReferentialDataRoutingModule,CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
     // {provide: MAT_DATE_LOCALE, useValue: 'fr-FR'},
+    EquityService,
+    EquityAuditService,
+
+    BasicServiceFactory,
+    BasicAuditServiceFactory,
+
+    BondService,
+    BondOptionService,
+    BondConvertibilityOptionService,
+    CashflowService,
+
+    DefaultValuesService,
+    DefaultValueAuditService,
+
+    HolidayService,
+    HolidayRuleAuditService,
+
+    RequiredFieldsService,
+    RequiredFieldsAuditService,
+
+    CorporateActionService,
+    CorporateActionAuditService,
+
+    IssuerService,
+    IssuerAuditService,
+    GuarantorService,
+    GuarantorAuditService,
+    CentralizingAgentService,
+    CentralizingAgentAuditService,
+    EconomicAgentService,
+
+    DataService,
+    SeedService
   ],
 })
 export class ReferentialDataModule {}

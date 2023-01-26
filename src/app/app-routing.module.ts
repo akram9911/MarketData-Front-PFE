@@ -1,22 +1,9 @@
 import { SolutionsSharedModule } from "./../../projects/Solutions/src/app/app.module";
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
-import { PricingDataSharedModule } from "projects/PricingData/src/app/app.module";
 import { QuantitativeResearchSharedModule } from "projects/QuantitativeResearch/src/app/app.module";
-import { SidebarComponent as PDSidebar } from "projects/PricingData/src/app/sidebar/sidebar.component";
-import { SidebarComponent as QRSidebar } from "projects/QuantitativeResearch/src/app/sidebar/sidebar.component";
-import { SidebarComponent as DSidebar } from "projects/Data/src/app/sidebar/sidebar.component";
-import { SidebarComponent as RSidebar } from "projects/ReferentialData/src/app/sidebar/sidebar.component";
-import { SidebarComponent as MDSidebar } from "projects/MarketData/src/app/sidebar/sidebar.component";
-import { SidebarComponent as DealsSidebar } from "projects/Deals/src/app/sidebar/sidebar.component";
-import { SidebarComponent as SecuritySidebar } from "projects/Security/src/app/sidebar/sidebar.component";
-import { SidebarComponent as DocumentationSidebar } from "projects/Documentation/src/app/sidebar/sidebar.component";
-import { SidebarComponent as AnalyticsSidebarComponent } from "projects/Analytics/src/app/sidebar/sidebar.component";
-import { SidebarComponent as SolutionsSidebarComponent } from "projects/Solutions/src/app/sidebar/sidebar.component";
 import { DataSharedModule } from "projects/Data/src/app/app.module";
-import { ReferentialDataSharedModule } from "projects/ReferentialData/src/app/app.module";
 import { NotAuthorizedComponent } from "./auth/components/not-authorized/not-authorized.component";
-import { MarketDataSharedModule } from "projects/MarketData/src/app/app.module";
 import { DealsSharedModule } from "projects/Deals/src/app/app.module";
 import { SecuritySharedModule } from "projects/Security/src/app/app.module";
 import { DocumentationSharedModule } from "projects/Documentation/src/app/app.module";
@@ -30,6 +17,7 @@ import { BusinessWorkspaceModule } from "./modules/cdgk/business-workspace/busin
 import { PricingDataModule } from "./business-modules/pricing-data/pricing-data.module";
 import { ReferentialDataModule } from "./business-modules/referential-data/referential-data.module";
 import { CONSTS } from "src/environments/environment.consts";
+import { MarketDataModule } from "./business-modules/market-data/market-data.module";
 
 const routes: Routes = [
   {
@@ -46,7 +34,7 @@ const routes: Routes = [
   },
   {
     path: "market-data",
-    loadChildren: () => MarketDataSharedModule,
+    loadChildren: () => MarketDataModule,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.MARKET_PROJECT_NAME, areas: [] },
   },
@@ -111,18 +99,16 @@ const routes: Routes = [
 @NgModule({
   imports: [
     RouterModule.forRoot(routes, { relativeLinkResolution: "legacy" }),
-    PricingDataModule,
-    ReferentialDataModule,
     QuantitativeResearchSharedModule.forRoot(),
     SolutionsSharedModule.forRoot(),
+    AnalyticsSharedModule.forRoot(),
     DataSharedModule.forRoot(),
-    MarketDataSharedModule.forRoot(),
     DealsSharedModule.forRoot(),
     SecuritySharedModule.forRoot(),
     DocumentationSharedModule.forRoot(),
-    AnalyticsSharedModule.forRoot(),
-    //CDGK business components
-    BusinessWorkspaceModule,
+    ReferentialDataModule,
+    MarketDataModule,
+    PricingDataModule
   ],
   exports: [RouterModule],
 })

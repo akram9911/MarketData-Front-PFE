@@ -1,8 +1,8 @@
 import { DatePipe } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { PricingDataManualQuery } from "projects/PricingData/src/app/job-monitor/services/models/pricing-data-manual-query.model";
-import { PricingDataReScheduleQuery } from "projects/PricingData/src/app/job-monitor/services/models/pricing-data-reschedule-query.model";
+import { PricingDataManualQuery } from "src/app/business-modules/pricing-data/components/job-monitor/services/models/pricing-data-manual-query.model";
+import { PricingDataReScheduleQuery } from "src/app/business-modules/pricing-data/components/job-monitor/services/models/pricing-data-reschedule-query.model";
 import { Observable } from "rxjs";
 import { ApiService } from "src/app/core/services/api.service";
 import { EnvService } from "src/app/core/services/settings/env.service";
