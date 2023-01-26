@@ -6,10 +6,7 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { HttpHeaders } from "@angular/common/http";
 import { GeneralInfoError } from "../home/models/general-info-error.model";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import {
-  GenerlaInfoErrorSearchCriteria,
-  ErrorTypes,
-} from "../home/models/search/general-error-search-criteria.model";
+import { GenerlaInfoErrorSearchCriteria, ErrorTypes } from "../home/models/search/general-error-search-criteria.model";
 import * as moment from "moment";
 import { MatDialog } from "@angular/material/dialog";
 import { MatPaginator, PageEvent } from "@angular/material/paginator";
