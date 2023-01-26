@@ -39,7 +39,6 @@
     "@wiris/mathtype-tinymce4": "^7.20.0",
     "apexcharts": "^3.26.0",
     "bootstrap": "^4.3.1",
-    "currency-flags": "git+https://github.com/transferwise/currency-flags.git",
     "file-saver": "^2.0.2",
     "jquery": "^3.5.1",
     "lodash": "^4.17.15",

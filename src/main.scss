@@ -1,12 +1,12 @@
 /* You can add global styles to this file, and also import other style files */
 @import "variables.scss";
 @import "~@fortawesome/fontawesome-free/css/all.css";
-@import "~currency-flags/dist/currency-flags.css";
 
 @import '../src/app/stylesheets/header.scss';
 @import '../src/app/stylesheets/crud.scss';
 @import '../src/app/stylesheets/sidebar.scss';
 @import '../src/app/stylesheets/project-home.scss';
+@import '../src/app/stylesheets/flags.scss';
 
 //Fonts
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@200&display=swap');
