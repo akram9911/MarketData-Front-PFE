@@ -16,7 +16,7 @@ steps:
   displayName: 'Install Node.js'
   
 - bash:
-    git config --global user.email 'azuredevops@gmail.com'
+    git config --global user.email 'azuredevops@gmail.com' &&
     git config --global user.name 'Azure devops pipelines'
   displayName: 'Set Git credentials'
 
