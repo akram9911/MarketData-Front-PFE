@@ -14,15 +14,6 @@ steps:
   inputs:
     versionSpec: '16.17.0'
   displayName: 'Install Node.js'
-  
-- bash:
-    git config --global user.email 'azuredevops@gmail.com' &&
-    git config --global user.name 'Azure devops pipelines'
-  displayName: 'Set Git credentials'
-
-- script: |
-    npm version patch -m '[skip ci] version update'
-  displayName: 'bump version'
 
 - script: |
     npm install -g @angular/cli
