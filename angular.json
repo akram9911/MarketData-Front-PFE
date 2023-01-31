@@ -48,7 +48,8 @@
               "node_modules/ngx-extended-pdf-viewer/assets/viewer.js",
               "node_modules/sweetalert2/dist/sweetalert2.all.min.js",
               "node_modules/apexcharts/dist/apexcharts.min.js",
-              "src/assets/scripts/network.js"
+              "src/assets/scripts/network.js",
+              "src/assets/scripts/tex-mml.js"
             ],
             "allowedCommonJsDependencies": [
               "apexcharts", "xlsx", "file-saver", "moment-range"
