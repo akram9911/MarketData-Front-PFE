@@ -21,19 +21,19 @@ import { SecuritySharedModule } from "projects/Security/src/app/app.module";
 import { PswCRUDComponent } from "./core/ui/components/psw-crud/psw-crud.component";
 import { EditorModule } from "@tinymce/tinymce-angular";
 import { DocumentationSharedModule } from "projects/Documentation/src/app/app.module";
-import { MainModule } from "./modules/main/main.module";
 import { AuthModule } from "./auth/auth.module";
 import { EnvService } from "./core/services/settings/env.service";
 import { NgApexchartsModule } from "ng-apexcharts";
 import { CoreModule } from "./core/core.module";
 import { MAT_SNACK_BAR_DATA } from "@angular/material/snack-bar";
-import { BusinessWorkspaceModule } from "./modules/cdgk/business-workspace/business-workspace.module";
 import { StoreModule } from "@ngrx/store";
 import { reducers } from "./store/app.state";
 import { CacheInterceptor } from "./core/interceptors/cache.interceptor";
 import { PricingDataModule } from "./business-modules/pricing-data/pricing-data.module";
 import { MarketDataModule } from "./business-modules/market-data/market-data.module";
 import { ReferentialDataModule } from "./business-modules/referential-data/referential-data.module";
+import { BusinessWorkspaceModule } from "./business-modules/business-workspace/business-workspace.module";
+import { MainModule } from "./business-modules/main/main.module";
 
 @NgModule({
   declarations: [AppComponent, PswCRUDComponent],

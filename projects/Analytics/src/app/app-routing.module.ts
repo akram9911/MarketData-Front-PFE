@@ -16,7 +16,6 @@ import { FundingRateConfigComponent } from "./cash/funding-rate-config/funding-r
 import { EffectiveFundingRateComponent } from "./cash/effective-funding-rate/effective-funding-rate.component";
 import { CashJobsComponent } from "./cash/cash-jobs/cash-jobs.component";
 import { CurveConfigComponent } from "./curve-config/curve-config.component";
-import { GlobalMarketSidebarComponent } from "src/app/modules/cdgk/business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
 import { BondValuationComponent } from "./valuation/bond-valuation/bond-valuation.component";
 import { FxForwardValuationComponent } from "./valuation/fxforward-valuation/fxforward-valuation.component";
 import { SwapValuationComponent } from "./valuation/swap-valuation/swap-valuation.component";
@@ -26,6 +25,7 @@ import { JobsComponent } from "./curve-config/jobs/jobs.component";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { CONSTS } from "src/environments/environment.consts";
+import { GlobalMarketSidebarComponent } from "src/app/business-modules/business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
 
 const routes: Routes = [
   {

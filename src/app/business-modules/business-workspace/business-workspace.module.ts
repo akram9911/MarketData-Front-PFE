@@ -5,7 +5,7 @@ import {
 } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { MainComponent } from "./components/main/main.component";
-import { BusinessWorkspaceRoutingModule } from "./routing.module";
+import { BusinessWorkspaceRoutingModule } from "./business-workspace-routing.module";
 import { GlobalMarketsComponent } from "./components/global-markets/global-markets.component";
 import { CoreModule } from "src/app/core/core.module";
 import { GlobalMarketSidebarComponent } from "./components/global-markets/sidebar/global-market-sidebar.component";
@@ -16,10 +16,4 @@ import { GlobalMarketSidebarComponent } from "./components/global-markets/sideba
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class BusinessWorkspaceModule {
-  static forRoot(): ModuleWithProviders<BusinessWorkspaceModule> {
-    return {
-      ngModule: BusinessWorkspaceModule,
-      providers: [],
-    };
-  }
 }

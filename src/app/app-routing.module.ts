@@ -7,17 +7,17 @@ import { NotAuthorizedComponent } from "./auth/components/not-authorized/not-aut
 import { DealsSharedModule } from "projects/Deals/src/app/app.module";
 import { SecuritySharedModule } from "projects/Security/src/app/app.module";
 import { DocumentationSharedModule } from "projects/Documentation/src/app/app.module";
-import { HomeComponent } from "./modules/main/components/home/home.component";
 import { LoginComponent } from "./auth/components/login/login.component";
 import { AnalyticsSharedModule } from "projects/Analytics/src/app/app.module";
 import { AuthGuard } from "./auth/_helpers/auth.guard";
 import { ClaimGuard } from "./auth/_helpers/claim.guard";
 import { NotFoundComponent } from "./core/errors/pages/not-found/not-found.component";
-import { BusinessWorkspaceModule } from "./modules/cdgk/business-workspace/business-workspace.module";
 import { PricingDataModule } from "./business-modules/pricing-data/pricing-data.module";
 import { ReferentialDataModule } from "./business-modules/referential-data/referential-data.module";
 import { CONSTS } from "src/environments/environment.consts";
 import { MarketDataModule } from "./business-modules/market-data/market-data.module";
+import { BusinessWorkspaceModule } from "./business-modules/business-workspace/business-workspace.module";
+import { HomeComponent } from "./business-modules/main/components/home/home.component";
 
 const routes: Routes = [
   {
@@ -88,7 +88,7 @@ const routes: Routes = [
   },
   {
     path: "business-workspace",
-    loadChildren: async () => await BusinessWorkspaceModule.forRoot(),
+    loadChildren: () => BusinessWorkspaceModule,
   },
   {
     path: "**",
@@ -108,7 +108,8 @@ const routes: Routes = [
     DocumentationSharedModule.forRoot(),
     ReferentialDataModule,
     MarketDataModule,
-    PricingDataModule
+    PricingDataModule,
+    BusinessWorkspaceModule
   ],
   exports: [RouterModule],
 })

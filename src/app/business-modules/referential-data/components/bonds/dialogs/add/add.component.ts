@@ -1077,9 +1077,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CouponMethod: addFormRawValue.coupon.CouponMethod,
       AmortizationModeID: addFormRawValue.coupon.AmortizationModeID,
       AmortizationFrequencyID: addFormRawValue.coupon.AmortizationFrequencyID,
-      FirstRedemptionDate: SHORTDATE(
-        addFormRawValue.coupon.FirstRedemptionDate
-      ),
+      FirstRedemptionDate: SHORTDATE( addFormRawValue.coupon.FirstRedemptionDate ),
       CalendarID: addFormRawValue.conventions.CalendarID,
       MaturityDateRollingID: addFormRawValue.conventions.MaturityDateRollingID,
       DayCountID: addFormRawValue.conventions.DayCountID,
@@ -1093,8 +1091,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       NumberExDvdDays: addFormRawValue.conventions.NumberExDvdDays,
       TypeOfExDvdDaysID: addFormRawValue.conventions.TypeOfExDvdDaysID,
       PaymentLag: addFormRawValue.conventions.PaymentLag,
-      TypeOfPaymentLagDaysID:
-        addFormRawValue.conventions.TypeOfPaymentLagDaysID,
+      TypeOfPaymentLagDaysID: addFormRawValue.conventions.TypeOfPaymentLagDaysID,
       IsCallable: this._optionaliteGroup.value.IsCallable,
       IsPuttable: this._optionaliteGroup.value.IsPuttable,
       IsConvertible: this._convertibiliteGroup.value.IsConvertible,
@@ -1129,14 +1126,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
       QuotationTypeID: this._extrasGroup.value.QuotationTypeID,
       RateTypeID: this._extrasGroup.value.RateTypeID,
       ReferenceRateTypeID: this._extrasGroup.value.ReferenceRateTypeID,
-      CouponRateRoundingMethodID:
-        this._extrasGroup.value.CouponRateRoundingMethodID,
-      CapitalizationRoundingMethodID:
-        this._extrasGroup.value.CapitalizationRoundingMethodID,
+      CouponRateRoundingMethodID: this._extrasGroup.value.CouponRateRoundingMethodID,
+      CapitalizationRoundingMethodID: this._extrasGroup.value.CapitalizationRoundingMethodID,
       YieldRoundingMethodID: this._extrasGroup.value.YieldRoundingMethodID,
       PriceRoundingMethodID: this._extrasGroup.value.PriceRoundingMethodID,
-      AmortizationRoundingMethodID:
-        this._extrasGroup.value.AmortizationRoundingMethodID,
+      AmortizationRoundingMethodID: this._extrasGroup.value.AmortizationRoundingMethodID,
       RiskCategoryID: this._extrasGroup.value.RiskCategoryID,
       YieldFormulaID: this._extrasGroup.value.YieldFormulaID,
       QuantityTypeID: this._extrasGroup.value.QuantityTypeID,

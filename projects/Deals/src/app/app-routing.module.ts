@@ -17,8 +17,8 @@ import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
 import { CurveConfigurationComponent } from "./curve-configuration/curve-configuration.component";
-import { GlobalMarketSidebarComponent } from "src/app/modules/cdgk/business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
 import { DealsHubComponent } from "./deals-hub/deals-hub.component";
+import { GlobalMarketSidebarComponent } from "src/app/business-modules/business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
 
 const routes: Routes = [
   {
