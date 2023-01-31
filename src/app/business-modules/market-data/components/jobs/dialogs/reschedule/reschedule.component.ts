@@ -7,8 +7,7 @@ import {
   JobPeriodMap,
 } from "../../services/models/market-data-reschedule-query.model";
 import { FormGroup, FormBuilder } from "@angular/forms";
-import { ServerValidation } from "src/app/business-modules/referential-data/components/corporate-action/dialogs/add/add.component";
-
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 @Component({
   selector: "app-reschedule",
   templateUrl: "./reschedule.component.html",

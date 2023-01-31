@@ -32,7 +32,7 @@ import {
   IssuerService,
   CentralizingAgentService,
 } from "../../../entities/services/entity.service";
-import { ServerValidation } from "../../../corporate-action/dialogs/add/add.component";
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 import { Equity } from "../../models/equity.model";
 import { BasicModel } from "../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";

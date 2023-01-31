@@ -6,8 +6,7 @@ import {
   FieldTypeMap,
   ExtractionTemplateMap,
 } from "../../../common/enums.enum";
-import { ServerValidation } from "src/app/business-modules/referential-data/components/corporate-action/dialogs/add/add.component";
-import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-add",

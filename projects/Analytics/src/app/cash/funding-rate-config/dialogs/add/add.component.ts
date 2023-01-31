@@ -4,8 +4,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { Folder } from "projects/Deals/src/app/common/basic.model";
 import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { FixingService } from "src/app/business-modules/market-data/components/configuration/services/fixing/fixing.service";
-import { ServerValidation } from "src/app/business-modules/referential-data/components/corporate-action/dialogs/add/add.component";
-import {
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";

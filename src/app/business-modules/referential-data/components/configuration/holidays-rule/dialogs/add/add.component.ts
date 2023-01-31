@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
 import { FormGroup, FormBuilder, Validators, FormArray } from "@angular/forms";
 import { HolidaysRuleService } from "../../services/holidays-rule.service";
-import { ServerValidation } from "../../../../corporate-action/dialogs/add/add.component";
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 import {
   HolidayRecurrence,
   HolidayRecurrenceMap,

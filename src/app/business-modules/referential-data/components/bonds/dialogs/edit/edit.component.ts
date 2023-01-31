@@ -75,7 +75,7 @@ import {
   CentralizingAgentService,
   GuarantorService,
 } from "../../../entities/services/entity.service";
-import { ServerValidation } from "../../../corporate-action/dialogs/add/add.component";
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 import { BondDto, BondDtoDefaultValues } from "../../models/bond-dto.model";
 import { CashflowService } from "../../services/cashflow.service";
 import { merge, forkJoin, Observable, of } from "rxjs";

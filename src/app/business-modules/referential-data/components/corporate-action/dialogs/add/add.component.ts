@@ -41,10 +41,7 @@ import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
-
-export function ServerValidation(control: AbstractControl) {
-  return null;
-}
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 
 @Component({
   selector: "app-add",

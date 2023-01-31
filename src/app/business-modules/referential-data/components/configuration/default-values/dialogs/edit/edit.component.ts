@@ -8,7 +8,7 @@ import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
-import { ServerValidation } from "../../../../corporate-action/dialogs/add/add.component";
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 
 @Component({
   selector: "app-edit",

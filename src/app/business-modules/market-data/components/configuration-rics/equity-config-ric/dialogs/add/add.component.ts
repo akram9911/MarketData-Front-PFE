@@ -5,8 +5,7 @@ import {
   InternalEquityTypeMap,
   SourceApiMap,
 } from "src/app/business-modules/market-data/components/common/enums.enum";
-import { ServerValidation } from "src/app/business-modules/referential-data/components/corporate-action/dialogs/add/add.component";
-import {
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";

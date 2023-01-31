@@ -1,8 +1,7 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormArray, FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { ServerValidation } from "src/app/business-modules/referential-data/components/corporate-action/dialogs/add/add.component";
-import { forkJoin, Observable } from "rxjs";
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import { forkJoin, Observable } from "rxjs";
 import {
   DialogResponse,
   DialogResponseStatus,

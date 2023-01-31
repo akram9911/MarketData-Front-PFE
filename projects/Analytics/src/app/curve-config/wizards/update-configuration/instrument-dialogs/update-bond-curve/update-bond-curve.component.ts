@@ -28,8 +28,7 @@ import { CurveResultService } from "../../../../components/curve-type-config/ser
 import { BondCurveResultService } from "./services/bond-curve-result.service";
 import { BondFixingService } from "./services/bond-fixing.service";
 import { CurveResult } from "../../../../components/curve-type-config/models/curve-result.model";
-import { ServerValidation } from "src/app/business-modules/referential-data/components/corporate-action/dialogs/add/add.component";
-
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 @Component({
   selector: "app-update-bond-curve",
   templateUrl: "./update-bond-curve.component.html",

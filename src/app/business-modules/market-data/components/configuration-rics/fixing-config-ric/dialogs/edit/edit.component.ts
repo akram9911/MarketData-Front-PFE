@@ -20,8 +20,7 @@ import {
 import { FixingConfigRicDto } from "../../models/fixing-config-ric-dto.model";
 import { FixingConfigRic } from "../../models/fixing-config-ric.model";
 import { FixingConfigRicService } from "../../services/fixing-config-ric.service";
-import { ServerValidation } from "src/app/business-modules/referential-data/components/corporate-action/dialogs/add/add.component";
-
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 @Component({
   selector: "app-edit",
   templateUrl: "./edit.component.html",

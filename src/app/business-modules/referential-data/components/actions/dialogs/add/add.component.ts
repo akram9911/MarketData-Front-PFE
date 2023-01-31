@@ -33,7 +33,6 @@ import {
   GuarantorService,
   CentralizingAgentService,
 } from "../../../entities/services/entity.service";
-import { ServerValidation } from "../../../corporate-action/dialogs/add/add.component";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { DefaultValuesService } from "../../../configuration/default-values/services/default-values.service";
 import { BasicModel } from "../../../common/models/basic-model.model";
@@ -44,6 +43,7 @@ import { Tables, TablesMap } from "../../../common/enums/tables.enum";
 import { BasicTypeGetterService } from "../../../basic/services/basic-type-getter.service";
 import { BasicTypes } from "../../../basic/services/basic-factory";
 import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 
 @Component({
   selector: "app-add",

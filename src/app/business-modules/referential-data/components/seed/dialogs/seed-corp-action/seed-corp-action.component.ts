@@ -4,7 +4,7 @@ import { Subject } from "rxjs";
 import { SeedService } from "../../services/seed.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { SeedEquityComponent } from "../seed-equity/seed-equity.component";
-import { ServerValidation } from "../../../corporate-action/dialogs/add/add.component";
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 import { SeedEquityDto, SeedCorpActionDto } from "../../models/seed-dto.model";
 import { takeUntil } from "rxjs/operators";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";

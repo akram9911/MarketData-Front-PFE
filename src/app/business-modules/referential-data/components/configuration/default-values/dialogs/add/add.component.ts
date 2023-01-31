@@ -8,7 +8,7 @@ import {
 } from "src/app/core/ui/models/dialog-response.model";
 import { NavfieldsMap } from "../../../../common/enums/nav-fields.enum";
 import { TablesMap } from "../../../../common/enums/tables.enum";
-import { ServerValidation } from "../../../../corporate-action/dialogs/add/add.component";
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 
 @Component({
   selector: "app-add",

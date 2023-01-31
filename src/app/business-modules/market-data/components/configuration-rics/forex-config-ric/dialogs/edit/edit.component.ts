@@ -21,8 +21,7 @@ import {
 import { ForexConfigRicDto } from "../../models/forex-config-ric-dto.model";
 import { ForexConfigRic } from "../../models/forex-config-ric.model";
 import { ForexConfigRicService } from "../../services/forex-config-ric.service";
-import { ServerValidation } from "src/app/business-modules/referential-data/components/corporate-action/dialogs/add/add.component";
-
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 @Component({
   selector: "app-edit",
   templateUrl: "./edit.component.html",

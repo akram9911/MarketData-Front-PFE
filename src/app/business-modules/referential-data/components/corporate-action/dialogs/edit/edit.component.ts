@@ -23,7 +23,6 @@ import {
   CentralizingAgentService,
 } from "../../../entities/services/entity.service";
 import { CorporateAction } from "../../models/corporate-action.model";
-import { ServerValidation } from "../add/add.component";
 import { CorporateActionDto } from "../../models/search/corporate-action-dto.model";
 import { RequiredFieldsService } from "../../../configuration/required-fields/services/required-fields.service";
 import { RequiredFields } from "../../../configuration/required-fields/models/required-fields.model";
@@ -35,6 +34,7 @@ import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 
 @Component({
   selector: "app-edit",

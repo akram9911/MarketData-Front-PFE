@@ -25,8 +25,7 @@ import {
 } from "src/app/core/ui/models/dialog-response.model";
 import { CurveConfigRicDto } from "../../models/curve-config-ric-dto.model";
 import { CurveConfigRicService } from "../../services/curve-config-ric.service";
-import { ServerValidation } from "src/app/business-modules/referential-data/components/corporate-action/dialogs/add/add.component";
-
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 @Component({
   selector: "app-add",
   templateUrl: "./add.component.html",

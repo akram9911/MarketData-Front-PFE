@@ -3,8 +3,7 @@ import { JobPeriodMap } from "../../services/models/pricing-data-reschedule-quer
 import { FormGroup, FormBuilder } from "@angular/forms";
 import { JobService } from "../../services/job.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { ServerValidation } from "src/app/business-modules/referential-data/components/corporate-action/dialogs/add/add.component";
-
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 @Component({
   selector: "app-reschedule",
   templateUrl: "./reschedule.component.html",

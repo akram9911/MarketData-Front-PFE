@@ -2,8 +2,7 @@ import { Component, OnInit, Inject } from "@angular/core";
 import { TagService } from "../../service/tag.service";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { AddComponent } from "src/app/business-modules/pricing-data/components/funding-curve/dialogs/add/add.component";
-import { ServerValidation } from "src/app/business-modules/referential-data/components/corporate-action/dialogs/add/add.component";
-import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 @Component({
