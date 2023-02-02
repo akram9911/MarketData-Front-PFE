@@ -22,11 +22,12 @@ import { DiscountedExchangeRateComponent } from "./components/discounted-exchang
 import { HistoryGenerationComponent } from "./components/history-generation/history-generation.component";
 import { EuroBondZcSettingComponent } from "./components/euro-bond-zc-setting/euro-bond-zc-setting.component";
 import { GlobalMarketSidebarComponent } from "../business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
+import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
 
 const routes: Routes = [
   {
-    path: "pricing-data/funding-curve",
-    canActivate: [AuthGuard, ClaimGuard],
+    path: "pricing-data",
+    canActivate: [AvailabilityGuard],
     data: {
       project: CONSTS.PRICING_PROJECT_NAME,
       areas: [],
@@ -35,294 +36,128 @@ const routes: Routes = [
     children: [
       {
         path: "",
-        component: FundingCurveComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "pricing-data/home",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: { project: CONSTS.PRICING_PROJECT_NAME, areas: [] },
-    children: [
-      {
-        path: "",
-        component: HomeComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "pricing-data/fx-forward",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.PRICING_PROJECT_NAME,
-      areas: [],
-      envurl: environment.PRICING_URL,
-      entity: "FXForwardAudit",
-    },
-    children: [
-      {
-        path: "",
-        component: FxForwardComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "pricing-data/discounted-exchange-rates",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.PRICING_PROJECT_NAME,
-      areas: [],
-      envurl: environment.PRICING_URL,
-    },
-    children: [
-      {
-        path: "",
-        component: DiscountedExchangeRateComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "pricing-data/bond-spread",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.PRICING_PROJECT_NAME,
-      areas: [],
-      envurl: environment.PRICING_URL,
-      entity: "",
-    },
-    children: [
-      {
-        path: "",
-        component: BondSpreadSettingComponent,
-      },
-      {
-        path: "",
-        component: GlobalMarketSidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "pricing-data/bam-curve",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.PRICING_PROJECT_NAME,
-      areas: [],
-      envurl: environment.PRICING_URL,
-      entity: "BamCurveAudit",
-    },
-
-    children: [
-      {
-        path: "",
-        component: BamCurveComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "pricing-data/zero-coupon",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.PRICING_PROJECT_NAME,
-      areas: [],
-      envurl: environment.PRICING_URL,
-      entity: "BamCurveZCAudit",
-    },
-
-    children: [
-      {
-        path: "",
-        component: ZeroCouponComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
+        canActivate: [AuthGuard, ClaimGuard],
+        children: [
+          {
+            path: "funding-curve",
+            component: FundingCurveComponent,
+          },
+          {
+            path: "home",
+            component: HomeComponent,
+          },
+          {
+            path: "fx-forward",
+            component: FxForwardComponent,
+            data: {
+              project: CONSTS.PRICING_PROJECT_NAME,
+              areas: [],
+              envurl: environment.PRICING_URL,
+              entity: "FXForwardAudit",
+            },
+          },
+          {
+            path: "discounted-exchange-rates",
+            component: DiscountedExchangeRateComponent,
+          },
+          {
+            path: "bond-spread",
+            component: BondSpreadSettingComponent,
+          },
+          {
+            path: "bam-curve",
+            component: BamCurveComponent,
+            data: {
+              project: CONSTS.PRICING_PROJECT_NAME,
+              areas: [],
+              envurl: environment.PRICING_URL,
+              entity: "BamCurveAudit",
+            },
+          },
+          {
+            path: "zero-coupon",
+            component: ZeroCouponComponent,
+            data: {
+              project: CONSTS.PRICING_PROJECT_NAME,
+              areas: [],
+              envurl: environment.PRICING_URL,
+              entity: "BamCurveZCAudit",
+            },
+          },
+          {
+            path: "bam-curve-extended",
+            component: BamCurveExtendedComponent,
+            data: {
+              project: CONSTS.PRICING_PROJECT_NAME,
+              areas: [],
+              envurl: environment.PRICING_URL,
+              entity: "BamCurveExtendedAudit",
+            },
+          },
+          {
+            path: "tenor",
+            component: TenorComponent,
+            data: {
+              project: CONSTS.PRICING_PROJECT_NAME,
+              areas: ["config"],
+              envurl: environment.PRICING_URL,
+            },
+            children: [
+              {
+                path: "config",
+                component: TenorConfigComponent,
+              },
+            ],
+          },
+          {
+            path: "euro-bond-zc/config",
+            component: EuroBondZcSettingComponent,
+            data: {
+              project: CONSTS.PRICING_PROJECT_NAME,
+              areas: ["config"],
+              envurl: environment.PRICING_URL,
+            },
+          },
+          {
+            path: "jobs",
+            component: JobMonitorComponent,
+            data: {
+              project: CONSTS.PRICING_PROJECT_NAME,
+              areas: ["config"],
+              envurl: environment.PRICING_URL,
+            },
+          },
+          {
+            path: "history-generation",
+            component: HistoryGenerationComponent,
+            data: {
+              project: CONSTS.PRICING_PROJECT_NAME,
+              areas: ["config"],
+              envurl: environment.PRICING_URL,
+            },
+          },
+          {
+            path: "help",
+            component: HelpComponent,
+          },
+          {
+            path: "label-config",
+            component: LabelConfigComponent,
+            data: {
+              path: environment.PRICING_URL + "/Configs",
+              modelPath: environment.PRICING_URL + "/BaseModels",
+              project: CONSTS.PRICING_PROJECT_NAME,
+              areas: ["config"],
+            },
+          },
+          {
+            path: "",
+            component: SidebarComponent,
+            outlet: "sidebar",
+          },
+        ],
       },
     ],
-  },
-  {
-    path: "pricing-data/bam-curve-extended",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.PRICING_PROJECT_NAME,
-      areas: [],
-      envurl: environment.PRICING_URL,
-      entity: "BamCurveExtendedAudit",
-    },
-
-    children: [
-      {
-        path: "",
-        component: BamCurveExtendedComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "pricing-data/tenor",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.PRICING_PROJECT_NAME,
-      areas: ["config"],
-      envurl: environment.PRICING_URL,
-    },
-
-    children: [
-      {
-        path: "",
-        component: TenorComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "pricing-data/tenor/config",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.PRICING_PROJECT_NAME,
-      areas: ["config"],
-      envurl: environment.PRICING_URL,
-    },
-
-    children: [
-      {
-        path: "",
-        component: TenorConfigComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "pricing-data/euro-bond-zc/config",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.PRICING_PROJECT_NAME,
-      areas: ["config"],
-      envurl: environment.PRICING_URL,
-    },
-
-    children: [
-      {
-        path: "",
-        component: EuroBondZcSettingComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "pricing-data/jobs",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: { project: CONSTS.PRICING_PROJECT_NAME, areas: ["config"] },
-    children: [
-      {
-        path: "",
-        component: JobMonitorComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "pricing-data/history-generation",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: { project: CONSTS.PRICING_PROJECT_NAME, areas: ["config"] },
-    children: [
-      {
-        path: "",
-        component: HistoryGenerationComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "pricing-data/help",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: { project: CONSTS.PRICING_PROJECT_NAME, areas: [] },
-    children: [
-      {
-        path: "",
-        component: HelpComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "pricing-data/label-config",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      path: environment.PRICING_URL + "/Configs",
-      modelPath: environment.PRICING_URL + "/BaseModels",
-      project: CONSTS.PRICING_PROJECT_NAME,
-      areas: ["config"],
-    },
-    children: [
-      {
-        path: "",
-        component: LabelConfigComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "pricing-data-sidebar",
-    component: SidebarComponent,
   },
 ];
 

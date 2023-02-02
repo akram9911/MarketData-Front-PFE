@@ -43,6 +43,7 @@ import { PswAutocompleteComponent } from "./ui/components/psw-autocomplete/psw-a
 import { IsinAutocompleteComponent } from "./ui/components/isin-autocomplete/isin-autocomplete.component";
 import { StorageEncryptionService } from "./services/singelton/storage-encryption.service";
 import { GlobalErrorHandler } from "./errors/error-handler/global-error-handler";
+import { ModuleLoadErrorComponent } from './errors/components/module-load-error/module-load-error.component';
 
 /**
  * This Module Contains all the major shared components and services between the main projects, it serves as a Shared Module.
@@ -77,6 +78,7 @@ import { GlobalErrorHandler } from "./errors/error-handler/global-error-handler"
     ConfirmationDialogComponent,
     PswAutocompleteComponent,
     IsinAutocompleteComponent,
+    ModuleLoadErrorComponent,
   ],
   imports: [
     BrowserModule,

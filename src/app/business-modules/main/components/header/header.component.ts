@@ -42,7 +42,7 @@ export class HeaderComponent implements OnInit {
       icon: "fas fa-database",
       childrenRoutes: [
         {
-          routerLink: ["/ref-data"],
+          routerLink: ["/referential"],
         },
         {
           routerLink: ["/pricing-data"],
@@ -60,7 +60,7 @@ export class HeaderComponent implements OnInit {
       icon: "fas fa-briefcase",
       childrenRoutes: [
         {
-          routerLink: ["/ref-data"],
+          routerLink: ["/referential"],
         },
       ],
       projects: ["quanthub", "deals"],

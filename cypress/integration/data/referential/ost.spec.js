@@ -1,6 +1,6 @@
 describe("OST component", () => {
   it("Load paginated component", () => {
-    cy.loadPaginatedCrudComponent('securityManager', '@securityManager@', 'http://151.106.35.191/referential/api/v1/CorporateActions/?pageNo=1&pageSize=25' ,'/ref-data/ost')
+    cy.loadPaginatedCrudComponent('securityManager', '@securityManager@', 'http://151.106.35.191/referential/api/v1/CorporateActions/?pageNo=1&pageSize=25' ,'/referential/ost')
   });
 
   it("Check CRUD Operations", () => {

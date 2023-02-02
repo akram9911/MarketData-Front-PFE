@@ -23,361 +23,153 @@ import { LabelConfigComponent } from "src/app/core/ui/components/label-config/la
 import { environment } from "src/environments/environment";
 import { CONSTS } from "src/environments/environment.consts";
 import { ImportCurveComponent } from "./components/import-curve/import-curve.component";
+import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
 
 const routes: Routes = [
   {
-    path: "market-data/home",
-    canActivate: [AuthGuard, ClaimGuard],
+    path: "market-data",
+    canActivate: [AvailabilityGuard],
     data: { project: CONSTS.MARKET_PROJECT_NAME, areas: [] },
     children: [
       {
         path: "",
-        component: HomeComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "market-data-sidebar",
-    component: SidebarComponent,
-  },
-  {
-    path: "market-data/configuration",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: { project: CONSTS.MARKET_PROJECT_NAME, areas: ["config"] },
-    children: [
-      {
-        path: "",
-        component: ConfigurationComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "market-data/rates/:curveType",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.MARKET_PROJECT_NAME,
-      areas: [],
-      envurl: environment.MARKET_API_URL,
-    },
-    children: [
-      {
-        path: "",
-        component: RatesComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "market-data/equities/:type",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.MARKET_PROJECT_NAME,
-      areas: [],
-      envurl: environment.MARKET_API_URL,
-    },
-    children: [
-      {
-        path: "",
-        component: EquityComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "market-data/forex/:type",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.MARKET_PROJECT_NAME,
-      areas: [],
-      envurl: environment.MARKET_API_URL,
-    },
-    children: [
-      {
-        path: "",
-        component: ForexComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "market-data/bond",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.MARKET_PROJECT_NAME,
-      areas: [],
-      envurl: environment.MARKET_API_URL,
-    },
-    children: [
-      {
-        path: "",
-        component: BondComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "market-data/jobs",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: { project: CONSTS.MARKET_PROJECT_NAME, areas: ["config"] },
-    children: [
-      {
-        path: "",
-        component: JobsComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "market-data/dss-fields",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ["config"],
-      envurl: environment.MARKET_API_URL,
-      entity: "DssFieldAudit",
-    },
-    children: [
-      {
-        path: "",
-        component: FieldMappingComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "market-data/transaction-curve-source-api",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ["config"],
-      envurl: environment.MARKET_API_URL,
-      entity: "TransactionCurveAudit",
-    },
-    children: [
-      {
-        path: "",
-        component: TransactionCurveSourceApiComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "market-data/basic/:type",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: { project: CONSTS.MARKET_PROJECT_NAME, areas: [] },
-    children: [
-      {
-        path: "",
-        component: BasicComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "market-data/config-ric/bonds",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ["config"],
-      envurl: environment.MARKET_API_URL,
-      entity: "BondAudit",
-    },
-    children: [
-      {
-        path: "",
-        component: BondConfigRicComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "market-data/config-ric/curves",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ["config"],
-      envurl: environment.MARKET_API_URL,
-    },
-    children: [
-      {
-        path: "",
-        component: CurveConfigRicComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "market-data/config-ric/fixings",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ["config"],
-      envurl: environment.MARKET_API_URL,
-    },
-    children: [
-      {
-        path: "",
-        component: FixingConfigRicComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "market-data/config-ric/forexes",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ["config"],
-      envurl: environment.MARKET_API_URL,
-    },
-
-    children: [
-      {
-        path: "",
-        component: ForexConfigRicComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "market-data/config-ric/equities",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ["config"],
-      envurl: environment.MARKET_API_URL,
-    },
-
-    children: [
-      {
-        path: "",
-        component: EquityConfigRicComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "market-data/label-config",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      path: environment.MARKET_API_URL + "/Configs",
-      modelPath: environment.MARKET_API_URL + "/BaseModels",
-      project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ["config"],
-    },
-    children: [
-      {
-        path: "",
-        component: LabelConfigComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "market-data/import-curve",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ["config"],
-    },
-    children: [
-      {
-        path: "",
-        component: ImportCurveComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "market-data/help",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: { project: CONSTS.MARKET_PROJECT_NAME, areas: [] },
-    children: [
-      {
-        path: "",
-        component: HelpComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
+        canActivate: [AuthGuard, ClaimGuard],
+        children: [
+          {
+            path: "home",
+            component: HomeComponent,
+          },
+          {
+            path: "configuration",
+            component: ConfigurationComponent,
+            data: { project: CONSTS.MARKET_PROJECT_NAME, areas: ["config"] },
+          },
+          {
+            path: "rates/:curveType",
+            component: RatesComponent,
+          },
+          {
+            path: "equities/:type",
+            component: EquityComponent,
+          },
+          {
+            path: "forex/:type",
+            component: ForexComponent,
+          },
+          {
+            path: "bond",
+            component: BondComponent,
+          },
+          {
+            path: "jobs",
+            component: JobsComponent,
+            data: { project: CONSTS.MARKET_PROJECT_NAME, areas: ["config"] },
+          },
+          {
+            path: "transaction-curve-source-api",
+            component: TransactionCurveSourceApiComponent,
+            data: {
+              project: CONSTS.MARKET_PROJECT_NAME,
+              areas: ["config"],
+              envurl: environment.MARKET_API_URL,
+              entity: "TransactionCurveAudit",
+            },
+          },
+          {
+            path: "dss-fields",
+            component: FieldMappingComponent,
+            data: {
+              project: CONSTS.MARKET_PROJECT_NAME,
+              areas: ["config"],
+              envurl: environment.MARKET_API_URL,
+              entity: "DssFieldAudit",
+            },
+          },
+          {
+            path: "basic/:type",
+            component: BasicComponent,
+          },
+          {
+            path: "config-ric/bonds",
+            component: BondConfigRicComponent,
+            data: {
+              project: CONSTS.MARKET_PROJECT_NAME,
+              areas: ["config"],
+              envurl: environment.MARKET_API_URL,
+              entity: "BondAudit",
+            },
+          },
+          {
+            path: "config-ric/curves",
+            component: CurveConfigRicComponent,
+            data: {
+              project: CONSTS.MARKET_PROJECT_NAME,
+              areas: ["config"],
+              envurl: environment.MARKET_API_URL,
+            },
+          },
+          {
+            path: "config-ric/fixings",
+            component: FixingConfigRicComponent,
+            data: {
+              project: CONSTS.MARKET_PROJECT_NAME,
+              areas: ["config"],
+              envurl: environment.MARKET_API_URL,
+            },
+          },
+          {
+            path: "config-ric/forexes",
+            component: ForexConfigRicComponent,
+            data: {
+              project: CONSTS.MARKET_PROJECT_NAME,
+              areas: ["config"],
+              envurl: environment.MARKET_API_URL,
+            },
+          },
+          {
+            path: "config-ric/equities",
+            component: EquityConfigRicComponent,
+            data: {
+              project: CONSTS.MARKET_PROJECT_NAME,
+              areas: ["config"],
+              envurl: environment.MARKET_API_URL,
+            },
+          },
+          {
+            path: "label-config",
+            component: LabelConfigComponent,
+            data: {
+              path: environment.MARKET_API_URL + "/Configs",
+              modelPath: environment.MARKET_API_URL + "/BaseModels",
+              project: CONSTS.MARKET_PROJECT_NAME,
+              areas: ["config"],
+            },
+          },
+          {
+            path: "market-data/import-curve",
+            component: ImportCurveComponent,
+            data: {
+              project: CONSTS.MARKET_PROJECT_NAME,
+              areas: ["config"],
+            },
+          },
+          {
+            path: "help",
+            component: HelpComponent,
+          },
+          {
+            path: "",
+            component: SidebarComponent,
+            outlet: "sidebar",
+          },
+        ],
       },
     ],
   },
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, { relativeLinkResolution: 'legacy' })],
+  imports: [RouterModule.forRoot(routes, { relativeLinkResolution: "legacy" })],
   exports: [RouterModule],
 })
 export class MarketDataRoutingModule {}

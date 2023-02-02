@@ -60,7 +60,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### Bug Fixes
 
-* **ref-data:** fixed download call to subscriptions ([e8444ff](https://dev.azure.com///commit/e8444ffaeba76db79ecc5eb2d4de89b266f378dd))
+* **referential:** fixed download call to subscriptions ([e8444ff](https://dev.azure.com///commit/e8444ffaeba76db79ecc5eb2d4de89b266f378dd))
 
 ### [2.2.1](https://dev.azure.com///compare/v2.2.0...v2.2.1) (2020-12-17)
 
@@ -72,8 +72,8 @@ All notable changes to this project will be documented in this file. See [standa
 * **deals:** added equities seed component ([892272c](https://dev.azure.com///commit/892272c3cdaee16a52b393c819be857a4e199117))
 * **market:** added stock kpi comp with highs and lows ([8f72ea4](https://dev.azure.com///commit/8f72ea470d6329c0b80aec2e41ae2d9661fb2d7c))
 * **market:** stock kpi updated service for intra ([17e87dd](https://dev.azure.com///commit/17e87dd5da1be1bfe2b9372d2f77ae59e786b50b))
-* **ref-data:** Added export services and interfaces ([9ae33ce](https://dev.azure.com///commit/9ae33cee70b2e193d664f18a476ee879540880dc))
-* **ref-data:** Implemented export + added select all actions to export dialog ([ddda721](https://dev.azure.com///commit/ddda72145023a140c035bad7282e6d73ff5d9fbb))
+* **referential:** Added export services and interfaces ([9ae33ce](https://dev.azure.com///commit/9ae33cee70b2e193d664f18a476ee879540880dc))
+* **referential:** Implemented export + added select all actions to export dialog ([ddda721](https://dev.azure.com///commit/ddda72145023a140c035bad7282e6d73ff5d9fbb))
 * **security:** fixed profile page + added qr roles ([d6920ee](https://dev.azure.com///commit/d6920eed77e8e12efcdcfaccbea3446343706e7f))
 
 

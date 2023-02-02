@@ -27,7 +27,7 @@ const routes: Routes = [
     data: { project: CONSTS.PRICING_PROJECT_NAME, areas: [] },
   },
   {
-    path: "ref-data",
+    path: "referential",
     loadChildren: () => ReferentialDataModule,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.REFERENTIAL_PROJECT_NAME, areas: [] },

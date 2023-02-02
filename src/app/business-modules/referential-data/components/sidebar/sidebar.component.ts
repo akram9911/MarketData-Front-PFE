@@ -41,11 +41,11 @@ export class SidebarComponent implements OnInit {
       );
     });
   }
-  sidebar = "ref-data-sidebar";
+  sidebar = "referential-sidebar";
   TREE_DATA: MenuNode[] = [
     {
       name: "Overview",
-      route: "ref-data/home",
+      route: "referential/home",
       icon: "dashboard",
       children: [],
       active: false,
@@ -56,7 +56,7 @@ export class SidebarComponent implements OnInit {
     },
     {
       name: "Bonds",
-      route: "ref-data/bonds",
+      route: "referential/bonds",
       icon: "folder",
       children: [],
       active: false,
@@ -67,7 +67,7 @@ export class SidebarComponent implements OnInit {
     },
     {
       name: "Equities",
-      route: "ref-data/actions",
+      route: "referential/actions",
       icon: "attach_money",
       children: [],
       active: false,
@@ -78,7 +78,7 @@ export class SidebarComponent implements OnInit {
     },
     {
       name: "Corporate Actions",
-      route: "ref-data/ost",
+      route: "referential/ost",
       icon: "visibility",
       children: [],
       active: false,
@@ -89,7 +89,7 @@ export class SidebarComponent implements OnInit {
     },
     {
       name: "Entities",
-      route: "ref-data/tiers",
+      route: "referential/tiers",
       icon: "people",
       children: [],
       active: false,
@@ -105,7 +105,7 @@ export class SidebarComponent implements OnInit {
       children: [
         {
           name: "Calendars",
-          route: "ref-data/basic/" + BasicTypes.Calendar,
+          route: "referential/basic/" + BasicTypes.Calendar,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -116,7 +116,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Frequencies",
-          route: "ref-data/basic/" + BasicTypes.Frequency,
+          route: "referential/basic/" + BasicTypes.Frequency,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -127,7 +127,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Date Rollings",
-          route: "ref-data/basic/" + BasicTypes.DateRolling,
+          route: "referential/basic/" + BasicTypes.DateRolling,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -138,7 +138,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Day Counts",
-          route: "ref-data/basic/" + BasicTypes.DayCount,
+          route: "referential/basic/" + BasicTypes.DayCount,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -149,7 +149,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Day Types",
-          route: "ref-data/basic/" + BasicTypes.DayType,
+          route: "referential/basic/" + BasicTypes.DayType,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -172,7 +172,7 @@ export class SidebarComponent implements OnInit {
       children: [
         {
           name: "Asset Classes",
-          route: "ref-data/basic/" + BasicTypes.AssetClasses,
+          route: "referential/basic/" + BasicTypes.AssetClasses,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -183,7 +183,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Bond Sub Classes",
-          route: "ref-data/basic/" + BasicTypes.BondSubClass,
+          route: "referential/basic/" + BasicTypes.BondSubClass,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -194,7 +194,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Forms",
-          route: "ref-data/basic/" + BasicTypes.Forms,
+          route: "referential/basic/" + BasicTypes.Forms,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -205,7 +205,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Equity Classes",
-          route: "ref-data/basic/" + BasicTypes.EquityClasses,
+          route: "referential/basic/" + BasicTypes.EquityClasses,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -216,7 +216,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Equity Types",
-          route: "ref-data/basic/" + BasicTypes.EquityTypes,
+          route: "referential/basic/" + BasicTypes.EquityTypes,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -227,7 +227,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Countries",
-          route: "ref-data/basic/" + BasicTypes.Countries,
+          route: "referential/basic/" + BasicTypes.Countries,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -238,7 +238,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Currencies",
-          route: "ref-data/basic/" + BasicTypes.Currencies,
+          route: "referential/basic/" + BasicTypes.Currencies,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -249,7 +249,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Sectors",
-          route: "ref-data/basic/" + BasicTypes.Sectors,
+          route: "referential/basic/" + BasicTypes.Sectors,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -260,7 +260,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Seniorities",
-          route: "ref-data/basic/" + BasicTypes.Seniorities,
+          route: "referential/basic/" + BasicTypes.Seniorities,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -271,7 +271,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Indexations",
-          route: "ref-data/basic/" + BasicTypes.Indexations,
+          route: "referential/basic/" + BasicTypes.Indexations,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -282,7 +282,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Modes",
-          route: "ref-data/basic/" + BasicTypes.Modes,
+          route: "referential/basic/" + BasicTypes.Modes,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -293,7 +293,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Amortization Modes",
-          route: "ref-data/basic/" + BasicTypes.AmortizationModes,
+          route: "referential/basic/" + BasicTypes.AmortizationModes,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -304,7 +304,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "CorpAction Types",
-          route: "ref-data/basic/" + BasicTypes.CorpActionTypes,
+          route: "referential/basic/" + BasicTypes.CorpActionTypes,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -315,7 +315,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Swift Codes",
-          route: "ref-data/basic/" + BasicTypes.SwiftCodes,
+          route: "referential/basic/" + BasicTypes.SwiftCodes,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -326,7 +326,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Option Styles",
-          route: "ref-data/basic/" + BasicTypes.OptionStyles,
+          route: "referential/basic/" + BasicTypes.OptionStyles,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -337,7 +337,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Settlements",
-          route: "ref-data/basic/" + BasicTypes.Settlements,
+          route: "referential/basic/" + BasicTypes.Settlements,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -348,7 +348,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Quotation Modes",
-          route: "ref-data/basic/" + BasicTypes.QuotationModes,
+          route: "referential/basic/" + BasicTypes.QuotationModes,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -359,7 +359,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Stock Exchanges",
-          route: "ref-data/basic/" + BasicTypes.StockExchange,
+          route: "referential/basic/" + BasicTypes.StockExchange,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -370,7 +370,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: BasicTypesMap.get(BasicTypes.Depositaire),
-          route: "ref-data/basic/" + BasicTypes.Depositaire,
+          route: "referential/basic/" + BasicTypes.Depositaire,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -383,7 +383,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: BasicTypesMap.get(BasicTypes.InterestType),
-          route: "ref-data/basic/" + BasicTypes.InterestType,
+          route: "referential/basic/" + BasicTypes.InterestType,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -396,7 +396,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: BasicTypesMap.get(BasicTypes.LegalStatus),
-          route: "ref-data/basic/" + BasicTypes.LegalStatus,
+          route: "referential/basic/" + BasicTypes.LegalStatus,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -409,7 +409,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: BasicTypesMap.get(BasicTypes.MarketType),
-          route: "ref-data/basic/" + BasicTypes.MarketType,
+          route: "referential/basic/" + BasicTypes.MarketType,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -422,7 +422,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: BasicTypesMap.get(BasicTypes.MaturityCode),
-          route: "ref-data/basic/" + BasicTypes.MaturityCode,
+          route: "referential/basic/" + BasicTypes.MaturityCode,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -435,7 +435,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: BasicTypesMap.get(BasicTypes.PriceQuotationMode),
-          route: "ref-data/basic/" + BasicTypes.PriceQuotationMode,
+          route: "referential/basic/" + BasicTypes.PriceQuotationMode,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -448,7 +448,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: BasicTypesMap.get(BasicTypes.QuotationType),
-          route: "ref-data/basic/" + BasicTypes.QuotationType,
+          route: "referential/basic/" + BasicTypes.QuotationType,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -461,7 +461,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: BasicTypesMap.get(BasicTypes.RateType),
-          route: "ref-data/basic/" + BasicTypes.RateType,
+          route: "referential/basic/" + BasicTypes.RateType,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -474,7 +474,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: BasicTypesMap.get(BasicTypes.ReferenceRateType),
-          route: "ref-data/basic/" + BasicTypes.ReferenceRateType,
+          route: "referential/basic/" + BasicTypes.ReferenceRateType,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -487,7 +487,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: BasicTypesMap.get(BasicTypes.RoundingMethod),
-          route: "ref-data/basic/" + BasicTypes.RoundingMethod,
+          route: "referential/basic/" + BasicTypes.RoundingMethod,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -500,7 +500,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: BasicTypesMap.get(BasicTypes.RiskCategory),
-          route: "ref-data/basic/" + BasicTypes.RiskCategory,
+          route: "referential/basic/" + BasicTypes.RiskCategory,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -513,7 +513,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: BasicTypesMap.get(BasicTypes.YieldFormula),
-          route: "ref-data/basic/" + BasicTypes.YieldFormula,
+          route: "referential/basic/" + BasicTypes.YieldFormula,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -526,7 +526,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: BasicTypesMap.get(BasicTypes.QuantityType),
-          route: "ref-data/basic/" + BasicTypes.QuantityType,
+          route: "referential/basic/" + BasicTypes.QuantityType,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -539,7 +539,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: BasicTypesMap.get(BasicTypes.ValidationStatus),
-          route: "ref-data/basic/" + BasicTypes.ValidationStatus,
+          route: "referential/basic/" + BasicTypes.ValidationStatus,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -552,7 +552,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: BasicTypesMap.get(BasicTypes.SocieteGestion),
-          route: "ref-data/basic/" + BasicTypes.SocieteGestion,
+          route: "referential/basic/" + BasicTypes.SocieteGestion,
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -572,12 +572,12 @@ export class SidebarComponent implements OnInit {
     },
     {
       name: "Configuration",
-      route: "ref-data",
+      route: "referential",
       icon: "build",
       children: [
         {
           name: "Holiday Rules",
-          route: "ref-data/configuration/holidays-rule",
+          route: "referential/configuration/holidays-rule",
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -596,12 +596,12 @@ export class SidebarComponent implements OnInit {
 
     {
       name: "Administration",
-      route: "ref-data/import",
+      route: "referential/import",
       icon: "cloud_upload",
       children: [
         {
           name: "Default Values",
-          route: "ref-data/configuration/default-values",
+          route: "referential/configuration/default-values",
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -612,7 +612,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Required Fields (CorpActions)",
-          route: "ref-data/configuration/required-fields",
+          route: "referential/configuration/required-fields",
           icon: "keyboard_arrow_right",
           active: true,
           sidebar: this.sidebar,
@@ -623,7 +623,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Mock Data",
-          route: "ref-data/seed",
+          route: "referential/seed",
           icon: "cloud_download",
           children: [],
           active: true,
@@ -634,7 +634,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Label Configuration",
-          route: "ref-data/label-config",
+          route: "referential/label-config",
           icon: "cloud_download",
           children: [],
           active: true,
@@ -645,7 +645,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           name: "Import Data",
-          route: "ref-data/import",
+          route: "referential/import",
           icon: "cloud_upload",
           children: [],
           active: true,
@@ -663,7 +663,7 @@ export class SidebarComponent implements OnInit {
     },
     {
       name: "System Dashboard",
-      route: "ref-data/tech-dashboard",
+      route: "referential/tech-dashboard",
       icon: "dns",
       children: [],
       active: false,
@@ -674,7 +674,7 @@ export class SidebarComponent implements OnInit {
     },
     {
       name: "FAQ",
-      route: "ref-data/help",
+      route: "referential/help",
       icon: "help",
       children: [],
       active: true,

@@ -1,6 +1,6 @@
 describe("Bond component", () => {
   it("Load paginated component", () => {
-    cy.loadPaginatedCrudComponent('securityManager', '@securityManager@', 'http://151.106.35.191/referential/api/v1/bonds/?pageNo=1&pageSize=25' ,'/ref-data/bonds')
+    cy.loadPaginatedCrudComponent('securityManager', '@securityManager@', 'http://151.106.35.191/referential/api/v1/bonds/?pageNo=1&pageSize=25' ,'/referential/bonds')
   });
 
   it("Check CRUD Operations", () => {

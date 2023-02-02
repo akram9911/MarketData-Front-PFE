@@ -20,276 +20,125 @@ import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
 import { CONSTS } from "src/environments/environment.consts";
+import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
 
 const routes: Routes = [
   {
-    path: "ref-data-sidebar",
-    component: SidebarComponent,
-  },
-  {
-    path: "ref-data/home",
-    canActivate: [AuthGuard, ClaimGuard],
-    data: { project: CONSTS.REFERENTIAL_PROJECT_NAME, areas: [] },
-    children: [
-      {
-        path: "",
-        component: HomeComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-  },
-  {
-    path: "ref-data/bonds",
-    children: [
-      {
-        path: "",
-        component: BondsComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-    canActivate: [AuthGuard, ClaimGuard],
+    path: "referential",
+    canActivate: [AvailabilityGuard],
     data: {
       project: CONSTS.REFERENTIAL_PROJECT_NAME,
       areas: [],
       envurl: environment.REFERENTIAL_API_URL,
     },
-  },
-  {
-    path: "ref-data/actions",
     children: [
       {
         path: "",
-        component: ActionsComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas: [],
-      envurl: environment.REFERENTIAL_API_URL,
-    },
-  },
-  {
-    path: "ref-data/ost",
-    children: [
-      {
-        path: "",
-        component: CorporateActionComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas: [],
-      envurl: environment.REFERENTIAL_API_URL,
-    },
-  },
-  {
-    path: "ref-data/tiers",
-    children: [
-      {
-        path: "",
-        component: EntitiesComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-    canActivate: [AuthGuard, ClaimGuard],
-    data: { project: CONSTS.REFERENTIAL_PROJECT_NAME, areas: [] },
-  },
-  {
-    path: "ref-data/configuration/default-values",
-    children: [
-      {
-        path: "",
-        component: DefaultValuesComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas: ["administration"],
-      envurl: environment.REFERENTIAL_API_URL,
-      entity: "DefaultValuesConfigurationAudit",
-    },
-  },
-  {
-    path: "ref-data/configuration/holidays-rule",
-    children: [
-      {
-        path: "",
-        component: HolidaysRuleComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas: ["config"],
-      envurl: environment.REFERENTIAL_API_URL,
-      entity: "HolidaysRuleAudit",
-    },
-  },
-  {
-    path: "ref-data/configuration/required-fields",
-    children: [
-      {
-        path: "",
-        component: RequiredFieldsComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas: ["administration"],
-      envurl: environment.REFERENTIAL_API_URL,
-      entity: "CaRequiredFieldAudit",
-    },
-  },
-  {
-    path: "ref-data/basic/:type",
-    children: [
-      {
-        path: "",
-        component: BasicComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
+        canActivate: [AuthGuard, ClaimGuard],
+        children: [
+          {
+            path: "home",
+            canActivate: [AuthGuard, ClaimGuard],
+            component: HomeComponent,
+          },
+          {
+            path: "bonds",
+            component: BondsComponent,
+          },
+          {
+            path: "actions",
+            component: ActionsComponent,
+          },
+          {
+            path: "ost",
+            component: CorporateActionComponent,
+          },
+          {
+            path: "tiers",
+            component: EntitiesComponent,
+          },
+          {
+            path: "configuration",
+            children: [
+              {
+                path: "default-values",
+                component: DefaultValuesComponent,
+                data: {
+                  project: CONSTS.REFERENTIAL_PROJECT_NAME,
+                  areas: ["administration"],
+                  envurl: environment.REFERENTIAL_API_URL,
+                  entity: "DefaultValuesConfigurationAudit",
+                },
+              },
+              {
+                path: "holidays-rule",
+                component: HolidaysRuleComponent,
+                data: {
+                  project: CONSTS.REFERENTIAL_PROJECT_NAME,
+                  areas: ["config"],
+                  envurl: environment.REFERENTIAL_API_URL,
+                  entity: "HolidaysRuleAudit",
+                },
+              },
+              {
+                path: "required-fields",
+                component: RequiredFieldsComponent,
+                data: {
+                  project: CONSTS.REFERENTIAL_PROJECT_NAME,
+                  areas: ["administration"],
+                  envurl: environment.REFERENTIAL_API_URL,
+                  entity: "CaRequiredFieldAudit",
+                },
+              },
+            ],
+          },
+          {
+            path: "basic/:type",
+            component: BasicComponent,
+          },
+          {
+            path: "import",
+            component: ImportComponent,
+            data: {
+              project: CONSTS.REFERENTIAL_PROJECT_NAME,
+              areas: ["administration"],
+            },
+          },
+          {
+            path: "seed",
+            component: SeedComponent,
+            data: { project: CONSTS.REFERENTIAL_PROJECT_NAME, areas: ["seed"] },
+          },
+          {
+            path: "tech-dashboard",
+            component: TechnicalDashboardComponent,
+            data: {
+              project: CONSTS.REFERENTIAL_PROJECT_NAME,
+              areas: ["administration"],
+            },
+          },
+          {
+            path: "label-config",
+            component: LabelConfigComponent,
+            data: {
+              path: environment.REFERENTIAL_API_URL + "/Configs",
+              modelPath: environment.REFERENTIAL_API_URL + "/BaseModels",
+              project: CONSTS.REFERENTIAL_PROJECT_NAME,
+              areas: ["administration"],
+            },
+          },
+          {
+            path: "help",
+            component: HelpComponent,
+          },
+          {
+            path: "",
+            component: SidebarComponent,
+            outlet: "sidebar",
+          },
+        ],
       },
     ],
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas: [],
-      envurl: environment.REFERENTIAL_API_URL,
-    },
-  },
-  {
-    path: "ref-data/import",
-    children: [
-      {
-        path: "",
-        component: ImportComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas: ["administration"],
-    },
-  },
-  {
-    path: "ref-data/seed",
-    children: [
-      {
-        path: "",
-        component: SeedComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-    canActivate: [AuthGuard, ClaimGuard],
-    data: { project: CONSTS.REFERENTIAL_PROJECT_NAME, areas: ["seed"] },
-  },
-  {
-    path: "ref-data/tech-dashboard",
-    children: [
-      {
-        path: "",
-        component: TechnicalDashboardComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      project: CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas: ["administration"],
-    },
-  },
-  {
-    path: "ref-data/label-config",
-    children: [
-      {
-        path: "",
-        component: LabelConfigComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-    canActivate: [AuthGuard, ClaimGuard],
-    data: {
-      path: environment.REFERENTIAL_API_URL + "/Configs",
-      modelPath: environment.REFERENTIAL_API_URL + "/BaseModels",
-      project: CONSTS.REFERENTIAL_PROJECT_NAME,
-      areas: ["administration"],
-    },
-  },
-  {
-    path: "ref-data/help",
-    children: [
-      {
-        path: "",
-        component: HelpComponent,
-      },
-      {
-        path: "",
-        component: SidebarComponent,
-        outlet: "sidebar",
-      },
-    ],
-    canActivate: [AuthGuard],
   },
 ];
 

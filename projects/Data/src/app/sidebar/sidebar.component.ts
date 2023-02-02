@@ -43,8 +43,8 @@ export class SidebarComponent implements OnInit {
   TREE_DATA: MenuNode[] = [
     {
       name: "Referential Data",
-      route: "ref-data/home",
-      sidebar: "ref-data-sidebar",
+      route: "referential/home",
+      sidebar: "referential-sidebar",
       icon: "fa-lg fa fa-file-invoice-dollar",
       ext: false,
       children: [],
