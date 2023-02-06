@@ -4,7 +4,7 @@
 export const CONSTS = {
   BASE_URL_VPS : "http://151.106.35.191",
   // BASE_URL_VPS : "security-api:5000",
-  BASE_URL_CDGC_PROD : "https://172.23.23.238",
+  BASE_URL_CDGC_PROD : "https://platform.cdg.com",
   BASE_URL_CDGK_TEST : "https://etltst",
 
   API_VERSION_SUFFIX : "api/v1",
