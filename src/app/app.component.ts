@@ -4,7 +4,7 @@ import {
   ChangeDetectorRef,
   HostListener,
 } from "@angular/core";
-import { Router, RoutesRecognized } from "@angular/router";
+import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router, RoutesRecognized } from "@angular/router";
 import { filter, pairwise } from "rxjs/operators";
 import { LocalUser } from "./auth/models/user.model";
 import { AuthenticationService } from "./auth/services/authentication.service";
@@ -32,16 +32,19 @@ export class AppComponent {
   pswVersion = environment.VERSION;
   debug = false;
 
+  loading = false;
+
   @ViewChild("sidenav", { static: true }) sidenav: MatSidenav;
 
   ngOnInit() {
-    if (window.innerWidth < 768) {
+    /* if (window.innerWidth < 768) {
       this.sidenav.fixedTopGap = 55;
       // this.opened = false;
     } else {
-      this.sidenav.fixedTopGap = 55;
+
       // this.opened = true;
-    }
+    } */
+    this.sidenav.fixedTopGap = 55;
     this._sidebarState.setIsNavDisabled(true);
     this.opened = false;
 
@@ -51,7 +54,7 @@ export class AppComponent {
       this.cd.detectChanges();
     });
 
-    this._sidebarState.NavToogle$.asObservable().subscribe((res) => {});
+    //this._sidebarState.NavToogle$.asObservable().subscribe((res) => {});
 
     if (this.currentUser != null) {
       this.debug = this.currentUser.debug;
@@ -93,8 +96,14 @@ export class AppComponent {
       this.currentUser = x;
     });
 
-    _router.events
-      .pipe(
+    _router.events.subscribe(event => {
+      if(event instanceof NavigationStart){
+        this.loading = true;
+      }else {
+        this.loading = false
+      }
+    })
+      /* .pipe(
         filter((evt: any) => evt instanceof RoutesRecognized),
         pairwise()
       )
@@ -111,7 +120,7 @@ export class AppComponent {
             ),
           },
         };
-      });
+      }); */
   }
 
   toggleNavIsDisabled(ev) {

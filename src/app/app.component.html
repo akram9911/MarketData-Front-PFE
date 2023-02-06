@@ -1,4 +1,8 @@
-<app-header [currentUser]="currentUser" [navDisabled]="navDisabled" (toggleSidebar)="toggleSidebar()"></app-header>
+<app-header
+  [currentUser]="currentUser"
+  [navDisabled]="navDisabled"
+  (toggleSidebar)="toggleSidebar()"
+></app-header>
 <mat-sidenav-container>
   <!-- Sidenav -->
   <mat-sidenav
@@ -9,7 +13,7 @@
     [fixedTopGap]
     (openedChange)="toggleNavIsDisabled($event)"
   >
-    <div class="d-flex flex-column justify-content-between ">
+    <div class="d-flex flex-column justify-content-between">
       <div class="h-90">
         <router-outlet name="sidebar"> </router-outlet>
       </div>
@@ -21,7 +25,8 @@
   </mat-sidenav>
   <!-- Main content -->
   <mat-sidenav-content>
-    <div style="height: 100%!important;">
+    <div style="height: 100% !important">
+      <mat-progress-bar mode="indeterminate" color="primary" *ngIf="loading"></mat-progress-bar>
       <router-outlet> </router-outlet>
     </div>
   </mat-sidenav-content>
