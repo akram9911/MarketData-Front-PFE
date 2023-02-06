@@ -13,7 +13,7 @@
     "build-prod": "ng build --configuration production --namedChunks=true",
     "build-prodCdgk": "ng build --configuration production --baseHref=/psw-cdgk/ --namedChunks=true ",
     "buildCdgkTest": "ng build --configuration cdgkTest --namedChunks=true",
-    "buildCdgkProd": "standard-version && git push --follow-tags && ng build --configuration cdgkProd --namedChunks=true",
+    "buildCdgkProd": "ng build --configuration cdgkProd --namedChunks=true",
     "upgrade-version": "standard-version && git push --follow-tags"
   },
   "private": true,
