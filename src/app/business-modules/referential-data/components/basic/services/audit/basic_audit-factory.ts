@@ -41,6 +41,12 @@ import {
   SocieteGestionAuditService,
   ValidationStatusAuditService,
   YieldFormulaAuditService,
+  DateRollingConventionAuditService,
+  QuotationNatureAuditService,
+  RiskSecteurAuditService,
+  SecteurGestionAuditService,
+  SecuritySectorAuditService,
+  RateNatureAuditService,
 } from "./basic-audit.service";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
@@ -132,6 +138,18 @@ export class BasicAuditServiceFactory {
         return new ValidationStatusAuditService(this.http, this.env);
       case BasicTypes.SocieteGestion:
         return new SocieteGestionAuditService(this.http, this.env);
+      case BasicTypes.SecuritySector:
+        return new SecuritySectorAuditService(this.http, this.env);
+      case BasicTypes.RateNature:
+        return new RateNatureAuditService(this.http, this.env);
+      case BasicTypes.DateRollingConvention:
+        return new DateRollingConventionAuditService(this.http, this.env);
+      case BasicTypes.SecteurGestion:
+        return new SecteurGestionAuditService(this.http, this.env);
+      case BasicTypes.QuotationNature:
+        return new QuotationNatureAuditService(this.http, this.env);
+      case BasicTypes.RiskSecteur:
+        return new RiskSecteurAuditService(this.http, this.env);
       default:
         return null;
     }
@@ -217,6 +235,18 @@ export class BasicAuditServiceFactory {
         return "ValidationStatusAuditID";
       case BasicTypes.SocieteGestion:
         return "SocieteGestionAuditID";
+      case BasicTypes.SecuritySector:
+        return "SecuritySectorAuditID";
+      case BasicTypes.RateNature:
+        return "RateNatureAuditID";
+      case BasicTypes.DateRollingConvention:
+        return "DateRollingConventionAuditID";
+      case BasicTypes.SecteurGestion:
+        return "SecteurGestionAuditID";
+      case BasicTypes.QuotationNature:
+        return "QuotationNatureAuditID";
+      case BasicTypes.RiskSecteur:
+        return "RiskSecteurAuditID";
       default:
         return null;
     }

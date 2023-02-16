@@ -37,6 +37,12 @@ import {
   YieldFormulaService,
   ValidationStatusService,
   SocieteGestionService,
+  SecuritySectorService,
+  RateNatureService,
+  DateRollingConventionService,
+  SecteurGestionService,
+  QuotationNatureService,
+  RiskSecteurService,
 } from "./basic.service";
 import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
@@ -84,7 +90,14 @@ export enum BasicTypes {
   QuantityType,
 
   ValidationStatus,
-  SocieteGestion
+  SocieteGestion,
+
+  SecuritySector,
+  RateNature,
+  DateRollingConvention,
+  SecteurGestion,
+  QuotationNature,
+  RiskSecteur,
 }
 
 export const BasicTypesMap = new Map<number, string>([
@@ -127,6 +140,13 @@ export const BasicTypesMap = new Map<number, string>([
   [BasicTypes.QuantityType, "Quantity Types"],
   [BasicTypes.ValidationStatus, "Validation Statuses"],
   [BasicTypes.SocieteGestion, "Societes Gestion"],
+
+  [BasicTypes.SecuritySector, "Security Sectors"],
+  [BasicTypes.RateNature, "Rate Nature"],
+  [BasicTypes.DateRollingConvention, "Date Rolling Convention"],
+  [BasicTypes.SecteurGestion, "SecteurGestion"],
+  [BasicTypes.QuotationNature, "QuotationNature"],
+  [BasicTypes.RiskSecteur, "RiskSecteurs"],
 ]);
 
 @Injectable({
@@ -221,6 +241,22 @@ export class BasicServiceFactory {
         return new ValidationStatusService(this.env, this.http, this.datePipe);
       case BasicTypes.SocieteGestion:
         return new SocieteGestionService(this.env, this.http, this.datePipe);
+      case BasicTypes.SecuritySector:
+        return new SecuritySectorService(this.env, this.http, this.datePipe);
+      case BasicTypes.RateNature:
+        return new RateNatureService(this.env, this.http, this.datePipe);
+      case BasicTypes.DateRollingConvention:
+        return new DateRollingConventionService(
+          this.env,
+          this.http,
+          this.datePipe
+        );
+      case BasicTypes.SecteurGestion:
+        return new SecteurGestionService(this.env, this.http, this.datePipe);
+      case BasicTypes.QuotationNature:
+        return new QuotationNatureService(this.env, this.http, this.datePipe);
+      case BasicTypes.RiskSecteur:
+        return new RiskSecteurService(this.env, this.http, this.datePipe);
       default:
         return null;
     }

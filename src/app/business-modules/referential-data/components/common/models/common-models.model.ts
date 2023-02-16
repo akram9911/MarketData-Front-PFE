@@ -248,9 +248,39 @@ export class QuantityTypeAudit extends BasicModelAudit {
 }
 export class ValidationStatus extends BasicModel {}
 export class ValidationStatusAudit extends BasicModelAudit {
-  QuantityTypeAuditID: number;
+  ValidationStatusAuditID: number;
 }
 export class SocieteGestion extends BasicModel {}
 export class SocieteGestionAudit extends BasicModelAudit {
-  QuantityTypeAuditID: number;
+  SocieteGestionAuditID: number;
+}
+
+export class SecuritySector extends BasicModel {}
+export class SecuritySectorAudit extends BasicModelAudit {
+  SecuritySectorAuditID: number;
+}
+
+export class RateNature extends BasicModel {}
+export class RateNatureAudit extends BasicModelAudit {
+  RateNatureAuditID: number;
+}
+
+export class DateRollingConvention extends BasicModel {}
+export class DateRollingConventionAudit extends BasicModelAudit {
+  DateRollingConventionAuditID: number;
+}
+
+export class SecteurGestion extends BasicModel {}
+export class SecteurGestionAudit extends BasicModelAudit {
+  SecteurGestionAuditID: number;
+}
+
+export class QuotationNature extends BasicModel {}
+export class QuotationNatureAudit extends BasicModelAudit {
+  QuotationNatureAuditID: number;
+}
+
+export class RiskSecteur extends BasicModel {}
+export class RiskSecteurAudit extends BasicModelAudit {
+  RiskSecteurAuditID: number;
 }

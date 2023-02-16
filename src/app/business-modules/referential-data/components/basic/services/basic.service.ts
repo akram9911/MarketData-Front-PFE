@@ -583,4 +583,82 @@ export class SocieteGestionService extends BasicService {
   }
 }
 
+@Injectable({
+  providedIn: "root",
+})
+export class SecuritySectorService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_security_sector_prefix;
+  }
+}
+@Injectable({
+  providedIn: "root",
+})
+export class RateNatureService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_rate_natures_prefix;
+  }
+}
+@Injectable({
+  providedIn: "root",
+})
+export class DateRollingConventionService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_daterollingconventions_prefix;
+  }
+}
 
+@Injectable({
+  providedIn: "root",
+})
+export class SecteurGestionService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_secteur_gestion_prefix;
+  }
+}
+@Injectable({
+  providedIn: "root",
+})
+export class QuotationNatureService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_quotation_nature_prefix;
+  }
+}
+@Injectable({
+  providedIn: "root",
+})
+export class RiskSecteurService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_risk_secteur_prefix;
+  }
+}

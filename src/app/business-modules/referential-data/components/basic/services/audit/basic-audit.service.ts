@@ -317,3 +317,45 @@ export class SocieteGestionAuditService extends BasicAuditService<SocieteGestion
     this.class_endpoint = Routes.api_societe_gestion_prefix;
   }
 }
+
+
+export class SecuritySectorAuditService extends BasicAuditService<SocieteGestionAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_security_sector_prefix;
+  }
+}
+
+
+export class RateNatureAuditService extends BasicAuditService<SocieteGestionAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_rate_natures_prefix;
+  }
+}
+
+export class DateRollingConventionAuditService extends BasicAuditService<SocieteGestionAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_daterollingconventions_prefix;
+  }
+}
+
+export class SecteurGestionAuditService extends BasicAuditService<SocieteGestionAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_secteur_gestion_prefix;
+  }
+}
+export class QuotationNatureAuditService extends BasicAuditService<SocieteGestionAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_quotation_nature_prefix;
+  }
+}
+export class RiskSecteurAuditService extends BasicAuditService<SocieteGestionAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_risk_secteur_prefix;
+  }
+}
