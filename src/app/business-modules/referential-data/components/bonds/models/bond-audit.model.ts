@@ -86,4 +86,40 @@ export class BondAudit implements IModelAudit {
   IsSubordonne: boolean;
   IsDelisted: boolean;
   IsIndex: boolean;
+
+  InterestTypeID: number;
+  LegalStatusID: number;
+  MarketTypeID: number;
+  MaturityCodeID: number;
+  PriceQuotationModeID: number;
+  QuotationTypeID: number;
+  RateTypeID: number;
+  ReferenceRateTypeID: number;
+  CouponRateRoundingMethodID: number;
+  CapitalizationRoundingMethodID: number;
+  YieldRoundingMethodID: number;
+  PriceRoundingMethodID: number;
+  AmortizationRoundingMethodID: number;
+  RiskCategoryID: number;
+  YieldFormulaID: number;
+  QuantityTypeID: number;
+
+  ValidationStatusID: number;
+  SocieteGestionID: number;
+  SecuritySectorID: number;
+  RateNatureID: number;
+  DateRollingConventionID: number;
+  SecteurGestionID: number;
+  QuotationNatureID: number;
+  RiskSecteurID: number;
+
+  CusipCode: string;
+  Ticker: string;
+  Tick: number;
+  CouponPaymentBusB: boolean;
+  CouponPrepaidB: boolean;
+  StartDate: Date;
+  SettleDays: number;
+  Underlying: string;
+  PrivatePlacement: boolean;
 }

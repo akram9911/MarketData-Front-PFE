@@ -352,6 +352,7 @@
       </table>
     </mat-tab>
     <mat-tab label="Other">
+      <div class="hr-sect"><b> New Fields V1 </b></div>
       <table class="table table-hover">
         <tr>
           <td><b>Depositaire</b></td>
@@ -591,6 +592,125 @@
             <mat-icon *ngIf="selectedBond?.IsIndex">done</mat-icon>
             <mat-icon *ngIf="!selectedBond?.IsIndex">clear</mat-icon>
           </td>
+        </tr>
+      </table>
+
+      <div class="hr-sect"><b> New Fields V2 </b></div>
+      <table class="table table-hover">
+        <tr>
+          <td><b>Validation Status</b></td>
+          <td>
+            <basic-model-chip
+              [element]="selectedBond?.ValidationStatus"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Societe Gestion</b></td>
+          <td>
+            <basic-model-chip
+              [element]="selectedBond?.SocieteGestion"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Security Sector</b></td>
+          <td>
+            <basic-model-chip
+              [element]="selectedBond?.SecuritySector"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Rate Nature</b></td>
+          <td>
+            <basic-model-chip
+              [element]="selectedBond?.RateNature"
+            ></basic-model-chip>
+          </td>
+        </tr>
+
+        <tr>
+          <td><b>DateRolling Convention</b></td>
+          <td>
+            <basic-model-chip
+              [element]="selectedBond?.DateRollingConvention"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Secteur Gestion</b></td>
+          <td>
+            <basic-model-chip
+              [element]="selectedBond?.SecteurGestion"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Quotation Nature</b></td>
+          <td>
+            <basic-model-chip
+              [element]="selectedBond?.QuotationNature"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Risk Secteur</b></td>
+          <td>
+            <basic-model-chip
+              [element]="selectedBond?.RiskSecteur"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Cusip Code</b></td>
+          <td>{{ selectedBond?.CusipCode }}</td>
+        </tr>
+        <tr>
+          <td><b>Ticker</b></td>
+          <td>{{ selectedBond?.Ticker }}</td>
+        </tr>
+        <tr>
+          <td><b>Underlying</b></td>
+          <td>{{ selectedBond?.Underlying }}</td>
+        </tr>
+        <tr>
+          <td><b>Tick</b></td>
+          <td>
+            {{ selectedBond?.Tick | number : ".8" : "fr-FR" }}
+          </td>
+        </tr>
+        <tr>
+          <td><b>SettleDays</b></td>
+          <td>
+            {{ selectedBond?.SettleDays | number : ".8" : "fr-FR" }}
+          </td>
+        </tr>
+
+        <tr>
+          <td><b>CouponPaymentBusB</b></td>
+          <td>
+            <mat-icon *ngIf="selectedBond?.CouponPaymentBusB">done</mat-icon>
+            <mat-icon *ngIf="!selectedBond?.CouponPaymentBusB">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>CouponPrepaidB</b></td>
+          <td>
+            <mat-icon *ngIf="selectedBond?.CouponPrepaidB">done</mat-icon>
+            <mat-icon *ngIf="!selectedBond?.CouponPrepaidB">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>PrivatePlacement</b></td>
+          <td>
+            <mat-icon *ngIf="selectedBond?.PrivatePlacement">done</mat-icon>
+            <mat-icon *ngIf="!selectedBond?.PrivatePlacement">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>StartDate</b></td>
+          <td>{{ selectedBond?.StartDate | date : "dd/MM/yyyy" }}</td>
         </tr>
       </table>
     </mat-tab>

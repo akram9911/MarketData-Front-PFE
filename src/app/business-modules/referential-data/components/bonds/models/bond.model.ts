@@ -34,6 +34,14 @@ import {
   RiskCategory,
   RoundingMethod,
   YieldFormula,
+  DateRollingConvention,
+  QuotationNature,
+  RateNature,
+  RiskSecteur,
+  SecteurGestion,
+  SecuritySector,
+  SocieteGestion,
+  ValidationStatus,
 } from "../../common/models/common-models.model";
 import {
   ReferenceDate,
@@ -182,4 +190,30 @@ export class Bond implements IModel {
   QuantityTypeID: number;
   QuantityType: QuantityType;
 
+  ValidationStatusID: number;
+  ValidationStatus: ValidationStatus;
+  SocieteGestionID: number;
+  SocieteGestion: SocieteGestion;
+  SecuritySectorID: number;
+  SecuritySector: SecuritySector;
+  RateNatureID: number;
+  RateNature: RateNature;
+  DateRollingConventionID: number;
+  DateRollingConvention: DateRollingConvention;
+  SecteurGestionID: number;
+  SecteurGestion: SecteurGestion;
+  QuotationNatureID: number;
+  QuotationNature: QuotationNature;
+  RiskSecteurID: number;
+  RiskSecteur: RiskSecteur;
+
+  CusipCode: string;
+  Ticker: string;
+  Tick: number;
+  CouponPaymentBusB: boolean;
+  CouponPrepaidB: boolean;
+  StartDate: Date;
+  SettleDays: number;
+  Underlying: string;
+  PrivatePlacement: boolean;
 }
