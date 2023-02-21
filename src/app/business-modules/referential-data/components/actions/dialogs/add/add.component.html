@@ -632,30 +632,6 @@
           <div class="row">
             <div class="col">
               <mat-form-field color="primary" appearance="outline">
-                <mat-label>Price quotation mode</mat-label>
-                <mat-select formControlName="PriceQuotationModeID">
-                  <mat-option
-                    *ngFor="let m of priceQuotationModes"
-                    [value]="m.ID"
-                  >
-                    {{ m.ShortName }}
-                  </mat-option>
-                </mat-select>
-                <mat-error
-                  *ngIf="
-                    _otherGroup.controls['PriceQuotationModeID'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.PriceQuotationModeID">
-                    - {{ err }}
-                  </div>
-                </mat-error>
-              </mat-form-field>
-            </div>
-            <div class="col">
-              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Quantity type</mat-label>
                 <mat-select formControlName="QuantityTypeID">
                   <mat-option *ngFor="let m of quantityTypes" [value]="m.ID">
@@ -1000,7 +976,9 @@
           </ul>
         </div>
         <mat-action-row>
-          <button mat-raised-button matStepperPrevious color="warn">Cancel</button>
+          <button mat-raised-button matStepperPrevious color="warn">
+            Cancel
+          </button>
           <button
             mat-raised-button
             color="primary"

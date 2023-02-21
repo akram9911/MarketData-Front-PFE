@@ -26,17 +26,10 @@ import {
   QuotationModeAuditService,
   AssetClassAuditService,
   StockExchangeAuditService,
-  DepositaireAuditService,
-  InterestTypeAuditService,
-  LegalStatusAuditService,
-  MarketTypeAuditService,
-  MaturityCodeAuditService,
-  PriceQuotationModeAuditService,
-  QuantityTypeAuditService,
+  DepositaireAuditService, MarketTypeAuditService,
+  MaturityCodeAuditService, QuantityTypeAuditService,
   QuotationTypeAuditService,
-  RateTypeAuditService,
-  ReferenceRateTypeAuditService,
-  RiskCategoryAuditService,
+  RateTypeAuditService, RiskCategoryAuditService,
   RoundingMethodAuditService,
   SocieteGestionAuditService,
   ValidationStatusAuditService,
@@ -46,7 +39,7 @@ import {
   RiskSecteurAuditService,
   SecteurGestionAuditService,
   SecuritySectorAuditService,
-  RateNatureAuditService,
+  RateNatureAuditService
 } from "./basic-audit.service";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
@@ -110,22 +103,14 @@ export class BasicAuditServiceFactory {
         return new StockExchangeAuditService(this.http, this.env);
       case BasicTypes.Depositaire:
         return new DepositaireAuditService(this.http, this.env);
-      case BasicTypes.InterestType:
-        return new InterestTypeAuditService(this.http, this.env);
-      case BasicTypes.LegalStatus:
-        return new LegalStatusAuditService(this.http, this.env);
       case BasicTypes.MarketType:
         return new MarketTypeAuditService(this.http, this.env);
       case BasicTypes.MaturityCode:
         return new MaturityCodeAuditService(this.http, this.env);
-      case BasicTypes.PriceQuotationMode:
-        return new PriceQuotationModeAuditService(this.http, this.env);
       case BasicTypes.QuotationType:
         return new QuotationTypeAuditService(this.http, this.env);
       case BasicTypes.RateType:
         return new RateTypeAuditService(this.http, this.env);
-      case BasicTypes.ReferenceRateType:
-        return new ReferenceRateTypeAuditService(this.http, this.env);
       case BasicTypes.RoundingMethod:
         return new RoundingMethodAuditService(this.http, this.env);
       case BasicTypes.RiskCategory:
@@ -207,22 +192,14 @@ export class BasicAuditServiceFactory {
       //New Fields
       case BasicTypes.Depositaire:
         return "DepositaireAuditID";
-      case BasicTypes.InterestType:
-        return "InterestTypeAuditID";
-      case BasicTypes.LegalStatus:
-        return "LegalStatusAuditID";
       case BasicTypes.MarketType:
         return "MarketTypeAuditID";
       case BasicTypes.MaturityCode:
         return "MaturityCodeAuditID";
-      case BasicTypes.PriceQuotationMode:
-        return "PriceQuotationModeAuditID";
       case BasicTypes.QuotationType:
         return "QuotationTypeAuditID";
       case BasicTypes.RateType:
         return "RateTypeAuditID";
-      case BasicTypes.ReferenceRateType:
-        return "ReferenceRateTypeAuditID";
       case BasicTypes.RoundingMethod:
         return "RoundingMethodAuditID";
       case BasicTypes.RiskCategory:

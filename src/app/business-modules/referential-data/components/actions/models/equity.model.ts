@@ -10,7 +10,6 @@ import {
   Form,
   StockExchange,
   Frequency,
-  PriceQuotationMode,
   QuantityType,
   Country,
   MaturityCode,
@@ -74,8 +73,6 @@ export class Equity implements IModel {
   DecimalCount: number;
   CusipCode: string;
   LongName: string;
-  PriceQuotationModeID: number;
-  PriceQuotationMode: PriceQuotationMode;
   QuantityTypeID: number;
   QuantityType: QuantityType;
   CountryID: number;

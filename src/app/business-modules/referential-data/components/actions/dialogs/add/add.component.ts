@@ -15,7 +15,6 @@ import {
   QuotationMode,
   AssetClass,
   CentralizingAgent,
-  PriceQuotationMode,
   QuantityType,
   Country,
   MaturityCode,
@@ -72,7 +71,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
   quotationModes: QuotationMode[] = [];
 
   //new fields lists
-  priceQuotationModes: PriceQuotationMode[] = [];
   quantityTypes: QuantityType[] = [];
   countries: Country[] = [];
   maturityCodes: MaturityCode[] = [];
@@ -164,7 +162,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       DecimalCount: [, [ServerValidation]],
       CusipCode: ["", [ServerValidation, Validators.required]],
       LongName: ["", [ServerValidation]],
-      PriceQuotationModeID: [null, [ServerValidation, Validators.required]],
       QuantityTypeID: [null, [ServerValidation, Validators.required]],
       CountryID: [null, [ServerValidation, Validators.required]],
       MaturityCodeID: [null, [ServerValidation]],
@@ -303,12 +300,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.quotationModes = res;
       });
-    this._basicTypeGetterService
-      .getAll(BasicTypes.PriceQuotationMode)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.priceQuotationModes = res;
-      });
+
     this._basicTypeGetterService
       .getAll(BasicTypes.QuantityType)
       .pipe(takeUntil(this._destroyed$))
@@ -407,7 +399,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       DecimalCount: this._addForm.value.other.DecimalCount,
       CusipCode: this._addForm.value.other.CusipCode,
       LongName: this._addForm.value.other.LongName,
-      PriceQuotationModeID: this._addForm.value.other.PriceQuotationModeID,
       QuantityTypeID: this._addForm.value.other.QuantityTypeID,
       CountryID: this._addForm.value.other.CountryID,
       MaturityCodeID: this._addForm.value.other.MaturityCodeID,
@@ -480,7 +471,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "DecimalCount",
           "CusipCode",
           "LongName",
-          "PriceQuotationModeID",
           "QuantityTypeID",
           "CountryID",
           "MaturityCodeID",

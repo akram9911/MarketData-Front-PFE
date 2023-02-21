@@ -45,14 +45,10 @@ export const api_quotation_modes_prefix = "/QuotationModes/";
 export const api_stock_exchange_prefix = "/StockExchanges/";
 //new Fields implementation
 export const api_depositaires_prefix = "/Depositaires/";
-export const api_interesttype_prefix = "/InterestTypes/";
-export const api_legalstatus_prefix = "/LegalStatus/";
 export const api_markettype_prefix = "/MarketTypes/";
 export const api_maturitycode_prefix = "/MaturityCodes/";
-export const api_pricequotationmode_prefix = "/PriceQuotationModes/";
 export const api_quotationtype_prefix = "/QuotationTypes/";
 export const api_ratetype_prefix = "/RateTypes/";
-export const api_referenceratetype_prefix = "/ReferenceRateTypes/";
 export const api_roundingmethod_prefix = "/RoundingMethods/";
 export const api_riskcategory_prefix = "/RiskCategories/";
 export const api_yieldformula_prefix = "/YieldFormulas/";

@@ -388,35 +388,6 @@ export class DepositaireService extends BasicService {
   }
 }
 
-
-@Injectable({
-  providedIn: "root",
-})
-export class InterestTypeService extends BasicService {
-  constructor(
-    protected env: EnvService,
-    protected http: HttpClient,
-    protected datePipe: DatePipe
-  ) {
-    super(env, http, datePipe);
-    this.class_endpoint = Routes.api_interesttype_prefix;
-  }
-}
-
-@Injectable({
-  providedIn: "root",
-})
-export class LegalStatusService extends BasicService {
-  constructor(
-    protected env: EnvService,
-    protected http: HttpClient,
-    protected datePipe: DatePipe
-  ) {
-    super(env, http, datePipe);
-    this.class_endpoint = Routes.api_legalstatus_prefix;
-  }
-}
-
 @Injectable({
   providedIn: "root",
 })
@@ -445,19 +416,7 @@ export class MaturityCodeService extends BasicService {
   }
 }
 
-@Injectable({
-  providedIn: "root",
-})
-export class PriceQuotationModeService extends BasicService {
-  constructor(
-    protected env: EnvService,
-    protected http: HttpClient,
-    protected datePipe: DatePipe
-  ) {
-    super(env, http, datePipe);
-    this.class_endpoint = Routes.api_pricequotationmode_prefix;
-  }
-}
+
 
 @Injectable({
   providedIn: "root",
@@ -484,20 +443,6 @@ export class RateTypeService extends BasicService {
   ) {
     super(env, http, datePipe);
     this.class_endpoint = Routes.api_ratetype_prefix;
-  }
-}
-
-@Injectable({
-  providedIn: "root",
-})
-export class ReferenceRateTypeService extends BasicService {
-  constructor(
-    protected env: EnvService,
-    protected http: HttpClient,
-    protected datePipe: DatePipe
-  ) {
-    super(env, http, datePipe);
-    this.class_endpoint = Routes.api_referenceratetype_prefix;
   }
 }
 

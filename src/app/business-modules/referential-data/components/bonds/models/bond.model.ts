@@ -22,15 +22,11 @@ import {
   TypeOfPaymentLagDays,
   TypeOfExDvdDays,
   Depositaire,
-  InterestType,
-  LegalStatus,
   MarketType,
   MaturityCode,
-  PriceQuotationMode,
   QuantityType,
   QuotationType,
   RateType,
-  ReferenceRateType,
   RiskCategory,
   RoundingMethod,
   YieldFormula,
@@ -157,22 +153,14 @@ export class Bond implements IModel {
   IsDelisted: boolean;
   IsIndex: boolean;
 
-  InterestTypeID: number;
-  InterestType: InterestType;
-  LegalStatusID: number;
-  LegalStatus: LegalStatus;
   MarketTypeID: number;
   MarketType: MarketType;
   MaturityCodeID: number;
   MaturityCode: MaturityCode;
-  PriceQuotationModeID: number;
-  PriceQuotationMode: PriceQuotationMode;
   QuotationTypeID: number;
   QuotationType: QuotationType;
   RateTypeID: number;
   RateType: RateType;
-  ReferenceRateTypeID: number;
-  ReferenceRateType: ReferenceRateType;
   CouponRateRoundingMethodID: number;
   CouponRateRoundingMethod: RoundingMethod;
   CapitalizationRoundingMethodID: number;
@@ -190,10 +178,6 @@ export class Bond implements IModel {
   QuantityTypeID: number;
   QuantityType: QuantityType;
 
-  ValidationStatusID: number;
-  ValidationStatus: ValidationStatus;
-  SocieteGestionID: number;
-  SocieteGestion: SocieteGestion;
   SecuritySectorID: number;
   SecuritySector: SecuritySector;
   RateNatureID: number;
