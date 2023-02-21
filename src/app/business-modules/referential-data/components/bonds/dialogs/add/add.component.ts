@@ -11,33 +11,18 @@ import {
   Seniority,
   Guarantor,
   CentralizingAgent,
-  Country,
-  CouponFrequency,
-  AmortizationMode,
-  AmortizationFrequency,
-  Calendar,
+  Country, AmortizationMode, Calendar,
   DateRolling,
-  DayCount,
-  MaturityDateRolling,
-  TypeOfExDvdDays,
-  TypeOfPaymentLagDays,
-  Frequency,
+  DayCount, Frequency,
   DayType,
   OptionStyle,
   Settlement,
   Indexation,
   Mode,
-  Depositaire,
-  InterestType,
-  LegalStatus,
-  MarketType,
-  MaturityCode,
-  PriceQuotationMode,
-  QuantityType,
+  Depositaire, MarketType,
+  MaturityCode, QuantityType,
   QuotationType,
-  RateType,
-  ReferenceRateType,
-  RiskCategory,
+  RateType, RiskCategory,
   RoundingMethod,
   YieldFormula,
   SecuritySector,
@@ -45,14 +30,13 @@ import {
   QuotationNature,
   RateNature,
   RiskSecteur,
-  SecteurGestion,
+  SecteurGestion
 } from "../../../common/models/common-models.model";
 import {
-  ReferenceDate,
   ReferenceDateMap,
   IrregularCouponMap,
   CouponMethodMap,
-  OptionTypes,
+  OptionTypes
 } from "../../../common/enums/common-eums.enum";
 import {
   FormGroup,
@@ -69,12 +53,8 @@ import {
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 import { BondDto, BondDtoDefaultValues } from "../../models/bond-dto.model";
 import { CashflowService } from "../../services/cashflow.service";
-import { merge, forkJoin, Observable, of } from "rxjs";
-import {
-  map,
-  startWith,
-  takeUntil,
-} from "rxjs/operators";
+import { forkJoin, Observable, of } from "rxjs";
+import { map, startWith, takeUntil } from "rxjs/operators";
 import {
   BondCashFlows,
   BondCashFlowsDto,
@@ -235,15 +215,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
         { value: "", disabled: true },
         [Validators.required, ServerValidation],
       ],
-      SeniorityID: ["", [Validators.required, ServerValidation]],
+      SeniorityID: ["", [ServerValidation]],
       Guaranty: [false, [ServerValidation]],
-      GuarantorID: [
-        { value: "", disabled: true },
-        [Validators.required, ServerValidation],
-      ],
-      Collateral: [false, [ServerValidation]],//removed disabled rule , check edit dialog init form comment
+      GuarantorID: [{ value: "", disabled: true }, [ServerValidation]],
+      Collateral: [false, [ServerValidation]], //removed disabled rule , check edit dialog init form comment
       IsCollateralized: [false, [ServerValidation]],
-      CentralizingAgentID: ["", [Validators.required, ServerValidation]],
+      CentralizingAgentID: ["", [ServerValidation]],
       IsDematerialized: [false, [Validators.required, ServerValidation]],
     });
     this._emissionGroup = this._fb.group({
@@ -253,7 +230,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       FaceValue: [100000, [Validators.required, ServerValidation]],
       IssuedAmmount: [0, [Validators.required, ServerValidation]],
       IssuedQuantity: [0, [Validators.required, ServerValidation]],
-      IssuePrice: [0, [Validators.required, ServerValidation]],
+      IssuePrice: [0, [ServerValidation]],
       CountryID: ["", [Validators.required, ServerValidation]],
     });
     this._couponGroup = this._fb.group({
@@ -261,39 +238,39 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CouponRate: [0, [Validators.required, ServerValidation]],
       IsFloating: [false, [ServerValidation]],
       IndexationRateID: ["", [ServerValidation]],
-      SpreadAtIssueDate: [0, [Validators.required, ServerValidation]],
+      SpreadAtIssueDate: [0, [ServerValidation]],
       InterestAdjustment: [false, [ServerValidation]],
       ReferenceDate: [
         BondDtoDefaultValues.get("ReferenceDate"),
-        [Validators.required, ServerValidation],
+        [ServerValidation],
       ],
       IrregularCoupon: [
         BondDtoDefaultValues.get("IrregularCoupon"),
-        [Validators.required, ServerValidation],
+        [ServerValidation],
       ],
       InterestStartDate: ["", [ServerValidation]],
       CouponMethod: [
         BondDtoDefaultValues.get("CouponMethod"),
-        [Validators.required, ServerValidation],
+        [ServerValidation],
       ],
       AmortizationModeID: ["", [Validators.required, ServerValidation]],
       AmortizationFrequencyID: ["", [Validators.required, ServerValidation]],
       FirstRedemptionDate: ["", [ServerValidation]],
     });
     this._conventionsGroup = this._fb.group({
-      CalendarID: ["", [Validators.required, ServerValidation]],
-      MaturityDateRollingID: ["", [Validators.required, ServerValidation]],
+      CalendarID: ["", [ServerValidation]],
+      MaturityDateRollingID: ["", [ServerValidation]],
       DayCountID: ["", [Validators.required, ServerValidation]],
       DateRollingID: ["", [Validators.required, ServerValidation]],
       AccruedDayCountID: ["", [Validators.required, ServerValidation]],
-      CouponRounding: [9, [Validators.required, ServerValidation]],
-      AccruedRounding: [9, [Validators.required, ServerValidation]],
-      AmortizationRounding: [9, [Validators.required, ServerValidation]],
-      PriceRounding: [9, [Validators.required, ServerValidation]],
+      CouponRounding: [9, [ServerValidation]],
+      AccruedRounding: [9, [ServerValidation]],
+      AmortizationRounding: [9, [ServerValidation]],
+      PriceRounding: [9, [ServerValidation]],
       HasExDividend: [false, [ServerValidation]],
-      NumberExDvdDays: [0, [Validators.required, ServerValidation]],
+      NumberExDvdDays: [0, [ServerValidation]],
       TypeOfExDvdDaysID: ["", [ServerValidation]],
-      PaymentLag: [0, [Validators.required, ServerValidation]],
+      PaymentLag: [0, [ServerValidation]],
       TypeOfPaymentLagDaysID: ["", [ServerValidation]],
     });
     this._extrasGroup = this._fb.group({
@@ -302,11 +279,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
       FaceValueDate: [, [ServerValidation, Validators.required]],
       DelistingDate: [, [ServerValidation]],
       CurrentFaceValue: [, [ServerValidation, Validators.required]],
-      IssueYield: [, [ServerValidation, Validators.required]],
+      IssueYield: [, [ServerValidation]],
       CapitalizationRouding: [, [ServerValidation]],
       YieldRounding: [, [ServerValidation]],
       NominalDecimalCount: [, [ServerValidation]],
-      RedemptionPrice: [, [ServerValidation, Validators.required]],
+      RedemptionPrice: [, [ServerValidation]],
       RiskPremium: [, [ServerValidation]],
       LongName: [, [ServerValidation]],
       LastCouponDate: [, [ServerValidation]],
@@ -316,14 +293,14 @@ export class AddComponent extends TerminateComponent implements OnInit {
       IsIndex: [false, [ServerValidation, Validators.required]],
       MarketTypeID: [null, [ServerValidation]],
       MaturityCodeID: [null, [ServerValidation]],
-      QuotationTypeID: [null, [ServerValidation, Validators.required]],
+      QuotationTypeID: [null, [ServerValidation]],
       RateTypeID: [null, [ServerValidation, Validators.required]],
       CouponRateRoundingMethodID: [null, [ServerValidation]],
       CapitalizationRoundingMethodID: [null, [ServerValidation]],
       YieldRoundingMethodID: [null, [ServerValidation]],
       PriceRoundingMethodID: [null, [ServerValidation]],
       AmortizationRoundingMethodID: [null, [ServerValidation]],
-      RiskCategoryID: [null, [ServerValidation, Validators.required]],
+      RiskCategoryID: [null, [ServerValidation]],
       YieldFormulaID: [null, [ServerValidation]],
       QuantityTypeID: [null, [ServerValidation, Validators.required]],
       //new fields v2
@@ -403,8 +380,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
           this._addForm.get("conventions.TypeOfExDvdDaysID").disable();
         }
       });
-      //check comment in edit dialog init form
-  /*   this._addForm
+    //check comment in edit dialog init form
+    /*   this._addForm
       .get("general.IsCollateralized")
       .valueChanges.subscribe((v) => {
         if (v) {
@@ -679,7 +656,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.depositaires = res));
 
-
     this._basicTypeGetterService
       .getAll(BasicTypes.MarketType)
       .pipe(takeUntil(this._destroyed$))
@@ -714,7 +690,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.quantityTypes = res));
 
-      this._basicTypeGetterService
+    this._basicTypeGetterService
       .getAll(BasicTypes.SecuritySector)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.securitySectors = res));
@@ -1080,7 +1056,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CouponMethod: addFormRawValue.coupon.CouponMethod,
       AmortizationModeID: addFormRawValue.coupon.AmortizationModeID,
       AmortizationFrequencyID: addFormRawValue.coupon.AmortizationFrequencyID,
-      FirstRedemptionDate: SHORTDATE( addFormRawValue.coupon.FirstRedemptionDate ),
+      FirstRedemptionDate: SHORTDATE(
+        addFormRawValue.coupon.FirstRedemptionDate
+      ),
       CalendarID: addFormRawValue.conventions.CalendarID,
       MaturityDateRollingID: addFormRawValue.conventions.MaturityDateRollingID,
       DayCountID: addFormRawValue.conventions.DayCountID,
@@ -1094,7 +1072,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
       NumberExDvdDays: addFormRawValue.conventions.NumberExDvdDays,
       TypeOfExDvdDaysID: addFormRawValue.conventions.TypeOfExDvdDaysID,
       PaymentLag: addFormRawValue.conventions.PaymentLag,
-      TypeOfPaymentLagDaysID: addFormRawValue.conventions.TypeOfPaymentLagDaysID,
+      TypeOfPaymentLagDaysID:
+        addFormRawValue.conventions.TypeOfPaymentLagDaysID,
       IsCallable: this._optionaliteGroup.value.IsCallable,
       IsPuttable: this._optionaliteGroup.value.IsPuttable,
       IsConvertible: this._convertibiliteGroup.value.IsConvertible,
@@ -1121,11 +1100,14 @@ export class AddComponent extends TerminateComponent implements OnInit {
       MaturityCodeID: this._extrasGroup.value.MaturityCodeID,
       QuotationTypeID: this._extrasGroup.value.QuotationTypeID,
       RateTypeID: this._extrasGroup.value.RateTypeID,
-      CouponRateRoundingMethodID: this._extrasGroup.value.CouponRateRoundingMethodID,
-      CapitalizationRoundingMethodID: this._extrasGroup.value.CapitalizationRoundingMethodID,
+      CouponRateRoundingMethodID:
+        this._extrasGroup.value.CouponRateRoundingMethodID,
+      CapitalizationRoundingMethodID:
+        this._extrasGroup.value.CapitalizationRoundingMethodID,
       YieldRoundingMethodID: this._extrasGroup.value.YieldRoundingMethodID,
       PriceRoundingMethodID: this._extrasGroup.value.PriceRoundingMethodID,
-      AmortizationRoundingMethodID: this._extrasGroup.value.AmortizationRoundingMethodID,
+      AmortizationRoundingMethodID:
+        this._extrasGroup.value.AmortizationRoundingMethodID,
       RiskCategoryID: this._extrasGroup.value.RiskCategoryID,
       YieldFormulaID: this._extrasGroup.value.YieldFormulaID,
       QuantityTypeID: this._extrasGroup.value.QuantityTypeID,
