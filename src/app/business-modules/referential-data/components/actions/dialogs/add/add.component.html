@@ -890,21 +890,7 @@
                 </mat-error>
               </mat-form-field>
             </div>
-            <div class="col">
-              <mat-form-field color="primary" appearance="outline">
-                <mat-label>Decimal count</mat-label>
-                <input matInput type="number" formControlName="DecimalCount" />
-                <mat-error
-                  *ngIf="
-                    _otherGroup.controls['DecimalCount'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.DecimalCount">- {{ err }}</div>
-                </mat-error>
-              </mat-form-field>
-            </div>
+
           </div>
 
           <div class="row">
