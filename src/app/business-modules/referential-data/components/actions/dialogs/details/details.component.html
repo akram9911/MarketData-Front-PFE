@@ -121,6 +121,8 @@
       </table>
     </mat-tab>
     <mat-tab label="Other">
+      <div class="hr-sect-row"><b> New Fields V1 </b></div>
+
       <table class="table table-hover">
         <tr>
           <td><b>Dividend frequency</b></td>
@@ -183,7 +185,7 @@
         </tr>
 
         <tr>
-          <td><b>QuantityTypeID</b></td>
+          <td><b>QuantityType</b></td>
           <td>
             <basic-model-chip
               [element]="detailedAction?.QuantityType"
@@ -191,7 +193,7 @@
           </td>
         </tr>
         <tr>
-          <td><b>CountryID</b></td>
+          <td><b>Country</b></td>
           <td>
             <basic-model-chip
               [element]="detailedAction?.Country"
@@ -199,7 +201,7 @@
           </td>
         </tr>
         <tr>
-          <td><b>MaturityCodeID</b></td>
+          <td><b>MaturityCode</b></td>
           <td>
             <basic-model-chip
               [element]="detailedAction?.MaturityCode"
@@ -207,7 +209,7 @@
           </td>
         </tr>
         <tr>
-          <td><b>ValidationStatusID</b></td>
+          <td><b>ValidationStatus</b></td>
           <td>
             <basic-model-chip
               [element]="detailedAction?.ValidationStatus"
@@ -215,7 +217,7 @@
           </td>
         </tr>
         <tr>
-          <td><b>MarketTypeID</b></td>
+          <td><b>MarketType</b></td>
           <td>
             <basic-model-chip
               [element]="detailedAction?.MarketType"
@@ -223,12 +225,113 @@
           </td>
         </tr>
         <tr>
-          <td><b>SocieteGestionID</b></td>
+          <td><b>SocieteGestion</b></td>
           <td>
             <basic-model-chip
               [element]="detailedAction?.SocieteGestion"
             ></basic-model-chip>
           </td>
+        </tr>
+        <tr>
+          <td><b>AssetSubClass</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedAction?.AssetSubClass"
+            ></basic-model-chip>
+          </td>
+        </tr>
+      </table>
+
+      <div class="hr-sect-row"><b> New Fields V2 </b></div>
+
+      <table class="table table-hover">
+        <tr>
+          <td><b>SecuritySector</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedAction?.SecuritySector"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>SecteurGestion</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedAction?.SecteurGestion"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>RiskSector</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedAction?.RiskSector"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>QuotationNature</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedAction?.QuotationNature"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>LocalCode</b></td>
+          <td>{{ detailedAction?.LocalCode }}</td>
+        </tr>
+        <tr>
+          <td><b>IsSubordonne</b></td>
+          <td>
+            <mat-icon *ngIf="detailedAction.IsSubordonne">done</mat-icon>
+            <mat-icon *ngIf="!detailedAction.IsSubordonne">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Tick</b></td>
+          <td>{{ detailedAction?.Tick | number : ".8" : "fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>IssueAmount</b></td>
+          <td>{{ detailedAction?.IssueAmount | number : ".8" : "fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>SettleDays</b></td>
+          <td>{{ detailedAction?.SettleDays | number : ".8" : "fr-FR" }}</td>
+        </tr>
+        <tr>
+          <td><b>FacteurFlottant</b></td>
+          <td>
+            {{ detailedAction?.FacteurFlottant | number : ".8" : "fr-FR" }}
+          </td>
+        </tr>
+        <tr>
+          <td><b>NombreTitreEmis</b></td>
+          <td>
+            {{ detailedAction?.NombreTitreEmis | number : ".8" : "fr-FR" }}
+          </td>
+        </tr>
+        <tr>
+          <td><b>CapitalisationGlobale</b></td>
+          <td>
+            {{
+              detailedAction?.CapitalisationGlobale | number : ".8" : "fr-FR"
+            }}
+          </td>
+        </tr>
+        <tr>
+          <td><b>CapitalisationCirculation</b></td>
+          <td>
+            {{
+              detailedAction?.CapitalisationCirculation
+                | number : ".8" : "fr-FR"
+            }}
+          </td>
+        </tr>
+        <tr>
+          <td><b>Plafonnement</b></td>
+          <td>{{ detailedAction?.Plafonnement | number : ".8" : "fr-FR" }}</td>
         </tr>
       </table>
     </mat-tab>

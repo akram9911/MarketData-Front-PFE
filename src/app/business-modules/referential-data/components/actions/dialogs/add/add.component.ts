@@ -21,6 +21,11 @@ import {
   ValidationStatus,
   MarketType,
   SocieteGestion,
+  QuotationNature,
+  RiskSecteur,
+  SecteurGestion,
+  SecuritySector,
+  BondSubClass,
 } from "../../../common/models/common-models.model";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
@@ -77,6 +82,13 @@ export class AddComponent extends TerminateComponent implements OnInit {
   validationStatuses: ValidationStatus[] = [];
   marketTypes: MarketType[] = [];
   societesGestions: SocieteGestion[] = [];
+
+  //NF v2
+  securitySectors: SecuritySector[] = [];
+  secteurGestions: SecteurGestion[] = [];
+  riskSectors: RiskSecteur[] = [];
+  quotationNatures: QuotationNature[] = [];
+  assetSubClasses: BondSubClass[] = [];
 
   _addForm: FormGroup;
   _generalGroup: FormGroup;
@@ -168,6 +180,22 @@ export class AddComponent extends TerminateComponent implements OnInit {
       ValidationStatusID: [null, [ServerValidation, Validators.required]],
       MarketTypeID: [null, [ServerValidation]],
       SocieteGestionID: [null, [ServerValidation]],
+      AssetSubClassID: [null, [ServerValidation]],
+      //NF v2
+      Tick: [null, [ServerValidation]],
+      LocalCode: [null, [ServerValidation]],
+      SecuritySectorID: [null, [ServerValidation, Validators.required]],
+      SecteurGestionID: [null, [ServerValidation]],
+      RiskSectorID: [null, [ServerValidation]],
+      IsSubordonne: [null, [ServerValidation, Validators.required]],
+      QuotationNatureID: [null, [ServerValidation, Validators.required]],
+      IssueAmount: [null, [ServerValidation, Validators.required]],
+      SettleDays: [null, [ServerValidation]],
+      FacteurFlottant: [null, [ServerValidation]],
+      NombreTitreEmis: [null, [ServerValidation]],
+      CapitalisationGlobale: [null, [ServerValidation]],
+      CapitalisationCirculation: [null, [ServerValidation]],
+      Plafonnement: [null, [ServerValidation]],
     });
     this._addForm = this._fb.group({
       general: this._generalGroup,
@@ -337,6 +365,36 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.societesGestions = res;
       });
+      this._basicTypeGetterService
+      .getAll(BasicTypes.SecuritySector)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.securitySectors = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.SecteurGestion)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.secteurGestions = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.RiskSecteur)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.riskSectors = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.QuotationNature)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.quotationNatures = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.BondSubClass)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.assetSubClasses = res;
+      });
   }
 
   submit() {
@@ -405,6 +463,24 @@ export class AddComponent extends TerminateComponent implements OnInit {
       ValidationStatusID: this._addForm.value.other.ValidationStatusID,
       MarketTypeID: this._addForm.value.other.MarketTypeID,
       SocieteGestionID: this._addForm.value.other.SocieteGestionID,
+      AssetSubClassID: this._addForm.value.other.AssetSubClassID,
+
+      //NF v2
+      Tick: this._addForm.value.other.Tick,
+      LocalCode: this._addForm.value.other.LocalCode,
+      SecuritySectorID: this._addForm.value.other.SecuritySectorID,
+      SecteurGestionID: this._addForm.value.other.SecteurGestionID,
+      RiskSectorID: this._addForm.value.other.RiskSectorID,
+      IsSubordonne: this._addForm.value.other.IsSubordonne,
+      QuotationNatureID: this._addForm.value.other.QuotationNatureID,
+      IssueAmount: this._addForm.value.other.IssueAmount,
+      SettleDays: this._addForm.value.other.SettleDays,
+      FacteurFlottant: this._addForm.value.other.FacteurFlottant,
+      NombreTitreEmis: this._addForm.value.other.NombreTitreEmis,
+      CapitalisationGlobale: this._addForm.value.other.CapitalisationGlobale,
+      CapitalisationCirculation:
+        this._addForm.value.other.CapitalisationCirculation,
+      Plafonnement: this._addForm.value.other.Plafonnement,
     });
   }
 
@@ -477,6 +553,21 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "ValidationStatusID",
           "MarketTypeID",
           "SocieteGestionID",
+          "AssetSubClassID",
+          "Tick",
+          "LocalCode",
+          "SecuritySectorID",
+          "SecteurGestionID",
+          "RiskSectorID",
+          "IsSubordonne",
+          "QuotationNatureID",
+          "IssueAmount",
+          "SettleDays",
+          "FacteurFlottant",
+          "NombreTitreEmis",
+          "CapitalisationGlobale",
+          "CapitalisationCirculation",
+          "Plafonnement",
         ].includes(key)
       ) {
         this._otherGroup.controls[key].setErrors({

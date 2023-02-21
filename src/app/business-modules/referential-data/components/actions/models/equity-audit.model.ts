@@ -31,4 +31,38 @@ export class EquityAudit {
   DividendFrequencyID: number;
   FormID: number;
   IsDematerialized: boolean;
+
+   //New fields
+   IsPayDevidend: boolean;
+   IsTaxExemption: boolean;
+   MaturityDate: Date;
+   TradingSize: number;
+   IssuePrice: number;
+   IssueYield: number;
+   DecimalCount: number;
+   CusipCode: string;
+   LongName: string;
+   QuantityTypeID: number;
+   CountryID: number;
+   MaturityCodeID: number;
+   ValidationStatusID: number;
+   MarketTypeID: number;
+   SocieteGestionID: number;
+   AssetSubClassID: number;
+
+  //NF v2
+  Tick: number;
+  LocalCode: string;
+  SecuritySectorID: number;
+  SecteurGestionID: number;
+  RiskSectorID: number;
+  IsSubordonne: boolean;
+  QuotationNatureID: number;
+  IssueAmount: number;
+  SettleDays: number;
+  FacteurFlottant: number;
+  NombreTitreEmis: number;
+  CapitalisationGlobale: number;
+  CapitalisationCirculation: number;
+  Plafonnement: number;
 }

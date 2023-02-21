@@ -48,6 +48,23 @@ export class EquityDto {
   ValidationStatusID: number;
   MarketTypeID: number;
   SocieteGestionID: number;
+  AssetSubClassID: number;
+
+  //NF v2
+  Tick: number;
+  LocalCode: string;
+  SecuritySectorID: number;
+  SecteurGestionID: number;
+  RiskSectorID: number;
+  IsSubordonne: boolean;
+  QuotationNatureID: number;
+  IssueAmount: number;
+  SettleDays: number;
+  FacteurFlottant: number;
+  NombreTitreEmis: number;
+  CapitalisationGlobale: number;
+  CapitalisationCirculation: number;
+  Plafonnement: number;
 
   public constructor(init?: Partial<EquityDto>) {
     Object.assign(this, init);

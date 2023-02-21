@@ -16,6 +16,11 @@ import {
   MarketType,
   ValidationStatus,
   SocieteGestion,
+  QuotationNature,
+  SecteurGestion,
+  SecuritySector,
+  RiskSecteur,
+  BondSubClass,
 } from "../../common/models/common-models.model";
 import { IModel } from "src/app/core/models/model";
 import { EquityTermSheet } from "./equity-term-sheet.model";
@@ -85,4 +90,29 @@ export class Equity implements IModel {
   MarketType: MarketType;
   SocieteGestionID: number;
   SocieteGestion: SocieteGestion;
+
+  //NF v2
+
+  SecuritySectorID: number;
+  SecuritySector: SecuritySector;
+  SecteurGestionID: number;
+  SecteurGestion: SecteurGestion;
+  RiskSectorID: number;
+  RiskSector: RiskSecteur;
+  QuotationNatureID: number;
+  QuotationNature: QuotationNature;
+  AssetSubClassID: number;
+  AssetSubClass: BondSubClass;
+
+
+  LocalCode: string;
+  IsSubordonne: boolean;
+  Tick: number;
+  IssueAmount: number;
+  SettleDays: number;
+  FacteurFlottant: number;
+  NombreTitreEmis: number;
+  CapitalisationGlobale: number;
+  CapitalisationCirculation: number;
+  Plafonnement: number;
 }
