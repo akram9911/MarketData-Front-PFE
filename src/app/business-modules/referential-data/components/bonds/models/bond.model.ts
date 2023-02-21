@@ -78,7 +78,7 @@ export class Bond implements IModel {
   CreatedOn: Date;
   Isin: string;
   Name: string;
-  FpctActif?: any;
+  FpctActif?: boolean;
   CurrencyID: number;
   SectorID: number;
   BondSubClassID: number;
@@ -87,7 +87,7 @@ export class Bond implements IModel {
   Quotation: boolean;
   ExchangeID: number;
   Guaranty: boolean;
-  Collateral?: any;
+  Collateral?: boolean;
   IssuerID: number;
   CentralizingAgentID: number;
   GuarantorID: number;
@@ -209,11 +209,15 @@ export class Bond implements IModel {
 
   CusipCode: string;
   Ticker: string;
+  Underlying: string;
+
   Tick: number;
+  SettleDays: number;
+
   CouponPaymentBusB: boolean;
   CouponPrepaidB: boolean;
-  StartDate: Date;
-  SettleDays: number;
-  Underlying: string;
   PrivatePlacement: boolean;
+
+  StartDate: Date;
+
 }

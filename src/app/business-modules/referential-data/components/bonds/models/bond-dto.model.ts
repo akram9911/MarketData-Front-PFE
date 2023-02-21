@@ -114,6 +114,25 @@ export class BondDto implements IModel {
   YieldFormulaID: number = null;
   QuantityTypeID: number = null;
 
+  ValidationStatusID = null;
+  SocieteGestionID = null;
+  SecuritySectorID = null;
+  RateNatureID = null;
+  DateRollingConventionID = null;
+  SecteurGestionID = null;
+  QuotationNatureID = null;
+  RiskSecteurID = null;
+
+  CusipCode: string = "";
+  Ticker: string = "";
+  Tick: number = null;
+  CouponPaymentBusB: boolean;
+  CouponPrepaidB: boolean;
+  StartDate: string;
+  SettleDays: number = null;
+  Underlying: string = "";
+  PrivatePlacement: boolean;
+
   public constructor(init?: Partial<BondDto | Bond>) {
     Object.assign(this, init);
   }

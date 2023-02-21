@@ -26,7 +26,7 @@ export const api_day_counts_prefix = "/DayCounts/";
 export const api_day_types_prefix = "/DayTypes/";
 
 export const api_asset_classes_prefix = "/AssetClasses/";
-export const api_bond_classes_prefix = "/BondSubClasses/";
+export const api_bond_classes_prefix = "/AssetSubClasses/";
 export const api_forms_prefix = "/Forms/";
 export const api_equity_classes_prefix = "/EquityClasses/";
 export const api_equity_types_prefix = "/EquityTypes/";
@@ -58,7 +58,7 @@ export const api_riskcategory_prefix = "/RiskCategories/";
 export const api_yieldformula_prefix = "/YieldFormulas/";
 export const api_quantitytype_prefix = "/QuantityTypes/";
 export const api_validation_status_prefix = "/ValidationStatus/";
-export const api_societe_gestion_prefix = "/SocieteGestion/";
+export const api_societe_gestion_prefix = "/SocieteGestions/";
 
 export const api_security_sector_prefix = "/SecuritySectors/";
 export const api_rate_natures_prefix = "/RateNatures/";

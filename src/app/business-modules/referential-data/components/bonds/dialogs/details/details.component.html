@@ -100,7 +100,10 @@
         </tr>
         <tr>
           <td><b>Collateral</b></td>
-          <td>{{ selectedBond?.Collateral }}</td>
+          <td>
+            <mat-icon *ngIf="selectedBond?.Collateral">done</mat-icon>
+            <mat-icon *ngIf="!selectedBond?.Collateral">clear</mat-icon>
+          </td>
         </tr>
         <tr>
           <td><b>Centralizing agent</b></td>
@@ -352,7 +355,7 @@
       </table>
     </mat-tab>
     <mat-tab label="Other">
-      <div class="hr-sect"><b> New Fields V1 </b></div>
+      <div class="hr-sect-row"><b> New Fields V1 </b></div>
       <table class="table table-hover">
         <tr>
           <td><b>Depositaire</b></td>
@@ -395,14 +398,14 @@
             ></basic-model-chip>
           </td>
         </tr>
-        <tr>
+        <!--   <tr>
           <td><b>PriceQuotationMode</b></td>
           <td>
             <basic-model-chip
               [element]="selectedBond?.PriceQuotationMode"
             ></basic-model-chip>
           </td>
-        </tr>
+        </tr> -->
         <tr>
           <td><b>QuotationType</b></td>
           <td>
@@ -510,10 +513,11 @@
           <td><b>FaceValueDate</b></td>
           <td>{{ selectedBond?.FaceValueDate | date : "dd/MM/yyyy" }}</td>
         </tr>
-        <tr>
+
+        <!-- <tr>
           <td><b>SettlementDate</b></td>
           <td>{{ selectedBond?.SettlementDate | date : "dd/MM/yyyy" }}</td>
-        </tr>
+        </tr> -->
         <tr>
           <td><b>DelistingDate</b></td>
           <td>{{ selectedBond?.DelistingDate | date : "dd/MM/yyyy" }}</td>
@@ -595,24 +599,8 @@
         </tr>
       </table>
 
-      <div class="hr-sect"><b> New Fields V2 </b></div>
+      <div class="hr-sect-row"><b> New Fields V2 </b></div>
       <table class="table table-hover">
-        <tr>
-          <td><b>Validation Status</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.ValidationStatus"
-            ></basic-model-chip>
-          </td>
-        </tr>
-        <tr>
-          <td><b>Societe Gestion</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.SocieteGestion"
-            ></basic-model-chip>
-          </td>
-        </tr>
         <tr>
           <td><b>Security Sector</b></td>
           <td>
