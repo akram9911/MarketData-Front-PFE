@@ -65,7 +65,7 @@ export const api_rate_natures_prefix = "/RateNatures/";
 export const api_daterollingconventions_prefix = "/DateRollingConventions/";
 export const api_secteur_gestion_prefix = "/SecteurGestions/";
 export const api_quotation_nature_prefix = "/QuotationNatures/";
-export const api_risk_secteur_prefix = "/RiskSecteurs/";
+export const api_risk_secteur_prefix = "/RiskSectors/";
 
 // Actions - Equities
 export const api_equities_prefix = "/Equities/";

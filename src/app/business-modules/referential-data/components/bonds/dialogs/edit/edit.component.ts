@@ -178,14 +178,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
 
   //new fields implementation
   depositaires: Mode[] = [];
-  interestTypes: InterestType[] = [];
-  legalStatuses: LegalStatus[] = [];
   marketTypes: MarketType[] = [];
   maturityCodes: MaturityCode[] = [];
   //priceQuotationModes: PriceQuotationMode[] = [];
   quotationTypes: QuotationType[] = [];
   rateTypes: RateType[] = [];
-  referenceRateTypes: ReferenceRateType[] = [];
   roundingMethods: RoundingMethod[] = [];
   riskCategories: RiskCategory[] = [];
   yieldFormulas: YieldFormula[] = [];
@@ -268,7 +265,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
         { value: "", disabled: true },
         [Validators.required, ServerValidation],
       ],
-      Collateral: [{ value: "", disabled: true }, [ServerValidation]],
+      Collateral: [false, [ServerValidation]], // removed business rule to disable when IsCollateralized is checked, possible duplicate
       IsCollateralized: [false, [ServerValidation]],
       CentralizingAgentID: ["", [Validators.required, ServerValidation]],
       IsDematerialized: [false, [Validators.required, ServerValidation]],
@@ -326,7 +323,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     this._extrasGroup = this._fb.group({
       DepositaireID: [, [ServerValidation, Validators.required]],
       IsTaxExemption: [, [ServerValidation]],
-      IsDiscounted: [, [ServerValidation]],
+      //IsDiscounted: [, [ServerValidation]],
       FaceValueDate: [, [ServerValidation, Validators.required]],
       //SettlementDate: [, [ServerValidation]],
       DelistingDate: [, [ServerValidation]],
@@ -335,24 +332,24 @@ export class EditComponent extends TerminateComponent implements OnInit {
       CapitalizationRouding: [, [ServerValidation]],
       YieldRounding: [, [ServerValidation]],
       NominalDecimalCount: [, [ServerValidation]],
-      DecimalCount: [, [ServerValidation]],
+      //DecimalCount: [, [ServerValidation]],
       RedemptionPrice: [, [ServerValidation, Validators.required]],
       RiskPremium: [, [ServerValidation]],
       LongName: [, [ServerValidation]],
-      PairRedemption: [, [ServerValidation]],
+      //PairRedemption: [, [ServerValidation]],
       LastCouponDate: [, [ServerValidation]],
       DateReglement: [, [ServerValidation]],
       IsSubordonne: [, [ServerValidation, Validators.required]],
       IsDelisted: [, [ServerValidation, Validators.required]],
       IsIndex: [, [ServerValidation, Validators.required]],
-      InterestTypeID: [null, [ServerValidation, Validators.required]],
-      LegalStatusID: [null, [ServerValidation]],
+      //InterestTypeID: [null, [ServerValidation, Validators.required]],
+      //LegalStatusID: [null, [ServerValidation]],
       MarketTypeID: [null, [ServerValidation]],
       MaturityCodeID: [null, [ServerValidation]],
       //PriceQuotationModeID: [null, [ServerValidation, Validators.required]],
       QuotationTypeID: [null, [ServerValidation, Validators.required]],
       RateTypeID: [null, [ServerValidation, Validators.required]],
-      ReferenceRateTypeID: [null, [ServerValidation, Validators.required]],
+      //ReferenceRateTypeID: [null, [ServerValidation, Validators.required]],
       CouponRateRoundingMethodID: [null, [ServerValidation]],
       CapitalizationRoundingMethodID: [null, [ServerValidation]],
       YieldRoundingMethodID: [null, [ServerValidation]],
@@ -422,7 +419,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
         this._editForm.get("general.GuarantorID").disable();
       }
     });
-    this._editForm
+    //Check description in form init to why we commented this rule.
+    /*   this._editForm
       .get("general.IsCollateralized")
       .valueChanges.subscribe((v) => {
         if (v) {
@@ -430,7 +428,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
         } else {
           this._editForm.get("general.Collateral").disable();
         }
-      });
+      }); */
 
     this._editForm
       .get("coupon.AmortizationModeID")
@@ -558,7 +556,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
         this._extrasGroup.patchValue({
           DepositaireID: bond.DepositaireID,
           IsTaxExemption: bond.IsTaxExemption,
-          IsDiscounted: bond.IsDiscounted,
+          //IsDiscounted: bond.IsDiscounted,
           FaceValueDate: bond.FaceValueDate,
           //SettlementDate: bond.SettlementDate,
           DelistingDate: bond.DelistingDate,
@@ -567,24 +565,24 @@ export class EditComponent extends TerminateComponent implements OnInit {
           CapitalizationRouding: bond.CapitalizationRouding,
           YieldRounding: bond.YieldRounding,
           NominalDecimalCount: bond.NominalDecimalCount,
-          DecimalCount: bond.DecimalCount,
+          //DecimalCount: bond.DecimalCount,
           RedemptionPrice: bond.RedemptionPrice,
           RiskPremium: bond.RiskPremium,
           LongName: bond.LongName,
-          PairRedemption: bond.PairRedemption,
+          //PairRedemption: bond.PairRedemption,
           LastCouponDate: bond.LastCouponDate,
           DateReglement: bond.DateReglement,
           IsSubordonne: bond.IsSubordonne,
           IsDelisted: bond.IsDelisted,
           IsIndex: bond.IsIndex,
-          InterestTypeID: bond.InterestTypeID,
-          LegalStatusID: bond.LegalStatusID,
+          //InterestTypeID: bond.InterestTypeID,
+          //LegalStatusID: bond.LegalStatusID,
           MarketTypeID: bond.MarketTypeID,
           MaturityCodeID: bond.MaturityCodeID,
           //PriceQuotationModeID: bond.PriceQuotationModeID,
           QuotationTypeID: bond.QuotationTypeID,
           RateTypeID: bond.RateTypeID,
-          ReferenceRateTypeID: bond.ReferenceRateTypeID,
+          //ReferenceRateTypeID: bond.ReferenceRateTypeID,
           CouponRateRoundingMethodID: bond.CouponRateRoundingMethodID,
           CapitalizationRoundingMethodID: bond.CapitalizationRoundingMethodID,
           YieldRoundingMethodID: bond.YieldRoundingMethodID,
@@ -755,14 +753,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => (this.depositaires = res));
 
     this._basicTypeGetterService
-      .getAll(BasicTypes.InterestType)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.interestTypes = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.LegalStatus)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.legalStatuses = res));
-    this._basicTypeGetterService
       .getAll(BasicTypes.MarketType)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.marketTypes = res));
@@ -782,10 +772,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .getAll(BasicTypes.RateType)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.rateTypes = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.ReferenceRateType)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.referenceRateTypes = res));
     this._basicTypeGetterService
       .getAll(BasicTypes.RoundingMethod)
       .pipe(takeUntil(this._destroyed$))
@@ -1326,7 +1312,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       //new fields
       DepositaireID: this._extrasGroup.value.DepositaireID,
       IsTaxExemption: this._extrasGroup.value.IsTaxExemption,
-      IsDiscounted: this._extrasGroup.value.IsDiscounted,
+      //IsDiscounted: this._extrasGroup.value.IsDiscounted,
       FaceValueDate: SHORTDATE(this._extrasGroup.value.FaceValueDate),
       //SettlementDate: SHORTDATE(this._extrasGroup.value.SettlementDate),
       DelistingDate: SHORTDATE(this._extrasGroup.value.DelistingDate),
@@ -1335,24 +1321,24 @@ export class EditComponent extends TerminateComponent implements OnInit {
       CapitalizationRouding: this._extrasGroup.value.CapitalizationRouding,
       YieldRounding: this._extrasGroup.value.YieldRounding,
       NominalDecimalCount: this._extrasGroup.value.NominalDecimalCount,
-      DecimalCount: this._extrasGroup.value.DecimalCount,
+      //DecimalCount: this._extrasGroup.value.DecimalCount,
       RedemptionPrice: this._extrasGroup.value.RedemptionPrice,
       RiskPremium: this._extrasGroup.value.RiskPremium,
       LongName: this._extrasGroup.value.LongName,
-      PairRedemption: this._extrasGroup.value.PairRedemption,
+      //PairRedemption: this._extrasGroup.value.PairRedemption,
       LastCouponDate: SHORTDATE(this._extrasGroup.value.LastCouponDate),
       DateReglement: SHORTDATE(this._extrasGroup.value.DateReglement),
       IsSubordonne: this._extrasGroup.value.IsSubordonne,
       IsDelisted: this._extrasGroup.value.IsDelisted,
       IsIndex: this._extrasGroup.value.IsIndex,
-      InterestTypeID: this._extrasGroup.value.InterestTypeID,
-      LegalStatusID: this._extrasGroup.value.LegalStatusID,
+      //InterestTypeID: this._extrasGroup.value.InterestTypeID,
+      //LegalStatusID: this._extrasGroup.value.LegalStatusID,
       MarketTypeID: this._extrasGroup.value.MarketTypeID,
       MaturityCodeID: this._extrasGroup.value.MaturityCodeID,
       //PriceQuotationModeID: this._extrasGroup.value.PriceQuotationModeID,
       QuotationTypeID: this._extrasGroup.value.QuotationTypeID,
       RateTypeID: this._extrasGroup.value.RateTypeID,
-      ReferenceRateTypeID: this._extrasGroup.value.ReferenceRateTypeID,
+      //ReferenceRateTypeID: this._extrasGroup.value.ReferenceRateTypeID,
       CouponRateRoundingMethodID:
         this._extrasGroup.value.CouponRateRoundingMethodID,
       CapitalizationRoundingMethodID:
@@ -1531,33 +1517,26 @@ export class EditComponent extends TerminateComponent implements OnInit {
         [
           "DepositaireID",
           "IsTaxExemption",
-          "IsDiscounted",
           "FaceValueDate",
-          /* "SettlementDate", */
           "DelistingDate",
           "CurrentFaceValue",
           "IssueYield",
           "CapitalizationRouding",
           "YieldRounding",
           "NominalDecimalCount",
-          "DecimalCount",
           "RedemptionPrice",
           "RiskPremium",
           "LongName",
-          "PairRedemption",
           "LastCouponDate",
           "DateReglement",
           "IsSubordonne",
           "IsDelisted",
           "IsIndex",
-          "InterestTypeID",
-          "LegalStatusID",
           "MarketTypeID",
           "MaturityCodeID",
           "PriceQuotationModeID",
           "QuotationTypeID",
           "RateTypeID",
-          "ReferenceRateTypeID",
           "CouponRateRoundingMethodID",
           "CapitalizationRoundingMethodID",
           "YieldRoundingMethodID",
@@ -1635,33 +1614,26 @@ export class EditComponent extends TerminateComponent implements OnInit {
         [
           "DepositaireID",
           "IsTaxExemption",
-          "IsDiscounted",
           "FaceValueDate",
-          /* "SettlementDate", */
           "DelistingDate",
           "CurrentFaceValue",
           "IssueYield",
           "CapitalizationRouding",
           "YieldRounding",
           "NominalDecimalCount",
-          "DecimalCount",
           "RedemptionPrice",
           "RiskPremium",
           "LongName",
-          "PairRedemption",
           "LastCouponDate",
           "DateReglement",
           "IsSubordonne",
           "IsDelisted",
           "IsIndex",
-          "InterestTypeID",
-          "LegalStatusID",
           "MarketTypeID",
           "MaturityCodeID",
           "PriceQuotationModeID",
           "QuotationTypeID",
           "RateTypeID",
-          "ReferenceRateTypeID",
           "CouponRateRoundingMethodID",
           "CapitalizationRoundingMethodID",
           "YieldRoundingMethodID",
@@ -1684,7 +1656,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "StartDate",
           "SettleDays",
           "Underlying",
-          "PrivatePlacement"
+          "PrivatePlacement",
         ].includes(key)
       ) {
         this._extrasGroup.controls[key].setErrors({

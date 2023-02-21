@@ -96,10 +96,8 @@
                 </mat-error>
               </mat-form-field>
             </div>
-            <div class="col-6">
-              <mat-form-field appearance="outline">
-                <mat-label> FCPT Actif</mat-label>
-                <input matInput type="text" formControlName="FpctActif" />
+            <div class="col-6 py-4">
+                <mat-checkbox formControlName="FpctActif" color="primary">Fpct Actif</mat-checkbox>
                 <mat-error
                   *ngIf="
                     _generalGroup.controls['FpctActif'].hasError(
@@ -109,7 +107,6 @@
                 >
                   <div *ngFor="let err of errors.FpctActif">- {{ err }}</div>
                 </mat-error>
-              </mat-form-field>
             </div>
           </div>
 
@@ -331,7 +328,7 @@
           </div>
 
           <div class="row">
-            <div class="col-2 checkbox-col">
+            <!-- <div class="col-2 checkbox-col">
               <mat-checkbox formControlName="IsCollateralized"
                 >Is Collateralized</mat-checkbox
               >
@@ -346,11 +343,11 @@
                   - {{ err }}
                 </div>
               </mat-error>
-            </div>
+            </div> -->
             <div class="col">
-              <mat-form-field appearance="outline">
-                <mat-label>Collateral</mat-label>
-                <input matInput type="text" formControlName="Collateral" />
+                <mat-checkbox formControlName="Collateral"
+                >Is Collateralized</mat-checkbox
+              >
                 <mat-error
                   *ngIf="
                     _generalGroup.controls['Collateral'].hasError(
@@ -360,7 +357,6 @@
                 >
                   <div *ngFor="let err of errors.Collateral">- {{ err }}</div>
                 </mat-error>
-              </mat-form-field>
             </div>
           </div>
 
@@ -1244,48 +1240,7 @@
                 </mat-error>
               </mat-form-field>
             </div>
-            <div class="col">
-              <mat-form-field appearance="outline">
-                <mat-label>Interest Type</mat-label>
-                <mat-select formControlName="InterestTypeID">
-                  <mat-option *ngFor="let d of interestTypes" [value]="d.ID">
-                    {{ d.ShortName }}
-                  </mat-option>
-                </mat-select>
-                <mat-error
-                  *ngIf="
-                    _extrasGroup.controls['InterestTypeID'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.InterestTypeID">
-                    - {{ err }}
-                  </div>
-                </mat-error>
-              </mat-form-field>
-            </div>
-            <div class="col">
-              <mat-form-field appearance="outline">
-                <mat-label>Legal Status</mat-label>
-                <mat-select formControlName="LegalStatusID">
-                  <mat-option *ngFor="let d of legalStatuses" [value]="d.ID">
-                    {{ d.ShortName }}
-                  </mat-option>
-                </mat-select>
-                <mat-error
-                  *ngIf="
-                    _extrasGroup.controls['LegalStatusID'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.LegalStatusID">
-                    - {{ err }}
-                  </div>
-                </mat-error>
-              </mat-form-field>
-            </div>
+
             <div class="col">
               <mat-form-field appearance="outline">
                 <mat-label>Market Type</mat-label>
@@ -1393,30 +1348,7 @@
                 </mat-error>
               </mat-form-field>
             </div>
-            <div class="col">
-              <mat-form-field appearance="outline">
-                <mat-label>Reference Rate Type</mat-label>
-                <mat-select formControlName="ReferenceRateTypeID">
-                  <mat-option
-                    *ngFor="let d of referenceRateTypes"
-                    [value]="d.ID"
-                  >
-                    {{ d.ShortName }}
-                  </mat-option>
-                </mat-select>
-                <mat-error
-                  *ngIf="
-                    _extrasGroup.controls['ReferenceRateTypeID'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.ReferenceRateTypeID">
-                    - {{ err }}
-                  </div>
-                </mat-error>
-              </mat-form-field>
-            </div>
+
             <div class="col">
               <mat-form-field appearance="outline">
                 <mat-label>CouponRate Rounding Method</mat-label>
@@ -1594,7 +1526,7 @@
             </div>
           </div>
 
-          <div class="row">
+          <div class="row py-4 px-2">
             <div class="col">
               <mat-checkbox formControlName="IsTaxExemption" color="primary"
                 >Is Tax Exemption</mat-checkbox
@@ -1610,20 +1542,7 @@
               </mat-error>
             </div>
 
-            <div class="col">
-              <mat-checkbox formControlName="IsDiscounted" color="primary"
-                >Is Discounted</mat-checkbox
-              >
-              <mat-error
-                *ngIf="
-                  _extrasGroup.controls['IsDiscounted'].hasError(
-                    'ServerValidation'
-                  )
-                "
-              >
-                <div *ngFor="let err of errors.IsDiscounted">- {{ err }}</div>
-              </mat-error>
-            </div>
+
 
             <div class="col">
               <mat-checkbox formControlName="IsSubordonne" color="primary"
@@ -1856,21 +1775,7 @@
                 </mat-error>
               </mat-form-field>
             </div>
-            <div class="col">
-              <mat-form-field appearance="outline">
-                <mat-label>Decimal Count</mat-label>
-                <input matInput type="number" formControlName="DecimalCount" />
-                <mat-error
-                  *ngIf="
-                    _extrasGroup.controls['DecimalCount'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.DecimalCount">- {{ err }}</div>
-                </mat-error>
-              </mat-form-field>
-            </div>
+
           </div>
 
           <div class="row">
@@ -1928,23 +1833,7 @@
                 </mat-error>
               </mat-form-field>
             </div>
-            <div class="col">
-              <mat-form-field appearance="outline">
-                <mat-label>Pair Redemption</mat-label>
-                <input matInput type="text" formControlName="PairRedemption" />
-                <mat-error
-                  *ngIf="
-                    _extrasGroup.controls['PairRedemption'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.PairRedemption">
-                    - {{ err }}
-                  </div>
-                </mat-error>
-              </mat-form-field>
-            </div>
+
           </div>
 
           <div class="row">
@@ -2118,7 +2007,7 @@
             </div>
           </div>
 
-          <div class="row me-2">
+          <div class="row py-4 px-2">
             <div class="col">
               <mat-checkbox formControlName="CouponPaymentBusB" color="primary"
                 >CouponPaymentBusB</mat-checkbox

@@ -67,34 +67,26 @@ export class BondAudit implements IModelAudit {
   //New Fields
   DepositaireID: number;
   IsTaxExemption: boolean;
-  IsDiscounted: boolean;
   FaceValueDate: Date;
-  SettlementDate: Date;
   DelistingDate: Date;
   CurrentFaceValue: number;
   IssueYield: number;
   CapitalizationRouding: number;
   YieldRounding: number;
   NominalDecimalCount: number;
-  DecimalCount: number;
   RedemptionPrice: Number;
   RiskPremium: number;
   LongName: string;
-  PairRedemption: string;
   LastCouponDate: Date;
   DateReglement: Date;
   IsSubordonne: boolean;
   IsDelisted: boolean;
   IsIndex: boolean;
 
-  InterestTypeID: number;
-  LegalStatusID: number;
   MarketTypeID: number;
   MaturityCodeID: number;
-  PriceQuotationModeID: number;
   QuotationTypeID: number;
   RateTypeID: number;
-  ReferenceRateTypeID: number;
   CouponRateRoundingMethodID: number;
   CapitalizationRoundingMethodID: number;
   YieldRoundingMethodID: number;
@@ -104,8 +96,7 @@ export class BondAudit implements IModelAudit {
   YieldFormulaID: number;
   QuantityTypeID: number;
 
-  ValidationStatusID: number;
-  SocieteGestionID: number;
+
   SecuritySectorID: number;
   RateNatureID: number;
   DateRollingConventionID: number;

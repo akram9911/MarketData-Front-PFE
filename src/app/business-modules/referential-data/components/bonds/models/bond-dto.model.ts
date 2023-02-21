@@ -78,30 +78,24 @@ export class BondDto implements IModel {
   //new fields
   DepositaireID: number = null;
   IsTaxExemption: boolean = false;
-  IsDiscounted: boolean = false;
   FaceValueDate: string = null;
-  SettlementDate: string = null;
   DelistingDate: string = null;
   CurrentFaceValue: number = null;
   IssueYield: number = null;
   CapitalizationRouding: number = null;
   YieldRounding: number = null;
   NominalDecimalCount: number = null;
-  DecimalCount: number = null;
   RedemptionPrice: number = null;
   RiskPremium: number = null;
   LongName: string = "";
-  PairRedemption: string = "";
   LastCouponDate: string = null;
   DateReglement: string = null;
   IsSubordonne: boolean = false;
   IsDelisted: boolean = false;
   IsIndex: boolean = false;
-  InterestTypeID: number = null;
-  LegalStatusID: number = null;
+
   MarketTypeID: number = null;
   MaturityCodeID: number = null;
-  PriceQuotationModeID: number = null;
   QuotationTypeID: number = null;
   RateTypeID: number = null;
   ReferenceRateTypeID: number = null;
@@ -114,8 +108,7 @@ export class BondDto implements IModel {
   YieldFormulaID: number = null;
   QuantityTypeID: number = null;
 
-  ValidationStatusID = null;
-  SocieteGestionID = null;
+
   SecuritySectorID = null;
   RateNatureID = null;
   DateRollingConventionID = null;
