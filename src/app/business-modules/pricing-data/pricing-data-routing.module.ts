@@ -27,7 +27,7 @@ import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
 const routes: Routes = [
   {
     path: "pricing-data",
-    canActivate: [AvailabilityGuard],
+    canActivate: [],
     data: {
       project: CONSTS.PRICING_PROJECT_NAME,
       areas: [],

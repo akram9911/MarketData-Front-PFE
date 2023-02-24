@@ -25,7 +25,7 @@ import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
 const routes: Routes = [
   {
     path: "referential",
-    canActivate: [AvailabilityGuard],
+    canActivate: [],
     data: {
       project: CONSTS.REFERENTIAL_PROJECT_NAME,
       areas: [],

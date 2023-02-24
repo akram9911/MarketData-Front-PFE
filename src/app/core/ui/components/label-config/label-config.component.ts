@@ -156,7 +156,115 @@ export class LabelConfigComponent extends PswCRUDComponent {
     );
   }
 
+  BOND_FIELDNAMES = [
+    "Depositaire.ShortName",
+"IsTaxExemption",
+"FaceValueDate",
+"DelistingDate",
+"CurrentFaceValue",
+"IssueYield",
+"CapitalizationRouding",
+"YieldRounding",
+"NominalDecimalCount",
+"RedemptionPrice",
+"RiskPremium",
+"LongName",
+"LastCouponDate",
+"DateReglement",
+"IsSubordonne",
+"IsDelisted",
+"IsIndex",
+"MarketType.ShortName",
+"MaturityCode.ShortName",
+"QuotationType.ShortName",
+"RateType.ShortName",
+"CouponRateRoundingMethod.ShortName",
+"CapitalizationRoundingMethod.ShortName",
+"YieldRoundingMethod.ShortName",
+"PriceRoundingMethod.ShortName",
+"AmortizationRoundingMethod.ShortName",
+"RiskCategory.ShortName",
+"YieldFormula.ShortName",
+"QuantityType.ShortName",
+"SecuritySector.ShortName",
+"RateNature.ShortName",
+"DateRollingConvention.ShortName",
+"SecteurGestion.ShortName",
+"QuotationNature.ShortName",
+"RiskSecteur.ShortName",
+"CusipCode",
+"Ticker",
+"Tick",
+"CouponPaymentBusB",
+"CouponPrepaidB",
+"StartDate",
+"SettleDays",
+"Underlying",
+"PrivatePlacement",
+  ]
+
+  EQUITIES_FIELDS = [/*
+    "DividendFrequency.ShortName",
+          "CurrentFaceValue",
+          "CurrentFaceValueDate", */
+          /* "IsPayDevidend", */
+          /* "IsTaxExemption",
+          "MaturityDate",
+          "TradingSize",
+          "IssuePrice",
+          "IssueYield",
+          "CusipCode",
+          "LongName",
+          "QuantityType.ShortName", */
+          "Country.ShortName",
+          "MaturityCode.ShortName",
+          "ValidationStatus.ShortName",
+          "MarketType.ShortName",
+          "SocieteGestion.ShortName",
+          "AssetSubClass.ShortName",
+          "Tick",
+          "LocalCode",
+          "SecuritySector.ShortName",
+          "SecteurGestion.ShortName",
+          "RiskSector.ShortName",
+          "IsSubordonne",
+          "QuotationNature.ShortName",
+          "IssueAmount",
+          "SettleDays",
+          "FacteurFlottant",
+          "NombreTitreEmis",
+          "CapitalisationGlobale",
+          "CapitalisationCirculation",
+          "Plafonnement"
+  ]
+
   LoadLocalFiles() {
+    const obs: Observable<any>[] = [];
+    /* this.BOND_FIELDNAMES.map((g) => {
+      obs.push(
+        this.labelService.Add({
+          Name: g,
+          DisplayName: g,
+          IsChecked: false,
+          Group: 'Other',
+          BaseModelId: 1,
+        } as LabelConfigDto))
+    }); */
+    this.EQUITIES_FIELDS.map((g) => {
+      obs.push(
+        this.labelService.Add({
+          Name: g,
+          DisplayName: g,
+          IsChecked: false,
+          Group: 'Other',
+          BaseModelId: 3,
+        } as LabelConfigDto))
+    });
+
+    forkJoin(obs).subscribe((res) => {
+      this.ShowNotification(`${res.length} Records created`);
+    });
+
    /*  const obs: Observable<any>[] = [];
     TRANSACTIONCURVE_FIELDNAMES.map((g) => {
       g.Fields.map((f) => {

@@ -28,7 +28,7 @@ import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
 const routes: Routes = [
   {
     path: "market-data",
-    canActivate: [AvailabilityGuard],
+    canActivate: [],
     data: { project: CONSTS.MARKET_PROJECT_NAME, areas: [] },
     children: [
       {
