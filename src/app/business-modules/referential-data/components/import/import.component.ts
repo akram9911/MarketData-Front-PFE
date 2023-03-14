@@ -18,7 +18,7 @@ export class ImportComponent implements OnInit {
   isLoadingResults = false;
   tables = ImportEntityMap;
 
-  selectedTable: ImportEntity;
+  selectedTable: ImportEntity = null;
   importEntity = ImportEntity;
   importCommonEntity = ImportCommonEntity;
   commonFLag = false;
@@ -27,6 +27,7 @@ export class ImportComponent implements OnInit {
   files: any[] = [];
   uploadLoading = false;
   errors;
+  rawErrors;
 
   constructor(
     private _importService: DataService,
@@ -43,9 +44,9 @@ export class ImportComponent implements OnInit {
   }
 
   submit() {
-    this.uploadLoading = true;
-
-    if (this.files.length > 0) {
+    if (this.files.length > 0 && this.selectedTable != null) {
+      this.errors = null;
+      this.uploadLoading = true;
       if (!this.commonFLag) {
         this._importService
           .Upload(this.selectedTable, this.allowUpdate, this.files)
@@ -61,9 +62,8 @@ export class ImportComponent implements OnInit {
               );
             },
             (err) => {
-              this.errors =
-                err[ImportEntityMap.get(this.selectedTable) + "Errors"];
-
+              this.errors = err.message;
+              this.rawErrors = err;
               this.uploadLoading = false;
             }
           );
@@ -82,17 +82,37 @@ export class ImportComponent implements OnInit {
               );
             },
             (err) => {
-              console.log(err);
-              this.errors =
-                err[ImportCommonEntityMap.get(this.selectedTable) + "Errors"];
+              this.errors = err.message;
               this.uploadLoading = false;
             }
           );
       }
     } else {
-      this.snackbar.open("Please select a file to import !", "Ok", {
-        duration: 5000,
-      });
+      if (this.selectedTable != null) {
+        this.snackbar.open("Please select a table to import !", "Ok", {
+          duration: 5000,
+        });
+      } else {
+        this.snackbar.open("Please select a file to import !", "Ok", {
+          duration: 5000,
+        });
+      }
     }
+  }
+
+  displayErrors() {
+    let errs = [];
+    Object.keys(
+      this.errors[ImportEntityMap.get(this.selectedTable) + "Errors"]
+    ).map((value) => {
+      errs.push({
+        field: value,
+        value:
+          this.errors[ImportEntityMap.get(this.selectedTable) + "Errors"][
+            value
+          ],
+      });
+    });
+    return errs;
   }
 }

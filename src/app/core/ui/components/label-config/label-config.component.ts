@@ -16,6 +16,7 @@ import { PswCRUDComponent } from "../psw-crud/psw-crud.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { BaseModelComponent } from "./dialogs/model/model.component";
+import { BOND_FIELDNAMES, CASHFLOW_FIELDS, CONVERTIBILITY_FIELDS, EQUITIES_FIELDS, OPTION_FIELDS, OST_FIELDS } from "./label.configuration";
 import { LabelConfigDto } from "./models/label-config-dto.config";
 import { LabelConfig, BaseModel } from "./models/label-config.model";
 import { LabelConfigService } from "./services/label-config.service";
@@ -156,88 +157,6 @@ export class LabelConfigComponent extends PswCRUDComponent {
     );
   }
 
-  BOND_FIELDNAMES = [
-    "Depositaire.ShortName",
-"IsTaxExemption",
-"FaceValueDate",
-"DelistingDate",
-"CurrentFaceValue",
-"IssueYield",
-"CapitalizationRouding",
-"YieldRounding",
-"NominalDecimalCount",
-"RedemptionPrice",
-"RiskPremium",
-"LongName",
-"LastCouponDate",
-"DateReglement",
-"IsSubordonne",
-"IsDelisted",
-"IsIndex",
-"MarketType.ShortName",
-"MaturityCode.ShortName",
-"QuotationType.ShortName",
-"RateType.ShortName",
-"CouponRateRoundingMethod.ShortName",
-"CapitalizationRoundingMethod.ShortName",
-"YieldRoundingMethod.ShortName",
-"PriceRoundingMethod.ShortName",
-"AmortizationRoundingMethod.ShortName",
-"RiskCategory.ShortName",
-"YieldFormula.ShortName",
-"QuantityType.ShortName",
-"SecuritySector.ShortName",
-"RateNature.ShortName",
-"DateRollingConvention.ShortName",
-"SecteurGestion.ShortName",
-"QuotationNature.ShortName",
-"RiskSecteur.ShortName",
-"CusipCode",
-"Ticker",
-"Tick",
-"CouponPaymentBusB",
-"CouponPrepaidB",
-"StartDate",
-"SettleDays",
-"Underlying",
-"PrivatePlacement",
-  ]
-
-  EQUITIES_FIELDS = [/*
-    "DividendFrequency.ShortName",
-          "CurrentFaceValue",
-          "CurrentFaceValueDate", */
-          /* "IsPayDevidend", */
-          /* "IsTaxExemption",
-          "MaturityDate",
-          "TradingSize",
-          "IssuePrice",
-          "IssueYield",
-          "CusipCode",
-          "LongName",
-          "QuantityType.ShortName", */
-          "Country.ShortName",
-          "MaturityCode.ShortName",
-          "ValidationStatus.ShortName",
-          "MarketType.ShortName",
-          "SocieteGestion.ShortName",
-          "AssetSubClass.ShortName",
-          "Tick",
-          "LocalCode",
-          "SecuritySector.ShortName",
-          "SecteurGestion.ShortName",
-          "RiskSector.ShortName",
-          "IsSubordonne",
-          "QuotationNature.ShortName",
-          "IssueAmount",
-          "SettleDays",
-          "FacteurFlottant",
-          "NombreTitreEmis",
-          "CapitalisationGlobale",
-          "CapitalisationCirculation",
-          "Plafonnement"
-  ]
-
   LoadLocalFiles() {
     const obs: Observable<any>[] = [];
     /* this.BOND_FIELDNAMES.map((g) => {
@@ -250,16 +169,71 @@ export class LabelConfigComponent extends PswCRUDComponent {
           BaseModelId: 1,
         } as LabelConfigDto))
     }); */
-    this.EQUITIES_FIELDS.map((g) => {
+  /*   BOND_FIELDNAMES.map((g) => {
       obs.push(
         this.labelService.Add({
-          Name: g,
-          DisplayName: g,
+          Name: g.name,
+          DisplayName: g.name,
           IsChecked: false,
-          Group: 'Other',
-          BaseModelId: 3,
+          Group: '',
+          BaseModelId: g.baseModel,
+        } as LabelConfigDto))
+    }); */
+
+   /*  EQUITIES_FIELDS.map((g) => {
+      obs.push(
+        this.labelService.Add({
+          Name: g.name,
+          DisplayName: g.name,
+          IsChecked: false,
+          Group: '',
+          BaseModelId: g.baseModel,
+        } as LabelConfigDto))
+    }); */
+
+    /* OST_FIELDS.map((g) => {
+      obs.push(
+        this.labelService.Add({
+          Name: g.name,
+          DisplayName: g.name,
+          IsChecked: false,
+          Group: '',
+          BaseModelId: g.baseModel,
         } as LabelConfigDto))
     });
+
+     CASHFLOW_FIELDS.map((g) => {
+      obs.push(
+        this.labelService.Add({
+          Name: g.name,
+          DisplayName: g.name,
+          IsChecked: false,
+          Group: '',
+          BaseModelId: g.baseModel,
+        } as LabelConfigDto))
+    }); */
+
+    /* OPTION_FIELDS.map((g) => {
+      obs.push(
+        this.labelService.Add({
+          Name: g.name,
+          DisplayName: g.name,
+          IsChecked: false,
+          Group: '',
+          BaseModelId: g.baseModel,
+        } as LabelConfigDto))
+    }); */
+
+    /* CONVERTIBILITY_FIELDS.map((g) => {
+      obs.push(
+        this.labelService.Add({
+          Name: g.name,
+          DisplayName: g.name,
+          IsChecked: false,
+          Group: '',
+          BaseModelId: g.baseModel,
+        } as LabelConfigDto))
+    }); */
 
     forkJoin(obs).subscribe((res) => {
       this.ShowNotification(`${res.length} Records created`);
