@@ -196,3 +196,7 @@ button.mat-icon-button[disabled] {
   opacity: 0.2;
   z-index: 1000;
 }
+
+:host ::ng-deep .mat-chip-list-wrapper mat-chip {
+  padding: 0 8px;
+}

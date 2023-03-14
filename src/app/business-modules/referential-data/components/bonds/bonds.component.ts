@@ -80,7 +80,6 @@ export class BondsComponent extends PswCRUDComponent {
       "Issuer.ShortName",
       "CouponRate",
       "MaturityDate",
-      "IsValid",
       "Operations",
     ];
     this.searchCriteria = new BondSearchCriteria();
