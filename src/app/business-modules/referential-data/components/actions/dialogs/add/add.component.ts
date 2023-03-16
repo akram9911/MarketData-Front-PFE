@@ -491,6 +491,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CapitalisationCirculation:
         this._addForm.value.other.CapitalisationCirculation,
       Plafonnement: this._addForm.value.other.Plafonnement,
+      IndexationRateID: this._addForm.value.other.IndexationRateID,
+      IsIndex: this._addForm.value.IsIndex,
+      NominalDecimalCount : this._addForm.value.NominalDecimalCount
     });
   }
 
@@ -577,6 +580,10 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "CapitalisationGlobale",
           "CapitalisationCirculation",
           "Plafonnement",
+          "IsIndex",
+          "IndexationRateID",
+          "NominalDecimalCount"
+
         ].includes(key)
       ) {
         this._otherGroup.controls[key].setErrors({

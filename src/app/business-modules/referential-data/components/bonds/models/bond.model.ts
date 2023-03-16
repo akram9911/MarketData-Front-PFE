@@ -204,4 +204,6 @@ export class Bond implements IModel {
 
   StartDate: Date;
 
+  ExDividendBusB:boolean;
+
 }

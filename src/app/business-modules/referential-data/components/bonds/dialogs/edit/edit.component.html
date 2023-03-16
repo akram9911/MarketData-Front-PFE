@@ -97,16 +97,18 @@
               </mat-form-field>
             </div>
             <div class="col-6 py-4">
-                <mat-checkbox formControlName="FpctActif" color="primary">Fpct Actif</mat-checkbox>
-                <mat-error
-                  *ngIf="
-                    _generalGroup.controls['FpctActif'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.FpctActif">- {{ err }}</div>
-                </mat-error>
+              <mat-checkbox formControlName="FpctActif" color="primary"
+                >Fpct Actif</mat-checkbox
+              >
+              <mat-error
+                *ngIf="
+                  _generalGroup.controls['FpctActif'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.FpctActif">- {{ err }}</div>
+              </mat-error>
             </div>
           </div>
 
@@ -345,18 +347,18 @@
               </mat-error>
             </div> -->
             <div class="col">
-                <mat-checkbox formControlName="Collateral"
+              <mat-checkbox formControlName="Collateral"
                 >Is Collateralized</mat-checkbox
               >
-                <mat-error
-                  *ngIf="
-                    _generalGroup.controls['Collateral'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.Collateral">- {{ err }}</div>
-                </mat-error>
+              <mat-error
+                *ngIf="
+                  _generalGroup.controls['Collateral'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.Collateral">- {{ err }}</div>
+              </mat-error>
             </div>
           </div>
 
@@ -1283,7 +1285,7 @@
           </div>
 
           <div class="row">
-           <!--  <div class="col">
+            <!--  <div class="col">
               <mat-form-field appearance="outline">
                 <mat-label>Price Quotation Mode</mat-label>
                 <mat-select formControlName="PriceQuotationModeID">
@@ -1541,8 +1543,6 @@
               </mat-error>
             </div>
 
-
-
             <div class="col">
               <mat-checkbox formControlName="IsSubordonne" color="primary"
                 >Is Subordonne</mat-checkbox
@@ -1774,7 +1774,6 @@
                 </mat-error>
               </mat-form-field>
             </div>
-
           </div>
 
           <div class="row">
@@ -1832,7 +1831,6 @@
                 </mat-error>
               </mat-form-field>
             </div>
-
           </div>
 
           <div class="row">
@@ -1894,7 +1892,7 @@
             </div>
           </div>
 
-          <hr>
+          <hr />
 
           <div class="row">
             <div class="col">
@@ -2053,6 +2051,20 @@
                 </div>
               </mat-error>
             </div>
+            <div class="col">
+              <mat-checkbox formControlName="ExDividendBusB" color="primary"
+                >ExDividendBusB</mat-checkbox
+              >
+              <mat-error
+                *ngIf="
+                  _extrasGroup.controls['ExDividendBusB'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.ExDividendBusB">- {{ err }}</div>
+              </mat-error>
+            </div>
           </div>
 
           <div class="row">
@@ -2078,9 +2090,7 @@
                     )
                   "
                 >
-                  <div *ngFor="let err of errors.StartDate">
-                    - {{ err }}
-                  </div>
+                  <div *ngFor="let err of errors.StartDate">- {{ err }}</div>
                 </mat-error>
               </mat-form-field>
             </div>
@@ -2090,32 +2100,20 @@
             <div class="col">
               <mat-form-field appearance="outline">
                 <mat-label>Tick</mat-label>
-                <input
-                  matInput
-                  type="number"
-                  formControlName="Tick"
-                />
+                <input matInput type="number" formControlName="Tick" />
                 <mat-error
                   *ngIf="
-                    _extrasGroup.controls['Tick'].hasError(
-                      'ServerValidation'
-                    )
+                    _extrasGroup.controls['Tick'].hasError('ServerValidation')
                   "
                 >
-                  <div *ngFor="let err of errors.Tick">
-                    - {{ err }}
-                  </div>
+                  <div *ngFor="let err of errors.Tick">- {{ err }}</div>
                 </mat-error>
               </mat-form-field>
             </div>
             <div class="col">
               <mat-form-field appearance="outline">
                 <mat-label>Settle Days</mat-label>
-                <input
-                  matInput
-                  type="number"
-                  formControlName="SettleDays"
-                />
+                <input matInput type="number" formControlName="SettleDays" />
                 <mat-error
                   *ngIf="
                     _extrasGroup.controls['SettleDays'].hasError(
@@ -2123,9 +2121,7 @@
                     )
                   "
                 >
-                  <div *ngFor="let err of errors.SettleDays">
-                    - {{ err }}
-                  </div>
+                  <div *ngFor="let err of errors.SettleDays">- {{ err }}</div>
                 </mat-error>
               </mat-form-field>
             </div>
@@ -2153,9 +2149,7 @@
                 <input matInput type="text" formControlName="Ticker" />
                 <mat-error
                   *ngIf="
-                    _extrasGroup.controls['Ticker'].hasError(
-                      'ServerValidation'
-                    )
+                    _extrasGroup.controls['Ticker'].hasError('ServerValidation')
                   "
                 >
                   <div *ngFor="let err of errors.Ticker">- {{ err }}</div>
@@ -2178,8 +2172,6 @@
               </mat-form-field>
             </div>
           </div>
-
-
         </div>
         <mat-action-row>
           <button

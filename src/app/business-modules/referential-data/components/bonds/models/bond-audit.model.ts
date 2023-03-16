@@ -113,4 +113,5 @@ export class BondAudit implements IModelAudit {
   SettleDays: number;
   Underlying: string;
   PrivatePlacement: boolean;
+  ExDividendBusB: boolean;
 }

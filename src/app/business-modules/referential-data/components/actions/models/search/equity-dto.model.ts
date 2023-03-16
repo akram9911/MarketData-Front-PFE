@@ -66,6 +66,10 @@ export class EquityDto {
   CapitalisationCirculation: number;
   Plafonnement: number;
 
+  IndexationRateID: number;
+  IsIndex: boolean;
+  NominalDecimalCount: number;
+
   public constructor(init?: Partial<EquityDto>) {
     Object.assign(this, init);
   }

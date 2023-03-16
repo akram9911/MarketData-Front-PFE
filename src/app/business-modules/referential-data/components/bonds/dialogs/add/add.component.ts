@@ -11,18 +11,24 @@ import {
   Seniority,
   Guarantor,
   CentralizingAgent,
-  Country, AmortizationMode, Calendar,
+  Country,
+  AmortizationMode,
+  Calendar,
   DateRolling,
-  DayCount, Frequency,
+  DayCount,
+  Frequency,
   DayType,
   OptionStyle,
   Settlement,
   Indexation,
   Mode,
-  Depositaire, MarketType,
-  MaturityCode, QuantityType,
+  Depositaire,
+  MarketType,
+  MaturityCode,
+  QuantityType,
   QuotationType,
-  RateType, RiskCategory,
+  RateType,
+  RiskCategory,
   RoundingMethod,
   YieldFormula,
   SecuritySector,
@@ -30,13 +36,13 @@ import {
   QuotationNature,
   RateNature,
   RiskSecteur,
-  SecteurGestion
+  SecteurGestion,
 } from "../../../common/models/common-models.model";
 import {
   ReferenceDateMap,
   IrregularCouponMap,
   CouponMethodMap,
-  OptionTypes
+  OptionTypes,
 } from "../../../common/enums/common-eums.enum";
 import {
   FormGroup,
@@ -319,6 +325,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       SettleDays: [, [ServerValidation]],
       Underlying: [, [ServerValidation]],
       PrivatePlacement: [, [ServerValidation]],
+      ExDividendBusB: [, [ServerValidation]],
     });
     this._optionaliteGroup = this._fb.group({
       IsCallable: [false, [Validators.required, ServerValidation]],
@@ -1126,6 +1133,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       SettleDays: this._extrasGroup.value.SettleDays,
       Underlying: this._extrasGroup.value.Underlying,
       PrivatePlacement: this._extrasGroup.value.PrivatePlacement,
+      ExDividendBusB: this._extrasGroup.value.ExDividendBusB,
     });
   }
   getBondOptionsFromForm(bondId: number): BondEuropeanOptionDto[] {
@@ -1374,6 +1382,22 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "RiskCategoryID",
           "YieldFormulaID",
           "QuantityTypeID",
+          "SecuritySectorID",
+          "RateNatureID",
+          "DateRollingConventionID",
+          "SecteurGestionID",
+          "QuotationNatureID",
+          "RiskSecteurID",
+          "CusipCode",
+          "Ticker",
+          "Tick",
+          "CouponPaymentBusB",
+          "CouponPrepaidB",
+          "StartDate",
+          "SettleDays",
+          "Underlying",
+          "PrivatePlacement",
+          "ExDividendBusB",
         ].includes(key)
       ) {
         this._extrasGroup.controls[key].setErrors({

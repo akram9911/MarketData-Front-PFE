@@ -96,7 +96,7 @@
                 </mat-error>
               </mat-form-field>
             </div>
-            <div class="col-6 py-4" >
+            <div class="col-6 py-4">
               <mat-checkbox formControlName="FpctActif" color="primary"
                 >FCPT Actif</mat-checkbox
               >
@@ -347,18 +347,18 @@
               </mat-error>
             </div> -->
             <div class="col">
-                <mat-checkbox formControlName="Collateral" color="primary"
+              <mat-checkbox formControlName="Collateral" color="primary"
                 >Collateral</mat-checkbox
               >
-                <mat-error
-                  *ngIf="
-                    _generalGroup.controls['Collateral'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.Collateral">- {{ err }}</div>
-                </mat-error>
+              <mat-error
+                *ngIf="
+                  _generalGroup.controls['Collateral'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.Collateral">- {{ err }}</div>
+              </mat-error>
             </div>
           </div>
 
@@ -1842,7 +1842,7 @@
             </div>
           </div>
 
-          <hr>
+          <hr />
 
           <div class="row">
             <div class="col">
@@ -1999,6 +1999,20 @@
                 <div *ngFor="let err of errors.PrivatePlacement">
                   - {{ err }}
                 </div>
+              </mat-error>
+            </div>
+            <div class="col">
+              <mat-checkbox formControlName="ExDividendBusB" color="primary"
+                >ExDividendBusB</mat-checkbox
+              >
+              <mat-error
+                *ngIf="
+                  _extrasGroup.controls['ExDividendBusB'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.ExDividendBusB">- {{ err }}</div>
               </mat-error>
             </div>
           </div>

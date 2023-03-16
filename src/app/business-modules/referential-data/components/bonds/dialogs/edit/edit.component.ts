@@ -335,6 +335,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       SettleDays: [, [ServerValidation]],
       Underlying: [, [ServerValidation]],
       PrivatePlacement: [, [ServerValidation]],
+      ExDividendBusB: [, [ServerValidation]],
     });
     this._optionaliteGroup = this._fb.group({
       IsCallable: [false, [Validators.required, ServerValidation]],
@@ -568,6 +569,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           SettleDays: bond.SettleDays,
           Underlying: bond.Underlying,
           PrivatePlacement: bond.PrivatePlacement,
+          ExDividendBusB: bond.ExDividendBusB,
         });
 
         this._optionaliteGroup.patchValue({
@@ -1327,6 +1329,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       SettleDays: this._extrasGroup.value.SettleDays,
       Underlying: this._extrasGroup.value.Underlying,
       PrivatePlacement: this._extrasGroup.value.PrivatePlacement,
+      ExDividendBusB: this._extrasGroup.value.ExDividendBusB,
     });
   }
 
@@ -1495,7 +1498,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "IsIndex",
           "MarketTypeID",
           "MaturityCodeID",
-          "PriceQuotationModeID",
           "QuotationTypeID",
           "RateTypeID",
           "CouponRateRoundingMethodID",
@@ -1506,6 +1508,22 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "RiskCategoryID",
           "YieldFormulaID",
           "QuantityTypeID",
+          "SecuritySectorID",
+          "RateNatureID",
+          "DateRollingConventionID",
+          "SecteurGestionID",
+          "QuotationNatureID",
+          "RiskSecteurID",
+          "CusipCode",
+          "Ticker",
+          "Tick",
+          "CouponPaymentBusB",
+          "CouponPrepaidB",
+          "StartDate",
+          "SettleDays",
+          "Underlying",
+          "PrivatePlacement",
+          "ExDividendBusB",
         ].includes(key)
       ) {
         this._extrasGroup.controls[key].setErrors({

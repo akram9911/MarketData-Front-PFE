@@ -65,4 +65,7 @@ export class EquityAudit {
   CapitalisationGlobale: number;
   CapitalisationCirculation: number;
   Plafonnement: number;
+  IndexationRateID:number;
+  IsIndex: boolean;
+  NominalDecimalCount: number;
 }

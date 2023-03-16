@@ -125,6 +125,7 @@ export class BondDto implements IModel {
   SettleDays: number = null;
   Underlying: string = "";
   PrivatePlacement: boolean;
+  ExDividendBusB: boolean;
 
   public constructor(init?: Partial<BondDto | Bond>) {
     Object.assign(this, init);

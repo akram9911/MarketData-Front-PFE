@@ -26,6 +26,7 @@ import {
   RiskSecteur,
   QuotationNature,
   BondSubClass,
+  Indexation,
 } from "../../../common/models/common-models.model";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
@@ -84,6 +85,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   secteurGestions: SecteurGestion[] = [];
   riskSectors: RiskSecteur[] = [];
   quotationNatures: QuotationNature[] = [];
+  indexations: Indexation[] = [];
 
   _addForm: FormGroup;
   _generalGroup: FormGroup;
@@ -123,7 +125,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       IssuerID: ["", [Validators.required, ServerValidation]],
       CurrencyID: ["", [Validators.required, ServerValidation]],
       CentralizingAgentID: ["", [Validators.required, ServerValidation]],
-      FormID: ["", [ ServerValidation]],
+      FormID: ["", [ServerValidation]],
       IsDematerialized: ["", [ServerValidation]],
     });
     this._emissionGroup = this._fb.group({
@@ -175,6 +177,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
       CapitalisationGlobale: [null, [ServerValidation]],
       CapitalisationCirculation: [null, [ServerValidation]],
       Plafonnement: [null, [ServerValidation]],
+      IsIndex: [null, [ServerValidation]],
+      IndexationRateID: [null, [ServerValidation]],
+      NominalDecimalCount: [null, [ServerValidation]],
     });
     this._addForm = this._fb.group({
       general: this._generalGroup,
@@ -254,8 +259,12 @@ export class EditComponent extends TerminateComponent implements OnInit {
             FacteurFlottant: this.selectedEquity.FacteurFlottant,
             NombreTitreEmis: this.selectedEquity.NombreTitreEmis,
             CapitalisationGlobale: this.selectedEquity.CapitalisationGlobale,
-            CapitalisationCirculation: this.selectedEquity.CapitalisationCirculation,
+            CapitalisationCirculation:
+              this.selectedEquity.CapitalisationCirculation,
             Plafonnement: this.selectedEquity.Plafonnement,
+            IsIndex: this.selectedEquity.IsIndex,
+            IndexationRateID: this.selectedEquity.IndexationRateID,
+            NominalDecimalCount: this.selectedEquity.NominalDecimalCount,
           });
         },
         (err) => {
@@ -419,6 +428,12 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.assetSubClasses = res;
       });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Indexations)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.indexations = res;
+      });
   }
 
   submit() {
@@ -504,6 +519,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
       CapitalisationCirculation:
         this._addForm.value.other.CapitalisationCirculation,
       Plafonnement: this._addForm.value.other.Plafonnement,
+      IsIndex: this._addForm.value.other.IsIndex,
+      IndexationRateID: this._addForm.value.other.IndexationRateID,
+      NominalDecimalCount: this._addForm.value.other.NominalDecimalCount,
     });
   }
 
@@ -590,6 +608,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "CapitalisationGlobale",
           "CapitalisationCirculation",
           "Plafonnement",
+          "IsIndex",
+          "IndexationRateID",
+          "NominalDecimalCount",
         ].includes(key)
       ) {
         this._otherGroup.controls[key].setErrors({

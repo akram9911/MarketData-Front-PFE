@@ -558,10 +558,6 @@
             <mat-icon *ngIf="!selectedBond?.IsIndex">clear</mat-icon>
           </td>
         </tr>
-      </table>
-
-      <hr>
-      <table class="table table-hover">
         <tr>
           <td><b>Security Sector</b></td>
           <td>
@@ -655,6 +651,13 @@
           <td>
             <mat-icon *ngIf="selectedBond?.PrivatePlacement">done</mat-icon>
             <mat-icon *ngIf="!selectedBond?.PrivatePlacement">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>ExDividendBusB</b></td>
+          <td>
+            <mat-icon *ngIf="selectedBond?.ExDividendBusB">done</mat-icon>
+            <mat-icon *ngIf="!selectedBond?.ExDividendBusB">clear</mat-icon>
           </td>
         </tr>
         <tr>
