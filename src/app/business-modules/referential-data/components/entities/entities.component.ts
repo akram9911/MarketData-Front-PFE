@@ -86,10 +86,7 @@ export class EntitiesComponent extends PswCRUDComponent {
         "Operations",
       ];
     }
-
   }
-
-
 
   /**
    * Get paginated result set of BAM Curve.

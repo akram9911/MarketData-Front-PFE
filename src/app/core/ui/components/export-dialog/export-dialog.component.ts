@@ -63,7 +63,8 @@ export class ExportDialogComponent implements OnInit {
     this.getConfigs();
   }
 
-  getConfigs() {
+  getConfigs()
+  {
     if (
       this.Config.FieldGroups.length > 0 &&
       !this.Config.automaticPropertiesLoading
@@ -123,10 +124,11 @@ export class ExportDialogComponent implements OnInit {
 
   groupLabels(baseModel: string, subModel: string = "") {
     if (baseModel != "") {
+
       const groups = this.configs
         .filter(
           (x) =>
-            (x.BaseModel.Name == baseModel &&
+            (x.BaseModel.Name == baseModel ||
               x.BaseModel.Description === subModel) ||
             ""
         )

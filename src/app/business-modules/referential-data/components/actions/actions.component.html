@@ -259,9 +259,7 @@
           Issuer
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
-          <mat-chip-list>
-            <mat-chip class="issuer-chip">{{ element?.Issuer?.Code }} </mat-chip>
-          </mat-chip-list>
+          {{ element?.Issuer?.Code }}
         </mat-cell>
       </ng-container>
 
