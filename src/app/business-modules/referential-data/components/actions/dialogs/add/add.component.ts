@@ -26,6 +26,7 @@ import {
   SecteurGestion,
   SecuritySector,
   BondSubClass,
+  Indexation,
 } from "../../../common/models/common-models.model";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
@@ -82,6 +83,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   validationStatuses: ValidationStatus[] = [];
   marketTypes: MarketType[] = [];
   societesGestions: SocieteGestion[] = [];
+  indexations: Indexation[] = [];
 
   //NF v2
   securitySectors: SecuritySector[] = [];
@@ -195,6 +197,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CapitalisationGlobale: [null, [ServerValidation]],
       CapitalisationCirculation: [null, [ServerValidation]],
       Plafonnement: [null, [ServerValidation]],
+      IndexationRateID: [null, [ServerValidation]],
+      IsIndex: [null, [ServerValidation]],
+      NominalDecimalCount: [null, [ServerValidation]],
     });
     this._addForm = this._fb.group({
       general: this._generalGroup,
@@ -393,6 +398,13 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.assetSubClasses = res;
+      });
+      this._basicTypeGetterService
+      .getAll(BasicTypes.Indexations)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.indexations = res;
+
       });
   }
 

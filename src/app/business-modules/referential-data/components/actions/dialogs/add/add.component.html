@@ -1165,6 +1165,61 @@
           <div class="row">
             <div class="col">
               <mat-form-field color="primary" appearance="outline">
+                <mat-label>Indexation Rate</mat-label>
+                <mat-select formControlName="IndexationRateID">
+                  <mat-option *ngFor="let m of indexations" [value]="m.ID">
+                    {{ m.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _otherGroup.controls['IndexationRateID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.IndexationRateID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col">
+              <mat-form-field color="primary" appearance="outline">
+                <mat-label>NominalDecimalCount </mat-label>
+                <input matInput type="number" formControlName="NominalDecimalCount" />
+                <mat-error
+                  *ngIf="
+                    _otherGroup.controls['NominalDecimalCount'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.NominalDecimalCount">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-2 py-4 px-2">
+              <mat-checkbox formControlName="IsIndex" color="primary"
+                >IsIndex</mat-checkbox
+              >
+              <mat-error
+                *ngIf="
+                  _otherGroup.controls['IsIndex'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.IsIndex">- {{ err }}</div>
+              </mat-error>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <mat-form-field color="primary" appearance="outline">
                 <mat-label>Local Code</mat-label>
                 <input matInput type="text" formControlName="LocalCode" />
                 <mat-error
@@ -1193,6 +1248,7 @@
               </mat-error>
             </div>
           </div>
+
 
           <mat-action-row>
             <button

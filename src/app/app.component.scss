@@ -198,5 +198,9 @@ button.mat-icon-button[disabled] {
 }
 
 :host ::ng-deep .mat-chip-list-wrapper mat-chip {
-  padding: 0 8px;
+  padding: 8px;
+  height: auto;
+  line-height: 1.1rem;
+  margin: 1rem;
+
 }

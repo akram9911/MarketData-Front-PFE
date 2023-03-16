@@ -21,6 +21,7 @@ import {
   SecuritySector,
   RiskSecteur,
   BondSubClass,
+  Indexation,
 } from "../../common/models/common-models.model";
 import { IModel } from "src/app/core/models/model";
 import { EquityTermSheet } from "./equity-term-sheet.model";
@@ -115,4 +116,10 @@ export class Equity implements IModel {
   CapitalisationGlobale: number;
   CapitalisationCirculation: number;
   Plafonnement: number;
+
+  IndexationRateID:number;
+  IndexationRate: Indexation;
+  IsIndex: boolean;
+  NominalDecimalCount: number;
+
 }

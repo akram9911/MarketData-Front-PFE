@@ -22,7 +22,7 @@ export class ImportComponent implements OnInit {
   importEntity = ImportEntity;
   importCommonEntity = ImportCommonEntity;
   commonFLag = false;
-  allowUpdate = true;
+  allowUpdate = false;
 
   files: any[] = [];
   uploadLoading = false;

@@ -121,7 +121,6 @@
       </table>
     </mat-tab>
     <mat-tab label="Other">
-
       <table class="table table-hover">
         <tr>
           <td><b>Dividend frequency</b></td>
@@ -235,11 +234,6 @@
             ></basic-model-chip>
           </td>
         </tr>
-      </table>
-
-      <hr>
-
-      <table class="table table-hover">
         <tr>
           <td><b>SecuritySector</b></td>
           <td>
@@ -327,6 +321,28 @@
         <tr>
           <td><b>Plafonnement</b></td>
           <td>{{ detailedAction?.Plafonnement | number : ".8" : "fr-FR" }}</td>
+        </tr>
+
+        <tr>
+          <td><b>Indexation Rate</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedAction?.IndexationRate"
+            ></basic-model-chip>
+          </td>
+        </tr>
+
+        <tr>
+          <td><b>IsIndex</b></td>
+          <td>
+            <mat-icon *ngIf="detailedAction.IsIndex">done</mat-icon>
+            <mat-icon *ngIf="!detailedAction.IsIndex">clear</mat-icon>
+          </td>
+        </tr>
+
+        <tr>
+          <td><b>NominalDecimalCount</b></td>
+          <td>{{ detailedAction?.NominalDecimalCount }}</td>
         </tr>
       </table>
     </mat-tab>
