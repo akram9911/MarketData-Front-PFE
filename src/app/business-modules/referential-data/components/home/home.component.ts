@@ -56,7 +56,6 @@ export class HomeComponent extends TerminateComponent implements OnInit {
     "Issuer",
     "CouponRate",
     "MaturityDate",
-    "IsValid",
     "Operations",
   ];
 
@@ -67,7 +66,6 @@ export class HomeComponent extends TerminateComponent implements OnInit {
     "Ticker",
     "Name",
     "Issuer",
-    "ActionType",
     "Operations",
   ];
 

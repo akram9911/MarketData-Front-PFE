@@ -203,16 +203,6 @@
           </mat-cell>
         </ng-container>
 
-        <ng-container matColumnDef="IsValid">
-          <mat-header-cell *matHeaderCellDef mat-sort-header>
-            IsValid
-          </mat-header-cell>
-          <mat-cell *matCellDef="let element">
-            <mat-icon *ngIf="element.IsValid">done</mat-icon>
-            <mat-icon *ngIf="!element.IsValid">clear</mat-icon>
-          </mat-cell>
-        </ng-container>
-
         <ng-container matColumnDef="Operations">
           <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
           <mat-cell *matCellDef="let element">
@@ -324,15 +314,6 @@
           </mat-header-cell>
           <mat-cell *matCellDef="let element">
             {{ element?.Issuer.ShortName }}
-          </mat-cell>
-        </ng-container>
-
-        <ng-container matColumnDef="ActionType">
-          <mat-header-cell *matHeaderCellDef mat-sort-header>
-            ActionType
-          </mat-header-cell>
-          <mat-cell *matCellDef="let element">
-            {{ element?.EquityType.ShortName }}
           </mat-cell>
         </ng-container>
 
