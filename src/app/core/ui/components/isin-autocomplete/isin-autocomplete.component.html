@@ -1,5 +1,5 @@
 <mat-form-field color="primary" [appearance]="appearance">
-  <mat-label>Isins</mat-label>
+  <mat-label>{{label}}</mat-label>
   <mat-chip-list #chipList>
     <mat-chip *ngFor="let isin of selectedIsins">
       {{ isin }}

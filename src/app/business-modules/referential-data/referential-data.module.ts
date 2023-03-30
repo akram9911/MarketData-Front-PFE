@@ -86,6 +86,8 @@ import { IssuerService, GuarantorService, CentralizingAgentService, EconomicAgen
 import { IssuerAuditService, GuarantorAuditService, CentralizingAgentAuditService } from "./components/entities/services/audit/entities-audit.service";
 import { DataService } from "./components/import/services/import-factory.service";
 import { SeedService } from "./components/seed/services/seed.service";
+import { OpcvmComponent } from './components/opcvm/opcvm.component';
+import { AddComponent as OpcvmAddComponent } from "./components/opcvm/dialogs/add/add.component";
 
 @NgModule({
   declarations: [
@@ -146,6 +148,8 @@ import { SeedService } from "./components/seed/services/seed.service";
     TechnicalDashboardComponent,
     DetailsComponent,
     BasicModelChipComponent,
+    OpcvmComponent,
+    OpcvmAddComponent
   ],
   imports: [BrowserModule, ReferentialDataRoutingModule,CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

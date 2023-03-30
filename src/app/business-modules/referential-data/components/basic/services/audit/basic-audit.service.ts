@@ -35,9 +35,12 @@ import {
   YieldFormulaAudit,
   QuantityTypeAudit,
   ValidationStatusAudit,
-  SocieteGestionAudit
+  SocieteGestionAudit,
+  CityAudit,
+  OpcvmFundTypeAudit
 } from "../../../common/models/common-models.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
+import { OpcvmAuditService } from "../../../opcvm/services/audit/opcvm-audit.service";
 
 @Injectable({
   providedIn: "root",
@@ -325,6 +328,20 @@ export class QuotationNatureAuditService extends BasicAuditService<SocieteGestio
   }
 }
 export class RiskSecteurAuditService extends BasicAuditService<SocieteGestionAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_risk_secteur_prefix;
+  }
+}
+
+export class CityAuditService extends BasicAuditService<CityAudit> {
+  constructor(protected http: HttpClient, protected env: EnvService) {
+    super(http, env);
+    this.class_endpoint = Routes.api_city_prefix;
+  }
+}
+
+export class OpcvmFundTypeAuditService extends BasicAuditService<OpcvmFundTypeAudit> {
   constructor(protected http: HttpClient, protected env: EnvService) {
     super(http, env);
     this.class_endpoint = Routes.api_risk_secteur_prefix;

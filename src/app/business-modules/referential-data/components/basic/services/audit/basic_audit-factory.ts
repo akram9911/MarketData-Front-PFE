@@ -39,7 +39,9 @@ import {
   RiskSecteurAuditService,
   SecteurGestionAuditService,
   SecuritySectorAuditService,
-  RateNatureAuditService
+  RateNatureAuditService,
+  CityAuditService,
+  OpcvmFundTypeAuditService
 } from "./basic-audit.service";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
@@ -135,6 +137,10 @@ export class BasicAuditServiceFactory {
         return new QuotationNatureAuditService(this.http, this.env);
       case BasicTypes.RiskSecteur:
         return new RiskSecteurAuditService(this.http, this.env);
+      case BasicTypes.City:
+        return new CityAuditService(this.http, this.env);
+      case BasicTypes.OpcvmFundType:
+        return new OpcvmFundTypeAuditService(this.http, this.env);
       default:
         return null;
     }
@@ -188,8 +194,6 @@ export class BasicAuditServiceFactory {
         return "QuotationModeAuditID";
       case BasicTypes.StockExchange:
         return "StockExchangeAuditID";
-
-      //New Fields
       case BasicTypes.Depositaire:
         return "DepositaireAuditID";
       case BasicTypes.MarketType:
@@ -224,6 +228,10 @@ export class BasicAuditServiceFactory {
         return "QuotationNatureAuditID";
       case BasicTypes.RiskSecteur:
         return "RiskSecteurAuditID";
+      case BasicTypes.City:
+        return "CityAuditID";
+      case BasicTypes.OpcvmFundType:
+        return "OpcvmFundTypeAuditID";
       default:
         return null;
     }

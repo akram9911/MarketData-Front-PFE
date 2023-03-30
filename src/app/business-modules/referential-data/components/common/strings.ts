@@ -12,3 +12,5 @@ export const DefaultValuesConfigurationsTitle = "Default Values";
 export const HolidaysRulesConfigurationsTitle = "Holiday Rules";
 export const RequiredFieldsConfigurationsTitle =
   "Required Fields (CorpActions)";
+export const OpcvmTitle = "OPCVM";
+

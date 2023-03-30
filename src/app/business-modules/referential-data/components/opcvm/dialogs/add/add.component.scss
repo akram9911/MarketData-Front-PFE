@@ -1,0 +1,23 @@
+.dialog-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  mat-icon{
+    font-size: 2rem;
+  }
+}
+
+
+.no-links-info {
+  width: 300px;
+  height: 100px;
+  margin: 5px auto;
+  text-align: center;
+  mat-icon {
+    transform: scale(1.2);
+  }
+  h3{
+    font-size: 1rem;
+  }
+}

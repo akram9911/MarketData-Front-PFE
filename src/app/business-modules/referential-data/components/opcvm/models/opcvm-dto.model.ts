@@ -1,0 +1,57 @@
+
+export class OpcvmDto {
+  Isin: string;
+  Ticker: string;
+  Cusip: string;
+  Tick: number;
+  Name: string;
+  LongName: string;
+  AssetSubClassID: number;
+  AssetClassID: number;
+  OpcvmFundTypeID: number;
+  CurrencyID: number;
+  SecuritySectorID: number;
+  IsSubordonne: boolean;
+  IsQuotation: boolean;
+  QuotationTypeID: number;
+  QuotationModeID: number;
+  QuotationNatureID: number;
+  TradingSize: number;
+  CurrentFaceValue: number;
+  CurrentFaceValueDate: string;
+  InitialNumberOfShares: number;
+  QuantityTypeID: number;
+  IssuerID: number;
+  IssueDate: string;
+  MaturityDate: string;
+  MaturityCodeID: number;
+  IssueAmount: number;
+  IssuePrice: number;
+  IssueYield: number;
+  CountryID: number;
+  CityID: number;
+  IndexationRateID: number;
+  DividendFrequencyID: number;
+  IsPayDividend: boolean;
+  IsDematerialized: boolean;
+  CentralizingAgentID: number;
+  IsDelisted: boolean;
+  DelistingDate: string;
+  IsIndex: boolean;
+  IsFundsDecimal: boolean;
+  IsDedicated: boolean;
+  IsTaxExemption: boolean;
+  SocieteGestionID: number;
+  IsManaged: boolean;
+  FormID: number;
+  MarketID: number;
+  MarketTypeID: number;
+  NominalDecimal: number;
+  ActifNetGlobal: number;
+  ValidationStatusID: number;
+
+
+  public constructor(init?: Partial<OpcvmDto>) {
+    Object.assign(this, init);
+  }
+}

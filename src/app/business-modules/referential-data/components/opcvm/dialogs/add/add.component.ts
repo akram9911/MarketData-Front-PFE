@@ -1,0 +1,586 @@
+import {
+  Component,
+  OnInit,
+  Inject,
+  ChangeDetectorRef,
+  ViewChild,
+} from "@angular/core";
+import {
+  EquityClass,
+  Currency,
+  EquityType,
+  StockExchange,
+  Sector,
+  Issuer,
+  Form,
+  Frequency,
+  QuotationMode,
+  AssetClass,
+  CentralizingAgent,
+  QuantityType,
+  Country,
+  MaturityCode,
+  ValidationStatus,
+  MarketType,
+  SocieteGestion,
+  QuotationNature,
+  RiskSecteur,
+  SecteurGestion,
+  SecuritySector,
+  BondSubClass,
+  Indexation,
+  City,
+  OpcvmFundType,
+  QuotationType,
+} from "../../../common/models/common-models.model";
+import { FormGroup, FormBuilder, Validators, FormArray } from "@angular/forms";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+
+import {
+  EntityService,
+  IssuerService,
+  GuarantorService,
+  CentralizingAgentService,
+} from "../../../entities/services/entity.service";
+import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
+import { DefaultValuesService } from "../../../configuration/default-values/services/default-values.service";
+import { BasicModel } from "../../../common/models/basic-model.model";
+import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
+import { takeUntil } from "rxjs/operators";
+import { SHORTDATE } from "src/app/core/common/helpers/helpers";
+import { Tables, TablesMap } from "../../../common/enums/tables.enum";
+import { BasicTypeGetterService } from "../../../basic/services/basic-type-getter.service";
+import { BasicTypes } from "../../../basic/services/basic-factory";
+import {
+  DialogResponse,
+  DialogResponseStatus,
+} from "src/app/core/ui/models/dialog-response.model";
+import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
+import { OpcvmDto } from "../../models/opcvm-dto.model";
+import { OpcvmService } from "../../services/opcvm.service";
+import {
+  OpcvmCompositionType,
+  OpcvmCompositionTypeMap,
+} from "../../models/opcvm.model";
+
+@Component({
+  selector: "app-add",
+  templateUrl: "./add.component.html",
+  styleUrls: ["./add.component.scss"],
+  providers: [
+    {
+      provide: STEPPER_GLOBAL_OPTIONS,
+      useValue: { showError: true },
+    },
+  ],
+})
+export class AddComponent extends TerminateComponent implements OnInit {
+  _opcvm: OpcvmDto;
+
+  currencies: Currency[] = [];
+  equityClasses: EquityClass[] = [];
+  assetClasses: AssetClass[] = [];
+  equityTypes: EquityType[] = [];
+  issuers: Issuer[] = [];
+  centralizingAgents: CentralizingAgent[] = [];
+  sectors: Sector[] = [];
+  stockExchanges: StockExchange[] = [];
+  forms: Form[] = [];
+  dividendFrequencies: Frequency[] = [];
+  quotationModes: QuotationMode[] = [];
+  quantityTypes: QuantityType[] = [];
+  countries: Country[] = [];
+  maturityCodes: MaturityCode[] = [];
+  validationStatuses: ValidationStatus[] = [];
+  marketTypes: MarketType[] = [];
+  societesGestions: SocieteGestion[] = [];
+  indexations: Indexation[] = [];
+  securitySectors: SecuritySector[] = [];
+  secteurGestions: SecteurGestion[] = [];
+  riskSectors: RiskSecteur[] = [];
+  quotationNatures: QuotationNature[] = [];
+  assetSubClasses: BondSubClass[] = [];
+  opcvmFundTypes: OpcvmFundType[] = [];
+  cities: City[] = [];
+  quotationTypes: QuotationType[] = [];
+
+  opcvmCompositionTypeMap = OpcvmCompositionTypeMap;
+  opcvmCompositionType = OpcvmCompositionType;
+
+  _addForm: FormGroup;
+  _generalGroup: FormGroup;
+  _emissionGroup: FormGroup;
+  _cotationGroup: FormGroup;
+  _otherGroup: FormGroup;
+  _linksGroup: FormArray;
+  errors: any;
+
+  constructor(
+    public dialogRef: MatDialogRef<AddComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private _opcvmService: OpcvmService,
+    private _issuerService: IssuerService,
+    private _centralagentService: CentralizingAgentService,
+    private _basicTypeGetterService: BasicTypeGetterService,
+    private _fb: FormBuilder,
+    private _cdr: ChangeDetectorRef
+  ) {
+    super();
+  }
+
+  ngOnInit() {
+    this.fillLists();
+    this.initForms();
+  }
+
+  initForms() {
+    this._generalGroup = this._fb.group({
+      Isin: ["", [Validators.required, ServerValidation]],
+      Ticker: ["", [ServerValidation]],
+      Name: ["", [Validators.required, ServerValidation]],
+      AssetClassID: ["", [Validators.required, ServerValidation]],
+      OpcvmFundTypeID: ["", [Validators.required, ServerValidation]],
+      IssuerID: ["", [Validators.required, ServerValidation]],
+      CurrencyID: ["", [Validators.required, ServerValidation]],
+      CentralizingAgentID: ["", [ServerValidation]],
+      FormID: ["", [ServerValidation]],
+      IsDematerialized: [false, [ServerValidation]],
+    });
+    this._emissionGroup = this._fb.group({
+      IssueDate: ["", [Validators.required, ServerValidation]],
+      IssueAmount: [, [Validators.required, ServerValidation]],
+      IssuePrice: [, [ServerValidation]],
+      IssueYield: [, [ServerValidation]],
+      CurrentFaceValue: [null, [Validators.required, ServerValidation]],
+      CurrentFaceValueDate: [null, [Validators.required, ServerValidation]],
+      InitialNumberOfShares: [null, [Validators.required, ServerValidation]],
+    });
+    this._cotationGroup = this._fb.group({
+      IsQuotation: [false, [Validators.required, ServerValidation]],
+      QuotationModeID: ["", [ServerValidation]],
+      QuotationNatureID: ["", [Validators.required, ServerValidation]],
+      QuotationTypeID: ["", [ServerValidation]],
+      MarketID: ["", [Validators.required, ServerValidation]],
+      IsDelisted: [false, [Validators.required, ServerValidation]],
+      DelistingDate: ["", [ServerValidation]],
+    });
+    this._otherGroup = this._fb.group({
+      Cusip: [, [ServerValidation]],
+      Tick: [, [ServerValidation]],
+      LongName: [, [ServerValidation]],
+      AssetSubClassID: [, [Validators.required, ServerValidation]],
+      SecuritySectorID: [, [Validators.required, ServerValidation]],
+      IsSubordonne: [false, [Validators.required, ServerValidation]],
+      TradingSize: [, [ServerValidation]],
+      QuantityTypeID: [, [Validators.required, ServerValidation]],
+      MaturityDate: [, [Validators.required, ServerValidation]],
+      MaturityCodeID: [, [ServerValidation]],
+      CountryID: [, [Validators.required, ServerValidation]],
+      CityID: [, [ServerValidation]],
+      IndexationRateID: [, [ServerValidation]],
+      DividendFrequencyID: [, [Validators.required, ServerValidation]],
+      IsPayDividend: [false, [Validators.required, ServerValidation]],
+      IsIndex: [false, [Validators.required, ServerValidation]],
+      IsFundsDecimal: [false, [Validators.required, ServerValidation]],
+      IsDedicated: [false, [Validators.required, ServerValidation]],
+      IsTaxExemption: [false, [Validators.required, ServerValidation]],
+      SocieteGestionID: [, [ServerValidation]],
+      IsManaged: [false, [Validators.required, ServerValidation]],
+      MarketTypeID: [, [ServerValidation]],
+      NominalDecimal: [, [ServerValidation]],
+      ActifNetGlobal: [, [Validators.required, ServerValidation]],
+      ValidationStatusID: [, [Validators.required, ServerValidation]],
+    });
+
+    this._addForm = this._fb.group({
+      general: this._generalGroup,
+      emission: this._emissionGroup,
+      cotation: this._cotationGroup,
+      other: this._otherGroup,
+      links: this._fb.array([]),
+    });
+
+    this._addForm.get("cotation.IsQuotation").valueChanges.subscribe((v) => {
+      if (v) {
+        this._addForm.get("cotation.QuotationModeID").enable();
+        this._addForm.get("cotation.MarketID").enable();
+      } else {
+        this._addForm.get("cotation.QuotationModeID").disable();
+        this._addForm.get("cotation.MarketID").disable();
+      }
+    });
+    this._addForm.get("cotation.IsDelisted").valueChanges.subscribe((v) => {
+      if (v) {
+        this._addForm.get("cotation.DelistingDate").enable();
+      } else {
+        this._addForm.get("cotation.DelistingDate").disable();
+      }
+    });
+  }
+
+  fillLists() {
+    //maybe a default values call in the future
+    this.loadValues();
+  }
+
+  loadValues(): void {
+    this._basicTypeGetterService
+      .getAll(BasicTypes.EquityClasses)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.equityClasses = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.AssetClasses)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.assetClasses = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Currencies)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.currencies = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.EquityTypes)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.equityTypes = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Sectors)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.sectors = res;
+      });
+    this._issuerService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.issuers = res;
+      });
+    this._centralagentService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.centralizingAgents = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.StockExchange)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.stockExchanges = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Forms)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.forms = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Frequency)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.dividendFrequencies = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.QuotationModes)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.quotationModes = res;
+      });
+
+    this._basicTypeGetterService
+      .getAll(BasicTypes.QuantityType)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.quantityTypes = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Countries)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.countries = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.MaturityCode)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.maturityCodes = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.ValidationStatus)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.validationStatuses = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.MarketType)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.marketTypes = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.SocieteGestion)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.societesGestions = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.SecuritySector)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.securitySectors = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.SecteurGestion)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.secteurGestions = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.RiskSecteur)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.riskSectors = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.QuotationNature)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.quotationNatures = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.BondSubClass)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.assetSubClasses = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Indexations)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.indexations = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.City)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.cities = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.OpcvmFundType)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.opcvmFundTypes = res;
+      });
+  }
+
+  get Links() : FormArray{
+    return this._addForm.controls.links as FormArray;
+  }
+
+  addLink(): void {
+    this.Links.push(
+      this._fb.group({
+        general : this._fb.group({
+          Type: [, [ServerValidation]],
+          Weight: [0, [ServerValidation]],
+          BondID: [, [ServerValidation]],
+          EquityID: [, [ServerValidation]],
+        })
+      })
+    );
+    this._cdr.detectChanges();
+  }
+
+  selectIsin(isin: string, linkIndex: number): void {
+    if (
+      this.Links.at(linkIndex).value.Type == OpcvmCompositionType.Bond
+    ) {
+    } else {
+    }
+  }
+
+  deleteLink(linkIndex: number): void {
+    this.Links.removeAt(linkIndex);
+  }
+
+  getIsinSelectorLabel(linkIndex : number) : string {
+    return this.Links.at(linkIndex).value.Type == OpcvmCompositionType.Bond ? 'Bond' : 'Equity';
+  }
+
+  submit() {
+    this._opcvmService
+      .Add(this.getValueFromForm())
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.dialogRef.close({
+            status: DialogResponseStatus.Success,
+          } as DialogResponse);
+        },
+        (err) => {
+          this.errors = err.message;
+          this.matchErrorsWithFormControls();
+        }
+      );
+  }
+
+  getValueFromForm() {
+    return new OpcvmDto({
+      Isin: this._addForm.value.general.Isin,
+      Ticker: this._addForm.value.general.Ticker,
+      Name: this._addForm.value.general.Name,
+      AssetClassID: this._addForm.value.general.AssetClassID,
+      OpcvmFundTypeID: this._addForm.value.general.OpcvmFundTypeID,
+      IssuerID: this._addForm.value.general.IssuerID,
+      CurrencyID: this._addForm.value.general.CurrencyID,
+      CentralizingAgentID: this._addForm.value.general.CentralizingAgentID,
+      FormID: this._addForm.value.general.FormID,
+      IsDematerialized: this._addForm.value.general.IsDematerialized,
+      IssueDate: SHORTDATE(this._addForm.value.emission.IssueDate),
+      IssueAmount: this._addForm.value.emission.IssueAmount,
+      IssuePrice: this._addForm.value.emission.IssuePrice,
+      IssueYield: this._addForm.value.emission.IssueYield,
+      CurrentFaceValue: this._addForm.value.emission.CurrentFaceValue,
+      CurrentFaceValueDate: SHORTDATE(
+        this._addForm.value.emission.CurrentFaceValueDate
+      ),
+      InitialNumberOfShares: this._addForm.value.emission.InitialNumberOfShares,
+      IsQuotation: this._addForm.value.cotation.IsQuotation,
+      QuotationModeID: this._addForm.value.cotation.QuotationModeID,
+      QuotationNatureID: this._addForm.value.cotation.QuotationNatureID,
+      QuotationTypeID: this._addForm.value.cotation.QuotationTypeID,
+      MarketID: this._addForm.value.cotation.MarketID,
+      IsDelisted: this._addForm.value.cotation.IsDelisted,
+      DelistingDate: SHORTDATE(this._addForm.value.cotation.DelistingDate),
+      Cusip: this._addForm.value.other.Cusip,
+      Tick: this._addForm.value.other.Tick,
+      LongName: this._addForm.value.other.LongName,
+      AssetSubClassID: this._addForm.value.other.AssetSubClassID,
+      SecuritySectorID: this._addForm.value.other.SecuritySectorID,
+      IsSubordonne: this._addForm.value.other.IsSubordonne,
+      TradingSize: this._addForm.value.other.TradingSize,
+      QuantityTypeID: this._addForm.value.other.QuantityTypeID,
+      MaturityDate: SHORTDATE(this._addForm.value.other.MaturityDate),
+      MaturityCodeID: this._addForm.value.other.MaturityCodeID,
+
+      CountryID: this._addForm.value.other.CountryID,
+      CityID: this._addForm.value.other.CityID,
+      IndexationRateID: this._addForm.value.other.IndexationRateID,
+      DividendFrequencyID: this._addForm.value.other.DividendFrequencyID,
+      IsPayDividend: this._addForm.value.other.IsPayDividend,
+      IsIndex: this._addForm.value.other.IsIndex,
+      IsFundsDecimal: this._addForm.value.other.IsFundsDecimal,
+      IsDedicated: this._addForm.value.other.IsDedicated,
+      IsTaxExemption: this._addForm.value.other.IsTaxExemption,
+      SocieteGestionID: this._addForm.value.other.SocieteGestionID,
+      IsManaged: this._addForm.value.other.IsManaged,
+      MarketTypeID: this._addForm.value.other.MarketTypeID,
+      NominalDecimal: this._addForm.value.other.NominalDecimal,
+      ActifNetGlobal: this._addForm.value.other.ActifNetGlobal,
+      ValidationStatusID: this._addForm.value.other.ValidationStatusID,
+    });
+  }
+
+  getLabelFromArray(id: number, arr: BasicModel[]): BasicModel {
+    return arr.find((x) => x.ID == id);
+  }
+
+  matchErrorsWithFormControls() {
+    Object.keys(this.errors).map((key) => {
+      if (
+        [
+          "Isin",
+          "Ticker",
+          "Name",
+          "AssetClassID",
+          "OpcvmFundTypeID",
+          "IssuerID",
+          "CurrencyID",
+          "CentralizingAgentID",
+          "FormID",
+          "IsDematerialized",
+        ].includes(key)
+      ) {
+        this._generalGroup.controls[key].setErrors({
+          ServerValidation: true,
+        });
+      } else if (
+        [
+          "IssueDate",
+          "IssueAmount",
+          "IssuePrice",
+          "IssueYield",
+          "CurrentFaceValue",
+          "CurrentFaceValueDate",
+          "InitialNumberOfShares",
+        ].includes(key)
+      ) {
+        this._emissionGroup.controls[key].setErrors({
+          ServerValidation: true,
+        });
+      } else if (
+        [
+          "IsQuotation",
+          "QuotationModeID",
+          "QuotationNatureID",
+          "QuotationTypeID",
+          "MarketID",
+          "IsDelisted",
+          "DelistingDate",
+        ].includes(key)
+      ) {
+        this._cotationGroup.controls[key].setErrors({
+          ServerValidation: true,
+        });
+      } else if (
+        [
+          "Cusip",
+          "Tick",
+          "LongName",
+          "AssetSubClassID",
+          "SecuritySectorID",
+          "IsSubordonne",
+          "TradingSize",
+          "QuantityTypeID",
+          "MaturityDate",
+          "MaturityCodeID",
+          "IssueAmount",
+          "IssuePrice",
+          "IssueYield",
+          "CountryID",
+          "CityID",
+          "IndexationRateID",
+          "DividendFrequencyID",
+          "IsPayDividend",
+          "IsIndex",
+          "IsFundsDecimal",
+          "IsDedicated",
+          "IsTaxExemption",
+          "SocieteGestionID",
+          "IsManaged",
+          "MarketTypeID",
+          "NominalDecimal",
+          "ActifNetGlobal",
+          "ValidationStatusID",
+        ].includes(key)
+      ) {
+        this._otherGroup.controls[key].setErrors({
+          ServerValidation: true,
+        });
+      }
+    });
+    this._cdr.detectChanges();
+  }
+
+  onNoClick() {
+    this.dialogRef.close();
+  }
+
+  flattenErrors(obj) {
+    return Object.keys(obj).map((x) => obj[x]);
+  }
+}

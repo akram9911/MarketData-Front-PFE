@@ -607,3 +607,32 @@ export class RiskSecteurService extends BasicService {
     this.class_endpoint = Routes.api_risk_secteur_prefix;
   }
 }
+
+
+@Injectable({
+  providedIn: "root",
+})
+export class CityService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_city_prefix;
+  }
+}
+
+@Injectable({
+  providedIn: "root",
+})
+export class OpcvmFundTypeService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_opcvm_fund_type_prefix;
+  }
+}

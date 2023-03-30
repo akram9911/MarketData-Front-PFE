@@ -1,0 +1,111 @@
+import { DataSourceType } from "src/app/core/common";
+import {
+  AssetClass,
+  BondSubClass,
+  CentralizingAgent,
+  City,
+  Country,
+  Currency,
+  Form,
+  Frequency,
+  Indexation,
+  Issuer,
+  MarketType,
+  MaturityCode,
+  OpcvmFundType,
+  QuantityType,
+  QuotationMode,
+  QuotationNature,
+  QuotationType,
+  SecuritySector,
+  SocieteGestion,
+  StockExchange,
+  ValidationStatus,
+} from "../../common/models/common-models.model";
+
+export class Opcvm {
+  ID: number;
+  RowVersion: number;
+  CreatedOn: Date;
+  DataSourceType: DataSourceType;
+  Isin: string;
+  Ticker: string;
+  Cusip: string;
+  Tick: number;
+  Name: string;
+  LongName: string;
+  AssetSubClassID: number;
+  AssetSubClass: BondSubClass;
+  AssetClassID: number;
+  AssetClass: AssetClass;
+  OpcvmFundTypeID: number;
+  OpcvmFundType: OpcvmFundType;
+  CurrencyID: number;
+  Currency: Currency;
+  SecuritySectorID: number;
+  SecuritySector: SecuritySector;
+  IsSubordonne: boolean;
+  IsQuotation: boolean;
+  QuotationTypeID: number;
+  QuotationType: QuotationType;
+  QuotationModeID: number;
+  QuotationMode: QuotationMode;
+  QuotationNatureID: number;
+  QuotationNature: QuotationNature;
+  TradingSize: number;
+  CurrentFaceValue: number;
+  CurrentFaceValueDate: Date;
+  InitialNumberOfShares: number;
+  QuantityTypeID: number;
+  QuantityType: QuantityType;
+  IssuerID: number;
+  Issuer: Issuer;
+  IssueDate: Date;
+  MaturityDate: Date;
+  MaturityCodeID: number;
+  MaturityCode: MaturityCode;
+  IssueAmount: number;
+  IssuePrice: number;
+  IssueYield: number;
+  CountryID: number;
+  Country: Country;
+  CityID: number;
+  City: City;
+  IndexationRateID: number;
+  IndexationRate: Indexation;
+  DividendFrequencyID: number;
+  DividendFrequency: Frequency;
+  IsPayDividend: boolean;
+  IsDematerialized: boolean;
+  CentralizingAgentID: number;
+  CentralizingAgent: CentralizingAgent;
+  IsDelisted: boolean;
+  DelistingDate: Date;
+  IsIndex: boolean;
+  IsFundsDecimal: boolean;
+  IsDedicated: boolean;
+  IsTaxExemption: boolean;
+  SocieteGestionID: number;
+  SocieteGestion: SocieteGestion;
+  IsManaged: boolean;
+  FormID: number;
+  Form: Form;
+  MarketID: number;
+  Market: StockExchange;
+  MarketTypeID: number;
+  MarketType: MarketType;
+  NominalDecimal: number;
+  ActifNetGlobal: number;
+  ValidationStatusID: number;
+  ValidationStatus: ValidationStatus;
+}
+
+export enum OpcvmCompositionType {
+  Bond,
+  Equity,
+}
+
+export const OpcvmCompositionTypeMap = new Map<number, string>([
+  [OpcvmCompositionType.Bond, "Bond"],
+  [OpcvmCompositionType.Equity, "Equity"],
+]);

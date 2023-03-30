@@ -68,12 +68,11 @@ export class IsinAutocompleteComponent implements OnInit {
   }
 
   private _filterIsins(value: string) {
-    if (value?.length > 3) {
-      this.service.AutoCompleteISIN(value).subscribe((res: any) => {
-        this.isins = res;
-      });
-    }
+    this.service.AutoCompleteISIN(value).subscribe((res: any) => {
+      this.isins = res;
+    });
   }
+
   selected(event: MatAutocompleteSelectedEvent): void {
     if (this.multiple) {
       this.selectedIsins.push(event.option.viewValue);

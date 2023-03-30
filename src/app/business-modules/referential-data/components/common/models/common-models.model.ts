@@ -263,3 +263,13 @@ export class RiskSecteur extends BasicModel {}
 export class RiskSecteurAudit extends BasicModelAudit {
   RiskSecteurAuditID: number;
 }
+
+export class City extends BasicModel {}
+export class CityAudit extends BasicModelAudit {
+  CityAuditID: number;
+}
+
+export class OpcvmFundType extends BasicModel {}
+export class OpcvmFundTypeAudit extends BasicModelAudit {
+  OpcvmFundTypeAuditID: number;
+}

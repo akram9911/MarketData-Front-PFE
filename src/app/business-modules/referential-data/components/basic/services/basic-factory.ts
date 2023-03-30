@@ -39,11 +39,14 @@ import {
   SecteurGestionService,
   QuotationNatureService,
   RiskSecteurService,
+  CityService,
+  OpcvmFundTypeService,
 } from "./basic.service";
 import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { Injectable } from "@angular/core";
 import { EnvService } from "src/app/core/services/settings/env.service";
+import { OpcvmFundType } from "../../common/models/common-models.model";
 
 export enum BasicTypes {
   Calendar,
@@ -90,6 +93,9 @@ export enum BasicTypes {
   SecteurGestion,
   QuotationNature,
   RiskSecteur,
+
+  City,
+  OpcvmFundType
 }
 
 export const BasicTypesMap = new Map<number, string>([
@@ -135,6 +141,8 @@ export const BasicTypesMap = new Map<number, string>([
   [BasicTypes.SecteurGestion, "SecteurGestion"],
   [BasicTypes.QuotationNature, "QuotationNature"],
   [BasicTypes.RiskSecteur, "RiskSecteurs"],
+  [BasicTypes.City, "Cities"],
+  [BasicTypes.OpcvmFundType, "OPCVM Fund types"],
 ]);
 
 @Injectable({
@@ -233,6 +241,10 @@ export class BasicServiceFactory {
         return new QuotationNatureService(this.env, this.http, this.datePipe);
       case BasicTypes.RiskSecteur:
         return new RiskSecteurService(this.env, this.http, this.datePipe);
+      case BasicTypes.City:
+        return new CityService(this.env, this.http, this.datePipe);
+      case BasicTypes.OpcvmFundType:
+        return new OpcvmFundTypeService(this.env, this.http, this.datePipe);
       default:
         return null;
     }

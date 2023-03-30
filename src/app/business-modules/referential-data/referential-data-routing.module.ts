@@ -21,6 +21,7 @@ import { LabelConfigComponent } from "src/app/core/ui/components/label-config/la
 import { environment } from "src/environments/environment";
 import { CONSTS } from "src/environments/environment.consts";
 import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
+import { OpcvmComponent } from "./components/opcvm/opcvm.component";
 
 const routes: Routes = [
   {
@@ -48,6 +49,10 @@ const routes: Routes = [
           {
             path: "actions",
             component: ActionsComponent,
+          },
+          {
+            path: "opcvm",
+            component: OpcvmComponent,
           },
           {
             path: "ost",
