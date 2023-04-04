@@ -7,6 +7,7 @@ import {
   Router,
 } from "@angular/router";
 import { Observable } from "rxjs";
+import { environment } from "src/environments/environment";
 import { AuthenticationService } from "../services/authentication.service";
 
 @Injectable({
@@ -26,6 +27,9 @@ export class ClaimGuard implements CanActivate {
     | Promise<boolean | UrlTree>
     | boolean
     | UrlTree {
+
+    if(environment.bypassSecurity) return true
+
     const project = next.data.project as string;
     const areas = next.data.areas as Array<string>;
     const currentUser = this.authenticationService.currentUserValue;

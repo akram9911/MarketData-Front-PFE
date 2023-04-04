@@ -5,6 +5,7 @@ import {
   ActivatedRouteSnapshot,
   RouterStateSnapshot,
 } from "@angular/router";
+import { environment } from "src/environments/environment";
 import { AuthenticationService } from "../services/authentication.service";
 
 @Injectable({ providedIn: "root" })
@@ -16,6 +17,7 @@ export class AuthGuard implements CanActivate {
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
     const currentUser = this.authenticationService.currentUserValue;
+    if(environment.bypassSecurity) return true
     if (currentUser) {
       // authorised so return true
       return true;

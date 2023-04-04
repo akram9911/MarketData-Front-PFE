@@ -386,13 +386,17 @@ export class AddComponent extends TerminateComponent implements OnInit {
       this._fb.group({
         general : this._fb.group({
           Type: [, [ServerValidation]],
-          Weight: [0, [ServerValidation]],
+          Weight: [0, [ServerValidation, Validators.min(0) , Validators.max(100)]],
           BondID: [, [ServerValidation]],
           EquityID: [, [ServerValidation]],
         })
       })
     );
     this._cdr.detectChanges();
+  }
+
+  formState(){
+    console.log(this.Links)
   }
 
   selectIsin(isin: string, linkIndex: number): void {

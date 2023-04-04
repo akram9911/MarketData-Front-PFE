@@ -28,6 +28,8 @@ export const environment = {
 
   // the url to the deployed psw
   WIRIS_PLUGIN_PATH: `${BASE_URL}/assets/scripts/plugin.min.js`,
+  manualEndpoints : false,
+  bypassSecurity : false
 };
 
 

@@ -49,7 +49,7 @@ export class ApiService<T extends IModel> {
           (x) => x.Project.Name == projectName
         ).UrlEndPoint.trimRight();
       });
-     /* } */
+    /*  } */
   }
 
   protected formatErrors(error: any) {

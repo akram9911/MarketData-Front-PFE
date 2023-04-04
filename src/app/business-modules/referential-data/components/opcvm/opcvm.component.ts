@@ -27,7 +27,8 @@ import { FormBuilder, FormGroup } from "@angular/forms";
 import { Opcvm } from "./models/opcvm.model";
 import { AddComponent } from "./dialogs/add/add.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { NOTIFICATION_ADDED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_EDITED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import { EditComponent } from "./dialogs/edit/edit.component";
 
 @Component({
   selector: "app-opcvm",
@@ -200,7 +201,7 @@ export class OpcvmComponent extends PswCRUDComponent {
    * @param element
    */
   Edit(element: Opcvm) {
-    /* super.Dialog(
+    super.Dialog(
       element,
       EditComponent,
       (result) => {
@@ -214,7 +215,7 @@ export class OpcvmComponent extends PswCRUDComponent {
       },
       "80%",
       "80%"
-    ); */
+    );
   }
 
   /**

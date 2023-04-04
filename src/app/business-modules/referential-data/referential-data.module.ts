@@ -88,6 +88,7 @@ import { DataService } from "./components/import/services/import-factory.service
 import { SeedService } from "./components/seed/services/seed.service";
 import { OpcvmComponent } from './components/opcvm/opcvm.component';
 import { AddComponent as OpcvmAddComponent } from "./components/opcvm/dialogs/add/add.component";
+import { EditComponent as OpcvmEditComponent } from "./components/opcvm/dialogs/edit/edit.component";
 
 @NgModule({
   declarations: [
@@ -149,7 +150,7 @@ import { AddComponent as OpcvmAddComponent } from "./components/opcvm/dialogs/ad
     DetailsComponent,
     BasicModelChipComponent,
     OpcvmComponent,
-    OpcvmAddComponent
+    OpcvmAddComponent,OpcvmEditComponent
   ],
   imports: [BrowserModule, ReferentialDataRoutingModule,CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

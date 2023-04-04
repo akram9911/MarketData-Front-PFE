@@ -23,7 +23,12 @@ export class EnvService {
    *
    */
   public async getSetting() {
-    await this.depService
+    if(environment.manualEndpoints){
+      this.snackBar.open(`Manual endpoints loaded from env file!`, "", {
+        duration: 1000,
+      });
+    }else{
+      await this.depService
       .GetByShortName(environment.environmentName)
       .toPromise()
       .then((res) => {
@@ -38,5 +43,6 @@ export class EnvService {
           `Error while loading PSW Environment ! Please contact application administration`
         );
       });
+    }
   }
 }
