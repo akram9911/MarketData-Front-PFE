@@ -27,8 +27,10 @@ import { FormBuilder, FormGroup } from "@angular/forms";
 import { Opcvm } from "./models/opcvm.model";
 import { AddComponent } from "./dialogs/add/add.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_EDITED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
 import { EditComponent } from "./dialogs/edit/edit.component";
+import { DetailsComponent } from "./dialogs/details/details.component";
+import { DeleteComponent } from "./dialogs/delete/delete.component";
 
 @Component({
   selector: "app-opcvm",
@@ -158,7 +160,7 @@ export class OpcvmComponent extends PswCRUDComponent {
    * @param element
    */
   Details(element: Opcvm) {
-    /* super.Dialog(
+    super.Dialog(
       element,
       DetailsComponent,
       (result) => {
@@ -166,7 +168,7 @@ export class OpcvmComponent extends PswCRUDComponent {
       },
       "80%",
       "80%"
-    ); */
+    );
   }
 
   /**
@@ -223,7 +225,7 @@ export class OpcvmComponent extends PswCRUDComponent {
    * @param element
    */
   Delete(element: Opcvm) {
-    /* super.Dialog(
+    super.Dialog(
       element,
       DeleteComponent,
       (result) => {
@@ -236,7 +238,7 @@ export class OpcvmComponent extends PswCRUDComponent {
         }
       },
       "40%"
-    ); */
+    );
   }
 
   /**

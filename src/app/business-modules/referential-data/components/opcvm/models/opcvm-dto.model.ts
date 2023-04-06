@@ -1,3 +1,4 @@
+import { OpcvmCompositionType } from "./opcvm.model";
 
 export class OpcvmDto {
   Isin: string;
@@ -52,6 +53,19 @@ export class OpcvmDto {
 
 
   public constructor(init?: Partial<OpcvmDto>) {
+    Object.assign(this, init);
+  }
+}
+
+
+export class OpcvmCompositionDto {
+  BondID : number;
+  EquityID: number;
+  OpcvmID: number;
+  Type: OpcvmCompositionType;
+  Weight: number;
+
+  public constructor(init?: Partial<OpcvmCompositionDto>) {
     Object.assign(this, init);
   }
 }

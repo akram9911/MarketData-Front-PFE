@@ -587,7 +587,7 @@
               <mat-form-field color="primary" appearance="outline">
                 <mat-label>City</mat-label>
                 <mat-select formControlName="CityID">
-                  <mat-option *ngFor="let m of countries" [value]="m.ID">
+                  <mat-option *ngFor="let m of cities" [value]="m.ID">
                     {{ m.ShortName }}
                   </mat-option>
                 </mat-select>

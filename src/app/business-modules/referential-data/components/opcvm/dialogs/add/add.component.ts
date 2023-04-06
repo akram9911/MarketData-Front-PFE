@@ -56,12 +56,13 @@ import {
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
-import { OpcvmDto } from "../../models/opcvm-dto.model";
+import { OpcvmCompositionDto, OpcvmDto } from "../../models/opcvm-dto.model";
 import { OpcvmService } from "../../services/opcvm.service";
 import {
   OpcvmCompositionType,
   OpcvmCompositionTypeMap,
 } from "../../models/opcvm.model";
+import { OpcvmCompositionService } from "../../services/opcvm-composition.service";
 
 @Component({
   selector: "app-add",
@@ -119,6 +120,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _opcvmService: OpcvmService,
+    private _opcvmCompositionService: OpcvmCompositionService,
     private _issuerService: IssuerService,
     private _centralagentService: CentralizingAgentService,
     private _basicTypeGetterService: BasicTypeGetterService,
@@ -420,10 +422,17 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .Add(this.getValueFromForm())
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
-        (res) => {
-          this.dialogRef.close({
-            status: DialogResponseStatus.Success,
-          } as DialogResponse);
+        (opcvm) => {
+          this._opcvmCompositionService.AddItems(
+            this.getCompositionLinks(opcvm.ID)
+          ).subscribe(res => {
+            this.dialogRef.close({
+              status: DialogResponseStatus.Success,
+            } as DialogResponse);
+          }, err => {
+            this.errors = err;
+          })
+
         },
         (err) => {
           this.errors = err.message;
@@ -486,6 +495,18 @@ export class AddComponent extends TerminateComponent implements OnInit {
       NominalDecimal: this._addForm.value.other.NominalDecimal,
       ActifNetGlobal: this._addForm.value.other.ActifNetGlobal,
       ValidationStatusID: this._addForm.value.other.ValidationStatusID,
+    });
+  }
+
+  getCompositionLinks(opcvmId : number): OpcvmCompositionDto[] {
+    return this.Links.value.map((link) => {
+      return new OpcvmCompositionDto({
+        OpcvmID : opcvmId,
+        BondID: link.BondId,
+        EquityID: link.EquityID,
+        Type: link.Type,
+        Weight: link.Weight,
+      });
     });
   }
 

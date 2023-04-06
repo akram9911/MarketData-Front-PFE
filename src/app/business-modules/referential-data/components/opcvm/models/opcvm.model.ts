@@ -1,4 +1,6 @@
 import { DataSourceType } from "src/app/core/common";
+import { Equity } from "../../actions/models/equity.model";
+import { Bond } from "../../bonds/models/bond.model";
 import {
   AssetClass,
   BondSubClass,
@@ -109,3 +111,19 @@ export const OpcvmCompositionTypeMap = new Map<number, string>([
   [OpcvmCompositionType.Bond, "Bond"],
   [OpcvmCompositionType.Equity, "Equity"],
 ]);
+
+
+export class OpcvmComposition {
+  ID: number;
+  RowVersion: number;
+  CreatedOn: Date;
+  DataSourceType: DataSourceType;
+  BondID : number;
+  Bond : Bond;
+  EquityID: number;
+  Equity : Equity;
+  OpcvmID: number;
+  OPCVM: Opcvm;
+  Type: OpcvmCompositionType;
+  Weight: number;
+}

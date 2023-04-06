@@ -62,10 +62,10 @@ export const api_daterollingconventions_prefix = "/DateRollingConventions/";
 export const api_secteur_gestion_prefix = "/SecteurGestions/";
 export const api_quotation_nature_prefix = "/QuotationNatures/";
 export const api_risk_secteur_prefix = "/RiskSectors/";
-/* export const api_city_prefix = "/Cities/";
-export const api_opcvm_fund_type_prefix = "/OpcvmFundTypes/"; */
-export const api_city_prefix = "/Depositaires/";
-export const api_opcvm_fund_type_prefix = "/Depositaires/";
+export const api_city_prefix = "/Cities/";
+export const api_opcvm_fund_type_prefix = "/OpcvmFundTypes/";
+export const api_opcvm_composition_prefix = "/OpcvmCompositions/";
+
 
 // Actions - Equities
 export const api_equities_prefix = "/Equities/";
@@ -81,4 +81,4 @@ export const api_holidays_prefix = "/Holidays/";
 export const api_required_fields_prefix = "/CaRequiredFields/";
 
 //Opcvm
-export const api_opcvm_prefix = "/Opcvm/";
+export const api_opcvm_prefix = "/Opcvms/";

@@ -89,6 +89,8 @@ import { SeedService } from "./components/seed/services/seed.service";
 import { OpcvmComponent } from './components/opcvm/opcvm.component';
 import { AddComponent as OpcvmAddComponent } from "./components/opcvm/dialogs/add/add.component";
 import { EditComponent as OpcvmEditComponent } from "./components/opcvm/dialogs/edit/edit.component";
+import { DetailsComponent as OpcvmDetailsComponent } from "./components/opcvm/dialogs/details/details.component";
+import { DeleteComponent as OpcvmdDeleteComponent } from "./components/opcvm/dialogs/delete/delete.component";
 
 @NgModule({
   declarations: [
@@ -150,7 +152,7 @@ import { EditComponent as OpcvmEditComponent } from "./components/opcvm/dialogs/
     DetailsComponent,
     BasicModelChipComponent,
     OpcvmComponent,
-    OpcvmAddComponent,OpcvmEditComponent
+    OpcvmAddComponent,OpcvmEditComponent, OpcvmDetailsComponent,OpcvmdDeleteComponent
   ],
   imports: [BrowserModule, ReferentialDataRoutingModule,CoreModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

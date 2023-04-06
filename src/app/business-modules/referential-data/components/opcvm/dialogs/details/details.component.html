@@ -1,0 +1,313 @@
+<div mat-dialog-title class="dialog-title">
+  <h1>Opcvm details</h1>
+  <button
+    mat-icon-button
+    aria-label="close dialog"
+    mat-dialog-close
+    (click)="onNoClick()"
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<div class="container-fluid" mat-dialog-content>
+  <mat-tab-group>
+    <mat-tab label="General">
+      <table class="table table-hover">
+        <tr>
+          <td><b>ISIN</b></td>
+          <td>{{ detailedOpcvm?.Isin }}</td>
+        </tr>
+        <tr>
+          <td><b>Ticker</b></td>
+          <td>{{ detailedOpcvm?.Ticker }}</td>
+        </tr>
+        <tr>
+          <td><b>Name</b></td>
+          <td>{{ detailedOpcvm?.Name }}</td>
+        </tr>
+        <tr>
+          <td><b>Asset class</b></td>
+          <td>{{ detailedOpcvm.AssetClass?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Equity class</b></td>
+          <td>{{ detailedOpcvm.OpcvmFundType?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Issuer</b></td>
+          <td>{{ detailedOpcvm.Issuer?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Currency</b></td>
+          <td>{{ detailedOpcvm.Currency?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Centralizing agent</b></td>
+          <td>{{ detailedOpcvm.CentralizingAgent?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Form</b></td>
+          <td>{{ detailedOpcvm.Form?.ShortName }}</td>
+        </tr>
+
+        <tr>
+          <td><b>Is dematerialized</b></td>
+          <td>
+            <mat-icon *ngIf="detailedOpcvm.IsDematerialized">done</mat-icon>
+            <mat-icon *ngIf="!detailedOpcvm.IsDematerialized">clear</mat-icon>
+          </td>
+        </tr>
+      </table>
+    </mat-tab>
+    <mat-tab label="Issuance">
+      <table class="table table-hover">
+        <tr>
+          <td><b>Issue date</b></td>
+          <td>{{ detailedOpcvm.IssueDate | date : "dd/MM/yyyy" }}</td>
+        </tr>
+        <tr>
+          <td><b>Issue Amount</b></td>
+          <td>
+            {{ detailedOpcvm.IssueAmount | number : ".8" : "fr-FR" }}
+          </td>
+        </tr>
+        <tr>
+          <td><b>Issue Price</b></td>
+          <td>
+            {{ detailedOpcvm.IssuePrice | number : ".8" : "fr-FR" }}
+          </td>
+        </tr>
+        <tr>
+          <td><b>Issue Yield</b></td>
+          <td>
+            {{ detailedOpcvm.IssueYield }}
+          </td>
+        </tr>
+        <tr>
+          <td><b>Current face value</b></td>
+          <td>
+            {{ detailedOpcvm.CurrentFaceValue | number : ".8" : "fr-FR" }}
+          </td>
+        </tr>
+        <tr>
+          <td><b>Current Face Value Date</b></td>
+          <td>
+            {{ detailedOpcvm.CurrentFaceValueDate | date : "dd/MM/yyyy" }}
+          </td>
+        </tr>
+        <tr>
+          <td><b>Initial number of shares</b></td>
+          <td>{{ detailedOpcvm.InitialNumberOfShares }}</td>
+        </tr>
+      </table>
+    </mat-tab>
+    <mat-tab label="Quotation">
+      <table class="table table-hover">
+        <tr>
+          <td><b>Quotation</b></td>
+          <td>
+            <mat-icon *ngIf="detailedOpcvm.IsQuotation">done</mat-icon>
+            <mat-icon *ngIf="!detailedOpcvm.IsQuotation">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Quotation mode</b></td>
+          <td>{{ detailedOpcvm.QuotationMode?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Quotation Nature</b></td>
+          <td>{{ detailedOpcvm.QuotationNature?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Quotation Type</b></td>
+          <td>{{ detailedOpcvm.QuotationType?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Market</b></td>
+          <td>{{ detailedOpcvm.Market?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Is delisted</b></td>
+          <td>
+            <mat-icon *ngIf="detailedOpcvm.IsDelisted">done</mat-icon>
+            <mat-icon *ngIf="!detailedOpcvm.IsDelisted">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Delisting date</b></td>
+          <td>{{ detailedOpcvm.DelistingDate | date : "dd/MM/yyyy" }}</td>
+        </tr>
+      </table>
+    </mat-tab>
+    <mat-tab label="Other">
+      <table class="table table-hover">
+        <tr>
+          <td><b>Cusip</b></td>
+          <td>{{ detailedOpcvm?.Cusip }}</td>
+        </tr>
+        <tr>
+          <td><b>Tick</b></td>
+          <td>{{ detailedOpcvm?.Tick }}</td>
+        </tr>
+        <tr>
+          <td><b>LongName</b></td>
+          <td>{{ detailedOpcvm?.LongName }}</td>
+        </tr>
+        <tr>
+          <td><b>AssetSubClass</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedOpcvm?.AssetSubClass"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>SecuritySector</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedOpcvm?.SecuritySector"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>IsSubordonne</b></td>
+          <td>
+            <mat-icon *ngIf="detailedOpcvm.IsSubordonne">done</mat-icon>
+            <mat-icon *ngIf="!detailedOpcvm.IsSubordonne">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>TradingSize</b></td>
+          <td>{{ detailedOpcvm?.TradingSize }}</td>
+        </tr>
+        <tr>
+          <td><b>QuantityType</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedOpcvm?.QuantityType"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>MaturityDate</b></td>
+          <td>{{ detailedOpcvm?.MaturityDate | date : "dd/MM/yyyy" }}</td>
+        </tr>
+        <tr>
+          <td><b>MaturityCode</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedOpcvm?.MaturityCode"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Country</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedOpcvm?.Country"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>City</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedOpcvm?.City"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>IndexationRate</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedOpcvm?.IndexationRate"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>DividendFrequency</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedOpcvm?.DividendFrequency"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>IsPayDividend</b></td>
+          <td>
+            <mat-icon *ngIf="detailedOpcvm.IsPayDividend">done</mat-icon>
+            <mat-icon *ngIf="!detailedOpcvm.IsPayDividend">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>IsIndex</b></td>
+          <td>
+            <mat-icon *ngIf="detailedOpcvm.IsIndex">done</mat-icon>
+            <mat-icon *ngIf="!detailedOpcvm.IsIndex">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>IsFundsDecimal</b></td>
+          <td>
+            <mat-icon *ngIf="detailedOpcvm.IsFundsDecimal">done</mat-icon>
+            <mat-icon *ngIf="!detailedOpcvm.IsFundsDecimal">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>IsDedicated</b></td>
+          <td>
+            <mat-icon *ngIf="detailedOpcvm.IsDedicated">done</mat-icon>
+            <mat-icon *ngIf="!detailedOpcvm.IsDedicated">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>IsTaxExemption</b></td>
+          <td>
+            <mat-icon *ngIf="detailedOpcvm.IsTaxExemption">done</mat-icon>
+            <mat-icon *ngIf="!detailedOpcvm.IsTaxExemption">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>SocieteGestion</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedOpcvm?.SocieteGestion"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>IsManaged</b></td>
+          <td>
+            <mat-icon *ngIf="detailedOpcvm.IsManaged">done</mat-icon>
+            <mat-icon *ngIf="!detailedOpcvm.IsManaged">clear</mat-icon>
+          </td>
+        </tr>
+        <tr>
+          <td><b>MarketType</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedOpcvm?.MarketType"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>NominalDecimal</b></td>
+          <td>{{ detailedOpcvm?.NominalDecimal }}</td>
+        </tr>
+        <tr>
+          <td><b>ActifNetGlobal</b></td>
+          <td>{{ detailedOpcvm?.ActifNetGlobal }}</td>
+        </tr>
+        <tr>
+          <td><b>ValidationStatus</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedOpcvm?.ValidationStatus"
+            ></basic-model-chip>
+          </td>
+        </tr>
+      </table>
+    </mat-tab>
+  </mat-tab-group>
+</div>
