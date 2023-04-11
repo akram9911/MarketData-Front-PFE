@@ -1,31 +1,69 @@
-<mat-form-field color="primary" [appearance]="appearance">
-  <mat-label>{{label}}</mat-label>
-  <mat-chip-list #chipList>
-    <mat-chip *ngFor="let isin of selectedIsins">
-      {{ isin }}
-      <button mat-icon-button (click)="removeIsin(isin)">
-        <mat-icon>cancel</mat-icon>
-      </button>
-    </mat-chip>
-    <input
-      #IsinInput
-      [formControl]="searchIsinControl"
-      [matAutocomplete]="autocompleteIsins"
-      [matChipInputFor]="chipList"
-      [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
-      (matChipInputTokenEnd)="add($event)"
-    />
-  </mat-chip-list>
-  <mat-autocomplete
-    #autocompleteIsins="matAutocomplete"
-    (optionSelected)="selected($event)"
-  >
-    <mat-option
-      *ngFor="let e of isins"
-      [value]="e"
-      class="autocomplete-option"
-      >{{ e }}</mat-option
+<ng-container *ngIf="!WithIds">
+  <mat-form-field color="primary" [appearance]="appearance">
+    <mat-label>{{label}}</mat-label>
+    <mat-chip-list #chipList>
+      <mat-chip *ngFor="let isin of selectedIsins">
+        {{ isin }}
+        <button mat-icon-button (click)="removeIsin(isin)">
+          <mat-icon>cancel</mat-icon>
+        </button>
+      </mat-chip>
+      <input
+        #IsinInput
+        [formControl]="searchIsinControl"
+        [matAutocomplete]="autocompleteIsins"
+        [matChipInputFor]="chipList"
+        [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+        (matChipInputTokenEnd)="add($event)"
+      />
+    </mat-chip-list>
+    <mat-autocomplete
+      #autocompleteIsins="matAutocomplete"
+      (optionSelected)="selected($event)"
     >
-  </mat-autocomplete>
-  <mat-icon matSuffix (click)="resetIsins()">clear</mat-icon></mat-form-field
->
+      <mat-option
+        *ngFor="let e of isins"
+        [value]="e"
+        class="autocomplete-option"
+        >{{ e }}</mat-option
+      >
+    </mat-autocomplete>
+    <mat-icon matSuffix (click)="resetIsins()">clear</mat-icon></mat-form-field
+  >
+
+</ng-container>
+
+<ng-container *ngIf="WithIds">
+  <mat-form-field color="primary" [appearance]="appearance">
+    <mat-label>{{label}}</mat-label>
+    <mat-chip-list #chipList>
+      <mat-chip *ngFor="let isin of selectedIsins">
+        {{ isin.Isin }}
+        <button mat-icon-button (click)="removeIsin(isin)">
+          <mat-icon>cancel</mat-icon>
+        </button>
+      </mat-chip>
+      <input
+        #IsinInput
+        [formControl]="searchIsinControl"
+        [matAutocomplete]="autocompleteIsins"
+        [matChipInputFor]="chipList"
+        [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+        (matChipInputTokenEnd)="add($event)"
+      />
+    </mat-chip-list>
+    <mat-autocomplete
+      #autocompleteIsins="matAutocomplete"
+      (optionSelected)="selected($event)"
+    >
+      <mat-option
+        *ngFor="let e of isins"
+        [value]="e"
+        class="autocomplete-option"
+        >{{ e.Isin }}</mat-option
+      >
+    </mat-autocomplete>
+    <mat-icon matSuffix (click)="resetIsins()">clear</mat-icon></mat-form-field
+  >
+
+</ng-container>

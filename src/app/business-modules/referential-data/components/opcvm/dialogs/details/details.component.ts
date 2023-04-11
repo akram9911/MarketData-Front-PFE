@@ -3,7 +3,14 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
 import { OpcvmService } from "../../services/opcvm.service";
-import { Opcvm } from "../../models/opcvm.model";
+import {
+  Opcvm,
+  OpcvmComposition,
+  OpcvmCompositionType,
+  OpcvmCompositionTypeMap,
+} from "../../models/opcvm.model";
+import { OpcvmCompositionService } from "../../services/opcvm-composition.service";
+import { OpcvmComponent } from "../../opcvm.component";
 
 @Component({
   selector: "app-details",
@@ -12,20 +19,27 @@ import { Opcvm } from "../../models/opcvm.model";
 })
 export class DetailsComponent extends TerminateComponent implements OnInit {
   detailedOpcvm: Opcvm;
+  opcvmLinks: OpcvmComposition[] = [];
+  opcvmLinkType = OpcvmCompositionType;
 
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private _opcvmService: OpcvmService
+    private _opcvmService: OpcvmService,
+    private _opcvmCompositionService: OpcvmCompositionService
   ) {
     super();
   }
 
   ngOnInit() {
-    this._opcvmService
-      .GetById(this.data.ID)
+    this._opcvmService.GetById(this.data.ID).subscribe((res) => {
+      this.detailedOpcvm = res;
+    });
+
+    this._opcvmCompositionService
+      .GetByOpcvmId(this.data.ID)
       .subscribe((res) => {
-        this.detailedOpcvm = res;
+        this.opcvmLinks = res;
       });
   }
 

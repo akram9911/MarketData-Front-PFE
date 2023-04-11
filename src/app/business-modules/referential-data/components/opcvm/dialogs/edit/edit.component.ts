@@ -60,6 +60,7 @@ import { OpcvmDto } from "../../models/opcvm-dto.model";
 import { OpcvmService } from "../../services/opcvm.service";
 import {
   Opcvm,
+  OpcvmComposition,
   OpcvmCompositionType,
   OpcvmCompositionTypeMap,
 } from "../../models/opcvm.model";
@@ -133,6 +134,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   ngOnInit() {
     this.fillLists();
     this.initForms();
+    this.patchForm();
   }
 
   initForms() {
@@ -200,23 +202,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
       cotation: this._cotationGroup,
       other: this._otherGroup,
       links: this._fb.array([]),
-    });
-
-    this._addForm.get("cotation.IsQuotation").valueChanges.subscribe((v) => {
-      if (v) {
-        this._addForm.get("cotation.QuotationModeID").enable();
-        this._addForm.get("cotation.MarketID").enable();
-      } else {
-        this._addForm.get("cotation.QuotationModeID").disable();
-        this._addForm.get("cotation.MarketID").disable();
-      }
-    });
-    this._addForm.get("cotation.IsDelisted").valueChanges.subscribe((v) => {
-      if (v) {
-        this._addForm.get("cotation.DelistingDate").enable();
-      } else {
-        this._addForm.get("cotation.DelistingDate").disable();
-      }
     });
   }
 
@@ -294,6 +279,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
         });
 
         // get opcvm compositions
+        opcvm.OpcvmCompositions.map(x => {
+          this.addLink(x)
+        })
       });
   }
 
@@ -456,17 +444,17 @@ export class EditComponent extends TerminateComponent implements OnInit {
     return this._addForm.controls.links as FormArray;
   }
 
-  addLink(): void {
+  addLink(link? : OpcvmComposition): void {
     this.Links.push(
       this._fb.group({
         general: this._fb.group({
-          Type: [, [ServerValidation]],
+          Type: [link?.Type && null, [ServerValidation]],
           Weight: [
-            0,
+            link?.Weight && 0,
             [ServerValidation, Validators.min(0), Validators.max(100)],
           ],
-          BondID: [, [ServerValidation]],
-          EquityID: [, [ServerValidation]],
+          BondID: [link?.BondID && null, [ServerValidation]],
+          EquityID: [link?.EquityID && null, [ServerValidation]],
         }),
       })
     );
@@ -495,7 +483,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
 
   submit() {
     this._opcvmService
-      .Add(this.getValueFromForm())
+      .Edit(this.data.ID,this.getValueFromForm())
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {

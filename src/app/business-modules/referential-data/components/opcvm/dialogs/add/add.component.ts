@@ -61,6 +61,7 @@ import { OpcvmService } from "../../services/opcvm.service";
 import {
   OpcvmCompositionType,
   OpcvmCompositionTypeMap,
+  OpcvmDtoDefaultValues,
 } from "../../models/opcvm.model";
 import { OpcvmCompositionService } from "../../services/opcvm-composition.service";
 
@@ -140,7 +141,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Isin: ["", [Validators.required, ServerValidation]],
       Ticker: ["", [ServerValidation]],
       Name: ["", [Validators.required, ServerValidation]],
-      AssetClassID: ["", [Validators.required, ServerValidation]],
+      AssetClassID: [null, [Validators.required, ServerValidation]],
       OpcvmFundTypeID: ["", [Validators.required, ServerValidation]],
       IssuerID: ["", [Validators.required, ServerValidation]],
       CurrencyID: ["", [Validators.required, ServerValidation]],
@@ -201,23 +202,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       other: this._otherGroup,
       links: this._fb.array([]),
     });
-
-    this._addForm.get("cotation.IsQuotation").valueChanges.subscribe((v) => {
-      if (v) {
-        this._addForm.get("cotation.QuotationModeID").enable();
-        this._addForm.get("cotation.MarketID").enable();
-      } else {
-        this._addForm.get("cotation.QuotationModeID").disable();
-        this._addForm.get("cotation.MarketID").disable();
-      }
-    });
-    this._addForm.get("cotation.IsDelisted").valueChanges.subscribe((v) => {
-      if (v) {
-        this._addForm.get("cotation.DelistingDate").enable();
-      } else {
-        this._addForm.get("cotation.DelistingDate").disable();
-      }
-    });
   }
 
   fillLists() {
@@ -237,6 +221,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.assetClasses = res;
+        this._generalGroup.patchValue({
+          AssetClassID: this.assetClasses.find(
+            (x) => x.ShortName == OpcvmDtoDefaultValues.get("AssetClassID")
+          )?.ID,
+        });
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.Currencies)
@@ -398,14 +387,24 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   formState(){
-    console.log(this.Links)
+    console.log(this.getCompositionLinks(1))
   }
 
-  selectIsin(isin: string, linkIndex: number): void {
-    if (
-      this.Links.at(linkIndex).value.Type == OpcvmCompositionType.Bond
+  selectIsin(isin: any, linkIndex: number): void {
+   if (
+      this.Links.at(linkIndex).value.general.Type == OpcvmCompositionType.Bond
     ) {
+      this.Links.at(linkIndex).patchValue({
+        general : {
+          BondID : isin.ID
+        }
+      });
     } else {
+      this.Links.at(linkIndex).patchValue({
+        general : {
+          EquityID : isin.ID
+        }
+      });
     }
   }
 
@@ -430,7 +429,13 @@ export class AddComponent extends TerminateComponent implements OnInit {
               status: DialogResponseStatus.Success,
             } as DialogResponse);
           }, err => {
+
             this.errors = err;
+            this._opcvmService.Delete(opcvm.ID).subscribe(
+              deleteRes => {
+                console.log('OPCVM Deleted')
+              }
+            )
           })
 
         },
@@ -502,10 +507,10 @@ export class AddComponent extends TerminateComponent implements OnInit {
     return this.Links.value.map((link) => {
       return new OpcvmCompositionDto({
         OpcvmID : opcvmId,
-        BondID: link.BondId,
-        EquityID: link.EquityID,
-        Type: link.Type,
-        Weight: link.Weight,
+        BondID: link.general.BondID,
+        EquityID: link.general.EquityID,
+        Type: link.general.Type,
+        Weight: link.general.Weight,
       });
     });
   }

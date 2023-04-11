@@ -309,5 +309,42 @@
         </tr>
       </table>
     </mat-tab>
+    <mat-tab label="Links">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th class="text-center">Type</th>
+            <th class="text-center">Asset</th>
+            <th class="text-center">Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let link of opcvmLinks">
+            <td class="text-center">{{ link?.Type }}</td>
+            <td class="asset-chip" *ngIf="link.Type == 'Bond'">
+              <mat-chip-list>
+                <mat-chip>{{ link?.Bond.Isin }}</mat-chip>
+              </mat-chip-list>
+            </td>
+            <td class="asset-chip" *ngIf="link.Type == 'Equity'">
+              <mat-chip-list>
+                <mat-chip>{{ link?.Equity.Isin }}</mat-chip>
+              </mat-chip-list>
+            </td>
+            <td class="text-center">
+              <b>{{ link?.Weight }}%</b>
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+      <ng-container *ngIf="opcvmLinks.length == 0">
+        <div class="no-data-info">
+          <br />
+          <mat-icon>info</mat-icon>
+          <h3>No records</h3>
+        </div>
+      </ng-container>
+    </mat-tab>
   </mat-tab-group>
 </div>

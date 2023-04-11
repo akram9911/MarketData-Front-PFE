@@ -1110,6 +1110,7 @@
                   appearance="outline"
                   label="Bond"
                   *ngIf="link.value.general.Type == opcvmCompositionType.Bond"
+                  [WithIds]="true"
                 ></isin-autocomplete>
                 <isin-autocomplete
                   (isinSelected)="selectIsin($event, linkIndex)"
@@ -1117,6 +1118,7 @@
                   [multiple]="false"
                   appearance="outline"
                   label="Equity"
+                  [WithIds]="true"
                   *ngIf="link.value.general.Type == opcvmCompositionType.Equity"
                 ></isin-autocomplete>
               </div>
@@ -1137,6 +1139,9 @@
           </ng-container>
 
           <mat-action-row>
+            <button type="button" (click)="formState()">
+              state
+            </button>
             <button
               mat-raised-button
               matStepperPrevious
@@ -1170,7 +1175,7 @@
               ISIN : {{ _generalGroup.controls["Isin"]?.value }}
             </li>
             <li class="list-group-item">
-              Name : {{ _generalGroup.controls["Description"]?.value }}
+              Name : {{ _generalGroup.controls["Name"]?.value }}
             </li>
             <li class="list-group-item">
               Issuer :

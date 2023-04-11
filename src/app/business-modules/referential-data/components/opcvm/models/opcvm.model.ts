@@ -100,7 +100,13 @@ export class Opcvm {
   ActifNetGlobal: number;
   ValidationStatusID: number;
   ValidationStatus: ValidationStatus;
+
+  OpcvmCompositions : OpcvmComposition[] = []
 }
+
+export const OpcvmDtoDefaultValues = new Map<string, any>([
+  ["Isin", ""],
+  ["AssetClassID", "OPCVM"]]);
 
 export enum OpcvmCompositionType {
   Bond,

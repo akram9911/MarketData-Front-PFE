@@ -77,6 +77,12 @@ export class EquityService extends ApiService<Equity> {
     );
   }
 
+  public AutoCompleteISINWithIds(query: string): Observable<any[]> {
+    return super.getAnyList<string>(
+      Routes.api_equities_prefix + "AutoCompleteWithIds?isin=" + query
+    );
+  }
+
   public Download(obj: any, filename: string) {
     return super.download(
       Routes.api_equities_prefix + CommonRoutes.api_download_suffix,

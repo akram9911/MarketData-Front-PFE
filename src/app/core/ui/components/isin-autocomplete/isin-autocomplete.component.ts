@@ -30,13 +30,14 @@ export class IsinAutocompleteComponent implements OnInit {
   searchIsinControl = new FormControl("");
   filteredIsins;
   isinsToUpdate = [];
-  isins: string[];
+  isins: any[];
 
   @Output() isinSelected = new EventEmitter();
   @Input() type: "dealHub" | "bond" | "equity" | "corporateAction" = "bond";
   @Input() appearance: "outline" | "standard" = "standard";
   @Input() multiple: boolean = false;
   @Input() label = 'Isins'
+  @Input() WithIds = false
 
   service;
 
@@ -68,9 +69,17 @@ export class IsinAutocompleteComponent implements OnInit {
   }
 
   private _filterIsins(value: string) {
-    this.service.AutoCompleteISIN(value).subscribe((res: any) => {
-      this.isins = res;
-    });
+    if(this.WithIds){
+      console.log('selecting with ids')
+      this.service.AutoCompleteISINWithIds(value).subscribe((res: any) => {
+        this.isins = res;
+      });
+    }else{
+      this.service.AutoCompleteISIN(value).subscribe((res: any) => {
+        this.isins = res;
+      });
+    }
+
   }
 
   selected(event: MatAutocompleteSelectedEvent): void {
@@ -79,7 +88,7 @@ export class IsinAutocompleteComponent implements OnInit {
       this.isinSelected.emit(this.selectedIsins);
     } else {
       if (this.selectedIsins.length === 0) {
-        this.selectedIsins.push(event.option.viewValue);
+        this.selectedIsins.push(event.option.value);
         this.isinSelected.emit(this.selectedIsins[0]);
         this.isinInput.nativeElement.disabled = true;
       }
