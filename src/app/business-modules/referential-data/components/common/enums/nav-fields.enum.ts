@@ -19,6 +19,7 @@ export enum Navfields {
   Form,
   CentralizingAgent,
   Issuer,
+  ValidationStatus
 }
 
 export const NavfieldsMap = new Map<number, string>([
@@ -42,4 +43,5 @@ export const NavfieldsMap = new Map<number, string>([
   [Navfields.Form, "Form"],
   [Navfields.CentralizingAgent, "CentralizingAgent"],
   [Navfields.Issuer, "Issuer"],
+  [Navfields.ValidationStatus, "ValidationStatus"],
 ]);

@@ -192,8 +192,8 @@
                 </mat-error>
               </mat-form-field>
             </div>
-            <div class="col-6" style="margin-top: 14x">
-              <mat-checkbox formControlName="IsDematerialized" color="primary"
+            <div class="col-6" >
+              <mat-checkbox formControlName="IsDematerialized" color="primary" style="padding-top: 20px"
                 >Is dematerialized</mat-checkbox
               >
               <mat-error
@@ -1057,7 +1057,7 @@
         </div>
       </mat-step>
 
-      <mat-step [stepControl]="_addForm['controls'].links" errorMessage="">
+      <mat-step [stepControl]="_addForm['controls'].links" errorMessage="" [hasError]="linksError">
         <div formGroupName="links">
           <ng-template matStepLabel>Links</ng-template>
 
@@ -1111,6 +1111,7 @@
                   label="Bond"
                   *ngIf="link.value.general.Type == opcvmCompositionType.Bond"
                   [WithIds]="true"
+                  [blackListedIsins]="selectedIsins.Bonds"
                 ></isin-autocomplete>
                 <isin-autocomplete
                   (isinSelected)="selectIsin($event, linkIndex)"
@@ -1119,6 +1120,7 @@
                   appearance="outline"
                   label="Equity"
                   [WithIds]="true"
+                  [blackListedIsins]="selectedIsins.Equities"
                   *ngIf="link.value.general.Type == opcvmCompositionType.Equity"
                 ></isin-autocomplete>
               </div>
@@ -1139,9 +1141,7 @@
           </ng-container>
 
           <mat-action-row>
-            <button type="button" (click)="formState()">
-              state
-            </button>
+
             <button
               mat-raised-button
               matStepperPrevious

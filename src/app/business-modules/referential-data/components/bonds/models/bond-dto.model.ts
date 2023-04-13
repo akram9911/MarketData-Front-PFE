@@ -184,4 +184,5 @@ export const BondDtoDefaultValues = new Map<string, any>([
   ["TypeOfExDvdDaysID", ""],
   ["PaymentLag", 0],
   ["TypeOfPaymentLagDaysID", ""],
+  ["ValidationStatusID", "NEW"],
 ]);

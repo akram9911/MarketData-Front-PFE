@@ -38,6 +38,7 @@ import {
   SecuritySector,
   SocieteGestion,
   ValidationStatus,
+  QuotationMode,
 } from "../../common/models/common-models.model";
 import {
   ReferenceDate,
@@ -190,6 +191,10 @@ export class Bond implements IModel {
   QuotationNature: QuotationNature;
   RiskSecteurID: number;
   RiskSecteur: RiskSecteur;
+  ValidationStatusID: number;
+  ValidationStatus: ValidationStatus;
+  QuotationModeID: number;
+  QuotationMode: QuotationMode;
 
   CusipCode: string;
   Ticker: string;

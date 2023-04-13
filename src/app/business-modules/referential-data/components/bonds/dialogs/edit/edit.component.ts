@@ -36,6 +36,8 @@ import {
   RiskSecteur,
   SecteurGestion,
   SecuritySector,
+  ValidationStatus,
+  QuotationMode,
 } from "../../../common/models/common-models.model";
 import {
   ReferenceDateMap,
@@ -158,6 +160,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
   secteurGestions: SecteurGestion[] = [];
   quotationNatures: QuotationNature[] = [];
   riskSecteurs: RiskSecteur[] = [];
+  validationStatuses: ValidationStatus[] = [];
+  quotationModes: QuotationMode[] = [];
 
   _editForm: FormGroup;
   _generalGroup: FormGroup;
@@ -336,6 +340,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
       Underlying: [, [ServerValidation]],
       PrivatePlacement: [, [ServerValidation]],
       ExDividendBusB: [, [ServerValidation]],
+      ValidationStatusID: [, [ServerValidation]],
+      QuotationModeID: [, [ServerValidation]],
     });
     this._optionaliteGroup = this._fb.group({
       IsCallable: [false, [Validators.required, ServerValidation]],
@@ -775,6 +781,17 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .getAll(BasicTypes.RiskSecteur)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.riskSecteurs = res));
+
+      this._basicTypeGetterService
+      .getAll(BasicTypes.ValidationStatus)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.validationStatuses = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.QuotationModes)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.quotationModes = res));
   }
 
   // Form Array Getters

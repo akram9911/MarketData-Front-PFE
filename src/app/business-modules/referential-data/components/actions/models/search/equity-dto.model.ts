@@ -102,4 +102,5 @@ export const EquityDtoDefaultValues = new Map<string, any>([
   ["CurrentFaceValue", 0],
   ["CurrentFaceValueDate", ""],
   ["EquityTermSheet", ""],
+  ["ValidationStatusID", "NEW"],
 ]);

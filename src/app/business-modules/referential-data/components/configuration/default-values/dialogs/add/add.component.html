@@ -5,7 +5,7 @@
     <mat-form-field color="primary" appearance="outline">
       <mat-label>Table</mat-label>
       <mat-select formControlName="Tables">
-        <mat-option *ngFor="let e of tables | keyvalue" [value]="e.value">
+        <mat-option *ngFor="let e of tables | keyvalue" [value]="e.key">
           {{ e.value }}
         </mat-option>
       </mat-select>
@@ -18,7 +18,7 @@
     <mat-form-field color="primary" appearance="outline">
       <mat-label>Navigation field</mat-label>
       <mat-select formControlName="Navfields">
-        <mat-option *ngFor="let e of navfields | keyvalue" [value]="e.value">
+        <mat-option *ngFor="let e of navfields | keyvalue" [value]="e.key">
           {{ e.value }}
         </mat-option>
       </mat-select>

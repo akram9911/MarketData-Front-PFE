@@ -2172,6 +2172,57 @@
               </mat-form-field>
             </div>
           </div>
+
+          <div class="row">
+            <div class="col">
+                <mat-form-field appearance="outline">
+                  <mat-label>Validation Status</mat-label>
+                  <mat-select formControlName="ValidationStatusID">
+                    <mat-option
+                      *ngFor="let d of validationStatuses"
+                      [value]="d.ID"
+                    >
+                      {{ d.ShortName }}
+                    </mat-option>
+                  </mat-select>
+                  <mat-error
+                    *ngIf="
+                      _extrasGroup.controls['ValidationStatusID'].hasError(
+                        'ServerValidation'
+                      )
+                    "
+                  >
+                    <div *ngFor="let err of errors.ValidationStatusID">
+                      - {{ err }}
+                    </div>
+                  </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Quotation Mode</mat-label>
+                <mat-select formControlName="QuotationModeID">
+                  <mat-option
+                    *ngFor="let d of quotationModes"
+                    [value]="d.ID"
+                  >
+                    {{ d.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _extrasGroup.controls['QuotationModeID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.QuotationModeID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
         </div>
         <mat-action-row>
           <button

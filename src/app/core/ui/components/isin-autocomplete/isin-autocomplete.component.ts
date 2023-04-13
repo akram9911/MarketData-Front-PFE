@@ -38,6 +38,7 @@ export class IsinAutocompleteComponent implements OnInit {
   @Input() multiple: boolean = false;
   @Input() label = 'Isins'
   @Input() WithIds = false
+  @Input() blackListedIsins : string[] = []
 
   service;
 
@@ -70,13 +71,12 @@ export class IsinAutocompleteComponent implements OnInit {
 
   private _filterIsins(value: string) {
     if(this.WithIds){
-      console.log('selecting with ids')
       this.service.AutoCompleteISINWithIds(value).subscribe((res: any) => {
-        this.isins = res;
+        this.isins = res.filter(x => !this.blackListedIsins.includes(x.Isin));
       });
     }else{
       this.service.AutoCompleteISIN(value).subscribe((res: any) => {
-        this.isins = res;
+        this.isins = res.filter(x => !this.blackListedIsins.includes(x));
       });
     }
 

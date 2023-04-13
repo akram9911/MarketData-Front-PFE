@@ -101,12 +101,23 @@ export class Opcvm {
   ValidationStatusID: number;
   ValidationStatus: ValidationStatus;
 
-  OpcvmCompositions : OpcvmComposition[] = []
+  OpcvmCompositions: OpcvmComposition[] = [];
 }
 
 export const OpcvmDtoDefaultValues = new Map<string, any>([
   ["Isin", ""],
-  ["AssetClassID", "OPCVM"]]);
+  ["ValidationStatusID", "NEW"],
+  ["CurrencyID", "MAD"],
+  ["IssuerID", "CDG_CAPITAL"],
+  ["ExchangeID", "CASABLANCA"],
+  ["AssetClassID", "OPCVM"],
+  ["QuotationNatureID", "DEFAULT"],
+  ["CountryID", "MAR"],
+  ["DividendFrequencyID", "ANNUEL"],
+  ["QuantityTypeID", "DEFAULT"],
+  ["AssetSubClassID", "ANC"],
+  ["SecuritySectorID", "DEFAULT"],
+]);
 
 export enum OpcvmCompositionType {
   Bond,
@@ -118,16 +129,15 @@ export const OpcvmCompositionTypeMap = new Map<number, string>([
   [OpcvmCompositionType.Equity, "Equity"],
 ]);
 
-
 export class OpcvmComposition {
   ID: number;
   RowVersion: number;
   CreatedOn: Date;
   DataSourceType: DataSourceType;
-  BondID : number;
-  Bond : Bond;
+  BondID: number;
+  Bond: Bond;
   EquityID: number;
-  Equity : Equity;
+  Equity: Equity;
   OpcvmID: number;
   OPCVM: Opcvm;
   Type: OpcvmCompositionType;

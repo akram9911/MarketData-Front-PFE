@@ -37,6 +37,8 @@ import {
   RateNature,
   RiskSecteur,
   SecteurGestion,
+  ValidationStatus,
+  QuotationMode,
 } from "../../../common/models/common-models.model";
 import {
   ReferenceDateMap,
@@ -157,6 +159,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
   secteurGestions: SecteurGestion[] = [];
   quotationNatures: QuotationNature[] = [];
   riskSecteurs: RiskSecteur[] = [];
+  validationStatuses: ValidationStatus[] = [];
+  quotationModes: QuotationMode[] = [];
 
   _addForm: FormGroup;
   _generalGroup: FormGroup;
@@ -316,7 +320,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       SecteurGestionID: [null, [ServerValidation]],
       QuotationNatureID: [null, [ServerValidation]],
       RiskSecteurID: [null, [ServerValidation]],
-      CusipCode: [, [ServerValidation]],
+      CusipCode: [, [Validators.required, ServerValidation]],
       Ticker: [, [ServerValidation]],
       Tick: [, [ServerValidation]],
       CouponPaymentBusB: [, [ServerValidation]],
@@ -326,6 +330,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Underlying: [, [ServerValidation]],
       PrivatePlacement: [, [ServerValidation]],
       ExDividendBusB: [, [ServerValidation]],
+      ValidationStatusID: [, [Validators.required,ServerValidation]],
+      QuotationModeID: [, [ServerValidation]],
     });
     this._optionaliteGroup = this._fb.group({
       IsCallable: [false, [Validators.required, ServerValidation]],
@@ -347,6 +353,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
       convertibilite: this._convertibiliteGroup,
       DynamicCashflows: this._fb.array([]),
     });
+
+    //this.validationRules();
+  }
+
+  validationRules() {
     this._addForm.get("coupon.IndexationRateID").disable();
     this._addForm.get("coupon.SpreadAtIssueDate").disable();
     this._addForm.get("coupon.InterestStartDate").disable();
@@ -721,6 +732,21 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .getAll(BasicTypes.RiskSecteur)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.riskSecteurs = res));
+    this._basicTypeGetterService
+      .getAll(BasicTypes.ValidationStatus)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.validationStatuses = res;
+        this._extrasGroup.patchValue({
+          ValidationStatusID: this.validationStatuses.find(
+            (x) => x.ShortName == BondDtoDefaultValues.get("ValidationStatusID")
+          ).ID,
+        });
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.QuotationModes)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.quotationModes = res));
   }
 
   // Form Array Getters
