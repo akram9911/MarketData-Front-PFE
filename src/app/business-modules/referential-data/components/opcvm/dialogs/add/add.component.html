@@ -192,8 +192,11 @@
                 </mat-error>
               </mat-form-field>
             </div>
-            <div class="col-6" >
-              <mat-checkbox formControlName="IsDematerialized" color="primary" style="padding-top: 20px"
+            <div class="col-6">
+              <mat-checkbox
+                formControlName="IsDematerialized"
+                color="primary"
+                style="padding-top: 20px"
                 >Is dematerialized</mat-checkbox
               >
               <mat-error
@@ -1057,7 +1060,11 @@
         </div>
       </mat-step>
 
-      <mat-step [stepControl]="_addForm['controls'].links" errorMessage="" [hasError]="linksError">
+      <mat-step
+        [stepControl]="_addForm['controls'].links"
+        errorMessage=""
+        [hasError]="linksError"
+      >
         <div formGroupName="links">
           <ng-template matStepLabel>Links</ng-template>
 
@@ -1073,10 +1080,10 @@
           <mat-divider class="my-4"></mat-divider>
           <div *ngFor="let link of Links.controls; let linkIndex = index">
             <div
-              class="row link-row"
+              class="row link-row align-items-baseline"
               [formGroup]="Links.controls[linkIndex]['controls'].general"
             >
-              <div class="col">
+              <div class="col-2">
                 <mat-form-field appearance="outline">
                   <mat-label>Type</mat-label>
                   <mat-select formControlName="Type">
@@ -1089,30 +1096,24 @@
                   </mat-select>
                 </mat-form-field>
               </div>
-              <div class="col">
-                <mat-form-field color="primary" appearance="outline">
-                  <mat-label>Weight</mat-label>
-                  <input matInput type="number" formControlName="Weight" />
-                  <mat-icon matSuffix>percent</mat-icon>
-                  <mat-error *ngIf="link['controls'].general.controls['Weight'].errors?.min != null">
-                    - The weight should be greater than or equals 0
-                  </mat-error>
-                  <mat-error *ngIf="link['controls'].general.controls['Weight'].errors?.max != null">
-                    - The weight should be less than or equals 100
-                  </mat-error>
-                </mat-form-field>
-              </div>
-              <div class="col">
+              <div
+                class="col"
+                *ngIf="link.value.general.Type == opcvmCompositionType.Bond"
+              >
                 <isin-autocomplete
                   (isinSelected)="selectIsin($event, linkIndex)"
                   type="bond"
                   [multiple]="false"
                   appearance="outline"
                   label="Bond"
-                  *ngIf="link.value.general.Type == opcvmCompositionType.Bond"
                   [WithIds]="true"
                   [blackListedIsins]="selectedIsins.Bonds"
                 ></isin-autocomplete>
+              </div>
+              <div
+                class="col"
+                *ngIf="link.value.general.Type == opcvmCompositionType.Equity"
+              >
                 <isin-autocomplete
                   (isinSelected)="selectIsin($event, linkIndex)"
                   type="equity"
@@ -1121,10 +1122,39 @@
                   label="Equity"
                   [WithIds]="true"
                   [blackListedIsins]="selectedIsins.Equities"
-                  *ngIf="link.value.general.Type == opcvmCompositionType.Equity"
                 ></isin-autocomplete>
               </div>
-              <div class="col-1">
+              <div class="col-2">
+                <mat-form-field color="primary" appearance="outline">
+                  <mat-label>Weight</mat-label>
+                  <input matInput type="number" formControlName="Weight" />
+                  <mat-icon matSuffix>percent</mat-icon>
+                  <mat-error
+                    *ngIf="
+                      link['controls'].general.controls['Weight'].errors?.min !=
+                      null
+                    "
+                  >
+                    - The weight should be greater than or equals 0
+                  </mat-error>
+                  <mat-error
+                    *ngIf="
+                      link['controls'].general.controls['Weight'].errors?.max !=
+                      null
+                    "
+                  >
+                    - The weight should be less than or equals 100
+                  </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="col-2">
+                <mat-form-field color="primary" appearance="outline">
+                  <mat-label>Face Value</mat-label>
+                  <input matInput type="number" formControlName="FaceValue" [readonly]="true" />
+                  <mat-icon matSuffix>attach_money</mat-icon>
+                </mat-form-field>
+              </div>
+              <div class="col-1 col-auto">
                 <button mat-fab color="warn" (click)="deleteLink(linkIndex)">
                   <mat-icon>delete</mat-icon>
                 </button>
@@ -1141,7 +1171,6 @@
           </ng-container>
 
           <mat-action-row>
-
             <button
               mat-raised-button
               matStepperPrevious

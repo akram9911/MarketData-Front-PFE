@@ -140,7 +140,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   ngOnInit() {
     this.fillLists();
     this.initForms();
-    //this.dummyOPCVM()//default values for testing
+    this.dummyOPCVM()//default values for testing
   }
 
   dummyOPCVM(){
@@ -155,7 +155,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CurrentFaceValueDate : new Date(),
       InitialNumberOfShares: 100
     })
-
     this._otherGroup.patchValue({
       MaturityDate : new Date(),
       ActifNetGlobal : 100
@@ -232,13 +231,13 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
   fillLists() {
     //maybe a default values call in the future
-    /* this._defaultvalueService
+    this._defaultvalueService
     .GetAll()
     .pipe(takeUntil(this._destroyed$))
     .subscribe(
       (res) => {
         res
-          .filter((x) => x.Tables == TablesMap.get(Tables.Bonds))
+          .filter((x) => x.Tables == TablesMap.get(Tables.OPCVM))
           .map((x) => {
             OpcvmDtoDefaultValues.set(x.Navfields + "ID", x.DefaultValue);
           });
@@ -247,19 +246,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
       (err) => {
         this.loadValues();
       }
-    ); */
-      console.log(OpcvmDtoDefaultValues)
-    this.loadValues();
+    );
 
   }
 
   loadValues(): void {
-    this._basicTypeGetterService
-      .getAll(BasicTypes.EquityClasses)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.equityClasses = res;
-      });
+
     this._basicTypeGetterService
       .getAll(BasicTypes.AssetClasses)
       .pipe(takeUntil(this._destroyed$))
@@ -282,18 +274,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
           )?.ID,
         });
       });
-    this._basicTypeGetterService
-      .getAll(BasicTypes.EquityTypes)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.equityTypes = res;
-      });
-    this._basicTypeGetterService
-      .getAll(BasicTypes.Sectors)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.sectors = res;
-      });
     this._issuerService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
@@ -310,13 +290,17 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.centralizingAgents = res;
+        this._generalGroup.patchValue({
+          CentralizingAgentID: this.centralizingAgents.find(
+            (x) => x.ShortName == OpcvmDtoDefaultValues.get("CentralizingAgentID")
+          )?.ID,
+        });
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.StockExchange)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.stockExchanges = res;
-
         this._generalGroup.patchValue({
           MarketID: this.stockExchanges.find(
             (x) => x.ShortName == OpcvmDtoDefaultValues.get("ExchangeID")
@@ -328,6 +312,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.forms = res;
+        this._generalGroup.patchValue({
+          FormID: this.forms.find(
+            (x) => x.ShortName == OpcvmDtoDefaultValues.get("FormID")
+          )?.ID,
+        });
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.Frequency)
@@ -345,6 +334,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.quotationModes = res;
+        this._cotationGroup.patchValue({
+          QuotationModeID: this.quotationModes.find(
+            (x) => x.ShortName == OpcvmDtoDefaultValues.get("QuotationModeID")
+          )?.ID,
+        });
       });
 
     this._basicTypeGetterService
@@ -468,21 +462,26 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   addLink(): void {
-    this.Links.push(
-      this._fb.group({
-        general : this._fb.group({
-          Type: [, [ServerValidation]],
-          Weight: [0, [ServerValidation, Validators.min(0) , Validators.max(100)]],
-          BondID: [, [ServerValidation]],
-          EquityID: [, [ServerValidation]],
-        })
+    const faceValue = this._emissionGroup.value.CurrentFaceValue;
+    const link = this._fb.group({
+      general : this._fb.group({
+        Type: [, [ServerValidation, Validators.required]],
+        Weight: [0, [ServerValidation, Validators.min(0) , Validators.max(100), Validators.required]],
+        BondID: [, [ServerValidation, ]],
+        EquityID: [, [ServerValidation, ]],
+        FaceValue: [, [ServerValidation, Validators.required]],
       })
-    );
+    });
+    link.get("general.Weight").valueChanges.subscribe(v => {
+      link.get("general.FaceValue").patchValue(faceValue * (v * 0.01))
+    })
+    this.Links.push(link);
+
     this._cdr.detectChanges();
   }
 
   formState(){
-    console.log(this.getCompositionLinks(1))
+    console.log(this._addForm)
   }
 
   selectIsin(isin: any, linkIndex: number): void {
@@ -610,6 +609,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
         EquityID: link.general.EquityID,
         Type: link.general.Type,
         Weight: link.general.Weight,
+        FaceValue: link.general.FaceValue,
       });
     });
   }

@@ -64,6 +64,7 @@ export class OpcvmCompositionDto {
   OpcvmID: number;
   Type: OpcvmCompositionType;
   Weight: number;
+  FaceValue: number;
 
   public constructor(init?: Partial<OpcvmCompositionDto>) {
     Object.assign(this, init);

@@ -36,9 +36,9 @@ export class IsinAutocompleteComponent implements OnInit {
   @Input() type: "dealHub" | "bond" | "equity" | "corporateAction" = "bond";
   @Input() appearance: "outline" | "standard" = "standard";
   @Input() multiple: boolean = false;
-  @Input() label = 'Isins'
-  @Input() WithIds = false
-  @Input() blackListedIsins : string[] = []
+  @Input() label = "Isins";
+  @Input() WithIds = false;
+  @Input() blackListedIsins: string[] = [];
 
   service;
 
@@ -70,16 +70,15 @@ export class IsinAutocompleteComponent implements OnInit {
   }
 
   private _filterIsins(value: string) {
-    if(this.WithIds){
+    if (this.WithIds) {
       this.service.AutoCompleteISINWithIds(value).subscribe((res: any) => {
-        this.isins = res.filter(x => !this.blackListedIsins.includes(x.Isin));
+        this.isins = res.filter((x) => !this.blackListedIsins.includes(x.Isin));
       });
-    }else{
+    } else {
       this.service.AutoCompleteISIN(value).subscribe((res: any) => {
-        this.isins = res.filter(x => !this.blackListedIsins.includes(x));
+        this.isins = res.filter((x) => !this.blackListedIsins.includes(x));
       });
     }
-
   }
 
   selected(event: MatAutocompleteSelectedEvent): void {
@@ -109,8 +108,9 @@ export class IsinAutocompleteComponent implements OnInit {
     if (index >= 0) {
       this.selectedIsins.splice(index, 1);
       this.isinSelected.emit(this.selectedIsins);
-      this.isinInput.nativeElement.disabled =
-        !(!this.multiple && this.selectedIsins.length === 0);
+      this.isinInput.nativeElement.disabled = !(
+        !this.multiple && this.selectedIsins.length === 0
+      );
     }
   }
   add(event: MatChipInputEvent): void {
