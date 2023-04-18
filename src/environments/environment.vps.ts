@@ -30,6 +30,8 @@ export const environment = {
   APP_EMAIL: "platform@cdgcapital.ma",
   // TinyMCE Config
   WIRIS_PLUGIN_PATH: `${BASE_URL}/PSW/assets/scripts/plugin.min.js`,
+  manualEndpoints : false,
+  bypassSecurity : false
 };
 
 /*
