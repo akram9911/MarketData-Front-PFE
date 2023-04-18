@@ -1,5 +1,5 @@
 <div mat-dialog-title class="dialog-title">
-  <h1>Add OPCVM</h1>
+  <h1>Edit OPCVM</h1>
   <button
     mat-icon-button
     aria-label="close dialog"
@@ -1071,6 +1071,9 @@
             Add new link
           </button>
           <mat-divider class="my-4"></mat-divider>
+          <div class="row col alert alert-danger" *ngIf="linkWeightErrors">
+            <p>Les poids des liens à dépasser 100%</p>
+          </div>
           <div *ngFor="let link of Links.controls; let linkIndex = index">
             <div
               class="row link-row"
@@ -1089,39 +1092,73 @@
                   </mat-select>
                 </mat-form-field>
               </div>
-              <div class="col">
-                <mat-form-field color="primary" appearance="outline">
-                  <mat-label>Weight</mat-label>
-                  <input matInput type="number" formControlName="Weight" />
-                  <mat-icon matSuffix>percent</mat-icon>
-                  <mat-error *ngIf="link['controls'].general.controls['Weight'].errors?.min != null">
-                    - The weight should be greater than or equals 0
-                  </mat-error>
-                  <mat-error *ngIf="link['controls'].general.controls['Weight'].errors?.max != null">
-                    - The weight should be less than or equals 100
-                  </mat-error>
-                </mat-form-field>
-              </div>
-              <div class="col">
+              <div
+                class="col"
+                *ngIf="link.value.general.Type == opcvmCompositionType.Bond"
+              >
                 <isin-autocomplete
                   (isinSelected)="selectIsin($event, linkIndex)"
                   type="bond"
                   [multiple]="false"
                   appearance="outline"
                   label="Bond"
-                  *ngIf="link.value.general.Type == opcvmCompositionType.Bond"
+                  [WithIds]="true"
+                  [blackListedIsins]="selectedIsins.Bonds"
+                  [preselectedIsin]="link.value.general.BondID"
                 ></isin-autocomplete>
+              </div>
+              <div
+                class="col"
+                *ngIf="link.value.general.Type == opcvmCompositionType.Equity"
+              >
                 <isin-autocomplete
                   (isinSelected)="selectIsin($event, linkIndex)"
                   type="equity"
                   [multiple]="false"
                   appearance="outline"
                   label="Equity"
-                  *ngIf="link.value.general.Type == opcvmCompositionType.Equity"
+                  [WithIds]="true"
+                  [blackListedIsins]="selectedIsins.Equities"
+                  [preselectedIsin]="link.value.general.EquityID"
                 ></isin-autocomplete>
               </div>
+              <div class="col-2">
+                <mat-form-field color="primary" appearance="outline">
+                  <mat-label>Weight</mat-label>
+                  <input matInput type="number" formControlName="Weight" />
+                  <mat-icon matSuffix>percent</mat-icon>
+                  <mat-error
+                    *ngIf="
+                      link['controls'].general.controls['Weight'].errors?.min !=
+                      null
+                    "
+                  >
+                    - The weight should be greater than or equals 0
+                  </mat-error>
+                  <mat-error
+                    *ngIf="
+                      link['controls'].general.controls['Weight'].errors?.max !=
+                      null
+                    "
+                  >
+                    - The weight should be less than or equals 100
+                  </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="col-2">
+                <mat-form-field color="primary" appearance="outline">
+                  <mat-label>Face Value</mat-label>
+                  <input
+                    matInput
+                    type="number"
+                    formControlName="FaceValue"
+                    [readonly]="true"
+                  />
+                  <mat-icon matSuffix>attach_money</mat-icon>
+                </mat-form-field>
+              </div>
               <div class="col-1">
-                <button mat-fab color="warn" (click)="deleteLink(linkIndex)">
+                <button mat-fab color="warn" (click)="deleteLink(linkIndex)" type="button">
                   <mat-icon>delete</mat-icon>
                 </button>
               </div>
@@ -1167,28 +1204,30 @@
         <div class="bd-callout bd-callout-warning">
           <ul class="list-group">
             <li class="list-group-item">
-              ISIN : {{ _generalGroup.controls["Isin"]?.value }}
+              ISIN : <b>{{ _generalGroup.controls["Isin"]?.value }}</b>
             </li>
             <li class="list-group-item">
-              Name : {{ _generalGroup.controls["Description"]?.value }}
+              Name : <b> {{ _generalGroup.controls["Name"]?.value }}</b>
             </li>
             <li class="list-group-item">
               Issuer :
-              {{
+              <b>{{
                 getLabelFromArray(
                   _generalGroup.controls["IssuerID"].value,
                   issuers
                 )?.ShortName
-              }}
+              }}</b>
             </li>
             <li class="list-group-item">
               Currrency :
-              {{
-                getLabelFromArray(
-                  _generalGroup.controls["CurrencyID"].value,
-                  currencies
-                )?.ShortName
-              }}
+              <b>
+                {{
+                  getLabelFromArray(
+                    _generalGroup.controls["CurrencyID"].value,
+                    currencies
+                  )?.ShortName
+                }}
+              </b>
             </li>
           </ul>
         </div>

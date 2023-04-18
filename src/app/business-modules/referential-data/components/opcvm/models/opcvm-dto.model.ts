@@ -59,6 +59,7 @@ export class OpcvmDto {
 
 
 export class OpcvmCompositionDto {
+  ID: number;
   BondID : number;
   EquityID: number;
   OpcvmID: number;

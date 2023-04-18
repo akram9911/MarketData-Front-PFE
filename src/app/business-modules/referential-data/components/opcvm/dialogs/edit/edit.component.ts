@@ -56,14 +56,17 @@ import {
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
-import { OpcvmDto } from "../../models/opcvm-dto.model";
+import { OpcvmCompositionDto, OpcvmDto } from "../../models/opcvm-dto.model";
 import { OpcvmService } from "../../services/opcvm.service";
 import {
   Opcvm,
   OpcvmComposition,
   OpcvmCompositionType,
   OpcvmCompositionTypeMap,
+  OpcvmCompositionTypeReverseMap,
 } from "../../models/opcvm.model";
+import { forkJoin, Observable } from "rxjs";
+import { OpcvmCompositionService } from "../../services/opcvm-composition.service";
 
 @Component({
   selector: "app-edit",
@@ -117,11 +120,20 @@ export class EditComponent extends TerminateComponent implements OnInit {
   _otherGroup: FormGroup;
   _linksGroup: FormArray;
   errors: any;
+  linkErrors: any;
+  linkWeightErrors = false;
+  loading = false;
+
+  selectedIsins = {
+    Bonds: [],
+    Equities: [],
+  };
 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _opcvmService: OpcvmService,
+    private _opcvmCompositionService: OpcvmCompositionService,
     private _issuerService: IssuerService,
     private _centralagentService: CentralizingAgentService,
     private _basicTypeGetterService: BasicTypeGetterService,
@@ -132,9 +144,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.fillLists();
     this.initForms();
-    this.patchForm();
+    this.fillLists();
   }
 
   initForms() {
@@ -279,9 +290,14 @@ export class EditComponent extends TerminateComponent implements OnInit {
         });
 
         // get opcvm compositions
-        opcvm.OpcvmCompositions.map(x => {
-          this.addLink(x)
-        })
+        this._opcvmCompositionService
+          .GetByOpcvmId(this.editedOpcvm.ID)
+          .subscribe((links) => {
+            console.log(links);
+            links.map((x) => {
+              this.addLink(x);
+            });
+          });
       });
   }
 
@@ -444,35 +460,70 @@ export class EditComponent extends TerminateComponent implements OnInit {
     return this._addForm.controls.links as FormArray;
   }
 
-  addLink(link? : OpcvmComposition): void {
-    this.Links.push(
-      this._fb.group({
-        general: this._fb.group({
-          Type: [link?.Type && null, [ServerValidation]],
-          Weight: [
-            link?.Weight && 0,
-            [ServerValidation, Validators.min(0), Validators.max(100)],
-          ],
-          BondID: [link?.BondID && null, [ServerValidation]],
-          EquityID: [link?.EquityID && null, [ServerValidation]],
-        }),
-      })
-    );
-    this._cdr.detectChanges();
+  addLink(link?: OpcvmComposition): void {
+    const linkGroup = this._fb.group({
+      general: this._fb.group({
+        ID: [link?.ID ?? null, [ServerValidation]],
+        Type: [
+          OpcvmCompositionTypeReverseMap.get(link?.Type + "") ?? null,
+          [ServerValidation],
+        ],
+        Weight: [
+          link?.Weight ?? 0,
+          [ServerValidation, Validators.min(0), Validators.max(100)],
+        ],
+        BondID: [link?.BondID ?? null, [ServerValidation]],
+        EquityID: [link?.EquityID ?? null, [ServerValidation]],
+        FaceValue: [link?.FaceValue ?? null, [ServerValidation]],
+      }),
+    });
+
+    this.Links.push(linkGroup);
+
+    linkGroup.get("general.Weight").valueChanges.subscribe((v) => {
+      const faceValue = this._emissionGroup.value.CurrentFaceValue;
+      linkGroup.get("general.FaceValue").patchValue(faceValue * (v * 0.01));
+
+      const weightTotal = this.Links.value.reduce(
+        (acc, current) => acc + current.general.Weight,
+        0
+      );
+      this.linkWeightErrors = weightTotal > 100;
+    });
   }
 
-  formState() {
-    console.log(this.Links);
-  }
+  selectIsin(isin: any, linkIndex: number): void {
+    if (
+      this.Links.at(linkIndex).value.general.Type == OpcvmCompositionType.Bond
+    ) {
+      this.Links.at(linkIndex).patchValue({
+        general: {
+          BondID: isin.ID,
+        },
+      });
 
-  selectIsin(isin: string, linkIndex: number): void {
-    if (this.Links.at(linkIndex).value.Type == OpcvmCompositionType.Bond) {
+      this.selectedIsins.Bonds.push(isin.Isin);
     } else {
+      this.Links.at(linkIndex).patchValue({
+        general: {
+          EquityID: isin.ID,
+        },
+      });
+      this.selectedIsins.Equities.push(isin.Isin);
     }
   }
 
   deleteLink(linkIndex: number): void {
-    this.Links.removeAt(linkIndex);
+    const link = this.Links.get(`${linkIndex}.general`)
+    if( link.value.ID  ){
+      this._opcvmCompositionService.Delete(link.value.ID).subscribe(res => {
+        this.Links.removeAt(linkIndex);
+      }, err => {
+        this.linkErrors = err.message
+      })
+    }else{
+      this.Links.removeAt(linkIndex);
+    }
   }
 
   getIsinSelectorLabel(linkIndex: number): string {
@@ -483,13 +534,36 @@ export class EditComponent extends TerminateComponent implements OnInit {
 
   submit() {
     this._opcvmService
-      .Edit(this.data.ID,this.getValueFromForm())
+      .Edit(this.data.ID, this.getValueFromForm())
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
-          this.dialogRef.close({
-            status: DialogResponseStatus.Success,
-          } as DialogResponse);
+          const obs: Observable<any>[] = [];
+          this.getCompositionLinks(this.editedOpcvm.ID).map((link) => {
+            if (link.ID) {
+              obs.push(this._opcvmCompositionService.Edit(link.ID, link));
+            } else {
+              obs.push(this._opcvmCompositionService.Add(link));
+            }
+          });
+          if (obs.length == 0) {
+            this.loading = false;
+          }
+          forkJoin(obs)
+            .pipe(takeUntil(this._destroyed$))
+            .subscribe(
+              (res) => {
+                this.errors = null;
+                this.loading = false;
+                this.dialogRef.close({
+                  status: DialogResponseStatus.Success,
+                } as DialogResponse);
+              },
+              (err) => {
+                this.errors = err.message;
+                this.loading = false;
+              }
+            );
         },
         (err) => {
           this.errors = err.message;
@@ -552,6 +626,20 @@ export class EditComponent extends TerminateComponent implements OnInit {
       NominalDecimal: this._addForm.value.other.NominalDecimal,
       ActifNetGlobal: this._addForm.value.other.ActifNetGlobal,
       ValidationStatusID: this._addForm.value.other.ValidationStatusID,
+    });
+  }
+
+  getCompositionLinks(opcvmId: number): OpcvmCompositionDto[] {
+    return this.Links.value.map((link) => {
+      return new OpcvmCompositionDto({
+        ID: link.general.ID,
+        OpcvmID: opcvmId,
+        BondID: link.general.BondID,
+        EquityID: link.general.EquityID,
+        Type: link.general.Type,
+        Weight: link.general.Weight,
+        FaceValue: link.general.FaceValue,
+      });
     });
   }
 

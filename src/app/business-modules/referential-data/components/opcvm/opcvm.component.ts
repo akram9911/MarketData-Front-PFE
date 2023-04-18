@@ -27,10 +27,12 @@ import { FormBuilder, FormGroup } from "@angular/forms";
 import { Opcvm } from "./models/opcvm.model";
 import { AddComponent } from "./dialogs/add/add.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
+import { CONSTS } from "src/environments/environment.consts";
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 
 @Component({
   selector: "app-opcvm",
@@ -176,11 +178,11 @@ export class OpcvmComponent extends PswCRUDComponent {
    * @param element
    */
   Audit(element: Opcvm) {
-    /*  super.Dialog(
+     super.Dialog(
       {
         project: CONSTS.REFERENTIAL_PROJECT_NAME,
-        entity: "BondAudit",
-        service: this._bondAuditService,
+        entity: "OpcvmAudit",
+        service: this._opcvmAuditService,
         id: element.ID,
         title: this.title,
       },
@@ -195,7 +197,7 @@ export class OpcvmComponent extends PswCRUDComponent {
         }
       },
       "90%"
-    ); */
+    );
   }
 
   /**

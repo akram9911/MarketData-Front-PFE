@@ -128,6 +128,10 @@ export const OpcvmCompositionTypeMap = new Map<number, string>([
   [OpcvmCompositionType.Bond, "Bond"],
   [OpcvmCompositionType.Equity, "Equity"],
 ]);
+export const OpcvmCompositionTypeReverseMap = new Map<string, number>([
+  ["Bond", OpcvmCompositionType.Bond],
+  ["Equity", OpcvmCompositionType.Equity],
+]);
 
 export class OpcvmComposition {
   ID: number;
@@ -142,4 +146,5 @@ export class OpcvmComposition {
   OPCVM: Opcvm;
   Type: OpcvmCompositionType;
   Weight: number;
+  FaceValue: number;
 }

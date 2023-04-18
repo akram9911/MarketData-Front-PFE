@@ -140,7 +140,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   ngOnInit() {
     this.fillLists();
     this.initForms();
-    this.dummyOPCVM()//default values for testing
+    //this.dummyOPCVM()//default values for testing
   }
 
   dummyOPCVM(){
