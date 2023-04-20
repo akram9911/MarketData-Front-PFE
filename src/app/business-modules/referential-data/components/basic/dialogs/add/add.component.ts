@@ -57,7 +57,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
           });
         },
         (err) => {
-          this.errors = err;
+          this.errors = err.message;
         }
       );
     }else{
@@ -72,7 +72,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
           });
         },
         (err) => {
-          this.errors = err;
+          this.errors = err.message;
         }
       );
     }
