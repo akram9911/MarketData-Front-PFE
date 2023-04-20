@@ -64,6 +64,7 @@ import {
   OpcvmDtoDefaultValues,
 } from "../../models/opcvm.model";
 import { OpcvmCompositionService } from "../../services/opcvm-composition.service";
+import { BondSubClassService } from "../../../basic/services/basic.service";
 
 @Component({
   selector: "app-add",
@@ -131,6 +132,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     private _centralagentService: CentralizingAgentService,
     private _basicTypeGetterService: BasicTypeGetterService,
     private _defaultvalueService: DefaultValuesService,
+    private _bondSubClassService : BondSubClassService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -426,11 +428,10 @@ export class AddComponent extends TerminateComponent implements OnInit {
           )?.ID,
         });
       });
-    this._basicTypeGetterService
-      .getAll(BasicTypes.BondSubClass)
+    this._bondSubClassService.getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
-        this.assetSubClasses = res;
+        this.assetSubClasses = (res as BondSubClass[]).filter(x => x.Category == 'OPCVM')
         this._otherGroup.patchValue({
           AssetSubClassID: this.assetSubClasses.find(
             (x) => x.ShortName == OpcvmDtoDefaultValues.get("AssetSubClassID")

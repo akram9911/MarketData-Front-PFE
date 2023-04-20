@@ -49,6 +49,7 @@ import { BasicTypeGetterService } from "../../../basic/services/basic-type-gette
 import { BasicTypes } from "../../../basic/services/basic-factory";
 import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
+import { BondSubClassService } from "../../../basic/services/basic.service";
 
 @Component({
   selector: "app-add",
@@ -107,6 +108,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     private _centralagentService: CentralizingAgentService,
     private _defaultValueService: DefaultValuesService,
     private _basicTypeGetterService: BasicTypeGetterService,
+    private _bondSubClassService : BondSubClassService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -124,6 +126,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Ticker: ["", [Validators.required, ServerValidation]],
       Description: ["", [Validators.required, ServerValidation]],
       AssetClassID: ["", [Validators.required, ServerValidation]],
+      AssetSubClassID: ["", [ServerValidation]],
       EquityClassID: ["", [Validators.required, ServerValidation]],
       EquityTypeID: ["", [Validators.required, ServerValidation]],
       //SectorID: ["", [Validators.required, ServerValidation]],
@@ -181,7 +184,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       ValidationStatusID: [null, [ServerValidation, Validators.required]],
       MarketTypeID: [null, [ServerValidation]],
       SocieteGestionID: [null, [ServerValidation]],
-      AssetSubClassID: [null, [ServerValidation]],
       //NF v2
       Tick: [null, [ServerValidation]],
       LocalCode: [null, [ServerValidation]],
@@ -207,7 +209,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       cotation: this._cotationGroup,
       other: this._otherGroup,
     });
-
+/*
     this._addForm.get("cotation.Quotation").valueChanges.subscribe((v) => {
       if (v) {
         this._addForm.get("cotation.QuotationModeID").enable();
@@ -223,7 +225,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       } else {
         this._addForm.get("cotation.DelistingDate").disable();
       }
-    });
+    }); */
   }
 
   fillLists() {
@@ -393,11 +395,10 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.quotationNatures = res;
       });
-    this._basicTypeGetterService
-      .getAll(BasicTypes.BondSubClass)
+    this._bondSubClassService.getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
-        this.assetSubClasses = res;
+        this.assetSubClasses = (res as BondSubClass[]).filter(x => x.Category == 'Equity');
       });
       this._basicTypeGetterService
       .getAll(BasicTypes.Indexations)
@@ -431,6 +432,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Ticker: this._addForm.value.general.Ticker,
       Description: this._addForm.value.general.Description,
       AssetClassID: this._addForm.value.general.AssetClassID,
+      AssetSubClassID: this._addForm.value.general.AssetSubClassID,
       EquityClassID: this._addForm.value.general.EquityClassID,
       EquityTypeID: this._addForm.value.general.EquityTypeID,
       CurrencyID: this._addForm.value.general.CurrencyID,
@@ -473,7 +475,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       ValidationStatusID: this._addForm.value.other.ValidationStatusID,
       MarketTypeID: this._addForm.value.other.MarketTypeID,
       SocieteGestionID: this._addForm.value.other.SocieteGestionID,
-      AssetSubClassID: this._addForm.value.other.AssetSubClassID,
 
       //NF v2
       Tick: this._addForm.value.other.Tick,
@@ -509,6 +510,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "Ticker",
           "Description",
           "AssetClassID",
+          "AssetSubClassID",
           "EquityClassID",
           "EquityTypeID",
           "CurrencyID",
@@ -565,7 +567,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "ValidationStatusID",
           "MarketTypeID",
           "SocieteGestionID",
-          "AssetSubClassID",
           "Tick",
           "LocalCode",
           "SecuritySectorID",

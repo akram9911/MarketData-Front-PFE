@@ -93,7 +93,6 @@ export class ActionsComponent extends PswCRUDComponent {
       "Currency.ShortName",
       "Ticker",
       "Description",
-      "Issuer.ShortName",
       "IntroductionDate",
       "Operations",
     ];

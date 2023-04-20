@@ -31,8 +31,8 @@ export const environment = {
   // TinyMCE Config
   WIRIS_PLUGIN_PATH: `${BASE_URL}/PSW/assets/scripts/plugin.min.js`,
 
-  manualEndpoints : true,
-  bypassSecurity : true
+  manualEndpoints : false,
+  bypassSecurity : false
 };
 
 /*

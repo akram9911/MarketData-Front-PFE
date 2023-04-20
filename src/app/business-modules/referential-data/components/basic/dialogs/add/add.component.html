@@ -33,8 +33,18 @@
         <mat-hint>(Optional)</mat-hint>
       </mat-form-field>
     </div>
+    <div class="form" *ngIf="data.type == basicTypes.BondSubClass">
+      <mat-form-field appearance="outline">
+        <mat-label> Category</mat-label>
+        <mat-select [(ngModel)]="_basicElement.Category" name="Category">
+          <mat-option *ngFor="let c of categories" [value]="c">
+            {{ c }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
 
-    <hr>
+    <hr />
 
     <div mat-dialog-actions align="end">
       <button mat-button (click)="onNoClick()" tabindex="-1" color="warn">
@@ -48,7 +58,6 @@
       >
         Save
       </button>
-
     </div>
   </form>
 </div>

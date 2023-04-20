@@ -8,6 +8,7 @@ import { Observable } from "rxjs";
 import * as Routes from "../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { EnvService } from "src/app/core/services/settings/env.service";
+import { BondSubClass } from "../../common/models/common-models.model";
 
 @Injectable({
   providedIn: "root",
@@ -156,14 +157,60 @@ export class AssetClassesService extends BasicService {
 @Injectable({
   providedIn: "root",
 })
-export class BondSubClassService extends BasicService {
+export class BondSubClassService extends ApiService<BondSubClass>  {
+  class_endpoint = "";
+
   constructor(
     protected env: EnvService,
     protected http: HttpClient,
     protected datePipe: DatePipe
   ) {
-    super(env, http, datePipe);
-    this.class_endpoint = Routes.api_bond_classes_prefix;
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("referential");
+  }
+
+  public GetPagedList(
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<BondSubClass[]>> {
+    return super.getPagedList(
+      Routes.api_bond_classes_prefix + "?pageNo=" + pageNo + "&pageSize=" + pageSize
+    );
+  }
+
+  public Count(): Observable<number> {
+    return super.count(Routes.api_bond_classes_prefix + CommonRoutes.api_count_suffix);
+  }
+
+  public getAll(): Observable<BondSubClass[]> {
+    return super.getCommon(
+      Routes.api_bond_classes_prefix,
+      null,
+      new HttpContext().set(CACHED_ROUTE, true)
+    );
+  }
+
+  public GetById(id: number): Observable<BondSubClass> {
+    return super.get(Routes.api_bond_classes_prefix + id + "/2");
+  }
+  public GetByShortName(shortName: string): Observable<BondSubClass> {
+    return super.get(Routes.api_bond_classes_prefix + `?shortName=${shortName}`);
+  }
+
+  public Add(model: BondSubClass): Observable<BondSubClass> {
+    return this.post(Routes.api_bond_classes_prefix, model);
+  }
+
+  public Update(id: number, model: BondSubClass): Observable<any> {
+    return this.put(Routes.api_bond_classes_prefix + id, {
+      ShortName: model.ShortName,
+      Description: model.Description,
+      Category: model.Category,
+    });
+  }
+
+  public Delete(id: number): Observable<any> {
+    return this.delete(Routes.api_bond_classes_prefix + id);
   }
 }
 @Injectable({

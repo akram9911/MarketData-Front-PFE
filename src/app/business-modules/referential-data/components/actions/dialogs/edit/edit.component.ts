@@ -49,6 +49,7 @@ import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
+import { BondSubClassService } from "../../../basic/services/basic.service";
 
 @Component({
   selector: "app-edit",
@@ -101,6 +102,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _issuerService: IssuerService,
     private _centralizingAgentService: CentralizingAgentService,
     private _basicTypeGetterService: BasicTypeGetterService,
+    private _bondSubClassService : BondSubClassService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -119,6 +121,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       Ticker: ["", [Validators.required, ServerValidation]],
       Description: ["", [Validators.required, ServerValidation]],
       AssetClassID: ["", [Validators.required, ServerValidation]],
+      AssetSubClassID: ["", [ ServerValidation]],
       EquityClassID: ["", [Validators.required, ServerValidation]],
       EquityTypeID: ["", [Validators.required, ServerValidation]],
       //SectorID: ["", [Validators.required, ServerValidation]],
@@ -161,7 +164,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
       ValidationStatusID: [null, [ServerValidation, Validators.required]],
       MarketTypeID: [null, [ServerValidation]],
       SocieteGestionID: [null, [ServerValidation]],
-      AssetSubClassID: [null, [ServerValidation]],
       //NF v2
       Tick: [null, [ServerValidation]],
       LocalCode: [null, [ServerValidation]],
@@ -201,6 +203,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
             Ticker: this.selectedEquity.Ticker,
             Description: this.selectedEquity.Description,
             AssetClassID: this.selectedEquity.AssetClassID,
+            AssetSubClassID: this.selectedEquity.AssetSubClassID,
             EquityClassID: this.selectedEquity.EquityClassID,
             EquityTypeID: this.selectedEquity.EquityTypeID,
             SectorID: this.selectedEquity.SectorID,
@@ -245,7 +248,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
             ValidationStatusID: this.selectedEquity.ValidationStatusID,
             MarketTypeID: this.selectedEquity.MarketTypeID,
             SocieteGestionID: this.selectedEquity.SocieteGestionID,
-            AssetSubClassID: this.selectedEquity.AssetSubClassID,
             //NF v2
             Tick: this.selectedEquity.Tick,
             LocalCode: this.selectedEquity.LocalCode,
@@ -422,11 +424,10 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.quotationNatures = res;
       });
-    this._basicTypeGetterService
-      .getAll(BasicTypes.BondSubClass)
+    this._bondSubClassService.getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
-        this.assetSubClasses = res;
+        this.assetSubClasses = (res as BondSubClass[]).filter(x => x.Category == 'Equity');
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.Indexations)
@@ -459,6 +460,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       Ticker: this._addForm.value.general.Ticker,
       Description: this._addForm.value.general.Description,
       AssetClassID: this._addForm.value.general.AssetClassID,
+      AssetSubClassID: this._addForm.value.general.AssetSubClassID,
       EquityClassID: this._addForm.value.general.EquityClassID,
       EquityTypeID: this._addForm.value.general.EquityTypeID,
       CurrencyID: this._addForm.value.general.CurrencyID,
@@ -501,7 +503,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
       ValidationStatusID: this._addForm.value.other.ValidationStatusID,
       MarketTypeID: this._addForm.value.other.MarketTypeID,
       SocieteGestionID: this._addForm.value.other.SocieteGestionID,
-      AssetSubClassID: this._addForm.value.other.AssetSubClassID,
 
       //NF v2
       Tick: this._addForm.value.other.Tick,
@@ -537,6 +538,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "Ticker",
           "Description",
           "AssetClassID",
+          "AssetSubClassID",
           "EquityClassID",
           "EquityTypeID",
           "CurrencyID",
@@ -593,7 +595,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "ValidationStatusID",
           "MarketTypeID",
           "SocieteGestionID",
-          "AssetSubClassID",
           "Tick",
           "LocalCode",
           "SecuritySectorID",

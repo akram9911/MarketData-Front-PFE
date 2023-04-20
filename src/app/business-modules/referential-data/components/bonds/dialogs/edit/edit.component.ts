@@ -91,6 +91,7 @@ import {
 } from "src/app/core/ui/models/dialog-response.model";
 import { BasicTypeGetterService } from "../../../basic/services/basic-type-getter.service";
 import { BasicTypes } from "../../../basic/services/basic-factory";
+import { BondSubClassService } from "../../../basic/services/basic.service";
 
 @Component({
   selector: "app-edit",
@@ -199,6 +200,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _issuerService: IssuerService,
     private _guarantorService: GuarantorService,
     private _basicTypeGetterService: BasicTypeGetterService,
+    private _bondSubClassService : BondSubClassService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -364,6 +366,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
       DynamicCashflows: this._fb.array([]),
     });
 
+
+    this.patchForm();
+  }
+
+  validationRules(){
     //general step event handlers
     this._editForm.get("general.BondSubClassID").valueChanges.subscribe((v) => {
       if (this.bondSubClasses.find((x) => x.ID === v).ShortName === "FPCT") {
@@ -448,7 +455,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
           this._editForm.get("coupon.InterestStartDate").disable();
         }
       });
-    this.patchForm();
   }
 
   patchForm() {
@@ -648,10 +654,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .getAll(BasicTypes.AssetClasses)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.assetClasses = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.BondSubClass)
+    this._bondSubClassService.getAll()
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.bondSubClasses = res));
+      .subscribe((res) => (this.bondSubClasses = (res as BondSubClass[]).filter(x => x.Category == 'Bond')));
     this._basicTypeGetterService
       .getAll(BasicTypes.Currencies)
       .pipe(takeUntil(this._destroyed$))

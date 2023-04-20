@@ -90,6 +90,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { BasicTypeGetterService } from "../../../basic/services/basic-type-getter.service";
 import { BasicTypes } from "../../../basic/services/basic-factory";
 import { Tables, TablesMap } from "../../../common/enums/tables.enum";
+import { BondSubClassService } from "../../../basic/services/basic.service";
 
 @Component({
   selector: "app-add",
@@ -198,6 +199,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     private _guarantorService: GuarantorService,
     private _defaultvalueService: DefaultValuesService,
     private _basicTypeGetterService: BasicTypeGetterService,
+    private _bondSubClassService : BondSubClassService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -221,13 +223,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
       //SectorID: ["", [Validators.required, ServerValidation]],
       FormID: ["", [ServerValidation]],
       Quotation: [false, [ServerValidation]],
-      ExchangeID: [
-        { value: "", disabled: true },
+      ExchangeID: ["",
         [Validators.required, ServerValidation],
       ],
       SeniorityID: ["", [ServerValidation]],
       Guaranty: [false, [ServerValidation]],
-      GuarantorID: [{ value: "", disabled: true }, [ServerValidation]],
+      GuarantorID: [{ value: "", disabled: false }, [ServerValidation]],
       Collateral: [false, [ServerValidation]], //removed disabled rule , check edit dialog init form comment
       IsCollateralized: [false, [ServerValidation]],
       CentralizingAgentID: ["", [ServerValidation]],
@@ -311,16 +312,16 @@ export class AddComponent extends TerminateComponent implements OnInit {
       PriceRoundingMethodID: [null, [ServerValidation]],
       AmortizationRoundingMethodID: [null, [ServerValidation]],
       RiskCategoryID: [null, [ServerValidation]],
-      YieldFormulaID: [null, [ServerValidation]],
+      YieldFormulaID: [null, [Validators.required, ServerValidation]],
       QuantityTypeID: [null, [ServerValidation, Validators.required]],
       //new fields v2
-      SecuritySectorID: [null, [ServerValidation]],
-      RateNatureID: [null, [ServerValidation]],
+      SecuritySectorID: [null, [Validators.required, ServerValidation]],
+      RateNatureID: [null, [Validators.required, ServerValidation]],
       DateRollingConventionID: [null, [ServerValidation]],
       SecteurGestionID: [null, [ServerValidation]],
-      QuotationNatureID: [null, [ServerValidation]],
+      QuotationNatureID: [null, [Validators.required, ServerValidation]],
       RiskSecteurID: [null, [ServerValidation]],
-      CusipCode: [, [Validators.required, ServerValidation]],
+      CusipCode: [, [ ServerValidation]],
       Ticker: [, [ServerValidation]],
       Tick: [, [ServerValidation]],
       CouponPaymentBusB: [, [ServerValidation]],
@@ -531,10 +532,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .getAll(BasicTypes.AssetClasses)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.assetClasses = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.BondSubClass)
+    this._bondSubClassService.getAll()
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.bondSubClasses = res));
+      .subscribe((res) => {
+        this.bondSubClasses = (res as BondSubClass[]).filter(x => x.Category == 'Bond')
+      });
     this._basicTypeGetterService
       .getAll(BasicTypes.Currencies)
       .pipe(takeUntil(this._destroyed$))
@@ -1160,6 +1162,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Underlying: this._extrasGroup.value.Underlying,
       PrivatePlacement: this._extrasGroup.value.PrivatePlacement,
       ExDividendBusB: this._extrasGroup.value.ExDividendBusB,
+      ValidationStatusID: this._extrasGroup.value.ValidationStatusID,
     });
   }
   getBondOptionsFromForm(bondId: number): BondEuropeanOptionDto[] {

@@ -41,6 +41,7 @@ import {
   RiskSecteurService,
   CityService,
   OpcvmFundTypeService,
+  BasicService,
 } from "./basic.service";
 import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
@@ -155,7 +156,7 @@ export class BasicServiceFactory {
     protected datePipe: DatePipe
   ) {}
 
-  Get(t: BasicTypes) {
+  Get(t: BasicTypes) : BasicService {
     switch (t) {
       case BasicTypes.Calendar:
         return new CalendarService(this.env, this.http, this.datePipe);
@@ -169,8 +170,6 @@ export class BasicServiceFactory {
         return new FrequencyService(this.env, this.http, this.datePipe);
       case BasicTypes.AssetClasses:
         return new AssetClassesService(this.env, this.http, this.datePipe);
-      case BasicTypes.BondSubClass:
-        return new BondSubClassService(this.env, this.http, this.datePipe);
       case BasicTypes.Forms:
         return new FormsService(this.env, this.http, this.datePipe);
       case BasicTypes.EquityClasses:

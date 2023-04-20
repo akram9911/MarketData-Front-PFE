@@ -88,7 +88,7 @@
             </div>
           </div>
           <div class="row">
-            <div class="col-6">
+            <div class="col">
               <mat-form-field color="primary" appearance="outline">
                 <mat-label>Equity class</mat-label>
                 <mat-select formControlName="EquityClassID">
@@ -109,7 +109,7 @@
                 </mat-error>
               </mat-form-field>
             </div>
-            <div class="col-6">
+            <div class="col">
               <mat-form-field color="primary" appearance="outline">
                 <mat-label>Equity type</mat-label>
                 <mat-select formControlName="EquityTypeID">
@@ -125,6 +125,27 @@
                   "
                 >
                   <div *ngFor="let err of errors.EquityTypeID">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field color="primary" appearance="outline">
+                <mat-label>Asset SubClass</mat-label>
+                <mat-select formControlName="AssetSubClassID">
+                  <mat-option *ngFor="let m of assetSubClasses" [value]="m.ID">
+                    {{ m.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                  _generalGroup.controls['AssetSubClassID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.AssetSubClassID">
+                    - {{ err }}
+                  </div>
                 </mat-error>
               </mat-form-field>
             </div>
@@ -759,27 +780,7 @@
                 </mat-error>
               </mat-form-field>
             </div>
-            <div class="col">
-              <mat-form-field color="primary" appearance="outline">
-                <mat-label>Asset SubClass</mat-label>
-                <mat-select formControlName="AssetSubClassID">
-                  <mat-option *ngFor="let m of assetSubClasses" [value]="m.ID">
-                    {{ m.ShortName }}
-                  </mat-option>
-                </mat-select>
-                <mat-error
-                  *ngIf="
-                    _otherGroup.controls['AssetSubClassID'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.AssetSubClassID">
-                    - {{ err }}
-                  </div>
-                </mat-error>
-              </mat-form-field>
-            </div>
+
           </div>
 
           <div class="row py-4 px-2">

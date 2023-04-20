@@ -87,6 +87,16 @@
           {{ element?.Description }}
         </mat-cell>
       </ng-container>
+      <ng-container matColumnDef="Category">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Category
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <mat-chip-list>
+            <mat-chip>{{ element?.Category }}</mat-chip>
+          </mat-chip-list>
+        </mat-cell>
+      </ng-container>
 
       <ng-container matColumnDef="Operations">
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>

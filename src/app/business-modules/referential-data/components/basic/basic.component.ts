@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { BasicService } from "./services/basic.service";
+import { BasicService, BondSubClassService } from "./services/basic.service";
 import {
   BasicServiceFactory,
   BasicTypes,
@@ -53,7 +53,8 @@ export class BasicComponent extends PswCRUDComponent {
     private _title: Title,
     private snackbarService: MatSnackBar,
     private _excelService: ExcelService,
-    private auditLabelService: AuditLabelService
+    private auditLabelService: AuditLabelService,
+    private _bondSubClassService : BondSubClassService
   ) {
     super(dialog, _sss, _title, snackbarService, route);
     this.title = "Common";
@@ -73,12 +74,31 @@ export class BasicComponent extends PswCRUDComponent {
     super.ngOnInit();
     this.route.paramMap.subscribe((params) => {
       this._basicType = +params.get("type");
+      if( this._basicType === BasicTypes.BondSubClass){
+        this.displayedColumns = this.columns = [
+          "ID",
+          "ShortName",
+          "Description",
+          "Category",
+          "Operations",
+        ];
+
+      }else{
+        this.displayedColumns = this.columns = [
+          "ID",
+          "ShortName",
+          "Description",
+          "Operations",
+        ];
+
+      }
       this.title = this._basicTypesNames.get(this._basicType);
       this._basicService = this._serviceFactory.Get(this._basicType);
       this._basicAuditService = this._serviceAuditFactory.Get(this._basicType);
-      if (this._basicService) {
+      if (this._basicService || this._basicType === BasicTypes.BondSubClass) {
         this.getPagedList(null);
       }
+
     });
   }
 
@@ -88,7 +108,8 @@ export class BasicComponent extends PswCRUDComponent {
     if (event != null) {
       this.pageSize = event.pageSize;
     }
-    this._basicService
+    if(this._basicType == BasicTypes.BondSubClass){
+      this._bondSubClassService
       .GetPagedList(this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
@@ -105,7 +126,28 @@ export class BasicComponent extends PswCRUDComponent {
           this.isLoadingResults = false;
         }
       );
+    }else{
+      this._basicService
+      .GetPagedList(this.pageIndex(), this.pageSize)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.isEmptyResults = false;
+          this.listData = new MatTableDataSource<BasicModel>(res.body);
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+          this.updateLength(res.headers, this._basicService);
+        },
+        (err) => {
+          this.listData.data = [];
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
+    }
+
   }
+
 
   Export() {
     this._basicService.getAll().subscribe((res) => {

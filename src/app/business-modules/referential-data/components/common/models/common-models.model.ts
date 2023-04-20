@@ -45,9 +45,12 @@ export class AssetClassAudit extends BasicModelAudit {
   AssetClassAuditID: number;
 }
 // BondSubClass
-export class BondSubClass extends BasicModel {}
+export class BondSubClass extends BasicModel {
+  Category: string;
+}
 export class BondSubClassAudit extends BasicModelAudit {
   BondSubClassAuditID: number;
+  Category: string;
 }
 // Calendar
 export class Calendar extends BasicModel {}

@@ -67,6 +67,7 @@ import {
 } from "../../models/opcvm.model";
 import { forkJoin, Observable } from "rxjs";
 import { OpcvmCompositionService } from "../../services/opcvm-composition.service";
+import { BondSubClassService } from "../../../basic/services/basic.service";
 
 @Component({
   selector: "app-edit",
@@ -137,6 +138,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _issuerService: IssuerService,
     private _centralagentService: CentralizingAgentService,
     private _basicTypeGetterService: BasicTypeGetterService,
+    private _bondSubClassService : BondSubClassService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -429,11 +431,10 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.quotationNatures = res;
       });
-    this._basicTypeGetterService
-      .getAll(BasicTypes.BondSubClass)
+    this._bondSubClassService.getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
-        this.assetSubClasses = res;
+        this.assetSubClasses = (res as BondSubClass[]).filter(x => x.Category == 'OPCVM');
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.Indexations)
