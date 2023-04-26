@@ -41,15 +41,15 @@ export class ApiService<T extends IModel> {
    * @param projectName  : the releated project to load
    */
   async loadApiUrlDynamically(projectName: string) {
-/*      if (projectName == 'referential'){
-      this.api_url = 'http://localhost:65462/api/v1/';
-    }else{ */
+    if (projectName == "referential") {
+      this.api_url = "http://localhost:65462/api/v1/";
+    } else {
       await this.envService.Deps$.subscribe((res) => {
         this.api_url = res.PlatformEnvironmentEndPoints.find(
           (x) => x.Project.Name == projectName
         ).UrlEndPoint.trimRight();
       });
-     /*  } */
+    }
   }
 
   protected formatErrors(error: any) {

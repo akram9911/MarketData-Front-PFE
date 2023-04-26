@@ -161,13 +161,10 @@ export class AddComponent extends TerminateComponent implements OnInit {
     });
     this._emissionGroup.patchValue({
       IssueDate: new Date(),
-      IssueAmount: 100,
-      CurrentFaceValue: 100,
-      CurrentFaceValueDate: new Date(),
+      IssuePrice: 100,
       InitialNumberOfShares: 100,
     });
     this._otherGroup.patchValue({
-      MaturityDate: new Date(),
       ActifNetGlobal: 100,
     });
   }
@@ -188,7 +185,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     this._emissionGroup = this._fb.group({
       IssueDate: ["", [Validators.required, ServerValidation]],
       IssueAmount: [, [Validators.required, ServerValidation]],
-      IssuePrice: [, [ServerValidation]],
+      IssuePrice: [, [Validators.required,ServerValidation]],
       InitialNumberOfShares: [null, [Validators.required, ServerValidation]],
     });
     this._cotationGroup = this._fb.group({
@@ -470,7 +467,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   addLink(): void {
-    const faceValue = this._emissionGroup.value.CurrentFaceValue;
+    const faceValue = this._emissionGroup.value.IssuePrice;
     const link = this._fb.group({
       general: this._fb.group({
         Type: [, [ServerValidation, Validators.required]],
@@ -578,10 +575,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       IssueDate: SHORTDATE(this._addForm.value.emission.IssueDate),
       IssueAmount: this._addForm.value.emission.IssueAmount,
       IssuePrice: this._addForm.value.emission.IssuePrice,
-      CurrentFaceValue: this._addForm.value.emission.CurrentFaceValue,
-      CurrentFaceValueDate: SHORTDATE(
-        this._addForm.value.emission.CurrentFaceValueDate
-      ),
+
       InitialNumberOfShares: this._addForm.value.emission.InitialNumberOfShares,
       IsQuotation: this._addForm.value.cotation.IsQuotation,
       QuotationModeID: this._addForm.value.cotation.QuotationModeID,
@@ -669,8 +663,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "IssueAmount",
           "IssuePrice",
           "IssueYield",
-          "CurrentFaceValue",
-          "CurrentFaceValueDate",
           "InitialNumberOfShares",
         ].includes(key)
       ) {

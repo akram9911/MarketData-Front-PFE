@@ -170,7 +170,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     this._emissionGroup = this._fb.group({
       IssueDate: ["", [Validators.required, ServerValidation]],
       IssueAmount: [, [Validators.required, ServerValidation]],
-      IssuePrice: [, [ServerValidation]],
+      IssuePrice: [, [Validators.required,ServerValidation]],
       InitialNumberOfShares: [null, [Validators.required, ServerValidation]],
     });
     this._cotationGroup = this._fb.group({
@@ -479,7 +479,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     this.Links.push(linkGroup);
 
     linkGroup.get("general.Weight").valueChanges.subscribe((v) => {
-      const faceValue = this._emissionGroup.value.CurrentFaceValue;
+      const faceValue = this._emissionGroup.value.IssuePrice;
       linkGroup.get("general.FaceValue").patchValue(faceValue * (v * 0.01));
 
       const weightTotal = this.Links.value.reduce(
