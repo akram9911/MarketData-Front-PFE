@@ -131,7 +131,8 @@ export class OpcvmComponent extends PswCRUDComponent {
 
   public applySearchCriteria(event?: PageEvent) {
     super.applySearchCriteria(event);
-    this._opcvmService
+    if(this.searchCriteria.isTouched()){
+      this._opcvmService
       .Search(this.searchCriteria, this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
@@ -148,6 +149,10 @@ export class OpcvmComponent extends PswCRUDComponent {
           this.isLoadingResults = false;
         }
       );
+    }else{
+      this.getPagedList();
+    }
+
   }
 
   selectIsin(e) {

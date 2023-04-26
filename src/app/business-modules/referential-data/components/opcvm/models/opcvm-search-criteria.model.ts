@@ -2,15 +2,12 @@ export class OpcvmSearchCriteria {
   Isin: string;
   IssuerID: number;
   CurrencyID: number;
-  StartMaturityDate:string;
-  EndMaturityDate:string;
 
   isTouched() {
     if (
       this.Isin != "" ||
       this.CurrencyID != null ||
-      this.IssuerID != null ||
-      this.StartMaturityDate != null
+      this.IssuerID != null
     ) {
       return true;
     }

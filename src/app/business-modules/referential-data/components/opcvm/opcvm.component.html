@@ -86,31 +86,6 @@
           ></psw-autocomplete>
         </div>
       </div>
-
-      <div class="row">
-        <div class="col">
-          <mat-form-field appearance="outline">
-            <mat-label>Maturity Date</mat-label>
-            <mat-date-range-input [rangePicker]="MaturityDatePicker">
-              <input
-                matStartDate
-                placeholder="Start date"
-                [(ngModel)]="searchCriteria.StartMaturityDate"
-              />
-              <input
-                matEndDate
-                placeholder="End date"
-                [(ngModel)]="searchCriteria.EndMaturityDate"
-              />
-            </mat-date-range-input>
-            <mat-datepicker-toggle
-              matSuffix
-              [for]="MaturityDatePicker"
-            ></mat-datepicker-toggle>
-            <mat-date-range-picker #MaturityDatePicker></mat-date-range-picker>
-          </mat-form-field>
-        </div>
-      </div>
       <div class="row">
         <div class="col">
           <button
@@ -159,7 +134,7 @@
           Issuer
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
-          {{ element?.Issuer.Code }}
+          {{ element?.Issuer.ShortName }}
         </mat-cell>
       </ng-container>
 
