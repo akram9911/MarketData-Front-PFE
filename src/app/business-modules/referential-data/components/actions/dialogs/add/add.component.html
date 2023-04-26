@@ -24,20 +24,17 @@
           <div class="row">
             <div class="col-6">
               <mat-form-field color="primary" appearance="outline">
-                <mat-label>ISIN</mat-label>
+                <mat-label>ISIN
+                </mat-label>
                 <input matInput type="text" formControlName="Isin" />
-                <mat-error
-                  *ngIf="
-                    _generalGroup.controls['Isin'].hasError('ServerValidation')
-                  "
-                >
+                <mat-error *ngIf="_generalGroup.controls['Isin'].hasError('ServerValidation')" >
                   <div *ngFor="let err of errors.Isin">- {{ err }}</div>
                 </mat-error>
               </mat-form-field>
             </div>
             <div class="col-6">
               <mat-form-field color="primary" appearance="outline">
-                <mat-label>Ticker</mat-label>
+                <mat-label>Ticker </mat-label>
                 <input matInput type="text" formControlName="Ticker" />
                 <mat-error
                   *ngIf="
@@ -88,7 +85,7 @@
             </div>
           </div>
           <div class="row">
-            <div class="col">
+            <!-- <div class="col">
               <mat-form-field color="primary" appearance="outline">
                 <mat-label>Equity class</mat-label>
                 <mat-select formControlName="EquityClassID">
@@ -127,7 +124,10 @@
                   <div *ngFor="let err of errors.EquityTypeID">- {{ err }}</div>
                 </mat-error>
               </mat-form-field>
-            </div>
+            </div> -->
+
+          </div>
+          <div class="row">
             <div class="col">
               <mat-form-field color="primary" appearance="outline">
                 <mat-label>Asset SubClass</mat-label>
@@ -149,8 +149,6 @@
                 </mat-error>
               </mat-form-field>
             </div>
-          </div>
-          <div class="row">
             <!--   <div class="col-6">
               <mat-form-field color="primary" appearance="outline">
                 <mat-label>Secteur</mat-label>
@@ -485,7 +483,7 @@
                 <mat-label>Stock exchange</mat-label>
                 <mat-select formControlName="StockExchangeID">
                   <mat-option *ngFor="let sc of stockExchanges" [value]="sc.ID">
-                    {{ sc.ShortName }}
+                    {{ sc.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -691,27 +689,7 @@
                 </mat-error>
               </mat-form-field>
             </div>
-            <div class="col">
-              <mat-form-field color="primary" appearance="outline">
-                <mat-label>Maturity code</mat-label>
-                <mat-select formControlName="MaturityCodeID">
-                  <mat-option *ngFor="let m of maturityCodes" [value]="m.ID">
-                    {{ m.ShortName }}
-                  </mat-option>
-                </mat-select>
-                <mat-error
-                  *ngIf="
-                    _otherGroup.controls['MaturityCodeID'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.MaturityCodeID">
-                    - {{ err }}
-                  </div>
-                </mat-error>
-              </mat-form-field>
-            </div>
+
           </div>
 
           <div class="row">
@@ -759,27 +737,7 @@
                 </mat-error>
               </mat-form-field>
             </div>
-            <div class="col">
-              <mat-form-field color="primary" appearance="outline">
-                <mat-label>Societe gestion</mat-label>
-                <mat-select formControlName="SocieteGestionID">
-                  <mat-option *ngFor="let m of societesGestions" [value]="m.ID">
-                    {{ m.ShortName }}
-                  </mat-option>
-                </mat-select>
-                <mat-error
-                  *ngIf="
-                    _otherGroup.controls['SocieteGestionID'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.SocieteGestionID">
-                    - {{ err }}
-                  </div>
-                </mat-error>
-              </mat-form-field>
-            </div>
+
 
           </div>
 
@@ -816,32 +774,6 @@
           </div>
 
           <div class="row">
-            <div class="col">
-              <mat-form-field color="primary" appearance="outline">
-                <mat-label>Maturity date</mat-label>
-                <input
-                  matInput
-                  [matDatepicker]="MaturityDate"
-                  (focus)="MaturityDate.open()"
-                  placeholder="Record Date"
-                  formControlName="MaturityDate"
-                />
-                <mat-datepicker-toggle
-                  matSuffix
-                  [for]="MaturityDate"
-                ></mat-datepicker-toggle>
-                <mat-datepicker #MaturityDate></mat-datepicker>
-                <mat-error
-                  *ngIf="
-                    _otherGroup.controls['MaturityDate'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.MaturityDate">- {{ err }}</div>
-                </mat-error>
-              </mat-form-field>
-            </div>
           </div>
 
           <div class="row">

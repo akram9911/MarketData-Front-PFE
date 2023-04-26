@@ -33,7 +33,13 @@ import {
   OpcvmFundType,
   QuotationType,
 } from "../../../common/models/common-models.model";
-import { FormGroup, FormBuilder, Validators, FormArray, FormControl } from "@angular/forms";
+import {
+  FormGroup,
+  FormBuilder,
+  Validators,
+  FormArray,
+  FormControl,
+} from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 import {
@@ -59,6 +65,8 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
 import { OpcvmCompositionDto, OpcvmDto } from "../../models/opcvm-dto.model";
 import { OpcvmService } from "../../services/opcvm.service";
 import {
+  DividendPolicyMap,
+  JourVLMap,
   OpcvmCompositionType,
   OpcvmCompositionTypeMap,
   OpcvmDtoDefaultValues,
@@ -104,11 +112,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
   quotationNatures: QuotationNature[] = [];
   assetSubClasses: BondSubClass[] = [];
   opcvmFundTypes: OpcvmFundType[] = [];
-  cities: City[] = [];
   quotationTypes: QuotationType[] = [];
 
   opcvmCompositionTypeMap = OpcvmCompositionTypeMap;
   opcvmCompositionType = OpcvmCompositionType;
+  jourVLMap = JourVLMap;
+  dividendPolicyMap = DividendPolicyMap;
 
   _addForm: FormGroup;
   _generalGroup: FormGroup;
@@ -119,9 +128,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
   errors: any;
 
   selectedIsins = {
-    Bonds : [],
-    Equities : []
-  }
+    Bonds: [],
+    Equities: [],
+  };
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
@@ -132,7 +141,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     private _centralagentService: CentralizingAgentService,
     private _basicTypeGetterService: BasicTypeGetterService,
     private _defaultvalueService: DefaultValuesService,
-    private _bondSubClassService : BondSubClassService,
+    private _bondSubClassService: BondSubClassService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -145,22 +154,22 @@ export class AddComponent extends TerminateComponent implements OnInit {
     //this.dummyOPCVM()//default values for testing
   }
 
-  dummyOPCVM(){
+  dummyOPCVM() {
     this._generalGroup.patchValue({
-      Isin : 'MA0002010801',
-      Name: 'DUMMY',
-    })
+      Isin: "MA0002010801",
+      Name: "DUMMY",
+    });
     this._emissionGroup.patchValue({
-      IssueDate : new Date(),
-      IssueAmount : 100,
-      CurrentFaceValue : 100,
-      CurrentFaceValueDate : new Date(),
-      InitialNumberOfShares: 100
-    })
+      IssueDate: new Date(),
+      IssueAmount: 100,
+      CurrentFaceValue: 100,
+      CurrentFaceValueDate: new Date(),
+      InitialNumberOfShares: 100,
+    });
     this._otherGroup.patchValue({
-      MaturityDate : new Date(),
-      ActifNetGlobal : 100
-    })
+      MaturityDate: new Date(),
+      ActifNetGlobal: 100,
+    });
   }
 
   initForms() {
@@ -180,9 +189,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       IssueDate: ["", [Validators.required, ServerValidation]],
       IssueAmount: [, [Validators.required, ServerValidation]],
       IssuePrice: [, [ServerValidation]],
-      IssueYield: [, [ServerValidation]],
-      CurrentFaceValue: [null, [Validators.required, ServerValidation]],
-      CurrentFaceValueDate: [null, [Validators.required, ServerValidation]],
       InitialNumberOfShares: [null, [Validators.required, ServerValidation]],
     });
     this._cotationGroup = this._fb.group({
@@ -203,11 +209,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
       IsSubordonne: [false, [Validators.required, ServerValidation]],
       TradingSize: [, [ServerValidation]],
       QuantityTypeID: [, [Validators.required, ServerValidation]],
-      MaturityDate: [, [Validators.required, ServerValidation]],
-      MaturityCodeID: [, [ServerValidation]],
+
       CountryID: [, [Validators.required, ServerValidation]],
-      CityID: [, [ServerValidation]],
-      IndexationRateID: [, [ServerValidation]],
       DividendFrequencyID: [, [Validators.required, ServerValidation]],
       IsPayDividend: [false, [Validators.required, ServerValidation]],
       IsIndex: [false, [Validators.required, ServerValidation]],
@@ -220,6 +223,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
       NominalDecimal: [, [ServerValidation]],
       ActifNetGlobal: [, [Validators.required, ServerValidation]],
       ValidationStatusID: [, [Validators.required, ServerValidation]],
+      FrequencyVLID: [, [ServerValidation]],
+      JourVL: [, [ServerValidation]],
+      DividendPolicy: [, [ServerValidation]],
+      MinFundLimit: [, [ServerValidation]],
+      MaxFundLimit: [, [ServerValidation]],
     });
 
     this._addForm = this._fb.group({
@@ -234,26 +242,24 @@ export class AddComponent extends TerminateComponent implements OnInit {
   fillLists() {
     //maybe a default values call in the future
     this._defaultvalueService
-    .GetAll()
-    .pipe(takeUntil(this._destroyed$))
-    .subscribe(
-      (res) => {
-        res
-          .filter((x) => x.Tables == TablesMap.get(Tables.OPCVM))
-          .map((x) => {
-            OpcvmDtoDefaultValues.set(x.Navfields + "ID", x.DefaultValue);
-          });
-        this.loadValues();
-      },
-      (err) => {
-        this.loadValues();
-      }
-    );
-
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          res
+            .filter((x) => x.Tables == TablesMap.get(Tables.OPCVM))
+            .map((x) => {
+              OpcvmDtoDefaultValues.set(x.Navfields + "ID", x.DefaultValue);
+            });
+          this.loadValues();
+        },
+        (err) => {
+          this.loadValues();
+        }
+      );
   }
 
   loadValues(): void {
-
     this._basicTypeGetterService
       .getAll(BasicTypes.AssetClasses)
       .pipe(takeUntil(this._destroyed$))
@@ -294,7 +300,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
         this.centralizingAgents = res;
         this._generalGroup.patchValue({
           CentralizingAgentID: this.centralizingAgents.find(
-            (x) => x.ShortName == OpcvmDtoDefaultValues.get("CentralizingAgentID")
+            (x) =>
+              x.ShortName == OpcvmDtoDefaultValues.get("CentralizingAgentID")
           )?.ID,
         });
       });
@@ -327,7 +334,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
         this.dividendFrequencies = res;
         this._otherGroup.patchValue({
           DividendFrequencyID: this.dividendFrequencies.find(
-            (x) => x.ShortName == OpcvmDtoDefaultValues.get("DividendFrequencyID")
+            (x) =>
+              x.ShortName == OpcvmDtoDefaultValues.get("DividendFrequencyID")
           )?.ID,
         });
       });
@@ -378,7 +386,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
         this.validationStatuses = res;
         this._otherGroup.patchValue({
           ValidationStatusID: this.validationStatuses.find(
-            (x) => x.ShortName == OpcvmDtoDefaultValues.get("ValidationStatusID")
+            (x) =>
+              x.ShortName == OpcvmDtoDefaultValues.get("ValidationStatusID")
           )?.ID,
         });
       });
@@ -428,10 +437,13 @@ export class AddComponent extends TerminateComponent implements OnInit {
           )?.ID,
         });
       });
-    this._bondSubClassService.getAll()
+    this._bondSubClassService
+      .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
-        this.assetSubClasses = (res as BondSubClass[]).filter(x => x.Category == 'OPCVM')
+        this.assetSubClasses = (res as BondSubClass[]).filter(
+          (x) => x.Category == "OPCVM"
+        );
         this._otherGroup.patchValue({
           AssetSubClassID: this.assetSubClasses.find(
             (x) => x.ShortName == OpcvmDtoDefaultValues.get("AssetSubClassID")
@@ -444,12 +456,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.indexations = res;
       });
-    this._basicTypeGetterService
-      .getAll(BasicTypes.City)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.cities = res;
-      });
+
     this._basicTypeGetterService
       .getAll(BasicTypes.OpcvmFundType)
       .pipe(takeUntil(this._destroyed$))
@@ -458,51 +465,59 @@ export class AddComponent extends TerminateComponent implements OnInit {
       });
   }
 
-  get Links() : FormArray{
+  get Links(): FormArray {
     return this._addForm.controls.links as FormArray;
   }
 
   addLink(): void {
     const faceValue = this._emissionGroup.value.CurrentFaceValue;
     const link = this._fb.group({
-      general : this._fb.group({
+      general: this._fb.group({
         Type: [, [ServerValidation, Validators.required]],
-        Weight: [0, [ServerValidation, Validators.min(0) , Validators.max(100), Validators.required]],
-        BondID: [, [ServerValidation, ]],
-        EquityID: [, [ServerValidation, ]],
+        Weight: [
+          0,
+          [
+            ServerValidation,
+            Validators.min(0),
+            Validators.max(100),
+            Validators.required,
+          ],
+        ],
+        BondID: [, [ServerValidation]],
+        EquityID: [, [ServerValidation]],
         FaceValue: [, [ServerValidation, Validators.required]],
-      })
+      }),
     });
-    link.get("general.Weight").valueChanges.subscribe(v => {
-      link.get("general.FaceValue").patchValue(faceValue * (v * 0.01))
-    })
+    link.get("general.Weight").valueChanges.subscribe((v) => {
+      link.get("general.FaceValue").patchValue(faceValue * (v * 0.01));
+    });
     this.Links.push(link);
 
     this._cdr.detectChanges();
   }
 
-  formState(){
-    console.log(this._addForm)
+  formState() {
+    console.log(this._addForm);
   }
 
   selectIsin(isin: any, linkIndex: number): void {
-   if (
+    if (
       this.Links.at(linkIndex).value.general.Type == OpcvmCompositionType.Bond
     ) {
       this.Links.at(linkIndex).patchValue({
-        general : {
-          BondID : isin.ID
-        }
+        general: {
+          BondID: isin.ID,
+        },
       });
 
-    this.selectedIsins.Bonds.push(isin.Isin)
+      this.selectedIsins.Bonds.push(isin.Isin);
     } else {
       this.Links.at(linkIndex).patchValue({
-        general : {
-          EquityID : isin.ID
-        }
+        general: {
+          EquityID: isin.ID,
+        },
       });
-      this.selectedIsins.Equities.push(isin.Isin)
+      this.selectedIsins.Equities.push(isin.Isin);
     }
   }
 
@@ -510,33 +525,36 @@ export class AddComponent extends TerminateComponent implements OnInit {
     this.Links.removeAt(linkIndex);
   }
 
-  getIsinSelectorLabel(linkIndex : number) : string {
-    return this.Links.at(linkIndex).value.Type == OpcvmCompositionType.Bond ? 'Bond' : 'Equity';
+  getIsinSelectorLabel(linkIndex: number): string {
+    return this.Links.at(linkIndex).value.Type == OpcvmCompositionType.Bond
+      ? "Bond"
+      : "Equity";
   }
 
-  linksError  = false
+  linksError = false;
   submit() {
-    this.linksError = false
+    this.linksError = false;
     this._opcvmService
       .Add(this.getValueFromForm())
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (opcvm) => {
-          this._opcvmCompositionService.AddItems(
-            this.getCompositionLinks(opcvm.ID)
-          ).subscribe(res => {
-            this.dialogRef.close({
-              status: DialogResponseStatus.Success,
-            } as DialogResponse);
-          }, err => {
-            this.linksError = true
-            this.errors = err.message;
-            this._opcvmService.Delete(opcvm.ID).subscribe(
-              deleteRes => {
-                console.log('OPCVM Deleted')
+          this._opcvmCompositionService
+            .AddItems(this.getCompositionLinks(opcvm.ID))
+            .subscribe(
+              (res) => {
+                this.dialogRef.close({
+                  status: DialogResponseStatus.Success,
+                } as DialogResponse);
+              },
+              (err) => {
+                this.linksError = true;
+                this.errors = err.message;
+                this._opcvmService.Delete(opcvm.ID).subscribe((deleteRes) => {
+                  console.log("OPCVM Deleted");
+                });
               }
-            )
-          })
+            );
         },
         (err) => {
           this.errors = err.message;
@@ -560,7 +578,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       IssueDate: SHORTDATE(this._addForm.value.emission.IssueDate),
       IssueAmount: this._addForm.value.emission.IssueAmount,
       IssuePrice: this._addForm.value.emission.IssuePrice,
-      IssueYield: this._addForm.value.emission.IssueYield,
       CurrentFaceValue: this._addForm.value.emission.CurrentFaceValue,
       CurrentFaceValueDate: SHORTDATE(
         this._addForm.value.emission.CurrentFaceValueDate
@@ -581,12 +598,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
       IsSubordonne: this._addForm.value.other.IsSubordonne,
       TradingSize: this._addForm.value.other.TradingSize,
       QuantityTypeID: this._addForm.value.other.QuantityTypeID,
-      MaturityDate: SHORTDATE(this._addForm.value.other.MaturityDate),
-      MaturityCodeID: this._addForm.value.other.MaturityCodeID,
 
       CountryID: this._addForm.value.other.CountryID,
-      CityID: this._addForm.value.other.CityID,
-      IndexationRateID: this._addForm.value.other.IndexationRateID,
       DividendFrequencyID: this._addForm.value.other.DividendFrequencyID,
       IsPayDividend: this._addForm.value.other.IsPayDividend,
       IsIndex: this._addForm.value.other.IsIndex,
@@ -599,13 +612,18 @@ export class AddComponent extends TerminateComponent implements OnInit {
       NominalDecimal: this._addForm.value.other.NominalDecimal,
       ActifNetGlobal: this._addForm.value.other.ActifNetGlobal,
       ValidationStatusID: this._addForm.value.other.ValidationStatusID,
+      FrequencyVLID: this._addForm.value.other.FrequencyVLID,
+      JourVL: this._addForm.value.other.JourVL,
+      MinFundLimit: this._addForm.value.other.MinFundLimit,
+      MaxFundLimit: this._addForm.value.other.MaxFundLimit,
+      DividendPolicy: this._addForm.value.other.DividendPolicy,
     });
   }
 
-  getCompositionLinks(opcvmId : number): OpcvmCompositionDto[] {
+  getCompositionLinks(opcvmId: number): OpcvmCompositionDto[] {
     return this.Links.value.map((link) => {
       return new OpcvmCompositionDto({
-        OpcvmID : opcvmId,
+        OpcvmID: opcvmId,
         BondID: link.general.BondID,
         EquityID: link.general.EquityID,
         Type: link.general.Type,
@@ -619,11 +637,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
     return arr.find((x) => x.ID == id);
   }
 
-  setErrorsToLinks(){
-    this.Links.controls.map((link : FormGroup) => {
-      const generalGroup = link.controls['general'] as FormGroup
-      generalGroup.controls['Type'].setErrors({ServerValidation : true})
-    })
+  setErrorsToLinks() {
+    this.Links.controls.map((link: FormGroup) => {
+      const generalGroup = link.controls["general"] as FormGroup;
+      generalGroup.controls["Type"].setErrors({ ServerValidation: true });
+    });
   }
 
   matchErrorsWithFormControls() {
@@ -683,14 +701,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "IsSubordonne",
           "TradingSize",
           "QuantityTypeID",
-          "MaturityDate",
-          "MaturityCodeID",
           "IssueAmount",
           "IssuePrice",
-          "IssueYield",
           "CountryID",
-          "CityID",
-          "IndexationRateID",
           "DividendFrequencyID",
           "IsPayDividend",
           "IsIndex",
@@ -703,6 +716,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "NominalDecimal",
           "ActifNetGlobal",
           "ValidationStatusID",
+          "FrequencyVL",
+          "JourVL",
+          "MinFundLimit",
+          "MaxFundLimit",
+          "DividendPolicy",
         ].includes(key)
       ) {
         this._otherGroup.controls[key].setErrors({

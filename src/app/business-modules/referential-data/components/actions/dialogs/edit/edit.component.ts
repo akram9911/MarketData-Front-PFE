@@ -122,14 +122,12 @@ export class EditComponent extends TerminateComponent implements OnInit {
       Description: ["", [Validators.required, ServerValidation]],
       AssetClassID: ["", [Validators.required, ServerValidation]],
       AssetSubClassID: ["", [ ServerValidation]],
-      EquityClassID: ["", [Validators.required, ServerValidation]],
-      EquityTypeID: ["", [Validators.required, ServerValidation]],
       //SectorID: ["", [Validators.required, ServerValidation]],
       IssuerID: ["", [Validators.required, ServerValidation]],
       CurrencyID: ["", [Validators.required, ServerValidation]],
       CentralizingAgentID: ["", [Validators.required, ServerValidation]],
       FormID: ["", [ServerValidation]],
-      IsDematerialized: ["", [ServerValidation]],
+      IsDematerialized: [false, [ServerValidation]],
     });
     this._emissionGroup = this._fb.group({
       IntroductionDate: ["", [Validators.required, ServerValidation]],
@@ -139,20 +137,22 @@ export class EditComponent extends TerminateComponent implements OnInit {
       EntitlementDate: ["", [Validators.required, ServerValidation]],
     });
     this._cotationGroup = this._fb.group({
-      Quotation: ["", [ServerValidation]],
+      Quotation: [false, [ServerValidation]],
       QuotationModeID: ["", [Validators.required, ServerValidation]],
       StockExchangeID: ["", [Validators.required, ServerValidation]],
       IsDelisted: ["", [ServerValidation]],
       DelistingDate: ["", [ServerValidation]],
     });
     this._otherGroup = this._fb.group({
-      //NF v1
       DividendFrequencyID: ["", [Validators.required, ServerValidation]],
-      CurrentFaceValue: ["", [Validators.required, ServerValidation]],
+      CurrentFaceValue: [
+        EquityDtoDefaultValues.get("CurrentFaceValue"),
+        [Validators.required, ServerValidation],
+      ],
       CurrentFaceValueDate: ["", [Validators.required, ServerValidation]],
+      //new fields
       IsPayDevidend: [false, [ServerValidation, Validators.required]],
       IsTaxExemption: [false, [ServerValidation]],
-      MaturityDate: [null, [ServerValidation, Validators.required]],
       TradingSize: [, [ServerValidation, Validators.required]],
       IssuePrice: [, [ServerValidation, Validators.required]],
       IssueYield: [, [ServerValidation, Validators.required]],
@@ -160,17 +160,15 @@ export class EditComponent extends TerminateComponent implements OnInit {
       LongName: ["", [ServerValidation]],
       QuantityTypeID: [null, [ServerValidation, Validators.required]],
       CountryID: [null, [ServerValidation, Validators.required]],
-      MaturityCodeID: [null, [ServerValidation]],
       ValidationStatusID: [null, [ServerValidation, Validators.required]],
       MarketTypeID: [null, [ServerValidation]],
-      SocieteGestionID: [null, [ServerValidation]],
       //NF v2
       Tick: [null, [ServerValidation]],
       LocalCode: [null, [ServerValidation]],
       SecuritySectorID: [null, [ServerValidation, Validators.required]],
       SecteurGestionID: [null, [ServerValidation]],
       RiskSectorID: [null, [ServerValidation]],
-      IsSubordonne: [null, [ServerValidation, Validators.required]],
+      IsSubordonne: [false, [ServerValidation, Validators.required]],
       QuotationNatureID: [null, [ServerValidation, Validators.required]],
       IssueAmount: [null, [ServerValidation, Validators.required]],
       SettleDays: [null, [ServerValidation]],
@@ -179,8 +177,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
       CapitalisationGlobale: [null, [ServerValidation]],
       CapitalisationCirculation: [null, [ServerValidation]],
       Plafonnement: [null, [ServerValidation]],
-      IsIndex: [null, [ServerValidation]],
       IndexationRateID: [null, [ServerValidation]],
+      IsIndex: [false, [ServerValidation]],
       NominalDecimalCount: [null, [ServerValidation]],
     });
     this._addForm = this._fb.group({

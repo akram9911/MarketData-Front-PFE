@@ -79,24 +79,6 @@
           </td>
         </tr>
         <tr>
-          <td><b>Issue Yield</b></td>
-          <td>
-            {{ detailedOpcvm.IssueYield }}
-          </td>
-        </tr>
-        <tr>
-          <td><b>Current face value</b></td>
-          <td>
-            {{ detailedOpcvm.CurrentFaceValue | number : ".8" : "fr-FR" }}
-          </td>
-        </tr>
-        <tr>
-          <td><b>Current Face Value Date</b></td>
-          <td>
-            {{ detailedOpcvm.CurrentFaceValueDate | date : "dd/MM/yyyy" }}
-          </td>
-        </tr>
-        <tr>
           <td><b>Initial number of shares</b></td>
           <td>{{ detailedOpcvm.InitialNumberOfShares }}</td>
         </tr>
@@ -190,38 +172,10 @@
           </td>
         </tr>
         <tr>
-          <td><b>MaturityDate</b></td>
-          <td>{{ detailedOpcvm?.MaturityDate | date : "dd/MM/yyyy" }}</td>
-        </tr>
-        <tr>
-          <td><b>MaturityCode</b></td>
-          <td>
-            <basic-model-chip
-              [element]="detailedOpcvm?.MaturityCode"
-            ></basic-model-chip>
-          </td>
-        </tr>
-        <tr>
           <td><b>Country</b></td>
           <td>
             <basic-model-chip
               [element]="detailedOpcvm?.Country"
-            ></basic-model-chip>
-          </td>
-        </tr>
-        <tr>
-          <td><b>City</b></td>
-          <td>
-            <basic-model-chip
-              [element]="detailedOpcvm?.City"
-            ></basic-model-chip>
-          </td>
-        </tr>
-        <tr>
-          <td><b>IndexationRate</b></td>
-          <td>
-            <basic-model-chip
-              [element]="detailedOpcvm?.IndexationRate"
             ></basic-model-chip>
           </td>
         </tr>
@@ -307,6 +261,30 @@
             ></basic-model-chip>
           </td>
         </tr>
+        <tr>
+          <td><b>FrequencyVL</b></td>
+          <td>
+            <basic-model-chip
+              [element]="detailedOpcvm?.FrequencyVL"
+            ></basic-model-chip>
+          </td>
+        </tr>
+        <tr>
+          <td><b>JourVL</b></td>
+          <td>{{ jourVLMap.get(detailedOpcvm?.JourVL) }}</td>
+        </tr>
+        <tr>
+          <td><b>MinFundLimit</b></td>
+          <td>{{ detailedOpcvm?.MinFundLimit }}</td>
+        </tr>
+        <tr>
+          <td><b>MaxFundLimit</b></td>
+          <td>{{ detailedOpcvm?.MaxFundLimit }}</td>
+        </tr>
+        <tr>
+          <td><b>DividendPolicy</b></td>
+          <td>{{ detailedOpcvm?.DividendPolicy }}</td>
+        </tr>
       </table>
     </mat-tab>
     <mat-tab label="Links">
@@ -340,7 +318,6 @@
             </td>
           </tr>
         </tbody>
-
       </table>
       <ng-container *ngIf="opcvmLinks.length == 0">
         <div class="no-data-info">

@@ -59,6 +59,8 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
 import { OpcvmCompositionDto, OpcvmDto } from "../../models/opcvm-dto.model";
 import { OpcvmService } from "../../services/opcvm.service";
 import {
+  DividendPolicyMap,
+  JourVLMap,
   Opcvm,
   OpcvmComposition,
   OpcvmCompositionType,
@@ -108,11 +110,13 @@ export class EditComponent extends TerminateComponent implements OnInit {
   quotationNatures: QuotationNature[] = [];
   assetSubClasses: BondSubClass[] = [];
   opcvmFundTypes: OpcvmFundType[] = [];
-  cities: City[] = [];
   quotationTypes: QuotationType[] = [];
 
   opcvmCompositionTypeMap = OpcvmCompositionTypeMap;
   opcvmCompositionType = OpcvmCompositionType;
+  jourVLMap = JourVLMap;
+  dividendPolicyMap = DividendPolicyMap;
+
 
   _addForm: FormGroup;
   _generalGroup: FormGroup;
@@ -138,7 +142,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _issuerService: IssuerService,
     private _centralagentService: CentralizingAgentService,
     private _basicTypeGetterService: BasicTypeGetterService,
-    private _bondSubClassService : BondSubClassService,
+    private _bondSubClassService: BondSubClassService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -167,9 +171,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
       IssueDate: ["", [Validators.required, ServerValidation]],
       IssueAmount: [, [Validators.required, ServerValidation]],
       IssuePrice: [, [ServerValidation]],
-      IssueYield: [, [ServerValidation]],
-      CurrentFaceValue: [null, [Validators.required, ServerValidation]],
-      CurrentFaceValueDate: [null, [Validators.required, ServerValidation]],
       InitialNumberOfShares: [null, [Validators.required, ServerValidation]],
     });
     this._cotationGroup = this._fb.group({
@@ -190,11 +191,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       IsSubordonne: [false, [Validators.required, ServerValidation]],
       TradingSize: [, [ServerValidation]],
       QuantityTypeID: [, [Validators.required, ServerValidation]],
-      MaturityDate: [, [Validators.required, ServerValidation]],
-      MaturityCodeID: [, [ServerValidation]],
       CountryID: [, [Validators.required, ServerValidation]],
-      CityID: [, [ServerValidation]],
-      IndexationRateID: [, [ServerValidation]],
       DividendFrequencyID: [, [Validators.required, ServerValidation]],
       IsPayDividend: [false, [Validators.required, ServerValidation]],
       IsIndex: [false, [Validators.required, ServerValidation]],
@@ -207,6 +204,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
       NominalDecimal: [, [ServerValidation]],
       ActifNetGlobal: [, [Validators.required, ServerValidation]],
       ValidationStatusID: [, [Validators.required, ServerValidation]],
+      FrequencyVLID: [, [ServerValidation]],
+      JourVL: [, [ServerValidation]],
+      MinFundLimit: [, [ServerValidation]],
+      MaxFundLimit: [, [ServerValidation]],
+      DividendPolicy: [, [ServerValidation]],
     });
 
     this._addForm = this._fb.group({
@@ -247,9 +249,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
           IssueDate: opcvm.IssueDate,
           IssueAmount: opcvm.IssueAmount,
           IssuePrice: opcvm.IssuePrice,
-          IssueYield: opcvm.IssueYield,
-          CurrentFaceValue: opcvm.CurrentFaceValue,
-          CurrentFaceValueDate: opcvm.CurrentFaceValueDate,
           InitialNumberOfShares: opcvm.InitialNumberOfShares,
         });
 
@@ -272,11 +271,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           IsSubordonne: opcvm.IsSubordonne,
           TradingSize: opcvm.TradingSize,
           QuantityTypeID: opcvm.QuantityTypeID,
-          MaturityDate: opcvm.MaturityDate,
-          MaturityCodeID: opcvm.MaturityCodeID,
           CountryID: opcvm.CountryID,
-          CityID: opcvm.CityID,
-          IndexationRateID: opcvm.IndexationRateID,
           DividendFrequencyID: opcvm.DividendFrequencyID,
           IsPayDividend: opcvm.IsPayDividend,
           IsIndex: opcvm.IsIndex,
@@ -289,6 +284,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
           NominalDecimal: opcvm.NominalDecimal,
           ActifNetGlobal: opcvm.ActifNetGlobal,
           ValidationStatusID: opcvm.ValidationStatusID,
+          FrequencyVLID: opcvm.FrequencyVLID,
+          JourVL: opcvm.JourVL,
+          MinFundLimit: opcvm.MinFundLimit,
+          MaxFundLimit: opcvm.MaxFundLimit,
+          DividendPolicy: opcvm.DividendPolicy,
         });
 
         // get opcvm compositions
@@ -431,22 +431,19 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.quotationNatures = res;
       });
-    this._bondSubClassService.getAll()
+    this._bondSubClassService
+      .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
-        this.assetSubClasses = (res as BondSubClass[]).filter(x => x.Category == 'OPCVM');
+        this.assetSubClasses = (res as BondSubClass[]).filter(
+          (x) => x.Category == "OPCVM"
+        );
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.Indexations)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.indexations = res;
-      });
-    this._basicTypeGetterService
-      .getAll(BasicTypes.City)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.cities = res;
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.OpcvmFundType)
@@ -515,14 +512,17 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
 
   deleteLink(linkIndex: number): void {
-    const link = this.Links.get(`${linkIndex}.general`)
-    if( link.value.ID  ){
-      this._opcvmCompositionService.Delete(link.value.ID).subscribe(res => {
-        this.Links.removeAt(linkIndex);
-      }, err => {
-        this.linkErrors = err.message
-      })
-    }else{
+    const link = this.Links.get(`${linkIndex}.general`);
+    if (link.value.ID) {
+      this._opcvmCompositionService.Delete(link.value.ID).subscribe(
+        (res) => {
+          this.Links.removeAt(linkIndex);
+        },
+        (err) => {
+          this.linkErrors = err.message;
+        }
+      );
+    } else {
       this.Links.removeAt(linkIndex);
     }
   }
@@ -588,11 +588,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       IssueDate: SHORTDATE(this._addForm.value.emission.IssueDate),
       IssueAmount: this._addForm.value.emission.IssueAmount,
       IssuePrice: this._addForm.value.emission.IssuePrice,
-      IssueYield: this._addForm.value.emission.IssueYield,
-      CurrentFaceValue: this._addForm.value.emission.CurrentFaceValue,
-      CurrentFaceValueDate: SHORTDATE(
-        this._addForm.value.emission.CurrentFaceValueDate
-      ),
+
       InitialNumberOfShares: this._addForm.value.emission.InitialNumberOfShares,
       IsQuotation: this._addForm.value.cotation.IsQuotation,
       QuotationModeID: this._addForm.value.cotation.QuotationModeID,
@@ -609,12 +605,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
       IsSubordonne: this._addForm.value.other.IsSubordonne,
       TradingSize: this._addForm.value.other.TradingSize,
       QuantityTypeID: this._addForm.value.other.QuantityTypeID,
-      MaturityDate: SHORTDATE(this._addForm.value.other.MaturityDate),
-      MaturityCodeID: this._addForm.value.other.MaturityCodeID,
 
       CountryID: this._addForm.value.other.CountryID,
-      CityID: this._addForm.value.other.CityID,
-      IndexationRateID: this._addForm.value.other.IndexationRateID,
       DividendFrequencyID: this._addForm.value.other.DividendFrequencyID,
       IsPayDividend: this._addForm.value.other.IsPayDividend,
       IsIndex: this._addForm.value.other.IsIndex,
@@ -627,6 +619,12 @@ export class EditComponent extends TerminateComponent implements OnInit {
       NominalDecimal: this._addForm.value.other.NominalDecimal,
       ActifNetGlobal: this._addForm.value.other.ActifNetGlobal,
       ValidationStatusID: this._addForm.value.other.ValidationStatusID,
+
+      FrequencyVLID: this._addForm.value.other.FrequencyVLID,
+      JourVL: this._addForm.value.other.JourVL,
+      MinFundLimit: this._addForm.value.other.MinFundLimit,
+      MaxFundLimit: this._addForm.value.other.MaxFundLimit,
+      DividendPolicy: this._addForm.value.other.DividendPolicy,
     });
   }
 
@@ -672,9 +670,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "IssueDate",
           "IssueAmount",
           "IssuePrice",
-          "IssueYield",
-          "CurrentFaceValue",
-          "CurrentFaceValueDate",
           "InitialNumberOfShares",
         ].includes(key)
       ) {
@@ -705,14 +700,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "IsSubordonne",
           "TradingSize",
           "QuantityTypeID",
-          "MaturityDate",
-          "MaturityCodeID",
           "IssueAmount",
           "IssuePrice",
-          "IssueYield",
           "CountryID",
-          "CityID",
-          "IndexationRateID",
           "DividendFrequencyID",
           "IsPayDividend",
           "IsIndex",
@@ -725,6 +715,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "NominalDecimal",
           "ActifNetGlobal",
           "ValidationStatusID",
+          "FrequencyVLID",
+          "JourVL",
+          "MinFundLimit",
+          "MaxFundLimit",
+          "DividendPolicy",
         ].includes(key)
       ) {
         this._otherGroup.controls[key].setErrors({

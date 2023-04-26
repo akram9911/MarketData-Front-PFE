@@ -1,4 +1,4 @@
-import { OpcvmCompositionType } from "./opcvm.model";
+import { DividendPolicy, OpcvmCompositionType } from "./opcvm.model";
 
 export class OpcvmDto {
   Isin: string;
@@ -24,14 +24,9 @@ export class OpcvmDto {
   QuantityTypeID: number;
   IssuerID: number;
   IssueDate: string;
-  MaturityDate: string;
-  MaturityCodeID: number;
   IssueAmount: number;
   IssuePrice: number;
-  IssueYield: number;
   CountryID: number;
-  CityID: number;
-  IndexationRateID: number;
   DividendFrequencyID: number;
   IsPayDividend: boolean;
   IsDematerialized: boolean;
@@ -50,6 +45,11 @@ export class OpcvmDto {
   NominalDecimal: number;
   ActifNetGlobal: number;
   ValidationStatusID: number;
+  FrequencyVLID: number;
+  JourVL: number;
+  MinFundLimit: number;
+  MaxFundLimit: number;
+  DividendPolicy: DividendPolicy;
 
 
   public constructor(init?: Partial<OpcvmDto>) {

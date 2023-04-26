@@ -127,8 +127,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Description: ["", [Validators.required, ServerValidation]],
       AssetClassID: ["", [Validators.required, ServerValidation]],
       AssetSubClassID: ["", [ServerValidation]],
-      EquityClassID: ["", [Validators.required, ServerValidation]],
-      EquityTypeID: ["", [Validators.required, ServerValidation]],
+
       //SectorID: ["", [Validators.required, ServerValidation]],
       IssuerID: ["", [Validators.required, ServerValidation]],
       CurrencyID: ["", [Validators.required, ServerValidation]],
@@ -172,7 +171,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       //new fields
       IsPayDevidend: [false, [ServerValidation, Validators.required]],
       IsTaxExemption: [false, [ServerValidation]],
-      MaturityDate: [null, [ServerValidation, Validators.required]],
       TradingSize: [, [ServerValidation, Validators.required]],
       IssuePrice: [, [ServerValidation, Validators.required]],
       IssueYield: [, [ServerValidation, Validators.required]],
@@ -180,17 +178,15 @@ export class AddComponent extends TerminateComponent implements OnInit {
       LongName: ["", [ServerValidation]],
       QuantityTypeID: [null, [ServerValidation, Validators.required]],
       CountryID: [null, [ServerValidation, Validators.required]],
-      MaturityCodeID: [null, [ServerValidation]],
       ValidationStatusID: [null, [ServerValidation, Validators.required]],
       MarketTypeID: [null, [ServerValidation]],
-      SocieteGestionID: [null, [ServerValidation]],
       //NF v2
       Tick: [null, [ServerValidation]],
       LocalCode: [null, [ServerValidation]],
       SecuritySectorID: [null, [ServerValidation, Validators.required]],
       SecteurGestionID: [null, [ServerValidation]],
       RiskSectorID: [null, [ServerValidation]],
-      IsSubordonne: [null, [ServerValidation, Validators.required]],
+      IsSubordonne: [false, [ServerValidation, Validators.required]],
       QuotationNatureID: [null, [ServerValidation, Validators.required]],
       IssueAmount: [null, [ServerValidation, Validators.required]],
       SettleDays: [null, [ServerValidation]],
@@ -200,7 +196,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CapitalisationCirculation: [null, [ServerValidation]],
       Plafonnement: [null, [ServerValidation]],
       IndexationRateID: [null, [ServerValidation]],
-      IsIndex: [null, [ServerValidation]],
+      IsIndex: [false, [ServerValidation]],
       NominalDecimalCount: [null, [ServerValidation]],
     });
     this._addForm = this._fb.group({
@@ -358,6 +354,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.validationStatuses = res;
+        this._otherGroup.patchValue({
+          ValidationStatusID: this.validationStatuses.find(
+            (x) => x.ShortName == EquityDtoDefaultValues.get("ValidationStatusID")
+          )?.ID,
+        });
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.MarketType)

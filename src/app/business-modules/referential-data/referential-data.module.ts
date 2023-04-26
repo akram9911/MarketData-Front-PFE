@@ -190,7 +190,7 @@ import { DeleteComponent as OpcvmdDeleteComponent } from "./components/opcvm/dia
     EconomicAgentService,
 
     DataService,
-    SeedService
+    SeedService,
   ],
 })
 export class ReferentialDataModule {}

@@ -55,26 +55,16 @@ export class Opcvm {
   QuotationNatureID: number;
   QuotationNature: QuotationNature;
   TradingSize: number;
-  CurrentFaceValue: number;
-  CurrentFaceValueDate: Date;
   InitialNumberOfShares: number;
   QuantityTypeID: number;
   QuantityType: QuantityType;
   IssuerID: number;
   Issuer: Issuer;
   IssueDate: Date;
-  MaturityDate: Date;
-  MaturityCodeID: number;
-  MaturityCode: MaturityCode;
   IssueAmount: number;
   IssuePrice: number;
-  IssueYield: number;
   CountryID: number;
   Country: Country;
-  CityID: number;
-  City: City;
-  IndexationRateID: number;
-  IndexationRate: Indexation;
   DividendFrequencyID: number;
   DividendFrequency: Frequency;
   IsPayDividend: boolean;
@@ -100,6 +90,12 @@ export class Opcvm {
   ActifNetGlobal: number;
   ValidationStatusID: number;
   ValidationStatus: ValidationStatus;
+  FrequencyVLID: number;
+  FrequencyVL: Frequency;
+  JourVL: number;
+  MinFundLimit: number;
+  MaxFundLimit: number;
+  DividendPolicy: DividendPolicy;
 
   OpcvmCompositions: OpcvmComposition[] = [];
 }
@@ -148,3 +144,35 @@ export class OpcvmComposition {
   Weight: number;
   FaceValue: number;
 }
+
+export enum DividendPolicy {
+  Capitalisation,
+  Distribution,
+  Choix,
+}
+
+export enum JourVL {
+  Monday,
+  Tuesday,
+  Wednesday,
+  Thursday,
+  Friday,
+  Saturday,
+  Sunday
+}
+
+export const DividendPolicyMap = new Map<number, string>([
+  [DividendPolicy.Capitalisation, "Capitalisation"],
+  [DividendPolicy.Distribution, "Distribution"],
+  [DividendPolicy.Choix, "Choix"],
+]);
+
+export const JourVLMap = new Map<number, string>([
+  [JourVL.Monday, "Lundi"],
+  [JourVL.Tuesday, "Mardi"],
+  [JourVL.Wednesday, "Mercredi"],
+  [JourVL.Thursday, "Jeudi"],
+  [JourVL.Friday, "Vendredi"],
+  [JourVL.Saturday, "Samedi"],
+  [JourVL.Sunday, "Dimanche"],
+]);
