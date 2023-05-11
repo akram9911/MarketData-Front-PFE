@@ -1,5 +1,7 @@
-import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
+import { Component, OnInit, Inject, ChangeDetectorRef, ViewChild} from "@angular/core";
 import { Bond } from "../../models/bond.model";
+import { MatStepper } from '@angular/material/stepper';
+
 import {
   AssetClass,
   BondSubClass,
@@ -187,6 +189,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
   searchIssuerControl = new FormControl("");
   filteredIssuers: Observable<Issuer[]>;
 
+  @ViewChild('stepper') stepper: MatStepper;
+
+
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -210,6 +215,17 @@ export class AddComponent extends TerminateComponent implements OnInit {
     this.fillLists();
     this.initForms();
   }
+
+  // errorsAlreadyDisplayed = false;
+  // checkIfErrorsShows(): boolean {
+  //   const currentIndex = this.stepper.selectedIndex;
+  //   if(currentIndex == 8 && this.errorsAlreadyDisplayed){
+  //     console.log(true);
+  //     return true;
+  //   }
+  //   console.log(false);
+  //   return false;
+  // }
 
   initForms() {
     this._generalGroup = this._fb.group({
@@ -321,7 +337,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       SecteurGestionID: [null, [ServerValidation]],
       QuotationNatureID: [null, [Validators.required, ServerValidation]],
       RiskSecteurID: [null, [ServerValidation]],
-      CusipCode: [, [ ServerValidation]],
+      CusipCode: [, [ Validators.required, ServerValidation]],
       Ticker: [, [ServerValidation]],
       Tick: [, [ServerValidation]],
       CouponPaymentBusB: [, [ServerValidation]],
@@ -919,6 +935,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
   loading = false;
 
+
   submit() {
     this.loading = true;
     this.errors = null;
@@ -960,6 +977,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
         },
         (err) => {
           this.errors = err.message;
+          this.loading= false;
           this.matchErrorsWithFormControls();
         }
       );
