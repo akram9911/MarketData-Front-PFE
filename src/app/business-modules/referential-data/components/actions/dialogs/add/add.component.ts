@@ -26,7 +26,6 @@ import {
   SecteurGestion,
   SecuritySector,
   BondSubClass,
-  Indexation,
 } from "../../../common/models/common-models.model";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
@@ -84,7 +83,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
   validationStatuses: ValidationStatus[] = [];
   marketTypes: MarketType[] = [];
   societesGestions: SocieteGestion[] = [];
-  indexations: Indexation[] = [];
 
   //NF v2
   securitySectors: SecuritySector[] = [];
@@ -173,8 +171,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       IsTaxExemption: [false, [ServerValidation]],
       TradingSize: [, [ServerValidation, Validators.required]],
       IssuePrice: [, [ServerValidation, Validators.required]],
-      IssueYield: [, [ServerValidation, Validators.required]],
-      CusipCode: ["", [ServerValidation, Validators.required]],
+      CusipCode: ["", [ServerValidation]],
       LongName: ["", [ServerValidation]],
       QuantityTypeID: [null, [ServerValidation, Validators.required]],
       CountryID: [null, [ServerValidation, Validators.required]],
@@ -186,17 +183,13 @@ export class AddComponent extends TerminateComponent implements OnInit {
       SecuritySectorID: [null, [ServerValidation, Validators.required]],
       SecteurGestionID: [null, [ServerValidation]],
       RiskSectorID: [null, [ServerValidation]],
-      IsSubordonne: [false, [ServerValidation, Validators.required]],
       QuotationNatureID: [null, [ServerValidation, Validators.required]],
       IssueAmount: [null, [ServerValidation, Validators.required]],
       SettleDays: [null, [ServerValidation]],
       FacteurFlottant: [null, [ServerValidation]],
-      NombreTitreEmis: [null, [ServerValidation]],
       CapitalisationGlobale: [null, [ServerValidation]],
       CapitalisationCirculation: [null, [ServerValidation]],
       Plafonnement: [null, [ServerValidation]],
-      IndexationRateID: [null, [ServerValidation]],
-      IsIndex: [false, [ServerValidation]],
       NominalDecimalCount: [null, [ServerValidation]],
     });
     this._addForm = this._fb.group({
@@ -401,13 +394,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.assetSubClasses = (res as BondSubClass[]).filter(x => x.Category == 'Equity');
       });
-      this._basicTypeGetterService
-      .getAll(BasicTypes.Indexations)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.indexations = res;
-
-      });
   }
 
   submit() {
@@ -467,7 +453,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       MaturityDate: SHORTDATE(this._addForm.value.other.MaturityDate),
       TradingSize: this._addForm.value.other.TradingSize,
       IssuePrice: this._addForm.value.other.IssuePrice,
-      IssueYield: this._addForm.value.other.IssueYield,
       CusipCode: this._addForm.value.other.CusipCode,
       LongName: this._addForm.value.other.LongName,
       QuantityTypeID: this._addForm.value.other.QuantityTypeID,
@@ -483,18 +468,14 @@ export class AddComponent extends TerminateComponent implements OnInit {
       SecuritySectorID: this._addForm.value.other.SecuritySectorID,
       SecteurGestionID: this._addForm.value.other.SecteurGestionID,
       RiskSectorID: this._addForm.value.other.RiskSectorID,
-      IsSubordonne: this._addForm.value.other.IsSubordonne,
       QuotationNatureID: this._addForm.value.other.QuotationNatureID,
       IssueAmount: this._addForm.value.other.IssueAmount,
       SettleDays: this._addForm.value.other.SettleDays,
       FacteurFlottant: this._addForm.value.other.FacteurFlottant,
-      NombreTitreEmis: this._addForm.value.other.NombreTitreEmis,
       CapitalisationGlobale: this._addForm.value.other.CapitalisationGlobale,
       CapitalisationCirculation:
         this._addForm.value.other.CapitalisationCirculation,
       Plafonnement: this._addForm.value.other.Plafonnement,
-      IndexationRateID: this._addForm.value.other.IndexationRateID,
-      IsIndex: this._addForm.value.IsIndex,
       NominalDecimalCount : this._addForm.value.NominalDecimalCount
     });
   }
@@ -559,7 +540,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "MaturityDate",
           "TradingSize",
           "IssuePrice",
-          "IssueYield",
           "CusipCode",
           "LongName",
           "QuantityTypeID",
@@ -573,17 +553,13 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "SecuritySectorID",
           "SecteurGestionID",
           "RiskSectorID",
-          "IsSubordonne",
           "QuotationNatureID",
           "IssueAmount",
           "SettleDays",
           "FacteurFlottant",
-          "NombreTitreEmis",
           "CapitalisationGlobale",
           "CapitalisationCirculation",
           "Plafonnement",
-          "IsIndex",
-          "IndexationRateID",
           "NominalDecimalCount"
 
         ].includes(key)
