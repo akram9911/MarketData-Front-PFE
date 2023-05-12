@@ -171,7 +171,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       IsTaxExemption: [false, [ServerValidation]],
       TradingSize: [, [ServerValidation, Validators.required]],
       IssuePrice: [, [ServerValidation, Validators.required]],
-      CusipCode: ["", [ServerValidation, Validators.required]],
+      CusipCode: ["", [ServerValidation]],
       LongName: ["", [ServerValidation]],
       QuantityTypeID: [null, [ServerValidation, Validators.required]],
       CountryID: [null, [ServerValidation, Validators.required]],
