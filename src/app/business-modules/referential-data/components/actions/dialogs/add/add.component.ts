@@ -243,17 +243,17 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.equityClasses = res;
       });
-    this._basicTypeGetterService
-      .getAll(BasicTypes.AssetClasses)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.assetClasses = res;
-        this._generalGroup.patchValue({
-          AssetClassID: res.filter(
-            (x) => x.ShortName == EquityDtoDefaultValues.get("AssetClassID")
-          )[0]?.ID,
-        });
-      });
+    // this._basicTypeGetterService
+    //   .getAll(BasicTypes.AssetClasses)
+    //   .pipe(takeUntil(this._destroyed$))
+    //   .subscribe((res) => {
+    //     this.assetClasses = res;
+    //     this._generalGroup.patchValue({
+    //       AssetClassID: res.filter(
+    //         (x) => x.ShortName == EquityDtoDefaultValues.get("AssetClassID")
+    //       )[0]?.ID,
+    //     });
+    //   });
     this._basicTypeGetterService
       .getAll(BasicTypes.Currencies)
       .pipe(takeUntil(this._destroyed$))
@@ -418,7 +418,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Isin: this._addForm.value.general.Isin,
       Ticker: this._addForm.value.general.Ticker,
       Description: this._addForm.value.general.Description,
-      AssetClassID: this._addForm.value.general.AssetClassID,
+      // AssetClassID: this._addForm.value.general.AssetClassID,
       AssetSubClassID: this._addForm.value.general.AssetSubClassID,
       EquityClassID: this._addForm.value.general.EquityClassID,
       EquityTypeID: this._addForm.value.general.EquityTypeID,
@@ -491,7 +491,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "Isin",
           "Ticker",
           "Description",
-          "AssetClassID",
+          // "AssetClassID",
           "AssetSubClassID",
           "EquityClassID",
           "EquityTypeID",

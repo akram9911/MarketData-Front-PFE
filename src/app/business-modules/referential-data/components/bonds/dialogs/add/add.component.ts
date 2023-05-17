@@ -282,7 +282,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       ],
       AmortizationModeID: ["", [Validators.required, ServerValidation]],
       AmortizationFrequencyID: ["", [Validators.required, ServerValidation]],
-      FirstRedemptionDate: ["", [ServerValidation]],
+      FirstRedemptionDate: ["", [Validators.required, ServerValidation]],
     });
     this._conventionsGroup = this._fb.group({
       CalendarID: ["", [ServerValidation]],
@@ -333,11 +333,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
       //new fields v2
       SecuritySectorID: [null, [Validators.required, ServerValidation]],
       RateNatureID: [null, [Validators.required, ServerValidation]],
-      DateRollingConventionID: [null, [ServerValidation]],
+      DateRollingConventionID: [null, [Validators.required , ServerValidation]],
       SecteurGestionID: [null, [ServerValidation]],
       QuotationNatureID: [null, [Validators.required, ServerValidation]],
       RiskSecteurID: [null, [ServerValidation]],
-      CusipCode: [, [ Validators.required, ServerValidation]],
+      CusipCode: [, [ServerValidation]],
       Ticker: [, [ServerValidation]],
       Tick: [, [ServerValidation]],
       CouponPaymentBusB: [, [ServerValidation]],
