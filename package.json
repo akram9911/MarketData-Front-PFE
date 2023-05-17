@@ -15,7 +15,9 @@
     "buildCdgkTest": "ng build --configuration cdgkTest --namedChunks=true",
     "buildCdgkProd": "ng build --configuration cdgkProd --namedChunks=true",
     "upgrade-version-minor": "npm version minor",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "cdgktest": "ng serve --configuration=cdgkTest",
+    "local": "ng serve --configuration=cdglocaldev"
   },
   "private": true,
   "dependencies": {

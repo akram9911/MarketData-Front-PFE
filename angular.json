@@ -127,6 +127,14 @@
                   "with": "src/environments/environment.vps.prod.ts"
                 }
               ]
+            },
+            "cdglocaldev":{
+              "fileReplacements": [
+                {
+                  "replace":"src/environments/environment.ts",
+                  "with": "src/environments/environment.local.dev.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": ""
@@ -139,6 +147,12 @@
           "configurations": {
             "production": {
               "browserTarget": "PSW:build:production"
+            },
+            "cdgkTest":{
+              "browserTarget": "PSW:build:cdgkTest"
+            },
+            "cdglocaldev":{
+              "browserTarget": "PSW:build:cdglocaldev"
             }
           }
         },
