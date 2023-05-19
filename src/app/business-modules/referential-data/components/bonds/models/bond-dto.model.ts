@@ -10,7 +10,7 @@ import { IModel } from "src/app/core/models/model";
 export class BondDto implements IModel {
   // General Step
   Isin: string = null;
-  AssetClassID: number = null;
+  AssetClassID: number = 1;
   BondSubClassID: number = null;
   FpctActif: string = null;
   Name: string = null;
