@@ -3,7 +3,7 @@ export const CONSTS = {
   BASE_URL_VPS : "http://151.106.35.191",
   BASE_URL_CDGC_PROD : "https://platform.cdg.com",
   BASE_URL_CDGK_TEST : "https://etltst.cdg.com",
-  BASE_URL_LOCAL_DEV : "https://localhost",
+  BASE_URL_LOCAL_DEV : "http://localhost",
 
   API_VERSION_SUFFIX : "api/v1",
 
