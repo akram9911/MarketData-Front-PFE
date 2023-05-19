@@ -342,7 +342,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       Underlying: [, [ServerValidation]],
       PrivatePlacement: [, [ServerValidation]],
       ExDividendBusB: [, [ServerValidation]],
-      ValidationStatusID: [, [ServerValidation]],
+      ValidationStatusID: [, [Validators.required, ServerValidation]],
       QuotationModeID: [, [ServerValidation]],
     });
     this._optionaliteGroup = this._fb.group({
@@ -554,6 +554,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           MarketTypeID: bond.MarketTypeID,
           MaturityCodeID: bond.MaturityCodeID,
           //PriceQuotationModeID: bond.PriceQuotationModeID,
+          ValidationStatusID: bond.ValidationStatusID,
           QuotationTypeID: bond.QuotationTypeID,
           RateTypeID: bond.RateTypeID,
           //ReferenceRateTypeID: bond.ReferenceRateTypeID,
@@ -1321,6 +1322,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       MarketTypeID: this._extrasGroup.value.MarketTypeID,
       MaturityCodeID: this._extrasGroup.value.MaturityCodeID,
       //PriceQuotationModeID: this._extrasGroup.value.PriceQuotationModeID,
+      ValidationStatusID: this._extrasGroup.value.ValidationStatusID,
       QuotationTypeID: this._extrasGroup.value.QuotationTypeID,
       RateTypeID: this._extrasGroup.value.RateTypeID,
       //ReferenceRateTypeID: this._extrasGroup.value.ReferenceRateTypeID,
@@ -1633,6 +1635,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "MarketTypeID",
           "MaturityCodeID",
           "PriceQuotationModeID",
+          "ValidationStatusID",
           "QuotationTypeID",
           "RateTypeID",
           "CouponRateRoundingMethodID",
