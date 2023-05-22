@@ -4,7 +4,7 @@ export class EquityDto {
   Isin: string;
   Ticker: string;
   Description: string;
-  AssetClassID: number;
+  AssetClassID: number=2;
   EquityClassID: number;
   EquityTypeID: number;
   CurrencyID: number;

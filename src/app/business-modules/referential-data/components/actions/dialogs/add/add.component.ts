@@ -123,7 +123,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Isin: ["", [Validators.required, ServerValidation]],
       Ticker: ["", [Validators.required, ServerValidation]],
       Description: ["", [Validators.required, ServerValidation]],
-      AssetClassID: ["", [Validators.required, ServerValidation]],
+      // AssetClassID: ["", [Validators.required, ServerValidation]],
       AssetSubClassID: ["", [ServerValidation]],
 
       //SectorID: ["", [Validators.required, ServerValidation]],
