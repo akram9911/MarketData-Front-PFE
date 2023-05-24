@@ -320,7 +320,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       IsIndex: [false, [ServerValidation, Validators.required]],
       MarketTypeID: [null, [ServerValidation]],
       MaturityCodeID: [null, [ServerValidation]],
-      QuotationTypeID: [null, [ServerValidation]],
+      // QuotationTypeID: [null, [ServerValidation]],
       RateTypeID: [null, [ServerValidation, Validators.required]],
       CouponRateRoundingMethodID: [null, [ServerValidation]],
       CapitalizationRoundingMethodID: [null, [ServerValidation]],
@@ -1151,7 +1151,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       IsIndex: this._extrasGroup.value.IsIndex,
       MarketTypeID: this._extrasGroup.value.MarketTypeID,
       MaturityCodeID: this._extrasGroup.value.MaturityCodeID,
-      QuotationTypeID: this._extrasGroup.value.QuotationTypeID,
+      // QuotationTypeID: this._extrasGroup.value.QuotationTypeID
       RateTypeID: this._extrasGroup.value.RateTypeID,
       CouponRateRoundingMethodID:
         this._extrasGroup.value.CouponRateRoundingMethodID,
@@ -1419,7 +1419,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "IsIndex",
           "MarketTypeID",
           "MaturityCodeID",
-          "QuotationTypeID",
+          // "QuotationTypeID",
           "RateTypeID",
           "CouponRateRoundingMethodID",
           "CapitalizationRoundingMethodID",
