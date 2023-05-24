@@ -460,6 +460,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.opcvmFundTypes = res;
       });
+    this._basicTypeGetterService
+    .getAll(BasicTypes.QuantityType)
+    .pipe(takeUntil(this._destroyed$))
+    .subscribe((res)=>{
+      this.quotationTypes=res;
+    })
   }
 
   get Links(): FormArray {
