@@ -838,7 +838,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       this._fb.group({
         periode_montant: this._fb.group({
           PeriodStart: [
-            V ? V.PeriodStart : "",
+            V ? V.PeriodStart : this._addForm.get("coupon.InterestStartDate").value,
             [Validators.required, ServerValidation],
           ],
           PeriodEnd: [
