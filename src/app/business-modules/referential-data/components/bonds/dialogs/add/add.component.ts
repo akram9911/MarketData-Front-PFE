@@ -842,7 +842,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
             [Validators.required, ServerValidation],
           ],
           PeriodEnd: [
-            V ? V.PeriodEnd : this._addForm.get("coupon.StartDate").value,
+            V ? V.PeriodEnd : this._addForm.get("extras.StartDate").value,
             [Validators.required, ServerValidation],
           ],
           PaymentDate: [
