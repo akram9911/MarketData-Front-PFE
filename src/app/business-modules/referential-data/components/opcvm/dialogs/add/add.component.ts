@@ -181,7 +181,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CentralizingAgentID: ["", [ServerValidation]],
       FormID: ["", [ServerValidation]],
       IsDematerialized: [false, [ServerValidation]],
-      AssetSubClassID: [, [Validators.required, ServerValidation]],
     });
     this._emissionGroup = this._fb.group({
       IssueDate: ["", [Validators.required, ServerValidation]],
@@ -202,6 +201,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Cusip: [, [ServerValidation]],
       Tick: [, [ServerValidation]],
       LongName: [, [ServerValidation]],
+      AssetSubClassID: [, [Validators.required, ServerValidation]],
       SecuritySectorID: [, [Validators.required, ServerValidation]],
       IsSubordonne: [false, [ServerValidation]],
       TradingSize: [, [ServerValidation]],
@@ -545,7 +545,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
           this._opcvmCompositionService
             .AddItems(this.getCompositionLinks(opcvm.ID))
             .subscribe(
-              (res) => {
+              (res) => { 
                 this.dialogRef.close({
                   status: DialogResponseStatus.Success,
                 } as DialogResponse);
