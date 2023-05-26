@@ -554,8 +554,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
             .pipe(takeUntil(this._destroyed$))
             .subscribe(
               (res) => {
-                this.errors = null;
-                this.loading = false;
                 this.dialogRef.close({
                   status: DialogResponseStatus.Success,
                 } as DialogResponse);
