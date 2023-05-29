@@ -838,11 +838,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
       this._fb.group({
         periode_montant: this._fb.group({
           PeriodStart: [
-            V ? V.PeriodStart : this._addForm.get("coupon.InterestStartDate").value,
+            V ? V.PeriodStart : "",
             [Validators.required, ServerValidation],
           ],
           PeriodEnd: [
-            V ? V.PeriodEnd : this._addForm.get("extras.StartDate").value,
+            V ? V.PeriodEnd : "",
             [Validators.required, ServerValidation],
           ],
           PaymentDate: [
@@ -892,14 +892,24 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
+          var step: number = 0; 
           res.forEach((cf) => {
+
+            cf.PeriodStart= this.addYears(this._addForm.get("coupon.InterestStartDate").value,1,step);
+            cf.PeriodEnd = this.addYears(cf.PeriodStart,1,1);
             this.addCashflow(cf);
+            step=step+1;
           });
         },
         (err) => {
           this.cashflowGenerationErrors = err;
         }
       );
+  }
+
+  addYears(date, years, step) {
+    date.setFullYear(date.getFullYear() + (step*years));
+    return date;
   }
 
   deleteCashflow(i: number) {
