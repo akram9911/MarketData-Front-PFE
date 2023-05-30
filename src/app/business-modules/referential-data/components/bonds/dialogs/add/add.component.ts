@@ -892,13 +892,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
-          var step: number = 0; 
           res.forEach((cf) => {
-
-            cf.PeriodStart= this.addYears(this._addForm.get("coupon.InterestStartDate").value,1,step);
-            cf.PeriodEnd = this.addYears(cf.PeriodStart,1,1);
             this.addCashflow(cf);
-            step=step+1;
           });
         },
         (err) => {
