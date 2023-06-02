@@ -660,6 +660,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "CentralizingAgentID",
           "FormID",
           "IsDematerialized",
+          "AssetSubClassID",
         ].includes(key)
       ) {
         this._generalGroup.controls[key].setErrors({
@@ -696,7 +697,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "Cusip",
           "Tick",
           "LongName",
-          "AssetSubClassID",
           "SecuritySectorID",
           "IsSubordonne",
           "TradingSize",
