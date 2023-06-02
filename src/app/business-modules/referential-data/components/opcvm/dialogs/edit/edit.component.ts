@@ -243,6 +243,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           CentralizingAgentID: opcvm.CentralizingAgentID,
           FormID: opcvm.FormID,
           IsDematerialized: opcvm.IsDematerialized,
+          AssetSubClassID: opcvm.AssetSubClassID,
         });
 
         this._emissionGroup.patchValue({
@@ -266,7 +267,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
           Cusip: opcvm.Cusip,
           Tick: opcvm.Tick,
           LongName: opcvm.LongName,
-          AssetSubClassID: opcvm.AssetSubClassID,
           SecuritySectorID: opcvm.SecuritySectorID,
           IsSubordonne: opcvm.IsSubordonne,
           TradingSize: opcvm.TradingSize,
@@ -658,6 +658,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "CentralizingAgentID",
           "FormID",
           "IsDematerialized",
+          "AssetSubClassID",
         ].includes(key)
       ) {
         this._generalGroup.controls[key].setErrors({
@@ -693,7 +694,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "Cusip",
           "Tick",
           "LongName",
-          "AssetSubClassID",
           "SecuritySectorID",
           "IsSubordonne",
           "TradingSize",
