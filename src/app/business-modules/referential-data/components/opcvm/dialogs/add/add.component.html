@@ -211,9 +211,7 @@
                 </div>
               </mat-error>
             </div>
-          </div>
-          <div class="row">
-            <div class="col">
+            <div class="col-6">
               <mat-form-field color="primary" appearance="outline">
                 <mat-label>Asset SubClass</mat-label>
                 <mat-select formControlName="AssetSubClassID">
@@ -223,7 +221,7 @@
                 </mat-select>
                 <mat-error
                   *ngIf="
-                    _otherGroup.controls['AssetSubClassID'].hasError(
+                  _generalGroup.controls['AssetSubClassID'].hasError(
                       'ServerValidation'
                     )
                   "
@@ -235,6 +233,7 @@
               </mat-form-field>
             </div>
           </div>
+
           <mat-action-row>
             <button
               mat-raised-button
@@ -245,8 +244,6 @@
               Next
             </button>
           </mat-action-row>
-
-
         </div>
       </mat-step>
 
@@ -546,7 +543,6 @@
             </div>
           </div>
 
-
           <div class="row">
             <div class="col">
               <mat-form-field color="primary" appearance="outline">
@@ -826,14 +822,10 @@
                 </mat-select>
                 <mat-error
                   *ngIf="
-                    _otherGroup.controls['JourVL'].hasError(
-                      'ServerValidation'
-                    )
+                    _otherGroup.controls['JourVL'].hasError('ServerValidation')
                   "
                 >
-                  <div *ngFor="let err of errors.JourVL">
-                    - {{ err }}
-                  </div>
+                  <div *ngFor="let err of errors.JourVL">- {{ err }}</div>
                 </mat-error>
               </mat-form-field>
             </div>

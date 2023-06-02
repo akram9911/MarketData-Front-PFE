@@ -180,7 +180,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CentralizingAgentID: ["", [ServerValidation]],
       FormID: ["", [ServerValidation]],
       IsDematerialized: [false, [ServerValidation]],
-      AssetSubClassID: [,[Validators.required, ServerValidation]],
+      AssetSubClassID: [null,[Validators.required, ServerValidation]],
     });
     this._emissionGroup = this._fb.group({
       IssueDate: ["", [Validators.required, ServerValidation]],
@@ -534,10 +534,10 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   linksError = false;
-  loading = true;
+  loading = false;
   submit() { 
     this.linksError = false;
-    this.loading = false;
+    this.loading = true;
     this._opcvmService
       .Add(this.getValueFromForm())
       .pipe(takeUntil(this._destroyed$))
@@ -562,6 +562,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
             );
         },
         (err) => {
+          this.loading=false;
           this.errors = err.message;
           this.matchErrorsWithFormControls();
         }
@@ -580,6 +581,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CentralizingAgentID: this._addForm.value.general.CentralizingAgentID,
       FormID: this._addForm.value.general.FormID,
       IsDematerialized: this._addForm.value.general.IsDematerialized,
+      AssetSubClassID: this._addForm.value.general.AssetSubClassID,
       IssueDate: SHORTDATE(this._addForm.value.emission.IssueDate),
       IssueAmount: this._addForm.value.emission.IssueAmount,
       IssuePrice: this._addForm.value.emission.IssuePrice,
@@ -595,7 +597,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Cusip: this._addForm.value.other.Cusip,
       Tick: this._addForm.value.other.Tick,
       LongName: this._addForm.value.other.LongName,
-      AssetSubClassID: this._addForm.value.other.AssetSubClassID,
       SecuritySectorID: this._addForm.value.other.SecuritySectorID,
       IsSubordonne: this._addForm.value.other.IsSubordonne,
       TradingSize: this._addForm.value.other.TradingSize,
