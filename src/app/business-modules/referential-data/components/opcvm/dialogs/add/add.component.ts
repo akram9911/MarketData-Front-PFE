@@ -547,6 +547,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
             .AddItems(this.getCompositionLinks(opcvm.ID))
             .subscribe(
               (res) => { 
+                this.loading=true;
                 this.dialogRef.close({
                   status: DialogResponseStatus.Success,
                 } as DialogResponse);
@@ -672,7 +673,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "IssueDate",
           "IssueAmount",
           "IssuePrice",
-          "IssueYield",
           "InitialNumberOfShares",
         ].includes(key)
       ) {
