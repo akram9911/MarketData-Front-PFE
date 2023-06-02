@@ -180,6 +180,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CentralizingAgentID: ["", [ServerValidation]],
       FormID: ["", [ServerValidation]],
       IsDematerialized: [false, [ServerValidation]],
+      AssetSubClassID: [,[Validators.required, ServerValidation]],
     });
     this._emissionGroup = this._fb.group({
       IssueDate: ["", [Validators.required, ServerValidation]],
