@@ -543,8 +543,14 @@ export class EditComponent extends TerminateComponent implements OnInit {
           this.getCompositionLinks(this.editedOpcvm.ID).map((link) => {
             if (link.ID) {
               obs.push(this._opcvmCompositionService.Edit(link.ID, link));
+              this.dialogRef.close({
+                status: DialogResponseStatus.Success,
+              } as DialogResponse);
             } else {
               obs.push(this._opcvmCompositionService.Add(link));
+              this.dialogRef.close({
+                status: DialogResponseStatus.Success,
+              } as DialogResponse);
             }
           });
           if (obs.length == 0) {
