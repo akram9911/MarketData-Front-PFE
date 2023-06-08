@@ -15,6 +15,7 @@ import { DatePipe } from "@angular/common";
 import { IModel } from "../models/model";
 import { Attachment } from "projects/QuantitativeResearch/src/app/attachment/models/attachment.model";
 import { EnvService } from "./settings/env.service";
+import { environment } from "src/environments/environment";
 
 export const CACHED_ROUTE = new HttpContextToken(() => false);
 
@@ -23,7 +24,7 @@ export class ApiService<T extends IModel> {
   private headers: HttpHeaders;
   protected readonly _dateFormat: string = "yyyyMMddTHHmmss";
   protected readonly _shortDateFormat: string = "yyyyMMdd";
-  public api_url = "";
+  public api_url = environment.REFERENTIAL_API_URL;
 
   constructor(
     protected http: HttpClient,
