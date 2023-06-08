@@ -1191,15 +1191,19 @@
             </li>
           </ul>
         </div>
+
+        <div class="alert alert-danger" *ngIf="errors != null">
+          <div *ngFor="let err of flattenErrors(errors)" class="text-muted">
+             {{ err }}
+          </div>
+        </div>
+
         <mat-action-row>
-          <button mat-raised-button matStepperPrevious color="warn">
-            Cancel
-          </button>
           <button
             mat-raised-button
             color="primary"
             [type]="submit"
-            [disabled]="!_addForm.valid"
+            [disabled]="loading"
           >
             <mat-icon>add</mat-icon> Save
           </button>

@@ -67,7 +67,7 @@ import {
   OpcvmCompositionTypeMap,
   OpcvmCompositionTypeReverseMap,
 } from "../../models/opcvm.model";
-import { forkJoin, Observable } from "rxjs";
+import { forkJoin, Observable, of } from "rxjs";
 import { OpcvmCompositionService } from "../../services/opcvm-composition.service";
 import { BondSubClassService } from "../../../basic/services/basic.service";
 
@@ -117,7 +117,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
   jourVLMap = JourVLMap;
   dividendPolicyMap = DividendPolicyMap;
 
-
   _addForm: FormGroup;
   _generalGroup: FormGroup;
   _emissionGroup: FormGroup;
@@ -128,6 +127,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
   linkErrors: any;
   linkWeightErrors = false;
   loading = false;
+  ifEdited = false;
+  validationResponse: any;
 
   selectedIsins = {
     Bonds: [],
@@ -171,7 +172,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     this._emissionGroup = this._fb.group({
       IssueDate: ["", [Validators.required, ServerValidation]],
       IssueAmount: [, [Validators.required, ServerValidation]],
-      IssuePrice: [, [Validators.required,ServerValidation]],
+      IssuePrice: [, [Validators.required, ServerValidation]],
       InitialNumberOfShares: [null, [Validators.required, ServerValidation]],
     });
     this._cotationGroup = this._fb.group({
@@ -534,47 +535,50 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
 
   submit() {
+    this.loading = true;
     this._opcvmService
       .Edit(this.data.ID, this.getValueFromForm())
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe(
-        (res) => {
-          const obs: Observable<any>[] = [];
-          this.getCompositionLinks(this.editedOpcvm.ID).map((link) => {
-            if (link.ID) {
-              obs.push(this._opcvmCompositionService.Edit(link.ID, link));
-              this.dialogRef.close({
-                status: DialogResponseStatus.Success,
-              } as DialogResponse);
-            } else {
-              obs.push(this._opcvmCompositionService.Add(link));
-              this.dialogRef.close({
-                status: DialogResponseStatus.Success,
-              } as DialogResponse);
-            }
-          });
-          if (obs.length == 0) {
-            this.loading = false;
+      .subscribe((res) => {
+        const obs: Observable<any>[] = [];
+        this.getCompositionLinks(this.editedOpcvm.ID).map((link) => {
+          if (link.ID) {
+            obs.push(this._opcvmCompositionService.Edit(link.ID, link));
+          } else {
+            obs.push(this._opcvmCompositionService.Add(link)); 
           }
-          forkJoin(obs)
-            .pipe(takeUntil(this._destroyed$))
-            .subscribe(
-              (res) => {
-                this.dialogRef.close({
-                  status: DialogResponseStatus.Success,
-                } as DialogResponse);
-              },
-              (err) => {
-                this.errors = err.message;
-                this.loading = false;
-              }
-            );
-        },
-        (err) => {
-          this.errors = err.message;
-          this.matchErrorsWithFormControls();
+        });
+
+        if (obs.length == 0) {
+          this.loading = false;
         }
-      );
+
+        obs.push(of(1));
+        forkJoin(obs)
+          .pipe(takeUntil(this._destroyed$))
+          .subscribe(
+            (res) => {
+              this._opcvmService
+                .Edit(this.data.ID, this.getValueFromForm())
+                .subscribe(
+                  (res) => {
+                    this.validationResponse = res;
+                    this.dialogRef.close({
+                      status: DialogResponseStatus.Success,
+                    } as DialogResponse);
+                  },
+                  (err) => {
+                    this.errors = err.message;
+                    this.loading = false;
+                  }
+                );
+            },
+            (err) => {
+              this.errors = err.message;
+              this.loading = false;
+            }
+          );
+      });
+      this.loading=false;
   }
 
   getValueFromForm() {
