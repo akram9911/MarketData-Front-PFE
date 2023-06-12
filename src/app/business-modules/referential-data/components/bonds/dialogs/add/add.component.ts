@@ -339,7 +339,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       RiskSecteurID: [null, [ServerValidation]],
       CusipCode: [, [ServerValidation]],
       Ticker: [, [ServerValidation]],
-      Tick: [, [ServerValidation]],
+      Tick: [100, [ServerValidation]],
       CouponPaymentBusB: [, [ServerValidation]],
       CouponPrepaidB: [, [ServerValidation]],
       StartDate: [, [ServerValidation]],
