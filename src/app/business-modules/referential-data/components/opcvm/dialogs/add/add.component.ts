@@ -438,7 +438,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.assetSubClasses = (res as BondSubClass[]).filter(
-          (x) => x.Category == "OPCVM"
+          (x) => x.Category == "OPC"
         );
         this._otherGroup.patchValue({
           AssetSubClassID: this.assetSubClasses.find(
