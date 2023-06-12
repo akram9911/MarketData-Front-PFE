@@ -178,7 +178,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       ValidationStatusID: [null, [ServerValidation, Validators.required]],
       MarketTypeID: [null, [ServerValidation]],
       //NF v2
-      Tick: [null, [ServerValidation]],
+      Tick: [100, [ServerValidation]],
       LocalCode: [null, [ServerValidation]],
       SecuritySectorID: [null, [ServerValidation, Validators.required]],
       SecteurGestionID: [null, [ServerValidation]],
