@@ -199,7 +199,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     });
     this._otherGroup = this._fb.group({
       Cusip: [, [ServerValidation]],
-      Tick: [, [ServerValidation]],
+      Tick: [100, [ServerValidation]],
       LongName: [, [ServerValidation]],
       SecuritySectorID: [, [Validators.required, ServerValidation]],
       IsSubordonne: [false, [ServerValidation]],
