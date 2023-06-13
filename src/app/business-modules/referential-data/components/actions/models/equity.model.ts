@@ -22,6 +22,7 @@ import {
   RiskSecteur,
   BondSubClass,
   Indexation,
+  Depositaire,
 } from "../../common/models/common-models.model";
 import { IModel } from "src/app/core/models/model";
 import { EquityTermSheet } from "./equity-term-sheet.model";
@@ -51,6 +52,8 @@ export class Equity implements IModel {
   EquityType: EquityType;
   CurrencyID: number;
   Currency: Currency;
+  DepositaireID: number;
+  Depositaire: Depositaire;
   IssuerID: number;
   Issuer: Issuer;
   SectorID: number;

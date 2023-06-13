@@ -673,6 +673,25 @@
               </mat-form-field>
             </div>
 
+            <div col="col">
+              <mat-form-field color="primary" appearance="outline">
+                <mat-label>Market type</mat-label>
+                <mat-select formControlName="DepositaireID">
+                  <mat-option *ngFor="let m of depositaire" [value]="m.ID">
+                    {{ m.ShortName }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _otherGroup.controls['DepositaireID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.DepositaireID">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
 
           </div>
 

@@ -47,6 +47,7 @@ export class EquityDto {
   MaturityCodeID: number;
   ValidationStatusID: number;
   MarketTypeID: number;
+  DepositaireID: number;
   SocieteGestionID: number;
   AssetSubClassID: number;
 

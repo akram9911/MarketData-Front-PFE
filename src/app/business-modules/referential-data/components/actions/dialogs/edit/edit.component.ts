@@ -27,6 +27,7 @@ import {
   QuotationNature,
   BondSubClass,
   Indexation,
+  Depositaire,
 } from "../../../common/models/common-models.model";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
@@ -79,6 +80,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   maturityCodes: MaturityCode[] = [];
   validationStatuses: ValidationStatus[] = [];
   marketTypes: MarketType[] = [];
+  depositaire: Depositaire[]=[];
   societesGestions: SocieteGestion[] = [];
 
   //NF v2
@@ -160,6 +162,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       CountryID: [null, [ServerValidation, Validators.required]],
       ValidationStatusID: [null, [ServerValidation, Validators.required]],
       MarketTypeID: [null, [ServerValidation]],
+      DepositaireID: [null, [ServerValidation]],
       //NF v2
       Tick: [null, [ServerValidation]],
       LocalCode: [null, [ServerValidation]],
@@ -238,6 +241,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
             MaturityCodeID: this.selectedEquity.MaturityCodeID,
             ValidationStatusID: this.selectedEquity.ValidationStatusID,
             MarketTypeID: this.selectedEquity.MarketTypeID,
+            DepositaireID: this.selectedEquity.DepositaireID,
             SocieteGestionID: this.selectedEquity.SocieteGestionID,
             //NF v2
             Tick: this.selectedEquity.Tick,
@@ -382,6 +386,12 @@ export class EditComponent extends TerminateComponent implements OnInit {
         this.marketTypes = res;
       });
     this._basicTypeGetterService
+    .getAll(BasicTypes.Depositaire)
+    .pipe(takeUntil(this._destroyed$))
+    .subscribe((res)=>{
+      this.depositaire=res;
+    });
+    this._basicTypeGetterService
       .getAll(BasicTypes.SocieteGestion)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
@@ -489,6 +499,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       MaturityCodeID: this._addForm.value.other.MaturityCodeID,
       ValidationStatusID: this._addForm.value.other.ValidationStatusID,
       MarketTypeID: this._addForm.value.other.MarketTypeID,
+      DepositaireID: this._addForm.value.other.DepositaireID,
       SocieteGestionID: this._addForm.value.other.SocieteGestionID,
 
       //NF v2
@@ -576,6 +587,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "MaturityCodeID",
           "ValidationStatusID",
           "MarketTypeID",
+          "DepositaireID",
           "SocieteGestionID",
           "Tick",
           "LocalCode",
