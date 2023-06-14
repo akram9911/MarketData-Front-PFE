@@ -123,7 +123,6 @@ export class Bond implements IModel {
   InterestAdjustment: boolean;
   IrregularCoupon: IrregularCoupon;
   AccruedDayCountID: number;
-  AccruedRounding: number;
   CouponMethod: CouponMethod;
   IsDematerialized: boolean;
   FirstRedemptionDate: Date;

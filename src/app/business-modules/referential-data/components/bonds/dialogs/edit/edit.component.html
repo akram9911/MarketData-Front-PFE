@@ -1033,28 +1033,7 @@
           </div>
 
           <div class="row">
-            <div class="col-6">
-              <mat-form-field appearance="outline">
-                <mat-label>Accrued coupon rounding</mat-label>
-                <input
-                  matInput
-                  type="number"
-                  formControlName="AccruedRounding"
-                />
-                <mat-error
-                  *ngIf="
-                    _conventionsGroup.controls['AccruedRounding'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.AccruedRounding">
-                    - {{ err }}
-                  </div>
-                </mat-error>
-              </mat-form-field>
-            </div>
-            <div class="col-6">
+            <div class="col">
               <mat-form-field appearance="outline">
                 <mat-label>Amortization rounding</mat-label>
                 <input

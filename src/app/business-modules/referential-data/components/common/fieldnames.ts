@@ -78,11 +78,6 @@ export const BONDS_FIELDNAMES = [
       { FieldName: "DayCount.ShortName", Label: "DayCount" },
       { FieldName: "AccruedDayCount.ShortName", Label: "AccruedDayCount" },
       { FieldName: "CouponRounding", Label: "CouponRounding", IsChecked: true },
-      {
-        FieldName: "AccruedRounding",
-        Label: "AccruedRounding",
-        IsChecked: true,
-      },
       { FieldName: "AmortizationRounding", Label: "AmortizationRounding" },
       { FieldName: "PriceRounding", Label: "PriceRounding" },
       { FieldName: "HasExDividend", Label: "HasExDividend" },

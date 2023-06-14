@@ -143,7 +143,6 @@ export class AuditComponent extends TerminateComponent implements OnInit {
     "InterestAdjustment",
     "IrregularCoupon",
     "AccruedDayCountID",
-    "AccruedRounding",
     "CouponMethod",
     "IsDematerialized",
     "FirstRedemptionDate",

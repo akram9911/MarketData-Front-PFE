@@ -58,7 +58,6 @@ export class BondDto implements IModel {
   DateRollingID: number = null;
   AccruedDayCountID: number = null;
   CouponRounding: number = null;
-  AccruedRounding: number = null;
   AmortizationRounding: number = null;
   PriceRounding: number = null;
   HasExDividend: boolean = null;
@@ -176,7 +175,6 @@ export const BondDtoDefaultValues = new Map<string, any>([
   ["DateRollingID", "NON_AJUSTE"],
   ["AccruedDayCountID", "ACT_ACT"],
   ["CouponRounding", 9],
-  ["AccruedRounding", 9],
   ["AmortizationRounding", 9],
   ["PriceRounding", 9],
   ["HasExDividend", ""],
