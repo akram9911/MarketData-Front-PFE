@@ -1077,7 +1077,7 @@
                   [blackListedIsins]="selectedIsins.Equities"
                 ></isin-autocomplete>
               </div>
-              <div class="col-2">
+              <div class="col">
                 <mat-form-field color="primary" appearance="outline">
                   <mat-label>Weight</mat-label>
                   <input matInput type="number" formControlName="Weight" />
@@ -1107,7 +1107,6 @@
                     matInput
                     type="number"
                     formControlName="FaceValue"
-                    [readonly]="true"
                   />
                   <mat-icon matSuffix>attach_money</mat-icon>
                 </mat-form-field>

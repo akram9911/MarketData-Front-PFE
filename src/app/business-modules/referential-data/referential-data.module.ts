@@ -1,5 +1,6 @@
 import { BrowserModule } from "@angular/platform-browser";
 import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
+import { FormsModule } from '@angular/forms';
 import { ReferentialDataRoutingModule } from "./referential-data-routing.module";
 import { CoreModule } from "src/app/core/core.module";
 import { HomeComponent } from "./components/home/home.component";
@@ -154,7 +155,7 @@ import { DeleteComponent as OpcvmdDeleteComponent } from "./components/opcvm/dia
     OpcvmComponent,
     OpcvmAddComponent,OpcvmEditComponent, OpcvmDetailsComponent,OpcvmdDeleteComponent
   ],
-  imports: [BrowserModule, ReferentialDataRoutingModule,CoreModule],
+  imports: [BrowserModule, ReferentialDataRoutingModule,CoreModule, FormsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
     // {provide: MAT_DATE_LOCALE, useValue: 'fr-FR'},
@@ -162,7 +163,7 @@ import { DeleteComponent as OpcvmdDeleteComponent } from "./components/opcvm/dia
     EquityAuditService,
 
     BasicServiceFactory,
-    BasicAuditServiceFactory,
+    BasicAuditServiceFactory, 
 
     BondService,
     BondOptionService,

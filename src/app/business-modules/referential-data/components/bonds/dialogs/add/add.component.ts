@@ -1,6 +1,12 @@
-import { Component, OnInit, Inject, ChangeDetectorRef, ViewChild} from "@angular/core";
+import {
+  Component,
+  OnInit,
+  Inject,
+  ChangeDetectorRef,
+  ViewChild,
+} from "@angular/core";
 import { Bond } from "../../models/bond.model";
-import { MatStepper } from '@angular/material/stepper';
+import { MatStepper } from "@angular/material/stepper";
 
 import {
   AssetClass,
@@ -185,12 +191,14 @@ export class AddComponent extends TerminateComponent implements OnInit {
   // validations flags and props
   validationResponse: any;
 
+  isFloatingIsChecked: boolean = false;
+  isDeviseChanged: boolean = false;
+
   // AutoComplete Isin controls
   searchIssuerControl = new FormControl("");
   filteredIssuers: Observable<Issuer[]>;
 
-  @ViewChild('stepper') stepper: MatStepper;
-
+  @ViewChild("stepper") stepper: MatStepper;
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
@@ -204,7 +212,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     private _guarantorService: GuarantorService,
     private _defaultvalueService: DefaultValuesService,
     private _basicTypeGetterService: BasicTypeGetterService,
-    private _bondSubClassService : BondSubClassService,
+    private _bondSubClassService: BondSubClassService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -239,9 +247,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       //SectorID: ["", [Validators.required, ServerValidation]],
       FormID: ["", [ServerValidation]],
       Quotation: [false, [ServerValidation]],
-      ExchangeID: ["",
-        [Validators.required, ServerValidation],
-      ],
+      ExchangeID: ["", [Validators.required, ServerValidation]],
       SeniorityID: ["", [ServerValidation]],
       Guaranty: [false, [ServerValidation]],
       GuarantorID: [{ value: "", disabled: false }, [ServerValidation]],
@@ -332,7 +338,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       //new fields v2
       SecuritySectorID: [null, [Validators.required, ServerValidation]],
       RateNatureID: [null, [Validators.required, ServerValidation]],
-      DateRollingConventionID: [null, [Validators.required , ServerValidation]],
+      DateRollingConventionID: [null, [Validators.required, ServerValidation]],
       SecteurGestionID: [null, [ServerValidation]],
       QuotationNatureID: [null, [Validators.required, ServerValidation]],
       RiskSecteurID: [null, [ServerValidation]],
@@ -346,7 +352,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Underlying: [, [ServerValidation]],
       PrivatePlacement: [, [ServerValidation]],
       ExDividendBusB: [, [ServerValidation]],
-      ValidationStatusID: [, [Validators.required,ServerValidation]],
+      ValidationStatusID: [, [Validators.required, ServerValidation]],
       QuotationModeID: [, [ServerValidation]],
     });
     this._optionaliteGroup = this._fb.group({
@@ -444,7 +450,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
         }
       });
 
-    this._addForm.get("coupon.IsFloating").valueChanges.subscribe((v) => {
+    this._addForm.get(".couponIsFloating").valueChanges.subscribe((v) => {
       if (v) {
         this._addForm.get("coupon.IndexationRateID").enable();
         this._addForm.get("coupon.SpreadAtIssueDate").enable();
@@ -547,10 +553,13 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .getAll(BasicTypes.AssetClasses)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.assetClasses = res));
-    this._bondSubClassService.getAll()
+    this._bondSubClassService
+      .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
-        this.bondSubClasses = (res as BondSubClass[]).filter(x => x.Category == 'Bond')
+        this.bondSubClasses = (res as BondSubClass[]).filter(
+          (x) => x.Category == "Bond"
+        );
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.Currencies)
@@ -902,7 +911,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   addYears(date, years, step) {
-    date.setFullYear(date.getFullYear() + (step*years));
+    date.setFullYear(date.getFullYear() + step * years);
     return date;
   }
 
@@ -938,7 +947,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   loading = false;
-
 
   submit() {
     this.loading = true;
@@ -981,10 +989,27 @@ export class AddComponent extends TerminateComponent implements OnInit {
         },
         (err) => {
           this.errors = err.message;
-          this.loading= false;
+          this.loading = false;
           this.matchErrorsWithFormControls();
         }
       );
+  }
+
+  updateCalendarValue() {
+    switch (this._generalGroup.controls["CurrencyID"].value) {
+      case 2:
+        this._conventionsGroup.get("CalendarID").patchValue(3);
+        break;
+      case 4:
+        this._conventionsGroup.get("CalendarID").patchValue(4);
+        break;
+      case 5:
+        this._conventionsGroup.get("CalendarID").patchValue(1);
+        break;
+      default:
+        this._conventionsGroup.get("CalendarID").patchValue(null);
+        break;
+    }
   }
 
   // flags to detect changes in dynamics form arrays
