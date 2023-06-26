@@ -156,7 +156,7 @@
             <div class="col-6">
               <mat-form-field appearance="outline">
                 <mat-label>Currency</mat-label>
-                <mat-select formControlName="CurrencyID">
+                <mat-select formControlName="CurrencyID" (selectionChange)="updateCalendarValue()">
                   <mat-option *ngFor="let c of currencies" [value]="c.ID">
                     {{ c.ShortName }}
                   </mat-option>
@@ -632,7 +632,7 @@
           </div>
           <div class="row">
             <div class="col-2 checkbox-col">
-              <mat-checkbox formControlName="IsFloating"
+              <mat-checkbox formControlName="IsFloating" [(ngModel)]="isFloatingIsChecked"
                 >Is Floating</mat-checkbox
               >
               <mat-error
@@ -2455,6 +2455,7 @@
                     [formGroup]="
                       DynamicCashflows.controls[i]['controls'].fixing_taux
                     "
+                    *ngIf="isFloatingIsChecked"
                   >
                     <div class="container-fluid">
                       <br />

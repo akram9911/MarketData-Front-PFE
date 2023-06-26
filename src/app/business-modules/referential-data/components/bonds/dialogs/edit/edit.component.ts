@@ -184,6 +184,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
   // validations flags and props
   validationResponse: any;
 
+  isFloatingIsChecked: boolean = false;
+  isDeviseChanged: boolean = false;
+
   // AutoComplete Isin controls
   searchIssuerControl = new FormControl("");
   filteredIssuers: Observable<Issuer[]>;
@@ -861,6 +864,24 @@ export class EditComponent extends TerminateComponent implements OnInit {
     }
     this.DynamicBondOptions.removeAt(i);
   }
+
+  updateCalendarValue() {
+    switch (this._generalGroup.controls["CurrencyID"].value) {
+      case 2:
+        this._conventionsGroup.get("CalendarID").patchValue(3);
+        break;
+      case 4:
+        this._conventionsGroup.get("CalendarID").patchValue(4);
+        break;
+      case 5:
+        this._conventionsGroup.get("CalendarID").patchValue(1);
+        break;
+      default:
+        this._conventionsGroup.get("CalendarID").patchValue(null);
+        break;
+    }
+  }
+
 
   addBondConvertibilityOption(V?: BondConvertibilityOptions) {
     this.DynamicBondConvertibilityOptions.push(
