@@ -80,7 +80,7 @@
                     *ngFor="let ost of bondSubClasses"
                     [value]="ost.ID"
                   >
-                    {{ ost.ShortName }}
+                    {{ ost.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -131,7 +131,7 @@
                     *ngFor="let e of filteredIssuers | async"
                     [value]="e"
                     class="autocomplete-option"
-                    >{{ e.ShortName }}</mat-option
+                    >{{ e.Description }}</mat-option
                   >
                 </mat-autocomplete>
                 <mat-icon matSuffix (click)="resetIssuers()">clear</mat-icon>
@@ -158,7 +158,7 @@
                 <mat-label>Currency</mat-label>
                 <mat-select formControlName="CurrencyID" (selectionChange)="updateCalendarValue()">
                   <mat-option *ngFor="let c of currencies" [value]="c.ID">
-                    {{ c.ShortName }}
+                    {{ c.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -202,7 +202,7 @@
                 <mat-label>Form</mat-label>
                 <mat-select formControlName="FormID">
                   <mat-option *ngFor="let c of forms" [value]="c.ID">
-                    {{ c.ShortName }}
+                    {{ c.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -221,7 +221,7 @@
                 <mat-label>Seniority</mat-label>
                 <mat-select formControlName="SeniorityID">
                   <mat-option *ngFor="let c of seniorities" [value]="c.ID">
-                    {{ c.ShortName }}
+                    {{ c.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -243,7 +243,7 @@
                     *ngFor="let c of centralizingAgents"
                     [value]="c.ID"
                   >
-                    {{ c.ShortName }}
+                    {{ c.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -279,7 +279,7 @@
                 <mat-label>Exchange</mat-label>
                 <mat-select formControlName="ExchangeID">
                   <mat-option *ngFor="let c of stockExchanges" [value]="c.ID">
-                    {{ c.ShortName }}
+                    {{ c.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -313,7 +313,7 @@
                 <mat-label>Guarantor</mat-label>
                 <mat-select formControlName="GuarantorID">
                   <mat-option *ngFor="let c of guarantors" [value]="c.ID">
-                    {{ c.ShortName }}
+                    {{ c.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -548,7 +548,7 @@
                 <mat-label>Country</mat-label>
                 <mat-select formControlName="CountryID">
                   <mat-option *ngFor="let ost of countries" [value]="ost.ID">
-                    {{ ost.ShortName }}
+                    {{ ost.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -596,7 +596,7 @@
                 <mat-label> Coupon Frequency</mat-label>
                 <mat-select formControlName="CouponFrequencyID">
                   <mat-option *ngFor="let ost of frequencies" [value]="ost.ID">
-                    {{ ost.ShortName }}
+                    {{ ost.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -650,7 +650,7 @@
                 <mat-label>Indexation Rate</mat-label>
                 <mat-select formControlName="IndexationRateID">
                   <mat-option *ngFor="let b of indexations" [value]="b.ID">
-                    {{ b.ShortName }}
+                    {{ b.Description }}
                   </mat-option>
                 </mat-select>
               </mat-form-field>
@@ -806,7 +806,7 @@
                     *ngFor="let ost of amortizationModes"
                     [value]="ost.ID"
                   >
-                    {{ ost.ShortName }}
+                    {{ ost.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -827,7 +827,7 @@
                 <mat-label>Amortization Frequency</mat-label>
                 <mat-select formControlName="AmortizationFrequencyID">
                   <mat-option *ngFor="let ost of frequencies" [value]="ost.ID">
-                    {{ ost.ShortName }}
+                    {{ ost.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -907,7 +907,7 @@
                 <mat-label>Calendar</mat-label>
                 <mat-select formControlName="CalendarID">
                   <mat-option *ngFor="let ost of calendars" [value]="ost.ID">
-                    {{ ost.ShortName }}
+                    {{ ost.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -926,7 +926,7 @@
                 <mat-label>Maturity date rolling</mat-label>
                 <mat-select formControlName="MaturityDateRollingID">
                   <mat-option *ngFor="let ost of dateRollings" [value]="ost.ID">
-                    {{ ost.ShortName }}
+                    {{ ost.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -950,7 +950,7 @@
                 <mat-label>Day count</mat-label>
                 <mat-select formControlName="DayCountID">
                   <mat-option *ngFor="let ost of dayCounts" [value]="ost.ID">
-                    {{ ost.ShortName }}
+                    {{ ost.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -969,7 +969,7 @@
                 <mat-label>Date rolling</mat-label>
                 <mat-select formControlName="DateRollingID">
                   <mat-option *ngFor="let ost of dateRollings" [value]="ost.ID">
-                    {{ ost.ShortName }}
+                    {{ ost.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -993,7 +993,7 @@
                 <mat-label>Accrued day count</mat-label>
                 <mat-select formControlName="AccruedDayCountID">
                   <mat-option *ngFor="let ost of dayCounts" [value]="ost.ID">
-                    {{ ost.ShortName }}
+                    {{ ost.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1117,7 +1117,7 @@
                 <mat-label>Ex-dividend day type</mat-label>
                 <mat-select formControlName="TypeOfExDvdDaysID">
                   <mat-option *ngFor="let ost of dayTypes" [value]="ost.ID">
-                    {{ ost.ShortName }}
+                    {{ ost.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1156,7 +1156,7 @@
                 <mat-label>Type of payment lag days</mat-label>
                 <mat-select formControlName="TypeOfPaymentLagDaysID">
                   <mat-option *ngFor="let ost of dayTypes" [value]="ost.ID">
-                    {{ ost.ShortName }}
+                    {{ ost.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1204,7 +1204,7 @@
                 <mat-label>Depositaire</mat-label>
                 <mat-select formControlName="DepositaireID">
                   <mat-option *ngFor="let d of depositaires" [value]="d.ID">
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1226,7 +1226,7 @@
                 <mat-label>Market Type</mat-label>
                 <mat-select formControlName="MarketTypeID">
                   <mat-option *ngFor="let d of marketTypes" [value]="d.ID">
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1245,7 +1245,7 @@
                 <mat-label>Maturity Code</mat-label>
                 <mat-select formControlName="MaturityCodeID">
                   <mat-option *ngFor="let d of maturityCodes" [value]="d.ID">
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1314,7 +1314,7 @@
                 <mat-label>Rate Type</mat-label>
                 <mat-select formControlName="RateTypeID">
                   <mat-option *ngFor="let d of rateTypes" [value]="d.ID">
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1334,7 +1334,7 @@
                 <mat-label>CouponRate Rounding Method</mat-label>
                 <mat-select formControlName="CouponRateRoundingMethodID">
                   <mat-option *ngFor="let d of roundingMethods" [value]="d.ID">
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1358,7 +1358,7 @@
                 <mat-label>Capitalization Rounding Method</mat-label>
                 <mat-select formControlName="CapitalizationRoundingMethodID">
                   <mat-option *ngFor="let d of roundingMethods" [value]="d.ID">
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1381,7 +1381,7 @@
                 <mat-label>Yield Rounding Method</mat-label>
                 <mat-select formControlName="YieldRoundingMethodID">
                   <mat-option *ngFor="let d of roundingMethods" [value]="d.ID">
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1402,7 +1402,7 @@
                 <mat-label>Price Rounding Method</mat-label>
                 <mat-select formControlName="PriceRoundingMethodID">
                   <mat-option *ngFor="let d of roundingMethods" [value]="d.ID">
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1423,7 +1423,7 @@
                 <mat-label>Amortization Rounding Method</mat-label>
                 <mat-select formControlName="AmortizationRoundingMethodID">
                   <mat-option *ngFor="let d of roundingMethods" [value]="d.ID">
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1446,7 +1446,7 @@
                 <mat-label>Risk Category</mat-label>
                 <mat-select formControlName="RiskCategoryID">
                   <mat-option *ngFor="let d of riskCategories" [value]="d.ID">
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1467,7 +1467,7 @@
                 <mat-label>Yield Formula</mat-label>
                 <mat-select formControlName="YieldFormulaID">
                   <mat-option *ngFor="let d of yieldFormulas" [value]="d.ID">
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1488,7 +1488,7 @@
                 <mat-label>Quantity Type</mat-label>
                 <mat-select formControlName="QuantityTypeID">
                   <mat-option *ngFor="let d of quantityTypes" [value]="d.ID">
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1879,7 +1879,7 @@
                 <mat-label>Security Sector</mat-label>
                 <mat-select formControlName="SecuritySectorID">
                   <mat-option *ngFor="let d of securitySectors" [value]="d.ID">
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1900,7 +1900,7 @@
                 <mat-label>Rate Nature</mat-label>
                 <mat-select formControlName="RateNatureID">
                   <mat-option *ngFor="let d of rateNatures" [value]="d.ID">
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1919,7 +1919,7 @@
                 <mat-label>Quotation Nature</mat-label>
                 <mat-select formControlName="QuotationNatureID">
                   <mat-option *ngFor="let d of quotationNatures" [value]="d.ID">
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1941,7 +1941,7 @@
                 <mat-label>Risk Secteur</mat-label>
                 <mat-select formControlName="RiskSecteurID">
                   <mat-option *ngFor="let d of riskSecteurs" [value]="d.ID">
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -1965,7 +1965,7 @@
                     *ngFor="let d of dateRollingConventions"
                     [value]="d.ID"
                   >
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -2161,7 +2161,7 @@
                       *ngFor="let d of validationStatuses"
                       [value]="d.ID"
                     >
-                      {{ d.ShortName }}
+                      {{ d.Description }}
                     </mat-option>
                   </mat-select>
                   <mat-error
@@ -2185,7 +2185,7 @@
                     *ngFor="let d of quotationModes"
                     [value]="d.ID"
                   >
-                    {{ d.ShortName }}
+                    {{ d.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
@@ -2505,7 +2505,7 @@
                                 *ngFor="let b of indexations"
                                 [value]="b.ID"
                               >
-                                {{ b.ShortName }}
+                                {{ b.Description }}
                               </mat-option>
                             </mat-select>
                           </mat-form-field>
@@ -2518,7 +2518,7 @@
                                 *ngFor="let b of modes"
                                 [value]="b.ID"
                               >
-                                {{ b.ShortName }}
+                                {{ b.Description }}
                               </mat-option>
                             </mat-select>
                           </mat-form-field>
@@ -2593,7 +2593,7 @@
                                 *ngFor="let b of frequencies"
                                 [value]="b.ID"
                               >
-                                {{ b.ShortName }}
+                                {{ b.Description }}
                               </mat-option>
                             </mat-select>
                           </mat-form-field>
@@ -2815,7 +2815,7 @@
                                 *ngFor="let b of optionStyles"
                                 [value]="b.ID"
                               >
-                                {{ b.ShortName }}
+                                {{ b.Description }}
                               </mat-option>
                             </mat-select>
                           </mat-form-field>
@@ -2840,7 +2840,7 @@
                                 *ngFor="let b of frequencies"
                                 [value]="b.ID"
                               >
-                                {{ b.ShortName }}
+                                {{ b.Description }}
                               </mat-option>
                             </mat-select>
                           </mat-form-field>
@@ -2853,7 +2853,7 @@
                                 *ngFor="let b of dateRollings"
                                 [value]="b.ID"
                               >
-                                {{ b.ShortName }}
+                                {{ b.Description }}
                               </mat-option>
                             </mat-select>
                           </mat-form-field>
@@ -2879,7 +2879,7 @@
                                 *ngFor="let b of dayTypes"
                                 [value]="b.ID"
                               >
-                                {{ b.ShortName }}
+                                {{ b.Description }}
                               </mat-option>
                             </mat-select>
                           </mat-form-field>
@@ -3078,7 +3078,7 @@
                                 *ngFor="let b of assetClasses"
                                 [value]="b.ID"
                               >
-                                {{ b.ShortName }}
+                                {{ b.Description }}
                               </mat-option>
                             </mat-select>
                           </mat-form-field>
@@ -3136,7 +3136,7 @@
                                 *ngFor="let b of optionStyles"
                                 [value]="b.ID"
                               >
-                                {{ b.ShortName }}
+                                {{ b.Description }}
                               </mat-option>
                             </mat-select>
                           </mat-form-field>
@@ -3149,7 +3149,7 @@
                                 *ngFor="let b of frequencies"
                                 [value]="b.ID"
                               >
-                                {{ b.ShortName }}
+                                {{ b.Description }}
                               </mat-option>
                             </mat-select>
                           </mat-form-field>
@@ -3165,7 +3165,7 @@
                                 *ngFor="let b of settelements"
                                 [value]="b.ID"
                               >
-                                {{ b.ShortName }}
+                                {{ b.Description }}
                               </mat-option>
                             </mat-select>
                           </mat-form-field>
@@ -3178,7 +3178,7 @@
                                 *ngFor="let b of dateRollings"
                                 [value]="b.ID"
                               >
-                                {{ b.ShortName }}
+                                {{ b.Description }}
                               </mat-option>
                             </mat-select>
                           </mat-form-field>
@@ -3205,7 +3205,7 @@
                                 *ngFor="let b of dayTypes"
                                 [value]="b.ID"
                               >
-                                {{ b.ShortName }}
+                                {{ b.Description }}
                               </mat-option>
                             </mat-select>
                           </mat-form-field>
