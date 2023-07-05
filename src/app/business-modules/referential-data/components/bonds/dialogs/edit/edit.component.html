@@ -612,8 +612,7 @@
                 </mat-error>
               </mat-form-field>
             </div>
-          </div>
-          <div class="row">
+
             <div class="col-6">
               <mat-form-field appearance="outline">
                 <mat-label> Coupon Rate</mat-label>
@@ -648,7 +647,7 @@
             <div class="col">
               <mat-form-field appearance="outline">
                 <mat-label>Indexation Rate</mat-label>
-                <mat-select formControlName="IndexationRateID">
+                <mat-select formControlName="IndexationRateId">
                   <mat-option *ngFor="let b of indexations" [value]="b.ID">
                     {{ b.Description }}
                   </mat-option>
@@ -2323,11 +2322,6 @@
                         }}
                       </td>
                       <td>
-                        {{
-                          DynamicCashflows.value[i].fixing_taux.IndexationRateID
-                        }}
-                      </td>
-                      <td>
                         <mat-icon (click)="deleteCashflow(i)" color="warn"
                           >delete</mat-icon
                         >
@@ -2497,20 +2491,7 @@
                         </div>
                       </div>
                       <div class="row">
-                        <div class="col-6">
-                          <mat-form-field appearance="outline">
-                            <mat-label>Indexation rate</mat-label>
-                            <mat-select formControlName="IndexationRateID">
-                              <mat-option
-                                *ngFor="let b of indexations"
-                                [value]="b.ID"
-                              >
-                                {{ b.Description }}
-                              </mat-option>
-                            </mat-select>
-                          </mat-form-field>
-                        </div>
-                        <div class="col-6">
+                        <div class="col">
                           <mat-form-field appearance="outline">
                             <mat-label>Mode</mat-label>
                             <mat-select formControlName="ModeID">

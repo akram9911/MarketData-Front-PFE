@@ -254,7 +254,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       CouponFrequencyID: ["", [Validators.required, ServerValidation]],
       CouponRate: [0, [Validators.required, ServerValidation]],
       IsFloating: [false, [ServerValidation]],
-      IndexationRateID: ["", [ServerValidation]],
+      IndexationRateId: ["", [ServerValidation]],
       SpreadAtIssueDate: [0, [ServerValidation]],
       InterestAdjustment: [false, [ServerValidation]],
       ReferenceDate: [
@@ -427,11 +427,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
       });
     this._editForm.get("coupon.IsFloating").valueChanges.subscribe((v) => {
       if (v) {
-        this._editForm.get("coupon.IndexationRateID").enable();
+        this._editForm.get("coupon.IndexationRateId").enable();
         this._editForm.get("coupon.SpreadAtIssueDate").enable();
         this._editForm.get("coupon.CouponRate").disable();
       } else {
-        this._editForm.get("coupon.IndexationRateID").disable();
+        this._editForm.get("coupon.IndexationRateId").disable();
         this._editForm.get("coupon.SpreadAtIssueDate").disable();
         this._editForm.get("coupon.CouponRate").enable();
       }
@@ -504,6 +504,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           IsFloating: bond.IsFloating,
           InterestAdjustment: bond.InterestAdjustment,
           ReferenceDate: bond.ReferenceDate,
+          IndexationRateId: bond.IndexationRateId,
           IrregularCoupon: bond.IrregularCoupon,
           InterestStartDate: bond.InterestStartDate,
           CouponMethod: bond.CouponMethod,
@@ -987,7 +988,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
         fixing_taux: this._fb.group({
           FixStart: [V ? V.FixStart : "", [ServerValidation]],
           FixEnd: [V ? V.FixEnd : "", [ServerValidation]],
-          IndexationRateID: [V ? V.IndexationRateID : "", [ServerValidation]],
           ModeID: [V ? V.ModeID : "", [ServerValidation]],
           AdditiveMargin: [V ? V.AdditiveMargin : 0, [ServerValidation]],
           MultiplicativeMargin: [
@@ -1287,6 +1287,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       IsFloating: updateFormRawValue.coupon.IsFloating,
       InterestAdjustment: updateFormRawValue.coupon.InterestAdjustment,
       ReferenceDate: updateFormRawValue.coupon.ReferenceDate,
+      IndexationRateId: updateFormRawValue.coupon.IndexationRateId,
       IrregularCoupon: updateFormRawValue.coupon.IrregularCoupon,
       InterestStartDate: SHORTDATE(updateFormRawValue.coupon.InterestStartDate),
       CouponMethod: updateFormRawValue.coupon.CouponMethod,
@@ -1424,7 +1425,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
       RemainingNominal: bond.periode_montant.RemainingNominal,
       FixStart: SHORTDATE(bond.fixing_taux.FixStart),
       FixEnd: SHORTDATE(bond.fixing_taux.FixEnd),
-      IndexationRateID: bond.fixing_taux.IndexationRateID,
       ModeID: bond.fixing_taux.ModeID,
       AdditiveMargin: bond.fixing_taux.AdditiveMargin,
       MultiplicativeMargin: bond.fixing_taux.MultiplicativeMargin,
@@ -1581,6 +1581,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "IsFloating",
           "InterestAdjustment",
           "ReferenceDate",
+          "IndexationRateId",
           "IrregularCoupon",
           "InterestStartDate",
           "CouponMethod",

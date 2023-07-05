@@ -67,7 +67,7 @@ export class EquityDto {
   CapitalisationCirculation: number;
   Plafonnement: number;
 
-  IndexationRateID: number;
+  IndexationRateId: number;
   IsIndex: boolean;
   NominalDecimalCount: number;
 

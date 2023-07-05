@@ -1117,19 +1117,19 @@
             <div class="col">
               <mat-form-field color="primary" appearance="outline">
                 <mat-label>Indexation Rate</mat-label>
-                <mat-select formControlName="IndexationRateID">
+                <mat-select formControlName="IndexationRateId">
                   <mat-option *ngFor="let m of indexations" [value]="m.ID">
                     {{ m.ShortName }}
                   </mat-option>
                 </mat-select>
                 <mat-error
                   *ngIf="
-                    _otherGroup.controls['IndexationRateID'].hasError(
+                    _otherGroup.controls['IndexationRateId'].hasError(
                       'ServerValidation'
                     )
                   "
                 >
-                  <div *ngFor="let err of errors.IndexationRateID">
+                  <div *ngFor="let err of errors.IndexationRateId">
                     - {{ err }}
                   </div>
                 </mat-error>

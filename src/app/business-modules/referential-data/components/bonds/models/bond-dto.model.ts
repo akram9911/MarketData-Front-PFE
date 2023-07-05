@@ -50,6 +50,7 @@ export class BondDto implements IModel {
   AmortizationModeID: number = null;
   AmortizationFrequencyID: number = null;
   FirstRedemptionDate: string;
+  IndexationRateId: number=null;
 
   // Conventions Step
   CalendarID: number = null;

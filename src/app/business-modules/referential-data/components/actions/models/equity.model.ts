@@ -120,7 +120,7 @@ export class Equity implements IModel {
   CapitalisationCirculation: number;
   Plafonnement: number;
 
-  IndexationRateID:number;
+  IndexationRateId:number;
   IndexationRate: Indexation;
   IsIndex: boolean;
   NominalDecimalCount: number;

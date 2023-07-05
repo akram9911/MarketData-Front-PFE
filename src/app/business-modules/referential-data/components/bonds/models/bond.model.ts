@@ -194,6 +194,7 @@ export class Bond implements IModel {
   ValidationStatus: ValidationStatus;
   QuotationModeID: number;
   QuotationMode: QuotationMode;
+  IndexationRateId: number;
 
   CusipCode: string;
   Ticker: string;

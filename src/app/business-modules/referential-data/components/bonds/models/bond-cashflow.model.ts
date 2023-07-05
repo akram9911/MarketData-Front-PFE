@@ -13,7 +13,7 @@ export class BondCashFlows implements IModel {
   ReimbursedNominal: number;
   FixStart: Date;
   FixEnd: Date;
-  IndexationRateID: number;
+  IndexationRateId: number;
   IndexationRate: Indexation;
   Floor: number;
   Cap: number;
@@ -42,7 +42,7 @@ export class BondCashFlowsDto {
   ReimbursedNominal: number;
   FixStart: string;
   FixEnd: string;
-  IndexationRateID: number;
+  IndexationRateId: number;
   Floor: number;
   Cap: number;
   AdditiveMargin: number;

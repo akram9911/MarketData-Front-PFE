@@ -36,7 +36,7 @@ export class OpcvmAudit {
   IssueYield: number;
   CountryID: number;
   CityID: number;
-  IndexationRateID: number;
+  IndexationRateId: number;
   DividendFrequencyID: number;
   IsPayDividend: boolean;
   IsDematerialized: boolean;

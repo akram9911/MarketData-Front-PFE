@@ -270,7 +270,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CouponFrequencyID: ["", [Validators.required, ServerValidation]],
       CouponRate: [0, [Validators.required, ServerValidation]],
       IsFloating: [false, [ServerValidation]],
-      IndexationRateID: ["", [ServerValidation]],
+      IndexationRateId: ["", [ServerValidation]],
       SpreadAtIssueDate: [0, [ServerValidation]],
       InterestAdjustment: [false, [ServerValidation]],
       ReferenceDate: [
@@ -380,7 +380,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   validationRules() {
-    this._addForm.get("coupon.IndexationRateID").disable();
+    this._addForm.get("coupon.IndexationRateId").disable();
     this._addForm.get("coupon.SpreadAtIssueDate").disable();
     this._addForm.get("coupon.InterestStartDate").disable();
 
@@ -452,11 +452,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
     this._addForm.get(".couponIsFloating").valueChanges.subscribe((v) => {
       if (v) {
-        this._addForm.get("coupon.IndexationRateID").enable();
+        this._addForm.get("coupon.IndexationRateId").enable();
         this._addForm.get("coupon.SpreadAtIssueDate").enable();
         this._addForm.get("coupon.CouponRate").disable();
       } else {
-        this._addForm.get("coupon.IndexationRateID").disable();
+        this._addForm.get("coupon.IndexationRateId").disable();
         this._addForm.get("coupon.SpreadAtIssueDate").disable();
         this._addForm.get("coupon.CouponRate").enable();
       }
@@ -877,7 +877,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
         fixing_taux: this._fb.group({
           FixStart: [V ? V.FixStart : "", [ServerValidation]],
           FixEnd: [V ? V.FixEnd : "", [ServerValidation]],
-          IndexationRateID: [V ? V.IndexationRateID : "", [ServerValidation]],
           ModeID: [V ? V.ModeID : "", [ServerValidation]],
           AdditiveMargin: [V ? V.AdditiveMargin : 0, [ServerValidation]],
           MultiplicativeMargin: [
@@ -1114,6 +1113,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Quotation: addFormRawValue.general.Quotation,
       ExchangeID: addFormRawValue.general.ExchangeID,
       SeniorityID: addFormRawValue.general.SeniorityID,
+      IndexationRateId: addFormRawValue.coupon.IndexationRateId,
       Guaranty: addFormRawValue.general.Guaranty,
       GuarantorID: addFormRawValue.general.GuarantorID,
       Collateral: addFormRawValue.general.Collateral,
@@ -1266,7 +1266,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
         RemainingNominal: cashflow.periode_montant.RemainingNominal,
         FixStart: SHORTDATE(cashflow.fixing_taux.FixStart),
         FixEnd: SHORTDATE(cashflow.fixing_taux.FixEnd),
-        IndexationRateID: cashflow.fixing_taux.IndexationRateID,
         ModeID: cashflow.fixing_taux.ModeID,
         AdditiveMargin: cashflow.fixing_taux.AdditiveMargin,
         MultiplicativeMargin: cashflow.fixing_taux.MultiplicativeMargin,
@@ -1375,6 +1374,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "ReferenceDate",
           "IrregularCoupon",
           "InterestStartDate",
+          "IndexationRateId",
           "CouponMethod",
           "AmortizationModeID",
           "AmortizationFrequencyID",
