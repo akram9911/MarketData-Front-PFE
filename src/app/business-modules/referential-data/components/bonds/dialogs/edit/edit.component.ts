@@ -504,7 +504,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           IsFloating: bond.IsFloating,
           InterestAdjustment: bond.InterestAdjustment,
           ReferenceDate: bond.ReferenceDate,
-          IndexationRateId: bond.IndexationRateId,
+          IndexationRateId: bond.IndexationRateID,
           IrregularCoupon: bond.IrregularCoupon,
           InterestStartDate: bond.InterestStartDate,
           CouponMethod: bond.CouponMethod,

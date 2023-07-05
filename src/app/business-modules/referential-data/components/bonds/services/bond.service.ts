@@ -42,7 +42,7 @@ export class BondService extends ApiService<Bond> {
   }
 
   public GetById(id: number): Observable<Bond> {
-    return super.get(Routes.api_bond_prefix + id + "/2");
+    return super.get(Routes.api_bond_prefix + id + "/");
   }
 
   public GetByIsin(isin : string): Observable<Bond> {
