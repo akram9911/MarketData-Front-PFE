@@ -566,11 +566,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.currencies = res;
-        this._generalGroup.patchValue({
-          CurrencyID: this.currencies.find(
-            (x) => x.ShortName == BondDtoDefaultValues.get("CurrencyID")
-          )?.ID,
-        });
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.Forms)
