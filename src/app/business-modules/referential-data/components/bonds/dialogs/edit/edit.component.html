@@ -127,12 +127,12 @@
                   #autoIssuer="matAutocomplete"
                   [displayWith]="displayFn"
                 >
-                  <mat-option
-                    *ngFor="let e of filteredIssuers | async"
-                    [value]="e"
-                    class="autocomplete-option"
-                    >{{ e.Description }}</mat-option
-                  >
+                    <mat-option
+                      *ngFor="let e of filteredIssuers | async"
+                      [value]="e"
+                      class="autocomplete-option"
+                      >{{ e.Description }}</mat-option
+                    >
                 </mat-autocomplete>
                 <mat-icon matSuffix (click)="resetIssuers()">clear</mat-icon>
                 <!--
@@ -156,7 +156,10 @@
             <div class="col-6">
               <mat-form-field appearance="outline">
                 <mat-label>Currency</mat-label>
-                <mat-select formControlName="CurrencyID" (selectionChange)="updateCalendarValue()">
+                <mat-select
+                  formControlName="CurrencyID"
+                  (selectionChange)="updateCalendarValue()"
+                >
                   <mat-option *ngFor="let c of currencies" [value]="c.ID">
                     {{ c.Description }}
                   </mat-option>
@@ -631,7 +634,9 @@
           </div>
           <div class="row">
             <div class="col-2 checkbox-col">
-              <mat-checkbox formControlName="IsFloating" [(ngModel)]="isFloatingIsChecked"
+              <mat-checkbox
+                formControlName="IsFloating"
+                [(ngModel)]="isFloatingIsChecked"
                 >Is Floating</mat-checkbox
               >
               <mat-error
@@ -2153,37 +2158,34 @@
 
           <div class="row">
             <div class="col">
-                <mat-form-field appearance="outline">
-                  <mat-label>Validation Status</mat-label>
-                  <mat-select formControlName="ValidationStatusID">
-                    <mat-option
-                      *ngFor="let d of validationStatuses"
-                      [value]="d.ID"
-                    >
-                      {{ d.Description }}
-                    </mat-option>
-                  </mat-select>
-                  <mat-error
-                    *ngIf="
-                      _extrasGroup.controls['ValidationStatusID'].hasError(
-                        'ServerValidation'
-                      )
-                    "
+              <mat-form-field appearance="outline">
+                <mat-label>Validation Status</mat-label>
+                <mat-select formControlName="ValidationStatusID">
+                  <mat-option
+                    *ngFor="let d of validationStatuses"
+                    [value]="d.ID"
                   >
-                    <div *ngFor="let err of errors.ValidationStatusID">
-                      - {{ err }}
-                    </div>
-                  </mat-error>
-                </mat-form-field>
+                    {{ d.Description }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                    _extrasGroup.controls['ValidationStatusID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.ValidationStatusID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
             </div>
             <div class="col">
               <mat-form-field appearance="outline">
                 <mat-label>Quotation Mode</mat-label>
                 <mat-select formControlName="QuotationModeID">
-                  <mat-option
-                    *ngFor="let d of quotationModes"
-                    [value]="d.ID"
-                  >
+                  <mat-option *ngFor="let d of quotationModes" [value]="d.ID">
                     {{ d.Description }}
                   </mat-option>
                 </mat-select>

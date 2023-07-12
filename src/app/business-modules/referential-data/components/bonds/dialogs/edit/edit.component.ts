@@ -630,6 +630,17 @@ export class EditComponent extends TerminateComponent implements OnInit {
       });
   }
 
+  getIssuersValue(){
+    this._issuerService
+    .GetAll()
+    .pipe(takeUntil(this._destroyed$))
+    .subscribe((res) => {
+      this.issuers = res;
+    })
+    
+  }
+
+
   fillLists() {
     this._issuerService
       .GetAll()

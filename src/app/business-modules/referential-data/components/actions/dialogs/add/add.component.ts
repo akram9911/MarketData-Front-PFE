@@ -162,7 +162,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       DelistingDate: ["", [ServerValidation]],
     });
     this._otherGroup = this._fb.group({
-      DividendFrequencyID: ["", [Validators.required, ServerValidation]],
+      DividendFrequencyID: ["ANNUEL", [Validators.required, ServerValidation]],
       CurrentFaceValue: [
         EquityDtoDefaultValues.get("CurrentFaceValue"),
         [Validators.required, ServerValidation],
