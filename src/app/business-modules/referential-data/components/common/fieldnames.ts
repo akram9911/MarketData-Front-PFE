@@ -57,7 +57,7 @@ export const BONDS_FIELDNAMES = [
       { FieldName: "ReferenceDate", Label: "ReferenceDate" },
       { FieldName: "IrregularCoupon", Label: "IrregularCoupon" },
       { FieldName: "InterestStartDate", Label: "InterestStartDate" },
-      { FieldName: "CouponMethod", Label: "CouponMethod" },
+      { FieldName: "CouponMethod.ShortName", Label: "CouponMethod" },
       { FieldName: "AmortizationMode.ShortName", Label: "AmortizationMode" },
       {
         FieldName: "AmortizationFrequency.ShortName",

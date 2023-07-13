@@ -706,22 +706,22 @@
             <div class="col">
               <mat-form-field appearance="outline">
                 <mat-label>Coupon Method</mat-label>
-                <mat-select formControlName="CouponMethod">
+                <mat-select formControlName="CouponMethodID">
                   <mat-option
-                    *ngFor="let e of methodesCalculCoupons | keyvalue"
-                    [value]="e.key"
+                    *ngFor="let e of couponMethods"
+                    [value]="e.ID"
                   >
-                    {{ e.value }}
+                    {{ e.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error
                   *ngIf="
-                    _couponGroup.controls['CouponMethod'].hasError(
+                    _couponGroup.controls['CouponMethodID'].hasError(
                       'ServerValidation'
                     )
                   "
                 >
-                  <div *ngFor="let err of errors.CouponMethod">- {{ err }}</div>
+                  <div *ngFor="let err of errors.CouponMethodID">- {{ err }}</div>
                 </mat-error>
               </mat-form-field>
             </div>

@@ -276,3 +276,9 @@ export class OpcvmFundType extends BasicModel {}
 export class OpcvmFundTypeAudit extends BasicModelAudit {
   OpcvmFundTypeAuditID: number;
 }
+
+// CouponMethode
+export class CouponMethod extends BasicModel {}
+export class CouponMethodAudit extends BasicModelAudit {
+  CouponMethodAuditID: number;
+}
