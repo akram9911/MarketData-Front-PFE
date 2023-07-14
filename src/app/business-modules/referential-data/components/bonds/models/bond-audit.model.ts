@@ -58,7 +58,7 @@ export class BondAudit implements IModelAudit {
   InterestAdjustment: boolean;
   IrregularCoupon: string;
   AccruedDayCountID: number;
-  CouponMethod: string;
+  CouponMethodID: number;
   IsDematerialized: boolean;
   FirstRedemptionDate: Date;
   InterestStartDate: Date;

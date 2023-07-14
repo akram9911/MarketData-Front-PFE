@@ -47,11 +47,12 @@ import {
   SecteurGestion,
   ValidationStatus,
   QuotationMode,
+  CouponMethod,
 } from "../../../common/models/common-models.model";
 import {
   ReferenceDateMap,
   IrregularCouponMap,
-  CouponMethodMap,
+  //CouponMethodMap,
   OptionTypes,
 } from "../../../common/enums/common-eums.enum";
 import {
@@ -131,9 +132,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
   frequencies: Frequency[] = [];
   dateReferences = ReferenceDateMap; // ENUM
   typeCouponIrreguliers = IrregularCouponMap; // Enum
-  methodesCalculCoupons = CouponMethodMap; // Enum
+  //methodesCalculCoupons = CouponMethodMap; // Enum
   amortizationModes: AmortizationMode[] = [];
-
+  couponMethods:CouponMethod[]=[];
   // Lists for Conventions
   calendars: Calendar[] = [];
   dateRollings: DateRolling[] = [];
@@ -282,10 +283,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
         [ServerValidation],
       ],
       InterestStartDate: ["", [ServerValidation]],
-      CouponMethod: [
-        BondDtoDefaultValues.get("CouponMethod"),
-        [ServerValidation],
-      ],
+      CouponMethodID: ["", [ServerValidation],   ],
       AmortizationModeID: ["", [Validators.required, ServerValidation]],
       AmortizationFrequencyID: ["", [Validators.required, ServerValidation]],
       FirstRedemptionDate: ["", [Validators.required, ServerValidation]],
@@ -768,6 +766,10 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .getAll(BasicTypes.QuotationModes)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.quotationModes = res));
+      this._basicTypeGetterService
+      .getAll(BasicTypes.CouponMethod)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.couponMethods = res));
   }
 
   // Form Array Getters
@@ -1130,7 +1132,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       ReferenceDate: addFormRawValue.coupon.ReferenceDate,
       IrregularCoupon: addFormRawValue.coupon.IrregularCoupon,
       InterestStartDate: SHORTDATE(addFormRawValue.coupon.InterestStartDate),
-      CouponMethod: addFormRawValue.coupon.CouponMethod,
+      CouponMethodID: addFormRawValue.coupon.CouponMethodID,
       AmortizationModeID: addFormRawValue.coupon.AmortizationModeID,
       AmortizationFrequencyID: addFormRawValue.coupon.AmortizationFrequencyID,
       FirstRedemptionDate: SHORTDATE(
@@ -1370,7 +1372,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "IrregularCoupon",
           "InterestStartDate",
           "IndexationRateId",
-          "CouponMethod",
+          "CouponMethodID",
           "AmortizationModeID",
           "AmortizationFrequencyID",
           "FirstRedemptionDate",

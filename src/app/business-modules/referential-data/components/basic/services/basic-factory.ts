@@ -42,6 +42,7 @@ import {
   CityService,
   OpcvmFundTypeService,
   BasicService,
+  CouponMethodService,
 } from "./basic.service";
 import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
@@ -96,7 +97,8 @@ export enum BasicTypes {
   RiskSecteur,
 
   City,
-  OpcvmFundType
+  OpcvmFundType,
+  CouponMethod
 }
 
 export const BasicTypesMap = new Map<number, string>([
@@ -244,6 +246,8 @@ export class BasicServiceFactory {
         return new CityService(this.env, this.http, this.datePipe);
       case BasicTypes.OpcvmFundType:
         return new OpcvmFundTypeService(this.env, this.http, this.datePipe);
+      case BasicTypes.CouponMethod:
+        return new CouponMethodService(this.env, this.http, this.datePipe);
       default:
         return null;
     }

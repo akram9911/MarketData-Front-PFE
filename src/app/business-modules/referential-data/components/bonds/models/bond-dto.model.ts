@@ -1,7 +1,6 @@
 import {
   ReferenceDate,
   IrregularCoupon,
-  CouponMethod,
 } from "../../common/enums/common-eums.enum";
 import { Bond } from "./bond.model";
 import { DefaultValuesService } from "../../configuration/default-values/services/default-values.service";
@@ -46,7 +45,7 @@ export class BondDto implements IModel {
   ReferenceDate: string = null; // Enum
   IrregularCoupon: string = null; // Enum
   InterestStartDate: string;
-  CouponMethod: string = null; // Enum
+  CouponMethodID: number = null; 
   AmortizationModeID: number = null;
   AmortizationFrequencyID: number = null;
   FirstRedemptionDate: string;
@@ -166,7 +165,7 @@ export const BondDtoDefaultValues = new Map<string, any>([
   ["ReferenceDate", ReferenceDate.MaturityDate],
   ["IrregularCoupon", IrregularCoupon.Long],
   ["InterestStartDate", ""],
-  ["CouponMethod", CouponMethod.BondMethod],
+  ["CouponMethodID", "BondMethod"],
   ["AmortizationModeID", "INFINE"],
   ["AmortizationFrequencyID", "INFINE"],
   ["FirstRedemptionDate", ""],
