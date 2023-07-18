@@ -38,12 +38,11 @@ import {
   SecuritySector,
   ValidationStatus,
   QuotationMode,
-  CouponMethod,
 } from "../../../common/models/common-models.model";
 import {
   ReferenceDateMap,
   IrregularCouponMap,
-//CouponMethodMap,
+  CouponMethodMap,
   OptionTypes,
 } from "../../../common/enums/common-eums.enum";
 import {
@@ -116,7 +115,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
   stockExchanges: StockExchange[] = []; // place Cotation
   seniorities: Seniority[] = [];
   guarantors: Guarantor[] = [];
-  couponMethods:CouponMethod[]=[];
   centralizingAgents: CentralizingAgent[] = [];
 
   // Lists for Emisison step
@@ -126,7 +124,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   frequencies: Frequency[] = [];
   dateReferences = ReferenceDateMap; // ENUM
   typeCouponIrreguliers = IrregularCouponMap; // Enum
-  //methodesCalculCoupons = CouponMethodMap; // Enum
+  methodesCalculCoupons = CouponMethodMap; // Enum
   amortizationModes: AmortizationMode[] = [];
 
   // Lists for Conventions
@@ -268,7 +266,10 @@ export class EditComponent extends TerminateComponent implements OnInit {
         [ServerValidation],
       ],
       InterestStartDate: ["", [ServerValidation]],
-      CouponMethodID: ["", [ServerValidation], ],
+      CouponMethod: [
+        BondDtoDefaultValues.get("CouponMethod"),
+        [ServerValidation],
+      ],
       AmortizationModeID: ["", [Validators.required, ServerValidation]],
       AmortizationFrequencyID: ["", [Validators.required, ServerValidation]],
       FirstRedemptionDate: ["", [ServerValidation]],
@@ -506,7 +507,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           IndexationRateId: bond.IndexationRateID,
           IrregularCoupon: bond.IrregularCoupon,
           InterestStartDate: bond.InterestStartDate,
-          CouponMethodID: bond.CouponMethodID,
+          CouponMethod: bond.CouponMethod,
           AmortizationModeID: bond.AmortizationModeID,
           AmortizationFrequencyID: bond.AmortizationFrequencyID,
           FirstRedemptionDate: bond.FirstRedemptionDate,
@@ -810,11 +811,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .getAll(BasicTypes.QuotationModes)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.quotationModes = res));
-
-      this._basicTypeGetterService
-      .getAll(BasicTypes.CouponMethod)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.couponMethods = res));
   }
 
   // Form Array Getters
@@ -1305,7 +1301,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       IndexationRateId: updateFormRawValue.coupon.IndexationRateId,
       IrregularCoupon: updateFormRawValue.coupon.IrregularCoupon,
       InterestStartDate: SHORTDATE(updateFormRawValue.coupon.InterestStartDate),
-      CouponMethodID: updateFormRawValue.coupon.CouponMethodID,
+      CouponMethod: updateFormRawValue.coupon.CouponMethod,
       AmortizationModeID: updateFormRawValue.coupon.AmortizationModeID,
       AmortizationFrequencyID:
         updateFormRawValue.coupon.AmortizationFrequencyID,
@@ -1599,7 +1595,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "IndexationRateId",
           "IrregularCoupon",
           "InterestStartDate",
-          "CouponMethodID",
+          "CouponMethod",
           "AmortizationModeID",
           "AmortizationFrequencyID",
           "FirstRedemptionDate",

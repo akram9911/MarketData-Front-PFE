@@ -65,7 +65,6 @@ export const api_risk_secteur_prefix = "/RiskSectors/";
 export const api_city_prefix = "/Cities/";
 export const api_opcvm_fund_type_prefix = "/OpcvmFundTypes/";
 export const api_opcvm_composition_prefix = "/OpcvmCompositions/";
-export const api_coupon_methode_prefix = "/CouponMethods/";
 
 
 // Actions - Equities

@@ -39,10 +39,10 @@ import {
   SocieteGestion,
   ValidationStatus,
   QuotationMode,
-  CouponMethod,
 } from "../../common/models/common-models.model";
 import {
   ReferenceDate,
+  CouponMethod,
   IrregularCoupon,
 } from "../../common/enums/common-eums.enum";
 import { TermSheet } from "../../common/models/termsheet.model";
@@ -124,7 +124,6 @@ export class Bond implements IModel {
   IrregularCoupon: IrregularCoupon;
   AccruedDayCountID: number;
   CouponMethod: CouponMethod;
-  CouponMethodID: number;
   IsDematerialized: boolean;
   FirstRedemptionDate: Date;
   InterestStartDate: Date;

@@ -291,16 +291,6 @@ export class SectorsService extends BasicService {
     this.class_endpoint = Routes.api_sectors_prefix;
   }
 }
-export class CouponMethodService extends BasicService {
-  constructor(
-    protected env: EnvService,
-    protected http: HttpClient,
-    protected datePipe: DatePipe
-  ) {
-    super(env, http, datePipe);
-    this.class_endpoint = Routes.api_coupon_methode_prefix;
-  }
-}
 @Injectable({
   providedIn: "root",
 })
