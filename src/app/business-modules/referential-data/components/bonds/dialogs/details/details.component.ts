@@ -4,7 +4,7 @@ import { Bond } from "../../models/bond.model";
 import { BondService } from "../../services/bond.service";
 import {
   ReferenceDateMap,
-  //CouponMethodMap,
+  CouponMethodMap,
   IrregularCouponMap,
 } from "../../../common/enums/common-eums.enum";
 import { BondEuropeanOption } from "../../models/bond-european-option.model";
@@ -23,7 +23,7 @@ import { takeUntil } from "rxjs/operators";
 export class DetailsComponent extends TerminateComponent implements OnInit {
   // Enums Maps
   referenceDateMap = ReferenceDateMap;
-  //couponMethodMap = CouponMethodMap;
+  couponMethodMap = CouponMethodMap;
   irregularCouponMap = IrregularCouponMap;
 
   selectedBond: Bond;
