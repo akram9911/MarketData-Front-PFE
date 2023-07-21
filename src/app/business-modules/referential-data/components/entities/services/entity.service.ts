@@ -14,6 +14,7 @@ import {
   EconomicAgent,
 } from "../../common/models/common-models.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
+import { NatureIndice, SecteurIndice, TypeIndice } from "../../indices/models/common.model";
 
 export class EntityService<T> extends ApiService<T> {
   endpoint = "";
@@ -108,5 +109,42 @@ export class EconomicAgentService extends EntityService<EconomicAgent> {
     protected env: EnvService
   ) {
     super(env, http, datePipe, Routes.api_economic_agent_prefix);
+  }
+}
+
+@Injectable({
+  providedIn: "root",
+})
+export class SecteurIndiceService extends EntityService<SecteurIndice> {
+  constructor(
+    protected http: HttpClient,
+    protected datePipe: DatePipe,
+    protected env: EnvService
+  ) {
+    super(env, http, datePipe, Routes.api_secteur_indice_prefix);
+  }
+}
+@Injectable({
+  providedIn: "root",
+})
+export class TypeIndiceService extends EntityService<TypeIndice> {
+  constructor(
+    protected http: HttpClient,
+    protected datePipe: DatePipe,
+    protected env: EnvService
+  ) {
+    super(env, http, datePipe, Routes.api_type_indice_prefix);
+  }
+}
+@Injectable({
+  providedIn: "root",
+})
+export class NatureIndiceService extends EntityService<NatureIndice> {
+  constructor(
+    protected http: HttpClient,
+    protected datePipe: DatePipe,
+    protected env: EnvService
+  ) {
+    super(env, http, datePipe, Routes.api_nature_indice_prefix);
   }
 }

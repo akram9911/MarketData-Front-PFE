@@ -22,6 +22,8 @@ import { environment } from "src/environments/environment";
 import { CONSTS } from "src/environments/environment.consts";
 import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
 import { OpcvmComponent } from "./components/opcvm/opcvm.component";
+import { IndicesComponent } from "./components/indices/indices.component";
+
 
 const routes: Routes = [
   {
@@ -42,13 +44,18 @@ const routes: Routes = [
             canActivate: [AuthGuard, ClaimGuard],
             component: HomeComponent,
           },
-          {
+         { 
             path: "bonds",
             component: BondsComponent,
           },
+
           {
             path: "actions",
             component: ActionsComponent,
+          },
+         { 
+            path: "indices",
+            component: IndicesComponent,
           },
           {
             path: "opcvm",
