@@ -57,7 +57,7 @@
                     </div>
                     <div class="row">
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>LONG NAME</mat-label>
-                                <input matInput type="text" formControlName="Description" />
+                                <input matInput type="text" formControlName="LongName" />
                             </mat-form-field>
                         </div>
 
@@ -119,7 +119,7 @@
                     <ng-template matStepLabel>Valeurs</ng-template> -->
 
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>valeur de base</mat-label>
-                                <input matInput type="text" formControlName="ValeurBase" />
+                                <input matInput type="number" formControlName="ValeurBase" />
                             </mat-form-field>
                         </div>
                     </div>
@@ -178,7 +178,7 @@
                     <div class="row">
 
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>Facteur de
-                                    plafonnement</mat-label> <input matInput type="text"
+                                    plafonnement</mat-label> <input matInput type="number"
                                     formControlName="FacteurPlafonnement" />
                             </mat-form-field>
                         </div>
@@ -248,8 +248,6 @@
                                             <td>Nombre de titres </td>
                                             <td>cours</td>
                                             <td>facteur flottant</td>
-                                            <td>Capitalisation</td>
-                                            <td>Capitalisation flotante</td>
                                             <td>Date d'intégration</td>
                                             <td>statut</td>
                                             <td>#</td>
@@ -270,16 +268,41 @@
                                                 }}
                                             </td>
                                             <td>
-                                                FR0003500008
+                                                {{
+                                                    CompoIndice.value[i].ISIN
+                                                }}
                                             </td>
-                                            <td>2</td>
-                                            <td>230</td>
-                                            <td>1500</td>
-                                            <td>1.5</td>
-                                            <td>4265</td>
-                                            <td>2365</td>
-                                            <td>10/05/2021</td>
-                                            <td>statut</td>
+                                            <td>
+                                                {{
+                                                    CompoIndice.value[i].Poids
+                                                }}
+                                            </td>
+                                            <td>
+                                                {{
+                                                    CompoIndice.value[i].NombreTitres
+                                                }}
+                                            </td>
+                                            <td>
+                                                {{
+                                                    CompoIndice.value[i].Cours
+                                                }}
+                                            </td>
+                                            <td>
+                                                {{
+                                                    CompoIndice.value[i].FacteurFlottant
+                                                }}
+                                            </td>
+                                            <td>
+                                                {{
+                                                    CompoIndice.value[i].DateIntegration
+                                                    | date : "dd/MM/yyyy"
+                                                }}
+                                            </td>
+                                            <td>
+                                                {{
+                                                    CompoIndice.value[i].Statut
+                                                }}
+                                            </td>
                                             <td>
                                                 <mat-icon (click)="deleteCompo(i)" color="warn">delete</mat-icon>
                                             </td>
@@ -287,14 +310,12 @@
                                     </mat-panel-title>
                                 </mat-expansion-panel-header>
                                 <mat-tab-group class="collapsed-mat-tab-group">
-                                    <mat-tab [label]="CompoIndice.value[i].typeCompo" [formGroup]="
-                                CompoIndice.controls[i]
-                                ">
+                                    <mat-tab [label]="CompoIndice.value[i].typeCompo" [formGroup]="CompoIndice.controls[i]">
                                         <div class="container-fluid">
                                             <br />
                                         </div>
                                         <div class="row">
-                                            <div class="col-6"><mat-form-field
+                                            <div class="col-6"  *ngIf="CompoIndice.value[i].typeCompoID==TypeCompoIndice"><mat-form-field
                                                     appearance="outline"><mat-label>isin</mat-label>
                                                     <mat-select formControlName="ISIN">
                                                         <mat-option *ngFor="let e of indices" [value]="e.ID">
@@ -303,40 +324,63 @@
                                                     </mat-select>
                                                 </mat-form-field>
                                             </div>
+                                            <div class="col-6"  *ngIf="CompoIndice.value[i].typeCompoID==TypeCompoAction">
+                                                <isin-autocomplete
+                                                (isinSelected)="selectIsinAction($event, i)"
+                                                type="equity" 
+                                                [multiple]="false"
+                                                appearance="outline"
+                                                label="ISIN ACTION"
+                                                [WithIds]="true"
+                                                [blackListedIsins]="selectedIsins.Equities"
+                                              ></isin-autocomplete>
+                                    
+                                            </div>
                                             <div class="col-6"><mat-form-field
                                                     appearance="outline"><mat-label>poids</mat-label> <input matInput
-                                                        type="text" formControlName="poids" />
+                                                        type="text" formControlName="Poids" />
                                                 </mat-form-field>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-6"><mat-form-field appearance="outline"><mat-label>Nombre de
-                                                        titres </mat-label> <input matInput type="text"
-                                                        formControlName="NombreTitres " />
+                                                        titres </mat-label> <input matInput type="number"
+                                                        formControlName="NombreTitres" />
                                                 </mat-form-field>
                                             </div>
                                             <div class="col-6"><mat-form-field
                                                     appearance="outline"><mat-label>cours</mat-label> <input matInput
-                                                        type="text" formControlName="cours" />
+                                                        type="number" formControlName="Cours" />
                                                 </mat-form-field>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-6"><mat-form-field appearance="outline"><mat-label>facteur
-                                                        flottant </mat-label> <input matInput type="text"
-                                                        formControlName="facteurFlottant " />
+                                                        flottant </mat-label> <input matInput type="number"
+                                                        formControlName="FacteurFlottant" />
                                                 </mat-form-field>
                                             </div>
                                             <div class="col-6"><mat-form-field appearance="outline"><mat-label>Date
-                                                        d'intégration</mat-label> <input matInput type="text"
-                                                        formControlName="DateIntégration" />
+                                                        d'intégration</mat-label> 
+                                                        <input
+                                                        matInput
+                                                        [matDatepicker]="DateIntegration"
+                                                        (focus)="DateIntegration.open()"
+                                                        placeholder="Date Intégration"
+                                                        formControlName="DateIntegration"
+                                                      />
+                                                      <mat-datepicker-toggle
+                                                        matSuffix
+                                                        [for]="DateIntegration"
+                                                      ></mat-datepicker-toggle>
+                                                      <mat-datepicker #DateIntegration></mat-datepicker>
                                                 </mat-form-field>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-6"><mat-form-field appearance="outline"><mat-label>statut
                                                     </mat-label>
-                                                    <mat-select formControlName="statut">
+                                                    <mat-select formControlName="Statut">
                                                         <mat-option [value]="">
                                                             -----
                                                         </mat-option>
@@ -367,14 +411,14 @@
                 <div class="bd-callout bd-callout-warning">
                     <ul class="list-group">
                         <li class="list-group-item">
-                            ISIN : MA0000012551
+                            ISIN :  {{ _generalGroup.controls["ISIN"].value }}
                         </li>
                         <li class="list-group-item">
-                            Name : Indice AE
+                            Name : {{ _generalGroup.controls["Name"].value }}
                         </li>
 
                         <li class="list-group-item">
-                            Devise : MAD
+                        Long Name : {{ _generalGroup.controls["LongName"].value }}
                         </li>
                     </ul>
                 </div>

@@ -1,24 +1,23 @@
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 import { ChangeDetectorRef, Component, Inject, OnInit, ViewChild } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatStepper } from '@angular/material/stepper';
 import { TerminateComponent } from 'src/app/core/ui/components/terminate/terminate.component';
 import { BasicTypeGetterService } from '../../../basic/services/basic-type-getter.service';
-import { BondSubClassService, FrequencyService, MarketTypeService, QuotationModesService, StockExchangeService } from '../../../basic/services/basic.service';
-import { BondConvertibilityOptionService } from '../../../bonds/services/bond-convertibility-option.service';
-import { BondOptionService } from '../../../bonds/services/bond-option.service';
-import { BondService } from '../../../bonds/services/bond.service';
-import { CashflowService } from '../../../bonds/services/cashflow.service';
-import { DefaultValuesService } from '../../../configuration/default-values/services/default-values.service';
-import { IssuerService, CentralizingAgentService, GuarantorService, NatureIndiceService, SecteurIndiceService, TypeIndiceService } from '../../../entities/services/entity.service';
+import { FrequencyService, MarketTypeService, QuotationModesService, StockExchangeService } from '../../../basic/services/basic.service';
+import { NatureIndiceService, SecteurIndiceService, TypeIndiceService } from '../../../entities/services/entity.service';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { ServerValidation } from 'src/app/core/forms/validators/custom-validators';
 import { IndiceService } from '../../services/indice.service';
-import { CurrencyService } from 'src/app/business-modules/market-data/components/basic/services/basic.service';
 import { BasicModel } from '../../../common/models/basic-model.model';
 import { Indice } from '../../models/indice.model';
 import { takeUntil } from 'rxjs/operators';
+import { BasicTypes } from '../../../basic/services/basic-factory';
+import { TypeCompoIndice, TypeCompoIndiceMap } from '../../../common/enums/common-eums.enum';
+import { Equity } from '../../../actions/models/equity.model';
+import { Observable } from 'rxjs';
+import { EquityService } from '../../../actions/services/equity.service';
 
 @Component({
   selector: 'app-add',
@@ -38,16 +37,20 @@ export class AddComponent extends TerminateComponent implements OnInit {
   _otherGroup: FormGroup;
   errors: any;
 
- indices: Indice[]=[];
- secteursIndices: BasicModel[]=[];
- naturesIndices: BasicModel[]=[];
- typesIndices: BasicModel[]=[];
- devises: BasicModel[]=[];
- marketTypes: BasicModel[]=[];
- stockExchanges: BasicModel[]=[];
- quotationModes: BasicModel[]=[];
- frequency: BasicModel[]=[];
-  
+  indices: Indice[] = [];
+  secteursIndices: BasicModel[] = [];
+  naturesIndices: BasicModel[] = [];
+  typesIndices: BasicModel[] = [];
+  devises: BasicModel[] = [];
+  marketTypes: BasicModel[] = [];
+  stockExchanges: BasicModel[] = [];
+  quotationModes: BasicModel[] = [];
+  frequency: BasicModel[] = [];
+
+  selectedIsins = {
+    Equities: [],
+  };
+
 
   @ViewChild("stepper") stepper: MatStepper;
 
@@ -58,7 +61,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     private _secteurIndiceService: SecteurIndiceService,
     private _typeIndiceService: TypeIndiceService,
     private _natureIndiceService: NatureIndiceService,
-    private _currencyService: CurrencyService,
+    private _basicTypeGetterService: BasicTypeGetterService,
     private _marketTypeService: MarketTypeService,
     private _stockExchangeService: StockExchangeService,
     private _quotationModesService: QuotationModesService,
@@ -79,9 +82,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Devise: ["", [Validators.required, ServerValidation]],
       CodeMnemonique: ["", [ServerValidation]],
       Name: ["", [Validators.required, ServerValidation]],
-      Description: ["", [ServerValidation]],
+      LongName: ["", [ServerValidation]],
       ZoneGeographique: ["", [ServerValidation]],
-      IndiceParent: ["", [ServerValidation]],
       TypeMarche: ["", [ServerValidation]],
       Secteur: ["", [ServerValidation]],
       ValeurBase: ["", [ServerValidation]],
@@ -93,7 +95,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       FrequenceRevisionComposition: ["", [ServerValidation]],
       SUPERVISEUR: ["", [ServerValidation]],
       QuotationMode: ["", [ServerValidation]],
-      IndiceSousJacent:["", [ ServerValidation]]
+      IndiceSousJacent: ["", [ServerValidation]]
 
     });
     /*this._compoGroup = this._fb.group({
@@ -108,8 +110,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
     });*/
     this._addForm = this._fb.group({
       general: this._generalGroup,
-      compo:  this._fb.array([])//this._compoGroup,
-      
+      compo: this._fb.array([])//this._compoGroup,
+
       // other: this._otherGroup,
     });
   }
@@ -120,59 +122,69 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.indices = res;
       });
-      this._secteurIndiceService
+    this._secteurIndiceService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.secteursIndices = res;
       });
-      this._typeIndiceService
+    this._typeIndiceService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.typesIndices = res;
       });
-      this._natureIndiceService
+    this._natureIndiceService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.naturesIndices = res;
       });
-      this._currencyService
-      .getAll()
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Currencies)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.devises = res;
       });
-      this._marketTypeService
+    this._marketTypeService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.marketTypes = res;
       });
-      this._stockExchangeService
+    this._stockExchangeService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.stockExchanges = res;
       });
-      this._quotationModesService
+    this._quotationModesService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.quotationModes = res;
       });
-      this._frequencyService
+    this._frequencyService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.frequency = res;
       });
+
   }
   get CompoIndice() {
     return this._addForm.controls.compo as FormArray;
   }
-  
+  selectIsinAction(isin: any, i: number): void {
+
+    this.CompoIndice.at(i).patchValue({
+      ActionID: isin.ID,
+      ISIN: isin.Isin
+    });
+    this.selectedIsins.Equities.push(isin.Isin);
+
+  }
+
   submit() {
 
   }
@@ -183,39 +195,39 @@ export class AddComponent extends TerminateComponent implements OnInit {
   onNoClick() {
     this.dialogRef.close({ status: DialogResponseStatus.Cancel });
   }
-  addAction(){
-    this.CompoIndice.push(
-      this._fb.group({
-        typeCompo:["Action",[]],
-        ISIN: ["", [Validators.required, ServerValidation]],
-        poids: ["", [ServerValidation]],
-        NombreTitres: ["", [ServerValidation]],
-        cours: ["", [ServerValidation]],
-        facteurFlottant: ["", [ServerValidation]],
-        DateIntégration: ["", [Validators.required, ServerValidation]],
-        statut: ["", [Validators.required, ServerValidation]]
-     
-    })
-    );
-    
+  addAction() {
+    this.addCompoIndice(TypeCompoIndice.Action);
 
   }
-  addIndice(){
+  addIndice() {
+    this.addCompoIndice(TypeCompoIndice.Indice);
+
+  }
+  get TypeCompoIndice() {
+    return TypeCompoIndice.Indice
+  }
+  get TypeCompoAction() {
+    return TypeCompoIndice.Action
+  }
+  private addCompoIndice(typeCompo: TypeCompoIndice) {
     this.CompoIndice.push(
       this._fb.group({
-        typeCompo:["Indice",[]],
+        typeCompoID: [typeCompo, []],
+        typeCompo: [TypeCompoIndiceMap.get(typeCompo), []],
+        ActionID: [, [ServerValidation]],
+        IndiceID: [, [ServerValidation]],
         ISIN: ["", [Validators.required, ServerValidation]],
-        poids: ["", [ServerValidation]],
+        Poids: ["", [ServerValidation]],
         NombreTitres: ["", [ServerValidation]],
-        cours: ["", [ServerValidation]],
-        facteurFlottant: ["", [ServerValidation]],
-        DateIntégration: ["", [Validators.required, ServerValidation]],
-        statut: ["", [Validators.required, ServerValidation]]
-  
-    })
+        Cours: ["", [ServerValidation]],
+        FacteurFlottant: ["", [ServerValidation]],
+        DateIntegration: ["", [Validators.required, ServerValidation]],
+        Statut: ["", [Validators.required, ServerValidation]]
+
+      })
     );
   }
-  deleteCompo(i: number){
-
+  deleteCompo(i: number) {
+    this.CompoIndice.removeAt(i);
   }
 }

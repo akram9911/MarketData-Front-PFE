@@ -38,3 +38,14 @@ export const OptionTypesMap = new Map<number, string>([
   [OptionTypes.Put, "Put"],
   [OptionTypes.Call, "Call"],
 ]);
+
+export enum TypeCompoIndice {
+  Action,
+  Indice
+}
+
+export const TypeCompoIndiceMap = new Map<number, string>([
+  [TypeCompoIndice.Action, "Action"],
+  [TypeCompoIndice.Indice, "Indice"]
+]);
+
