@@ -6,7 +6,7 @@
 </div>
 
 <div class="container-fluid" mat-dialog-content id="indice-add-dialog">
-    <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="_addForm" id="bond-add-form">
+    <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="_addForm" id="indice-add-form">
         <mat-horizontal-stepper #stepper>
             <mat-step [stepControl]="_addForm['controls'].general" errorMessage="">
                 <div formGroupName="general">
@@ -14,10 +14,28 @@
                     <div class="row">
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>ISIN</mat-label> <input
                                     matInput type="text" formControlName="ISIN" />
+                                    <mat-error
+                                    *ngIf="
+                                      _generalGroup.controls['ISIN'].hasError(
+                                        'ServerValidation'
+                                      )
+                                    "
+                                  >
+                                    <div *ngFor="let err of errors.ISIN">- {{ err }}</div>
+                                  </mat-error>
                             </mat-form-field>
                         </div>
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>Reuters code</mat-label>
                                 <input matInput type="text" formControlName="ReutersCode" />
+                                <mat-error
+                                *ngIf="
+                                  _generalGroup.controls['ReutersCode'].hasError(
+                                    'ServerValidation'
+                                  )
+                                "
+                              >
+                                <div *ngFor="let err of errors.ReutersCode">- {{ err }}</div>
+                              </mat-error>
                             </mat-form-field>
                         </div>
                     </div>
@@ -26,14 +44,32 @@
                         <div class="col-6">
                             <mat-form-field appearance="outline"><mat-label>TICKER</mat-label>
                                 <input matInput type="text" formControlName="TICKER" />
+                                <mat-error
+                                *ngIf="
+                                  _generalGroup.controls['TICKER'].hasError(
+                                    'ServerValidation'
+                                  )
+                                "
+                              >
+                                <div *ngFor="let err of errors.TICKER">- {{ err }}</div>
+                              </mat-error>
                             </mat-form-field>
                         </div>
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>Devise de base</mat-label>
-                                <mat-select formControlName="Devise">
+                                <mat-select formControlName="DeviseID">
                                     <mat-option *ngFor="let e of devises" [value]="e.ID">
                                         {{e.Description}}
                                     </mat-option>
                                 </mat-select>
+                                <mat-error
+                                *ngIf="
+                                  _generalGroup.controls['DeviseID'].hasError(
+                                    'ServerValidation'
+                                  )
+                                "
+                              >
+                                <div *ngFor="let err of errors.DeviseID">- {{ err }}</div>
+                              </mat-error>
                             </mat-form-field>
 
 
@@ -45,6 +81,15 @@
 
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>code mnemonique</mat-label>
                                 <input matInput type="text" formControlName="CodeMnemonique" />
+                                <mat-error
+                                *ngIf="
+                                  _generalGroup.controls['CodeMnemonique'].hasError(
+                                    'ServerValidation'
+                                  )
+                                "
+                              >
+                                <div *ngFor="let err of errors.CodeMnemonique">- {{ err }}</div>
+                              </mat-error>
                             </mat-form-field>
                         </div>
 
@@ -52,54 +97,97 @@
 
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>name</mat-label> <input
                                     matInput type="text" formControlName="Name" />
+                                    <mat-error
+                                    *ngIf="
+                                      _generalGroup.controls['Name'].hasError(
+                                        'ServerValidation'
+                                      )
+                                    "
+                                  >
+                                    <div *ngFor="let err of errors.Name">- {{ err }}</div>
+                                  </mat-error>
                             </mat-form-field>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>LONG NAME</mat-label>
                                 <input matInput type="text" formControlName="LongName" />
+                                <mat-error
+                                *ngIf="
+                                  _generalGroup.controls['LongName'].hasError(
+                                    'ServerValidation'
+                                  )
+                                "
+                              >
+                                <div *ngFor="let err of errors.LongName">- {{ err }}</div>
+                              </mat-error>
                             </mat-form-field>
                         </div>
 
 
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>zone géographique</mat-label>
                                 <input matInput type="text" formControlName="ZoneGeographique" />
-                                <!--  <mat-option  [value]="">
-                                    -----
-                                  </mat-option>
-                            </mat-select> -->
+                                <mat-error
+                                *ngIf="
+                                  _generalGroup.controls['ZoneGeographique'].hasError(
+                                    'ServerValidation'
+                                  )
+                                "
+                              >
+                                <div *ngFor="let err of errors.ZoneGeographique">- {{ err }}</div>
+                              </mat-error>
                             </mat-form-field>
                         </div>
 
                     </div>
                     <div class="row">
-                        <div class="col-6"><mat-form-field appearance="outline"><mat-label>indice sous
-                                    jacent</mat-label>
-                                <mat-select formControlName="IndiceSousJacent">
-                                    <mat-option *ngFor="let e of indices" [value]="e.ID">
-                                        {{e.Isin}}
-                                    </mat-option>
-                                </mat-select>
-                            </mat-form-field>
+                        <div class="col-6">
+                                    <isin-autocomplete
+                                    (isinSelected)="selectIsinIndice($event)"
+                                    type="indice" 
+                                    [multiple]="false"
+                                    appearance="outline"
+                                    label="indice sous jacent"
+                                    [WithIds]="true">
+                                </isin-autocomplete>
+
                         </div>
 
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>type marché </mat-label>
-                                <mat-select formControlName="TypeMarche">
+                                <mat-select formControlName="TypeMarcheID">
                                     <mat-option *ngFor="let e of marketTypes" [value]="e.ID">
                                         {{e.Description}}
                                     </mat-option>
                                 </mat-select>
+                                <mat-error
+                                *ngIf="
+                                  _generalGroup.controls['TypeMarcheID'].hasError(
+                                    'ServerValidation'
+                                  )
+                                "
+                              >
+                                <div *ngFor="let err of errors.TypeMarcheID">- {{ err }}</div>
+                              </mat-error>
                             </mat-form-field>
                         </div>
                     </div>
                     <div class="row">
 
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>secteur</mat-label>
-                                <mat-select formControlName="Secteur">
+                                <mat-select formControlName="SecteurID">
                                     <mat-option *ngFor="let e of secteursIndices" [value]="e.ID">
                                         {{e.Description}}
                                     </mat-option> 
                                 </mat-select>
+                                <mat-error
+                                *ngIf="
+                                  _generalGroup.controls['SecteurID'].hasError(
+                                    'ServerValidation'
+                                  )
+                                "
+                              >
+                                <div *ngFor="let err of errors.SecteurID">- {{ err }}</div>
+                              </mat-error>
                             </mat-form-field>
                         </div>
 
@@ -120,26 +208,53 @@
 
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>valeur de base</mat-label>
                                 <input matInput type="number" formControlName="ValeurBase" />
+                                <mat-error
+                                *ngIf="
+                                  _generalGroup.controls['ValeurBase'].hasError(
+                                    'ServerValidation'
+                                  )
+                                "
+                              >
+                                <div *ngFor="let err of errors.ValeurBase">- {{ err }}</div>
+                              </mat-error>
                             </mat-form-field>
                         </div>
                     </div>
                     <div class="row">
 
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>Type indice</mat-label>
-                                <mat-select formControlName="TypeIndice">
+                                <mat-select formControlName="TypeIndiceID">
                                     <mat-option *ngFor="let e of typesIndices" [value]="e.ID">
                                         {{e.Description}}
                                     </mat-option>
                                 </mat-select>
+                                <mat-error
+                                *ngIf="
+                                  _generalGroup.controls['TypeIndiceID'].hasError(
+                                    'ServerValidation'
+                                  )
+                                "
+                              >
+                                <div *ngFor="let err of errors.TypeIndiceID">- {{ err }}</div>
+                              </mat-error>
                             </mat-form-field>
                         </div>
 
 
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>nature indice</mat-label>
-                                <mat-select formControlName="NatureIndice">
+                                <mat-select formControlName="NatureIndiceID">
                                     <mat-option *ngFor="let e of naturesIndices" [value]="e.ID">
                                         {{e.Description}}
                                     </mat-option>
+                                    <mat-error
+                                    *ngIf="
+                                      _generalGroup.controls['NatureIndiceID'].hasError(
+                                        'ServerValidation'
+                                      )
+                                    "
+                                  >
+                                    <div *ngFor="let err of errors.NatureIndiceID">- {{ err }}</div>
+                                  </mat-error>
                                 </mat-select>
                             </mat-form-field>
                         </div>
@@ -147,11 +262,20 @@
                     <div class="row">
 
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>place financière</mat-label>
-                                <mat-select formControlName="PlaceFinanciere">
+                                <mat-select formControlName="PlaceFinanciereID">
                                     <mat-option *ngFor="let e of stockExchanges" [value]="e.ID">
                                         {{e.Description}}
                                     </mat-option>
                                 </mat-select>
+                                <mat-error
+                                *ngIf="
+                                  _generalGroup.controls['PlaceFinanciereID'].hasError(
+                                    'ServerValidation'
+                                  )
+                                "
+                              >
+                                <div *ngFor="let err of errors.PlaceFinanciereID">- {{ err }}</div>
+                              </mat-error>
                             </mat-form-field>
                         </div>
 
@@ -171,7 +295,15 @@
 
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>gestionnaire</mat-label>
                                 <input matInput type="text" formControlName="Gestionnaire" />
-
+                                <mat-error
+                                *ngIf="
+                                  _generalGroup.controls['Gestionnaire'].hasError(
+                                    'ServerValidation'
+                                  )
+                                "
+                              >
+                                <div *ngFor="let err of errors.Gestionnaire">- {{ err }}</div>
+                              </mat-error>
                             </mat-form-field>
                         </div>
                     </div>
@@ -180,17 +312,35 @@
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>Facteur de
                                     plafonnement</mat-label> <input matInput type="number"
                                     formControlName="FacteurPlafonnement" />
+                                    <mat-error
+                                    *ngIf="
+                                      _generalGroup.controls['FacteurPlafonnement'].hasError(
+                                        'ServerValidation'
+                                      )
+                                    "
+                                  >
+                                    <div *ngFor="let err of errors.FacteurPlafonnement">- {{ err }}</div>
+                                  </mat-error>
                             </mat-form-field>
                         </div>
 
 
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>frequence de la Révision de
                                     la composition </mat-label> <mat-select
-                                    formControlName="FrequenceRevisionComposition">
+                                    formControlName="FrequenceRevisionCompositionID">
                                     <mat-option *ngFor="let e of frequency" [value]="e.ID">
                                         {{e.Description}}
                                     </mat-option>
                                 </mat-select>
+                                <mat-error
+                                *ngIf="
+                                  _generalGroup.controls['FrequenceRevisionCompositionID'].hasError(
+                                    'ServerValidation'
+                                  )
+                                "
+                              >
+                                <div *ngFor="let err of errors.FrequenceRevisionCompositionID">- {{ err }}</div>
+                              </mat-error>
                             </mat-form-field>
                         </div>
                     </div>
@@ -198,15 +348,33 @@
 
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>SUPERVISEUR</mat-label>
                                 <input matInput type="text" formControlName="SUPERVISEUR" />
+                                <mat-error
+                                *ngIf="
+                                  _generalGroup.controls['SUPERVISEUR'].hasError(
+                                    'ServerValidation'
+                                  )
+                                "
+                              >
+                                <div *ngFor="let err of errors.SUPERVISEUR">- {{ err }}</div>
+                              </mat-error>
                             </mat-form-field>
                         </div>
 
                         <div class="col-6">
                             <mat-form-field appearance="outline"><mat-label>QUOTATION MODE</mat-label>
-                                <mat-select formControlName="QuotationMode">
+                                <mat-select formControlName="QuotationModeID">
                                     <mat-option *ngFor="let e of quotationModes" [value]="e.ID">
                                         {{e.Description}}
                                     </mat-option>                                </mat-select>
+                                    <mat-error
+                                    *ngIf="
+                                      _generalGroup.controls['QuotationModeID'].hasError(
+                                        'ServerValidation'
+                                      )
+                                    "
+                                  >
+                                    <div *ngFor="let err of errors.QuotationModeID">- {{ err }}</div>
+                                  </mat-error>
                             </mat-form-field>
                         </div>
 
@@ -215,11 +383,8 @@
                     </div>
                 </div>
                 <mat-action-row>
-                    <button mat-raised-button matStepperPrevious type="button" color="warn">
-                        Previous
-                    </button>
                     <button mat-raised-button matStepperNext color="primary" type="button">
-                        Next
+                        Suivant
                     </button>
                 </mat-action-row>
             </mat-step>
@@ -315,25 +480,28 @@
                                             <br />
                                         </div>
                                         <div class="row">
-                                            <div class="col-6"  *ngIf="CompoIndice.value[i].typeCompoID==TypeCompoIndice"><mat-form-field
-                                                    appearance="outline"><mat-label>isin</mat-label>
-                                                    <mat-select formControlName="ISIN">
-                                                        <mat-option *ngFor="let e of indices" [value]="e.ID">
-                                                            {{e.Isin}}
-                                                        </mat-option>
-                                                    </mat-select>
-                                                </mat-form-field>
+                                            <div class="col-6"  *ngIf="CompoIndice.value[i].typeCompoID==TypeCompoIndice">
+                                              <isin-autocomplete
+                                                (isinSelected)="selectIsin($event, i)"
+                                                type="indice" 
+                                                [multiple]="false"
+                                                appearance="outline"
+                                                label="ISIN INDICE"
+                                                [WithIds]="true"
+                                                [blackListedIsins]="selectedIsins.Indices">
+                                            </isin-autocomplete>
+ 
                                             </div>
                                             <div class="col-6"  *ngIf="CompoIndice.value[i].typeCompoID==TypeCompoAction">
                                                 <isin-autocomplete
-                                                (isinSelected)="selectIsinAction($event, i)"
+                                                (isinSelected)="selectIsin($event, i)"
                                                 type="equity" 
                                                 [multiple]="false"
                                                 appearance="outline"
                                                 label="ISIN ACTION"
                                                 [WithIds]="true"
-                                                [blackListedIsins]="selectedIsins.Equities"
-                                              ></isin-autocomplete>
+                                                [blackListedIsins]="selectedIsins.Equities">
+                                            </isin-autocomplete>
                                     
                                             </div>
                                             <div class="col-6"><mat-form-field
@@ -398,16 +566,29 @@
                 </div>
                 <mat-action-row>
                     <button mat-raised-button matStepperPrevious type="button" color="warn">
-                        Previous
+                        Précédent
                     </button>
                     <button mat-raised-button matStepperNext color="primary" type="button">
-                        Next
+                        Suivant
                     </button>
                 </mat-action-row>
             </mat-step>
             <mat-step>
                 <ng-template matStepLabel>Summary</ng-template>
-
+                <div
+                class="alert alert-success"
+                *ngIf="createdFlag && validationResponse == null"
+              >
+                The indice has been created successfully.
+              </div>
+              <div class="alert alert-success" *ngIf="validationResponse">
+                <h5>Validation errors</h5>
+                <ul>
+                  <li *ngFor="let i of validationResponse[createdIndice.Isin]">
+                    {{ i }}
+                  </li>
+                </ul>
+              </div>
                 <div class="bd-callout bd-callout-warning">
                     <ul class="list-group">
                         <li class="list-group-item">
@@ -422,16 +603,44 @@
                         </li>
                     </ul>
                 </div>
-
-                <mat-action-row>
-                    <button mat-raised-button matStepperPrevious type="button" color="warn">
-                        Cancel
+                <div class="alert alert-danger" *ngIf="errors != null">
+                    <div *ngFor="let err of flattenErrors(errors)" class="text-muted">
+                       {{ err }}
+                    </div>
+                  </div>
+                  <mat-action-row>
+                    <button
+                      mat-raised-button
+                      matStepperPrevious
+                      type="button"
+                      color="warn"
+                      [disabled]="loading"
+                    >
+                      Cancel
                     </button>
-
-                    <button mat-raised-button matStepperNext color="primary" type="button" (click)="valider()">
-                        <mat-icon>done_all</mat-icon> Validate
+                    <button
+                      mat-raised-button
+                      matStepperNext
+                      color="primary"
+                      *ngIf="!createdFlag"
+                      type="submit"
+                      [disabled]="loading"
+                    >
+                      <mat-icon>add</mat-icon>
+                      Save
                     </button>
-                </mat-action-row>
+          
+                    <button
+                      *ngIf="createdFlag"
+                      mat-raised-button
+                      matStepperNext
+                      color="primary"
+                      type="button"
+                      (click)="valider()"
+                    >
+                      <mat-icon>done_all</mat-icon> Validate
+                    </button>
+                  </mat-action-row>
             </mat-step>
         </mat-horizontal-stepper>
     </form>

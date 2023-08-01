@@ -16,6 +16,7 @@ import { forkJoin } from "rxjs";
 import { EquityService } from "src/app/business-modules/referential-data/components/actions/services/equity.service";
 import { BondService } from "src/app/business-modules/referential-data/components/bonds/services/bond.service";
 import { CorporateActionService } from "src/app/business-modules/referential-data/components/corporate-action/services/corporate-action.service";
+import { IndiceService } from "src/app/business-modules/referential-data/components/indices/services/indice.service";
 
 @Component({
   selector: "isin-autocomplete",
@@ -33,7 +34,7 @@ export class IsinAutocompleteComponent implements OnInit {
   isins: any[];
 
   @Output() isinSelected = new EventEmitter();
-  @Input() type: "dealHub" | "bond" | "equity" | "corporateAction" = "bond";
+  @Input() type: "dealHub" | "bond" | "equity" | "indice" | "corporateAction" = "bond";
   @Input() appearance: "outline" | "standard" = "standard";
   @Input() multiple: boolean = false;
   @Input() label = "Isins";
@@ -47,7 +48,8 @@ export class IsinAutocompleteComponent implements OnInit {
     private _bondService: BondService,
     private _equityService: EquityService,
     private _ostService: CorporateActionService,
-    private _dealsHubService: DealService
+    private _dealsHubService: DealService,
+    private _indiceService:IndiceService
   ) {}
 
   ngOnInit(): void {
@@ -80,6 +82,8 @@ export class IsinAutocompleteComponent implements OnInit {
         return this._ostService;
       case "dealHub":
         return this._dealsHubService;
+     case "indice":
+        return this._indiceService;
     }
   }
 
