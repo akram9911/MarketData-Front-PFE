@@ -8,22 +8,24 @@ export class Indice implements IModel {
   ID: number;
   Isin :string;
   ReutersCode:string;
-  Devise:Currency;
+  Currency:Currency;
   Ticker:string;
   CodeMnemonique:string;
   Name: String;
   LongName:string;
   ZoneGeographique: string;
   IndiceSousJacent: Indice;
-  Secteur:SecteurIndice;
+  SecteurIndice:SecteurIndice;
   ValeurBase:number;
   TypeIndice:TypeIndice;
   NatureIndice:NatureIndice;
-  TypeMarche:MarketType;
-  PlaceFinanciere:StockExchange;
+  MarketType:MarketType;
+  StockExchange:StockExchange;
   Gestionnaire:string;
   FacteurPlafonnement:number;
   QuotationMode: QuotationMode;
-  FrequenceRevision:Frequency;
+  FrequencyRevision:Frequency;
   Superviseur:string;
+
+
 }

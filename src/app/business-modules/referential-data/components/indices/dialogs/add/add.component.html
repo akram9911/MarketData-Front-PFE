@@ -465,7 +465,7 @@
                                             </td>
                                             <td>
                                                 {{
-                                                    CompoIndice.value[i].Statut
+                                                    CompoIndice.value[i].Statut.Label
                                                 }}
                                             </td>
                                             <td>
@@ -488,9 +488,10 @@
                                                 appearance="outline"
                                                 label="ISIN INDICE"
                                                 [WithIds]="true"
-                                                [blackListedIsins]="selectedIsins.Indices">
+                                                [blackListedIsins]="selectedIsins.Indices"
+                                                [obligatoire]="true">                                            
                                             </isin-autocomplete>
- 
+                                            
                                             </div>
                                             <div class="col-6"  *ngIf="CompoIndice.value[i].typeCompoID==TypeCompoAction">
                                                 <isin-autocomplete
@@ -500,10 +501,12 @@
                                                 appearance="outline"
                                                 label="ISIN ACTION"
                                                 [WithIds]="true"
-                                                [blackListedIsins]="selectedIsins.Equities">
+                                                [blackListedIsins]="selectedIsins.Equities"
+                                                [obligatoire]="true">
+                              
                                             </isin-autocomplete>
-                                    
                                             </div>
+
                                             <div class="col-6"><mat-form-field
                                                     appearance="outline"><mat-label>poids</mat-label> <input matInput
                                                         type="text" formControlName="Poids" />
@@ -549,9 +552,15 @@
                                             <div class="col-6"><mat-form-field appearance="outline"><mat-label>statut
                                                     </mat-label>
                                                     <mat-select formControlName="Statut">
-                                                        <mat-option [value]="">
-                                                            -----
-                                                        </mat-option>
+                                                      <mat-option
+                                                      *ngFor="let e of statutCompo | keyvalue"
+                                                      [value]="{ID:e.key,Label:e.value}"  
+                                                    >
+                                                      {{ e.value }}
+                                                    </mat-option>
+                                  
+
+
                                                     </mat-select>
                                                 </mat-form-field>
                                             </div>

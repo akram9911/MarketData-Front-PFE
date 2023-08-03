@@ -14,7 +14,7 @@ import { BasicModel } from '../../../common/models/basic-model.model';
 import { Indice } from '../../models/indice.model';
 import { takeUntil } from 'rxjs/operators';
 import { BasicTypes } from '../../../basic/services/basic-factory';
-import { TypeCompoIndice, TypeCompoIndiceMap } from '../../../common/enums/common-eums.enum';
+import { StatutMap, TypeCompoIndice, TypeCompoIndiceMap } from '../../../common/enums/common-eums.enum';
 import { Equity } from '../../../actions/models/equity.model';
 import { Observable, forkJoin, of } from 'rxjs';
 import { EquityService } from '../../../actions/services/equity.service';
@@ -56,6 +56,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
   stockExchanges: BasicModel[] = [];
   quotationModes: BasicModel[] = [];
   frequency: BasicModel[] = [];
+
+  statutCompo=StatutMap;//enum
 
   selectedIsins = {
     Equities: [],
@@ -179,6 +181,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   selectIsin(isin: any, i: number): void {
     switch (this.CompoIndice.at(i).value.typeCompoID) {
       case TypeCompoIndice.Action:
+        console.log("action");
         this.CompoIndice.at(i).patchValue({
           ActionID: isin.ID,
           IndiceID: null,
@@ -189,7 +192,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
         if (indexI > -1) {
           this.selectedIsins.Indices.splice(indexI, 1);
         }
+        break;
       case TypeCompoIndice.Indice:
+        console.log("indice");
         this.CompoIndice.at(i).patchValue({
           ActionID: null,
           IndiceID: isin.ID,
@@ -200,7 +205,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
         if (index > -1) {
           this.selectedIsins.Equities.splice(index, 1);
         }
-
+        break;
     }
 
   }
@@ -213,7 +218,49 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   submit() {
-
+    console.log(this._addForm.status);
+    this.loading = true;
+    this.errors = null;
+    const newIndice = this.getValueFromForm();
+    console.log(newIndice);
+    this._indiceService
+      .Add(newIndice)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.createdIndice = res;
+          const newListCompoIndice = this.getCompoIndiceFromForm(this.createdIndice.ID);
+          console.log(newListCompoIndice);
+          const obs = [
+            this._compoIndiceService.AddItems(
+              newListCompoIndice
+            ),
+          ];
+          if (obs.length === 0) {
+            this.createdFlag = true;
+            this.errors = null;
+            this.loading = false;
+          }
+          forkJoin(obs)
+            .pipe(takeUntil(this._destroyed$))
+            .subscribe(
+              (res) => {
+                this.createdFlag = true;
+                this.errors = null;
+                this.loading = false;
+              },
+              (err) => {
+                this.errors = err.message;
+                this.loading = false;
+              }
+            );
+        },
+        (err) => {
+          this.errors = err.message;
+          this.loading = false;
+          this.matchErrorsWithFormControls();
+        }
+      );
   }
   compoIndiceValidationchangedFlag = false;
   valider() {
@@ -237,7 +284,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
           )
         );
       }
-      optionsObs.push(of(1)); // the Bond options, convertibility and cashflows could be all empty at some point, and forkjoin needs at least on obesrvable to execute, so we add this empty obervable to garantee that we will have at least one observable to execute .
+      optionsObs.push(of(1)); 
       forkJoin(optionsObs)
         .pipe(takeUntil(this._destroyed$))
         .subscribe(
@@ -270,40 +317,40 @@ export class AddComponent extends TerminateComponent implements OnInit {
    getValueFromForm() :IndiceDto{
     const addFormRawValue = this._addForm.getRawValue();
     return new IndiceDto({
-      Isin: addFormRawValue.general.ISIN,
-      ReutersCode: addFormRawValue.general.ReutersCode,
-      Ticker: addFormRawValue.general.TICKER,
-      CodeMnemonique: addFormRawValue.general.CodeMnemonique,
-      Name: addFormRawValue.general.Name,
-      LongName: addFormRawValue.general.LongName,
-      ZoneGeographique: addFormRawValue.general.ZoneGeographique,
-      Gestionnaire: addFormRawValue.general.Gestionnaire,
-      Superviseur: addFormRawValue.general.SUPERVISEUR,
-      ValeurBase: addFormRawValue.general.ValeurBase,
-      FacteurPlafonnement: addFormRawValue.general.FacteurPlafonnement,
-      CurrencyID: addFormRawValue.general.DeviseID,
-      QuotationModeID: addFormRawValue.general.QuotationModeID,
-      MarketTypeID: addFormRawValue.general.TypeMarcheID,
-      StockExchangeID: addFormRawValue.general.PlaceFinanciereID,
-      FrequenceRevisionID: addFormRawValue.general.FrequenceRevisionCompositionID,
-      TypeIndiceID: addFormRawValue.general.TypeIndiceID,
-      NatureIndiceID: addFormRawValue.general.NatureIndiceID,
-      SecteurIndiceID:addFormRawValue.general.SecteurID,
-      IndiceSousJacentID:addFormRawValue.general.IndiceSousJacentID
+      Isin: addFormRawValue.general.ISIN==""?null:addFormRawValue.general.ISIN,
+      ReutersCode: addFormRawValue.general.ReutersCode==""?null:addFormRawValue.general.ReutersCode,
+      Ticker: addFormRawValue.general.TICKER==""?null:addFormRawValue.general.TICKER,
+      CodeMnemonique: addFormRawValue.general.CodeMnemonique==""?null:addFormRawValue.general.CodeMnemonique,
+      Name: addFormRawValue.general.Name==""?null:addFormRawValue.general.Name,
+      LongName: addFormRawValue.general.LongName==""?null:addFormRawValue.general.LongName,
+      ZoneGeographique: addFormRawValue.general.ZoneGeographique==""?null:addFormRawValue.general.ZoneGeographique,
+      Gestionnaire: addFormRawValue.general.Gestionnaire==""?null:addFormRawValue.general.Gestionnaire,
+      Superviseur: addFormRawValue.general.SUPERVISEUR==""?null:addFormRawValue.general.SUPERVISEUR,
+      ValeurBase: addFormRawValue.general.ValeurBase==""?null:addFormRawValue.general.ValeurBase,
+      FacteurPlafonnement: addFormRawValue.general.FacteurPlafonnement==""?null:addFormRawValue.general.FacteurPlafonnement,
+      CurrencyID: addFormRawValue.general.DeviseID==""?null:addFormRawValue.general.DeviseID,
+      QuotationModeID: addFormRawValue.general.QuotationModeID==""?null:addFormRawValue.general.QuotationModeID,
+      MarketTypeID: addFormRawValue.general.TypeMarcheID==""?null:addFormRawValue.general.TypeMarcheID,
+      StockExchangeID: addFormRawValue.general.PlaceFinanciereID==""?null:addFormRawValue.general.PlaceFinanciereID,
+      FrequenceRevisionID: addFormRawValue.general.FrequenceRevisionCompositionID==""?null:addFormRawValue.general.FrequenceRevisionCompositionID,
+      TypeIndiceID: addFormRawValue.general.TypeIndiceID==""?null:addFormRawValue.general.TypeIndiceID,
+      NatureIndiceID: addFormRawValue.general.NatureIndiceID==""?null:addFormRawValue.general.NatureIndiceID,
+      SecteurIndiceID:addFormRawValue.general.SecteurID==""?null:addFormRawValue.general.SecteurID,
+      IndiceSousJacentID:addFormRawValue.general.IndiceSousJacentID==""?null:addFormRawValue.general.IndiceSousJacentID
     });
   }
   getCompoIndiceFromForm(indiceId: number): CompoIndiceDto[] {
     return this.CompoIndice.value.map((compo) => {
       return new CompoIndiceDto({
         IndiceID: indiceId,
-        IndiceLinkedID: compo.IndiceID,
-        EquityLinkedID: compo.ActionID,
-        Poids: compo.Poids,
-        NombreTitre: compo.NombreTitres,
-        Cours: compo.Cours,
-        FacteurFlottant: compo.FacteurFlottant,
-        IntegrationDate: SHORTDATE(compo.DateIntegration),
-        Status:compo.Statut
+        IndiceLinkedID: compo.IndiceID==""?null:compo.IndiceID,
+        EquityLinkedID: compo.ActionID==""?null:compo.ActionID,
+        Poids: compo.Poids==""?null:compo.Poids,
+        NombreTitre: compo.NombreTitres==""?null:compo.NombreTitres,
+        Cours: compo.Cours==""?null:compo.Cours,
+        FacteurFlottant: compo.FacteurFlottant==""?null:compo.FacteurFlottant,
+        IntegrationDate: compo.DateIntegration==""?null:SHORTDATE(compo.DateIntegration),
+        Status:compo.Statut==""?null:compo.Statut.ID
       });
     });
   }
@@ -338,7 +385,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
         Cours: ["", [ServerValidation]],
         FacteurFlottant: ["", [ServerValidation]],
         DateIntegration: ["", [Validators.required, ServerValidation]],
-        Statut: ["", [Validators.required, ServerValidation]]
+        Statut: [{ID:"",Label:""}, [Validators.required, ServerValidation]]
 
       })
     );

@@ -41,6 +41,7 @@ export class IsinAutocompleteComponent implements OnInit {
   @Input() WithIds = false;
   @Input() blackListedIsins: string[] = [];
   @Input() preselectedIsin = null;
+  @Input() obligatoire: boolean = false;
 
   service;
 
@@ -63,12 +64,14 @@ export class IsinAutocompleteComponent implements OnInit {
   loadIsins(): void {
 
     if (!this.multiple && this.WithIds) {
+      if(this.preselectedIsin!=null){
       this.service.GetById(this.preselectedIsin).subscribe(res => {
         this.selectedIsins.push({
           ID : this.preselectedIsin,
           Isin : res.Isin
         })
       })
+    }
     }
   }
 

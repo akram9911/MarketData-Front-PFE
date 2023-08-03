@@ -35,7 +35,7 @@
 
 <ng-container *ngIf="WithIds">
   <mat-form-field color="primary" [appearance]="appearance">
-    <mat-label>{{label}}</mat-label>
+    <mat-label>{{label}}<span *ngIf="obligatoire" style='color:red'>*</span></mat-label>
     <mat-chip-list #chipList>
       <mat-chip *ngFor="let isin of selectedIsins">
         {{ isin.Isin }}

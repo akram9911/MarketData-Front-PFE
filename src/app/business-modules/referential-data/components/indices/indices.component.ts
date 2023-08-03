@@ -53,9 +53,9 @@ export class IndicesComponent extends PswCRUDComponent {
     this.displayedColumns = this.columns = [
       "Isin",
       "Name",
-      "Devise.ShortName",
+      "Currency.ShortName",
       "Ticker",
-      "Secteur.ShortName",
+      "SecteurIndice.ShortName",
       "TypeIndice.ShortName",
       "Operations",
     ];
@@ -79,10 +79,11 @@ export class IndicesComponent extends PswCRUDComponent {
       this.pageSize = event.pageSize;
     }
     this._indiceService
-      .GetPagedList(this.pageIndex(), 1)
+      .GetPagedList(this.pageIndex(), this.pageSize )
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (response) => {
+        
           this.isEmptyResults = false;
           this.listData.data = response.body;
           this.isLoadingResults = false;

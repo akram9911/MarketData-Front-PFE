@@ -49,3 +49,15 @@ export const TypeCompoIndiceMap = new Map<number, string>([
   [TypeCompoIndice.Indice, "Indice"]
 ]);
 
+export enum Statut {
+  Ajout="A",
+  Modification="M",
+  Suppression="S"
+}
+
+export const StatutMap = new Map<string, string>([
+  [Statut.Ajout, "Ajout"],
+  [Statut.Modification, "Modification"],
+  [Statut.Suppression, "Suppression"]
+]);
+
