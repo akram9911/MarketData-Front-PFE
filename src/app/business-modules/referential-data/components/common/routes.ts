@@ -82,3 +82,10 @@ export const api_required_fields_prefix = "/CaRequiredFields/";
 
 //Opcvm
 export const api_opcvm_prefix = "/Opcvms/";
+
+//Indice
+export const api_indice_prefix = "/Indices/";
+export const api_nature_indice_prefix="/NatureIndices/";
+export const api_type_indice_prefix="/TypeIndices/";
+export const api_secteur_indice_prefix="/SecteurIndices/";
+export const api_compo_indice_prefix = "/CompoIndices/";

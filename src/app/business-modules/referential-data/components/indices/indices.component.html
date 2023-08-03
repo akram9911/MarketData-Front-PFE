@@ -1,0 +1,224 @@
+<div>
+    <mat-progress-bar
+      mode="indeterminate"
+      color="primary"
+      *ngIf="isLoadingResults"
+    ></mat-progress-bar>
+    <div class="download-spinner" *ngIf="downloadLoading">
+      <mat-progress-spinner
+        mode="indeterminate"
+        color="primary"
+      ></mat-progress-spinner>
+      <b>Download in progress ...</b>
+    </div>
+    <mat-toolbar class="head-banner-controls">
+      <h3>{{ title }}</h3>
+      <span class="spacer"></span>
+      &nbsp;
+    </mat-toolbar>
+    <div class="head-banner"></div>
+    <div class="actions-banner">
+      <button
+        mat-fab
+        class="add-button"
+        matTooltip="Filter"
+        (click)="expanded = !expanded"
+      >
+        <mat-icon>search</mat-icon>
+      </button>
+      &nbsp;
+      <button
+        mat-fab
+        class="add-button"
+        matTooltip="Refresh"
+        (click)="pagination(null)"
+      >
+        <mat-icon>refresh</mat-icon></button
+      >&nbsp;
+      <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
+        <mat-icon>cloud_download</mat-icon>
+      </button>
+      &nbsp;
+      <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
+        <mat-icon>add</mat-icon>
+      </button>
+      &nbsp;
+    </div>
+  
+    <mat-accordion>
+      <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+        <br />
+                      <mat-icon matSuffix>search</mat-icon>
+         
+      </mat-expansion-panel>
+    </mat-accordion>
+  
+    <div class="mat-elevation-z8 table-area">
+      <mat-table
+        mat-table
+        [dataSource]="listData"
+        class="ptf_table_hover"
+        id="datatable"
+        matSort
+      >
+        <div class="ptf-loading-shade" *ngIf="isLoadingResults">
+          <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+        </div>
+  
+        <ng-container matColumnDef="Isin">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            ISIN
+          </mat-header-cell>
+          <mat-cell mat-cell *matCellDef="let element">
+            {{ element.Isin }}
+          </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="Name">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Name
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element.Name }}
+            </mat-cell
+          >
+        </ng-container>
+
+        <ng-container matColumnDef="Currency.ShortName">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Devise
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <mat-chip-list>
+              <mat-chip>
+                <div
+                  class="currency-flag currency-flag-{{
+                    element?.Currency.ShortName | lowercase
+                  }}"
+                ></div>
+                &nbsp;&nbsp;
+                {{ element?.Currency?.ShortName }}
+              </mat-chip>
+            </mat-chip-list>
+          </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="Ticker">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Ticker
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element.Ticker }}</mat-cell
+          >
+        </ng-container>
+  
+        <ng-container matColumnDef="SecteurIndice.ShortName">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Secteur
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element.SecteurIndice?.ShortName }}
+          </mat-cell>
+        </ng-container>
+  
+        <ng-container matColumnDef="TypeIndice.ShortName">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Type
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element.TypeIndice?.ShortName }}</mat-cell
+          >
+        </ng-container>
+  
+        <ng-container matColumnDef="Operations">
+          <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <div class="desktop-operations">
+              <button
+                matTooltip="Details"
+                (click)="Details(element)"
+                mat-icon-button
+              >
+                <mat-icon>dehaze</mat-icon>
+              </button>
+              <button matTooltip="Audit" mat-icon-button (click)="Audit(element)">
+                <mat-icon>history</mat-icon>
+              </button>
+              <button matTooltip="Update" mat-icon-button (click)="Edit(element)">
+                <mat-icon>border_color</mat-icon>
+              </button>
+              <button
+                matTooltip="Delete"
+                mat-icon-button
+                (click)="Delete(element)"
+              >
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </div>
+  
+            <button
+              mat-icon-button
+              id="responsive-operations"
+              [matMenuTriggerFor]="opmenu"
+              matTooltip="operations"
+            >
+              <mat-menu #opmenu="matMenu">
+                <button
+                  matTooltip="Details"
+                  (click)="Details(element)"
+                  mat-icon-button
+                >
+                  <mat-icon>dehaze</mat-icon>
+                </button>
+                <button
+                  matTooltip="Audit"
+                  mat-icon-button
+                  (click)="Audit(element)"
+                >
+                  <mat-icon>history</mat-icon>
+                </button>
+                <button
+                  matTooltip="Update"
+                  mat-icon-button
+                  (click)="Edit(element)"
+                >
+                  <mat-icon>border_color</mat-icon>
+                </button>
+                <button
+                  matTooltip="Delete"
+                  mat-icon-button
+                  (click)="Delete(element)"
+                >
+                  <mat-icon>delete_outline</mat-icon>
+                </button>
+              </mat-menu>
+              <mat-icon>more_vert</mat-icon>
+            </button>
+          </mat-cell>
+        </ng-container>
+        <mat-header-row
+        *matHeaderRowDef="displayedColumns; sticky: true"
+      ></mat-header-row>
+
+      <mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        class="hover-element-row"
+        [ngClass]="{ 'simulated-row': row.DataSourceType === 'Simulation' }"
+      >
+      </mat-row>
+      </mat-table>
+      <ng-container *ngIf="isEmptyResults">
+        <div class="no-data-info">
+          <br />
+          <mat-icon>info</mat-icon>
+          <h3>No records</h3>
+        </div>
+      </ng-container>
+      <mat-paginator
+        [length]="length"
+        [pageSize]="pageSize"
+        [pageSizeOptions]="pageSizeOptions"
+        (page)="pageEvent = pagination($event)"
+        showFirstLastButtons
+      ></mat-paginator>
+    </div>
+  </div>
+  
