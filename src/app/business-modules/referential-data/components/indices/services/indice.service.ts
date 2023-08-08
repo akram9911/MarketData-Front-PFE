@@ -40,7 +40,7 @@ export class IndiceService extends ApiService<Indice> {
   }
 
   public GetById(id: number): Observable<Indice> {
-    return super.get(Routes.api_indice_prefix + id + "/");
+    return super.get(Routes.api_indice_prefix + id + "/2");
   }
 
   public GetByIsin(isin : string): Observable<Indice> {

@@ -586,18 +586,11 @@
                 <ng-template matStepLabel>Summary</ng-template>
                 <div
                 class="alert alert-success"
-                *ngIf="createdFlag && validationResponse == null"
+                *ngIf="createdFlag && createdIndice != null && errors == null"
               >
                 The indice has been created successfully.
               </div>
-              <div class="alert alert-success" *ngIf="validationResponse">
-                <h5>Validation errors</h5>
-                <ul>
-                  <li *ngFor="let i of validationResponse[createdIndice.Isin]">
-                    {{ i }}
-                  </li>
-                </ul>
-              </div>
+              
                 <div class="bd-callout bd-callout-warning">
                     <ul class="list-group">
                         <li class="list-group-item">
@@ -640,7 +633,7 @@
                     </button>
           
                     <button
-                      *ngIf="createdFlag"
+                      *ngIf="createdFlag && !createdFlagCompo"
                       mat-raised-button
                       matStepperNext
                       color="primary"

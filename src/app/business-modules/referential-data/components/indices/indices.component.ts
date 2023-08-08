@@ -11,15 +11,12 @@ import * as Titles from "../common/strings";
 import { Indice } from './models/indice.model';
 import { Currency, EquityClass, EquityType, Issuer, Sector, StockExchange } from '../common/models/common-models.model';
 import { PageEvent } from '@angular/material/paginator';
-import { EquityAuditService } from '../actions/services/audit/equity-audit.service';
-import { EquityService } from '../actions/services/equity.service';
-import { EquityClassesService, CurrenciesService, SectorsService, EquityTypesService, StockExchangeService } from '../basic/services/basic.service';
-import { IssuerService } from '../entities/services/entity.service';
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { AddComponent } from './dialogs/add/add.component';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { NOTIFICATION_ADDED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
+import { DetailsComponent } from './dialogs/details/details.component';
 
 @Component({
   selector: 'app-indices',
@@ -105,7 +102,15 @@ export class IndicesComponent extends PswCRUDComponent {
 
  
   Details(element: Indice){
-
+    super.Dialog(
+      element,
+      DetailsComponent,
+      (result) => {
+        //
+      },
+      "80%",
+      "80%"
+    );
   }
 
   Audit(element: Indice) {
