@@ -24,7 +24,7 @@ export class Indice implements IModel {
   Gestionnaire:string;
   FacteurPlafonnement:number;
   QuotationMode: QuotationMode;
-  FrequencyRevision:Frequency;
+  FrequenceRevision:Frequency;
   Superviseur:string;
 
 

@@ -41,10 +41,10 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
   // submit Bond
   createdFlag = false;
-  createdIndice: Indice;
+  createdIndice: Indice=null;
+  createdFlagCompo = false;
 
   // validations flags and props
-  validationResponse: any;
 
   loading = false;
 
@@ -216,42 +216,33 @@ export class AddComponent extends TerminateComponent implements OnInit {
     });
 
   }
-
   submit() {
     console.log(this._addForm.status);
     this.loading = true;
     this.errors = null;
     const newIndice = this.getValueFromForm();
-    console.log(newIndice);
     this._indiceService
       .Add(newIndice)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
           this.createdIndice = res;
+          this.createdFlag = true;
           const newListCompoIndice = this.getCompoIndiceFromForm(this.createdIndice.ID);
-          console.log(newListCompoIndice);
-          const obs = [
-            this._compoIndiceService.AddItems(
-              newListCompoIndice
-            ),
-          ];
-          if (obs.length === 0) {
-            this.createdFlag = true;
-            this.errors = null;
-            this.loading = false;
-          }
-          forkJoin(obs)
-            .pipe(takeUntil(this._destroyed$))
+            this._compoIndiceService.AddItems(newListCompoIndice).pipe(takeUntil(this._destroyed$))
             .subscribe(
               (res) => {
-                this.createdFlag = true;
+                this.createdFlagCompo=true;
                 this.errors = null;
                 this.loading = false;
+                this.dialogRef.close({
+                  status: DialogResponseStatus.Success,
+                } as DialogResponse);
               },
               (err) => {
                 this.errors = err.message;
                 this.loading = false;
+                console.log(this.errors);
               }
             );
         },
@@ -262,54 +253,42 @@ export class AddComponent extends TerminateComponent implements OnInit {
         }
       );
   }
-  compoIndiceValidationchangedFlag = false;
+ 
   valider() {
-    if(!this.compoIndiceValidationchangedFlag){
-      this.CompoIndice.valueChanges.subscribe((res) => {
-        this.compoIndiceValidationchangedFlag = true;
-      });
-    }
     const indice = this.getValueFromForm();
     this._indiceService
     .Edit(this.createdIndice.ID, indice)
     .pipe(takeUntil(this._destroyed$))
     .subscribe((res) => {
       indice.IsValid = true;
-
       const optionsObs: Observable<any>[] = [];
-      if (this.compoIndiceValidationchangedFlag) {
-        optionsObs.push(
-          this._compoIndiceService.AddItems(
-            this.getCompoIndiceFromForm(this.createdIndice.ID)
-          )
-        );
-      }
-      optionsObs.push(of(1)); 
-      forkJoin(optionsObs)
-        .pipe(takeUntil(this._destroyed$))
+      if (!this.createdFlagCompo) {
+        const newListCompoIndice = this.getCompoIndiceFromForm(this.createdIndice.ID);
+        this._compoIndiceService.AddItems(newListCompoIndice).pipe(takeUntil(this._destroyed$))
         .subscribe(
           (res) => {
-            this._indiceService.Edit(this.createdIndice.ID, indice).subscribe(
-              (res) => {
-                this.validationResponse = res;
-                this.dialogRef.close({
-                  status: DialogResponseStatus.Success,
-                } as DialogResponse);
-              },
-              (err) => {
-                this.errors = err;
-              }
-            );
+            this.createdFlagCompo=true;
+            this.errors = null;
+            this.loading = false;
+            this.dialogRef.close({
+              status: DialogResponseStatus.Success,
+            } as DialogResponse);
           },
           (err) => {
-            this.errors = err;
-          },
-          () => {
-            // complete callback in both cases (success / error) to invalidate the options flags
-            this.compoIndiceValidationchangedFlag = false;
+            this.errors = err.message;
+            this.loading = false;
+            console.log(this.errors);
           }
         );
-    });
+      }
+   
+    },
+        (err) => {
+          this.errors = err.message;
+          indice.IsValid = false;
+          this.matchErrorsWithFormControls();
+        }
+    );
 
 
   }
@@ -350,10 +329,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
         Cours: compo.Cours==""?null:compo.Cours,
         FacteurFlottant: compo.FacteurFlottant==""?null:compo.FacteurFlottant,
         IntegrationDate: compo.DateIntegration==""?null:SHORTDATE(compo.DateIntegration),
-        Status:compo.Statut==""?null:compo.Statut.ID
+        Status:compo.Statut.ID==""?null:compo.Statut.ID
       });
     });
   }
+
+ 
 
   onNoClick() {
     this.dialogRef.close({ status: DialogResponseStatus.Cancel });
@@ -395,6 +376,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   matchErrorsWithFormControls() {
+    
     Object.keys(this.errors).map((key) => {
       if (
         [
@@ -421,6 +403,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "IndiceSousJacentID"
         ].includes(key)
       ) {
+        console.log(key);
         this._generalGroup.controls[key].setErrors({
           ServerValidation: true,
         });

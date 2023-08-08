@@ -1,0 +1,109 @@
+<div mat-dialog-title class="dialog-title">
+    <h1>Indice details</h1>
+    <button mat-icon-button aria-label="close dialog" mat-dialog-close (click)="onNoClick()">
+        <mat-icon>close</mat-icon>
+    </button>
+</div>
+<div class="container-fluid" mat-dialog-content>
+    <mat-tab-group>
+        <mat-tab label="General">
+            <table class="table table-hover">
+
+                <tr>
+                    <td><b>ISIN</b></td>
+                    <td>{{ selectedIndice?.Isin }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Reuters Code</b></td>
+                    <td>{{ selectedIndice?.ReutersCode }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Devise de base</b></td>
+                    <td>{{ selectedIndice?.Currency?.Description }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Ticker</b></td>
+                    <td>{{ selectedIndice?.Ticker }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Code Mnemonique</b></td>
+                    <td>{{ selectedIndice?.CodeMnemonique }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Name</b></td>
+                    <td>{{ selectedIndice?.Name }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Long Name </b></td>
+                    <td>{{ selectedIndice?.LongName }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Zone Geographique</b></td>
+                    <td>{{ selectedIndice?.ZoneGeographique }}
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Indice Sous Jacent</b></td>
+                    <td>{{ selectedIndice?.IndiceSousJacent?.Isin }}</td>
+                </tr>
+                <tr>
+                    <td><b>Secteur Indice</b></td>
+                    <td>{{ selectedIndice?.SecteurIndice?.Description }}</td>
+                </tr>
+                <tr>
+                    <td><b>Valeur Base</b></td>
+                    <td>{{ selectedIndice?.ValeurBase }}</td>
+                </tr>
+                <tr>
+                    <td><b>Type Indice</b></td>
+                    <td>{{ selectedIndice?.TypeIndice?.Description }}</td>
+                </tr>
+                <tr>
+                    <td><b>Nature Indice</b></td>
+                    <td>{{ selectedIndice?.NatureIndice?.Description }}</td>
+                </tr>
+                <tr>
+                    <td><b>Type marché </b></td>
+                    <td>{{ selectedIndice?.MarketType?.Description }}</td>
+                </tr>
+                <tr>
+                    <td><b>Place financière</b></td>
+                    <td>{{ selectedIndice?.StockExchange?.Description }}</td>
+                </tr>
+                <tr>
+                    <td><b>Gestionnaire</b></td>
+                    <td>{{ selectedIndice?.Gestionnaire }}</td>
+                </tr>
+                <tr>
+                    <td><b>Facteur Plafonnement</b></td>
+                    <td>{{ selectedIndice?.FacteurPlafonnement }}</td>
+                </tr>
+                <tr>
+                    <td><b>Quotation Mode</b></td>
+                    <td>{{ selectedIndice?.QuotationMode?.Description }}</td>
+                </tr>
+                <tr>
+                    <td><b>Frequence Révision composition</b></td>
+                    <td>
+                        {{selectedIndice?.FrequenceRevision?.Description}} 
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Superviseur</b></td>
+                    <td>{{ selectedIndice?.Superviseur }}</td>
+                </tr>
+            </table>
+        </mat-tab>
+    </mat-tab-group>
+    <br />
+    <div mat-dialog-actions align="end">
+        <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+    </div>
+</div>

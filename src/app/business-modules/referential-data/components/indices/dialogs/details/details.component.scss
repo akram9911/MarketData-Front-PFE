@@ -1,0 +1,50 @@
+table.mat-table {
+    width: 100%;
+  }
+  
+  .mat-row,
+  .mat-header-row {
+    width: 150vw; //PERSONALLY I HAD 45 COLUMNS
+  }
+  .mat-header-row {
+    //THIS MAKES THE HEADER STICKY
+    position: sticky;
+    position: -webkit-sticky;
+    top: 0;
+    z-index: 1;
+    background-color: inherit;
+  }
+  .table {
+    //OR WHATEVER YOU CALL THE mat-table
+    overflow: scroll;
+  }
+  
+  .download-chip {
+    cursor: pointer;
+  }
+  
+  .mat-cell {
+    padding-right: 10px !important;
+  }
+  
+  .dialog-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  
+    mat-icon{
+      font-size: 2rem;
+    }
+  }
+  
+  
+  
+  .hr-sect-row{
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    background-color: #e0e0e0;
+    padding: 15px;
+    border-radius: 5px;
+  }
+  
