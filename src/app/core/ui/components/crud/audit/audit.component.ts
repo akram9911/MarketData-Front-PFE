@@ -56,14 +56,15 @@ export class AuditComponent extends TerminateComponent {
 
   getAuditLabels() {
     this.auditLabelService.GetAll(this.data.project, this.data.entity).subscribe(res => {
-      this.auditLabels = res
+      this.auditLabels = res;
+      const champId:string=this.data.entity+"ID";
       this.displayedColumns = this.auditLabels;
+      this.auditId = (this.auditLabels as string[]).find((x) => {
+        return x.indexOf(champId) !== -1;
+      });
       this.columnsToBeDisplayed = this.auditLabels.splice(0,6);
       this.displayedColumns.push("Operations");
       this.columnsToBeDisplayed.push("Operations");
-      this.auditId = (this.auditLabels as string[]).find((x) => {
-        return x.indexOf("AuditID") !== -1;
-      });
     }, err => {
       this.auditLabels = []
     })
@@ -89,6 +90,8 @@ export class AuditComponent extends TerminateComponent {
   }
 
   restore(element) {
+    console.log(this.auditId);
+    console.log(element);
     this.data.service
       .Restore(this.data.id, element[this.auditId])
       .pipe(takeUntil(this._destroyed$))
