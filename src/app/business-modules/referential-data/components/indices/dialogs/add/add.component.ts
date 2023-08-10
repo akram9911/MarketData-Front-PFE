@@ -175,7 +175,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       });
 
   }
-  get CompoIndice() {
+  get CompoIndice():FormArray {
     return this._addForm.controls.compo as FormArray;
   }
   selectIsin(isin: any, i: number): void {
@@ -217,7 +217,15 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
   }
   submit() {
-    console.log(this._addForm.status);
+   if(this.CompoIndice.value.length==0){
+     this.errors={"compIndice": "Liste composants vide"};
+     console.log(this.errors);
+      return;
+    }
+    if(this._addForm.status=="INVALID"){
+      this.errors={"form": "Saisies invalides"};
+      return;
+    }
     this.loading = true;
     this.errors = null;
     const newIndice = this.getValueFromForm();
@@ -242,7 +250,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
               (err) => {
                 this.errors = err.message;
                 this.loading = false;
-                console.log(this.errors);
               }
             );
         },
@@ -277,7 +284,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
           (err) => {
             this.errors = err.message;
             this.loading = false;
-            console.log(this.errors);
           }
         );
       }
@@ -403,7 +409,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "IndiceSousJacentID"
         ].includes(key)
       ) {
-        console.log(key);
         this._generalGroup.controls[key].setErrors({
           ServerValidation: true,
         });
