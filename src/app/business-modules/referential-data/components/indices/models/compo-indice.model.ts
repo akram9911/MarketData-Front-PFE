@@ -5,15 +5,18 @@ import { Equity } from "../../actions/models/equity.model";
 export class CompoIndice implements IModel {
     ID: number;
     IndiceID: number;
-    IndiceCompo: Indice;
-    ActionCompo: Equity;
+    Indice:Indice;
+    IndiceLinked: Indice;
+    EquityLinked: Equity;
+    IndiceLinkedID: Number;
+    EquityLinkedID: Number;
     Poids: number;
     NombreTitres: number;
     Cours: number;
     FacteurFlottant: number;
     Capitalisation: number;
     CapitalisationFlotante: number;
-    DateIntegration: Date;
-    Statut: string;
+    IntegrationDate: Date;
+    Status: string;
 
 }

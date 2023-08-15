@@ -15,10 +15,12 @@ import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { AddComponent } from './dialogs/add/add.component';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
 import { DetailsComponent } from './dialogs/details/details.component';
 import { CONSTS } from 'src/environments/environment.consts';
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { DeleteComponent } from './dialogs/delete/delete.component';
+import { EditComponent } from './dialogs/edit/edit.component';
 
 @Component({
   selector: 'app-indices',
@@ -138,8 +140,37 @@ export class IndicesComponent extends PswCRUDComponent {
     );
   }
   Edit(element: Indice) {
+    super.Dialog(
+      element,
+      EditComponent,
+      (result) => {
+        if (result  ) {
+          switch (result.status){
+            case DialogResponseStatus.Success:
+            this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+            this.getPagedList(null);
+          }
+        }
+      },
+      "80%",
+      "80%"
+    );
   }
   Delete(element: Indice) {
+    super.Dialog(
+      element,
+      DeleteComponent,
+      (result) => {
+        if (result  ) {
+          switch (result.status){
+            case DialogResponseStatus.Success:
+            this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+            this.getPagedList(null);
+          }
+        }
+      },
+      "40%"
+    );
   }
 
   Add(){

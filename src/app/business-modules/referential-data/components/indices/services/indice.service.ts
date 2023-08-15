@@ -51,7 +51,7 @@ export class IndiceService extends ApiService<Indice> {
  
   public getComposIndice(id: number): Observable<CompoIndice[]> {
     return super.getAnyList<CompoIndice>(
-      Routes.api_indice_prefix + id + "/ComposIndice"
+      Routes.api_indice_prefix + id + "/CompositionIndice"
     );
   }
 

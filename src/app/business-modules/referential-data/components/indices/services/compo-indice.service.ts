@@ -67,6 +67,6 @@ export class CompoIndiceService extends ApiService<CompoIndice> {
   }
 
   public Delete(id: number): Observable<any> {
-    return super.delete(Routes.api_bond_cashflows_prefix + id);
+    return super.delete(Routes.api_compo_indice_prefix + id);
   }
 }
