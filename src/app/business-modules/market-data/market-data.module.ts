@@ -12,7 +12,6 @@ import { SidebarComponent } from "./components/sidebar/sidebar.component";
 import { ConfigurationComponent } from "./components/configuration/configuration.component";
 import { RatesComponent } from "./components/rates/rates.component";
 import { EquityComponent } from "./components/equity/equity.component";
-import { OpcvmComponent } from "./components/opcvm/opcvm.component";
 import { ForexComponent } from "./components/forex/forex.component";
 import { BondComponent } from "./components/bond/bond.component";
 import { DetailsComponent } from "./components/rates/dialogs/details/details.component";
@@ -73,7 +72,6 @@ import { ImportCurveComponent } from './components/import-curve/import-curve.com
     ConfigurationComponent,
     RatesComponent,
     EquityComponent,
-    OpcvmComponent,
     ForexComponent,
     BondComponent,
     DetailsComponent,

@@ -5,7 +5,6 @@ import { SidebarComponent } from "./components/sidebar/sidebar.component";
 import { ConfigurationComponent } from "./components/configuration/configuration.component";
 import { RatesComponent } from "./components/rates/rates.component";
 import { EquityComponent } from "./components/equity/equity.component";
-import { OpcvmComponent } from "./components/opcvm/opcvm.component";
 import { ForexComponent } from "./components/forex/forex.component";
 import { BondComponent } from "./components/bond/bond.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
@@ -52,10 +51,6 @@ const routes: Routes = [
           {
             path: "equities/:type",
             component: EquityComponent,
-          },
-          {
-            path: "opcvm",
-            component: OpcvmComponent,
           },
           {
             path: "forex/:type",
