@@ -4,6 +4,7 @@ export const api_fixings_prefix = "/Fixings/";
 export const api_equity_prefix = "/Equities/";
 export const api_forex_prefix = "/Forexes/";
 export const api_bond_prefix = "/Bonds/";
+export const api_opcvm_prefix = "/Opcvms/";
 
 export const api_intradays_prefix = "/IntraDays/";
 export const api_endofday_prefix = "/EndOfDays/";
