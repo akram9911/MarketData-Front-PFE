@@ -125,7 +125,7 @@ export class OpcvmComponent extends PswCRUDComponent {
     };
   }
   Export() {
-    const fieldsList =[{Label : 'General', SubModel : "Opcvm" }]
+    const fieldsList =[{Label : 'GENERAL', SubModel : "VLOpcvm" }]
     const criteria = this.transformCriteria();
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
