@@ -57,7 +57,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     Equities: [],
     Indices: []
   };
-  isinIndiceCourant: string[]=[];
+  isinIndiceCourant: string[] = [];
 
   // validations flags and props
   validationResponse: any;
@@ -158,24 +158,28 @@ export class EditComponent extends TerminateComponent implements OnInit {
               x.EquityLinkedID ? this.addAction(x) : this.addIndice(x);
             });
           });
-          this.selectedIsins.Indices.push(this.editedIndice.Isin);
-          this.isinIndiceCourant.push(this.editedIndice.Isin);
+        this.selectedIsins.Indices.push(this.editedIndice.Isin);
+        this.isinIndiceCourant.push(this.editedIndice.Isin);
       });
-   
+
   }
+  /* preselectedIsinSousJacent():string{
+     //console.log(this._editForm.getRawValue().general.IndiceSousJacentISIN);
+     return this._editForm.getRawValue().general.IndiceSousJacentISIN;
+   }*/
   get CompoIndice(): FormArray {
     return this._editForm.controls.compo as FormArray;
   }
   addAction(v?: CompoIndice) {
     this.addCompoIndice(TypeCompoIndice.Action, v);
-    if(v!=null){
+    if (v != null) {
       this.selectedIsins.Equities.push(this.getLincketISIN(v));
     }
 
   }
   addIndice(v?: CompoIndice) {
     this.addCompoIndice(TypeCompoIndice.Indice, v);
-    if(v!=null){
+    if (v != null) {
       this.selectedIsins.Indices.push(this.getLincketISIN(v));
     }
 
@@ -196,7 +200,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
         IndiceID: [v ? v.IndiceLinkedID : null, [ServerValidation]],
         ISIN: [v ? this.getLincketISIN(v) : "", [Validators.required, ServerValidation]],
         Poids: [v ? v.Poids : "", [ServerValidation]],
-        NombreTitres: [v ? v.NombreTitres : "", [ServerValidation]],
+        NombreTitres: [v ? v.NombreTitre : "", [ServerValidation]],
         Cours: [v ? v.Cours : "", [ServerValidation]],
         FacteurFlottant: [v ? v.FacteurFlottant : "", [ServerValidation]],
         DateIntegration: [v ? v.IntegrationDate : "", [Validators.required, ServerValidation]],
@@ -263,23 +267,41 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
 
   selectIsin(isin: any, i: number): void {
+    const oldIsin = this.CompoIndice.at(i).value.ISIN;
+    console.log(oldIsin);
     switch (this.CompoIndice.at(i).value.typeCompoID) {
       case TypeCompoIndice.Action:
         this.CompoIndice.at(i).patchValue({
-          ActionID: isin.ID,
+          ActionID: isin?.ID ? isin?.ID : null,
           IndiceID: null,
-          ISIN: isin.Isin
+          ISIN: isin?.Isin ? isin?.Isin : null
         });
-        this.selectedIsins.Equities.push(isin.Isin);
-
+        if (isin?.ID) {
+          this.selectedIsins.Equities.push(isin.Isin);
+        }
+        if (oldIsin && (!isin?.ID || oldIsin != isin?.Isin)) {
+          const indexOldAction = this.selectedIsins.Equities.lastIndexOf(oldIsin);
+          console.log(indexOldAction);
+          if (indexOldAction > -1) {
+            this.selectedIsins.Equities.splice(indexOldAction, 1);
+          }
+        }
         break;
       case TypeCompoIndice.Indice:
         this.CompoIndice.at(i).patchValue({
           ActionID: null,
-          IndiceID: isin.ID,
-          ISIN: isin.Isin
+          IndiceID: isin?.ID ? isin?.ID : null,
+          ISIN: isin?.Isin ? isin?.Isin : null
         });
-        this.selectedIsins.Indices.push(isin.Isin);
+        if (isin?.ID) {
+          this.selectedIsins.Indices.push(isin.Isin);
+        }
+        if (oldIsin && (!isin?.ID || oldIsin != isin?.Isin)) {
+          const indexOldIndice = this.selectedIsins.Indices.lastIndexOf(oldIsin);
+          if (indexOldIndice > -1) {
+            this.selectedIsins.Indices.splice(indexOldIndice, 1);
+          }
+        }
 
         break;
     }
@@ -287,8 +309,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
   selectIsinIndice(isin: any) {
     this._generalGroup.patchValue({
-      IndiceSousJacentISIN: isin.Isin,
-      IndiceSousJacentID: isin.ID
+      IndiceSousJacentISIN: isin.Isin?isin.Isin:null,
+      IndiceSousJacentID: isin.ID?isin.ID:null
     });
 
   }
@@ -351,7 +373,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
                 this.loading = false;
               }
             );
-        }else{
+        } else {
           this.dialogRef.close({
             status: DialogResponseStatus.Success,
           } as DialogResponse);

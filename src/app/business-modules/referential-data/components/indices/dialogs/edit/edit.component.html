@@ -142,13 +142,14 @@
                     </div>
                     <div class="row">
                         <div class="col-6">
-                                    <isin-autocomplete
+                                    <isin-autocomplete 
                                     (isinSelected)="selectIsinIndice($event)"
                                     type="indice" 
                                     [multiple]="false"
                                     appearance="outline"
                                     label="indice sous jacent"
                                     [blackListedIsins]="isinIndiceCourant"
+                                    [preselectedIsin]="editedIndice.IndiceSousJacentID"
                                     [WithIds]="true">
                                 </isin-autocomplete>
 
@@ -462,6 +463,7 @@
                                                 label="ISIN INDICE"
                                                 [WithIds]="true"
                                                 [blackListedIsins]="selectedIsins.Indices"
+                                                [preselectedIsin]="CompoIndice.value[i].IndiceID"
                                                 [obligatoire]="true">                                            
                                             </isin-autocomplete>
                                             
@@ -475,6 +477,7 @@
                                                 label="ISIN ACTION"
                                                 [WithIds]="true"
                                                 [blackListedIsins]="selectedIsins.Equities"
+                                                [preselectedIsin]="CompoIndice.value[i].ActionID"
                                                 [obligatoire]="true">
                               
                                             </isin-autocomplete>
