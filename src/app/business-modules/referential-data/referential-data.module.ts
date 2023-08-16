@@ -95,6 +95,8 @@ import { DeleteComponent as OpcvmdDeleteComponent } from "./components/opcvm/dia
 import { IndicesComponent } from './components/indices/indices.component';
 import { DetailsComponent as IndiceDetailsComponent } from "./components/indices/dialogs/details/details.component";
 import { AddComponent as IndiceAddComponent } from './components/indices/dialogs/add/add.component';
+import { DeleteComponent as IndiceDeleteComponent} from './components/indices/dialogs/delete/delete.component';
+import { EditComponent  as IndiceEditComponent} from './components/indices/dialogs/edit/edit.component';
 
 @NgModule({
   declarations: [
@@ -158,7 +160,7 @@ import { AddComponent as IndiceAddComponent } from './components/indices/dialogs
     OpcvmComponent,
     OpcvmAddComponent,OpcvmEditComponent, OpcvmDetailsComponent,OpcvmdDeleteComponent,
     IndicesComponent,
-    IndiceAddComponent,IndiceDetailsComponent
+    IndiceAddComponent,IndiceDetailsComponent, IndiceDeleteComponent, IndiceEditComponent
   ],
   imports: [BrowserModule, ReferentialDataRoutingModule,CoreModule, FormsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

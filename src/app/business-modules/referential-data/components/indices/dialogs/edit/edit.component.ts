@@ -1,0 +1,485 @@
+import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
+import { ChangeDetectorRef, Component, Inject, OnInit, ViewChild } from '@angular/core';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatStepper } from '@angular/material/stepper';
+import { TerminateComponent } from 'src/app/core/ui/components/terminate/terminate.component';
+import { BasicTypeGetterService } from '../../../basic/services/basic-type-getter.service';
+import { FrequencyService, MarketTypeService, QuotationModesService, StockExchangeService } from '../../../basic/services/basic.service';
+import { NatureIndiceService, SecteurIndiceService, TypeIndiceService } from '../../../entities/services/entity.service';
+import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
+import { ServerValidation } from 'src/app/core/forms/validators/custom-validators';
+import { IndiceService } from '../../services/indice.service';
+import { BasicModel } from '../../../common/models/basic-model.model';
+import { Indice } from '../../models/indice.model';
+import { takeUntil } from 'rxjs/operators';
+import { BasicTypes } from '../../../basic/services/basic-factory';
+import { StatutMap, TypeCompoIndice, TypeCompoIndiceMap } from '../../../common/enums/common-eums.enum';
+import { Observable, forkJoin } from 'rxjs';
+import { IndiceDto } from '../../models/indice-dto.model';
+import { CompoIndiceDto } from '../../models/compo-indice-dto.model';
+import { SHORTDATE } from 'src/app/core/common';
+import { CompoIndiceService } from '../../services/compo-indice.service';
+import { CompoIndice } from '../../models/compo-indice.model';
+
+@Component({
+  selector: 'app-edit',
+  templateUrl: './edit.component.html',
+  styleUrls: ['./edit.component.scss']
+})
+export class EditComponent extends TerminateComponent implements OnInit {
+  _editForm: FormGroup;
+  _generalGroup: FormGroup;
+  errors: any;
+
+  // submit indice
+  updatedFlag = false;
+  editedIndice: Indice;
+
+
+  // validations flags and props
+
+  loading = false;
+
+
+  secteursIndices: BasicModel[] = [];
+  naturesIndices: BasicModel[] = [];
+  typesIndices: BasicModel[] = [];
+  devises: BasicModel[] = [];
+  marketTypes: BasicModel[] = [];
+  stockExchanges: BasicModel[] = [];
+  quotationModes: BasicModel[] = [];
+  frequency: BasicModel[] = [];
+
+  statutCompo = StatutMap;//enum
+
+  selectedIsins = {
+    Equities: [],
+    Indices: []
+  };
+  isinIndiceCourant: string[]=[];
+
+  // validations flags and props
+  validationResponse: any;
+  compoIndiceValidationchangedFlag = false;
+  constructor(
+    public dialogRef: MatDialogRef<EditComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private _indiceService: IndiceService,
+    private _secteurIndiceService: SecteurIndiceService,
+    private _typeIndiceService: TypeIndiceService,
+    private _natureIndiceService: NatureIndiceService,
+    private _basicTypeGetterService: BasicTypeGetterService,
+    private _marketTypeService: MarketTypeService,
+    private _stockExchangeService: StockExchangeService,
+    private _quotationModesService: QuotationModesService,
+    private _frequencyService: FrequencyService,
+    private _compoIndiceService: CompoIndiceService,
+    private _fb: FormBuilder,
+    private _cdr: ChangeDetectorRef
+  ) {
+    super();
+  }
+
+  ngOnInit(): void {
+    this.fillLists();
+    this.initForms();
+    this.CompoIndice.valueChanges.subscribe(
+      (res) => (this.compoIndiceValidationchangedFlag = true)
+    );
+  }
+  initForms() {
+    this._generalGroup = this._fb.group({
+      ISIN: ["", [Validators.required, ServerValidation]],
+      ReutersCode: ["", [ServerValidation]],
+      TICKER: ["", [ServerValidation]],
+      DeviseID: ["", [Validators.required, ServerValidation]],
+      CodeMnemonique: ["", [ServerValidation]],
+      Name: ["", [Validators.required, ServerValidation]],
+      LongName: ["", [ServerValidation]],
+      ZoneGeographique: ["", [ServerValidation]],
+      TypeMarcheID: ["", [ServerValidation]],
+      SecteurID: ["", [ServerValidation]],
+      ValeurBase: ["", [ServerValidation]],
+      TypeIndiceID: ["", [Validators.required, ServerValidation]],
+      NatureIndiceID: ["", [Validators.required, ServerValidation]],
+      PlaceFinanciereID: ["", [Validators.required, ServerValidation]],
+      Gestionnaire: ["", [ServerValidation]],
+      FacteurPlafonnement: ["", [Validators.required, ServerValidation]],
+      FrequenceRevisionCompositionID: ["", [ServerValidation]],
+      SUPERVISEUR: ["", [ServerValidation]],
+      QuotationModeID: ["", [ServerValidation]],
+      IndiceSousJacentISIN: ["", [ServerValidation]],
+      IndiceSousJacentID: ["", [ServerValidation]]
+
+    });
+
+    this._editForm = this._fb.group({
+      general: this._generalGroup,
+      compo: this._fb.array([])//this._compoGroup,
+    });
+    this.patchForm();
+  }
+  patchForm() {
+    this._indiceService
+      .GetById(this.data.ID)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((indice) => {
+        this.editedIndice = indice;
+        this._generalGroup.patchValue({
+          ISIN: indice.Isin,
+          ReutersCode: indice.ReutersCode,
+          TICKER: indice.Ticker,
+          DeviseID: indice.CurrencyID,
+          CodeMnemonique: indice.CodeMnemonique,
+          Name: indice.Name,
+          LongName: indice.LongName,
+          ZoneGeographique: indice.ZoneGeographique,
+          TypeMarcheID: indice.MarketTypeID,
+          SecteurID: indice.SecteurIndiceID,
+          ValeurBase: indice.ValeurBase,
+          TypeIndiceID: indice.TypeIndiceID,
+          NatureIndiceID: indice.NatureIndiceID,
+          PlaceFinanciereID: indice.StockExchangeID,
+          Gestionnaire: indice.Gestionnaire,
+          FacteurPlafonnement: indice.FacteurPlafonnement,
+          FrequenceRevisionCompositionID: indice.FrequenceRevisionID,
+          SUPERVISEUR: indice.Superviseur,
+          QuotationModeID: indice.QuotationModeID,
+          IndiceSousJacentISIN: indice.IndiceSousJacent?.Isin,
+          IndiceSousJacentID: indice.IndiceSousJacentID
+
+        });
+        this._indiceService
+          .getComposIndice(indice.ID)
+          .pipe(takeUntil(this._destroyed$))
+          .subscribe((res) => {
+            res.forEach((x) => {
+              x.EquityLinkedID ? this.addAction(x) : this.addIndice(x);
+            });
+          });
+          this.selectedIsins.Indices.push(this.editedIndice.Isin);
+          this.isinIndiceCourant.push(this.editedIndice.Isin);
+      });
+   
+  }
+  get CompoIndice(): FormArray {
+    return this._editForm.controls.compo as FormArray;
+  }
+  addAction(v?: CompoIndice) {
+    this.addCompoIndice(TypeCompoIndice.Action, v);
+    if(v!=null){
+      this.selectedIsins.Equities.push(this.getLincketISIN(v));
+    }
+
+  }
+  addIndice(v?: CompoIndice) {
+    this.addCompoIndice(TypeCompoIndice.Indice, v);
+    if(v!=null){
+      this.selectedIsins.Indices.push(this.getLincketISIN(v));
+    }
+
+  }
+  get TypeCompoIndice() {
+    return TypeCompoIndice.Indice
+  }
+  get TypeCompoAction() {
+    return TypeCompoIndice.Action
+  }
+  private addCompoIndice(typeCompo: TypeCompoIndice, v?: CompoIndice) {
+    this.CompoIndice.push(
+      this._fb.group({
+        ID: v ? v.ID : null,
+        typeCompoID: [typeCompo, []],
+        typeCompo: [TypeCompoIndiceMap.get(typeCompo), []],
+        ActionID: [v ? v.EquityLinkedID : null, [ServerValidation]],
+        IndiceID: [v ? v.IndiceLinkedID : null, [ServerValidation]],
+        ISIN: [v ? this.getLincketISIN(v) : "", [Validators.required, ServerValidation]],
+        Poids: [v ? v.Poids : "", [ServerValidation]],
+        NombreTitres: [v ? v.NombreTitres : "", [ServerValidation]],
+        Cours: [v ? v.Cours : "", [ServerValidation]],
+        FacteurFlottant: [v ? v.FacteurFlottant : "", [ServerValidation]],
+        DateIntegration: [v ? v.IntegrationDate : "", [Validators.required, ServerValidation]],
+        Statut: [v ? v.Status : "", [Validators.required, ServerValidation]],
+        StatutLIB: [v ? (v.Status ? StatutMap.get(v.Status) : "") : ""]
+      })
+    );
+
+  }
+  getLincketISIN(compo: CompoIndice): string {
+    return compo.EquityLinked ? compo.EquityLinked.Isin : compo.IndiceLinked?.Isin;
+  }
+  fillLists() {
+
+    this._secteurIndiceService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.secteursIndices = res;
+      });
+    this._typeIndiceService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.typesIndices = res;
+      });
+    this._natureIndiceService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.naturesIndices = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Currencies)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.devises = res;
+      });
+    this._marketTypeService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.marketTypes = res;
+      });
+    this._stockExchangeService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.stockExchanges = res;
+      });
+    this._quotationModesService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.quotationModes = res;
+      });
+    this._frequencyService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.frequency = res;
+      });
+
+  }
+
+  selectIsin(isin: any, i: number): void {
+    switch (this.CompoIndice.at(i).value.typeCompoID) {
+      case TypeCompoIndice.Action:
+        this.CompoIndice.at(i).patchValue({
+          ActionID: isin.ID,
+          IndiceID: null,
+          ISIN: isin.Isin
+        });
+        this.selectedIsins.Equities.push(isin.Isin);
+
+        break;
+      case TypeCompoIndice.Indice:
+        this.CompoIndice.at(i).patchValue({
+          ActionID: null,
+          IndiceID: isin.ID,
+          ISIN: isin.Isin
+        });
+        this.selectedIsins.Indices.push(isin.Isin);
+
+        break;
+    }
+
+  }
+  selectIsinIndice(isin: any) {
+    this._generalGroup.patchValue({
+      IndiceSousJacentISIN: isin.Isin,
+      IndiceSousJacentID: isin.ID
+    });
+
+  }
+  submit() {
+    if (this.CompoIndice.value.length == 0) {
+      this.errors = { "compIndice": "Liste composants vide" };
+      console.log(this.errors);
+      return;
+    }
+    if (this._editForm.status == "INVALID") {
+      this.errors = { "form": "Saisies invalides" };
+      return;
+    }
+    this.updatedFlag = false;
+    const indice = this.getValueFromForm();
+    this._indiceService
+      .Edit(this.editedIndice.ID, indice)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        indice.IsValid = true;
+        if (this.selectedIsins.Indices.indexOf(indice.Isin) < 0) {
+          this.selectedIsins.Indices.push(indice.Isin);
+          this.isinIndiceCourant.push(indice.Isin);
+        }
+        const obs: Observable<any>[] = [];
+        if (this.compoIndiceValidationchangedFlag) {
+          this.CompoIndice.value.map((x) => {
+            if (x.ID != null) {
+              obs.push(
+                this._compoIndiceService.Edit(
+                  x.ID,
+                  this.getLeCompoIndiceFromForm(this.data.ID, x)
+                )
+              );
+            } else {
+              obs.push(
+                this._compoIndiceService.Add(
+                  this.getLeCompoIndiceFromForm(this.data.ID, x)
+                )
+              );
+            }
+          });
+          if (obs.length == 0) {
+            this.loading = false;
+            this.updatedFlag = true;
+          }
+          forkJoin(obs)
+            .pipe(takeUntil(this._destroyed$))
+            .subscribe(
+              (res) => {
+                this.dialogRef.close({
+                  status: DialogResponseStatus.Success,
+                } as DialogResponse);
+                this.updatedFlag = true;
+                this.errors = null;
+                this.loading = false;
+              },
+              (err) => {
+                this.errors = err;
+                this.loading = false;
+              }
+            );
+        }else{
+          this.dialogRef.close({
+            status: DialogResponseStatus.Success,
+          } as DialogResponse);
+        }
+
+      },
+        (err) => {
+          this.errors = err.message;
+          indice.IsValid = false;
+          this.matchErrorsWithFormControls();
+        }
+      );
+
+  }
+  deleteCompo(i: number) {
+    switch (this.CompoIndice.at(i).value.typeCompoID) {
+      case TypeCompoIndice.Action:
+        const index = this.selectedIsins.Equities.lastIndexOf(this.CompoIndice.at(i).value.ISIN);
+        if (index > -1) {
+          this.selectedIsins.Equities.splice(index, 1);
+        }
+        break;
+      case TypeCompoIndice.Indice:
+        if (this.isinIndiceCourant.indexOf(this.CompoIndice.at(i).value.ISIN) < 0) {
+          const indexI = this.selectedIsins.Indices.lastIndexOf(this.CompoIndice.at(i).value.ISIN);
+          if (indexI > -1) {
+            this.selectedIsins.Indices.splice(indexI, 1);
+          }
+        }
+        break;
+    }
+    if (this.CompoIndice.value[i].ID != null) {
+      this._compoIndiceService
+        .Delete(this.CompoIndice.value[i].ID)
+        .pipe(takeUntil(this._destroyed$))
+        .subscribe((res) => { });
+    }
+    this.CompoIndice.removeAt(i);
+  }
+
+  matchErrorsWithFormControls() {
+
+    Object.keys(this.errors).map((key) => {
+      if (
+        [
+          "ISIN",
+          "ReutersCode",
+          "TICKER",
+          "DeviseID",
+          "CodeMnemonique",
+          "Name",
+          "LongName",
+          "ZoneGeographique",
+          "TypeMarcheID",
+          "SecteurID",
+          "ValeurBase",
+          "TypeIndiceID",
+          "NatureIndiceID",
+          "PlaceFinanciereID",
+          "Gestionnaire",
+          "FacteurPlafonnement",
+          "FrequenceRevisionCompositionID",
+          "SUPERVISEUR",
+          "QuotationModeID",
+          "IndiceSousJacentISIN",
+          "IndiceSousJacentID"
+        ].includes(key)
+      ) {
+        this._generalGroup.controls[key].setErrors({
+          ServerValidation: true,
+        });
+      }
+    });
+    this._cdr.detectChanges();
+  }
+
+  flattenErrors(obj) {
+    return Object.keys(obj).map((x) => obj[x]);
+  }
+
+  onNoClick() {
+    this.dialogRef.close({ status: DialogResponseStatus.Cancel });
+  }
+
+  // Form Value Getters
+  getValueFromForm(): IndiceDto {
+    const addFormRawValue = this._editForm.getRawValue();
+    return new IndiceDto({
+      Isin: addFormRawValue.general.ISIN == "" ? null : addFormRawValue.general.ISIN,
+      ReutersCode: addFormRawValue.general.ReutersCode == "" ? null : addFormRawValue.general.ReutersCode,
+      Ticker: addFormRawValue.general.TICKER == "" ? null : addFormRawValue.general.TICKER,
+      CodeMnemonique: addFormRawValue.general.CodeMnemonique == "" ? null : addFormRawValue.general.CodeMnemonique,
+      Name: addFormRawValue.general.Name == "" ? null : addFormRawValue.general.Name,
+      LongName: addFormRawValue.general.LongName == "" ? null : addFormRawValue.general.LongName,
+      ZoneGeographique: addFormRawValue.general.ZoneGeographique == "" ? null : addFormRawValue.general.ZoneGeographique,
+      Gestionnaire: addFormRawValue.general.Gestionnaire == "" ? null : addFormRawValue.general.Gestionnaire,
+      Superviseur: addFormRawValue.general.SUPERVISEUR == "" ? null : addFormRawValue.general.SUPERVISEUR,
+      ValeurBase: addFormRawValue.general.ValeurBase == "" ? null : addFormRawValue.general.ValeurBase,
+      FacteurPlafonnement: addFormRawValue.general.FacteurPlafonnement == "" ? null : addFormRawValue.general.FacteurPlafonnement,
+      CurrencyID: addFormRawValue.general.DeviseID == "" ? null : addFormRawValue.general.DeviseID,
+      QuotationModeID: addFormRawValue.general.QuotationModeID == "" ? null : addFormRawValue.general.QuotationModeID,
+      MarketTypeID: addFormRawValue.general.TypeMarcheID == "" ? null : addFormRawValue.general.TypeMarcheID,
+      StockExchangeID: addFormRawValue.general.PlaceFinanciereID == "" ? null : addFormRawValue.general.PlaceFinanciereID,
+      FrequenceRevisionID: addFormRawValue.general.FrequenceRevisionCompositionID == "" ? null : addFormRawValue.general.FrequenceRevisionCompositionID,
+      TypeIndiceID: addFormRawValue.general.TypeIndiceID == "" ? null : addFormRawValue.general.TypeIndiceID,
+      NatureIndiceID: addFormRawValue.general.NatureIndiceID == "" ? null : addFormRawValue.general.NatureIndiceID,
+      SecteurIndiceID: addFormRawValue.general.SecteurID == "" ? null : addFormRawValue.general.SecteurID,
+      IndiceSousJacentID: addFormRawValue.general.IndiceSousJacentID == "" ? null : addFormRawValue.general.IndiceSousJacentID
+    });
+  }
+  getCompoIndiceFromForm(indiceId: number): CompoIndiceDto[] {
+    return this.CompoIndice.value.map((compo) => {
+      return this.getLeCompoIndiceFromForm(indiceId, compo);
+    });
+  }
+  getLeCompoIndiceFromForm(indiceId: number, compo: any): CompoIndiceDto {
+    return new CompoIndiceDto({
+      IndiceID: indiceId,
+      IndiceLinkedID: compo.IndiceID == "" ? null : compo.IndiceID,
+      EquityLinkedID: compo.ActionID == "" ? null : compo.ActionID,
+      Poids: compo.Poids == "" ? null : compo.Poids,
+      NombreTitre: compo.NombreTitres == "" ? null : compo.NombreTitres,
+      Cours: compo.Cours == "" ? null : compo.Cours,
+      FacteurFlottant: compo.FacteurFlottant == "" ? null : compo.FacteurFlottant,
+      IntegrationDate: compo.DateIntegration == "" ? null : SHORTDATE(compo.DateIntegration),
+      Status: compo.Statut == "" ? null : compo.Statut
+    });
+  }
+
+
+}
