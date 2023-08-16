@@ -24,7 +24,7 @@ export class DetailsComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.selectedIndice = res;
-        console.log(this.selectedIndice);
+
       
       });
   }

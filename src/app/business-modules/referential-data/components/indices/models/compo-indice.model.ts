@@ -11,7 +11,7 @@ export class CompoIndice implements IModel {
     IndiceLinkedID: Number;
     EquityLinkedID: Number;
     Poids: number;
-    NombreTitres: number;
+    NombreTitre: number;
     Cours: number;
     FacteurFlottant: number;
     Capitalisation: number;

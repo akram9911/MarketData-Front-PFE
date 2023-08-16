@@ -21,6 +21,9 @@ import { CONSTS } from 'src/environments/environment.consts';
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from './dialogs/delete/delete.component';
 import { EditComponent } from './dialogs/edit/edit.component';
+import { IndiceSearchCriteria } from './models/indice-search-criteria.model';
+import { BasicModel } from '../common/models/basic-model.model';
+import { QuotationModesService } from '../basic/services/basic.service';
 
 @Component({
   selector: 'app-indices',
@@ -28,29 +31,33 @@ import { EditComponent } from './dialogs/edit/edit.component';
   styleUrls: ['./indices.component.scss']
 })
 export class IndicesComponent extends PswCRUDComponent {
- 
 
-    // Lists
-    currencies: Currency[] = [];
-    equityClasses: EquityClass[] = [];
-    equityTypes: EquityType[] = [];
-    issuers: Issuer[] = [];
-    sectors: Sector[] = [];
-    stockExchanges: StockExchange[] = [];
+
+  // Lists
+  currencies: Currency[] = [];
+  equityClasses: EquityClass[] = [];
+  equityTypes: EquityType[] = [];
+  issuers: Issuer[] = [];
+  sectors: Sector[] = [];
+  stockExchanges: StockExchange[] = [];
+  quotationModes: BasicModel[] = [];
+
+  searchCriteria: IndiceSearchCriteria;
 
   constructor(
     private _indiceService: IndiceService,
     private _indiceAuditService: IndiceAuditService,
+    private _quotationModesService: QuotationModesService,
     private titleService: Title,
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
     private _sss: SidebarStateService,
     route: ActivatedRoute
   ) {
-  
+
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.IndicesTitle;
-    
+
     this.displayedColumns = this.columns = [
       "Isin",
       "Name",
@@ -60,8 +67,8 @@ export class IndicesComponent extends PswCRUDComponent {
       "TypeIndice.ShortName",
       "Operations",
     ];
-  
-      }
+
+  }
 
   ngOnInit(): void {
     super.ngOnInit();
@@ -72,7 +79,13 @@ export class IndicesComponent extends PswCRUDComponent {
     this.fillSearchLists();
   }
   fillSearchLists() {
-      }
+    this._quotationModesService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.quotationModes = res;
+      });
+  }
 
   getPagedList(event?: PageEvent) {
     this.isLoadingResults = true;
@@ -80,11 +93,11 @@ export class IndicesComponent extends PswCRUDComponent {
       this.pageSize = event.pageSize;
     }
     this._indiceService
-      .GetPagedList(this.pageIndex(), this.pageSize )
+      .GetPagedList(this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (response) => {
-        
+
           this.isEmptyResults = false;
           this.listData.data = response.body;
           this.isLoadingResults = false;
@@ -98,14 +111,16 @@ export class IndicesComponent extends PswCRUDComponent {
       );
     return event;
   }
-
-
-  applySearchCriteria(event?: PageEvent){
-    
+  selectIsinIndice(e) {
+    this.searchCriteria.Indice.Isin = e;
   }
 
- 
-  Details(element: Indice){
+  applySearchCriteria(event?: PageEvent) {
+
+  }
+
+
+  Details(element: Indice) {
     super.Dialog(
       element,
       DetailsComponent,
@@ -128,11 +143,11 @@ export class IndicesComponent extends PswCRUDComponent {
       },
       AuditComponent,
       (result) => {
-        if (result  ) {
-          switch (result.status){
+        if (result) {
+          switch (result.status) {
             case DialogResponseStatus.Success:
-            this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
-            this.getPagedList(null);
+              this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+              this.getPagedList(null);
           }
         }
       },
@@ -144,11 +159,11 @@ export class IndicesComponent extends PswCRUDComponent {
       element,
       EditComponent,
       (result) => {
-        if (result  ) {
-          switch (result.status){
+        if (result) {
+          switch (result.status) {
             case DialogResponseStatus.Success:
-            this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
-            this.getPagedList(null);
+              this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+              this.getPagedList(null);
           }
         }
       },
@@ -161,11 +176,11 @@ export class IndicesComponent extends PswCRUDComponent {
       element,
       DeleteComponent,
       (result) => {
-        if (result  ) {
-          switch (result.status){
+        if (result) {
+          switch (result.status) {
             case DialogResponseStatus.Success:
-            this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
-            this.getPagedList(null);
+              this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+              this.getPagedList(null);
           }
         }
       },
@@ -173,17 +188,17 @@ export class IndicesComponent extends PswCRUDComponent {
     );
   }
 
-  Add(){
-  
+  Add() {
+
     super.Dialog(
       {},
       AddComponent,
       (result) => {
-        if (result  ) {
-          switch (result.status){
+        if (result) {
+          switch (result.status) {
             case DialogResponseStatus.Success:
-            this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
-            this.getPagedList(null);
+              this.ShowNotification(NOTIFICATION_ADDED_ELEMENT);
+              this.getPagedList(null);
           }
         }
 
@@ -191,11 +206,11 @@ export class IndicesComponent extends PswCRUDComponent {
       "80%"
     );
   }
-  Export(){
+  Export() {
 
   }
 
-  transformCriteria(){
+  transformCriteria() {
 
   }
 

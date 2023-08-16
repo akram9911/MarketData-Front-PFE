@@ -177,30 +177,47 @@ export class AddComponent extends TerminateComponent implements OnInit {
     return this._addForm.controls.compo as FormArray;
   }
   selectIsin(isin: any, i: number): void {
+    const oldIsin = this.CompoIndice.at(i).value.ISIN;
     switch (this.CompoIndice.at(i).value.typeCompoID) {
       case TypeCompoIndice.Action:
         this.CompoIndice.at(i).patchValue({
-          ActionID: isin.ID,
+          ActionID: isin?.ID?isin?.ID:null,
           IndiceID: null,
-          ISIN: isin.Isin
+          ISIN: isin?.Isin?isin?.Isin:null
         });
-        this.selectedIsins.Equities.push(isin.Isin);
+        if (isin?.ID) {
+          this.selectedIsins.Equities.push(isin.Isin);
+        }
+        if (oldIsin && (!isin?.ID || oldIsin != isin?.Isin)) {
+          const indexOldAction = this.selectedIsins.Equities.lastIndexOf(oldIsin);
+          if (indexOldAction > -1) {
+            this.selectedIsins.Equities.splice(indexOldAction, 1);
+          }
+        }
         break;
       case TypeCompoIndice.Indice:
         this.CompoIndice.at(i).patchValue({
           ActionID: null,
-          IndiceID: isin.ID,
-          ISIN: isin.Isin
+          IndiceID: isin?.ID?isin?.ID:null,
+          ISIN: isin?.Isin?isin?.Isin:null
         });
-        this.selectedIsins.Indices.push(isin.Isin);
+        if (isin?.ID) {
+          this.selectedIsins.Indices.push(isin.Isin);
+        }
+        if (oldIsin && (!isin?.ID || oldIsin != isin?.Isin)) {
+          const indexOldIndice = this.selectedIsins.Indices.lastIndexOf(oldIsin);
+          if (indexOldIndice > -1) {
+            this.selectedIsins.Indices.splice(indexOldIndice, 1);
+          }
+        }
         break;
     }
 
   }
   selectIsinIndice(isin: any) {
     this._generalGroup.patchValue({
-      IndiceSousJacentISIN: isin.Isin,
-      IndiceSousJacentID: isin.ID
+      IndiceSousJacentISIN: isin.Isin?isin.Isin:null,
+      IndiceSousJacentID: isin.ID?isin.Isin:null
     });
 
   }
