@@ -9,6 +9,7 @@ import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../common/routes";
 import { IndiceDto } from '../models/indice-dto.model';
 import { CompoIndice } from '../models/compo-indice.model';
+import { IndiceSearchCriteria } from '../models/indice-search-criteria.model';
 
 @Injectable({
   providedIn: 'root'
@@ -91,6 +92,19 @@ export class IndiceService extends ApiService<Indice> {
       Routes.api_indice_prefix + CommonRoutes.api_download_suffix,
       filename,
       obj
+    );
+  }
+  public Search(
+    criteria: IndiceSearchCriteria,
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<Indice[]>> {
+    console.log(criteria);
+    return super.SearchPost<Indice>(
+      Routes.api_indice_prefix +
+        CommonRoutes.api_search_suffix +
+        `?pageNo=${pageNo}&pageSize=${pageSize}`,
+      criteria
     );
   }
 
