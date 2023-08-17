@@ -6,7 +6,7 @@ import { MatStepper } from '@angular/material/stepper';
 import { TerminateComponent } from 'src/app/core/ui/components/terminate/terminate.component';
 import { BasicTypeGetterService } from '../../../basic/services/basic-type-getter.service';
 import { FrequencyService, MarketTypeService, QuotationModesService, StockExchangeService } from '../../../basic/services/basic.service';
-import { NatureIndiceService, SecteurIndiceService, TypeIndiceService } from '../../../entities/services/entity.service';
+import { IndiceSegmentationService, NatureIndiceService, SecteurIndiceService, TypeIndiceService } from '../../../entities/services/entity.service';
 import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { ServerValidation } from 'src/app/core/forms/validators/custom-validators';
 import { IndiceService } from '../../services/indice.service';
@@ -50,6 +50,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   stockExchanges: BasicModel[] = [];
   quotationModes: BasicModel[] = [];
   frequency: BasicModel[] = [];
+  indiceSegmentations: BasicModel[] = [];
 
   statutCompo = StatutMap;//enum
 
@@ -75,6 +76,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _quotationModesService: QuotationModesService,
     private _frequencyService: FrequencyService,
     private _compoIndiceService: CompoIndiceService,
+    private _indiceSegmentationService: IndiceSegmentationService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -110,8 +112,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
       SUPERVISEUR: ["", [ServerValidation]],
       QuotationModeID: ["", [ServerValidation]],
       IndiceSousJacentISIN: ["", [ServerValidation]],
-      IndiceSousJacentID: ["", [ServerValidation]]
-
+      IndiceSousJacentID: ["", [ServerValidation]],
+      IndiceSegmentationID:["", [ServerValidation]]
     });
 
     this._editForm = this._fb.group({
@@ -147,8 +149,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
           SUPERVISEUR: indice.Superviseur,
           QuotationModeID: indice.QuotationModeID,
           IndiceSousJacentISIN: indice.IndiceSousJacent?.Isin,
-          IndiceSousJacentID: indice.IndiceSousJacentID
-
+          IndiceSousJacentID: indice.IndiceSousJacentID,
+          IndiceSegmentationID:indice.IndiceSegmentationID
         });
         this._indiceService
           .getComposIndice(indice.ID)
@@ -262,6 +264,13 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.frequency = res;
+      });
+
+      this._indiceSegmentationService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.indiceSegmentations = res;
       });
 
   }
@@ -439,7 +448,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "SUPERVISEUR",
           "QuotationModeID",
           "IndiceSousJacentISIN",
-          "IndiceSousJacentID"
+          "IndiceSousJacentID",
+          "IndiceSegmentationID"
         ].includes(key)
       ) {
         this._generalGroup.controls[key].setErrors({
@@ -481,7 +491,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
       TypeIndiceID: addFormRawValue.general.TypeIndiceID == "" ? null : addFormRawValue.general.TypeIndiceID,
       NatureIndiceID: addFormRawValue.general.NatureIndiceID == "" ? null : addFormRawValue.general.NatureIndiceID,
       SecteurIndiceID: addFormRawValue.general.SecteurID == "" ? null : addFormRawValue.general.SecteurID,
-      IndiceSousJacentID: addFormRawValue.general.IndiceSousJacentID == "" ? null : addFormRawValue.general.IndiceSousJacentID
+      IndiceSousJacentID: addFormRawValue.general.IndiceSousJacentID == "" ? null : addFormRawValue.general.IndiceSousJacentID,
+      IndiceSegmentationID: addFormRawValue.general.IndiceSegmentationID == "" ? null : addFormRawValue.general.IndiceSegmentationID
     });
   }
   getCompoIndiceFromForm(indiceId: number): CompoIndiceDto[] {

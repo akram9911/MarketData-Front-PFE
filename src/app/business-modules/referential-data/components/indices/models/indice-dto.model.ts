@@ -22,7 +22,7 @@ export class IndiceDto implements IModel {
     NatureIndiceID: number= null;
     SecteurIndiceID:number=null;
     IndiceSousJacentID:number=null;
-
+    IndiceSegmentationID:number=null;
     IsValid = false;
 
     public constructor(init?: Partial<IndiceDto | Indice>) {
