@@ -3,10 +3,6 @@ import { IndiceDto } from "./indice-dto.model";
 
 export class IndiceSearchCriteria {
 
-  Gestionnaire:string;
- Superviseur :string;
-  IndiceIsins :string;
- ReutersCode :string;
 
   Indice :IndiceDto;
 

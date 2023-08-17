@@ -24,6 +24,7 @@ import { EditComponent } from './dialogs/edit/edit.component';
 import { IndiceSearchCriteria } from './models/indice-search-criteria.model';
 import { BasicModel } from '../common/models/basic-model.model';
 import { QuotationModesService } from '../basic/services/basic.service';
+import { ExportDialogComponent } from 'src/app/core/ui/components/export-dialog/export-dialog.component';
 
 @Component({
   selector: 'app-indices',
@@ -67,6 +68,10 @@ export class IndicesComponent extends PswCRUDComponent {
       "TypeIndice.ShortName",
       "Operations",
     ];
+    this.searchCriteria = new IndiceSearchCriteria();
+    this.SEARCH_CONTRAINT = () => {
+      return this.searchCriteria.isTouched();
+    };
 
   }
 
@@ -112,11 +117,40 @@ export class IndicesComponent extends PswCRUDComponent {
     return event;
   }
   selectIsinIndice(e) {
-    this.searchCriteria.Indice.Isin = e;
+    this.searchCriteria.Indice.Isin = e?.Isin ? e.Isin : null;
   }
 
   applySearchCriteria(event?: PageEvent) {
-
+    if (this.searchCriteria.Indice.Isin == "") {
+      this.searchCriteria.Indice.Isin = null;
+    }
+    if (this.searchCriteria.Indice.CodeMnemonique == "") {
+      this.searchCriteria.Indice.CodeMnemonique = null;
+    }
+    if (this.searchCriteria.Indice.Gestionnaire == "") {
+      this.searchCriteria.Indice.Gestionnaire = null;
+    }
+    if (this.searchCriteria.Indice.Superviseur == "") {
+      this.searchCriteria.Indice.Superviseur = null;
+    }
+    super.applySearchCriteria(event);
+    this._indiceService
+      .Search(this.searchCriteria, this.pageIndex(), this.pageSize)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.isEmptyResults = false;
+          this.listData.data = res.body;
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+          this.updateLength(res.headers, this._indiceService);
+        },
+        (err) => {
+          this.listData.data = [];
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
   }
 
 
@@ -207,11 +241,46 @@ export class IndicesComponent extends PswCRUDComponent {
     );
   }
   Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export Indices",
+        project: "referential",
+        FieldGroups: [
+          {
+            Label: "Indices",
+            GroupName: "IndiceFieldsNameList",
+            SubGroups: [{ Label: "Indice" }],
+          },
+          {
+            Label: "Composition Indices",
+            GroupName: "IndiceCompositionNameList",
+            SubGroups: [{ Label: "CompoIndice" }],
+          },
+        ],
+      },
+      width: "60%",
+      autoFocus: false,
+      maxHeight: "90vh",
+    });
 
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        const model = Object.assign({}, this.transformCriteria(), ...result);
+        this._indiceService.Download(model, "Indices.xlsx").subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackBarNotification.open(err.Message);
+          }
+        );
+      }
+    });
   }
 
   transformCriteria() {
-
+    return this.searchCriteria;
   }
 
 

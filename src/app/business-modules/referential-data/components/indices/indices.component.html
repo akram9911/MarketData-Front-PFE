@@ -32,37 +32,47 @@
       <br />
       <div class="row">
         <div class="col">
-          <isin-autocomplete
-            (isinSelected)="selectIsinIndice($event)"
-            type="indice"
-            [multiple]="false"
-            appearance="outline"
-            [WithIds]="true"
-          ></isin-autocomplete>
+          <isin-autocomplete (isinSelected)="selectIsinIndice($event)" type="indice" [multiple]="false"
+            appearance="outline" [WithIds]="true"></isin-autocomplete>
         </div>
         <div class="col">
           <mat-form-field appearance="outline">
-            <mat-select
-              placeholder="quotationModes"
-              [(ngModel)]="searchCriteria?.Indice.QuotationModeID"
-            >
+            <mat-select placeholder="quotationModes" [(ngModel)]="searchCriteria?.Indice.QuotationModeID">
               <mat-option [value]="null" selected>None</mat-option>
 
               <mat-option *ngFor="let c of quotationModes" [value]="c.ID">
-              {{ c.Description }}</mat-option
-              >
+                {{ c.Description }}</mat-option>
             </mat-select>
           </mat-form-field>
         </div>
       </div>
       <div class="row">
         <div class="col">
-          <button
-            mat-flat-button
-            class="float-right"
-            color="primary"
-            (click)="applySearchCriteria()"
-          >
+          <mat-form-field appearance="outline">
+            <input matInput placeholder="CodeMnemonique" type="text" name="CodeMnemonique"
+              [(ngModel)]="searchCriteria?.Indice.CodeMnemonique" />
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <input matInput placeholder="Gestionnaire" type="text" name="Gestionnaire"
+              [(ngModel)]="searchCriteria?.Indice.Gestionnaire" />
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <input matInput placeholder="Superviseur" type="text" name="Superviseur"
+              [(ngModel)]="searchCriteria?.Indice.Superviseur" />
+          </mat-form-field>
+        </div>
+        <div class="col">
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <button mat-flat-button class="float-right" color="primary" (click)="applySearchCriteria()">
             <mat-icon>search</mat-icon> Search
           </button>
         </div>
