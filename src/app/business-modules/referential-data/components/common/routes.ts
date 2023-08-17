@@ -89,3 +89,4 @@ export const api_nature_indice_prefix="/NatureIndices/";
 export const api_type_indice_prefix="/TypeIndices/";
 export const api_secteur_indice_prefix="/SecteurIndices/";
 export const api_compo_indice_prefix = "/CompoIndices/";
+export const api_segmentation_indice_prefix = "/IndiceSegmentation/"

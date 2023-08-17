@@ -1,7 +1,7 @@
 
 import { IModel } from "src/app/core/models/model";
 import { Currency, Frequency, MarketType, QuotationMode, StockExchange } from "../../common/models/common-models.model";
-import { NatureIndice, SecteurIndice, TypeIndice } from "./common.model";
+import { IndiceSegmentation, NatureIndice, SecteurIndice, TypeIndice } from "./common.model";
 
 
 export class Indice implements IModel {
@@ -35,6 +35,7 @@ export class Indice implements IModel {
   FrequenceRevision:Frequency;
   FrequenceRevisionID:number;
   Superviseur:string;
-
+  IndiceSegmentationID:number;
+  IndiceSegmentation:IndiceSegmentation;
 
 }

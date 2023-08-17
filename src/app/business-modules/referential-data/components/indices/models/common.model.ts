@@ -8,4 +8,7 @@ export class SecteurIndice extends BasicModel{
 export class TypeIndice extends BasicModel {
 }
 
+export class IndiceSegmentation extends BasicModel {
+}
+
 
