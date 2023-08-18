@@ -334,7 +334,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
       return;
     }
     this.updatedFlag = false;
-    const indice = this.getValueFromForm();
+    const indice:IndiceDto = this.getValueFromForm();
+    indice.CompoIndiceNewest=this.getCompoIndiceFromForm(this.data.ID);
     this._indiceService
       .Edit(this.editedIndice.ID, indice)
       .pipe(takeUntil(this._destroyed$))
@@ -344,7 +345,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           this.selectedIsins.Indices.push(indice.Isin);
           this.isinIndiceCourant.push(indice.Isin);
         }
-        const obs: Observable<any>[] = [];
+       /* const obs: Observable<any>[] = [];
         if (this.compoIndiceValidationchangedFlag) {
           this.CompoIndice.value.map((x) => {
             if (x.ID != null) {
@@ -387,7 +388,10 @@ export class EditComponent extends TerminateComponent implements OnInit {
             status: DialogResponseStatus.Success,
           } as DialogResponse);
         }
-
+        */
+        this.dialogRef.close({
+          status: DialogResponseStatus.Success,
+        } as DialogResponse);
       },
         (err) => {
           this.errors = err.message;
@@ -414,12 +418,12 @@ export class EditComponent extends TerminateComponent implements OnInit {
         }
         break;
     }
-    if (this.CompoIndice.value[i].ID != null) {
+    /*if (this.CompoIndice.value[i].ID != null) {
       this._compoIndiceService
         .Delete(this.CompoIndice.value[i].ID)
         .pipe(takeUntil(this._destroyed$))
         .subscribe((res) => { });
-    }
+    }*/
     this.CompoIndice.removeAt(i);
   }
 

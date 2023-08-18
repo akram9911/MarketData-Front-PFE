@@ -112,7 +112,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       QuotationModeID: ["", [ServerValidation]],
       IndiceSousJacentISIN: ["", [ServerValidation]],
       IndiceSousJacentID: ["", [ServerValidation]],
-      IndiceSegmentationID:["", [ServerValidation]]
+      IndiceSegmentationID: ["", [ServerValidation]]
     });
 
     this._addForm = this._fb.group({
@@ -173,7 +173,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
         this.frequency = res;
       });
 
-      this._indiceSegmentationService
+    this._indiceSegmentationService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
@@ -189,9 +189,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
     switch (this.CompoIndice.at(i).value.typeCompoID) {
       case TypeCompoIndice.Action:
         this.CompoIndice.at(i).patchValue({
-          ActionID: isin?.ID?isin?.ID:null,
+          ActionID: isin?.ID ? isin?.ID : null,
           IndiceID: null,
-          ISIN: isin?.Isin?isin?.Isin:null
+          ISIN: isin?.Isin ? isin?.Isin : null
         });
         if (isin?.ID) {
           this.selectedIsins.Equities.push(isin.Isin);
@@ -206,8 +206,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
       case TypeCompoIndice.Indice:
         this.CompoIndice.at(i).patchValue({
           ActionID: null,
-          IndiceID: isin?.ID?isin?.ID:null,
-          ISIN: isin?.Isin?isin?.Isin:null
+          IndiceID: isin?.ID ? isin?.ID : null,
+          ISIN: isin?.Isin ? isin?.Isin : null
         });
         if (isin?.ID) {
           this.selectedIsins.Indices.push(isin.Isin);
@@ -224,18 +224,21 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
   selectIsinIndice(isin: any) {
     this._generalGroup.patchValue({
-      IndiceSousJacentISIN: isin.Isin?isin.Isin:null,
-      IndiceSousJacentID: isin.ID?isin.Isin:null
+      IndiceSousJacentISIN: isin.Isin ? isin.Isin : null,
+      IndiceSousJacentID: isin.ID ? isin.Isin : null
     });
 
   }
   submit() {
     if (this.CompoIndice.value.length == 0) {
       this.errors = { "compIndice": "Liste composants vide" };
-      console.log(this.errors);
       return;
     }
     if (this._addForm.status == "INVALID") {
+      /*if (this._addForm.controls.general.status == "INVALID") {
+       
+        console.log( this._addForm.controls.general);
+      }*/
       this.errors = { "form": "Saisies invalides" };
       return;
     }
@@ -279,7 +282,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
   valider() {
     if (this.CompoIndice.value.length == 0) {
       this.errors = { "compIndice": "Liste composants vide" };
-      console.log(this.errors);
       return;
     }
     if (this._addForm.status == "INVALID") {
