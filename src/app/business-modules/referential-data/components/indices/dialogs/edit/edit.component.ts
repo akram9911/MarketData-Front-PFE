@@ -514,7 +514,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
       Cours: compo.Cours == "" ? null : compo.Cours,
       FacteurFlottant: compo.FacteurFlottant == "" ? null : compo.FacteurFlottant,
       IntegrationDate: compo.DateIntegration == "" ? null : SHORTDATE(compo.DateIntegration),
-      Status: compo.Statut == "" ? null : compo.Statut
+      Status: compo.Statut == "" ? null : compo.Statut,
+      ID:compo.ID==""?null:compo.ID
     });
   }
 
