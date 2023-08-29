@@ -21,6 +21,7 @@ import { CompoIndiceDto } from '../../models/compo-indice-dto.model';
 import { SHORTDATE } from 'src/app/core/common';
 import { CompoIndiceService } from '../../services/compo-indice.service';
 import { CompoIndice } from '../../models/compo-indice.model';
+import { MatSelectChange } from '@angular/material/select';
 
 @Component({
   selector: 'app-edit',
@@ -212,6 +213,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
     );
 
   }
+  onChangeStatus(event:MatSelectChange){
+    //console.log(event.value);
+    //console.log(event.source.ngControl.control.parent);// this._generalGroup.patchValue
+    (event.source.ngControl.control.parent as FormGroup).patchValue({StatutLIB:StatutMap.get(event.value)});
+  }
   getLincketISIN(compo: CompoIndice): string {
     return compo.EquityLinked ? compo.EquityLinked.Isin : compo.IndiceLinked?.Isin;
   }
@@ -323,19 +329,64 @@ export class EditComponent extends TerminateComponent implements OnInit {
     });
 
   }
-  submit() {
-    if (this.CompoIndice.value.length == 0) {
-      this.errors = { "compIndice": "Liste composants vide" };
-      console.log(this.errors);
-      return;
+  validateForm():boolean{
+    if (this._editForm.status == "INVALID" || this.CompoIndice.value.length == 0) {
+      var mapErreur: Map<string, string> = new Map<string, string>();
+      if (this._editForm.controls.general.status == "INVALID") {
+        var formGenenal: FormGroup = this._editForm.controls.general as FormGroup;
+        var controls = formGenenal.controls;
+        if ((controls.ISIN.errors != null && controls.ISIN.errors.required) || (controls.DeviseID.errors != null && controls.DeviseID.errors.required)
+          || (controls.Name.errors != null && controls.Name.errors.required) || (controls.TypeIndiceID.errors != null && controls.TypeIndiceID.errors.required)
+          || (controls.NatureIndiceID.errors != null && controls.NatureIndiceID.errors.required)
+          || (controls.PlaceFinanciereID.errors != null && controls.PlaceFinanciereID.errors.required)
+          || (controls.FacteurPlafonnement.errors != null && controls.FacteurPlafonnement.errors.required)) {
+          mapErreur.set("formGeneralRequired", "General: Veuillez saisir les données obligatoires");
+        } else {
+          mapErreur.set("formGeneralInvalide", "General:Saisies invalides");
+        }
+      }
+      if (this.CompoIndice.value.length == 0) {
+        mapErreur.set("formCompoVide", "Liste composants vide");
+      } else
+        if (this._editForm.controls.compo.status == "INVALID") {
+          var formCompo: FormGroup = this._editForm.controls.compo as FormGroup;
+          var controls = formCompo.controls;
+          for (let i in controls) {
+            var formCompoI: FormGroup = controls[i] as FormGroup;
+            if (formCompoI.status == "INVALID") {
+              var controlsI = formCompoI.controls;
+              if ((controlsI.ISIN.errors != null && controlsI.ISIN.errors.required)
+                || (controlsI.DateIntegration.errors != null && controlsI.DateIntegration.errors.required)
+                || (controlsI.Statut.errors != null && controlsI.Statut.errors.required)) {
+                mapErreur.set("formCompoRequired"+i, "composants (" + i + ") : Veuillez saisir les données obligatoires");
+              } else {
+                mapErreur.set("formCompoInvalide"+i, "composants (" + i + ") :Saisies invalides");
+              }
+            }
+
+          }
+        }
+      if (mapErreur.size > 0) {
+        let jsonObject = {};
+        mapErreur.forEach((value, key) => {
+          jsonObject[key] = value;
+        });
+        this.errors = jsonObject;
+      } else {
+        this.errors = { "form": "Saisies invalides" };
+      }
+      return false;
     }
-    if (this._editForm.status == "INVALID") {
-      this.errors = { "form": "Saisies invalides" };
+    return true;
+  }
+  submit() {
+    this.errors = null;
+    if(!this.validateForm()){
       return;
     }
     this.updatedFlag = false;
     const indice:IndiceDto = this.getValueFromForm();
-    indice.CompoIndiceNewest=this.getCompoIndiceFromForm(this.data.ID);
+    indice.ListComposIndice=this.getCompoIndiceFromForm(this.data.ID);
     this._indiceService
       .Edit(this.editedIndice.ID, indice)
       .pipe(takeUntil(this._destroyed$))

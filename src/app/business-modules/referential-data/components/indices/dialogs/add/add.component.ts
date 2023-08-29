@@ -225,20 +225,13 @@ export class AddComponent extends TerminateComponent implements OnInit {
   selectIsinIndice(isin: any) {
     this._generalGroup.patchValue({
       IndiceSousJacentISIN: isin.Isin ? isin.Isin : null,
-      IndiceSousJacentID: isin.ID ? isin.Isin : null
+      IndiceSousJacentID: isin.ID ? isin.ID : null
     });
 
   }
-  submit() {
-    this.errors = null;
-    if (this.CompoIndice.value.length == 0) {
-      this.errors = { "compIndice": "Liste composants vide" };
-      return;
-      /*this._addForm.controls.general.controls.ISIN.errors.required
-      this._addForm.controls.general.status
-      this._addForm.controls.compo.status*/
-    }
-    if (this._addForm.status == "INVALID") {
+  validateForm():boolean{
+    if (this._addForm.status == "INVALID" || this.CompoIndice.value.length == 0) {
+      var mapErreur: Map<string, string> = new Map<string, string>();
       if (this._addForm.controls.general.status == "INVALID") {
         var formGenenal: FormGroup = this._addForm.controls.general as FormGroup;
         var controls = formGenenal.controls;
@@ -247,27 +240,55 @@ export class AddComponent extends TerminateComponent implements OnInit {
           || (controls.NatureIndiceID.errors != null && controls.NatureIndiceID.errors.required)
           || (controls.PlaceFinanciereID.errors != null && controls.PlaceFinanciereID.errors.required)
           || (controls.FacteurPlafonnement.errors != null && controls.FacteurPlafonnement.errors.required)) {
-          this.errors = { "formGeneralRequired": "General: Veuillez saisir les données obligatoires" };
+          mapErreur.set("formGeneralRequired", "General: Veuillez saisir les données obligatoires");
         } else {
-          this.errors = { "formGeneralInvalide": "General:Saisies invalides" };
+          mapErreur.set("formGeneralInvalide", "General:Saisies invalides");
         }
       }
-      if (this._addForm.controls.compo.status == "INVALID") {
-        var formCompo: FormGroup = this._addForm.controls.compo as FormGroup;
-        var controls = formCompo.controls;
-        for (let i in controls) {
-          console.log(controls[i]); 
-        }
-      }
+      if (this.CompoIndice.value.length == 0) {
+        mapErreur.set("formCompoVide", "Liste composants vide");
+      } else
+        if (this._addForm.controls.compo.status == "INVALID") {
+          var formCompo: FormGroup = this._addForm.controls.compo as FormGroup;
+          var controls = formCompo.controls;
+          for (let i in controls) {
+            var formCompoI: FormGroup = controls[i] as FormGroup;
+            if (formCompoI.status == "INVALID") {
+              var controlsI = formCompoI.controls;
+              if ((controlsI.ISIN.errors != null && controlsI.ISIN.errors.required)
+                || (controlsI.DateIntegration.errors != null && controlsI.DateIntegration.errors.required)
+                || (controlsI.Statut.errors != null && controlsI.Statut.errors.required)) {
+                mapErreur.set("formCompoRequired"+i, "composants (" + i + ") : Veuillez saisir les données obligatoires");
+              } else {
+                mapErreur.set("formCompoInvalide"+i, "composants (" + i + ") :Saisies invalides");
+              }
+            }
 
-      if (this.errors == null) {
+          }
+        }
+      if (mapErreur.size > 0) {
+        let jsonObject = {};
+        mapErreur.forEach((value, key) => {
+          jsonObject[key] = value;
+        });
+        this.errors = jsonObject;
+      } else {
         this.errors = { "form": "Saisies invalides" };
       }
+      return false;
+    }
+    return true;
+  }
+  submit() {
+    this.errors = null;
+    if(!this.validateForm()){
       return;
     }
+    
     this.loading = true;
     const newIndice = this.getValueFromForm();
-    newIndice.CompoIndiceNewest = this.getCompoIndiceFromForm(null);
+    console.log(newIndice);
+    newIndice.ListComposIndice = this.getCompoIndiceFromForm(null);
     this._indiceService
       .Add(newIndice)
       .pipe(takeUntil(this._destroyed$))
@@ -294,16 +315,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   valider() {
-    if (this.CompoIndice.value.length == 0) {
-      this.errors = { "compIndice": "Liste composants vide" };
-      return;
-    }
-    if (this._addForm.status == "INVALID") {
-      this.errors = { "form": "Saisies invalides" };
+    this.errors = null;
+    if(!this.validateForm()){
       return;
     }
     const indice = this.getValueFromForm();
-    indice.CompoIndiceNewest = this.getCompoIndiceFromForm(this.createdIndice.ID);
+    indice.ListComposIndice = this.getCompoIndiceFromForm(this.createdIndice.ID);
     this._indiceService
       .Edit(this.createdIndice.ID, indice)
       .pipe(takeUntil(this._destroyed$))
@@ -472,7 +489,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   flattenErrors(obj) {
-    return Object.keys(obj).map((x) => obj[x]);
+    const err = Object.keys(obj).map((x) => obj[x]);
+    return err;
   }
 
 }

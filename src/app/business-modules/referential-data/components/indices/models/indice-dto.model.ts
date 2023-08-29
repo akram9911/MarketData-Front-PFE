@@ -27,7 +27,7 @@ export class IndiceDto implements IModel {
     IndiceSousJacentID:number=null;
     IndiceSegmentationID:number=null;
     IsValid = false;
-    CompoIndiceNewest:CompoIndiceDto[];
+    ListComposIndice:CompoIndiceDto[];
 
     public constructor(init?: Partial<IndiceDto | Indice>) {
         Object.assign(this, init);

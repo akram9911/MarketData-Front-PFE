@@ -61,7 +61,7 @@ export class IndiceService extends ApiService<Indice> {
   }
 
   public Edit(indiceId: number, model: IndiceDto): Observable<Indice> {
-    return super.put(Routes.api_indice_prefix + indiceId, model);
+    return super.put(Routes.api_indice_prefix+"WithCompo/" + indiceId, model);
   }
 
   public Delete(indiceId: number): Observable<any> {
