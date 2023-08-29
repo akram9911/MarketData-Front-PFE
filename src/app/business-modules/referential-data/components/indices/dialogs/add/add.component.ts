@@ -112,7 +112,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       QuotationModeID: ["", [ServerValidation]],
       IndiceSousJacentISIN: ["", [ServerValidation]],
       IndiceSousJacentID: ["", [ServerValidation]],
-      IndiceSegmentationID:["", [ServerValidation]]
+      IndiceSegmentationID: ["", [ServerValidation]]
     });
 
     this._addForm = this._fb.group({
@@ -173,7 +173,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
         this.frequency = res;
       });
 
-      this._indiceSegmentationService
+    this._indiceSegmentationService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
@@ -189,9 +189,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
     switch (this.CompoIndice.at(i).value.typeCompoID) {
       case TypeCompoIndice.Action:
         this.CompoIndice.at(i).patchValue({
-          ActionID: isin?.ID?isin?.ID:null,
+          ActionID: isin?.ID ? isin?.ID : null,
           IndiceID: null,
-          ISIN: isin?.Isin?isin?.Isin:null
+          ISIN: isin?.Isin ? isin?.Isin : null
         });
         if (isin?.ID) {
           this.selectedIsins.Equities.push(isin.Isin);
@@ -206,8 +206,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
       case TypeCompoIndice.Indice:
         this.CompoIndice.at(i).patchValue({
           ActionID: null,
-          IndiceID: isin?.ID?isin?.ID:null,
-          ISIN: isin?.Isin?isin?.Isin:null
+          IndiceID: isin?.ID ? isin?.ID : null,
+          ISIN: isin?.Isin ? isin?.Isin : null
         });
         if (isin?.ID) {
           this.selectedIsins.Indices.push(isin.Isin);
@@ -224,24 +224,50 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
   selectIsinIndice(isin: any) {
     this._generalGroup.patchValue({
-      IndiceSousJacentISIN: isin.Isin?isin.Isin:null,
-      IndiceSousJacentID: isin.ID?isin.Isin:null
+      IndiceSousJacentISIN: isin.Isin ? isin.Isin : null,
+      IndiceSousJacentID: isin.ID ? isin.Isin : null
     });
 
   }
   submit() {
+    this.errors = null;
     if (this.CompoIndice.value.length == 0) {
       this.errors = { "compIndice": "Liste composants vide" };
-      console.log(this.errors);
       return;
+      /*this._addForm.controls.general.controls.ISIN.errors.required
+      this._addForm.controls.general.status
+      this._addForm.controls.compo.status*/
     }
     if (this._addForm.status == "INVALID") {
-      this.errors = { "form": "Saisies invalides" };
+      if (this._addForm.controls.general.status == "INVALID") {
+        var formGenenal: FormGroup = this._addForm.controls.general as FormGroup;
+        var controls = formGenenal.controls;
+        if ((controls.ISIN.errors != null && controls.ISIN.errors.required) || (controls.DeviseID.errors != null && controls.DeviseID.errors.required)
+          || (controls.Name.errors != null && controls.Name.errors.required) || (controls.TypeIndiceID.errors != null && controls.TypeIndiceID.errors.required)
+          || (controls.NatureIndiceID.errors != null && controls.NatureIndiceID.errors.required)
+          || (controls.PlaceFinanciereID.errors != null && controls.PlaceFinanciereID.errors.required)
+          || (controls.FacteurPlafonnement.errors != null && controls.FacteurPlafonnement.errors.required)) {
+          this.errors = { "formGeneralRequired": "General: Veuillez saisir les données obligatoires" };
+        } else {
+          this.errors = { "formGeneralInvalide": "General:Saisies invalides" };
+        }
+      }
+      if (this._addForm.controls.compo.status == "INVALID") {
+        var formCompo: FormGroup = this._addForm.controls.compo as FormGroup;
+        var controls = formCompo.controls;
+        for (let i in controls) {
+          console.log(controls[i]); 
+        }
+      }
+
+      if (this.errors == null) {
+        this.errors = { "form": "Saisies invalides" };
+      }
       return;
     }
     this.loading = true;
-    this.errors = null;
     const newIndice = this.getValueFromForm();
+    newIndice.CompoIndiceNewest = this.getCompoIndiceFromForm(null);
     this._indiceService
       .Add(newIndice)
       .pipe(takeUntil(this._destroyed$))
@@ -251,22 +277,13 @@ export class AddComponent extends TerminateComponent implements OnInit {
           this.createdFlag = true;
           this.selectedIsins.Indices.push(this.createdIndice.Isin);
           this.isinIndiceCourant.push(this.createdIndice.Isin);
-          const newListCompoIndice = this.getCompoIndiceFromForm(this.createdIndice.ID);
-          this._compoIndiceService.AddItems(newListCompoIndice).pipe(takeUntil(this._destroyed$))
-            .subscribe(
-              (res) => {
-                this.createdFlagCompo = true;
-                this.errors = null;
-                this.loading = false;
-                this.dialogRef.close({
-                  status: DialogResponseStatus.Success,
-                } as DialogResponse);
-              },
-              (err) => {
-                this.errors = err.message;
-                this.loading = false;
-              }
-            );
+          this.createdFlagCompo = true;
+          this.errors = null;
+          this.loading = false;
+          this.dialogRef.close({
+            status: DialogResponseStatus.Success,
+          } as DialogResponse);
+
         },
         (err) => {
           this.errors = err.message;
@@ -279,7 +296,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
   valider() {
     if (this.CompoIndice.value.length == 0) {
       this.errors = { "compIndice": "Liste composants vide" };
-      console.log(this.errors);
       return;
     }
     if (this._addForm.status == "INVALID") {
@@ -287,6 +303,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       return;
     }
     const indice = this.getValueFromForm();
+    indice.CompoIndiceNewest = this.getCompoIndiceFromForm(this.createdIndice.ID);
     this._indiceService
       .Edit(this.createdIndice.ID, indice)
       .pipe(takeUntil(this._destroyed$))
@@ -296,24 +313,14 @@ export class AddComponent extends TerminateComponent implements OnInit {
           this.selectedIsins.Indices.push(indice.Isin);
           this.isinIndiceCourant.push(indice.Isin);
         }
-        const optionsObs: Observable<any>[] = [];
-        if (!this.createdFlagCompo) {
-          const newListCompoIndice = this.getCompoIndiceFromForm(this.createdIndice.ID);
-          this._compoIndiceService.AddItems(newListCompoIndice).pipe(takeUntil(this._destroyed$))
-            .subscribe(
-              (res) => {
-                this.createdFlagCompo = true;
-                this.errors = null;
-                this.loading = false;
-                this.dialogRef.close({
-                  status: DialogResponseStatus.Success,
-                } as DialogResponse);
-              },
-              (err) => {
-                this.errors = err.message;
-                this.loading = false;
-              }
-            );
+        (res) => {
+          this.createdFlagCompo = true;
+          this.errors = null;
+          this.loading = false;
+          this.dialogRef.close({
+            status: DialogResponseStatus.Success,
+          } as DialogResponse);
+
         }
 
       },
@@ -353,7 +360,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       IndiceSegmentationID: addFormRawValue.general.IndiceSegmentationID == "" ? null : addFormRawValue.general.IndiceSegmentationID
     });
   }
-  getCompoIndiceFromForm(indiceId: number): CompoIndiceDto[] {
+  getCompoIndiceFromForm(indiceId?: number): CompoIndiceDto[] {
     return this.CompoIndice.value.map((compo) => {
       return new CompoIndiceDto({
         IndiceID: indiceId,
@@ -364,7 +371,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
         Cours: compo.Cours == "" ? null : compo.Cours,
         FacteurFlottant: compo.FacteurFlottant == "" ? null : compo.FacteurFlottant,
         IntegrationDate: compo.DateIntegration == "" ? null : SHORTDATE(compo.DateIntegration),
-        Status: compo.Statut.ID == "" ? null : compo.Statut.ID
+        Status: compo.Statut.ID == "" ? null : compo.Statut.ID,
+        ID: compo.ID == "" ? null : compo.ID
       });
     });
   }

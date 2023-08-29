@@ -1,5 +1,8 @@
 import { IModel } from "src/app/core/models/model";
 import { Indice } from "./indice.model";
+import { CompoIndice } from "./compo-indice.model";
+import { List } from "lodash";
+import { CompoIndiceDto } from "./compo-indice-dto.model";
 
 export class IndiceDto implements IModel {
     Isin: string= null;
@@ -24,6 +27,7 @@ export class IndiceDto implements IModel {
     IndiceSousJacentID:number=null;
     IndiceSegmentationID:number=null;
     IsValid = false;
+    CompoIndiceNewest:CompoIndiceDto[];
 
     public constructor(init?: Partial<IndiceDto | Indice>) {
         Object.assign(this, init);

@@ -1,6 +1,7 @@
 import { IModel } from "src/app/core/models/model";
 
 export class CompoIndiceDto implements IModel {
+    ID:number=null;
     IndiceID: number = null;
     IndiceLinkedID: number = null;
     EquityLinkedID: number = null;
