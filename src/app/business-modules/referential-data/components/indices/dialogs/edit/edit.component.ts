@@ -21,6 +21,7 @@ import { CompoIndiceDto } from '../../models/compo-indice-dto.model';
 import { SHORTDATE } from 'src/app/core/common';
 import { CompoIndiceService } from '../../services/compo-indice.service';
 import { CompoIndice } from '../../models/compo-indice.model';
+import { MatSelectChange } from '@angular/material/select';
 
 @Component({
   selector: 'app-edit',
@@ -212,6 +213,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
     );
 
   }
+  onChangeStatus(event:MatSelectChange){
+    //console.log(event.value);
+    //console.log(event.source.ngControl.control.parent);// this._generalGroup.patchValue
+    (event.source.ngControl.control.parent as FormGroup).patchValue({StatutLIB:StatutMap.get(event.value)});
+  }
   getLincketISIN(compo: CompoIndice): string {
     return compo.EquityLinked ? compo.EquityLinked.Isin : compo.IndiceLinked?.Isin;
   }
@@ -380,7 +386,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     }
     this.updatedFlag = false;
     const indice:IndiceDto = this.getValueFromForm();
-    indice.CompoIndiceNewest=this.getCompoIndiceFromForm(this.data.ID);
+    indice.ListComposIndice=this.getCompoIndiceFromForm(this.data.ID);
     this._indiceService
       .Edit(this.editedIndice.ID, indice)
       .pipe(takeUntil(this._destroyed$))

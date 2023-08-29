@@ -546,7 +546,7 @@
                                         <div class="row">
                                             <div class="col-6"><mat-form-field appearance="outline"><mat-label>statut
                                                     </mat-label>
-                                                    <mat-select formControlName="Statut">
+                                                    <mat-select formControlName="Statut"   (selectionChange)="onChangeStatus($event)">
                                                       <mat-option
                                                       *ngFor="let e of statutCompo | keyvalue"
                                                       [value]="e.key"       >

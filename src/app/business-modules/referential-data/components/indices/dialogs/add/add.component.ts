@@ -225,7 +225,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   selectIsinIndice(isin: any) {
     this._generalGroup.patchValue({
       IndiceSousJacentISIN: isin.Isin ? isin.Isin : null,
-      IndiceSousJacentID: isin.ID ? isin.Isin : null
+      IndiceSousJacentID: isin.ID ? isin.ID : null
     });
 
   }
@@ -284,9 +284,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
     if(!this.validateForm()){
       return;
     }
+    
     this.loading = true;
     const newIndice = this.getValueFromForm();
-    newIndice.CompoIndiceNewest = this.getCompoIndiceFromForm(null);
+    console.log(newIndice);
+    newIndice.ListComposIndice = this.getCompoIndiceFromForm(null);
     this._indiceService
       .Add(newIndice)
       .pipe(takeUntil(this._destroyed$))
@@ -318,7 +320,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       return;
     }
     const indice = this.getValueFromForm();
-    indice.CompoIndiceNewest = this.getCompoIndiceFromForm(this.createdIndice.ID);
+    indice.ListComposIndice = this.getCompoIndiceFromForm(this.createdIndice.ID);
     this._indiceService
       .Edit(this.createdIndice.ID, indice)
       .pipe(takeUntil(this._destroyed$))
