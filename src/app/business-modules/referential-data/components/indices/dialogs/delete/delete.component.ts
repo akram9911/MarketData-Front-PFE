@@ -36,9 +36,14 @@ export class DeleteComponent extends TerminateComponent implements OnInit {
               } as DialogResponse);
             },
             (err) => {
-              this.errors = err;
+              this.errors = err.message;
             }
           );
+  }
+
+  
+  flattenErrors(obj) {
+    return Object.keys(obj).map((x) => obj[x]);
   }
 
 }
