@@ -157,6 +157,7 @@
 
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>type marché </mat-label>
                                 <mat-select formControlName="TypeMarcheID">
+                                  <mat-option  [value]=""></mat-option>
                                     <mat-option *ngFor="let e of marketTypes" [value]="e.ID">
                                         {{e.Description}}
                                     </mat-option>
@@ -177,6 +178,7 @@
 
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>secteur</mat-label>
                                 <mat-select formControlName="SecteurID">
+                                  <mat-option  [value]=""></mat-option>
                                     <mat-option *ngFor="let e of secteursIndices" [value]="e.ID">
                                         {{e.Description}}
                                     </mat-option> 
@@ -302,6 +304,7 @@
                         <div class="col-6"><mat-form-field appearance="outline"><mat-label>frequence de la Révision de
                                     la composition </mat-label> <mat-select
                                     formControlName="FrequenceRevisionCompositionID">
+                                    <mat-option  [value]=""></mat-option>
                                     <mat-option *ngFor="let e of frequency" [value]="e.ID">
                                         {{e.Description}}
                                     </mat-option>
@@ -337,9 +340,11 @@
                         <div class="col-6">
                             <mat-form-field appearance="outline"><mat-label>QUOTATION MODE</mat-label>
                                 <mat-select formControlName="QuotationModeID">
+                                  <mat-option  [value]=""></mat-option>
                                     <mat-option *ngFor="let e of quotationModes" [value]="e.ID">
                                         {{e.Description}}
-                                    </mat-option>                                </mat-select>
+                                    </mat-option>                                
+                                  </mat-select>
                                     <mat-error
                                     *ngIf="
                                       _generalGroup.controls['QuotationModeID'].hasError(
@@ -356,9 +361,11 @@
                       <div class="col-6">
                         <mat-form-field appearance="outline"><mat-label>Segmentations</mat-label>
                           <mat-select formControlName="IndiceSegmentationID">
+                            <mat-option  [value]=""></mat-option>
                               <mat-option *ngFor="let e of indiceSegmentations" [value]="e.ID">
                                   {{e.Description}}
-                              </mat-option>                                </mat-select>
+                              </mat-option>                                
+                            </mat-select>
                               <mat-error
                               *ngIf="
                                 _generalGroup.controls['IndiceSegmentationID'].hasError(

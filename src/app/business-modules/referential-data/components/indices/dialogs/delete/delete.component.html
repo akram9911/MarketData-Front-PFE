@@ -7,3 +7,8 @@
   <button mat-raised-button color="warn" (click)="delete()">Delete</button>
   <button mat-button (click)="onNoClick()">Cancel</button>
 </div>
+<div class="alert alert-danger" *ngIf="errors != null">
+  <div *ngFor="let err of flattenErrors(errors)" class="text-muted">
+     {{ err }}
+  </div>
+</div>
