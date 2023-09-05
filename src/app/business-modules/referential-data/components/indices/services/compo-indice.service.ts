@@ -49,6 +49,12 @@ export class CompoIndiceService extends ApiService<CompoIndice> {
   public GetById(id: number): Observable<CompoIndice> {
     return super.get(Routes.api_compo_indice_prefix + id + "/2");
   }
+  
+  public GetByIndice(idIndice: number): Observable<CompoIndice[]> {
+    return super.getAnyList<CompoIndice>(
+      Routes.api_compo_indice_prefix +"ByIndice/"+ idIndice 
+    );
+  }
 
   public Add(model: CompoIndiceDto): Observable<CompoIndice> {
     return super.post(Routes.api_compo_indice_prefix, model);

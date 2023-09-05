@@ -48,13 +48,6 @@ export class IndiceService extends ApiService<Indice> {
     return super.get(`${Routes.api_indice_prefix}?isin=${isin}` );
   }
 
-  
- 
-  public getComposIndice(id: number): Observable<CompoIndice[]> {
-    return super.getAnyList<CompoIndice>(
-      Routes.api_indice_prefix + id + "/CompositionIndice"
-    );
-  }
 
   public Add(model: IndiceDto): Observable<Indice> {
     return super.post(Routes.api_indice_prefix+"WithCompo/", model);
