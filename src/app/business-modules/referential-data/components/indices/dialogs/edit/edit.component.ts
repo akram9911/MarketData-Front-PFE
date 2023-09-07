@@ -153,8 +153,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
           IndiceSousJacentID: indice.IndiceSousJacentID,
           IndiceSegmentationID:indice.IndiceSegmentationID
         });
-        this._indiceService
-          .getComposIndice(indice.ID)
+        this._compoIndiceService
+          .GetByIndice(indice.ID)
           .pipe(takeUntil(this._destroyed$))
           .subscribe((res) => {
             res.forEach((x) => {
