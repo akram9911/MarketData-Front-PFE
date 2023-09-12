@@ -14,7 +14,7 @@ import { OpcvmSearchCriteria } from '../models/opcvm-search-criteria.model';
     providedIn: 'root'
   })
 
-  export class OpcvmService extends ApiService<Opcvm> {
+  export class VLOpcvmService extends ApiService<Opcvm> {
     constructor(
         private env: EnvService,
         protected http: HttpClient,

@@ -17,8 +17,9 @@ import { EquityService } from "src/app/business-modules/referential-data/compone
 import { BondService } from "src/app/business-modules/referential-data/components/bonds/services/bond.service";
 import { CorporateActionService } from "src/app/business-modules/referential-data/components/corporate-action/services/corporate-action.service";
 import { IndiceService } from "src/app/business-modules/referential-data/components/indices/services/indice.service";
-import { OpcvmService } from "src/app/business-modules/market-data/components/opcvm/services/opcvm.service";
+import { VLOpcvmService } from "src/app/business-modules/market-data/components/opcvm/services/opcvm.service";
 import { OpcvmSearchCriteria } from "src/app/business-modules/referential-data/components/opcvm/models/opcvm-search-criteria.model";
+import { OpcvmService } from "src/app/business-modules/referential-data/components/opcvm/services/opcvm.service";
 import { Opcvm } from "src/app/business-modules/referential-data/components/opcvm/models/opcvm.model";
 
 @Component({
@@ -37,7 +38,7 @@ export class IsinAutocompleteComponent implements OnInit {
   isins: any[];
 
   @Output() isinSelected = new EventEmitter();
-  @Input() type: "dealHub" | "bond" | "equity"| "opcvm" | "indice" | "corporateAction" = "bond";
+  @Input() type: "dealHub" | "bond" | "equity" | "opcvm" | "indice"| "vlopcvm" | "corporateAction" = "bond" ;
   @Input() appearance: "outline" | "standard" = "standard";
   @Input() multiple: boolean = false;
   @Input() label = "Isins";
@@ -54,6 +55,7 @@ export class IsinAutocompleteComponent implements OnInit {
     private _ostService: CorporateActionService,
     private _dealsHubService: DealService,
     private _indiceService:IndiceService,
+    private _vlopcvmService: VLOpcvmService,
     private _opcvmService: OpcvmService
   ) {}
 
@@ -93,6 +95,8 @@ export class IsinAutocompleteComponent implements OnInit {
         return this._indiceService;
      case "opcvm":
         return this._opcvmService;
+     case "vlopcvm":
+        return this._vlopcvmService;
     }
   }
 

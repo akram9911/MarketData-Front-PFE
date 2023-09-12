@@ -6,7 +6,6 @@ import { ActivatedRoute } from "@angular/router";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import {
-  BondSubClassService,
   CurrenciesService,
 } from "../basic/services/basic.service";
 import { IssuerService } from "../entities/services/entity.service";
@@ -14,11 +13,9 @@ import { OpcvmAuditService } from "./services/audit/opcvm-audit.service";
 import { OpcvmService } from "./services/opcvm.service";
 import * as Titles from "../common/strings";
 import {
-  BondSubClass,
   Currency,
   Issuer,
 } from "../common/models/common-models.model";
-import { BondSearchCriteria } from "../entities/models/bond-search-criteria.model";
 import { PageEvent } from "@angular/material/paginator";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { takeUntil } from "rxjs/operators";
@@ -41,7 +38,6 @@ import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.comp
 })
 export class OpcvmComponent extends PswCRUDComponent {
   issuers: Issuer[] = [];
-  bondSubClasses: BondSubClass[] = [];
   currencies: Currency[] = [];
   searchCriteria: OpcvmSearchCriteria;
   searchForm: FormGroup;
@@ -61,7 +57,6 @@ export class OpcvmComponent extends PswCRUDComponent {
     private snackBarNotification: MatSnackBar,
     private _issuerService: IssuerService,
     private _currencyService: CurrenciesService,
-    private _bscService: BondSubClassService,
     private _sss: SidebarStateService,
     route: ActivatedRoute,
     private fb: FormBuilder
@@ -94,10 +89,6 @@ export class OpcvmComponent extends PswCRUDComponent {
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.currencies = res));
-    this._bscService
-      .getAll()
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.bondSubClasses = res.sort(SORTSTRING)));
   }
 
   /**
@@ -156,10 +147,22 @@ export class OpcvmComponent extends PswCRUDComponent {
   }
 
   selectIsin(e) {
-    this.searchCriteria.Isin = e;
-  }
+    this.searchCriteria.Opcvm.Isin = e;
+  } 
   selectIssuer(e) {
-    this.searchCriteria.IssuerID = e.ID;
+    if (e != null)
+    {
+      this.searchCriteria.Opcvm.IssuerID = e.ID;
+    }
+    else
+    {
+      this.searchCriteria.Opcvm.IssuerID = null;
+    }
+
+  }
+
+  removeIssuer(){
+    this.searchCriteria.Opcvm.IssuerID = null;
   }
 
   /**

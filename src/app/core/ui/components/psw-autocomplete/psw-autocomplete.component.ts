@@ -59,5 +59,7 @@ export class PswAutocompleteComponent implements OnInit {
   };
   resetSelectedItems() {
     this.searchControl.patchValue("");
+    this.selectedItems = [];
+    this.selected.emit(this.multiple ? [] : null);
   }
 }
