@@ -1,0 +1,12 @@
+{ "INDICE_COMPO_2LIEN_TYPE_PRESENT" :"IndexLinkedID and EquityLinkedID cannot be both present for lines",
+"INDICE_COMPO_2LIEN_TYPE_ABSCENT" :"Either IndexLinkedID or EquityLinkedID is required for lines",
+"INDICE_COMPO_ACTION_DOUBLE" :"Composant type action en double pour la ligne",
+"INDICE_COMPO_INDICE_DOUBLE" :"Composant type indice en double pour la ligne", 
+"INDICE_COMPO_SELF" :"Composant type indice est le même que l'indice pour la ligne", 
+"INDICE_ISIN_DOUBLE" :"Un Indice ayant le même ISIN existe déjà", 
+"INDICE_ISIN_INVALIDE" :"Cet Isin est invalid",  
+"INDICE_NOM_DOUBLE" :"Un Indice ayant le même NOM existe déjà", 
+"INDICE_NOM_INVALIDE" :"Le Nom ne peut contenir que les lettres alphanumériques en majuscule et l'underscore et ne peut pas commencer par un nombre", 
+"INDICE_SOUS_JACENT_SELF" :"Impossible to have ID equals sous-jacent ID",
+"INDICE_USED_SOUS_JACENT":"Indice utilisé comme indice sous jacent",
+"INDICE_USED_COMPO":"Indice utilisé comme composant"}
