@@ -1,13 +1,17 @@
+import { Opcvm } from "./opcvm.model";
+
 export class OpcvmSearchCriteria {
-  Isin: string;
-  IssuerID: number;
-  CurrencyID: number;
+  Opcvm: Opcvm;
+
+  constructor() {
+    this.Opcvm = new Opcvm();
+  }
 
   isTouched() {
     if (
-      this.Isin != "" ||
-      this.CurrencyID != null ||
-      this.IssuerID != null
+      this.Opcvm.Isin != "" ||
+      this.Opcvm.CurrencyID != null ||
+      this.Opcvm.IssuerID != null
     ) {
       return true;
     }

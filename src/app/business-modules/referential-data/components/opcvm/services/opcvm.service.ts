@@ -70,6 +70,12 @@ export class OpcvmService extends ApiService<Opcvm> {
     return super.delete(Routes.api_opcvm_prefix + bondId);
   }
 
+  public AutoCompleteISIN(query: string): Observable<string[]> {
+    return super.getAnyList<string>(
+      Routes.api_opcvm_prefix + "AutoComplete?isin=" + query
+    );
+  }
+
   public Download(obj: any, filename: string) {
     return super.download(
       Routes.api_opcvm_prefix + CommonRoutes.api_download_suffix,

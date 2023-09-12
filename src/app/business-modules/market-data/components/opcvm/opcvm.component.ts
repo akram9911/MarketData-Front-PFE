@@ -8,7 +8,7 @@ import { ActivatedRoute } from "@angular/router";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
-import { OpcvmService } from "./services/opcvm.service";
+import { VLOpcvmService } from "./services/opcvm.service";
 import { takeUntil } from "rxjs/operators";
 import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { CONSTS } from "src/environments/environment.consts";
@@ -24,7 +24,7 @@ export class OpcvmComponent extends PswCRUDComponent {
     searchForm: FormGroup;
 
     constructor(
-      private _opcvmService: OpcvmService,
+      private _opcvmService: VLOpcvmService,
         private _sss: SidebarStateService,
         private dialog: MatDialog,
         private snackBarNotification: MatSnackBar,
