@@ -50,7 +50,7 @@
         <div class="col">
           <isin-autocomplete
             (isinSelected)="selectIsin($event)"
-            type="bond"
+            type="opcvm"
             [multiple]="false"
             appearance="outline"
           ></isin-autocomplete>
@@ -59,7 +59,7 @@
           <mat-form-field appearance="outline">
             <mat-select
               placeholder="Currency"
-              [(ngModel)]="searchCriteria.CurrencyID"
+              [(ngModel)]="searchCriteria.Opcvm.CurrencyID"
             >
               <mat-option [value]="null" selected>None</mat-option>
               <mat-option *ngFor="let c of currencies" [value]="c.ID">
