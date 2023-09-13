@@ -147,7 +147,14 @@ export class OpcvmComponent extends PswCRUDComponent {
   }
 
   selectIsin(e) {
-    this.searchCriteria.Opcvm.Isin = e;
+    if (e.length != 0)
+        {
+          this.searchCriteria.Opcvm.Isin = e;
+        }
+        else
+        {
+          this.searchCriteria.Opcvm.Isin = null;
+        }
   } 
   selectIssuer(e) {
     if (e != null)
@@ -159,10 +166,6 @@ export class OpcvmComponent extends PswCRUDComponent {
       this.searchCriteria.Opcvm.IssuerID = null;
     }
 
-  }
-
-  removeIssuer(){
-    this.searchCriteria.Opcvm.IssuerID = null;
   }
 
   /**
