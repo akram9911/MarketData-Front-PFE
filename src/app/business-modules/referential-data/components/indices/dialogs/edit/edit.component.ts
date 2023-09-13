@@ -22,6 +22,7 @@ import { SHORTDATE } from 'src/app/core/common';
 import { CompoIndiceService } from '../../services/compo-indice.service';
 import { CompoIndice } from '../../models/compo-indice.model';
 import { MatSelectChange } from '@angular/material/select';
+import * as errMessage from  'src/assets/messages/referential/IndiceErrMessage.json';
 
 @Component({
   selector: 'app-edit',
@@ -79,7 +80,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _compoIndiceService: CompoIndiceService,
     private _indiceSegmentationService: IndiceSegmentationService,
     private _fb: FormBuilder,
-    private _cdr: ChangeDetectorRef
+    private _cdr: ChangeDetectorRef,
   ) {
     super();
   }
@@ -446,6 +447,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       },
         (err) => {
           this.errors = err.message;
+          this.transformErreursForDisplay()
           indice.IsValid = false;
           this.matchErrorsWithFormControls();
         }
@@ -477,9 +479,29 @@ export class EditComponent extends TerminateComponent implements OnInit {
     }*/
     this.CompoIndice.removeAt(i);
   }
+ transformErreursForDisplay(){
+  Object.keys(this.errors).map((key) => {
+    for(let i in this.errors[key]){
+      var keyErr=this.errors[key][i];
+      if(keyErr.startsWith('{')){
+        var tabErr :string[]=keyErr.split(':');
+        var err:string=tabErr[0].substring(1);
+        var param:string=tabErr[1].substring(0,tabErr[1].length-1);
+        let valErr:string=errMessage[err];
+        if(valErr){
+          this.errors[key][i]=valErr.concat(param);
+        }
+      }else{
+        let valErr=errMessage[keyErr];
+        if(valErr){
+          this.errors[key][i]=valErr;
+        }
+      }
+    }
+  });
+ }
 
-  matchErrorsWithFormControls() {
-
+  matchErrorsWithFormControls() { 
     Object.keys(this.errors).map((key) => {
       if (
         [
@@ -516,7 +538,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
 
   flattenErrors(obj) {
-    return Object.keys(obj).map((x) => obj[x]);
+    let err= Object.keys(obj).map((x) => obj[x]);
+    return err;
   }
 
   onNoClick() {

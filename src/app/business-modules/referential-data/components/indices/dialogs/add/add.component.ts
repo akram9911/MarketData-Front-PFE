@@ -20,6 +20,7 @@ import { IndiceDto } from '../../models/indice-dto.model';
 import { CompoIndiceDto } from '../../models/compo-indice-dto.model';
 import { SHORTDATE } from 'src/app/core/common';
 import { CompoIndiceService } from '../../services/compo-indice.service';
+import * as errMessage from  'src/assets/messages/referential/IndiceErrMessage.json';
 
 @Component({
   selector: 'app-add',
@@ -308,6 +309,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
         },
         (err) => {
           this.errors = err.message;
+          this.transformErreursForDisplay();
           this.loading = false;
           this.matchErrorsWithFormControls();
         }
@@ -343,13 +345,34 @@ export class AddComponent extends TerminateComponent implements OnInit {
       },
         (err) => {
           this.errors = err.message;
+          this.transformErreursForDisplay()
           indice.IsValid = false;
           this.matchErrorsWithFormControls();
         }
       );
-
-
   }
+
+  transformErreursForDisplay(){
+    Object.keys(this.errors).map((key) => {
+      for(let i in this.errors[key]){
+        var keyErr=this.errors[key][i];
+        if(keyErr.startsWith('{')){
+          var tabErr :string[]=keyErr.split(':');
+          var err:string=tabErr[0].substring(1);
+          var param:string=tabErr[1].substring(0,tabErr[1].length-1);
+          let valErr:string=errMessage[err];
+          if(valErr){
+            this.errors[key][i]=valErr.concat(param);
+          }
+        }else{
+          let valErr=errMessage[keyErr];
+          if(valErr){
+            this.errors[key][i]=valErr;
+          }
+        }
+      }
+    });
+   }
   // Form Value Getters
   getValueFromForm(): IndiceDto {
     const addFormRawValue = this._addForm.getRawValue();
