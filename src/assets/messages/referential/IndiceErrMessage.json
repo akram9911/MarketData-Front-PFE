@@ -1,5 +1,5 @@
-{ "INDICE_COMPO_2LIEN_TYPE_PRESENT" :"IndexLinkedID and EquityLinkedID cannot be both present for lines",
-"INDICE_COMPO_2LIEN_TYPE_ABSCENT" :"Either IndexLinkedID or EquityLinkedID is required for lines",
+{ "INDICE_COMPO_ACTION_INDICE_OMNIPRESENT" :"IndexLinkedID and EquityLinkedID cannot be both present for lines",
+"INDICE_COMPO_ACTION_INDICE_ABSCENT" :"Either IndexLinkedID or EquityLinkedID is required for lines",
 "INDICE_COMPO_ACTION_DOUBLE" :"Composant type action en double pour la ligne",
 "INDICE_COMPO_INDICE_DOUBLE" :"Composant type indice en double pour la ligne", 
 "INDICE_COMPO_SELF" :"Composant type indice est le même que l'indice pour la ligne", 
