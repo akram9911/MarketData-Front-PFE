@@ -201,10 +201,24 @@ export class ActionsComponent extends PswCRUDComponent {
 
 
   selectIsin(e) {
-    this.searchCriteria.Equity.Isin = e
+    if (e.length != 0)
+        {
+          this.searchCriteria.Equity.Isin = e;
+        }
+        else
+        {
+          this.searchCriteria.Equity.Isin = null;
+        }
   }
   selectIssuer(e) {
-    this.searchCriteria.Equity.IssuerID = e.ID
+    if (e != null)
+    {
+      this.searchCriteria.Equity.IssuerID = e.ID;
+    }
+    else
+    {
+      this.searchCriteria.Equity.IssuerID = null;
+    }
   }
 
   /**
