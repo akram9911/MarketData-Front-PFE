@@ -117,7 +117,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   jourVLMap = JourVLMap;
   dividendPolicyMap = DividendPolicyMap;
 
-  _addForm: FormGroup;
+  _editForm: FormGroup;
   _generalGroup: FormGroup;
   _emissionGroup: FormGroup;
   _cotationGroup: FormGroup;
@@ -212,7 +212,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       DividendPolicy: [, [ServerValidation]],
     });
 
-    this._addForm = this._fb.group({
+    this._editForm = this._fb.group({
       general: this._generalGroup,
       emission: this._emissionGroup,
       cotation: this._cotationGroup,
@@ -456,7 +456,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
 
   get Links(): FormArray {
-    return this._addForm.controls.links as FormArray;
+    return this._editForm.controls.links as FormArray;
   }
 
   addLink(link?: OpcvmComposition): void {
@@ -583,56 +583,56 @@ export class EditComponent extends TerminateComponent implements OnInit {
 
   getValueFromForm() {
     return new OpcvmDto({
-      Isin: this._addForm.value.general.Isin,
-      Ticker: this._addForm.value.general.Ticker,
-      Name: this._addForm.value.general.Name,
-      AssetClassID: this._addForm.value.general.AssetClassID,
-      OpcvmFundTypeID: this._addForm.value.general.OpcvmFundTypeID,
-      IssuerID: this._addForm.value.general.IssuerID,
-      CurrencyID: this._addForm.value.general.CurrencyID,
-      CentralizingAgentID: this._addForm.value.general.CentralizingAgentID,
-      FormID: this._addForm.value.general.FormID,
-      IsDematerialized: this._addForm.value.general.IsDematerialized,
-      AssetSubClassID: this._addForm.value.general.AssetSubClassID,
-      IssueDate: SHORTDATE(this._addForm.value.emission.IssueDate),
-      IssueAmount: this._addForm.value.emission.IssueAmount,
-      IssuePrice: this._addForm.value.emission.IssuePrice,
+      Isin: this._editForm.value.general.Isin,
+      Ticker: this._editForm.value.general.Ticker,
+      Name: this._editForm.value.general.Name,
+      AssetClassID: this._editForm.value.general.AssetClassID,
+      OpcvmFundTypeID: this._editForm.value.general.OpcvmFundTypeID,
+      IssuerID: this._editForm.value.general.IssuerID,
+      CurrencyID: this._editForm.value.general.CurrencyID,
+      CentralizingAgentID: this._editForm.value.general.CentralizingAgentID,
+      FormID: this._editForm.value.general.FormID,
+      IsDematerialized: this._editForm.value.general.IsDematerialized,
+      AssetSubClassID: this._editForm.value.general.AssetSubClassID,
+      IssueDate: SHORTDATE(this._editForm.value.emission.IssueDate),
+      IssueAmount: this._editForm.value.emission.IssueAmount,
+      IssuePrice: this._editForm.value.emission.IssuePrice,
 
-      InitialNumberOfShares: this._addForm.value.emission.InitialNumberOfShares,
-      IsQuotation: this._addForm.value.cotation.IsQuotation,
-      QuotationModeID: this._addForm.value.cotation.QuotationModeID,
-      QuotationNatureID: this._addForm.value.cotation.QuotationNatureID,
-      QuotationTypeID: this._addForm.value.cotation.QuotationTypeID,
-      MarketID: this._addForm.value.cotation.MarketID,
-      IsDelisted: this._addForm.value.cotation.IsDelisted,
-      DelistingDate: SHORTDATE(this._addForm.value.cotation.DelistingDate),
-      Cusip: this._addForm.value.other.Cusip,
-      Tick: this._addForm.value.other.Tick,
-      LongName: this._addForm.value.other.LongName,
-      SecuritySectorID: this._addForm.value.other.SecuritySectorID,
-      IsSubordonne: this._addForm.value.other.IsSubordonne,
-      TradingSize: this._addForm.value.other.TradingSize,
-      QuantityTypeID: this._addForm.value.other.QuantityTypeID,
+      InitialNumberOfShares: this._editForm.value.emission.InitialNumberOfShares,
+      IsQuotation: this._editForm.value.cotation.IsQuotation,
+      QuotationModeID: this._editForm.value.cotation.QuotationModeID,
+      QuotationNatureID: this._editForm.value.cotation.QuotationNatureID,
+      QuotationTypeID: this._editForm.value.cotation.QuotationTypeID,
+      MarketID: this._editForm.value.cotation.MarketID,
+      IsDelisted: this._editForm.value.cotation.IsDelisted,
+      DelistingDate: SHORTDATE(this._editForm.value.cotation.DelistingDate),
+      Cusip: this._editForm.value.other.Cusip,
+      Tick: this._editForm.value.other.Tick,
+      LongName: this._editForm.value.other.LongName,
+      SecuritySectorID: this._editForm.value.other.SecuritySectorID,
+      IsSubordonne: this._editForm.value.other.IsSubordonne,
+      TradingSize: this._editForm.value.other.TradingSize,
+      QuantityTypeID: this._editForm.value.other.QuantityTypeID,
 
-      CountryID: this._addForm.value.other.CountryID,
-      DividendFrequencyID: this._addForm.value.other.DividendFrequencyID,
-      IsPayDividend: this._addForm.value.other.IsPayDividend,
-      IsIndex: this._addForm.value.other.IsIndex,
-      IsFundsDecimal: this._addForm.value.other.IsFundsDecimal,
-      IsDedicated: this._addForm.value.other.IsDedicated,
-      IsTaxExemption: this._addForm.value.other.IsTaxExemption,
-      SocieteGestionID: this._addForm.value.other.SocieteGestionID,
-      IsManaged: this._addForm.value.other.IsManaged,
-      MarketTypeID: this._addForm.value.other.MarketTypeID,
-      NominalDecimal: this._addForm.value.other.NominalDecimal,
-      ActifNetGlobal: this._addForm.value.other.ActifNetGlobal,
-      ValidationStatusID: this._addForm.value.other.ValidationStatusID,
+      CountryID: this._editForm.value.other.CountryID,
+      DividendFrequencyID: this._editForm.value.other.DividendFrequencyID,
+      IsPayDividend: this._editForm.value.other.IsPayDividend,
+      IsIndex: this._editForm.value.other.IsIndex,
+      IsFundsDecimal: this._editForm.value.other.IsFundsDecimal,
+      IsDedicated: this._editForm.value.other.IsDedicated,
+      IsTaxExemption: this._editForm.value.other.IsTaxExemption,
+      SocieteGestionID: this._editForm.value.other.SocieteGestionID,
+      IsManaged: this._editForm.value.other.IsManaged,
+      MarketTypeID: this._editForm.value.other.MarketTypeID,
+      NominalDecimal: this._editForm.value.other.NominalDecimal,
+      ActifNetGlobal: this._editForm.value.other.ActifNetGlobal,
+      ValidationStatusID: this._editForm.value.other.ValidationStatusID,
 
-      FrequencyVLID: this._addForm.value.other.FrequencyVLID,
-      JourVL: this._addForm.value.other.JourVL,
-      MinFundLimit: this._addForm.value.other.MinFundLimit,
-      MaxFundLimit: this._addForm.value.other.MaxFundLimit,
-      DividendPolicy: this._addForm.value.other.DividendPolicy,
+      FrequencyVLID: this._editForm.value.other.FrequencyVLID,
+      JourVL: this._editForm.value.other.JourVL,
+      MinFundLimit: this._editForm.value.other.MinFundLimit,
+      MaxFundLimit: this._editForm.value.other.MaxFundLimit,
+      DividendPolicy: this._editForm.value.other.DividendPolicy,
     });
   }
 
