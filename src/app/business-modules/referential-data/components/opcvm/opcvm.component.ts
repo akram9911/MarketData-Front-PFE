@@ -30,6 +30,7 @@ import { DetailsComponent } from "./dialogs/details/details.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { CONSTS } from "src/environments/environment.consts";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 
 @Component({
   selector: "app-opcvm",
@@ -274,32 +275,25 @@ export class OpcvmComponent extends PswCRUDComponent {
     );
   }
 
+  transformCriteria() {
+    return {
+      Isin: this.searchCriteria.Opcvm.Isin,
+      CurrencyId : this.searchCriteria.Opcvm.CurrencyID,
+      IssuerId : this.searchCriteria.Opcvm.IssuerID
+    };
+  }
+
   Export() {
-    /* const dialogRef = this.dialog.open(ExportDialogComponent, {
+     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
-        Title: "Export Bonds",
+        Title: "Export Opcvms",
         project: "referential",
         FieldGroups: [
           {
-            Label: "Bonds",
-            GroupName: "BondFieldsNameList",
-            SubGroups: [{ Label: "Bond" }],
-          },
-          {
-            Label: "Bonds European Options",
-            GroupName: "BondEuropeanOptionsFieldsNameList",
-            SubGroups: [{ Label: "BondEuropeanOption" }],
-          },
-          {
-            Label: "Bonds Convertibility Options",
-            GroupName: "BondConvertibilityOptionsFieldsNameList",
-            SubGroups: [{ Label: "BondConvertibilityOption" }],
-          },
-          {
-            Label: "Bonds Cashflows",
-            GroupName: "BondCashFlowFieldsNameList",
-            SubGroups: [{ Label: "BondCashFlow" }],
-          },
+            Label: "Opcvms",
+            GroupName: "OpcvmFieldsNameList",
+            SubGroups: [{ Label: "Opcvm" }],
+          }
         ],
       },
       width: "70%",
@@ -311,7 +305,7 @@ export class OpcvmComponent extends PswCRUDComponent {
       if (result != null) {
         this.downloadLoading = true;
         const model = Object.assign({}, this.transformCriteria(), ...result);
-        this._bondService.Download(model, "Bonds.xlsx").subscribe(
+        this._opcvmService.Download(model, "Opcvms.xlsx").subscribe(
           (response) => {
             this.downloadLoading = false;
           },
@@ -322,6 +316,6 @@ export class OpcvmComponent extends PswCRUDComponent {
           }
         );
       }
-    }); */
+    }); 
   }
 }
