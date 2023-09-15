@@ -10,15 +10,15 @@
   </button>
 </div>
 
-<div class="container-fluid" mat-dialog-content id="add-opcvm-dialog">
+<div class="container-fluid" mat-dialog-content id="edit-opcvm-dialog">
   <form
     class="mat-dialog-content"
     (ngSubmit)="submit()"
-    [formGroup]="_addForm"
-    id="add-opcvm-form"
+    [formGroup]="_editForm"
+    id="edit-opcvm-form"
   >
     <mat-stepper #stepper>
-      <mat-step [stepControl]="_addForm['controls'].general" errorMessage="">
+      <mat-step [stepControl]="_editForm['controls'].general" errorMessage="">
         <div formGroupName="general">
           <ng-template matStepLabel>General</ng-template>
           <div class="row">
@@ -245,7 +245,7 @@
         </div>
       </mat-step>
 
-      <mat-step [stepControl]="_addForm['controls'].emission" errorMessage="">
+      <mat-step [stepControl]="_editForm['controls'].emission" errorMessage="">
         <div formGroupName="emission">
           <ng-template matStepLabel>Issuance</ng-template>
           <div class="row">
@@ -351,7 +351,7 @@
         </div>
       </mat-step>
 
-      <mat-step [stepControl]="_addForm['controls'].cotation" errorMessage="">
+      <mat-step [stepControl]="_editForm['controls'].cotation" errorMessage="">
         <div formGroupName="cotation">
           <ng-template matStepLabel>Quotation</ng-template>
           <div class="row" style="display: flex; align-items: center">
@@ -517,7 +517,7 @@
         </div>
       </mat-step>
 
-      <mat-step [stepControl]="_addForm['controls'].other" errorMessage="">
+      <mat-step [stepControl]="_editForm['controls'].other" errorMessage="">
         <div formGroupName="other">
           <ng-template matStepLabel>Other</ng-template>
           <div class="row">
@@ -1012,7 +1012,7 @@
         </div>
       </mat-step>
 
-      <mat-step [stepControl]="_addForm['controls'].links" errorMessage="">
+      <mat-step [stepControl]="_editForm['controls'].links" errorMessage="">
         <div formGroupName="links">
           <ng-template matStepLabel>Links</ng-template>
 
@@ -1205,7 +1205,7 @@
             [type]="submit"
             [disabled]="loading"
           >
-            <mat-icon>add</mat-icon> Save
+            <mat-icon>edit</mat-icon> Update
           </button>
         </mat-action-row>
       </mat-step>
