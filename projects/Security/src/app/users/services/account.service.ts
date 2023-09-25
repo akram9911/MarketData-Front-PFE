@@ -49,6 +49,12 @@ export class AccountService extends ApiService<any> {
     );
   }
 
+  SendEmailAfterRegister(userId: number,location :string): Observable<any> {
+    return super.post(
+      Routes.api_account_prefix + "SendEmailRegister?userId=" + userId,location
+    );
+  }
+
   ConfirmEmail(userId: number, token: string): Observable<any> {
     return super.post(
       Routes.api_account_prefix + "ConfirmEmail?userId=" + userId,
