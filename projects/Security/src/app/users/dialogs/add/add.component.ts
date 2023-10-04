@@ -309,9 +309,7 @@ export class AddComponent implements OnInit {
       `;
           this._accountService
             .SendEmail(user.Id, subject, body)*/
-            .subscribe((res) => {
-              this.dialogRef.close(1);
-            });
+            .subscribe((res) => { this.dialogRef.close(1); });
        // });
     }
     ,
