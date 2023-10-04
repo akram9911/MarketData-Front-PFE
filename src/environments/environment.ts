@@ -32,7 +32,15 @@ export const environment = {
   WIRIS_PLUGIN_PATH: `${BASE_URL}/PSW/assets/scripts/plugin.min.js`,
 
   manualEndpoints : false,
-  bypassSecurity : false
+  bypassSecurity : false,
+  PRICING_API_NAME : "",
+  QR_API_NAME : "",
+  REFERENTIAL_API_NAME : "",
+  MARKET_API_NAME : "",
+  SECURITY_API_NAME : "",
+  DEALS_API_NAME : "",
+  DEALS_ETL_API_NAME : "",
+  QUANTHUB_API_NAME : ""
 };
 
 /*
