@@ -49,7 +49,7 @@ export class HomeComponent implements OnInit {
         environment.BASE_URL +
         (environment.environmentName == "cdgkProd"
           ? CdgkProdConsts.REFERENTIAL_API_NAME
-          : CONSTS.REFERENTIAL_API_NAME),
+          : environment.REFERENTIAL_API_NAME),
       title: "Referential Data API",
       icon: "fa-lg fa fa-file-invoice-dollar",
       active: false,
@@ -62,7 +62,7 @@ export class HomeComponent implements OnInit {
         environment.BASE_URL +
         (environment.environmentName == "cdgkProd"
           ? CdgkProdConsts.MARKET_API_NAME
-          : CONSTS.MARKET_API_NAME),
+          : environment.MARKET_API_NAME),
       title: "Market Data API",
       icon: "fa-lg fa fa-landmark",
       active: false,
@@ -75,7 +75,7 @@ export class HomeComponent implements OnInit {
         environment.BASE_URL +
         (environment.environmentName == "cdgkProd"
           ? CdgkProdConsts.PRICING_API_NAME
-          : CONSTS.PRICING_API_NAME),
+          : environment.PRICING_API_NAME),
       title: "Pricing Data API",
       icon: "fa-lg fa fa-chart-line",
       active: false,
@@ -88,7 +88,7 @@ export class HomeComponent implements OnInit {
         environment.BASE_URL +
         (environment.environmentName == "cdgkProd"
           ? CdgkProdConsts.DEALS_API_NAME
-          : CONSTS.DEALS_API_NAME),
+          : environment.DEALS_API_NAME),
       title: "Deals Data API",
       icon: "fa-lg fa fa-handshake",
       active: false,
@@ -101,7 +101,7 @@ export class HomeComponent implements OnInit {
         environment.BASE_URL +
         (environment.environmentName == "cdgkProd"
           ? CdgkProdConsts.SECURITY_API_NAME
-          : CONSTS.SECURITY_API_NAME),
+          : environment.SECURITY_API_NAME),
       title: "Security API",
       icon: "fa-lg fa fa-user-shield",
       active: false,
@@ -114,7 +114,7 @@ export class HomeComponent implements OnInit {
         environment.BASE_URL +
         (environment.environmentName == "cdgkProd"
           ? CdgkProdConsts.QR_API_NAME
-          : CONSTS.QR_API_NAME),
+          : environment.QR_API_NAME),
       title: "Support API",
       icon: "fa-lg fa fa-question-circle",
       active: false,
