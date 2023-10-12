@@ -36,8 +36,8 @@ export class AddComponent implements OnInit {
 
   submit() {
     this._accountService.Register(this._addForm.value).subscribe((user) => {
-      this._accountService
-        .GenerateEmailConfirmationToken(user.Id)
+      this._accountService.SendEmailAfterRegister(user.Id,location.origin)
+       /* .GenerateEmailConfirmationToken(user.Id)
         .subscribe((token) => {
           const subject = "Confirmation de compte";
           const body = `<!DOCTYPE html>
@@ -53,7 +53,7 @@ export class AddComponent implements OnInit {
             /* -------------------------------------
               RESPONSIVE AND MOBILE FRIENDLY STYLES
           ------------------------------------- */
-            @media only screen and (max-width: 620px) {
+          /*  @media only screen and (max-width: 620px) {
               table[class="body"] h1 {
                 font-size: 28px !important;
                 margin-bottom: 10px !important;
@@ -93,12 +93,12 @@ export class AddComponent implements OnInit {
                 max-width: 100% !important;
                 width: auto !important;
               }
-            }
+            }*/
 
             /* -------------------------------------
               PRESERVE THESE STYLES IN THE HEAD
           ------------------------------------- */
-            @media all {
+           /* @media all {
               .ExternalClass {
                 width: 100%;
               }
@@ -308,11 +308,9 @@ export class AddComponent implements OnInit {
       </html>
       `;
           this._accountService
-            .SendEmail(user.Id, subject, body)
-            .subscribe((res) => {
-              this.dialogRef.close(1);
-            });
-        });
+            .SendEmail(user.Id, subject, body)*/
+            .subscribe((res) => { this.dialogRef.close(1); });
+       // });
     }
     ,
             (err) => {
