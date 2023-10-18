@@ -438,11 +438,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.assetSubClasses = (res as BondSubClass[]).filter(
-          (x) => x.Category == "OPC"
+          (x) => x.Category == "OPCVM"
         );
         this._otherGroup.patchValue({
           AssetSubClassID: this.assetSubClasses.find(
-            (x) => x.ShortName == OpcvmDtoDefaultValues.get("AssetSubClassID")
+            (x) => x.Description == OpcvmDtoDefaultValues.get("AssetSubClassID")
           )?.ID,
         });
       });
