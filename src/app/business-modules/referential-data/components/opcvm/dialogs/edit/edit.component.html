@@ -215,7 +215,7 @@
                 <mat-label>Asset SubClass</mat-label>
                 <mat-select formControlName="AssetSubClassID">
                   <mat-option *ngFor="let m of assetSubClasses" [value]="m.ID">
-                    {{ m.ShortName }}
+                    {{ m.Description }}
                   </mat-option>
                 </mat-select>
                 <mat-error

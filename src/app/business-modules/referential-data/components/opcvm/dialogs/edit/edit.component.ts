@@ -437,7 +437,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.assetSubClasses = (res as BondSubClass[]).filter(
-          (x) => x.Category == "OPC"
+          (x) => x.Category == "OPCVM"
         );
       });
     this._basicTypeGetterService
