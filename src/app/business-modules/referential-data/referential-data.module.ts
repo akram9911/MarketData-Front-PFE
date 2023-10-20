@@ -1,5 +1,5 @@
 import { BrowserModule } from "@angular/platform-browser";
-import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA, LOCALE_ID } from "@angular/core";
 import { FormsModule } from '@angular/forms';
 import { ReferentialDataRoutingModule } from "./referential-data-routing.module";
 import { CoreModule } from "src/app/core/core.module";
@@ -97,6 +97,9 @@ import { DetailsComponent as IndiceDetailsComponent } from "./components/indices
 import { AddComponent as IndiceAddComponent } from './components/indices/dialogs/add/add.component';
 import { DeleteComponent as IndiceDeleteComponent} from './components/indices/dialogs/delete/delete.component';
 import { EditComponent  as IndiceEditComponent} from './components/indices/dialogs/edit/edit.component';
+import { registerLocaleData } from '@angular/common';
+import * as fr from '@angular/common/locales/fr';
+import { MAT_DATE_LOCALE } from '@angular/material/core';
 
 @NgModule({
   declarations: [
@@ -165,7 +168,7 @@ import { EditComponent  as IndiceEditComponent} from './components/indices/dialo
   imports: [BrowserModule, ReferentialDataRoutingModule,CoreModule, FormsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
-    // {provide: MAT_DATE_LOCALE, useValue: 'fr-FR'},
+    {provide: MAT_DATE_LOCALE, useValue: 'fr-FR'},
     EquityService,
     EquityAuditService,
 
@@ -199,6 +202,11 @@ import { EditComponent  as IndiceEditComponent} from './components/indices/dialo
 
     DataService,
     SeedService,
+    { provide: LOCALE_ID, useValue: 'fr-FR'}
   ],
 })
-export class ReferentialDataModule {}
+export class ReferentialDataModule {
+  constructor() {
+    registerLocaleData(fr.default);
+  }
+}
