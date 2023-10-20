@@ -460,7 +460,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
         this.opcvmFundTypes = res;
       });
     this._basicTypeGetterService
-    .getAll(BasicTypes.QuantityType)
+    .getAll(BasicTypes.QuotationType)
     .pipe(takeUntil(this._destroyed$))
     .subscribe((res)=>{
       this.quotationTypes=res;
