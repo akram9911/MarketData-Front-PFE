@@ -95,7 +95,7 @@ export class Opcvm {
   JourVL: number;
   MinFundLimit: number;
   MaxFundLimit: number;
-  DividendPolicy: DividendPolicy;
+  DividendPolicy: number;
 
   OpcvmCompositions: OpcvmComposition[] = [];
 }

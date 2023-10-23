@@ -17,14 +17,14 @@ export const flattenObject = (obj) => {
 export const SHORTDATE = (value) => {
   return value != null
     ? moment(value).isValid()
-      ? moment(value).format("DD-MM-YYYY")
+      ? moment(value).format("YYYY-MM-D")
       : null
     : null;
 };
 export const LONGDATE = (value) => {
   return value != null
     ? moment(value).isValid()
-      ? moment(value).format("DDMMYYYYT000000")
+      ? moment(value).format("YYYYMMDDT000000")
       : null
     : null;
 };
