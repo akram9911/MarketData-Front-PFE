@@ -1,6 +1,10 @@
 {
   "name": "psw",
+<<<<<<< HEAD
   "version": "5.97.0",
+=======
+  "version": "5.98.0",
+>>>>>>> b0b84a26c1bbbe38bac498637d3199ae9ba28d7e
   "scripts": {
     "ng": "ng",
     "start": "node --max_old_space_size=4192 ./node_modules/@angular/cli/bin/ng serve -o",
