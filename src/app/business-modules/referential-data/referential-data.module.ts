@@ -98,7 +98,8 @@ import { AddComponent as IndiceAddComponent } from './components/indices/dialogs
 import { DeleteComponent as IndiceDeleteComponent} from './components/indices/dialogs/delete/delete.component';
 import { EditComponent  as IndiceEditComponent} from './components/indices/dialogs/edit/edit.component';
 
-import { MAT_DATE_LOCALE } from '@angular/material/core';
+import {MAT_MOMENT_DATE_FORMATS, MomentDateAdapter} from '@angular/material-moment-adapter';
+import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/core';
 
 @NgModule({
   declarations: [
@@ -168,6 +169,8 @@ import { MAT_DATE_LOCALE } from '@angular/material/core';
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
     {provide: MAT_DATE_LOCALE, useValue: 'fr-FR'},
+    {provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE]},
+    {provide: MAT_DATE_FORMATS, useValue: MAT_MOMENT_DATE_FORMATS},
     EquityService,
     EquityAuditService,
 
@@ -204,4 +207,7 @@ import { MAT_DATE_LOCALE } from '@angular/material/core';
   ],
 })
 export class ReferentialDataModule {
+  constructor(private adapter: DateAdapter<any>) {
+    this.adapter.setLocale('fr');
+  }
 }
