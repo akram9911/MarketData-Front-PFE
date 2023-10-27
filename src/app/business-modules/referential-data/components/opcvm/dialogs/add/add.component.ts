@@ -31,6 +31,7 @@ import {
   Indexation,
   OpcvmFundType,
   QuotationType,
+  DividendPolicy
 } from "../../../common/models/common-models.model";
 import {
   FormGroup,
@@ -64,7 +65,6 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
 import { OpcvmCompositionDto, OpcvmDto } from "../../models/opcvm-dto.model";
 import { OpcvmService } from "../../services/opcvm.service";
 import {
-  DividendPolicyMap,
   JourVLMap,
   OpcvmCompositionType,
   OpcvmCompositionTypeMap,
@@ -112,11 +112,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
   assetSubClasses: BondSubClass[] = [];
   opcvmFundTypes: OpcvmFundType[] = [];
   quotationTypes: QuotationType[] = [];
+  dividendPolicies : DividendPolicy[] = [];
 
   opcvmCompositionTypeMap = OpcvmCompositionTypeMap;
   opcvmCompositionType = OpcvmCompositionType;
   jourVLMap = JourVLMap;
-  dividendPolicyMap = DividendPolicyMap;
 
   _addForm: FormGroup;
   _generalGroup: FormGroup;
@@ -221,7 +221,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       ValidationStatusID: [, [Validators.required, ServerValidation]],
       FrequencyVLID: [, [ServerValidation]],
       JourVL: [, [ServerValidation]],
-      DividendPolicy: [, [ServerValidation]],
+      DividendPolicyID: [, [ServerValidation]],
       MinFundLimit: [, [ServerValidation]],
       MaxFundLimit: [, [ServerValidation]],
     });
@@ -464,7 +464,13 @@ export class AddComponent extends TerminateComponent implements OnInit {
     .pipe(takeUntil(this._destroyed$))
     .subscribe((res)=>{
       this.quotationTypes=res;
-    })
+    });
+    this._basicTypeGetterService
+    .getAll(BasicTypes.DividendPolicy)
+    .pipe(takeUntil(this._destroyed$))
+    .subscribe((res)=>{
+      this.dividendPolicies=res;
+    });
   }
 
   get Links(): FormArray {
@@ -620,7 +626,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       JourVL: this._addForm.value.other.JourVL,
       MinFundLimit: this._addForm.value.other.MinFundLimit,
       MaxFundLimit: this._addForm.value.other.MaxFundLimit,
-      DividendPolicy: this._addForm.value.other.DividendPolicy,
+      DividendPolicyID: this._addForm.value.other.DividendPolicyID,
     });
   }
 
@@ -721,7 +727,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "JourVL",
           "MinFundLimit",
           "MaxFundLimit",
-          "DividendPolicy",
+          "DividendPolicyID",
         ].includes(key)
       ) {
         this._otherGroup.controls[key].setErrors({

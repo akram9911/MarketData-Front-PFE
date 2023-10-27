@@ -174,9 +174,9 @@
         <tr>
           <td><b>Country</b></td>
           <td>
-            <basic-model-chip
-              [element]="detailedOpcvm?.Country"
-            ></basic-model-chip>
+              <basic-model-chip
+                [element]="detailedOpcvm?.Country"
+              ></basic-model-chip>
           </td>
         </tr>
         <tr>
@@ -226,8 +226,8 @@
           <td><b>SocieteGestion</b></td>
           <td>
             <basic-model-chip
-              [element]="detailedOpcvm?.SocieteGestion"
-            ></basic-model-chip>
+                [element]="detailedOpcvm?.SocieteGestion"
+              ></basic-model-chip>
           </td>
         </tr>
         <tr>
@@ -283,7 +283,11 @@
         </tr>
         <tr>
           <td><b>DividendPolicy</b></td>
-          <td>{{ detailedOpcvm?.DividendPolicy }}</td>
+          <td>
+            <basic-model-chip
+              [element]="detailedOpcvm?.DividendPolicies"
+            ></basic-model-chip>
+          </td>
         </tr>
       </table>
     </mat-tab>

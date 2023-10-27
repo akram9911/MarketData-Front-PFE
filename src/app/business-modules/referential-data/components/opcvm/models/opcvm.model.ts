@@ -8,6 +8,7 @@ import {
   City,
   Country,
   Currency,
+  DividendPolicy,
   Form,
   Frequency,
   Indexation,
@@ -95,7 +96,8 @@ export class Opcvm {
   JourVL: number;
   MinFundLimit: number;
   MaxFundLimit: number;
-  DividendPolicy: number;
+  DividendPolicyID: number;
+  DividendPolicies : DividendPolicy;
 
   OpcvmCompositions: OpcvmComposition[] = [];
 }
@@ -145,12 +147,6 @@ export class OpcvmComposition {
   FaceValue: number;
 }
 
-export enum DividendPolicy {
-  Capitalisation,
-  Distribution,
-  Choix,
-}
-
 export enum JourVL {
   Monday,
   Tuesday,
@@ -160,12 +156,6 @@ export enum JourVL {
   Saturday,
   Sunday
 }
-
-export const DividendPolicyMap = new Map<number, string>([
-  [DividendPolicy.Capitalisation, "Capitalisation"],
-  [DividendPolicy.Distribution, "Distribution"],
-  [DividendPolicy.Choix, "Choix"],
-]);
 
 export const JourVLMap = new Map<number, string>([
   [JourVL.Monday, "Lundi"],

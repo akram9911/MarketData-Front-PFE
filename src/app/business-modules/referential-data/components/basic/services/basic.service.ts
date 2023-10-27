@@ -683,3 +683,17 @@ export class OpcvmFundTypeService extends BasicService {
     this.class_endpoint = Routes.api_opcvm_fund_type_prefix;
   }
 }
+
+@Injectable({
+  providedIn: "root",
+})
+export class DividendPolicyService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_dividend_policy_prefix;
+  }
+}

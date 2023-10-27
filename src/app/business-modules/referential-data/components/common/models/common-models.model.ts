@@ -276,3 +276,8 @@ export class OpcvmFundType extends BasicModel {}
 export class OpcvmFundTypeAudit extends BasicModelAudit {
   OpcvmFundTypeAuditID: number;
 }
+
+export class DividendPolicy extends BasicModel {}
+export class DividendPolicyAudit extends BasicModelAudit {
+  DividendPolicyAuditID: number;
+}

@@ -42,6 +42,7 @@ import {
   CityService,
   OpcvmFundTypeService,
   BasicService,
+  DividendPolicyService,
 } from "./basic.service";
 import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
@@ -96,7 +97,8 @@ export enum BasicTypes {
   RiskSecteur,
 
   City,
-  OpcvmFundType
+  OpcvmFundType,
+  DividendPolicy
 }
 
 export const BasicTypesMap = new Map<number, string>([
@@ -144,6 +146,7 @@ export const BasicTypesMap = new Map<number, string>([
   [BasicTypes.RiskSecteur, "RiskSecteurs"],
   [BasicTypes.City, "Cities"],
   [BasicTypes.OpcvmFundType, "OPCVM Fund types"],
+  [BasicTypes.DividendPolicy, "Dividend policy"],
 ]);
 
 @Injectable({
@@ -244,6 +247,8 @@ export class BasicServiceFactory {
         return new CityService(this.env, this.http, this.datePipe);
       case BasicTypes.OpcvmFundType:
         return new OpcvmFundTypeService(this.env, this.http, this.datePipe);
+      case BasicTypes.DividendPolicy:
+        return new DividendPolicyService(this.env, this.http, this.datePipe);
       default:
         return null;
     }

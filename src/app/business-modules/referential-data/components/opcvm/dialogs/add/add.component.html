@@ -868,17 +868,17 @@
             <div class="col">
               <mat-form-field color="primary" appearance="outline">
                 <mat-label>Politique de dividende</mat-label>
-                <mat-select formControlName="DividendPolicy">
+                <mat-select formControlName="DividendPolicyID">
                   <mat-option
-                    *ngFor="let j of dividendPolicyMap | keyvalue"
-                    [value]="j.key"
+                  *ngFor="let sc of dividendPolicies"
+                  [value]="sc.ID"
                   >
-                    {{ j.value }}
+                    {{ sc.ShortName }}
                   </mat-option>
                 </mat-select>
                 <mat-error
                   *ngIf="
-                    _otherGroup.controls['DividendPolicy'].hasError(
+                    _otherGroup.controls['DividendPolicyID'].hasError(
                       'ServerValidation'
                     )
                   "

@@ -32,6 +32,7 @@ import {
   City,
   OpcvmFundType,
   QuotationType,
+  DividendPolicy
 } from "../../../common/models/common-models.model";
 import { FormGroup, FormBuilder, Validators, FormArray } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
@@ -59,7 +60,6 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
 import { OpcvmCompositionDto, OpcvmDto } from "../../models/opcvm-dto.model";
 import { OpcvmService } from "../../services/opcvm.service";
 import {
-  DividendPolicyMap,
   JourVLMap,
   Opcvm,
   OpcvmComposition,
@@ -111,11 +111,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
   assetSubClasses: BondSubClass[] = [];
   opcvmFundTypes: OpcvmFundType[] = [];
   quotationTypes: QuotationType[] = [];
+  dividendPolicies : DividendPolicy[] = [];
 
   opcvmCompositionTypeMap = OpcvmCompositionTypeMap;
   opcvmCompositionType = OpcvmCompositionType;
   jourVLMap = JourVLMap;
-  dividendPolicyMap = DividendPolicyMap;
 
   _editForm: FormGroup;
   _generalGroup: FormGroup;
@@ -209,7 +209,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       JourVL: [, [ServerValidation]],
       MinFundLimit: [, [ServerValidation]],
       MaxFundLimit: [, [ServerValidation]],
-      DividendPolicy: [, [ServerValidation]],
+      DividendPolicyID: [, [ServerValidation]],
     });
 
     this._editForm = this._fb.group({
@@ -289,7 +289,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           JourVL: opcvm.JourVL,
           MinFundLimit: opcvm.MinFundLimit,
           MaxFundLimit: opcvm.MaxFundLimit,
-          DividendPolicy: opcvm.DividendPolicy,
+          DividendPolicyID: opcvm.DividendPolicyID,
         });
 
         // get opcvm compositions
@@ -451,6 +451,12 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.opcvmFundTypes = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.DividendPolicy)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.dividendPolicies = res;
       });
     this.patchForm();
   }
@@ -632,7 +638,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       JourVL: this._editForm.value.other.JourVL,
       MinFundLimit: this._editForm.value.other.MinFundLimit,
       MaxFundLimit: this._editForm.value.other.MaxFundLimit,
-      DividendPolicy: this._editForm.value.other.DividendPolicy,
+      DividendPolicyID: this._editForm.value.other.DividendPolicyID,
     });
   }
 
@@ -727,7 +733,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "JourVL",
           "MinFundLimit",
           "MaxFundLimit",
-          "DividendPolicy",
+          "DividendPolicyID",
         ].includes(key)
       ) {
         this._otherGroup.controls[key].setErrors({

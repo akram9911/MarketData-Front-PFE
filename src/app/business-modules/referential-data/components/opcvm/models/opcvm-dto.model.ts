@@ -1,4 +1,4 @@
-import { DividendPolicy, OpcvmCompositionType } from "./opcvm.model";
+import { OpcvmCompositionType } from "./opcvm.model";
 
 export class OpcvmDto {
   Isin: string;
@@ -49,7 +49,7 @@ export class OpcvmDto {
   JourVL: number;
   MinFundLimit: number;
   MaxFundLimit: number;
-  DividendPolicy: DividendPolicy;
+  DividendPolicyID: number;
 
 
   public constructor(init?: Partial<OpcvmDto>) {
