@@ -32,7 +32,8 @@ import {
   City,
   OpcvmFundType,
   QuotationType,
-  DividendPolicy
+  DividendPolicy,
+  JourVL
 } from "../../../common/models/common-models.model";
 import { FormGroup, FormBuilder, Validators, FormArray } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
@@ -60,7 +61,6 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
 import { OpcvmCompositionDto, OpcvmDto } from "../../models/opcvm-dto.model";
 import { OpcvmService } from "../../services/opcvm.service";
 import {
-  JourVLMap,
   Opcvm,
   OpcvmComposition,
   OpcvmCompositionType,
@@ -112,10 +112,10 @@ export class EditComponent extends TerminateComponent implements OnInit {
   opcvmFundTypes: OpcvmFundType[] = [];
   quotationTypes: QuotationType[] = [];
   dividendPolicies : DividendPolicy[] = [];
+  joursVL : JourVL[] = [];
 
   opcvmCompositionTypeMap = OpcvmCompositionTypeMap;
   opcvmCompositionType = OpcvmCompositionType;
-  jourVLMap = JourVLMap;
 
   _editForm: FormGroup;
   _generalGroup: FormGroup;
@@ -206,7 +206,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       ActifNetGlobal: [, [Validators.required, ServerValidation]],
       ValidationStatusID: [, [Validators.required, ServerValidation]],
       FrequencyVLID: [, [ServerValidation]],
-      JourVL: [, [ServerValidation]],
+      JourVLID: [, [ServerValidation]],
       MinFundLimit: [, [ServerValidation]],
       MaxFundLimit: [, [ServerValidation]],
       DividendPolicyID: [, [ServerValidation]],
@@ -286,7 +286,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           ActifNetGlobal: opcvm.ActifNetGlobal,
           ValidationStatusID: opcvm.ValidationStatusID,
           FrequencyVLID: opcvm.FrequencyVLID,
-          JourVL: opcvm.JourVL,
+          JourVLID: opcvm.JourVLID,
           MinFundLimit: opcvm.MinFundLimit,
           MaxFundLimit: opcvm.MaxFundLimit,
           DividendPolicyID: opcvm.DividendPolicyID,
@@ -458,6 +458,12 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.dividendPolicies = res;
       });
+      this._basicTypeGetterService
+      .getAll(BasicTypes.JourVL)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.joursVL = res;
+      });
     this.patchForm();
   }
 
@@ -538,6 +544,13 @@ export class EditComponent extends TerminateComponent implements OnInit {
     return this.Links.at(linkIndex).value.Type == OpcvmCompositionType.Bond
       ? "Bond"
       : "Equity";
+  }
+
+  onFrequencyVLChange()
+  {
+    this._otherGroup.patchValue({
+      JourVLID: null,
+    });
   }
 
   submit() {
@@ -635,7 +648,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       ValidationStatusID: this._editForm.value.other.ValidationStatusID,
 
       FrequencyVLID: this._editForm.value.other.FrequencyVLID,
-      JourVL: this._editForm.value.other.JourVL,
+      JourVLID: this._editForm.value.other.JourVLID,
       MinFundLimit: this._editForm.value.other.MinFundLimit,
       MaxFundLimit: this._editForm.value.other.MaxFundLimit,
       DividendPolicyID: this._editForm.value.other.DividendPolicyID,
@@ -730,7 +743,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "ActifNetGlobal",
           "ValidationStatusID",
           "FrequencyVLID",
-          "JourVL",
+          "JourVLID",
           "MinFundLimit",
           "MaxFundLimit",
           "DividendPolicyID",

@@ -66,6 +66,7 @@ export const api_city_prefix = "/Cities/";
 export const api_opcvm_fund_type_prefix = "/OpcvmFundTypes/";
 export const api_opcvm_composition_prefix = "/OpcvmCompositions/";
 export const api_dividend_policy_prefix = "/DividendPolicies/";
+export const api_jour_VL_prefix = "/JourVLs/";
 
 
 // Actions - Equities

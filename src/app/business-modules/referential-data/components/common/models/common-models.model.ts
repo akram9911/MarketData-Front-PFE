@@ -281,3 +281,8 @@ export class DividendPolicy extends BasicModel {}
 export class DividendPolicyAudit extends BasicModelAudit {
   DividendPolicyAuditID: number;
 }
+
+export class JourVL extends BasicModel {}
+export class JourVLAudit extends BasicModelAudit {
+  JourVLAuditID: number;
+}

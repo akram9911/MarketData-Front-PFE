@@ -787,7 +787,7 @@
             <div class="col">
               <mat-form-field color="primary" appearance="outline">
                 <mat-label>Frequency VL</mat-label>
-                <mat-select formControlName="FrequencyVLID">
+                <mat-select formControlName="FrequencyVLID" (selectionChange)="onFrequencyVLChange()">
                   <mat-option
                     *ngFor="let sc of dividendFrequencies"
                     [value]="sc.ID"
@@ -811,20 +811,20 @@
             <div class="col">
               <mat-form-field color="primary" appearance="outline">
                 <mat-label>Jour VL</mat-label>
-                <mat-select formControlName="JourVL">
+                <mat-select formControlName="JourVLID">
                   <mat-option
-                    *ngFor="let j of jourVLMap | keyvalue"
-                    [value]="j.key"
+                    *ngFor="let sc of joursVL"
+                    [value]="sc.ID"
                   >
-                    {{ j.value }}
+                    {{ sc.ShortName }}
                   </mat-option>
                 </mat-select>
                 <mat-error
                   *ngIf="
-                    _otherGroup.controls['JourVL'].hasError('ServerValidation')
+                    _otherGroup.controls['JourVLID'].hasError('ServerValidation')
                   "
                 >
-                  <div *ngFor="let err of errors.JourVL">- {{ err }}</div>
+                  <div *ngFor="let err of errors.JourVLID">- {{ err }}</div>
                 </mat-error>
               </mat-form-field>
             </div>

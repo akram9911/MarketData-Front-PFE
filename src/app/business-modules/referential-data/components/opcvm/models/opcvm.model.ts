@@ -24,6 +24,7 @@ import {
   SocieteGestion,
   StockExchange,
   ValidationStatus,
+  JourVL
 } from "../../common/models/common-models.model";
 
 export class Opcvm {
@@ -93,7 +94,8 @@ export class Opcvm {
   ValidationStatus: ValidationStatus;
   FrequencyVLID: number;
   FrequencyVL: Frequency;
-  JourVL: number;
+  JourVLID: number;
+  JoursVL : JourVL;
   MinFundLimit: number;
   MaxFundLimit: number;
   DividendPolicyID: number;
@@ -146,23 +148,3 @@ export class OpcvmComposition {
   Weight: number;
   FaceValue: number;
 }
-
-export enum JourVL {
-  Monday,
-  Tuesday,
-  Wednesday,
-  Thursday,
-  Friday,
-  Saturday,
-  Sunday
-}
-
-export const JourVLMap = new Map<number, string>([
-  [JourVL.Monday, "Lundi"],
-  [JourVL.Tuesday, "Mardi"],
-  [JourVL.Wednesday, "Mercredi"],
-  [JourVL.Thursday, "Jeudi"],
-  [JourVL.Friday, "Vendredi"],
-  [JourVL.Saturday, "Samedi"],
-  [JourVL.Sunday, "Dimanche"],
-]);

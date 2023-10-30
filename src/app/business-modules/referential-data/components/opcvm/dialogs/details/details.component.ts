@@ -4,7 +4,6 @@ import { TerminateComponent } from "src/app/core/ui/components/terminate/termina
 import { takeUntil } from "rxjs/operators";
 import { OpcvmService } from "../../services/opcvm.service";
 import {
-  JourVLMap,
   Opcvm,
   OpcvmComposition,
   OpcvmCompositionType,
@@ -22,8 +21,6 @@ export class DetailsComponent extends TerminateComponent implements OnInit {
   detailedOpcvm: Opcvm;
   opcvmLinks: OpcvmComposition[] = [];
   opcvmLinkType = OpcvmCompositionType;
-
-  jourVLMap = JourVLMap
 
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,

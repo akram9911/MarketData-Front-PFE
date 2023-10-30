@@ -46,7 +46,7 @@ export class OpcvmDto {
   ActifNetGlobal: number;
   ValidationStatusID: number;
   FrequencyVLID: number;
-  JourVL: number;
+  JourVLID: number;
   MinFundLimit: number;
   MaxFundLimit: number;
   DividendPolicyID: number;
