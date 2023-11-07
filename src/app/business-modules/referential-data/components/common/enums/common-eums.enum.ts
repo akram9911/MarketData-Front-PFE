@@ -30,6 +30,15 @@ export const IrregularCouponMap = new Map<number, string>([
   [IrregularCoupon.Short, "Short"],
 ]);
 
+export enum CouponResetDaysEnum {
+  Days0= 0, 
+  Days5= 5 
+}
+export const CouponResetDaysEnumMap = new Map<number, string>([
+  [CouponResetDaysEnum.Days0, "0 Days"],
+  [CouponResetDaysEnum.Days5, "5 Days"],
+]);
+
 export enum OptionTypes {
   Put = 1,
   Call,

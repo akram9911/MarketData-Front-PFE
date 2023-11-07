@@ -127,6 +127,10 @@ export class BondDto implements IModel {
   PrivatePlacement: boolean;
   ExDividendBusB: boolean;
 
+  CouponResetBusLagB: boolean;
+  CouponResetInArrearB : boolean;
+  CouponResetDays: number=null;//enum
+
   public constructor(init?: Partial<BondDto | Bond>) {
     Object.assign(this, init);
   }
@@ -184,4 +188,6 @@ export const BondDtoDefaultValues = new Map<string, any>([
   ["PaymentLag", 0],
   ["TypeOfPaymentLagDaysID", ""],
   ["ValidationStatusID", "NEW"],
+  ["CouponResetBusLagB", true],
+  ["CouponResetInArrearB",true]
 ]);
