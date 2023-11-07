@@ -43,6 +43,85 @@
         </mat-select>
       </mat-form-field>
     </div>
+    <div class="form" [hidden]="data.type !== basicTypes.Indexations">
+      <mat-form-field color="primary" appearance="outline">
+        <input
+          matInput
+          placeholder="Isin"
+          [(ngModel)]="_basicElement.Isin"
+          name="Isin"
+          required
+        />
+      </mat-form-field>
+    </div>
+    <div class="form" [hidden]="data.type !== basicTypes.Indexations">
+      <mat-form-field appearance="outline">
+        <mat-label> Currency</mat-label>
+        <mat-select [(ngModel)]="_basicElement.CurrencyID" name="CurrencyID" required>
+          <mat-option *ngFor="let c of currencies" [value]="c.ID">
+            {{ c.ShortName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="form" [hidden]="data.type !== basicTypes.Indexations">
+      <mat-form-field appearance="outline">
+        <mat-label> Day Count</mat-label>
+        <mat-select [(ngModel)]="_basicElement.DayCountID" name="DayCountID" required>
+          <mat-option *ngFor="let c of dayCounts" [value]="c.ID">
+            {{ c.ShortName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="form" [hidden]="data.type !== basicTypes.Indexations">
+      <mat-form-field appearance="outline">
+        <mat-label> Market</mat-label>
+        <mat-select [(ngModel)]="_basicElement.StockExchangeID" name="StockExchangeID" required>
+          <mat-option *ngFor="let c of stockExchanges" [value]="c.ID">
+            {{ c.ShortName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="form" [hidden]="data.type !== basicTypes.Indexations">
+      <mat-form-field appearance="outline">
+        <mat-label> Publish Frequency</mat-label>
+        <mat-select [(ngModel)]="_basicElement.PublishFrequencyID" name="PublishFrequencyID" required>
+          <mat-option *ngFor="let c of publishFrequencies" [value]="c.ID">
+            {{ c.ShortName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="form" [hidden]="data.type !== basicTypes.Indexations">
+      <mat-form-field appearance="outline">
+        <mat-label> Calendar</mat-label>
+        <mat-select [(ngModel)]="_basicElement.CalendarID" name="CalendarID" required>
+          <mat-option *ngFor="let c of calendars" [value]="c.ID">
+            {{ c.ShortName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="form" [hidden]="data.type !== basicTypes.Indexations">
+      <mat-form-field appearance="outline">
+        <mat-label> Coupon Frequency</mat-label>
+        <mat-select [(ngModel)]="_basicElement.CouponFrequencyID" name="CouponFrequencyID" required>
+          <mat-option *ngFor="let c of couponFrequencies" [value]="c.ID">
+            {{ c.ShortName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="form" [hidden]="data.type !== basicTypes.Indexations">
+      <mat-form-field appearance="outline">
+        <mat-label>Tenors</mat-label>
+        <mat-select [formControl]="_tenorsSelected" multiple >
+          <mat-option *ngFor="let t of tenors" [value] = "t" #option>{{t.Name}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
 
     <hr />
 

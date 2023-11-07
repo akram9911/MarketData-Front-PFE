@@ -1,9 +1,5 @@
-<<<<<<< HEAD
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-=======
-import { async, ComponentFixture, TestBed } from "@angular/core/testing";
->>>>>>> dev.doulfakar
 
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { DeleteComponent } from "./delete.component";
 
 describe("DeleteComponent", () => {

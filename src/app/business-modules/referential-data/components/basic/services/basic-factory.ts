@@ -189,8 +189,6 @@ export class BasicServiceFactory {
         return new SectorsService(this.env, this.http, this.datePipe);
       case BasicTypes.Seniorities:
         return new SenioritiesService(this.env, this.http, this.datePipe);
-      case BasicTypes.Indexations:
-        return new IndexationsService(this.env, this.http, this.datePipe);
       case BasicTypes.Modes:
         return new ModesService(this.env, this.http, this.datePipe);
       case BasicTypes.AmortizationModes:

@@ -196,6 +196,19 @@ export class SidebarComponent implements OnInit {
       icon: "view_module",
       children: [
         {
+          name: "Tenor",
+          route: "referential/tenor",
+          icon: "visibility",
+          children: [],
+          active: false,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: null,
+          tag: "new",
+          tagLevel: "success",
+        },
+        {
           name: "Asset Classes",
           route: "referential/basic/" + BasicTypes.AssetClasses,
           icon: "keyboard_arrow_right",
