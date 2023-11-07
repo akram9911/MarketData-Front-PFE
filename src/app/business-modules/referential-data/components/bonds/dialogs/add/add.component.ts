@@ -685,7 +685,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     this._basicTypeGetterService
       .getAll(BasicTypes.Indexations)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.indexations = res));
+      .subscribe((res) => (this.indexations = res as Indexation[]));
     this._basicTypeGetterService
       .getAll(BasicTypes.Modes)
       .pipe(takeUntil(this._destroyed$))

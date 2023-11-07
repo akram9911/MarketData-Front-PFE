@@ -8,7 +8,7 @@ import { Observable } from "rxjs";
 import * as Routes from "../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { EnvService } from "src/app/core/services/settings/env.service";
-import { BondSubClass } from "../../common/models/common-models.model";
+import { BondSubClass, Indexation } from "../../common/models/common-models.model";
 
 @Injectable({
   providedIn: "root",
@@ -307,14 +307,66 @@ export class SenioritiesService extends BasicService {
 @Injectable({
   providedIn: "root",
 })
-export class IndexationsService extends BasicService {
+export class IndexationsService extends ApiService<Indexation> {
+  class_endpoint = "";
+
   constructor(
     protected env: EnvService,
     protected http: HttpClient,
     protected datePipe: DatePipe
   ) {
-    super(env, http, datePipe);
-    this.class_endpoint = Routes.api_indexations_prefix;
+    super(http, datePipe, env);
+    super.loadApiUrlDynamically("referential");
+  }
+
+  public GetPagedList(
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<Indexation[]>> {
+    return super.getPagedList(
+      Routes.api_indexations_prefix + "?pageNo=" + pageNo + "&pageSize=" + pageSize
+    );
+  }
+
+  public Count(): Observable<number> {
+    return super.count(Routes.api_indexations_prefix + CommonRoutes.api_count_suffix);
+  }
+
+  public getAll(): Observable<Indexation[]> {
+    return super.getCommon(
+      Routes.api_indexations_prefix,
+      null,
+      new HttpContext().set(CACHED_ROUTE, true)
+    );
+  }
+
+  public GetById(id: number): Observable<Indexation> {
+    return super.get(Routes.api_indexations_prefix + id + "/2");
+  }
+  public GetByShortName(shortName: string): Observable<Indexation> {
+    return super.get(Routes.api_indexations_prefix + `?shortName=${shortName}`);
+  }
+
+  public Add(model: Indexation): Observable<Indexation> {
+    return this.post(Routes.api_indexations_prefix, model);
+  }
+
+  public Update(id: number, model: Indexation): Observable<any> {
+    return this.put(Routes.api_indexations_prefix + id, {
+      ShortName: model.ShortName,
+      Description: model.Description,
+      Isin: model.Isin,
+      CurrencyID : model.CurrencyID,
+      DayCountID : model.DayCountID,
+      StockExchangeID : model.StockExchangeID,
+      PublishFrequencyID : model.PublishFrequencyID,
+      CalendarID : model.CalendarID,
+      CouponFrequencyID : model.CouponFrequencyID
+    });
+  }
+
+  public Delete(id: number): Observable<any> {
+    return this.delete(Routes.api_indexations_prefix + id);
   }
 }
 @Injectable({

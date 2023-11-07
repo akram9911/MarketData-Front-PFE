@@ -63,15 +63,6 @@
         <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
       </div>
 
-      <ng-container matColumnDef="ID">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          ID
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element.ID }}
-        </mat-cell>
-      </ng-container>
-
       <ng-container matColumnDef="ShortName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Name
@@ -95,6 +86,14 @@
           <mat-chip-list>
             <mat-chip>{{ element?.Category }}</mat-chip>
           </mat-chip-list>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="Isin">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Isin
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element?.Isin }}
         </mat-cell>
       </ng-container>
 

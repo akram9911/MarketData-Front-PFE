@@ -97,7 +97,11 @@ import { DetailsComponent as IndiceDetailsComponent } from "./components/indices
 import { AddComponent as IndiceAddComponent } from './components/indices/dialogs/add/add.component';
 import { DeleteComponent as IndiceDeleteComponent} from './components/indices/dialogs/delete/delete.component';
 import { EditComponent  as IndiceEditComponent} from './components/indices/dialogs/edit/edit.component';
-
+import { TenorComponent } from "./components/Tenors/tenor.component";
+import { AddComponent as TenorAddComponent } from "./components/Tenors/dialogs/add/add.component";
+import { EditComponent as TenorEditComponent } from "./components/Tenors/dialogs/edit/edit.component";
+import { DeleteComponent as TenorDeleteComponent } from "./components/Tenors/dialogs/delete/delete.component";
+import { DetailsComponent as TenorDetailsComponent } from "./components/Tenors/dialogs/details/details.component";
 import {MAT_MOMENT_DATE_FORMATS, MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/core';
 
@@ -163,7 +167,8 @@ import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/
     OpcvmComponent,
     OpcvmAddComponent,OpcvmEditComponent, OpcvmDetailsComponent,OpcvmdDeleteComponent,
     IndicesComponent,
-    IndiceAddComponent,IndiceDetailsComponent, IndiceDeleteComponent, IndiceEditComponent
+    IndiceAddComponent,IndiceDetailsComponent, IndiceDeleteComponent, IndiceEditComponent,
+    TenorComponent, TenorAddComponent, TenorEditComponent, TenorDeleteComponent, TenorDetailsComponent
   ],
   imports: [BrowserModule, ReferentialDataRoutingModule,CoreModule, FormsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
