@@ -98,7 +98,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { BasicTypeGetterService } from "../../../basic/services/basic-type-getter.service";
 import { BasicTypes } from "../../../basic/services/basic-factory";
 import { Tables, TablesMap } from "../../../common/enums/tables.enum";
-import { BondSubClassService } from "../../../basic/services/basic.service";
+import { BondSubClassService, IndexationsService } from "../../../basic/services/basic.service";
 
 @Component({
   selector: "app-add",
@@ -213,6 +213,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     private _defaultvalueService: DefaultValuesService,
     private _basicTypeGetterService: BasicTypeGetterService,
     private _bondSubClassService: BondSubClassService,
+    private _indexationsService : IndexationsService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -682,8 +683,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .getAll(BasicTypes.Settlements)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.settelements = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.Indexations)
+    this._indexationsService
+      .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.indexations = res as Indexation[]));
     this._basicTypeGetterService
