@@ -50,7 +50,7 @@ import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
-import { BondSubClassService } from "../../../basic/services/basic.service";
+import { BondSubClassService, IndexationsService } from "../../../basic/services/basic.service";
 
 @Component({
   selector: "app-edit",
@@ -105,6 +105,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _centralizingAgentService: CentralizingAgentService,
     private _basicTypeGetterService: BasicTypeGetterService,
     private _bondSubClassService : BondSubClassService,
+    private _indexationsService : IndexationsService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -428,8 +429,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.assetSubClasses = (res as BondSubClass[]).filter(x => x.Category == 'Equity');
       });
-    this._basicTypeGetterService
-      .getAll(BasicTypes.Indexations)
+    this._indexationsService
+      .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.indexations = res as Indexation[];
