@@ -294,8 +294,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
       AmortizationFrequencyID: ["", [Validators.required, ServerValidation]],
       FirstRedemptionDate: ["", [Validators.required, ServerValidation]],
       ResetBusLagB: [BondDtoDefaultValues.get("CouponResetBusLagB"), [ServerValidation]],
-      ResetInArrearB: [BondDtoDefaultValues.get("CouponResetInArrearB"), [ServerValidation]],
-      ResetDays: [null, [ServerValidation]],
+      ResetInArrearB: [BondDtoDefaultValues.get("CouponResetInArrearB"),  [ServerValidation]],
+      ResetDays: [{value: null, disabled: true}, [ServerValidation]],
     });
     this._conventionsGroup = this._fb.group({
       CalendarID: ["", [ServerValidation]],
@@ -1036,6 +1036,25 @@ export class AddComponent extends TerminateComponent implements OnInit {
  
 }
 
+IsFloatingOnChangeValue() {
+  if (this._couponGroup.controls["IsFloating"].value) {
+    this.isFloatingIsChecked=true;
+  }else{
+    this.isFloatingIsChecked=false;
+  }
+  if (this.isFloatingIsChecked) {
+    if (!this._couponGroup.controls["ResetDays"].value) {
+      this.updateCouponResetDaysValue();
+    }
+    if (this._couponGroup.controls["ResetBusLagB"].value==null) {
+      this._couponGroup.get("ResetBusLagB").patchValue(BondDtoDefaultValues.get("CouponResetBusLagB"));
+    }
+    if (this._couponGroup.controls["ResetInArrearB"].value==null) {
+      this._couponGroup.get("ResetInArrearB").patchValue(BondDtoDefaultValues.get("CouponResetInArrearB"));
+    }
+  }
+}
+
   // flags to detect changes in dynamics form arrays
   bondOptionsValidationchangedFlag = false;
   bondConvertibilityOptionsValidationchangedFlag = false;
@@ -1407,6 +1426,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "AmortizationModeID",
           "AmortizationFrequencyID",
           "FirstRedemptionDate",
+          "ResetBusLagB",
+          "ResetInArrearB",
+          "ResetDays"
         ].includes(key)
       ) {
         this._couponGroup.controls[key].setErrors({
