@@ -226,6 +226,22 @@ export class ApiService<T extends IModel> {
       .pipe(catchError(this.formatErrors));
   }
 
+  protected putAny<ST>(
+    path: string,
+    body: Object = {},
+    params = {}
+  ): Observable<ST[]> {
+    const headers = new HttpHeaders()
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
+    return this.http
+      .put<ST[]>(`${this.api_url}${path}`, JSON.stringify(body), {
+        headers,
+        params,
+      })
+      .pipe(catchError(this.formatErrors));
+  }
+
   protected uploadFiles(
     path: string,
     body: Object = {},

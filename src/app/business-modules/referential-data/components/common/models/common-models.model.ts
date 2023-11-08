@@ -1,5 +1,4 @@
 import { BasicModel, BasicModelAudit } from "./basic-model.model";
-
 /**
  * Entities (Agents & Tiers)
  */
@@ -143,9 +142,30 @@ export class SettlementAudit extends BasicModelAudit {
   SettlementAuditID: number;
 }
 // Indexation
-export class Indexation extends BasicModel {}
+export class Indexation extends BasicModel {
+  Isin: string;
+  CurrencyID: number;
+  Currency : Currency;
+  DayCountID: number;
+  DayCount : DayCount;
+  StockExchangeID: number;
+  StockExchange : StockExchange;
+  PublishFrequencyID: number;
+  PublishFrequency : Frequency;
+  CalendarID: number;
+  Calendar : Calendar;
+  CouponFrequencyID: number;
+  CouponFrequency : Frequency;
+}
 export class IndexationAudit extends BasicModelAudit {
   IndexationAuditID: number;
+  Isin: string;
+  CurrencyID: number;
+  DayCountID: number;
+  StockExchangeID: number;
+  PublishFrequencyID: number;
+  CalendarID: number;
+  CouponFrequencyID: number;
 }
 // Mode
 export class Mode extends BasicModel {}

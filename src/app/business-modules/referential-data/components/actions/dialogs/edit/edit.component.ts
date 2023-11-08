@@ -432,7 +432,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .getAll(BasicTypes.Indexations)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
-        this.indexations = res;
+        this.indexations = res as Indexation[];
       });
   }
 

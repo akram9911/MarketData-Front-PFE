@@ -23,6 +23,7 @@ import { CONSTS } from "src/environments/environment.consts";
 import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
 import { OpcvmComponent } from "./components/opcvm/opcvm.component";
 import { IndicesComponent } from "./components/indices/indices.component";
+import { TenorComponent } from "./components/Tenors/tenor.component";
 
 
 const routes: Routes = [
@@ -64,6 +65,10 @@ const routes: Routes = [
           {
             path: "ost",
             component: CorporateActionComponent,
+          },
+          {
+            path: "tenor",
+            component: TenorComponent,
           },
           {
             path: "tiers",

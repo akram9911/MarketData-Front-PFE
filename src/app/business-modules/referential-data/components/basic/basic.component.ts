@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { BasicService, BondSubClassService } from "./services/basic.service";
+import { BasicService, BondSubClassService, IndexationsService } from "./services/basic.service";
 import {
   BasicServiceFactory,
   BasicTypes,
@@ -15,6 +15,7 @@ import { DetailsComponent } from "./dialogs/details/details.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
+import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import { takeUntil } from "rxjs/operators";
@@ -27,11 +28,15 @@ import {
 } from "src/app/core/ui/helpers/notification-messages";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
-import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { BasicAuditServiceFactory } from "./services/audit/basic_audit-factory";
 import { AuditLabelService } from "src/app/core/resolvers/audit-resolver.resolver";
 import { environment } from "src/environments/environment";
 import { CONSTS } from "src/environments/environment.consts";
+
+import { Tenor } from "../Tenors/models/tenor.model";
+import { TenorService } from "../Tenors/services/tenor.service";
+import { IndexationTenorService } from "../IndexationTenor/services/indexationTenor.service";
+import { IndexationTenor } from "../IndexationTenor/models/indexationTenor.model";
 
 @Component({
   selector: "app-basic",
@@ -43,6 +48,7 @@ export class BasicComponent extends PswCRUDComponent {
   _basicAuditService;
   _basicType: BasicTypes;
   _basicTypesNames = BasicTypesMap;
+  tenors : Tenor[] = [];
 
   constructor(
     private _serviceFactory: BasicServiceFactory,
@@ -54,7 +60,10 @@ export class BasicComponent extends PswCRUDComponent {
     private snackbarService: MatSnackBar,
     private _excelService: ExcelService,
     private auditLabelService: AuditLabelService,
-    private _bondSubClassService : BondSubClassService
+    private _bondSubClassService : BondSubClassService,
+    private _indexationsService : IndexationsService,
+    private _tenorService: TenorService,
+    private _indexationTenorService : IndexationTenorService
   ) {
     super(dialog, _sss, _title, snackbarService, route);
     this.title = "Common";
@@ -76,16 +85,23 @@ export class BasicComponent extends PswCRUDComponent {
       this._basicType = +params.get("type");
       if( this._basicType === BasicTypes.BondSubClass){
         this.displayedColumns = this.columns = [
-          "ID",
           "ShortName",
           "Description",
           "Category",
           "Operations",
         ];
 
-      }else{
+      }else if ( this._basicType === BasicTypes.Indexations){
         this.displayedColumns = this.columns = [
-          "ID",
+          "ShortName",
+          "Description",
+          "Isin",
+          "Operations",
+        ];
+
+      }
+      else{
+        this.displayedColumns = this.columns = [
           "ShortName",
           "Description",
           "Operations",
@@ -95,13 +111,12 @@ export class BasicComponent extends PswCRUDComponent {
       this.title = this._basicTypesNames.get(this._basicType);
       this._basicService = this._serviceFactory.Get(this._basicType);
       this._basicAuditService = this._serviceAuditFactory.Get(this._basicType);
-      if (this._basicService || this._basicType === BasicTypes.BondSubClass) {
+      if (this._basicService || this._basicType === BasicTypes.BondSubClass ||this._basicType === BasicTypes.Indexations ) {
         this.getPagedList(null);
       }
 
     });
   }
-
   getPagedList(event?: PageEvent) {
     super.getPagedList(event);
     this.isLoadingResults = true;
@@ -126,7 +141,27 @@ export class BasicComponent extends PswCRUDComponent {
           this.isLoadingResults = false;
         }
       );
-    }else{
+    }else if(this._basicType == BasicTypes.Indexations)
+    {
+        this._indexationsService
+      .GetPagedList(this.pageIndex(), this.pageSize)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.isEmptyResults = false;
+          this.listData = new MatTableDataSource<BasicModel>(res.body);
+          this.listData.sort = this.sort;
+          this.isLoadingResults = false;
+          this.updateLength(res.headers, this._basicService);
+        },
+        (err) => {
+          this.listData.data = [];
+          this.isEmptyResults = true;
+          this.isLoadingResults = false;
+        }
+      );
+    }
+    else{
       this._basicService
       .GetPagedList(this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
@@ -165,15 +200,53 @@ export class BasicComponent extends PswCRUDComponent {
   }
 
   Details(element: any) {
-    super.Dialog(
-      {
-        element,
-        title: this.title,
-        type: this._basicType,
-      },
-      DetailsComponent,
-      (result) => { }
-    );
+    if (this._basicType == BasicTypes.Indexations)
+    {
+      let tenorSelection : Tenor[] = [];
+      this._tenorService.GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        tenorSelection = res;
+      });
+      this._indexationTenorService
+      .GetItems(element.ID)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        let item : number[] = [];
+        res.map(({TenorID}) => item.push(TenorID));
+        tenorSelection.map((tenor) => {
+          if(item.includes(tenor.ID))
+          {
+            this.tenors.push(tenor);
+          }
+        });
+
+        super.Dialog(
+          {
+            element,
+            title: this.title,
+            type: this._basicType,
+            tenors : this.tenors
+          },
+          DetailsComponent,
+          (result) => { }
+        );
+      });
+
+     
+    }
+    else
+    {
+      super.Dialog(
+        {
+          element,
+          title: this.title,
+          type: this._basicType,
+        },
+        DetailsComponent,
+        (result) => { }
+      );
+    }
   }
 
   Audit(element: any) {
@@ -228,22 +301,23 @@ export class BasicComponent extends PswCRUDComponent {
    * @param element
    */
   Delete(element: any) {
-    super.Dialog(
-      {
-        id: element.ID,
-        service: this._basicService,
-      },
-      DeleteComponent,
-      (result) => {
-        if (result  ) {
-          switch (result.status){
-            case DialogResponseStatus.Success:
-            this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
-            this.getPagedList(null);
+      super.Dialog(
+        {
+          id: element.ID,
+          service : this._basicService,
+          type: this._basicType,
+        },
+        DeleteComponent,
+        (result) => {
+          if (result  ) {
+            switch (result.status){
+              case DialogResponseStatus.Success:
+              this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+              this.getPagedList(null);
+            }
           }
         }
-      }
-    );
+      );
   }
 
   Add() {
