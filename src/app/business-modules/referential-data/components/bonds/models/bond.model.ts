@@ -44,6 +44,7 @@ import {
   ReferenceDate,
   CouponMethod,
   IrregularCoupon,
+  CouponResetDaysEnum,
 } from "../../common/enums/common-eums.enum";
 import { TermSheet } from "../../common/models/termsheet.model";
 
@@ -210,5 +211,9 @@ export class Bond implements IModel {
   StartDate: Date;
 
   ExDividendBusB:boolean;
+
+  CouponResetBusLagB: boolean;
+  CouponResetInArrearB : boolean;
+  CouponResetDays: CouponResetDaysEnum;
 
 }
