@@ -185,18 +185,37 @@ export class BasicComponent extends PswCRUDComponent {
 
 
   Export() {
-    this._basicService.getAll().subscribe((res) => {
-      this._excelService.exportAsExcelFile(
-        res.map((x) => {
-          return {
-            ID: x.ID,
-            ShortName: x.ShortName,
-            Description: x.Description,
-          };
-        }),
-        this.title
-      );
-    });
+    if (this._basicType == BasicTypes.Indexations)
+    {
+      this._indexationsService.getAll().subscribe((res) => {
+        this._excelService.exportAsExcelFile(
+          res.map((x) => {
+            return {
+              ID: x.ID,
+              ShortName: x.ShortName,
+              Description: x.Description,
+              Isin : x.Isin,
+            };
+          }),
+          this.title
+        );
+      });
+    }
+    else
+    {
+      this._basicService.getAll().subscribe((res) => {
+        this._excelService.exportAsExcelFile(
+          res.map((x) => {
+            return {
+              ID: x.ID,
+              ShortName: x.ShortName,
+              Description: x.Description,
+            };
+          }),
+          this.title
+        );
+      });
+    }
   }
 
   Details(element: any) {
