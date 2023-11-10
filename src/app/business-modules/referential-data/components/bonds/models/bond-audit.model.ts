@@ -113,4 +113,6 @@ export class BondAudit implements IModelAudit {
   Underlying: string;
   PrivatePlacement: boolean;
   ExDividendBusB: boolean;
+
+  DepositaireCentralID: number;
 }

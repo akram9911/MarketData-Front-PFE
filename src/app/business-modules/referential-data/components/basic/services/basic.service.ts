@@ -490,6 +490,20 @@ export class DepositaireService extends BasicService {
 @Injectable({
   providedIn: "root",
 })
+export class DepositaireCentralService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_DepositairesCentral_prefix;
+  }
+}
+
+@Injectable({
+  providedIn: "root",
+})
 export class MarketTypeService extends BasicService {
   constructor(
     protected env: EnvService,
