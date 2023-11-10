@@ -156,7 +156,7 @@
             <div class="col-6">
               <mat-form-field appearance="outline">
                 <mat-label>Currency</mat-label>
-                <mat-select formControlName="CurrencyID" (selectionChange)="updateCalendarValue()">
+                <mat-select formControlName="CurrencyID" (selectionChange)="currencyOnChangeValue()">
                   <mat-option *ngFor="let c of currencies" [value]="c.ID">
                     {{ c.Description}}
                   </mat-option>
@@ -633,7 +633,8 @@
 
           <div class="row">
             <div class="col-2 checkbox-col">
-              <mat-checkbox formControlName="IsFloating" [(ngModel)]="isFloatingIsChecked"
+              <mat-checkbox formControlName="IsFloating" 
+              (change)="IsFloatingOnChangeValue()"
                 >Is Floating</mat-checkbox
               >
               <mat-error
@@ -677,6 +678,61 @@
                 </mat-error>
               </mat-form-field>
             </div>
+          </div>
+          <div class="row" *ngIf="isFloatingIsChecked">
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Coupon Reset Days</mat-label>
+                <mat-select formControlName="ResetDays" >
+                  <mat-option
+                    *ngFor="let e of couponResetDaysList | keyvalue"
+                    [value]="e.key"
+                  >
+                    {{ e.value }}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                  _couponGroup.controls['ResetDays'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.ResetDays">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-checkbox formControlName="ResetBusLagB"
+              >Coupon Reset Bus LagB</mat-checkbox
+            >
+            <mat-error
+              *ngIf="
+              _couponGroup.controls['ResetBusLagB'].hasError(
+                  'ServerValidation'
+                )
+              "
+            >
+              <div *ngFor="let err of errors.ResetBusLagB">- {{ err }}</div>
+            </mat-error>
+            </div>
+            <div class="col">
+              <mat-checkbox formControlName="ResetInArrearB"
+              >Coupon Reset In ArrearB</mat-checkbox
+            >
+            <mat-error
+              *ngIf="
+              _couponGroup.controls['ResetInArrearB'].hasError(
+                  'ServerValidation'
+                )
+              "
+            >
+              <div *ngFor="let err of errors.ResetInArrearB">- {{ err }}</div>
+            </mat-error>
+            </div>
+           
           </div>
           <div class="row">
             <!-- <div class="col">
@@ -1541,7 +1597,6 @@
               </mat-error>
             </div>
           </div>
-
           <div class="row">
             <div class="col">
               <mat-form-field appearance="outline">

@@ -53,6 +53,8 @@ import {
   IrregularCouponMap,
   CouponMethodMap,
   OptionTypes,
+  CouponResetDaysEnumMap,
+  CouponResetDaysEnum,
 } from "../../../common/enums/common-eums.enum";
 import {
   FormGroup,
@@ -133,6 +135,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
   typeCouponIrreguliers = IrregularCouponMap; // Enum
   methodesCalculCoupons = CouponMethodMap; // Enum
   amortizationModes: AmortizationMode[] = [];
+
+  couponResetDaysList = CouponResetDaysEnumMap; // Enum
 
   // Lists for Conventions
   calendars: Calendar[] = [];
@@ -290,6 +294,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
       AmortizationModeID: ["", [Validators.required, ServerValidation]],
       AmortizationFrequencyID: ["", [Validators.required, ServerValidation]],
       FirstRedemptionDate: ["", [Validators.required, ServerValidation]],
+      ResetBusLagB: [BondDtoDefaultValues.get("CouponResetBusLagB"), [ServerValidation]],
+      ResetInArrearB: [BondDtoDefaultValues.get("CouponResetInArrearB"),  [ServerValidation]],
+      ResetDays: [{value: null, disabled: true}, [ServerValidation]],
     });
     this._conventionsGroup = this._fb.group({
       CalendarID: ["", [ServerValidation]],
@@ -354,7 +361,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       PrivatePlacement: [, [ServerValidation]],
       ExDividendBusB: [, [ServerValidation]],
       ValidationStatusID: [, [Validators.required, ServerValidation]],
-      QuotationModeID: [, [ServerValidation]],
+      QuotationModeID: [, [ServerValidation]]
     });
     this._optionaliteGroup = this._fb.group({
       IsCallable: [false, [Validators.required, ServerValidation]],
@@ -946,8 +953,14 @@ export class AddComponent extends TerminateComponent implements OnInit {
   submit() {
     this.loading = true;
     this.errors = null;
+    const valueFromForm = this.getValueFromForm();
+    if(!valueFromForm.IsFloating){
+      valueFromForm.CouponResetBusLagB=null;
+      valueFromForm.CouponResetInArrearB=null;
+      valueFromForm.CouponResetDays=null;
+    }
     this._bondService
-      .Add(this.getValueFromForm())
+      .Add(valueFromForm)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
@@ -1006,6 +1019,42 @@ export class AddComponent extends TerminateComponent implements OnInit {
         break;
     }
   }
+
+  updateCouponResetDaysValue() {
+    switch (this._generalGroup.controls["CurrencyID"].value) {
+      case 5:
+        this._couponGroup.get("ResetDays").patchValue(CouponResetDaysEnum.Days5);
+        break;
+      default:
+        this._couponGroup.get("ResetDays").patchValue(CouponResetDaysEnum.Days0);
+        break;
+    }
+  }
+
+  currencyOnChangeValue(){
+    this.updateCalendarValue();
+    this.updateCouponResetDaysValue();
+ 
+}
+
+IsFloatingOnChangeValue() {
+  if (this._couponGroup.controls["IsFloating"].value) {
+    this.isFloatingIsChecked=true;
+  }else{
+    this.isFloatingIsChecked=false;
+  }
+  if (this.isFloatingIsChecked) {
+    if (!this._couponGroup.controls["ResetDays"].value) {
+      this.updateCouponResetDaysValue();
+    }
+    if (this._couponGroup.controls["ResetBusLagB"].value==null) {
+      this._couponGroup.get("ResetBusLagB").patchValue(BondDtoDefaultValues.get("CouponResetBusLagB"));
+    }
+    if (this._couponGroup.controls["ResetInArrearB"].value==null) {
+      this._couponGroup.get("ResetInArrearB").patchValue(BondDtoDefaultValues.get("CouponResetInArrearB"));
+    }
+  }
+}
 
   // flags to detect changes in dynamics form arrays
   bondOptionsValidationchangedFlag = false;
@@ -1137,6 +1186,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
       FirstRedemptionDate: SHORTDATE(
         addFormRawValue.coupon.FirstRedemptionDate
       ),
+      CouponResetBusLagB:addFormRawValue.coupon.ResetBusLagB,
+      CouponResetInArrearB:addFormRawValue.coupon.ResetInArrearB,
+      CouponResetDays:addFormRawValue.coupon.ResetDays,
       CalendarID: addFormRawValue.conventions.CalendarID,
       MaturityDateRollingID: addFormRawValue.conventions.MaturityDateRollingID,
       DayCountID: addFormRawValue.conventions.DayCountID,
@@ -1375,6 +1427,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "AmortizationModeID",
           "AmortizationFrequencyID",
           "FirstRedemptionDate",
+          "ResetBusLagB",
+          "ResetInArrearB",
+          "ResetDays"
         ].includes(key)
       ) {
         this._couponGroup.controls[key].setErrors({

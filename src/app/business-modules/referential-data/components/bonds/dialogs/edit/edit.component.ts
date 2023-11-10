@@ -44,6 +44,8 @@ import {
   IrregularCouponMap,
   CouponMethodMap,
   OptionTypes,
+  CouponResetDaysEnumMap,
+  CouponResetDaysEnum,
 } from "../../../common/enums/common-eums.enum";
 import {
   FormGroup,
@@ -126,6 +128,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
   typeCouponIrreguliers = IrregularCouponMap; // Enum
   methodesCalculCoupons = CouponMethodMap; // Enum
   amortizationModes: AmortizationMode[] = [];
+
+  couponResetDaysList = CouponResetDaysEnumMap; // Enum
 
   // Lists for Conventions
   calendars: Calendar[] = [];
@@ -274,6 +278,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
       AmortizationModeID: ["", [Validators.required, ServerValidation]],
       AmortizationFrequencyID: ["", [Validators.required, ServerValidation]],
       FirstRedemptionDate: ["", [ServerValidation]],
+      ResetBusLagB: [BondDtoDefaultValues.get("CouponResetBusLagB"), [ServerValidation]],
+      ResetInArrearB: [BondDtoDefaultValues.get("CouponResetInArrearB"), [ServerValidation]],
+      ResetDays: [{value: null, disabled: true}, [ServerValidation]],     
     });
     this._conventionsGroup = this._fb.group({
       CalendarID: ["", [ServerValidation]],
@@ -512,8 +519,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
           AmortizationModeID: bond.AmortizationModeID,
           AmortizationFrequencyID: bond.AmortizationFrequencyID,
           FirstRedemptionDate: bond.FirstRedemptionDate,
+          ResetBusLagB:bond.CouponResetBusLagB,
+          ResetInArrearB:bond.CouponResetInArrearB ,
+          ResetDays: CouponResetDaysEnum[bond.CouponResetDays],
         });
-
+        this.isFloatingIsChecked=bond.IsFloating;
         this._conventionsGroup.patchValue({
           CalendarID: bond.CalendarID,
           MaturityDateRollingID: bond.MaturityDateRollingID,
@@ -597,7 +607,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           IsConvertible: bond.IsConvertible,
         });
 
-        console.log(this._generalGroup);
+        //console.log(this._generalGroup);
 
         // add optionalite
         this._bondService
@@ -895,6 +905,42 @@ export class EditComponent extends TerminateComponent implements OnInit {
     }
   }
 
+  updateCouponResetDaysValue() {
+    switch (this._generalGroup.controls["CurrencyID"].value) {
+      case 5:
+        this._couponGroup.get("ResetDays").patchValue(CouponResetDaysEnum.Days5);
+        break;
+      default:
+        this._couponGroup.get("ResetDays").patchValue(CouponResetDaysEnum.Days0);
+        break;
+    }
+  }
+
+  currencyOnChangeValue(){
+    this.updateCalendarValue();
+    this.updateCouponResetDaysValue();
+ 
+}
+
+  IsFloatingOnChangeValue() {
+    if (this._couponGroup.controls["IsFloating"].value) {
+      this.isFloatingIsChecked=true;
+    }else{
+      this.isFloatingIsChecked=false;
+    }
+    if (this.isFloatingIsChecked) {
+      if (!this._couponGroup.controls["ResetDays"].value) {
+        this.updateCouponResetDaysValue();
+      }
+      if (this._couponGroup.controls["ResetBusLagB"].value==null) {
+        this._couponGroup.get("ResetBusLagB").patchValue(BondDtoDefaultValues.get("CouponResetBusLagB"));
+      }
+      if (this._couponGroup.controls["ResetInArrearB"].value==null) {
+        this._couponGroup.get("ResetInArrearB").patchValue(BondDtoDefaultValues.get("CouponResetInArrearB"));
+      }
+    }
+  }
+
 
   addBondConvertibilityOption(V?: BondConvertibilityOptions) {
     this.DynamicBondConvertibilityOptions.push(
@@ -1053,8 +1099,14 @@ export class EditComponent extends TerminateComponent implements OnInit {
     this.loading = true;
     this.updatedFlag = false;
     this.errors = null;
+    const valueFromForm = this.getValueFromForm();
+    if(!valueFromForm.IsFloating){
+      valueFromForm.CouponResetBusLagB=null;
+      valueFromForm.CouponResetInArrearB=null;
+      valueFromForm.CouponResetDays=null;
+    }
     this._bondService
-      .Edit(this.data.ID, this.getValueFromForm())
+      .Edit(this.data.ID, valueFromForm)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
@@ -1163,6 +1215,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
     }
 
     const bond = this.getValueFromForm();
+    if(!bond.IsFloating){
+      bond.CouponResetBusLagB=null;
+      bond.CouponResetInArrearB=null;
+      bond.CouponResetDays=null;
+    }
     this._bondService.Edit(this.editedBond.ID, bond).subscribe((res) => {
       bond.IsValid = validation;
 
@@ -1309,6 +1366,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
       FirstRedemptionDate: SHORTDATE(
         updateFormRawValue.coupon.FirstRedemptionDate
       ),
+      CouponResetBusLagB:updateFormRawValue.coupon.ResetBusLagB,
+      CouponResetInArrearB:updateFormRawValue.coupon.ResetInArrearB,
+      CouponResetDays:updateFormRawValue.coupon.ResetDays,
       CalendarID: updateFormRawValue.conventions.CalendarID,
       MaturityDateRollingID:
         updateFormRawValue.conventions.MaturityDateRollingID,
@@ -1600,6 +1660,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "AmortizationModeID",
           "AmortizationFrequencyID",
           "FirstRedemptionDate",
+          "ResetBusLagB",
+          "ResetInArrearB",
+          "ResetDays"
         ].includes(key)
       ) {
         this._couponGroup.controls[key].setErrors({
