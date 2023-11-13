@@ -55,4 +55,5 @@ export class OpcvmAudit {
   NominalDecimal: number;
   ActifNetGlobal: number;
   ValidationStatusID: number;
+  DepositaireCentralID: number;
 }

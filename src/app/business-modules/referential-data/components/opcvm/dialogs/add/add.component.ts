@@ -115,6 +115,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
   dividendPolicies : DividendPolicy[] = [];
   JoursVL : JourVL[] = [];
 
+  depositairesCentral: BasicModel[] = [];
+
   opcvmCompositionTypeMap = OpcvmCompositionTypeMap;
   opcvmCompositionType = OpcvmCompositionType;
 
@@ -225,6 +227,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       DividendPolicyID: [, [ServerValidation]],
       MinFundLimit: [, [ServerValidation]],
       MaxFundLimit: [, [ServerValidation]],
+      DepositaireCentralID: [, [ServerValidation, Validators.required]],
     });
 
     this._addForm = this._fb.group({
@@ -478,6 +481,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
     .subscribe((res)=>{
       this.JoursVL=res;
     });
+    
+    this._basicTypeGetterService
+    .getAll(BasicTypes.DepositaireCentral)
+    .pipe(takeUntil(this._destroyed$))
+    .subscribe((res) => (this.depositairesCentral = res));
+
   }
 
   get Links(): FormArray {
@@ -641,6 +650,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       MinFundLimit: this._addForm.value.other.MinFundLimit,
       MaxFundLimit: this._addForm.value.other.MaxFundLimit,
       DividendPolicyID: this._addForm.value.other.DividendPolicyID,
+      DepositaireCentralID:this._addForm.value.other.DepositaireCentralID,
     });
   }
 
@@ -742,6 +752,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "MinFundLimit",
           "MaxFundLimit",
           "DividendPolicyID",
+          "DepositaireCentralID"
         ].includes(key)
       ) {
         this._otherGroup.controls[key].setErrors({

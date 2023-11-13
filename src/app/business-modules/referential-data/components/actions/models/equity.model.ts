@@ -23,6 +23,7 @@ import {
   BondSubClass,
   Indexation,
   Depositaire,
+  DepositaireCentral,
 } from "../../common/models/common-models.model";
 import { IModel } from "src/app/core/models/model";
 import { EquityTermSheet } from "./equity-term-sheet.model";
@@ -124,5 +125,8 @@ export class Equity implements IModel {
   IndexationRate: Indexation;
   IsIndex: boolean;
   NominalDecimalCount: number;
+
+  DepositaireCentral:DepositaireCentral;
+  DepositaireCentralID: number;
 
 }

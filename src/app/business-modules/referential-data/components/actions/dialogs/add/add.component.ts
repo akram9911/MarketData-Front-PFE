@@ -93,6 +93,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
   quotationNatures: QuotationNature[] = [];
   assetSubClasses: BondSubClass[] = [];
 
+  depositairesCentral: BasicModel[] = [];
+
   _addForm: FormGroup;
   _generalGroup: FormGroup;
   _emissionGroup: FormGroup;
@@ -194,6 +196,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CapitalisationCirculation: [null, [ServerValidation]],
       Plafonnement: [null, [ServerValidation]],
       NominalDecimalCount: [null, [ServerValidation]],
+      DepositaireCentralID: [, [ServerValidation, Validators.required]],
     });
     this._addForm = this._fb.group({
       general: this._generalGroup,
@@ -403,6 +406,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.assetSubClasses = (res as BondSubClass[]).filter(x => x.Category == 'Equity');
       });
+
+      this._basicTypeGetterService
+      .getAll(BasicTypes.DepositaireCentral)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.depositairesCentral = res));
+
   }
 
   submit() {
@@ -486,6 +495,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CapitalisationCirculation:
         this._addForm.value.other.CapitalisationCirculation,
       Plafonnement: this._addForm.value.other.Plafonnement,
+      DepositaireCentralID:this._addForm.value.other.DepositaireCentralID,
       NominalDecimalCount : this._addForm.value.NominalDecimalCount
     });
   }
@@ -571,8 +581,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "CapitalisationGlobale",
           "CapitalisationCirculation",
           "Plafonnement",
-          "NominalDecimalCount"
-
+          "NominalDecimalCount",
+          "DepositaireCentralID"
         ].includes(key)
       ) {
         this._otherGroup.controls[key].setErrors({
