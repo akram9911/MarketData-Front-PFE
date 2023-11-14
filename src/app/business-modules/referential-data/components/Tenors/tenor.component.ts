@@ -24,6 +24,7 @@ import {
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { CONSTS } from "src/environments/environment.consts";
+import { ExcelService } from "src/app/core/services/excel.service";
 
 @Component({
   selector: "app-tenor",
@@ -40,6 +41,7 @@ export class TenorComponent extends PswCRUDComponent {
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
     private _sss: SidebarStateService,
+    private _excelService : ExcelService,
     route: ActivatedRoute
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
@@ -185,4 +187,20 @@ export class TenorComponent extends PswCRUDComponent {
       "40%"
     );
   }
+
+  Export() {
+    this._tenorService.GetAll().subscribe((res) => {
+      this._excelService.exportAsExcelFile(
+        res.map((x) => {
+          return {
+            Name: x.Name,
+            Value: x.Value,
+            Unit : x.Unit,
+          };
+        }),
+        this.title
+      );
+    });
+  }
+
 }
