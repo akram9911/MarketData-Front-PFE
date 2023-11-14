@@ -43,7 +43,8 @@ import {
   OpcvmFundTypeService,
   BasicService,
   DividendPolicyService,
-  JourVLService
+  JourVLService,
+  DepositaireCentralService
 } from "./basic.service";
 import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
@@ -100,7 +101,9 @@ export enum BasicTypes {
   City,
   OpcvmFundType,
   DividendPolicy,
-  JourVL
+  JourVL,
+
+  DepositaireCentral
 }
 
 export const BasicTypesMap = new Map<number, string>([
@@ -207,6 +210,8 @@ export class BasicServiceFactory {
         return new StockExchangeService(this.env, this.http, this.datePipe);
       case BasicTypes.Depositaire:
         return new DepositaireService(this.env, this.http, this.datePipe);
+        case BasicTypes.DepositaireCentral:
+          return new DepositaireCentralService(this.env, this.http, this.datePipe);
       case BasicTypes.MarketType:
         return new MarketTypeService(this.env, this.http, this.datePipe);
       case BasicTypes.MaturityCode:

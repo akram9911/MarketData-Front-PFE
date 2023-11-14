@@ -47,6 +47,7 @@ import {
   SecteurGestion,
   ValidationStatus,
   QuotationMode,
+  DepositaireCentral,
 } from "../../../common/models/common-models.model";
 import {
   ReferenceDateMap,
@@ -156,6 +157,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
   // Lists for extra fields
   depositaires: Depositaire[] = [];
+  depositairesCentral: BasicModel[] = [];
   marketTypes: MarketType[] = [];
   maturityCodes: MaturityCode[] = [];
   quotationTypes: QuotationType[] = [];
@@ -361,7 +363,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
       PrivatePlacement: [, [ServerValidation]],
       ExDividendBusB: [, [ServerValidation]],
       ValidationStatusID: [, [Validators.required, ServerValidation]],
-      QuotationModeID: [, [ServerValidation]]
+      QuotationModeID: [, [ServerValidation]],
+
+      DepositaireCentralID: [, [ServerValidation, Validators.required]],
     });
     this._optionaliteGroup = this._fb.group({
       IsCallable: [false, [Validators.required, ServerValidation]],
@@ -702,6 +706,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .getAll(BasicTypes.Depositaire)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.depositaires = res));
+
+      this._basicTypeGetterService
+      .getAll(BasicTypes.DepositaireCentral)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.depositairesCentral = res));
 
     this._basicTypeGetterService
       .getAll(BasicTypes.MarketType)
@@ -1257,6 +1266,7 @@ IsFloatingOnChangeValue() {
       PrivatePlacement: this._extrasGroup.value.PrivatePlacement,
       ExDividendBusB: this._extrasGroup.value.ExDividendBusB,
       ValidationStatusID: this._extrasGroup.value.ValidationStatusID,
+      DepositaireCentralID:this._extrasGroup.value.DepositaireCentralID
     });
   }
   getBondOptionsFromForm(bondId: number): BondEuropeanOptionDto[] {
@@ -1522,6 +1532,7 @@ IsFloatingOnChangeValue() {
           "Underlying",
           "PrivatePlacement",
           "ExDividendBusB",
+          "DepositaireCentralID"
         ].includes(key)
       ) {
         this._extrasGroup.controls[key].setErrors({

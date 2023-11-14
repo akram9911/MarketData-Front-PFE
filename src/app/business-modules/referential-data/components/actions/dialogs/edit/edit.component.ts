@@ -90,6 +90,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
   quotationNatures: QuotationNature[] = [];
   indexations: Indexation[] = [];
 
+  depositairesCentral: BasicModel[] = [];
+
   _editForm: FormGroup;
   _generalGroup: FormGroup;
   _emissionGroup: FormGroup;
@@ -179,6 +181,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       CapitalisationCirculation: [null, [ServerValidation]],
       Plafonnement: [null, [ServerValidation]],
       NominalDecimalCount: [null, [ServerValidation]],
+      DepositaireCentralID: [, [ServerValidation, Validators.required]],
     });
     this._editForm = this._fb.group({
       general: this._generalGroup,
@@ -261,6 +264,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
               this.selectedEquity.CapitalisationCirculation,
             Plafonnement: this.selectedEquity.Plafonnement,
             NominalDecimalCount: this.selectedEquity.NominalDecimalCount,
+            DepositaireCentralID: this.selectedEquity.DepositaireCentralID
           });
         },
         (err) => {
@@ -435,6 +439,10 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.indexations = res as Indexation[];
       });
+      this._basicTypeGetterService
+      .getAll(BasicTypes.DepositaireCentral)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.depositairesCentral = res));
   }
 
   submit() {
@@ -519,6 +527,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
         this._editForm.value.other.CapitalisationCirculation,
       Plafonnement: this._editForm.value.other.Plafonnement,
       NominalDecimalCount: this._editForm.value.other.NominalDecimalCount,
+      DepositaireCentralID:this._editForm.value.other.DepositaireCentralID,
     });
   }
 
@@ -604,6 +613,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "CapitalisationCirculation",
           "Plafonnement",
           "NominalDecimalCount",
+          "DepositaireCentralID"
         ].includes(key)
       ) {
         this._otherGroup.controls[key].setErrors({

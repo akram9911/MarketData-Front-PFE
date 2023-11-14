@@ -540,8 +540,28 @@
                 </mat-error>
               </mat-form-field>
             </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Depositaire Central</mat-label>
+                <mat-select formControlName="DepositaireCentralID">
+                  <mat-option *ngFor="let d of depositairesCentral" [value]="d.ID">
+                    {{ d.Description}}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                  _otherGroup.controls['DepositaireCentralID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.DepositaireCentralID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
           </div>
-
           <div class="row">
             <div class="col">
               <mat-form-field color="primary" appearance="outline">

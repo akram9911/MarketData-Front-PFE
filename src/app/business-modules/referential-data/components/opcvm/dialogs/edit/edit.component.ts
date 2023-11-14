@@ -114,6 +114,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
   dividendPolicies : DividendPolicy[] = [];
   joursVL : JourVL[] = [];
 
+  depositairesCentral: BasicModel[] = [];
+
   opcvmCompositionTypeMap = OpcvmCompositionTypeMap;
   opcvmCompositionType = OpcvmCompositionType;
 
@@ -211,6 +213,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       MinFundLimit: [, [ServerValidation]],
       MaxFundLimit: [, [ServerValidation]],
       DividendPolicyID: [, [ServerValidation]],
+      DepositaireCentralID: [, [ServerValidation, Validators.required]],
     });
 
     this._editForm = this._fb.group({
@@ -291,6 +294,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           MinFundLimit: opcvm.MinFundLimit,
           MaxFundLimit: opcvm.MaxFundLimit,
           DividendPolicyID: opcvm.DividendPolicyID,
+          DepositaireCentralID: opcvm.DepositaireCentralID
         });
 
         // get opcvm compositions
@@ -465,6 +469,10 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.joursVL = res;
       });
+      this._basicTypeGetterService
+      .getAll(BasicTypes.DepositaireCentral)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.depositairesCentral = res));
     this.patchForm();
   }
 
@@ -653,6 +661,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       MinFundLimit: this._editForm.value.other.MinFundLimit,
       MaxFundLimit: this._editForm.value.other.MaxFundLimit,
       DividendPolicyID: this._editForm.value.other.DividendPolicyID,
+      DepositaireCentralID:this._editForm.value.other.DepositaireCentralID,
     });
   }
 
@@ -748,6 +757,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "MinFundLimit",
           "MaxFundLimit",
           "DividendPolicyID",
+          "DepositaireCentralID"
         ].includes(key)
       ) {
         this._otherGroup.controls[key].setErrors({

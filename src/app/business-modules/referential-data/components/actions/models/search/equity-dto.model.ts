@@ -51,6 +51,8 @@ export class EquityDto {
   SocieteGestionID: number;
   AssetSubClassID: number;
 
+  DepositaireCentralID: number=null;
+
   //NF v2
   Tick: number;
   LocalCode: string;

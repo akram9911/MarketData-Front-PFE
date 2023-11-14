@@ -68,4 +68,5 @@ export class EquityAudit {
   IndexationRateId:number;
   IsIndex: boolean;
   NominalDecimalCount: number;
+  DepositaireCentralID: number;
 }

@@ -168,6 +168,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
   validationStatuses: ValidationStatus[] = [];
   quotationModes: QuotationMode[] = [];
 
+  depositairesCentral: BasicModel[] = [];
+
   _editForm: FormGroup;
   _generalGroup: FormGroup;
   _emissionGroup: FormGroup;
@@ -354,6 +356,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       ExDividendBusB: [, [ServerValidation]],
       ValidationStatusID: [, [Validators.required, ServerValidation]],
       QuotationModeID: [, [ServerValidation]],
+      DepositaireCentralID: [, [ServerValidation, Validators.required]],
     });
     this._optionaliteGroup = this._fb.group({
       IsCallable: [false, [Validators.required, ServerValidation]],
@@ -596,6 +599,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           Underlying: bond.Underlying,
           PrivatePlacement: bond.PrivatePlacement,
           ExDividendBusB: bond.ExDividendBusB,
+          DepositaireCentralID: bond.DepositaireCentralID
         });
 
         this._optionaliteGroup.patchValue({
@@ -750,6 +754,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .getAll(BasicTypes.Depositaire)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.depositaires = res));
+
+      this._basicTypeGetterService
+      .getAll(BasicTypes.DepositaireCentral)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.depositairesCentral = res));
 
     this._basicTypeGetterService
       .getAll(BasicTypes.MarketType)
@@ -1448,6 +1457,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       Underlying: this._extrasGroup.value.Underlying,
       PrivatePlacement: this._extrasGroup.value.PrivatePlacement,
       ExDividendBusB: this._extrasGroup.value.ExDividendBusB,
+      DepositaireCentralID:this._extrasGroup.value.DepositaireCentralID
     });
   }
 
@@ -1641,6 +1651,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "Underlying",
           "PrivatePlacement",
           "ExDividendBusB",
+          "DepositaireCentralID"
         ].includes(key)
       ) {
         this._extrasGroup.controls[key].setErrors({

@@ -50,7 +50,7 @@ export class OpcvmDto {
   MinFundLimit: number;
   MaxFundLimit: number;
   DividendPolicyID: number;
-
+  DepositaireCentralID: number=null;
 
   public constructor(init?: Partial<OpcvmDto>) {
     Object.assign(this, init);

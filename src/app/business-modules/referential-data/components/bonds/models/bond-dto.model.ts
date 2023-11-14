@@ -131,6 +131,8 @@ export class BondDto implements IModel {
   CouponResetInArrearB : boolean;
   CouponResetDays: number=null;//enum
 
+  DepositaireCentralID: number=null;
+
   public constructor(init?: Partial<BondDto | Bond>) {
     Object.assign(this, init);
   }

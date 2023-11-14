@@ -45,6 +45,7 @@ export const api_quotation_modes_prefix = "/QuotationModes/";
 export const api_stock_exchange_prefix = "/StockExchanges/";
 //new Fields implementation
 export const api_depositaires_prefix = "/Depositaires/";
+export const api_DepositairesCentral_prefix = "/DepositairesCentral/";
 export const api_markettype_prefix = "/MarketTypes/";
 export const api_maturitycode_prefix = "/MaturityCodes/";
 export const api_quotationtype_prefix = "/QuotationTypes/";

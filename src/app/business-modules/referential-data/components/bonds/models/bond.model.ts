@@ -39,6 +39,7 @@ import {
   SocieteGestion,
   ValidationStatus,
   QuotationMode,
+  DepositaireCentral,
 } from "../../common/models/common-models.model";
 import {
   ReferenceDate,
@@ -216,4 +217,6 @@ export class Bond implements IModel {
   CouponResetInArrearB : boolean;
   CouponResetDays: CouponResetDaysEnum;
 
+  DepositaireCentral:DepositaireCentral;
+  DepositaireCentralID: number;
 }

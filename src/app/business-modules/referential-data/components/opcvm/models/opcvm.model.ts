@@ -24,7 +24,8 @@ import {
   SocieteGestion,
   StockExchange,
   ValidationStatus,
-  JourVL
+  JourVL,
+  DepositaireCentral
 } from "../../common/models/common-models.model";
 
 export class Opcvm {
@@ -100,6 +101,9 @@ export class Opcvm {
   MaxFundLimit: number;
   DividendPolicyID: number;
   DividendPolicies : DividendPolicy;
+
+  DepositaireCentral:DepositaireCentral;
+  DepositaireCentralID: number;
 
   OpcvmCompositions: OpcvmComposition[] = [];
 }

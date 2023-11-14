@@ -205,6 +205,14 @@ export class StockExchangeAudit extends BasicModelAudit {
 
 //new fields
 
+export class DepositaireCentral extends BasicModel {
+  Code:string;
+}
+export class DepositaireCentralAudit extends BasicModelAudit {
+  DepositaireCentralAuditID: number;
+  Code:string;
+}
+
 export class Depositaire extends BasicModel {}
 export class DepositaireAudit extends BasicModelAudit {
   DepositaireAuditID: number;
