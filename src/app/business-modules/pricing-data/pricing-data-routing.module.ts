@@ -102,12 +102,15 @@ const routes: Routes = [
               areas: ["config"],
               envurl: environment.PRICING_URL,
             },
-            children: [
-              {
-                path: "config",
-                component: TenorConfigComponent,
-              },
-            ],
+          },
+          {
+            path: "tenor/config",
+            component: TenorConfigComponent,
+            data: {
+              project: CONSTS.PRICING_PROJECT_NAME,
+              areas: ["config"],
+              envurl: environment.PRICING_URL,
+            },
           },
           {
             path: "euro-bond-zc/config",
