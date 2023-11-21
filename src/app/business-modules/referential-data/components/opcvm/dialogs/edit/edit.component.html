@@ -1176,11 +1176,6 @@
 
       <mat-step>
         <ng-template matStepLabel>Summary</ng-template>
-        <div class="alert alert-danger" *ngIf="errors != null">
-          <div *ngFor="let err of flattenErrors(errors)" class="text-muted">
-            - {{ err }}
-          </div>
-        </div>
         <div class="bd-callout bd-callout-warning">
           <ul class="list-group">
             <li class="list-group-item">

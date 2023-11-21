@@ -137,6 +137,54 @@ export class EditComponent extends TerminateComponent implements OnInit {
     Equities: [],
   };
 
+  mapLibKeyErr = new Map<string, string>([
+    ["IssueDate", "Issue Date"],
+    ["IssueAmount", "Issue amount"],
+    ["IssuePrice", "Issue price"],
+    ["InitialNumberOfShares", "Initial number of shares"],
+    ["AssetClassID", "Asset Class"],
+    ["OpcvmFundTypeID", "Opcvm Fund Type"],
+    ["IssuerID", "Issuer"],
+    ["CurrencyID", "Currency"],
+    ["CentralizingAgentID", "Centralizing Agent"],
+    ["FormID", "Form"],
+    ["IsDematerialized", "Is Dematerialized"],
+    ["AssetSubClassID", "Asset Sub Class"],
+    ["IsQuotation", "Is Quotation"],
+    ["QuotationModeID", "Quotation Mode"],
+    ["QuotationNatureID", "Quotation Nature"],
+    ["QuotationTypeID", "Quotation Type"],
+    ["MarketID", "Stock exchange"],
+    ["IsDelisted", "Is Delisted"],
+    ["DelistingDate", "Delisting Date"],
+    ["LongName", "Long Name"],
+    ["SecuritySectorID", "Security Sector"],
+    ["IsSubordonne", "Is Subordonne"],
+    ["TradingSize", "Trading Size"],
+    ["QuantityTypeID", "Quantity Type"],
+    ["IssueAmount", "Issue Amount"],
+    ["IssuePrice", "Issue Price"],
+    ["CountryID", "Country"],
+    ["DividendFrequencyID", "Dividend Frequency"],
+    ["IsPayDividend", "Is Pay Dividend"],
+    ["IsIndex", "Is Index"],
+    ["IsFundsDecimal", "Is Funds Decimal"],
+    ["IsDedicated", "Is Dedicated"],
+    ["IsTaxExemption", "Is Tax Exemption"],
+    ["SocieteGestionID", "Societe Gestion"],
+    ["IsManaged", "Is Managed"],
+    ["MarketTypeID", "Market Type"],
+    ["NominalDecimal", "Nominal Decimal"],
+    ["ActifNetGlobal", "Actif Net Global"],
+    ["ValidationStatusID", "Validation Status"],
+    ["FrequencyVLID", "Frequency VL"],
+    ["JourVLID", "Jour VL"],
+    ["MinFundLimit", "Min Fund Limit"],
+    ["MaxFundLimit", "Max Fund Limit"],
+    ["DividendPolicyID", "Dividend Policy"],
+    ["DepositaireCentralID", "Depositaire Central"]
+  ]);
+ 
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -564,6 +612,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
 
   submit() {
     this.loading = true;
+    this.errors=null;
     this._opcvmService
       .Edit(this.data.ID, this.getValueFromForm())
       .subscribe((res) => {
@@ -597,15 +646,23 @@ export class EditComponent extends TerminateComponent implements OnInit {
                   (err) => {
                     this.errors = err.message;
                     this.loading = false;
+                    this.matchErrorsWithFormControls() ;
                   }
                 );
             },
             (err) => {
               this.errors = err.message;
               this.loading = false;
+              this.matchErrorsWithFormControls() ;
             }
           );
-      });
+      },
+      (err) => {
+        this.errors = err.message;
+        this.loading = false;
+        this.matchErrorsWithFormControls() ;
+      }
+      );
       this.loading=false;
   }
 
@@ -682,9 +739,21 @@ export class EditComponent extends TerminateComponent implements OnInit {
   getLabelFromArray(id: number, arr: BasicModel[]): BasicModel {
     return arr.find((x) => x.ID == id);
   }
-
+  getLibkeyErreur(key: string): string {
+    if (this.mapLibKeyErr.has(key)) {
+      return this.mapLibKeyErr.get(key);
+    }
+    return null;
+  }
   matchErrorsWithFormControls() {
     Object.keys(this.errors).map((key) => {
+      for (let i in this.errors[key]) {
+        var err = this.errors[key][i];
+        let libKeyErr: string = this.getLibkeyErreur(key);
+        if (libKeyErr) {
+          this.errors[key][i] = err.replace(key, libKeyErr);
+        }
+      }
       if (
         [
           "Isin",
