@@ -344,6 +344,14 @@
           <td><b>NominalDecimalCount</b></td>
           <td>{{ detailedAction?.NominalDecimalCount }}</td>
         </tr>
+        <tr>
+          <td><b>Depositaire</b></td>
+          <td>{{ detailedAction.Depositaire?.ShortName }}</td>
+        </tr>
+        <tr>
+          <td><b>Depositaire Central</b></td>
+          <td>{{ detailedAction.DepositaireCentral?.ShortName }}</td>
+        </tr>
       </table>
     </mat-tab>
   </mat-tab-group>
