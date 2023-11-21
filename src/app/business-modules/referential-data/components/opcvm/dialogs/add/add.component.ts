@@ -112,8 +112,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
   assetSubClasses: BondSubClass[] = [];
   opcvmFundTypes: OpcvmFundType[] = [];
   quotationTypes: QuotationType[] = [];
-  dividendPolicies : DividendPolicy[] = [];
-  JoursVL : JourVL[] = [];
+  dividendPolicies: DividendPolicy[] = [];
+  JoursVL: JourVL[] = [];
 
   depositairesCentral: BasicModel[] = [];
 
@@ -133,6 +133,54 @@ export class AddComponent extends TerminateComponent implements OnInit {
     Equities: [],
   };
 
+  mapLibKeyErr = new Map<string, string>([
+    ["IssueDate", "Issue Date"],
+    ["IssueAmount", "Issue amount"],
+    ["IssuePrice", "Issue price"],
+    ["InitialNumberOfShares", "Initial number of shares"],
+    ["AssetClassID", "Asset Class"],
+    ["OpcvmFundTypeID", "Opcvm Fund Type"],
+    ["IssuerID", "Issuer"],
+    ["CurrencyID", "Currency"],
+    ["CentralizingAgentID", "Centralizing Agent"],
+    ["FormID", "Form"],
+    ["IsDematerialized", "Is Dematerialized"],
+    ["AssetSubClassID", "Asset Sub Class"],
+    ["IsQuotation", "Is Quotation"],
+    ["QuotationModeID", "Quotation Mode"],
+    ["QuotationNatureID", "Quotation Nature"],
+    ["QuotationTypeID", "Quotation Type"],
+    ["MarketID", "Stock exchange"],
+    ["IsDelisted", "Is Delisted"],
+    ["DelistingDate", "Delisting Date"],
+    ["LongName", "Long Name"],
+    ["SecuritySectorID", "Security Sector"],
+    ["IsSubordonne", "Is Subordonne"],
+    ["TradingSize", "Trading Size"],
+    ["QuantityTypeID", "Quantity Type"],
+    ["IssueAmount", "Issue Amount"],
+    ["IssuePrice", "Issue Price"],
+    ["CountryID", "Country"],
+    ["DividendFrequencyID", "Dividend Frequency"],
+    ["IsPayDividend", "Is Pay Dividend"],
+    ["IsIndex", "Is Index"],
+    ["IsFundsDecimal", "Is Funds Decimal"],
+    ["IsDedicated", "Is Dedicated"],
+    ["IsTaxExemption", "Is Tax Exemption"],
+    ["SocieteGestionID", "Societe Gestion"],
+    ["IsManaged", "Is Managed"],
+    ["MarketTypeID", "Market Type"],
+    ["NominalDecimal", "Nominal Decimal"],
+    ["ActifNetGlobal", "Actif Net Global"],
+    ["ValidationStatusID", "Validation Status"],
+    ["FrequencyVLID", "Frequency VL"],
+    ["JourVLID", "Jour VL"],
+    ["MinFundLimit", "Min Fund Limit"],
+    ["MaxFundLimit", "Max Fund Limit"],
+    ["DividendPolicyID", "Dividend Policy"],
+    ["DepositaireCentralID", "Depositaire Central"]
+  ]);
+
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -143,7 +191,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     private _basicTypeGetterService: BasicTypeGetterService,
     private _defaultvalueService: DefaultValuesService,
     private _bondSubClassService: BondSubClassService,
-    private _indexationsService : IndexationsService,
+    private _indexationsService: IndexationsService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -183,12 +231,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CentralizingAgentID: ["", [ServerValidation]],
       FormID: ["", [ServerValidation]],
       IsDematerialized: [false, [ServerValidation]],
-      AssetSubClassID: [null,[Validators.required, ServerValidation]],
+      AssetSubClassID: [null, [Validators.required, ServerValidation]],
     });
     this._emissionGroup = this._fb.group({
       IssueDate: ["", [Validators.required, ServerValidation]],
       IssueAmount: [, [Validators.required, ServerValidation]],
-      IssuePrice: [, [Validators.required,ServerValidation]],
+      IssuePrice: [, [Validators.required, ServerValidation]],
       InitialNumberOfShares: [null, [Validators.required, ServerValidation]],
     });
     this._cotationGroup = this._fb.group({
@@ -205,19 +253,19 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Tick: [, [ServerValidation]],
       LongName: [, [ServerValidation]],
       SecuritySectorID: [, [Validators.required, ServerValidation]],
-      IsSubordonne: [, [ServerValidation]],
+      IsSubordonne: [false, [ServerValidation]],
       TradingSize: [, [ServerValidation]],
       QuantityTypeID: [, [Validators.required, ServerValidation]],
 
       CountryID: [, [Validators.required, ServerValidation]],
       DividendFrequencyID: [, [Validators.required, ServerValidation]],
-      IsPayDividend: [, [ServerValidation]],
-      IsIndex: [, [ServerValidation]],
-      IsFundsDecimal: [, [ServerValidation]],
-      IsDedicated: [, [ServerValidation]],
-      IsTaxExemption: [, [ServerValidation]],
+      IsPayDividend: [false, [ServerValidation]],
+      IsIndex: [false, [ServerValidation]],
+      IsFundsDecimal: [false, [ServerValidation]],
+      IsDedicated: [false, [ServerValidation]],
+      IsTaxExemption: [false, [ServerValidation]],
       SocieteGestionID: [, [ServerValidation]],
-      IsManaged: [, [ServerValidation]],
+      IsManaged: [false, [ServerValidation]],
       MarketTypeID: [, [ServerValidation]],
       NominalDecimal: [, [ServerValidation]],
       ActifNetGlobal: [, [Validators.required, ServerValidation]],
@@ -464,28 +512,28 @@ export class AddComponent extends TerminateComponent implements OnInit {
         this.opcvmFundTypes = res;
       });
     this._basicTypeGetterService
-    .getAll(BasicTypes.QuotationType)
-    .pipe(takeUntil(this._destroyed$))
-    .subscribe((res)=>{
-      this.quotationTypes=res;
-    });
+      .getAll(BasicTypes.QuotationType)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.quotationTypes = res;
+      });
     this._basicTypeGetterService
-    .getAll(BasicTypes.DividendPolicy)
-    .pipe(takeUntil(this._destroyed$))
-    .subscribe((res)=>{
-      this.dividendPolicies=res;
-    });
+      .getAll(BasicTypes.DividendPolicy)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.dividendPolicies = res;
+      });
     this._basicTypeGetterService
-    .getAll(BasicTypes.JourVL)
-    .pipe(takeUntil(this._destroyed$))
-    .subscribe((res)=>{
-      this.JoursVL=res;
-    });
-    
+      .getAll(BasicTypes.JourVL)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.JoursVL = res;
+      });
+
     this._basicTypeGetterService
-    .getAll(BasicTypes.DepositaireCentral)
-    .pipe(takeUntil(this._destroyed$))
-    .subscribe((res) => (this.depositairesCentral = res));
+      .getAll(BasicTypes.DepositaireCentral)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.depositairesCentral = res));
 
   }
 
@@ -555,8 +603,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       : "Equity";
   }
 
-  onFrequencyVLChange()
-  {
+  onFrequencyVLChange() {
     this._otherGroup.patchValue({
       JourVLID: null,
     });
@@ -564,7 +611,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
   linksError = false;
   loading = false;
-  submit() { 
+  submit() {
     this.linksError = false;
     this.loading = true;
     this._opcvmService
@@ -572,27 +619,35 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (opcvm) => {
-          this._opcvmCompositionService
-            .AddItems(this.getCompositionLinks(opcvm.ID))
-            .subscribe(
-              (res) => { 
-                this.loading=true;
-                this.dialogRef.close({
-                  status: DialogResponseStatus.Success,
-                } as DialogResponse);
-              },
-              (err) => {
-                this.linksError = true;
-                this.errors = err.message;
-                this.loading = false;
-                this._opcvmService.Delete(opcvm.ID).subscribe((deleteRes) => {
-                  console.log("OPCVM Deleted");
-                });
-              }
-            );
+          const compositionLinks: OpcvmCompositionDto[] = this.getCompositionLinks(opcvm.ID);
+          if (compositionLinks.length > 0) {
+            this._opcvmCompositionService
+              .AddItems(compositionLinks)
+              .subscribe(
+                (res) => {
+                  this.loading = true;
+                  this.dialogRef.close({
+                    status: DialogResponseStatus.Success,
+                  } as DialogResponse);
+                },
+                (err) => {
+                  this.linksError = true;
+                  this.errors = err.message;
+                  this.loading = false;
+                  this._opcvmService.Delete(opcvm.ID).subscribe((deleteRes) => {
+                    console.log("OPCVM Deleted");
+                  });
+                }
+              );
+          }else{
+            this.loading = true;
+            this.dialogRef.close({
+              status: DialogResponseStatus.Success,
+            } as DialogResponse);
+          }
         },
         (err) => {
-          this.loading=false;
+          this.loading = false;
           this.errors = err.message;
           this.matchErrorsWithFormControls();
         }
@@ -650,7 +705,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       MinFundLimit: this._addForm.value.other.MinFundLimit,
       MaxFundLimit: this._addForm.value.other.MaxFundLimit,
       DividendPolicyID: this._addForm.value.other.DividendPolicyID,
-      DepositaireCentralID:this._addForm.value.other.DepositaireCentralID,
+      DepositaireCentralID: this._addForm.value.other.DepositaireCentralID,
     });
   }
 
@@ -677,9 +732,21 @@ export class AddComponent extends TerminateComponent implements OnInit {
       generalGroup.controls["Type"].setErrors({ ServerValidation: true });
     });
   }
-
+  getLibkeyErreur(key: string): string {
+    if (this.mapLibKeyErr.has(key)) {
+      return this.mapLibKeyErr.get(key);
+    }
+    return null;
+  }
   matchErrorsWithFormControls() {
     Object.keys(this.errors).map((key) => {
+      for (let i in this.errors[key]) {
+        var err = this.errors[key][i];
+        let libKeyErr: string = this.getLibkeyErreur(key);
+        if (libKeyErr) {
+          this.errors[key][i] = err.replace(key, libKeyErr);
+        }
+      }
       if (
         [
           "Isin",
