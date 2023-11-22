@@ -42,12 +42,6 @@ export class AccountService extends ApiService<any> {
     return super.get(Routes.api_account_prefix + "CurrentUserSecurityClaims");
   }
 
-  SendEmail(userId: number, subject: string, body: string): Observable<any> {
-    return super.post(
-      Routes.api_account_prefix + "SendEmail?userId=" + userId,
-      { Subject: subject, Body: body }
-    );
-  }
 
   ConfirmEmail(userId: number, token: string): Observable<any> {
     return super.post(
@@ -69,6 +63,13 @@ export class AccountService extends ApiService<any> {
   GetUserInfoFromEmail(email: string): Observable<any> {
     return super.get(Routes.api_account_info_prefix + "?email=" + email);
   }
+
+  SendEmailAfterRegister(userId: number,location :string): Observable<any> {
+    return super.post(
+      Routes.api_account_prefix + "SendEmailRegister?userId=" + userId,location
+    );
+  }
+
 
   // ResetPassword(userId: number): Observable<any> {
   //   let pswPrefix = "";
