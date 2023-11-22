@@ -94,6 +94,10 @@ import {
 import { BasicTypeGetterService } from "../../../basic/services/basic-type-getter.service";
 import { BasicTypes } from "../../../basic/services/basic-factory";
 import { BondSubClassService, IndexationsService } from "../../../basic/services/basic.service";
+import { Tenor } from "../../../Tenors/models/tenor.model";
+import { TenorService } from "../../../Tenors/services/tenor.service";
+import { IndexationTenorService } from "../../../IndexationTenor/services/indexationTenor.service";
+import { IndexationTenor } from "../../../IndexationTenor/models/indexationTenor.model";
 
 @Component({
   selector: "app-edit",
@@ -169,6 +173,10 @@ export class EditComponent extends TerminateComponent implements OnInit {
   quotationModes: QuotationMode[] = [];
 
   depositairesCentral: BasicModel[] = [];
+  tenors : Tenor[] = [];
+  allTenors : Tenor[] = [];
+
+  indexationsTenors : IndexationTenor[];
 
   _editForm: FormGroup;
   _generalGroup: FormGroup;
@@ -211,6 +219,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _basicTypeGetterService: BasicTypeGetterService,
     private _bondSubClassService : BondSubClassService,
     private _indexationsService : IndexationsService,
+    private _tenorService : TenorService,
+    private _indexationTenorService : IndexationTenorService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -221,6 +231,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     this.editedBond = new Bond();
     this.fillLists();
     this.initForms();
+    //this.FillTenorList();
   }
 
   initForms() {
@@ -262,6 +273,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       CouponRate: [0, [Validators.required, ServerValidation]],
       IsFloating: [false, [ServerValidation]],
       IndexationRateId: ["", [ServerValidation]],
+      TenorID: ["", [ServerValidation]],
       SpreadAtIssueDate: [0, [ServerValidation]],
       InterestAdjustment: [false, [ServerValidation]],
       ReferenceDate: [
@@ -516,6 +528,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           InterestAdjustment: bond.InterestAdjustment,
           ReferenceDate: bond.ReferenceDate,
           IndexationRateId: bond.IndexationRateID,
+          TenorID: bond.TenorID,
           IrregularCoupon: bond.IrregularCoupon,
           InterestStartDate: bond.InterestStartDate,
           CouponMethod: bond.CouponMethod,
@@ -526,6 +539,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           ResetInArrearB:bond.CouponResetInArrearB ,
           ResetDays: CouponResetDaysEnum[bond.CouponResetDays],
         });
+        this.FillTenorList();
         this.isFloatingIsChecked=bond.IsFloating;
         this._conventionsGroup.patchValue({
           CalendarID: bond.CalendarID,
@@ -655,6 +669,45 @@ export class EditComponent extends TerminateComponent implements OnInit {
     
   }
 
+  onIndexationRateChange() {
+    this.FillTenorList();
+  }
+
+  FillTenorList()
+  {
+    let tenorSelection : Tenor[] = [];
+    let item : number[] = [];
+    this.tenors = [];
+    this.indexationsTenors.filter(x => x.IndexationID == this._couponGroup.controls["IndexationRateId"].value).map(({TenorID}) => item.push(TenorID));
+    if (item.length > 0)
+    {
+      this.allTenors.map((tenor) => {
+        if(item.includes(tenor.ID))
+        {
+          this.tenors.push(tenor);
+        }
+      });
+
+      if (this.tenors.length > 0)
+      this._editForm.get("coupon.TenorID").enable();
+      else
+      {
+        this.tenors = [];
+        this._editForm.get("coupon.TenorID").disable();
+        this._couponGroup.patchValue({
+          TenorID : null
+        });
+      }
+    }
+    else
+    {
+      this.tenors = [];
+      this._editForm.get("coupon.TenorID").disable();
+      this._couponGroup.patchValue({
+        TenorID : null
+      });
+    }
+  }
 
   fillLists() {
     this._issuerService
@@ -746,6 +799,14 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.indexations = res as Indexation[]));
+    this._tenorService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.allTenors = res));
+    this._indexationTenorService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.indexationsTenors = res));
     this._basicTypeGetterService
       .getAll(BasicTypes.Modes)
       .pipe(takeUntil(this._destroyed$))
@@ -1366,6 +1427,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       InterestAdjustment: updateFormRawValue.coupon.InterestAdjustment,
       ReferenceDate: updateFormRawValue.coupon.ReferenceDate,
       IndexationRateId: updateFormRawValue.coupon.IndexationRateId,
+      TenorID: updateFormRawValue.coupon.TenorID,
       IrregularCoupon: updateFormRawValue.coupon.IrregularCoupon,
       InterestStartDate: SHORTDATE(updateFormRawValue.coupon.InterestStartDate),
       CouponMethod: updateFormRawValue.coupon.CouponMethod,
@@ -1665,6 +1727,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "InterestAdjustment",
           "ReferenceDate",
           "IndexationRateId",
+          "TenorID",
           "IrregularCoupon",
           "InterestStartDate",
           "CouponMethod",

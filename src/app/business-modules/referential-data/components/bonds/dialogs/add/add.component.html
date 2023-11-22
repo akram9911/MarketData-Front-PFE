@@ -650,9 +650,19 @@
             <div class="col">
               <mat-form-field appearance="outline">
                 <mat-label>Indexation Rate</mat-label>
-                <mat-select formControlName="IndexationRateId">
+                <mat-select formControlName="IndexationRateId" (selectionChange)="onIndexationRateChange()">
                   <mat-option *ngFor="let b of indexations" [value]="b.ID">
                     {{ b.Description}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Tenor</mat-label>
+                <mat-select formControlName="TenorID">
+                  <mat-option *ngFor="let b of tenors" [value]="b.ID">
+                    {{ b.Name}}
                   </mat-option>
                 </mat-select>
               </mat-form-field>

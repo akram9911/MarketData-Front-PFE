@@ -39,7 +39,7 @@ import {
   SocieteGestion,
   ValidationStatus,
   QuotationMode,
-  DepositaireCentral,
+  DepositaireCentral
 } from "../../common/models/common-models.model";
 import {
   ReferenceDate,
@@ -48,6 +48,7 @@ import {
   CouponResetDaysEnum,
 } from "../../common/enums/common-eums.enum";
 import { TermSheet } from "../../common/models/termsheet.model";
+import { Tenor } from "../../Tenors/models/tenor.model";
 
 export class Bond implements IModel {
   AccruedDayCount: AccruedDayCount;
@@ -197,6 +198,8 @@ export class Bond implements IModel {
   QuotationModeID: number;
   QuotationMode: QuotationMode;
   IndexationRateID: number;
+  TenorID : number;
+  Tenor : Tenor;
 
   CusipCode: string;
   Ticker: string;

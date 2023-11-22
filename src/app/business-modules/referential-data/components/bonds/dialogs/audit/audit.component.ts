@@ -128,6 +128,7 @@ export class AuditComponent extends TerminateComponent implements OnInit {
     "AmortizationFrequencyID",
     "CouponFrequencyID",
     "IndexationRateId",
+    "TenorID",
     "TypeOfPaymentLagDaysID",
     "TypeOfExDvdDaysID",
     "IsFloating",

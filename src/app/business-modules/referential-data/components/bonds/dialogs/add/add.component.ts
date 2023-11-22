@@ -102,7 +102,10 @@ import { BasicTypeGetterService } from "../../../basic/services/basic-type-gette
 import { BasicTypes } from "../../../basic/services/basic-factory";
 import { Tables, TablesMap } from "../../../common/enums/tables.enum";
 import { BondSubClassService, IndexationsService } from "../../../basic/services/basic.service";
-
+import { Tenor } from "../../../Tenors/models/tenor.model";
+import { TenorService } from "../../../Tenors/services/tenor.service";
+import { IndexationTenorService } from "../../../IndexationTenor/services/indexationTenor.service";
+import { IndexationTenor } from "../../../IndexationTenor/models/indexationTenor.model";
 @Component({
   selector: "app-add",
   templateUrl: "./add.component.html",
@@ -177,6 +180,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
   validationStatuses: ValidationStatus[] = [];
   quotationModes: QuotationMode[] = [];
 
+  tenors : Tenor[] = [];
+  allTenors : Tenor[] = [];
+
+  indexationsTenors : IndexationTenor[] = [];
+
   _addForm: FormGroup;
   _generalGroup: FormGroup;
   _emissionGroup: FormGroup;
@@ -220,6 +228,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
     private _basicTypeGetterService: BasicTypeGetterService,
     private _bondSubClassService: BondSubClassService,
     private _indexationsService : IndexationsService,
+    private _tenorService : TenorService,
+    private _indexationTenorService : IndexationTenorService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -278,6 +288,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CouponRate: [0, [Validators.required, ServerValidation]],
       IsFloating: [false, [ServerValidation]],
       IndexationRateId: ["", [ServerValidation]],
+      TenorID : ["", [ServerValidation]],
       SpreadAtIssueDate: [0, [ServerValidation]],
       InterestAdjustment: [false, [ServerValidation]],
       ReferenceDate: [
@@ -389,6 +400,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
     });
 
     //this.validationRules();
+
+    this._addForm.get("coupon.TenorID").disable();
   }
 
   validationRules() {
@@ -514,6 +527,41 @@ export class AddComponent extends TerminateComponent implements OnInit {
           this.loadValues();
         }
       );
+  }
+
+  onIndexationRateChange() {
+    let tenorSelection : Tenor[] = [];
+    let item : number[] = [];
+    this.tenors = [];
+    this.indexationsTenors.filter(x => x.IndexationID == this._couponGroup.controls["IndexationRateId"].value).map(({TenorID}) => item.push(TenorID));
+    if (item.length > 0)
+    {
+      this.allTenors.map((tenor) => {
+        if(item.includes(tenor.ID))
+        {
+          this.tenors.push(tenor);
+        }
+      });
+
+      if (this.tenors.length > 0)
+      this._addForm.get("coupon.TenorID").enable();
+      else
+      {
+        this.tenors = [];
+        this._addForm.get("coupon.TenorID").disable();
+        this._couponGroup.patchValue({
+          TenorID : null
+        });
+      }
+    }
+    else
+    {
+      this.tenors = [];
+      this._addForm.get("coupon.TenorID").disable();
+      this._couponGroup.patchValue({
+        TenorID : null
+      });
+    }
   }
 
   loadValues() {
@@ -698,6 +746,14 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.indexations = res as Indexation[]));
+    this._indexationTenorService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.indexationsTenors = res));
+    this._tenorService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.allTenors = res));
     this._basicTypeGetterService
       .getAll(BasicTypes.Modes)
       .pipe(takeUntil(this._destroyed$))
@@ -1168,6 +1224,7 @@ IsFloatingOnChangeValue() {
       ExchangeID: addFormRawValue.general.ExchangeID,
       SeniorityID: addFormRawValue.general.SeniorityID,
       IndexationRateId: addFormRawValue.coupon.IndexationRateId,
+      TenorID: addFormRawValue.coupon.TenorID,
       Guaranty: addFormRawValue.general.Guaranty,
       GuarantorID: addFormRawValue.general.GuarantorID,
       Collateral: addFormRawValue.general.Collateral,
@@ -1433,6 +1490,7 @@ IsFloatingOnChangeValue() {
           "IrregularCoupon",
           "InterestStartDate",
           "IndexationRateId",
+          "TenorID",
           "CouponMethod",
           "AmortizationModeID",
           "AmortizationFrequencyID",
