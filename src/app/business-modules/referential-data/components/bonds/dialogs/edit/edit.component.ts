@@ -229,8 +229,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
 
   ngOnInit() {
     this.editedBond = new Bond();
-    this.fillLists();
-    this.initForms();
+     this.initForms();
+    this.initData();
+  
     //this.FillTenorList();
   }
 
@@ -391,8 +392,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
       DynamicCashflows: this._fb.array([]),
     });
 
-
-    this.patchForm();
   }
 
   validationRules(){
@@ -675,42 +674,99 @@ export class EditComponent extends TerminateComponent implements OnInit {
 
   FillTenorList()
   {
-    let tenorSelection : Tenor[] = [];
-    let item : number[] = [];
+    let tenorSelection: Tenor[] = [];
+    let item: number[] = [];
     this.tenors = [];
-    this.indexationsTenors.filter(x => x.IndexationID == this._couponGroup.controls["IndexationRateId"].value).map(({TenorID}) => item.push(TenorID));
-    if (item.length > 0)
-    {
+    if(this.indexationsTenors){
+      this.indexationsTenors.filter(x => x.IndexationID == this._couponGroup.controls["IndexationRateId"].value).map(({ TenorID }) => item.push(TenorID));
+    }
+    if (item.length > 0) {
       this.allTenors.map((tenor) => {
-        if(item.includes(tenor.ID))
-        {
+        if (item.includes(tenor.ID)) {
           this.tenors.push(tenor);
         }
       });
 
       if (this.tenors.length > 0)
-      this._editForm.get("coupon.TenorID").enable();
-      else
-      {
+        this._editForm.get("coupon.TenorID").enable();
+      else {
         this.tenors = [];
         this._editForm.get("coupon.TenorID").disable();
         this._couponGroup.patchValue({
-          TenorID : null
+          TenorID: null
         });
       }
     }
-    else
-    {
+    else {
       this.tenors = [];
       this._editForm.get("coupon.TenorID").disable();
       this._couponGroup.patchValue({
-        TenorID : null
+        TenorID: null
       });
     }
   }
+ 
+  initData() {
+    const listDataSansErreurs: Observable<Issuer[]|Guarantor[]|Tenor[]|IndexationTenor[]|BondSubClass[]|BasicModel[]|IndexationTenor[]|Tenor[]|Indexation[] >[] = [
+      this._issuerService.GetAll().pipe(takeUntil(this._destroyed$)),
+      this._guarantorService.GetAll().pipe(takeUntil(this._destroyed$)),
+      this._basicTypeGetterService.getAll(BasicTypes.AssetClasses),
+      this._bondSubClassService.getAll(),
+      this._basicTypeGetterService.getAll(BasicTypes.Currencies),
+      this._basicTypeGetterService.getAll(BasicTypes.Sectors),
+      this._basicTypeGetterService.getAll(BasicTypes.Forms),
+      this._basicTypeGetterService.getAll(BasicTypes.StockExchange),
+      this._basicTypeGetterService.getAll(BasicTypes.Seniorities),
+      this._basicTypeGetterService.getAll(BasicTypes.Countries),
+      this._basicTypeGetterService.getAll(BasicTypes.Frequency),
+      this._basicTypeGetterService.getAll(BasicTypes.AmortizationModes),
+      this._basicTypeGetterService.getAll(BasicTypes.Calendar),
+      this._basicTypeGetterService.getAll(BasicTypes.DateRolling),
+      this._basicTypeGetterService.getAll(BasicTypes.DayCount),
+      this._basicTypeGetterService.getAll(BasicTypes.DayType),
+      this._basicTypeGetterService.getAll(BasicTypes.OptionStyles),
+      this._basicTypeGetterService.getAll(BasicTypes.Settlements),
+      this._indexationsService.getAll(),
+      this._tenorService.GetAll(),
+      this._basicTypeGetterService.getAll(BasicTypes.Modes),
+      this._basicTypeGetterService.getAll(BasicTypes.Depositaire),
+      this._basicTypeGetterService.getAll(BasicTypes.DepositaireCentral),
+      this._basicTypeGetterService.getAll(BasicTypes.MarketType),
+      this._basicTypeGetterService.getAll(BasicTypes.MaturityCode),
+      this._basicTypeGetterService.getAll(BasicTypes.QuantityType),
+      this._basicTypeGetterService.getAll(BasicTypes.RateType),
+      this._basicTypeGetterService.getAll(BasicTypes.RoundingMethod),
+      this._basicTypeGetterService.getAll(BasicTypes.RiskCategory),
+      this._basicTypeGetterService.getAll(BasicTypes.YieldFormula),
+      this._basicTypeGetterService.getAll(BasicTypes.QuantityType),
+      this._basicTypeGetterService.getAll(BasicTypes.SecuritySector),
+      this._basicTypeGetterService.getAll(BasicTypes.RateNature),
+      this._basicTypeGetterService.getAll(BasicTypes.DateRollingConvention),
+      this._basicTypeGetterService.getAll(BasicTypes.SecteurGestion),
+      this._basicTypeGetterService.getAll(BasicTypes.QuotationNature),
+      this._basicTypeGetterService.getAll(BasicTypes.RiskSecteur),
+      this._basicTypeGetterService.getAll(BasicTypes.ValidationStatus),
+      this._basicTypeGetterService.getAll(BasicTypes.QuotationModes)
+      ];
 
-  fillLists() {
-    this._issuerService
+    
+        forkJoin(listDataSansErreurs).pipe(takeUntil(this._destroyed$)).subscribe(
+          (resTab)=>{
+            this.fillListsSansErreurs(resTab);
+            this._indexationTenorService
+            .GetAll()
+            .pipe(takeUntil(this._destroyed$))
+            .subscribe(
+              (res) => {this.indexationsTenors = res;
+                this.patchForm();},
+              (err) =>{ this.patchForm();}
+           );
+          });
+
+
+
+
+   /* this._issuerService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
@@ -806,7 +862,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
     this._indexationTenorService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.indexationsTenors = res));
+      .subscribe((res) => {this.indexationsTenors = res},
+     (err) =>{});
     this._basicTypeGetterService
       .getAll(BasicTypes.Modes)
       .pipe(takeUntil(this._destroyed$))
@@ -829,10 +886,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .getAll(BasicTypes.MaturityCode)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.maturityCodes = res));
-    /* this._basicTypeGetterService
-      .getAll(BasicTypes.PriceQuotationMode)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.priceQuotationModes = res)); */
     this._basicTypeGetterService
       .getAll(BasicTypes.QuantityType)
       .pipe(takeUntil(this._destroyed$))
@@ -891,9 +944,101 @@ export class EditComponent extends TerminateComponent implements OnInit {
     this._basicTypeGetterService
       .getAll(BasicTypes.QuotationModes)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.quotationModes = res));
+      .subscribe((res) => (this.quotationModes = res));*/
   }
+  private fillListsSansErreurs(resTab: (IndexationTenor[] | Issuer[] | Guarantor[] | Tenor[] | BondSubClass[] | BasicModel[] | Indexation[])[]) {
+    var res;
+    res = resTab[0];
+    this.issuers = res.sort(SORTSTRING);
+    this.filteredIssuers = this.searchIssuerControl.valueChanges.pipe(
+      startWith(""),
+      map((value) => this._filterIssuers(value))
+    );
+    this.searchIssuerControl.patchValue(
+      this.issuers.find(
+        (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
+      )
+    );
 
+    res = resTab[1];
+    this.guarantors = res;
+    res = resTab[2];
+    this.assetClasses = res;
+    res = resTab[3];
+    this.bondSubClasses = (res as BondSubClass[]).filter(x => x.Category == 'Bond');
+    res = resTab[4];
+    this.currencies = res;
+    res = resTab[5];
+    this.sectors = res;
+    res = resTab[6];
+    this.forms = res;
+    res = resTab[7];
+    this.stockExchanges = res;
+    res = resTab[8];
+    this.seniorities = res;
+    res = resTab[9];
+    this.countries = res;
+    res = resTab[10];
+    this.frequencies = res;
+    res = resTab[11];
+    this.amortizationModes = res;
+    res = resTab[12];
+    this.calendars = res;
+    res = resTab[13];
+    this.dateRollings = res;
+    res = resTab[14];
+    this.dayCounts = res;
+    res = resTab[15];
+    this.dayTypes = res;
+    res = resTab[16];
+    this.optionStyles = res;
+    res = resTab[17];
+    this.settelements = res;
+    res = resTab[18];
+    this.indexations = res as Indexation[];
+    res = resTab[19];
+    this.allTenors = res;
+    res = resTab[20];
+    this.modes = res;
+    res = resTab[21];
+    this.depositaires = res;
+    res = resTab[22];
+    this.depositairesCentral = res;
+    res = resTab[23];
+    this.marketTypes = res;
+    res = resTab[24];
+    this.maturityCodes = res;
+    res = resTab[25];
+    this.quotationTypes = res;
+    res = resTab[26];
+    this.rateTypes = res;
+    res = resTab[27];
+    this.roundingMethods = res;
+    res = resTab[28];
+    this.riskCategories = res;
+    res = resTab[29];
+    this.yieldFormulas = res;
+    res = resTab[30];
+    this.quantityTypes = res;
+    res = resTab[31];
+    this.securitySectors = res;
+    res = resTab[32];
+    this.rateNatures = res;
+    res = resTab[33];
+    this.dateRollingConventions = res;
+    res = resTab[34];
+    this.secteurGestions = res;
+    res = resTab[35];
+    this.quotationNatures = res;
+    res = resTab[36];
+    this.riskSecteurs = res;
+    res = resTab[37];
+    this.validationStatuses = res;
+
+    res = resTab[38];
+    this.quotationModes = res;
+
+  }
   // Form Array Getters
   get DynamicBondOptions() {
     return this._optionaliteGroup.controls.DynamicBondOptions as FormArray;
@@ -1387,7 +1532,12 @@ export class EditComponent extends TerminateComponent implements OnInit {
             this.loading = false;
           }
         );
-    });
+    },
+    (err) => {
+      this.errors = err.message;
+      this.loading = false;
+    }
+    );
   }
 
   // Form Value Getters
