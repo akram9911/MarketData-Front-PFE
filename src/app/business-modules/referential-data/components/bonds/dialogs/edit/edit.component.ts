@@ -111,6 +111,7 @@ import { IndexationTenor } from "../../../IndexationTenor/models/indexationTenor
   ],
 })
 export class EditComponent extends TerminateComponent implements OnInit {
+  affichageDataForm:boolean=false;
   // Lists for general step
   assetClasses: AssetClass[] = [];
   bondSubClasses: BondSubClass[] = [];
@@ -487,6 +488,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((bond) => {
         this.editedBond = bond;
+        this.affichageDataForm=true;
         this.searchIssuerControl.patchValue(bond.Issuer);
         this._generalGroup.patchValue({
           Isin: bond.Isin,
