@@ -1393,7 +1393,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
                 this.loading = false;
               },
               (err) => {
-                this.errors = err;
+                this.errors = err.message;
                 this.loading = false;
               }
             );
@@ -2005,6 +2005,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
 
   flattenErrors(obj) {
+    console.log(obj);
     return Object.keys(obj).map((x) => obj[x]);
   }
 }
