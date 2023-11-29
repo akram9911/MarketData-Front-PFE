@@ -766,7 +766,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
         this._couponGroup.patchValue({
           CouponFrequencyID: this.frequencies.find(
             (x) => x.ShortName == BondDtoDefaultValues.get("CouponFrequencyID")
-          ).ID,
+          )?.ID,
           AmortizationFrequencyID: this.frequencies.find(
             (x) =>
               x.ShortName == BondDtoDefaultValues.get("AmortizationFrequencyID")
@@ -786,7 +786,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
           MaturityDateRollingID: this.dateRollings.find(
             (x) =>
               x.ShortName == BondDtoDefaultValues.get("MaturityDateRollingID")
-          ).ID,
+          )?.ID,
           DateRollingID: this.dateRollings.find(
             (x) => x.ShortName == BondDtoDefaultValues.get("DateRollingID")
           )?.ID,
@@ -796,7 +796,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
         this._conventionsGroup.patchValue({
           DayCountID: this.dayCounts.find(
             (x) => x.ShortName == BondDtoDefaultValues.get("DayCountID")
-          ).ID,
+          )?.ID,
           AccruedDayCountID: this.dayCounts.find(
             (x) => x.ShortName == BondDtoDefaultValues.get("AccruedDayCountID")
           )?.ID,
@@ -806,7 +806,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
         this._extrasGroup.patchValue({
           ValidationStatusID: this.validationStatuses.find(
             (x) => x.ShortName == BondDtoDefaultValues.get("ValidationStatusID")
-          ).ID,
+          )?.ID,
         });
       this.affichageDataForm=true;
   }
