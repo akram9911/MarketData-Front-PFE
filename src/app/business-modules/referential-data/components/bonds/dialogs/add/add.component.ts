@@ -238,8 +238,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.fillLists();
     this.initForms();
+    this.fillLists();
+  
   }
 
   // errorsAlreadyDisplayed = false;
@@ -632,11 +633,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       startWith(""),
       map((value) => this._filterIssuers(value))
     );
-    this.searchIssuerControl.patchValue(
-      this.issuers.find(
-        (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
-      )
-    );
 
     res = resTab[1];
     this.guarantors = res;
@@ -718,12 +714,22 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
   }
   patchValues() {
-        // This is redundant just for the sake of kepping the integrity of the general form group, it has nothing todo with the form value, because the the issuer ID is taken from the autocomplete form control.
+    
+    this._couponGroup.patchValue({ReferenceDate:  BondDtoDefaultValues.get("ReferenceDate")});
+    this._couponGroup.patchValue({IrregularCoupon:   BondDtoDefaultValues.get("IrregularCoupon")});
+    this._couponGroup.patchValue({CouponMethod:   BondDtoDefaultValues.get("CouponMethod")});
+    this._couponGroup.patchValue({ResetBusLagB: BondDtoDefaultValues.get("CouponResetBusLagB")});
+    this._couponGroup.patchValue({ResetInArrearB: BondDtoDefaultValues.get("CouponResetInArrearB")});
         this._generalGroup.patchValue({
           IssuerID: this.issuers.find(
             (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
           )?.ID,
         });
+        this.searchIssuerControl.patchValue(
+          this.issuers.find(
+            (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
+          )
+        );
         this._generalGroup.patchValue({
           GuarantorID: this.guarantors.find(
             (x) => x.ShortName == BondDtoDefaultValues.get("GuarantorID")
