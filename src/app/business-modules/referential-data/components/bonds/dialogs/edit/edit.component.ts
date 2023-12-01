@@ -489,7 +489,13 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .subscribe((bond) => {
         this.editedBond = bond;
         this.affichageDataForm=true;
-        this.searchIssuerControl.patchValue(bond.Issuer);
+        //this.searchIssuerControl.patchValue(bond.Issuer);
+        this.searchIssuerControl.patchValue(
+          this.issuers.find(
+            (x) => x.ID == bond.IssuerID
+          )
+        );
+    
         this._generalGroup.patchValue({
           Isin: bond.Isin,
           AssetClassID: bond.AssetClassID,
