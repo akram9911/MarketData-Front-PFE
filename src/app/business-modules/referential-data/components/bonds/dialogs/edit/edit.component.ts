@@ -206,6 +206,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
   searchIssuerControl = new FormControl("");
   filteredIssuers: Observable<Issuer[]>;
 
+  optionTypes: Map<number, string>=new Map<number, string>();
+
   loading = false;
 
   constructor(
@@ -626,7 +628,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           IsCallable: bond.IsCallable,
           IsPuttable: bond.IsPuttable,
         });
-
+        this.optionTypes=this.getTypeOptions();
         this._convertibiliteGroup.patchValue({
           IsConvertible: bond.IsConvertible,
         });
@@ -877,7 +879,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
         ID: V ? V.ID : null,
         general: this._fb.group({
           OptionType: [
-            V ? V.OptionType : "",
+            V ? (V.OptionType?OptionTypes[V.OptionType]:"" ): "",
             [Validators.required, ServerValidation],
           ],
           StartDate: [
@@ -1549,15 +1551,19 @@ export class EditComponent extends TerminateComponent implements OnInit {
     });
   }
 
-  getTypeOptions() {
-    const optionTypes = new Map<string, number>();
+  IsCallablePuttableOnChangeValue() {
+      this.optionTypes=this.getTypeOptions();
+  }
+
+  private getTypeOptions(){
+    const _optionTypes = new Map<number, string>();
     if (this._optionaliteGroup.value.IsCallable) {
-      optionTypes.set("Call", OptionTypes.Call);
+      _optionTypes.set(OptionTypes.Call,"Call");
     }
     if (this._optionaliteGroup.value.IsPuttable) {
-      optionTypes.set("Put", OptionTypes.Put);
+      _optionTypes.set(OptionTypes.Put,"Put");
     }
-    return optionTypes;
+    return _optionTypes;
   }
   showOptions() {
     return (

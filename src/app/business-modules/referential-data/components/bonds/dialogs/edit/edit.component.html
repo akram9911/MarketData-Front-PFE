@@ -2714,7 +2714,7 @@
 
           <div class="row">
             <div class="col-6 checkbox-col">
-              <mat-checkbox color="primary" formControlName="IsCallable"
+              <mat-checkbox color="primary" formControlName="IsCallable"   (change)="IsCallablePuttableOnChangeValue()"
                 >Callable</mat-checkbox
               >
               <mat-error
@@ -2728,7 +2728,7 @@
               </mat-error>
             </div>
             <div class="col-6 checkbox-col">
-              <mat-checkbox color="primary" formControlName="IsPuttable"
+              <mat-checkbox color="primary" formControlName="IsPuttable"  (change)="IsCallablePuttableOnChangeValue()"
                 >Puttable</mat-checkbox
               >
               <mat-error
@@ -2779,7 +2779,7 @@
                   <mat-panel-title>
                     <tr class="expansion-header lead">
                       <td>
-                        {{ DynamicBondOptions.value[i].general.OptionType }}
+                        {{ DynamicBondOptions.value[i].general.OptionType?optionTypes.get(DynamicBondOptions.value[i].general.OptionType):"" }}
                       </td>
                       <td>
                         {{
@@ -2873,10 +2873,10 @@
                             <mat-label>Option type</mat-label>
                             <mat-select formControlName="OptionType">
                               <mat-option
-                                *ngFor="let to of getTypeOptions() | keyvalue"
-                                [value]="to.value"
+                                *ngFor="let to of optionTypes | keyvalue"
+                                [value]="to.key"
                               >
-                                {{ to.key }}
+                                {{ to.value }}
                               </mat-option>
                             </mat-select>
                           </mat-form-field>

@@ -213,6 +213,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
   searchIssuerControl = new FormControl("");
   filteredIssuers: Observable<Issuer[]>;
 
+  optionTypes: Map<number, string>=new Map<number, string>();
+
   @ViewChild("stepper") stepper: MatStepper;
 
   constructor(
@@ -1366,16 +1368,20 @@ IsFloatingOnChangeValue() {
     });
   }
 
-  getTypeOptions() {
-    const optionTypes = new Map<string, number>();
-    if (this._optionaliteGroup.value.IsCallable) {
-      optionTypes.set("Call", OptionTypes.Call);
-    }
-    if (this._optionaliteGroup.value.IsPuttable) {
-      optionTypes.set("Put", OptionTypes.Put);
-    }
-    return optionTypes;
+IsCallablePuttableOnChangeValue() {
+    this.optionTypes=this.getTypeOptions();
+}
+
+private getTypeOptions(){
+  const _optionTypes = new Map<number, string>();
+  if (this._optionaliteGroup.value.IsCallable) {
+    _optionTypes.set(OptionTypes.Call,"Call");
   }
+  if (this._optionaliteGroup.value.IsPuttable) {
+    _optionTypes.set(OptionTypes.Put,"Put");
+  }
+  return _optionTypes;
+}
   showOptions() {
     return (
       this._optionaliteGroup.value.IsCallable ||
