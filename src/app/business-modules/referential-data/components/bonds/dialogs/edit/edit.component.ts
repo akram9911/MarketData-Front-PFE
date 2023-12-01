@@ -278,24 +278,23 @@ export class EditComponent extends TerminateComponent implements OnInit {
       TenorID: ["", [ServerValidation]],
       SpreadAtIssueDate: [0, [ServerValidation]],
       InterestAdjustment: [false, [ServerValidation]],
-      ReferenceDate: [
-        BondDtoDefaultValues.get("ReferenceDate"),
+      ReferenceDate: ["",
         [ServerValidation],
       ],
       IrregularCoupon: [
-        BondDtoDefaultValues.get("IrregularCoupon"),
+        "",
         [ServerValidation],
       ],
       InterestStartDate: ["", [ServerValidation]],
       CouponMethod: [
-        BondDtoDefaultValues.get("CouponMethod"),
+        '',
         [ServerValidation],
       ],
       AmortizationModeID: ["", [Validators.required, ServerValidation]],
       AmortizationFrequencyID: ["", [Validators.required, ServerValidation]],
       FirstRedemptionDate: ["", [ServerValidation]],
-      ResetBusLagB: [BondDtoDefaultValues.get("CouponResetBusLagB"), [ServerValidation]],
-      ResetInArrearB: [BondDtoDefaultValues.get("CouponResetInArrearB"), [ServerValidation]],
+      ResetBusLagB: ["", [ServerValidation]],
+      ResetInArrearB: ["", [ServerValidation]],
       ResetDays: [{value: null, disabled: true}, [ServerValidation]],     
     });
     this._conventionsGroup = this._fb.group({
@@ -770,189 +769,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
               (err) =>{ this.patchForm();}
            );
           });
-
-
-
-
-   /* this._issuerService
-      .GetAll()
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.issuers = res.sort(SORTSTRING);
-        this.filteredIssuers = this.searchIssuerControl.valueChanges.pipe(
-          startWith(""),
-          map((value) => this._filterIssuers(value))
-        );
-        this.searchIssuerControl.patchValue(
-          this.issuers.find(
-            (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
-          )
-        );
-      });
-    this._guarantorService
-      .GetAll()
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.guarantors = res;
-      });
-
-    this._basicTypeGetterService
-      .getAll(BasicTypes.AssetClasses)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.assetClasses = res));
-    this._bondSubClassService.getAll()
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.bondSubClasses = (res as BondSubClass[]).filter(x => x.Category == 'Bond')));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.Currencies)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.currencies = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.Sectors)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.sectors = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.Forms)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.forms = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.StockExchange)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.stockExchanges = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.Seniorities)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.seniorities = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.Countries)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.countries = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.Frequency)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.frequencies = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.AmortizationModes)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.amortizationModes = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.Calendar)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.calendars = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.DateRolling)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.dateRollings = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.DayCount)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.dayCounts = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.DayType)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.dayTypes = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.OptionStyles)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.optionStyles = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.Settlements)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.settelements = res));
-    this._indexationsService
-      .getAll()
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.indexations = res as Indexation[]));
-    this._tenorService
-      .GetAll()
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.allTenors = res));
-    this._indexationTenorService
-      .GetAll()
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {this.indexationsTenors = res},
-     (err) =>{});
-    this._basicTypeGetterService
-      .getAll(BasicTypes.Modes)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.modes = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.Depositaire)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.depositaires = res));
-
-      this._basicTypeGetterService
-      .getAll(BasicTypes.DepositaireCentral)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.depositairesCentral = res));
-
-    this._basicTypeGetterService
-      .getAll(BasicTypes.MarketType)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.marketTypes = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.MaturityCode)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.maturityCodes = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.QuantityType)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.quotationTypes = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.RateType)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.rateTypes = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.RoundingMethod)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.roundingMethods = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.RiskCategory)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.riskCategories = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.YieldFormula)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.yieldFormulas = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.QuantityType)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.quantityTypes = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.SecuritySector)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.securitySectors = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.RateNature)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.rateNatures = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.DateRollingConvention)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.dateRollingConventions = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.SecteurGestion)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.secteurGestions = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.QuotationNature)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.quotationNatures = res));
-    this._basicTypeGetterService
-      .getAll(BasicTypes.RiskSecteur)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.riskSecteurs = res));
-
-      this._basicTypeGetterService
-      .getAll(BasicTypes.ValidationStatus)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.validationStatuses = res;
-      });
-    this._basicTypeGetterService
-      .getAll(BasicTypes.QuotationModes)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => (this.quotationModes = res));*/
   }
   private fillListsSansErreurs(resTab: (IndexationTenor[] | Issuer[] | Guarantor[] | Tenor[] | BondSubClass[] | BasicModel[] | Indexation[])[]) {
     var res;
@@ -962,11 +778,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       startWith(""),
       map((value) => this._filterIssuers(value))
     );
-    this.searchIssuerControl.patchValue(
-      this.issuers.find(
-        (x) => x.ShortName == BondDtoDefaultValues.get("IssuerID")
-      )
-    );
+
 
     res = resTab[1];
     this.guarantors = res;
