@@ -403,9 +403,10 @@ export class AddComponent extends TerminateComponent implements OnInit {
       DynamicCashflows: this._fb.array([]),
     });
 
-    //this.validationRules();
+   
 
     this._addForm.get("coupon.TenorID").disable();
+    this.validationRules();
   }
 
   validationRules() {
@@ -478,8 +479,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
           this._addForm.get("coupon.FirstRedemptionDate").enable();
         }
       });
-
-    this._addForm.get(".couponIsFloating").valueChanges.subscribe((v) => {
+    this._addForm.get("coupon.IsFloating").valueChanges.subscribe((v) => {
       if (v) {
         this._addForm.get("coupon.IndexationRateId").enable();
         this._addForm.get("coupon.SpreadAtIssueDate").enable();

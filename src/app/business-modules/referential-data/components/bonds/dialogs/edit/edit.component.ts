@@ -396,6 +396,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
       DynamicCashflows: this._fb.array([]),
     });
 
+    this.validationRules();
+
   }
 
   validationRules(){
