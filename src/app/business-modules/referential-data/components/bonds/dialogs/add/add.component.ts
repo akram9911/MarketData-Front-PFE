@@ -570,7 +570,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     }
   }
   loadValues() {
-    const listDataSansErreurs: Observable<Issuer[]|Guarantor[]|Tenor[]|IndexationTenor[]|BondSubClass[]|BasicModel[]|IndexationTenor[]|Tenor[]|Indexation[] >[] = [
+    const listDataSansErreurs: Observable<Issuer[]|Guarantor[]|Tenor[]|IndexationTenor[]|BondSubClass[]|BasicModel[]|IndexationTenor[]|Tenor[]|Indexation[]|CentralizingAgent[] >[] = [
       this._issuerService.GetAll().pipe(takeUntil(this._destroyed$)),
       this._guarantorService.GetAll().pipe(takeUntil(this._destroyed$)),
       this._basicTypeGetterService.getAll(BasicTypes.AssetClasses),
@@ -609,7 +609,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
       this._basicTypeGetterService.getAll(BasicTypes.QuotationNature),
       this._basicTypeGetterService.getAll(BasicTypes.RiskSecteur),
       this._basicTypeGetterService.getAll(BasicTypes.ValidationStatus),
-      this._basicTypeGetterService.getAll(BasicTypes.QuotationModes)
+      this._basicTypeGetterService.getAll(BasicTypes.QuotationModes),
+      this._centralizingAgentService.GetAll()
+
       ];
 
     
@@ -627,7 +629,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
            );
           });
   }
-  private fillListsSansErreurs(resTab: (IndexationTenor[] | Issuer[] | Guarantor[] | Tenor[] | BondSubClass[] | BasicModel[] | Indexation[])[]) {
+  private fillListsSansErreurs(resTab: (IndexationTenor[] | Issuer[] | Guarantor[] | Tenor[] | BondSubClass[] | BasicModel[] | Indexation[]|CentralizingAgent[])[]) {
     var res;
     res = resTab[0];
     this.issuers = res.sort(SORTSTRING);
@@ -713,6 +715,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
     res = resTab[38];
     this.quotationModes = res;
+
+    res = resTab[39];
+    this.centralizingAgents = res
 
   }
   patchValues() {
@@ -816,6 +821,14 @@ export class AddComponent extends TerminateComponent implements OnInit {
             (x) => x.ShortName == BondDtoDefaultValues.get("ValidationStatusID")
           )?.ID,
         });
+
+        this._generalGroup.patchValue({
+          CentralizingAgentID: this.centralizingAgents.find(
+            (x) =>
+              x.ShortName == BondDtoDefaultValues.get("CentralizingAgentID")
+          )?.ID,
+        });
+
       this.affichageDataForm=true;
   }
 

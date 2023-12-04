@@ -57,6 +57,7 @@ import {
 import {
   IssuerService,
   GuarantorService,
+  CentralizingAgentService,
 } from "../../../entities/services/entity.service";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 import { BondDto, BondDtoDefaultValues } from "../../models/bond-dto.model";
@@ -224,6 +225,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _indexationsService : IndexationsService,
     private _tenorService : TenorService,
     private _indexationTenorService : IndexationTenorService,
+    private _centralizingAgentService: CentralizingAgentService,
     private _fb: FormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -716,7 +718,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
  
   initData() {
-    const listDataSansErreurs: Observable<Issuer[]|Guarantor[]|Tenor[]|IndexationTenor[]|BondSubClass[]|BasicModel[]|IndexationTenor[]|Tenor[]|Indexation[] >[] = [
+    const listDataSansErreurs: Observable<Issuer[]|Guarantor[]|Tenor[]|IndexationTenor[]|BondSubClass[]|BasicModel[]|IndexationTenor[]|Tenor[]|Indexation[] |CentralizingAgent[] >[] = [
       this._issuerService.GetAll().pipe(takeUntil(this._destroyed$)),
       this._guarantorService.GetAll().pipe(takeUntil(this._destroyed$)),
       this._basicTypeGetterService.getAll(BasicTypes.AssetClasses),
@@ -755,7 +757,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
       this._basicTypeGetterService.getAll(BasicTypes.QuotationNature),
       this._basicTypeGetterService.getAll(BasicTypes.RiskSecteur),
       this._basicTypeGetterService.getAll(BasicTypes.ValidationStatus),
-      this._basicTypeGetterService.getAll(BasicTypes.QuotationModes)
+      this._basicTypeGetterService.getAll(BasicTypes.QuotationModes),
+      this._centralizingAgentService.GetAll()
       ];
 
     
@@ -772,7 +775,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
            );
           });
   }
-  private fillListsSansErreurs(resTab: (IndexationTenor[] | Issuer[] | Guarantor[] | Tenor[] | BondSubClass[] | BasicModel[] | Indexation[])[]) {
+  private fillListsSansErreurs(resTab: (IndexationTenor[] | Issuer[] | Guarantor[] | Tenor[] | BondSubClass[] | BasicModel[] | Indexation[]|CentralizingAgent[])[]) {
     var res;
     res = resTab[0];
     this.issuers = res.sort(SORTSTRING);
@@ -859,6 +862,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
 
     res = resTab[38];
     this.quotationModes = res;
+
+    res = resTab[39];
+    this.centralizingAgents = res
 
   }
   // Form Array Getters
