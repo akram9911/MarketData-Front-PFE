@@ -46,6 +46,7 @@ import {
   OptionTypes,
   CouponResetDaysEnumMap,
   CouponResetDaysEnum,
+  CouponMethod,
 } from "../../../common/enums/common-eums.enum";
 import {
   FormGroup,
@@ -543,7 +544,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
           TenorID: bond.TenorID,
           IrregularCoupon: bond.IrregularCoupon,
           InterestStartDate: bond.InterestStartDate,
-          CouponMethod: bond.CouponMethod,
+          CouponMethod:CouponMethod[bond.CouponMethod],
           AmortizationModeID: bond.AmortizationModeID,
           AmortizationFrequencyID: bond.AmortizationFrequencyID,
           FirstRedemptionDate: bond.FirstRedemptionDate,
