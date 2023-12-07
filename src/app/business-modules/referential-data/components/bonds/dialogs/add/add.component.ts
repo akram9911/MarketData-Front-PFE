@@ -271,7 +271,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       ExchangeID: ["", [Validators.required, ServerValidation]],
       SeniorityID: ["", [ServerValidation]],
       Guaranty: [false, [ServerValidation]],
-      GuarantorID: [{ value: "", disabled: false }, [ServerValidation]],
+      GuarantorID: [{ value: "", disabled: true }, [ServerValidation]],
       Collateral: [false, [ServerValidation]], //removed disabled rule , check edit dialog init form comment
       IsCollateralized: [false, [ServerValidation]],
       CentralizingAgentID: ["", [ServerValidation]],
