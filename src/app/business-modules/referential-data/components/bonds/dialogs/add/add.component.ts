@@ -435,6 +435,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
         this._addForm.get("general.GuarantorID").enable();
       } else {
         this._addForm.get("general.GuarantorID").disable();
+        this._generalGroup.patchValue({
+          GuarantorID: null
+        });
       }
     });
     this._addForm.get("conventions.NumberExDvdDays").disable();

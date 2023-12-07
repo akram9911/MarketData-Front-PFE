@@ -423,6 +423,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
         this._editForm.get("general.GuarantorID").enable();
       } else {
         this._editForm.get("general.GuarantorID").disable();
+        this._generalGroup.patchValue({
+          GuarantorID: null
+        });
       }
     });
     //Check description in form init to why we commented this rule.
