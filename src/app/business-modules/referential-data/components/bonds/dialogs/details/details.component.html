@@ -20,19 +20,11 @@
         </tr>
         <tr>
           <td><b>Asset class</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.AssetClass"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.AssetClass?.Description }}</td>
         </tr>
         <tr>
           <td><b>Bond type</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.BondSubClass"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.BondSubClass?.Description }}</td>
         </tr>
         <tr>
           <td><b>Name</b></td>
@@ -40,28 +32,18 @@
         </tr>
         <tr>
           <td><b>Issuer</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.Issuer"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.Issuer?.Description }}</td>
         </tr>
         <tr>
           <td><b>Currency</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.Currency"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.Currency?.Description }}</td>
         </tr>
         <tr>
           <td><b>Form</b></td>
-          <td>
-            <basic-model-chip [element]="selectedBond?.Form"></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.Form?.Description }}</td>
         </tr>
         <tr>
-          <td><b>Quatation</b></td>
+          <td><b>Quotation</b></td>
           <td>
             <mat-icon *ngIf="selectedBond?.Quotation">done</mat-icon>
             <mat-icon *ngIf="!selectedBond?.Quotation">clear</mat-icon>
@@ -69,19 +51,11 @@
         </tr>
         <tr>
           <td><b>Exchange</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.Exchange"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.Exchange?.Description }}</td>
         </tr>
         <tr>
           <td><b>Seniority</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.Seniority"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.Seniority?.Description }}</td>
         </tr>
         <tr>
           <td><b>Guaranty</b></td>
@@ -92,11 +66,7 @@
         </tr>
         <tr>
           <td><b>Guarantor</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.Guarantor"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.Guarantor?.Description }}</td>
         </tr>
         <tr>
           <td><b>Collateral</b></td>
@@ -107,11 +77,7 @@
         </tr>
         <tr>
           <td><b>Centralizing agent</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.CentralizingAgent"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.CentralizingAgent?.Description }}</td>
         </tr>
         <tr>
           <td><b>Is dematerialized</b></td>
@@ -172,11 +138,7 @@
         </tr>
         <tr>
           <td><b>Country</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.Country"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.Country?.Description }}</td>
         </tr>
       </table>
     </mat-tab>
@@ -184,11 +146,7 @@
       <table class="table table-hover">
         <tr>
           <td><b>Coupon frequency</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.CouponFrequency"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.CouponFrequency?.Description }}</td>
         </tr>
         <tr>
           <td><b>Coupon rate</b></td>
@@ -232,19 +190,11 @@
         </tr>
         <tr>
           <td><b>Amortization mode</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.AmortizationMode"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.AmortizationMode?.Description }}</td>
         </tr>
         <tr>
           <td><b>Amortization frequency</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.AmortizationFrequency"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.AmortizationFrequency?.Description }}</td>
         </tr>
         <tr>
           <td><b>First redemption date</b></td>
@@ -256,44 +206,24 @@
       <table class="table table-hover">
         <tr>
           <td><b>Calendar</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.Calendar"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.Calendar?.Description }}</td>
         </tr>
 
         <tr>
           <td><b>Maturity date rolling</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.MaturityDateRolling"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.MaturityDateRolling?.Description }}</td>
         </tr>
         <tr>
           <td><b>Day count</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.DayCount"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.DayCount?.Description }}</td>
         </tr>
         <tr>
           <td><b>Day rolling</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.DateRolling"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.DateRolling?.Description }}</td>
         </tr>
         <tr>
           <td><b>Accrued day count</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.AccruedDayCount"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.AccruedDayCount?.Description }}</td>
         </tr>
         <tr>
           <td><b>Coupon rounding</b></td>
@@ -321,11 +251,7 @@
         </tr>
         <tr>
           <td><b>Type Of ExDividend Days</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.TypeOfExDvdDays"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.TypeOfExDvdDays?.Description }}</td>
         </tr>
         <tr>
           <td><b>Payment Lag</b></td>
@@ -333,11 +259,7 @@
         </tr>
         <tr>
           <td><b>Payment Lag day type</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.TypeOfPaymentLagDays"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.TypeOfPaymentLagDays?.Description }}</td>
         </tr>
 
         <tr>
@@ -367,111 +289,59 @@
       <table class="table table-hover">
         <tr>
           <td><b>Depositaire</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.Depositaire"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.Depositaire?.Description }}</td>
         </tr>
 
         <tr>
           <td><b>MarketType</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.MarketType"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.MarketType?.Description }}</td>
         </tr>
 
         <tr>
           <td><b>MaturityCode</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.MaturityCode"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.MaturityCode?.Description }}</td>
         </tr>
 
         <tr>
           <td><b>QuotationType</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.QuotationType"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.QuotationType?.Description }}</td>
         </tr>
         <tr>
           <td><b>RateType</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.RateType"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.RateType?.Description }}</td>
         </tr>
 
         <tr>
           <td><b>CouponRateRoundingMethod</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.CouponRateRoundingMethod"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.CouponRateRoundingMethod?.Description }}</td>
         </tr>
         <tr>
           <td><b>CapitalizationRoundingMethod</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.CapitalizationRoundingMethod"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.CapitalizationRoundingMethod?.Description }}</td>
         </tr>
         <tr>
           <td><b>YieldRoundingMethod</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.YieldRoundingMethod"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.YieldRoundingMethod?.Description }}</td>
         </tr>
         <tr>
           <td><b>PriceRoundingMethod</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.PriceRoundingMethod"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.PriceRoundingMethod?.Description }}</td>
         </tr>
         <tr>
           <td><b>AmortizationRoundingMethod</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.AmortizationRoundingMethod"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.AmortizationRoundingMethod?.Description }}</td>
         </tr>
         <tr>
           <td><b>RiskCategory</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.RiskCategory"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.RiskCategory?.Description }}</td>
         </tr>
         <tr>
           <td><b>YieldFormula</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.YieldFormula"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.YieldFormula?.Description }}</td>
         </tr>
         <tr>
           <td><b>QuantityType</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.QuantityType"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.QuantityType?.Description }}</td>
         </tr>
 
         <tr>
@@ -562,52 +432,28 @@
         </tr>
         <tr>
           <td><b>Security Sector</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.SecuritySector"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.SecuritySector?.Description }}</td>
         </tr>
         <tr>
           <td><b>Rate Nature</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.RateNature"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.RateNature?.Description }}</td>
         </tr>
 
         <tr>
           <td><b>DateRolling Convention</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.DateRollingConvention"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.DateRollingConvention?.Description }}</td>
         </tr>
         <tr>
           <td><b>Secteur Gestion</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.SecteurGestion"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.SecteurGestion?.Description }}</td>
         </tr>
         <tr>
           <td><b>Quotation Nature</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.QuotationNature"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.QuotationNature?.Description }}</td>
         </tr>
         <tr>
           <td><b>Risk Secteur</b></td>
-          <td>
-            <basic-model-chip
-              [element]="selectedBond?.RiskSecteur"
-            ></basic-model-chip>
-          </td>
+          <td>{{ selectedBond.RiskSecteur?.Description }}</td>
         </tr>
         <tr>
           <td><b>Cusip Code</b></td>
