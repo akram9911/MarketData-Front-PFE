@@ -127,12 +127,6 @@
           <td>{{ selectedBond?.IssuedAmmount | number : ".8" : "fr-FR" }}</td>
         </tr>
         <tr>
-          <td><b>Spread at issue date (Bps)</b></td>
-          <td>
-            {{ selectedBond?.SpreadAtIssueDate | number : ".8" : "fr-FR" }}
-          </td>
-        </tr>
-        <tr>
           <td><b>Issue price</b></td>
           <td>{{ selectedBond?.IssuePrice | number : ".8" : "fr-FR" }}</td>
         </tr>
@@ -163,7 +157,20 @@
           <td>
             <b>Indexation Rate</b>
           </td>
-          <td>{{selectedBond?.IndexationRateID}}</td>
+          <td>{{selectedBond?.IndexationRate.Description}}</td>
+        </tr>
+        <tr>
+          <td>
+            <b>Tenor</b>
+          </td>
+          <td>{{selectedBond?.Tenor.Name}}</td>
+        </tr>
+
+        <tr>
+          <td><b>Spread at issue date (Bps)</b></td>
+          <td>
+            {{ selectedBond?.SpreadAtIssueDate | number : ".8" : "fr-FR" }}
+          </td>
         </tr>
         <tr>
           <td><b>Interest adjustment</b></td>
@@ -509,7 +516,7 @@
           </td>
         </tr>
         <tr>
-          <td><b>StartDate</b></td>
+          <td><b>First Coupon Date</b></td>
           <td>{{ selectedBond?.StartDate | date : "dd/MM/yyyy" }}</td>
         </tr>
       </table>

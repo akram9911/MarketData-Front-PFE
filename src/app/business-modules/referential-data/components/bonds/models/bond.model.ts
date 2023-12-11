@@ -39,7 +39,8 @@ import {
   SocieteGestion,
   ValidationStatus,
   QuotationMode,
-  DepositaireCentral
+  DepositaireCentral,
+  Indexation
 } from "../../common/models/common-models.model";
 import {
   ReferenceDate,
@@ -198,6 +199,7 @@ export class Bond implements IModel {
   QuotationModeID: number;
   QuotationMode: QuotationMode;
   IndexationRateID: number;
+  IndexationRate : Indexation;
   TenorID : number;
   Tenor : Tenor;
 
