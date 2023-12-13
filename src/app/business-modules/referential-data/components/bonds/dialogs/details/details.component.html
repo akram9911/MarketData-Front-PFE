@@ -475,6 +475,10 @@
           <td>{{ selectedBond?.Underlying }}</td>
         </tr>
         <tr>
+          <td><b>Validation Status</b></td>
+          <td>{{ selectedBond?.ValidationStatus?.Description }}</td>
+        </tr>
+        <tr>
           <td><b>Tick</b></td>
           <td>
             {{ selectedBond?.Tick | number : ".8" : "fr-FR" }}
