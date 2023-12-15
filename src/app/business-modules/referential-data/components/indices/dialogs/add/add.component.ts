@@ -92,7 +92,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   ngOnInit(): void {
     this.fillLists();
     this._generalGroup = this._fb.group({
-      ISIN: ["", [ServerValidation]],
+      ISIN: ["", [Validators.required, ServerValidation]],
       ReutersCode: ["", [ServerValidation]],
       TICKER: ["", [ServerValidation]],
       DeviseID: ["", [Validators.required, ServerValidation]],

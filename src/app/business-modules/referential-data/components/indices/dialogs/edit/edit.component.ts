@@ -94,7 +94,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
   initForms() {
     this._generalGroup = this._fb.group({
-      ISIN: ["", [ServerValidation]],
+      ISIN: ["", [Validators.required, ServerValidation]],
       ReutersCode: ["", [ServerValidation]],
       TICKER: ["", [ServerValidation]],
       DeviseID: ["", [Validators.required, ServerValidation]],
@@ -202,7 +202,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
         typeCompo: [TypeCompoIndiceMap.get(typeCompo), []],
         ActionID: [v ? v.EquityLinkedID : null, [ServerValidation]],
         IndiceID: [v ? v.IndiceLinkedID : null, [ServerValidation]],
-        ISIN: [v ? this.getLincketISIN(v) : "", [ServerValidation]],
+        ISIN: [v ? this.getLincketISIN(v) : "", [Validators.required, ServerValidation]],
         Poids: [v ? v.Poids : "", [ServerValidation]],
         NombreTitres: [v ? v.NombreTitre : "", [ServerValidation]],
         Cours: [v ? v.Cours : "", [ServerValidation]],
