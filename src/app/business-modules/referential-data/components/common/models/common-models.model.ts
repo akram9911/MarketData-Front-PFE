@@ -143,7 +143,7 @@ export class SettlementAudit extends BasicModelAudit {
 }
 // Indexation
 export class Indexation extends BasicModel {
-  Isin: string;
+  IndexPrincipal: string;
   CurrencyID: number;
   Currency : Currency;
   DayCountID: number;

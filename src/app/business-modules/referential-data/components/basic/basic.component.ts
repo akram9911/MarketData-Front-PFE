@@ -95,7 +95,7 @@ export class BasicComponent extends PswCRUDComponent {
         this.displayedColumns = this.columns = [
           "ShortName",
           "Description",
-          "Isin",
+          "IndexPrincipal",
           "Operations",
         ];
 
@@ -191,10 +191,9 @@ export class BasicComponent extends PswCRUDComponent {
         this._excelService.exportAsExcelFile(
           res.map((x) => {
             return {
-              ID: x.ID,
               ShortName: x.ShortName,
               Description: x.Description,
-              Isin : x.Isin,
+              IndexPrincipal : x.IndexPrincipal,
             };
           }),
           this.title
@@ -207,7 +206,6 @@ export class BasicComponent extends PswCRUDComponent {
         this._excelService.exportAsExcelFile(
           res.map((x) => {
             return {
-              ID: x.ID,
               ShortName: x.ShortName,
               Description: x.Description,
             };
