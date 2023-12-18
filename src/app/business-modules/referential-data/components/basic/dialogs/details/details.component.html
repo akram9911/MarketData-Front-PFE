@@ -16,27 +16,27 @@
     </tr>
     <tr *ngIf="data.type == basicTypes.Indexations">
       <td>Currency</td>
-      <td>{{ data.element.Currency.ShortName }}</td>
+      <td>{{ data.element.Currency?.ShortName }}</td>
     </tr>
     <tr *ngIf="data.type == basicTypes.Indexations">
       <td>Day count</td>
-      <td>{{ data.element.DayCount.ShortName }}</td>
+      <td>{{ data.element.DayCount?.ShortName }}</td>
     </tr>
     <tr *ngIf="data.type == basicTypes.Indexations">
       <td>Market</td>
-      <td>{{ data.element.StockExchange.ShortName }}</td>
+      <td>{{ data.element.StockExchange?.ShortName }}</td>
     </tr>
     <tr *ngIf="data.type == basicTypes.Indexations">
       <td>Publish frequency</td>
-      <td>{{ data.element.PublishFrequency.ShortName }}</td>
+      <td>{{ data.element.PublishFrequency?.ShortName }}</td>
     </tr>
     <tr *ngIf="data.type == basicTypes.Indexations">
       <td>Calendar</td>
-      <td>{{ data.element.Calendar.ShortName }}</td>
+      <td>{{ data.element.Calendar?.ShortName }}</td>
     </tr>
     <tr *ngIf="data.type == basicTypes.Indexations">
       <td>Coupon frequency</td>
-      <td>{{ data.element.CouponFrequency.ShortName }}</td>
+      <td>{{ data.element.CouponFrequency?.ShortName }}</td>
     </tr>
     <tr *ngIf="data.type == basicTypes.Indexations">
       <td>Tenors</td>

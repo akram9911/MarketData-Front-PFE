@@ -230,6 +230,7 @@ export class BasicComponent extends PswCRUDComponent {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         let item : number[] = [];
+        this.tenors = [];
         res.map(({TenorID}) => item.push(TenorID));
         tenorSelection.map((tenor) => {
           if(item.includes(tenor.ID))

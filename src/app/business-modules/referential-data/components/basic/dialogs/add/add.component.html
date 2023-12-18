@@ -13,6 +13,7 @@
 
     <div class="form">
       <mat-form-field color="primary" appearance="outline">
+        <mat-label> Name </mat-label>
         <input
           matInput
           placeholder="Name"
@@ -24,13 +25,13 @@
     </div>
     <div class="form">
       <mat-form-field color="primary" appearance="outline">
+        <mat-label> Description </mat-label>
         <input
           matInput
           placeholder="Description"
           [(ngModel)]="_basicElement.Description"
           name="Description"
         />
-        <mat-hint>(Optional)</mat-hint>
       </mat-form-field>
     </div>
     <div class="form" *ngIf="data.type == basicTypes.BondSubClass">
@@ -45,6 +46,7 @@
     </div>
     <div class="form" *ngIf="data.type == basicTypes.Indexations">
       <mat-form-field color="primary" appearance="outline">
+        <mat-label> Index Principal </mat-label>
         <input
           matInput
           placeholder="Index Principal"

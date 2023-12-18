@@ -204,4 +204,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
       return new IndexationTenor(indexationID,tenor.ID);
     });
   }
+
+  flattenErrors(obj) {
+    return Object.keys(obj).map((x) => obj[x]);
+  }
 }

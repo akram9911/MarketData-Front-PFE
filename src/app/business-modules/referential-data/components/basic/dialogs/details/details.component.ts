@@ -18,6 +18,7 @@ export class DetailsComponent implements OnInit {
   ngOnInit() {
     if(this.data.type == this.basicTypes.Indexations)
     {
+      this.tenors = '';
       this.data.tenors.map((tenor) => {
         if (this.tenors != '')
         {
