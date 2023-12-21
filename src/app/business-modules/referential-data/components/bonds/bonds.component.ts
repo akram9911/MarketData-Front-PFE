@@ -159,7 +159,7 @@ export class BondsComponent extends PswCRUDComponent {
   }
 
   selectIsin(e) {
-    this.searchCriteria.Bond.Isin = e;
+    this.searchCriteria.Bond.Isin =(typeof e === "string")?e:null;
   }
   selectIssuer(e) {
     this.searchCriteria.Bond.IssuerID = e.ID;

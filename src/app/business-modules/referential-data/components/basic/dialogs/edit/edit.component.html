@@ -2,35 +2,42 @@
 
 <div class="container-fluid" mat-dialog-content>
   <form class="mat-dialog-content" (ngSubmit)="submit()" #formControl="ngForm">
-    <div
+    <!-- <div
       class="alert alert-danger lead"
       *ngIf="errors?.ShortName"
       style="font-size: smaller"
     >
       <div *ngFor="let err of errors?.ShortName">- {{ err }}</div>
       <div *ngFor="let err of errors?.Description">- {{ err }}</div>
-    </div>
+    </div> -->
 
     <div class="form">
       <mat-form-field color="primary" appearance="outline">
-        <input
-          matInput
+        <mat-label>Name</mat-label>
+        <input matInput
+          type="text"
           placeholder="Name"
           [(ngModel)]="_basicElement.ShortName"
           name="ShortName"
           required
         />
+        <mat-error
+        *ngIf="errors?.ShortName"
+      >
+        <div *ngFor="let err of errors.ShortName">- {{ err }}</div>
+      </mat-error>
       </mat-form-field>
     </div>
     <div class="form">
       <mat-form-field color="primary" appearance="outline">
+        <mat-label>Description</mat-label>
         <input
           matInput
+          type="text"
           placeholder="Description"
           [(ngModel)]="_basicElement.Description"
           name="Description"
         />
-        <mat-hint>(Optional)</mat-hint>
       </mat-form-field>
     </div>
     <div class="form" [hidden]="data.type !== basicTypes.BondSubClass">
@@ -45,11 +52,12 @@
     </div>
     <div class="form" [hidden]="data.type !== basicTypes.Indexations">
       <mat-form-field color="primary" appearance="outline">
+        <mat-label> Index Principal</mat-label>
         <input
           matInput
-          placeholder="Isin"
-          [(ngModel)]="_basicElement.Isin"
-          name="Isin"
+          placeholder="Index Principal"
+          [(ngModel)]="_basicElement.IndexPrincipal"
+          name="IndexPrincipal"
           required
         />
       </mat-form-field>
@@ -122,7 +130,11 @@
         </mat-select>
       </mat-form-field>
     </div>
-
+    <div class="alert alert-danger" *ngIf="errors != null">
+      <div *ngFor="let err of flattenErrors(errors)" class="text-muted">
+         {{ err }}
+      </div>
+    </div>
     <hr />
 
     <div mat-dialog-actions align="end">

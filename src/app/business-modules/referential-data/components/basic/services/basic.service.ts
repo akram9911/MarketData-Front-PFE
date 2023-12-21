@@ -355,7 +355,7 @@ export class IndexationsService extends ApiService<Indexation> {
     return this.put(Routes.api_indexations_prefix + id, {
       ShortName: model.ShortName,
       Description: model.Description,
-      Isin: model.Isin,
+      IndexPrincipal: model.IndexPrincipal,
       CurrencyID : model.CurrencyID,
       DayCountID : model.DayCountID,
       StockExchangeID : model.StockExchangeID,

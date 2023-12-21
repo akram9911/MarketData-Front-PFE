@@ -11,7 +11,15 @@
 </div>
 
 <div class="container-fluid" mat-dialog-content id="bond-add-dialog">
-  <form
+  <div class="text-center" *ngIf="!affichageDataForm" >
+    <h1> Loading...</h1>
+      <div class="center">
+          <mat-progress-spinner diameter=400 
+                              mode="indeterminate" >
+        </mat-progress-spinner> 
+      </div>
+  </div>
+  <form *ngIf="affichageDataForm"
     class="mat-dialog-content"
     (ngSubmit)="submit()"
     [formGroup]="_addForm"
@@ -115,6 +123,7 @@
           <div class="row">
             <div class="col-6">
               <mat-form-field appearance="outline">
+                <mat-label>Issuer <span style='color:red'>*</span></mat-label>
                 <input
                   type="text"
                   name="Emetteur"
@@ -650,9 +659,19 @@
             <div class="col">
               <mat-form-field appearance="outline">
                 <mat-label>Indexation Rate</mat-label>
-                <mat-select formControlName="IndexationRateId">
+                <mat-select formControlName="IndexationRateId" (selectionChange)="onIndexationRateChange()">
                   <mat-option *ngFor="let b of indexations" [value]="b.ID">
                     {{ b.Description}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Tenor</mat-label>
+                <mat-select formControlName="TenorID">
+                  <mat-option *ngFor="let b of tenors" [value]="b.ID">
+                    {{ b.Name}}
                   </mat-option>
                 </mat-select>
               </mat-form-field>
@@ -2648,7 +2667,7 @@
 
           <div class="row">
             <div class="col-6 checkbox-col">
-              <mat-checkbox color="primary" formControlName="IsCallable"
+              <mat-checkbox color="primary" formControlName="IsCallable" (change)="IsCallablePuttableOnChangeValue()"
                 >Callable</mat-checkbox
               >
               <mat-error
@@ -2662,7 +2681,7 @@
               </mat-error>
             </div>
             <div class="col-6 checkbox-col">
-              <mat-checkbox color="primary" formControlName="IsPuttable"
+              <mat-checkbox color="primary" formControlName="IsPuttable" (change)="IsCallablePuttableOnChangeValue()"
                 >Puttable</mat-checkbox
               >
               <mat-error
@@ -2713,7 +2732,7 @@
                   <mat-panel-title>
                     <tr class="expansion-header lead">
                       <td>
-                        {{ DynamicBondOptions.value[i].general.OptionType }}
+                        {{ DynamicBondOptions.value[i].general.OptionType?optionTypes.get(DynamicBondOptions.value[i].general.OptionType):""  }}
                       </td>
                       <td>
                         {{
@@ -2807,10 +2826,10 @@
                             <mat-label>Option type</mat-label>
                             <mat-select formControlName="OptionType">
                               <mat-option
-                                *ngFor="let to of getTypeOptions() | keyvalue"
-                                [value]="to.value"
+                                *ngFor="let to of optionTypes | keyvalue"
+                                [value]="to.key"
                               >
-                                {{ to.key }}
+                                {{ to.value }}
                               </mat-option>
                             </mat-select>
                           </mat-form-field>
