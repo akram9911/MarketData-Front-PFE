@@ -1,6 +1,6 @@
 {
   "name": "psw",
-  "version": "5.136.0",
+  "version": "5.137.0",
   "scripts": {
     "ng": "ng",
     "start": "node --max_old_space_size=4192 ./node_modules/@angular/cli/bin/ng serve -o",
