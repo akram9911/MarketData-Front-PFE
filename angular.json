@@ -148,6 +148,9 @@
             "production": {
               "browserTarget": "PSW:build:production"
             },
+            "cdgkProd":{
+              "browserTarget": "PSW:build:cdgkProd"
+            },
             "cdgkTest":{
               "browserTarget": "PSW:build:cdgkTest"
             },

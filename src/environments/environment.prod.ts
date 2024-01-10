@@ -1,12 +1,12 @@
 
 import { CONSTS } from './environment.consts';
 
-export const BASE_URL = CONSTS.BASE_URL_VPS;
+export const BASE_URL = CONSTS.BASE_URL_CDGC_PROD;
 
 export const environment = {
   production: true,
   BASE_URL,
-  environmentName : 'Vps',
+  environmentName : 'cdgkProd',
   REALTIME_NOTIFICATIONS : false,
 
 
@@ -28,7 +28,16 @@ export const environment = {
   // the url to the deployed psw
   WIRIS_PLUGIN_PATH: `${BASE_URL}/PSW/assets/scripts/plugin.min.js`,
   manualEndpoints : false,
-  bypassSecurity : false
+  bypassSecurity : false,
+
+  PRICING_API_NAME : "",
+  QR_API_NAME : "",
+  REFERENTIAL_API_NAME : "",
+  MARKET_API_NAME : "",
+  SECURITY_API_NAME : "",
+  DEALS_API_NAME : "",
+  DEALS_ETL_API_NAME : "",
+  QUANTHUB_API_NAME : ""
 };
 
 
