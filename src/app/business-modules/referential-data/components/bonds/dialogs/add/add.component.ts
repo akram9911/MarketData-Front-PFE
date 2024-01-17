@@ -476,10 +476,10 @@ export class AddComponent extends TerminateComponent implements OnInit {
               this.frequencies.find((x) => x.ShortName === "INFINE")?.ID
             );
           this._addForm.get("coupon.AmortizationFrequencyID").disable();
-          this._addForm.get("coupon.FirstRedemptionDate").disable();
+          //this._addForm.get("coupon.FirstRedemptionDate").disable();
         } else {
           this._addForm.get("coupon.AmortizationFrequencyID").enable();
-          this._addForm.get("coupon.FirstRedemptionDate").enable();
+          //this._addForm.get("coupon.FirstRedemptionDate").enable();
         }
       });
     this._addForm.get("coupon.IsFloating").valueChanges.subscribe((v) => {
