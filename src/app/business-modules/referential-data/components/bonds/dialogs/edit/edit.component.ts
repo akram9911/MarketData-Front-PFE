@@ -297,7 +297,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       ],
       AmortizationModeID: ["", [Validators.required, ServerValidation]],
       AmortizationFrequencyID: ["", [Validators.required, ServerValidation]],
-      FirstRedemptionDate: ["", [ServerValidation]],
+      FirstRedemptionDate: ["", [Validators.required,ServerValidation]],
       ResetBusLagB: ["", [ServerValidation]],
       ResetInArrearB: ["", [ServerValidation]],
       ResetDays: [{value: null, disabled: true}, [ServerValidation]],     
