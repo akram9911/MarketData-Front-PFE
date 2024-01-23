@@ -300,7 +300,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
       FirstRedemptionDate: ["", [Validators.required,ServerValidation]],
       ResetBusLagB: ["", [ServerValidation]],
       ResetInArrearB: ["", [ServerValidation]],
-      ResetDays: [{value: null, disabled: true}, [ServerValidation]],     
+      ResetDays: [{value: null, disabled: true}, [ServerValidation]],   
+      StartDate: [, [ServerValidation]],  
+      LastCouponDate: [, [ServerValidation]]
     });
     this._conventionsGroup = this._fb.group({
       CalendarID: ["", [ServerValidation]],
@@ -334,7 +336,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
       RiskPremium: [, [ServerValidation]],
       LongName: [, [ServerValidation]],
       //PairRedemption: [, [ServerValidation]],
-      LastCouponDate: [, [ServerValidation]],
       DateReglement: [, [ServerValidation]],
       IsSubordonne: [, [ServerValidation, Validators.required]],
       IsDelisted: [, [ServerValidation, Validators.required]],
@@ -367,7 +368,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
       Tick: [, [ServerValidation]],
       CouponPaymentBusB: [, [ServerValidation]],
       CouponPrepaidB: [, [ServerValidation]],
-      StartDate: [, [ServerValidation]],
       SettleDays: [, [ServerValidation]],
       Underlying: [, [ServerValidation]],
       PrivatePlacement: [, [ServerValidation]],
@@ -554,6 +554,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
           ResetBusLagB:bond.CouponResetBusLagB,
           ResetInArrearB:bond.CouponResetInArrearB ,
           ResetDays: CouponResetDaysEnum[bond.CouponResetDays],
+          LastCouponDate: bond.LastCouponDate,
+          StartDate: bond.StartDate
         });
         this.FillTenorList();
         this.isFloatingIsChecked=bond.IsFloating;
@@ -590,7 +592,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
           RiskPremium: bond.RiskPremium,
           LongName: bond.LongName,
           //PairRedemption: bond.PairRedemption,
-          LastCouponDate: bond.LastCouponDate,
           DateReglement: bond.DateReglement,
           IsSubordonne: bond.IsSubordonne,
           IsDelisted: bond.IsDelisted,
@@ -624,7 +625,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
           Tick: bond.Tick,
           CouponPaymentBusB: bond.CouponPaymentBusB,
           CouponPrepaidB: bond.CouponPrepaidB,
-          StartDate: bond.StartDate,
           SettleDays: bond.SettleDays,
           Underlying: bond.Underlying,
           PrivatePlacement: bond.PrivatePlacement,
@@ -1461,7 +1461,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       RiskPremium: this._extrasGroup.value.RiskPremium,
       LongName: this._extrasGroup.value.LongName,
       //PairRedemption: this._extrasGroup.value.PairRedemption,
-      LastCouponDate: SHORTDATE(this._extrasGroup.value.LastCouponDate),
+      LastCouponDate: SHORTDATE(updateFormRawValue.coupon.LastCouponDate),
       DateReglement: SHORTDATE(this._extrasGroup.value.DateReglement),
       IsSubordonne: this._extrasGroup.value.IsSubordonne,
       IsDelisted: this._extrasGroup.value.IsDelisted,
@@ -1498,7 +1498,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       Tick: this._extrasGroup.value.Tick,
       CouponPaymentBusB: this._extrasGroup.value.CouponPaymentBusB,
       CouponPrepaidB: this._extrasGroup.value.CouponPrepaidB,
-      StartDate: SHORTDATE(this._extrasGroup.value.StartDate),
+      StartDate: SHORTDATE(updateFormRawValue.coupon.StartDate),
       SettleDays: this._extrasGroup.value.SettleDays,
       Underlying: this._extrasGroup.value.Underlying,
       PrivatePlacement: this._extrasGroup.value.PrivatePlacement,
@@ -1668,7 +1668,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "RedemptionPrice",
           "RiskPremium",
           "LongName",
-          "LastCouponDate",
           "DateReglement",
           "IsSubordonne",
           "IsDelisted",
@@ -1696,7 +1695,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "Tick",
           "CouponPaymentBusB",
           "CouponPrepaidB",
-          "StartDate",
           "SettleDays",
           "Underlying",
           "PrivatePlacement",
@@ -1724,7 +1722,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "FirstRedemptionDate",
           "ResetBusLagB",
           "ResetInArrearB",
-          "ResetDays"
+          "ResetDays",
+          "LastCouponDate",
+          "StartDate"
         ].includes(key)
       ) {
         this._couponGroup.controls[key].setErrors({
@@ -1784,7 +1784,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "RedemptionPrice",
           "RiskPremium",
           "LongName",
-          "LastCouponDate",
           "DateReglement",
           "IsSubordonne",
           "IsDelisted",

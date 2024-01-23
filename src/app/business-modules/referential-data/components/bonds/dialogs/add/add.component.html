@@ -948,6 +948,62 @@
               </mat-form-field>
             </div>
           </div>
+          <div class="row">
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>First Coupon Date</mat-label>
+                <input
+                  matInput
+                  [matDatepicker]="StartDate"
+                  (focus)="StartDate.open()"
+                  placeholder="First Coupon Date"
+                  formControlName="StartDate"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="StartDate"
+                ></mat-datepicker-toggle>
+                <mat-datepicker #StartDate></mat-datepicker>
+                <mat-error
+                  *ngIf="
+                  _couponGroup.controls['StartDate'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.StartDate">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label> LastCoupon Date</mat-label>
+                <input
+                  matInput
+                  [matDatepicker]="LastCouponDate"
+                  (focus)="LastCouponDate.open()"
+                  placeholder="LastCoupon Date"
+                  formControlName="LastCouponDate"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="LastCouponDate"
+                ></mat-datepicker-toggle>
+                <mat-datepicker #LastCouponDate></mat-datepicker>
+                <mat-error
+                  *ngIf="
+                  _couponGroup.controls['LastCouponDate'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.LastCouponDate">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
         </div>
         <mat-action-row>
           <button
@@ -1859,34 +1915,7 @@
           </div>
 
           <div class="row">
-            <div class="col">
-              <mat-form-field appearance="outline">
-                <mat-label> LastCoupon Date</mat-label>
-                <input
-                  matInput
-                  [matDatepicker]="LastCouponDate"
-                  (focus)="LastCouponDate.open()"
-                  placeholder="LastCoupon Date"
-                  formControlName="LastCouponDate"
-                />
-                <mat-datepicker-toggle
-                  matSuffix
-                  [for]="LastCouponDate"
-                ></mat-datepicker-toggle>
-                <mat-datepicker #LastCouponDate></mat-datepicker>
-                <mat-error
-                  *ngIf="
-                    _extrasGroup.controls['LastCouponDate'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.LastCouponDate">
-                    - {{ err }}
-                  </div>
-                </mat-error>
-              </mat-form-field>
-            </div>
+           
             <div class="col">
               <mat-form-field appearance="outline">
                 <mat-label> Date Reglement</mat-label>
@@ -2092,34 +2121,7 @@
             </div>
           </div>
 
-          <div class="row">
-            <div class="col">
-              <mat-form-field appearance="outline">
-                <mat-label>First Coupon Date</mat-label>
-                <input
-                  matInput
-                  [matDatepicker]="StartDate"
-                  (focus)="StartDate.open()"
-                  placeholder="First Coupon Date"
-                  formControlName="StartDate"
-                />
-                <mat-datepicker-toggle
-                  matSuffix
-                  [for]="StartDate"
-                ></mat-datepicker-toggle>
-                <mat-datepicker #StartDate></mat-datepicker>
-                <mat-error
-                  *ngIf="
-                    _extrasGroup.controls['StartDate'].hasError(
-                      'ServerValidation'
-                    )
-                  "
-                >
-                  <div *ngFor="let err of errors.StartDate">- {{ err }}</div>
-                </mat-error>
-              </mat-form-field>
-            </div>
-          </div>
+          
 
           <div class="row">
             <div class="col">
