@@ -207,6 +207,14 @@
           <td><b>First redemption date</b></td>
           <td>{{ selectedBond?.FirstRedemptionDate | date : "dd/MM/yyyy" }}</td>
         </tr>
+        <tr>
+          <td><b>First Coupon Date</b></td>
+          <td>{{ selectedBond?.StartDate | date : "dd/MM/yyyy" }}</td>
+        </tr>
+        <tr>
+          <td><b>LastCouponDate</b></td>
+          <td>{{ selectedBond?.LastCouponDate | date : "dd/MM/yyyy" }}</td>
+        </tr>
       </table>
     </mat-tab>
     <mat-tab label="Conventions">
@@ -414,10 +422,6 @@
         </tr>
 
         <tr>
-          <td><b>LastCouponDate</b></td>
-          <td>{{ selectedBond?.LastCouponDate | date : "dd/MM/yyyy" }}</td>
-        </tr>
-        <tr>
           <td><b>DateReglement</b></td>
           <td>{{ selectedBond?.DateReglement | date : "dd/MM/yyyy" }}</td>
         </tr>
@@ -523,10 +527,6 @@
             <mat-icon *ngIf="selectedBond?.ExDividendBusB">done</mat-icon>
             <mat-icon *ngIf="!selectedBond?.ExDividendBusB">clear</mat-icon>
           </td>
-        </tr>
-        <tr>
-          <td><b>First Coupon Date</b></td>
-          <td>{{ selectedBond?.StartDate | date : "dd/MM/yyyy" }}</td>
         </tr>
       </table>
     </mat-tab>

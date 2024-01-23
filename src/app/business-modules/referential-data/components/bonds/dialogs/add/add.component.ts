@@ -314,6 +314,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
       ResetBusLagB: [BondDtoDefaultValues.get("CouponResetBusLagB"), [ServerValidation]],
       ResetInArrearB: [BondDtoDefaultValues.get("CouponResetInArrearB"),  [ServerValidation]],
       ResetDays: [{value: null, disabled: true}, [ServerValidation]],
+      LastCouponDate: [, [ServerValidation]],
+      StartDate: [, [ServerValidation]],
     });
     this._conventionsGroup = this._fb.group({
       CalendarID: ["", [ServerValidation]],
@@ -343,7 +345,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       RedemptionPrice: [100, [ServerValidation]],
       RiskPremium: [, [ServerValidation]],
       LongName: [, [ServerValidation]],
-      LastCouponDate: [, [ServerValidation]],
       DateReglement: [, [ServerValidation]],
       IsSubordonne: [false, [ServerValidation, Validators.required]],
       IsDelisted: [false, [ServerValidation, Validators.required]],
@@ -372,14 +373,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Tick: [100, [ServerValidation]],
       CouponPaymentBusB: [, [ServerValidation]],
       CouponPrepaidB: [, [ServerValidation]],
-      StartDate: [, [ServerValidation]],
       SettleDays: [, [ServerValidation]],
       Underlying: [, [ServerValidation]],
       PrivatePlacement: [, [ServerValidation]],
       ExDividendBusB: [, [ServerValidation]],
       ValidationStatusID: [, [Validators.required, ServerValidation]],
       QuotationModeID: [, [ServerValidation]],
-
       DepositaireCentralID: [, [ServerValidation, Validators.required]],
     });
     this._optionaliteGroup = this._fb.group({
@@ -1278,7 +1277,7 @@ IsFloatingOnChangeValue() {
       RedemptionPrice: this._extrasGroup.value.RedemptionPrice,
       RiskPremium: this._extrasGroup.value.RiskPremium,
       LongName: this._extrasGroup.value.LongName,
-      LastCouponDate: SHORTDATE(this._extrasGroup.value.LastCouponDate),
+      LastCouponDate: SHORTDATE(addFormRawValue.coupon.LastCouponDate),
       DateReglement: SHORTDATE(this._extrasGroup.value.DateReglement),
       IsSubordonne: this._extrasGroup.value.IsSubordonne,
       IsDelisted: this._extrasGroup.value.IsDelisted,
@@ -1309,7 +1308,7 @@ IsFloatingOnChangeValue() {
       Tick: this._extrasGroup.value.Tick,
       CouponPaymentBusB: this._extrasGroup.value.CouponPaymentBusB,
       CouponPrepaidB: this._extrasGroup.value.CouponPrepaidB,
-      StartDate: SHORTDATE(this._extrasGroup.value.StartDate),
+      StartDate: SHORTDATE(addFormRawValue.coupon.StartDate),
       SettleDays: this._extrasGroup.value.SettleDays,
       Underlying: this._extrasGroup.value.Underlying,
       PrivatePlacement: this._extrasGroup.value.PrivatePlacement,
@@ -1493,7 +1492,9 @@ private getTypeOptions(){
           "FirstRedemptionDate",
           "ResetBusLagB",
           "ResetInArrearB",
-          "ResetDays"
+          "ResetDays",
+          "LastCouponDate",
+          "StartDate",
         ].includes(key)
       ) {
         this._couponGroup.controls[key].setErrors({
@@ -1553,7 +1554,6 @@ private getTypeOptions(){
           "RedemptionPrice",
           "RiskPremium",
           "LongName",
-          "LastCouponDate",
           "DateReglement",
           "IsSubordonne",
           "IsDelisted",
@@ -1581,7 +1581,6 @@ private getTypeOptions(){
           "Tick",
           "CouponPaymentBusB",
           "CouponPrepaidB",
-          "StartDate",
           "SettleDays",
           "Underlying",
           "PrivatePlacement",
