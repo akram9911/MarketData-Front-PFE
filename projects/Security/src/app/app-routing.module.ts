@@ -133,8 +133,12 @@ const routes: Routes = [
       },
     ],
   },
-  {
+ /* {
     path: "security/confirm-email/:user/:token",
+    component: EmailConfirmationComponent,
+  },*/
+  {
+    path: "security/confirm-email/:user",
     component: EmailConfirmationComponent,
   },
   {
