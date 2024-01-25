@@ -1,16 +1,16 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { Bond } from "../../models/bond.model";
-import { BondService } from "../../services/bond.service";
+import { Bond } from "../../../models/bond.model";
+import { BondService } from "../../../services/bond.service";
 import {
   ReferenceDateMap,
   CouponMethodMap,
   IrregularCouponMap,
-} from "../../../common/enums/common-eums.enum";
-import { BondEuropeanOption } from "../../models/bond-european-option.model";
+} from "../../../../components/common/enums/common-eums.enum";
+import { BondEuropeanOption } from "../../../models/bond-european-option.model";
 import * as moment from "moment";
-import { BondConvertibilityOptions } from "../../models/bond-convertibility-options.model";
-import { BondCashFlows } from "../../models/bond-cashflow.model";
+import { BondConvertibilityOptions } from "../../../models/bond-convertibility-options.model";
+import { BondCashFlows } from "../../../models/bond-cashflow.model";
 import { saveAs } from "file-saver";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";

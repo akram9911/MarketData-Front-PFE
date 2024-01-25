@@ -3,7 +3,7 @@ import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { SidebarComponent } from "./components/sidebar/sidebar.component";
 import { HomeComponent } from "./components/home/home.component";
-import { BondsComponent } from "./components/bonds/bonds.component";
+import { BondsComponent } from "./bonds/components/bonds.component";
 import { EntitiesComponent } from "./components/entities/entities.component";
 import { BasicComponent } from "./basic/components/basic.component";
 import { ActionsComponent } from "./actions/components/actions.component";

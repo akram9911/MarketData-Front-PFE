@@ -5,12 +5,12 @@ import { ReferentialDataRoutingModule } from "./referential-data-routing.module"
 import { CoreModule } from "src/app/core/core.module";
 import { HomeComponent } from "./components/home/home.component";
 import { SidebarComponent } from "./components/sidebar/sidebar.component";
-import { BondsComponent } from "./components/bonds/bonds.component";
-import { DetailsComponent as BondDetailsComponent } from "./components/bonds/dialogs/details/details.component";
-import { AuditComponent as BondAuditComponent } from "./components/bonds/dialogs/audit/audit.component";
-import { AddComponent as BondAddComponent } from "./components/bonds/dialogs/add/add.component";
-import { DeleteComponent as BondDeleteComponent } from "./components/bonds/dialogs/delete/delete.component";
-import { EditComponent as BondEditComponent } from "./components/bonds/dialogs/edit/edit.component";
+import { BondsComponent } from "./bonds/components/bonds.component";
+import { DetailsComponent as BondDetailsComponent } from "./bonds/components/dialogs/details/details.component";
+import { AuditComponent as BondAuditComponent } from "./bonds/components/dialogs/audit/audit.component";
+import { AddComponent as BondAddComponent } from "./bonds/components/dialogs/add/add.component";
+import { DeleteComponent as BondDeleteComponent } from "./bonds/components/dialogs/delete/delete.component";
+import { EditComponent as BondEditComponent } from "./bonds/components/dialogs/edit/edit.component";
 
 import { EntitiesComponent } from "./components/entities/entities.component";
 import { BasicComponent } from "./basic/components/basic.component";
@@ -69,10 +69,10 @@ import { DetailsComponent } from "./components/technical-dashboard/dialogs/detai
 import { BasicModelChipComponent } from './components/shared/basic-model-chip/basic-model-chip.component';
 import { EquityService } from "./actions/services/equity.service";
 import { BasicServiceFactory } from "./basic/services/basic-factory";
-import { CashflowService } from "./components/bonds/services/cashflow.service";
-import { BondConvertibilityOptionService } from "./components/bonds/services/bond-convertibility-option.service";
-import { BondOptionService } from "./components/bonds/services/bond-option.service";
-import { BondService } from "./components/bonds/services/bond.service";
+import { CashflowService } from "./bonds/services/cashflow.service";
+import { BondConvertibilityOptionService } from "./bonds/services/bond-convertibility-option.service";
+import { BondOptionService } from "./bonds/services/bond-option.service";
+import { BondService } from "./bonds/services/bond.service";
 import { DefaultValueAuditService } from "./components/configuration/default-values/services/audit/default-value-audit.service";
 import { DefaultValuesService } from "./components/configuration/default-values/services/default-values.service";
 import { BasicAuditServiceFactory } from "./basic/services/audit/basic_audit-factory";

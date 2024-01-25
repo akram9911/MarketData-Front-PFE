@@ -3,14 +3,14 @@ import { ApiService } from "src/app/core/services/api.service";
 import {
   BondCashFlows,
   BondCashFlowsDto,
-} from "../../bonds/models/bond-cashflow.model";
+} from "../models/bond-cashflow.model";
 import { HttpClient, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
-import * as Routes from "../../common/routes";
+import * as Routes from "../../components/common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
-import { BondDto } from "../../entities/models/bond-dto.model";
+import { BondDto } from "../../components/entities/models/bond-dto.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({

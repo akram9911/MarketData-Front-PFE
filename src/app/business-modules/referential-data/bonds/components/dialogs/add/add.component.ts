@@ -5,7 +5,7 @@ import {
   ChangeDetectorRef,
   ViewChild,
 } from "@angular/core";
-import { Bond } from "../../models/bond.model";
+import { Bond } from "../../../models/bond.model";
 import { MatStepper } from "@angular/material/stepper";
 
 import {
@@ -48,7 +48,7 @@ import {
   ValidationStatus,
   QuotationMode,
   DepositaireCentral,
-} from "../../../common/models/common-models.model";
+} from "../../../../components/common/models/common-models.model";
 import {
   ReferenceDateMap,
   IrregularCouponMap,
@@ -56,7 +56,7 @@ import {
   OptionTypes,
   CouponResetDaysEnumMap,
   CouponResetDaysEnum,
-} from "../../../common/enums/common-eums.enum";
+} from "../../../../components/common/enums/common-eums.enum";
 import {
   FormGroup,
   FormBuilder,
@@ -68,30 +68,30 @@ import {
   IssuerService,
   CentralizingAgentService,
   GuarantorService,
-} from "../../../entities/services/entity.service";
+} from "../../../../components/entities/services/entity.service";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
-import { BondDto, BondDtoDefaultValues } from "../../models/bond-dto.model";
-import { CashflowService } from "../../services/cashflow.service";
+import { BondDto, BondDtoDefaultValues } from "../../../models/bond-dto.model";
+import { CashflowService } from "../../../services/cashflow.service";
 import { forkJoin, Observable, of } from "rxjs";
 import { map, startWith, takeUntil } from "rxjs/operators";
 import {
   BondCashFlows,
   BondCashFlowsDto,
-} from "../../models/bond-cashflow.model";
+} from "../../../models/bond-cashflow.model";
 import {
   flattenObject,
   SORTSTRING,
   SHORTDATE,
 } from "src/app/core/common/helpers/helpers";
-import { BondService } from "../../services/bond.service";
+import { BondService } from "../../../services/bond.service";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
-import { BondOptionService } from "../../services/bond-option.service";
-import { BondEuropeanOptionDto } from "../../models/bond-european-option.model";
-import { BondConvertibilityOptionService } from "../../services/bond-convertibility-option.service";
-import { BondConvertibilityOptionsDto } from "../../models/bond-convertibility-options.model";
-import { DefaultValuesService } from "../../../configuration/default-values/services/default-values.service";
-import { BasicModel } from "../../../common/models/basic-model.model";
-import { TermSheet } from "../../../common/models/termsheet.model";
+import { BondOptionService } from "../../../services/bond-option.service";
+import { BondEuropeanOptionDto } from "../../../models/bond-european-option.model";
+import { BondConvertibilityOptionService } from "../../../services/bond-convertibility-option.service";
+import { BondConvertibilityOptionsDto } from "../../../models/bond-convertibility-options.model";
+import { DefaultValuesService } from "../../../../components/configuration/default-values/services/default-values.service";
+import { BasicModel } from "../../../../components/common/models/basic-model.model";
+import { TermSheet } from "../../../../components/common/models/termsheet.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import {
   DialogResponse,
@@ -100,12 +100,12 @@ import {
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { BasicTypeGetterService } from "../../../../basic/services/basic-type-getter.service";
 import { BasicTypes } from "../../../../basic/services/basic-factory";
-import { Tables, TablesMap } from "../../../common/enums/tables.enum";
+import { Tables, TablesMap } from "../../../../components/common/enums/tables.enum";
 import { BondSubClassService, IndexationsService } from "../../../../basic/services/basic.service";
-import { Tenor } from "../../../Tenors/models/tenor.model";
-import { TenorService } from "../../../Tenors/services/tenor.service";
-import { IndexationTenorService } from "../../../IndexationTenor/services/indexationTenor.service";
-import { IndexationTenor } from "../../../IndexationTenor/models/indexationTenor.model";
+import { Tenor } from "../../../../components/Tenors/models/tenor.model";
+import { TenorService } from "../../../../components/Tenors/services/tenor.service";
+import { IndexationTenorService } from "../../../../components/IndexationTenor/services/indexationTenor.service";
+import { IndexationTenor } from "../../../../components/IndexationTenor/models/indexationTenor.model";
 @Component({
   selector: "app-add",
   templateUrl: "./add.component.html",

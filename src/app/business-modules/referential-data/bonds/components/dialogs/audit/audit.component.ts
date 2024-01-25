@@ -5,8 +5,8 @@ import {
   ViewChild,
   ChangeDetectorRef,
 } from "@angular/core";
-import { BondAuditService } from "../../services/audit/bond-audit.service";
-import { BondAudit } from "../../models/bond-audit.model";
+import { BondAuditService } from "../../../services/audit/bond-audit.service";
+import { BondAudit } from "../../../models/bond-audit.model";
 import * as moment from "moment";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";

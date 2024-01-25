@@ -3,7 +3,7 @@ import { FormControl } from "@angular/forms";
 import { Title } from "@angular/platform-browser";
 import * as moment from "moment";
 import { BondService } from "projects/Deals/src/app/bonds/services/bond.service";
-import { BondService as BondRefService } from "src/app/business-modules/referential-data/components/bonds/services/bond.service";
+import { BondService as BondRefService } from "src/app/business-modules/referential-data/bonds/services/bond.service";
 import {
   CounterParty,
   Currency,
@@ -28,7 +28,7 @@ import { BondPnlCriteria, BondPnlState } from "./models/bond-pnl.model";
 import { PnlBondService } from "./services/pnl-bond.service";
 import { BondSearchCriteria } from "src/app/business-modules/referential-data/components/entities/models/bond-search-criteria.model";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
-import { Bond } from "src/app/business-modules/referential-data/components/bonds/models/bond.model";
+import { Bond } from "src/app/business-modules/referential-data/bonds/models/bond.model";
 import { extractMapDataToApexSeriesData } from "../../helpers/helpers";
 
 @Component({

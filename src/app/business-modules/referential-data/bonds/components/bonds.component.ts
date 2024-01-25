@@ -1,24 +1,24 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import * as Titles from "../common/strings";
+import * as Titles from "../../components/common/strings";
 import { MatTableDataSource } from "@angular/material/table";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
-import { Bond } from "./models/bond.model";
-import { BondService } from "./services/bond.service";
+import { Bond } from "../models/bond.model";
+import { BondService } from "../services/bond.service";
 import { Title } from "@angular/platform-browser";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import {
   Issuer,
   BondSubClass,
   Currency,
-} from "../common/models/common-models.model";
-import { IssuerService } from "../entities/services/entity.service";
+} from "../../components/common/models/common-models.model";
+import { IssuerService } from "../../components/entities/services/entity.service";
 import {
   CurrenciesService,
   BondSubClassService,
 } from "../../basic/services/basic.service";
-import { BondSearchCriteria } from "../entities/models/bond-search-criteria.model";
+import { BondSearchCriteria } from "../../components/entities/models/bond-search-criteria.model";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { AddComponent } from "./dialogs/add/add.component";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
@@ -29,7 +29,7 @@ import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { ActivatedRoute } from "@angular/router";
-import { BondAuditService } from "./services/audit/bond-audit.service";
+import { BondAuditService } from "../services/audit/bond-audit.service";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import {
   NOTIFICATION_ADDED_ELEMENT,

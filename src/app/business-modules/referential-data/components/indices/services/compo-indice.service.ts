@@ -3,7 +3,7 @@ import { ApiService } from "src/app/core/services/api.service";
 import {
   BondCashFlows,
   BondCashFlowsDto,
-} from "../../bonds/models/bond-cashflow.model";
+} from "../../../bonds/models/bond-cashflow.model";
 import { HttpClient, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";
