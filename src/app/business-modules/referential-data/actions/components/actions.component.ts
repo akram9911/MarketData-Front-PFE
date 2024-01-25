@@ -1,24 +1,24 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import * as Titles from "../common/strings";
+import * as Titles from "../../components/common/strings";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
-import { Equity } from "./models/equity.model";
-import { EquityService } from "./services/equity.service";
+import { Equity } from "../models/equity.model";
+import { EquityService } from "../services/equity.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { EquitySearchCriteria } from "./models/search/equity-search-criteria.model";
+import { EquitySearchCriteria } from "../models/search/equity-search-criteria.model";
 import {
   EquityClassesService,
   CurrenciesService,
   SectorsService,
   EquityTypesService,
   StockExchangeService,
-} from "../basic/services/basic.service";
+} from "../../components/basic/services/basic.service";
 import {
   EntityService,
   IssuerService,
-} from "../entities/services/entity.service";
+} from "../../components/entities/services/entity.service";
 import {
   Currency,
   EquityClass,
@@ -26,7 +26,7 @@ import {
   Issuer,
   Sector,
   StockExchange,
-} from "../common/models/common-models.model";
+} from "../../components/common/models/common-models.model";
 import { AddComponent } from "./dialogs/add/add.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
@@ -43,7 +43,7 @@ import {
 } from "src/app/core/ui/helpers/notification-messages";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { ActivatedRoute } from "@angular/router";
-import { EquityAuditService } from "./services/audit/equity-audit.service";
+import { EquityAuditService } from "../services/audit/equity-audit.service";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";

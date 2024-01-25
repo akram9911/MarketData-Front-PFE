@@ -2,7 +2,7 @@ import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
 import {
   EquityDto,
   EquityDtoDefaultValues,
-} from "../../models/search/equity-dto.model";
+} from "../../../models/search/equity-dto.model";
 import {
   EquityClass,
   Currency,
@@ -27,29 +27,29 @@ import {
   SecuritySector,
   BondSubClass,
   Depositaire,
-} from "../../../common/models/common-models.model";
+} from "../../../../components/common/models/common-models.model";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { EquityService } from "../../services/equity.service";
+import { EquityService } from "../../../services/equity.service";
 
 import {
   EntityService,
   IssuerService,
   GuarantorService,
   CentralizingAgentService,
-} from "../../../entities/services/entity.service";
+} from "../../../../components/entities/services/entity.service";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
-import { DefaultValuesService } from "../../../configuration/default-values/services/default-values.service";
-import { BasicModel } from "../../../common/models/basic-model.model";
+import { DefaultValuesService } from "../../../../components/configuration/default-values/services/default-values.service";
+import { BasicModel } from "../../../../components/common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
-import { Tables, TablesMap } from "../../../common/enums/tables.enum";
-import { BasicTypeGetterService } from "../../../basic/services/basic-type-getter.service";
-import { BasicTypes } from "../../../basic/services/basic-factory";
+import { Tables, TablesMap } from "../../../../components/common/enums/tables.enum";
+import { BasicTypeGetterService } from "../../../../components/basic/services/basic-type-getter.service";
+import { BasicTypes } from "../../../../components/basic/services/basic-factory";
 import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
-import { BondSubClassService } from "../../../basic/services/basic.service";
+import { BondSubClassService } from "../../../../components/basic/services/basic.service";
 
 @Component({
   selector: "app-add",

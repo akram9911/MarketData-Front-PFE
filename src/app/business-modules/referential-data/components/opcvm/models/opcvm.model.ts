@@ -1,5 +1,5 @@
 import { DataSourceType } from "src/app/core/common";
-import { Equity } from "../../actions/models/equity.model";
+import { Equity } from "../../../actions/models/equity.model";
 import { Bond } from "../../bonds/models/bond.model";
 import {
   AssetClass,

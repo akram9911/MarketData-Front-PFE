@@ -2,19 +2,19 @@ import { Component, OnInit } from "@angular/core";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { CorporateActionService } from "../corporate-action/services/corporate-action.service";
 import { BondService } from "../bonds/services/bond.service";
-import { EquityService } from "../actions/services/equity.service";
+import { EquityService } from "../../actions/services/equity.service";
 import { Bond } from "../bonds/models/bond.model";
-import { Equity } from "../actions/models/equity.model";
+import { Equity } from "../../actions/models/equity.model";
 
 import { EditComponent } from "../bonds/dialogs/edit/edit.component";
 import { DetailsComponent } from "../bonds/dialogs/details/details.component";
 import { AuditComponent } from "../bonds/dialogs/audit/audit.component";
 import { DeleteComponent } from "../bonds/dialogs/delete/delete.component";
 
-import { EditComponent as ActionEditComponent } from "../actions/dialogs/edit/edit.component";
-import { DetailsComponent as ActionDetailsComponent } from "../actions/dialogs/details/details.component";
-import { AuditComponent as ActionAuditComponent } from "../actions/dialogs/audit/audit.component";
-import { DeleteComponent as ActionDeleteComponent } from "../actions/dialogs/delete/delete.component";
+import { EditComponent as ActionEditComponent } from "../../actions/components/dialogs/edit/edit.component";
+import { DetailsComponent as ActionDetailsComponent } from "../../actions/components/dialogs/details/details.component";
+import { AuditComponent as ActionAuditComponent } from "../../actions/components/dialogs/audit/audit.component";
+import { DeleteComponent as ActionDeleteComponent } from "../../actions/components/dialogs/delete/delete.component";
 import { GeneralInfoService } from "./services/general-info.service";
 import { MajorStats } from "./models/major.stats.model";
 import { ContributorDto } from "./models/contributor-dto.model";

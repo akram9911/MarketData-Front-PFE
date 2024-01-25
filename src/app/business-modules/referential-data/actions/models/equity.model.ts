@@ -24,7 +24,7 @@ import {
   Indexation,
   Depositaire,
   DepositaireCentral,
-} from "../../common/models/common-models.model";
+} from "../../components/common/models/common-models.model";
 import { IModel } from "src/app/core/models/model";
 import { EquityTermSheet } from "./equity-term-sheet.model";
 

@@ -13,7 +13,7 @@ import { MatAutocompleteSelectedEvent } from "@angular/material/autocomplete";
 import { MatChipInputEvent } from "@angular/material/chips";
 import { DealService } from "projects/Deals/src/app/deals-hub/services/deal.service";
 import { forkJoin } from "rxjs";
-import { EquityService } from "src/app/business-modules/referential-data/components/actions/services/equity.service";
+import { EquityService } from "src/app/business-modules/referential-data/actions/services/equity.service";
 import { BondService } from "src/app/business-modules/referential-data/components/bonds/services/bond.service";
 import { CorporateActionService } from "src/app/business-modules/referential-data/components/corporate-action/services/corporate-action.service";
 import { IndiceService } from "src/app/business-modules/referential-data/components/indices/services/indice.service";
