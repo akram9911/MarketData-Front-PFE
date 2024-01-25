@@ -1,4 +1,4 @@
-import { SeedBondsComponent } from "./components/seed/dialogs/seed-bonds/seed-bonds.component";
+import { SeedBondsComponent } from "./seed/components/dialogs/seed-bonds/seed-bonds.component";
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { SidebarComponent } from "./components/sidebar/sidebar.component";
@@ -14,7 +14,7 @@ import { RequiredFieldsComponent } from "./configuration/required-fields/compone
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { HelpComponent } from "./help/components/help.component";
 import { ImportComponent } from "./import/components/import.component";
-import { SeedComponent } from "./components/seed/seed.component";
+import { SeedComponent } from "./seed/components/seed.component";
 import { TechnicalDashboardComponent } from "./components/technical-dashboard/technical-dashboard.component";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";

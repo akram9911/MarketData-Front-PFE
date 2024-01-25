@@ -60,10 +60,10 @@ import { DeleteComponent as DefaultValueDeleteComponent } from "./configuration/
 import { AuditComponent as DefaultValueAuditComponent } from "./configuration/default-values/components/dialogs/audit/audit.component";
 import { HelpComponent } from "./help/components/help.component";
 import { ImportComponent } from "./import/components/import.component";
-import { SeedComponent } from "./components/seed/seed.component";
-import { SeedBondsComponent } from "./components/seed/dialogs/seed-bonds/seed-bonds.component";
-import { SeedEquityComponent } from "./components/seed/dialogs/seed-equity/seed-equity.component";
-import { SeedCorpActionComponent } from "./components/seed/dialogs/seed-corp-action/seed-corp-action.component";
+import { SeedComponent } from "./seed/components/seed.component";
+import { SeedBondsComponent } from "./seed/components/dialogs/seed-bonds/seed-bonds.component";
+import { SeedEquityComponent } from "./seed/components/dialogs/seed-equity/seed-equity.component";
+import { SeedCorpActionComponent } from "./seed/components/dialogs/seed-corp-action/seed-corp-action.component";
 import { TechnicalDashboardComponent } from "./components/technical-dashboard/technical-dashboard.component";
 import { DetailsComponent } from "./components/technical-dashboard/dialogs/details/details.component";
 import { BasicModelChipComponent } from './components/shared/basic-model-chip/basic-model-chip.component';
@@ -86,7 +86,7 @@ import { CorporateActionService } from "./corporate-action/services/corporate-ac
 import { IssuerService, GuarantorService, CentralizingAgentService, EconomicAgentService } from "./entities/services/entity.service";
 import { IssuerAuditService, GuarantorAuditService, CentralizingAgentAuditService } from "./entities/services/audit/entities-audit.service";
 import { DataService } from "./import/services/import-factory.service";
-import { SeedService } from "./components/seed/services/seed.service";
+import { SeedService } from "./seed/services/seed.service";
 import { OpcvmComponent } from './opcvm/components/opcvm.component';
 import { AddComponent as OpcvmAddComponent } from "./opcvm/components/dialogs/add/add.component";
 import { EditComponent as OpcvmEditComponent } from "./opcvm/components/dialogs/edit/edit.component";

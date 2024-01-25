@@ -1,8 +1,8 @@
 import { Component, OnInit, Inject, OnDestroy } from "@angular/core";
-import { SeedService } from "../../services/seed.service";
+import { SeedService } from "../../../services/seed.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { SeedDto } from "../../models/seed-dto.model";
+import { SeedDto } from "../../../models/seed-dto.model";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 import { Subject } from "rxjs";
 import { takeUntil } from "rxjs/operators";
