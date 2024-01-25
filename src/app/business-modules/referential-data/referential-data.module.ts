@@ -59,7 +59,7 @@ import { EditComponent as DefaultValueEditComponent } from "./configuration/defa
 import { DeleteComponent as DefaultValueDeleteComponent } from "./configuration/default-values/components/dialogs/delete/delete.component";
 import { AuditComponent as DefaultValueAuditComponent } from "./configuration/default-values/components/dialogs/audit/audit.component";
 import { HelpComponent } from "./help/components/help.component";
-import { ImportComponent } from "./components/import/import.component";
+import { ImportComponent } from "./import/components/import.component";
 import { SeedComponent } from "./components/seed/seed.component";
 import { SeedBondsComponent } from "./components/seed/dialogs/seed-bonds/seed-bonds.component";
 import { SeedEquityComponent } from "./components/seed/dialogs/seed-equity/seed-equity.component";
@@ -85,7 +85,7 @@ import { CorporateActionAuditService } from "./corporate-action/services/audit/c
 import { CorporateActionService } from "./corporate-action/services/corporate-action.service";
 import { IssuerService, GuarantorService, CentralizingAgentService, EconomicAgentService } from "./entities/services/entity.service";
 import { IssuerAuditService, GuarantorAuditService, CentralizingAgentAuditService } from "./entities/services/audit/entities-audit.service";
-import { DataService } from "./components/import/services/import-factory.service";
+import { DataService } from "./import/services/import-factory.service";
 import { SeedService } from "./components/seed/services/seed.service";
 import { OpcvmComponent } from './components/opcvm/opcvm.component';
 import { AddComponent as OpcvmAddComponent } from "./components/opcvm/dialogs/add/add.component";

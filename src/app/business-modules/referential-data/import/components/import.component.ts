@@ -5,9 +5,9 @@ import {
   ImportEntity,
   ImportCommonEntity,
   ImportCommonEntityMap,
-} from "./models/entity-import.enum";
+} from "../models/entity-import.enum";
 import { MatSnackBar } from "@angular/material/snack-bar";
-import { DataService } from "./services/import-factory.service";
+import { DataService } from "../services/import-factory.service";
 
 @Component({
   selector: "app-import",

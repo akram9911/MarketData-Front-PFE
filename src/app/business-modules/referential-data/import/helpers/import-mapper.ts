@@ -1,14 +1,14 @@
-import { EquityDto } from "../../../actions/models/search/equity-dto.model";
-import { CorporateActionDto } from "../../../corporate-action/models/corporate-action-dto.model";
+import { EquityDto } from "../../actions/models/search/equity-dto.model";
+import { CorporateActionDto } from "../../corporate-action/models/corporate-action-dto.model";
 import {
   BasicServiceFactory,
   BasicTypes,
-} from "../../../basic/services/basic-factory";
+} from "../../basic/services/basic-factory";
 import { ImportEntity } from "../models/entity-import.enum";
-import { Bond } from "../../../bonds/models/bond.model";
-import { BondDto } from "../../../bonds/models/bond-dto.model";
+import { Bond } from "../../bonds/models/bond.model";
+import { BondDto } from "../../bonds/models/bond-dto.model";
 import { Observable, concat, forkJoin, zip } from "rxjs";
-import { BasicModel } from "../../../common/models/basic-model.model";
+import { BasicModel } from "../../common/models/basic-model.model";
 import { map, concatMap } from "rxjs/operators";
 
 export class ImportMapper {
