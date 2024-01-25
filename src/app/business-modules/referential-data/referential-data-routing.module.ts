@@ -12,7 +12,7 @@ import { DefaultValuesComponent } from "./configuration/default-values/component
 import { HolidaysRuleComponent } from "./configuration/holidays-rule/components/holidays-rule.component";
 import { RequiredFieldsComponent } from "./configuration/required-fields/components/required-fields.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
-import { HelpComponent } from "./components/help/help.component";
+import { HelpComponent } from "./help/components/help.component";
 import { ImportComponent } from "./components/import/import.component";
 import { SeedComponent } from "./components/seed/seed.component";
 import { TechnicalDashboardComponent } from "./components/technical-dashboard/technical-dashboard.component";

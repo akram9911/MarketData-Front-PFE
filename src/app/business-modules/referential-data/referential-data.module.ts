@@ -58,7 +58,7 @@ import { AddComponent as DefaultValueAddComponent } from "./configuration/defaul
 import { EditComponent as DefaultValueEditComponent } from "./configuration/default-values/components/dialogs/edit/edit.component";
 import { DeleteComponent as DefaultValueDeleteComponent } from "./configuration/default-values/components/dialogs/delete/delete.component";
 import { AuditComponent as DefaultValueAuditComponent } from "./configuration/default-values/components/dialogs/audit/audit.component";
-import { HelpComponent } from "./components/help/help.component";
+import { HelpComponent } from "./help/components/help.component";
 import { ImportComponent } from "./components/import/import.component";
 import { SeedComponent } from "./components/seed/seed.component";
 import { SeedBondsComponent } from "./components/seed/dialogs/seed-bonds/seed-bonds.component";
