@@ -3,18 +3,18 @@ import { ApiService, CACHED_ROUTE } from "src/app/core/services/api.service";
 import { HttpClient, HttpContext, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { Observable } from "rxjs";
-import * as Routes from "../../../common/routes";
+import * as Routes from "../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { environment } from "src/environments/environment";
-import { BasicModel } from "../../../common/models/basic-model.model";
+import { BasicModel } from "../../common/models/basic-model.model";
 import {
   Guarantor,
   Issuer,
   CentralizingAgent,
   EconomicAgent,
-} from "../../../common/models/common-models.model";
+} from "../../common/models/common-models.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
-import { IndiceSegmentation, NatureIndice, SecteurIndice, TypeIndice } from "../../indices/models/common.model";
+import { IndiceSegmentation, NatureIndice, SecteurIndice, TypeIndice } from "../../components/indices/models/common.model";
 
 export class EntityService<T> extends ApiService<T> {
   endpoint = "";

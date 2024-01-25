@@ -13,12 +13,12 @@ import {
   BondSubClass,
   Currency,
 } from "../../common/models/common-models.model";
-import { IssuerService } from "../../components/entities/services/entity.service";
+import { IssuerService } from "../../entities/services/entity.service";
 import {
   CurrenciesService,
   BondSubClassService,
 } from "../../basic/services/basic.service";
-import { BondSearchCriteria } from "../../components/entities/models/bond-search-criteria.model";
+import { BondSearchCriteria } from "../../entities/models/bond-search-criteria.model";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { AddComponent } from "./dialogs/add/add.component";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";

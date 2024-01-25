@@ -21,7 +21,7 @@ import {
 import {
   EntityService,
   CentralizingAgentService,
-} from "../../../../components/entities/services/entity.service";
+} from "../../../../entities/services/entity.service";
 import { CorporateAction } from "../../../models/corporate-action.model";
 import { CorporateActionDto } from "../../../models/search/corporate-action-dto.model";
 import { RequiredFieldsService } from "../../../../configuration/required-fields/services/required-fields.service";

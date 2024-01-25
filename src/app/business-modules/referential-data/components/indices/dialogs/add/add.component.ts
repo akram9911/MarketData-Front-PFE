@@ -6,7 +6,7 @@ import { MatStepper } from '@angular/material/stepper';
 import { TerminateComponent } from 'src/app/core/ui/components/terminate/terminate.component';
 import { BasicTypeGetterService } from '../../../../basic/services/basic-type-getter.service';
 import { FrequencyService, MarketTypeService, QuotationModesService, StockExchangeService } from '../../../../basic/services/basic.service';
-import { IndiceSegmentationService, NatureIndiceService, SecteurIndiceService, TypeIndiceService } from '../../../entities/services/entity.service';
+import { IndiceSegmentationService, NatureIndiceService, SecteurIndiceService, TypeIndiceService } from '../../../../entities/services/entity.service';
 import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { ServerValidation } from 'src/app/core/forms/validators/custom-validators';
 import { IndiceService } from '../../services/indice.service';

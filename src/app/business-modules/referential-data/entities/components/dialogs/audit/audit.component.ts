@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject, ViewChild } from "@angular/core";
-import { EntityAuditService } from "../../services/audit/entities-audit.service";
+import { EntityAuditService } from "../../../services/audit/entities-audit.service";
 import { BasicModelAudit } from "../../../../common/models/basic-model.model";
-import { EntitiesAuditFactory } from "../../services/audit/entities-audit-factory";
+import { EntitiesAuditFactory } from "../../../services/audit/entities-audit-factory";
 import {
   EntityType,
   EntityTypeMap,

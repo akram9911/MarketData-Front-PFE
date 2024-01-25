@@ -37,7 +37,7 @@ import {
   EntityService,
   IssuerService,
   CentralizingAgentService,
-} from "../../../../components/entities/services/entity.service";
+} from "../../../../entities/services/entity.service";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 import { Equity } from "../../../models/equity.model";
 import { BasicModel } from "../../../../common/models/basic-model.model";

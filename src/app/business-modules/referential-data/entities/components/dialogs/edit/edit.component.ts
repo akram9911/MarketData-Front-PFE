@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { EconomicAgentService, EntityService } from "../../services/entity.service";
-import { EntitiesFactory } from "../../services/entity-factory";
+import { EconomicAgentService, EntityService } from "../../../services/entity.service";
+import { EntitiesFactory } from "../../../services/entity-factory";
 import {
   EntityType,
   EntityTypeMap,

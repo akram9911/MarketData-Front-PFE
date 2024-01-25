@@ -26,7 +26,7 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { BondPnlCriteria, BondPnlState } from "./models/bond-pnl.model";
 import { PnlBondService } from "./services/pnl-bond.service";
-import { BondSearchCriteria } from "src/app/business-modules/referential-data/components/entities/models/bond-search-criteria.model";
+import { BondSearchCriteria } from "src/app/business-modules/referential-data/entities/models/bond-search-criteria.model";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { Bond } from "src/app/business-modules/referential-data/bonds/models/bond.model";
 import { extractMapDataToApexSeriesData } from "../../helpers/helpers";

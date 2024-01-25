@@ -18,7 +18,7 @@ import {
 import {
   EntityService,
   IssuerService,
-} from "../../components/entities/services/entity.service";
+} from "../../entities/services/entity.service";
 import {
   Currency,
   EquityClass,

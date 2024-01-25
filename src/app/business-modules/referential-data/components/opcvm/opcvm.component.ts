@@ -8,7 +8,7 @@ import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.c
 import {
   CurrenciesService,
 } from "../../basic/services/basic.service";
-import { IssuerService } from "../entities/services/entity.service";
+import { IssuerService } from "../../entities/services/entity.service";
 import { OpcvmAuditService } from "./services/audit/opcvm-audit.service";
 import { OpcvmService } from "./services/opcvm.service";
 import * as Titles from "../../common/strings";

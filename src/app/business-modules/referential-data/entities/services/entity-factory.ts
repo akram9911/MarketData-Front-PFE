@@ -6,7 +6,7 @@ import {
   GuarantorService,
   CentralizingAgentService,EconomicAgentService
 } from "./entity.service";
-import { EntityType } from "../../../common/enums/entity-type.enum";
+import { EntityType } from "../../common/enums/entity-type.enum";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({

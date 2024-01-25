@@ -43,7 +43,7 @@ import {
   IssuerService,
   GuarantorService,
   CentralizingAgentService,
-} from "../../../entities/services/entity.service";
+} from "../../../../entities/services/entity.service";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { DefaultValuesService } from "../../../../configuration/default-values/services/default-values.service";
 import { BasicModel } from "../../../../common/models/basic-model.model";

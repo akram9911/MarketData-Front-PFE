@@ -11,7 +11,7 @@ import { environment } from "src/environments/environment";
 import { BondEuropeanOption } from "../models/bond-european-option.model";
 import { BondConvertibilityOptions } from "../models/bond-convertibility-options.model";
 import { BondCashFlows } from "../models/bond-cashflow.model";
-import { BondSearchCriteria } from "../../components/entities/models/bond-search-criteria.model";
+import { BondSearchCriteria } from "../../entities/models/bond-search-criteria.model";
 import { BondDto } from "../models/bond-dto.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
 

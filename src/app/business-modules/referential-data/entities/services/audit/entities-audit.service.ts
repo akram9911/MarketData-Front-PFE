@@ -6,7 +6,7 @@ import { Observable } from "rxjs";
 import {
   BasicModelAudit,
   BasicModel,
-} from "../../../../common/models/basic-model.model";
+} from "../../../common/models/basic-model.model";
 import {
   Issuer,
   Guarantor,
@@ -14,8 +14,8 @@ import {
   IssuerAudit,
   GuarantorAudit,
   CentralizingAgentAudit,
-} from "../../../../common/models/common-models.model";
-import * as Routes from "../../../../common/routes";
+} from "../../../common/models/common-models.model";
+import * as Routes from "../../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { EnvService } from "src/app/core/services/settings/env.service";
 

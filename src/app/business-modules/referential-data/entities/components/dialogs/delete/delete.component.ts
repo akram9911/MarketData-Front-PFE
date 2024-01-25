@@ -1,13 +1,13 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { EntityAuditService } from "../../services/audit/entities-audit.service";
+import { EntityAuditService } from "../../../services/audit/entities-audit.service";
 import {
   BasicModelAudit,
   BasicModel,
 } from "../../../../common/models/basic-model.model";
-import { EntitiesAuditFactory } from "../../services/audit/entities-audit-factory";
-import { EntitiesFactory } from "../../services/entity-factory";
-import { EntityService } from "../../services/entity.service";
+import { EntitiesAuditFactory } from "../../../services/audit/entities-audit-factory";
+import { EntitiesFactory } from "../../../services/entity-factory";
+import { EntityService } from "../../../services/entity.service";
 
 @Component({
   selector: "app-delete",

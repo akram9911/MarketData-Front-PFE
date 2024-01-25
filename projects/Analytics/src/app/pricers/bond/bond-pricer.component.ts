@@ -4,7 +4,7 @@ import { MatGridTileHeaderCssMatStyler } from "@angular/material/grid-list";
 import { Title } from "@angular/platform-browser";
 import { Bond } from "src/app/business-modules/referential-data/bonds/models/bond.model";
 import { BondService } from "src/app/business-modules/referential-data/bonds/services/bond.service";
-import { BondSearchCriteria } from "src/app/business-modules/referential-data/components/entities/models/bond-search-criteria.model";
+import { BondSearchCriteria } from "src/app/business-modules/referential-data/entities/models/bond-search-criteria.model";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";

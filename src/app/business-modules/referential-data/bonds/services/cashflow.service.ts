@@ -10,7 +10,7 @@ import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
 import * as Routes from "../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
-import { BondDto } from "../../components/entities/models/bond-dto.model";
+import { BondDto } from "../../entities/models/bond-dto.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({

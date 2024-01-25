@@ -4,7 +4,7 @@ import { Routes, RouterModule } from "@angular/router";
 import { SidebarComponent } from "./components/sidebar/sidebar.component";
 import { HomeComponent } from "./components/home/home.component";
 import { BondsComponent } from "./bonds/components/bonds.component";
-import { EntitiesComponent } from "./components/entities/entities.component";
+import { EntitiesComponent } from "./entities/components/entities.component";
 import { BasicComponent } from "./basic/components/basic.component";
 import { ActionsComponent } from "./actions/components/actions.component";
 import { CorporateActionComponent } from "./corporate-action/components/corporate-action.component";
