@@ -31,8 +31,8 @@ import {
 } from "@angular/forms";
 import { Validators } from "@angular/forms";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
-import { RequiredFieldsService } from "../../../configuration/required-fields/services/required-fields.service";
-import { RequiredFields } from "../../../configuration/required-fields/models/required-fields.model";
+import { RequiredFieldsService } from "../../../../configuration/required-fields/services/required-fields.service";
+import { RequiredFields } from "../../../../configuration/required-fields/models/required-fields.model";
 import { BasicModel } from "../../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";

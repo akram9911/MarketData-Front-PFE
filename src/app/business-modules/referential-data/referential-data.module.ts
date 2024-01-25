@@ -27,9 +27,9 @@ import { AddComponent as CorporateActionAddComponent } from "./components/corpor
 import { DeleteComponent as CorporateActionDeleteComponent } from "./components/corporate-action/dialogs/delete/delete.component";
 import { EditComponent as CorporateActionEditComponent } from "./components/corporate-action/dialogs/edit/edit.component";
 import { AuditComponent as CorporateActionAuditComponent } from "./components/corporate-action/dialogs/audit/audit.component";
-import { DefaultValuesComponent } from "./components/configuration/default-values/default-values.component";
-import { HolidaysRuleComponent } from "./components/configuration/holidays-rule/holidays-rule.component";
-import { RequiredFieldsComponent } from "./components/configuration/required-fields/required-fields.component";
+import { DefaultValuesComponent } from "./configuration/default-values/components/default-values.component";
+import { HolidaysRuleComponent } from "./configuration/holidays-rule/components/holidays-rule.component";
+import { RequiredFieldsComponent } from "./configuration/required-fields/components/required-fields.component";
 
 import { AddComponent as EntitiesAddComponent } from "./components/entities/dialogs/add/add.component";
 import { EditComponent as EntitiesEditComponent } from "./components/entities/dialogs/edit/edit.component";
@@ -43,21 +43,21 @@ import { AuditComponent as ActionsAuditComponent } from "./actions/components/di
 import { DetailsComponent as ActionsDetailsComponent } from "./actions/components/dialogs/details/details.component";
 import { DeleteComponent as ActionsDeleteComponent } from "./actions/components/dialogs/delete/delete.component";
 
-import { DetailsComponent as HolidayRuleDetailsComponent } from "./components/configuration/holidays-rule/dialogs/details/details.component";
-import { AddComponent as HolidayRuleAddComponent } from "./components/configuration/holidays-rule/dialogs/add/add.component";
-import { EditComponent as HolidayRuleEditComponent } from "./components/configuration/holidays-rule/dialogs/edit/edit.component";
-import { DeleteComponent as HolidayRuleDeleteComponent } from "./components/configuration/holidays-rule/dialogs/delete/delete.component";
-import { AuditComponent as HolidayRuleAuditComponent } from "./components/configuration/holidays-rule/dialogs/audit/audit.component";
+import { DetailsComponent as HolidayRuleDetailsComponent } from "./configuration/holidays-rule/components/dialogs/details/details.component";
+import { AddComponent as HolidayRuleAddComponent } from "./configuration/holidays-rule/components/dialogs/add/add.component";
+import { EditComponent as HolidayRuleEditComponent } from "./configuration/holidays-rule/components/dialogs/edit/edit.component";
+import { DeleteComponent as HolidayRuleDeleteComponent } from "./configuration/holidays-rule/components/dialogs/delete/delete.component";
+import { AuditComponent as HolidayRuleAuditComponent } from "./configuration/holidays-rule/components/dialogs/audit/audit.component";
 
-import { AddComponent as RequiredFieldsAddComponent } from "./components/configuration/required-fields/dialogs/add/add.component";
-import { EditComponent as RequiredFieldsEditComponent } from "./components/configuration/required-fields/dialogs/edit/edit.component";
-import { AuditComponent as RequiredFieldsAuditComponent } from "./components/configuration/required-fields/dialogs/audit/audit.component";
-import { DeleteComponent as RequiredFieldsDeleteComponent } from "./components/configuration/required-fields/dialogs/delete/delete.component";
+import { AddComponent as RequiredFieldsAddComponent } from "./configuration/required-fields/components/dialogs/add/add.component";
+import { EditComponent as RequiredFieldsEditComponent } from "./configuration/required-fields/components/dialogs/edit/edit.component";
+import { AuditComponent as RequiredFieldsAuditComponent } from "./configuration/required-fields/components/dialogs/audit/audit.component";
+import { DeleteComponent as RequiredFieldsDeleteComponent } from "./configuration/required-fields/components/dialogs/delete/delete.component";
 
-import { AddComponent as DefaultValueAddComponent } from "./components/configuration/default-values/dialogs/add/add.component";
-import { EditComponent as DefaultValueEditComponent } from "./components/configuration/default-values/dialogs/edit/edit.component";
-import { DeleteComponent as DefaultValueDeleteComponent } from "./components/configuration/default-values/dialogs/delete/delete.component";
-import { AuditComponent as DefaultValueAuditComponent } from "./components/configuration/default-values/dialogs/audit/audit.component";
+import { AddComponent as DefaultValueAddComponent } from "./configuration/default-values/components/dialogs/add/add.component";
+import { EditComponent as DefaultValueEditComponent } from "./configuration/default-values/components/dialogs/edit/edit.component";
+import { DeleteComponent as DefaultValueDeleteComponent } from "./configuration/default-values/components/dialogs/delete/delete.component";
+import { AuditComponent as DefaultValueAuditComponent } from "./configuration/default-values/components/dialogs/audit/audit.component";
 import { HelpComponent } from "./components/help/help.component";
 import { ImportComponent } from "./components/import/import.component";
 import { SeedComponent } from "./components/seed/seed.component";
@@ -73,14 +73,14 @@ import { CashflowService } from "./bonds/services/cashflow.service";
 import { BondConvertibilityOptionService } from "./bonds/services/bond-convertibility-option.service";
 import { BondOptionService } from "./bonds/services/bond-option.service";
 import { BondService } from "./bonds/services/bond.service";
-import { DefaultValueAuditService } from "./components/configuration/default-values/services/audit/default-value-audit.service";
-import { DefaultValuesService } from "./components/configuration/default-values/services/default-values.service";
+import { DefaultValueAuditService } from "./configuration/default-values/services/audit/default-value-audit.service";
+import { DefaultValuesService } from "./configuration/default-values/services/default-values.service";
 import { BasicAuditServiceFactory } from "./basic/services/audit/basic_audit-factory";
 import { EquityAuditService } from "./actions/services/audit/equity-audit.service";
-import { HolidayRuleAuditService } from "./components/configuration/holidays-rule/services/audit/holiday-rule-audit.service";
-import { HolidayService } from "./components/configuration/holidays-rule/services/holiday.service";
-import { RequiredFieldsAuditService } from "./components/configuration/required-fields/services/audit/required-fields-audit.service";
-import { RequiredFieldsService } from "./components/configuration/required-fields/services/required-fields.service";
+import { HolidayRuleAuditService } from "./configuration/holidays-rule/services/audit/holiday-rule-audit.service";
+import { HolidayService } from "./configuration/holidays-rule/services/holiday.service";
+import { RequiredFieldsAuditService } from "./configuration/required-fields/services/audit/required-fields-audit.service";
+import { RequiredFieldsService } from "./configuration/required-fields/services/required-fields.service";
 import { CorporateActionAuditService } from "./components/corporate-action/services/audit/corporate-action-audit.service";
 import { CorporateActionService } from "./components/corporate-action/services/corporate-action.service";
 import { IssuerService, GuarantorService, CentralizingAgentService, EconomicAgentService } from "./components/entities/services/entity.service";

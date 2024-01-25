@@ -89,7 +89,7 @@ import { BondOptionService } from "../../../services/bond-option.service";
 import { BondEuropeanOptionDto } from "../../../models/bond-european-option.model";
 import { BondConvertibilityOptionService } from "../../../services/bond-convertibility-option.service";
 import { BondConvertibilityOptionsDto } from "../../../models/bond-convertibility-options.model";
-import { DefaultValuesService } from "../../../../components/configuration/default-values/services/default-values.service";
+import { DefaultValuesService } from "../../../../configuration/default-values/services/default-values.service";
 import { BasicModel } from "../../../../common/models/basic-model.model";
 import { TermSheet } from "../../../../common/models/termsheet.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";

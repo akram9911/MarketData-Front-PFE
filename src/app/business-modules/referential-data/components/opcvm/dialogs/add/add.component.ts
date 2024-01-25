@@ -50,7 +50,7 @@ import {
   CentralizingAgentService,
 } from "../../../entities/services/entity.service";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
-import { DefaultValuesService } from "../../../configuration/default-values/services/default-values.service";
+import { DefaultValuesService } from "../../../../configuration/default-values/services/default-values.service";
 import { BasicModel } from "../../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";

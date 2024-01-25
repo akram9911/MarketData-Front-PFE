@@ -4,7 +4,7 @@ import {
   CouponMethod,
 } from "../../common/enums/common-eums.enum";
 import { Bond } from "./bond.model";
-import { DefaultValuesService } from "../../components/configuration/default-values/services/default-values.service";
+import { DefaultValuesService } from "../../configuration/default-values/services/default-values.service";
 import { IModel } from "src/app/core/models/model";
 
 export class BondDto implements IModel {

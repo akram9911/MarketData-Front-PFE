@@ -24,8 +24,8 @@ import {
 } from "../../../entities/services/entity.service";
 import { CorporateAction } from "../../models/corporate-action.model";
 import { CorporateActionDto } from "../../models/search/corporate-action-dto.model";
-import { RequiredFieldsService } from "../../../configuration/required-fields/services/required-fields.service";
-import { RequiredFields } from "../../../configuration/required-fields/models/required-fields.model";
+import { RequiredFieldsService } from "../../../../configuration/required-fields/services/required-fields.service";
+import { RequiredFields } from "../../../../configuration/required-fields/models/required-fields.model";
 import { BasicModel } from "../../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
