@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { IndiceService } from '../../services/indice.service';
+import { IndiceService } from '../../../services/indice.service';
 import { takeUntil } from 'rxjs/operators';
 import { TerminateComponent } from 'src/app/core/ui/components/terminate/terminate.component';
 import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';

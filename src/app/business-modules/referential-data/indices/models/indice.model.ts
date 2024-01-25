@@ -1,6 +1,6 @@
 
 import { IModel } from "src/app/core/models/model";
-import { Currency, Frequency, MarketType, QuotationMode, StockExchange } from "../../../common/models/common-models.model";
+import { Currency, Frequency, MarketType, QuotationMode, StockExchange } from "../../common/models/common-models.model";
 import { IndiceSegmentation, NatureIndice, SecteurIndice, TypeIndice } from "./common.model";
 
 

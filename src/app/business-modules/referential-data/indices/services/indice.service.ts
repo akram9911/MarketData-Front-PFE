@@ -6,7 +6,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
 import { DatePipe } from "@angular/common";
 import { Observable } from 'rxjs';
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../../common/routes";
+import * as Routes from "../../common/routes";
 import { IndiceDto } from '../models/indice-dto.model';
 import { CompoIndice } from '../models/compo-indice.model';
 import { IndiceSearchCriteria } from '../models/indice-search-criteria.model';

@@ -14,7 +14,7 @@ import {
   EconomicAgent,
 } from "../../common/models/common-models.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
-import { IndiceSegmentation, NatureIndice, SecteurIndice, TypeIndice } from "../../components/indices/models/common.model";
+import { IndiceSegmentation, NatureIndice, SecteurIndice, TypeIndice } from "../../indices/models/common.model";
 
 export class EntityService<T> extends ApiService<T> {
   endpoint = "";

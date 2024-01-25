@@ -22,7 +22,7 @@ import { environment } from "src/environments/environment";
 import { CONSTS } from "src/environments/environment.consts";
 import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
 import { OpcvmComponent } from "./components/opcvm/opcvm.component";
-import { IndicesComponent } from "./components/indices/indices.component";
+import { IndicesComponent } from "./indices/components/indices.component";
 import { TenorComponent } from "./components/Tenors/tenor.component";
 
 

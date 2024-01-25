@@ -1,8 +1,8 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { TerminateComponent } from 'src/app/core/ui/components/terminate/terminate.component';
-import { Indice } from '../../models/indice.model';
-import { IndiceService } from '../../services/indice.service';
+import { Indice } from '../../../models/indice.model';
+import { IndiceService } from '../../../services/indice.service';
 import { takeUntil } from "rxjs/operators";
 
 @Component({

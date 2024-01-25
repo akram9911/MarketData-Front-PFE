@@ -16,7 +16,7 @@ import { forkJoin } from "rxjs";
 import { EquityService } from "src/app/business-modules/referential-data/actions/services/equity.service";
 import { BondService } from "src/app/business-modules/referential-data/bonds/services/bond.service";
 import { CorporateActionService } from "src/app/business-modules/referential-data/corporate-action/services/corporate-action.service";
-import { IndiceService } from "src/app/business-modules/referential-data/components/indices/services/indice.service";
+import { IndiceService } from "src/app/business-modules/referential-data/indices/services/indice.service";
 import { VLOpcvmService } from "src/app/business-modules/market-data/components/opcvm/services/opcvm.service";
 import { OpcvmSearchCriteria } from "src/app/business-modules/referential-data/components/opcvm/models/opcvm-search-criteria.model";
 import { OpcvmService } from "src/app/business-modules/referential-data/components/opcvm/services/opcvm.service";

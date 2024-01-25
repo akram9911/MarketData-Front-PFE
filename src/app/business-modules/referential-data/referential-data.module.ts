@@ -92,11 +92,11 @@ import { AddComponent as OpcvmAddComponent } from "./components/opcvm/dialogs/ad
 import { EditComponent as OpcvmEditComponent } from "./components/opcvm/dialogs/edit/edit.component";
 import { DetailsComponent as OpcvmDetailsComponent } from "./components/opcvm/dialogs/details/details.component";
 import { DeleteComponent as OpcvmdDeleteComponent } from "./components/opcvm/dialogs/delete/delete.component";
-import { IndicesComponent } from './components/indices/indices.component';
-import { DetailsComponent as IndiceDetailsComponent } from "./components/indices/dialogs/details/details.component";
-import { AddComponent as IndiceAddComponent } from './components/indices/dialogs/add/add.component';
-import { DeleteComponent as IndiceDeleteComponent} from './components/indices/dialogs/delete/delete.component';
-import { EditComponent  as IndiceEditComponent} from './components/indices/dialogs/edit/edit.component';
+import { IndicesComponent } from './indices/components/indices.component';
+import { DetailsComponent as IndiceDetailsComponent } from "./indices/components/dialogs/details/details.component";
+import { AddComponent as IndiceAddComponent } from './indices/components/dialogs/add/add.component';
+import { DeleteComponent as IndiceDeleteComponent} from './indices/components/dialogs/delete/delete.component';
+import { EditComponent  as IndiceEditComponent} from './indices/components/dialogs/edit/edit.component';
 import { TenorComponent } from "./components/Tenors/tenor.component";
 import { AddComponent as TenorAddComponent } from "./components/Tenors/dialogs/add/add.component";
 import { EditComponent as TenorEditComponent } from "./components/Tenors/dialogs/edit/edit.component";

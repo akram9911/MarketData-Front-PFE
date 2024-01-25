@@ -9,17 +9,17 @@ import { FrequencyService, MarketTypeService, QuotationModesService, StockExchan
 import { IndiceSegmentationService, NatureIndiceService, SecteurIndiceService, TypeIndiceService } from '../../../../entities/services/entity.service';
 import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { ServerValidation } from 'src/app/core/forms/validators/custom-validators';
-import { IndiceService } from '../../services/indice.service';
+import { IndiceService } from '../../../services/indice.service';
 import { BasicModel } from '../../../../common/models/basic-model.model';
-import { Indice } from '../../models/indice.model';
+import { Indice } from '../../../models/indice.model';
 import { takeUntil } from 'rxjs/operators';
 import { BasicTypes } from '../../../../basic/services/basic-factory';
 import { StatutMap, TypeCompoIndice, TypeCompoIndiceMap } from '../../../../common/enums/common-eums.enum';
 import { Observable } from 'rxjs';
-import { IndiceDto } from '../../models/indice-dto.model';
-import { CompoIndiceDto } from '../../models/compo-indice-dto.model';
+import { IndiceDto } from '../../../models/indice-dto.model';
+import { CompoIndiceDto } from '../../../models/compo-indice-dto.model';
 import { SHORTDATE } from 'src/app/core/common';
-import { CompoIndiceService } from '../../services/compo-indice.service';
+import { CompoIndiceService } from '../../../services/compo-indice.service';
 import * as errMessage from  'src/assets/messages/referential/IndiceErrMessage.json';
 
 @Component({
