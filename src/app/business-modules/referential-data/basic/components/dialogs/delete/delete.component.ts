@@ -3,7 +3,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { BasicService, IndexationsService } from "../../../services/basic.service";
 import { BasicServiceFactory, BasicTypes } from "../../../services/basic-factory";
 import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { IndexationTenorService } from "../../../../components/IndexationTenor/services/indexationTenor.service";
+import { IndexationTenorService } from "../../../../IndexationTenor/services/indexationTenor.service";
 
 @Component({
   selector: "app-delete",

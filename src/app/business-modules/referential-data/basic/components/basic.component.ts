@@ -35,8 +35,8 @@ import { CONSTS } from "src/environments/environment.consts";
 
 import { Tenor } from "../../components/Tenors/models/tenor.model";
 import { TenorService } from "../../components/Tenors/services/tenor.service";
-import { IndexationTenorService } from "../../components/IndexationTenor/services/indexationTenor.service";
-import { IndexationTenor } from "../../components/IndexationTenor/models/indexationTenor.model";
+import { IndexationTenorService } from "../../IndexationTenor/services/indexationTenor.service";
+import { IndexationTenor } from "../../IndexationTenor/models/indexationTenor.model";
 
 @Component({
   selector: "app-basic",

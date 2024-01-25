@@ -104,8 +104,8 @@ import { Tables, TablesMap } from "../../../../common/enums/tables.enum";
 import { BondSubClassService, IndexationsService } from "../../../../basic/services/basic.service";
 import { Tenor } from "../../../../components/Tenors/models/tenor.model";
 import { TenorService } from "../../../../components/Tenors/services/tenor.service";
-import { IndexationTenorService } from "../../../../components/IndexationTenor/services/indexationTenor.service";
-import { IndexationTenor } from "../../../../components/IndexationTenor/models/indexationTenor.model";
+import { IndexationTenorService } from "../../../../IndexationTenor/services/indexationTenor.service";
+import { IndexationTenor } from "../../../../IndexationTenor/models/indexationTenor.model";
 @Component({
   selector: "app-add",
   templateUrl: "./add.component.html",

@@ -13,8 +13,8 @@ import { takeUntil } from "rxjs/operators";
 import { BondSubClass, Indexation, Currency, DayCount, StockExchange, Frequency, Calendar } from "../../../../common/models/common-models.model";
 import { Tenor } from "../../../../components/Tenors/models/tenor.model";
 import { TenorService } from "../../../../components/Tenors/services/tenor.service";
-import { IndexationTenorService } from "../../../../components/IndexationTenor/services/indexationTenor.service";
-import { IndexationTenor } from "../../../../components/IndexationTenor/models/indexationTenor.model";
+import { IndexationTenorService } from "../../../../IndexationTenor/services/indexationTenor.service";
+import { IndexationTenor } from "../../../../IndexationTenor/models/indexationTenor.model";
 import {FormControl } from '@angular/forms';
 export const ASSETSUBCLASS_CATEGORIES  = ['Bond', 'Equity','OPCVM']
 @Component({
