@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { BasicTypes } from '../../basic/services/basic-factory';
-import { BasicTypeGetterService } from '../../basic/services/basic-type-getter.service';
+import { BasicTypes } from '../../../basic/services/basic-factory';
+import { BasicTypeGetterService } from '../../../basic/services/basic-type-getter.service';
 
 @Component({
   selector: 'basic-model-chip',

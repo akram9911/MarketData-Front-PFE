@@ -66,7 +66,7 @@ import { SeedEquityComponent } from "./seed/components/dialogs/seed-equity/seed-
 import { SeedCorpActionComponent } from "./seed/components/dialogs/seed-corp-action/seed-corp-action.component";
 import { TechnicalDashboardComponent } from "./components/technical-dashboard/technical-dashboard.component";
 import { DetailsComponent } from "./components/technical-dashboard/dialogs/details/details.component";
-import { BasicModelChipComponent } from './shared/basic-model-chip/basic-model-chip.component';
+import { BasicModelChipComponent } from './shared/components/basic-model-chip/basic-model-chip.component';
 import { EquityService } from "./actions/services/equity.service";
 import { BasicServiceFactory } from "./basic/services/basic-factory";
 import { CashflowService } from "./bonds/services/cashflow.service";
