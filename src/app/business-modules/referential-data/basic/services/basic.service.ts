@@ -1,14 +1,14 @@
 import { Injectable } from "@angular/core";
 import { ApiService, CACHED_ROUTE } from "src/app/core/services/api.service";
-import { BasicModel } from "../../components/common/models/basic-model.model";
+import { BasicModel } from "../../common/models/basic-model.model";
 import { environment } from "src/environments/environment";
 import { DatePipe } from "@angular/common";
 import { HttpClient, HttpContext, HttpResponse } from "@angular/common/http";
 import { Observable } from "rxjs";
-import * as Routes from "../../components/common/routes";
+import * as Routes from "../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { EnvService } from "src/app/core/services/settings/env.service";
-import { BondSubClass, Indexation } from "../../components/common/models/common-models.model";
+import { BondSubClass, Indexation } from "../../common/models/common-models.model";
 
 @Injectable({
   providedIn: "root",

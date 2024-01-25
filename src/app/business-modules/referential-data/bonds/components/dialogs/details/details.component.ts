@@ -6,7 +6,7 @@ import {
   ReferenceDateMap,
   CouponMethodMap,
   IrregularCouponMap,
-} from "../../../../components/common/enums/common-eums.enum";
+} from "../../../../common/enums/common-eums.enum";
 import { BondEuropeanOption } from "../../../models/bond-european-option.model";
 import * as moment from "moment";
 import { BondConvertibilityOptions } from "../../../models/bond-convertibility-options.model";

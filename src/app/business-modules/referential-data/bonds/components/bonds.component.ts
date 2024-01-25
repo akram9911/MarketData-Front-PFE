@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import * as Titles from "../../components/common/strings";
+import * as Titles from "../../common/strings";
 import { MatTableDataSource } from "@angular/material/table";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
@@ -12,7 +12,7 @@ import {
   Issuer,
   BondSubClass,
   Currency,
-} from "../../components/common/models/common-models.model";
+} from "../../common/models/common-models.model";
 import { IssuerService } from "../../components/entities/services/entity.service";
 import {
   CurrenciesService,

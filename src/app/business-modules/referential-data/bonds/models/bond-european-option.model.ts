@@ -3,8 +3,8 @@ import {
   DateRolling,
   Frequency,
   OptionStyle,
-} from "../../components/common/models/common-models.model";
-import { OptionTypes } from "../../components/common/enums/common-eums.enum";
+} from "../../common/models/common-models.model";
+import { OptionTypes } from "../../common/enums/common-eums.enum";
 
 export class BondEuropeanOption {
   ID: number;

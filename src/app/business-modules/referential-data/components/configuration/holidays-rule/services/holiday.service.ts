@@ -8,7 +8,7 @@ import {
 } from "../models/holiday-rule.model";
 
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../../common/routes";
+import * as Routes from "../../../../common/routes";
 import { EnvService } from "src/app/core/services/settings/env.service";
 import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";

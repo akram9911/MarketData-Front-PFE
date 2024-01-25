@@ -38,7 +38,7 @@ import {
   SecuritySector,
   ValidationStatus,
   QuotationMode,
-} from "../../../../components/common/models/common-models.model";
+} from "../../../../common/models/common-models.model";
 import {
   ReferenceDateMap,
   IrregularCouponMap,
@@ -47,7 +47,7 @@ import {
   CouponResetDaysEnumMap,
   CouponResetDaysEnum,
   CouponMethod,
-} from "../../../../components/common/enums/common-eums.enum";
+} from "../../../../common/enums/common-eums.enum";
 import {
   FormGroup,
   FormBuilder,
@@ -86,7 +86,7 @@ import {
   BondConvertibilityOptions,
   BondConvertibilityOptionsDto,
 } from "../../../models/bond-convertibility-options.model";
-import { BasicModel } from "../../../../components/common/models/basic-model.model";
+import { BasicModel } from "../../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import {

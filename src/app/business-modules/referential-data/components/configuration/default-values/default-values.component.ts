@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { DefaultValuesConfiguration } from "./models/defualt-value-configuration.model";
-import * as Titles from "../../common/strings";
+import * as Titles from "../../../common/strings";
 import { DefaultValuesService } from "./services/default-values.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
@@ -25,8 +25,8 @@ import { DefaultValueAuditService } from "./services/audit/default-value-audit.s
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { CONSTS } from "src/environments/environment.consts";
-import { TablesMap } from "../../common/enums/tables.enum";
-import { NavfieldsMap } from "../../common/enums/nav-fields.enum";
+import { TablesMap } from "../../../common/enums/tables.enum";
+import { NavfieldsMap } from "../../../common/enums/nav-fields.enum";
 
 @Component({
   selector: "app-default-values",

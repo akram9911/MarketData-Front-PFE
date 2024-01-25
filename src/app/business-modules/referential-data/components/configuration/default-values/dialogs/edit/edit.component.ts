@@ -2,8 +2,8 @@ import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { DefaultValuesService } from "../../services/default-values.service";
-import { NavfieldsMap } from "../../../../common/enums/nav-fields.enum";
-import { TablesMap } from "../../../../common/enums/tables.enum";
+import { NavfieldsMap } from "../../../../../common/enums/nav-fields.enum";
+import { TablesMap } from "../../../../../common/enums/tables.enum";
 import {
   DialogResponse,
   DialogResponseStatus,

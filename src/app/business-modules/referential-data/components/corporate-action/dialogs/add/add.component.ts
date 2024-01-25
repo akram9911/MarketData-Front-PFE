@@ -21,7 +21,7 @@ import {
   CorpActionType,
   Currency,
   CentralizingAgent,
-} from "../../../common/models/common-models.model";
+} from "../../../../common/models/common-models.model";
 import { CorporateActionDto } from "../../models/search/corporate-action-dto.model";
 import {
   FormGroup,
@@ -33,7 +33,7 @@ import { Validators } from "@angular/forms";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { RequiredFieldsService } from "../../../configuration/required-fields/services/required-fields.service";
 import { RequiredFields } from "../../../configuration/required-fields/models/required-fields.model";
-import { BasicModel } from "../../../common/models/basic-model.model";
+import { BasicModel } from "../../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";

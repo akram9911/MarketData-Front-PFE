@@ -5,8 +5,8 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
 import {
   HolidayRecurrence,
   HolidayRecurrenceMap,
-} from "../../../../common/enums/holiday-recurrence.enum";
-import { Calendar } from "../../../../common/models/common-models.model";
+} from "../../../../../common/enums/holiday-recurrence.enum";
+import { Calendar } from "../../../../../common/models/common-models.model";
 import { CalendarService } from "../../../../../basic/services/basic.service";
 import { SHORTDATE, SORTSTRING } from "src/app/core/common/helpers/helpers";
 import {
@@ -17,8 +17,8 @@ import { HolidayDto, HolidaysRuleDto } from "../../models/holiday-rule.model";
 import { HolidayService } from "../../services/holiday.service";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { MonthMap } from "../../../../common/enums/month.enum";
-import { DayOfWeekMap } from "../../../../common/enums/day-of-week.enum";
+import { MonthMap } from "../../../../../common/enums/month.enum";
+import { DayOfWeekMap } from "../../../../../common/enums/day-of-week.enum";
 
 @Component({
   selector: "app-add",

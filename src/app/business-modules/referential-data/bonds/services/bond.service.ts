@@ -5,7 +5,7 @@ import { HttpClient, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { Observable } from "rxjs";
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../components/common/routes";
+import * as Routes from "../../common/routes";
 
 import { environment } from "src/environments/environment";
 import { BondEuropeanOption } from "../models/bond-european-option.model";

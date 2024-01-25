@@ -9,7 +9,7 @@ import { HttpResponse, HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { DatePipe } from "@angular/common";
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../../common/routes";
+import * as Routes from "../../../../common/routes";
 import { environment } from "src/environments/environment";
 import { HolidayRuleDto } from "../models/holiday-rule-dto.model";
 import { EnvService } from "src/app/core/services/settings/env.service";

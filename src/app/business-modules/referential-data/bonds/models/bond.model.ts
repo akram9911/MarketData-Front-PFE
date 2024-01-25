@@ -41,14 +41,14 @@ import {
   QuotationMode,
   DepositaireCentral,
   Indexation
-} from "../../components/common/models/common-models.model";
+} from "../../common/models/common-models.model";
 import {
   ReferenceDate,
   CouponMethod,
   IrregularCoupon,
   CouponResetDaysEnum,
-} from "../../components/common/enums/common-eums.enum";
-import { TermSheet } from "../../components/common/models/termsheet.model";
+} from "../../common/enums/common-eums.enum";
+import { TermSheet } from "../../common/models/termsheet.model";
 import { Tenor } from "../../components/Tenors/models/tenor.model";
 
 export class Bond implements IModel {

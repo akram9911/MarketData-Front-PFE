@@ -28,7 +28,7 @@ import {
   BondSubClass,
   Indexation,
   Depositaire,
-} from "../../../../components/common/models/common-models.model";
+} from "../../../../common/models/common-models.model";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { AddComponent } from "projects/QuantitativeResearch/src/app/emergency-level/dialogs/add/add.component";
@@ -40,7 +40,7 @@ import {
 } from "../../../../components/entities/services/entity.service";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 import { Equity } from "../../../models/equity.model";
-import { BasicModel } from "../../../../components/common/models/basic-model.model";
+import { BasicModel } from "../../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";

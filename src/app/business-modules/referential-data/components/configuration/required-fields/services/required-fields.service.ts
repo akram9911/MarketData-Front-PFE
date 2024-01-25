@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import * as Routes from "../../../common/routes";
+import * as Routes from "../../../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { environment } from "src/environments/environment";
 import { HttpClient, HttpResponse } from "@angular/common/http";

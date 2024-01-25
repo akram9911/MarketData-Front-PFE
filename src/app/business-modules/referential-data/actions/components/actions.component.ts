@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import * as Titles from "../../components/common/strings";
+import * as Titles from "../../common/strings";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
@@ -26,7 +26,7 @@ import {
   Issuer,
   Sector,
   StockExchange,
-} from "../../components/common/models/common-models.model";
+} from "../../common/models/common-models.model";
 import { AddComponent } from "./dialogs/add/add.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";

@@ -11,11 +11,11 @@ import {
 import { IssuerService } from "../entities/services/entity.service";
 import { OpcvmAuditService } from "./services/audit/opcvm-audit.service";
 import { OpcvmService } from "./services/opcvm.service";
-import * as Titles from "../common/strings";
+import * as Titles from "../../common/strings";
 import {
   Currency,
   Issuer,
-} from "../common/models/common-models.model";
+} from "../../common/models/common-models.model";
 import { PageEvent } from "@angular/material/paginator";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { takeUntil } from "rxjs/operators";

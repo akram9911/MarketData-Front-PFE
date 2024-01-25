@@ -1,4 +1,4 @@
-import { BasicModel } from "../../common/models/basic-model.model";
+import { BasicModel } from "../../../common/models/basic-model.model";
 
 export class NatureIndice extends BasicModel {
 }

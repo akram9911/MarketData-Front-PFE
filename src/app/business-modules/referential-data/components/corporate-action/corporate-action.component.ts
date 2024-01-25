@@ -7,7 +7,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import * as Titles from "../common/strings";
+import * as Titles from "../../common/strings";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { CorporateActionSearchCriteria } from "./models/search/corporate-action-search-criteria.model";
 import {
@@ -19,7 +19,7 @@ import {
   Currency,
   SwiftCode,
   CorpActionType,
-} from "../common/models/common-models.model";
+} from "../../common/models/common-models.model";
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";

@@ -2,7 +2,7 @@ import {
   Indexation,
   Frequency,
   Mode,
-} from "../../components/common/models/common-models.model";
+} from "../../common/models/common-models.model";
 import { IModel } from "src/app/core/models/model";
 
 export class BondCashFlows implements IModel {

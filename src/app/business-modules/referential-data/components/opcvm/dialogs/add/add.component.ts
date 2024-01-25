@@ -33,7 +33,7 @@ import {
   QuotationType,
   DividendPolicy,
   JourVL
-} from "../../../common/models/common-models.model";
+} from "../../../../common/models/common-models.model";
 import {
   FormGroup,
   FormBuilder,
@@ -51,11 +51,11 @@ import {
 } from "../../../entities/services/entity.service";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { DefaultValuesService } from "../../../configuration/default-values/services/default-values.service";
-import { BasicModel } from "../../../common/models/basic-model.model";
+import { BasicModel } from "../../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
-import { Tables, TablesMap } from "../../../common/enums/tables.enum";
+import { Tables, TablesMap } from "../../../../common/enums/tables.enum";
 import { BasicTypeGetterService } from "../../../../basic/services/basic-type-getter.service";
 import { BasicTypes } from "../../../../basic/services/basic-factory";
 import {

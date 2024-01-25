@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import * as Titles from "../common/strings";
+import * as Titles from "../../common/strings";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
@@ -13,7 +13,7 @@ import { EntitiesFactory } from "./services/entity-factory";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
-import { EntityType, EntityTypeMap } from "../common/enums/entity-type.enum";
+import { EntityType, EntityTypeMap } from "../../common/enums/entity-type.enum";
 import { ActivatedRoute } from "@angular/router";
 import {
   NOTIFICATION_ADDED_ELEMENT,

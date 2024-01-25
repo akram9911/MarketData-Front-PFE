@@ -4,7 +4,7 @@ import { EntityAuditService } from "../../services/audit/entities-audit.service"
 import {
   BasicModelAudit,
   BasicModel,
-} from "../../../common/models/basic-model.model";
+} from "../../../../common/models/basic-model.model";
 import { EntitiesAuditFactory } from "../../services/audit/entities-audit-factory";
 import { EntitiesFactory } from "../../services/entity-factory";
 import { EntityService } from "../../services/entity.service";

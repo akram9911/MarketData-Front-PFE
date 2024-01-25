@@ -1,5 +1,5 @@
 import { IModel } from "src/app/core/models/model";
-import { SwiftCode } from "../../../common/models/common-models.model";
+import { SwiftCode } from "../../../../common/models/common-models.model";
 
 export class RequiredFields implements IModel {
   ID: number;

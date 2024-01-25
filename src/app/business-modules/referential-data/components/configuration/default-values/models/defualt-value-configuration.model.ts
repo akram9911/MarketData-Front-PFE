@@ -1,4 +1,4 @@
-import { Navfields } from "../../../common/enums/nav-fields.enum";
+import { Navfields } from "../../../../common/enums/nav-fields.enum";
 
 export class DefaultValuesConfiguration {
   ID: number;

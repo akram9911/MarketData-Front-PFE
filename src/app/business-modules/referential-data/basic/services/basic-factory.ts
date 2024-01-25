@@ -50,7 +50,7 @@ import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { Injectable } from "@angular/core";
 import { EnvService } from "src/app/core/services/settings/env.service";
-import { OpcvmFundType } from "../../components/common/models/common-models.model";
+import { OpcvmFundType } from "../../common/models/common-models.model";
 
 export enum BasicTypes {
   Calendar,

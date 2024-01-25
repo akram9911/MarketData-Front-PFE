@@ -3,7 +3,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import {
   EntityType,
   EntityTypeMap,
-} from "../../../common/enums/entity-type.enum";
+} from "../../../../common/enums/entity-type.enum";
 
 @Component({
   selector: "app-details",

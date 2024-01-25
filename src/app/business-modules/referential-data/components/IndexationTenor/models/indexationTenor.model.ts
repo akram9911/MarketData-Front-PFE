@@ -1,5 +1,5 @@
 import { IModel } from "src/app/core/models/model";
-import { Indexation } from "../../common/models/common-models.model";
+import { Indexation } from "../../../common/models/common-models.model";
 import { Tenor } from "../../Tenors/models/tenor.model";
 
 export class IndexationTenor implements IModel {

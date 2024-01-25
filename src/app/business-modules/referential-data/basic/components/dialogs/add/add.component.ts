@@ -3,14 +3,14 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { BasicServiceFactory, BasicTypes } from "../../../services/basic-factory";
 import { BasicService, BondSubClassService, IndexationsService } from "../../../services/basic.service";
 import { BasicTypeGetterService } from "../../../services/basic-type-getter.service";
-import { BasicModel } from "../../../../components/common/models/basic-model.model";
+import { BasicModel } from "../../../../common/models/basic-model.model";
 import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
-import { BondSubClass, Indexation, Currency, DayCount, StockExchange, Frequency, Calendar } from "../../../../components/common/models/common-models.model";
+import { BondSubClass, Indexation, Currency, DayCount, StockExchange, Frequency, Calendar } from "../../../../common/models/common-models.model";
 import { Tenor } from "../../../../components/Tenors/models/tenor.model";
 import { TenorService } from "../../../../components/Tenors/services/tenor.service";
 import { IndexationTenorService } from "../../../../components/IndexationTenor/services/indexationTenor.service";

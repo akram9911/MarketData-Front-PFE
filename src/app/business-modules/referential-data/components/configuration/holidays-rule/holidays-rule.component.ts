@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import * as Titles from "../../common/strings";
+import * as Titles from "../../../common/strings";
 import { HolidayRule } from "./models/holiday-rule.model";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
@@ -25,7 +25,7 @@ import {
 } from "src/app/core/ui/helpers/notification-messages";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { CONSTS } from "src/environments/environment.consts";
-import { HolidayRecurrenceMap } from "../../common/enums/holiday-recurrence.enum";
+import { HolidayRecurrenceMap } from "../../../common/enums/holiday-recurrence.enum";
 
 @Component({
   selector: "app-holidays-rule",

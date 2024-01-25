@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { HolidayRecurrence } from "../../../../common/enums/holiday-recurrence.enum";
+import { HolidayRecurrence } from "../../../../../common/enums/holiday-recurrence.enum";
 import { HolidayRule, HolidaysRule } from "../../models/holiday-rule.model";
 import { HolidaysRuleService } from "../../services/holidays-rule.service";
 

@@ -2,7 +2,7 @@ import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { TenorService } from "../../services/tenor.service";
 import { Tenor } from "../../models/tenor.model";
-import { TenorUnit } from "../../../common/enums/tenor-units.enum";
+import { TenorUnit } from "../../../../common/enums/tenor-units.enum";
 import {FormControl } from '@angular/forms';
 import {
   DialogResponse,

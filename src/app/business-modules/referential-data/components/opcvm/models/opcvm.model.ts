@@ -26,7 +26,7 @@ import {
   ValidationStatus,
   JourVL,
   DepositaireCentral
-} from "../../common/models/common-models.model";
+} from "../../../common/models/common-models.model";
 
 export class Opcvm {
   ID: number;

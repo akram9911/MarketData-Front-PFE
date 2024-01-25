@@ -5,7 +5,7 @@ import { environment } from "src/environments/environment";
 import { HttpClient, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { Observable } from "rxjs";
-import * as Routes from "../../components/common/routes";
+import * as Routes from "../../common/routes";
 import * as CommonRoutes from "../../../../core/common/routes";
 import { EquitySearchCriteria } from "../models/search/equity-search-criteria.model";
 import { EquityDto } from "../models/search/equity-dto.model";

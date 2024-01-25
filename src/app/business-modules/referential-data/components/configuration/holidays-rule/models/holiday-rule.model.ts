@@ -1,9 +1,9 @@
 import { IModel } from "src/app/core/models/model";
-import { Calendar } from "../../../common/models/common-models.model";
+import { Calendar } from "../../../../common/models/common-models.model";
 import { DataSourceType } from "src/app/core/common/enums";
-import { Month } from "../../../common/enums/month.enum";
-import { DayOfWeek } from "../../../common/enums/day-of-week.enum";
-import { HolidayRecurrence } from "../../../common/enums/holiday-recurrence.enum";
+import { Month } from "../../../../common/enums/month.enum";
+import { DayOfWeek } from "../../../../common/enums/day-of-week.enum";
+import { HolidayRecurrence } from "../../../../common/enums/holiday-recurrence.enum";
 
 export class Holiday implements IModel {
   ID: number;

@@ -27,7 +27,7 @@ import {
   SecuritySector,
   BondSubClass,
   Depositaire,
-} from "../../../../components/common/models/common-models.model";
+} from "../../../../common/models/common-models.model";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { EquityService } from "../../../services/equity.service";
@@ -40,11 +40,11 @@ import {
 } from "../../../../components/entities/services/entity.service";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { DefaultValuesService } from "../../../../components/configuration/default-values/services/default-values.service";
-import { BasicModel } from "../../../../components/common/models/basic-model.model";
+import { BasicModel } from "../../../../common/models/basic-model.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
-import { Tables, TablesMap } from "../../../../components/common/enums/tables.enum";
+import { Tables, TablesMap } from "../../../../common/enums/tables.enum";
 import { BasicTypeGetterService } from "../../../../basic/services/basic-type-getter.service";
 import { BasicTypes } from "../../../../basic/services/basic-factory";
 import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";

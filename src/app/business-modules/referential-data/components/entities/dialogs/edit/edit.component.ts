@@ -5,7 +5,7 @@ import { EntitiesFactory } from "../../services/entity-factory";
 import {
   EntityType,
   EntityTypeMap,
-} from "../../../common/enums/entity-type.enum";
+} from "../../../../common/enums/entity-type.enum";
 import {
   DialogResponse,
   DialogResponseStatus,

@@ -5,7 +5,7 @@ import { HttpClient, HttpResponse } from "@angular/common/http";
 import { environment } from "src/environments/environment";
 import { DatePipe } from "@angular/common";
 import { Observable } from "rxjs";
-import * as Routes from "../../common/routes";
+import * as Routes from "../../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { CorporateActionSearchCriteria } from "../models/search/corporate-action-search-criteria.model";
 import { CorporateActionDto } from "../models/corporate-action-dto.model";

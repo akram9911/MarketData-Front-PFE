@@ -10,11 +10,11 @@ import { IndiceSegmentationService, NatureIndiceService, SecteurIndiceService, T
 import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { ServerValidation } from 'src/app/core/forms/validators/custom-validators';
 import { IndiceService } from '../../services/indice.service';
-import { BasicModel } from '../../../common/models/basic-model.model';
+import { BasicModel } from '../../../../common/models/basic-model.model';
 import { Indice } from '../../models/indice.model';
 import { takeUntil } from 'rxjs/operators';
 import { BasicTypes } from '../../../../basic/services/basic-factory';
-import { StatutMap, TypeCompoIndice, TypeCompoIndiceMap } from '../../../common/enums/common-eums.enum';
+import { StatutMap, TypeCompoIndice, TypeCompoIndiceMap } from '../../../../common/enums/common-eums.enum';
 import { Observable, forkJoin } from 'rxjs';
 import { IndiceDto } from '../../models/indice-dto.model';
 import { CompoIndiceDto } from '../../models/compo-indice-dto.model';

@@ -7,9 +7,9 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { ActivatedRoute } from '@angular/router';
-import * as Titles from "../common/strings";
+import * as Titles from "../../common/strings";
 import { Indice } from './models/indice.model';
-import { Currency, EquityClass, EquityType, Issuer, Sector, StockExchange } from '../common/models/common-models.model';
+import { Currency, EquityClass, EquityType, Issuer, Sector, StockExchange } from '../../common/models/common-models.model';
 import { PageEvent } from '@angular/material/paginator';
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
@@ -22,7 +22,7 @@ import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.comp
 import { DeleteComponent } from './dialogs/delete/delete.component';
 import { EditComponent } from './dialogs/edit/edit.component';
 import { IndiceSearchCriteria } from './models/indice-search-criteria.model';
-import { BasicModel } from '../common/models/basic-model.model';
+import { BasicModel } from '../../common/models/basic-model.model';
 import { QuotationModesService } from '../../basic/services/basic.service';
 import { ExportDialogComponent } from 'src/app/core/ui/components/export-dialog/export-dialog.component';
 

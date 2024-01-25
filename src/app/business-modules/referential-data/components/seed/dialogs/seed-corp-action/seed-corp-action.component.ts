@@ -8,7 +8,7 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
 import { SeedEquityDto, SeedCorpActionDto } from "../../models/seed-dto.model";
 import { takeUntil } from "rxjs/operators";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { SwiftCode, Country } from "../../../common/models/common-models.model";
+import { SwiftCode, Country } from "../../../../common/models/common-models.model";
 import {
   SwiftCodesService,
   CountriesService,

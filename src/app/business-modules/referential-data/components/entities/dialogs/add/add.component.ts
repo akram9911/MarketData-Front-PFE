@@ -1,13 +1,13 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { EconomicAgentService, EntityService } from "../../services/entity.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { BasicModel } from "../../../common/models/basic-model.model";
-import { Issuer } from "../../../common/models/common-models.model";
+import { BasicModel } from "../../../../common/models/basic-model.model";
+import { Issuer } from "../../../../common/models/common-models.model";
 import { EntitiesFactory } from "../../services/entity-factory";
 import {
   EntityType,
   EntityTypeMap,
-} from "../../../common/enums/entity-type.enum";
+} from "../../../../common/enums/entity-type.enum";
 import {
   DialogResponse,
   DialogResponseStatus,

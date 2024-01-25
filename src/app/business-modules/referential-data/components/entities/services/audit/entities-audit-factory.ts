@@ -5,7 +5,7 @@ import {
 } from "./entities-audit.service";
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { EntityType } from "../../../common/enums/entity-type.enum";
+import { EntityType } from "../../../../common/enums/entity-type.enum";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({

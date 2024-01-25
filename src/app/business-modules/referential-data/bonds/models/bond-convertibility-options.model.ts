@@ -5,7 +5,7 @@ import {
   Frequency,
   OptionStyle,
   Settlement,
-} from "../../components/common/models/common-models.model";
+} from "../../common/models/common-models.model";
 
 export class BondConvertibilityOptions {
   ID: number;

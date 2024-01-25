@@ -1,11 +1,11 @@
 import { Component, OnInit, Inject, ViewChild } from "@angular/core";
 import { EntityAuditService } from "../../services/audit/entities-audit.service";
-import { BasicModelAudit } from "../../../common/models/basic-model.model";
+import { BasicModelAudit } from "../../../../common/models/basic-model.model";
 import { EntitiesAuditFactory } from "../../services/audit/entities-audit-factory";
 import {
   EntityType,
   EntityTypeMap,
-} from "../../../common/enums/entity-type.enum";
+} from "../../../../common/enums/entity-type.enum";
 import { MatTableDataSource } from "@angular/material/table";
 import { MatSort } from "@angular/material/sort";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";

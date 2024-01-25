@@ -48,7 +48,7 @@ import {
   ValidationStatus,
   QuotationMode,
   DepositaireCentral,
-} from "../../../../components/common/models/common-models.model";
+} from "../../../../common/models/common-models.model";
 import {
   ReferenceDateMap,
   IrregularCouponMap,
@@ -56,7 +56,7 @@ import {
   OptionTypes,
   CouponResetDaysEnumMap,
   CouponResetDaysEnum,
-} from "../../../../components/common/enums/common-eums.enum";
+} from "../../../../common/enums/common-eums.enum";
 import {
   FormGroup,
   FormBuilder,
@@ -90,8 +90,8 @@ import { BondEuropeanOptionDto } from "../../../models/bond-european-option.mode
 import { BondConvertibilityOptionService } from "../../../services/bond-convertibility-option.service";
 import { BondConvertibilityOptionsDto } from "../../../models/bond-convertibility-options.model";
 import { DefaultValuesService } from "../../../../components/configuration/default-values/services/default-values.service";
-import { BasicModel } from "../../../../components/common/models/basic-model.model";
-import { TermSheet } from "../../../../components/common/models/termsheet.model";
+import { BasicModel } from "../../../../common/models/basic-model.model";
+import { TermSheet } from "../../../../common/models/termsheet.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import {
   DialogResponse,
@@ -100,7 +100,7 @@ import {
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { BasicTypeGetterService } from "../../../../basic/services/basic-type-getter.service";
 import { BasicTypes } from "../../../../basic/services/basic-factory";
-import { Tables, TablesMap } from "../../../../components/common/enums/tables.enum";
+import { Tables, TablesMap } from "../../../../common/enums/tables.enum";
 import { BondSubClassService, IndexationsService } from "../../../../basic/services/basic.service";
 import { Tenor } from "../../../../components/Tenors/models/tenor.model";
 import { TenorService } from "../../../../components/Tenors/services/tenor.service";
