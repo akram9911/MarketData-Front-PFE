@@ -87,11 +87,11 @@ import { IssuerService, GuarantorService, CentralizingAgentService, EconomicAgen
 import { IssuerAuditService, GuarantorAuditService, CentralizingAgentAuditService } from "./entities/services/audit/entities-audit.service";
 import { DataService } from "./import/services/import-factory.service";
 import { SeedService } from "./components/seed/services/seed.service";
-import { OpcvmComponent } from './components/opcvm/opcvm.component';
-import { AddComponent as OpcvmAddComponent } from "./components/opcvm/dialogs/add/add.component";
-import { EditComponent as OpcvmEditComponent } from "./components/opcvm/dialogs/edit/edit.component";
-import { DetailsComponent as OpcvmDetailsComponent } from "./components/opcvm/dialogs/details/details.component";
-import { DeleteComponent as OpcvmdDeleteComponent } from "./components/opcvm/dialogs/delete/delete.component";
+import { OpcvmComponent } from './opcvm/components/opcvm.component';
+import { AddComponent as OpcvmAddComponent } from "./opcvm/components/dialogs/add/add.component";
+import { EditComponent as OpcvmEditComponent } from "./opcvm/components/dialogs/edit/edit.component";
+import { DetailsComponent as OpcvmDetailsComponent } from "./opcvm/components/dialogs/details/details.component";
+import { DeleteComponent as OpcvmdDeleteComponent } from "./opcvm/components/dialogs/delete/delete.component";
 import { IndicesComponent } from './indices/components/indices.component';
 import { DetailsComponent as IndiceDetailsComponent } from "./indices/components/dialogs/details/details.component";
 import { AddComponent as IndiceAddComponent } from './indices/components/dialogs/add/add.component';

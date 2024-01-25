@@ -1,6 +1,6 @@
 import { DataSourceType } from "src/app/core/common";
-import { Equity } from "../../../actions/models/equity.model";
-import { Bond } from "../../../bonds/models/bond.model";
+import { Equity } from "../../actions/models/equity.model";
+import { Bond } from "../../bonds/models/bond.model";
 import {
   AssetClass,
   BondSubClass,
@@ -26,7 +26,7 @@ import {
   ValidationStatus,
   JourVL,
   DepositaireCentral
-} from "../../../common/models/common-models.model";
+} from "../../common/models/common-models.model";
 
 export class Opcvm {
   ID: number;

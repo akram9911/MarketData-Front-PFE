@@ -29,18 +29,13 @@ import {
   SecuritySector,
   BondSubClass,
   Indexation,
+  City,
   OpcvmFundType,
   QuotationType,
   DividendPolicy,
   JourVL
 } from "../../../../common/models/common-models.model";
-import {
-  FormGroup,
-  FormBuilder,
-  Validators,
-  FormArray,
-  FormControl,
-} from "@angular/forms";
+import { FormGroup, FormBuilder, Validators, FormArray } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 import {
@@ -63,20 +58,23 @@ import {
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
-import { OpcvmCompositionDto, OpcvmDto } from "../../models/opcvm-dto.model";
-import { OpcvmService } from "../../services/opcvm.service";
+import { OpcvmCompositionDto, OpcvmDto } from "../../../models/opcvm-dto.model";
+import { OpcvmService } from "../../../services/opcvm.service";
 import {
+  Opcvm,
+  OpcvmComposition,
   OpcvmCompositionType,
   OpcvmCompositionTypeMap,
-  OpcvmDtoDefaultValues,
-} from "../../models/opcvm.model";
-import { OpcvmCompositionService } from "../../services/opcvm-composition.service";
+  OpcvmCompositionTypeReverseMap,
+} from "../../../models/opcvm.model";
+import { forkJoin, Observable, of } from "rxjs";
+import { OpcvmCompositionService } from "../../../services/opcvm-composition.service";
 import { BondSubClassService, IndexationsService } from "../../../../basic/services/basic.service";
 
 @Component({
-  selector: "app-add",
-  templateUrl: "./add.component.html",
-  styleUrls: ["./add.component.scss"],
+  selector: "app-edit",
+  templateUrl: "./edit.component.html",
+  styleUrls: ["./edit.component.scss"],
   providers: [
     {
       provide: STEPPER_GLOBAL_OPTIONS,
@@ -84,8 +82,9 @@ import { BondSubClassService, IndexationsService } from "../../../../basic/servi
     },
   ],
 })
-export class AddComponent extends TerminateComponent implements OnInit {
+export class EditComponent extends TerminateComponent implements OnInit {
   _opcvm: OpcvmDto;
+  editedOpcvm: Opcvm;
 
   currencies: Currency[] = [];
   equityClasses: EquityClass[] = [];
@@ -112,21 +111,26 @@ export class AddComponent extends TerminateComponent implements OnInit {
   assetSubClasses: BondSubClass[] = [];
   opcvmFundTypes: OpcvmFundType[] = [];
   quotationTypes: QuotationType[] = [];
-  dividendPolicies: DividendPolicy[] = [];
-  JoursVL: JourVL[] = [];
+  dividendPolicies : DividendPolicy[] = [];
+  joursVL : JourVL[] = [];
 
   depositairesCentral: BasicModel[] = [];
 
   opcvmCompositionTypeMap = OpcvmCompositionTypeMap;
   opcvmCompositionType = OpcvmCompositionType;
 
-  _addForm: FormGroup;
+  _editForm: FormGroup;
   _generalGroup: FormGroup;
   _emissionGroup: FormGroup;
   _cotationGroup: FormGroup;
   _otherGroup: FormGroup;
   _linksGroup: FormArray;
   errors: any;
+  linkErrors: any;
+  linkWeightErrors = false;
+  loading = false;
+  ifEdited = false;
+  validationResponse: any;
 
   selectedIsins = {
     Bonds: [],
@@ -180,16 +184,15 @@ export class AddComponent extends TerminateComponent implements OnInit {
     ["DividendPolicyID", "Dividend Policy"],
     ["DepositaireCentralID", "Depositaire Central"]
   ]);
-
+ 
   constructor(
-    public dialogRef: MatDialogRef<AddComponent>,
+    public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _opcvmService: OpcvmService,
     private _opcvmCompositionService: OpcvmCompositionService,
     private _issuerService: IssuerService,
     private _centralagentService: CentralizingAgentService,
     private _basicTypeGetterService: BasicTypeGetterService,
-    private _defaultvalueService: DefaultValuesService,
     private _bondSubClassService: BondSubClassService,
     private _indexationsService: IndexationsService,
     private _fb: FormBuilder,
@@ -199,24 +202,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.fillLists();
     this.initForms();
-    //this.dummyOPCVM()//default values for testing
-  }
-
-  dummyOPCVM() {
-    this._generalGroup.patchValue({
-      Isin: "MA0002010801",
-      Name: "DUMMY",
-    });
-    this._emissionGroup.patchValue({
-      IssueDate: new Date(),
-      IssuePrice: 100,
-      InitialNumberOfShares: 100,
-    });
-    this._otherGroup.patchValue({
-      ActifNetGlobal: 100,
-    });
+    this.fillLists();
   }
 
   initForms() {
@@ -224,7 +211,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Isin: ["", [Validators.required, ServerValidation]],
       Ticker: ["", [ServerValidation]],
       Name: ["", [Validators.required, ServerValidation]],
-      AssetClassID: [, [Validators.required, ServerValidation]],
+      AssetClassID: ["", [Validators.required, ServerValidation]],
       OpcvmFundTypeID: ["", [Validators.required, ServerValidation]],
       IssuerID: ["", [Validators.required, ServerValidation]],
       CurrencyID: ["", [Validators.required, ServerValidation]],
@@ -253,32 +240,31 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Tick: [, [ServerValidation]],
       LongName: [, [ServerValidation]],
       SecuritySectorID: [, [Validators.required, ServerValidation]],
-      IsSubordonne: [false, [ServerValidation]],
+      IsSubordonne: [, [Validators.required, ServerValidation]],
       TradingSize: [, [ServerValidation]],
       QuantityTypeID: [, [Validators.required, ServerValidation]],
-
       CountryID: [, [Validators.required, ServerValidation]],
       DividendFrequencyID: [, [Validators.required, ServerValidation]],
-      IsPayDividend: [false, [ServerValidation]],
-      IsIndex: [false, [ServerValidation]],
-      IsFundsDecimal: [false, [ServerValidation]],
-      IsDedicated: [false, [ServerValidation]],
-      IsTaxExemption: [false, [ServerValidation]],
+      IsPayDividend: [, [Validators.required, ServerValidation]],
+      IsIndex: [, [Validators.required, ServerValidation]],
+      IsFundsDecimal: [, [Validators.required, ServerValidation]],
+      IsDedicated: [, [Validators.required, ServerValidation]],
+      IsTaxExemption: [, [Validators.required, ServerValidation]],
       SocieteGestionID: [, [ServerValidation]],
-      IsManaged: [false, [ServerValidation]],
+      IsManaged: [, [Validators.required, ServerValidation]],
       MarketTypeID: [, [ServerValidation]],
       NominalDecimal: [, [ServerValidation]],
       ActifNetGlobal: [, [Validators.required, ServerValidation]],
       ValidationStatusID: [, [Validators.required, ServerValidation]],
       FrequencyVLID: [, [ServerValidation]],
       JourVLID: [, [ServerValidation]],
-      DividendPolicyID: [, [ServerValidation]],
       MinFundLimit: [, [ServerValidation]],
       MaxFundLimit: [, [ServerValidation]],
+      DividendPolicyID: [, [ServerValidation]],
       DepositaireCentralID: [, [ServerValidation, Validators.required]],
     });
 
-    this._addForm = this._fb.group({
+    this._editForm = this._fb.group({
       general: this._generalGroup,
       emission: this._emissionGroup,
       cotation: this._cotationGroup,
@@ -289,114 +275,154 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
   fillLists() {
     //maybe a default values call in the future
-    this._defaultvalueService
-      .GetAll()
+    this.loadValues();
+  }
+
+  patchForm(): void {
+    this._opcvmService
+      .GetById(this.data.ID)
       .pipe(takeUntil(this._destroyed$))
-      .subscribe(
-        (res) => {
-          res
-            .filter((x) => x.Tables == TablesMap.get(Tables.OPCVM))
-            .map((x) => {
-              OpcvmDtoDefaultValues.set(x.Navfields + "ID", x.DefaultValue);
+      .subscribe((opcvm) => {
+        this.editedOpcvm = opcvm;
+
+        this._generalGroup.patchValue({
+          Isin: opcvm.Isin,
+          Ticker: opcvm.Ticker,
+          Name: opcvm.Name,
+          AssetClassID: opcvm.AssetClassID,
+          OpcvmFundTypeID: opcvm.OpcvmFundTypeID,
+          IssuerID: opcvm.IssuerID,
+          CurrencyID: opcvm.CurrencyID,
+          CentralizingAgentID: opcvm.CentralizingAgentID,
+          FormID: opcvm.FormID,
+          IsDematerialized: opcvm.IsDematerialized,
+          AssetSubClassID: opcvm.AssetSubClassID,
+        });
+
+        this._emissionGroup.patchValue({
+          IssueDate: opcvm.IssueDate,
+          IssueAmount: opcvm.IssueAmount,
+          IssuePrice: opcvm.IssuePrice,
+          InitialNumberOfShares: opcvm.InitialNumberOfShares,
+        });
+
+        this._cotationGroup.patchValue({
+          IsQuotation: opcvm.IsQuotation,
+          QuotationModeID: opcvm.QuotationModeID,
+          QuotationNatureID: opcvm.QuotationNatureID,
+          QuotationTypeID: opcvm.QuotationTypeID,
+          MarketID: opcvm.MarketID,
+          IsDelisted: opcvm.IsDelisted,
+          DelistingDate: opcvm.DelistingDate,
+        });
+
+        this._otherGroup.patchValue({
+          Cusip: opcvm.Cusip,
+          Tick: opcvm.Tick,
+          LongName: opcvm.LongName,
+          SecuritySectorID: opcvm.SecuritySectorID,
+          IsSubordonne: opcvm.IsSubordonne,
+          TradingSize: opcvm.TradingSize,
+          QuantityTypeID: opcvm.QuantityTypeID,
+          CountryID: opcvm.CountryID,
+          DividendFrequencyID: opcvm.DividendFrequencyID,
+          IsPayDividend: opcvm.IsPayDividend,
+          IsIndex: opcvm.IsIndex,
+          IsFundsDecimal: opcvm.IsFundsDecimal,
+          IsDedicated: opcvm.IsDedicated,
+          IsTaxExemption: opcvm.IsTaxExemption,
+          SocieteGestionID: opcvm.SocieteGestionID,
+          IsManaged: opcvm.IsManaged,
+          MarketTypeID: opcvm.MarketTypeID,
+          NominalDecimal: opcvm.NominalDecimal,
+          ActifNetGlobal: opcvm.ActifNetGlobal,
+          ValidationStatusID: opcvm.ValidationStatusID,
+          FrequencyVLID: opcvm.FrequencyVLID,
+          JourVLID: opcvm.JourVLID,
+          MinFundLimit: opcvm.MinFundLimit,
+          MaxFundLimit: opcvm.MaxFundLimit,
+          DividendPolicyID: opcvm.DividendPolicyID,
+          DepositaireCentralID: opcvm.DepositaireCentralID
+        });
+
+        // get opcvm compositions
+        this._opcvmCompositionService
+          .GetByOpcvmId(this.editedOpcvm.ID)
+          .subscribe((links) => {
+            console.log(links);
+            links.map((x) => {
+              this.addLink(x);
             });
-          this.loadValues();
-        },
-        (err) => {
-          this.loadValues();
-        }
-      );
+          });
+      });
   }
 
   loadValues(): void {
+    this._basicTypeGetterService
+      .getAll(BasicTypes.EquityClasses)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.equityClasses = res;
+      });
     this._basicTypeGetterService
       .getAll(BasicTypes.AssetClasses)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.assetClasses = res;
-        this._generalGroup.patchValue({
-          AssetClassID: this.assetClasses.find(
-            (x) => x.ShortName == OpcvmDtoDefaultValues.get("AssetClassID")
-          )?.ID,
-        });
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.Currencies)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.currencies = res;
-        this._generalGroup.patchValue({
-          CurrencyID: this.currencies.find(
-            (x) => x.ShortName == OpcvmDtoDefaultValues.get("CurrencyID")
-          )?.ID,
-        });
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.EquityTypes)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.equityTypes = res;
+      });
+    this._basicTypeGetterService
+      .getAll(BasicTypes.Sectors)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.sectors = res;
       });
     this._issuerService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.issuers = res;
-        this._generalGroup.patchValue({
-          IssuerID: this.issuers.find(
-            (x) => x.ShortName == OpcvmDtoDefaultValues.get("IssuerID")
-          )?.ID,
-        });
       });
     this._centralagentService
       .GetAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.centralizingAgents = res;
-        this._generalGroup.patchValue({
-          CentralizingAgentID: this.centralizingAgents.find(
-            (x) =>
-              x.ShortName == OpcvmDtoDefaultValues.get("CentralizingAgentID")
-          )?.ID,
-        });
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.StockExchange)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.stockExchanges = res;
-        this._generalGroup.patchValue({
-          MarketID: this.stockExchanges.find(
-            (x) => x.ShortName == OpcvmDtoDefaultValues.get("ExchangeID")
-          )?.ID,
-        });
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.Forms)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.forms = res;
-        this._generalGroup.patchValue({
-          FormID: this.forms.find(
-            (x) => x.ShortName == OpcvmDtoDefaultValues.get("FormID")
-          )?.ID,
-        });
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.Frequency)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.dividendFrequencies = res;
-        this._otherGroup.patchValue({
-          DividendFrequencyID: this.dividendFrequencies.find(
-            (x) =>
-              x.ShortName == OpcvmDtoDefaultValues.get("DividendFrequencyID")
-          )?.ID,
-        });
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.QuotationModes)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.quotationModes = res;
-        this._cotationGroup.patchValue({
-          QuotationModeID: this.quotationModes.find(
-            (x) => x.ShortName == OpcvmDtoDefaultValues.get("QuotationModeID")
-          )?.ID,
-        });
       });
 
     this._basicTypeGetterService
@@ -404,22 +430,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.quantityTypes = res;
-        this._otherGroup.patchValue({
-          QuotationTypeID: this.quantityTypes.find(
-            (x) => x.ShortName == OpcvmDtoDefaultValues.get("QuotationTypeID")
-          )?.ID,
-        });
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.Countries)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.countries = res;
-        this._otherGroup.patchValue({
-          CountryID: this.countries.find(
-            (x) => x.ShortName == OpcvmDtoDefaultValues.get("CountryID")
-          )?.ID,
-        });
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.MaturityCode)
@@ -432,12 +448,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.validationStatuses = res;
-        this._otherGroup.patchValue({
-          ValidationStatusID: this.validationStatuses.find(
-            (x) =>
-              x.ShortName == OpcvmDtoDefaultValues.get("ValidationStatusID")
-          )?.ID,
-        });
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.MarketType)
@@ -456,11 +466,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.securitySectors = res;
-        this._otherGroup.patchValue({
-          SecuritySectorID: this.securitySectors.find(
-            (x) => x.ShortName == OpcvmDtoDefaultValues.get("SecuritySectorID")
-          )?.ID,
-        });
       });
     this._basicTypeGetterService
       .getAll(BasicTypes.SecteurGestion)
@@ -479,11 +484,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.quotationNatures = res;
-        this._otherGroup.patchValue({
-          QuotationNatureID: this.quotationNatures.find(
-            (x) => x.ShortName == OpcvmDtoDefaultValues.get("QuotationNatureID")
-          )?.ID,
-        });
       });
     this._bondSubClassService
       .getAll()
@@ -492,11 +492,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
         this.assetSubClasses = (res as BondSubClass[]).filter(
           (x) => x.Category == "OPCVM"
         );
-        this._otherGroup.patchValue({
-          AssetSubClassID: this.assetSubClasses.find(
-            (x) => x.Description == OpcvmDtoDefaultValues.get("AssetSubClassID")
-          )?.ID,
-        });
       });
     this._indexationsService
       .getAll()
@@ -504,7 +499,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.indexations = res as Indexation[];
       });
-
     this._basicTypeGetterService
       .getAll(BasicTypes.OpcvmFundType)
       .pipe(takeUntil(this._destroyed$))
@@ -512,64 +506,58 @@ export class AddComponent extends TerminateComponent implements OnInit {
         this.opcvmFundTypes = res;
       });
     this._basicTypeGetterService
-      .getAll(BasicTypes.QuotationType)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.quotationTypes = res;
-      });
-    this._basicTypeGetterService
       .getAll(BasicTypes.DividendPolicy)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.dividendPolicies = res;
       });
-    this._basicTypeGetterService
+      this._basicTypeGetterService
       .getAll(BasicTypes.JourVL)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
-        this.JoursVL = res;
+        this.joursVL = res;
       });
-
-    this._basicTypeGetterService
+      this._basicTypeGetterService
       .getAll(BasicTypes.DepositaireCentral)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.depositairesCentral = res));
-
+    this.patchForm();
   }
 
   get Links(): FormArray {
-    return this._addForm.controls.links as FormArray;
+    return this._editForm.controls.links as FormArray;
   }
 
-  addLink(): void {
-    const faceValue = this._emissionGroup.value.IssuePrice;
-    const link = this._fb.group({
+  addLink(link?: OpcvmComposition): void {
+    const linkGroup = this._fb.group({
       general: this._fb.group({
-        Type: [, [ServerValidation, Validators.required]],
-        Weight: [
-          0,
-          [
-            ServerValidation,
-            Validators.min(0),
-            Validators.max(100),
-            Validators.required,
-          ],
+        ID: [link?.ID ?? null, [ServerValidation]],
+        Type: [
+          OpcvmCompositionTypeReverseMap.get(link?.Type + "") ?? null,
+          [ServerValidation],
         ],
-        BondID: [, [ServerValidation]],
-        EquityID: [, [ServerValidation]],
-        FaceValue: [, [ServerValidation, Validators.required]],
+        Weight: [
+          link?.Weight ?? 0,
+          [ServerValidation, Validators.min(0), Validators.max(100)],
+        ],
+        BondID: [link?.BondID ?? null, [ServerValidation]],
+        EquityID: [link?.EquityID ?? null, [ServerValidation]],
+        FaceValue: [link?.FaceValue ?? null, [ServerValidation]],
       }),
     });
-    link.get("general.Weight").valueChanges.subscribe((v) => {
-      link.get("general.FaceValue").patchValue(faceValue * (v * 0.01));
+
+    this.Links.push(linkGroup);
+
+    linkGroup.get("general.Weight").valueChanges.subscribe((v) => {
+      const faceValue = this._emissionGroup.value.IssuePrice;
+      linkGroup.get("general.FaceValue").patchValue(faceValue * (v * 0.01));
+
+      const weightTotal = this.Links.value.reduce(
+        (acc, current) => acc + current.general.Weight,
+        0
+      );
+      this.linkWeightErrors = weightTotal > 100;
     });
-    this.Links.push(link);
-
-    this._cdr.detectChanges();
-  }
-
-  formState() {
-    console.log(this._addForm);
   }
 
   selectIsin(isin: any, linkIndex: number): void {
@@ -594,7 +582,19 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   deleteLink(linkIndex: number): void {
-    this.Links.removeAt(linkIndex);
+    const link = this.Links.get(`${linkIndex}.general`);
+    if (link.value.ID) {
+      this._opcvmCompositionService.Delete(link.value.ID).subscribe(
+        (res) => {
+          this.Links.removeAt(linkIndex);
+        },
+        (err) => {
+          this.linkErrors = err.message;
+        }
+      );
+    } else {
+      this.Links.removeAt(linkIndex);
+    }
   }
 
   getIsinSelectorLabel(linkIndex: number): string {
@@ -603,115 +603,129 @@ export class AddComponent extends TerminateComponent implements OnInit {
       : "Equity";
   }
 
-  onFrequencyVLChange() {
+  onFrequencyVLChange()
+  {
     this._otherGroup.patchValue({
       JourVLID: null,
     });
   }
 
-  linksError = false;
-  loading = false;
   submit() {
-    this.linksError = false;
     this.loading = true;
+    this.errors=null;
     this._opcvmService
-      .Add(this.getValueFromForm())
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe(
-        (opcvm) => {
-          const compositionLinks: OpcvmCompositionDto[] = this.getCompositionLinks(opcvm.ID);
-          if (compositionLinks.length > 0) {
-            this._opcvmCompositionService
-              .AddItems(compositionLinks)
-              .subscribe(
-                (res) => {
-                  this.loading = true;
-                  this.dialogRef.close({
-                    status: DialogResponseStatus.Success,
-                  } as DialogResponse);
-                },
-                (err) => {
-                  this.linksError = true;
-                  this.errors = err.message;
-                  this.loading = false;
-                  this._opcvmService.Delete(opcvm.ID).subscribe((deleteRes) => {
-                    console.log("OPCVM Deleted");
-                  });
-                }
-              );
-          }else{
-            this.loading = true;
-            this.dialogRef.close({
-              status: DialogResponseStatus.Success,
-            } as DialogResponse);
+      .Edit(this.data.ID, this.getValueFromForm())
+      .subscribe((res) => {
+        const obs: Observable<any>[] = [];
+        this.getCompositionLinks(this.editedOpcvm.ID).map((link) => {
+          if (link.ID) {
+            obs.push(this._opcvmCompositionService.Edit(link.ID, link));
+          } else {
+            obs.push(this._opcvmCompositionService.Add(link)); 
           }
-        },
-        (err) => {
+        });
+
+        if (obs.length == 0) {
           this.loading = false;
-          this.errors = err.message;
-          this.matchErrorsWithFormControls();
         }
+
+        obs.push(of(1));
+        forkJoin(obs)
+          .pipe(takeUntil(this._destroyed$))
+          .subscribe(
+            (res) => {
+              this._opcvmService
+                .Edit(this.data.ID, this.getValueFromForm())
+                .subscribe(
+                  (res) => {
+                    this.validationResponse = res;
+                    this.dialogRef.close({
+                      status: DialogResponseStatus.Success,
+                    } as DialogResponse);
+                  },
+                  (err) => {
+                    this.errors = err.message;
+                    this.loading = false;
+                    this.matchErrorsWithFormControls() ;
+                  }
+                );
+            },
+            (err) => {
+              this.errors = err.message;
+              this.loading = false;
+              this.matchErrorsWithFormControls() ;
+            }
+          );
+      },
+      (err) => {
+        this.errors = err.message;
+        this.loading = false;
+        this.matchErrorsWithFormControls() ;
+      }
       );
+      this.loading=false;
   }
 
   getValueFromForm() {
     return new OpcvmDto({
-      Isin: this._addForm.value.general.Isin,
-      Ticker: this._addForm.value.general.Ticker,
-      Name: this._addForm.value.general.Name,
-      AssetClassID: this._addForm.value.general.AssetClassID,
-      OpcvmFundTypeID: this._addForm.value.general.OpcvmFundTypeID,
-      IssuerID: this._addForm.value.general.IssuerID,
-      CurrencyID: this._addForm.value.general.CurrencyID,
-      CentralizingAgentID: this._addForm.value.general.CentralizingAgentID,
-      FormID: this._addForm.value.general.FormID,
-      IsDematerialized: this._addForm.value.general.IsDematerialized,
-      AssetSubClassID: this._addForm.value.general.AssetSubClassID,
-      IssueDate: SHORTDATE(this._addForm.value.emission.IssueDate),
-      IssueAmount: this._addForm.value.emission.IssueAmount,
-      IssuePrice: this._addForm.value.emission.IssuePrice,
+      Isin: this._editForm.value.general.Isin,
+      Ticker: this._editForm.value.general.Ticker,
+      Name: this._editForm.value.general.Name,
+      AssetClassID: this._editForm.value.general.AssetClassID,
+      OpcvmFundTypeID: this._editForm.value.general.OpcvmFundTypeID,
+      IssuerID: this._editForm.value.general.IssuerID,
+      CurrencyID: this._editForm.value.general.CurrencyID,
+      CentralizingAgentID: this._editForm.value.general.CentralizingAgentID,
+      FormID: this._editForm.value.general.FormID,
+      IsDematerialized: this._editForm.value.general.IsDematerialized,
+      AssetSubClassID: this._editForm.value.general.AssetSubClassID,
+      IssueDate: SHORTDATE(this._editForm.value.emission.IssueDate),
+      IssueAmount: this._editForm.value.emission.IssueAmount,
+      IssuePrice: this._editForm.value.emission.IssuePrice,
 
-      InitialNumberOfShares: this._addForm.value.emission.InitialNumberOfShares,
-      IsQuotation: this._addForm.value.cotation.IsQuotation,
-      QuotationModeID: this._addForm.value.cotation.QuotationModeID,
-      QuotationNatureID: this._addForm.value.cotation.QuotationNatureID,
-      QuotationTypeID: this._addForm.value.cotation.QuotationTypeID,
-      MarketID: this._addForm.value.cotation.MarketID,
-      IsDelisted: this._addForm.value.cotation.IsDelisted,
-      DelistingDate: SHORTDATE(this._addForm.value.cotation.DelistingDate),
-      Cusip: this._addForm.value.other.Cusip,
-      Tick: this._addForm.value.other.Tick,
-      LongName: this._addForm.value.other.LongName,
-      SecuritySectorID: this._addForm.value.other.SecuritySectorID,
-      IsSubordonne: this._addForm.value.other.IsSubordonne,
-      TradingSize: this._addForm.value.other.TradingSize,
-      QuantityTypeID: this._addForm.value.other.QuantityTypeID,
+      InitialNumberOfShares: this._editForm.value.emission.InitialNumberOfShares,
+      IsQuotation: this._editForm.value.cotation.IsQuotation,
+      QuotationModeID: this._editForm.value.cotation.QuotationModeID,
+      QuotationNatureID: this._editForm.value.cotation.QuotationNatureID,
+      QuotationTypeID: this._editForm.value.cotation.QuotationTypeID,
+      MarketID: this._editForm.value.cotation.MarketID,
+      IsDelisted: this._editForm.value.cotation.IsDelisted,
+      DelistingDate: SHORTDATE(this._editForm.value.cotation.DelistingDate),
+      Cusip: this._editForm.value.other.Cusip,
+      Tick: this._editForm.value.other.Tick,
+      LongName: this._editForm.value.other.LongName,
+      SecuritySectorID: this._editForm.value.other.SecuritySectorID,
+      IsSubordonne: this._editForm.value.other.IsSubordonne,
+      TradingSize: this._editForm.value.other.TradingSize,
+      QuantityTypeID: this._editForm.value.other.QuantityTypeID,
 
-      CountryID: this._addForm.value.other.CountryID,
-      DividendFrequencyID: this._addForm.value.other.DividendFrequencyID,
-      IsPayDividend: this._addForm.value.other.IsPayDividend,
-      IsIndex: this._addForm.value.other.IsIndex,
-      IsFundsDecimal: this._addForm.value.other.IsFundsDecimal,
-      IsDedicated: this._addForm.value.other.IsDedicated,
-      IsTaxExemption: this._addForm.value.other.IsTaxExemption,
-      SocieteGestionID: this._addForm.value.other.SocieteGestionID,
-      IsManaged: this._addForm.value.other.IsManaged,
-      MarketTypeID: this._addForm.value.other.MarketTypeID,
-      NominalDecimal: this._addForm.value.other.NominalDecimal,
-      ActifNetGlobal: this._addForm.value.other.ActifNetGlobal,
-      ValidationStatusID: this._addForm.value.other.ValidationStatusID,
-      FrequencyVLID: this._addForm.value.other.FrequencyVLID,
-      JourVLID: this._addForm.value.other.JourVLID,
-      MinFundLimit: this._addForm.value.other.MinFundLimit,
-      MaxFundLimit: this._addForm.value.other.MaxFundLimit,
-      DividendPolicyID: this._addForm.value.other.DividendPolicyID,
-      DepositaireCentralID: this._addForm.value.other.DepositaireCentralID,
+      CountryID: this._editForm.value.other.CountryID,
+      DividendFrequencyID: this._editForm.value.other.DividendFrequencyID,
+      IsPayDividend: this._editForm.value.other.IsPayDividend,
+      IsIndex: this._editForm.value.other.IsIndex,
+      IsFundsDecimal: this._editForm.value.other.IsFundsDecimal,
+      IsDedicated: this._editForm.value.other.IsDedicated,
+      IsTaxExemption: this._editForm.value.other.IsTaxExemption,
+      SocieteGestionID: this._editForm.value.other.SocieteGestionID,
+      IsManaged: this._editForm.value.other.IsManaged,
+      MarketTypeID: this._editForm.value.other.MarketTypeID,
+      NominalDecimal: this._editForm.value.other.NominalDecimal,
+      ActifNetGlobal: this._editForm.value.other.ActifNetGlobal,
+      ValidationStatusID: this._editForm.value.other.ValidationStatusID,
+
+      FrequencyVLID: this._editForm.value.other.FrequencyVLID,
+      JourVLID: this._editForm.value.other.JourVLID,
+      MinFundLimit: this._editForm.value.other.MinFundLimit,
+      MaxFundLimit: this._editForm.value.other.MaxFundLimit,
+      DividendPolicyID: this._editForm.value.other.DividendPolicyID,
+      DepositaireCentralID:this._editForm.value.other.DepositaireCentralID,
     });
   }
 
   getCompositionLinks(opcvmId: number): OpcvmCompositionDto[] {
     return this.Links.value.map((link) => {
       return new OpcvmCompositionDto({
+        ID: link.general.ID,
         OpcvmID: opcvmId,
         BondID: link.general.BondID,
         EquityID: link.general.EquityID,
@@ -724,13 +738,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
   getLabelFromArray(id: number, arr: BasicModel[]): BasicModel {
     return arr.find((x) => x.ID == id);
-  }
-
-  setErrorsToLinks() {
-    this.Links.controls.map((link: FormGroup) => {
-      const generalGroup = link.controls["general"] as FormGroup;
-      generalGroup.controls["Type"].setErrors({ ServerValidation: true });
-    });
   }
   getLibkeyErreur(key: string): string {
     if (this.mapLibKeyErr.has(key)) {

@@ -6,7 +6,7 @@ import { ApiService } from 'src/app/core/services/api.service';
 import { EnvService } from 'src/app/core/services/settings/env.service';
 import { Opcvm } from '../models/opcvm.model';
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../../common/routes";
+import * as Routes from "../../common/routes";
 import { OpcvmDto } from '../models/opcvm-dto.model';
 import { OpcvmSearchCriteria } from '../models/opcvm-search-criteria.model';
 

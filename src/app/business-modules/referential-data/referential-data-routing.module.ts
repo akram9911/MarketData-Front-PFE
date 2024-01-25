@@ -21,7 +21,7 @@ import { LabelConfigComponent } from "src/app/core/ui/components/label-config/la
 import { environment } from "src/environments/environment";
 import { CONSTS } from "src/environments/environment.consts";
 import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
-import { OpcvmComponent } from "./components/opcvm/opcvm.component";
+import { OpcvmComponent } from "./opcvm/components/opcvm.component";
 import { IndicesComponent } from "./indices/components/indices.component";
 import { TenorComponent } from "./components/Tenors/tenor.component";
 

@@ -5,9 +5,9 @@ import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
-import { OpcvmComposition } from "../../models/opcvm.model";
-import { OpcvmService } from "../../services/opcvm.service";
-import { OpcvmCompositionService } from "../../services/opcvm-composition.service";
+import { OpcvmComposition } from "../../../models/opcvm.model";
+import { OpcvmService } from "../../../services/opcvm.service";
+import { OpcvmCompositionService } from "../../../services/opcvm-composition.service";
 
 @Component({
   selector: "app-delete",

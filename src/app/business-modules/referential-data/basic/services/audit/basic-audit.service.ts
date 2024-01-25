@@ -40,7 +40,7 @@ import {
   OpcvmFundTypeAudit
 } from "../../../common/models/common-models.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
-import { OpcvmAuditService } from "../../../components/opcvm/services/audit/opcvm-audit.service";
+import { OpcvmAuditService } from "../../../opcvm/services/audit/opcvm-audit.service";
 
 @Injectable({
   providedIn: "root",

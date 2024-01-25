@@ -9,8 +9,8 @@ import {
   CurrenciesService,
 } from "../../basic/services/basic.service";
 import { IssuerService } from "../../entities/services/entity.service";
-import { OpcvmAuditService } from "./services/audit/opcvm-audit.service";
-import { OpcvmService } from "./services/opcvm.service";
+import { OpcvmAuditService } from "../services/audit/opcvm-audit.service";
+import { OpcvmService } from "../services/opcvm.service";
 import * as Titles from "../../common/strings";
 import {
   Currency,
@@ -19,9 +19,9 @@ import {
 import { PageEvent } from "@angular/material/paginator";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { takeUntil } from "rxjs/operators";
-import { OpcvmSearchCriteria } from "./models/opcvm-search-criteria.model";
+import { OpcvmSearchCriteria } from "../models/opcvm-search-criteria.model";
 import { FormBuilder, FormGroup } from "@angular/forms";
-import { Opcvm } from "./models/opcvm.model";
+import { Opcvm } from "../models/opcvm.model";
 import { AddComponent } from "./dialogs/add/add.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";

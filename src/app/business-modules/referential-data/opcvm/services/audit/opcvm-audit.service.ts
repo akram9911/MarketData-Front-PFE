@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiAuditService } from 'src/app/core/services/api-audit.service';
 import { OpcvmAudit } from '../../models/audit/opcvm-audit.model';
-import * as Routes from "../../../../common/routes";
+import * as Routes from "../../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { HttpClient } from '@angular/common/http';
 import { EnvService } from 'src/app/core/services/settings/env.service';

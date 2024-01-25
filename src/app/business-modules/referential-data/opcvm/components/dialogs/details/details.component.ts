@@ -2,14 +2,14 @@ import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
-import { OpcvmService } from "../../services/opcvm.service";
+import { OpcvmService } from "../../../services/opcvm.service";
 import {
   Opcvm,
   OpcvmComposition,
   OpcvmCompositionType,
   OpcvmCompositionTypeMap,
-} from "../../models/opcvm.model";
-import { OpcvmCompositionService } from "../../services/opcvm-composition.service";
+} from "../../../models/opcvm.model";
+import { OpcvmCompositionService } from "../../../services/opcvm-composition.service";
 import { OpcvmComponent } from "../../opcvm.component";
 
 @Component({
