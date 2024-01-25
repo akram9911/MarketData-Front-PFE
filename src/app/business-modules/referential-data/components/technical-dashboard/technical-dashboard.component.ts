@@ -1,19 +1,19 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { GeneralInfoErrorService } from "../home/services/general-info-error.service";
+import { GeneralInfoErrorService } from "../../home/services/general-info-error.service";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { HttpHeaders } from "@angular/common/http";
-import { GeneralInfoError } from "../home/models/general-info-error.model";
+import { GeneralInfoError } from "../../home/models/general-info-error.model";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { GenerlaInfoErrorSearchCriteria, ErrorTypes } from "../home/models/search/general-error-search-criteria.model";
+import { GenerlaInfoErrorSearchCriteria, ErrorTypes } from "../../home/models/search/general-error-search-criteria.model";
 import * as moment from "moment";
 import { MatDialog } from "@angular/material/dialog";
 import { MatPaginator, PageEvent } from "@angular/material/paginator";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { MatSort } from "@angular/material/sort";
 import { MatTableDataSource } from "@angular/material/table";
-import { GeneralInfoService } from "../home/services/general-info.service";
+import { GeneralInfoService } from "../../home/services/general-info.service";
 
 @Component({
   selector: "app-technical-dashboard",

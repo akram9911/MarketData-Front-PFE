@@ -2,7 +2,7 @@ import { SeedBondsComponent } from "./components/seed/dialogs/seed-bonds/seed-bo
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { SidebarComponent } from "./components/sidebar/sidebar.component";
-import { HomeComponent } from "./components/home/home.component";
+import { HomeComponent } from "./home/components/home.component";
 import { BondsComponent } from "./bonds/components/bonds.component";
 import { EntitiesComponent } from "./entities/components/entities.component";
 import { BasicComponent } from "./basic/components/basic.component";

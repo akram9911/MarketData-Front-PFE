@@ -15,10 +15,10 @@ import { EditComponent as ActionEditComponent } from "../../actions/components/d
 import { DetailsComponent as ActionDetailsComponent } from "../../actions/components/dialogs/details/details.component";
 import { AuditComponent as ActionAuditComponent } from "../../actions/components/dialogs/audit/audit.component";
 import { DeleteComponent as ActionDeleteComponent } from "../../actions/components/dialogs/delete/delete.component";
-import { GeneralInfoService } from "./services/general-info.service";
-import { MajorStats } from "./models/major.stats.model";
-import { ContributorDto } from "./models/contributor-dto.model";
-import { GeneralInfoErrorService } from "./services/general-info-error.service";
+import { GeneralInfoService } from "../services/general-info.service";
+import { MajorStats } from "../models/major.stats.model";
+import { ContributorDto } from "../models/contributor-dto.model";
+import { GeneralInfoErrorService } from "../services/general-info-error.service";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
 import { forkJoin } from "rxjs";

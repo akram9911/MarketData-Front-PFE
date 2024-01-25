@@ -5,7 +5,7 @@ import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
 import { MajorStats } from "../models/major.stats.model";
-import * as Routes from "../../../common/routes";
+import * as Routes from "../../common/routes";
 import { Contributor } from "../models/contributor.model";
 import { ContributorDto } from "../models/contributor-dto.model";
 import { EnvService } from "src/app/core/services/settings/env.service";

@@ -5,7 +5,7 @@ import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";
 import { GeneralInfoError } from "../models/general-info-error.model";
 import { Observable } from "rxjs";
-import * as Routes from "../../../common/routes";
+import * as Routes from "../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { GenerlaInfoErrorSearchCriteria } from "../models/search/general-error-search-criteria.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
