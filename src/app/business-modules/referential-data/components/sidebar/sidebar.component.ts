@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { BasicTypes, BasicTypesMap } from "../basic/services/basic-factory";
+import { BasicTypes, BasicTypesMap } from "../../basic/services/basic-factory";
 import { MenuNode } from "src/app/core/ui/models/tree.model";
 import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
 import { CONSTS } from "src/environments/environment.consts";

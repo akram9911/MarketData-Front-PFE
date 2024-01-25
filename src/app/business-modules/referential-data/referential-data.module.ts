@@ -13,12 +13,12 @@ import { DeleteComponent as BondDeleteComponent } from "./components/bonds/dialo
 import { EditComponent as BondEditComponent } from "./components/bonds/dialogs/edit/edit.component";
 
 import { EntitiesComponent } from "./components/entities/entities.component";
-import { BasicComponent } from "./components/basic/basic.component";
-import { DetailsComponent as BasicDetailsComponent } from "./components/basic/dialogs/details/details.component";
-import { AddComponent as BasicAddComponent } from "./components/basic/dialogs/add/add.component";
-import { EditComponent as BasicEditComponent } from "./components/basic/dialogs/edit/edit.component";
-import { DeleteComponent as BasicDeleteComponent } from "./components/basic/dialogs/delete/delete.component";
-import { AuditComponent as BasicAuditComponent } from "./components/basic/dialogs/audit/audit.component";
+import { BasicComponent } from "./basic/components/basic.component";
+import { DetailsComponent as BasicDetailsComponent } from "./basic/components/dialogs/details/details.component";
+import { AddComponent as BasicAddComponent } from "./basic/components/dialogs/add/add.component";
+import { EditComponent as BasicEditComponent } from "./basic/components/dialogs/edit/edit.component";
+import { DeleteComponent as BasicDeleteComponent } from "./basic/components/dialogs/delete/delete.component";
+import { AuditComponent as BasicAuditComponent } from "./basic/components/dialogs/audit/audit.component";
 import { ActionsComponent } from "./actions/components/actions.component";
 // Corporate Actions - OST
 import { CorporateActionComponent } from "./components/corporate-action/corporate-action.component";
@@ -68,14 +68,14 @@ import { TechnicalDashboardComponent } from "./components/technical-dashboard/te
 import { DetailsComponent } from "./components/technical-dashboard/dialogs/details/details.component";
 import { BasicModelChipComponent } from './components/shared/basic-model-chip/basic-model-chip.component';
 import { EquityService } from "./actions/services/equity.service";
-import { BasicServiceFactory } from "./components/basic/services/basic-factory";
+import { BasicServiceFactory } from "./basic/services/basic-factory";
 import { CashflowService } from "./components/bonds/services/cashflow.service";
 import { BondConvertibilityOptionService } from "./components/bonds/services/bond-convertibility-option.service";
 import { BondOptionService } from "./components/bonds/services/bond-option.service";
 import { BondService } from "./components/bonds/services/bond.service";
 import { DefaultValueAuditService } from "./components/configuration/default-values/services/audit/default-value-audit.service";
 import { DefaultValuesService } from "./components/configuration/default-values/services/default-values.service";
-import { BasicAuditServiceFactory } from "./components/basic/services/audit/basic_audit-factory";
+import { BasicAuditServiceFactory } from "./basic/services/audit/basic_audit-factory";
 import { EquityAuditService } from "./actions/services/audit/equity-audit.service";
 import { HolidayRuleAuditService } from "./components/configuration/holidays-rule/services/audit/holiday-rule-audit.service";
 import { HolidayService } from "./components/configuration/holidays-rule/services/holiday.service";

@@ -1,16 +1,16 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { BasicService, BondSubClassService, IndexationsService } from "./services/basic.service";
+import { BasicService, BondSubClassService, IndexationsService } from "../services/basic.service";
 import {
   BasicServiceFactory,
   BasicTypes,
   BasicTypesMap,
-} from "./services/basic-factory";
+} from "../services/basic-factory";
 import { ActivatedRoute } from "@angular/router";
 import { MatTableDataSource } from "@angular/material/table";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
-import { BasicModel } from "../common/models/basic-model.model";
+import { BasicModel } from "../../components/common/models/basic-model.model";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { AddComponent } from "./dialogs/add/add.component";
@@ -28,15 +28,15 @@ import {
 } from "src/app/core/ui/helpers/notification-messages";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
-import { BasicAuditServiceFactory } from "./services/audit/basic_audit-factory";
+import { BasicAuditServiceFactory } from "../services/audit/basic_audit-factory";
 import { AuditLabelService } from "src/app/core/resolvers/audit-resolver.resolver";
 import { environment } from "src/environments/environment";
 import { CONSTS } from "src/environments/environment.consts";
 
-import { Tenor } from "../Tenors/models/tenor.model";
-import { TenorService } from "../Tenors/services/tenor.service";
-import { IndexationTenorService } from "../IndexationTenor/services/indexationTenor.service";
-import { IndexationTenor } from "../IndexationTenor/models/indexationTenor.model";
+import { Tenor } from "../../components/Tenors/models/tenor.model";
+import { TenorService } from "../../components/Tenors/services/tenor.service";
+import { IndexationTenorService } from "../../components/IndexationTenor/services/indexationTenor.service";
+import { IndexationTenor } from "../../components/IndexationTenor/models/indexationTenor.model";
 
 @Component({
   selector: "app-basic",

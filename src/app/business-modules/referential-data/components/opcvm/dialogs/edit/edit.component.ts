@@ -51,8 +51,8 @@ import { TerminateComponent } from "src/app/core/ui/components/terminate/termina
 import { takeUntil } from "rxjs/operators";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { Tables, TablesMap } from "../../../common/enums/tables.enum";
-import { BasicTypeGetterService } from "../../../basic/services/basic-type-getter.service";
-import { BasicTypes } from "../../../basic/services/basic-factory";
+import { BasicTypeGetterService } from "../../../../basic/services/basic-type-getter.service";
+import { BasicTypes } from "../../../../basic/services/basic-factory";
 import {
   DialogResponse,
   DialogResponseStatus,
@@ -69,7 +69,7 @@ import {
 } from "../../models/opcvm.model";
 import { forkJoin, Observable, of } from "rxjs";
 import { OpcvmCompositionService } from "../../services/opcvm-composition.service";
-import { BondSubClassService, IndexationsService } from "../../../basic/services/basic.service";
+import { BondSubClassService, IndexationsService } from "../../../../basic/services/basic.service";
 
 @Component({
   selector: "app-edit",

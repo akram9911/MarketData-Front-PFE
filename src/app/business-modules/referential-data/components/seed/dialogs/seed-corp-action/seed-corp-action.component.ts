@@ -12,7 +12,7 @@ import { SwiftCode, Country } from "../../../common/models/common-models.model";
 import {
   SwiftCodesService,
   CountriesService,
-} from "../../../basic/services/basic.service";
+} from "../../../../basic/services/basic.service";
 
 @Component({
   selector: "app-seed-corp-action",

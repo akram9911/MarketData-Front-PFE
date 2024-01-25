@@ -14,7 +14,7 @@ import {
   SectorsService,
   EquityTypesService,
   StockExchangeService,
-} from "../../components/basic/services/basic.service";
+} from "../../basic/services/basic.service";
 import {
   EntityService,
   IssuerService,

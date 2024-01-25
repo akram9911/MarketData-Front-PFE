@@ -17,7 +17,7 @@ import { IssuerService } from "../entities/services/entity.service";
 import {
   CurrenciesService,
   BondSubClassService,
-} from "../basic/services/basic.service";
+} from "../../basic/services/basic.service";
 import { BondSearchCriteria } from "../entities/models/bond-search-criteria.model";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { AddComponent } from "./dialogs/add/add.component";

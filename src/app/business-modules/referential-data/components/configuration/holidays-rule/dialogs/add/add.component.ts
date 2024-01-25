@@ -7,7 +7,7 @@ import {
   HolidayRecurrenceMap,
 } from "../../../../common/enums/holiday-recurrence.enum";
 import { Calendar } from "../../../../common/models/common-models.model";
-import { CalendarService } from "../../../../basic/services/basic.service";
+import { CalendarService } from "../../../../../basic/services/basic.service";
 import { SHORTDATE, SORTSTRING } from "src/app/core/common/helpers/helpers";
 import {
   DialogResponse,

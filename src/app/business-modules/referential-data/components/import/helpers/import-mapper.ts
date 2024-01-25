@@ -3,7 +3,7 @@ import { CorporateActionDto } from "../../corporate-action/models/corporate-acti
 import {
   BasicServiceFactory,
   BasicTypes,
-} from "../../basic/services/basic-factory";
+} from "../../../basic/services/basic-factory";
 import { ImportEntity } from "../models/entity-import.enum";
 import { Bond } from "../../bonds/models/bond.model";
 import { BondDto } from "../../bonds/models/bond-dto.model";

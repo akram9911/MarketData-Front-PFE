@@ -14,7 +14,7 @@ import {
   CurrenciesService,
   CorpActionTypesService,
   SwiftCodesService,
-} from "../basic/services/basic.service";
+} from "../../basic/services/basic.service";
 import {
   Currency,
   SwiftCode,

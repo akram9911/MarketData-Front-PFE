@@ -7,7 +7,7 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import {
   CurrenciesService,
-} from "../basic/services/basic.service";
+} from "../../basic/services/basic.service";
 import { IssuerService } from "../entities/services/entity.service";
 import { OpcvmAuditService } from "./services/audit/opcvm-audit.service";
 import { OpcvmService } from "./services/opcvm.service";

@@ -4,7 +4,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 import { SwiftCode } from "../../../../common/models/common-models.model";
 import { RequiredFieldsService } from "../../services/required-fields.service";
-import { SwiftCodesService } from "../../../../basic/services/basic.service";
+import { SwiftCodesService } from "../../../../../basic/services/basic.service";
 import {
   DialogResponse,
   DialogResponseStatus,

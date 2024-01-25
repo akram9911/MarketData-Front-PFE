@@ -5,7 +5,7 @@ import { SidebarComponent } from "./components/sidebar/sidebar.component";
 import { HomeComponent } from "./components/home/home.component";
 import { BondsComponent } from "./components/bonds/bonds.component";
 import { EntitiesComponent } from "./components/entities/entities.component";
-import { BasicComponent } from "./components/basic/basic.component";
+import { BasicComponent } from "./basic/components/basic.component";
 import { ActionsComponent } from "./actions/components/actions.component";
 import { CorporateActionComponent } from "./components/corporate-action/corporate-action.component";
 import { DefaultValuesComponent } from "./components/configuration/default-values/default-values.component";

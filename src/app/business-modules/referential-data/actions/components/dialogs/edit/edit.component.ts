@@ -44,13 +44,13 @@ import { BasicModel } from "../../../../components/common/models/basic-model.mod
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
-import { BasicTypes } from "../../../../components/basic/services/basic-factory";
-import { BasicTypeGetterService } from "../../../../components/basic/services/basic-type-getter.service";
+import { BasicTypes } from "../../../../basic/services/basic-factory";
+import { BasicTypeGetterService } from "../../../../basic/services/basic-type-getter.service";
 import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
-import { BondSubClassService, IndexationsService } from "../../../../components/basic/services/basic.service";
+import { BondSubClassService, IndexationsService } from "../../../../basic/services/basic.service";
 
 @Component({
   selector: "app-edit",

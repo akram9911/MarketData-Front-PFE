@@ -10,7 +10,7 @@ import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
-import { SectorsService } from "../../../basic/services/basic.service";
+import { SectorsService } from "../../../../basic/services/basic.service";
 
 @Component({
   selector: "app-edit",

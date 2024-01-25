@@ -98,10 +98,10 @@ import {
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { BasicTypeGetterService } from "../../../basic/services/basic-type-getter.service";
-import { BasicTypes } from "../../../basic/services/basic-factory";
+import { BasicTypeGetterService } from "../../../../basic/services/basic-type-getter.service";
+import { BasicTypes } from "../../../../basic/services/basic-factory";
 import { Tables, TablesMap } from "../../../common/enums/tables.enum";
-import { BondSubClassService, IndexationsService } from "../../../basic/services/basic.service";
+import { BondSubClassService, IndexationsService } from "../../../../basic/services/basic.service";
 import { Tenor } from "../../../Tenors/models/tenor.model";
 import { TenorService } from "../../../Tenors/services/tenor.service";
 import { IndexationTenorService } from "../../../IndexationTenor/services/indexationTenor.service";

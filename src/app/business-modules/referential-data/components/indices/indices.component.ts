@@ -23,7 +23,7 @@ import { DeleteComponent } from './dialogs/delete/delete.component';
 import { EditComponent } from './dialogs/edit/edit.component';
 import { IndiceSearchCriteria } from './models/indice-search-criteria.model';
 import { BasicModel } from '../common/models/basic-model.model';
-import { QuotationModesService } from '../basic/services/basic.service';
+import { QuotationModesService } from '../../basic/services/basic.service';
 import { ExportDialogComponent } from 'src/app/core/ui/components/export-dialog/export-dialog.component';
 
 @Component({

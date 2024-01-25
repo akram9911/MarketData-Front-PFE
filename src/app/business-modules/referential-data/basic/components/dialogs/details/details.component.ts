@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { BasicServiceFactory, BasicTypes } from "../../services/basic-factory";
+import { BasicServiceFactory, BasicTypes } from "../../../services/basic-factory";
 
 @Component({
   selector: "app-details",

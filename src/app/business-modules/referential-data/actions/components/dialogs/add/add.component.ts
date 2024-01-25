@@ -45,11 +45,11 @@ import { TerminateComponent } from "src/app/core/ui/components/terminate/termina
 import { takeUntil } from "rxjs/operators";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { Tables, TablesMap } from "../../../../components/common/enums/tables.enum";
-import { BasicTypeGetterService } from "../../../../components/basic/services/basic-type-getter.service";
-import { BasicTypes } from "../../../../components/basic/services/basic-factory";
+import { BasicTypeGetterService } from "../../../../basic/services/basic-type-getter.service";
+import { BasicTypes } from "../../../../basic/services/basic-factory";
 import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
-import { BondSubClassService } from "../../../../components/basic/services/basic.service";
+import { BondSubClassService } from "../../../../basic/services/basic.service";
 
 @Component({
   selector: "app-add",
