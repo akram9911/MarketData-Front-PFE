@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
-import { CorporateAction } from "./models/corporate-action.model";
-import { CorporateActionService } from "./services/corporate-action.service";
+import { CorporateAction } from "../models/corporate-action.model";
+import { CorporateActionService } from "../services/corporate-action.service";
 import { MatTableDataSource } from "@angular/material/table";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
@@ -9,7 +9,7 @@ import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import * as Titles from "../../common/strings";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { CorporateActionSearchCriteria } from "./models/search/corporate-action-search-criteria.model";
+import { CorporateActionSearchCriteria } from "../models/search/corporate-action-search-criteria.model";
 import {
   CurrenciesService,
   CorpActionTypesService,
@@ -28,7 +28,7 @@ import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.c
 import { takeUntil } from "rxjs/operators";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { ActivatedRoute } from "@angular/router";
-import { CorporateActionAuditService } from "./services/audit/corporate-action-audit.service";
+import { CorporateActionAuditService } from "../services/audit/corporate-action-audit.service";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import {
   NOTIFICATION_ADDED_ELEMENT,

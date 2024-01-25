@@ -6,7 +6,7 @@ import { MatChipInputEvent } from "@angular/material/chips";
 import * as moment from "moment";
 import { EquityService } from "src/app/business-modules/referential-data/actions/services/equity.service";
 import { BondService } from "src/app/business-modules/referential-data/bonds/services/bond.service";
-import { CorporateActionService } from "src/app/business-modules/referential-data/components/corporate-action/services/corporate-action.service";
+import { CorporateActionService } from "src/app/business-modules/referential-data/corporate-action/services/corporate-action.service";
 import { forkJoin } from "rxjs";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import {

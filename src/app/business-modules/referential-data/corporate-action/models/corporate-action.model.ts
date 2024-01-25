@@ -3,7 +3,7 @@ import {
   Currency,
   SwiftCode,
   CentralizingAgent,
-} from "../../../common/models/common-models.model";
+} from "../../common/models/common-models.model";
 import { IModel } from "src/app/core/models/model";
 import { CorporateTermSheet } from "./corporate-term-sheet.model";
 

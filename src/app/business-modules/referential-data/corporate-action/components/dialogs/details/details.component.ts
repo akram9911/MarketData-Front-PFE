@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { CorporateActionService } from "../../services/corporate-action.service";
-import { CorporateAction } from "../../models/corporate-action.model";
+import { CorporateActionService } from "../../../services/corporate-action.service";
+import { CorporateAction } from "../../../models/corporate-action.model";
 
 @Component({
   selector: "app-details",

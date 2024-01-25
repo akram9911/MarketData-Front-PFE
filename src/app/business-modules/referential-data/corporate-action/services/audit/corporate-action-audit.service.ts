@@ -4,7 +4,7 @@ import { CorporateActionAudit } from "../../models/corporate-action-audit.model"
 import { HttpClient } from "@angular/common/http";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
-import * as Routes from "../../../../common/routes";
+import * as Routes from "../../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { EnvService } from "src/app/core/services/settings/env.service";
 

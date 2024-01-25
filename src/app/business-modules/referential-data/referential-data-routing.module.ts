@@ -7,7 +7,7 @@ import { BondsComponent } from "./bonds/components/bonds.component";
 import { EntitiesComponent } from "./components/entities/entities.component";
 import { BasicComponent } from "./basic/components/basic.component";
 import { ActionsComponent } from "./actions/components/actions.component";
-import { CorporateActionComponent } from "./components/corporate-action/corporate-action.component";
+import { CorporateActionComponent } from "./corporate-action/components/corporate-action.component";
 import { DefaultValuesComponent } from "./configuration/default-values/components/default-values.component";
 import { HolidaysRuleComponent } from "./configuration/holidays-rule/components/holidays-rule.component";
 import { RequiredFieldsComponent } from "./configuration/required-fields/components/required-fields.component";

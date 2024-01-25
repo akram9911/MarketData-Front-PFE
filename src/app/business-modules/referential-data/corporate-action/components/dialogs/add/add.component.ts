@@ -1,18 +1,12 @@
-import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
 import {
-  SwiftCode,
-  CorpActionType,
-  CentralizingAgent,
-  Currency,
-} from "../../../../common/models/common-models.model";
-import {
-  FormGroup,
-  FormBuilder,
-  Validators,
-  FormControl,
-} from "@angular/forms";
+  Component,
+  OnInit,
+  Inject,
+  ViewChild,
+  ChangeDetectorRef,
+} from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { CorporateActionService } from "../../services/corporate-action.service";
+import { CorporateActionService } from "../../../services/corporate-action.service";
 import {
   SwiftCodesService,
   CorpActionTypesService,
@@ -21,9 +15,22 @@ import {
 import {
   EntityService,
   CentralizingAgentService,
-} from "../../../entities/services/entity.service";
-import { CorporateAction } from "../../models/corporate-action.model";
-import { CorporateActionDto } from "../../models/search/corporate-action-dto.model";
+} from "../../../../components/entities/services/entity.service";
+import {
+  SwiftCode,
+  CorpActionType,
+  Currency,
+  CentralizingAgent,
+} from "../../../../common/models/common-models.model";
+import { CorporateActionDto } from "../../../models/search/corporate-action-dto.model";
+import {
+  FormGroup,
+  FormControl,
+  FormBuilder,
+  AbstractControl,
+} from "@angular/forms";
+import { Validators } from "@angular/forms";
+import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { RequiredFieldsService } from "../../../../configuration/required-fields/services/required-fields.service";
 import { RequiredFields } from "../../../../configuration/required-fields/models/required-fields.model";
 import { BasicModel } from "../../../../common/models/basic-model.model";
@@ -37,28 +44,34 @@ import {
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 
 @Component({
-  selector: "app-edit",
-  templateUrl: "./edit.component.html",
-  styleUrls: ["./edit.component.scss"],
+  selector: "app-add",
+  templateUrl: "./add.component.html",
+  styleUrls: ["./add.component.scss"],
+  providers: [
+    {
+      provide: STEPPER_GLOBAL_OPTIONS,
+      useValue: { showError: true },
+    },
+  ],
 })
-export class EditComponent extends TerminateComponent implements OnInit {
+export class AddComponent extends TerminateComponent implements OnInit {
   _action: CorporateActionDto;
+
+  emptyControl: FormControl = new FormControl();
 
   swiftCodes: SwiftCode[] = [];
   osttypes: CorpActionType[] = [];
   currencies: Currency[] = [];
   centraliseurs: CentralizingAgent[] = [];
 
-  emptyControl: FormControl = new FormControl();
-
-  _editForm: FormGroup;
+  _addForm: FormGroup;
   _generalGroup: FormGroup;
   _datesGroup: FormGroup;
   _priceGroup: FormGroup;
   errors: any;
 
   constructor(
-    public dialogRef: MatDialogRef<EditComponent>,
+    public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _corpService: CorporateActionService,
     private _swiftService: SwiftCodesService,
@@ -74,7 +87,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
 
   ngOnInit() {
     this.initForms();
-    this.patchForm();
     this.fillLists();
   }
 
@@ -89,90 +101,26 @@ export class EditComponent extends TerminateComponent implements OnInit {
     });
     this._datesGroup = this._fb.group({
       RecordDate: ["", [Validators.required, ServerValidation]],
-      ExDate: ["", [ServerValidation]],
+      ExDate: ["", [, ServerValidation]],
       PaymentDate: ["", [Validators.required, ServerValidation]],
       OptionPeriodStart: ["", [ServerValidation]],
       OptionPeriodEnd: ["", [ServerValidation]],
       LastTradingDate: ["", [ServerValidation]],
     });
     this._priceGroup = this._fb.group({
-      Price: ["", [ServerValidation]],
-      ParityIn: ["", [ServerValidation]],
-      ParityOut: ["", [ServerValidation]],
+      Price: [0, [ServerValidation]],
+      ParityIn: [0, [ServerValidation]],
+      ParityOut: [0, [ServerValidation]],
       NewIsin: ["", [ServerValidation]],
       NewName: ["", [ServerValidation]],
       OldName: ["", [ServerValidation]],
     });
-    this._editForm = this._fb.group({
+    this._addForm = this._fb.group({
       general: this._generalGroup,
       dates: this._datesGroup,
       price: this._priceGroup,
     });
     this.SwiftCodeValueChange();
-  }
-
-  patchForm() {
-    this._corpService
-      .GetById(this.data.ID)
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe(
-        (res) => {
-          this._generalGroup.patchValue({
-            SwiftCodeID: res.SwiftCodeID,
-            CorpActionTypeID: res.CorpActionTypeID,
-            UnderlyingSecurityIsin: res.UnderlyingSecurityIsin,
-            CurrencyID: res.CurrencyID,
-            MarketCode: res.MarketCode,
-            CentralizingAgentID: res.CentralizingAgentID,
-          });
-
-          this._datesGroup.patchValue({
-            RecordDate: res.RecordDate,
-            ExDate: res.ExDate,
-            PaymentDate: res.PaymentDate,
-            OptionPeriodStart: res.OptionPeriodStart,
-            OptionPeriodEnd: res.OptionPeriodEnd,
-            LastTradingDate: res.LastTradingDate,
-          });
-
-          this._priceGroup.patchValue({
-            Price: res.Price,
-            ParityIn: res.ParityIn,
-            ParityOut: res.ParityOut,
-            NewIsin: res.NewIsin,
-            NewName: res.NewName,
-            OldName: res.OldName,
-          });
-        },
-        (err) => {}
-      );
-  }
-
-  fillLists() {
-    this._swiftService
-      .getAll()
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.swiftCodes = res;
-      });
-    this._currencyService
-      .getAll()
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.currencies = res;
-      });
-    this._ostService
-      .getAll()
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.osttypes = res;
-      });
-    this._centralizingAgentService
-      .GetAll()
-      .pipe(takeUntil(this._destroyed$))
-      .subscribe((res) => {
-        this.centraliseurs = res;
-      });
   }
 
   SwiftCodeValueChange() {
@@ -186,7 +134,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
             const swiftRules: RequiredFields = res.filter(
               (x) => x.SwiftCodeID == SwiftCode
             )[0];
-            console.log(swiftRules);
             if (swiftRules) {
               this._datesGroup
                 .get("ExDate")
@@ -220,18 +167,46 @@ export class EditComponent extends TerminateComponent implements OnInit {
                 .get("NewIsin")
                 .setValidators(this.getRequired(swiftRules.NewIsin));
 
-              this._editForm.updateValueAndValidity();
+              this._addForm.updateValueAndValidity();
             }
           });
       });
   }
+  // TODO : add in common helpers
   getRequired(b: boolean) {
     return b ? [Validators.required, ServerValidation] : [ServerValidation];
   }
 
+  fillLists() {
+    this._swiftService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.swiftCodes = res;
+      });
+    this._currencyService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.currencies = res;
+      });
+    this._ostService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.osttypes = res;
+      });
+    this._centralizingAgentService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.centraliseurs = res;
+      });
+  }
+
   submit() {
     this._corpService
-      .Edit(this.getValueFromForm(), this.data.ID)
+      .Add(this.getValueFromForm())
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
@@ -248,26 +223,24 @@ export class EditComponent extends TerminateComponent implements OnInit {
 
   getValueFromForm() {
     return new CorporateActionDto({
-      SwiftCodeID: this._editForm.value.general.SwiftCodeID,
-      CorpActionTypeID: this._editForm.value.general.CorpActionTypeID,
+      SwiftCodeID: this._addForm.value.general.SwiftCodeID,
+      CorpActionTypeID: this._addForm.value.general.CorpActionTypeID,
       UnderlyingSecurityIsin:
-        this._editForm.value.general.UnderlyingSecurityIsin,
-      CurrencyID: this._editForm.value.general.CurrencyID,
-      MarketCode: this._editForm.value.general.MarketCode,
-      CentralizingAgentID: this._editForm.value.general.CentralizingAgentID,
-      RecordDate: SHORTDATE(this._editForm.value.dates.RecordDate),
-      ExDate: SHORTDATE(this._editForm.value.dates.ExDate),
-      PaymentDate: SHORTDATE(this._editForm.value.dates.PaymentDate),
-      OptionPeriodStart: SHORTDATE(
-        this._editForm.value.dates.OptionPeriodStart
-      ),
-      OptionPeriodEnd: SHORTDATE(this._editForm.value.dates.OptionPeriodEnd),
-      LastTradingDate: SHORTDATE(this._editForm.value.dates.LastTradingDate),
-      Price: this._editForm.value.price.Price,
-      ParityIn: this._editForm.value.price.ParityIn,
-      ParityOut: this._editForm.value.price.ParityOut,
-      NewIsin: this._editForm.value.price.NewIsin,
-      NewName: this._editForm.value.price.NewName,
+        this._addForm.value.general.UnderlyingSecurityIsin,
+      CurrencyID: this._addForm.value.general.CurrencyID,
+      MarketCode: this._addForm.value.general.MarketCode,
+      CentralizingAgentID: this._addForm.value.general.CentralizingAgentID,
+      RecordDate: SHORTDATE(this._addForm.value.dates.RecordDate),
+      ExDate: SHORTDATE(this._addForm.value.dates.ExDate),
+      PaymentDate: SHORTDATE(this._addForm.value.dates.PaymentDate),
+      OptionPeriodStart: SHORTDATE(this._addForm.value.dates.OptionPeriodStart),
+      OptionPeriodEnd: SHORTDATE(this._addForm.value.dates.OptionPeriodEnd),
+      LastTradingDate: SHORTDATE(this._addForm.value.dates.LastTradingDate),
+      Price: this._addForm.value.price.Price,
+      ParityIn: this._addForm.value.price.ParityIn,
+      ParityOut: this._addForm.value.price.ParityOut,
+      NewIsin: this._addForm.value.price.NewIsin,
+      NewName: this._addForm.value.price.NewName,
     });
   }
 

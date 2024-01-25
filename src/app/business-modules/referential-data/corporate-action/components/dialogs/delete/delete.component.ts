@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { CorporateActionService } from "../../services/corporate-action.service";
+import { CorporateActionService } from "../../../services/corporate-action.service";
 
 @Component({
   selector: "app-delete",

@@ -1,5 +1,5 @@
 import { EquityDto } from "../../../actions/models/search/equity-dto.model";
-import { CorporateActionDto } from "../../corporate-action/models/corporate-action-dto.model";
+import { CorporateActionDto } from "../../../corporate-action/models/corporate-action-dto.model";
 import {
   BasicServiceFactory,
   BasicTypes,
