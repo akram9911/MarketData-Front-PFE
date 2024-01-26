@@ -4,7 +4,7 @@ import { HttpClient, HttpResponse, HttpParams } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
-import * as Routes from "../../components/helpers/routes";
+import * as Routes from "../../helpers/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { MarketDataJobHistorySearchCriteria } from "../models/market-data-job-history-criteria.model";
 import { MarketDataJobHistory } from "../models/market-data-job-history.model";

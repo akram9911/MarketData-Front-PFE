@@ -19,7 +19,7 @@ import {
 import { ActivatedRoute } from "@angular/router";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
-import { SNAP_TIME_VALUES } from "../helpers/consts";
+import { SNAP_TIME_VALUES } from "../../helpers/consts";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";

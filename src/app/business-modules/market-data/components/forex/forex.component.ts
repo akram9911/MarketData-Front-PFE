@@ -27,7 +27,7 @@ import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { ChartComponent } from "ng-apexcharts";
 import * as moment from "moment";
 import * as ApexCharts from "apexcharts";
-import { SNAP_TIME_VALUES } from "../helpers/consts";
+import { SNAP_TIME_VALUES } from "../../helpers/consts";
 import {
   BAM_ENDOFDAY_COLUMNS,
   BAM_INTRADAY_COLUMNS,

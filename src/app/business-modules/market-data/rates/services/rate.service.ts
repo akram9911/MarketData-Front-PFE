@@ -6,7 +6,7 @@ import {
 } from "../models/search/curve-criteria.model";
 import { IntradayService } from "../../components/common/services/intraday.service";
 import { EndOfDayService } from "../../components/common/services/endofday.service";
-import { MarketDataHelpers } from "../../components/helpers/helpers";
+import { MarketDataHelpers } from "../../helpers/helpers";
 import * as moment from "moment";
 import { TransactionCurveService } from "./transaction-curve.service";
 

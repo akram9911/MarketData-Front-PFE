@@ -24,7 +24,7 @@ import {
 import { RateExportService } from "../../rates/services/rate-export.service";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
-import { SNAP_TIME_VALUES } from "../helpers/consts";
+import { SNAP_TIME_VALUES } from "../../helpers/consts";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { MatTableDataSource } from "@angular/material/table";
 import { CONSTS } from "src/environments/environment.consts";

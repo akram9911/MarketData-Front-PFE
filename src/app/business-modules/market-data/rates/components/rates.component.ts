@@ -24,7 +24,7 @@ import {
 import { RateExportService } from "../services/rate-export.service";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { map, startWith } from "rxjs/operators";
-import { SNAP_TIME_VALUES } from "../../components/helpers/consts";
+import { SNAP_TIME_VALUES } from "../../helpers/consts";
 import {
   ENDOFDAY_COLUMNS,
   FIXING_ENDOFDAY_COLUMNS,

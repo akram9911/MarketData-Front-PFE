@@ -5,7 +5,7 @@ import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
-import * as Routes from "../../components/helpers/routes";
+import * as Routes from "../../helpers/routes";
 import { MarketDataManualQuery } from "../models/market-data-manual-query.model";
 import { MarketDataReScheduleQuery } from "../models/market-data-reschedule-query.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
