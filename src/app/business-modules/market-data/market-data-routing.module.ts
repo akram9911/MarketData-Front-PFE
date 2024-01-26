@@ -4,7 +4,7 @@ import { HomeComponent } from "./home/components/home.component";
 import { SidebarComponent } from "./sidebar/components/sidebar.component";
 import { ConfigurationComponent } from "./components/configuration/configuration.component";
 import { RatesComponent } from "./rates/components/rates.component";
-import { EquityComponent } from "./components/equity/equity.component";
+import { EquityComponent } from "./equity/components/equity.component";
 import { OpcvmComponent } from "./opcvm/components/opcvm.component";
 import { ForexComponent } from "./forex/components/forex.component";
 import { BondComponent } from "./components/bond/bond.component";

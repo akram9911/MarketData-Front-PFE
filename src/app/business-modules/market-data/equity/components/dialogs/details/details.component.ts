@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { IntradayService } from "../../../common/services/intraday.service";
-import { EndOfDayService } from "../../../common/services/endofday.service";
+import { IntradayService } from "../../../../components/common/services/intraday.service";
+import { EndOfDayService } from "../../../../components/common/services/endofday.service";
 
 @Component({
   selector: "app-details",

@@ -11,7 +11,7 @@ import { HomeComponent } from "./home/components/home.component";
 import { SidebarComponent } from "./sidebar/components/sidebar.component";
 import { ConfigurationComponent } from "./components/configuration/configuration.component";
 import { RatesComponent } from "./rates/components/rates.component";
-import { EquityComponent } from "./components/equity/equity.component";
+import { EquityComponent } from "./equity/components/equity.component";
 import { OpcvmComponent } from "./opcvm/components/opcvm.component";
 import { ForexComponent } from "./forex/components/forex.component";
 import { BondComponent } from "./components/bond/bond.component";
@@ -60,7 +60,7 @@ import { EditComponent as ECREdit } from "./components/configuration-rics/equity
 import { AuditComponent as ECRAudit } from "./components/configuration-rics/equity-config-ric/dialogs/audit/audit.component";
 import { DetailsComponent as ECRDetails } from "./components/configuration-rics/equity-config-ric/dialogs/details/details.component";
 import { DetailsComponent as BondDetails } from "./components/bond/dialogs/details/details.component";
-import { DetailsComponent as EquityDetails } from "./components/equity/dialogs/details/details.component";
+import { DetailsComponent as EquityDetails } from "./equity/components/dialogs/details/details.component";
 import { DetailsComponent as ForexDetails } from "./forex/components/dialogs/details/details.component";
 import { NgApexchartsModule } from "ng-apexcharts";
 import { IndexChartComponent } from "./components/charts/index-chart/index-chart.component";
