@@ -15,7 +15,7 @@ import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { HelpComponent } from "./help/components/help.component";
 import { ImportComponent } from "./import/components/import.component";
 import { SeedComponent } from "./seed/components/seed.component";
-import { TechnicalDashboardComponent } from "./components/technical-dashboard/technical-dashboard.component";
+import { TechnicalDashboardComponent } from "./technical-dashboard/components/technical-dashboard.component";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
