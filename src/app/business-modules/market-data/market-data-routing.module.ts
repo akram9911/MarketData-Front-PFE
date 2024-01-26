@@ -1,7 +1,7 @@
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { HomeComponent } from "./components/home/home.component";
-import { SidebarComponent } from "./components/sidebar/sidebar.component";
+import { SidebarComponent } from "./sidebar/components/sidebar.component";
 import { ConfigurationComponent } from "./components/configuration/configuration.component";
 import { RatesComponent } from "./components/rates/rates.component";
 import { EquityComponent } from "./components/equity/equity.component";

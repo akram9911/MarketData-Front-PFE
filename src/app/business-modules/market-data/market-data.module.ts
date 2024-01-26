@@ -8,7 +8,7 @@ import { MarketDataRoutingModule } from "./market-data-routing.module";
 import { HttpClientModule } from "@angular/common/http";
 import { CoreModule } from "src/app/core/core.module";
 import { HomeComponent } from "./components/home/home.component";
-import { SidebarComponent } from "./components/sidebar/sidebar.component";
+import { SidebarComponent } from "./sidebar/components/sidebar.component";
 import { ConfigurationComponent } from "./components/configuration/configuration.component";
 import { RatesComponent } from "./components/rates/rates.component";
 import { EquityComponent } from "./components/equity/equity.component";
