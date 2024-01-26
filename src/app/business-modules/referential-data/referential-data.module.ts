@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ReferentialDataRoutingModule } from "./referential-data-routing.module";
 import { CoreModule } from "src/app/core/core.module";
 import { HomeComponent } from "./home/components/home.component";
-import { SidebarComponent } from "./components/sidebar/sidebar.component";
+import { SidebarComponent } from "./sidebar/components/sidebar.component";
 import { BondsComponent } from "./bonds/components/bonds.component";
 import { DetailsComponent as BondDetailsComponent } from "./bonds/components/dialogs/details/details.component";
 import { AuditComponent as BondAuditComponent } from "./bonds/components/dialogs/audit/audit.component";
