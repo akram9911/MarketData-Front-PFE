@@ -6,7 +6,7 @@ import { ConfigurationComponent } from "./components/configuration/configuration
 import { RatesComponent } from "./rates/components/rates.component";
 import { EquityComponent } from "./components/equity/equity.component";
 import { OpcvmComponent } from "./opcvm/components/opcvm.component";
-import { ForexComponent } from "./components/forex/forex.component";
+import { ForexComponent } from "./forex/components/forex.component";
 import { BondComponent } from "./components/bond/bond.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { JobsComponent } from "./jobs/components/jobs.component";

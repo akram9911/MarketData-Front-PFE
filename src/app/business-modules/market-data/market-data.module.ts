@@ -13,7 +13,7 @@ import { ConfigurationComponent } from "./components/configuration/configuration
 import { RatesComponent } from "./rates/components/rates.component";
 import { EquityComponent } from "./components/equity/equity.component";
 import { OpcvmComponent } from "./opcvm/components/opcvm.component";
-import { ForexComponent } from "./components/forex/forex.component";
+import { ForexComponent } from "./forex/components/forex.component";
 import { BondComponent } from "./components/bond/bond.component";
 import { DetailsComponent } from "./rates/components/dialogs/details/details.component";
 import { JobsComponent } from "./jobs/components/jobs.component";
@@ -61,7 +61,7 @@ import { AuditComponent as ECRAudit } from "./components/configuration-rics/equi
 import { DetailsComponent as ECRDetails } from "./components/configuration-rics/equity-config-ric/dialogs/details/details.component";
 import { DetailsComponent as BondDetails } from "./components/bond/dialogs/details/details.component";
 import { DetailsComponent as EquityDetails } from "./components/equity/dialogs/details/details.component";
-import { DetailsComponent as ForexDetails } from "./components/forex/dialogs/details/details.component";
+import { DetailsComponent as ForexDetails } from "./forex/components/dialogs/details/details.component";
 import { NgApexchartsModule } from "ng-apexcharts";
 import { IndexChartComponent } from "./components/charts/index-chart/index-chart.component";
 import { ImportCurveComponent } from './import-curve/components/import-curve.component';

@@ -4,16 +4,16 @@ import { MatTableDataSource } from "@angular/material/table";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
-import { IntraDay } from "../common/models/intraday.model";
-import { EndOfDay } from "../common/models/endofday.model";
+import { IntraDay } from "../../components/common/models/intraday.model";
+import { EndOfDay } from "../../components/common/models/endofday.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { ActivatedRoute } from "@angular/router";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { InternalForexTypeMap, InternalForexType } from "../common/enums.enum";
-import { Equity } from "../configuration/models/equity/equity.model";
+import { InternalForexTypeMap, InternalForexType } from "../../components/common/enums.enum";
+import { Equity } from "../../components/configuration/models/equity/equity.model";
 import { RateService } from "../../rates/services/rate.service";
-import { Forex } from "../configuration/models/forex/forex.model";
-import { ForexConfigurationService } from "../configuration/services/forex/forex-configuration.service";
+import { Forex } from "../../components/configuration/models/forex/forex.model";
+import { ForexConfigurationService } from "../../components/configuration/services/forex/forex-configuration.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import { map, startWith, takeUntil } from "rxjs/operators";
@@ -35,7 +35,7 @@ import {
   FORWARD_INTRADAY_COLUMNS,
   SPOT_ENDOFDAY_COLUMNS,
   SPOT_INTRADAY_COLUMNS,
-} from "./columns";
+} from "../columns";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { CONSTS } from "src/environments/environment.consts";
 
