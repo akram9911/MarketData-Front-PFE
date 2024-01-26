@@ -30,7 +30,7 @@ import { AddComponent as TCAddComponent } from "./transaction-curve-source-api/c
 import { EditComponent as TCEditComponent } from "./transaction-curve-source-api/components/dialogs/edit/edit.component";
 import { DeleteComponent as TCDeleteComponent } from "./transaction-curve-source-api/components/dialogs/delete/delete.component";
 import { AuditComponent as TCAuditComponent } from "./transaction-curve-source-api/components/dialogs/audit/audit.component";
-import { HelpComponent } from "./components/help/help.component";
+import { HelpComponent } from "./help/components/help.component";
 import { IndexKpiComponent } from "./home/index-kpi/components/index-kpi.component";
 import { StockKpiComponent } from "./home/stock-kpi/components/stock-kpi.component";
 import { ForexKpiComponent } from "./home/forex-kpi/components/forex-kpi.component";

@@ -12,7 +12,7 @@ import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { JobsComponent } from "./jobs/components/jobs.component";
 import { FieldMappingComponent } from "./components/field-mapping/field-mapping.component";
 import { TransactionCurveSourceApiComponent } from "./transaction-curve-source-api/components/transaction-curve-source-api.component";
-import { HelpComponent } from "./components/help/help.component";
+import { HelpComponent } from "./help/components/help.component";
 import { BasicComponent } from "./components/basic/basic.component";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { BondConfigRicComponent } from "./components/configuration-rics/bond-config-ric/bond-config-ric.component";
