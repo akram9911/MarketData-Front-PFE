@@ -4,16 +4,16 @@ import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Title } from "@angular/platform-browser";
-import { MarketDataJobHistory } from "./models/market-data-job-history.model";
-import { MarketDataJobsHistoryService } from "./services/market-data-jobs-history.service";
-import { MarketDataJobsService } from "./services/market-data-jobs.service";
-import { MarketDataJob } from "./models/market-data-job.model";
+import { MarketDataJobHistory } from "../models/market-data-job-history.model";
+import { MarketDataJobsHistoryService } from "../services/market-data-jobs-history.service";
+import { MarketDataJobsService } from "../services/market-data-jobs.service";
+import { MarketDataJob } from "../models/market-data-job.model";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { HistoryComponent } from "./dialogs/history/history.component";
-import { MarketDataManualQuery } from "./services/models/market-data-manual-query.model";
+import { MarketDataManualQuery } from "../models/market-data-manual-query.model";
 import { RescheduleComponent } from "./dialogs/reschedule/reschedule.component";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
-import { MarketDataJobHistorySearchCriteria } from "./models/market-data-job-history-criteria.model";
+import { MarketDataJobHistorySearchCriteria } from "../models/market-data-job-history-criteria.model";
 import { ActivatedRoute } from "@angular/router";
 
 @Component({

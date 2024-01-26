@@ -1,9 +1,9 @@
 import { Component, OnInit, Inject, ViewChild } from "@angular/core";
-import { MarketDataJobsHistoryService } from "../../services/market-data-jobs-history.service";
+import { MarketDataJobsHistoryService } from "../../../services/market-data-jobs-history.service";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
-import { MarketDataJobHistory } from "../../models/market-data-job-history.model";
+import { MarketDataJobHistory } from "../../../models/market-data-job-history.model";
 import { HttpHeaders } from "@angular/common/http";
-import { MarketDataJobHistorySearchCriteria } from "../../models/market-data-job-history-criteria.model";
+import { MarketDataJobHistorySearchCriteria } from "../../../models/market-data-job-history-criteria.model";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { MatPaginator, PageEvent } from "@angular/material/paginator";
 import { MatSort } from "@angular/material/sort";

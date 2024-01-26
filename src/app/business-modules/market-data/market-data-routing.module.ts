@@ -9,7 +9,7 @@ import { OpcvmComponent } from "./opcvm/components/opcvm.component";
 import { ForexComponent } from "./components/forex/forex.component";
 import { BondComponent } from "./components/bond/bond.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
-import { JobsComponent } from "./components/jobs/jobs.component";
+import { JobsComponent } from "./jobs/components/jobs.component";
 import { FieldMappingComponent } from "./components/field-mapping/field-mapping.component";
 import { TransactionCurveSourceApiComponent } from "./transaction-curve-source-api/components/transaction-curve-source-api.component";
 import { HelpComponent } from "./components/help/help.component";

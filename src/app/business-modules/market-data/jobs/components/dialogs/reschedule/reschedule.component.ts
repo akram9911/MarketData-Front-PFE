@@ -1,11 +1,11 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { MarketDataJobsService } from "../../services/market-data-jobs.service";
+import { MarketDataJobsService } from "../../../services/market-data-jobs.service";
 import {
   MarketDataReScheduleQuery,
   JobPeriod,
   JobPeriodMap,
-} from "../../services/models/market-data-reschedule-query.model";
+} from "../../../models/market-data-reschedule-query.model";
 import { FormGroup, FormBuilder } from "@angular/forms";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 @Component({

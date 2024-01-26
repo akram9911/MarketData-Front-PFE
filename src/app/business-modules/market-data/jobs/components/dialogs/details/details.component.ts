@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { MarketDataJobsService } from "../../services/market-data-jobs.service";
-import { MarketDataJob } from "../../models/market-data-job.model";
+import { MarketDataJobsService } from "../../../services/market-data-jobs.service";
+import { MarketDataJob } from "../../../models/market-data-job.model";
 
 @Component({
   selector: "app-details",
