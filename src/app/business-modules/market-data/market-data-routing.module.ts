@@ -23,7 +23,7 @@ import { EquityConfigRicComponent } from "./components/configuration-rics/equity
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
 import { CONSTS } from "src/environments/environment.consts";
-import { ImportCurveComponent } from "./components/import-curve/import-curve.component";
+import { ImportCurveComponent } from "./import-curve/components/import-curve.component";
 import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
 
 const routes: Routes = [
