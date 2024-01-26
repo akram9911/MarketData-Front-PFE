@@ -15,11 +15,11 @@ import { TransactionCurveSourceApiComponent } from "./transaction-curve-source-a
 import { HelpComponent } from "./help/components/help.component";
 import { BasicComponent } from "./components/basic/basic.component";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
-import { BondConfigRicComponent } from "./components/configuration-rics/bond-config-ric/bond-config-ric.component";
-import { CurveConfigRicComponent } from "./components/configuration-rics/curve-config-ric/curve-config-ric.component";
-import { FixingConfigRicComponent } from "./components/configuration-rics/fixing-config-ric/fixing-config-ric.component";
-import { ForexConfigRicComponent } from "./components/configuration-rics/forex-config-ric/forex-config-ric.component";
-import { EquityConfigRicComponent } from "./components/configuration-rics/equity-config-ric/equity-config-ric.component";
+import { BondConfigRicComponent } from "./configuration-rics/bond-config-ric/components/bond-config-ric.component";
+import { CurveConfigRicComponent } from "./configuration-rics/curve-config-ric/components/curve-config-ric.component";
+import { FixingConfigRicComponent } from "./configuration-rics/fixing-config-ric/components/fixing-config-ric.component";
+import { ForexConfigRicComponent } from "./configuration-rics/forex-config-ric/components/forex-config-ric.component";
+import { EquityConfigRicComponent } from "./configuration-rics/equity-config-ric/components/equity-config-ric.component";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
 import { CONSTS } from "src/environments/environment.consts";
