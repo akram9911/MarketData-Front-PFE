@@ -14,7 +14,7 @@ import { RateService } from "../services/rate.service";
 import { CurveSearchCriteria } from "../models/search/curve-criteria.model";
 import { FixingService } from "../../components/configuration/services/fixing/fixing.service";
 import { Fixing } from "../../components/configuration/models/fixing/fixing.model";
-import { DetailsComponent } from "../dialogs/details/details.component";
+import { DetailsComponent } from "./dialogs/details/details.component";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import {
@@ -31,7 +31,7 @@ import {
   FIXING_INTRADAY_COLUMNS,
   INTRADAY_COLUMNS,
   TRANSACTION_COLUMNS,
-} from "./columns";
+} from "../columns";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { CONSTS } from "src/environments/environment.consts";
 import { MatCheckboxChange } from "@angular/material/checkbox";

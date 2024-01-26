@@ -15,7 +15,7 @@ import { EquityComponent } from "./components/equity/equity.component";
 import { OpcvmComponent } from "./components/opcvm/opcvm.component";
 import { ForexComponent } from "./components/forex/forex.component";
 import { BondComponent } from "./components/bond/bond.component";
-import { DetailsComponent } from "./rates/dialogs/details/details.component";
+import { DetailsComponent } from "./rates/components/dialogs/details/details.component";
 import { JobsComponent } from "./components/jobs/jobs.component";
 import { FieldMappingComponent } from "./components/field-mapping/field-mapping.component";
 import { AddComponent as DSSAddComponent } from "./components/field-mapping/dialogs/add/add.component";
