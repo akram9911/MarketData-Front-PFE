@@ -10,7 +10,7 @@ import { ForexComponent } from "./forex/components/forex.component";
 import { BondComponent } from "./components/bond/bond.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { JobsComponent } from "./jobs/components/jobs.component";
-import { FieldMappingComponent } from "./components/field-mapping/field-mapping.component";
+import { FieldMappingComponent } from "./field-mapping/components/field-mapping.component";
 import { TransactionCurveSourceApiComponent } from "./transaction-curve-source-api/components/transaction-curve-source-api.component";
 import { HelpComponent } from "./help/components/help.component";
 import { BasicComponent } from "./components/basic/basic.component";

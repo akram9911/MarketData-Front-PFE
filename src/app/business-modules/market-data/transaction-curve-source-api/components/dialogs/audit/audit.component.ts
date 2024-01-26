@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild, Inject } from "@angular/core";
 import { TransactionCurveSourceApiAudit } from "../../../models/audit/curve-source-api-audit.model";
 import { CurveSourceApiAuditService } from "../../../services/audit/curve-source-api-audit.service";
-import { DssFieldAudit } from "../../../../components/field-mapping/models/audit/field-mapping-audit.model";
+import { DssFieldAudit } from "../../../../field-mapping/models/audit/field-mapping-audit.model";
 import * as moment from "moment";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";

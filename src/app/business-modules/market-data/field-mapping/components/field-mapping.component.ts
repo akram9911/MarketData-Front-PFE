@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { DssField } from "./models/field-mapping.model";
+import { DssField } from "../models/field-mapping.model";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
-import { FieldMappingService } from "./services/field-mapping.service";
+import { FieldMappingService } from "../services/field-mapping.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { AddComponent } from "./dialogs/add/add.component";
@@ -19,7 +19,7 @@ import {
   NOTIFICATION_RESTORED_ELEMENT,
 } from "src/app/core/ui/helpers/notification-messages";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
-import { FieldMappingAuditService } from "./services/audit/field-mapping-audit.service";
+import { FieldMappingAuditService } from "../services/audit/field-mapping-audit.service";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { CONSTS } from "src/environments/environment.consts";
 

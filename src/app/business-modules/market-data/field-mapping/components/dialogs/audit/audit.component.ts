@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild, Inject } from "@angular/core";
-import { DssFieldAudit } from "../../models/audit/field-mapping-audit.model";
-import { FieldMappingAuditService } from "../../services/audit/field-mapping-audit.service";
+import { DssFieldAudit } from "../../../models/audit/field-mapping-audit.model";
+import { FieldMappingAuditService } from "../../../services/audit/field-mapping-audit.service";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import * as moment from "moment";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";

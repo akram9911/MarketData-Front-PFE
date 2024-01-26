@@ -5,7 +5,7 @@ import { HttpClient } from "@angular/common/http";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../../../helpers/routes";
+import * as Routes from "../../../helpers/routes";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({

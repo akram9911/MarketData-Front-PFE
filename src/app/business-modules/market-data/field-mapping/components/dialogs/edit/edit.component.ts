@@ -1,27 +1,27 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { FieldMappingService } from "../../services/field-mapping.service";
+import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import {
   FieldTypeMap,
   ExtractionTemplateMap,
-} from "../../../common/enums.enum";
+} from "../../../../components/common/enums.enum";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { FieldMappingService } from "../../../services/field-mapping.service";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
-  selector: "app-add",
-  templateUrl: "./add.component.html",
-  styleUrls: ["./add.component.scss"],
+  selector: "app-edit",
+  templateUrl: "./edit.component.html",
+  styleUrls: ["./edit.component.scss"],
 })
-export class AddComponent implements OnInit {
-  _addForm: FormGroup;
+export class EditComponent implements OnInit {
+  _editForm: FormGroup;
 
   fieldTypes = FieldTypeMap;
   extractionTemplates = ExtractionTemplateMap;
 
   errors;
   constructor(
-    public dialogRef: MatDialogRef<AddComponent>,
+    public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _dssService: FieldMappingService,
     private _fb: FormBuilder,
@@ -29,17 +29,32 @@ export class AddComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this._addForm = this._fb.group({
+    this._editForm = this._fb.group({
       DssDescription: ["", [Validators.required, ServerValidation]],
       FiledName: ["", [Validators.required, ServerValidation]],
       FieldType: ["", [Validators.required, ServerValidation]],
       ExtractionTemplate: ["", [Validators.required, ServerValidation]],
       IsActive: [false, [Validators.required, ServerValidation]],
     });
+
+    this._dssService.GetById(this.data.element.ID).subscribe(
+      (res) => {
+        this._editForm.patchValue({
+          DssDescription: res.DssDescription,
+          FiledName: res.FiledName,
+          FieldType: res.FieldType,
+          ExtractionTemplate: res.ExtractionTemplate,
+          IsActive: res.IsActive,
+        });
+      },
+      (err) => {
+        this.errors = err;
+      }
+    );
   }
 
   submit() {
-    this._dssService.Add(this._addForm.value).subscribe(
+    this._dssService.Edit(this.data.element.ID, this._editForm.value).subscribe(
       (res) => {
         this.dialogRef.close({
           status: DialogResponseStatus.Success,
@@ -55,7 +70,7 @@ export class AddComponent implements OnInit {
 
   matchErrorsWithFormControls() {
     Object.keys(this.errors).map((key) => {
-      this._addForm.controls[key].setErrors({
+      this._editForm.controls[key].setErrors({
         ServerValidation: true,
       });
     });
