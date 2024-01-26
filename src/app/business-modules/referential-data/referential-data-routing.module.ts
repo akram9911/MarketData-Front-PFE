@@ -1,29 +1,29 @@
-import { SeedBondsComponent } from "./components/seed/dialogs/seed-bonds/seed-bonds.component";
+import { SeedBondsComponent } from "./seed/components/dialogs/seed-bonds/seed-bonds.component";
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
-import { SidebarComponent } from "./components/sidebar/sidebar.component";
-import { HomeComponent } from "./components/home/home.component";
-import { BondsComponent } from "./components/bonds/bonds.component";
-import { EntitiesComponent } from "./components/entities/entities.component";
-import { BasicComponent } from "./components/basic/basic.component";
-import { ActionsComponent } from "./components/actions/actions.component";
-import { CorporateActionComponent } from "./components/corporate-action/corporate-action.component";
-import { DefaultValuesComponent } from "./components/configuration/default-values/default-values.component";
-import { HolidaysRuleComponent } from "./components/configuration/holidays-rule/holidays-rule.component";
-import { RequiredFieldsComponent } from "./components/configuration/required-fields/required-fields.component";
+import { SidebarComponent } from "./sidebar/components/sidebar.component";
+import { HomeComponent } from "./home/components/home.component";
+import { BondsComponent } from "./bonds/components/bonds.component";
+import { EntitiesComponent } from "./entities/components/entities.component";
+import { BasicComponent } from "./basic/components/basic.component";
+import { ActionsComponent } from "./actions/components/actions.component";
+import { CorporateActionComponent } from "./corporate-action/components/corporate-action.component";
+import { DefaultValuesComponent } from "./configuration/default-values/components/default-values.component";
+import { HolidaysRuleComponent } from "./configuration/holidays-rule/components/holidays-rule.component";
+import { RequiredFieldsComponent } from "./configuration/required-fields/components/required-fields.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
-import { HelpComponent } from "./components/help/help.component";
-import { ImportComponent } from "./components/import/import.component";
-import { SeedComponent } from "./components/seed/seed.component";
-import { TechnicalDashboardComponent } from "./components/technical-dashboard/technical-dashboard.component";
+import { HelpComponent } from "./help/components/help.component";
+import { ImportComponent } from "./import/components/import.component";
+import { SeedComponent } from "./seed/components/seed.component";
+import { TechnicalDashboardComponent } from "./technical-dashboard/components/technical-dashboard.component";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";
 import { environment } from "src/environments/environment";
 import { CONSTS } from "src/environments/environment.consts";
 import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
-import { OpcvmComponent } from "./components/opcvm/opcvm.component";
-import { IndicesComponent } from "./components/indices/indices.component";
-import { TenorComponent } from "./components/Tenors/tenor.component";
+import { OpcvmComponent } from "./opcvm/components/opcvm.component";
+import { IndicesComponent } from "./indices/components/indices.component";
+import { TenorComponent } from "./Tenors/components/tenor.component";
 
 
 const routes: Routes = [

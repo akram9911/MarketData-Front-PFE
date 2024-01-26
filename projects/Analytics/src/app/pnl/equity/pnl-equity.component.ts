@@ -19,9 +19,9 @@ import {
   UserService,
 } from "projects/Deals/src/app/common/basic.service";
 import { EquityService } from "projects/Deals/src/app/equity/services/equity.service";
-import { Equity } from "src/app/business-modules/referential-data/components/actions/models/equity.model";
-import { EquitySearchCriteria } from "src/app/business-modules/referential-data/components/actions/models/search/equity-search-criteria.model";
-import { EquityService as EquityReferentialService } from "src/app/business-modules/referential-data/components/actions/services/equity.service";
+import { Equity } from "src/app/business-modules/referential-data/actions/models/equity.model";
+import { EquitySearchCriteria } from "src/app/business-modules/referential-data/actions/models/search/equity-search-criteria.model";
+import { EquityService as EquityReferentialService } from "src/app/business-modules/referential-data/actions/services/equity.service";
 import { Observable, of } from "rxjs";
 import { map, startWith, takeUntil } from "rxjs/operators";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";

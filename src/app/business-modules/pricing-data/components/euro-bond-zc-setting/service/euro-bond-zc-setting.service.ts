@@ -7,7 +7,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
 import { EuroBond } from "../models/euro-bond.model";
 import * as Routes from "../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
-import { Bond } from "src/app/business-modules/referential-data/components/bonds/models/bond.model";
+import { Bond } from "src/app/business-modules/referential-data/bonds/models/bond.model";
 
 @Injectable({
   providedIn: 'root'
