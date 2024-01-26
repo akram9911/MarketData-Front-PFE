@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { ApiService } from "src/app/core/services/api.service";
 import { TransactionCurveSourceApi } from "../models/curve-source-api.model";
-import * as Routes from "../../helpers/routes";
+import * as Routes from "../../components/helpers/routes";
 import { HttpClient, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";

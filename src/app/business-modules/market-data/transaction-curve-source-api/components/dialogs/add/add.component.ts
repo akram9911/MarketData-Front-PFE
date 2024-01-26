@@ -1,12 +1,12 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
-import { CruveSourceApiService } from "../../services/cruve-source-api.service";
+import { CruveSourceApiService } from "../../../services/cruve-source-api.service";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import {
   SourceApiMap,
   TransactionCurveTypeMap,
-} from "../../../common/enums.enum";
+} from "../../../../components/common/enums.enum";
 
 @Component({
   selector: "app-add",

@@ -11,7 +11,7 @@ import { BondComponent } from "./components/bond/bond.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { JobsComponent } from "./components/jobs/jobs.component";
 import { FieldMappingComponent } from "./components/field-mapping/field-mapping.component";
-import { TransactionCurveSourceApiComponent } from "./components/transaction-curve-source-api/transaction-curve-source-api.component";
+import { TransactionCurveSourceApiComponent } from "./transaction-curve-source-api/components/transaction-curve-source-api.component";
 import { HelpComponent } from "./components/help/help.component";
 import { BasicComponent } from "./components/basic/basic.component";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";

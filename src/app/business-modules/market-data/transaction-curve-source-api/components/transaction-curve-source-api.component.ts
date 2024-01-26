@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { TransactionCurveSourceApi } from "./models/curve-source-api.model";
-import { CruveSourceApiService } from "./services/cruve-source-api.service";
+import { TransactionCurveSourceApi } from "../models/curve-source-api.model";
+import { CruveSourceApiService } from "../services/cruve-source-api.service";
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { MatDialog } from "@angular/material/dialog";
@@ -11,7 +11,7 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { ActivatedRoute } from "@angular/router";
-import { CurveSourceApiAuditService } from "./services/audit/curve-source-api-audit.service";
+import { CurveSourceApiAuditService } from "../services/audit/curve-source-api-audit.service";
 import {
   NOTIFICATION_ADDED_ELEMENT,
   NOTIFICATION_DELETED_ELEMENT,

@@ -25,11 +25,11 @@ import { HistoryComponent as JobHistoryComponent } from "./components/jobs/dialo
 import { DetailsComponent as JobDetailsComponent } from "./components/jobs/dialogs/details/details.component";
 import { RescheduleComponent } from "./components/jobs/dialogs/reschedule/reschedule.component";
 import { AuditComponent } from "./components/field-mapping/dialogs/audit/audit.component";
-import { TransactionCurveSourceApiComponent } from "./components/transaction-curve-source-api/transaction-curve-source-api.component";
-import { AddComponent as TCAddComponent } from "./components/transaction-curve-source-api/dialogs/add/add.component";
-import { EditComponent as TCEditComponent } from "./components/transaction-curve-source-api/dialogs/edit/edit.component";
-import { DeleteComponent as TCDeleteComponent } from "./components/transaction-curve-source-api/dialogs/delete/delete.component";
-import { AuditComponent as TCAuditComponent } from "./components/transaction-curve-source-api/dialogs/audit/audit.component";
+import { TransactionCurveSourceApiComponent } from "./transaction-curve-source-api/components/transaction-curve-source-api.component";
+import { AddComponent as TCAddComponent } from "./transaction-curve-source-api/components/dialogs/add/add.component";
+import { EditComponent as TCEditComponent } from "./transaction-curve-source-api/components/dialogs/edit/edit.component";
+import { DeleteComponent as TCDeleteComponent } from "./transaction-curve-source-api/components/dialogs/delete/delete.component";
+import { AuditComponent as TCAuditComponent } from "./transaction-curve-source-api/components/dialogs/audit/audit.component";
 import { HelpComponent } from "./components/help/help.component";
 import { IndexKpiComponent } from "./components/home/components/index-kpi/index-kpi.component";
 import { StockKpiComponent } from "./components/home/components/stock-kpi/stock-kpi.component";
