@@ -12,7 +12,7 @@ import { SidebarComponent } from "./sidebar/components/sidebar.component";
 import { ConfigurationComponent } from "./components/configuration/configuration.component";
 import { RatesComponent } from "./rates/components/rates.component";
 import { EquityComponent } from "./components/equity/equity.component";
-import { OpcvmComponent } from "./components/opcvm/opcvm.component";
+import { OpcvmComponent } from "./opcvm/components/opcvm.component";
 import { ForexComponent } from "./components/forex/forex.component";
 import { BondComponent } from "./components/bond/bond.component";
 import { DetailsComponent } from "./rates/components/dialogs/details/details.component";
