@@ -3,8 +3,8 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { MatPaginator } from "@angular/material/paginator";
 import { MatSort } from "@angular/material/sort";
 import { MatTableDataSource } from "@angular/material/table";
-import { TenorAudit } from "../../models/tenor-audit.model";
-import { TenorAuditService } from "../../services/audit/tenor-audit.service";
+import { TenorAudit } from "../../../models/tenor-audit.model";
+import { TenorAuditService } from "../../../services/audit/tenor-audit.service";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 
 @Component({

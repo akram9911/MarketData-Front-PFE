@@ -49,7 +49,7 @@ import {
   CouponResetDaysEnum,
 } from "../../common/enums/common-eums.enum";
 import { TermSheet } from "../../common/models/termsheet.model";
-import { Tenor } from "../../components/Tenors/models/tenor.model";
+import { Tenor } from "../../Tenors/models/tenor.model";
 
 export class Bond implements IModel {
   AccruedDayCount: AccruedDayCount;

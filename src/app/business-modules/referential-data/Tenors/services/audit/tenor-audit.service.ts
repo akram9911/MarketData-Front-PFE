@@ -5,7 +5,7 @@ import { Tenor } from "../../models/tenor.model";
 import { ApiAuditService } from "src/app/core/services/api-audit.service";
 import { TenorAudit } from "../../models/tenor-audit.model";
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../../../common/routes";
+import * as Routes from "../../../common/routes";
 import { environment } from "src/environments/environment";
 import { EnvService } from "src/app/core/services/settings/env.service";
 

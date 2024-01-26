@@ -97,11 +97,11 @@ import { DetailsComponent as IndiceDetailsComponent } from "./indices/components
 import { AddComponent as IndiceAddComponent } from './indices/components/dialogs/add/add.component';
 import { DeleteComponent as IndiceDeleteComponent} from './indices/components/dialogs/delete/delete.component';
 import { EditComponent  as IndiceEditComponent} from './indices/components/dialogs/edit/edit.component';
-import { TenorComponent } from "./components/Tenors/tenor.component";
-import { AddComponent as TenorAddComponent } from "./components/Tenors/dialogs/add/add.component";
-import { EditComponent as TenorEditComponent } from "./components/Tenors/dialogs/edit/edit.component";
-import { DeleteComponent as TenorDeleteComponent } from "./components/Tenors/dialogs/delete/delete.component";
-import { DetailsComponent as TenorDetailsComponent } from "./components/Tenors/dialogs/details/details.component";
+import { TenorComponent } from "./Tenors/components/tenor.component";
+import { AddComponent as TenorAddComponent } from "./Tenors/components/dialogs/add/add.component";
+import { EditComponent as TenorEditComponent } from "./Tenors/components/dialogs/edit/edit.component";
+import { DeleteComponent as TenorDeleteComponent } from "./Tenors/components/dialogs/delete/delete.component";
+import { DetailsComponent as TenorDetailsComponent } from "./Tenors/components/dialogs/details/details.component";
 import {MAT_MOMENT_DATE_FORMATS, MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/core';
 

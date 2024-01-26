@@ -23,7 +23,7 @@ import { CONSTS } from "src/environments/environment.consts";
 import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
 import { OpcvmComponent } from "./opcvm/components/opcvm.component";
 import { IndicesComponent } from "./indices/components/indices.component";
-import { TenorComponent } from "./components/Tenors/tenor.component";
+import { TenorComponent } from "./Tenors/components/tenor.component";
 
 
 const routes: Routes = [

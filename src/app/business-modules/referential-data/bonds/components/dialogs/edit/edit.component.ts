@@ -96,8 +96,8 @@ import {
 import { BasicTypeGetterService } from "../../../../basic/services/basic-type-getter.service";
 import { BasicTypes } from "../../../../basic/services/basic-factory";
 import { BondSubClassService, IndexationsService } from "../../../../basic/services/basic.service";
-import { Tenor } from "../../../../components/Tenors/models/tenor.model";
-import { TenorService } from "../../../../components/Tenors/services/tenor.service";
+import { Tenor } from "../../../../Tenors/models/tenor.model";
+import { TenorService } from "../../../../Tenors/services/tenor.service";
 import { IndexationTenorService } from "../../../../IndexationTenor/services/indexationTenor.service";
 import { IndexationTenor } from "../../../../IndexationTenor/models/indexationTenor.model";
 

@@ -33,8 +33,8 @@ import { AuditLabelService } from "src/app/core/resolvers/audit-resolver.resolve
 import { environment } from "src/environments/environment";
 import { CONSTS } from "src/environments/environment.consts";
 
-import { Tenor } from "../../components/Tenors/models/tenor.model";
-import { TenorService } from "../../components/Tenors/services/tenor.service";
+import { Tenor } from "../../Tenors/models/tenor.model";
+import { TenorService } from "../../Tenors/services/tenor.service";
 import { IndexationTenorService } from "../../IndexationTenor/services/indexationTenor.service";
 import { IndexationTenor } from "../../IndexationTenor/models/indexationTenor.model";
 

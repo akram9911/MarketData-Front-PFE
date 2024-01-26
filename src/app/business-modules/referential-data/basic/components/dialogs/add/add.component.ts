@@ -11,8 +11,8 @@ import {
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
 import { BondSubClass, Indexation, Currency, DayCount, StockExchange, Frequency, Calendar } from "../../../../common/models/common-models.model";
-import { Tenor } from "../../../../components/Tenors/models/tenor.model";
-import { TenorService } from "../../../../components/Tenors/services/tenor.service";
+import { Tenor } from "../../../../Tenors/models/tenor.model";
+import { TenorService } from "../../../../Tenors/services/tenor.service";
 import { IndexationTenorService } from "../../../../IndexationTenor/services/indexationTenor.service";
 import { IndexationTenor } from "../../../../IndexationTenor/models/indexationTenor.model";
 import {FormControl } from '@angular/forms';

@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { Tenor } from "./models/tenor.model";
+import { Tenor } from "../models/tenor.model";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
-import { TenorService } from "./services/tenor.service";
+import { TenorService } from "../services/tenor.service";
 import { Title } from "@angular/platform-browser";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
@@ -13,7 +13,7 @@ import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.c
 import * as Titles from "../../common/strings";
 import { TenorUnitMap } from "../../common/enums/tenor-units.enum";
 import { ActivatedRoute } from "@angular/router";
-import { TenorAuditService } from "./services/audit/tenor-audit.service";
+import { TenorAuditService } from "../services/audit/tenor-audit.service";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import {
   NOTIFICATION_ADDED_ELEMENT,
