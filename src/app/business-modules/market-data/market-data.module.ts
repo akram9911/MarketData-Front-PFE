@@ -7,7 +7,7 @@ import {
 import { MarketDataRoutingModule } from "./market-data-routing.module";
 import { HttpClientModule } from "@angular/common/http";
 import { CoreModule } from "src/app/core/core.module";
-import { HomeComponent } from "./components/home/home.component";
+import { HomeComponent } from "./home/components/home.component";
 import { SidebarComponent } from "./sidebar/components/sidebar.component";
 import { ConfigurationComponent } from "./components/configuration/configuration.component";
 import { RatesComponent } from "./rates/components/rates.component";
@@ -31,9 +31,9 @@ import { EditComponent as TCEditComponent } from "./transaction-curve-source-api
 import { DeleteComponent as TCDeleteComponent } from "./transaction-curve-source-api/components/dialogs/delete/delete.component";
 import { AuditComponent as TCAuditComponent } from "./transaction-curve-source-api/components/dialogs/audit/audit.component";
 import { HelpComponent } from "./components/help/help.component";
-import { IndexKpiComponent } from "./components/home/components/index-kpi/index-kpi.component";
-import { StockKpiComponent } from "./components/home/components/stock-kpi/stock-kpi.component";
-import { ForexKpiComponent } from "./components/home/components/forex-kpi/forex-kpi.component";
+import { IndexKpiComponent } from "./home/index-kpi/components/index-kpi.component";
+import { StockKpiComponent } from "./home/stock-kpi/components/stock-kpi.component";
+import { ForexKpiComponent } from "./home/forex-kpi/components/forex-kpi.component";
 import { BasicComponent } from "./components/basic/basic.component";
 import { BondConfigRicComponent } from "./components/configuration-rics/bond-config-ric/bond-config-ric.component";
 import { CurveConfigRicComponent } from "./components/configuration-rics/curve-config-ric/curve-config-ric.component";
