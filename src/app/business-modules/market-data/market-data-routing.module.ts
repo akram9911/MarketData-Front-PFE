@@ -3,7 +3,7 @@ import { Routes, RouterModule } from "@angular/router";
 import { HomeComponent } from "./components/home/home.component";
 import { SidebarComponent } from "./sidebar/components/sidebar.component";
 import { ConfigurationComponent } from "./components/configuration/configuration.component";
-import { RatesComponent } from "./components/rates/rates.component";
+import { RatesComponent } from "./rates/components/rates.component";
 import { EquityComponent } from "./components/equity/equity.component";
 import { OpcvmComponent } from "./components/opcvm/opcvm.component";
 import { ForexComponent } from "./components/forex/forex.component";

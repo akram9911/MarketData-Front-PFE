@@ -1,5 +1,5 @@
 import { Component, ViewChild } from "@angular/core";
-import { CurveSearchCriteria } from "../rates/models/search/curve-criteria.model";
+import { CurveSearchCriteria } from "../../rates/models/search/curve-criteria.model";
 import { MatTableDataSource } from "@angular/material/table";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
@@ -11,7 +11,7 @@ import { ActivatedRoute } from "@angular/router";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { InternalForexTypeMap, InternalForexType } from "../common/enums.enum";
 import { Equity } from "../configuration/models/equity/equity.model";
-import { RateService } from "../rates/services/rate.service";
+import { RateService } from "../../rates/services/rate.service";
 import { Forex } from "../configuration/models/forex/forex.model";
 import { ForexConfigurationService } from "../configuration/services/forex/forex-configuration.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
@@ -21,7 +21,7 @@ import {
   ExportDialogComponent,
   FIELDSNAMELIST_SUFFIX,
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
-import { RateExportService } from "../rates/services/rate-export.service";
+import { RateExportService } from "../../rates/services/rate-export.service";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { ChartComponent } from "ng-apexcharts";

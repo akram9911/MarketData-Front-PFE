@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { CurveSearchCriteria } from "../rates/models/search/curve-criteria.model";
+import { CurveSearchCriteria } from "../../rates/models/search/curve-criteria.model";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
@@ -13,7 +13,7 @@ import {
   InternalEquityType,
 } from "../common/enums.enum";
 import { Equity } from "../configuration/models/equity/equity.model";
-import { RateService } from "../rates/services/rate.service";
+import { RateService } from "../../rates/services/rate.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import { map, startWith, takeUntil } from "rxjs/operators";
@@ -21,7 +21,7 @@ import {
   ExportDialogComponent,
   FIELDSNAMELIST_SUFFIX,
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
-import { RateExportService } from "../rates/services/rate-export.service";
+import { RateExportService } from "../../rates/services/rate-export.service";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { SNAP_TIME_VALUES } from "../helpers/consts";

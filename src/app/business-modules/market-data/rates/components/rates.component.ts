@@ -1,8 +1,8 @@
 import { Component, ViewChild } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
-import { InternalCurveType, InternalCurveTypeMap } from "../common/enums.enum";
-import { Curve } from "../configuration/models/curve/curve.model";
-import { CurveService } from "../configuration/services/curve/curve.service";
+import { InternalCurveType, InternalCurveTypeMap } from "../../components/common/enums.enum";
+import { Curve } from "../../components/configuration/models/curve/curve.model";
+import { CurveService } from "../../components/configuration/services/curve/curve.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { MatTableDataSource } from "@angular/material/table";
 import { MatDialog } from "@angular/material/dialog";
@@ -10,21 +10,21 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { HttpResponse } from "@angular/common/http";
-import { RateService } from "./services/rate.service";
-import { CurveSearchCriteria } from "./models/search/curve-criteria.model";
-import { FixingService } from "../configuration/services/fixing/fixing.service";
-import { Fixing } from "../configuration/models/fixing/fixing.model";
-import { DetailsComponent } from "./dialogs/details/details.component";
+import { RateService } from "../services/rate.service";
+import { CurveSearchCriteria } from "../models/search/curve-criteria.model";
+import { FixingService } from "../../components/configuration/services/fixing/fixing.service";
+import { Fixing } from "../../components/configuration/models/fixing/fixing.model";
+import { DetailsComponent } from "../dialogs/details/details.component";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import {
   ExportDialogComponent,
   FIELDSNAMELIST_SUFFIX,
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
-import { RateExportService } from "./services/rate-export.service";
+import { RateExportService } from "../services/rate-export.service";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { map, startWith } from "rxjs/operators";
-import { SNAP_TIME_VALUES } from "../helpers/consts";
+import { SNAP_TIME_VALUES } from "../../components/helpers/consts";
 import {
   ENDOFDAY_COLUMNS,
   FIXING_ENDOFDAY_COLUMNS,

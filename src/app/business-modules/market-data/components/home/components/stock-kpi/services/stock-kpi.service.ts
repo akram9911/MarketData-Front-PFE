@@ -1,7 +1,7 @@
 import { Observable, of } from "rxjs";
 import { Injectable } from "@angular/core";
-import { RateService } from "src/app/business-modules/market-data/components/rates/services/rate.service";
-import { CurveSearchCriteriaRics } from "src/app/business-modules/market-data/components/rates/models/search/curve-criteria.model";
+import { RateService } from "src/app/business-modules/market-data/rates/services/rate.service";
+import { CurveSearchCriteriaRics } from "src/app/business-modules/market-data/rates/models/search/curve-criteria.model";
 import { map } from "rxjs/operators";
 import * as moment from "moment";
 

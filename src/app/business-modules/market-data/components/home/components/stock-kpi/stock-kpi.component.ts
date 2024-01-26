@@ -6,8 +6,8 @@ import { EquityConfigurationService } from "../../../configuration/services/equi
 import {
   CurveSearchCriteria,
   CurveSearchCriteriaRics,
-} from "../../../rates/models/search/curve-criteria.model";
-import { RateService } from "../../../rates/services/rate.service";
+} from "../../../../rates/models/search/curve-criteria.model";
+import { RateService } from "../../../../rates/services/rate.service";
 
 @Component({
   selector: "stock-kpi",

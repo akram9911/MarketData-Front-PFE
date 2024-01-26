@@ -2,7 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { IntradayService } from "../common/services/intraday.service";
-import { TransactionCurveService } from "../rates/services/transaction-curve.service";
+import { TransactionCurveService } from "../../rates/services/transaction-curve.service";
 
 @Component({
   selector: "app-import-curve",

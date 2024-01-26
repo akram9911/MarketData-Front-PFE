@@ -1,17 +1,17 @@
 import { Component } from "@angular/core";
-import { CurveSearchCriteria } from "../rates/models/search/curve-criteria.model";
+import { CurveSearchCriteria } from "../../rates/models/search/curve-criteria.model";
 import { IntraDay } from "../common/models/intraday.model";
 import { EndOfDay } from "../common/models/endofday.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Equity } from "../configuration/models/equity/equity.model";
-import { RateService } from "../rates/services/rate.service";
+import { RateService } from "../../rates/services/rate.service";
 import { Bond } from "../configuration/models/bond/bond.model";
 import { BondConfigurationService } from "../configuration/services/bond/bond-configuration.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";
 import { map, startWith, takeUntil } from "rxjs/operators";
-import { RateExportService } from "../rates/services/rate-export.service";
+import { RateExportService } from "../../rates/services/rate-export.service";
 import {
   ExportDialogComponent,
   FIELDSNAMELIST_SUFFIX,

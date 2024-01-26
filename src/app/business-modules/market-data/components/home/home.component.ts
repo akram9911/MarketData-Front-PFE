@@ -1,8 +1,8 @@
-import { RateService } from "../rates/services/rate.service";
+import { RateService } from "../../rates/services/rate.service";
 import { Component, OnInit } from "@angular/core";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Title } from "@angular/platform-browser";
-import { CurveSearchCriteria } from "../rates/models/search/curve-criteria.model";
+import { CurveSearchCriteria } from "../../rates/models/search/curve-criteria.model";
 import { InternalCurveType, InternalCurveTypeMap } from "../common/enums.enum";
 import { Curve } from "../configuration/models/curve/curve.model";
 import { CurveService } from "../configuration/services/curve/curve.service";

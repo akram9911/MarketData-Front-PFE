@@ -2,7 +2,7 @@ import * as moment from "moment";
 import {
   CurveSearchCriteria,
   CurveSearchCriteriaRics,
-} from "../rates/models/search/curve-criteria.model";
+} from "../../rates/models/search/curve-criteria.model";
 
 export class MarketDataHelpers {
   static buildSnapTime(
