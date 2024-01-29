@@ -8,7 +8,7 @@ import { FundingCurveComponent } from "./components/funding-curve/funding-curve.
 import { SidebarComponent } from "./sidebar/components/sidebar.component";
 import { AngularMaterialModule } from "src/app/modules/angular-material/angular-material.module";
 import { ReactiveFormsModule, FormsModule } from "@angular/forms";
-import { HomeComponent } from "./components/home/home.component";
+import { HomeComponent } from "./home/components/home.component";
 import { FundingCurveUSDService } from "./components/funding-curve/services/fundingcurve-usd.service";
 import { FundingCurveJPYService } from "./components/funding-curve/services/fundingcurve-jpy.service";
 import { FundingCurveAEDService } from "./components/funding-curve/services/fundingcurve-aed.service";

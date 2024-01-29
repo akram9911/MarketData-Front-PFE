@@ -2,7 +2,7 @@ import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { FundingCurveComponent } from "./components/funding-curve/funding-curve.component";
 import { SidebarComponent } from "./sidebar/components/sidebar.component";
-import { HomeComponent } from "./components/home/home.component";
+import { HomeComponent } from "./home/components/home.component";
 import { FxForwardComponent } from "./components/fx-forward/fx-forward.component";
 import { BamCurveComponent } from "./components/bam-curve/bam-curve.component";
 import { TenorComponent } from "./tenor/components/tenor.component";

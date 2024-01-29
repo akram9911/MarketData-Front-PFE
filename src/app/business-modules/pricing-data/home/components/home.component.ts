@@ -1,22 +1,22 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { FundingCurveMADService } from "../funding-curve/services/fundingcurve-mad.service";
-import { FundingCurveEURService } from "../funding-curve/services/fundingcurve-eur.service";
-import { FundingCurveUSDService } from "../funding-curve/services/fundingcurve-usd.service";
-import { FundingCurveGBPService } from "../funding-curve/services/fundingcurve-gbp.service";
-import { FundingCurveJPYService } from "../funding-curve/services/fundingcurve-jpy.service";
-import { FxforwardService } from "../fx-forward/services/fxforward.service";
+import { FundingCurveMADService } from "../../components/funding-curve/services/fundingcurve-mad.service";
+import { FundingCurveEURService } from "../../components/funding-curve/services/fundingcurve-eur.service";
+import { FundingCurveUSDService } from "../../components/funding-curve/services/fundingcurve-usd.service";
+import { FundingCurveGBPService } from "../../components/funding-curve/services/fundingcurve-gbp.service";
+import { FundingCurveJPYService } from "../../components/funding-curve/services/fundingcurve-jpy.service";
+import { FxforwardService } from "../../components/fx-forward/services/fxforward.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { FxForwardSearchCriteria } from "../fx-forward/models/search/fxforward-search-criteria.model";
-import { FundingCurveSearchCriteria } from "../funding-curve/models/search/fundingcurve-search-criteria.model";
+import { FxForwardSearchCriteria } from "../../components/fx-forward/models/search/fxforward-search-criteria.model";
+import { FundingCurveSearchCriteria } from "../../components/funding-curve/models/search/fundingcurve-search-criteria.model";
 import { PricingDataJobHistoryService } from "../../job-monitor/services/job-history.service";
 import { PricingDataJobHistory } from "../../job-monitor/models/job-history.model";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
-import { Currency, CurrencyMap } from "../common/enums/currency.enum";
+import { Currency, CurrencyMap } from "../../components/common/enums/currency.enum";
 import { ChartComponent } from "ng-apexcharts";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
-import { BAMCurveService } from "../bam-curve/services/bamcurve.service";
-import { CurveService } from "../funding-curve/services/curve.service";
+import { BAMCurveService } from "../../components/bam-curve/services/bamcurve.service";
+import { CurveService } from "../../components/funding-curve/services/curve.service";
 
 @Component({
   selector: "app-home",
