@@ -7,7 +7,7 @@ import { RatesComponent } from "./rates/components/rates.component";
 import { EquityComponent } from "./equity/components/equity.component";
 import { OpcvmComponent } from "./opcvm/components/opcvm.component";
 import { ForexComponent } from "./forex/components/forex.component";
-import { BondComponent } from "./components/bond/bond.component";
+import { BondComponent } from "./bond/components/bond.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { JobsComponent } from "./jobs/components/jobs.component";
 import { FieldMappingComponent } from "./field-mapping/components/field-mapping.component";

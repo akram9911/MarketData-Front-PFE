@@ -14,7 +14,7 @@ import { RatesComponent } from "./rates/components/rates.component";
 import { EquityComponent } from "./equity/components/equity.component";
 import { OpcvmComponent } from "./opcvm/components/opcvm.component";
 import { ForexComponent } from "./forex/components/forex.component";
-import { BondComponent } from "./components/bond/bond.component";
+import { BondComponent } from "./bond/components/bond.component";
 import { DetailsComponent } from "./rates/components/dialogs/details/details.component";
 import { JobsComponent } from "./jobs/components/jobs.component";
 import { FieldMappingComponent } from "./field-mapping/components/field-mapping.component";
@@ -59,7 +59,7 @@ import { AddComponent as ECRAdd } from "./configuration-rics/equity-config-ric/c
 import { EditComponent as ECREdit } from "./configuration-rics/equity-config-ric/components/dialogs/edit/edit.component";
 import { AuditComponent as ECRAudit } from "./configuration-rics/equity-config-ric/components/dialogs/audit/audit.component";
 import { DetailsComponent as ECRDetails } from "./configuration-rics/equity-config-ric/components/dialogs/details/details.component";
-import { DetailsComponent as BondDetails } from "./components/bond/dialogs/details/details.component";
+import { DetailsComponent as BondDetails } from "./bond/components/dialogs/details/details.component";
 import { DetailsComponent as EquityDetails } from "./equity/components/dialogs/details/details.component";
 import { DetailsComponent as ForexDetails } from "./forex/components/dialogs/details/details.component";
 import { NgApexchartsModule } from "ng-apexcharts";
