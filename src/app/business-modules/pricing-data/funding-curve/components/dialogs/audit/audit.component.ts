@@ -5,7 +5,7 @@ import { FundingCurveUSDAuditService } from "../../../services/audit/fundingcurv
 import { FundingCurveGBPAuditService } from "../../../services/audit/fundingcurveaudit-gbp.service";
 import { FundingCurveAEDAuditService } from "../../../services/audit/fundingcurveaudit-aed.service";
 import { FundingCurveJPYAuditService } from "../../../services/audit/fundingcurveaudit-jpy.service";
-import { Currency, CurrencyMap } from "../../../../components/common/enums/currency.enum";
+import { Currency, CurrencyMap } from "../../../../common/enums/currency.enum";
 import { MatTableDataSource } from "@angular/material/table";
 import { MatPaginator } from "@angular/material/paginator";
 import { MatSort } from "@angular/material/sort";

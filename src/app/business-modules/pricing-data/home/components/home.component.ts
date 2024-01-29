@@ -12,7 +12,7 @@ import { FundingCurveSearchCriteria } from "../../funding-curve/models/search/fu
 import { PricingDataJobHistoryService } from "../../job-monitor/services/job-history.service";
 import { PricingDataJobHistory } from "../../job-monitor/models/job-history.model";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
-import { Currency, CurrencyMap } from "../../components/common/enums/currency.enum";
+import { Currency, CurrencyMap } from "../../common/enums/currency.enum";
 import { ChartComponent } from "ng-apexcharts";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { BAMCurveService } from "../../components/bam-curve/services/bamcurve.service";

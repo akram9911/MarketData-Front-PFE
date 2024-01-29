@@ -5,7 +5,7 @@ import { Observable } from "rxjs";
 import { ApiService } from "src/app/core/services/api.service";
 import { EnvService } from "src/app/core/services/settings/env.service";
 import { BondSpreadSetting } from "../models/bond-spread-setting.model";
-import * as Routes from "../../common/routes";
+import * as Routes from "../../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 
 @Injectable({

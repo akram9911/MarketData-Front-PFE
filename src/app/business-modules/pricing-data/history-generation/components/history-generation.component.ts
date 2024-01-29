@@ -2,7 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { BamCurveExtendedService } from "../../components/bam-curve-extended/services/bam-curve-extended.service";
 import { BAMCurveService } from "../../components/bam-curve/services/bamcurve.service";
-import { Currency } from "../../components/common/enums/currency.enum";
+import { Currency } from "../../common/enums/currency.enum";
 import { DiscountedExchangeRateService } from "../../discounted-exchange-rate/services/discounted-exchange-rate.service";
 import { FundingCurveServiceFactory } from "../../funding-curve/services/funding-curve-factory";
 import { ZeroCouponService } from "../../zero-coupon/services/zero-coupon.service";

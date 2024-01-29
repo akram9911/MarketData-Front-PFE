@@ -6,7 +6,7 @@ import { FundingCurveUSDService } from "../../../services/fundingcurve-usd.servi
 import { FundingCurveGBPService } from "../../../services/fundingcurve-gbp.service";
 import { FundingCurveAEDService } from "../../../services/fundingcurve-aed.service";
 import { FundingCurveJPYService } from "../../../services/fundingcurve-jpy.service";
-import { Currency, CurrencyMap } from "../../../../components/common/enums/currency.enum";
+import { Currency, CurrencyMap } from "../../../../common/enums/currency.enum";
 
 @Component({
   selector: "app-edit",

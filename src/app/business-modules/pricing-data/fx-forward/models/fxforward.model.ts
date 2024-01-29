@@ -1,5 +1,5 @@
 import { IModel } from "src/app/core/models/model";
-import { Currency } from "../../components/common/enums/currency.enum";
+import { Currency } from "../../common/enums/currency.enum";
 
 export class FXForward implements IModel {
   ID: number;

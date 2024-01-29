@@ -6,7 +6,7 @@ import { ActivatedRoute } from "@angular/router";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { IssuerSpreadService } from "../services/issuer-spread.service";
-import * as Titles from "../../components/common/strings";
+import * as Titles from "../../common/strings";
 import { PageEvent } from "@angular/material/paginator";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import {

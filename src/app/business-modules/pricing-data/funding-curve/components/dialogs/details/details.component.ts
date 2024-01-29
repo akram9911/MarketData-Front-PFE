@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { FundingCurve } from "../../../models/fundingcurve";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { CurrencyMap } from "../../../../components/common/enums/currency.enum";
+import { CurrencyMap } from "../../../../common/enums/currency.enum";
 
 @Component({
   selector: "app-details",

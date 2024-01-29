@@ -5,7 +5,7 @@ import { ApiAuditService } from 'src/app/core/services/api-audit.service';
 import { environment } from 'src/environments/environment';
 import { ZeroCouponAudit } from '../../models/zero-coupon-audit.model';
 import * as CommonRoutes from 'src/app/core/common/routes';
-import * as Routes from '../../../components/common/routes';
+import * as Routes from '../../../common/routes';
 import { EnvService } from 'src/app/core/services/settings/env.service';
 
 @Injectable({

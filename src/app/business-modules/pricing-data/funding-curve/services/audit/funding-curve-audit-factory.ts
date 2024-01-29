@@ -2,7 +2,7 @@ import { DatePipe } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { EnvService } from "src/app/core/services/settings/env.service";
-import { Currency } from "../../../components/common/enums/currency.enum";
+import { Currency } from "../../../common/enums/currency.enum";
 import { FundingCurveAEDAuditService } from "./fundingcurveaudit-aed.service";
 import { FundingCurveEURAuditService } from "./fundingcurveaudit-eur.service";
 import { FundingCurveGBPAuditService } from "./fundingcurveaudit-gbp.service";

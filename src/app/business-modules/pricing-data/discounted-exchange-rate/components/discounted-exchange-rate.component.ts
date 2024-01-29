@@ -10,7 +10,7 @@ import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { CONSTS } from "src/environments/environment.consts";
-import { Currency, CurrencyMap } from "../../components/common/enums/currency.enum";
+import { Currency, CurrencyMap } from "../../common/enums/currency.enum";
 import { DiscountedExchangeRateService } from "../services/discounted-exchange-rate.service";
 
 @Component({

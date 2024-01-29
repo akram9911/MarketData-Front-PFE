@@ -4,7 +4,7 @@ import { Injectable } from "@angular/core";
 import { ApiService } from "src/app/core/services/api.service";
 import { environment } from "src/environments/environment";
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../components/common/routes";
+import * as Routes from "../../common/routes";
 import { EnvService } from "src/app/core/services/settings/env.service";
 import { Observable } from "rxjs";
 import { Curve } from "../models/fundingcurve";

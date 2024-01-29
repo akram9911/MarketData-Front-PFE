@@ -7,7 +7,7 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { ZeroCouponService } from "../services/zero-coupon.service";
-import * as Titles from "../../components/common/strings";
+import * as Titles from "../../common/strings";
 import { ZeroCouponSearchCriteria } from "../models/search/zero-coupon-search-criteria.model";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { ZeroCoupon } from "../models/zero-coupon.model";

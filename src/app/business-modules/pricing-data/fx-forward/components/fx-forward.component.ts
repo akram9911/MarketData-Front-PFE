@@ -5,7 +5,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
 import { HttpResponse } from "@angular/common/http";
-import { Currency, CurrencyMap } from "../../components/common/enums/currency.enum";
+import { Currency, CurrencyMap } from "../../common/enums/currency.enum";
 import { Title } from "@angular/platform-browser";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
@@ -13,7 +13,7 @@ import { AddComponent } from "./dialogs/add/add.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { FxForwardSearchCriteria } from "../models/search/fxforward-search-criteria.model";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
-import * as Titles from "../../components/common/strings";
+import * as Titles from "../../common/strings";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";

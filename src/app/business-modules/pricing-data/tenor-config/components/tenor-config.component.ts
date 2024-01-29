@@ -10,7 +10,7 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
-import * as Titles from "../../components/common/strings";
+import * as Titles from "../../common/strings";
 import { ActivatedRoute } from "@angular/router";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import {
@@ -22,8 +22,8 @@ import {
 import { TenorConfigAuditService } from "../services/audit/tenorconfig-audit.service";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
-import { CompoundingMap } from "../../components/common/enums/compounding.enum";
-import { CurveTableMap } from "../../components/common/enums/curve-table.enum";
+import { CompoundingMap } from "../../common/enums/compounding.enum";
+import { CurveTableMap } from "../../common/enums/curve-table.enum";
 import { CONSTS } from "src/environments/environment.consts";
 
 @Component({

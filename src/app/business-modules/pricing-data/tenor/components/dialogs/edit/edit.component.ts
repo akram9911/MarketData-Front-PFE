@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { TenorService } from "../../../services/tenor.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { TenorUnit } from "../../../../components/common/enums/tenor-units.enum";
+import { TenorUnit } from "../../../../common/enums/tenor-units.enum";
 import {
   DialogResponse,
   DialogResponseStatus,

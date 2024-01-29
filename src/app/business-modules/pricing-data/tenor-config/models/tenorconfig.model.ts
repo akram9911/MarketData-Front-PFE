@@ -1,6 +1,6 @@
 import { IModel } from "src/app/core/models/model";
-import { Compounding } from "../../components/common/enums/compounding.enum";
-import { CurveTable } from "../../components/common/enums/curve-table.enum";
+import { Compounding } from "../../common/enums/compounding.enum";
+import { CurveTable } from "../../common/enums/curve-table.enum";
 
 export class TenorConfig implements IModel {
   ID: number;

@@ -1,4 +1,4 @@
-import { Currency } from "../../../components/common/enums/currency.enum";
+import { Currency } from "../../../common/enums/currency.enum";
 
 export class FundingCurveSearchCriteria {
   tradeDateStart: Date;

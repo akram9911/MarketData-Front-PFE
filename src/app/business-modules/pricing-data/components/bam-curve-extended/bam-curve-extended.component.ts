@@ -18,7 +18,7 @@ import { ZeroCoupon } from '../../zero-coupon/models/zero-coupon.model';
 import { ZeroCouponAuditService } from '../../zero-coupon/services/audit/zero-coupon-audit.service';
 import { ZeroCouponService } from '../../zero-coupon/services/zero-coupon.service';
 import { BamCurveExtendedService } from './services/bam-curve-extended.service';
-import * as Titles from '../common/strings';
+import * as Titles from '../../common/strings';
 import { BamCurveExtendedSearchCriteria } from './models/search/bam-curve-extended-search-criteria.model';
 import { HttpResponse } from '@angular/common/http';
 import { AddComponent } from './dialogs/add/add.component';

@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { ApiService } from 'src/app/core/services/api.service';
 import { EnvService } from 'src/app/core/services/settings/env.service';
 import { BamCurveExtended } from '../models/bam-curve-extended.model';
-import * as Routes from '../../common/routes';
+import * as Routes from '../../../common/routes';
 import * as CommonRoutes from 'src/app/core/common/routes';
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 

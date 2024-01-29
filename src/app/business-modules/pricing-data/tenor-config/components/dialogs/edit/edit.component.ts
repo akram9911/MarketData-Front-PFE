@@ -1,8 +1,8 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { TenorConfigService } from "../../../services/tenorconfig.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { Compounding } from "../../../../components/common/enums/compounding.enum";
-import { CurveTable } from "../../../../components/common/enums/curve-table.enum";
+import { Compounding } from "../../../../common/enums/compounding.enum";
+import { CurveTable } from "../../../../common/enums/curve-table.enum";
 import {
   DialogResponse,
   DialogResponseStatus,

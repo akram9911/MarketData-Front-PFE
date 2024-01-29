@@ -8,7 +8,7 @@ import {
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { EuroBondZcSettingService } from "../../../services/euro-bond-zc-setting.service";
-import { CurveMaturity } from "../../../../components/common/enums/curve-maturity.enum";
+import { CurveMaturity } from "../../../../common/enums/curve-maturity.enum";
 import { EuroBond } from "../../../models/euro-bond.model";
 import { Console } from "console";
 
