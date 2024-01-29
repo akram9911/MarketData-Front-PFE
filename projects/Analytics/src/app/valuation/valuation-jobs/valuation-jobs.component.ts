@@ -3,7 +3,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
-import { PricingDataManualQuery } from "src/app/business-modules/pricing-data/components/job-monitor/services/models/pricing-data-manual-query.model";
+import { PricingDataManualQuery } from "src/app/business-modules/pricing-data/job-monitor/models/pricing-data-manual-query.model";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { DetailsComponent } from "./dialogs/details/details.component";

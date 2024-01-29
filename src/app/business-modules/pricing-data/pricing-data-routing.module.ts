@@ -8,7 +8,7 @@ import { BamCurveComponent } from "./components/bam-curve/bam-curve.component";
 import { TenorComponent } from "./tenor/components/tenor.component";
 import { TenorConfigComponent } from "./tenor-config/components/tenor-config.component";
 import { HelpComponent } from "./components/help/help.component";
-import { JobMonitorComponent } from "./components/job-monitor/job-monitor.component";
+import { JobMonitorComponent } from "./job-monitor/components/job-monitor.component";
 import { AuthGuard } from "src/app/auth/_helpers/auth.guard";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { LabelConfigComponent } from "src/app/core/ui/components/label-config/label-config.component";

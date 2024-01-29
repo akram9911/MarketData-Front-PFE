@@ -1,17 +1,17 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { JobService } from "./services/job.service";
+import { JobService } from "../services/job.service";
 import { Title } from "@angular/platform-browser";
 import { MatTableDataSource } from "@angular/material/table";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { HistoryComponent } from "./dialogs/history/history.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { PricingDataJob } from "./models/job.model";
+import { PricingDataJob } from "../models/job.model";
 import { RescheduleComponent } from "./dialogs/reschedule/reschedule.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { PricingDataManualQuery } from "./services/models/pricing-data-manual-query.model";
+import { PricingDataManualQuery } from "../models/pricing-data-manual-query.model";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
-import * as Titles from "../common/strings";
+import * as Titles from "../../components/common/strings";
 import { ActivatedRoute } from "@angular/router";
 
 @Component({

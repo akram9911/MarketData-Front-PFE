@@ -61,10 +61,10 @@ import { EditComponent as TenorConfigEditComponent } from "./tenor-config/compon
 import { AuditComponent as TenorConfigAuditComponent } from "./tenor-config/components/dialogs/audit/audit.component";
 import { DeleteComponent as TenorConfigDeleteComponent } from "./tenor-config/components/dialogs/delete/delete.component";
 import { HelpComponent } from "./components/help/help.component";
-import { JobMonitorComponent } from "./components/job-monitor/job-monitor.component";
-import { HistoryComponent } from "./components/job-monitor/dialogs/history/history.component";
-import { RescheduleComponent } from "./components/job-monitor/dialogs/reschedule/reschedule.component";
-import { DetailsComponent as JobDetailsComponent } from "./components/job-monitor/dialogs/details/details.component";
+import { JobMonitorComponent } from "./job-monitor/components/job-monitor.component";
+import { HistoryComponent } from "./job-monitor/components/dialogs/history/history.component";
+import { RescheduleComponent } from "./job-monitor/components/dialogs/reschedule/reschedule.component";
+import { DetailsComponent as JobDetailsComponent } from "./job-monitor/components/dialogs/details/details.component";
 import { MAT_DATE_FORMATS } from "@angular/material/core";
 import { NgApexchartsModule } from "ng-apexcharts";
 import { ZeroCouponComponent } from "./zero-coupon/components/zero-coupon.component";

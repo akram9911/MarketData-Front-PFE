@@ -5,10 +5,10 @@ import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { Observable } from "rxjs";
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../common/routes";
+import * as Routes from "../../components/common/routes";
 import { environment } from "src/environments/environment";
-import { PricingDataManualQuery } from "./models/pricing-data-manual-query.model";
-import { PricingDataReScheduleQuery } from "./models/pricing-data-reschedule-query.model";
+import { PricingDataManualQuery } from "../models/pricing-data-manual-query.model";
+import { PricingDataReScheduleQuery } from "../models/pricing-data-reschedule-query.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
