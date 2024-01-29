@@ -4,7 +4,7 @@ import { FundingCurveComponent } from "./funding-curve/components/funding-curve.
 import { SidebarComponent } from "./sidebar/components/sidebar.component";
 import { HomeComponent } from "./home/components/home.component";
 import { FxForwardComponent } from "./fx-forward/components/fx-forward.component";
-import { BamCurveComponent } from "./components/bam-curve/bam-curve.component";
+import { BamCurveComponent } from "./bam-curve/components/bam-curve.component";
 import { TenorComponent } from "./tenor/components/tenor.component";
 import { TenorConfigComponent } from "./tenor-config/components/tenor-config.component";
 import { HelpComponent } from "./help/components/help.component";

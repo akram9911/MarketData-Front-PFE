@@ -39,12 +39,12 @@ import { AuditComponent as FxForwardAuditComponent } from "./fx-forward/componen
 import { DetailsComponent as FxForwardDetailsComponent } from "./fx-forward/components/dialogs/details/details.component";
 import { CoreModule } from "src/app/core/core.module";
 
-import { BamCurveComponent } from "./components/bam-curve/bam-curve.component";
-import { DetailsComponent as BAMCurveDetailsComponent } from "./components/bam-curve/dialogs/details/details.component";
-import { EditComponent as BAMCurveEditComponent } from "./components/bam-curve/dialogs/edit/edit.component";
-import { AddComponent as BAMCurveAddComponent } from "./components/bam-curve/dialogs/add/add.component";
-import { DeleteComponent as BAMCurveDeleteComponent } from "./components/bam-curve/dialogs/delete/delete.component";
-import { AuditComponent as BAMCurveAuditComponent } from "./components/bam-curve/dialogs/audit/audit.component";
+import { BamCurveComponent } from "./bam-curve/components/bam-curve.component";
+import { DetailsComponent as BAMCurveDetailsComponent } from "./bam-curve/components/dialogs/details/details.component";
+import { EditComponent as BAMCurveEditComponent } from "./bam-curve/components/dialogs/edit/edit.component";
+import { AddComponent as BAMCurveAddComponent } from "./bam-curve/components/dialogs/add/add.component";
+import { DeleteComponent as BAMCurveDeleteComponent } from "./bam-curve/components/dialogs/delete/delete.component";
+import { AuditComponent as BAMCurveAuditComponent } from "./bam-curve/components/dialogs/audit/audit.component";
 
 import { TenorComponent } from "./tenor/components/tenor.component";
 import { AddComponent as TenorAddComponent } from "./tenor/components/dialogs/add/add.component";

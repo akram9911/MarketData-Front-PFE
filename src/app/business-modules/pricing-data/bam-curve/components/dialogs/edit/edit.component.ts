@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { BAMCurveService } from "../../services/bamcurve.service";
+import { BAMCurveService } from "../../../services/bamcurve.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 @Component({

@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { BAMCurve } from "./models/bamcurve.model";
+import { BAMCurve } from "../models/bamcurve.model";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
-import { BAMCurveService } from "./services/bamcurve.service";
+import { BAMCurveService } from "../services/bamcurve.service";
 import { Title } from "@angular/platform-browser";
 import { HttpResponse } from "@angular/common/http";
 import { DetailsComponent } from "./dialogs/details/details.component";
@@ -11,14 +11,14 @@ import { EditComponent } from "./dialogs/edit/edit.component";
 import { AddComponent } from "./dialogs/add/add.component";
 import * as Titles from "../../common/strings";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { BAMCurveSearchCriteria } from "./models/search/bamcurve-search-criteria.model";
+import { BAMCurveSearchCriteria } from "../models/search/bamcurve-search-criteria.model";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { ActivatedRoute } from "@angular/router";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
-import { BAMCurveAuditService } from "./services/audit/bamcurveaudit.service";
+import { BAMCurveAuditService } from "../services/audit/bamcurveaudit.service";
 import {
   NOTIFICATION_ADDED_ELEMENT,
   NOTIFICATION_DELETED_ELEMENT,

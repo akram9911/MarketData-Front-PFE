@@ -15,7 +15,7 @@ import { SHORTDATE } from "src/app/core/common/helpers/helpers";
 import { Currency, CurrencyMap } from "../../common/enums/currency.enum";
 import { ChartComponent } from "ng-apexcharts";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
-import { BAMCurveService } from "../../components/bam-curve/services/bamcurve.service";
+import { BAMCurveService } from "../../bam-curve/services/bamcurve.service";
 import { CurveService } from "../../funding-curve/services/curve.service";
 
 @Component({

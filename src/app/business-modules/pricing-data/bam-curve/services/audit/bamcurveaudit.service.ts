@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { ApiAuditService } from "src/app/core/services/api-audit.service";
 import { BAMCurveAudit } from "../../models/bamcurve-audit.model";
 import { HttpClient } from "@angular/common/http";
-import * as Routes from "../../../../common/routes";
+import * as Routes from "../../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { Observable } from "rxjs";
 import { environment } from "src/environments/environment";
