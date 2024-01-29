@@ -5,8 +5,8 @@ import { ServerValidation } from 'src/app/core/forms/validators/custom-validator
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { ZeroCoupon } from '../../../../zero-coupon/models/zero-coupon.model';
 import { ZeroCouponService } from '../../../../zero-coupon/services/zero-coupon.service';
-import { BamCurveExtended } from '../../models/bam-curve-extended.model';
-import { BamCurveExtendedService } from '../../services/bam-curve-extended.service';
+import { BamCurveExtended } from '../../../models/bam-curve-extended.model';
+import { BamCurveExtendedService } from '../../../services/bam-curve-extended.service';
 
 @Component({
   selector: 'app-edit',

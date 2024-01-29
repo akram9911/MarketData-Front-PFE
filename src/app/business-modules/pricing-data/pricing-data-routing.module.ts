@@ -16,7 +16,7 @@ import { environment } from "src/environments/environment";
 import { CONSTS } from "src/environments/environment.consts";
 import { TenorConfig } from "./tenor-config/models/tenorconfig.model";
 import { ZeroCouponComponent } from "./zero-coupon/components/zero-coupon.component";
-import { BamCurveExtendedComponent } from "./components/bam-curve-extended/bam-curve-extended.component";
+import { BamCurveExtendedComponent } from "./bam-curve-extended/components/bam-curve-extended.component";
 import { BondSpreadSettingComponent } from "./bond-spread-setting/components/bond-spread-setting.component";
 import { DiscountedExchangeRateComponent } from "./discounted-exchange-rate/components/discounted-exchange-rate.component";
 import { HistoryGenerationComponent } from "./history-generation/components/history-generation.component";

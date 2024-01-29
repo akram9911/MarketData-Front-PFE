@@ -17,14 +17,14 @@ import { ZeroCouponSearchCriteria } from '../../zero-coupon/models/search/zero-c
 import { ZeroCoupon } from '../../zero-coupon/models/zero-coupon.model';
 import { ZeroCouponAuditService } from '../../zero-coupon/services/audit/zero-coupon-audit.service';
 import { ZeroCouponService } from '../../zero-coupon/services/zero-coupon.service';
-import { BamCurveExtendedService } from './services/bam-curve-extended.service';
+import { BamCurveExtendedService } from '../services/bam-curve-extended.service';
 import * as Titles from '../../common/strings';
-import { BamCurveExtendedSearchCriteria } from './models/search/bam-curve-extended-search-criteria.model';
+import { BamCurveExtendedSearchCriteria } from '../models/search/bam-curve-extended-search-criteria.model';
 import { HttpResponse } from '@angular/common/http';
 import { AddComponent } from './dialogs/add/add.component';
 import { EditComponent } from './dialogs/edit/edit.component';
 import { DetailsComponent } from './dialogs/details/details.component';
-import { BamCurveExtendedAuditService } from './services/audit/bam-curve-extended-audit.service';
+import { BamCurveExtendedAuditService } from '../services/audit/bam-curve-extended-audit.service';
 import { ExportDialogComponent } from 'src/app/core/ui/components/export-dialog/export-dialog.component';
 import { CONSTS } from 'src/environments/environment.consts';
 

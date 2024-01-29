@@ -5,8 +5,8 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
   DialogResponseStatus,
   DialogResponse,
 } from "src/app/core/ui/models/dialog-response.model";
-import { BamCurveExtended } from "../../models/bam-curve-extended.model";
-import { BamCurveExtendedService } from "../../services/bam-curve-extended.service";
+import { BamCurveExtended } from "../../../models/bam-curve-extended.model";
+import { BamCurveExtendedService } from "../../../services/bam-curve-extended.service";
 
 @Component({
   selector: "app-add",

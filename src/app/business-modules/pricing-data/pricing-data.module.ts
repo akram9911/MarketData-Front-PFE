@@ -71,10 +71,10 @@ import { ZeroCouponComponent } from "./zero-coupon/components/zero-coupon.compon
 import { DetailsComponent } from "./zero-coupon/components/dialogs/details/details.component";
 import { AddComponent } from "./zero-coupon/components/dialogs/add/add.component";
 import { EditComponent } from "./zero-coupon/components/dialogs/edit/edit.component";
-import { BamCurveExtendedComponent } from "./components/bam-curve-extended/bam-curve-extended.component";
-import { DetailsComponent as BCEDetailsComponent } from "./components/bam-curve-extended/dialogs/details/details.component";
-import { AddComponent as BCEAddComponent } from "./components/bam-curve-extended/dialogs/add/add.component";
-import { EditComponent as BCEEditComponent } from "./components/bam-curve-extended/dialogs/edit/edit.component";
+import { BamCurveExtendedComponent } from "./bam-curve-extended/components/bam-curve-extended.component";
+import { DetailsComponent as BCEDetailsComponent } from "./bam-curve-extended/components/dialogs/details/details.component";
+import { AddComponent as BCEAddComponent } from "./bam-curve-extended/components/dialogs/add/add.component";
+import { EditComponent as BCEEditComponent } from "./bam-curve-extended/components/dialogs/edit/edit.component";
 import { IssuerSpreadComponent } from './issuer-spread/components/issuer-spread.component';
 import { UpdateComponent } from './issuer-spread/components/dialogs/update/update.component';
 import { BondSpreadSettingComponent } from './bond-spread-setting/components/bond-spread-setting.component';
