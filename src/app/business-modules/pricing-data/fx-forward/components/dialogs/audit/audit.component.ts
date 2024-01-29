@@ -1,8 +1,8 @@
 import { Component, OnInit, Inject, ViewChild } from "@angular/core";
-import { FxForwardAuditService } from "../../services/audit/fxforwardaudit.service";
+import { FxForwardAuditService } from "../../../services/audit/fxforwardaudit.service";
 import { MatTableDataSource } from "@angular/material/table";
-import { FXForwardAudit } from "../../models/fxforward-audit.model";
-import { CurrencyMap } from "../../../common/enums/currency.enum";
+import { FXForwardAudit } from "../../../models/fxforward-audit.model";
+import { CurrencyMap } from "../../../../components/common/enums/currency.enum";
 import { MatPaginator } from "@angular/material/paginator";
 import { MatSort } from "@angular/material/sort";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";

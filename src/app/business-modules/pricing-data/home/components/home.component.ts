@@ -4,10 +4,10 @@ import { FundingCurveEURService } from "../../components/funding-curve/services/
 import { FundingCurveUSDService } from "../../components/funding-curve/services/fundingcurve-usd.service";
 import { FundingCurveGBPService } from "../../components/funding-curve/services/fundingcurve-gbp.service";
 import { FundingCurveJPYService } from "../../components/funding-curve/services/fundingcurve-jpy.service";
-import { FxforwardService } from "../../components/fx-forward/services/fxforward.service";
+import { FxforwardService } from "../../fx-forward/services/fxforward.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { FxForwardSearchCriteria } from "../../components/fx-forward/models/search/fxforward-search-criteria.model";
+import { FxForwardSearchCriteria } from "../../fx-forward/models/search/fxforward-search-criteria.model";
 import { FundingCurveSearchCriteria } from "../../components/funding-curve/models/search/fundingcurve-search-criteria.model";
 import { PricingDataJobHistoryService } from "../../job-monitor/services/job-history.service";
 import { PricingDataJobHistory } from "../../job-monitor/models/job-history.model";

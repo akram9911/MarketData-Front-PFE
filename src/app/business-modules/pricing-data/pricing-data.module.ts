@@ -31,12 +31,12 @@ import { FundingCurveAEDAuditService } from "./components/funding-curve/services
 import { FundingCurveGBPAuditService } from "./components/funding-curve/services/audit/fundingcurveaudit-gbp.service";
 import { FundingCurveMADAuditService } from "./components/funding-curve/services/audit/fundingcurveaudit-mad.service";
 import { FundingCurveEURAuditService } from "./components/funding-curve/services/audit/fundingcurveaudit-eur.service";
-import { FxForwardComponent } from "./components/fx-forward/fx-forward.component";
-import { AddComponent as FxForwardAddComponent } from "./components/fx-forward/dialogs/add/add.component";
-import { EditComponent as FxForwardEditComponent } from "./components/fx-forward/dialogs/edit/edit.component";
-import { DeleteComponent as FxForwardDeleteComponent } from "./components/fx-forward/dialogs/delete/delete.component";
-import { AuditComponent as FxForwardAuditComponent } from "./components/fx-forward/dialogs/audit/audit.component";
-import { DetailsComponent as FxForwardDetailsComponent } from "./components/fx-forward/dialogs/details/details.component";
+import { FxForwardComponent } from "./fx-forward/components/fx-forward.component";
+import { AddComponent as FxForwardAddComponent } from "./fx-forward/components/dialogs/add/add.component";
+import { EditComponent as FxForwardEditComponent } from "./fx-forward/components/dialogs/edit/edit.component";
+import { DeleteComponent as FxForwardDeleteComponent } from "./fx-forward/components/dialogs/delete/delete.component";
+import { AuditComponent as FxForwardAuditComponent } from "./fx-forward/components/dialogs/audit/audit.component";
+import { DetailsComponent as FxForwardDetailsComponent } from "./fx-forward/components/dialogs/details/details.component";
 import { CoreModule } from "src/app/core/core.module";
 
 import { BamCurveComponent } from "./components/bam-curve/bam-curve.component";

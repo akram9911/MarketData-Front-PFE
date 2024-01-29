@@ -4,7 +4,7 @@ import { FXForwardAudit } from "../../models/fxforward-audit.model";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../../common/routes";
+import * as Routes from "../../../components/common/routes";
 import { environment } from "src/environments/environment";
 import { EnvService } from "src/app/core/services/settings/env.service";
 

@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { FxforwardService } from "../../services/fxforward.service";
+import { FxforwardService } from "../../../services/fxforward.service";
 
 @Component({
   selector: "app-delete",

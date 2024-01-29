@@ -1,8 +1,13 @@
-import { IModel } from "src/app/core/models/model";
-import { Currency } from "../../common/enums/currency.enum";
+import { IModelAudit } from "src/app/core/models/model-audit";
+import { AuditOperations } from "src/app/core/models/enums/audit-operations.enum";
+import { Currency } from "../../components/common/enums/currency.enum";
 
-export class FXForward implements IModel {
+export class FXForwardAudit implements IModelAudit {
+  FXForwardAuditID: number;
+  AuditOperation: AuditOperations;
+  UserName: string;
   ID: number;
+  CreatedDate: Date;
   RowVersion: number;
   CreatedOn: Date;
   TradeDate: Date;

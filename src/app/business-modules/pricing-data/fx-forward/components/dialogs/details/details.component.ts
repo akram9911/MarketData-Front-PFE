@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { FXForward } from "../../models/fxforward.model";
+import { FXForward } from "../../../models/fxforward.model";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { CurrencyMap } from "../../../common/enums/currency.enum";
+import { CurrencyMap } from "../../../../components/common/enums/currency.enum";
 
 @Component({
   selector: "app-details",
