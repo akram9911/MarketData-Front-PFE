@@ -5,7 +5,7 @@ import {
   CUSTOM_ELEMENTS_SCHEMA,
 } from "@angular/core";
 import { FundingCurveComponent } from "./components/funding-curve/funding-curve.component";
-import { SidebarComponent } from "./components/sidebar/sidebar.component";
+import { SidebarComponent } from "./sidebar/components/sidebar.component";
 import { AngularMaterialModule } from "src/app/modules/angular-material/angular-material.module";
 import { ReactiveFormsModule, FormsModule } from "@angular/forms";
 import { HomeComponent } from "./components/home/home.component";
