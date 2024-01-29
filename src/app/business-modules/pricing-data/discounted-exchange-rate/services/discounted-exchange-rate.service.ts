@@ -1,13 +1,13 @@
 import { Injectable } from "@angular/core";
 import { ApiService } from "src/app/core/services/api.service";
 import { DiscountedExchangeRate } from "../models/discounted-exchange-rate.model";
-import * as Routes from "../../common/routes";
+import * as Routes from "../../components/common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { Observable } from "rxjs";
 import { EnvService } from "src/app/core/services/settings/env.service";
 import { HttpClient, HttpParams, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
-import { Currency } from "../../common/enums/currency.enum";
+import { Currency } from "../../components/common/enums/currency.enum";
 
 @Injectable({
   providedIn: "root",
