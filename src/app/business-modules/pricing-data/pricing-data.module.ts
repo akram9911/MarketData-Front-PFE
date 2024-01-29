@@ -67,10 +67,10 @@ import { RescheduleComponent } from "./components/job-monitor/dialogs/reschedule
 import { DetailsComponent as JobDetailsComponent } from "./components/job-monitor/dialogs/details/details.component";
 import { MAT_DATE_FORMATS } from "@angular/material/core";
 import { NgApexchartsModule } from "ng-apexcharts";
-import { ZeroCouponComponent } from "./components/zero-coupon/zero-coupon.component";
-import { DetailsComponent } from "./components/zero-coupon/dialogs/details/details.component";
-import { AddComponent } from "./components/zero-coupon/dialogs/add/add.component";
-import { EditComponent } from "./components/zero-coupon/dialogs/edit/edit.component";
+import { ZeroCouponComponent } from "./zero-coupon/components/zero-coupon.component";
+import { DetailsComponent } from "./zero-coupon/components/dialogs/details/details.component";
+import { AddComponent } from "./zero-coupon/components/dialogs/add/add.component";
+import { EditComponent } from "./zero-coupon/components/dialogs/edit/edit.component";
 import { BamCurveExtendedComponent } from "./components/bam-curve-extended/bam-curve-extended.component";
 import { DetailsComponent as BCEDetailsComponent } from "./components/bam-curve-extended/dialogs/details/details.component";
 import { AddComponent as BCEAddComponent } from "./components/bam-curve-extended/dialogs/add/add.component";

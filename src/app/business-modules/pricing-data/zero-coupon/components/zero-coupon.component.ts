@@ -6,11 +6,11 @@ import { ActivatedRoute } from "@angular/router";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
-import { ZeroCouponService } from "./services/zero-coupon.service";
-import * as Titles from "../common/strings";
-import { ZeroCouponSearchCriteria } from "./models/search/zero-coupon-search-criteria.model";
+import { ZeroCouponService } from "../services/zero-coupon.service";
+import * as Titles from "../../components/common/strings";
+import { ZeroCouponSearchCriteria } from "../models/search/zero-coupon-search-criteria.model";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
-import { ZeroCoupon } from "./models/zero-coupon.model";
+import { ZeroCoupon } from "../models/zero-coupon.model";
 import { SHORTDATE } from "src/app/core/common";
 import { PageEvent } from "@angular/material/paginator";
 import { HttpResponse } from "@angular/common/http";
@@ -25,7 +25,7 @@ import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.c
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
-import { ZeroCouponAuditService } from "./services/audit/zero-coupon-audit.service";
+import { ZeroCouponAuditService } from "../services/audit/zero-coupon-audit.service";
 
 @Component({
   selector: "app-zero-coupon",

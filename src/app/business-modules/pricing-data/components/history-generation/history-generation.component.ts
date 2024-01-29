@@ -5,7 +5,7 @@ import { BAMCurveService } from "../bam-curve/services/bamcurve.service";
 import { Currency } from "../common/enums/currency.enum";
 import { DiscountedExchangeRateService } from "../discounted-exchange-rate/services/discounted-exchange-rate.service";
 import { FundingCurveServiceFactory } from "../funding-curve/services/funding-curve-factory";
-import { ZeroCouponService } from "../zero-coupon/services/zero-coupon.service";
+import { ZeroCouponService } from "../../zero-coupon/services/zero-coupon.service";
 
 @Component({
   selector: "app-history-generation",

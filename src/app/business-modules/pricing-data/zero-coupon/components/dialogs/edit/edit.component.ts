@@ -3,8 +3,8 @@ import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ServerValidation } from 'src/app/core/forms/validators/custom-validators';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { ZeroCoupon } from '../../models/zero-coupon.model';
-import { ZeroCouponService } from '../../services/zero-coupon.service';
+import { ZeroCoupon } from '../../../models/zero-coupon.model';
+import { ZeroCouponService } from '../../../services/zero-coupon.service';
 
 @Component({
   selector: 'app-edit',

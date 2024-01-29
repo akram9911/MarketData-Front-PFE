@@ -13,10 +13,10 @@ import { PswCRUDComponent } from 'src/app/core/ui/components/psw-crud/psw-crud.c
 import { NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
 import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { ApexChartOptions } from 'src/app/modules/apex/models/apex-chart-options.model';
-import { ZeroCouponSearchCriteria } from '../zero-coupon/models/search/zero-coupon-search-criteria.model';
-import { ZeroCoupon } from '../zero-coupon/models/zero-coupon.model';
-import { ZeroCouponAuditService } from '../zero-coupon/services/audit/zero-coupon-audit.service';
-import { ZeroCouponService } from '../zero-coupon/services/zero-coupon.service';
+import { ZeroCouponSearchCriteria } from '../../zero-coupon/models/search/zero-coupon-search-criteria.model';
+import { ZeroCoupon } from '../../zero-coupon/models/zero-coupon.model';
+import { ZeroCouponAuditService } from '../../zero-coupon/services/audit/zero-coupon-audit.service';
+import { ZeroCouponService } from '../../zero-coupon/services/zero-coupon.service';
 import { BamCurveExtendedService } from './services/bam-curve-extended.service';
 import * as Titles from '../common/strings';
 import { BamCurveExtendedSearchCriteria } from './models/search/bam-curve-extended-search-criteria.model';

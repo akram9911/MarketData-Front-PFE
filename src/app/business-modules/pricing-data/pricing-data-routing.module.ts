@@ -15,7 +15,7 @@ import { LabelConfigComponent } from "src/app/core/ui/components/label-config/la
 import { environment } from "src/environments/environment";
 import { CONSTS } from "src/environments/environment.consts";
 import { TenorConfig } from "./components/tenor-config/models/tenorconfig.model";
-import { ZeroCouponComponent } from "./components/zero-coupon/zero-coupon.component";
+import { ZeroCouponComponent } from "./zero-coupon/components/zero-coupon.component";
 import { BamCurveExtendedComponent } from "./components/bam-curve-extended/bam-curve-extended.component";
 import { BondSpreadSettingComponent } from "./components/bond-spread-setting/bond-spread-setting.component";
 import { DiscountedExchangeRateComponent } from "./components/discounted-exchange-rate/discounted-exchange-rate.component";
