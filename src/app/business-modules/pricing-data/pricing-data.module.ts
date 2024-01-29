@@ -77,8 +77,8 @@ import { AddComponent as BCEAddComponent } from "./components/bam-curve-extended
 import { EditComponent as BCEEditComponent } from "./components/bam-curve-extended/dialogs/edit/edit.component";
 import { IssuerSpreadComponent } from './issuer-spread/components/issuer-spread.component';
 import { UpdateComponent } from './issuer-spread/components/dialogs/update/update.component';
-import { BondSpreadSettingComponent } from './components/bond-spread-setting/bond-spread-setting.component';
-import { UpdateComponent as BondSpreadSettingUpdateDialog } from './components/bond-spread-setting/dialogs/update/update.component';
+import { BondSpreadSettingComponent } from './bond-spread-setting/components/bond-spread-setting.component';
+import { UpdateComponent as BondSpreadSettingUpdateDialog } from './bond-spread-setting/components/dialogs/update/update.component';
 import { DiscountedExchangeRateComponent } from './discounted-exchange-rate/components/discounted-exchange-rate.component';
 import { HistoryGenerationComponent } from './history-generation/components/history-generation.component';
 import { EuroBondZcSettingComponent } from './euro-bond-zc-setting/components/euro-bond-zc-setting.component';

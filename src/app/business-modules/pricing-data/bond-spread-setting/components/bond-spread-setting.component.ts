@@ -12,7 +12,7 @@ import {
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
 import { UpdateComponent } from "./dialogs/update/update.component";
-import { BondSpreadSettingService } from "./service/bond-spread-setting.service";
+import { BondSpreadSettingService } from "../services/bond-spread-setting.service";
 
 @Component({
   selector: "app-bond-spread-setting",

@@ -10,7 +10,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { BondService } from "src/app/business-modules/referential-data/bonds/services/bond.service";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { IssuerService } from "../../../../issuer-spread/services/issuer.service";
-import { BondSpreadSettingService } from "../../service/bond-spread-setting.service";
+import { BondSpreadSettingService } from "../../../services/bond-spread-setting.service";
 
 @Component({
   selector: "app-update",
