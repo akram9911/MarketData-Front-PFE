@@ -3,7 +3,7 @@ import { AuthenticationService } from "src/app/auth/services/authentication.serv
 import { ClaimVerifier } from "src/app/auth/_helpers/claim-verifier.service";
 import { MenuNode } from "src/app/core/ui/models/tree.model";
 import { CONSTS } from "src/environments/environment.consts";
-import { BasicTypes } from "../../components/basic/services/basic-factory.service";
+import { BasicTypes } from "../../basic/services/basic-factory.service";
 import {
   InternalCurveType,
   InternalEquityType,

@@ -6,7 +6,7 @@ import {
   CurrencyService,
   IssuerService,
   TenorDescriptionService,
-} from "../../../../../components/basic/services/basic.service";
+} from "../../../../../basic/services/basic.service";
 import {
   Country,
   Currency,

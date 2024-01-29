@@ -13,8 +13,8 @@ import {
   BasicFactoryService,
   BasicTypes,
   BasicTypesMap,
-} from "./services/basic-factory.service";
-import { BasicService } from "./services/basic.service";
+} from "../services/basic-factory.service";
+import { BasicService } from "../services/basic.service";
 
 @Component({
   selector: "app-basic",

@@ -4,7 +4,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import {
   CurrencyService,
   TenorDescriptionService,
-} from "../../../../../components/basic/services/basic.service";
+} from "../../../../../basic/services/basic.service";
 import {
   Currency,
   TenorDescription,

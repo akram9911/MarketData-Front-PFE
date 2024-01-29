@@ -20,7 +20,7 @@ import {
   CurrencyService,
   IndexDescriptionService,
   TenorDescriptionService,
-} from "../../../components/basic/services/basic.service";
+} from "../../../basic/services/basic.service";
 import {
   Currency,
   IndexDescription,

@@ -19,7 +19,7 @@ import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.mod
 import {
   CurrencyService,
   TenorDescriptionService,
-} from "../../../components/basic/services/basic.service";
+} from "../../../basic/services/basic.service";
 import { Currency, TenorDescription } from "../../../common/basic.model";
 import { CurveConfigRic } from "../../curve-config-ric/models/curve-config-ric.model";
 import { AddComponent } from "./dialogs/add/add.component";

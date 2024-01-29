@@ -4,8 +4,8 @@ import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { ApiService, CACHED_ROUTE } from "src/app/core/services/api.service";
 import { environment } from "src/environments/environment";
-import { BasicModel } from "../../../common/basic.model";
-import * as Routes from "../../../common/routes";
+import { BasicModel } from "../../common/basic.model";
+import * as Routes from "../../common/routes";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
