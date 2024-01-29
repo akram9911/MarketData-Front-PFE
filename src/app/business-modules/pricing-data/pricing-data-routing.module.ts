@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
-import { FundingCurveComponent } from "./components/funding-curve/funding-curve.component";
+import { FundingCurveComponent } from "./funding-curve/components/funding-curve.component";
 import { SidebarComponent } from "./sidebar/components/sidebar.component";
 import { HomeComponent } from "./home/components/home.component";
 import { FxForwardComponent } from "./fx-forward/components/fx-forward.component";

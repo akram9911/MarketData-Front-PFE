@@ -4,33 +4,33 @@ import {
   ModuleWithProviders,
   CUSTOM_ELEMENTS_SCHEMA,
 } from "@angular/core";
-import { FundingCurveComponent } from "./components/funding-curve/funding-curve.component";
+import { FundingCurveComponent } from "./funding-curve/components/funding-curve.component";
 import { SidebarComponent } from "./sidebar/components/sidebar.component";
 import { AngularMaterialModule } from "src/app/modules/angular-material/angular-material.module";
 import { ReactiveFormsModule, FormsModule } from "@angular/forms";
 import { HomeComponent } from "./home/components/home.component";
-import { FundingCurveUSDService } from "./components/funding-curve/services/fundingcurve-usd.service";
-import { FundingCurveJPYService } from "./components/funding-curve/services/fundingcurve-jpy.service";
-import { FundingCurveAEDService } from "./components/funding-curve/services/fundingcurve-aed.service";
-import { FundingCurveGBPService } from "./components/funding-curve/services/fundingcurve-gbp.service";
-import { FundingCurveMADService } from "./components/funding-curve/services/fundingcurve-mad.service";
-import { FundingCurveEURService } from "./components/funding-curve/services/fundingcurve-eur.service";
+import { FundingCurveUSDService } from "./funding-curve/services/fundingcurve-usd.service";
+import { FundingCurveJPYService } from "./funding-curve/services/fundingcurve-jpy.service";
+import { FundingCurveAEDService } from "./funding-curve/services/fundingcurve-aed.service";
+import { FundingCurveGBPService } from "./funding-curve/services/fundingcurve-gbp.service";
+import { FundingCurveMADService } from "./funding-curve/services/fundingcurve-mad.service";
+import { FundingCurveEURService } from "./funding-curve/services/fundingcurve-eur.service";
 import { HttpClientModule } from "@angular/common/http";
 import { CommonModule, DatePipe } from "@angular/common";
 import { CUSTOM_DATE_FORMATS } from "src/app/core/common/consts";
 
-import { DetailsComponent as FundingCurveDetailsComponet } from "./components/funding-curve/dialogs/details/details.component";
-import { AuditComponent as FundingCurveAuditComponent } from "./components/funding-curve/dialogs/audit/audit.component";
-import { EditComponent as FundingCurveEditComponent } from "./components/funding-curve/dialogs/edit/edit.component";
-import { DeleteComponent as FundingCurveDeleteComponent } from "./components/funding-curve/dialogs/delete/delete.component";
-import { AddComponent as FundingCurveAddComponent } from "./components/funding-curve/dialogs/add/add.component";
+import { DetailsComponent as FundingCurveDetailsComponet } from "./funding-curve/components/dialogs/details/details.component";
+import { AuditComponent as FundingCurveAuditComponent } from "./funding-curve/components/dialogs/audit/audit.component";
+import { EditComponent as FundingCurveEditComponent } from "./funding-curve/components/dialogs/edit/edit.component";
+import { DeleteComponent as FundingCurveDeleteComponent } from "./funding-curve/components/dialogs/delete/delete.component";
+import { AddComponent as FundingCurveAddComponent } from "./funding-curve/components/dialogs/add/add.component";
 
-import { FundingCurveUSDAuditService } from "./components/funding-curve/services/audit/fundingcurveaudit-usd.service";
-import { FundingCurveJPYAuditService } from "./components/funding-curve/services/audit/fundingcurveaudit-jpy.service";
-import { FundingCurveAEDAuditService } from "./components/funding-curve/services/audit/fundingcurveaudit-aed.service";
-import { FundingCurveGBPAuditService } from "./components/funding-curve/services/audit/fundingcurveaudit-gbp.service";
-import { FundingCurveMADAuditService } from "./components/funding-curve/services/audit/fundingcurveaudit-mad.service";
-import { FundingCurveEURAuditService } from "./components/funding-curve/services/audit/fundingcurveaudit-eur.service";
+import { FundingCurveUSDAuditService } from "./funding-curve/services/audit/fundingcurveaudit-usd.service";
+import { FundingCurveJPYAuditService } from "./funding-curve/services/audit/fundingcurveaudit-jpy.service";
+import { FundingCurveAEDAuditService } from "./funding-curve/services/audit/fundingcurveaudit-aed.service";
+import { FundingCurveGBPAuditService } from "./funding-curve/services/audit/fundingcurveaudit-gbp.service";
+import { FundingCurveMADAuditService } from "./funding-curve/services/audit/fundingcurveaudit-mad.service";
+import { FundingCurveEURAuditService } from "./funding-curve/services/audit/fundingcurveaudit-eur.service";
 import { FxForwardComponent } from "./fx-forward/components/fx-forward.component";
 import { AddComponent as FxForwardAddComponent } from "./fx-forward/components/dialogs/add/add.component";
 import { EditComponent as FxForwardEditComponent } from "./fx-forward/components/dialogs/edit/edit.component";

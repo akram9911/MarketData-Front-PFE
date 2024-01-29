@@ -4,7 +4,7 @@ import { BamCurveExtendedService } from "../../components/bam-curve-extended/ser
 import { BAMCurveService } from "../../components/bam-curve/services/bamcurve.service";
 import { Currency } from "../../components/common/enums/currency.enum";
 import { DiscountedExchangeRateService } from "../../components/discounted-exchange-rate/services/discounted-exchange-rate.service";
-import { FundingCurveServiceFactory } from "../../components/funding-curve/services/funding-curve-factory";
+import { FundingCurveServiceFactory } from "../../funding-curve/services/funding-curve-factory";
 import { ZeroCouponService } from "../../zero-coupon/services/zero-coupon.service";
 
 @Component({
