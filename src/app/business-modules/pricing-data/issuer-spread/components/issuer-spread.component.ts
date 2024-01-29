@@ -5,15 +5,15 @@ import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
-import { IssuerSpreadService } from "./services/issuer-spread.service";
-import * as Titles from "../common/strings";
+import { IssuerSpreadService } from "../services/issuer-spread.service";
+import * as Titles from "../../components/common/strings";
 import { PageEvent } from "@angular/material/paginator";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
-import { IssuerSpread } from "./models/issuer-spread.model";
+import { IssuerSpread } from "../models/issuer-spread.model";
 import { UpdateComponent } from "./dialogs/update/update.component";
 
 @Component({

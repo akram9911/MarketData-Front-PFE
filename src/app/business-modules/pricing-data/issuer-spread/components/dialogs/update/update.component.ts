@@ -1,8 +1,8 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { IssuerSpreadService } from "../../services/issuer-spread.service";
-import { IssuerService } from "../../services/issuer.service";
+import { IssuerSpreadService } from "../../../services/issuer-spread.service";
+import { IssuerService } from "../../../services/issuer.service";
 
 @Component({
   selector: "app-update",

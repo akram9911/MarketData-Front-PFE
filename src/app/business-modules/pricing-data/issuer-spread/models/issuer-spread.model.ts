@@ -1,5 +1,5 @@
-import { Currency } from "../../common/enums/currency.enum";
-import { Tenor } from "../../../tenor/models/tenor.model";
+import { Currency } from "../../components/common/enums/currency.enum";
+import { Tenor } from "../../tenor/models/tenor.model";
 import { Issuer } from "./issuer.model";
 
 export class IssuerSpread {

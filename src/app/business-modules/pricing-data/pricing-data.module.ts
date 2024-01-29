@@ -75,8 +75,8 @@ import { BamCurveExtendedComponent } from "./components/bam-curve-extended/bam-c
 import { DetailsComponent as BCEDetailsComponent } from "./components/bam-curve-extended/dialogs/details/details.component";
 import { AddComponent as BCEAddComponent } from "./components/bam-curve-extended/dialogs/add/add.component";
 import { EditComponent as BCEEditComponent } from "./components/bam-curve-extended/dialogs/edit/edit.component";
-import { IssuerSpreadComponent } from './components/issuer-spread/issuer-spread.component';
-import { UpdateComponent } from './components/issuer-spread/dialogs/update/update.component';
+import { IssuerSpreadComponent } from './issuer-spread/components/issuer-spread.component';
+import { UpdateComponent } from './issuer-spread/components/dialogs/update/update.component';
 import { BondSpreadSettingComponent } from './components/bond-spread-setting/bond-spread-setting.component';
 import { UpdateComponent as BondSpreadSettingUpdateDialog } from './components/bond-spread-setting/dialogs/update/update.component';
 import { DiscountedExchangeRateComponent } from './components/discounted-exchange-rate/discounted-exchange-rate.component';
