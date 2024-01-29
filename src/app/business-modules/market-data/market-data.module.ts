@@ -63,7 +63,7 @@ import { DetailsComponent as BondDetails } from "./components/bond/dialogs/detai
 import { DetailsComponent as EquityDetails } from "./equity/components/dialogs/details/details.component";
 import { DetailsComponent as ForexDetails } from "./forex/components/dialogs/details/details.component";
 import { NgApexchartsModule } from "ng-apexcharts";
-import { IndexChartComponent } from "./components/charts/index-chart/index-chart.component";
+import { IndexChartComponent } from "./charts/components/index-chart/index-chart.component";
 import { ImportCurveComponent } from './import-curve/components/import-curve.component';
 
 @NgModule({
