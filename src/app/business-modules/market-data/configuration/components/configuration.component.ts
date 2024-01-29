@@ -1,9 +1,9 @@
 import { Component } from "@angular/core";
-import { Curve } from "./models/curve/curve.model";
-import { CurveService } from "./services/curve/curve.service";
+import { Curve } from "../models/curve/curve.model";
+import { CurveService } from "../services/curve/curve.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { FixingService } from "./services/fixing/fixing.service";
+import { FixingService } from "../services/fixing/fixing.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { ActivatedRoute } from "@angular/router";
 import { MatDialog } from "@angular/material/dialog";

@@ -9,7 +9,7 @@ import { HttpClientModule } from "@angular/common/http";
 import { CoreModule } from "src/app/core/core.module";
 import { HomeComponent } from "./home/components/home.component";
 import { SidebarComponent } from "./sidebar/components/sidebar.component";
-import { ConfigurationComponent } from "./components/configuration/configuration.component";
+import { ConfigurationComponent } from "./configuration/components/configuration.component";
 import { RatesComponent } from "./rates/components/rates.component";
 import { EquityComponent } from "./equity/components/equity.component";
 import { OpcvmComponent } from "./opcvm/components/opcvm.component";

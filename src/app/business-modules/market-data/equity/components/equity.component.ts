@@ -6,13 +6,13 @@ import { PageEvent } from "@angular/material/paginator";
 import { IntraDay } from "../../components/common/models/intraday.model";
 import { EndOfDay } from "../../components/common/models/endofday.model";
 import { ActivatedRoute } from "@angular/router";
-import { EquityConfigurationService } from "../../components/configuration/services/equity/equity-configuration.service";
+import { EquityConfigurationService } from "../../configuration/services/equity/equity-configuration.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import {
   InternalEquityTypeMap,
   InternalEquityType,
 } from "../../components/common/enums.enum";
-import { Equity } from "../../components/configuration/models/equity/equity.model";
+import { Equity } from "../../configuration/models/equity/equity.model";
 import { RateService } from "../../rates/services/rate.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { Title } from "@angular/platform-browser";

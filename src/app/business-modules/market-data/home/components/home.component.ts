@@ -4,9 +4,9 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { Title } from "@angular/platform-browser";
 import { CurveSearchCriteria } from "../../rates/models/search/curve-criteria.model";
 import { InternalCurveType, InternalCurveTypeMap } from "../../components/common/enums.enum";
-import { Curve } from "../../components/configuration/models/curve/curve.model";
-import { CurveService } from "../../components/configuration/services/curve/curve.service";
-import { FixingService } from "../../components/configuration/services/fixing/fixing.service";
+import { Curve } from "../../configuration/models/curve/curve.model";
+import { CurveService } from "../../configuration/services/curve/curve.service";
+import { FixingService } from "../../configuration/services/fixing/fixing.service";
 import { HttpResponse } from "@angular/common/http";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 @Component({

@@ -1,5 +1,5 @@
 import { IModel } from "src/app/core/models/model";
-import { Currency, TenorDescription } from "../../../common/basic.model";
+import { Currency, TenorDescription } from "../../../components/common/basic.model";
 
 export class Forex implements IModel {
   ID: number;

@@ -2,7 +2,7 @@ import { StockKpiService } from "../services/stock-kpi.service";
 import { Component, Input, OnInit } from "@angular/core";
 import { forkJoin, Observable, of } from "rxjs";
 import { EndOfDay } from "../../../components/common/models/endofday.model";
-import { EquityConfigurationService } from "../../../components/configuration/services/equity/equity-configuration.service";
+import { EquityConfigurationService } from "../../../configuration/services/equity/equity-configuration.service";
 import {
   CurveSearchCriteria,
   CurveSearchCriteriaRics,

@@ -4,12 +4,12 @@ import {
   Issuer,
   Country,
   Currency,
-} from "../../../common/basic.model";
+} from "../../../components/common/basic.model";
 import {
   InternalCurveType,
   CurveType,
   InternalCurveTypeMap,
-} from "../../../common/enums.enum";
+} from "../../../components/common/enums.enum";
 
 export class Curve implements IModel {
   ID: number;

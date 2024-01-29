@@ -5,15 +5,14 @@ import { HttpClient, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { environment } from "src/environments/environment";
 import { Observable } from "rxjs";
-import * as Routes from "../../../../helpers/routes";
+import * as Routes from "../../../helpers/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
-import { Bond } from "../../models/bond/bond.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({
   providedIn: "root",
 })
-export class BondConfigurationService extends ApiService<Bond> {
+export class EquityConfigurationService extends ApiService<Equity> {
   constructor(
     private env: EnvService,
     protected http: HttpClient,
@@ -26,17 +25,17 @@ export class BondConfigurationService extends ApiService<Bond> {
   public GetPagedList(
     pageNo: number,
     pageSize: number
-  ): Observable<HttpResponse<Bond[]>> {
+  ): Observable<HttpResponse<Equity[]>> {
     return super.getPagedList(
-      Routes.api_bond_prefix + "?pageNo=" + pageNo + "&pageSize=" + pageSize
+      Routes.api_equity_prefix + "?pageNo=" + pageNo + "&pageSize=" + pageSize
     );
   }
 
-  public GetAll(): Observable<Bond[]> {
-    return super.getAnyList(Routes.api_bond_prefix);
+  public GetAll(): Observable<Equity[]> {
+    return super.getAnyList(Routes.api_equity_prefix);
   }
 
-  public GetById(id: number): Observable<Bond> {
-    return super.get(Routes.api_bond_prefix + id + "/2");
+  public GetById(id: number): Observable<Equity> {
+    return super.get(Routes.api_equity_prefix + id + "/2");
   }
 }
