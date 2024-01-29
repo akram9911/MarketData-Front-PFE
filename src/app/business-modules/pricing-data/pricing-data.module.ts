@@ -54,12 +54,12 @@ import { AuditComponent as TenorAuditComponent } from "./components/tenor/dialog
 import { DetailsComponent as TenorDetailsComponent } from "./components/tenor/dialogs/details/details.component";
 
 // Tenor Configuration Component + Dialogs
-import { TenorConfigComponent } from "./components/tenor-config/tenor-config.component";
-import { DetailsComponent as TenorConfigDetailsComponent } from "./components/tenor-config/dialogs/details/details.component";
-import { AddComponent as TenorConfigAddComponent } from "./components/tenor-config/dialogs/add/add.component";
-import { EditComponent as TenorConfigEditComponent } from "./components/tenor-config/dialogs/edit/edit.component";
-import { AuditComponent as TenorConfigAuditComponent } from "./components/tenor-config/dialogs/audit/audit.component";
-import { DeleteComponent as TenorConfigDeleteComponent } from "./components/tenor-config/dialogs/delete/delete.component";
+import { TenorConfigComponent } from "./tenor-config/components/tenor-config.component";
+import { DetailsComponent as TenorConfigDetailsComponent } from "./tenor-config/components/dialogs/details/details.component";
+import { AddComponent as TenorConfigAddComponent } from "./tenor-config/components/dialogs/add/add.component";
+import { EditComponent as TenorConfigEditComponent } from "./tenor-config/components/dialogs/edit/edit.component";
+import { AuditComponent as TenorConfigAuditComponent } from "./tenor-config/components/dialogs/audit/audit.component";
+import { DeleteComponent as TenorConfigDeleteComponent } from "./tenor-config/components/dialogs/delete/delete.component";
 import { HelpComponent } from "./components/help/help.component";
 import { JobMonitorComponent } from "./components/job-monitor/job-monitor.component";
 import { HistoryComponent } from "./components/job-monitor/dialogs/history/history.component";

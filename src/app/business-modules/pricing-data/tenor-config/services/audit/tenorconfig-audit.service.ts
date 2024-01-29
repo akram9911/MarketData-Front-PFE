@@ -3,7 +3,7 @@ import { ApiAuditService } from "src/app/core/services/api-audit.service";
 import { TenorConfigAudit } from "../../models/tenorconfig-audit.model";
 import { Observable } from "rxjs";
 import * as CommonRoutes from "src/app/core/common/routes";
-import * as Routes from "../../../common/routes";
+import * as Routes from "../../../components/common/routes";
 import { HttpClient } from "@angular/common/http";
 import { environment } from "src/environments/environment";
 import { EnvService } from "src/app/core/services/settings/env.service";

@@ -1,15 +1,15 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { TenorConfigService } from "../../services/tenorconfig.service";
-import { TenorConfig } from "../../models/tenorconfig.model";
+import { TenorConfigService } from "../../../services/tenorconfig.service";
+import { TenorConfig } from "../../../models/tenorconfig.model";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { Compounding } from "../../../common/enums/compounding.enum";
-import { CurveTable } from "../../../common/enums/curve-table.enum";
+import { Compounding } from "../../../../components/common/enums/compounding.enum";
+import { CurveTable } from "../../../../components/common/enums/curve-table.enum";
 import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
-import { TenorService } from "../../../tenor/services/tenor.service";
-import { Tenor } from "../../../tenor/models/tenor.model";
+import { TenorService } from "../../../../components/tenor/services/tenor.service";
+import { Tenor } from "../../../../components/tenor/models/tenor.model";
 
 @Component({
   selector: "app-add",
