@@ -1,4 +1,4 @@
-import { CurveType } from "src/app/business-modules/market-data/components/common/enums.enum";
+import { CurveType } from "src/app/business-modules/market-data/common/enums.enum";
 
 export class Configuration {
   ID: number;

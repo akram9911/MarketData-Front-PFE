@@ -17,7 +17,7 @@ import { EquityService } from "src/app/business-modules/referential-data/actions
 import { BondService } from "src/app/business-modules/referential-data/bonds/services/bond.service";
 import { CorporateActionService } from "src/app/business-modules/referential-data/corporate-action/services/corporate-action.service";
 import { IndiceService } from "src/app/business-modules/referential-data/indices/services/indice.service";
-import { VLOpcvmService } from "src/app/business-modules/market-data/components/opcvm/services/opcvm.service";
+import { VLOpcvmService } from "src/app/business-modules/market-data/opcvm/services/opcvm.service";
 import { OpcvmSearchCriteria } from "src/app/business-modules/referential-data/opcvm/models/opcvm-search-criteria.model";
 import { OpcvmService } from "src/app/business-modules/referential-data/opcvm/services/opcvm.service";
 import { Opcvm } from "src/app/business-modules/referential-data/opcvm/models/opcvm.model";
