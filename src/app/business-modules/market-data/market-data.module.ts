@@ -34,7 +34,7 @@ import { HelpComponent } from "./help/components/help.component";
 import { IndexKpiComponent } from "./home/index-kpi/components/index-kpi.component";
 import { StockKpiComponent } from "./home/stock-kpi/components/stock-kpi.component";
 import { ForexKpiComponent } from "./home/forex-kpi/components/forex-kpi.component";
-import { BasicComponent } from "./components/basic/basic.component";
+import { BasicComponent } from "./basic/components/basic.component";
 import { BondConfigRicComponent } from "./configuration-rics/bond-config-ric/components/bond-config-ric.component";
 import { CurveConfigRicComponent } from "./configuration-rics/curve-config-ric/components/curve-config-ric.component";
 import { AddComponent } from "./configuration-rics/bond-config-ric/components/dialogs/add/add.component";

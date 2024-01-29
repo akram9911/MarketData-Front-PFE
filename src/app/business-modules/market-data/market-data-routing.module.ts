@@ -13,7 +13,7 @@ import { JobsComponent } from "./jobs/components/jobs.component";
 import { FieldMappingComponent } from "./field-mapping/components/field-mapping.component";
 import { TransactionCurveSourceApiComponent } from "./transaction-curve-source-api/components/transaction-curve-source-api.component";
 import { HelpComponent } from "./help/components/help.component";
-import { BasicComponent } from "./components/basic/basic.component";
+import { BasicComponent } from "./basic/components/basic.component";
 import { ClaimGuard } from "src/app/auth/_helpers/claim.guard";
 import { BondConfigRicComponent } from "./configuration-rics/bond-config-ric/components/bond-config-ric.component";
 import { CurveConfigRicComponent } from "./configuration-rics/curve-config-ric/components/curve-config-ric.component";
