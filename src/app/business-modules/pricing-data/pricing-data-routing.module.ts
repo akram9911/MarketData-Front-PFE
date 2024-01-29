@@ -5,7 +5,7 @@ import { SidebarComponent } from "./components/sidebar/sidebar.component";
 import { HomeComponent } from "./components/home/home.component";
 import { FxForwardComponent } from "./components/fx-forward/fx-forward.component";
 import { BamCurveComponent } from "./components/bam-curve/bam-curve.component";
-import { TenorComponent } from "./components/tenor/tenor.component";
+import { TenorComponent } from "./tenor/components/tenor.component";
 import { TenorConfigComponent } from "./tenor-config/components/tenor-config.component";
 import { HelpComponent } from "./components/help/help.component";
 import { JobMonitorComponent } from "./components/job-monitor/job-monitor.component";

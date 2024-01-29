@@ -46,12 +46,12 @@ import { AddComponent as BAMCurveAddComponent } from "./components/bam-curve/dia
 import { DeleteComponent as BAMCurveDeleteComponent } from "./components/bam-curve/dialogs/delete/delete.component";
 import { AuditComponent as BAMCurveAuditComponent } from "./components/bam-curve/dialogs/audit/audit.component";
 
-import { TenorComponent } from "./components/tenor/tenor.component";
-import { AddComponent as TenorAddComponent } from "./components/tenor/dialogs/add/add.component";
-import { DeleteComponent as TenorDeleteComponent } from "./components/tenor/dialogs/delete/delete.component";
-import { EditComponent as TenorEditComponent } from "./components/tenor/dialogs/edit/edit.component";
-import { AuditComponent as TenorAuditComponent } from "./components/tenor/dialogs/audit/audit.component";
-import { DetailsComponent as TenorDetailsComponent } from "./components/tenor/dialogs/details/details.component";
+import { TenorComponent } from "./tenor/components/tenor.component";
+import { AddComponent as TenorAddComponent } from "./tenor/components/dialogs/add/add.component";
+import { DeleteComponent as TenorDeleteComponent } from "./tenor/components/dialogs/delete/delete.component";
+import { EditComponent as TenorEditComponent } from "./tenor/components/dialogs/edit/edit.component";
+import { AuditComponent as TenorAuditComponent } from "./tenor/components/dialogs/audit/audit.component";
+import { DetailsComponent as TenorDetailsComponent } from "./tenor/components/dialogs/details/details.component";
 
 // Tenor Configuration Component + Dialogs
 import { TenorConfigComponent } from "./tenor-config/components/tenor-config.component";

@@ -8,8 +8,8 @@ import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
-import { TenorService } from "../../../../components/tenor/services/tenor.service";
-import { Tenor } from "../../../../components/tenor/models/tenor.model";
+import { TenorService } from "../../../../tenor/services/tenor.service";
+import { Tenor } from "../../../../tenor/models/tenor.model";
 
 @Component({
   selector: "app-add",
