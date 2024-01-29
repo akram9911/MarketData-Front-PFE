@@ -20,7 +20,7 @@ import {
   CurrencyService,
   TenorDescriptionService,
 } from "../../../components/basic/services/basic.service";
-import { Currency, TenorDescription } from "../../../components/common/basic.model";
+import { Currency, TenorDescription } from "../../../common/basic.model";
 import { CurveConfigRic } from "../../curve-config-ric/models/curve-config-ric.model";
 import { AddComponent } from "./dialogs/add/add.component";
 import { DetailsComponent } from "./dialogs/details/details.component";

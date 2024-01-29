@@ -12,11 +12,11 @@ import {
   Currency,
   Issuer,
   TenorDescription,
-} from "../../../../../components/common/basic.model";
+} from "../../../../../common/basic.model";
 import {
   CurveTypeMap,
   InternalCurveTypeMap,
-} from "../../../../../components/common/enums.enum";
+} from "../../../../../common/enums.enum";
 import { forkJoin } from "rxjs";
 import {
   DialogResponse,

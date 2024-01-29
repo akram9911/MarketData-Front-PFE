@@ -1,4 +1,4 @@
-import { Currency, TenorDescription } from "../../../components/common/basic.model";
+import { Currency, TenorDescription } from "../../../common/basic.model";
 
 export interface ForexConfigRic {
   ID: number;

@@ -5,7 +5,7 @@ import { FieldMappingService } from "../../../services/field-mapping.service";
 import {
   FieldTypeMap,
   ExtractionTemplateMap,
-} from "../../../../components/common/enums.enum";
+} from "../../../../common/enums.enum";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
 @Component({

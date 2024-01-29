@@ -8,7 +8,7 @@ import {
   InternalCurveType,
   InternalEquityType,
   InternalForexType,
-} from "../../components/common/enums.enum";
+} from "../../common/enums.enum";
 
 @Component({
   selector: "app-market-sidebar",

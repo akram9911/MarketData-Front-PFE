@@ -3,7 +3,7 @@ import { Component, OnInit } from "@angular/core";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Title } from "@angular/platform-browser";
 import { CurveSearchCriteria } from "../../rates/models/search/curve-criteria.model";
-import { InternalCurveType, InternalCurveTypeMap } from "../../components/common/enums.enum";
+import { InternalCurveType, InternalCurveTypeMap } from "../../common/enums.enum";
 import { Curve } from "../../configuration/models/curve/curve.model";
 import { CurveService } from "../../configuration/services/curve/curve.service";
 import { FixingService } from "../../configuration/services/fixing/fixing.service";

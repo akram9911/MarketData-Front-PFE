@@ -1,8 +1,8 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { IntradayService } from "../../../../components/common/services/intraday.service";
-import { EndOfDayService } from "../../../../components/common/services/endofday.service";
-import { InternalForexType } from "../../../../components/common/enums.enum";
+import { IntradayService } from "../../../../common/services/intraday.service";
+import { EndOfDayService } from "../../../../common/services/endofday.service";
+import { InternalForexType } from "../../../../common/enums.enum";
 
 @Component({
   selector: "app-details",

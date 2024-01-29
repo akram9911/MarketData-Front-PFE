@@ -4,7 +4,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import {
   InternalEquityTypeMap,
   SourceApiMap,
-} from "src/app/business-modules/market-data/components/common/enums.enum";
+} from "src/app/business-modules/market-data/common/enums.enum";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import {
   DialogResponse,
   DialogResponseStatus,

@@ -3,15 +3,15 @@ import { CurveSearchCriteria } from "../../rates/models/search/curve-criteria.mo
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { PageEvent } from "@angular/material/paginator";
-import { IntraDay } from "../../components/common/models/intraday.model";
-import { EndOfDay } from "../../components/common/models/endofday.model";
+import { IntraDay } from "../../common/models/intraday.model";
+import { EndOfDay } from "../../common/models/endofday.model";
 import { ActivatedRoute } from "@angular/router";
 import { EquityConfigurationService } from "../../configuration/services/equity/equity-configuration.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import {
   InternalEquityTypeMap,
   InternalEquityType,
-} from "../../components/common/enums.enum";
+} from "../../common/enums.enum";
 import { Equity } from "../../configuration/models/equity/equity.model";
 import { RateService } from "../../rates/services/rate.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";

@@ -8,11 +8,11 @@ import {
 import {
   Currency,
   TenorDescription,
-} from "../../../../../components/common/basic.model";
+} from "../../../../../common/basic.model";
 import {
   InternalForexTypeMap,
   SourceApiMap,
-} from "../../../../../components/common/enums.enum";
+} from "../../../../../common/enums.enum";
 import { forkJoin } from "rxjs";
 import {
   DialogResponse,

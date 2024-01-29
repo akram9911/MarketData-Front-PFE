@@ -2,8 +2,8 @@ import { DatePipe } from "@angular/common";
 import { Injectable } from "@angular/core";
 import * as moment from "moment";
 import { LONGDATE, SHORTDATE } from "src/app/core/common/helpers/helpers";
-import { EndOfDayService } from "../../components/common/services/endofday.service";
-import { IntradayService } from "../../components/common/services/intraday.service";
+import { EndOfDayService } from "../../common/services/endofday.service";
+import { IntradayService } from "../../common/services/intraday.service";
 import { MarketDataHelpers } from "../../helpers/helpers";
 import {
   CurveSearchCriteria,

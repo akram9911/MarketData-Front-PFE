@@ -10,8 +10,8 @@ import {
   Currency,
   IndexDescription,
   TenorDescription,
-} from "../../../../../components/common/basic.model";
-import { SourceApiMap } from "../../../../../components/common/enums.enum";
+} from "../../../../../common/basic.model";
+import { SourceApiMap } from "../../../../../common/enums.enum";
 import { forkJoin } from "rxjs";
 import {
   DialogResponse,

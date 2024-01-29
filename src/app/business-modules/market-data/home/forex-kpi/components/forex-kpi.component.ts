@@ -1,8 +1,8 @@
-import { IntraDay } from "../../../components/common/models/intraday.model";
+import { IntraDay } from "../../../common/models/intraday.model";
 import { RateService } from "src/app/business-modules/market-data/rates/services/rate.service";
 import { Component, Input, OnInit } from "@angular/core";
 import { CurveSearchCriteria } from "../../../rates/models/search/curve-criteria.model";
-import { IntradayService } from "../../../components/common/services/intraday.service";
+import { IntradayService } from "../../../common/services/intraday.service";
 
 @Component({
   selector: "app-forex-kpi",

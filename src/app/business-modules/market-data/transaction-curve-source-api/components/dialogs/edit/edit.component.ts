@@ -3,7 +3,7 @@ import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import {
   SourceApiMap,
   TransactionCurveTypeMap,
-} from "../../../../components/common/enums.enum";
+} from "../../../../common/enums.enum";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { AddComponent } from "src/app/business-modules/pricing-data/components/funding-curve/dialogs/add/add.component";
 import { CruveSourceApiService } from "../../../services/cruve-source-api.service";

@@ -3,7 +3,7 @@ import {
   TenorDescription,
   Currency,
   IndexDescription,
-} from "../../../components/common/basic.model";
+} from "../../../common/basic.model";
 
 export class Fixing implements IModel {
   ID: number;

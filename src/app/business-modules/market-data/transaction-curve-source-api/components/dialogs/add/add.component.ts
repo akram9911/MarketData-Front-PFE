@@ -6,7 +6,7 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
 import {
   SourceApiMap,
   TransactionCurveTypeMap,
-} from "../../../../components/common/enums.enum";
+} from "../../../../common/enums.enum";
 
 @Component({
   selector: "app-add",

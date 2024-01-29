@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from "@angular/core";
-import { EndOfDay } from "../../../components/common/models/endofday.model";
+import { EndOfDay } from "../../../common/models/endofday.model";
 import { CurveSearchCriteria } from "../../../rates/models/search/curve-criteria.model";
 import { RateService } from "../../../rates/services/rate.service";
 

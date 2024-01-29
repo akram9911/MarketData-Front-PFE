@@ -25,7 +25,7 @@ import {
   Currency,
   IndexDescription,
   TenorDescription,
-} from "../../../components/common/basic.model";
+} from "../../../common/basic.model";
 import { AddComponent } from "./dialogs/add/add.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { EditComponent } from "./dialogs/edit/edit.component";

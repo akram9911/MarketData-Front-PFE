@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 import { CurveSearchCriteria } from "../../rates/models/search/curve-criteria.model";
-import { IntraDay } from "../common/models/intraday.model";
-import { EndOfDay } from "../common/models/endofday.model";
+import { IntraDay } from "../../common/models/intraday.model";
+import { EndOfDay } from "../../common/models/endofday.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { Equity } from "../../configuration/models/equity/equity.model";

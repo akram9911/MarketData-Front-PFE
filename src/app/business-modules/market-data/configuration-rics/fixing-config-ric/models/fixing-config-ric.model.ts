@@ -2,7 +2,7 @@ import {
   Currency,
   IndexDescription,
   TenorDescription,
-} from "../../../components/common/basic.model";
+} from "../../../common/basic.model";
 
 export interface FixingConfigRic {
   ID: number;

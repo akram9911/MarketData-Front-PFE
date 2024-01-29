@@ -1,4 +1,4 @@
-import { ExtractionTemplate } from "../../components/common/enums.enum";
+import { ExtractionTemplate } from "../../common/enums.enum";
 
 export class MarketDataJobHistorySearchCriteria {
   jobName: string;

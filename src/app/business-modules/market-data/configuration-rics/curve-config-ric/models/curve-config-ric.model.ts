@@ -3,7 +3,7 @@ import {
   Currency,
   Issuer,
   TenorDescription,
-} from "../../../components/common/basic.model";
+} from "../../../common/basic.model";
 
 export interface CurveConfigRic {
   ID: number;

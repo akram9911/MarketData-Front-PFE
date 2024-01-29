@@ -8,7 +8,7 @@ import { takeUntil } from "rxjs/operators";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
-import { BasicModel } from "../common/basic.model";
+import { BasicModel } from "../../common/basic.model";
 import {
   BasicFactoryService,
   BasicTypes,
