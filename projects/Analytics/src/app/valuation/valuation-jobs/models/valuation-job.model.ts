@@ -1,4 +1,4 @@
-import { State } from "src/app/business-modules/pricing-data/components/job-monitor/models/job.model";
+import { State } from "src/app/business-modules/pricing-data/job-monitor/models/job.model";
 
 export class ValuationJob {
   EndUserFriendlyName: string;
