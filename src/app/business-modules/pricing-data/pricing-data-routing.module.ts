@@ -20,7 +20,7 @@ import { BamCurveExtendedComponent } from "./components/bam-curve-extended/bam-c
 import { BondSpreadSettingComponent } from "./components/bond-spread-setting/bond-spread-setting.component";
 import { DiscountedExchangeRateComponent } from "./components/discounted-exchange-rate/discounted-exchange-rate.component";
 import { HistoryGenerationComponent } from "./history-generation/components/history-generation.component";
-import { EuroBondZcSettingComponent } from "./components/euro-bond-zc-setting/euro-bond-zc-setting.component";
+import { EuroBondZcSettingComponent } from "./euro-bond-zc-setting/components/euro-bond-zc-setting.component";
 import { GlobalMarketSidebarComponent } from "../business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
 import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
 

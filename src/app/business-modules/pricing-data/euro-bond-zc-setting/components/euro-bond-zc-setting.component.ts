@@ -12,7 +12,7 @@ import {
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
 import { UpdateComponent } from "./dialogs/update/update.component";
-import { EuroBondZcSettingService } from "./service/euro-bond-zc-setting.service";
+import { EuroBondZcSettingService } from "../services/euro-bond-zc-setting.service";
 
 @Component({
   selector: 'app-euro-bond-zc-setting',

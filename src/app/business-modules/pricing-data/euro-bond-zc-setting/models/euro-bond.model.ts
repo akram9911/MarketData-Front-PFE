@@ -1,4 +1,4 @@
-import { CurveMaturity } from "../../common/enums/curve-maturity.enum";
+import { CurveMaturity } from "../../components/common/enums/curve-maturity.enum";
 
 export class EuroBond {
         ID: number;

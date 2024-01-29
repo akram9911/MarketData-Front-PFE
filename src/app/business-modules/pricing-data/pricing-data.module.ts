@@ -81,8 +81,8 @@ import { BondSpreadSettingComponent } from './components/bond-spread-setting/bon
 import { UpdateComponent as BondSpreadSettingUpdateDialog } from './components/bond-spread-setting/dialogs/update/update.component';
 import { DiscountedExchangeRateComponent } from './components/discounted-exchange-rate/discounted-exchange-rate.component';
 import { HistoryGenerationComponent } from './history-generation/components/history-generation.component';
-import { EuroBondZcSettingComponent } from './components/euro-bond-zc-setting/euro-bond-zc-setting.component';
-import { UpdateComponent as EuroBondZcSettingUpdateDialog } from './components/euro-bond-zc-setting/dialogs/update/update.component';
+import { EuroBondZcSettingComponent } from './euro-bond-zc-setting/components/euro-bond-zc-setting.component';
+import { UpdateComponent as EuroBondZcSettingUpdateDialog } from './euro-bond-zc-setting/components/dialogs/update/update.component';
 import { PricingDataRoutingModule } from "./pricing-data-routing.module";
 
 
