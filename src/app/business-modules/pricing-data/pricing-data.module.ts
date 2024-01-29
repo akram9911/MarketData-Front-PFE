@@ -60,7 +60,7 @@ import { AddComponent as TenorConfigAddComponent } from "./tenor-config/componen
 import { EditComponent as TenorConfigEditComponent } from "./tenor-config/components/dialogs/edit/edit.component";
 import { AuditComponent as TenorConfigAuditComponent } from "./tenor-config/components/dialogs/audit/audit.component";
 import { DeleteComponent as TenorConfigDeleteComponent } from "./tenor-config/components/dialogs/delete/delete.component";
-import { HelpComponent } from "./components/help/help.component";
+import { HelpComponent } from "./help/components/help.component";
 import { JobMonitorComponent } from "./job-monitor/components/job-monitor.component";
 import { HistoryComponent } from "./job-monitor/components/dialogs/history/history.component";
 import { RescheduleComponent } from "./job-monitor/components/dialogs/reschedule/reschedule.component";
