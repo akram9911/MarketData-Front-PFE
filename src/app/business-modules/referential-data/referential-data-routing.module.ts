@@ -54,10 +54,10 @@ const routes: Routes = [
             path: "actions",
             component: ActionsComponent,
           },
-        //  { 
-        //     path: "indices",
-        //     component: IndicesComponent,
-        //   },
+         { 
+            path: "indices",
+            component: IndicesComponent,
+          },
           {
             path: "opcvm",
             component: OpcvmComponent,
