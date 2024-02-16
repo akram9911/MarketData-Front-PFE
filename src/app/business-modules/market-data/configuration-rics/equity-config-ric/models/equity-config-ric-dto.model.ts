@@ -7,4 +7,5 @@ export interface EquityConfigRicDto {
   IsActive: boolean;
   Type: string;
   SourceApi: string;
+  CurrencyID: number;
 }

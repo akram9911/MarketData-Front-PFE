@@ -12,6 +12,8 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
 import { EquityConfigRicDto } from "../../../models/equity-config-ric-dto.model";
 import { EquityConfigRic } from "../../../models/equity-config-ric.model";
 import { EquityConfigRicService } from "../../../services/equity-config-ric.service";
+import { Currency } from "projects/Deals/src/app/common/basic.model";
+import { CurrencyService } from "src/app/business-modules/market-data/basic/services/basic.service";
 
 @Component({
   selector: "app-edit",
@@ -22,7 +24,7 @@ export class EditComponent implements OnInit {
   config: EquityConfigRic;
   editForm: FormGroup;
   errors;
-
+  currencies: Currency[] = [];
   sourceApiMap = SourceApiMap;
   types = InternalEquityTypeMap;
 
@@ -30,14 +32,25 @@ export class EditComponent implements OnInit {
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private configService: EquityConfigRicService,
+    private currencyService: CurrencyService,
     private fb: FormBuilder
   ) {}
 
   ngOnInit(): void {
     this.config = { ...this.data } as EquityConfigRic;
     this.initForm();
+    this.fillLists();
   }
-
+  fillLists(): void {
+    this.currencyService.getAll().subscribe(
+    (res) => {
+      this.currencies = res;
+    },
+    (err) => {
+      console.log(err);
+    }
+  );
+}
   initForm(): void {
     this.editForm = this.fb.group({
       Ric: [this.config.Ric, [Validators.required, ServerValidation]],
@@ -67,6 +80,10 @@ export class EditComponent implements OnInit {
       Type: [
         [...this.types].find(([key, val]) => val == this.config.Type)[0],
         [ServerValidation],
+      ],
+      CurrencyID: [
+        this.config.CurrencyID,
+        [Validators.required, ServerValidation],
       ],
     });
   }

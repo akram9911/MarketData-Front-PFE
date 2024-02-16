@@ -11,6 +11,8 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
 } from "src/app/core/ui/models/dialog-response.model";
 import { EquityConfigRicDto } from "../../../models/equity-config-ric-dto.model";
 import { EquityConfigRicService } from "../../../services/equity-config-ric.service";
+import { CurrencyService } from "src/app/business-modules/market-data/basic/services/basic.service";
+import { Currency } from "projects/Deals/src/app/common/basic.model";
 
 @Component({
   selector: "app-add",
@@ -20,7 +22,7 @@ import { EquityConfigRicService } from "../../../services/equity-config-ric.serv
 export class AddComponent implements OnInit {
   addForm: FormGroup;
   errors;
-
+  currencies: Currency[] = [];
   sourceApiMap = SourceApiMap;
   types = InternalEquityTypeMap;
 
@@ -28,11 +30,13 @@ export class AddComponent implements OnInit {
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private configService: EquityConfigRicService,
+    private currencyService: CurrencyService,
     private fb: FormBuilder
   ) {}
 
   ngOnInit(): void {
     this.initForm();
+    this.fillLists();
   }
 
   initForm(): void {
@@ -45,9 +49,19 @@ export class AddComponent implements OnInit {
       IsActive: [false, [Validators.required, ServerValidation]],
       SourceApi: [1, [Validators.required, ServerValidation]],
       Type: ["", [ServerValidation]],
+      CurrencyID: ["", [Validators.required, ServerValidation]],
     });
   }
-
+  fillLists(): void {
+      this.currencyService.getAll().subscribe(
+      (res) => {
+        this.currencies = res;
+      },
+      (err) => {
+        console.log(err);
+      }
+    );
+  }
   submit() {
     if (this.addForm.valid) {
       this.configService

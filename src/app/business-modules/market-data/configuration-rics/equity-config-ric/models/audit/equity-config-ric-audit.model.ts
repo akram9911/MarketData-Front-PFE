@@ -14,4 +14,5 @@ export interface EquityConfigRicAudit {
   IntraDayTemplate: boolean;
   IsActive: boolean;
   SourceApi: string;
+  CurrencyID: number;
 }

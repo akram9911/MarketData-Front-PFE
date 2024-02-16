@@ -34,6 +34,23 @@
       </div>
     </div>
     <div class="row">
+      <div class="col">
+        <mat-form-field color="accent">
+          <mat-label>Currency</mat-label>
+          <mat-select formControlName="CurrencyID">
+            <mat-option *ngFor="let c of currencies" [value]="c.ID">
+              {{ c.ShortName }}
+            </mat-option>
+          </mat-select>
+          <mat-error
+            *ngIf="addForm.controls['CurrencyID'].hasError('ServerValidation')"
+          >
+            <div *ngFor="let err of errors.CurrencyID">- {{ err }}</div>
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
       <div class="col-6">
         <mat-form-field color="accent">
           <mat-label>Source Api</mat-label>
