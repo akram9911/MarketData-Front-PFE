@@ -18,7 +18,7 @@ export class IndexChartComponent implements OnInit {
     this.chartOptions = {
       chart: {
         height: 350,
-        type: this.chartType,
+        type:  "candlestick",  //this.chartType
       },
       title: {
         text: this.title,
