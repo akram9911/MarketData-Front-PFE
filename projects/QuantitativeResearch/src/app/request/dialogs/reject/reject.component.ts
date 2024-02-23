@@ -8,7 +8,7 @@ import {
 import { ResponseService } from "../../../response/services/response.service";
 import { Response, Action } from "../../../response/models/response.model";
 import { Request } from "../../models/request.model";
-import { FormGroup } from "@angular/forms";
+import { UntypedFormGroup } from "@angular/forms";
 import { Attachment } from "../../../attachment/models/attachment.model";
 import { AttachmentService } from "../../../attachment/services/project.service";
 import { RequestStatus } from "src/app/core/models/enums/request-status.enum";
@@ -39,7 +39,7 @@ export class RejectComponent implements OnInit {
     private _statusService: StatusService
   ) {}
 
-  uploadForm: FormGroup;
+  uploadForm: UntypedFormGroup;
 
   file: File;
   show = false;

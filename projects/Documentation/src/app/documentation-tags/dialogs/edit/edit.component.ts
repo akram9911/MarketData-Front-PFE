@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { TagService } from "../../service/tag.service";
-import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from "@angular/forms";
 import { AddComponent } from "src/app/business-modules/pricing-data/funding-curve/components/dialogs/add/add.component";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
@@ -11,14 +11,14 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
   styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
-  editForm: FormGroup;
+  editForm: UntypedFormGroup;
   errors;
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _tagService: TagService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit() {

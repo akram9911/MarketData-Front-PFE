@@ -1,9 +1,9 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import {
-  FormArray,
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormArray,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
@@ -18,11 +18,11 @@ import { BondSpreadSettingService } from "../../../services/bond-spread-setting.
   styleUrls: ["./update.component.scss"],
 })
 export class UpdateComponent implements OnInit {
-  updateForm: FormGroup;
+  updateForm: UntypedFormGroup;
   errors;
 
   //auto complete isin
-  searchIsinControl = new FormControl("");
+  searchIsinControl = new UntypedFormControl("");
   isins: string[];
 
   issuers = [];
@@ -33,7 +33,7 @@ export class UpdateComponent implements OnInit {
     private bondSpreadSettingService: BondSpreadSettingService,
     private bondService: BondService,
     private issuerService: IssuerService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit(): void {
@@ -71,8 +71,8 @@ export class UpdateComponent implements OnInit {
     );
   }
 
-  get BondSpreadHistories(): FormArray {
-    return this.updateForm.get("BondSpreadHistoriesDto") as FormArray;
+  get BondSpreadHistories(): UntypedFormArray {
+    return this.updateForm.get("BondSpreadHistoriesDto") as UntypedFormArray;
   }
 
   AddSpreadHistory(element = null) {

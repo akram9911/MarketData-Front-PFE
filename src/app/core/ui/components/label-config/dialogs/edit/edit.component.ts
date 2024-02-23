@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import {
   DialogResponse,
@@ -15,7 +15,7 @@ import { BaseModelService } from "../../services/model.service";
   styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
-  editForm: FormGroup;
+  editForm: UntypedFormGroup;
   labelConfig: LabelConfig;
   errors;
 
@@ -26,7 +26,7 @@ export class EditComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private labelService: LabelConfigService,
     private modelService: BaseModelService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit(): void {

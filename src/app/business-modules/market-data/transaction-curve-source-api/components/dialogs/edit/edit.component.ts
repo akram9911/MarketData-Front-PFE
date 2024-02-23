@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
-import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from "@angular/forms";
 import {
   SourceApiMap,
   TransactionCurveTypeMap,
@@ -15,7 +15,7 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
   styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
-  _editForm: FormGroup;
+  _editForm: UntypedFormGroup;
   sourceapis = SourceApiMap;
   curves = TransactionCurveTypeMap;
   errors;
@@ -24,7 +24,7 @@ export class EditComponent implements OnInit {
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _curveService: CruveSourceApiService,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {}
 

@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ServerValidation } from 'src/app/core/forms/validators/custom-validators';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
@@ -14,12 +14,12 @@ import { ZeroCouponService } from '../../../services/zero-coupon.service';
 export class EditComponent implements OnInit {
 
   errors;
-  editForm: FormGroup;
+  editForm: UntypedFormGroup;
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: ZeroCoupon,
     private zcService: ZeroCouponService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit(): void {

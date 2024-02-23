@@ -8,7 +8,7 @@ import {
   Output,
   ViewChild,
 } from "@angular/core";
-import { FormControl } from "@angular/forms";
+import { UntypedFormControl } from "@angular/forms";
 import { MatAutocompleteSelectedEvent } from "@angular/material/autocomplete";
 import { MatChipInputEvent } from "@angular/material/chips";
 import { DealService } from "projects/Deals/src/app/deals-hub/services/deal.service";
@@ -32,7 +32,7 @@ export class IsinAutocompleteComponent implements OnInit {
   selectedIsins = [];
   separatorKeysCodes: number[] = [ENTER, COMMA];
   @ViewChild("IsinInput") isinInput: ElementRef<HTMLInputElement>;
-  searchIsinControl = new FormControl("");
+  searchIsinControl = new UntypedFormControl("");
   filteredIsins;
   isinsToUpdate = [];
   isins: any[];

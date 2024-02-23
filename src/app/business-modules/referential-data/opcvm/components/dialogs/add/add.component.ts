@@ -35,10 +35,10 @@ import {
   JourVL
 } from "../../../../common/models/common-models.model";
 import {
-  FormGroup,
-  FormBuilder,
+  UntypedFormGroup,
+  UntypedFormBuilder,
   Validators,
-  FormArray,
+  UntypedFormArray,
   FormControl,
 } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
@@ -120,12 +120,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
   opcvmCompositionTypeMap = OpcvmCompositionTypeMap;
   opcvmCompositionType = OpcvmCompositionType;
 
-  _addForm: FormGroup;
-  _generalGroup: FormGroup;
-  _emissionGroup: FormGroup;
-  _cotationGroup: FormGroup;
-  _otherGroup: FormGroup;
-  _linksGroup: FormArray;
+  _addForm: UntypedFormGroup;
+  _generalGroup: UntypedFormGroup;
+  _emissionGroup: UntypedFormGroup;
+  _cotationGroup: UntypedFormGroup;
+  _otherGroup: UntypedFormGroup;
+  _linksGroup: UntypedFormArray;
   errors: any;
 
   selectedIsins = {
@@ -192,7 +192,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     private _defaultvalueService: DefaultValuesService,
     private _bondSubClassService: BondSubClassService,
     private _indexationsService: IndexationsService,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
     super();
@@ -537,8 +537,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
   }
 
-  get Links(): FormArray {
-    return this._addForm.controls.links as FormArray;
+  get Links(): UntypedFormArray {
+    return this._addForm.controls.links as UntypedFormArray;
   }
 
   addLink(): void {
@@ -727,8 +727,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   setErrorsToLinks() {
-    this.Links.controls.map((link: FormGroup) => {
-      const generalGroup = link.controls["general"] as FormGroup;
+    this.Links.controls.map((link: UntypedFormGroup) => {
+      const generalGroup = link.controls["general"] as UntypedFormGroup;
       generalGroup.controls["Type"].setErrors({ ServerValidation: true });
     });
   }

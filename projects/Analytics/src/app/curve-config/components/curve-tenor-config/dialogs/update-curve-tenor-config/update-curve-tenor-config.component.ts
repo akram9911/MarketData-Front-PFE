@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormGroup } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import { Observable } from "rxjs";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
@@ -18,7 +18,7 @@ import { TenorConfigService } from "../../services/tenor-config.service";
   styleUrls: ["./update-curve-tenor-config.component.scss"],
 })
 export class UpdateCurveTenorConfigComponent implements OnInit {
-  updateForm: FormGroup;
+  updateForm: UntypedFormGroup;
 
   curveTypes = CurveType;
   currencies = CurveConfigCurrency;
@@ -29,7 +29,7 @@ export class UpdateCurveTenorConfigComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<UpdateCurveTenorConfigComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private curveTenorConfigService: CurveTenorConfigService,
     private tenorConfigService: TenorConfigService
   ) {}

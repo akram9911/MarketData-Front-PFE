@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import { Subject } from "rxjs";
 import { takeUntil } from "rxjs/operators";
@@ -15,7 +15,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
   styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
   errors;
   documents: Document[] = [];
   private _destroyed$ = new Subject();
@@ -25,7 +25,7 @@ export class AddComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _versionService: VersionService,
     private _documentService: DocumentService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private _snackBar: MatSnackBar
   ) {}
 

@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormArray, FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import { forkJoin, Observable } from "rxjs";
 import {
@@ -18,7 +18,7 @@ import { PlatformEnvironmentEndpointService } from "../../services/platform-envi
   styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
-  editForm: FormGroup;
+  editForm: UntypedFormGroup;
   config: DeploymentEnvironment;
   errors;
 
@@ -30,7 +30,7 @@ export class EditComponent implements OnInit {
     private envService: DeploymentEnvironmentService,
     private platformService: PlatformEnvironmentEndpointService,
     private projectService: ClaimProjectService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit(): void {
@@ -63,7 +63,7 @@ export class EditComponent implements OnInit {
       });
 
       this.config.PlatformEnvironmentEndPoints.map((x) => {
-        (this.editForm.get("Endpoints") as FormArray).push(
+        (this.editForm.get("Endpoints") as UntypedFormArray).push(
           this.fb.group({
             Id: [x.Id],
             UrlEndPoint: [x.UrlEndPoint.trim(), [Validators.required]],
@@ -75,7 +75,7 @@ export class EditComponent implements OnInit {
   }
 
   get Endpoints() {
-    return this.editForm.get("Endpoints") as FormArray;
+    return this.editForm.get("Endpoints") as UntypedFormArray;
   }
 
   createPlatformEndpoint(): any {

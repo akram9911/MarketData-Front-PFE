@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject, OnDestroy } from "@angular/core";
 import { SeedService } from "../../../services/seed.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { SeedDto, SeedEquityDto } from "../../../models/seed-dto.model";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 import { Subject } from "rxjs";
@@ -14,7 +14,7 @@ import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.mod
   styleUrls: ["./seed-equity.component.scss"],
 })
 export class SeedEquityComponent implements OnInit {
-  seedEquityForm: FormGroup;
+  seedEquityForm: UntypedFormGroup;
   isLoadingResults = false;
   errors;
   saveToDBFlag = true;
@@ -25,7 +25,7 @@ export class SeedEquityComponent implements OnInit {
     private seedService: SeedService,
     public dialogRef: MatDialogRef<SeedEquityComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit(): void {

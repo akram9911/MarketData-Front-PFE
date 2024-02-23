@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import { Subject } from "rxjs";
 import { takeUntil } from "rxjs/operators";
@@ -15,7 +15,7 @@ import { Document } from "../../../client-documentation/models/document.model";
   styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
-  editForm: FormGroup;
+  editForm: UntypedFormGroup;
   errors;
   documents: Document[] = [];
   private _destroyed$ = new Subject();
@@ -25,7 +25,7 @@ export class EditComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _VersionService: VersionService,
     private _documentService: DocumentService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit() {

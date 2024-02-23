@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { FieldMappingService } from "../../../services/field-mapping.service";
 import {
   FieldTypeMap,
@@ -14,7 +14,7 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
   styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-  _addForm: FormGroup;
+  _addForm: UntypedFormGroup;
 
   fieldTypes = FieldTypeMap;
   extractionTemplates = ExtractionTemplateMap;
@@ -24,7 +24,7 @@ export class AddComponent implements OnInit {
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _dssService: FieldMappingService,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {}
 

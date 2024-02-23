@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
-import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from "@angular/forms";
 import {
   FieldTypeMap,
   ExtractionTemplateMap,
@@ -14,7 +14,7 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
   styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
-  _editForm: FormGroup;
+  _editForm: UntypedFormGroup;
 
   fieldTypes = FieldTypeMap;
   extractionTemplates = ExtractionTemplateMap;
@@ -24,7 +24,7 @@ export class EditComponent implements OnInit {
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _dssService: FieldMappingService,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {}
 

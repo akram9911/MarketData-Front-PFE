@@ -15,7 +15,7 @@ import { Tenor } from "../../../../Tenors/models/tenor.model";
 import { TenorService } from "../../../../Tenors/services/tenor.service";
 import { IndexationTenorService } from "../../../../IndexationTenor/services/indexationTenor.service";
 import { IndexationTenor } from "../../../../IndexationTenor/models/indexationTenor.model";
-import {FormControl } from '@angular/forms';
+import {UntypedFormControl } from '@angular/forms';
 export const ASSETSUBCLASS_CATEGORIES  = ['Bond', 'Equity','OPCVM']
 @Component({
   selector: "app-add",
@@ -55,7 +55,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       this._basicElement = new BondSubClass();
     }if (this.data.type === this.basicTypes.Indexations){
       this._basicElement = new Indexation();
-      this._tenorsSelected = new FormControl('');
+      this._tenorsSelected = new UntypedFormControl('');
       this.fillLists();
     }
     else{

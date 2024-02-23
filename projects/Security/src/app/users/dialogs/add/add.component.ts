@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { RegisterDto } from "../../models/register-dto.model";
-import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from "@angular/forms";
 import { AccountService } from "../../services/account.service";
 import { ApplicationTypeMap } from "../../models/user.model";
 
@@ -11,7 +11,7 @@ import { ApplicationTypeMap } from "../../models/user.model";
   styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-  _addForm: FormGroup;
+  _addForm: UntypedFormGroup;
   applicationTypes = ApplicationTypeMap;
   errors: any;
 
@@ -19,7 +19,7 @@ export class AddComponent implements OnInit {
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _accountService: AccountService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit() {

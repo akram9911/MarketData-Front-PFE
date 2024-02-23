@@ -20,7 +20,7 @@ import {
 } from "@angular/material/tree";
 import { FlatTreeControl } from "@angular/cdk/tree";
 import { PageEvent } from "@angular/material/paginator";
-import { FormControl } from "@angular/forms";
+import { UntypedFormControl } from "@angular/forms";
 import { CashJobHistoryService } from "../cash/cash-jobs/services/cash-job-history.service";
 import { DealsJobHistoryService } from "projects/Deals/src/app/jobs/services/deals-job-history.service";
 import { CurveConfigJobHistoryService } from "../curve-config/jobs/services/curve-config-job-history.service";
@@ -39,7 +39,7 @@ export class PnlReportingComponent extends PswCRUDComponent {
   expanded = false;
   advancedSearch = true;
   // serializedDate = new FormControl((new Date()).toISOString());
-  date = new FormControl(new Date());
+  date = new UntypedFormControl(new Date());
   searchCriteria: PnlReportingSearchCriteria;
 
   allFolders: Folder[] = [];

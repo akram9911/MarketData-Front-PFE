@@ -12,7 +12,7 @@ import {
   FolderService,
   UserService,
 } from "../common/basic.service";
-import { FormControl } from "@angular/forms";
+import { UntypedFormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
@@ -36,10 +36,10 @@ import { NOTIFICATION_EDITED_ELEMENT } from "src/app/core/ui/helpers/notificatio
   styleUrls: ["./repos.component.scss"],
 })
 export class ReposComponent extends PswCRUDComponent {
-  searchFolderControl = new FormControl("");
+  searchFolderControl = new UntypedFormControl("");
   filteredFolders: Observable<Folder[]>;
 
-  searchUserControl = new FormControl("");
+  searchUserControl = new UntypedFormControl("");
   filteredUsers: Observable<User[]>;
 
   advancedSearch = true;

@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
-import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 import { SwiftCode } from "../../../../../common/models/common-models.model";
@@ -15,7 +15,7 @@ import {
   styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-  _addForm: FormGroup;
+  _addForm: UntypedFormGroup;
   swifCodes: SwiftCode[] = [];
 
   errors;
@@ -25,7 +25,7 @@ export class AddComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _requiredFieldService: RequiredFieldsService,
     private _swiftCodeService: SwiftCodesService,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {}
 

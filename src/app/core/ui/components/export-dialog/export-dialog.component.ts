@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormArray, FormBuilder } from "@angular/forms";
+import { FormArray, UntypedFormBuilder } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { forkJoin } from "rxjs";
 import { LabelConfigService } from "../label-config/services/label-config.service";
@@ -53,7 +53,7 @@ export class ExportDialogComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<ExportDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: ExportDialogConfig,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private labelService: LabelConfigService
   ) {}
 

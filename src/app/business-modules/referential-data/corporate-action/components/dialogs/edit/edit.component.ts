@@ -6,10 +6,10 @@ import {
   Currency,
 } from "../../../../common/models/common-models.model";
 import {
-  FormGroup,
-  FormBuilder,
+  UntypedFormGroup,
+  UntypedFormBuilder,
   Validators,
-  FormControl,
+  UntypedFormControl,
 } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { CorporateActionService } from "../../../services/corporate-action.service";
@@ -49,12 +49,12 @@ export class EditComponent extends TerminateComponent implements OnInit {
   currencies: Currency[] = [];
   centraliseurs: CentralizingAgent[] = [];
 
-  emptyControl: FormControl = new FormControl();
+  emptyControl: UntypedFormControl = new UntypedFormControl();
 
-  _editForm: FormGroup;
-  _generalGroup: FormGroup;
-  _datesGroup: FormGroup;
-  _priceGroup: FormGroup;
+  _editForm: UntypedFormGroup;
+  _generalGroup: UntypedFormGroup;
+  _datesGroup: UntypedFormGroup;
+  _priceGroup: UntypedFormGroup;
   errors: any;
 
   constructor(
@@ -66,7 +66,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _currencyService: CurrenciesService,
     private _centralizingAgentService: CentralizingAgentService,
     private _requiredFieldService: RequiredFieldsService,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
     super();

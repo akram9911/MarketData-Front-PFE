@@ -22,7 +22,7 @@ import {
   UserService,
   CounterPartyService,
 } from "../common/basic.service";
-import { FormControl } from "@angular/forms";
+import { UntypedFormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
 import { MatDialog } from "@angular/material/dialog";
 import { PageEvent } from "@angular/material/paginator";
@@ -47,13 +47,13 @@ import { NOTIFICATION_EDITED_ELEMENT } from "src/app/core/ui/helpers/notificatio
   styleUrls: ["./bonds.component.scss"],
 })
 export class BondsComponent extends PswCRUDComponent {
-  searchFolderControl = new FormControl("");
+  searchFolderControl = new UntypedFormControl("");
   filteredFolders: Observable<Folder[]>;
 
-  searchUserControl = new FormControl("");
+  searchUserControl = new UntypedFormControl("");
   filteredUsers: Observable<User[]>;
 
-  searchCounterpartyControl = new FormControl("");
+  searchCounterpartyControl = new UntypedFormControl("");
   filteredCounterparties: Observable<CounterParty[]>;
 
   advancedSearch = true;

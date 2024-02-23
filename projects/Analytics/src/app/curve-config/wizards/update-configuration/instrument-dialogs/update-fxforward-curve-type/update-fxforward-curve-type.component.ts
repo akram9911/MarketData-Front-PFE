@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormArray, FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import {
   MatDialog,
   MatDialogRef,
@@ -19,7 +19,7 @@ export enum CurrencyFlag {
   styleUrls: ["./update-fxforward-curve-type.component.scss"],
 })
 export class UpdateFxforwardCurveTypeComponent implements OnInit {
-  updateForm: FormGroup;
+  updateForm: UntypedFormGroup;
   errors;
 
   currencies = CurveConfigCurrency;
@@ -35,7 +35,7 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<UpdateFxforwardCurveTypeComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private curveResultService: CurveResultService,
     private dialog: MatDialog
   ) {}
@@ -123,8 +123,8 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
     );
   }
 
-  get DiscountCurve(): FormArray {
-    return this.updateForm.get("DiscountingResults") as FormArray;
+  get DiscountCurve(): UntypedFormArray {
+    return this.updateForm.get("DiscountingResults") as UntypedFormArray;
   }
 
   AddGlobalConfiguration() {
@@ -206,10 +206,10 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
       this.data.CurveConfigurationType === "DealsIds"
         ? (this.updateForm.get(
             `DiscountingResults.${configItemId}.SpecificFxForwardSpreads`
-          ) as FormArray)
+          ) as UntypedFormArray)
         : (this.updateForm.get(
             `DiscountingResults.${configItemId}.FxForwardDiscountingCCYResults.${resultItemId}.FxForwardSpreads`
-          ) as FormArray);
+          ) as UntypedFormArray);
 
     this.dialog
       .open(FxforwardSpreadComponent, {
@@ -258,10 +258,10 @@ export class UpdateFxforwardCurveTypeComponent implements OnInit {
       this.data.CurveConfigurationType === "DealsIds"
         ? (this.updateForm.get(
             `DiscountingResults.${configItemId}.SpecificFxForwardSpreads`
-          ) as FormArray)
+          ) as UntypedFormArray)
         : (this.updateForm.get(
             `DiscountingResults.${configItemId}.FxForwardDiscountingCCYResults.${resultItemId}.FxForwardSpreads`
-          ) as FormArray);
+          ) as UntypedFormArray);
     if (manualLoad || spreadsArray.length > 0) {
       spreadsArray.clear();
       this.curveResultService.GetById(curveResultId).subscribe((res) => {

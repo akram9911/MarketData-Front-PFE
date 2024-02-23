@@ -1,6 +1,6 @@
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 import { ChangeDetectorRef, Component, Inject, OnInit, ViewChild } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatStepper } from '@angular/material/stepper';
 import { TerminateComponent } from 'src/app/core/ui/components/terminate/terminate.component';
@@ -30,8 +30,8 @@ import * as errMessage from  'src/assets/messages/referential/IndiceErrMessage.j
   styleUrls: ['./edit.component.scss']
 })
 export class EditComponent extends TerminateComponent implements OnInit {
-  _editForm: FormGroup;
-  _generalGroup: FormGroup;
+  _editForm: UntypedFormGroup;
+  _generalGroup: UntypedFormGroup;
   errors: any;
 
   // submit indice
@@ -79,7 +79,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _frequencyService: FrequencyService,
     private _compoIndiceService: CompoIndiceService,
     private _indiceSegmentationService: IndiceSegmentationService,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef,
   ) {
     super();
@@ -171,8 +171,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
      //console.log(this._editForm.getRawValue().general.IndiceSousJacentISIN);
      return this._editForm.getRawValue().general.IndiceSousJacentISIN;
    }*/
-  get CompoIndice(): FormArray {
-    return this._editForm.controls.compo as FormArray;
+  get CompoIndice(): UntypedFormArray {
+    return this._editForm.controls.compo as UntypedFormArray;
   }
   addAction(v?: CompoIndice) {
     this.addCompoIndice(TypeCompoIndice.Action, v);
@@ -217,7 +217,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   onChangeStatus(event:MatSelectChange){
     //console.log(event.value);
     //console.log(event.source.ngControl.control.parent);// this._generalGroup.patchValue
-    (event.source.ngControl.control.parent as FormGroup).patchValue({StatutLIB:StatutMap.get(event.value)});
+    (event.source.ngControl.control.parent as UntypedFormGroup).patchValue({StatutLIB:StatutMap.get(event.value)});
   }
   getLincketISIN(compo: CompoIndice): string {
     return compo.EquityLinked ? compo.EquityLinked.Isin : compo.IndiceLinked?.Isin;
@@ -334,7 +334,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     if (this._editForm.status == "INVALID") {
       var mapErreur: Map<string, string> = new Map<string, string>();
       if (this._editForm.controls.general.status == "INVALID") {
-        var formGenenal: FormGroup = this._editForm.controls.general as FormGroup;
+        var formGenenal: UntypedFormGroup = this._editForm.controls.general as UntypedFormGroup;
         var controls = formGenenal.controls;
         if ((controls.ISIN.errors != null && controls.ISIN.errors.required) || (controls.DeviseID.errors != null && controls.DeviseID.errors.required)
           || (controls.Name.errors != null && controls.Name.errors.required) || (controls.TypeIndiceID.errors != null && controls.TypeIndiceID.errors.required)
@@ -347,10 +347,10 @@ export class EditComponent extends TerminateComponent implements OnInit {
         }
       }
     if (this._editForm.controls.compo.status == "INVALID") {
-      var formCompo: FormGroup = this._editForm.controls.compo as FormGroup;
+      var formCompo: UntypedFormGroup = this._editForm.controls.compo as UntypedFormGroup;
       var controls = formCompo.controls;
       for (let i in controls) {
-        var formCompoI: FormGroup = controls[i] as FormGroup;
+        var formCompoI: UntypedFormGroup = controls[i] as UntypedFormGroup;
         if (formCompoI.status == "INVALID") {
           var controlsI = formCompoI.controls;
           if ((controlsI.ISIN.errors != null && controlsI.ISIN.errors.required)

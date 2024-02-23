@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
-import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { DefaultValuesService } from "../../../services/default-values.service";
 import { NavfieldsMap } from "../../../../../common/enums/nav-fields.enum";
@@ -16,7 +16,7 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
   styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
-  _editForm: FormGroup;
+  _editForm: UntypedFormGroup;
 
   tables = TablesMap;
   navfields = NavfieldsMap;
@@ -27,7 +27,7 @@ export class EditComponent implements OnInit {
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _defaultValueService: DefaultValuesService,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {}
 

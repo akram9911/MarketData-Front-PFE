@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, Inject, OnInit } from "@angular/core";
 import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
@@ -18,14 +18,14 @@ import { Console } from "console";
   styleUrls: ["./update.component.scss"],
 })
 export class UpdateComponent implements OnInit, AfterViewInit {
-  updateForm: FormGroup;
+  updateForm: UntypedFormGroup;
   CurveMaturityEnum = [CurveMaturity.ShortTerm, CurveMaturity.LongTerm];
   selectedCurveMaturity: any;
   selectedIsin : any;
   errors;
 
   //auto complete isin
-  searchIsinControl = new FormControl("");
+  searchIsinControl = new UntypedFormControl("");
   isins: string[];
 
   bondsReferentialList : any[];
@@ -36,7 +36,7 @@ export class UpdateComponent implements OnInit, AfterViewInit {
     private euroBondZcSettingService: EuroBondZcSettingService,
     // private bondService: BondService,
     // private issuerService: IssuerService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
   ngAfterViewInit(): void {
     if(this.data.update)

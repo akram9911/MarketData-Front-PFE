@@ -18,7 +18,7 @@ import {
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { ActivatedRoute } from "@angular/router";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from "@angular/forms";
 import { SNAP_TIME_VALUES } from "../../helpers/consts";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
@@ -57,9 +57,9 @@ export class BondComponent extends PswCRUDComponent {
   snapTimeValues = SNAP_TIME_VALUES;
   snapInterval = false;
 
-  searchForm: FormGroup;
+  searchForm: UntypedFormGroup;
   /*Ric Autocomplete */
-  searchRicControl = new FormControl("");
+  searchRicControl = new UntypedFormControl("");
   filteredRics;
 
   constructor(
@@ -71,7 +71,7 @@ export class BondComponent extends PswCRUDComponent {
     private snackBarNotification: MatSnackBar,
     private titleService: Title,
     route: ActivatedRoute,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = "Bonds";

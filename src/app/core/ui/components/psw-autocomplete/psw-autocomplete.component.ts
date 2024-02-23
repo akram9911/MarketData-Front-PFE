@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
-import { FormControl } from "@angular/forms";
+import { UntypedFormControl } from "@angular/forms";
 import { Observable } from "rxjs";
 import { map, startWith } from "rxjs/operators";
 
@@ -19,14 +19,14 @@ export class PswAutocompleteComponent implements OnInit {
   @Input() label = ""
   @Output() selected = new EventEmitter();
 
-  searchControl: FormControl;
+  searchControl: UntypedFormControl;
   filteredItems: Observable<any[]>;
   selectedItems = [];
 
   constructor() {}
 
   ngOnInit(): void {
-    this.searchControl = new FormControl(
+    this.searchControl = new UntypedFormControl(
       this.items.find((x) => x[this.valueProp] === this.initialValue)
     );
     this.filteredItems = this.searchControl.valueChanges.pipe(

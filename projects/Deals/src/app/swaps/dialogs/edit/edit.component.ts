@@ -1,5 +1,5 @@
 import { AfterContentChecked, Component, Inject, OnInit } from "@angular/core";
-import { FormArray, FormBuilder, FormGroup } from "@angular/forms";
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import {
   DialogResponse,
@@ -27,7 +27,7 @@ import { SwapDealService } from "../../services/swap.service";
   styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
-  editForm: FormGroup;
+  editForm: UntypedFormGroup;
   basicListsMap: Map<number, BasicModel[]>;
   BasicTypes = BasicTypes;
   swap: SwapDeal;
@@ -39,7 +39,7 @@ export class EditComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private swapDealService: SwapDealService,
     private swapLegService: SwapLegService,
     private swapScheduleService: SwapScheduleService,
@@ -136,8 +136,8 @@ export class EditComponent implements OnInit {
     }
   }
 
-  get swapLegs(): FormArray {
-    return this.editForm.controls.SwapLegs as FormArray;
+  get swapLegs(): UntypedFormArray {
+    return this.editForm.controls.SwapLegs as UntypedFormArray;
   }
   addSwapLeg(swapLeg: SwapLeg): void {
     const legFormGroup = this.fb.group({
@@ -194,18 +194,18 @@ export class EditComponent implements OnInit {
     });
     if (swapLeg.SwapSchedules.length > 0) {
       swapLeg.SwapSchedules.map((schedule) => {
-        (legFormGroup.controls.SwapSchedules as FormArray).push(
+        (legFormGroup.controls.SwapSchedules as UntypedFormArray).push(
           this.addSwapSchedule(schedule)
         );
       });
     }
     this.swapLegs.push(legFormGroup);
   }
-  swapSchedules(swapLegIdx): FormArray {
+  swapSchedules(swapLegIdx): UntypedFormArray {
     return this.editForm.controls.SwapLegs[swapLegIdx].controls
-      .SwapSchedules as FormArray;
+      .SwapSchedules as UntypedFormArray;
   }
-  addSwapSchedule(swapSchedule): FormGroup {
+  addSwapSchedule(swapSchedule): UntypedFormGroup {
     return this.fb.group({
       ID: [swapSchedule.ID || null, [ServerValidation]],
       EndDate: [swapSchedule.EndDate || null, [ServerValidation]],

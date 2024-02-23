@@ -3,7 +3,7 @@ import { Title } from "@angular/platform-browser";
 import { MatDialog } from "@angular/material/dialog";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { OpcvmSearchCriteria } from "../models/opcvm-search-criteria.model";
-import { FormBuilder, FormGroup } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup } from "@angular/forms";
 import { ActivatedRoute } from "@angular/router";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { MatSnackBar } from "@angular/material/snack-bar";
@@ -21,7 +21,7 @@ import { CONSTS } from "src/environments/environment.consts";
 
 export class OpcvmComponent extends PswCRUDComponent {
     searchCriteria: OpcvmSearchCriteria;
-    searchForm: FormGroup;
+    searchForm: UntypedFormGroup;
 
     constructor(
       private _opcvmService: VLOpcvmService,
@@ -30,7 +30,7 @@ export class OpcvmComponent extends PswCRUDComponent {
         private snackBarNotification: MatSnackBar,
         private titleService: Title,
         route: ActivatedRoute,
-        private fb: FormBuilder
+        private fb: UntypedFormBuilder
       ) {
         super(dialog, _sss, titleService, snackBarNotification, route);
         this.title = "VL OPCVM";

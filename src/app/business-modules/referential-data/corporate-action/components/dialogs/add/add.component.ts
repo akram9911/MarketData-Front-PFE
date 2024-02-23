@@ -24,9 +24,9 @@ import {
 } from "../../../../common/models/common-models.model";
 import { CorporateActionDto } from "../../../models/search/corporate-action-dto.model";
 import {
-  FormGroup,
-  FormControl,
-  FormBuilder,
+  UntypedFormGroup,
+  UntypedFormControl,
+  UntypedFormBuilder,
   AbstractControl,
 } from "@angular/forms";
 import { Validators } from "@angular/forms";
@@ -57,17 +57,17 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
 export class AddComponent extends TerminateComponent implements OnInit {
   _action: CorporateActionDto;
 
-  emptyControl: FormControl = new FormControl();
+  emptyControl: UntypedFormControl = new UntypedFormControl();
 
   swiftCodes: SwiftCode[] = [];
   osttypes: CorpActionType[] = [];
   currencies: Currency[] = [];
   centraliseurs: CentralizingAgent[] = [];
 
-  _addForm: FormGroup;
-  _generalGroup: FormGroup;
-  _datesGroup: FormGroup;
-  _priceGroup: FormGroup;
+  _addForm: UntypedFormGroup;
+  _generalGroup: UntypedFormGroup;
+  _datesGroup: UntypedFormGroup;
+  _priceGroup: UntypedFormGroup;
   errors: any;
 
   constructor(
@@ -79,7 +79,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     private _currencyService: CurrenciesService,
     private _centralizingAgentService: CentralizingAgentService,
     private _requiredFieldService: RequiredFieldsService,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
     super();

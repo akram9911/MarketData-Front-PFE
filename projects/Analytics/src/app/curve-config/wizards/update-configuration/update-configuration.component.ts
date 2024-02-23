@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormArray, FormBuilder, FormGroup } from "@angular/forms";
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup } from "@angular/forms";
 import {
   MatDialog,
   MatDialogRef,
@@ -31,7 +31,7 @@ import { includes } from "lodash";
   styleUrls: ["./update-configuration.component.scss"],
 })
 export class UpdateConfigurationComponent implements OnInit {
-  updateForm: FormGroup;
+  updateForm: UntypedFormGroup;
   errors;
   formGroupErrors = {
     General: false,
@@ -59,7 +59,7 @@ export class UpdateConfigurationComponent implements OnInit {
     public dialogRef: MatDialogRef<UpdateConfigurationComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private dialog: MatDialog,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private snackbar: MatSnackBar,
     private deskService: DeskService,
     private dealsFolderService: FolderService,
@@ -88,12 +88,12 @@ export class UpdateConfigurationComponent implements OnInit {
     }
   }
 
-  get GlobalConfigurations(): FormArray {
-    return this.updateForm.get("GlobalConfigurations") as FormArray;
+  get GlobalConfigurations(): UntypedFormArray {
+    return this.updateForm.get("GlobalConfigurations") as UntypedFormArray;
   }
 
-  get SpecificConfigurations(): FormArray {
-    return this.updateForm.get("SpecificConfigurations") as FormArray;
+  get SpecificConfigurations(): UntypedFormArray {
+    return this.updateForm.get("SpecificConfigurations") as UntypedFormArray;
   }
 
   initInstrumentsGroup() {
@@ -107,10 +107,10 @@ export class UpdateConfigurationComponent implements OnInit {
     );
   }
 
-  getInstrumentConfigs(idx): FormArray {
+  getInstrumentConfigs(idx): UntypedFormArray {
     return this.updateForm.get(
       `GlobalConfigurations.${idx}.InstrumentConfigurations`
-    ) as FormArray;
+    ) as UntypedFormArray;
   }
 
   AddFolder(folders: any[]): void {

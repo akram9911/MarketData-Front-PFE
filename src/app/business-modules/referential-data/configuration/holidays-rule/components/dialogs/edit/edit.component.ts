@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
-import { FormGroup, FormBuilder, Validators, FormArray } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder, Validators, UntypedFormArray } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { HolidaysRuleService } from "../../../services/holidays-rule.service";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
@@ -32,9 +32,9 @@ import { takeUntil } from "rxjs/operators";
   styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
-  _editForm: FormGroup;
-  dayOfYearSelectorFormGroup: FormGroup;
-  generalFormGroup: FormGroup;
+  _editForm: UntypedFormGroup;
+  dayOfYearSelectorFormGroup: UntypedFormGroup;
+  generalFormGroup: UntypedFormGroup;
 
   editedHolidayRule: HolidaysRule;
 
@@ -55,7 +55,7 @@ export class EditComponent implements OnInit {
     private _holidayRuleService: HolidaysRuleService,
     private _holidayService: HolidayService,
     private _calendarService: CalendarService,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {}
 
@@ -138,7 +138,7 @@ export class EditComponent implements OnInit {
 
   // Holiday list dynamic form array functions
   get HolidaysListArray() {
-    return this._editForm.controls.HolidaysList as FormArray;
+    return this._editForm.controls.HolidaysList as UntypedFormArray;
   }
   addHoliday() {
     this.HolidaysListArray.push(

@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject, EventEmitter, Output } from "@angular/core";
 import { CategoryService } from "../../services/category.service";
-import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from "@angular/forms";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { Category } from "../../models/category.model";
 import { DocumentationCategoriesComponent } from "../../documentation-categories.component";
@@ -17,7 +17,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
   styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
   errors;
   @Output() saveEvent = new EventEmitter<any>();
   documentationCategoriesComponent: DocumentationCategoriesComponent;
@@ -27,7 +27,7 @@ export class AddComponent implements OnInit {
     private _categoryService: CategoryService,
     private _versionService: VersionService,
     private _documentService: DocumentService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private _snackBar: MatSnackBar
   ) {}
 

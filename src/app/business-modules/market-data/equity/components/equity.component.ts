@@ -23,7 +23,7 @@ import {
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { RateExportService } from "../../rates/services/rate-export.service";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from "@angular/forms";
 import { SNAP_TIME_VALUES } from "../../helpers/consts";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { MatTableDataSource } from "@angular/material/table";
@@ -77,9 +77,9 @@ export class EquityComponent extends PswCRUDComponent {
   snapTimeValues = SNAP_TIME_VALUES;
   snapInterval = false;
 
-  searchForm: FormGroup;
+  searchForm: UntypedFormGroup;
   /*Ric Autocomplete */
-  searchRicControl = new FormControl("");
+  searchRicControl = new UntypedFormControl("");
   filteredRics;
 
   public chartOptions: Partial<ApexChartOptions>;
@@ -93,7 +93,7 @@ export class EquityComponent extends PswCRUDComponent {
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
     private titleService: Title,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {
     super(dialog, _sss, titleService, snackBarNotification, _route);
     this.displayedColumns = this.columns = STOCK_INTRADAY_COLUMNS;

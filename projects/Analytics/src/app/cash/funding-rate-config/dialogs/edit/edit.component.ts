@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { Folder } from "projects/Deals/src/app/common/basic.model";
 import { FolderService } from "projects/Deals/src/app/common/basic.service";
@@ -21,7 +21,7 @@ import { FundingRateConfigService } from "../../services/funding-rate-config.ser
   styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
-  editForm: FormGroup;
+  editForm: UntypedFormGroup;
   errors;
 
   folders: Folder[] = [];
@@ -36,7 +36,7 @@ export class EditComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fundingRateConfigService: FundingRateConfigService,
     private folderService: FolderService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private fixingService: FixingService
   ) {}
 

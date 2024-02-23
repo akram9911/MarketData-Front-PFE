@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormArray, FormBuilder } from "@angular/forms";
+import { UntypedFormArray, UntypedFormBuilder } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import {
   DialogResponse,
@@ -13,12 +13,12 @@ import { CurveResultService } from "../../components/curve-type-config/services/
   styleUrls: ["./fxforward-spread.component.scss"],
 })
 export class FxforwardSpreadComponent implements OnInit {
-  spreadsForm: FormArray;
+  spreadsForm: UntypedFormArray;
   loading = true;
   constructor(
     public dialogRef: MatDialogRef<FxforwardSpreadComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private curveResultService: CurveResultService
   ) {}
 

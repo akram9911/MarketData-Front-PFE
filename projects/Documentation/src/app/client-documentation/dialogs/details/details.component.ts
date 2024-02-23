@@ -20,7 +20,7 @@ import { Version } from "../../../documentation-version/models/version.model";
 import { version } from "punycode";
 import { Tag } from "../../../documentation-tags/models/tag.model";
 import { environment } from "src/environments/environment";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { DocumentContentDto } from "../../models/document-content-dto.model";
 import { Attachment } from "../../models/attachment.model";
 import { saveAs as importedSaveAs } from "file-saver";
@@ -53,7 +53,7 @@ export class DetailsComponent implements OnInit {
   isDraftedDocument: boolean;
   tags: Tag[];
   tinyConfig = null;
-  detailstForm: FormGroup;
+  detailstForm: UntypedFormGroup;
   currentAttachments: Attachment[];
   // The WYSIWYG content to be displayed with mathjax
   selectedContent: MathContent;
@@ -74,7 +74,7 @@ export class DetailsComponent implements OnInit {
     private documentService: DocumentService,
     private attachmentService: AttachmentService,
     private _dialogService: MatDialog,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private _snackBar: MatSnackBar,
     private _authService: AuthenticationService,
     private route: ActivatedRoute,

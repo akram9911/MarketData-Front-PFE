@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
-import { FormGroup, FormBuilder, Validators, FormArray } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder, Validators, UntypedFormArray } from "@angular/forms";
 import { HolidaysRuleService } from "../../../services/holidays-rule.service";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 import {
@@ -32,9 +32,9 @@ import { DayOfWeekMap } from "../../../../../common/enums/day-of-week.enum";
   ],
 })
 export class AddComponent implements OnInit {
-  _addForm: FormGroup;
-  dayOfYearSelectorFormGroup: FormGroup;
-  generalFormGroup: FormGroup;
+  _addForm: UntypedFormGroup;
+  dayOfYearSelectorFormGroup: UntypedFormGroup;
+  generalFormGroup: UntypedFormGroup;
 
   holidayRecurrences = HolidayRecurrenceMap;
   calendars: Calendar[] = [];
@@ -53,7 +53,7 @@ export class AddComponent implements OnInit {
     private _holidayRuleService: HolidaysRuleService,
     private _holidayService: HolidayService,
     private _calendarService: CalendarService,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {}
 
@@ -87,7 +87,7 @@ export class AddComponent implements OnInit {
 
   // Holiday list dynamic form array functions
   get HolidaysListArray() {
-    return this._addForm.controls.HolidaysList as FormArray;
+    return this._addForm.controls.HolidaysList as UntypedFormArray;
   }
   addHoliday() {
     this.HolidaysListArray.push(

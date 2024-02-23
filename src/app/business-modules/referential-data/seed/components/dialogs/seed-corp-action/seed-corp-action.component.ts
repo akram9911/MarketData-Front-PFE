@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from "@angular/forms";
 import { Subject } from "rxjs";
 import { SeedService } from "../../../services/seed.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
@@ -20,7 +20,7 @@ import {
   styleUrls: ["./seed-corp-action.component.scss"],
 })
 export class SeedCorpActionComponent implements OnInit {
-  seedCorpActionForm: FormGroup;
+  seedCorpActionForm: UntypedFormGroup;
   swiftCodes: SwiftCode[] = [];
   countries: Country[] = [];
   isLoadingResults = false;
@@ -35,7 +35,7 @@ export class SeedCorpActionComponent implements OnInit {
     private countryService: CountriesService,
     public dialogRef: MatDialogRef<SeedEquityComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit(): void {
