@@ -191,7 +191,7 @@ export class LogsComponent extends PswCRUDComponent {
   }
 
   add(event: MatChipInputEvent): void {
-    const input = event.input;
+    const input = event.chipInput.inputElement;
     const value = event.value;
 
     if ((value || "").trim()) {

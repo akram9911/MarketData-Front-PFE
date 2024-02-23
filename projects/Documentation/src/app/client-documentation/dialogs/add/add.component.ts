@@ -245,7 +245,7 @@ export class AddComponent implements OnInit {
 
   // Tags autocomplete event handlers
   add(event: MatChipInputEvent): void {
-    const input = event.input;
+    const input = event.chipInput.inputElement;
     const value = event.value;
     // Add our fruit
     if ((value || "").trim()) {
