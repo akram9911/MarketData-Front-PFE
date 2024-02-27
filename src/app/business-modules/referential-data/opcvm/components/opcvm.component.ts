@@ -20,7 +20,7 @@ import { PageEvent } from "@angular/material/paginator";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { takeUntil } from "rxjs/operators";
 import { OpcvmSearchCriteria } from "../models/opcvm-search-criteria.model";
-import { FormBuilder, FormGroup } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup } from "@angular/forms";
 import { Opcvm } from "../models/opcvm.model";
 import { AddComponent } from "./dialogs/add/add.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
@@ -41,7 +41,7 @@ export class OpcvmComponent extends PswCRUDComponent {
   issuers: Issuer[] = [];
   currencies: Currency[] = [];
   searchCriteria: OpcvmSearchCriteria;
-  searchForm: FormGroup;
+  searchForm: UntypedFormGroup;
 
   /**
    *  Opcvm Component Constructor
@@ -60,7 +60,7 @@ export class OpcvmComponent extends PswCRUDComponent {
     private _currencyService: CurrenciesService,
     private _sss: SidebarStateService,
     route: ActivatedRoute,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.OpcvmTitle;

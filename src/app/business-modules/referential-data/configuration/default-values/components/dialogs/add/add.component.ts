@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
-import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { DefaultValuesService } from "../../../services/default-values.service";
 import {
@@ -16,7 +16,7 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
   styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-  _addForm: FormGroup;
+  _addForm: UntypedFormGroup;
   tables = TablesMap;
   navfields = NavfieldsMap;
   errors;
@@ -25,7 +25,7 @@ export class AddComponent implements OnInit {
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _defaultValueService: DefaultValuesService,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {}
 

@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormGroup } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { BondService } from "projects/Deals/src/app/bonds/services/bond.service";
 import {
@@ -32,7 +32,7 @@ import { InstrumentConfigurationService } from "../../services/instrument-config
   styleUrls: ["./add-instrument-config.component.scss"],
 })
 export class AddInstrumentConfigComponent implements OnInit {
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
   errors;
 
   desks = [];
@@ -49,7 +49,7 @@ export class AddInstrumentConfigComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<AddInstrumentConfigComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private deskService: DeskService,
     private configService: PricingConfigurationService,
     private folderService: CurveConfigFolderService,

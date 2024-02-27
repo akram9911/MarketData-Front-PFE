@@ -6,7 +6,7 @@ import {
   OnInit,
   ViewChild,
 } from "@angular/core";
-import { FormArray, FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from "@angular/forms";
 import { MatAutocompleteSelectedEvent } from "@angular/material/autocomplete";
 import { MatChipInputEvent } from "@angular/material/chips";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
@@ -35,7 +35,7 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
   styleUrls: ["./update-bond-curve.component.scss"],
 })
 export class UpdateBondCurveComponent implements OnInit {
-  updateForm: FormGroup;
+  updateForm: UntypedFormGroup;
   curves = Curve;
   currencies = CurveConfigCurrency;
   indexations = SwapLegIndexation;
@@ -53,7 +53,7 @@ export class UpdateBondCurveComponent implements OnInit {
   isins = [];
 
   //auto complete isins
-  searchIsinControl = new FormControl("");
+  searchIsinControl = new UntypedFormControl("");
   filteredIsins: Observable<any>;
   isinsToUpdate = [];
 
@@ -63,7 +63,7 @@ export class UpdateBondCurveComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<UpdateBondCurveComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private bondctService: BondCurveResultService,
     private curveResultService: CurveResultService,
     private bondFixingService: BondFixingService,
@@ -104,10 +104,10 @@ export class UpdateBondCurveComponent implements OnInit {
   }
 
   get DiscountCurve() {
-    return this.updateForm.get("DiscountingResults") as FormArray;
+    return this.updateForm.get("DiscountingResults") as UntypedFormArray;
   }
   get ProjectionCurve() {
-    return this.updateForm.get("ProjectionResults") as FormArray;
+    return this.updateForm.get("ProjectionResults") as UntypedFormArray;
   }
 
   private _filterCurves(value: string): CurveResult[] {

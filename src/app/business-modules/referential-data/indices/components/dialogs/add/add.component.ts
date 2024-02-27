@@ -1,6 +1,6 @@
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 import { ChangeDetectorRef, Component, Inject, OnInit, ViewChild } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatStepper } from '@angular/material/stepper';
 import { TerminateComponent } from 'src/app/core/ui/components/terminate/terminate.component';
@@ -34,8 +34,8 @@ import * as errMessage from  'src/assets/messages/referential/IndiceErrMessage.j
   ],
 })
 export class AddComponent extends TerminateComponent implements OnInit {
-  _addForm: FormGroup;
-  _generalGroup: FormGroup;
+  _addForm: UntypedFormGroup;
+  _generalGroup: UntypedFormGroup;
   errors: any;
 
   // submit Indive
@@ -82,7 +82,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     private _frequencyService: FrequencyService,
     private _compoIndiceService: CompoIndiceService,
     private _indiceSegmentationService: IndiceSegmentationService,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
     super();
@@ -182,8 +182,8 @@ export class AddComponent extends TerminateComponent implements OnInit {
       });
 
   }
-  get CompoIndice(): FormArray {
-    return this._addForm.controls.compo as FormArray;
+  get CompoIndice(): UntypedFormArray {
+    return this._addForm.controls.compo as UntypedFormArray;
   }
   selectIsin(isin: any, i: number): void {
     const oldIsin = this.CompoIndice.at(i).value.ISIN;
@@ -234,7 +234,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     if (this._addForm.status == "INVALID") {
       var mapErreur: Map<string, string> = new Map<string, string>();
       if (this._addForm.controls.general.status == "INVALID") {
-        var formGenenal: FormGroup = this._addForm.controls.general as FormGroup;
+        var formGenenal: UntypedFormGroup = this._addForm.controls.general as UntypedFormGroup;
         var controls = formGenenal.controls;
         if ((controls.ISIN.errors != null && controls.ISIN.errors.required) || (controls.DeviseID.errors != null && controls.DeviseID.errors.required)
           || (controls.Name.errors != null && controls.Name.errors.required) || (controls.TypeIndiceID.errors != null && controls.TypeIndiceID.errors.required)
@@ -247,10 +247,10 @@ export class AddComponent extends TerminateComponent implements OnInit {
         }
       }
       if (this._addForm.controls.compo.status == "INVALID") {
-        var formCompo: FormGroup = this._addForm.controls.compo as FormGroup;
+        var formCompo: UntypedFormGroup = this._addForm.controls.compo as UntypedFormGroup;
         var controls = formCompo.controls;
         for (let i in controls) {
-          var formCompoI: FormGroup = controls[i] as FormGroup;
+          var formCompoI: UntypedFormGroup = controls[i] as UntypedFormGroup;
           if (formCompoI.status == "INVALID") {
             var controlsI = formCompoI.controls;
             if ((controlsI.ISIN.errors != null && controlsI.ISIN.errors.required)

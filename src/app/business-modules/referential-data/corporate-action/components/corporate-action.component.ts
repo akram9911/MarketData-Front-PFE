@@ -23,7 +23,7 @@ import {
 import { AddComponent } from "./dialogs/add/add.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
-import { FormControl } from "@angular/forms";
+import { UntypedFormControl } from "@angular/forms";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { takeUntil } from "rxjs/operators";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
@@ -52,7 +52,7 @@ export class CorporateActionComponent extends PswCRUDComponent {
   swiftCodes: SwiftCode[] = [];
   corpActionTypes: CorpActionType[] = [];
 
-  searchIsinControl = new FormControl("");
+  searchIsinControl = new UntypedFormControl("");
   isins: string[];
 
   /**

@@ -29,7 +29,7 @@ import {
   Indexation,
   Depositaire,
 } from "../../../../common/models/common-models.model";
-import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { AddComponent } from "projects/QuantitativeResearch/src/app/emergency-level/dialogs/add/add.component";
 import { EquityService } from "../../../services/equity.service";
@@ -92,11 +92,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
 
   depositairesCentral: BasicModel[] = [];
 
-  _editForm: FormGroup;
-  _generalGroup: FormGroup;
-  _emissionGroup: FormGroup;
-  _cotationGroup: FormGroup;
-  _otherGroup: FormGroup;
+  _editForm: UntypedFormGroup;
+  _generalGroup: UntypedFormGroup;
+  _emissionGroup: UntypedFormGroup;
+  _cotationGroup: UntypedFormGroup;
+  _otherGroup: UntypedFormGroup;
   errors: any;
 
   constructor(
@@ -108,7 +108,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _basicTypeGetterService: BasicTypeGetterService,
     private _bondSubClassService : BondSubClassService,
     private _indexationsService : IndexationsService,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
     super();

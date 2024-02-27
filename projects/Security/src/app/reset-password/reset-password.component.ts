@@ -1,8 +1,8 @@
 import { Component, OnInit } from "@angular/core";
 import {
-  FormBuilder,
+  UntypedFormBuilder,
   FormControl,
-  FormGroup,
+  UntypedFormGroup,
   ValidationErrors,
   ValidatorFn,
   Validators,
@@ -12,7 +12,7 @@ import { AccountService } from "../users/services/account.service";
 import Swal from "sweetalert2";
 
 export const passwordMatchValidator: ValidatorFn = (
-  formGroup: FormGroup
+  formGroup: UntypedFormGroup
 ): ValidationErrors | null => {
   if (formGroup.get("password").value === formGroup.get("password2").value) {
     return null;
@@ -29,14 +29,14 @@ export class ResetPasswordComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private accountService: AccountService
   ) {}
 
   valid: false;
   userId;
   token;
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   errors$;
 
   ngOnInit(): void {

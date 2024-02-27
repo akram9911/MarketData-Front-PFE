@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormArray, FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import { forkJoin, Observable } from "rxjs";
 import {
@@ -19,7 +19,7 @@ const URLREGEX = "(http?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?";
   styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
   errors;
 
   projects: ClaimProject[] = [];
@@ -30,7 +30,7 @@ export class AddComponent implements OnInit {
     private envService: DeploymentEnvironmentService,
     private platformService: PlatformEnvironmentEndpointService,
     private projectService: ClaimProjectService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit(): void {
@@ -60,12 +60,12 @@ export class AddComponent implements OnInit {
   }
 
   addPlatformEndpoint(): void {
-    (this.addForm.get("Endpoints") as FormArray).push(
+    (this.addForm.get("Endpoints") as UntypedFormArray).push(
       this.createPlatformEndpoint()
     );
   }
   DeletePlatforlEndpoint(i) {
-    (this.addForm.get("Endpoints") as FormArray).removeAt(i);
+    (this.addForm.get("Endpoints") as UntypedFormArray).removeAt(i);
   }
 
   submit() {

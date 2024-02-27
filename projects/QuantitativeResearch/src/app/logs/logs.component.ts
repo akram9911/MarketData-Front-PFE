@@ -1,9 +1,9 @@
 import { COMMA, ENTER } from "@angular/cdk/keycodes";
 import { Component, ElementRef, OnInit, ViewChild } from "@angular/core";
 import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from "@angular/forms";
 import { Title } from "@angular/platform-browser";
@@ -41,7 +41,7 @@ const extendedMoment = extendMoment(moment);
 })
 export class LogsComponent extends PswCRUDComponent {
   searchCriteria: LogEntrySearchCriteria;
-  searchForm: FormGroup;
+  searchForm: UntypedFormGroup;
 
   // lists
   projects = [
@@ -66,7 +66,7 @@ export class LogsComponent extends PswCRUDComponent {
   selectable = true;
   removable = true;
   separatorKeysCodes: number[] = [ENTER, COMMA];
-  tagCtrl = new FormControl();
+  tagCtrl = new UntypedFormControl();
   filteredTags: Observable<string[]>;
   tags: string[] = [];
 
@@ -84,7 +84,7 @@ export class LogsComponent extends PswCRUDComponent {
     private _sss: SidebarStateService,
     route: ActivatedRoute,
     private _logService: LogService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private excelService: ExcelService
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
@@ -191,7 +191,7 @@ export class LogsComponent extends PswCRUDComponent {
   }
 
   add(event: MatChipInputEvent): void {
-    const input = event.input;
+    const input = event.chipInput.inputElement;
     const value = event.value;
 
     if ((value || "").trim()) {

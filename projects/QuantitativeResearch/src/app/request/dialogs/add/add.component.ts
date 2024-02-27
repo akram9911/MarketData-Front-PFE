@@ -12,7 +12,7 @@ import { RequestTypeService } from "../../../type-request/services/requestType.s
 import { RequestType } from "../../../type-request/models/requestType.model";
 
 import { read } from "fs";
-import { FormGroup, FormBuilder } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder } from "@angular/forms";
 import { AttachmentService } from "../../../attachment/services/project.service";
 import { EmergencyLevelService } from "../../../emergency-level/services/emergency-level.service";
 import { EmergencyLevel } from "../../../emergency-level/models/emergencylevel.model";
@@ -51,7 +51,7 @@ export class AddComponent implements OnInit {
 
   selectedProjectTypes: ProjectType[] = [];
 
-  uploadForm: FormGroup;
+  uploadForm: UntypedFormGroup;
 
   file: File;
   show = false;
@@ -73,7 +73,7 @@ export class AddComponent implements OnInit {
     private _typeProjectService: ProjectTypeService,
     private _typeResearchService: QuantitativeResearchTypeService,
     private _attachmentService: AttachmentService,
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     private _emergencyLevelService: EmergencyLevelService,
     private _statusService: StatusService,
     private _ticketTypeService: TicketTypeService

@@ -22,7 +22,7 @@ import {
   FIELDSNAMELIST_SUFFIX,
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { RateExportService } from "../services/rate-export.service";
-import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from "@angular/forms";
 import { map, startWith } from "rxjs/operators";
 import { SNAP_TIME_VALUES } from "../../helpers/consts";
 import {
@@ -57,9 +57,9 @@ export class RatesComponent extends PswCRUDComponent {
 
   CURVES = InternalCurveType;
 
-  searchForm: FormGroup;
+  searchForm: UntypedFormGroup;
   /*Ric Autocomplete */
-  searchRicControl = new FormControl("");
+  searchRicControl = new UntypedFormControl("");
   filteredRics;
 
   tableExpanded = false;
@@ -77,7 +77,7 @@ export class RatesComponent extends PswCRUDComponent {
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
     private titleService: Title,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {
     super(dialog, _sss, titleService, snackBarNotification, _route);
     this.title = "Rates";

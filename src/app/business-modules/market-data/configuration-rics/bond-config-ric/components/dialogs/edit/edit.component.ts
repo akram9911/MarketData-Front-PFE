@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { SourceApiMap } from "src/app/business-modules/market-data/common/enums.enum";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
@@ -17,7 +17,7 @@ import { BondConfigRicService } from "../../../services/bond-config-ric.service"
   styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
-  editForm: FormGroup;
+  editForm: UntypedFormGroup;
   config: BondConfigRic;
   errors;
 
@@ -27,7 +27,7 @@ export class EditComponent implements OnInit {
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private bondConfigService: BondConfigRicService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit(): void {

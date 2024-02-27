@@ -1,5 +1,5 @@
 import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { Observable, Subject } from "rxjs";
 import { takeUntil } from "rxjs/operators";
@@ -47,7 +47,7 @@ export enum SeedCategory {
   styleUrls: ["./seed-deals.component.scss"],
 })
 export class SeedDealsComponent implements OnInit, OnDestroy {
-  seedForm: FormGroup;
+  seedForm: UntypedFormGroup;
   isLoadingResults = false;
   errors;
 
@@ -72,7 +72,7 @@ export class SeedDealsComponent implements OnInit, OnDestroy {
     private _userService: UserService,
     public dialogRef: MatDialogRef<SeedDealsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit(): void {

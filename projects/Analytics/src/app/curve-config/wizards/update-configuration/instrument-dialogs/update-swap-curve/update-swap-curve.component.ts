@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormArray, FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import {
   MatDialog,
   MatDialogRef,
@@ -27,7 +27,7 @@ import { SwapCurveResultService } from "./services/swap-curve-result.service";
   styleUrls: ["./update-swap-curve.component.scss"],
 })
 export class UpdateSwapCurveComponent implements OnInit {
-  updateForm: FormGroup;
+  updateForm: UntypedFormGroup;
   curves = Curve;
   currencies = CurveConfigCurrency;
 
@@ -51,7 +51,7 @@ export class UpdateSwapCurveComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<UpdateSwapCurveComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private swapCurveService: SwapCurveResultService,
     private curveResultService: CurveResultService,
     private dialog: MatDialog
@@ -115,14 +115,14 @@ export class UpdateSwapCurveComponent implements OnInit {
     }
   }
 
-  get ProjectionCurve(): FormArray {
-    return this.updateForm.get("ProjectionResults") as FormArray;
+  get ProjectionCurve(): UntypedFormArray {
+    return this.updateForm.get("ProjectionResults") as UntypedFormArray;
   }
-  get DiscountCurve(): FormArray {
-    return this.updateForm.get("DiscountingResults") as FormArray;
+  get DiscountCurve(): UntypedFormArray {
+    return this.updateForm.get("DiscountingResults") as UntypedFormArray;
   }
-  get SpecificSwapSpreads(): FormArray {
-    return this.updateForm.get("SpecificSwapSpreads") as FormArray;
+  get SpecificSwapSpreads(): UntypedFormArray {
+    return this.updateForm.get("SpecificSwapSpreads") as UntypedFormArray;
   }
 
   fillLists(): void {
@@ -225,7 +225,7 @@ export class UpdateSwapCurveComponent implements OnInit {
   reloadSpreads(curve: CurveResult, idx) {
     const spreadsArray = this.updateForm.get(
       `DiscountingResults.${idx}.SwapSpreads`
-    ) as FormArray;
+    ) as UntypedFormArray;
 
     spreadsArray.clear();
     curve.Tenors.map((t) => {
@@ -241,7 +241,7 @@ export class UpdateSwapCurveComponent implements OnInit {
   loadSpreads(curveResultId, configItemId): void {
     const spreadsArray = this.updateForm.get(
       `DiscountingResults.${configItemId}.SwapSpreads`
-    ) as FormArray;
+    ) as UntypedFormArray;
 
     this.dialog
       .open(FxforwardSpreadComponent, {

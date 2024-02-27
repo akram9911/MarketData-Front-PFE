@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { FormGroup, FormBuilder } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { JobPeriodMap } from "src/app/business-modules/pricing-data/job-monitor/models/pricing-data-reschedule-query.model";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import { ValuationJobService } from "../../services/valuation-job.service";
@@ -10,14 +10,14 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
   styleUrls: ["./reschedule.component.scss"],
 })
 export class RescheduleComponent implements OnInit {
-  _rescheduleForm: FormGroup;
+  _rescheduleForm: UntypedFormGroup;
   jobPeriods = JobPeriodMap;
   errors: any;
   constructor(
     public dialogRef: MatDialogRef<RescheduleComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _jobService: ValuationJobService,
-    private _fb: FormBuilder
+    private _fb: UntypedFormBuilder
   ) {}
 
   ngOnInit() {

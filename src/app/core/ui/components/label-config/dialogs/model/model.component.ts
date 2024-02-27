@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import {
@@ -17,14 +17,14 @@ import { BaseModelService } from "../../services/model.service";
 })
 export class BaseModelComponent implements OnInit {
   models: BaseModel[] = [];
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
   errors;
   constructor(
     public dialogRef: MatDialogRef<BaseModelComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private modelService: BaseModelService,
     private labelService: LabelConfigService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private _snackbar: MatSnackBar
   ) {}
 

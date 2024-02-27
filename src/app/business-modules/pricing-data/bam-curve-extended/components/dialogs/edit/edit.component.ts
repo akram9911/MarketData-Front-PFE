@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ServerValidation } from 'src/app/core/forms/validators/custom-validators';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
@@ -16,12 +16,12 @@ import { BamCurveExtendedService } from '../../../services/bam-curve-extended.se
 export class EditComponent implements OnInit {
 
   errors;
-  editForm: FormGroup;
+  editForm: UntypedFormGroup;
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: BamCurveExtended,
     private bamCurveExtendedService: BamCurveExtendedService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit(): void {

@@ -23,7 +23,7 @@ import {
 } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { RateExportService } from "../../rates/services/rate-export.service";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from "@angular/forms";
 import { ChartComponent } from "ng-apexcharts";
 import * as moment from "moment";
 import * as ApexCharts from "apexcharts";
@@ -55,10 +55,10 @@ export class ForexComponent extends PswCRUDComponent {
   snapTimeValues = SNAP_TIME_VALUES;
   snapInterval = false;
 
-  searchForm: FormGroup;
+  searchForm: UntypedFormGroup;
 
   /*Ric Autocomplete */
-  searchRicControl = new FormControl("");
+  searchRicControl = new UntypedFormControl("");
   filteredRics;
 
   // Apex props
@@ -74,7 +74,7 @@ export class ForexComponent extends PswCRUDComponent {
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
     private titleService: Title,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {
     super(dialog, _sss, titleService, snackBarNotification, _route);
     this.title = "Forex";

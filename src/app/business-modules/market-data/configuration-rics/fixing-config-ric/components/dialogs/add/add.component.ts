@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import {
   CurrencyService,
@@ -26,7 +26,7 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
   styleUrls: ["./add.component.scss"],
 })
 export class AddComponent implements OnInit {
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
   errors;
 
   currencies: Currency[] = [];
@@ -41,7 +41,7 @@ export class AddComponent implements OnInit {
     private currencyService: CurrencyService,
     private indexService: IndexDescriptionService,
     private tenorService: TenorDescriptionService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit(): void {

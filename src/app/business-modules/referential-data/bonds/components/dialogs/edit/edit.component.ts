@@ -49,11 +49,11 @@ import {
   CouponMethod,
 } from "../../../../common/enums/common-eums.enum";
 import {
-  FormGroup,
-  FormBuilder,
+  UntypedFormGroup,
+  UntypedFormBuilder,
   Validators,
-  FormArray,
-  FormControl,
+  UntypedFormArray,
+  UntypedFormControl,
 } from "@angular/forms";
 import {
   IssuerService,
@@ -181,15 +181,15 @@ export class EditComponent extends TerminateComponent implements OnInit {
 
   indexationsTenors : IndexationTenor[];
 
-  _editForm: FormGroup;
-  _generalGroup: FormGroup;
-  _emissionGroup: FormGroup;
-  _couponGroup: FormGroup;
-  _conventionsGroup: FormGroup;
-  _extrasGroup: FormGroup;
-  _optionaliteGroup: FormGroup;
-  _convertibiliteGroup: FormGroup;
-  _cashflowGroup: FormGroup;
+  _editForm: UntypedFormGroup;
+  _generalGroup: UntypedFormGroup;
+  _emissionGroup: UntypedFormGroup;
+  _couponGroup: UntypedFormGroup;
+  _conventionsGroup: UntypedFormGroup;
+  _extrasGroup: UntypedFormGroup;
+  _optionaliteGroup: UntypedFormGroup;
+  _convertibiliteGroup: UntypedFormGroup;
+  _cashflowGroup: UntypedFormGroup;
 
   errors: any;
   cashflowGenerationErrors: any;
@@ -205,7 +205,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   isDeviseChanged: boolean = false;
 
   // AutoComplete Isin controls
-  searchIssuerControl = new FormControl("");
+  searchIssuerControl = new UntypedFormControl("");
   filteredIssuers: Observable<Issuer[]>;
 
   optionTypes: Map<number, string>=new Map<number, string>();
@@ -227,7 +227,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _tenorService : TenorService,
     private _indexationTenorService : IndexationTenorService,
     private _centralizingAgentService: CentralizingAgentService,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
     super();
@@ -875,14 +875,14 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
   // Form Array Getters
   get DynamicBondOptions() {
-    return this._optionaliteGroup.controls.DynamicBondOptions as FormArray;
+    return this._optionaliteGroup.controls.DynamicBondOptions as UntypedFormArray;
   }
   get DynamicBondConvertibilityOptions() {
     return this._convertibiliteGroup.controls
-      .DynamicBondConvertibilityOptions as FormArray;
+      .DynamicBondConvertibilityOptions as UntypedFormArray;
   }
   get DynamicCashflows() {
-    return this._editForm.controls.DynamicCashflows as FormArray;
+    return this._editForm.controls.DynamicCashflows as UntypedFormArray;
   }
 
   addBondOption(V?: BondEuropeanOption) {

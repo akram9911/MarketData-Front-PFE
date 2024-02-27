@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import {
   InternalEquityTypeMap,
@@ -22,7 +22,7 @@ import { CurrencyService } from "src/app/business-modules/market-data/basic/serv
 })
 export class EditComponent implements OnInit {
   config: EquityConfigRic;
-  editForm: FormGroup;
+  editForm: UntypedFormGroup;
   errors;
   currencies: Currency[] = [];
   sourceApiMap = SourceApiMap;
@@ -33,7 +33,7 @@ export class EditComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private configService: EquityConfigRicService,
     private currencyService: CurrencyService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit(): void {

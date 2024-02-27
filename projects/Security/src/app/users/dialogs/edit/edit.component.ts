@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { RegisterDto } from "../../models/register-dto.model";
-import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from "@angular/forms";
 import { AccountService } from "../../services/account.service";
 import { ApplicationType, ApplicationTypeMap } from "../../models/user.model";
 import { UserService } from "../../services/user.service";
@@ -12,7 +12,7 @@ import { UserService } from "../../services/user.service";
   styleUrls: ["./edit.component.scss"],
 })
 export class EditComponent implements OnInit {
-  _editForm: FormGroup;
+  _editForm: UntypedFormGroup;
   applicationTypes = ApplicationTypeMap;
   errors;
 
@@ -21,7 +21,7 @@ export class EditComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _accountService: AccountService,
     private _userService: UserService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit() {

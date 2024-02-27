@@ -1,10 +1,10 @@
 import { Component, OnInit, ViewChild, ElementRef } from "@angular/core";
 import { environment } from "src/environments/environment";
 import {
-  FormGroup,
-  FormBuilder,
+  UntypedFormGroup,
+  UntypedFormBuilder,
   Validators,
-  FormControl,
+  UntypedFormControl,
 } from "@angular/forms";
 import { COMMA, ENTER } from "@angular/cdk/keycodes";
 import { CategoryService } from "../../../documentation-categories/services/category.service";
@@ -65,13 +65,13 @@ export interface DocumentNode {
 export class AddComponent implements OnInit {
   tinyConfig = null;
   editorLoading = true;
-  addForm: FormGroup;
+  addForm: UntypedFormGroup;
 
   // tags props
   visible = true;
   selectable = true;
   removable = true;
-  tagControl = new FormControl({}, [ServerValidation]);
+  tagControl = new UntypedFormControl({}, [ServerValidation]);
   filteredTags: Observable<Tag[]>;
   tags: Tag[] = [];
   allTags: Tag[] = [];
@@ -102,7 +102,7 @@ export class AddComponent implements OnInit {
     private _documentService: DocumentService,
     private _attachmentService: AttachmentService,
     private _versionService: VersionService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private dialog: MatDialog,
     private _sss: SidebarStateService,
     private _title: Title,
@@ -245,7 +245,7 @@ export class AddComponent implements OnInit {
 
   // Tags autocomplete event handlers
   add(event: MatChipInputEvent): void {
-    const input = event.input;
+    const input = event.chipInput.inputElement;
     const value = event.value;
     // Add our fruit
     if ((value || "").trim()) {

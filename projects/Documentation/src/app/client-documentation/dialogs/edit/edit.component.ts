@@ -8,10 +8,10 @@ import {
 } from "@angular/core";
 import { environment } from "src/environments/environment";
 import {
-  FormGroup,
-  FormBuilder,
+  UntypedFormGroup,
+  UntypedFormBuilder,
   Validators,
-  FormControl,
+  UntypedFormControl,
 } from "@angular/forms";
 import { Validation } from "projects/Deals/src/app/common/validation.model";
 import { COMMA, ENTER } from "@angular/cdk/keycodes";
@@ -69,13 +69,13 @@ declare let tinymce: any;
 export class EditComponent implements OnInit {
   tinyConfig = null;
   editorLoading = true;
-  editForm: FormGroup;
+  editForm: UntypedFormGroup;
 
   // tags props
   visible = true;
   selectable = true;
   removable = true;
-  tagControl = new FormControl({}, [ServerValidation]);
+  tagControl = new UntypedFormControl({}, [ServerValidation]);
   filteredTags: Observable<Tag[]>;
   tags: Tag[] = [];
   allTags: Tag[] = [];
@@ -108,7 +108,7 @@ export class EditComponent implements OnInit {
     private _categoryService: CategoryService,
     private _tagService: TagService,
     private _documentService: DocumentService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private _versionService: VersionService,
     private _snackBar: MatSnackBar,
     private dialog: MatDialog,
@@ -291,7 +291,7 @@ export class EditComponent implements OnInit {
 
   // Tags autocomplete event handlers
   add(event: MatChipInputEvent): void {
-    const input = event.input;
+    const input = event.chipInput.inputElement;
     const value = event.value;
     // Add our fruit
     if ((value || "").trim()) {

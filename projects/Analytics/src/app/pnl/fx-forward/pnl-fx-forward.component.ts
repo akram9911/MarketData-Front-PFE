@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { FormControl } from "@angular/forms";
+import { UntypedFormControl } from "@angular/forms";
 import { Title } from "@angular/platform-browser";
 import * as moment from "moment";
 import {
@@ -49,13 +49,13 @@ export class PnlFxForwardComponent
   users: User[] = [];
   counterparties: CounterParty[] = [];
 
-  searchFolderControl = new FormControl("");
+  searchFolderControl = new UntypedFormControl("");
   filteredFolders: Observable<Folder[]>;
 
-  searchUserControl = new FormControl("");
+  searchUserControl = new UntypedFormControl("");
   filteredUsers: Observable<User[]>;
 
-  searchCounterpartyControl = new FormControl("");
+  searchCounterpartyControl = new UntypedFormControl("");
   filteredCounterparties: Observable<CounterParty[]>;
 
   // charts

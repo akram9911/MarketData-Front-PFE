@@ -35,7 +35,7 @@ import {
   DividendPolicy,
   JourVL
 } from "../../../../common/models/common-models.model";
-import { FormGroup, FormBuilder, Validators, FormArray } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder, Validators, UntypedFormArray } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 import {
@@ -119,12 +119,12 @@ export class EditComponent extends TerminateComponent implements OnInit {
   opcvmCompositionTypeMap = OpcvmCompositionTypeMap;
   opcvmCompositionType = OpcvmCompositionType;
 
-  _editForm: FormGroup;
-  _generalGroup: FormGroup;
-  _emissionGroup: FormGroup;
-  _cotationGroup: FormGroup;
-  _otherGroup: FormGroup;
-  _linksGroup: FormArray;
+  _editForm: UntypedFormGroup;
+  _generalGroup: UntypedFormGroup;
+  _emissionGroup: UntypedFormGroup;
+  _cotationGroup: UntypedFormGroup;
+  _otherGroup: UntypedFormGroup;
+  _linksGroup: UntypedFormArray;
   errors: any;
   linkErrors: any;
   linkWeightErrors = false;
@@ -195,7 +195,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _basicTypeGetterService: BasicTypeGetterService,
     private _bondSubClassService: BondSubClassService,
     private _indexationsService: IndexationsService,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
     super();
@@ -524,8 +524,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
     this.patchForm();
   }
 
-  get Links(): FormArray {
-    return this._editForm.controls.links as FormArray;
+  get Links(): UntypedFormArray {
+    return this._editForm.controls.links as UntypedFormArray;
   }
 
   addLink(link?: OpcvmComposition): void {

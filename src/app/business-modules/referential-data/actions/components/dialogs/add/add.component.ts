@@ -28,7 +28,7 @@ import {
   BondSubClass,
   Depositaire,
 } from "../../../../common/models/common-models.model";
-import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { EquityService } from "../../../services/equity.service";
 
@@ -95,11 +95,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
   depositairesCentral: BasicModel[] = [];
 
-  _addForm: FormGroup;
-  _generalGroup: FormGroup;
-  _emissionGroup: FormGroup;
-  _cotationGroup: FormGroup;
-  _otherGroup: FormGroup;
+  _addForm: UntypedFormGroup;
+  _generalGroup: UntypedFormGroup;
+  _emissionGroup: UntypedFormGroup;
+  _cotationGroup: UntypedFormGroup;
+  _otherGroup: UntypedFormGroup;
   errors: any;
 
   constructor(
@@ -111,7 +111,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     private _defaultValueService: DefaultValuesService,
     private _basicTypeGetterService: BasicTypeGetterService,
     private _bondSubClassService : BondSubClassService,
-    private _fb: FormBuilder,
+    private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
     super();

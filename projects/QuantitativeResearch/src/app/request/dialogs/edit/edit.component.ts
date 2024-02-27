@@ -5,7 +5,7 @@ import {
   ElementRef,
   Inject,
 } from "@angular/core";
-import { FormGroup, FormBuilder } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder } from "@angular/forms";
 import { EmergencyLevel } from "../../../emergency-level/models/emergencylevel.model";
 import { Attachment } from "../../../attachment/models/attachment.model";
 import { EmergencyLevelService } from "../../../emergency-level/services/emergency-level.service";
@@ -32,7 +32,7 @@ export class EditComponent implements OnInit {
   selectedProjectTypes: ProjectType[] = [];
   ticketTypes: TicketType[] = [];
 
-  uploadForm: FormGroup;
+  uploadForm: UntypedFormGroup;
 
   file: File;
   show = false;
@@ -56,7 +56,7 @@ export class EditComponent implements OnInit {
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _requestService: RequestService,
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     private _emergencyLevelService: EmergencyLevelService,
     private _ticketTypeService: TicketTypeService
   ) {}

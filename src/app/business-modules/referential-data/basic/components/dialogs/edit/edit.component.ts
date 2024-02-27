@@ -13,7 +13,7 @@ import { Tenor } from "../../../../Tenors/models/tenor.model";
 import { TenorService } from "../../../../Tenors/services/tenor.service";
 import { IndexationTenorService } from "../../../../IndexationTenor/services/indexationTenor.service";
 import { IndexationTenor } from "../../../../IndexationTenor/models/indexationTenor.model";
-import {FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import {UntypedFormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {MatSelectModule} from '@angular/material/select';
 import {MatFormFieldModule} from '@angular/material/form-field';
 @Component({
@@ -64,7 +64,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this._basicElement = res;
-        this._tenorsSelected = new FormControl('');
+        this._tenorsSelected = new UntypedFormControl('');
         console.log(this._basicElement)
       });
       this.fillLists();

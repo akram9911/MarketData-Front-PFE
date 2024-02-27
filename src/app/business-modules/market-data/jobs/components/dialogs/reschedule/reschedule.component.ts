@@ -6,7 +6,7 @@ import {
   JobPeriod,
   JobPeriodMap,
 } from "../../../models/market-data-reschedule-query.model";
-import { FormGroup, FormBuilder } from "@angular/forms";
+import { UntypedFormGroup, UntypedFormBuilder } from "@angular/forms";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 @Component({
   selector: "app-reschedule",
@@ -14,14 +14,14 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
   styleUrls: ["./reschedule.component.scss"],
 })
 export class RescheduleComponent implements OnInit {
-  _rescheduleForm: FormGroup;
+  _rescheduleForm: UntypedFormGroup;
   jobPeriods = JobPeriodMap;
   errors: any;
   constructor(
     public dialogRef: MatDialogRef<RescheduleComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private _jobService: MarketDataJobsService,
-    private _fb: FormBuilder
+    private _fb: UntypedFormBuilder
   ) {}
 
   ngOnInit() {
