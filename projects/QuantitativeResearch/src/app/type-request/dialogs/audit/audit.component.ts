@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { MatPaginator } from "@angular/material/paginator";
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatLegacyPaginator as MatPaginator } from "@angular/material/legacy-paginator";
 import { MatSort } from "@angular/material/sort";
-import { MatTableDataSource } from "@angular/material/table";
+import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
 import { RequestTypeAudit } from "../../models/requestType-audit.model";
 import { RequestTypeAuditService } from "../../services/audit/typerequest-audit.service";
 

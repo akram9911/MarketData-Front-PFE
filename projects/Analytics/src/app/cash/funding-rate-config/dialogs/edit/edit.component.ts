@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
 import { Folder } from "projects/Deals/src/app/common/basic.model";
 import { FolderService } from "projects/Deals/src/app/common/basic.service";
 import { FixingService } from "src/app/business-modules/market-data/configuration/services/fixing/fixing.service";

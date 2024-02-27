@@ -1,11 +1,11 @@
 import { Component, OnInit, Inject, ViewChild } from "@angular/core";
 import { FxForwardAuditService } from "../../../services/audit/fxforwardaudit.service";
-import { MatTableDataSource } from "@angular/material/table";
+import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
 import { FXForwardAudit } from "../../../models/fxforward-audit.model";
 import { CurrencyMap } from "../../../../common/enums/currency.enum";
-import { MatPaginator } from "@angular/material/paginator";
+import { MatLegacyPaginator as MatPaginator } from "@angular/material/legacy-paginator";
 import { MatSort } from "@angular/material/sort";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
 
 @Component({
   selector: "app-audit",

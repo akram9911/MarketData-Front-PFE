@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject, ChangeDetectorRef } from "@angular/core";
 import { CruveSourceApiService } from "../../../services/cruve-source-api.service";
 import { UntypedFormGroup, UntypedFormBuilder, Validators } from "@angular/forms";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import {
   SourceApiMap,

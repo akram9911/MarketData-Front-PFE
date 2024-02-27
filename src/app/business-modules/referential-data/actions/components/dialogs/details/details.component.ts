@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { EquityService } from "../../../services/equity.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
 import { Equity } from "../../../models/equity.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";

@@ -2,10 +2,10 @@ import { Component, OnInit, Inject, ViewChild } from "@angular/core";
 import * as moment from "moment";
 import { RequiredFieldsAuditService } from "../../../services/audit/required-fields-audit.service";
 import { RequiredFieldsAudit } from "../../../models/audit/required-fields-audit.model";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { MatPaginator } from "@angular/material/paginator";
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatLegacyPaginator as MatPaginator } from "@angular/material/legacy-paginator";
 import { MatSort } from "@angular/material/sort";
-import { MatTableDataSource } from "@angular/material/table";
+import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
 
 @Component({
   selector: "app-audit",

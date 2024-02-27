@@ -1,9 +1,9 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import {
-  MatDialog,
-  MatDialogRef,
-  MAT_DIALOG_DATA,
-} from "@angular/material/dialog";
+  MatLegacyDialog as MatDialog,
+  MatLegacyDialogRef as MatDialogRef,
+  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
+} from "@angular/material/legacy-dialog";
 import { BondService } from "projects/Deals/src/app/bonds/services/bond.service";
 import { FxForwardService } from "projects/Deals/src/app/fxforwards/services/fxforward.service";
 import { SwapDealService } from "projects/Deals/src/app/swaps/services/swap.service";

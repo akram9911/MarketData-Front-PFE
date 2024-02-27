@@ -4,10 +4,10 @@ import { InternalCurveType, InternalCurveTypeMap } from "../../common/enums.enum
 import { Curve } from "../../configuration/models/curve/curve.model";
 import { CurveService } from "../../configuration/services/curve/curve.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from "@angular/material/dialog";
-import { MatSnackBar } from "@angular/material/snack-bar";
-import { PageEvent } from "@angular/material/paginator";
+import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+import { LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { HttpResponse } from "@angular/common/http";
 import { RateService } from "../services/rate.service";
@@ -34,8 +34,8 @@ import {
 } from "../columns";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { CONSTS } from "src/environments/environment.consts";
-import { MatCheckboxChange } from "@angular/material/checkbox";
-import { MatInput } from "@angular/material/input";
+import { MatLegacyCheckboxChange as MatCheckboxChange } from "@angular/material/legacy-checkbox";
+import { MatLegacyInput as MatInput } from "@angular/material/legacy-input";
 import { MatDatepicker } from "@angular/material/datepicker";
 import { Moment } from "moment";
 

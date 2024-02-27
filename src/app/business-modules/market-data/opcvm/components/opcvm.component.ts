@@ -1,13 +1,13 @@
 import { Component, OnInit } from "@angular/core";
 import { Title } from "@angular/platform-browser";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { OpcvmSearchCriteria } from "../models/opcvm-search-criteria.model";
 import { UntypedFormBuilder, UntypedFormGroup } from "@angular/forms";
 import { ActivatedRoute } from "@angular/router";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { MatSnackBar } from "@angular/material/snack-bar";
-import { PageEvent } from "@angular/material/paginator";
+import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+import { LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
 import { VLOpcvmService } from "../services/opcvm.service";
 import { takeUntil } from "rxjs/operators";
 import { ExportDialogComponent, FIELDSNAMELIST_SUFFIX } from "src/app/core/ui/components/export-dialog/export-dialog.component";

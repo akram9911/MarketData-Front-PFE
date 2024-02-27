@@ -1,6 +1,6 @@
 import { Component, OnInit } from "@angular/core";
-import { MatDialog } from "@angular/material/dialog";
-import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
@@ -12,7 +12,7 @@ import { ZeroCouponSearchCriteria } from "../models/search/zero-coupon-search-cr
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { ZeroCoupon } from "../models/zero-coupon.model";
 import { SHORTDATE } from "src/app/core/common";
-import { PageEvent } from "@angular/material/paginator";
+import { LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
 import { HttpResponse } from "@angular/common/http";
 import * as moment from "moment";
 import { DetailsComponent } from "./dialogs/details/details.component";

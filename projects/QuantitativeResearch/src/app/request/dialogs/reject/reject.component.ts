@@ -17,7 +17,7 @@ import { RequestDto } from "../../models/request-dto.model";
 import { StatusService } from "../../../status/services/status.service";
 import { Status } from "../../../status/models/status.model";
 import * as Strings from "../../../_helpers/helpers";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
 
 @Component({
   selector: "app-reject",

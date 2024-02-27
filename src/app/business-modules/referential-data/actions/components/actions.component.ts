@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import * as Titles from "../../common/strings";
-import { MatDialog } from "@angular/material/dialog";
-import { MatSnackBar } from "@angular/material/snack-bar";
-import { PageEvent } from "@angular/material/paginator";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+import { LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
 import { Equity } from "../models/equity.model";
 import { EquityService } from "../services/equity.service";
 import { Title } from "@angular/platform-browser";

@@ -1,10 +1,10 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
 import { AddinService } from "../../../addins/services/addin.service";
 import { Addin } from "../../../addins/models/addin.model";
 import { UserService } from "../../services/user.service";
 import { AffectedAddin } from "../../../addins/models/affected-addin.model";
-import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
 
 @Component({
   selector: "app-addins",

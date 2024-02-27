@@ -6,7 +6,7 @@ import {
   ImportCommonEntity,
   ImportCommonEntityMap,
 } from "../models/entity-import.enum";
-import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
 import { DataService } from "../services/import-factory.service";
 
 @Component({

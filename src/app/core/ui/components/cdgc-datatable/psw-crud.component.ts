@@ -8,9 +8,9 @@ import {
 } from "@angular/core";
 import { Observable, BehaviorSubject } from "rxjs";
 import { DataSource } from "@angular/cdk/collections";
-import { PageEvent, MatPaginator } from "@angular/material/paginator";
+import { LegacyPageEvent as PageEvent, MatLegacyPaginator as MatPaginator } from "@angular/material/legacy-paginator";
 import { MatSort } from "@angular/material/sort";
-import { MatTableDataSource } from "@angular/material/table";
+import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
 import { TerminateComponent } from "../terminate/terminate.component";
 
 @Component({

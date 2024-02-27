@@ -15,9 +15,9 @@ import { RequestTypeService } from "../type-request/services/requestType.service
 import { AssigneComponent } from "./dialogs/assigne/assigne.component";
 import { RejectComponent } from "./dialogs/reject/reject.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { MatDialog } from "@angular/material/dialog";
-import { MatSnackBar } from "@angular/material/snack-bar";
-import { MatTableDataSource } from "@angular/material/table";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
 
 @Component({
   selector: "app-home",

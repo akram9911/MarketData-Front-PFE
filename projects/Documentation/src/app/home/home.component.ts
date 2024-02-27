@@ -1,7 +1,7 @@
 import { environment } from "src/environments/environment";
 import { Component, OnInit } from "@angular/core";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { UrlRedirectionService } from "src/app/core/services/url-redirection.service";
 import { PdfDialogComponent } from "src/app/core/ui/components/psw-pdf-dialog/psw-pdf-dialog.component";
 import { CdgkProdConsts, CONSTS } from "src/environments/environment.consts";

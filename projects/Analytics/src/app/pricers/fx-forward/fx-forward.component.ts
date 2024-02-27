@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { Title } from "@angular/platform-browser";
 import * as moment from "moment";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";

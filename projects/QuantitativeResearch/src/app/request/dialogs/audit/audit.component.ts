@@ -6,10 +6,10 @@ import { AuthenticationService } from "src/app/auth/services/authentication.serv
 import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
 import { SecurityClaimData } from "projects/Security/src/app/security-claims/models/security-claim-data.model";
 import * as Strings from "../../../_helpers/helpers";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { MatPaginator } from "@angular/material/paginator";
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatLegacyPaginator as MatPaginator } from "@angular/material/legacy-paginator";
 import { MatSort } from "@angular/material/sort";
-import { MatTableDataSource } from "@angular/material/table";
+import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
 
 @Component({
   selector: "app-audit",

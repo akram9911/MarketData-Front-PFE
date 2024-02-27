@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { ConfirmationDialogComponent } from "src/app/core/ui/components/confirmation-dialog/confirmation-dialog.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";

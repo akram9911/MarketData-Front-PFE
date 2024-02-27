@@ -29,8 +29,8 @@ import { AuthenticationService } from "src/app/auth/services/authentication.serv
 import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
 import { ActivatedRoute, Router } from "@angular/router";
 import { DeleteComponent } from "../delete/delete.component";
-import { MatDialog } from "@angular/material/dialog";
-import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
 export interface MathContents {
   latex?: string;
   mathmls?: string[];
