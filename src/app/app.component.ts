@@ -98,8 +98,10 @@ export class AppComponent {
 
     _router.events.subscribe(event => {
       if(event instanceof NavigationStart){
+        console.log("AppComponent: in NavigationStart")
         this.loading = true;
       }else {
+        console.log("AppComponent: not in NavigationStart")
         this.loading = false
       }
     })
