@@ -18,7 +18,7 @@ import {
 import * as Routes from "../../../common/routes";
 import * as CommonRoutes from "src/app/core/common/routes";
 import { EnvService } from "src/app/core/services/settings/env.service";
-
+@Injectable()
 export class EntityAuditService<T> extends ApiAuditService<T> {
   endpoint = "";
   constructor(protected http: HttpClient, protected env: EnvService, endpoint: string) {

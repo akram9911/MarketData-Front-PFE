@@ -16,6 +16,7 @@ import {
 import { EnvService } from "src/app/core/services/settings/env.service";
 import { IndiceSegmentation, NatureIndice, SecteurIndice, TypeIndice } from "../../indices/models/common.model";
 
+@Injectable()
 export class EntityService<T> extends ApiService<T> {
   endpoint = "";
   constructor(
