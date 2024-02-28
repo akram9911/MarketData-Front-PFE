@@ -1,11 +1,5 @@
 import { Injectable } from "@angular/core";
-import {
-  CanActivate,
-  ActivatedRouteSnapshot,
-  RouterStateSnapshot,
-  UrlTree,
-  Router,
-} from "@angular/router";
+import { ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree, Router } from "@angular/router";
 import { Observable } from "rxjs";
 import { environment } from "src/environments/environment";
 import { AuthenticationService } from "../services/authentication.service";
@@ -13,7 +7,7 @@ import { AuthenticationService } from "../services/authentication.service";
 @Injectable({
   providedIn: "root",
 })
-export class ClaimGuard implements CanActivate {
+export class ClaimGuard  {
   constructor(
     private router: Router,
     private authenticationService: AuthenticationService

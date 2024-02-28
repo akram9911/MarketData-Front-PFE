@@ -1,11 +1,7 @@
 import { DatePipe } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import {
-  ActivatedRouteSnapshot,
-  Resolve,
-  RouterStateSnapshot,
-} from "@angular/router";
+import { ActivatedRouteSnapshot, RouterStateSnapshot } from "@angular/router";
 import { Observable, of } from "rxjs";
 import { catchError, mergeMap } from "rxjs/operators";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
@@ -15,7 +11,7 @@ import { EnvService } from "../services/settings/env.service";
 @Injectable({
   providedIn: "root",
 })
-export class AuditLabelsResolver implements Resolve<any> {
+export class AuditLabelsResolver  {
   connectedUser;
   constructor(
     private service: AuditLabelService,
