@@ -24,8 +24,8 @@ import {
 } from "../common/basic.service";
 import { UntypedFormControl } from "@angular/forms";
 import { Observable, of } from "rxjs";
-import { MatDialog } from "@angular/material/dialog";
-import { PageEvent } from "@angular/material/paginator";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
 import { startWith, map, takeUntil } from "rxjs/operators";
 import {
   ExportDialogComponent,
@@ -36,7 +36,7 @@ import { DEAL_STATUS_ICONS } from "../common/icons";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { ActivatedRoute } from "@angular/router";
 import { SHORTDATE } from "src/app/core/common/helpers/helpers";
-import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { NOTIFICATION_EDITED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";

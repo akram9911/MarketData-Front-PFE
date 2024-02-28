@@ -7,8 +7,8 @@ import { EditComponent } from './dialogs/edit/edit.component';
 import { AddComponent } from './dialogs/add/add.component';
 import { DeleteComponent } from './dialogs/delete/delete.component';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
-import { MatDialog } from '@angular/material/dialog';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
+import { MatLegacyTableDataSource as MatTableDataSource } from '@angular/material/legacy-table';
 import { ConfigRoleComponent } from './dialogs/config-role/config-role.component';
 
 @Component({

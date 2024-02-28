@@ -9,6 +9,7 @@ import { DealCheckerGuard } from "src/app/auth/_helpers/deal-checker.guard";
 const routes: Routes = [
   {
     path: "solutions/deal-checker",
+    title:"solutions/deal-checker",
     canActivate: [AuthGuard],
     children: [
       {
@@ -44,7 +45,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, { relativeLinkResolution: 'legacy' })],
+  imports: [RouterModule.forRoot(routes, {})],
   exports: [RouterModule],
 })
 export class AppRoutingModule {}

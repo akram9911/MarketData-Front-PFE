@@ -1,8 +1,8 @@
 import { COMMA, ENTER, N } from "@angular/cdk/keycodes";
 import { Component, ElementRef, OnInit, ViewChild } from "@angular/core";
 import { FormControl } from "@angular/forms";
-import { MatAutocompleteSelectedEvent } from "@angular/material/autocomplete";
-import { MatChipInputEvent } from "@angular/material/chips";
+import { MatLegacyAutocompleteSelectedEvent as MatAutocompleteSelectedEvent } from "@angular/material/legacy-autocomplete";
+import { MatLegacyChipInputEvent as MatChipInputEvent } from "@angular/material/legacy-chips";
 import * as moment from "moment";
 import { EquityService } from "src/app/business-modules/referential-data/actions/services/equity.service";
 import { BondService } from "src/app/business-modules/referential-data/bonds/services/bond.service";
@@ -33,7 +33,7 @@ import { DetailsComponent as FxForwardDetails } from "../fxforwards/dialogs/deta
 import { DetailsComponent as FxSpotDetails } from "../fxspots/dialogs/details/details.component";
 import { DetailsComponent as RepoDetails } from "../repos/dialogs/details/details.component";
 import { DetailsComponent as IamDetails } from "../interbank/dialogs/details/details.component";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 
 @Component({

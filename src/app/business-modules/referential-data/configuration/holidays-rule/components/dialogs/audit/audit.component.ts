@@ -2,10 +2,10 @@ import { Component, OnInit, ViewChild, Inject } from "@angular/core";
 import { HolidayRuleAudit } from "../../../models/audit/holiday-rule-audit.model";
 import { HolidayRuleAuditService } from "../../../services/audit/holiday-rule-audit.service";
 import * as moment from "moment";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { MatPaginator } from "@angular/material/paginator";
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatLegacyPaginator as MatPaginator } from "@angular/material/legacy-paginator";
 import { MatSort } from "@angular/material/sort";
-import { MatTableDataSource } from "@angular/material/table";
+import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
 
 @Component({
   selector: "app-audit",

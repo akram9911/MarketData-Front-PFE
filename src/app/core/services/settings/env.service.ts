@@ -1,6 +1,6 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
 import { ActivatedRoute, Router } from "@angular/router";
 import { DeploymentEnvironment } from "projects/Security/src/app/deployment-environment/models/deployment-environment.model";
 import { DeploymentEnvironmentService } from "projects/Security/src/app/deployment-environment/services/deployment-environment.service";

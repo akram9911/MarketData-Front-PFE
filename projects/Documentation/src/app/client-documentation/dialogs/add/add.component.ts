@@ -26,10 +26,10 @@ import { Document } from "../../models/document.model";
 import { FlatTreeControl } from "@angular/cdk/tree";
 import { AttachmentService } from "../../services/attachment.service";
 import {
-  MatAutocomplete,
-  MatAutocompleteSelectedEvent,
-} from "@angular/material/autocomplete";
-import { MatChipInputEvent } from "@angular/material/chips";
+  MatLegacyAutocomplete as MatAutocomplete,
+  MatLegacyAutocompleteSelectedEvent as MatAutocompleteSelectedEvent,
+} from "@angular/material/legacy-autocomplete";
+import { MatLegacyChipInputEvent as MatChipInputEvent } from "@angular/material/legacy-chips";
 import {
   MatTreeFlattener,
   MatTreeFlatDataSource,
@@ -45,8 +45,8 @@ import { Resources } from "../../../helpers/resources";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { SecurityClaim } from "projects/Security/src/app/security-claims/models/security-claim.model";
 import { Router } from "@angular/router";
-import { MatDialog } from "@angular/material/dialog";
-import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
 
 declare let tinymce: any;
 

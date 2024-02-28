@@ -23,18 +23,21 @@ const routes: Routes = [
   {
     path: "pricing-data",
     loadChildren: () => PricingDataModule,
+    title:"pricing-data",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PRICING_PROJECT_NAME, areas: [] },
   },
   {
     path: "referential",
     loadChildren: () => ReferentialDataModule,
+    title:"referential",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.REFERENTIAL_PROJECT_NAME, areas: [] },
   },
   {
     path: "market-data",
     loadChildren: () => MarketDataModule,
+    title:"market-data",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.MARKET_PROJECT_NAME, areas: [] },
   },
@@ -98,7 +101,7 @@ const routes: Routes = [
 
 @NgModule({
   imports: [
-    RouterModule.forRoot(routes, { relativeLinkResolution: "legacy" }),
+    RouterModule.forRoot(routes, { }),
     QuantitativeResearchSharedModule.forRoot(),
     SolutionsSharedModule.forRoot(),
     AnalyticsSharedModule.forRoot(),

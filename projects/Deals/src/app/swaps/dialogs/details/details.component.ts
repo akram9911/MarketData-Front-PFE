@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { SwapDeal, SwapLeg, SwapSchedule } from "../../models/swap.model";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
 import { SwapDealService } from "../../services/swap.service";
 import { DealHubType, DealService } from "../../../deals-hub/services/deal.service";
 

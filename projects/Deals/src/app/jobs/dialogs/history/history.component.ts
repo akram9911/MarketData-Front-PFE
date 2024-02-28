@@ -3,10 +3,10 @@ import { DealsJob } from "../../models/deals-job.model";
 import { DealsJobHistory } from "../../models/deals-job-history.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { DealsJobHistoryService } from "../../services/deals-job-history.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { MatPaginator, PageEvent } from "@angular/material/paginator";
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatLegacyPaginator as MatPaginator, LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
 import { MatSort } from "@angular/material/sort";
-import { MatTableDataSource } from "@angular/material/table";
+import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
 
 @Component({
   selector: "app-history",

@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { MatDialog } from "@angular/material/dialog";
-import { MatSnackBar } from "@angular/material/snack-bar";
-import { PageEvent } from "@angular/material/paginator";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+import { LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
 import { IamDeal } from "./models/iamDeal.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { IamDealService } from "./services/iamDeal.service";

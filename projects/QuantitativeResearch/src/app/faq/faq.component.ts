@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { Faq } from "./models/faq.model";
-import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from "@angular/material/dialog";
-import { MatSnackBar } from "@angular/material/snack-bar";
-import { PageEvent } from "@angular/material/paginator";
+import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+import { LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
 import { AuthenticationService } from "src/app/auth/services/authentication.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import * as Strings from "../_helpers/helpers";

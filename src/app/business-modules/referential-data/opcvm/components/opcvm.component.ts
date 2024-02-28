@@ -1,6 +1,6 @@
 import { Component, OnInit } from "@angular/core";
-import { MatDialog } from "@angular/material/dialog";
-import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
@@ -16,7 +16,7 @@ import {
   Currency,
   Issuer,
 } from "../../common/models/common-models.model";
-import { PageEvent } from "@angular/material/paginator";
+import { LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { takeUntil } from "rxjs/operators";
 import { OpcvmSearchCriteria } from "../models/opcvm-search-criteria.model";

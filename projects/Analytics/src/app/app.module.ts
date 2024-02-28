@@ -153,7 +153,7 @@ import { DealsListingComponent } from './curve-config/dialogs/deals-listing/deal
     CoreModule,
     BrowserAnimationsModule,
     CommonModule,
-    FormsModule,
+    FormsModule.withConfig({callSetDisabledState:'whenDisabledForLegacyCode'}),
     NgApexchartsModule,
   ],
   providers: [],

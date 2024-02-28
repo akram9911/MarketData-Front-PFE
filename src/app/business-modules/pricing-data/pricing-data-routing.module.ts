@@ -36,6 +36,7 @@ const routes: Routes = [
     children: [
       {
         path: "",
+        title:"",
         canActivate: [AuthGuard, ClaimGuard],
         children: [
           {
@@ -165,7 +166,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, { relativeLinkResolution: "legacy" })],
+  imports: [RouterModule.forRoot(routes, { })],
   exports: [RouterModule],
 })
 export class PricingDataRoutingModule {}

@@ -1,10 +1,10 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import {
-  MatDialog,
-  MatDialogRef,
-  MAT_DIALOG_DATA,
-} from "@angular/material/dialog";
+  MatLegacyDialog as MatDialog,
+  MatLegacyDialogRef as MatDialogRef,
+  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
+} from "@angular/material/legacy-dialog";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { CurveConfigCurrency } from "../../../../common/enums";
 import { CurveResultService } from "../../../../components/curve-type-config/services/curve-result.service";

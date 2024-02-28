@@ -4,10 +4,10 @@ import { PricingDataJobHistoryService } from "../../../services/job-history.serv
 import { PricingDataJobHistorySearchCriteria } from "../../../models/pricing-data-job-history-criteria.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { PricingDataJob } from "../../../models/job.model";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { MatPaginator, PageEvent } from "@angular/material/paginator";
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatLegacyPaginator as MatPaginator, LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
 import { MatSort } from "@angular/material/sort";
-import { MatTableDataSource } from "@angular/material/table";
+import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
 
 @Component({
   selector: "app-history",

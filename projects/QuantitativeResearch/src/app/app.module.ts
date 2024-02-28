@@ -90,7 +90,7 @@ import { OverviewComponent } from "./overview/overview.component";
 import { LogsComponent } from "./logs/logs.component";
 import { DetailsComponent } from "./logs/dialogs/details/details.component";
 import { NgApexchartsModule } from "ng-apexcharts";
-import { MatInputModule } from "@angular/material/input";
+import { MatLegacyInputModule as MatInputModule } from "@angular/material/legacy-input";
 
 @NgModule({
   declarations: [

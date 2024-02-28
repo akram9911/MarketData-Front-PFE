@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { from } from "rxjs";
 import { groupBy, mergeMap, toArray } from "rxjs/operators";
 import { ChangePasswordComponent } from "src/app/auth/components/change-password/change-password.component";

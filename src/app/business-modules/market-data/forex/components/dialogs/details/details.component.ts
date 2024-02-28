@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from "@angular/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
 import { IntradayService } from "../../../../common/services/intraday.service";
 import { EndOfDayService } from "../../../../common/services/endofday.service";
 import { InternalForexType } from "../../../../common/enums.enum";

@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { FxforwardService } from "../services/fxforward.service";
 import { FXForward } from "../models/fxforward.model";
-import { MatDialog } from "@angular/material/dialog";
-import { MatSnackBar } from "@angular/material/snack-bar";
-import { PageEvent } from "@angular/material/paginator";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+import { LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
 import { HttpResponse } from "@angular/common/http";
 import { Currency, CurrencyMap } from "../../common/enums/currency.enum";
 import { Title } from "@angular/platform-browser";

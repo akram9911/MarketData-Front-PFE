@@ -199,6 +199,7 @@ const routes: Routes = [
         outlet: "sidebar",
       },
     ],
+    title:"cash/label-config",
     canActivate: [AuthGuard],
     data: {
       project: CONSTS.CASH_PROJECT_NAME,
@@ -207,7 +208,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, { relativeLinkResolution: 'legacy' })],
+  imports: [RouterModule.forRoot(routes, {})],
   exports: [RouterModule],
 })
 export class AppRoutingModule {}

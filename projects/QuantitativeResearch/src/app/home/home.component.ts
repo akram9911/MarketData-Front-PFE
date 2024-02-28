@@ -15,9 +15,9 @@ import { RequestTypeService } from "../type-request/services/requestType.service
 import { AssigneComponent } from "./dialogs/assigne/assigne.component";
 import { RejectComponent } from "./dialogs/reject/reject.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
-import { MatDialog } from "@angular/material/dialog";
-import { MatSnackBar } from "@angular/material/snack-bar";
-import { MatTableDataSource } from "@angular/material/table";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
 
 @Component({
   selector: "app-home",
@@ -72,16 +72,16 @@ export class HomeComponent implements OnInit {
       this.claims = this._authService.currentUserValue.claims;
     }
 
-    if (
-      this.claims !== [] &&
+    if (this.claims &&
+      this.claims.length>0 &&
       this.claims.find((x) => x.Datas.find((y) => y.Key === Strings.Seuil))
     ) {
       this.claimsData = this.claims
         .find((x) => x.Datas.find((y) => y.Key === Strings.Seuil))
         .Datas.find((res) => res.Key === Strings.Seuil);
     }
-    if (
-      this.claims !== [] &&
+    if (this.claims &&
+      this.claims.length>0 &&
       this.claims.find((x) => x.Datas.find((y) => y.Key === Strings.Role))
     ) {
       this.claims.map((x) => {

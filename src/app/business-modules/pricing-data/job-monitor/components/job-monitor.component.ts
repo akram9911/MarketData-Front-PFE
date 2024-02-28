@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { JobService } from "../services/job.service";
 import { Title } from "@angular/platform-browser";
-import { MatTableDataSource } from "@angular/material/table";
-import { MatDialog } from "@angular/material/dialog";
-import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
 import { HistoryComponent } from "./dialogs/history/history.component";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { PricingDataJob } from "../models/job.model";

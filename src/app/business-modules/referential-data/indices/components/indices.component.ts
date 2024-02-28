@@ -3,14 +3,14 @@ import { PswCRUDComponent } from 'src/app/core/ui/components/psw-crud/psw-crud.c
 import { IndiceService } from '../services/indice.service';
 import { IndiceAuditService } from '../services/audit/indice-audit.service';
 import { Title } from '@angular/platform-browser';
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
+import { MatLegacySnackBar as MatSnackBar } from '@angular/material/legacy-snack-bar';
 import { SidebarStateService } from 'src/app/core/services/singelton/sidebar-state.service';
 import { ActivatedRoute } from '@angular/router';
 import * as Titles from "../../common/strings";
 import { Indice } from '../models/indice.model';
 import { Currency, EquityClass, EquityType, Issuer, Sector, StockExchange } from '../../common/models/common-models.model';
-import { PageEvent } from '@angular/material/paginator';
+import { LegacyPageEvent as PageEvent } from '@angular/material/legacy-paginator';
 import { startWith, map, takeUntil } from "rxjs/operators";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { AddComponent } from './dialogs/add/add.component';
