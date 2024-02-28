@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Inject, Injectable } from "@angular/core";
 import { ApiAuditService } from "src/app/core/services/api-audit.service";
 import { HttpClient } from "@angular/common/http";
 import { environment } from "src/environments/environment";
@@ -21,7 +21,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
 @Injectable()
 export class EntityAuditService<T> extends ApiAuditService<T> {
   endpoint = "";
-  constructor(protected http: HttpClient, protected env: EnvService, endpoint: string) {
+  constructor(protected http: HttpClient, protected env: EnvService, @Inject("endpoint") endpoint: string) {
     super(http, env);
     this.loadApiUrlDynamically("referential");
     this.endpoint = endpoint;

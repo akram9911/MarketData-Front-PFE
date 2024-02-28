@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Inject, Injectable } from "@angular/core";
 import { ApiService, CACHED_ROUTE } from "src/app/core/services/api.service";
 import { HttpClient, HttpContext, HttpResponse } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
@@ -23,7 +23,7 @@ export class EntityService<T> extends ApiService<T> {
     protected env: EnvService,
     protected http: HttpClient,
     protected datePipe: DatePipe,
-    endpoint: string
+    @Inject("endpoint") endpoint: string
   ) {
     super(http, datePipe, env);
     super.loadApiUrlDynamically("referential");

@@ -72,16 +72,16 @@ export class HomeComponent implements OnInit {
       this.claims = this._authService.currentUserValue.claims;
     }
 
-    if (
-      this.claims !== [] &&
+    if (this.claims &&
+      this.claims.length>0 &&
       this.claims.find((x) => x.Datas.find((y) => y.Key === Strings.Seuil))
     ) {
       this.claimsData = this.claims
         .find((x) => x.Datas.find((y) => y.Key === Strings.Seuil))
         .Datas.find((res) => res.Key === Strings.Seuil);
     }
-    if (
-      this.claims !== [] &&
+    if (this.claims &&
+      this.claims.length>0 &&
       this.claims.find((x) => x.Datas.find((y) => y.Key === Strings.Role))
     ) {
       this.claims.map((x) => {

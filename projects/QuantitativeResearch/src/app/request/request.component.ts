@@ -144,8 +144,8 @@ export class RequestComponent implements OnInit {
     if (this._authService.currentUserValue) {
       this.claims = this._authService.currentUserValue.claims;
     }
-    if (
-      this.claims !== [] &&
+    if (this.claims &&
+      this.claims.length>0 &&
       this.claims.find((x) => x.Datas.find((y) => y.Key === Strings.Role))
     ) {
       this.claimsData = this.claims

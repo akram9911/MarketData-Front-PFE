@@ -108,7 +108,7 @@ export class AuthenticationService {
 
   getQRRoles(claims): any {
     const roles = [];
-    if (claims !== []) {
+    if (claims && claims.length && claims.length>0 ) {
       claims.forEach((element) => {
         if (element.Datas.find((y) => y.Key === Strings.Role)) {
           roles.push(element.Datas.find((y) => y.Key === Strings.Role).Value);
