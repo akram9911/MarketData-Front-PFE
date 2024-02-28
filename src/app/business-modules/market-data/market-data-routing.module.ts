@@ -34,6 +34,7 @@ const routes: Routes = [
     children: [
       {
         path: "",
+        title:"",
         canActivate: [AuthGuard, ClaimGuard],
         children: [
           {

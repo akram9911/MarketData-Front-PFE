@@ -25,6 +25,7 @@ import { LogsComponent } from "./logs/logs.component";
 const routes: Routes = [
   {
     path: "support/request/:type",
+    title:"support/request",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
     children: [
@@ -41,6 +42,7 @@ const routes: Routes = [
   },
   {
     path: "support/project",
+    title:"support/project",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
     children: [
@@ -57,6 +59,7 @@ const routes: Routes = [
   },
   {
     path: "support/type-request",
+    title:"support/type-request",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
     children: [
@@ -73,6 +76,7 @@ const routes: Routes = [
   },
   {
     path: "support/emergency-level",
+    title:"support/emergency-level",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
     children: [
@@ -89,6 +93,7 @@ const routes: Routes = [
   },
   {
     path: "support/users",
+    title:"support/users",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
     children: [
@@ -105,6 +110,7 @@ const routes: Routes = [
   },
   {
     path: "support/QRType",
+    title:"support/QRType",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
     children: [
@@ -121,6 +127,7 @@ const routes: Routes = [
   },
   {
     path: "support/help",
+    title:"support/help",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
     children: [
@@ -137,6 +144,7 @@ const routes: Routes = [
   },
   {
     path: "support/home",
+    title:"support/home",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
     children: [
@@ -153,6 +161,7 @@ const routes: Routes = [
   },
   {
     path: "support/projectsDetails",
+    title:"support/projectsDetails",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
     children: [
@@ -169,6 +178,7 @@ const routes: Routes = [
   },
   {
     path: "support/roles",
+    title:"support/roles",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
     children: [
@@ -185,6 +195,7 @@ const routes: Routes = [
   },
   {
     path: "support/TicketType",
+    title:"support/TicketType",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
     children: [
@@ -201,6 +212,7 @@ const routes: Routes = [
   },
   {
     path: "support/status",
+    title: "support/status",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
     children: [
@@ -217,6 +229,7 @@ const routes: Routes = [
   },
   {
     path: "support/Attachments",
+    title:"support/Attachments",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
     children: [
@@ -233,6 +246,7 @@ const routes: Routes = [
   },
   {
     path: "support/faqs",
+    title:"support/faqs",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
     children: [
@@ -249,6 +263,7 @@ const routes: Routes = [
   },
   {
     path: "support/logs",
+    title:"support/logs",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
     children: [
@@ -268,6 +283,7 @@ const routes: Routes = [
     data: { project: "quantitativeresearch", areas: [] } },
   {
     path: "support/overview",
+    title:"support/overview",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "quantitativeresearch", areas: [] },
     children: [

@@ -199,6 +199,7 @@ const routes: Routes = [
         outlet: "sidebar",
       },
     ],
+    title:"cash/label-config",
     canActivate: [AuthGuard],
     data: {
       project: CONSTS.CASH_PROJECT_NAME,

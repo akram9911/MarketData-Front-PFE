@@ -17,6 +17,7 @@ import { CONSTS } from "src/environments/environment.consts";
 const routes: Routes = [
   {
     path: "documentation",
+    title:"documentation",
     canActivate: [AuthGuard],
     children: [
       {
@@ -33,11 +34,13 @@ const routes: Routes = [
   {
     path: "documentation-sidebar",
     component: SidebarComponent,
+    title:"documentation-sidebar",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
   },
   {
     path: "documentation/docs",
+    title: "documentation/docs",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
     children: [
@@ -54,6 +57,7 @@ const routes: Routes = [
   },
   {
     path: "documentation/categories",
+    title:"documentation/categories",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
     children: [
@@ -70,6 +74,7 @@ const routes: Routes = [
   },
   {
     path: "documentation/tags",
+    title:"documentation/tags",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
     children: [
@@ -86,6 +91,7 @@ const routes: Routes = [
   },
   {
     path: "documentation/version",
+    title:"documentation/version",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: CONSTS.PLATFORMDOCS_PROJECT_NAME, areas: [] },
     children: [
@@ -102,6 +108,7 @@ const routes: Routes = [
   },
   {
     path: "documentation/addDocument",
+    title:"documentation/addDocument",
     canActivate: [AuthGuard],
     children: [
       {
@@ -129,9 +136,11 @@ const routes: Routes = [
       },
     ],
     canActivate: [AuthGuard],
+    title:"documentation/editDocument/id",
   },
   {
     path: "documentation/detailsDocument/:id",
+    title:"documentation/detailsDocument",
     canActivate: [AuthGuard],
     children: [
       {

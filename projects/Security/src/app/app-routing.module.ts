@@ -17,6 +17,7 @@ import { DeploymentEnvironmentComponent } from "./deployment-environment/deploym
 const routes: Routes = [
   {
     path: "security/home",
+    title:"security/home",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
     children: [
@@ -33,12 +34,14 @@ const routes: Routes = [
   },
   {
     path: "security-sidebar",
+    title:"security/home",
     component: SidebarComponent,
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
   },
   {
     path: "security/users",
+    title:"security/users",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
     children: [
@@ -55,6 +58,7 @@ const routes: Routes = [
   },
   {
     path: "security/envs",
+    title:"security/envs",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
     children: [
@@ -71,6 +75,7 @@ const routes: Routes = [
   },
   {
     path: "security/addins",
+    title:"security/addins",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
     children: [
@@ -87,6 +92,7 @@ const routes: Routes = [
   },
   {
     path: "security/claims/:category",
+    title:"security/claims/category",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
     children: [
@@ -103,6 +109,7 @@ const routes: Routes = [
   },
   {
     path: "security/roles",
+    title:"security/roles",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
     children: [
@@ -119,6 +126,7 @@ const routes: Routes = [
   },
   {
     path: "security/security-claims",
+    title:"security/security-claims",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "security", areas: [] },
     children: [
@@ -143,6 +151,7 @@ const routes: Routes = [
   },
   {
     path: "my-profile",
+    title:"my-profile",
     canActivate: [AuthGuard],
     data: { project: "security", areas: [] },
     children: [

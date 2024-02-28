@@ -9,6 +9,7 @@ import { DealCheckerGuard } from "src/app/auth/_helpers/deal-checker.guard";
 const routes: Routes = [
   {
     path: "solutions/deal-checker",
+    title:"solutions/deal-checker",
     canActivate: [AuthGuard],
     children: [
       {

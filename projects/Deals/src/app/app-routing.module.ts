@@ -23,6 +23,7 @@ import { GlobalMarketSidebarComponent } from "src/app/business-modules/business-
 const routes: Routes = [
   {
     path: "deals/home",
+    title:"deals/home",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [] },
     children: [
@@ -43,6 +44,7 @@ const routes: Routes = [
   },
   {
     path: "deals/bonds",
+    title:"deals/bonds",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
     children: [
@@ -59,6 +61,7 @@ const routes: Routes = [
   },
   {
     path: "deals/hub",
+    title:"deals/hub",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
     children: [
@@ -76,6 +79,7 @@ const routes: Routes = [
   {
     path: "deals/equity",
     canActivate: [AuthGuard, ClaimGuard],
+    title: "deals/equity",
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
     children: [
       {
@@ -91,6 +95,7 @@ const routes: Routes = [
   },
   {
     path: "deals/fxforwards",
+    title:"deals/fxforwards",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
     children: [
@@ -107,6 +112,7 @@ const routes: Routes = [
   },
   {
     path: "deals/fxspots",
+    title: "deals/fxspots",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
     children: [
@@ -123,6 +129,7 @@ const routes: Routes = [
   },
   {
     path: "deals/swaps",
+    title: "deals/swaps",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
     children: [
@@ -139,6 +146,7 @@ const routes: Routes = [
   },
   {
     path: "deals/repos",
+    title:"deals/repos",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
     children: [
@@ -155,6 +163,7 @@ const routes: Routes = [
   },
   {
     path: "deals/iams",
+    title:"deals/iams",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [], envurl: environment.DEALS_API_URL },
     children: [
@@ -171,6 +180,7 @@ const routes: Routes = [
   },
   {
     path: "deals/jobs",
+    title: "deals/jobs",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: ["config"] },
     children: [
@@ -187,6 +197,7 @@ const routes: Routes = [
   },
   {
     path: "deals/curve-configuration",
+    title:"deals/curve-configuration",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: ["config"] },
     children: [
@@ -203,6 +214,7 @@ const routes: Routes = [
   },
   {
     path: "deals/seed",
+    title:"deals/seed",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: ["seed", "seedexport"] },
     children: [
@@ -219,6 +231,7 @@ const routes: Routes = [
   },
   {
     path: "deals/help",
+    title:"deals/help",
     canActivate: [AuthGuard, ClaimGuard],
     data: { project: "deals", areas: [] },
     children: [
@@ -235,6 +248,7 @@ const routes: Routes = [
   },
   {
     path: "deals/label-config",
+    title:"deals/label-config",
     canActivate: [AuthGuard, ClaimGuard],
     data: {
       path: environment.DEALS_API_URL + "/Configs",
@@ -256,6 +270,7 @@ const routes: Routes = [
   },
   {
     path: "deals/basic/:type",
+    title:"deals/basic/:type",
     canActivate: [AuthGuard],
     children: [
       {
