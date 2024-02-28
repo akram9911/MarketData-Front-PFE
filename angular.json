@@ -50,7 +50,7 @@
               "src/assets/scripts/tex-mml.js"
             ],
             "allowedCommonJsDependencies": [
-              "apexcharts", "xlsx", "file-saver", "moment-range"
+              "apexcharts", "xlsx", "file-saver", "moment-range","moment","sweetalert2"
             ],
             "vendorChunk": true,
             "extractLicenses": false,
