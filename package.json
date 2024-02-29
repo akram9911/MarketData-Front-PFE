@@ -41,7 +41,7 @@
     "@tinymce/tinymce-angular": "^7.0.0",
     "@wiris/mathtype-tinymce4": "^7.20.0",
     "apexcharts": "^3.26.0",
-    "bootstrap": "^4.3.1",
+    "bootstrap": "^5.3.3",
     "file-saver": "^2.0.2",
     "jquery": "^3.5.1",
     "lodash": "^4.17.15",
