@@ -50,7 +50,7 @@
     "ng-apexcharts": "1.8.0",
     "ngx-cookie": "^5.0.0",
     "ngx-extended-pdf-viewer": "^17.4.10",
-    "rxjs": "^7.4.0",
+    "rxjs": "^6.5.3",
     "sweetalert2": "^10.12.5",
     "tslib": "^2.0.0",
     "xlsx": "^0.18.5",
