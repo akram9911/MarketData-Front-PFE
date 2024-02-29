@@ -25,7 +25,7 @@ import { AuthModule } from "./auth/auth.module";
 import { EnvService } from "./core/services/settings/env.service";
 import { NgApexchartsModule } from "ng-apexcharts";
 import { CoreModule } from "./core/core.module";
-import { MAT__SNACK_BAR_DATA as MAT_SNACK_BAR_DATA } from "@angular/material/snack-bar";
+import { MAT_SNACK_BAR_DATA as MAT_SNACK_BAR_DATA } from "@angular/material/snack-bar";
 import { StoreModule } from "@ngrx/store";
 import { reducers } from "./store/app.state";
 import { CacheInterceptor } from "./core/interceptors/cache.interceptor";

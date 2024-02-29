@@ -170,7 +170,7 @@ import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/
     IndiceAddComponent,IndiceDetailsComponent, IndiceDeleteComponent, IndiceEditComponent,
     TenorComponent, TenorAddComponent, TenorEditComponent, TenorDeleteComponent, TenorDetailsComponent
   ],
-  imports: [BrowserModule, ReferentialDataRoutingModule,CoreModule, FormsModule.withConfig({callSetDisabledState:'whenDisabledForCode'})],
+  imports: [BrowserModule, ReferentialDataRoutingModule,CoreModule, FormsModule.withConfig({callSetDisabledState:'whenDisabledForLegacyCode'})],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
     {provide: MAT_DATE_LOCALE, useValue: 'fr-FR'},{provide:'endpoint',useValue:""},
