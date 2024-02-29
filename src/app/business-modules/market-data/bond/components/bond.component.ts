@@ -20,10 +20,10 @@ import { ActivatedRoute } from "@angular/router";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from "@angular/forms";
 import { SNAP_TIME_VALUES } from "../../helpers/consts";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
-import { LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
-import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
+import { MatDialog as MatDialog } from "@angular/material/dialog";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent as PageEvent } from "@angular/material/paginator";
+import { MatTableDataSource as MatTableDataSource } from "@angular/material/table";
 import { CONSTS } from "src/environments/environment.consts";
 
 export const BOND_INTRADAY_COLUMNS = [

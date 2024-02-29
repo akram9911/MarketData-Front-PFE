@@ -1,8 +1,8 @@
 import { Component, Inject, OnInit, ViewChild } from "@angular/core";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
-import { MatLegacyPaginator as MatPaginator } from "@angular/material/legacy-paginator";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator as MatPaginator } from "@angular/material/paginator";
 import { MatSort } from "@angular/material/sort";
-import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
+import { MatTableDataSource as MatTableDataSource } from "@angular/material/table";
 import * as moment from "moment";
 import { takeUntil } from "rxjs/operators";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";

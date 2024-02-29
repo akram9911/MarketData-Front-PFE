@@ -2,10 +2,10 @@ import { Component, OnInit, ViewChild, Inject } from "@angular/core";
 import { TagAudit } from "../../models/audit/tag-audit.model";
 import { TagAuditService } from "../../service/audit/tag-audit.service";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
-import { MatLegacyPaginator as MatPaginator } from "@angular/material/legacy-paginator";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator as MatPaginator } from "@angular/material/paginator";
 import { MatSort } from "@angular/material/sort";
-import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
+import { MatTableDataSource as MatTableDataSource } from "@angular/material/table";
 
 @Component({
   selector: "app-audit",

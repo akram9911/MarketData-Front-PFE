@@ -29,7 +29,7 @@ import { FormsModule } from "@angular/forms";
     CoreModule,
     BrowserAnimationsModule,
     CommonModule,
-    FormsModule.withConfig({callSetDisabledState:'whenDisabledForLegacyCode'}),
+    FormsModule.withConfig({callSetDisabledState:'whenDisabledForCode'}),
   ],
   providers: [],
   bootstrap: [AppComponent],

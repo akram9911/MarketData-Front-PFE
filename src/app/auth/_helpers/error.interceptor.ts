@@ -11,7 +11,7 @@ import { catchError } from "rxjs/operators";
 import { AuthenticationService } from "../services/authentication.service";
 import { Router, RouterStateSnapshot } from "@angular/router";
 import * as moment from "moment";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
 
 @Injectable()
 export class ErrorInterceptor implements HttpInterceptor {

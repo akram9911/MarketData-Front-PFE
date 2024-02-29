@@ -1,10 +1,10 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import {
-  MatLegacyDialog as MatDialog,
-  MatLegacyDialogRef as MatDialogRef,
-  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
-} from "@angular/material/legacy-dialog";
+  MatDialog as MatDialog,
+  MatDialogRef as MatDialogRef,
+  MAT_DIALOG_DATA as MAT_DIALOG_DATA,
+} from "@angular/material/dialog";
 import { CurveTypeMap } from "src/app/business-modules/market-data/common/enums.enum";
 import { forkJoin, Observable } from "rxjs";
 import { map, startWith } from "rxjs/operators";

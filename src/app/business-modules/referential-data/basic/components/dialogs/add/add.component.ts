@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject, ViewChild } from "@angular/core";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { BasicServiceFactory, BasicTypes } from "../../../services/basic-factory";
 import { BasicService, BondSubClassService, IndexationsService } from "../../../services/basic.service";
 import { BasicTypeGetterService } from "../../../services/basic-type-getter.service";

@@ -48,16 +48,16 @@ import { AttachmentService } from "../../services/attachment.service";
 import { Resources } from "../../../helpers/resources";
 import { ActivatedRoute, Router } from "@angular/router";
 import {
-  MatLegacyAutocomplete as MatAutocomplete,
-  MatLegacyAutocompleteSelectedEvent as MatAutocompleteSelectedEvent,
-} from "@angular/material/legacy-autocomplete";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+  MatAutocomplete as MatAutocomplete,
+  MatAutocompleteSelectedEvent as MatAutocompleteSelectedEvent,
+} from "@angular/material/autocomplete";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
+import { MatDialog as MatDialog } from "@angular/material/dialog";
 import {
   MatTreeFlatDataSource,
   MatTreeFlattener,
 } from "@angular/material/tree";
-import { MatLegacyChipInputEvent as MatChipInputEvent } from "@angular/material/legacy-chips";
+import { MatChipInputEvent as MatChipInputEvent } from "@angular/material/chips";
 
 declare let tinymce: any;
 

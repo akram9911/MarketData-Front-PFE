@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { CategoryService } from "../../services/category.service";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 @Component({
   selector: "app-delete",

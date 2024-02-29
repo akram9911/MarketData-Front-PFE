@@ -36,12 +36,12 @@ import * as Strings from "../_helpers/helpers";
 import { ExcelService } from "src/app/core/services/excel.service";
 import { TicketTypeService } from "../ticket-type/services/ticketType.service";
 import { TicketType } from "../ticket-type/models/ticketType.model";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
-import { MatLegacyPaginator as MatPaginator, LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+import { MatDialog as MatDialog } from "@angular/material/dialog";
+import { MatPaginator as MatPaginator, PageEvent as PageEvent } from "@angular/material/paginator";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
 import { MatSort } from "@angular/material/sort";
-import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
-import { MatLegacyTabGroup as MatTabGroup } from "@angular/material/legacy-tabs";
+import { MatTableDataSource as MatTableDataSource } from "@angular/material/table";
+import { MatTabGroup as MatTabGroup } from "@angular/material/tabs";
 
 @Component({
   selector: "app-request",

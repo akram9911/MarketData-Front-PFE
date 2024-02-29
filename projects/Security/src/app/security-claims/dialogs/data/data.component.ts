@@ -2,8 +2,8 @@ import { Component, OnInit, Inject } from "@angular/core";
 
 import { SecurityClaimDataService } from "../../services/security-claim-data.service";
 import { SecurityClaimData } from "../../models/security-claim-data.model";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
-import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatTableDataSource as MatTableDataSource } from "@angular/material/table";
 
 @Component({
   selector: "app-data",

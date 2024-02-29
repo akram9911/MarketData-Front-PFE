@@ -18,9 +18,9 @@ import { SecurityClaim } from "projects/Security/src/app/security-claims/models/
 import { DetailsComponent as DetailsCategory } from "./dialogs/details/details.component";
 import { from } from "rxjs";
 import { ActivatedRoute } from "@angular/router";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
-import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
+import { MatDialog as MatDialog } from "@angular/material/dialog";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
+import { MatTableDataSource as MatTableDataSource } from "@angular/material/table";
 
 @Component({
   selector: "app-documentation-categories",

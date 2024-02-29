@@ -6,10 +6,10 @@ import {
   trigger,
 } from "@angular/animations";
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
-import { MatLegacyPaginator as MatPaginator, LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
-import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
+import { MatDialog as MatDialog } from "@angular/material/dialog";
+import { MatPaginator as MatPaginator, PageEvent as PageEvent } from "@angular/material/paginator";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
+import { MatTableDataSource as MatTableDataSource } from "@angular/material/table";
 import { Title } from "@angular/platform-browser";
 import { toJSDate } from "@ng-bootstrap/ng-bootstrap/datepicker/ngb-calendar";
 import * as moment from "moment";

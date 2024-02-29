@@ -12,10 +12,10 @@ import { DetailsComponent as BondDetailsComponent } from "../bonds/dialogs/detai
 import { DetailsComponent as EquityDetailsComponent } from "../equity/dialogs/details/details.component";
 import { HomeService } from "./services/home.service";
 import { Bond } from "../bonds/models/bond.model";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
-import { MatLegacyPaginator as MatPaginator, LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
+import { MatDialog as MatDialog } from "@angular/material/dialog";
+import { MatPaginator as MatPaginator, PageEvent as PageEvent } from "@angular/material/paginator";
 import { MatSort } from "@angular/material/sort";
-import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
+import { MatTableDataSource as MatTableDataSource } from "@angular/material/table";
 
 @Component({
   selector: "app-home",

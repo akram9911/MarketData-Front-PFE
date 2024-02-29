@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { TenorConfigService } from "../../../services/tenorconfig.service";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { Compounding } from "../../../../common/enums/compounding.enum";
 import { CurveTable } from "../../../../common/enums/curve-table.enum";
 import {

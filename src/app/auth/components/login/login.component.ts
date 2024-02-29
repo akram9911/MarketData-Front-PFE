@@ -1,9 +1,9 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { AuthenticationService } from "../../services/authentication.service";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { AccountService } from "projects/Security/src/app/users/services/account.service";
 import Swal from "sweetalert2";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
 import { Store } from "@ngrx/store";
 import { LogIn } from "src/app/store/actions/auth.action";
 

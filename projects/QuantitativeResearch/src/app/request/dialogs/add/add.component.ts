@@ -7,7 +7,7 @@ import {
 } from "@angular/core";
 import { Request } from "../../models/request.model";
 import { RequestService } from "../../services/request.service";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { RequestTypeService } from "../../../type-request/services/requestType.service";
 import { RequestType } from "../../../type-request/models/requestType.model";
 

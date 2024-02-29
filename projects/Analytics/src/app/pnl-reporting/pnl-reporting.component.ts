@@ -7,9 +7,9 @@ import {
   PnlReportingSearchCriteria,
 } from "./models/pnl-reporting-search-criteria.model";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { MatDialog as MatDialog } from "@angular/material/dialog";
 import { Title } from "@angular/platform-browser";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
 import { ActivatedRoute } from "@angular/router";
 import { Folder } from "projects/Deals/src/app/common/basic.model";
 import { FolderService } from "projects/Deals/src/app/common/basic.service";
@@ -19,7 +19,7 @@ import {
   MatTreeFlattener,
 } from "@angular/material/tree";
 import { FlatTreeControl } from "@angular/cdk/tree";
-import { LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
+import { PageEvent as PageEvent } from "@angular/material/paginator";
 import { UntypedFormControl } from "@angular/forms";
 import { CashJobHistoryService } from "../cash/cash-jobs/services/cash-job-history.service";
 import { DealsJobHistoryService } from "projects/Deals/src/app/jobs/services/deals-job-history.service";

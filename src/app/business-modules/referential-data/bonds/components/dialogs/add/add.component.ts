@@ -97,7 +97,7 @@ import {
   DialogResponse,
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { BasicTypeGetterService } from "../../../../basic/services/basic-type-getter.service";
 import { BasicTypes } from "../../../../basic/services/basic-factory";
 import { Tables, TablesMap } from "../../../../common/enums/tables.enum";

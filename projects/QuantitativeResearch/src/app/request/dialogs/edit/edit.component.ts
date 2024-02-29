@@ -12,7 +12,7 @@ import { EmergencyLevelService } from "../../../emergency-level/services/emergen
 import { AttachmentService } from "../../../attachment/services/project.service";
 
 import { RequestService } from "../../services/request.service";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { Request } from "../../models/request.model";
 import { RequestDto, Action } from "../../models/request-dto.model";
 import * as Strings from "../../../_helpers/helpers";

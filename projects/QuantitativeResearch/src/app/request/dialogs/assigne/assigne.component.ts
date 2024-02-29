@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject, Input } from "@angular/core";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { RequestService } from "../../services/request.service";
 import { User } from "../../../users/models/user.model";
 import { UserService } from "../../../users/services/user.service";
