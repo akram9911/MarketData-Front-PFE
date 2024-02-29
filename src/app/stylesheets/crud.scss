@@ -1,6 +1,7 @@
 @import "../../variables.scss";
 
 // HEADER CONTENT AREA
+/* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version.*/
 .mat-select-header {
   width: 15%;
   background: #10636d82;
@@ -51,6 +52,7 @@
     padding-left: 20px;
     padding-top: 20px;
   }
+  /* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version.*/
   .mat-select-header {
     width: 15%;
     background: #10636d82;

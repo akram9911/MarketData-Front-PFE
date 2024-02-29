@@ -1,4 +1,4 @@
-table.mat-table {
+table.mat-mdc-table {
   width: 100%;
 }
 #swapLegDetails {
@@ -28,9 +28,9 @@ table.mat-table {
   color: white;
 }
 
-td.mat-cell,
-td.mat-footer-cell,
-th.mat-header-cell {
+td.mat-mdc-cell,
+td.mat-mdc-footer-cell,
+th.mat-mdc-header-cell {
   padding: 20px !important;
   white-space: nowrap;
 }

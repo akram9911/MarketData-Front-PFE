@@ -492,9 +492,9 @@
           Contributor
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          <mat-chip-list>
-            <mat-chip>{{ element.Contributor }}</mat-chip>
-          </mat-chip-list>
+          <mat-chip-listbox>
+            <mat-chip-option>{{ element.Contributor }}</mat-chip-option>
+          </mat-chip-listbox>
         </mat-cell>
       </ng-container>
       <ng-container matColumnDef="ClosePrice">

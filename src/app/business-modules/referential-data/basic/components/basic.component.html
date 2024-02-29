@@ -83,9 +83,9 @@
           Category
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
-          <mat-chip-list>
-            <mat-chip>{{ element?.Category }}</mat-chip>
-          </mat-chip-list>
+          <mat-chip-listbox>
+            <mat-chip-option>{{ element?.Category }}</mat-chip-option>
+          </mat-chip-listbox>
         </mat-cell>
       </ng-container>
       <ng-container matColumnDef="IndexPrincipal">

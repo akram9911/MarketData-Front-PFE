@@ -103,13 +103,13 @@
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
           <div>
-            <mat-chip-list>
-              <mat-chip>{{
+            <mat-chip-listbox>
+              <mat-chip-option>{{
                 element?.BaseModel.Name +
                   " " +
                   (element?.BaseModel.Description || "")
-              }}</mat-chip>
-            </mat-chip-list>
+              }}</mat-chip-option>
+            </mat-chip-listbox>
           </div>
         </mat-cell>
       </ng-container>

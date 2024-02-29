@@ -307,14 +307,14 @@
           <tr *ngFor="let link of opcvmLinks">
             <td class="text-center">{{ link?.Type }}</td>
             <td class="asset-chip" *ngIf="link.Type == 'Bond'">
-              <mat-chip-list>
-                <mat-chip>{{ link?.Bond.Isin }}</mat-chip>
-              </mat-chip-list>
+              <mat-chip-listbox>
+                <mat-chip-option>{{ link?.Bond.Isin }}</mat-chip-option>
+              </mat-chip-listbox>
             </td>
             <td class="asset-chip" *ngIf="link.Type == 'Equity'">
-              <mat-chip-list>
-                <mat-chip>{{ link?.Equity.Isin }}</mat-chip>
-              </mat-chip-list>
+              <mat-chip-listbox>
+                <mat-chip-option>{{ link?.Equity.Isin }}</mat-chip-option>
+              </mat-chip-listbox>
             </td>
             <td class="text-center">
               <b>{{ link?.FaceValue | number : ".8" : "fr-FR" }}</b>

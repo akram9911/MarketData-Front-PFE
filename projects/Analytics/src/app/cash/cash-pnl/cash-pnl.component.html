@@ -86,11 +86,11 @@
       <ng-container matColumnDef="DealType">
         <th mat-header-cell *matHeaderCellDef>Deal Type</th>
         <td mat-cell *matCellDef="let element">
-          <mat-chip-list>
-            <mat-chip>
+          <mat-chip-listbox>
+            <mat-chip-option>
               {{ element?.DealType }} # {{ element.DealId }}
-            </mat-chip>
-          </mat-chip-list>
+            </mat-chip-option>
+          </mat-chip-listbox>
         </td>
       </ng-container>
       <ng-container matColumnDef="OperationDate">
@@ -108,11 +108,11 @@
       <ng-container matColumnDef="CashFlowType">
         <th mat-header-cell *matHeaderCellDef>CashFlowType</th>
         <td mat-cell *matCellDef="let element">
-          <mat-chip-list>
-            <mat-chip>
+          <mat-chip-listbox>
+            <mat-chip-option>
               {{ element?.CashFlowType }}
-            </mat-chip>
-          </mat-chip-list>
+            </mat-chip-option>
+          </mat-chip-listbox>
         </td>
       </ng-container>
       <ng-container matColumnDef="InitialCashFlow">
@@ -124,8 +124,8 @@
       <ng-container matColumnDef="Currency">
         <th mat-header-cell *matHeaderCellDef>Currency</th>
         <td mat-cell *matCellDef="let element">
-          <mat-chip-list>
-            <mat-chip>
+          <mat-chip-listbox>
+            <mat-chip-option>
               <div
                 class="currency-flag currency-flag-{{
                   element?.Currency | lowercase
@@ -133,8 +133,8 @@
               ></div>
               &nbsp;&nbsp;
               {{ element?.Currency }}
-            </mat-chip>
-          </mat-chip-list>
+            </mat-chip-option>
+          </mat-chip-listbox>
         </td>
       </ng-container>
       <ng-container matColumnDef="Folder">
@@ -203,8 +203,8 @@
       <ng-container matColumnDef="Currency">
         <th mat-header-cell *matHeaderCellDef>Currency</th>
         <td mat-cell *matCellDef="let element">
-          <mat-chip-list>
-            <mat-chip>
+          <mat-chip-listbox>
+            <mat-chip-option>
               <div
                 class="currency-flag currency-flag-{{
                   element?.Currency | lowercase
@@ -212,8 +212,8 @@
               ></div>
               &nbsp;&nbsp;
               {{ element?.Currency }}
-            </mat-chip>
-          </mat-chip-list>
+            </mat-chip-option>
+          </mat-chip-listbox>
         </td>
       </ng-container>
       <ng-container matColumnDef="Folder">
@@ -253,11 +253,11 @@
               <tbody>
                 <tr *ngFor="let funding of fundingDetails">
                   <td class="expanded-details-cell">
-                    <mat-chip-list>
-                      <mat-chip>{{
+                    <mat-chip-listbox>
+                      <mat-chip-option>{{
                         funding.DealType + " #" + funding.DealId
-                      }}</mat-chip>
-                    </mat-chip-list>
+                      }}</mat-chip-option>
+                    </mat-chip-listbox>
                   </td>
                   <td class="expanded-details-td">
                     {{ funding.OperationDate | date: "dd-MM-yyyy" }}
@@ -275,14 +275,14 @@
                     {{ funding.FundingCost | number: digitsInfo():"fr" }}
                   </td>
                   <td class="expanded-details-td">
-                    <mat-chip-list>
-                      <mat-chip>{{ funding.Currency }}</mat-chip>
-                    </mat-chip-list>
+                    <mat-chip-listbox>
+                      <mat-chip-option>{{ funding.Currency }}</mat-chip-option>
+                    </mat-chip-listbox>
                   </td>
                   <td class="expanded-details-td">
-                    <mat-chip-list>
-                      <mat-chip>{{ funding.Folder }}</mat-chip>
-                    </mat-chip-list>
+                    <mat-chip-listbox>
+                      <mat-chip-option>{{ funding.Folder }}</mat-chip-option>
+                    </mat-chip-listbox>
                   </td>
                 </tr>
               </tbody>

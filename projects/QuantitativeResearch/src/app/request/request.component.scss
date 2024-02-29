@@ -21,7 +21,7 @@
 }
 
 ::ng-deep {
-  .mat-cell {
+  .mat-mdc-cell {
     .export-cell {
       width: 15px !important;
     }
@@ -73,6 +73,7 @@
   display: inline-block;
 }
 
+/* TODO(mdc-migration): The following rule targets internal classes of tabs that may no longer apply for the MDC version. */
 mat-table {
   min-height: 500px;
 }

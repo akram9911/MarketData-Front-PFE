@@ -282,8 +282,8 @@
             <b>Prospectus</b>
           </td>
           <td>
-            <mat-chip-list *ngIf="selectedBond?.TermSheet != null">
-              <mat-chip
+            <mat-chip-listbox *ngIf="selectedBond?.TermSheet != null">
+              <mat-chip-option
                 (click)="
                   Download(
                     selectedBond?.TermSheet.InformationDocContent,
@@ -294,8 +294,8 @@
               >
                 <mat-icon>attach_file</mat-icon>
                 {{ selectedBond?.TermSheet.InformationDocName }}
-              </mat-chip>
-            </mat-chip-list>
+              </mat-chip-option>
+            </mat-chip-listbox>
           </td>
         </tr>
       </table>

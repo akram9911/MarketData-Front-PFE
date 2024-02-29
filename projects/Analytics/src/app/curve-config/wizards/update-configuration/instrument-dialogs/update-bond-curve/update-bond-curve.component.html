@@ -288,13 +288,13 @@
                 <div class="col">
                   <mat-form-field color="primary" appearance="outline">
                     <mat-label>Isins</mat-label>
-                    <mat-chip-list #chipList>
-                      <mat-chip *ngFor="let isin of selectedIsins">
+                    <mat-chip-grid #chipList>
+                      <mat-chip-row *ngFor="let isin of selectedIsins">
                         {{ isin }}
                         <button mat-icon-button (click)="removeIsin(isin)">
                           <mat-icon>cancel</mat-icon>
                         </button>
-                      </mat-chip>
+                      </mat-chip-row>
                       <input
                         #IsinInput
                         [formControl]="searchIsinControl"
@@ -303,7 +303,7 @@
                         [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
                         (matChipInputTokenEnd)="add($event)"
                       />
-                    </mat-chip-list>
+                    </mat-chip-grid>
                     <mat-autocomplete
                       #autocompleteIsins="matAutocomplete"
                       (optionSelected)="selected($event)"

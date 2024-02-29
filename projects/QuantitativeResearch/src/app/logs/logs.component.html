@@ -7,7 +7,7 @@
   <div class="kpis-container">
     <div class="row kpis">
       <div class="col-6">
-        <mat-card>
+        <mat-card appearance="outlined">
           <div
             class="row justify-content-md-center"
             *ngIf="chartOptions != null"
@@ -38,7 +38,7 @@
         </mat-card>
       </div>
       <div class="col-6">
-        <mat-card class="fatal-kpi">
+        <mat-card appearance="outlined" class="fatal-kpi">
           <span class="fatal-count">{{ fatalCount }}</span>
           <span class="fatal-subtitle">Fatal errors today</span>
         </mat-card>
@@ -53,7 +53,7 @@
     </div>
     <div class="row table-row">
       <div class="col">
-        <mat-card>
+        <mat-card appearance="outlined">
           <form
             [formGroup]="searchForm"
             (ngSubmit)="search(null)"
@@ -143,8 +143,8 @@
             <div class="row">
               <mat-form-field class="col">
                 <mat-label>Tags</mat-label>
-                <mat-chip-list #chipList aria-label="Tag selection">
-                  <mat-chip
+                <mat-chip-grid #chipList aria-label="Tag selection">
+                  <mat-chip-row
                     *ngFor="let t of tags"
                     [selectable]="selectable"
                     [removable]="removable"
@@ -152,7 +152,7 @@
                   >
                     {{ t }}
                     <mat-icon matChipRemove *ngIf="removable">cancel</mat-icon>
-                  </mat-chip>
+                  </mat-chip-row>
                   <input
                     placeholder="New tag..."
                     #tagInput
@@ -162,7 +162,7 @@
                     [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
                     (matChipInputTokenEnd)="add($event)"
                   />
-                </mat-chip-list>
+                </mat-chip-grid>
                 <mat-autocomplete
                   #auto="matAutocomplete"
                   (optionSelected)="selected($event)"
@@ -227,11 +227,11 @@
               Level
             </mat-header-cell>
             <mat-cell *matCellDef="let element">
-              <mat-chip-list>
-                <mat-chip>
+              <mat-chip-listbox>
+                <mat-chip-option>
                   {{ element?.Level }}
-                </mat-chip>
-              </mat-chip-list>
+                </mat-chip-option>
+              </mat-chip-listbox>
             </mat-cell>
           </ng-container>
           <ng-container matColumnDef="Message">

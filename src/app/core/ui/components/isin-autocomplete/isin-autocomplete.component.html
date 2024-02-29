@@ -1,13 +1,13 @@
 <ng-container *ngIf="!WithIds">
   <mat-form-field color="primary" [appearance]="appearance">
     <mat-label>{{label}}</mat-label>
-    <mat-chip-list #chipList>
-      <mat-chip *ngFor="let isin of selectedIsins">
+    <mat-chip-grid #chipList>
+      <mat-chip-row *ngFor="let isin of selectedIsins">
         {{ isin }}
         <button mat-icon-button (click)="removeIsin(isin)">
           <mat-icon>cancel</mat-icon>
         </button>
-      </mat-chip>
+      </mat-chip-row>
       <input
         #IsinInput
         [formControl]="searchIsinControl"
@@ -16,7 +16,7 @@
         [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
         (matChipInputTokenEnd)="add($event)"
       />
-    </mat-chip-list>
+    </mat-chip-grid>
     <mat-autocomplete
       #autocompleteIsins="matAutocomplete"
       (optionSelected)="selected($event)"
@@ -36,13 +36,13 @@
 <ng-container *ngIf="WithIds">
   <mat-form-field color="primary" [appearance]="appearance">
     <mat-label>{{label}}<span *ngIf="obligatoire" style='color:red'>*</span></mat-label>
-    <mat-chip-list #chipList>
-      <mat-chip *ngFor="let isin of selectedIsins">
+    <mat-chip-grid #chipList>
+      <mat-chip-row *ngFor="let isin of selectedIsins">
         {{ isin.Isin }}
         <button mat-icon-button (click)="removeIsin(isin)">
           <mat-icon>cancel</mat-icon>
         </button>
-      </mat-chip>
+      </mat-chip-row>
       <input
         #IsinInput
         [formControl]="searchIsinControl"
@@ -51,7 +51,7 @@
         [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
         (matChipInputTokenEnd)="add($event)"
       />
-    </mat-chip-list>
+    </mat-chip-grid>
     <mat-autocomplete
       #autocompleteIsins="matAutocomplete"
       (optionSelected)="selected($event)"

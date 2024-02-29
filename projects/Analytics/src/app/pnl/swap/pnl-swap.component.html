@@ -176,7 +176,7 @@
                 <br />
                 <div class="row">
                   <div class="col">
-                    <mat-card style="margin: 5px">
+                    <mat-card appearance="outlined" style="margin: 5px">
                       <span class="kpi-title"> Swap Estimated PnL </span>
                       <span class="kpi-content">
                         <span style="font-size: 32px; line-height: 37px">{{
@@ -186,7 +186,7 @@
                     </mat-card>
                   </div>
                   <div class="col">
-                    <mat-card style="margin: 5px">
+                    <mat-card appearance="outlined" style="margin: 5px">
                       <span class="kpi-title">
                         Market price at Start Date
                       </span>
@@ -199,7 +199,7 @@
                     </mat-card>
                   </div>
                   <div class="col">
-                    <mat-card style="margin: 5px">
+                    <mat-card appearance="outlined" style="margin: 5px">
                       <span class="kpi-title"> Market price at PnL Date </span>
                       <span class="kpi-content">
                         <span style="font-size: 32px; line-height: 37px">{{
@@ -212,7 +212,7 @@
                 </div>
                 <div class="row">
                   <div class="col">
-                    <mat-card style="margin: 5px">
+                    <mat-card appearance="outlined" style="margin: 5px">
                       <div class="row">
                         <div class="col right-border">
                           <span class="kpi-title"> Funding </span>
@@ -402,17 +402,17 @@
                     <tr>
                       <th>LegType</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.LegType?.ShortName
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.LegType?.ShortName
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
@@ -420,357 +420,357 @@
                     <tr>
                       <th>Currency</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.Currency?.ShortName
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.Currency?.ShortName
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>FloatingRate</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.FloatingRate?.ShortName
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.FloatingRate?.ShortName
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>FixedRate</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.FixedRate
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.FixedRate
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>Indexation</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.Indexation
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.Indexation
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>PrincipalAmount</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.PrincipalAmount
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.PrincipalAmount
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>Frequency</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.Frequency
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.Frequency
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>AdditiveMargin</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.AdditiveMargin
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.AdditiveMargin
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>MultiplyMargin</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.MultiplyMargin
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.MultiplyMargin
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>InterestCalcMethod</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.InterestCalcMethod
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.InterestCalcMethod
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>IsPrincipalReset</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.IsPrincipalReset
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.IsPrincipalReset
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>AmortizationFrequency</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.AmortizationFrequency
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.AmortizationFrequency
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>AmortizingType</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.AmortizingType
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.AmortizingType
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>AmortizingRate</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.AmortizingRate
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.AmortizingRate
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>Basis</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.Basis
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.Basis
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>BusinessDayConv</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.BusinessDayConv
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.BusinessDayConv
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>EndDateBusinessDayConv</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.EndDateBusinessDayConv
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.EndDateBusinessDayConv
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>Netting</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.Netting
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.Netting
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>NominalExchange</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.NominalExchange
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.NominalExchange
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>PaymentLag</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.PaymentLag
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.PaymentLag
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>PaymentLagType</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.PaymentLagType
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.PaymentLagType
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>
                     <tr>
                       <th>ResetInArrears</th>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[0]?.ResetInArrears
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip>{{
+                        <mat-chip-listbox
+                          ><mat-chip-option>{{
                             pnlswap.swap?.SwapLegs[1]?.ResetInArrears
-                          }}</mat-chip></mat-chip-list
+                          }}</mat-chip-option></mat-chip-listbox
                         >
                       </td>
                     </tr>

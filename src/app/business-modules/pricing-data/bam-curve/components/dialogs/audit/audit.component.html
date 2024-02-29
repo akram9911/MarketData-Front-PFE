@@ -51,11 +51,11 @@
         Audit Operation
       </mat-header-cell>
       <mat-cell *matCellDef="let element">
-        <mat-chip-list>
-          <mat-chip>
+        <mat-chip-listbox>
+          <mat-chip-option>
             {{ element.AuditOperation }}
-          </mat-chip>
-        </mat-chip-list>
+          </mat-chip-option>
+        </mat-chip-listbox>
       </mat-cell>
     </ng-container>
 

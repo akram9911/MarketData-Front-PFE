@@ -258,13 +258,13 @@
               Type
             </mat-header-cell>
             <mat-cell mat-cell *matCellDef="let element">
-              <mat-chip-list>
+              <mat-chip-listbox>
                 <ng-container
                   *ngIf="element.TicketType.Name === Bug; else ticketStandard"
                 >
-                  <mat-chip class="DisplayType-red">{{
+                  <mat-chip-option class="DisplayType-red">{{
                     element.TicketType.DisplayName
-                  }}</mat-chip>
+                  }}</mat-chip-option>
                 </ng-container>
                 <ng-template #ticketStandard>
                   <ng-container
@@ -273,9 +273,9 @@
                       else ticketStandard1
                     "
                   >
-                    <mat-chip class="DisplayType-green">{{
+                    <mat-chip-option class="DisplayType-green">{{
                       element.TicketType.DisplayName
-                    }}</mat-chip>
+                    }}</mat-chip-option>
                   </ng-container>
                 </ng-template>
                 <ng-template #ticketStandard1>
@@ -285,9 +285,9 @@
                       else ticketStandard2
                     "
                   >
-                    <mat-chip class="DisplayType-orange">{{
+                    <mat-chip-option class="DisplayType-orange">{{
                       element.TicketType.DisplayName
-                    }}</mat-chip>
+                    }}</mat-chip-option>
                   </ng-container>
                 </ng-template>
                 <ng-template #ticketStandard2>
@@ -297,17 +297,17 @@
                       else ticketStandard3
                     "
                   >
-                    <mat-chip class="DisplayType-blue">{{
+                    <mat-chip-option class="DisplayType-blue">{{
                       element.TicketType.DisplayName
-                    }}</mat-chip>
+                    }}</mat-chip-option>
                   </ng-container>
                 </ng-template>
                 <ng-template #ticketStandard3>
-                  <mat-chip class="DisplayType-standard">{{
+                  <mat-chip-option class="DisplayType-standard">{{
                     element.TicketType.DisplayName
-                  }}</mat-chip>
+                  }}</mat-chip-option>
                 </ng-template>
-              </mat-chip-list>
+              </mat-chip-listbox>
             </mat-cell>
           </ng-container>
 
@@ -316,9 +316,9 @@
               Status
             </mat-header-cell>
             <mat-cell mat-cell *matCellDef="let element">
-              <mat-chip-list>
-                <mat-chip>{{ element.Status.Name }}</mat-chip>
-              </mat-chip-list>
+              <mat-chip-listbox>
+                <mat-chip-option>{{ element.Status.Name }}</mat-chip-option>
+              </mat-chip-listbox>
             </mat-cell>
           </ng-container>
           <ng-container matColumnDef="Subject">
@@ -510,13 +510,13 @@
               Type
             </mat-header-cell>
             <mat-cell mat-cell *matCellDef="let element">
-              <mat-chip-list>
+              <mat-chip-listbox>
                 <ng-container
                   *ngIf="element.TicketType.Name === Bug; else ticketStandard"
                 >
-                  <mat-chip class="DisplayType-red">{{
+                  <mat-chip-option class="DisplayType-red">{{
                     element.TicketType.DisplayName
-                  }}</mat-chip>
+                  }}</mat-chip-option>
                 </ng-container>
                 <ng-template #ticketStandard>
                   <ng-container
@@ -525,9 +525,9 @@
                       else ticketStandard1
                     "
                   >
-                    <mat-chip class="DisplayType-green">{{
+                    <mat-chip-option class="DisplayType-green">{{
                       element.TicketType.DisplayName
-                    }}</mat-chip>
+                    }}</mat-chip-option>
                   </ng-container>
                 </ng-template>
                 <ng-template #ticketStandard1>
@@ -537,9 +537,9 @@
                       else ticketStandard2
                     "
                   >
-                    <mat-chip class="DisplayType-orange">{{
+                    <mat-chip-option class="DisplayType-orange">{{
                       element.TicketType.DisplayName
-                    }}</mat-chip>
+                    }}</mat-chip-option>
                   </ng-container>
                 </ng-template>
                 <ng-template #ticketStandard2>
@@ -549,17 +549,17 @@
                       else ticketStandard3
                     "
                   >
-                    <mat-chip class="DisplayType-blue">{{
+                    <mat-chip-option class="DisplayType-blue">{{
                       element.TicketType.DisplayName
-                    }}</mat-chip>
+                    }}</mat-chip-option>
                   </ng-container>
                 </ng-template>
                 <ng-template #ticketStandard3>
-                  <mat-chip class="DisplayType-standard">{{
+                  <mat-chip-option class="DisplayType-standard">{{
                     element.TicketType.DisplayName
-                  }}</mat-chip>
+                  }}</mat-chip-option>
                 </ng-template>
-              </mat-chip-list>
+              </mat-chip-listbox>
             </mat-cell>
           </ng-container>
 
@@ -568,9 +568,9 @@
               Status
             </mat-header-cell>
             <mat-cell mat-cell *matCellDef="let element">
-              <mat-chip-list>
-                <mat-chip>{{ element.Status.Name }}</mat-chip>
-              </mat-chip-list>
+              <mat-chip-listbox>
+                <mat-chip-option>{{ element.Status.Name }}</mat-chip-option>
+              </mat-chip-listbox>
             </mat-cell>
           </ng-container>
           <ng-container matColumnDef="Subject">
@@ -755,13 +755,13 @@
               Type
             </mat-header-cell>
             <mat-cell mat-cell *matCellDef="let element">
-              <mat-chip-list>
+              <mat-chip-listbox>
                 <ng-container
                   *ngIf="element.TicketType.Name === Bug; else ticketStandard"
                 >
-                  <mat-chip class="DisplayType-red">{{
+                  <mat-chip-option class="DisplayType-red">{{
                     element.TicketType.DisplayName
-                  }}</mat-chip>
+                  }}</mat-chip-option>
                 </ng-container>
                 <ng-template #ticketStandard>
                   <ng-container
@@ -770,9 +770,9 @@
                       else ticketStandard1
                     "
                   >
-                    <mat-chip class="DisplayType-green">{{
+                    <mat-chip-option class="DisplayType-green">{{
                       element.TicketType.DisplayName
-                    }}</mat-chip>
+                    }}</mat-chip-option>
                   </ng-container>
                 </ng-template>
                 <ng-template #ticketStandard1>
@@ -782,9 +782,9 @@
                       else ticketStandard2
                     "
                   >
-                    <mat-chip class="DisplayType-orange">{{
+                    <mat-chip-option class="DisplayType-orange">{{
                       element.TicketType.DisplayName
-                    }}</mat-chip>
+                    }}</mat-chip-option>
                   </ng-container>
                 </ng-template>
                 <ng-template #ticketStandard2>
@@ -794,17 +794,17 @@
                       else ticketStandard3
                     "
                   >
-                    <mat-chip class="DisplayType-blue">{{
+                    <mat-chip-option class="DisplayType-blue">{{
                       element.TicketType.DisplayName
-                    }}</mat-chip>
+                    }}</mat-chip-option>
                   </ng-container>
                 </ng-template>
                 <ng-template #ticketStandard3>
-                  <mat-chip class="DisplayType-standard">{{
+                  <mat-chip-option class="DisplayType-standard">{{
                     element.TicketType.DisplayName
-                  }}</mat-chip>
+                  }}</mat-chip-option>
                 </ng-template>
-              </mat-chip-list>
+              </mat-chip-listbox>
             </mat-cell>
           </ng-container>
 
@@ -813,9 +813,9 @@
               Status
             </mat-header-cell>
             <mat-cell mat-cell *matCellDef="let element">
-              <mat-chip-list>
-                <mat-chip>{{ element?.Status?.Name }}</mat-chip>
-              </mat-chip-list>
+              <mat-chip-listbox>
+                <mat-chip-option>{{ element?.Status?.Name }}</mat-chip-option>
+              </mat-chip-listbox>
             </mat-cell>
           </ng-container>
 
@@ -975,13 +975,13 @@
               Type
             </mat-header-cell>
             <mat-cell mat-cell *matCellDef="let element">
-              <mat-chip-list>
+              <mat-chip-listbox>
                 <ng-container
                   *ngIf="element.TicketType.Name === Bug; else ticketStandard"
                 >
-                  <mat-chip class="DisplayType-red">{{
+                  <mat-chip-option class="DisplayType-red">{{
                     element.TicketType.DisplayName
-                  }}</mat-chip>
+                  }}</mat-chip-option>
                 </ng-container>
                 <ng-template #ticketStandard>
                   <ng-container
@@ -990,9 +990,9 @@
                       else ticketStandard1
                     "
                   >
-                    <mat-chip class="DisplayType-green">{{
+                    <mat-chip-option class="DisplayType-green">{{
                       element.TicketType.DisplayName
-                    }}</mat-chip>
+                    }}</mat-chip-option>
                   </ng-container>
                 </ng-template>
                 <ng-template #ticketStandard1>
@@ -1002,9 +1002,9 @@
                       else ticketStandard2
                     "
                   >
-                    <mat-chip class="DisplayType-orange">{{
+                    <mat-chip-option class="DisplayType-orange">{{
                       element.TicketType.DisplayName
-                    }}</mat-chip>
+                    }}</mat-chip-option>
                   </ng-container>
                 </ng-template>
                 <ng-template #ticketStandard2>
@@ -1014,17 +1014,17 @@
                       else ticketStandard3
                     "
                   >
-                    <mat-chip class="DisplayType-blue">{{
+                    <mat-chip-option class="DisplayType-blue">{{
                       element.TicketType.DisplayName
-                    }}</mat-chip>
+                    }}</mat-chip-option>
                   </ng-container>
                 </ng-template>
                 <ng-template #ticketStandard3>
-                  <mat-chip class="DisplayType-standard">{{
+                  <mat-chip-option class="DisplayType-standard">{{
                     element.TicketType.DisplayName
-                  }}</mat-chip>
+                  }}</mat-chip-option>
                 </ng-template>
-              </mat-chip-list>
+              </mat-chip-listbox>
             </mat-cell>
           </ng-container>
 
@@ -1033,9 +1033,9 @@
               Status
             </mat-header-cell>
             <mat-cell mat-cell *matCellDef="let element">
-              <mat-chip-list>
-                <mat-chip>{{ element.Status?.Name }}</mat-chip>
-              </mat-chip-list>
+              <mat-chip-listbox>
+                <mat-chip-option>{{ element.Status?.Name }}</mat-chip-option>
+              </mat-chip-listbox>
             </mat-cell>
           </ng-container>
           <ng-container matColumnDef="Subject">

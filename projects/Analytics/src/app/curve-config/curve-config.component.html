@@ -37,11 +37,11 @@
       <ng-container matColumnDef="Desk">
         <th mat-header-cell *matHeaderCellDef>Desk</th>
         <td mat-cell *matCellDef="let element">
-          <mat-chip-list>
-            <mat-chip
-              ><mat-icon>business</mat-icon> {{ element.Desk?.Name }}</mat-chip
+          <mat-chip-listbox>
+            <mat-chip-option
+              ><mat-icon>business</mat-icon> {{ element.Desk?.Name }}</mat-chip-option
             >
-          </mat-chip-list>
+          </mat-chip-listbox>
         </td>
       </ng-container>
       <ng-container matColumnDef="Default">

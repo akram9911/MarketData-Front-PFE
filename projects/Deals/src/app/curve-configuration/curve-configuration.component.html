@@ -37,9 +37,9 @@
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
 
-          <mat-chip-list>
-            <mat-chip> {{ curves[element.Curve] }}</mat-chip>
-          </mat-chip-list>
+          <mat-chip-listbox>
+            <mat-chip-option> {{ curves[element.Curve] }}</mat-chip-option>
+          </mat-chip-listbox>
         </mat-cell>
       </ng-container>
       <ng-container matColumnDef="Leg">
@@ -49,9 +49,9 @@
         <mat-cell mat-cell *matCellDef="let element">
 
 
-          <mat-chip-list>
-            <mat-chip>{{ legs[element.Leg] }} </mat-chip>
-          </mat-chip-list>
+          <mat-chip-listbox>
+            <mat-chip-option>{{ legs[element.Leg] }} </mat-chip-option>
+          </mat-chip-listbox>
         </mat-cell>
       </ng-container>
       <ng-container matColumnDef="Currency">
@@ -69,9 +69,9 @@
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
 
-          <mat-chip-list>
-            <mat-chip>{{ tenors[element.Tenor]  }} </mat-chip>
-          </mat-chip-list>
+          <mat-chip-listbox>
+            <mat-chip-option>{{ tenors[element.Tenor]  }} </mat-chip-option>
+          </mat-chip-listbox>
         </mat-cell>
       </ng-container>
 
@@ -80,9 +80,9 @@
           Curve Type
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          <mat-chip-list>
-            <mat-chip>{{ curveTypes[element.CurveType] }} </mat-chip>
-          </mat-chip-list>
+          <mat-chip-listbox>
+            <mat-chip-option>{{ curveTypes[element.CurveType] }} </mat-chip-option>
+          </mat-chip-listbox>
 
         </mat-cell>
       </ng-container>

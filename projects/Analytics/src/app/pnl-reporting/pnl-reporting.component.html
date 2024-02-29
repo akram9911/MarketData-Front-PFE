@@ -9,6 +9,7 @@
     <div class="row kpis">
       <div class="col-4">
         <mat-card
+          appearance="outlined"
           class="kpi-card"
           [ngClass]="cashJobStatus?.allExecuted ? 'kpi-card-ok' : 'kpi-card-ko'"
           (click)="showJobsDetails(cashJobStatus.jobs)"
@@ -27,6 +28,7 @@
       </div>
       <div class="col-4">
         <mat-card
+          appearance="outlined"
           class="kpi-card"
           [ngClass]="
             dealsJobStatus?.allExecuted ? 'kpi-card-ok' : 'kpi-card-ko'
@@ -57,7 +59,7 @@
   </div>
   <div class="row content-area" id="latest-bonds">
     <div class="col-12">
-      <mat-card>
+      <mat-card appearance="outlined">
         <div class="row" *ngIf="advancedSearch">
           <div class="col">
             <mat-form-field appearance="outline">

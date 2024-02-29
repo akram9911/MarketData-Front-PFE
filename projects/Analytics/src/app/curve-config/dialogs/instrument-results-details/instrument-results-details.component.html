@@ -25,8 +25,8 @@
     <ng-container matColumnDef="Currency">
       <mat-header-cell *matHeaderCellDef> Currency </mat-header-cell>
       <mat-cell mat-cell *matCellDef="let element">
-        <mat-chip-list>
-          <mat-chip>
+        <mat-chip-listbox>
+          <mat-chip-option>
             <div
               class="currency-flag currency-flag-{{
                 element?.Currency | lowercase
@@ -34,19 +34,19 @@
             ></div>
             &nbsp;&nbsp;
             {{ element?.Currency }}
-          </mat-chip>
-        </mat-chip-list>
+          </mat-chip-option>
+        </mat-chip-listbox>
       </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="CurveResult">
       <mat-header-cell *matHeaderCellDef> CurveResult </mat-header-cell>
       <mat-cell mat-cell *matCellDef="let element">
-        <mat-chip-list *ngIf="element.CurveResult">
-          <mat-chip style="font-size: 0.6rem; overflow-wrap: anywhere">{{
+        <mat-chip-listbox *ngIf="element.CurveResult">
+          <mat-chip-option style="font-size: 0.6rem; overflow-wrap: anywhere">{{
             element.CurveResult?.Name || "-"
-          }}</mat-chip>
-        </mat-chip-list>
+          }}</mat-chip-option>
+        </mat-chip-listbox>
       </mat-cell>
     </ng-container>
     <ng-container matColumnDef="IsBasedOnCustomFixing">

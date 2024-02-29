@@ -1,12 +1,12 @@
-table.mat-table {
+table.mat-mdc-table {
   width: 100%;
 }
 
-.mat-row,
-.mat-header-row {
+.mat-mdc-row,
+.mat-mdc-header-row {
   width: 150vw; //PERSONALLY I HAD 45 COLUMNS
 }
-.mat-header-row {
+.mat-mdc-header-row {
   //THIS MAKES THE HEADER STICKY
   position: sticky;
   position: -webkit-sticky;
@@ -23,7 +23,7 @@ table.mat-table {
   cursor: pointer;
 }
 
-.mat-cell {
+.mat-mdc-cell {
   padding-right: 10px !important;
 }
 
