@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { BasicServiceFactory, BasicTypes } from "../../../services/basic-factory";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { BasicService, BondSubClassService, IndexationsService } from "../../../services/basic.service";
 import { BasicModel } from "../../../../common/models/basic-model.model";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
@@ -14,8 +14,8 @@ import { TenorService } from "../../../../Tenors/services/tenor.service";
 import { IndexationTenorService } from "../../../../IndexationTenor/services/indexationTenor.service";
 import { IndexationTenor } from "../../../../IndexationTenor/models/indexationTenor.model";
 import {UntypedFormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import {MatLegacySelectModule as MatSelectModule} from '@angular/material/legacy-select';
-import {MatLegacyFormFieldModule as MatFormFieldModule} from '@angular/material/legacy-form-field';
+import {MatSelectModule as MatSelectModule} from '@angular/material/select';
+import {MatFormFieldModule as MatFormFieldModule} from '@angular/material/form-field';
 @Component({
   selector: "app-edit",
   templateUrl: "./edit.component.html",

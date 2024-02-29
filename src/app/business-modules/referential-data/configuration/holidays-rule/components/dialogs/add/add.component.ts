@@ -16,7 +16,7 @@ import {
 import { HolidayDto, HolidaysRuleDto } from "../../../models/holiday-rule.model";
 import { HolidayService } from "../../../services/holiday.service";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { MonthMap } from "../../../../../common/enums/month.enum";
 import { DayOfWeekMap } from "../../../../../common/enums/day-of-week.enum";
 

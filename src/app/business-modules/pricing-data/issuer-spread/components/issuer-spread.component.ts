@@ -1,13 +1,13 @@
 import { Component, OnInit } from "@angular/core";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+import { MatDialog as MatDialog } from "@angular/material/dialog";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import { IssuerSpreadService } from "../services/issuer-spread.service";
 import * as Titles from "../../common/strings";
-import { LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
+import { PageEvent as PageEvent } from "@angular/material/paginator";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import {
   DialogResponse,

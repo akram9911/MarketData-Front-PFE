@@ -53,9 +53,9 @@
                 <ng-container matColumnDef="Instrument">
                   <th mat-header-cell *matHeaderCellDef>Instrument</th>
                   <td mat-cell *matCellDef="let element">
-                    <mat-chip-list>
-                      <mat-chip>{{ element.Instrument }}</mat-chip>
-                    </mat-chip-list>
+                    <mat-chip-listbox>
+                      <mat-chip-option>{{ element.Instrument }}</mat-chip-option>
+                    </mat-chip-listbox>
                   </td>
                 </ng-container>
                 <ng-container matColumnDef="Folder">
@@ -155,9 +155,9 @@
                 <ng-container matColumnDef="Instrument">
                   <th mat-header-cell *matHeaderCellDef>Instrument</th>
                   <td mat-cell *matCellDef="let element">
-                    <mat-chip-list>
-                      <mat-chip>{{ element.Instrument }}</mat-chip>
-                    </mat-chip-list>
+                    <mat-chip-listbox>
+                      <mat-chip-option>{{ element.Instrument }}</mat-chip-option>
+                    </mat-chip-listbox>
                   </td>
                 </ng-container>
                 <ng-container matColumnDef="ConfigurationID">

@@ -1,9 +1,9 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import {
-  MatLegacyDialog as MatDialog,
-  MatLegacyDialogRef as MatDialogRef,
-  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
-} from "@angular/material/legacy-dialog";
+  MatDialog as MatDialog,
+  MatDialogRef as MatDialogRef,
+  MAT_DIALOG_DATA as MAT_DIALOG_DATA,
+} from "@angular/material/dialog";
 import { ConfirmationDialogComponent } from "src/app/core/ui/components/confirmation-dialog/confirmation-dialog.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { UpdateBondCurveComponent } from "../../wizards/update-configuration/instrument-dialogs/update-bond-curve/update-bond-curve.component";

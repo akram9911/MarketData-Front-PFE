@@ -1,5 +1,5 @@
 import { Component, NgZone, OnInit } from "@angular/core";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { MatDialog as MatDialog } from "@angular/material/dialog";
 import { MatGridTileHeaderCssMatStyler } from "@angular/material/grid-list";
 import { Title } from "@angular/platform-browser";
 import { Bond } from "src/app/business-modules/referential-data/bonds/models/bond.model";

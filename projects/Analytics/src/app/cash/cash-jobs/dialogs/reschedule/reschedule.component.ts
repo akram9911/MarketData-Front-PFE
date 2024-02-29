@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { UntypedFormGroup, UntypedFormBuilder } from "@angular/forms";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { JobPeriodMap } from "src/app/business-modules/pricing-data/job-monitor/models/pricing-data-reschedule-query.model";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";import { CashJobService } from "../../services/cash-job.service";
 

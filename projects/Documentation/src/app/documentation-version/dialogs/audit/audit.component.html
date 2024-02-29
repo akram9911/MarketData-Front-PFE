@@ -50,11 +50,11 @@
         Audit Operation
       </mat-header-cell>
       <mat-cell *matCellDef="let element">
-        <mat-chip-list>
-          <mat-chip *ngIf="element.AuditOperation == 1">INSERT</mat-chip>
-          <mat-chip *ngIf="element.AuditOperation == 2">UPDATE</mat-chip>
-          <mat-chip *ngIf="element.AuditOperation == 3">DELETE</mat-chip>
-        </mat-chip-list>
+        <mat-chip-listbox>
+          <mat-chip-option *ngIf="element.AuditOperation == 1">INSERT</mat-chip-option>
+          <mat-chip-option *ngIf="element.AuditOperation == 2">UPDATE</mat-chip-option>
+          <mat-chip-option *ngIf="element.AuditOperation == 3">DELETE</mat-chip-option>
+        </mat-chip-listbox>
       </mat-cell>
     </ng-container>
 

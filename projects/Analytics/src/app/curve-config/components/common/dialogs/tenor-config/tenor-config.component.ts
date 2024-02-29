@@ -1,11 +1,11 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormArray, FormBuilder } from "@angular/forms";
 import {
-  MatLegacyDialog as MatDialog,
-  MatLegacyDialogRef as MatDialogRef,
-  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
-} from "@angular/material/legacy-dialog";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+  MatDialog as MatDialog,
+  MatDialogRef as MatDialogRef,
+  MAT_DIALOG_DATA as MAT_DIALOG_DATA,
+} from "@angular/material/dialog";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { CurveConfigTenor } from "../../../../common/enums";

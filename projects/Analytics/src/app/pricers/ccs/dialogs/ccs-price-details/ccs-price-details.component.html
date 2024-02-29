@@ -3,7 +3,7 @@
 <div class="container-fluid" mat-dialog-content>
   <div class="row">
     <div class="col-6">
-      <mat-card style="margin: 5px">
+      <mat-card appearance="outlined" style="margin: 5px">
         <mat-card-header>
           <span class="kpi-title"> First Leg Price </span>
         </mat-card-header>
@@ -27,7 +27,7 @@
     </div>
 
     <div class="col-6">
-      <mat-card style="margin: 5px">
+      <mat-card appearance="outlined" style="margin: 5px">
         <mat-card-header>
           <span class="kpi-title"> Second Leg Price </span>
         </mat-card-header>
@@ -52,7 +52,7 @@
   </div>
   <div class="row" style="margin-top: 10px">
     <div class="col" *ngIf="discountingCurveSensiChart">
-      <mat-card>
+      <mat-card appearance="outlined">
         <apx-chart
           [series]="discountingCurveSensiChart.series"
           [chart]="discountingCurveSensiChart.chart"
@@ -68,7 +68,7 @@
       </mat-card>
     </div>
     <div class="col" *ngIf="ProjectionCurveSensisChart">
-      <mat-card>
+      <mat-card appearance="outlined">
         <apx-chart
           [series]="ProjectionCurveSensisChart.series"
           [chart]="ProjectionCurveSensisChart.chart"
@@ -86,7 +86,7 @@
   </div>
   <div class="row" style="margin-top: 10px">
     <div class="col" *ngIf="DiscountingPricingCurveChart">
-      <mat-card>
+      <mat-card appearance="outlined">
         <apx-chart
           [series]="DiscountingPricingCurveChart.series"
           [chart]="DiscountingPricingCurveChart.chart"
@@ -102,7 +102,7 @@
       </mat-card>
     </div>
     <div class="col" *ngIf="ProjectionPricingCurveChart">
-      <mat-card>
+      <mat-card appearance="outlined">
         <apx-chart
           [series]="ProjectionPricingCurveChart.series"
           [chart]="ProjectionPricingCurveChart.chart"

@@ -1,7 +1,7 @@
 import { Component, OnInit } from "@angular/core";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
-import { LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+import { MatDialog as MatDialog } from "@angular/material/dialog";
+import { PageEvent as PageEvent } from "@angular/material/paginator";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
 import { Title } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";

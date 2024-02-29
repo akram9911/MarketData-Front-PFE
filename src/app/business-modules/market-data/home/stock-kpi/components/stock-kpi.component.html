@@ -1,4 +1,4 @@
-<mat-card>
+<mat-card appearance="outlined">
   <div class="stock-kpi-spinner" *ngIf="loading">
     <mat-progress-spinner mode="indeterminate" diameter="30" color="primary">
     </mat-progress-spinner>
@@ -30,10 +30,10 @@
                   <table class="table table-bordered">
                     <tr>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip
-                            >Ticker : {{ high.Org.Ticker }}</mat-chip
-                          ></mat-chip-list
+                        <mat-chip-listbox
+                          ><mat-chip-option
+                            >Ticker : {{ high.Org.Ticker }}</mat-chip-option
+                          ></mat-chip-listbox
                         >
                       </td>
                     </tr>
@@ -103,10 +103,10 @@
                   <table class="table table-bordered">
                     <tr>
                       <td>
-                        <mat-chip-list
-                          ><mat-chip
-                            >Ticker : {{ low.Org.Ticker }}</mat-chip
-                          ></mat-chip-list
+                        <mat-chip-listbox
+                          ><mat-chip-option
+                            >Ticker : {{ low.Org.Ticker }}</mat-chip-option
+                          ></mat-chip-listbox
                         >
                       </td>
                     </tr>

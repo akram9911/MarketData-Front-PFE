@@ -2,7 +2,7 @@ import { Component, OnInit, Inject } from "@angular/core";
 import { JobPeriodMap } from "../../../models/pricing-data-reschedule-query.model";
 import { UntypedFormGroup, UntypedFormBuilder } from "@angular/forms";
 import { JobService } from "../../../services/job.service";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 @Component({
   selector: "app-reschedule",

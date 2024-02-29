@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
-import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatTableDataSource as MatTableDataSource } from "@angular/material/table";
 import { result } from "lodash";
 import { extractMapDataToApexSeriesData } from "projects/Analytics/src/app/helpers/helpers";
 import { ExcelService } from "src/app/core/services/excel.service";

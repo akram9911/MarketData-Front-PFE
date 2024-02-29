@@ -30,7 +30,7 @@ import {
   Depositaire,
 } from "../../../../common/models/common-models.model";
 import { UntypedFormGroup, UntypedFormBuilder, Validators } from "@angular/forms";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { AddComponent } from "projects/QuantitativeResearch/src/app/emergency-level/dialogs/add/add.component";
 import { EquityService } from "../../../services/equity.service";
 import {

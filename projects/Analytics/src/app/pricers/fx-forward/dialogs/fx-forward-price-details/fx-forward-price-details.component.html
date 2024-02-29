@@ -3,7 +3,7 @@
 <div class="container-fluid" mat-dialog-content>
   <div class="row">
     <div class="col-6">
-      <mat-card style="margin: 5px">
+      <mat-card appearance="outlined" style="margin: 5px">
         <mat-card-header>
           <span class="kpi-title"> Price </span>
         </mat-card-header>
@@ -27,7 +27,7 @@
     </div>
 
     <div class="col-6">
-      <mat-card style="margin: 5px">
+      <mat-card appearance="outlined" style="margin: 5px">
         <mat-card-header>
           <span class="kpi-title"> Spot Sensis </span>
         </mat-card-header>
@@ -41,7 +41,7 @@
   </div>
   <div class="row" style="margin-top: 10px">
     <div class="col" *ngIf="ccy1DiscountingCurveSensi">
-      <mat-card>
+      <mat-card appearance="outlined">
         <apx-chart
           [series]="ccy1DiscountingCurveSensi.series"
           [chart]="ccy1DiscountingCurveSensi.chart"
@@ -57,7 +57,7 @@
       </mat-card>
     </div>
     <div class="col" *ngIf="ccy2DiscountingCurveSensi">
-      <mat-card>
+      <mat-card appearance="outlined">
         <apx-chart
           [series]="ccy2DiscountingCurveSensi.series"
           [chart]="ccy2DiscountingCurveSensi.chart"
@@ -75,7 +75,7 @@
   </div>
   <div class="row" style="margin-top: 10px">
     <div class="col" *ngIf="ccy1DiscountingPricingSensi">
-      <mat-card>
+      <mat-card appearance="outlined">
         <apx-chart
           [series]="ccy1DiscountingPricingSensi.series"
           [chart]="ccy1DiscountingPricingSensi.chart"
@@ -91,7 +91,7 @@
       </mat-card>
     </div>
     <div class="col" *ngIf="ccy2DiscountingPricingSensi">
-      <mat-card>
+      <mat-card appearance="outlined">
         <apx-chart
           [series]="ccy2DiscountingPricingSensi.series"
           [chart]="ccy2DiscountingPricingSensi.chart"

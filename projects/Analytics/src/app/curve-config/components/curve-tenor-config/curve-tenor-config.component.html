@@ -62,8 +62,8 @@
           Currency
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          <mat-chip-list>
-            <mat-chip>
+          <mat-chip-listbox>
+            <mat-chip-option>
               <div
                 class="currency-flag currency-flag-{{
                   element?.Currency | lowercase
@@ -71,8 +71,8 @@
               ></div>
               &nbsp;&nbsp;
               {{ element?.Currency }}
-            </mat-chip>
-          </mat-chip-list>
+            </mat-chip-option>
+          </mat-chip-listbox>
         </mat-cell>
       </ng-container>
 

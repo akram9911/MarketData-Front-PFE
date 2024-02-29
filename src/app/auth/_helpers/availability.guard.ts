@@ -1,20 +1,14 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
-import {
-  Router,
-  CanActivate,
-  ActivatedRouteSnapshot,
-  RouterStateSnapshot,
-  UrlTree,
-} from "@angular/router";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
+import { Router, ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree } from "@angular/router";
 import { stat } from "fs";
 import { Observable, of } from "rxjs";
 import { catchError, map } from "rxjs/operators";
 import { EnvService } from "src/app/core/services/settings/env.service";
 
 @Injectable({ providedIn: "root" })
-export class AvailabilityGuard implements CanActivate {
+export class AvailabilityGuard  {
   constructor(
     private _router: Router,
     private _apistatusService: ApiStatusService,

@@ -13,7 +13,7 @@ import { Title } from "@angular/platform-browser";
 import { forkJoin } from "rxjs";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { MatSort } from "@angular/material/sort";
-import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
+import { MatTableDataSource as MatTableDataSource } from "@angular/material/table";
 
 export class DealDetailUI {
   Title: string;

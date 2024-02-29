@@ -68,8 +68,8 @@
           Currency One
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          <mat-chip-list>
-            <mat-chip>
+          <mat-chip-listbox>
+            <mat-chip-option>
               <div
                 class="currency-flag currency-flag-{{
                   element?.CurrencyOne | lowercase
@@ -77,8 +77,8 @@
               ></div>
               &nbsp;&nbsp;
               {{ element?.CurrencyOne }}
-            </mat-chip>
-          </mat-chip-list>
+            </mat-chip-option>
+          </mat-chip-listbox>
         </mat-cell>
       </ng-container>
       <ng-container matColumnDef="CurrencyTwo">
@@ -86,8 +86,8 @@
           Currency Two
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
-          <mat-chip-list>
-            <mat-chip>
+          <mat-chip-listbox>
+            <mat-chip-option>
               <div
                 class="currency-flag currency-flag-{{
                   element?.CurrencyTwo | lowercase
@@ -95,8 +95,8 @@
               ></div>
               &nbsp;&nbsp;
               {{ element?.CurrencyTwo }}
-            </mat-chip>
-          </mat-chip-list>
+            </mat-chip-option>
+          </mat-chip-listbox>
         </mat-cell>
       </ng-container>
 

@@ -42,8 +42,8 @@ tr.example-element-row:not(.example-expanded-row):active {
   opacity: 0.5;
 }
 
-th.mat-header-cell,
-td.mat-cell {
+th.mat-mdc-header-cell,
+td.mat-mdc-cell {
   text-align: center;
   padding: 0 !important;
 }
@@ -122,7 +122,7 @@ td:hover {
   color: #2aab2a;
 }
 
-button.mat-fab {
+button.mat-mdc-fab {
   z-index: 99999999;
 }
 

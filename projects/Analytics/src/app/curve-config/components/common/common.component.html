@@ -210,17 +210,17 @@
               <ng-container matColumnDef="CurveType">
                 <th mat-header-cell *matHeaderCellDef>CurveType</th>
                 <td mat-cell *matCellDef="let element">
-                  <mat-chip-list>
-                    <mat-chip>{{ element?.CurveType }}</mat-chip>
-                  </mat-chip-list>
+                  <mat-chip-listbox>
+                    <mat-chip-option>{{ element?.CurveType }}</mat-chip-option>
+                  </mat-chip-listbox>
                 </td>
               </ng-container>
               <ng-container matColumnDef="Origin">
                 <th mat-header-cell *matHeaderCellDef>Origin</th>
                 <td mat-cell *matCellDef="let element">
-                  <mat-chip-list>
-                    <mat-chip>{{ element?.Origin }}</mat-chip>
-                  </mat-chip-list>
+                  <mat-chip-listbox>
+                    <mat-chip-option>{{ element?.Origin }}</mat-chip-option>
+                  </mat-chip-listbox>
                 </td>
               </ng-container>
               <ng-container matColumnDef="Operations">

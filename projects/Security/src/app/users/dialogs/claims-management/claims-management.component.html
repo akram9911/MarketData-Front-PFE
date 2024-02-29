@@ -73,11 +73,11 @@
                 ><br />
               </div>
               <div class="col">
-                <mat-chip-list>
-                  <mat-chip *ngFor="let item of d.Datas">
+                <mat-chip-listbox>
+                  <mat-chip-option *ngFor="let item of d.Datas">
                     {{ item.Key + " - " + item.Value }}
-                  </mat-chip>
-                </mat-chip-list>
+                  </mat-chip-option>
+                </mat-chip-listbox>
               </div>
             </div>
           </mat-option>

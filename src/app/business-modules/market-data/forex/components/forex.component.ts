@@ -1,9 +1,9 @@
 import { Component, ViewChild } from "@angular/core";
 import { CurveSearchCriteria } from "../../rates/models/search/curve-criteria.model";
-import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
-import { LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
+import { MatTableDataSource as MatTableDataSource } from "@angular/material/table";
+import { MatDialog as MatDialog } from "@angular/material/dialog";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent as PageEvent } from "@angular/material/paginator";
 import { IntraDay } from "../../common/models/intraday.model";
 import { EndOfDay } from "../../common/models/endofday.model";
 import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";

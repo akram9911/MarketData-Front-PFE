@@ -1,5 +1,5 @@
 import { MatSort } from "@angular/material/sort";
-import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
+import { MatTableDataSource as MatTableDataSource } from "@angular/material/table";
 
 export class PSWTableDataSource<T> extends MatTableDataSource<T> {
   constructor(initialData?: T[], sort?: MatSort) {

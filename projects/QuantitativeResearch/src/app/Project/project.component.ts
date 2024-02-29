@@ -1,8 +1,8 @@
 import { Component } from "@angular/core";
 import { ProjectType } from "./models/projectType.model";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
-import { LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
+import { MatDialog as MatDialog } from "@angular/material/dialog";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent as PageEvent } from "@angular/material/paginator";
 import { ProjectTypeService } from "./services/projectType.service";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { EditComponent } from "./dialogs/edit/edit.component";

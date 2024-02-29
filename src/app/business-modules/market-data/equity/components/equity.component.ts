@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { CurveSearchCriteria } from "../../rates/models/search/curve-criteria.model";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
-import { LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
+import { MatDialog as MatDialog } from "@angular/material/dialog";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
+import { PageEvent as PageEvent } from "@angular/material/paginator";
 import { IntraDay } from "../../common/models/intraday.model";
 import { EndOfDay } from "../../common/models/endofday.model";
 import { ActivatedRoute } from "@angular/router";
@@ -26,7 +26,7 @@ import { DetailsComponent } from "./dialogs/details/details.component";
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from "@angular/forms";
 import { SNAP_TIME_VALUES } from "../../helpers/consts";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
-import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
+import { MatTableDataSource as MatTableDataSource } from "@angular/material/table";
 import { CONSTS } from "src/environments/environment.consts";
 
 export const STOCK_INTRADAY_COLUMNS = [

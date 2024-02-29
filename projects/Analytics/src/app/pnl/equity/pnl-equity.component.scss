@@ -1,6 +1,7 @@
 $color-primary-light: #127480;
 $color-primary-dark: #333f48;
 $color-primary: #658d1b;
+/* TODO(mdc-migration): The following rule targets internal classes of card that may no longer apply for the MDC version. */
 mat-card{
   color: #127480;
 }

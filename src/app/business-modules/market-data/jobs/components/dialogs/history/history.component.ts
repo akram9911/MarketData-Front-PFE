@@ -4,10 +4,10 @@ import { DEFAULT_PAGE_SIZE } from "src/app/core/common/consts";
 import { MarketDataJobHistory } from "../../../models/market-data-job-history.model";
 import { HttpHeaders } from "@angular/common/http";
 import { MarketDataJobHistorySearchCriteria } from "../../../models/market-data-job-history-criteria.model";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
-import { MatLegacyPaginator as MatPaginator, LegacyPageEvent as PageEvent } from "@angular/material/legacy-paginator";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatPaginator as MatPaginator, PageEvent as PageEvent } from "@angular/material/paginator";
 import { MatSort } from "@angular/material/sort";
-import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
+import { MatTableDataSource as MatTableDataSource } from "@angular/material/table";
 
 @Component({
   selector: "app-history",

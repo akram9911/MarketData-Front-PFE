@@ -6,8 +6,8 @@ import {
   OnInit,
   Output,
 } from "@angular/core";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+import { MatDialog as MatDialog } from "@angular/material/dialog";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
 import { Router } from "@angular/router";
 import { ChangePasswordComponent } from "src/app/auth/components/change-password/change-password.component";
 import { LoginComponent } from "src/app/auth/components/login/login.component";

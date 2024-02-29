@@ -49,16 +49,16 @@
     <tr *ngIf="showAttachment">
       <td><b>Files</b></td>
       <td>
-        <mat-chip-list>
-          <mat-chip
+        <mat-chip-listbox>
+          <mat-chip-option
             (click)="downloadFile(pj)"
             *ngFor="let pj of Attachments"
             matTooltip=" {{ pj.Descriptive || '(Aucune description)' }}"
           >
             <mat-icon>attach_file</mat-icon>
             {{ pj.Name || "()" }}
-          </mat-chip>
-        </mat-chip-list>
+          </mat-chip-option>
+        </mat-chip-listbox>
       </td>
     </tr>
   </table>

@@ -146,9 +146,9 @@
           {{ col }}
         </th>
         <td mat-cell *matCellDef="let element">
-          <mat-chip-list>
-            <mat-chip> {{ element[col] }}</mat-chip>
-          </mat-chip-list>
+          <mat-chip-listbox>
+            <mat-chip-option> {{ element[col] }}</mat-chip-option>
+          </mat-chip-listbox>
         </td>
       </ng-container>
 

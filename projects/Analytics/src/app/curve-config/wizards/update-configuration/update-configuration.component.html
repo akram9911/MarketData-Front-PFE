@@ -178,11 +178,11 @@
                               >
                                 <tr>
                                   <td>
-                                    <mat-chip-list>
-                                      <mat-chip>
+                                    <mat-chip-listbox>
+                                      <mat-chip-option>
                                         {{ instrumentConfig.value.Instrument }}
-                                      </mat-chip>
-                                    </mat-chip-list>
+                                      </mat-chip-option>
+                                    </mat-chip-listbox>
                                   </td>
 
                                   <td>
@@ -285,21 +285,21 @@
                         "
                       >
                         <td>
-                          <mat-chip-list>
-                            <mat-chip>{{
+                          <mat-chip-listbox>
+                            <mat-chip-option>{{
                               dealConfiguration.value.Instrument
-                            }}</mat-chip>
-                          </mat-chip-list>
+                            }}</mat-chip-option>
+                          </mat-chip-listbox>
                         </td>
                         <td>
-                          <mat-chip-list>
-                            <mat-chip
+                          <mat-chip-listbox>
+                            <mat-chip-option
                               >{{
                                 dealConfiguration.value.Deals.length
                               }}
-                              Deals</mat-chip
+                              Deals</mat-chip-option
                             >
-                          </mat-chip-list>
+                          </mat-chip-listbox>
                         </td>
                         <td>
                           <button

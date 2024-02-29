@@ -73,9 +73,9 @@
           SourceApi
         </mat-header-cell>
         <mat-cell mat-cell *matCellDef="let element">
-          <mat-chip-list>
-            <mat-chip>{{ element?.SourceApi }}</mat-chip>
-          </mat-chip-list>
+          <mat-chip-listbox>
+            <mat-chip-option>{{ element?.SourceApi }}</mat-chip-option>
+          </mat-chip-listbox>
         </mat-cell>
       </ng-container>
       <ng-container matColumnDef="IsActive">

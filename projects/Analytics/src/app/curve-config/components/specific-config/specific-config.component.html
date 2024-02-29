@@ -33,15 +33,15 @@
       Curve Type
     </mat-header-cell>
     <mat-cell mat-cell *matCellDef="let element">
-      <mat-chip-list *ngIf="element.CurveTypeConfig">
-        <mat-chip style="font-size: 0.6rem; overflow-wrap: anywhere">{{
+      <mat-chip-listbox *ngIf="element.CurveTypeConfig">
+        <mat-chip-option style="font-size: 0.6rem; overflow-wrap: anywhere">{{
           element.CurveTypeConfig.CurveType +
             "_" +
             element.CurveTypeConfig.CurrencyOne +
             element.CurveTypeConfig.Tenor ||
             "" + "_" + element.CurveTypeConfig?.Issuer
-        }}</mat-chip>
-      </mat-chip-list>
+        }}</mat-chip-option>
+      </mat-chip-listbox>
     </mat-cell>
   </ng-container>
   <ng-container matColumnDef="Instrument">
@@ -49,9 +49,9 @@
       Insturment
     </mat-header-cell>
     <mat-cell mat-cell *matCellDef="let element">
-      <mat-chip-list>
-        <mat-chip>{{ element.Instrument }}</mat-chip>
-      </mat-chip-list></mat-cell
+      <mat-chip-listbox>
+        <mat-chip-option>{{ element.Instrument }}</mat-chip-option>
+      </mat-chip-listbox></mat-cell
     >
   </ng-container>
 

@@ -15,8 +15,8 @@ import { SidebarStateService } from "./core/services/singelton/sidebar-state.ser
 import { environment } from "src/environments/environment";
 import { SignalrService } from "./core/services/signalr/signalr.service";
 import { MatSidenav } from "@angular/material/sidenav";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+import { MatDialog as MatDialog } from "@angular/material/dialog";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
 
 @Component({
   selector: "app-root",

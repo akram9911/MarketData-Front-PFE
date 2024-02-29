@@ -1,14 +1,9 @@
-import {
-  CanActivate,
-  Router,
-  ActivatedRouteSnapshot,
-  RouterStateSnapshot,
-} from "@angular/router";
+import { Router, ActivatedRouteSnapshot, RouterStateSnapshot } from "@angular/router";
 import { Injectable } from "@angular/core";
 import { AuthenticationService } from "../services/authentication.service";
 
 @Injectable({ providedIn: "root" })
-export class QRGuard implements CanActivate {
+export class QRGuard  {
   constructor(
     private router: Router,
     private authenticationService: AuthenticationService

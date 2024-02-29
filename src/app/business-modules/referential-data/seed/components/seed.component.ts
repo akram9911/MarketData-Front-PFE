@@ -7,8 +7,8 @@ import { DialogResponse } from "src/app/core/ui/models/dialog-response.model";
 import { SeedEquityComponent } from "./dialogs/seed-equity/seed-equity.component";
 import { SeedCorpActionComponent } from "./dialogs/seed-corp-action/seed-corp-action.component";
 import { ActivatedRoute } from "@angular/router";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
+import { MatDialog as MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-seed",

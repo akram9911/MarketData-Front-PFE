@@ -9,9 +9,9 @@
     <tr *ngIf="selectedEntity?.Ticker != null">
       <td><b>Ticker</b></td>
       <td>
-        <mat-chip-list>
-          <mat-chip>{{ selectedEntity?.Ticker }}</mat-chip>
-        </mat-chip-list>
+        <mat-chip-listbox>
+          <mat-chip-option>{{ selectedEntity?.Ticker }}</mat-chip-option>
+        </mat-chip-listbox>
       </td>
     </tr>
     <tr>

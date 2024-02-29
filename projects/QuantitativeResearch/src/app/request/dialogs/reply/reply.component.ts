@@ -5,7 +5,7 @@ import {
   ViewChild,
   ElementRef,
 } from "@angular/core";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { ResponseService } from "../../../response/services/response.service";
 import { Response, Action } from "../../../response/models/response.model";
 import { Request } from "../../models/request.model";

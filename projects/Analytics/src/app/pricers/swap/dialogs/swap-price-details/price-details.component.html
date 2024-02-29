@@ -4,7 +4,7 @@
   <div *ngIf="!loading">
     <div class="row">
       <div class="col-6">
-        <mat-card style="margin: 5px">
+        <mat-card appearance="outlined" style="margin: 5px">
           <mat-card-header>
             <span class="kpi-title"> First Leg Price </span>
           </mat-card-header>
@@ -29,7 +29,7 @@
       </div>
 
       <div class="col-6">
-        <mat-card style="margin: 5px">
+        <mat-card appearance="outlined" style="margin: 5px">
           <mat-card-header>
             <span class="kpi-title"> Second Leg Price </span>
           </mat-card-header>
@@ -119,15 +119,15 @@
         <div class="tab-container">
           <div class="row">
             <div class="col">
-              <mat-chip-list>
-                <mat-chip>
+              <mat-chip-listbox>
+                <mat-chip-option>
                   Discounting Curve :
                   {{ data?.FirstLegResult?.DiscountingCurve }}
-                </mat-chip>
-                <mat-chip>
+                </mat-chip-option>
+                <mat-chip-option>
                   Projection Curve : {{ data?.FirstLegResult?.ProjectionCurve }}
-                </mat-chip>
-              </mat-chip-list>
+                </mat-chip-option>
+              </mat-chip-listbox>
             </div>
             <div class="col-2">
               <button
@@ -252,16 +252,16 @@
         <div class="tab-container">
           <div class="row">
             <div class="col">
-              <mat-chip-list>
-                <mat-chip>
+              <mat-chip-listbox>
+                <mat-chip-option>
                   Discounting Curve :
                   {{ data?.SecondLegResults?.DiscountingCurve }}
-                </mat-chip>
-                <mat-chip>
+                </mat-chip-option>
+                <mat-chip-option>
                   Projection Curve :
                   {{ data?.SecondLegResults?.ProjectionCurve }}
-                </mat-chip>
-              </mat-chip-list>
+                </mat-chip-option>
+              </mat-chip-listbox>
             </div>
             <div class="col-2">
               <button

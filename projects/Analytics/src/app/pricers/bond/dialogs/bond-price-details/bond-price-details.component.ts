@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatDialogRef as MatDialogRef, MAT_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { extractMapDataToApexSeriesData, extractTenorDataToApexSeriesData } from "projects/Analytics/src/app/helpers/helpers";
 import { ApexChartOptions } from "src/app/modules/apex/models/apex-chart-options.model";
 import { BondPricingSearchCriteria } from "../../models/bond-pricer-criteria.model";

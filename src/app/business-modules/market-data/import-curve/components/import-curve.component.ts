@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { MatLegacySnackBar as MatSnackBar } from "@angular/material/legacy-snack-bar";
+import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
 import { IntradayService } from "../../common/services/intraday.service";
 import { TransactionCurveService } from "../../rates/services/transaction-curve.service";

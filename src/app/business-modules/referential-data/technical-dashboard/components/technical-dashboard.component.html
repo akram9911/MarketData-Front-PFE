@@ -8,7 +8,7 @@
     <h3>{{ title }}</h3>
     <div class="row kpis">
       <div class="col-6" style="margin-bottom: 10px">
-        <mat-card>
+        <mat-card appearance="outlined">
           <span class="status-title"
             ><mat-icon
               [ngClass]="{ 'status-on': apiStatus, 'status-off': !apiStatus }"
@@ -32,7 +32,7 @@
         *ngFor="let item of ErrorsCount"
         style="margin-bottom: 10px"
       >
-        <mat-card>
+        <mat-card appearance="outlined">
           <mat-card-header>
             <mat-card-title>{{ item[1] }}</mat-card-title>
             <mat-card-subtitle style="font-size: x-small">{{
@@ -62,9 +62,9 @@
             DataSource Type
           </mat-header-cell>
           <mat-cell mat-cell *matCellDef="let element">
-            <mat-chip-list>
-              <mat-chip>{{ element?.DataSourceType }}</mat-chip>
-            </mat-chip-list>
+            <mat-chip-listbox>
+              <mat-chip-option>{{ element?.DataSourceType }}</mat-chip-option>
+            </mat-chip-listbox>
           </mat-cell>
         </ng-container>
 
