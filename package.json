@@ -48,7 +48,7 @@
     "moment": "^2.24.0",
     "moment-range": "^4.0.2",
     "ng-apexcharts": "1.8.0",
-    "ngx-cookie": "^5.0.0",
+    "ngx-cookie": "^6.0.1",
     "ngx-extended-pdf-viewer": "^17.4.10",
     "rxjs": "^6.5.3",
     "sweetalert2": "^10.12.5",
