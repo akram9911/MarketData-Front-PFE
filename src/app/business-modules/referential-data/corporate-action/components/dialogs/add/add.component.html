@@ -16,7 +16,7 @@
     [formGroup]="_addForm"
     id="ost-add-form"
   >
-    <mat-horizontal-stepper #stepper>
+    <mat-stepper #stepper>
       <mat-step [stepControl]="_addForm['controls'].general" errorMessage="">
         <div formGroupName="general">
           <ng-template matStepLabel>General</ng-template>
@@ -620,6 +620,6 @@
           </button>
         </mat-action-row>
       </mat-step>
-    </mat-horizontal-stepper>
+    </mat-stepper>
   </form>
 </div>

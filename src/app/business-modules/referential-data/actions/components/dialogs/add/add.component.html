@@ -17,7 +17,7 @@
     [formGroup]="_addForm"
     id="add-form"
   >
-    <mat-horizontal-stepper #stepper>
+    <mat-stepper #stepper>
       <mat-step [stepControl]="_addForm['controls'].general" errorMessage="">
         <div formGroupName="general">
           <ng-template matStepLabel>General</ng-template>
@@ -1300,6 +1300,6 @@
             </button>
             <button mat-raised-button (click)="onNoClick()" tabindex="-1">Cancel</button>
           </div> -->
-    </mat-horizontal-stepper>
+    </mat-stepper>
   </form>
 </div>

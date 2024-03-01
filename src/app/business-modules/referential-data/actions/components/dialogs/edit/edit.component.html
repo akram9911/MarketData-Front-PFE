@@ -12,7 +12,7 @@
 
 <div class="container-fluid" mat-dialog-content>
   <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="_editForm">
-    <mat-horizontal-stepper #stepper>
+    <mat-stepper #stepper>
       <mat-step [stepControl]="_editForm['controls'].general" errorMessage="">
         <div formGroupName="general">
           <ng-template matStepLabel>General</ng-template>
@@ -1137,6 +1137,6 @@
           </button>
         </mat-action-row>
       </mat-step>
-    </mat-horizontal-stepper>
+    </mat-stepper>
   </form>
 </div>

@@ -25,7 +25,7 @@
     [formGroup]="_addForm"
     id="bond-add-form"
   >
-    <mat-horizontal-stepper #stepper>
+    <mat-stepper #stepper>
       <!--General Step -->
       <mat-step [stepControl]="_addForm['controls'].general" errorMessage="">
         <div formGroupName="general">
@@ -3350,6 +3350,6 @@
           </button>
         </mat-action-row>
       </mat-step>
-    </mat-horizontal-stepper>
+    </mat-stepper>
   </form>
 </div>

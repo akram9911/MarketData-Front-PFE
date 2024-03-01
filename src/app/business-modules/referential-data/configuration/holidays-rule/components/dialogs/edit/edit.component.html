@@ -15,7 +15,7 @@
     (ngSubmit)="submit()"
     [formGroup]="_editForm"
   >
-    <mat-horizontal-stepper #stepper linear>
+    <mat-stepper #stepper linear>
       <!--General Step -->
       <mat-step
         [stepControl]="generalFormGroup"
@@ -386,6 +386,6 @@
           </button>
         </mat-action-row>
       </mat-step>
-    </mat-horizontal-stepper>
+    </mat-stepper>
   </form>
 </div>

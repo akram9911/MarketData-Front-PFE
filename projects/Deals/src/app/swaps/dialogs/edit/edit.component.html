@@ -2,7 +2,7 @@
 
 <div class="container-fluid" mat-dialog-content>
   <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="editForm" *ngIf="!isLoading">
-    <mat-horizontal-stepper #stepper (selectionChange)="FillSwapLegs()">
+    <mat-stepper #stepper (selectionChange)="FillSwapLegs()">
       <mat-step [stepControl]="editForm['controls'].Swap" errorMessage="">
         <div formGroupName="Swap">
           <ng-template matStepLabel>Swap Deal</ng-template>
@@ -755,6 +755,6 @@
         </div>
       </mat-step>
 
-    </mat-horizontal-stepper>
+    </mat-stepper>
   </form>
 </div>
