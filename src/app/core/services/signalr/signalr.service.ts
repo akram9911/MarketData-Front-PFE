@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { MatSnackBar as MatSnackBar } from "@angular/material/snack-bar";
-import * as signalR from "@aspnet/signalr";
+import * as signalR from "@microsoft/signalr";
 
 @Injectable({
   providedIn: "root",
