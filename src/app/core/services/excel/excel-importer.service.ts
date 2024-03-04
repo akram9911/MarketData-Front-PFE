@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import * as XLSX from "xlsx";
+//import * as XLSX from "xlsx";
 import { Observable, of, Subscriber } from "rxjs";
 
 @Injectable({
@@ -8,7 +8,7 @@ import { Observable, of, Subscriber } from "rxjs";
 export class ExcelImporterService {
   constructor() {}
 
-  ImportExcelFile(file): Observable<any> {
+  /* ImportExcelFile(file): Observable<any> {
     const reader = new FileReader();
     let workbook = null;
     let data = null;
@@ -31,5 +31,5 @@ export class ExcelImporterService {
         observer.error(err);
       };
     });
-  }
+  } */
 }
