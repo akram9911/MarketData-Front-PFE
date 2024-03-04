@@ -198,4 +198,8 @@ button.mat-mdc-icon-button[disabled] {
   z-index: 1000;
 }
 
+::ng-deep .mat-horizontal-content-container {
+ padding-top: 5px !important;
+}
+
 
