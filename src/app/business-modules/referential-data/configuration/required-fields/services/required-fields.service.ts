@@ -64,4 +64,11 @@ export class RequiredFieldsService extends ApiService<RequiredFields> {
   public Delete(id: number): Observable<RequiredFields> {
     return super.delete(Routes.api_required_fields_prefix + id);
   }
+
+  public Download( filename: string) {
+    return super.download(
+      Routes.api_required_fields_prefix+ CommonRoutes.api_download_suffix,
+      filename
+    );
+  }
 }
