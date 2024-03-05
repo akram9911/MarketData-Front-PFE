@@ -62,6 +62,13 @@ export class EntityService<T> extends ApiService<T> {
   public Update(id: number, model: BasicModel): Observable<any> {
     return super.put(this.endpoint + id, model);
   }
+
+  public Download( filename: string) {
+    return super.download(
+      this.endpoint + CommonRoutes.api_download_suffix,
+      filename
+    );
+  }
 }
 
 @Injectable({
