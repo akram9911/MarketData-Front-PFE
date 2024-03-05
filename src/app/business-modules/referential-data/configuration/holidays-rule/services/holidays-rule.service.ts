@@ -61,4 +61,10 @@ export class HolidaysRuleService extends ApiService<HolidaysRule> {
   public Update(id: number, model: HolidaysRuleDto): Observable<HolidaysRule> {
     return super.put(Routes.api_holidays_rule_prefix + id, model);
   }
+  public Download( filename: string) {
+    return super.download(
+      Routes.api_holidays_rule_prefix+ CommonRoutes.api_download_suffix,
+      filename
+    );
+  }
 }

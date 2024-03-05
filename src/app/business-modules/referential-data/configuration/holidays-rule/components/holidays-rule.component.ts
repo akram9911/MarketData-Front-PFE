@@ -106,7 +106,15 @@ export class HolidaysRuleComponent extends PswCRUDComponent {
   }
 
   Export() {
-    this._holidayRuleService.GetPagedList(1, 999).subscribe((res) => {
+    this._holidayRuleService.Download("Holiday_rules.xlsx").subscribe(
+      (response) => {
+        this.downloadLoading = false;
+      },
+      (err) => {
+        this.snackBarNotification.open(err.Message);
+      }
+    );
+   /* this._holidayRuleService.GetPagedList(1, 999).subscribe((res) => {
       this._excelService.exportAsExcelFile(
         res.body.map((x) => {
           return {
@@ -120,7 +128,7 @@ export class HolidaysRuleComponent extends PswCRUDComponent {
         }),
         "Holiday_rules"
       );
-    });
+    });*/
   }
 
   /**
