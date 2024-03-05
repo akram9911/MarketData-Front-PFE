@@ -65,4 +65,11 @@ export class DefaultValuesService extends ApiService<DefaultValuesConfiguration>
   public Delete(id: number): Observable<any> {
     return super.delete(Routes.api_default_values_prefix + id);
   }
+
+  public Download( filename: string) {
+    return super.download(
+      Routes.api_default_values_prefix+ CommonRoutes.api_download_suffix,
+      filename
+    );
+  }
 }
