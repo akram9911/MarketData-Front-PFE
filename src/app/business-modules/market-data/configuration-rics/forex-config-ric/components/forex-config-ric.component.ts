@@ -181,7 +181,15 @@ export class ForexConfigRicComponent extends PswCRUDComponent {
 
   Export() {
     this.isLoadingResults = true;
-    this.forexConfigService.GetAll().subscribe(
+    this.forexConfigService.Download( this.title+".xlsx").subscribe(
+      () => {
+        this.isLoadingResults = false;
+      },
+      (err) => {
+        console.log(err.Message);
+      }
+    );
+    /*this.forexConfigService.GetAll().subscribe(
       (res) => {
         this._excelService.exportAsExcelFile(
           res.map((x) => {
@@ -223,6 +231,6 @@ export class ForexConfigRicComponent extends PswCRUDComponent {
       () => {
         this.isLoadingResults = false;
       }
-    );
+    );*/
   }
 }

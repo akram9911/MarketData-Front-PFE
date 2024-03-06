@@ -51,4 +51,10 @@ export class ForexConfigRicService extends ApiService<ForexConfigRic> {
   public Delete(id: number): Observable<any> {
     return this.delete(`/Forexes/${id}`);
   }
+  public Download( filename: string) {
+    return super.download(
+      "/Forexes/Download",
+      filename
+    );
+  }
 }
