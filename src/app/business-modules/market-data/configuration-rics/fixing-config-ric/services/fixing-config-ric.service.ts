@@ -42,4 +42,10 @@ export class FixingConfigRicService extends ApiService<FixingConfigRic> {
   public Delete(id: number): Observable<any> {
     return this.delete(`/Fixings/${id}`);
   }
+  public Download( filename: string) {
+    return super.download(
+      "/Fixings/Download",
+      filename
+    );
+  }
 }
