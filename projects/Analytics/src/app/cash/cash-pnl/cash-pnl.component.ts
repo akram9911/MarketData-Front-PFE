@@ -260,12 +260,12 @@ export class CashPnlComponent implements OnInit {
   }
 
   exportData(dataSource: MatTableDataSource<any>, filename: string): void {
-    if (dataSource.data.length > 0) {
+   /* if (dataSource.data.length > 0) {
       this.excelService.exportAsExcelFile(
         dataSource.data,
         filename + moment(this.criteria.OperationDate).format("DD-MM-YYYY")
       );
-    }
+    }*/
   }
 
   digitsInfo(): string {
