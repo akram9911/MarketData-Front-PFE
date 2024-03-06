@@ -185,9 +185,27 @@ export class BasicComponent extends PswCRUDComponent {
 
 
   Export() {
-    if (this._basicType == BasicTypes.Indexations)
+    if(this._basicType == BasicTypes.BondSubClass){
+      this._bondSubClassService.Download( this.title+".xlsx").subscribe(
+        (response) => {
+          this.downloadLoading = false;
+        },
+        (err) => {
+          console.log(err.Message);
+        }
+      );
+    }
+    else if (this._basicType == BasicTypes.Indexations)
     {
-      this._indexationsService.getAll().subscribe((res) => {
+      this._indexationsService.Download( this.title+".xlsx").subscribe(
+        (response) => {
+          this.downloadLoading = false;
+        },
+        (err) => {
+          console.log(err.Message);
+        }
+      );
+     /* this._indexationsService.getAll().subscribe((res) => {
         this._excelService.exportAsExcelFile(
           res.map((x) => {
             return {
@@ -198,11 +216,19 @@ export class BasicComponent extends PswCRUDComponent {
           }),
           this.title
         );
-      });
+      });*/
     }
     else
     {
-      this._basicService.getAll().subscribe((res) => {
+      this._basicService.Download( this.title+".xlsx").subscribe(
+        (response) => {
+          this.downloadLoading = false;
+        },
+        (err) => {
+          console.log(err.Message);
+        }
+      );
+      /*this._basicService.getAll().subscribe((res) => {
         this._excelService.exportAsExcelFile(
           res.map((x) => {
             return {
@@ -212,7 +238,7 @@ export class BasicComponent extends PswCRUDComponent {
           }),
           this.title
         );
-      });
+      });*/
     }
   }
 

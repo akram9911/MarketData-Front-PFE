@@ -524,7 +524,7 @@ export class RequestComponent implements OnInit {
   }
 
   exportDataset() {
-    switch (this.tabs_group.selectedIndex) {
+   /* switch (this.tabs_group.selectedIndex) {
       case 0:
         // Case : New Requests
         this._excelService.exportAsExcelFile(
@@ -627,7 +627,7 @@ export class RequestComponent implements OnInit {
         break;
       default:
         break;
-    }
+    }*/
   }
 
   minifyString(str: string) {

@@ -67,6 +67,12 @@ export class BasicService extends ApiService<BasicModel> {
   public Delete(id: number): Observable<any> {
     return this.delete(this.class_endpoint + id);
   }
+  public Download( filename: string) {
+    return super.download(
+      this.class_endpoint+ CommonRoutes.api_download_suffix,
+      filename
+    );
+  }
 }
 
 /**
@@ -211,6 +217,12 @@ export class BondSubClassService extends ApiService<BondSubClass>  {
 
   public Delete(id: number): Observable<any> {
     return this.delete(Routes.api_bond_classes_prefix + id);
+  }
+  public Download( filename: string) {
+    return super.download(
+      Routes.api_bond_classes_prefix+ CommonRoutes.api_download_suffix,
+      filename
+    );
   }
 }
 @Injectable({
@@ -367,6 +379,13 @@ export class IndexationsService extends ApiService<Indexation> {
 
   public Delete(id: number): Observable<any> {
     return this.delete(Routes.api_indexations_prefix + id);
+  }
+
+  public Download( filename: string) {
+    return super.download(
+      Routes.api_indexations_prefix+ CommonRoutes.api_download_suffix,
+      filename
+    );
   }
 }
 @Injectable({

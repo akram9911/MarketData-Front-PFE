@@ -190,7 +190,15 @@ export class FixingConfigRicComponent extends PswCRUDComponent {
 
   Export() {
     this.isLoadingResults = true;
-    this.fixingConfigService.GetAll().subscribe(
+    this.fixingConfigService.Download( this.title+".xlsx").subscribe(
+      () => {
+        this.isLoadingResults = false;
+      },
+      (err) => {
+        console.log(err.Message);
+      }
+    );
+    /*this.fixingConfigService.GetAll().subscribe(
       (res) => {
         this._excelService.exportAsExcelFile(
           res.map((x) => {
@@ -224,6 +232,6 @@ export class FixingConfigRicComponent extends PswCRUDComponent {
       () => {
         this.isLoadingResults = false;
       }
-    );
+    );*/
   }
 }

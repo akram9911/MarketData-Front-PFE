@@ -107,7 +107,15 @@ export class RequiredFieldsComponent extends PswCRUDComponent {
   }
 
   Export() {
-    this._requiredFieldService.GetPagedList(1, 999).subscribe((res) => {
+    this._requiredFieldService.Download( "required_fields.xlsx").subscribe(
+      (response) => {
+        this.downloadLoading = false;
+      },
+      (err) => {
+        this.snackBarNotification.open(err.Message);
+      }
+    );
+  /*  this._requiredFieldService.GetPagedList(1, 999).subscribe((res) => {
       console.log(res);
       this._excelService.exportAsExcelFile(
         res.body.map((x) => {
@@ -128,7 +136,7 @@ export class RequiredFieldsComponent extends PswCRUDComponent {
         }),
         "required_fields"
       );
-    });
+    });*/
   }
 
   Audit(element: RequiredFields) {

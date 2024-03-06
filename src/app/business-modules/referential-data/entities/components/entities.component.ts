@@ -132,7 +132,15 @@ export class EntitiesComponent extends PswCRUDComponent {
   }
 
   Export() {
-    this._entityService.GetAll().subscribe((res) => {
+    this._entityService.Download(EntityTypeMap.get(this.selectedEntity)+".xlsx").subscribe(
+      (response) => {
+        this.downloadLoading = false;
+      },
+      (err) => {
+        this.snackBarNotification.open(err.Message);
+      }
+    );
+    /*this._entityService.GetAll().subscribe((res) => {
       this._excelService.exportAsExcelFile(
         res.map((x) => {
           return {
@@ -144,7 +152,7 @@ export class EntitiesComponent extends PswCRUDComponent {
         }),
         this.title
       );
-    });
+    });*/
   }
 
   /**

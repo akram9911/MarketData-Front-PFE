@@ -154,7 +154,15 @@ export class EquityConfigRicComponent extends PswCRUDComponent {
 
   Export() {
     this.isLoadingResults = true;
-    this.configService.GetAll().subscribe(
+    this.configService.Download( this.title+".xlsx").subscribe(
+      () => {
+        this.isLoadingResults = false;
+      },
+      (err) => {
+        console.log(err.Message);
+      }
+    );
+    /*this.configService.GetAll().subscribe(
       (res) => {
         this._excelService.exportAsExcelFile(
           res.map((x) => {
@@ -181,6 +189,6 @@ export class EquityConfigRicComponent extends PswCRUDComponent {
       () => {
         this.isLoadingResults = false;
       }
-    );
+    );*/
   }
 }

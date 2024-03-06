@@ -104,7 +104,15 @@ export class DefaultValuesComponent extends PswCRUDComponent {
   applySearchCriteria() {}
 
   Export() {
-    this._defaultService.GetAll().subscribe((res) => {
+    this._defaultService.Download("Default_Values.xlsx").subscribe(
+      (response) => {
+        this.downloadLoading = false;
+      },
+      (err) => {
+        this.snackBarNotification.open(err.Message);
+      }
+    );
+    /*this._defaultService.GetAll().subscribe((res) => {
       this._excelService.exportAsExcelFile(
         res.map((x) => {
           return {
@@ -116,7 +124,7 @@ export class DefaultValuesComponent extends PswCRUDComponent {
         }),
         "Default_Values"
       );
-    });
+    });*/
   }
 
   /**

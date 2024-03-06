@@ -43,4 +43,10 @@ export class CurveConfigRicService extends ApiService<CurveConfigRic> {
   public Delete(id: number): Observable<any> {
     return this.delete(`/Curves/${id}`);
   }
+  public Download( filename: string) {
+    return super.download(
+      "/Curves/Download",
+      filename
+    );
+  }
 }

@@ -345,6 +345,6 @@ export class LogsComponent extends PswCRUDComponent {
   }
 
   Export(): void {
-    this.excelService.exportAsExcelFile(this.listData.data, "Logs");
+    //this.excelService.exportAsExcelFile(this.listData.data, "Logs");
   }
 }

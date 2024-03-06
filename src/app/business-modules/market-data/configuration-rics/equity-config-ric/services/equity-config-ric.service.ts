@@ -42,4 +42,10 @@ export class EquityConfigRicService extends ApiService<EquityConfigRic> {
   public Delete(id: number): Observable<any> {
     return this.delete(`/Equities/${id}`);
   }
+  public Download( filename: string) {
+    return super.download(
+      "/Equities/Download",
+      filename
+    );
+  }
 }

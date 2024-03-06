@@ -303,7 +303,7 @@ export class PriceDetailsComponent implements OnInit {
 
   exportData(dataSource: MatTableDataSource<any>, filename: string): void {
     if (dataSource.data.length > 0) {
-      this.excelService.exportAsExcelFile(dataSource.data, filename);
+      //this.excelService.exportAsExcelFile(dataSource.data, filename);
     }
   }
 }

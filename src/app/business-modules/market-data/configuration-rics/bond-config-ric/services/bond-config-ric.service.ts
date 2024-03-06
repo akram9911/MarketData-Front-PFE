@@ -41,4 +41,10 @@ export class BondConfigRicService extends ApiService<BondConfigRic> {
   public Delete(id: number): Observable<any> {
     return this.delete(`/Bonds/${id}`);
   }
+  public Download( filename: string) {
+    return super.download(
+      "/Bonds/Download",
+      filename
+    );
+  }
 }
