@@ -197,7 +197,15 @@ export class CurveConfigRicComponent extends PswCRUDComponent {
 
   Export() {
     this.isLoadingResults = true;
-    this.curveConfigService.GetAll().subscribe(
+    this.curveConfigService.Download( this.title+".xlsx").subscribe(
+      () => {
+        this.isLoadingResults = false;
+      },
+      (err) => {
+        console.log(err.Message);
+      }
+    );
+    /*this.curveConfigService.GetAll().subscribe(
       (res) => {
         this._excelService.exportAsExcelFile(
           res.map((x) => {
@@ -246,6 +254,6 @@ export class CurveConfigRicComponent extends PswCRUDComponent {
       () => {
         this.isLoadingResults = false;
       }
-    );
+    );*/
   }
 }
