@@ -156,7 +156,15 @@ export class BondConfigRicComponent extends PswCRUDComponent {
 
   Export() {
     this.isLoadingResults = true;
-    this.bondConfigService.GetAll().subscribe(
+    this.bondConfigService.Download( this.title+".xlsx").subscribe(
+      () => {
+        this.isLoadingResults = false;
+      },
+      (err) => {
+        console.log(err.Message);
+      }
+    );
+    /*this.bondConfigService.GetAll().subscribe(
       (res) => {
         this._excelService.exportAsExcelFile(
           res.map((x) => {
@@ -183,6 +191,6 @@ export class BondConfigRicComponent extends PswCRUDComponent {
       () => {
         this.isLoadingResults = false;
       }
-    );
+    );*/
   }
 }

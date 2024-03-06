@@ -190,7 +190,6 @@ export class FixingConfigRicComponent extends PswCRUDComponent {
 
   Export() {
     this.isLoadingResults = true;
-    this.isLoadingResults = true;
     this.fixingConfigService.Download( this.title+".xlsx").subscribe(
       () => {
         this.isLoadingResults = false;
