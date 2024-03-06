@@ -58,4 +58,10 @@ export class TenorService extends ApiService<Tenor> {
   public GetItems(models: number[]):Observable<Tenor[]> {
     return super.getAnyList(Routes.api_tenor_prefix + "ItemsGet?ids=" + models);
   }
+  public Download( filename: string) {
+    return super.download(
+      Routes.api_tenor_prefix + CommonRoutes.api_download_suffix,
+      filename
+    );
+  }
 }

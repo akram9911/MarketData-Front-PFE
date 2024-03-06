@@ -189,7 +189,15 @@ export class TenorComponent extends PswCRUDComponent {
   }
 
   Export() {
-    this._tenorService.GetAll().subscribe((res) => {
+    this._tenorService.Download( this.title+".xlsx").subscribe(
+      (response) => {
+        this.downloadLoading = false;
+      },
+      (err) => {
+        console.log(err.Message);
+      }
+    );
+    /*this._tenorService.GetAll().subscribe((res) => {
       this._excelService.exportAsExcelFile(
         res.map((x) => {
           return {
@@ -200,7 +208,7 @@ export class TenorComponent extends PswCRUDComponent {
         }),
         this.title
       );
-    });
+    });*/
   }
 
 }
