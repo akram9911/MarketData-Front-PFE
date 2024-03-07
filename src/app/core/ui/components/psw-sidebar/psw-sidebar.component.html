@@ -3,7 +3,7 @@
     <mat-icon>arrow_back</mat-icon>
   </button>
   <button mat-button disabled class="back-title">{{ title }}</button
-  ><span *ngIf="tag" class="float-right badge badge-{{ tagLevel }}">{{
+  ><span *ngIf="tag" class="float-end badge badge-{{ tagLevel }}">{{
     tag
   }}</span>
 </div>
@@ -31,7 +31,7 @@
 
     <span
       *ngIf="node.node.tag !== ''"
-      class="float-right badge badge-{{ node.node.tagLevel }}"
+      class="float-end badge badge-{{ node.node.tagLevel }}"
       style="margin-left: 10px"
       >{{ node.node.tag }}</span
     >
@@ -67,7 +67,7 @@
 
       <span
         *ngIf="node.node.tag !== ''"
-        class="float-right badge badge-{{ node.node.tagLevel }}"
+        class="float-end badge badge-{{ node.node.tagLevel }}"
         style="margin-left: 10px"
         >{{ node.node.tag }}</span
       >
