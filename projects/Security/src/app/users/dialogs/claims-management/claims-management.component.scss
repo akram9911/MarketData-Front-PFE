@@ -2,8 +2,11 @@
   height: 90px !important;
   line-height: 20px !important;
   border-bottom: 1px solid;
+  white-space: nowrap  !important;
 }
 /* TODO(mdc-migration): The following rule targets internal classes of option that may no longer apply for the MDC version. */
 .mat-option-text {
   font-size: smaller !important;
 }
+
+
