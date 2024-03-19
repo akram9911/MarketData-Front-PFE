@@ -129,4 +129,6 @@ export class Equity implements IModel {
   DepositaireCentral:DepositaireCentral;
   DepositaireCentralID: number;
 
+  CanValidate:boolean;
+
 }
