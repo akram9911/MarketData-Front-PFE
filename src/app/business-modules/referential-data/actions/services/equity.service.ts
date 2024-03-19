@@ -90,4 +90,8 @@ export class EquityService extends ApiService<Equity> {
       obj
     );
   }
+
+  public validateStatus(id: number): Observable<Equity> {
+    return super.post(Routes.api_equities_prefix+CommonRoutes.api_svalidate_suffix + id);
+  }
 }
