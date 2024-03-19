@@ -40,6 +40,7 @@ import {
   NOTIFICATION_DELETED_ELEMENT,
   NOTIFICATION_EDITED_ELEMENT,
   NOTIFICATION_RESTORED_ELEMENT,
+  NOTIFICATION_VALIDATED_ELEMENT,
 } from "src/app/core/ui/helpers/notification-messages";
 import { ExportDialogComponent } from "src/app/core/ui/components/export-dialog/export-dialog.component";
 import { ActivatedRoute } from "@angular/router";
@@ -236,7 +237,25 @@ export class ActionsComponent extends PswCRUDComponent {
       "80%"
     );
   }
-
+  Validate(element: Equity) {
+    const forValidate=true;
+    super.Dialog(
+      {
+        element,
+        forValidate,
+      },
+      DetailsComponent,
+      (result) => {
+        switch (result.status){
+          case DialogResponseStatus.Success:
+          this.ShowNotification(NOTIFICATION_VALIDATED_ELEMENT);
+          this.getPagedList(null);
+        }
+      },
+      "80%",
+      "80%"
+    );
+  }
   /**
    * Audit Dialog
    * @param element
