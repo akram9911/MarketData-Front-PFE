@@ -164,7 +164,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       LongName: ["", [ServerValidation]],
       QuantityTypeID: [null, [ServerValidation, Validators.required]],
       CountryID: [null, [ServerValidation, Validators.required]],
-      ValidationStatusID: [null, [ServerValidation, Validators.required]],
+      ValidationStatusID: [{ value: null, disabled: true }, [ServerValidation]],
       MarketTypeID: [null, [ServerValidation]],
       DepositaireID: [null, [ServerValidation]],
       //NF v2
