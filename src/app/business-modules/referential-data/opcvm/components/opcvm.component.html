@@ -173,6 +173,13 @@
             >
               <mat-icon>delete_outline</mat-icon>
             </button>
+            <button *ngIf="element.CanValidate"
+            matTooltip="Validate"
+            (click)="Validate(element)"
+            mat-icon-button
+          >
+          <mat-icon>check</mat-icon>
+          </button>
           </div>
 
           <button
