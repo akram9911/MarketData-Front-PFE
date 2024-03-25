@@ -255,7 +255,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       MarketTypeID: [, [ServerValidation]],
       NominalDecimal: [, [ServerValidation]],
       ActifNetGlobal: [, [Validators.required, ServerValidation]],
-      ValidationStatusID: [, [Validators.required, ServerValidation]],
+      ValidationStatusID: [{ value: null, disabled: true }, [ ServerValidation]],
       FrequencyVLID: [, [ServerValidation]],
       JourVLID: [, [ServerValidation]],
       MinFundLimit: [, [ServerValidation]],
@@ -667,6 +667,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
 
   getValueFromForm() {
+    const othersRawValue=this._otherGroup.getRawValue();
     return new OpcvmDto({
       Isin: this._editForm.value.general.Isin,
       Ticker: this._editForm.value.general.Ticker,
@@ -711,7 +712,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       MarketTypeID: this._editForm.value.other.MarketTypeID,
       NominalDecimal: this._editForm.value.other.NominalDecimal,
       ActifNetGlobal: this._editForm.value.other.ActifNetGlobal,
-      ValidationStatusID: this._editForm.value.other.ValidationStatusID,
+      ValidationStatusID: othersRawValue.ValidationStatusID,
 
       FrequencyVLID: this._editForm.value.other.FrequencyVLID,
       JourVLID: this._editForm.value.other.JourVLID,

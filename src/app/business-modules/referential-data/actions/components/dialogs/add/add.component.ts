@@ -179,7 +179,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       LongName: ["", [ServerValidation]],
       QuantityTypeID: [null, [ServerValidation, Validators.required]],
       CountryID: [null, [ServerValidation, Validators.required]],
-      ValidationStatusID: [{ value:  EquityDtoDefaultValues.get("ValidationStatusID"), disabled: true }, [ServerValidation]],
+      ValidationStatusID: [{ value: null, disabled: true }, [ServerValidation]],
       MarketTypeID: [null, [ServerValidation]],
       DepositaireID:[null, [ServerValidation]],
       //NF v2
@@ -432,6 +432,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   getValueFromForm() {
+    const othersRawValue=this._otherGroup.getRawValue();
     return new EquityDto({
       Isin: this._addForm.value.general.Isin,
       Ticker: this._addForm.value.general.Ticker,
@@ -476,7 +477,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       QuantityTypeID: this._addForm.value.other.QuantityTypeID,
       CountryID: this._addForm.value.other.CountryID,
       MaturityCodeID: this._addForm.value.other.MaturityCodeID,
-      ValidationStatusID: this._addForm.value.other.ValidationStatusID,
+      ValidationStatusID: othersRawValue.ValidationStatusID,///
       MarketTypeID: this._addForm.value.other.MarketTypeID,
       DepositaireID: this._addForm.value.other.DepositaireID,
       SocieteGestionID: this._addForm.value.other.SocieteGestionID,

@@ -24,7 +24,7 @@ import { UntypedFormBuilder, UntypedFormGroup } from "@angular/forms";
 import { Opcvm } from "../models/opcvm.model";
 import { AddComponent } from "./dialogs/add/add.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT, NOTIFICATION_VALIDATED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
@@ -175,7 +175,9 @@ export class OpcvmComponent extends PswCRUDComponent {
    */
   Details(element: Opcvm) {
     super.Dialog(
-      element,
+      {
+      element
+      },
       DetailsComponent,
       (result) => {
         //
@@ -185,6 +187,25 @@ export class OpcvmComponent extends PswCRUDComponent {
     );
   }
 
+  Validate(element: Opcvm) {
+    const forValidate=true;
+    super.Dialog(
+      {
+        element,
+        forValidate,
+      },
+      DetailsComponent,
+      (result) => {
+        switch (result.status){
+          case DialogResponseStatus.Success:
+          this.ShowNotification(NOTIFICATION_VALIDATED_ELEMENT);
+          this.getPagedList(null);
+        }
+      },
+      "80%",
+      "80%"
+    );
+  }
   /**
    * Audit Dialog
    * @param element
@@ -318,4 +339,6 @@ export class OpcvmComponent extends PswCRUDComponent {
       }
     }); 
   }
+
+  
 }

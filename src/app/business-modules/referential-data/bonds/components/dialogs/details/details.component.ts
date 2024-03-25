@@ -14,6 +14,7 @@ import { BondCashFlows } from "../../../models/bond-cashflow.model";
 import { saveAs } from "file-saver";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
+import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-details",
@@ -27,7 +28,8 @@ export class DetailsComponent extends TerminateComponent implements OnInit {
   irregularCouponMap = IrregularCouponMap;
 
   selectedBond: Bond;
-
+  forValidate: boolean;
+  errors: any;
   bondOptions: BondEuropeanOption[] = [];
   bondOptionsDisplayColumns = [
     "StartDate",
@@ -81,7 +83,7 @@ export class DetailsComponent extends TerminateComponent implements OnInit {
 
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: Bond,
+    @Inject(MAT_DIALOG_DATA) public data: any,
     private _bondService: BondService
   ) {
     super();
@@ -89,14 +91,19 @@ export class DetailsComponent extends TerminateComponent implements OnInit {
 
   ngOnInit() {
     this._bondService
-      .GetById(this.data.ID)
+      .GetById(this.data.element.ID)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.selectedBond = res;
       });
+      if(this.data.forValidate){
+        this.forValidate=true;
+      }else{
+        this.forValidate=false;
+      }
 
     this._bondService
-      .getBondOptions(this.data.ID)
+      .getBondOptions(this.data.element.ID)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
@@ -108,7 +115,7 @@ export class DetailsComponent extends TerminateComponent implements OnInit {
       );
 
     this._bondService
-      .getBondConvertibilityOptions(this.data.ID)
+      .getBondConvertibilityOptions(this.data.element.ID)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
@@ -120,7 +127,7 @@ export class DetailsComponent extends TerminateComponent implements OnInit {
       );
 
     this._bondService
-      .getBondCashFlows(this.data.ID)
+      .getBondCashFlows(this.data.element.ID)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
@@ -149,5 +156,23 @@ export class DetailsComponent extends TerminateComponent implements OnInit {
 
   isDate(e) {
     return moment(e, "YYYY-MM-DDTHH:mm:ss", true).isValid();
+  }
+  onValidate(){
+    this._bondService
+    .validateStatus(this.data.element.ID)
+    .pipe(takeUntil(this._destroyed$))
+    .subscribe(
+      (res) => {
+        this.dialogRef.close({
+          status: DialogResponseStatus.Success,
+        } as DialogResponse);
+      },
+      (err) => {
+        this.errors = err.message;
+      }
+    );
+  }
+  flattenErrors(obj) {
+    return Object.keys(obj).map((x) => obj[x]);
   }
 }

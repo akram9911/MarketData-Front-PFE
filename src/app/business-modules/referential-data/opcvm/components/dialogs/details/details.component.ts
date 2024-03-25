@@ -11,6 +11,7 @@ import {
 } from "../../../models/opcvm.model";
 import { OpcvmCompositionService } from "../../../services/opcvm-composition.service";
 import { OpcvmComponent } from "../../opcvm.component";
+import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 
 @Component({
   selector: "app-details",
@@ -21,6 +22,8 @@ export class DetailsComponent extends TerminateComponent implements OnInit {
   detailedOpcvm: Opcvm;
   opcvmLinks: OpcvmComposition[] = [];
   opcvmLinkType = OpcvmCompositionType;
+  forValidate: boolean;
+  errors: any;
 
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,
@@ -32,18 +35,41 @@ export class DetailsComponent extends TerminateComponent implements OnInit {
   }
 
   ngOnInit() {
-    this._opcvmService.GetById(this.data.ID).subscribe((res) => {
+    this._opcvmService.GetById(this.data.element.ID).subscribe((res) => {
       this.detailedOpcvm = res;
     });
 
     this._opcvmCompositionService
-      .GetByOpcvmId(this.data.ID)
+      .GetByOpcvmId(this.data.element.ID)
       .subscribe((res) => {
         this.opcvmLinks = res;
       });
+      if(this.data.forValidate){
+        this.forValidate=true;
+      }else{
+        this.forValidate=false;
+      }
   }
 
   onNoClick() {
     this.dialogRef.close();
+  }
+  onValidate(){
+    this._opcvmService
+    .validateStatus(this.data.element.ID)
+    .pipe(takeUntil(this._destroyed$))
+    .subscribe(
+      (res) => {
+        this.dialogRef.close({
+          status: DialogResponseStatus.Success,
+        } as DialogResponse);
+      },
+      (err) => {
+        this.errors = err.message;
+      }
+    );
+  }
+  flattenErrors(obj) {
+    return Object.keys(obj).map((x) => obj[x]);
   }
 }

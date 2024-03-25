@@ -372,7 +372,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       Underlying: [, [ServerValidation]],
       PrivatePlacement: [, [ServerValidation]],
       ExDividendBusB: [, [ServerValidation]],
-      ValidationStatusID: [, [Validators.required, ServerValidation]],
+      ValidationStatusID: [{ value: null, disabled: true }, [ServerValidation]],
       QuotationModeID: [, [ServerValidation]],
       DepositaireCentralID: [, [ServerValidation, Validators.required]],
     });
@@ -1378,6 +1378,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   getValueFromForm() {
     //  return new BondDto(flattenObject(this._editForm.value))
     const updateFormRawValue = this._editForm.getRawValue();
+    const othersRawValue=this._extrasGroup.getRawValue();
     return new BondDto({
       Isin: updateFormRawValue.general.Isin,
       AssetClassID: updateFormRawValue.general.AssetClassID,
@@ -1471,7 +1472,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       MarketTypeID: this._extrasGroup.value.MarketTypeID,
       MaturityCodeID: this._extrasGroup.value.MaturityCodeID,
       //PriceQuotationModeID: this._extrasGroup.value.PriceQuotationModeID,
-      ValidationStatusID: this._extrasGroup.value.ValidationStatusID,
+      ValidationStatusID: othersRawValue.ValidationStatusID,
       QuotationTypeID: this._extrasGroup.value.QuotationTypeID,
       RateTypeID: this._extrasGroup.value.RateTypeID,
       //ReferenceRateTypeID: this._extrasGroup.value.ReferenceRateTypeID,

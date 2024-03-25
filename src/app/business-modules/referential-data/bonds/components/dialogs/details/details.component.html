@@ -915,6 +915,40 @@
         </div>
       </ng-container>
     </mat-tab>
+    <mat-tab *ngIf="forValidate" label="Summary">
+      <div class="alert alert-danger" *ngIf="errors != null">
+        <div *ngFor="let err of flattenErrors(errors)" class="text-muted">
+          - {{ err }}
+        </div>
+      </div>
+      <div class="bd-callout bd-callout-warning">
+        <ul class="list-group">
+          <li class="list-group-item">
+            ISIN : {{selectedBond?.Isin }}
+          </li>
+          <li class="list-group-item">
+            Name : {{selectedBond?.Name  }}
+          </li>
+          <li class="list-group-item">
+            Issuer :  {{ selectedBond.Issuer?.ShortName      }}
+          </li>
+          <li class="list-group-item">
+            Currrency :  {{ selectedBond.Currency?.ShortName      }}
+          </li>
+        </ul>
+      </div>
+      <mat-action-row>
+      <button *ngIf="selectedBond.CanValidate"
+        matTooltip="Validate"
+        (click)="onValidate()"
+      mat-raised-button
+      color="primary"
+    >
+      <mat-icon>check</mat-icon>
+      Validate
+    </button>
+      </mat-action-row>
+    </mat-tab>
   </mat-tab-group>
   <br />
   <div mat-dialog-actions align="end">

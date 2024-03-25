@@ -377,7 +377,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Underlying: [, [ServerValidation]],
       PrivatePlacement: [, [ServerValidation]],
       ExDividendBusB: [, [ServerValidation]],
-      ValidationStatusID: [, [Validators.required, ServerValidation]],
+      ValidationStatusID: [{ value:  null, disabled: true }, [ServerValidation]],
       QuotationModeID: [, [ServerValidation]],
       DepositaireCentralID: [, [ServerValidation, Validators.required]],
     });
@@ -1201,6 +1201,7 @@ IsFloatingOnChangeValue() {
     if (this.prospectus) {
       this.prospectus.Isin = addFormRawValue.general.Isin;
     }
+    const othersRawValue=this._extrasGroup.getRawValue();
     return new BondDto({
       Isin: addFormRawValue.general.Isin,
       //AssetClassID: addFormRawValue.general.AssetClassID,
@@ -1313,7 +1314,7 @@ IsFloatingOnChangeValue() {
       Underlying: this._extrasGroup.value.Underlying,
       PrivatePlacement: this._extrasGroup.value.PrivatePlacement,
       ExDividendBusB: this._extrasGroup.value.ExDividendBusB,
-      ValidationStatusID: this._extrasGroup.value.ValidationStatusID,
+      ValidationStatusID: othersRawValue.ValidationStatusID,
       DepositaireCentralID:this._extrasGroup.value.DepositaireCentralID
     });
   }

@@ -120,4 +120,8 @@ export class BondService extends ApiService<Bond> {
       obj
     );
   }
+
+  public validateStatus(id: number): Observable<any> {
+    return super.post(Routes.api_bond_prefix+CommonRoutes.api_validate_suffix + id);
+  }
 }

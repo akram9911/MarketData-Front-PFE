@@ -106,6 +106,8 @@ export class Opcvm {
   DepositaireCentralID: number;
 
   OpcvmCompositions: OpcvmComposition[] = [];
+
+  CanValidate:boolean;
 }
 
 export const OpcvmDtoDefaultValues = new Map<string, any>([
