@@ -269,7 +269,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       MarketTypeID: [, [ServerValidation]],
       NominalDecimal: [, [ServerValidation]],
       ActifNetGlobal: [, [Validators.required, ServerValidation]],
-      ValidationStatusID: [, [Validators.required, ServerValidation]],
+      ValidationStatusID: [{ value: null, disabled: true }, [ ServerValidation]],
       FrequencyVLID: [, [ServerValidation]],
       JourVLID: [, [ServerValidation]],
       DividendPolicyID: [, [ServerValidation]],
@@ -655,6 +655,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   getValueFromForm() {
+    const othersRawValue=this._otherGroup.getRawValue();
     return new OpcvmDto({
       Isin: this._addForm.value.general.Isin,
       Ticker: this._addForm.value.general.Ticker,
@@ -699,7 +700,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       MarketTypeID: this._addForm.value.other.MarketTypeID,
       NominalDecimal: this._addForm.value.other.NominalDecimal,
       ActifNetGlobal: this._addForm.value.other.ActifNetGlobal,
-      ValidationStatusID: this._addForm.value.other.ValidationStatusID,
+      ValidationStatusID: othersRawValue.ValidationStatusID,
       FrequencyVLID: this._addForm.value.other.FrequencyVLID,
       JourVLID: this._addForm.value.other.JourVLID,
       MinFundLimit: this._addForm.value.other.MinFundLimit,

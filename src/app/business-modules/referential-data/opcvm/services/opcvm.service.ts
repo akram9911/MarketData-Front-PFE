@@ -83,4 +83,8 @@ export class OpcvmService extends ApiService<Opcvm> {
       obj
     );
   }
+
+  public validateStatus(id: number): Observable<any> {
+    return super.post(Routes.api_opcvm_prefix+CommonRoutes.api_validate_suffix + id);
+  }
 }
