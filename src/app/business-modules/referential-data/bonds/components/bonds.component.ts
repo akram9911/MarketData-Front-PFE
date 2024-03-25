@@ -36,6 +36,7 @@ import {
   NOTIFICATION_DELETED_ELEMENT,
   NOTIFICATION_EDITED_ELEMENT,
   NOTIFICATION_RESTORED_ELEMENT,
+  NOTIFICATION_VALIDATED_ELEMENT,
 } from "src/app/core/ui/helpers/notification-messages";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
@@ -171,7 +172,9 @@ export class BondsComponent extends PswCRUDComponent {
    */
   Details(element: Bond) {
     super.Dialog(
-      element,
+      {
+      element
+    },
       DetailsComponent,
       (result) => {
         //
@@ -181,6 +184,25 @@ export class BondsComponent extends PswCRUDComponent {
     );
   }
 
+  Validate(element: Bond) {
+    const forValidate=true;
+    super.Dialog(
+      {
+        element,
+        forValidate,
+      },
+      DetailsComponent,
+      (result) => {
+        switch (result.status){
+          case DialogResponseStatus.Success:
+          this.ShowNotification(NOTIFICATION_VALIDATED_ELEMENT);
+          this.getPagedList(null);
+        }
+      },
+      "80%",
+      "80%"
+    );
+  }
   /**
    * Audit Dialog
    * @param element

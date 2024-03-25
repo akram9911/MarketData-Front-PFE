@@ -224,4 +224,6 @@ export class Bond implements IModel {
 
   DepositaireCentral:DepositaireCentral;
   DepositaireCentralID: number;
+
+  CanValidate:boolean;
 }
