@@ -463,6 +463,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
 
   getValueFromForm() {
+    const othersRawValue=this._otherGroup.getRawValue();
     return new EquityDto({
       Isin: this._editForm.value.general.Isin,
       Ticker: this._editForm.value.general.Ticker,
@@ -507,7 +508,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       QuantityTypeID: this._editForm.value.other.QuantityTypeID,
       CountryID: this._editForm.value.other.CountryID,
       MaturityCodeID: this._editForm.value.other.MaturityCodeID,
-      ValidationStatusID: this._editForm.value.other.ValidationStatusID,
+      ValidationStatusID: othersRawValue.ValidationStatusID,
       MarketTypeID: this._editForm.value.other.MarketTypeID,
       DepositaireID: this._editForm.value.other.DepositaireID,
       SocieteGestionID: this._editForm.value.other.SocieteGestionID,
