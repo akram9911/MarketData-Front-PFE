@@ -116,7 +116,7 @@ export const OpcvmDtoDefaultValues = new Map<string, any>([
   ["CurrencyID", "MAD"],
   ["IssuerID", "CDG_CAPITAL"],
   ["ExchangeID", "CASABLANCA"],
-  ["AssetClassID", "OPCVM"],
+  ["AssetClassID", "OPC"],
   ["QuotationNatureID", "DEFAULT"],
   ["CountryID", "MAR"],
   ["DividendFrequencyID", "ANNUEL"],

@@ -65,7 +65,7 @@ import {
   OpcvmComposition,
   OpcvmCompositionType,
   OpcvmCompositionTypeMap,
-  OpcvmCompositionTypeReverseMap,
+  OpcvmCompositionTypeReverseMap
 } from "../../../models/opcvm.model";
 import { forkJoin, Observable, of } from "rxjs";
 import { OpcvmCompositionService } from "../../../services/opcvm-composition.service";
@@ -85,10 +85,9 @@ import { BondSubClassService, IndexationsService } from "../../../../basic/servi
 export class EditComponent extends TerminateComponent implements OnInit {
   _opcvm: OpcvmDto;
   editedOpcvm: Opcvm;
-
+  _assetClassID: number
   currencies: Currency[] = [];
   equityClasses: EquityClass[] = [];
-  assetClasses: AssetClass[] = [];
   equityTypes: EquityType[] = [];
   issuers: Issuer[] = [];
   centralizingAgents: CentralizingAgent[] = [];
@@ -205,13 +204,12 @@ export class EditComponent extends TerminateComponent implements OnInit {
     this.initForms();
     this.fillLists();
   }
-
   initForms() {
     this._generalGroup = this._fb.group({
       Isin: ["", [Validators.required, ServerValidation]],
       Ticker: ["", [ServerValidation]],
       Name: ["", [Validators.required, ServerValidation]],
-      AssetClassID: ["", [Validators.required, ServerValidation]],
+      //AssetClassID: ["", [Validators.required, ServerValidation]],
       OpcvmFundTypeID: ["", [Validators.required, ServerValidation]],
       IssuerID: ["", [Validators.required, ServerValidation]],
       CurrencyID: ["", [Validators.required, ServerValidation]],
@@ -284,12 +282,12 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((opcvm) => {
         this.editedOpcvm = opcvm;
-
+        this._assetClassID=opcvm.AssetClassID;
         this._generalGroup.patchValue({
           Isin: opcvm.Isin,
           Ticker: opcvm.Ticker,
           Name: opcvm.Name,
-          AssetClassID: opcvm.AssetClassID,
+         // AssetClassID: opcvm.AssetClassID,
           OpcvmFundTypeID: opcvm.OpcvmFundTypeID,
           IssuerID: opcvm.IssuerID,
           CurrencyID: opcvm.CurrencyID,
@@ -364,12 +362,12 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.equityClasses = res;
       });
-    this._basicTypeGetterService
+   /* this._basicTypeGetterService
       .getAll(BasicTypes.AssetClasses)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.assetClasses = res;
-      });
+      });*/
     this._basicTypeGetterService
       .getAll(BasicTypes.Currencies)
       .pipe(takeUntil(this._destroyed$))
@@ -672,7 +670,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       Isin: this._editForm.value.general.Isin,
       Ticker: this._editForm.value.general.Ticker,
       Name: this._editForm.value.general.Name,
-      AssetClassID: this._editForm.value.general.AssetClassID,
+      AssetClassID:this._assetClassID,// this._editForm.value.general.AssetClassID,
       OpcvmFundTypeID: this._editForm.value.general.OpcvmFundTypeID,
       IssuerID: this._editForm.value.general.IssuerID,
       CurrencyID: this._editForm.value.general.CurrencyID,

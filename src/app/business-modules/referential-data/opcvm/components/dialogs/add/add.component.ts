@@ -86,10 +86,9 @@ import { BondSubClassService, IndexationsService } from "../../../../basic/servi
 })
 export class AddComponent extends TerminateComponent implements OnInit {
   _opcvm: OpcvmDto;
-
+  _assetClassID: number
   currencies: Currency[] = [];
   equityClasses: EquityClass[] = [];
-  assetClasses: AssetClass[] = [];
   equityTypes: EquityType[] = [];
   issuers: Issuer[] = [];
   centralizingAgents: CentralizingAgent[] = [];
@@ -201,9 +200,19 @@ export class AddComponent extends TerminateComponent implements OnInit {
   ngOnInit() {
     this.fillLists();
     this.initForms();
+    this.initData();
     //this.dummyOPCVM()//default values for testing
   }
-
+   private initData(){
+    this._basicTypeGetterService
+      .getAll(BasicTypes.AssetClasses)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this._assetClassID=res.find(
+            (x) => x.ShortName == OpcvmDtoDefaultValues.get("AssetClassID")
+          )?.ID;
+      });
+   }
   dummyOPCVM() {
     this._generalGroup.patchValue({
       Isin: "MA0002010801",
@@ -224,7 +233,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Isin: ["", [Validators.required, ServerValidation]],
       Ticker: ["", [ServerValidation]],
       Name: ["", [Validators.required, ServerValidation]],
-      AssetClassID: [, [Validators.required, ServerValidation]],
+     // AssetClassID: [, [Validators.required, ServerValidation]],
       OpcvmFundTypeID: ["", [Validators.required, ServerValidation]],
       IssuerID: ["", [Validators.required, ServerValidation]],
       CurrencyID: ["", [Validators.required, ServerValidation]],
@@ -308,7 +317,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   loadValues(): void {
-    this._basicTypeGetterService
+   /* this._basicTypeGetterService
       .getAll(BasicTypes.AssetClasses)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
@@ -318,7 +327,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
             (x) => x.ShortName == OpcvmDtoDefaultValues.get("AssetClassID")
           )?.ID,
         });
-      });
+      });*/
     this._basicTypeGetterService
       .getAll(BasicTypes.Currencies)
       .pipe(takeUntil(this._destroyed$))
@@ -660,7 +669,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       Isin: this._addForm.value.general.Isin,
       Ticker: this._addForm.value.general.Ticker,
       Name: this._addForm.value.general.Name,
-      AssetClassID: this._addForm.value.general.AssetClassID,
+      AssetClassID:this._assetClassID, //this._addForm.value.general.AssetClassID,
       OpcvmFundTypeID: this._addForm.value.general.OpcvmFundTypeID,
       IssuerID: this._addForm.value.general.IssuerID,
       CurrencyID: this._addForm.value.general.CurrencyID,
