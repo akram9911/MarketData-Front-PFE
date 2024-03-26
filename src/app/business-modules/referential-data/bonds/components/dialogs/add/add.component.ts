@@ -410,7 +410,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
   validationRules() {
     this._addForm.get("coupon.IndexationRateId").disable();
-    this._addForm.get("coupon.SpreadAtIssueDate").disable();
+   // this._addForm.get("coupon.SpreadAtIssueDate").disable();
     this._addForm.get("coupon.InterestStartDate").disable();
 
     //general step event handlers
@@ -484,11 +484,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
     this._addForm.get("coupon.IsFloating").valueChanges.subscribe((v) => {
       if (v) {
         this._addForm.get("coupon.IndexationRateId").enable();
-        this._addForm.get("coupon.SpreadAtIssueDate").enable();
+       // this._addForm.get("coupon.SpreadAtIssueDate").enable();
         this._addForm.get("coupon.CouponRate").disable();
       } else {
         this._addForm.get("coupon.IndexationRateId").disable();
-        this._addForm.get("coupon.SpreadAtIssueDate").disable();
+        //this._addForm.get("coupon.SpreadAtIssueDate").disable();
         this._addForm.get("coupon.CouponRate").enable();
       }
     });
@@ -1228,7 +1228,7 @@ IsFloatingOnChangeValue() {
       FaceValue: addFormRawValue.emission.FaceValue,
       IssuedAmmount: addFormRawValue.emission.IssuedAmmount,
       IssuedQuantity: addFormRawValue.emission.IssuedQuantity,
-      SpreadAtIssueDate: addFormRawValue.emission.SpreadAtIssueDate,
+      SpreadAtIssueDate: addFormRawValue.coupon.SpreadAtIssueDate,
       IssuePrice: addFormRawValue.emission.IssuePrice,
       CountryID: addFormRawValue.emission.CountryID,
       CouponFrequencyID: addFormRawValue.coupon.CouponFrequencyID,
@@ -1468,7 +1468,6 @@ private getTypeOptions(){
           "FaceValue",
           "IssuedAmmount",
           "IssuedQuantity",
-          "SpreadAtIssueDate",
           "IssuePrice",
           "CountryID",
         ].includes(key)
@@ -1496,6 +1495,7 @@ private getTypeOptions(){
           "ResetDays",
           "LastCouponDate",
           "StartDate",
+          "SpreadAtIssueDate"
         ].includes(key)
       ) {
         this._couponGroup.controls[key].setErrors({

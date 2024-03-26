@@ -460,11 +460,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
     this._editForm.get("coupon.IsFloating").valueChanges.subscribe((v) => {
       if (v) {
         this._editForm.get("coupon.IndexationRateId").enable();
-        this._editForm.get("coupon.SpreadAtIssueDate").enable();
+        //this._editForm.get("coupon.SpreadAtIssueDate").enable();
         this._editForm.get("coupon.CouponRate").disable();
       } else {
         this._editForm.get("coupon.IndexationRateId").disable();
-        this._editForm.get("coupon.SpreadAtIssueDate").disable();
+       // this._editForm.get("coupon.SpreadAtIssueDate").disable();
         this._editForm.get("coupon.CouponRate").enable();
       }
     });
@@ -532,7 +532,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
           FaceValue: bond.FaceValue,
           IssuedAmmount: bond.IssuedAmmount,
           IssuedQuantity: bond.IssuedQuantity,
-          SpreadAtIssueDate: bond.SpreadAtIssueDate,
           IssuePrice: bond.IssuePrice,
           CountryID: bond.CountryID,
         });
@@ -555,7 +554,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
           ResetInArrearB:bond.CouponResetInArrearB ,
           ResetDays: CouponResetDaysEnum[bond.CouponResetDays],
           LastCouponDate: bond.LastCouponDate,
-          StartDate: bond.StartDate
+          StartDate: bond.StartDate,
+          SpreadAtIssueDate: bond.SpreadAtIssueDate,
         });
         this.FillTenorList();
         this.isFloatingIsChecked=bond.IsFloating;
@@ -1403,7 +1403,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       FaceValue: updateFormRawValue.emission.FaceValue,
       IssuedAmmount: updateFormRawValue.emission.IssuedAmmount,
       IssuedQuantity: updateFormRawValue.emission.IssuedQuantity,
-      SpreadAtIssueDate: updateFormRawValue.emission.SpreadAtIssueDate,
+      SpreadAtIssueDate: updateFormRawValue.coupon.SpreadAtIssueDate,
       IssuePrice: updateFormRawValue.emission.IssuePrice,
       CountryID: updateFormRawValue.emission.CountryID,
       CouponFrequencyID: updateFormRawValue.coupon.CouponFrequencyID,
@@ -1647,7 +1647,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "FaceValue",
           "IssuedAmmount",
           "IssuedQuantity",
-          "SpreadAtIssueDate",
           "IssuePrice",
           "CountryID",
         ].includes(key)
@@ -1725,7 +1724,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "ResetInArrearB",
           "ResetDays",
           "LastCouponDate",
-          "StartDate"
+          "StartDate",
+          "SpreadAtIssueDate",
         ].includes(key)
       ) {
         this._couponGroup.controls[key].setErrors({
