@@ -235,6 +235,14 @@
         <mat-cell *matCellDef="let element">
           {{ element.MaturityDate | date: "dd/MM/yyyy" }}
         </mat-cell>
+      </ng-container>  
+      <ng-container matColumnDef="ValidationStatus">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Validation Status
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element?.ValidationStatus.ShortName }}
+        </mat-cell>
       </ng-container>
 
 

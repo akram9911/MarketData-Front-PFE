@@ -68,6 +68,7 @@ export class OpcvmComponent extends PswCRUDComponent {
       "Isin",
       "Name",
       "Issuer.ShortName",
+      "ValidationStatus",
       "Operations",
     ];
     this.searchCriteria = new OpcvmSearchCriteria();

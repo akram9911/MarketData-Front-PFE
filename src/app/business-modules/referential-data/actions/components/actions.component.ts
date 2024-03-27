@@ -95,6 +95,7 @@ export class ActionsComponent extends PswCRUDComponent {
       "Ticker",
       "Description",
       "IntroductionDate",
+      "ValidationStatus",
       "Operations",
     ];
     this.searchCriteria = new EquitySearchCriteria();
