@@ -70,3 +70,12 @@ export const StatutMap = new Map<string, string>([
   [Statut.Suppression, "Suppression"]
 ]);
 
+export enum VALIDATION_STATUS
+{
+    NEW = 1,
+    VERIFIED=2,
+    CANCELED=3,
+    MATURED=4,
+    PENDING=5//en instance de modification après validation
+}
+

@@ -39,6 +39,7 @@ import {
   NOTIFICATION_ADDED_ELEMENT,
   NOTIFICATION_DELETED_ELEMENT,
   NOTIFICATION_EDITED_ELEMENT,
+  NOTIFICATION_PENDING_ELEMENT,
   NOTIFICATION_RESTORED_ELEMENT,
   NOTIFICATION_VALIDATED_ELEMENT,
 } from "src/app/core/ui/helpers/notification-messages";
@@ -255,6 +256,20 @@ export class ActionsComponent extends PswCRUDComponent {
       },
       "80%",
       "80%"
+    );
+  }
+  Pending(element: Equity){
+    this._equityService
+    .pendingStatus(element.ID)
+    .pipe(takeUntil(this._destroyed$))
+    .subscribe(
+      (res) => {
+        this.ShowNotification(NOTIFICATION_PENDING_ELEMENT);
+          this.getPagedList(null);
+      },
+      (err) => {
+        console.log(err.message);
+      }
     );
   }
   /**
