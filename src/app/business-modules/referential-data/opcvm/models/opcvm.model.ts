@@ -108,6 +108,8 @@ export class Opcvm {
   OpcvmCompositions: OpcvmComposition[] = [];
 
   CanValidate:boolean;
+  CanPending:boolean;
+  CanEdited:boolean;
 }
 
 export const OpcvmDtoDefaultValues = new Map<string, any>([
