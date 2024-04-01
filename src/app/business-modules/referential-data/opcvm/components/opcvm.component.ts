@@ -24,7 +24,7 @@ import { UntypedFormBuilder, UntypedFormGroup } from "@angular/forms";
 import { Opcvm } from "../models/opcvm.model";
 import { AddComponent } from "./dialogs/add/add.component";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT, NOTIFICATION_VALIDATED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_PENDING_ELEMENT, NOTIFICATION_RESTORED_ELEMENT, NOTIFICATION_VALIDATED_ELEMENT } from "src/app/core/ui/helpers/notification-messages";
 import { EditComponent } from "./dialogs/edit/edit.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
@@ -205,6 +205,21 @@ export class OpcvmComponent extends PswCRUDComponent {
       },
       "80%",
       "80%"
+    );
+  }
+
+  Pending(element: Opcvm){
+    this._opcvmService
+    .pendingStatus(element.ID)
+    .pipe(takeUntil(this._destroyed$))
+    .subscribe(
+      (res) => {
+        this.ShowNotification(NOTIFICATION_PENDING_ELEMENT);
+          this.getPagedList(null);
+      },
+      (err) => {
+        console.log(err.message);
+      }
     );
   }
   /**

@@ -10,6 +10,7 @@ export const api_search_suffix = "Search/";
 export const api_AllStatus_suffix = "All/";
 export const api_download_suffix = "Download/";
 export const api_validate_suffix = "Validate/";
+export const api_pending_suffix = "Pending/";
 
 export const api_token_prefix = "/token";
 export const api_adtoken_prefix = "/adtoken";

@@ -124,4 +124,7 @@ export class BondService extends ApiService<Bond> {
   public validateStatus(id: number): Observable<any> {
     return super.post(Routes.api_bond_prefix+CommonRoutes.api_validate_suffix + id);
   }
+  public pendingStatus(id: number): Observable<any> {
+    return super.post(Routes.api_bond_prefix+CommonRoutes.api_pending_suffix + id);
+  }
 }
