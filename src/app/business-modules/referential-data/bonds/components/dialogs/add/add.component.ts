@@ -481,16 +481,24 @@ export class AddComponent extends TerminateComponent implements OnInit {
           //this._addForm.get("coupon.FirstRedemptionDate").enable();
         }
       });
+      const ctrlIndexationRate = this._addForm.get("coupon.IndexationRateId");
     this._addForm.get("coupon.IsFloating").valueChanges.subscribe((v) => {
-      if (v) {
-        this._addForm.get("coupon.IndexationRateId").enable();
+      if (v) { 
+        ctrlIndexationRate.enable();
+        ctrlIndexationRate.addValidators([Validators.required]);
        // this._addForm.get("coupon.SpreadAtIssueDate").enable();
         this._addForm.get("coupon.CouponRate").disable();
       } else {
-        this._addForm.get("coupon.IndexationRateId").disable();
+        ctrlIndexationRate.disable();
+        ctrlIndexationRate.clearValidators();
+        this._couponGroup.patchValue({
+          IndexationRateId: null
+        });
         //this._addForm.get("coupon.SpreadAtIssueDate").disable();
         this._addForm.get("coupon.CouponRate").enable();
       }
+      ctrlIndexationRate.updateValueAndValidity();
+      this.onIndexationRateChange();
     });
     this._addForm
       .get("coupon.InterestAdjustment")
@@ -537,39 +545,40 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
   onIndexationRateChange() {
     let tenorSelection : Tenor[] = [];
-    let item : number[] = [];
+    let item: number[] = [];
     this.tenors = [];
-    if(this.indexationsTenors){
-      this.indexationsTenors.filter(x => x.IndexationID == this._couponGroup.controls["IndexationRateId"].value).map(({TenorID}) => item.push(TenorID));
+    if (this.indexationsTenors) {
+      this.indexationsTenors.filter(x => x.IndexationID == this._couponGroup.controls["IndexationRateId"].value).map(({ TenorID }) => item.push(TenorID));
     }
-    if (item.length > 0)
-    {
+    const ctrlTenorID = this._addForm.get("coupon.TenorID");
+    if (item.length > 0) {
       this.allTenors.map((tenor) => {
-        if(item.includes(tenor.ID))
-        {
+        if (item.includes(tenor.ID)) {
           this.tenors.push(tenor);
         }
       });
-
-      if (this.tenors.length > 0)
-      this._addForm.get("coupon.TenorID").enable();
-      else
-      {
-        this.tenors = [];
-        this._addForm.get("coupon.TenorID").disable();
-        this._couponGroup.patchValue({
-          TenorID : null
-        });
+      if (this.tenors.length > 0){
+        ctrlTenorID.enable();
+        ctrlTenorID.addValidators([Validators.required]);
       }
+      else {
+        this.tenors = [];
+        ctrlTenorID.disable();
+        ctrlTenorID.clearValidators();
+        this._couponGroup.patchValue({
+          TenorID: null
+        });
+      } 
     }
-    else
-    {
+    else {
+      ctrlTenorID.clearValidators();
       this.tenors = [];
-      this._addForm.get("coupon.TenorID").disable();
+      ctrlTenorID.disable();
       this._couponGroup.patchValue({
-        TenorID : null
+        TenorID: null
       });
     }
+    ctrlTenorID.updateValueAndValidity();
   }
   loadValues() {
     const listDataSansErreurs: Observable<Issuer[]|Guarantor[]|Tenor[]|IndexationTenor[]|BondSubClass[]|BasicModel[]|IndexationTenor[]|Tenor[]|Indexation[]|CentralizingAgent[] >[] = [

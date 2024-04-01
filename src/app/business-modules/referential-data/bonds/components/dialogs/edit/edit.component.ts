@@ -457,16 +457,24 @@ export class EditComponent extends TerminateComponent implements OnInit {
          // this._editForm.get("coupon.FirstRedemptionDate").enable();
         }
       });
+    const ctrlIndexationRate = this._editForm.get("coupon.IndexationRateId");
     this._editForm.get("coupon.IsFloating").valueChanges.subscribe((v) => {
       if (v) {
-        this._editForm.get("coupon.IndexationRateId").enable();
+        ctrlIndexationRate.enable();
+        ctrlIndexationRate.addValidators([Validators.required]);
         //this._editForm.get("coupon.SpreadAtIssueDate").enable();
         this._editForm.get("coupon.CouponRate").disable();
       } else {
-        this._editForm.get("coupon.IndexationRateId").disable();
+        ctrlIndexationRate.disable();
+        ctrlIndexationRate.clearValidators();
+        this._couponGroup.patchValue({
+          IndexationRateId: null
+        });
        // this._editForm.get("coupon.SpreadAtIssueDate").disable();
         this._editForm.get("coupon.CouponRate").enable();
       }
+      ctrlIndexationRate.updateValueAndValidity();
+      this.FillTenorList();
     });
 
     this._editForm
@@ -697,6 +705,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     if(this.indexationsTenors){
       this.indexationsTenors.filter(x => x.IndexationID == this._couponGroup.controls["IndexationRateId"].value).map(({ TenorID }) => item.push(TenorID));
     }
+    const ctrlTenorID = this._editForm.get("coupon.TenorID");
     if (item.length > 0) {
       this.allTenors.map((tenor) => {
         if (item.includes(tenor.ID)) {
@@ -704,11 +713,14 @@ export class EditComponent extends TerminateComponent implements OnInit {
         }
       });
 
-      if (this.tenors.length > 0)
-        this._editForm.get("coupon.TenorID").enable();
+      if (this.tenors.length > 0){
+      ctrlTenorID.enable();
+      ctrlTenorID.addValidators([Validators.required]);
+      }
       else {
         this.tenors = [];
-        this._editForm.get("coupon.TenorID").disable();
+        ctrlTenorID.disable();
+        ctrlTenorID.clearValidators();
         this._couponGroup.patchValue({
           TenorID: null
         });
@@ -716,11 +728,13 @@ export class EditComponent extends TerminateComponent implements OnInit {
     }
     else {
       this.tenors = [];
-      this._editForm.get("coupon.TenorID").disable();
+      ctrlTenorID.clearValidators();
+      ctrlTenorID.disable();
       this._couponGroup.patchValue({
         TenorID: null
       });
     }
+    ctrlTenorID.updateValueAndValidity();
   }
  
   initData() {
