@@ -665,6 +665,15 @@
                     {{ b.Description }}
                   </mat-option>
                 </mat-select>
+                <mat-error
+                *ngIf="
+                  _couponGroup.controls['IndexationRateId'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.IndexationRateId">- {{ err }}</div>
+              </mat-error>
               </mat-form-field>
             </div>
             <div class="col">
@@ -675,6 +684,15 @@
                     {{ b.Name }}
                   </mat-option>
                 </mat-select>
+                <mat-error
+                *ngIf="
+                  _couponGroup.controls['TenorID'].hasError(
+                    'ServerValidation'
+                  )
+                "
+              >
+                <div *ngFor="let err of errors.TenorID">- {{ err }}</div>
+              </mat-error>
               </mat-form-field>
             </div>
             <div class="col">
