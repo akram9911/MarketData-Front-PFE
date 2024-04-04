@@ -119,6 +119,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     this.initForm();
     this.patchForm();
     this.fillLists();
+    //this._editForm.statusChanges.subscribe(a=>console.log(a));
   }
 
   initForm() {

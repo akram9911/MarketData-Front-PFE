@@ -1226,6 +1226,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
           if (obs.length == 0) {
             this.loading = false;
             this.updatedFlag = true;
+            this.dialogRef.close({
+              status: DialogResponseStatus.Success,
+            } as DialogResponse);
           }
           forkJoin(obs)
             .pipe(takeUntil(this._destroyed$))
@@ -1234,9 +1237,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
                 this.dialogRef.close({
                   status: DialogResponseStatus.Success,
                 } as DialogResponse);
-                this.updatedFlag = true;
+              /*   this.updatedFlag = true;
                 this.errors = null;
-                this.loading = false;
+                this.loading = false; */
               },
               (err) => {
                 this.errors = err.message;

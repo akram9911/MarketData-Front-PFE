@@ -258,13 +258,13 @@
             >
               <mat-icon>dehaze</mat-icon>
             </button>
-            <button *ngIf="element.CanEdited" matTooltip="Audit" mat-icon-button (click)="Audit(element)">
+            <button  matTooltip="Audit" mat-icon-button (click)="Audit(element)">
               <mat-icon>history</mat-icon>
             </button>
-            <button *ngIf="element.CanEdited" matTooltip="Update" mat-icon-button (click)="Edit(element)">
+            <button  matTooltip="Update" mat-icon-button (click)="Edit(element)">
               <mat-icon>border_color</mat-icon>
             </button>
-            <button *ngIf="element.CanEdited"
+            <button 
               matTooltip="Delete"
               mat-icon-button
               (click)="Delete(element)"
@@ -278,13 +278,13 @@
           >
           <mat-icon>check</mat-icon>
           </button>
-          <button *ngIf="element.CanPending"
+          <!-- <button *ngIf="element.CanPending"
           matTooltip="Pending"
           (click)="Pending(element)"
           mat-icon-button
         >
         <mat-icon>cancel</mat-icon>
-        </button>
+        </button> -->
           </div>
 
           <button
@@ -303,13 +303,13 @@
             >
               <mat-icon>dehaze</mat-icon>
             </button>
-            <button *ngIf="element.CanEdited" matTooltip="Audit" mat-icon-button (click)="Audit(element)">
+            <button  matTooltip="Audit" mat-icon-button (click)="Audit(element)">
               <mat-icon>history</mat-icon>
             </button>
-            <button *ngIf="element.CanEdited" matTooltip="Update" mat-icon-button (click)="Edit(element)">
+            <button matTooltip="Update" mat-icon-button (click)="Edit(element)">
               <mat-icon>border_color</mat-icon>
             </button>
-            <button *ngIf="element.CanEdited"
+            <button 
               matTooltip="Delete"
               mat-icon-button
               (click)="Delete(element)"
