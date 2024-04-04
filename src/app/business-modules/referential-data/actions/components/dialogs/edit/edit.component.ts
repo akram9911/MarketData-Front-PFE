@@ -139,7 +139,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
       InitialFaceValue: ["", [Validators.required, ServerValidation]],
       InitialNumberOfShares: ["", [Validators.required, ServerValidation]],
       FirstQuotationDate: ["", [Validators.required, ServerValidation]],
-      EntitlementDate: ["", [Validators.required, ServerValidation]],
+      EntitlementDate: ["", [ServerValidation]],
     });
     this._cotationGroup = this._fb.group({
       Quotation: [false, [ServerValidation]],

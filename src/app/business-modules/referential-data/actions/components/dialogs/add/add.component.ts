@@ -151,7 +151,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
         [Validators.required, ServerValidation],
       ],
       FirstQuotationDate: ["", [Validators.required, ServerValidation]],
-      EntitlementDate: ["", [Validators.required, ServerValidation]],
+      EntitlementDate: ["", [ServerValidation]],
     });
     this._cotationGroup = this._fb.group({
       Quotation: [EquityDtoDefaultValues.get("Quotation"), [ServerValidation]],
