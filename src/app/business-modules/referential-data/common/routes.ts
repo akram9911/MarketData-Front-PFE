@@ -68,6 +68,9 @@ export const api_opcvm_fund_type_prefix = "/OpcvmFundTypes/";
 export const api_opcvm_composition_prefix = "/OpcvmCompositions/";
 export const api_dividend_policy_prefix = "/DividendPolicies/";
 export const api_jour_VL_prefix = "/JourVLs/";
+export const api_categorie_fiscale_prefix = "/CategorieFiscales/";
+export const api_mode_reglement_prefix = "/ModeReglements/";
+export const api_statut_legal_prefix = "/StatutLegals/";
 
 
 // Actions - Equities

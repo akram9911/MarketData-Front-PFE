@@ -796,3 +796,39 @@ export class JourVLService extends BasicService {
     this.class_endpoint = Routes.api_jour_VL_prefix;
   }
 }
+
+@Injectable()
+export class CategorieFiscaleService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_categorie_fiscale_prefix;
+  }
+}
+
+@Injectable()
+export class ModeReglementService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_mode_reglement_prefix;
+  }
+}
+
+@Injectable()
+export class StatutLegalService extends BasicService {
+  constructor(
+    protected env: EnvService,
+    protected http: HttpClient,
+    protected datePipe: DatePipe
+  ) {
+    super(env, http, datePipe);
+    this.class_endpoint = Routes.api_statut_legal_prefix;
+  }
+}

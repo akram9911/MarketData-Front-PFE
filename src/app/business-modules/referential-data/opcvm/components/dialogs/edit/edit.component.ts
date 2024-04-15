@@ -115,6 +115,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
 
   depositairesCentral: BasicModel[] = [];
 
+  depositaires: BasicModel[] = [];
+  categorieFiscales: BasicModel[] = [];
+  modeReglements: BasicModel[] = [];
+  statutLegals: BasicModel[] = [];
+
   opcvmCompositionTypeMap = OpcvmCompositionTypeMap;
   opcvmCompositionType = OpcvmCompositionType;
 
@@ -260,6 +265,12 @@ export class EditComponent extends TerminateComponent implements OnInit {
       MaxFundLimit: [, [ServerValidation]],
       DividendPolicyID: [, [ServerValidation]],
       DepositaireCentralID: [, [ServerValidation, Validators.required]],
+      DepositaireID:[, [ServerValidation, Validators.required]],
+      CategorieFiscaleID: [, [ServerValidation]],
+      ModeReglementID: [, [ServerValidation]],
+      StatutLegalID: [, [ServerValidation]],
+      CodeAMMC:[, [ServerValidation, Validators.required]],
+      MinCapital: [, [ServerValidation]],
     });
 
     this._editForm = this._fb.group({
@@ -340,7 +351,14 @@ export class EditComponent extends TerminateComponent implements OnInit {
           MinFundLimit: opcvm.MinFundLimit,
           MaxFundLimit: opcvm.MaxFundLimit,
           DividendPolicyID: opcvm.DividendPolicyID,
-          DepositaireCentralID: opcvm.DepositaireCentralID
+          DepositaireCentralID: opcvm.DepositaireCentralID,
+          DepositaireID: opcvm.DepositaireID,
+          CategorieFiscaleID: opcvm.CategorieFiscaleID,
+          ModeReglementID: opcvm.ModeReglementID,
+          CodeAMMC: opcvm.CodeAMMC,
+          MinCapital: opcvm.MinCapital,
+          StatutLegalID: opcvm.StatutLegalID
+
         });
 
         // get opcvm compositions
@@ -519,6 +537,22 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .getAll(BasicTypes.DepositaireCentral)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.depositairesCentral = res));
+      this._basicTypeGetterService
+      .getAll(BasicTypes.Depositaire)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.depositaires = res));
+      this._basicTypeGetterService
+      .getAll(BasicTypes.CategorieFiscale)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.categorieFiscales = res));
+      this._basicTypeGetterService
+      .getAll(BasicTypes.ModeReglement)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.modeReglements = res));
+      this._basicTypeGetterService
+      .getAll(BasicTypes.StatutLegal)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.statutLegals = res));
     this.patchForm();
   }
 
@@ -718,6 +752,12 @@ export class EditComponent extends TerminateComponent implements OnInit {
       MaxFundLimit: this._editForm.value.other.MaxFundLimit,
       DividendPolicyID: this._editForm.value.other.DividendPolicyID,
       DepositaireCentralID:this._editForm.value.other.DepositaireCentralID,
+      DepositaireID: this._editForm.value.other.DepositaireID,
+      CategorieFiscaleID: this._editForm.value.other.CategorieFiscaleID,
+      ModeReglementID: this._editForm.value.other.ModeReglementID,
+      CodeAMMC: this._editForm.value.other.CodeAMMC,
+      MinCapital: this._editForm.value.other.MinCapital,
+      StatutLegalID: this._editForm.value.other.StatutLegalID,
     });
   }
 
@@ -825,7 +865,13 @@ export class EditComponent extends TerminateComponent implements OnInit {
           "MinFundLimit",
           "MaxFundLimit",
           "DividendPolicyID",
-          "DepositaireCentralID"
+          "DepositaireCentralID",
+          "DepositaireID",
+          "CategorieFiscaleID",
+          "ModeReglementID",
+          "CodeAMMC",
+          "MinCapital",
+          "StatutLegalID"
         ].includes(key)
       ) {
         this._otherGroup.controls[key].setErrors({

@@ -116,6 +116,11 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
   depositairesCentral: BasicModel[] = [];
 
+  depositaires: BasicModel[] = [];
+  categorieFiscales: BasicModel[] = [];
+  modeReglements: BasicModel[] = [];
+  statutLegals: BasicModel[] = [];
+
   opcvmCompositionTypeMap = OpcvmCompositionTypeMap;
   opcvmCompositionType = OpcvmCompositionType;
 
@@ -285,6 +290,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
       MinFundLimit: [, [ServerValidation]],
       MaxFundLimit: [, [ServerValidation]],
       DepositaireCentralID: [, [ServerValidation, Validators.required]],
+      DepositaireID:[, [ServerValidation, Validators.required]],
+      CategorieFiscaleID: [, [ServerValidation]],
+      ModeReglementID: [, [ServerValidation]],
+      StatutLegalID: [, [ServerValidation]],
+      CodeAMMC:[, [ServerValidation, Validators.required]],
+      MinCapital: [, [ServerValidation]],
     });
 
     this._addForm = this._fb.group({
@@ -544,6 +555,23 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.depositairesCentral = res));
 
+      this._basicTypeGetterService
+      .getAll(BasicTypes.Depositaire)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.depositaires = res));
+      this._basicTypeGetterService
+      .getAll(BasicTypes.CategorieFiscale)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.categorieFiscales = res));
+      this._basicTypeGetterService
+      .getAll(BasicTypes.ModeReglement)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.modeReglements = res));
+      this._basicTypeGetterService
+      .getAll(BasicTypes.StatutLegal)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.statutLegals = res));
+
   }
 
   get Links(): UntypedFormArray {
@@ -716,6 +744,12 @@ export class AddComponent extends TerminateComponent implements OnInit {
       MaxFundLimit: this._addForm.value.other.MaxFundLimit,
       DividendPolicyID: this._addForm.value.other.DividendPolicyID,
       DepositaireCentralID: this._addForm.value.other.DepositaireCentralID,
+      DepositaireID: this._addForm.value.other.DepositaireID,
+      CategorieFiscaleID: this._addForm.value.other.CategorieFiscaleID,
+      ModeReglementID: this._addForm.value.other.ModeReglementID,
+      CodeAMMC: this._addForm.value.other.CodeAMMC,
+      MinCapital: this._addForm.value.other.MinCapital,
+      StatutLegalID: this._addForm.value.other.StatutLegalID,
     });
   }
 
@@ -829,7 +863,13 @@ export class AddComponent extends TerminateComponent implements OnInit {
           "MinFundLimit",
           "MaxFundLimit",
           "DividendPolicyID",
-          "DepositaireCentralID"
+          "DepositaireCentralID",
+          "DepositaireID",
+          "CategorieFiscaleID",
+          "ModeReglementID",
+          "CodeAMMC",
+          "MinCapital",
+          "StatutLegalID"
         ].includes(key)
       ) {
         this._otherGroup.controls[key].setErrors({

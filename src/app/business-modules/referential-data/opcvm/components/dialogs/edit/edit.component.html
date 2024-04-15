@@ -561,6 +561,122 @@
                 </mat-error>
               </mat-form-field>
             </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Depositaire</mat-label>
+                <mat-select formControlName="DepositaireID">
+                  <mat-option *ngFor="let d of depositaires" [value]="d.ID">
+                    {{ d.Description}}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                  _otherGroup.controls['DepositaireID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.DepositaireID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Categorie fiscale</mat-label>
+                <mat-select formControlName="CategorieFiscaleID">
+                  <mat-option *ngFor="let d of categorieFiscales" [value]="d.ID">
+                    {{ d.Description}}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                  _otherGroup.controls['CategorieFiscaleID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.CategorieFiscaleID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Mode reglement</mat-label>
+                <mat-select formControlName="ModeReglementID">
+                  <mat-option *ngFor="let d of modeReglements" [value]="d.ID">
+                    {{ d.Description}}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                  _otherGroup.controls['ModeReglementID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.ModeReglementID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Statutl legal</mat-label>
+                <mat-select formControlName="StatutLegalID">
+                  <mat-option *ngFor="let d of statutLegals" [value]="d.ID">
+                    {{ d.Description}}
+                  </mat-option>
+                </mat-select>
+                <mat-error
+                  *ngIf="
+                  _otherGroup.controls['StatutLegalID'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.StatutLegalID">
+                    - {{ err }}
+                  </div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field color="primary" appearance="outline">
+                <mat-label>Code AMMC</mat-label>
+                <input matInput type="text" formControlName="CodeAMMC" />
+                <mat-error
+                  *ngIf="
+                    _otherGroup.controls['CodeAMMC'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.CodeAMMC">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col">
+              <mat-form-field color="primary" appearance="outline">
+                <mat-label>Min Capital</mat-label>
+                <input matInput type="number" formControlName="MinCapital" />
+                <mat-error
+                  *ngIf="
+                    _otherGroup.controls['MinCapital'].hasError(
+                      'ServerValidation'
+                    )
+                  "
+                >
+                  <div *ngFor="let err of errors.MinCapital">- {{ err }}</div>
+                </mat-error>
+              </mat-form-field>
+            </div>
           </div>
           <div class="row">
             <div class="col">

@@ -104,6 +104,7 @@ import { DeleteComponent as TenorDeleteComponent } from "./Tenors/components/dia
 import { DetailsComponent as TenorDetailsComponent } from "./Tenors/components/dialogs/details/details.component";
 import {MAT_MOMENT_DATE_FORMATS, MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/core';
+import { CategorieFiscaleService, ModeReglementService, StatutLegalService } from "./basic/services/basic.service";
 
 @NgModule({
   declarations: [
@@ -209,6 +210,10 @@ import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/
 
     DataService,
     SeedService,
+
+    CategorieFiscaleService,
+    ModeReglementService,
+    StatutLegalService
   ],
 })
 export class ReferentialDataModule {
