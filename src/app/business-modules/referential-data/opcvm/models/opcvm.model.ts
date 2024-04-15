@@ -25,7 +25,11 @@ import {
   StockExchange,
   ValidationStatus,
   JourVL,
-  DepositaireCentral
+  DepositaireCentral,
+  Depositaire,
+  CategorieFiscale,
+  ModeReglement,
+  StatutLegal
 } from "../../common/models/common-models.model";
 
 export class Opcvm {
@@ -104,6 +108,17 @@ export class Opcvm {
 
   DepositaireCentral:DepositaireCentral;
   DepositaireCentralID: number;
+
+  DepositaireID:number;
+  Depositaire: Depositaire;
+  CategorieFiscaleID:number;
+  CategorieFiscale:CategorieFiscale;
+  ModeReglementID:number;
+  ModeReglement:ModeReglement;
+  CodeAMMC:string;
+  MinCapital:number;
+  StatutLegalID:number;
+  StatutLegal:StatutLegal;
 
   OpcvmCompositions: OpcvmComposition[] = [];
 
