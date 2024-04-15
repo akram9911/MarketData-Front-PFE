@@ -314,3 +314,6 @@ export class JourVL extends BasicModel {}
 export class JourVLAudit extends BasicModelAudit {
   JourVLAuditID: number;
 }
+export class CategorieFiscale extends BasicModel {}
+export class ModeReglement extends BasicModel {}
+export class StatutLegal extends BasicModel {}

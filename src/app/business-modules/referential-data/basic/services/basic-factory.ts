@@ -44,7 +44,10 @@ import {
   BasicService,
   DividendPolicyService,
   JourVLService,
-  DepositaireCentralService
+  DepositaireCentralService,
+  CategorieFiscaleService,
+  ModeReglementService,
+  StatutLegalService
 } from "./basic.service";
 import { HttpClient } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
@@ -103,7 +106,10 @@ export enum BasicTypes {
   DividendPolicy,
   JourVL,
 
-  DepositaireCentral
+  DepositaireCentral,
+  CategorieFiscale,
+  ModeReglement,
+  StatutLegal
 }
 
 export const BasicTypesMap = new Map<number, string>([
@@ -256,6 +262,12 @@ export class BasicServiceFactory {
         return new DividendPolicyService(this.env, this.http, this.datePipe);
       case BasicTypes.JourVL:
         return new JourVLService(this.env, this.http, this.datePipe);
+      case BasicTypes.CategorieFiscale:
+        return new CategorieFiscaleService(this.env, this.http, this.datePipe);
+      case BasicTypes.ModeReglement:
+        return new ModeReglementService(this.env, this.http, this.datePipe);
+      case BasicTypes.StatutLegal:
+        return new StatutLegalService(this.env, this.http, this.datePipe);
       default:
         return null;
     }
