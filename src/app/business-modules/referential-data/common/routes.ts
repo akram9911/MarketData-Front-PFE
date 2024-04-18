@@ -103,3 +103,6 @@ export const api_tenor_prefix = "/Tenors/"
 //IndexationTenor
 export const api_indexation_tenor_prefix = "/IndexationTenors/"
 
+//Dividende
+export const api_dividende_prefix = "/Dividendes/";
+
