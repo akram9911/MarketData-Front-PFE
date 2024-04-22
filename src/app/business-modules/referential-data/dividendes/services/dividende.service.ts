@@ -8,6 +8,7 @@ import * as CommonRoutes from "../../../../core/common/routes";
 import { EnvService } from "src/app/core/services/settings/env.service";
 import { Dividende } from "../models/dividende.model";
 import { DividendeDto } from "../models/search/dividende-dto.model";
+import { DividendeSearchCriteria } from "../models/search/dividende-search-criteria.model";
 
 @Injectable({
   providedIn: "root",
@@ -51,5 +52,20 @@ export class DividendeService extends ApiService<Dividende> {
 
   public Delete(id: number): Observable<any> {
     return super.delete(Routes.api_dividende_prefix + id);
+  }
+  public Search(
+    model: DividendeSearchCriteria,
+    pageNo: number,
+    pageSize: number
+  ): Observable<HttpResponse<Dividende[]>> {
+    return super.postPagedList(
+      Routes.api_dividende_prefix +
+        CommonRoutes.api_search_suffix +
+        "?pageNo=" +
+        pageNo +
+        "&pageSize=" +
+        pageSize,
+      model
+    );
   }
 }

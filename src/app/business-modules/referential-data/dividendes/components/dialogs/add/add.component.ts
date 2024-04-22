@@ -1,8 +1,8 @@
 import { ChangeDetectorRef, Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Form, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { BasicModel } from 'projects/Deals/src/app/common/basic.model';
-import { AssetClass, CentralizingAgent, Currency, Issuer, QuantityType, QuotationNature, StockExchange, ValidationStatus } from 'src/app/business-modules/referential-data/common/models/common-models.model';
+import { AssetClass, CentralizingAgent, Currency, Issuer, QuantityType, QuotationNature, RiskSecteur, StockExchange, ValidationStatus } from 'src/app/business-modules/referential-data/common/models/common-models.model';
 import { TerminateComponent } from 'src/app/core/ui/components/terminate/terminate.component';
 import { DividendeService } from '../../../services/dividende.service';
 import { CentralizingAgentService, IssuerService } from 'src/app/business-modules/referential-data/entities/services/entity.service';
@@ -11,6 +11,7 @@ import { BondService } from 'src/app/business-modules/referential-data/bonds/ser
 
 type FormType = {
   Isin: FormControl<string | null>;
+  Description: FormControl<string | null>;
   Quotation: FormControl<boolean | null>;
   InitialFaceValue: FormControl<number | null>;
   AssetClassID: FormControl<number | null>;
@@ -30,6 +31,8 @@ type FormType = {
   FinExcercice: FormControl<Date | null>;
   CategorieFiscaleID: FormControl<number | null>;
   ModeReglementID: FormControl<number | null>;
+  FormID: FormControl<number | null>;
+  //RiskSectorID: FormControl<number | null>;
 };
 
 @Component({
@@ -38,17 +41,19 @@ type FormType = {
   styleUrls: ['./add.component.scss']
 })
 export class AddComponent extends TerminateComponent implements OnInit{
-  assetClasses: AssetClass[] = [];
-  currencies: Currency[] = [];
-  issuers: Issuer[] = [];
-  stockExchanges: StockExchange[] = [];
-  centralizingAgents: CentralizingAgent[] = [];
-  quotationNatures: QuotationNature[] = [];
-  quantityTypes: QuantityType[] = [];
-  validationStatuses: ValidationStatus[] = [];
+  assetClasses: BasicModel[] = [];
+  currencies: BasicModel[] = [];
+  issuers: BasicModel[] = [];
+  stockExchanges: BasicModel[] = [];
+  centralizingAgents: BasicModel[] = [];
+  quotationNatures: BasicModel[] = [];
+  quantityTypes: BasicModel[] = [];
+  validationStatuss: BasicModel[] = [];
   depositairesCentral: BasicModel[] = [];
   categorieFiscales: BasicModel[] = [];
   modeReglements: BasicModel[] = [];
+  forms: Form[] = [];
+  riskSectors: RiskSecteur[] = [];
 
   _generalGroup:FormGroup<FormType>;
   _addForm:FormGroup<{
@@ -73,11 +78,12 @@ export class AddComponent extends TerminateComponent implements OnInit{
     this.initForms();
     this.fillLists();
   }
-  fillLists() {
+  private fillLists() {
   }
-  initForms() {
+  private initForms() {
     this._generalGroup = this._fb.group({
       Isin:  new FormControl<string|null>(null,Validators.required),
+      Description:  new FormControl<string|null>(null,Validators.required),
       Quotation: new  FormControl<boolean|null>(null),
       InitialFaceValue: new  FormControl<number|null>(null,Validators.required),
       AssetClassID: new  FormControl<number|null>(null,Validators.required),
@@ -97,6 +103,8 @@ export class AddComponent extends TerminateComponent implements OnInit{
       FinExcercice: new  FormControl<Date|null>(null),
       CategorieFiscaleID: new  FormControl<number|null>(null,Validators.required),
       ModeReglementID: new  FormControl<number|null>(null),
+      FormID: new  FormControl<number|null>(null,Validators.required),
+      //RiskSectorID: new  FormControl<number|null>(null,Validators.required),
     });
 
     this._addForm = this._fb.group({
@@ -106,4 +114,17 @@ export class AddComponent extends TerminateComponent implements OnInit{
 
   }
 
+  protected submit(){
+
+  }
+  protected onNoClick() {
+    this.dialogRef.close();
+  }
+
+  protected flattenErrors(obj) {
+    return Object.keys(obj).map((x) => obj[x]);
+  }
+  protected getLabelFromArray(id: number, arr: BasicModel[]): BasicModel {
+    return arr.find((x) => x.ID == id);
+  }
 }

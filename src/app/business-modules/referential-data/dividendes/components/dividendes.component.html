@@ -30,7 +30,89 @@
     <mat-accordion>
         <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
             <br />
+            <div class="row">
+              <div class="col">
+                <mat-form-field appearance="outline">
+                  <input
+                    matInput
+                    placeholder="Isin"
+                    type="text"
+                    name="Ticker"
+                    [(ngModel)]="searchCriteria?.DividendeDTO.Isin"
+                  />
+                  <mat-icon matSuffix>search</mat-icon>
+                </mat-form-field>
+              </div>
+              <div class="col">
+                <mat-form-field appearance="outline">
+                  <input
+                    matInput
+                    placeholder="Name"
+                    type="text"
+                    name="Description"
+                    [(ngModel)]="searchCriteria?.DividendeDTO.Description"
+                  />
+                  <mat-icon matSuffix>search</mat-icon>
+                </mat-form-field>
+              </div>
+              <div class="col">
+                <mat-form-field appearance="outline">
+                  <mat-select
+                    placeholder="Place Cotation"
+                    [(ngModel)]="searchCriteria?.DividendeDTO.StockExchangeID"
+                  >
+                    <mat-option [value]="null" selected>None</mat-option>
+                    <mat-option *ngFor="let bsc of stockExchanges" [value]="bsc.ID">{{
+                      bsc.ShortName
+                    }}</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col">
+                <mat-form-field appearance="outline">
+                  <mat-select
+                    placeholder="Devise"
+                    [(ngModel)]="searchCriteria?.DividendeDTO.CurrencyID"
+                  >
+                    <mat-option [value]="null" selected>None</mat-option>
+                    <mat-option *ngFor="let c of currencies" [value]="c.ID">
+                      <span
+                        class="currency-flag currency-flag-{{
+                          c.ShortName | lowercase
+                        }}"
+                      ></span
+                      >&nbsp; {{ c.ShortName }}</mat-option
+                    >
+                  </mat-select>
+                </mat-form-field>
+              </div>
+      
+              <div class="col">
+                <psw-autocomplete
+                  [items]="issuers"
+                  displayProp="ShortName"
+                  appearance="outline"
+                  label="Issuers"
+                  (selected)="selectIssuer($event)"
+                ></psw-autocomplete>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col">
+                <button
+                  mat-flat-button
+                  class="float-end"
+                  color="primary"
+                  (click)="applySearchCriteria()"
+                >
+                  <mat-icon>search</mat-icon> Search
+                </button>
+              </div>
+            </div>
         </mat-expansion-panel>
+        
     </mat-accordion>
 
     <div class="mat-elevation-z8 table-area">

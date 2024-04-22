@@ -1,6 +1,6 @@
 import { IModel } from "src/app/core/models/model";
 import { Bond } from "../../bonds/models/bond.model";
-import { AssetClass, CategorieFiscale, CentralizingAgent, Currency, DepositaireCentral, Issuer, ModeReglement, QuantityType, QuotationNature, StockExchange, ValidationStatus } from "../../common/models/common-models.model";
+import { AssetClass, CategorieFiscale, CentralizingAgent, Currency, DepositaireCentral, Form, Issuer, ModeReglement, QuantityType, QuotationNature, RiskSecteur, StockExchange, ValidationStatus } from "../../common/models/common-models.model";
 
 export class Dividende implements IModel {
     RowVersion: number;
@@ -38,4 +38,9 @@ export class Dividende implements IModel {
     CategorieFiscaleID: number;
     ModeReglement: ModeReglement;
     ModeReglementID: number;
+    Description:string;
+    FormID: number;
+    Form:Form;
+    //RiskSectorID: number;
+    //RiskSector:RiskSecteur;
 }

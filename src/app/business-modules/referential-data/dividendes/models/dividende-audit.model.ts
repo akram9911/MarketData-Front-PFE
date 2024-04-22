@@ -26,4 +26,7 @@ export class DividendeAudit {
     FinExcercice: Date;
     CategorieFiscaleID: number;
     ModeReglementID: number;
+    Description:string;
+    FormID: number;
+    //RiskSectorID: number;
 }

@@ -14,6 +14,11 @@ import { NOTIFICATION_ADDED_ELEMENT } from 'src/app/core/ui/helpers/notification
 import { PageEvent } from '@angular/material/paginator';
 import { takeUntil } from 'rxjs/operators';
 import { Dividende } from '../models/dividende.model';
+import { DividendeSearchCriteria } from '../models/search/dividende-search-criteria.model';
+import { Currency, Issuer, StockExchange } from '../../common/models/common-models.model';
+import { CurrenciesService, StockExchangeService } from '../../basic/services/basic.service';
+import { IssuerService } from '../../entities/services/entity.service';
+import { SORTSTRING } from 'src/app/core/common';
 
 @Component({
   selector: 'app-dividendes',
@@ -21,6 +26,12 @@ import { Dividende } from '../models/dividende.model';
   styleUrls: ['./dividendes.component.scss']
 })
 export class DividendesComponent extends PswCRUDComponent {
+  searchCriteria: DividendeSearchCriteria;
+  // Lists
+  currencies: Currency[] = [];
+  issuers: Issuer[] = [];
+  stockExchanges: StockExchange[] = [];
+  
   constructor(
     private _dividendeService: DividendeService,
     private _dividendeAuditService: DividendeAuditService,
@@ -28,6 +39,9 @@ export class DividendesComponent extends PswCRUDComponent {
     private dialog: MatDialog,
     private snackBarNotification: MatSnackBar,
     private _sss: SidebarStateService,
+    private _currencyService: CurrenciesService,
+    private _issuerService: IssuerService,
+    private _stockEService: StockExchangeService,
     route: ActivatedRoute
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
@@ -42,10 +56,15 @@ export class DividendesComponent extends PswCRUDComponent {
       "ValidationStatus",
       "Operations",
     ];
+    this.searchCriteria = new DividendeSearchCriteria();
+    this.SEARCH_CONTRAINT = () => {
+      return this.searchCriteria.isTouched();
+    };
   }
   ngOnInit(): void {
     super.ngOnInit();
     this.getPagedList(null);
+    this.fillSearchLists();
   }
   getPagedList(event?: PageEvent) {
     this.isLoadingResults = true;
@@ -69,6 +88,57 @@ export class DividendesComponent extends PswCRUDComponent {
         }
       );
     return event;
+  }
+  fillSearchLists() {
+    this._currencyService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.currencies = res;
+      });
+    this._issuerService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.issuers = res.sort(SORTSTRING);
+
+      });
+    this._stockEService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.stockExchanges = res.sort(SORTSTRING);
+      });
+  }
+  applySearchCriteria(event?: PageEvent) {
+    super.applySearchCriteria(event);
+    this._dividendeService
+      .Search(this.searchCriteria, this.pageIndex(), this.pageSize)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.isEmptyResults = false;
+          this.listData.data = res.body;
+          this.isLoadingResults = false;
+          this.updateLength(res.headers, this._dividendeService);
+        },
+        (err) => {
+          this.isEmptyResults = true;
+          this.listData.data = [];
+          this.isLoadingResults = false;
+        }
+      );
+    return event;
+  }
+  selectIssuer(e) {
+    if (e != null)
+    {
+      this.searchCriteria.DividendeDTO.IssuerID = e.ID;
+    }
+    else
+    {
+      this.searchCriteria.DividendeDTO.IssuerID = null;
+    }
   }
   Export() {
   }
