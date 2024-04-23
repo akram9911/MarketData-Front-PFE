@@ -52,7 +52,7 @@ export class DividendesComponent extends PswCRUDComponent {
       "Issuer.ShortName",
       "DebutExcercice",
       "FinExcercice",
-      "Bond.Isin",
+      //"Bond.Isin",
       "ValidationStatus",
       "Operations",
     ];

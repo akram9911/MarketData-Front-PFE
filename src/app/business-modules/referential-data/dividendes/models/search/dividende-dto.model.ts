@@ -14,7 +14,7 @@ export class DividendeDto{
     IssueAmount: number;
     NombreTitreEmis: number;
     DepositaireCentralID: number;
-    BondID: number;
+    //BondID: number;
     DebutExcercice:Date;
     FinExcercice: Date;
     CategorieFiscaleID: number;

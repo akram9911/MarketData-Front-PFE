@@ -30,8 +30,8 @@ export class Dividende implements IModel {
     NombreTitreEmis: number;
     DepositaireCentral: DepositaireCentral;
     DepositaireCentralID: number;
-    Bond: Bond;
-    BondID: number;
+    //Bond: Bond;
+    //BondID: number;
     DebutExcercice:Date;
     FinExcercice: Date;
     CategorieFiscale: CategorieFiscale;

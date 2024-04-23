@@ -26,7 +26,7 @@ type FormType = {
   IssueAmount: FormControl<number | null>;
   NombreTitreEmis: FormControl<number | null>;
   DepositaireCentralID: FormControl<number | null>;
-  BondID: FormControl<number | null>;
+  //BondID: FormControl<number | null>;
   DebutExcercice: FormControl<Date | null>;
   FinExcercice: FormControl<Date | null>;
   CategorieFiscaleID: FormControl<number | null>;
@@ -98,7 +98,7 @@ export class AddComponent extends TerminateComponent implements OnInit{
       IssueAmount: new  FormControl<number|null>(null,Validators.required),
       NombreTitreEmis: new FormControl<number|null>(null,Validators.required),
       DepositaireCentralID: new  FormControl<number|null>(null,Validators.required),
-      BondID: new FormControl<number|null>(null,Validators.required),
+      //BondID: new FormControl<number|null>(null,Validators.required),
       DebutExcercice: new FormControl<Date|null>(null,Validators.required),
       FinExcercice: new  FormControl<Date|null>(null),
       CategorieFiscaleID: new  FormControl<number|null>(null,Validators.required),
