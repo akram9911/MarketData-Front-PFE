@@ -75,7 +75,11 @@ export class OpcvmService extends ApiService<Opcvm> {
       Routes.api_opcvm_prefix + "AutoComplete?isin=" + query
     );
   }
-
+  public AutoCompleteISINWithIds(query: string): Observable<any[]> {
+    return super.getAnyList<string>(
+      Routes.api_opcvm_prefix + "AutoCompleteWithIds?isin=" + query
+    );
+  }
   public Download(obj: any, filename: string) {
     return super.download(
       Routes.api_opcvm_prefix + CommonRoutes.api_download_suffix,
