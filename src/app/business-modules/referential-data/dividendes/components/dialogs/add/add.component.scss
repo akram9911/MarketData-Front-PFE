@@ -16,3 +16,8 @@
   ::ng-deep .mat-grid-tile-content{
     margin: 5px !important;
   }
+
+  .vertical-radio-group {
+    display: inline-flex;
+    flex-direction: column;
+  }

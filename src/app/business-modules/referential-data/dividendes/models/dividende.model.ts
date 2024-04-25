@@ -1,6 +1,8 @@
 import { IModel } from "src/app/core/models/model";
 import { Bond } from "../../bonds/models/bond.model";
 import { AssetClass, CategorieFiscale, CentralizingAgent, Currency, DepositaireCentral, Form, Issuer, ModeReglement, QuantityType, QuotationNature, RiskSecteur, StockExchange, ValidationStatus } from "../../common/models/common-models.model";
+import { Equity } from "../../actions/models/equity.model";
+import { Opcvm } from "../../opcvm/models/opcvm.model";
 
 export class Dividende implements IModel {
     RowVersion: number;
@@ -32,8 +34,8 @@ export class Dividende implements IModel {
     DepositaireCentralID: number;
     //Bond: Bond;
     //BondID: number;
-    DebutExcercice:Date;
-    FinExcercice: Date;
+    DebutExercice:Date;
+    FinExercice: Date;
     CategorieFiscale: CategorieFiscale;
     CategorieFiscaleID: number;
     ModeReglement: ModeReglement;
@@ -43,4 +45,8 @@ export class Dividende implements IModel {
     Form:Form;
     //RiskSectorID: number;
     //RiskSector:RiskSecteur;
+    Equity: Equity;
+    EquityID: number;
+    Opcvm: Opcvm;
+    OpcvmID: number;
 }

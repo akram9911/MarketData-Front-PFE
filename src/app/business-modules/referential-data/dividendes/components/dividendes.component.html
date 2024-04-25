@@ -161,20 +161,20 @@
           {{ element?.Issuer?.ShortName }}
         </mat-cell>
       </ng-container>
-      <ng-container matColumnDef="DebutExcercice">
+      <ng-container matColumnDef="DebutExercice">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
-            Debut Excercice
+            Debut Exercice
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
-          {{ element.DebutExcercice | date : "dd/MM/yyyy" }}
+          {{ element.DebutExercice | date : "dd/MM/yyyy" }}
         </mat-cell>
       </ng-container>
-      <ng-container matColumnDef="FinExcercice">
+      <ng-container matColumnDef="FinExercice">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
-            Fin Excercice
+            Fin Exercice
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
-          {{ element.FinExcercice | date : "dd/MM/yyyy" }}
+          {{ element.FinExercice | date : "dd/MM/yyyy" }}
         </mat-cell>
       </ng-container>
       <!-- <ng-container matColumnDef="Bond.Isin">
