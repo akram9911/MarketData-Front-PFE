@@ -19,7 +19,7 @@
                 <div formGroupName="general">
                     <ng-template matStepLabel>General</ng-template>
 
-                    <mat-grid-list cols="3" rowHeight="70px">
+                    <mat-grid-list cols="3" rowHeight="80px">
                         <mat-grid-tile>
                             <mat-form-field color="primary" appearance="outline">
                                 <mat-label>ISIN
@@ -45,7 +45,7 @@
                                 <mat-label>Forme du titre</mat-label>
                                 <mat-select formControlName="FormID">
                                   <mat-option *ngFor="let c of forms" [value]="c.ID">
-                                    {{ c.Description}}
+                                    {{ c.Name}}
                                   </mat-option>
                                 </mat-select>
                                 <mat-error
@@ -80,7 +80,7 @@
                                 <mat-label>Asset class</mat-label>
                                 <mat-select formControlName="AssetClassID">
                                     <mat-option *ngFor="let sc of assetClasses" [value]="sc.ID">
-                                        {{ sc.ShortName }}
+                                        {{ sc.Name }}
                                     </mat-option>
                                 </mat-select>
                                 <mat-error *ngIf="
@@ -98,7 +98,7 @@
                                 <mat-label>Currency</mat-label>
                                 <mat-select formControlName="CurrencyID">
                                     <mat-option *ngFor="let sc of currencies" [value]="sc.ID">
-                                        {{ sc.ShortName }}
+                                        {{ sc.Name }}
                                     </mat-option>
                                 </mat-select>
                                 <mat-error *ngIf="
@@ -122,38 +122,23 @@
                                         class="autocomplete-option">{{ e.Name}}</mat-option>
                                 </mat-autocomplete>
                                 <mat-icon matSuffix (click)="resetIssuers()">clear</mat-icon>
-                                <!--  <mat-error
+                                <mat-error
                                   *ngIf="
-                                    _generalGroup.controls['IssuerID'].hasError(
+                                  _ctrlsIssuer.controls['Name'].hasError(
                                       'ServerValidation'
                                     )
                                   "
                                 >
                                   <div *ngFor="let err of errors.IssuerID">- {{ err }}</div>
-                                </mat-error> -->
+                                </mat-error> 
                             </mat-form-field>
-                            <!--  <mat-form-field color="primary" appearance="outline">
-                                <mat-label>Issuer</mat-label>
-                                <mat-select formControlName="IssuerID">
-                                    <mat-option *ngFor="let ost of issuers" [value]="ost.ID">
-                                        {{ ost.ShortName }}
-                                    </mat-option>
-                                </mat-select>
-                                <mat-error *ngIf="
-                    _generalGroup.controls['IssuerID'].hasError(
-                      'ServerValidation'
-                    )
-                  ">
-                                    <div *ngFor="let err of errors.IssuerID">- {{ err }}</div>
-                                </mat-error>
-                            </mat-form-field> -->
                         </mat-grid-tile>
                         <mat-grid-tile>
                             <mat-form-field color="primary" appearance="outline">
                                 <mat-label>Stock exchange</mat-label>
                                 <mat-select formControlName="StockExchangeID">
                                     <mat-option *ngFor="let sc of stockExchanges" [value]="sc.ID">
-                                        {{ sc.Description }}
+                                        {{ sc.Name }}
                                     </mat-option>
                                 </mat-select>
                                 <mat-error *ngIf="
@@ -172,7 +157,7 @@
                                 <mat-label>Centralizing agent</mat-label>
                                 <mat-select formControlName="CentralizingAgentID">
                                     <mat-option *ngFor="let ost of centralizingAgents" [value]="ost.ID">
-                                        {{ ost.ShortName }}
+                                        {{ ost.Name }}
                                     </mat-option>
                                 </mat-select>
                                 <mat-error *ngIf="
@@ -192,7 +177,7 @@
                                 <mat-label>Quotation Nature</mat-label>
                                 <mat-select formControlName="QuotationNatureID">
                                     <mat-option *ngFor="let m of quotationNatures" [value]="m.ID">
-                                        {{ m.ShortName }}
+                                        {{ m.Name }}
                                     </mat-option>
                                 </mat-select>
                                 <mat-error *ngIf="
@@ -212,7 +197,7 @@
                                 <mat-label>Quantity type</mat-label>
                                 <mat-select formControlName="QuantityTypeID">
                                     <mat-option *ngFor="let m of quantityTypes" [value]="m.ID">
-                                        {{ m.ShortName }}
+                                        {{ m.Name }}
                                     </mat-option>
                                 </mat-select>
                                 <mat-error *ngIf="
@@ -259,7 +244,7 @@
                                 <mat-label>Depositaire Central</mat-label>
                                 <mat-select formControlName="DepositaireCentralID">
                                     <mat-option *ngFor="let d of depositairesCentral" [value]="d.ID">
-                                        {{ d.Description}}
+                                        {{ d.Name}}
                                     </mat-option>
                                 </mat-select>
                                 <mat-error *ngIf="
@@ -290,15 +275,15 @@
                                         class="autocomplete-option">{{ e.Name}}</mat-option>
                                 </mat-autocomplete>
                                 <mat-icon matSuffix (click)="resetTitreRelie()">clear</mat-icon>
-                                <!-- <mat-error *ngIf="
-                              _ctrlsTitreRelie.controls['Isin'].hasError(
+                                 <mat-error *ngIf="
+                              _ctrlsTitreRelie.controls['Name'].hasError(
                                   'ServerValidation'
                                 )
                               ">
                                         <div *ngFor="let err of errors.TitreID">
                                             - {{ err }}
                                         </div>
-                                    </mat-error> -->
+                                    </mat-error> 
                             </mat-form-field>
 
                         </mat-grid-tile>
@@ -344,7 +329,7 @@
                                 <mat-label>Categorie fiscale</mat-label>
                                 <mat-select formControlName="CategorieFiscaleID">
                                     <mat-option *ngFor="let d of categorieFiscales" [value]="d.ID">
-                                        {{ d.Description}}
+                                        {{ d.Name}}
                                     </mat-option>
                                 </mat-select>
                                 <mat-error *ngIf="
@@ -363,7 +348,7 @@
                                 <mat-label>Mode reglement</mat-label>
                                 <mat-select formControlName="ModeReglementID">
                                     <mat-option *ngFor="let d of modeReglements" [value]="d.ID">
-                                        {{ d.Description}}
+                                        {{ d.Name}}
                                     </mat-option>
                                 </mat-select>
                                 <mat-error *ngIf="
@@ -404,14 +389,12 @@
                         </mat-grid-tile>
                         <mat-grid-tile>
                             <mat-label>Validation status: </mat-label>
-
-                            <!--   {{
+                            {{
                             getLabelFromArray(
                             _generalGroup.controls["ValidationStatusID"].value,
                             validationStatuss
-                            )?.ShortName
-                            }} -->
-                            <mat-label> <b> New</b></mat-label>
+                            )?.Name
+                            }} 
 
                         </mat-grid-tile>
                     </mat-grid-list>
@@ -443,7 +426,7 @@
                             getLabelFromArray(
                             _generalGroup.controls["CurrencyID"].value,
                             currencies
-                            )?.ShortName
+                            )?.Name
                             }}
                         </li>
                     </ul>

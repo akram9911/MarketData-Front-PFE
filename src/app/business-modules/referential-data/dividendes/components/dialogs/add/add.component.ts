@@ -8,7 +8,7 @@ import { DividendeService } from '../../../services/dividende.service';
 import { CentralizingAgentService, IssuerService } from 'src/app/business-modules/referential-data/entities/services/entity.service';
 import { BasicTypeGetterService } from 'src/app/business-modules/referential-data/basic/services/basic-type-getter.service';
 import { BondService } from 'src/app/business-modules/referential-data/bonds/services/bond.service';
-import { TypeTitreEnum } from 'src/app/business-modules/referential-data/common/enums/common-eums.enum';
+import { TypeTitreEnum, VALIDATION_STATUS } from 'src/app/business-modules/referential-data/common/enums/common-eums.enum';
 import { KeyValCtrlsType, KeyValType } from 'src/app/business-modules/referential-data/common/enums/users-types';
 import { MatRadioChange } from '@angular/material/radio';
 import { Observable, concat, forkJoin } from 'rxjs';
@@ -16,6 +16,10 @@ import { concatMap, map, startWith, takeUntil } from 'rxjs/operators';
 import { SORTSTRING } from 'src/app/core/common/helpers/helpers';
 import { OpcvmService } from 'src/app/business-modules/referential-data/opcvm/services/opcvm.service';
 import { EquityService } from 'src/app/business-modules/referential-data/actions/services/equity.service';
+import { AssetClassesService } from 'src/app/business-modules/referential-data/basic/services/basic.service';
+import { BasicTypes } from 'src/app/business-modules/referential-data/basic/services/basic-factory';
+import { DividendeDto } from '../../../models/search/dividende-dto.model';
+import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 
 type TitreRelieType = {
   ID: number;
@@ -42,7 +46,7 @@ type FormGeneralType = {
   IsDematerialized: FormControl<boolean | null>;
   QuotationNatureID: FormControl<number | null>;
   QuantityTypeID: FormControl<number | null>;
-  ValidationStatusID: FormControl<number | null>;
+  ValidationStatusID: FormControl<VALIDATION_STATUS| null>;
   IssueAmount: FormControl<number | null>;
   NombreTitreEmis: FormControl<number | null>;
   DepositaireCentralID: FormControl<number | null>;
@@ -68,20 +72,18 @@ type FormGeneralType = {
 })
 export class AddComponent extends TerminateComponent implements OnInit {
   typesTitres: KeyValType[] = [{ ID: TypeTitreEnum.Action, Name: "Action" }, { ID: TypeTitreEnum.Opcvm, Name: "Opcvm" }];
-  assetClasses: BasicModel[] = [];
-  currencies: BasicModel[] = [];
+  assetClasses: KeyValType[] = [];
+  currencies: KeyValType[] = [];
   issuers: KeyValType[] = [];
-  stockExchanges: BasicModel[] = [];
-  centralizingAgents: BasicModel[] = [];
-  quotationNatures: BasicModel[] = [];
-  quantityTypes: BasicModel[] = [];
-  validationStatuss: BasicModel[] = [];
-  depositairesCentral: BasicModel[] = [];
-  categorieFiscales: BasicModel[] = [];
-  modeReglements: BasicModel[] = [];
-  forms: Form[] = [];
-  riskSectors: RiskSecteur[] = [];
-
+  stockExchanges: KeyValType[] = [];
+  centralizingAgents: KeyValType[] = [];
+  quotationNatures: KeyValType[] = [];
+  quantityTypes: KeyValType[] = [];
+  depositairesCentral: KeyValType[] = [];
+  categorieFiscales: KeyValType[] = [];
+  modeReglements: KeyValType[] = [];
+  forms: KeyValType[] = [];
+  validationStatuss: KeyValType[] = [];
   //searchIssuerControl = new FormControl("");
   filteredIssuers: Observable<KeyValType[]>;
   filteredTitres: KeyValType[];
@@ -135,7 +137,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       IsDematerialized: new FormControl<boolean | null>(null),
       QuotationNatureID: new FormControl<number | null>(null),
       QuantityTypeID: new FormControl<number | null>(null),
-      ValidationStatusID: new FormControl<number | null>(null),
+      ValidationStatusID: new FormControl<number | null>(VALIDATION_STATUS.NEW),
       IssueAmount: new FormControl<number | null>(null, Validators.required),
       NombreTitreEmis: new FormControl<number | null>(null, Validators.required),
       DepositaireCentralID: new FormControl<number | null>(null, Validators.required),
@@ -167,6 +169,83 @@ export class AddComponent extends TerminateComponent implements OnInit {
     this._ctrlsTitreRelie.controls.Name.valueChanges.subscribe((v) => {
       this._filterTitreRelie(v);
     });
+
+    this._centralagentService
+      .GetAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.centralizingAgents = res.map(e => { return { ID: e.ID, Name: e.Description } as KeyValType; });
+      });
+
+      this._basicTypeGetterService
+      .getAll(BasicTypes.AssetClasses)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.assetClasses = res.map(e => { return { ID: e.ID, Name: e.Description } as KeyValType; });
+      });
+  
+      this._basicTypeGetterService
+      .getAll(BasicTypes.Currencies)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.currencies = res.map(e => { return { ID: e.ID, Name: e.Description } as KeyValType; });
+      });
+    
+      this._basicTypeGetterService
+      .getAll(BasicTypes.StockExchange)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.stockExchanges = res.map(e => { return { ID: e.ID, Name: e.Description } as KeyValType; });
+      });
+    
+      this._basicTypeGetterService
+      .getAll(BasicTypes.QuotationNature)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.quotationNatures = res.map(e => { return { ID: e.ID, Name: e.Description } as KeyValType; });
+      });
+
+      this._basicTypeGetterService
+      .getAll(BasicTypes.QuantityType)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.quantityTypes = res.map(e => { return { ID: e.ID, Name: e.Description } as KeyValType; });
+      });
+
+      this._basicTypeGetterService
+      .getAll(BasicTypes.DepositaireCentral)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.depositairesCentral = res.map(e => { return { ID: e.ID, Name: e.Description } as KeyValType; });
+      });
+
+      this._basicTypeGetterService
+      .getAll(BasicTypes.CategorieFiscale)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.categorieFiscales = res.map(e => { return { ID: e.ID, Name: e.Description } as KeyValType; });
+      });
+
+      this._basicTypeGetterService
+      .getAll(BasicTypes.ModeReglement)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.modeReglements = res.map(e => { return { ID: e.ID, Name: e.Description } as KeyValType; });
+      });
+
+      this._basicTypeGetterService
+      .getAll(BasicTypes.Forms)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.forms = res.map(e => { return { ID: e.ID, Name: e.Description } as KeyValType; });
+      });
+      
+      this._basicTypeGetterService
+      .getAll(BasicTypes.ValidationStatus)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => {
+        this.validationStatuss = res.map(e => { return { ID: e.ID, Name: e.Description } as KeyValType; });
+      });
 
   }
 
@@ -229,11 +308,55 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
   onSelectTitreRelie(value: TitreRelieType) {
     this._ctrlsTitreRelie.patchValue({ ID: value.ID, Name: value.Name, Type:value.Type });
-    console.log(value);
   }
-
   protected submit() {
-
+    this._dividendeService
+    .Add(this.getDataFromForm())
+    .pipe(takeUntil(this._destroyed$))
+    .subscribe(
+      (res) => {
+        this.dialogRef.close({
+          status : DialogResponseStatus.Success
+        } as DialogResponse);
+      },
+      (err) => {
+        this.errors = err.message;
+        this.matchErrorsWithFormControls();
+      }
+    );
+  }
+  private getDataFromForm():DividendeDto{
+    let  data:DividendeDto=new DividendeDto();
+    let dataForm=this._addForm.getRawValue().general;
+    data.Isin=dataForm.Isin;
+    data.Quotation=dataForm.Quotation;
+    data.InitialFaceValue=dataForm.InitialFaceValue;
+    data.AssetClassID=dataForm.AssetClassID;
+    data.CurrencyID=dataForm.CurrencyID;
+    data.IssuerID=dataForm.Issuer.ID;
+    data.StockExchangeID=dataForm.StockExchangeID;
+    data.CentralizingAgentID=dataForm.CentralizingAgentID;
+    data.IsDematerialized=dataForm.IsDematerialized;
+    data.QuotationNatureID=dataForm.QuotationNatureID;
+    data.QuantityTypeID=dataForm.QuantityTypeID;
+    data.ValidationStatusID=dataForm.ValidationStatusID;
+    data.IssueAmount=dataForm.IssueAmount;
+    data.NombreTitreEmis=dataForm.NombreTitreEmis;
+    data.DepositaireCentralID=dataForm.DepositaireCentralID;
+    data.DebutExercice=dataForm.DebutExercice;
+    data.FinExercice=dataForm.FinExercice;
+    data.CategorieFiscaleID=dataForm.CategorieFiscaleID;
+    data.ModeReglementID=dataForm.ModeReglementID;
+    data.Description=dataForm.Description;
+    data.FormID=dataForm.FormID;
+    if(dataForm.TitreRelie.Type===TypeTitreEnum.Action){
+      data.EquityID=dataForm.TitreRelie.ID;
+      data.OpcvmID=null;
+    }else{
+      data.EquityID=null;
+      data.OpcvmID=dataForm.TitreRelie.ID;
+    }
+    return data;   
   }
   protected onNoClick() {
     this.dialogRef.close();
@@ -242,7 +365,41 @@ export class AddComponent extends TerminateComponent implements OnInit {
   protected flattenErrors(obj) {
     return Object.keys(obj).map((x) => obj[x]);
   }
-  protected getLabelFromArray(id: number, arr: BasicModel[]): BasicModel {
+  protected getLabelFromArray(id: number, arr: KeyValType[]): KeyValType {
     return arr.find((x) => x.ID == id);
+  }
+  matchErrorsWithFormControls() {
+    Object.keys(this.errors).map((key) => {
+      if (
+        [
+          'Isin','Description','Quotation','InitialFaceValue','AssetClassID','CurrencyID',
+          'StockExchangeID','CentralizingAgentID','IsDematerialized','QuotationNatureID','QuantityTypeID',
+          'ValidationStatusID','IssueAmount','NombreTitreEmis','DepositaireCentralID','DebutExercice',
+          'FinExercice','CategorieFiscaleID','ModeReglementID','FormID'
+        ].includes(key)
+      ) {
+        this._generalGroup.controls[key].setErrors({
+          ServerValidation: true,
+        });
+      } else if (
+        [
+          "IssuerID",
+        ].includes(key)
+      ) {
+        this._ctrlsIssuer.controls["Name"].setErrors({
+          ServerValidation: true,
+        });
+      }
+      else if (
+        [
+          "TitreID",
+        ].includes(key)
+      ) {
+        this._ctrlsTitreRelie.controls["Name"].setErrors({
+          ServerValidation: true,
+        });
+      }
+    });
+    this._cdr.detectChanges();
   }
 }
