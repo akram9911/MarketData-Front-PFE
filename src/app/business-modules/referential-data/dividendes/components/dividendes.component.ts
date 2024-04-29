@@ -23,6 +23,7 @@ import { EditComponent } from './dialogs/edit/edit.component';
 import { DetailsComponent } from './dialogs/details/details.component';
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { ExportDialogComponent } from 'src/app/core/ui/components/export-dialog/export-dialog.component';
 
 @Component({
   selector: 'app-dividendes',
@@ -145,6 +146,37 @@ export class DividendesComponent extends PswCRUDComponent {
     }
   }
   Export() {
+    const dialogRef = this.dialog.open(ExportDialogComponent, {
+      data: {
+        Title: "Export Dividendes",
+        project: "referential",
+        FieldGroups: [
+          {
+            Label: "Dividende",
+            GroupName: "FieldsNameList",
+            SubGroups: [{ Label: "Dividende" }],
+          },
+        ],
+      },
+      width: "60%",
+      autoFocus: false,
+      maxHeight: "90vh",
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result != null) {
+        this.downloadLoading = true;
+        const model = Object.assign({}, this.searchCriteria, ...result);
+        this._dividendeService.Download(model, "Dividende.xlsx").subscribe(
+          (response) => {
+            this.downloadLoading = false;
+          },
+          (err) => {
+            this.snackBarNotification.open(err.Message);
+          }
+        );
+      }
+    });
   }
   Add() {
     super.Dialog(
