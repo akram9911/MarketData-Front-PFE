@@ -108,7 +108,6 @@ import { CategorieFiscaleService, ModeReglementService, StatutLegalService } fro
 import { DividendesComponent } from './dividendes/components/dividendes.component';
 import { AddComponent as DividendeAddComponent} from './dividendes/components/dialogs/add/add.component';
 import { EditComponent as DividendeEditComponent} from './dividendes/components/dialogs/edit/edit.component';
-import { DeleteComponent as DividendeDeleteComponent} from './dividendes/components/dialogs/delete/delete.component';
 import { DetailsComponent as DividendeDetailsComponent} from './dividendes/components/dialogs/details/details.component';
 @NgModule({
   declarations: [
@@ -174,7 +173,7 @@ import { DetailsComponent as DividendeDetailsComponent} from './dividendes/compo
     IndicesComponent,
     IndiceAddComponent,IndiceDetailsComponent, IndiceDeleteComponent, IndiceEditComponent,
     TenorComponent, TenorAddComponent, TenorEditComponent, TenorDeleteComponent, TenorDetailsComponent, 
-    DividendesComponent, DividendeAddComponent, DividendeEditComponent, DividendeDeleteComponent, DividendeDetailsComponent,
+    DividendesComponent, DividendeAddComponent, DividendeEditComponent, DividendeDetailsComponent,
   ],
   imports: [BrowserModule, ReferentialDataRoutingModule,CoreModule, FormsModule.withConfig({callSetDisabledState:'whenDisabledForLegacyCode'})],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

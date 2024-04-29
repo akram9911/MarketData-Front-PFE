@@ -1,1 +1,135 @@
-<p>details works!</p>
+<div mat-dialog-title class="dialog-title">
+    <h1>Dividende details</h1>
+    <button
+      mat-icon-button
+      aria-label="close dialog"
+      mat-dialog-close
+      (click)="onNoClick()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+<div class="container-fluid" mat-dialog-content>
+    <mat-tab-group>
+        <mat-tab label="General">
+            <table class="table table-hover">
+                <tr>
+                    <td><b>ISIN
+                        </b></td>
+                    <td>
+                        {{ detaille?.Isin}}</td>
+                </tr>
+                <tr>
+                    <td><b>Description
+                        </b></td>
+                    <td>
+                        {{ detaille?.Description}}</td>
+                </tr>
+                <tr>
+                    <td><b>Forme du titre</b></td>
+                    <td>
+                        {{ detaille?.Form?.Description}}</td>
+                </tr>
+                <tr>
+                    <td><b>Initial face value</b></td>
+                    <td>
+                        {{ detaille?.InitialFaceValue | number : ".8" : "fr-FR"}}</td>
+                </tr>
+                <tr>
+                    <td><b>Asset class</b></td>
+                    <td>
+                        {{ detaille?.AssetClass?.Description}}</td>
+                </tr>
+                <tr>
+                    <td><b>Currency</b></td>
+                    <td>
+                        {{ detaille?.Currency?.Description}}</td>
+                </tr>
+                <tr>
+                    <td><b>Issuer</b></td>
+                    <td>
+                        {{ detaille?.Issuer?.Description}}</td>
+                </tr>
+                <tr>
+                    <td><b>Stock exchange</b></td>
+                    <td>
+                        {{ detaille?.StockExchange?.Description}}</td>
+                </tr>
+                <tr>
+                    <td><b>Centralizing agent</b></td>
+                    <td>
+                        {{ detaille?.CentralizingAgent?.Description}}</td>
+                </tr>
+                <tr>
+                    <td><b>Quotation Nature</b></td>
+                    <td>
+                        {{ detaille?.QuotationNature?.Description}}</td>
+                </tr>
+                <tr>
+                    <td><b>Quantity type</b></td>
+                    <td>
+                        {{ detaille?.QuantityType}}</td>
+                <tr>
+                    <td><b>IssueAmount </b></td>
+                    <td>
+                       {{ detaille?.IssueAmount | number : ".8" : "fr-FR"}}</td>
+                </tr>
+                <tr>
+                    <td><b>NombreTitreEmis </b></td>
+                    <td>
+                        {{ detaille?.NombreTitreEmis}}</td>
+                </tr>
+                <tr>
+                    <td><b>Depositaire Central</b></td>
+                    <td>
+                        {{ detaille?.DepositaireCentral?.Description}}</td>
+                </tr>
+                <tr>
+                    <td><b>Titre Relié</b></td>
+                    <td *ngIf="detaille.EquityID!=null">{{detaille.Equity?.Isin}}</td>
+                    <td *ngIf="detaille.OpcvmID!=null">{{detaille.Opcvm?.Isin}}</td>
+                </tr>
+                <tr>
+                    <td><b>Debut Exercice</b></td>
+                    <td>
+                        {{ detaille?.DebutExercice | date : "dd/MM/yyyy"}}</td>
+                </tr>
+                <tr>
+                    <td><b>Fin Exercice</b></td>
+                    <td>
+                        {{ detaille?.FinExercice | date : "dd/MM/yyyy"}}</td>
+                </tr>
+                <tr>
+                    <td><b>Categorie fiscale</b></td>
+                    <td>
+                        {{ detaille?.CategorieFiscale?.Description}}</td>
+                </tr>
+                <tr>
+                    <td><b>Mode reglement</b></td>
+                    <td>
+                        {{ detaille?.ModeReglement?.Description}}</td>
+                </tr>
+                <tr>
+                    <td><b>Is dematerialized</b></td>
+                    <td>
+                        <mat-icon *ngIf="detaille.IsDematerialized">done</mat-icon>
+                        <mat-icon *ngIf="!detaille.IsDematerialized">clear</mat-icon>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Quotation</b></td>
+                    <td>
+                        <mat-icon *ngIf="detaille.Quotation">done</mat-icon>
+                        <mat-icon *ngIf="!detaille.Quotation">clear</mat-icon>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>ValidationStatus</b></td>
+                    <td>
+                        <basic-model-chip [element]="detaille?.ValidationStatus"></basic-model-chip>
+                    </td>
+                </tr>
+            </table>
+        </mat-tab>
+    </mat-tab-group>
+</div>

@@ -10,7 +10,7 @@ import { ActivatedRoute } from '@angular/router';
 import { PswCRUDComponent } from 'src/app/core/ui/components/psw-crud/psw-crud.component';
 import { AddComponent } from './dialogs/add/add.component';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { NOTIFICATION_ADDED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
 import { PageEvent } from '@angular/material/paginator';
 import { takeUntil } from 'rxjs/operators';
 import { Dividende } from '../models/dividende.model';
@@ -19,6 +19,10 @@ import { Currency, Issuer, StockExchange } from '../../common/models/common-mode
 import { CurrenciesService, StockExchangeService } from '../../basic/services/basic.service';
 import { IssuerService } from '../../entities/services/entity.service';
 import { SORTSTRING } from 'src/app/core/common';
+import { EditComponent } from './dialogs/edit/edit.component';
+import { DetailsComponent } from './dialogs/details/details.component';
+import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
+import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 
 @Component({
   selector: 'app-dividendes',
@@ -160,18 +164,77 @@ export class DividendesComponent extends PswCRUDComponent {
     );
   }
   Details(element: Dividende){
-
+    super.Dialog(
+      {
+        element,
+      },
+      DetailsComponent,
+      (result) => {},
+      "80%",
+      "80%"
+    );
   }
   Validate(element: Dividende){
 
   }
   Audit(element: Dividende){
-
+    super.Dialog(
+      {
+        project: "referential",
+        entity: "DividendeAudit",
+        service: this._dividendeAuditService,
+        id: element.ID,
+        title: "Dividende",
+      },
+      AuditComponent,
+      (result) => {
+        if (result  ) {
+          switch (result.status){
+            case DialogResponseStatus.Success:
+            this.ShowNotification(NOTIFICATION_RESTORED_ELEMENT);
+            this.getPagedList(null);
+          }
+        }
+      },
+      "80%"
+    );
   }
   Edit(element: Dividende){
-
+    super.Dialog(
+      {
+        element,
+      },
+      EditComponent,
+      (result) => {
+        if (result  ) {
+          switch (result.status){
+            case DialogResponseStatus.Success:
+            this.ShowNotification(NOTIFICATION_EDITED_ELEMENT);
+            this.getPagedList(null);
+          }
+        }
+      },
+      "80%",
+      "80%"
+    );
   }
   Delete(element: Dividende){
-
+    super.Dialog(
+      {
+        id: element.ID,
+        service: this._dividendeService,
+      },
+      DeleteComponent,
+      (result) => {
+        if (result  ) {
+          switch (result.status){
+            case DialogResponseStatus.Success:
+            this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+            this.getPagedList(null);
+          }
+        }
+      },
+      "40%"
+    );
   }
 }
