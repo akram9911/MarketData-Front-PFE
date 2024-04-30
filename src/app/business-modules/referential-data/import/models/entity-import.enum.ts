@@ -6,6 +6,7 @@ export enum ImportEntity {
   BondCashFlow,
   BondOption,
   BondConvertibility,
+  Dividende,
   All,
 }
 
@@ -13,6 +14,7 @@ export const ImportEntityMap = new Map<number, string>([
   [ImportEntity.Bond, "Bond"],
   [ImportEntity.Equity, "Equity"],
   [ImportEntity.Opcvm, "Opcvm"],
+  [ImportEntity.Dividende, "Dividende"],
   [ImportEntity.CorporateAction, "CorporateAction"],
   [ImportEntity.BondCashFlow, "BondCashFlow"],
   [ImportEntity.BondOption, "BondOption"],

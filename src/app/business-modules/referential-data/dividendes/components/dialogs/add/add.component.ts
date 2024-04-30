@@ -263,6 +263,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       let listOpcvms: Observable<TitreRelieType[]> = this._opcvmService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v,TypeTitreEnum.Opcvm)));
       forkJoin([listEquities, listOpcvms]).pipe(takeUntil(this._destroyed$)).subscribe(
         (resTab) => {
+          this.filteredTitres = [];
           let list1 = resTab[0];
           let list2 = resTab[1];
           if (list1.length === 0 && list2.length === 0) {
