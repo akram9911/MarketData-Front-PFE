@@ -79,3 +79,8 @@ export enum VALIDATION_STATUS
     PENDING=5//en instance de modification après validation
 }
 
+export enum TypeTitreEnum {
+  Action=1,
+  Opcvm=2
+}
+

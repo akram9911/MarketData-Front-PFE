@@ -1,0 +1,28 @@
+.dialog-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  
+    mat-icon{
+      font-size: 2rem;
+    }
+  }
+  mat-grid-tile {
+    overflow: visible !important; 
+  }
+
+  ::ng-deep .mat-grid-tile-content{
+    margin: 5px !important;
+  }
+
+  .vertical-radio-group {
+    display: inline-flex;
+    flex-direction: column;
+  }
+ /* .mat-mdc-form-field-error{
+      display: flex, !important;
+  }*/
+
+  mat-error{
+    display: flex !important;
+  }

@@ -24,6 +24,7 @@ import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
 import { OpcvmComponent } from "./opcvm/components/opcvm.component";
 import { IndicesComponent } from "./indices/components/indices.component";
 import { TenorComponent } from "./Tenors/components/tenor.component";
+import { DividendesComponent } from "./dividendes/components/dividendes.component";
 
 
 const routes: Routes = [
@@ -54,6 +55,10 @@ const routes: Routes = [
           {
             path: "actions",
             component: ActionsComponent,
+          },
+          {
+            path: "dividendes",
+            component: DividendesComponent,
           },
          { 
             path: "indices",

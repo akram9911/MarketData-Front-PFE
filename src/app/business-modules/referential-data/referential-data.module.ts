@@ -105,7 +105,10 @@ import { DetailsComponent as TenorDetailsComponent } from "./Tenors/components/d
 import {MAT_MOMENT_DATE_FORMATS, MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/core';
 import { CategorieFiscaleService, ModeReglementService, StatutLegalService } from "./basic/services/basic.service";
-
+import { DividendesComponent } from './dividendes/components/dividendes.component';
+import { AddComponent as DividendeAddComponent} from './dividendes/components/dialogs/add/add.component';
+import { EditComponent as DividendeEditComponent} from './dividendes/components/dialogs/edit/edit.component';
+import { DetailsComponent as DividendeDetailsComponent} from './dividendes/components/dialogs/details/details.component';
 @NgModule({
   declarations: [
     HomeComponent,
@@ -169,7 +172,8 @@ import { CategorieFiscaleService, ModeReglementService, StatutLegalService } fro
     OpcvmAddComponent,OpcvmEditComponent, OpcvmDetailsComponent,OpcvmdDeleteComponent,
     IndicesComponent,
     IndiceAddComponent,IndiceDetailsComponent, IndiceDeleteComponent, IndiceEditComponent,
-    TenorComponent, TenorAddComponent, TenorEditComponent, TenorDeleteComponent, TenorDetailsComponent
+    TenorComponent, TenorAddComponent, TenorEditComponent, TenorDeleteComponent, TenorDetailsComponent, 
+    DividendesComponent, DividendeAddComponent, DividendeEditComponent, DividendeDetailsComponent,
   ],
   imports: [BrowserModule, ReferentialDataRoutingModule,CoreModule, FormsModule.withConfig({callSetDisabledState:'whenDisabledForLegacyCode'})],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
