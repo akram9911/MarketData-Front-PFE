@@ -1,5 +1,5 @@
 <div mat-dialog-title class="dialog-title">
-    <h1>Dividende details</h1>
+    <h1>Dividende/Droit details</h1>
     <button
       mat-icon-button
       aria-label="close dialog"
@@ -26,6 +26,22 @@
                         {{ detaille?.Description}}</td>
                 </tr>
                 <tr>
+                    <td><b>Asset class</b></td>
+                    <td>
+                        {{ detaille?.AssetClass?.Description}}</td>
+                </tr>
+                <tr>
+                    <td><b>Asset Sub class</b></td>
+                    <td>
+                        {{ detaille?.AssetSubClass?.Description}}</td>
+                </tr>
+                <tr>
+                    <td><b>Titre Relié</b></td>
+                    <td *ngIf="detaille.EquityID!=null">{{detaille.Equity?.Isin}}</td>
+                    <td *ngIf="detaille.OpcvmID!=null">{{detaille.Opcvm?.Isin}}</td>
+                    <td *ngIf="detaille.BondID!=null">{{detaille.Bond?.Isin}}</td>
+                </tr>
+                <tr>
                     <td><b>Forme du titre</b></td>
                     <td>
                         {{ detaille?.Form?.Description}}</td>
@@ -35,11 +51,7 @@
                     <td>
                         {{ detaille?.InitialFaceValue | number : ".8" : "fr-FR"}}</td>
                 </tr>
-                <tr>
-                    <td><b>Asset class</b></td>
-                    <td>
-                        {{ detaille?.AssetClass?.Description}}</td>
-                </tr>
+                
                 <tr>
                     <td><b>Currency</b></td>
                     <td>
@@ -84,11 +96,7 @@
                     <td>
                         {{ detaille?.DepositaireCentral?.Description}}</td>
                 </tr>
-                <tr>
-                    <td><b>Titre Relié</b></td>
-                    <td *ngIf="detaille.EquityID!=null">{{detaille.Equity?.Isin}}</td>
-                    <td *ngIf="detaille.OpcvmID!=null">{{detaille.Opcvm?.Isin}}</td>
-                </tr>
+               
                 <tr>
                     <td><b>Debut Exercice</b></td>
                     <td>

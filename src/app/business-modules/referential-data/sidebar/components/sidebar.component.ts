@@ -77,7 +77,7 @@ export class SidebarComponent implements OnInit {
       areas: null,
     },
     {
-      name: "Dividendes",
+      name: "Droits & Dividendes",
       route: "referential/dividendes",
       icon: "attach_money",
       children: [],

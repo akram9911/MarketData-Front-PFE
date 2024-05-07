@@ -21,14 +21,14 @@ export class DividendeAudit {
     IssueAmount: number;
     NombreTitreEmis: number;
     DepositaireCentralID: number;
-    //BondID: number;
+    BondID: number;
     DebutExercice:Date;
     FinExercice: Date;
     CategorieFiscaleID: number;
     ModeReglementID: number;
     Description:string;
     FormID: number;
-    //RiskSectorID: number;
+    AssetSubClassID:number;
     EquityID: number;
     OpcvmID: number;
 }

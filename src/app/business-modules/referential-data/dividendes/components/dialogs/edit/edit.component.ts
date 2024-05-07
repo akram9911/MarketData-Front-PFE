@@ -5,7 +5,7 @@ import { TerminateComponent } from 'src/app/core/ui/components/terminate/termina
 import { DividendeService } from '../../../services/dividende.service';
 import { CentralizingAgentService, IssuerService } from 'src/app/business-modules/referential-data/entities/services/entity.service';
 import { BasicTypeGetterService } from 'src/app/business-modules/referential-data/basic/services/basic-type-getter.service';
-import { TypeTitreEnum, VALIDATION_STATUS } from 'src/app/business-modules/referential-data/common/enums/common-eums.enum';
+import { AssetClassDividendeEnum, TypeTitreEnum, VALIDATION_STATUS } from 'src/app/business-modules/referential-data/common/enums/common-eums.enum';
 import { KeyValCtrlsType, KeyValType } from 'src/app/business-modules/referential-data/common/enums/users-types';
 import { Observable, forkJoin } from 'rxjs';
 import { map, startWith, takeUntil } from 'rxjs/operators';
@@ -16,6 +16,9 @@ import { BasicTypes } from 'src/app/business-modules/referential-data/basic/serv
 import { DividendeDto } from '../../../models/search/dividende-dto.model';
 import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { Dividende } from '../../../models/dividende.model';
+import { BondSubClassService } from 'src/app/business-modules/referential-data/basic/services/basic.service';
+import { BondSubClass } from 'src/app/business-modules/referential-data/common/models/common-models.model';
+import { BondService } from 'src/app/business-modules/referential-data/bonds/services/bond.service';
 
 type TitreRelieType = {
   ID: number;
@@ -34,9 +37,9 @@ type FormGeneralType = {
   Description: FormControl<string | null>;
   Quotation: FormControl<boolean | null>;
   InitialFaceValue: FormControl<number | null>;
-  AssetClassID: FormControl<number | null>;
+  AssetClass: FormGroup<KeyValCtrlsType>;
+  AssetSubClassID: FormControl<number | null>;
   CurrencyID: FormControl<number | null>;
-  //IssuerID: FormControl<number | null>;
   StockExchangeID: FormControl<number | null>;
   CentralizingAgentID: FormControl<number | null>;
   IsDematerialized: FormControl<boolean | null>;
@@ -46,15 +49,12 @@ type FormGeneralType = {
   IssueAmount: FormControl<number | null>;
   NombreTitreEmis: FormControl<number | null>;
   DepositaireCentralID: FormControl<number | null>;
-  //BondID: FormControl<number | null>;
   DebutExercice: FormControl<Date | null>;
   FinExercice: FormControl<Date | null>;
   CategorieFiscaleID: FormControl<number | null>;
   ModeReglementID: FormControl<number | null>;
   FormID: FormControl<number | null>;
-  //RiskSectorID: FormControl<number | null>;
   TitreRelie: FormGroup<TitreRelieCtrlsType>;
-  //TypeTitreRelie: FormControl<number | null>;
   Issuer: FormGroup<KeyValCtrlsType>;
 
 };
@@ -67,6 +67,8 @@ type FormGeneralType = {
 export class EditComponent extends TerminateComponent implements OnInit {
   typesTitres: KeyValType[] = [{ ID: TypeTitreEnum.Action, Name: "Action" }, { ID: TypeTitreEnum.Opcvm, Name: "Opcvm" }];
   assetClasses: KeyValType[] = [];
+  allAssetSubClasses: BondSubClass[] = [];
+  assetSubClasses: KeyValType[] = [];
   currencies: KeyValType[] = [];
   issuers: KeyValType[] = [];
   stockExchanges: KeyValType[] = [];
@@ -78,18 +80,19 @@ export class EditComponent extends TerminateComponent implements OnInit {
   modeReglements: KeyValType[] = [];
   forms: KeyValType[] = [];
   validationStatuss: KeyValType[] = [];
-  //searchIssuerControl = new FormControl("");
   filteredIssuers: Observable<KeyValType[]>;
   filteredTitres: KeyValType[];
 
   _ctrlsIssuer: FormGroup<KeyValCtrlsType>;
+  _ctrlAssetClass:FormGroup<KeyValCtrlsType>;
   _ctrlsTitreRelie: FormGroup<TitreRelieCtrlsType>;
   _generalGroup: FormGroup<FormGeneralType>;
   _editForm: FormGroup<{
     general: FormGroup<FormGeneralType>;
   }>;
   errors: any
-
+  listAssetClass: string[] = [AssetClassDividendeEnum.DIVIDENDE, AssetClassDividendeEnum.COUPON, AssetClassDividendeEnum.DROIT];
+  mapAssetClass:Map<number,string>=new Map<number,string>();
   constructor(
     public dialogRef: MatDialogRef<EditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -97,6 +100,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _issuerService: IssuerService,
     private _centralagentService: CentralizingAgentService,
     private _basicTypeGetterService: BasicTypeGetterService,
+    private _assetSubClassService: BondSubClassService,
+    private _bondService: BondService,
     private _equityService: EquityService,
     private _opcvmService: OpcvmService,
     private _fb: FormBuilder,
@@ -119,12 +124,17 @@ export class EditComponent extends TerminateComponent implements OnInit {
       ID: new FormControl<number | null>(null),
       Name: new FormControl<string | null>(null, Validators.required)
     });
+    this._ctrlAssetClass = this._fb.group({
+      ID: new FormControl<number | null>(null, Validators.required),
+      Name: new FormControl<string | null>(null)
+    });
     this._generalGroup = this._fb.group({
       Isin: new FormControl<string | null>(null, Validators.required),
       Description: new FormControl<string | null>(null, Validators.required),
       Quotation: new FormControl<boolean | null>(null),
       InitialFaceValue: new FormControl<number | null>(null, Validators.required),
-      AssetClassID: new FormControl<number | null>(null, Validators.required),
+      AssetClass: this._ctrlAssetClass,
+      AssetSubClassID: new FormControl<number | null>(null, Validators.required),
       CurrencyID: new FormControl<number | null>(null, Validators.required),
       //IssuerID: new FormControl<number|null>(null,Validators.required),
       StockExchangeID: new FormControl<number | null>(null),
@@ -176,7 +186,19 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .getAll(BasicTypes.AssetClasses)
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
-        this.assetClasses = res.map(e => { return { ID: e.ID, Name: e.Description } as KeyValType; });
+        let filterAssetClass=res.filter(e => this.listAssetClass.includes(e.ShortName));
+        filterAssetClass.forEach(e=>this.mapAssetClass.set(e.ID,e.ShortName));
+        this.assetClasses =filterAssetClass.map(e => { return { ID: e.ID, Name: e.Description } as KeyValType; });
+        this._assetSubClassService
+          .getAll()
+          .pipe(takeUntil(this._destroyed$))
+          .subscribe((res) => {
+            this.allAssetSubClasses = (res as BondSubClass[]).filter(e => this.listAssetClass.includes(e.Category));
+            this._ctrlAssetClass.controls.ID.valueChanges.subscribe((v) => {
+              this._ctrlsTitreRelie.patchValue({ ID: null,Name:null });
+              this._filterAssetClass(v);
+            });
+          });
       });
 
     this._basicTypeGetterService
@@ -254,6 +276,11 @@ export class EditComponent extends TerminateComponent implements OnInit {
             ID: dividende.Issuer?.ID,
             Name: dividende.Issuer?.Description
           });
+          this._ctrlAssetClass.patchValue({
+            ID: dividende.AssetClass?.ID,
+            Name: dividende.AssetClass?.Description
+          });
+          this._filterAssetClass(dividende.AssetClass?.ID);
           let typeTitre: number;
           let idTitre: number;
           let titre: string;
@@ -265,6 +292,10 @@ export class EditComponent extends TerminateComponent implements OnInit {
             typeTitre = TypeTitreEnum.Opcvm;
             idTitre = dividende.OpcvmID;
             titre = dividende.Opcvm?.Isin;
+          } else if (dividende.BondID != null) {
+            typeTitre = TypeTitreEnum.Bond;
+            idTitre = dividende.BondID;
+            titre = dividende.Bond?.Isin;
           }
           this._ctrlsTitreRelie.patchValue({
             ID: idTitre,
@@ -275,7 +306,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
             Isin: dividende.Isin,
             Quotation: dividende.Quotation,
             InitialFaceValue: dividende.InitialFaceValue,
-            AssetClassID: dividende.AssetClassID,
+            AssetSubClassID: dividende.AssetSubClassID,
             CurrencyID: dividende.CurrencyID,
             StockExchangeID: dividende.StockExchangeID,
             CentralizingAgentID: dividende.CentralizingAgentID,
@@ -296,6 +327,14 @@ export class EditComponent extends TerminateComponent implements OnInit {
         }
       );
   }
+  private _filterAssetClass(v: number) {
+    if (v) {
+      let filterAssetSubClasses = this.allAssetSubClasses.filter(e => e.Category == this.mapAssetClass.get(v));
+      this.assetSubClasses = filterAssetSubClasses.map(e => { return { ID: e.ID, Name: e.Description } as KeyValType; });
+    } else {
+      this.assetSubClasses = [];
+    }
+  }
   private _filterIssuers(value: string | KeyValType): KeyValType[] {
     if (typeof value == "string") {
       const filterValue = value.toLowerCase();
@@ -310,10 +349,24 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
   private _filterTitreRelie(value: any) {
     this.filteredTitres = [];
+    let idAssetClass=this._ctrlAssetClass.getRawValue().ID;
+    if(!idAssetClass){
+      return;
+    }
+    let type:AssetClassDividendeEnum= this.mapAssetClass.get(idAssetClass) as AssetClassDividendeEnum;
     if (typeof value == "string") {
       let listEquities: Observable<TitreRelieType[]> = this._equityService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Action)));
-      let listOpcvms: Observable<TitreRelieType[]> = this._opcvmService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Opcvm)));
-      forkJoin([listEquities, listOpcvms]).pipe(takeUntil(this._destroyed$)).subscribe(
+      let listDataTitre: Observable<TitreRelieType[]>=new Observable<TitreRelieType[]>();
+      switch(type){
+        case AssetClassDividendeEnum.DROIT:
+          listDataTitre= this._bondService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Bond)));
+          break;
+        case AssetClassDividendeEnum.DIVIDENDE:
+        case AssetClassDividendeEnum.COUPON:
+          listDataTitre= this._opcvmService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Opcvm)));
+          break;
+      }
+      forkJoin([listEquities, listDataTitre]).pipe(takeUntil(this._destroyed$)).subscribe(
         (resTab) => {
           this.filteredTitres = [];
           let list1 = resTab[0];
@@ -326,13 +379,6 @@ export class EditComponent extends TerminateComponent implements OnInit {
           }
         }
       );
-      /*  this._bondService.AutoCompleteISINWithIds(value).subscribe((res: any) => {
-         let list: KeyValType[] = res.map(e => { return { ID: e.ID, Name: e.Isin } as KeyValType; });
-         if (list.length === 0) {
-           this._ctrlsTitreRelie.patchValue({ ID: null });
-         }
-         this.filteredTitres = list;
-       }); */
     }
 
   }
@@ -379,7 +425,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
     data.Isin = dataForm.Isin;
     data.Quotation = dataForm.Quotation;
     data.InitialFaceValue = dataForm.InitialFaceValue;
-    data.AssetClassID = dataForm.AssetClassID;
+    data.AssetClassID = dataForm.AssetClass.ID;
+    data.AssetSubClassID=dataForm.AssetSubClassID;
     data.CurrencyID = dataForm.CurrencyID;
     data.IssuerID = dataForm.Issuer.ID;
     data.StockExchangeID = dataForm.StockExchangeID;
@@ -397,12 +444,22 @@ export class EditComponent extends TerminateComponent implements OnInit {
     data.ModeReglementID = dataForm.ModeReglementID;
     data.Description = dataForm.Description;
     data.FormID = dataForm.FormID;
-    if (dataForm.TitreRelie.Type === TypeTitreEnum.Action) {
-      data.EquityID = dataForm.TitreRelie.ID;
-      data.OpcvmID = null;
-    } else {
-      data.EquityID = null;
-      data.OpcvmID = dataForm.TitreRelie.ID;
+    switch(dataForm.TitreRelie.Type ){
+      case TypeTitreEnum.Action:
+        data.EquityID = dataForm.TitreRelie.ID;
+        data.OpcvmID = null;
+        data.BondID=null;
+        break;
+      case TypeTitreEnum.Opcvm:
+        data.EquityID = null;
+        data.OpcvmID = dataForm.TitreRelie.ID;
+        data.BondID=null;
+        break;
+      case TypeTitreEnum.Bond:
+        data.EquityID = null;
+        data.OpcvmID =null ;
+        data.BondID=dataForm.TitreRelie.ID;
+        break;
     }
     return data;
   }
@@ -420,10 +477,10 @@ export class EditComponent extends TerminateComponent implements OnInit {
     Object.keys(this.errors).map((key) => {
       if (
         [
-          'Isin', 'Description', 'Quotation', 'InitialFaceValue', 'AssetClassID', 'CurrencyID',
-          'StockExchangeID', 'CentralizingAgentID', 'IsDematerialized', 'QuotationNatureID', 'QuantityTypeID',
-          'ValidationStatusID', 'IssueAmount', 'NombreTitreEmis', 'DepositaireCentralID', 'DebutExercice',
-          'FinExercice', 'CategorieFiscaleID', 'ModeReglementID', 'FormID'
+          'Isin','Description','Quotation','InitialFaceValue','AssetClassID','CurrencyID',
+          'StockExchangeID','CentralizingAgentID','IsDematerialized','QuotationNatureID','QuantityTypeID',
+          'ValidationStatusID','IssueAmount','NombreTitreEmis','DepositaireCentralID','DebutExercice',
+          'FinExercice','CategorieFiscaleID','ModeReglementID','FormID'
         ].includes(key)
       ) {
         this._generalGroup.controls[key].setErrors({
@@ -444,6 +501,14 @@ export class EditComponent extends TerminateComponent implements OnInit {
         ].includes(key)
       ) {
         this._ctrlsTitreRelie.controls["Name"].setErrors({
+          ServerValidation: true,
+        });
+      } else if (
+        [
+          "AssetClassID",
+        ].includes(key)
+      ) {
+        this._ctrlAssetClass.controls["ID"].setErrors({
           ServerValidation: true,
         });
       }

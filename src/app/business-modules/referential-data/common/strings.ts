@@ -14,5 +14,5 @@ export const RequiredFieldsConfigurationsTitle =
   "Required Fields (CorpActions)";
 export const OpcvmTitle = "OPCVM";
 export const IndicesTitle = "Indices";
-export const DividendesTitle = "Dividendes";
+export const DividendesTitle = "Droits & Dividendes";
 

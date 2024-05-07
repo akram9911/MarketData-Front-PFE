@@ -1,6 +1,6 @@
 import { IModel } from "src/app/core/models/model";
 import { Bond } from "../../bonds/models/bond.model";
-import { AssetClass, CategorieFiscale, CentralizingAgent, Currency, DepositaireCentral, Form, Issuer, ModeReglement, QuantityType, QuotationNature, RiskSecteur, StockExchange, ValidationStatus } from "../../common/models/common-models.model";
+import { AssetClass, BondSubClass, CategorieFiscale, CentralizingAgent, Currency, DepositaireCentral, Form, Issuer, ModeReglement, QuantityType, QuotationNature, RiskSecteur, StockExchange, ValidationStatus } from "../../common/models/common-models.model";
 import { Equity } from "../../actions/models/equity.model";
 import { Opcvm } from "../../opcvm/models/opcvm.model";
 
@@ -13,6 +13,8 @@ export class Dividende implements IModel {
     InitialFaceValue: number;
     AssetClassID: number;
     AssetClass: AssetClass;
+    AssetSubClassID:number;
+    AssetSubClass: BondSubClass;
     CurrencyID: number;
     Currency: Currency;
     IssuerID: number;
@@ -32,8 +34,6 @@ export class Dividende implements IModel {
     NombreTitreEmis: number;
     DepositaireCentral: DepositaireCentral;
     DepositaireCentralID: number;
-    //Bond: Bond;
-    //BondID: number;
     DebutExercice:Date;
     FinExercice: Date;
     CategorieFiscale: CategorieFiscale;
@@ -43,10 +43,12 @@ export class Dividende implements IModel {
     Description:string;
     FormID: number;
     Form:Form;
-    //RiskSectorID: number;
-    //RiskSector:RiskSecteur;
     Equity: Equity;
     EquityID: number;
     Opcvm: Opcvm;
     OpcvmID: number;
+    Bond: Bond;
+    BondID: number;
 }
+
+
