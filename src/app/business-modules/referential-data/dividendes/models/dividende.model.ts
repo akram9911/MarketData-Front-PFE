@@ -49,6 +49,7 @@ export class Dividende implements IModel {
     OpcvmID: number;
     Bond: Bond;
     BondID: number;
+    CanValidate:boolean;
 }
 
 

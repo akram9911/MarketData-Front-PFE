@@ -10,7 +10,7 @@ import { ActivatedRoute } from '@angular/router';
 import { PswCRUDComponent } from 'src/app/core/ui/components/psw-crud/psw-crud.component';
 import { AddComponent } from './dialogs/add/add.component';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT, NOTIFICATION_VALIDATED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
 import { PageEvent } from '@angular/material/paginator';
 import { takeUntil } from 'rxjs/operators';
 import { Dividende } from '../models/dividende.model';
@@ -208,7 +208,23 @@ export class DividendesComponent extends PswCRUDComponent {
     );
   }
   Validate(element: Dividende){
-
+    const forValidate=true;
+    super.Dialog(
+      {
+        element,
+        forValidate,
+      },
+      DetailsComponent,
+      (result) => {
+        switch (result.status){
+          case DialogResponseStatus.Success:
+          this.ShowNotification(NOTIFICATION_VALIDATED_ELEMENT);
+          this.getPagedList(null);
+        }
+      },
+      "80%",
+      "80%"
+    );
   }
   Audit(element: Dividende){
     super.Dialog(
