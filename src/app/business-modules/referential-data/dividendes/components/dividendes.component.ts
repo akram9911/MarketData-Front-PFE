@@ -10,13 +10,13 @@ import { ActivatedRoute } from '@angular/router';
 import { PswCRUDComponent } from 'src/app/core/ui/components/psw-crud/psw-crud.component';
 import { AddComponent } from './dialogs/add/add.component';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT, NOTIFICATION_VALIDATED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
 import { PageEvent } from '@angular/material/paginator';
 import { takeUntil } from 'rxjs/operators';
 import { Dividende } from '../models/dividende.model';
 import { DividendeSearchCriteria } from '../models/search/dividende-search-criteria.model';
-import { Currency, Issuer, StockExchange } from '../../common/models/common-models.model';
-import { CurrenciesService, StockExchangeService } from '../../basic/services/basic.service';
+import { AssetClass, Currency, Issuer, StockExchange } from '../../common/models/common-models.model';
+import { AssetClassesService, CurrenciesService, StockExchangeService } from '../../basic/services/basic.service';
 import { IssuerService } from '../../entities/services/entity.service';
 import { SORTSTRING } from 'src/app/core/common';
 import { EditComponent } from './dialogs/edit/edit.component';
@@ -24,6 +24,7 @@ import { DetailsComponent } from './dialogs/details/details.component';
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { ExportDialogComponent } from 'src/app/core/ui/components/export-dialog/export-dialog.component';
+import { AssetClassDividendeEnum } from '../../common/enums/common-eums.enum';
 
 @Component({
   selector: 'app-dividendes',
@@ -35,8 +36,8 @@ export class DividendesComponent extends PswCRUDComponent {
   // Lists
   currencies: Currency[] = [];
   issuers: Issuer[] = [];
-  stockExchanges: StockExchange[] = [];
-  
+  assetClasses: AssetClass[] = [];
+  listAssetClass: string[] = [AssetClassDividendeEnum.DIVIDENDE, AssetClassDividendeEnum.COUPON, AssetClassDividendeEnum.DROIT];
   constructor(
     private _dividendeService: DividendeService,
     private _dividendeAuditService: DividendeAuditService,
@@ -46,18 +47,17 @@ export class DividendesComponent extends PswCRUDComponent {
     private _sss: SidebarStateService,
     private _currencyService: CurrenciesService,
     private _issuerService: IssuerService,
-    private _stockEService: StockExchangeService,
+    private _assetClassesService: AssetClassesService,
     route: ActivatedRoute
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
     this.title = Titles.DividendesTitle;
     this.displayedColumns = this.columns = [
       "Isin",
+      "Description",
+      "AssetClass.ShortName",
       "Currency.ShortName",
       "Issuer.ShortName",
-      "DebutExercice",
-      "FinExercice",
-      //"Bond.Isin",
       "ValidationStatus",
       "Operations",
     ];
@@ -108,11 +108,12 @@ export class DividendesComponent extends PswCRUDComponent {
         this.issuers = res.sort(SORTSTRING);
 
       });
-    this._stockEService
-      .getAll()
+    
+      this._assetClassesService.getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
-        this.stockExchanges = res.sort(SORTSTRING);
+        this.assetClasses =res.filter(e => this.listAssetClass.includes(e.ShortName)).sort(SORTSTRING);
+       
       });
   }
   applySearchCriteria(event?: PageEvent) {
@@ -148,11 +149,11 @@ export class DividendesComponent extends PswCRUDComponent {
   Export() {
     const dialogRef = this.dialog.open(ExportDialogComponent, {
       data: {
-        Title: "Export Dividendes",
+        Title: "Export Dividendes/Droits",
         project: "referential",
         FieldGroups: [
           {
-            Label: "Dividende",
+            Label: "Dividende/Droit",
             GroupName: "FieldsNameList",
             SubGroups: [{ Label: "Dividende" }],
           },
@@ -207,7 +208,23 @@ export class DividendesComponent extends PswCRUDComponent {
     );
   }
   Validate(element: Dividende){
-
+    const forValidate=true;
+    super.Dialog(
+      {
+        element,
+        forValidate,
+      },
+      DetailsComponent,
+      (result) => {
+        switch (result.status){
+          case DialogResponseStatus.Success:
+          this.ShowNotification(NOTIFICATION_VALIDATED_ELEMENT);
+          this.getPagedList(null);
+        }
+      },
+      "80%",
+      "80%"
+    );
   }
   Audit(element: Dividende){
     super.Dialog(
@@ -216,7 +233,7 @@ export class DividendesComponent extends PswCRUDComponent {
         entity: "DividendeAudit",
         service: this._dividendeAuditService,
         id: element.ID,
-        title: "Dividende",
+        title: "Dividende/droit",
       },
       AuditComponent,
       (result) => {

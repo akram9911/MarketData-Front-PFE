@@ -81,6 +81,13 @@ export enum VALIDATION_STATUS
 
 export enum TypeTitreEnum {
   Action=1,
-  Opcvm=2
+  Opcvm=2,
+  Bond=3
+}
+
+export  enum AssetClassDividendeEnum {
+  DROIT="DROIT",
+  DIVIDENDE="DIVIDENDE",
+  COUPON="COUPON"
 }
 

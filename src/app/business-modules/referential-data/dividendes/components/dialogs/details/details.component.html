@@ -1,5 +1,5 @@
 <div mat-dialog-title class="dialog-title">
-    <h1>Dividende details</h1>
+    <h1>Dividende/Droit details</h1>
     <button
       mat-icon-button
       aria-label="close dialog"
@@ -26,6 +26,22 @@
                         {{ detaille?.Description}}</td>
                 </tr>
                 <tr>
+                    <td><b>Asset class</b></td>
+                    <td>
+                        {{ detaille?.AssetClass?.Description}}</td>
+                </tr>
+                <tr>
+                    <td><b>Asset Sub class</b></td>
+                    <td>
+                        {{ detaille?.AssetSubClass?.Description}}</td>
+                </tr>
+                <tr>
+                    <td><b>Titre Relié</b></td>
+                    <td *ngIf="detaille.EquityID!=null">{{detaille.Equity?.Isin}}</td>
+                    <td *ngIf="detaille.OpcvmID!=null">{{detaille.Opcvm?.Isin}}</td>
+                    <td *ngIf="detaille.BondID!=null">{{detaille.Bond?.Isin}}</td>
+                </tr>
+                <tr>
                     <td><b>Forme du titre</b></td>
                     <td>
                         {{ detaille?.Form?.Description}}</td>
@@ -35,11 +51,7 @@
                     <td>
                         {{ detaille?.InitialFaceValue | number : ".8" : "fr-FR"}}</td>
                 </tr>
-                <tr>
-                    <td><b>Asset class</b></td>
-                    <td>
-                        {{ detaille?.AssetClass?.Description}}</td>
-                </tr>
+                
                 <tr>
                     <td><b>Currency</b></td>
                     <td>
@@ -84,11 +96,7 @@
                     <td>
                         {{ detaille?.DepositaireCentral?.Description}}</td>
                 </tr>
-                <tr>
-                    <td><b>Titre Relié</b></td>
-                    <td *ngIf="detaille.EquityID!=null">{{detaille.Equity?.Isin}}</td>
-                    <td *ngIf="detaille.OpcvmID!=null">{{detaille.Opcvm?.Isin}}</td>
-                </tr>
+               
                 <tr>
                     <td><b>Debut Exercice</b></td>
                     <td>
@@ -131,5 +139,42 @@
                 </tr>
             </table>
         </mat-tab>
+        <mat-tab *ngIf="forValidate" label="Summary">
+            <div class="alert alert-danger" *ngIf="errors != null">
+              <div *ngFor="let err of flattenErrors(errors)" class="text-muted">
+                - {{ err }}
+              </div>
+            </div>
+            <div class="bd-callout bd-callout-warning">
+              <ul class="list-group">
+                <li class="list-group-item">
+                  ISIN : {{detaille?.Isin }}
+                </li>
+                <li class="list-group-item">
+                    Description : {{detaille?.Description  }}
+                </li>
+                <li class="list-group-item">
+                    Asset Class : {{detaille?.AssetClass?.Description  }}
+                </li>
+                <li class="list-group-item">
+                  Issuer :  {{ detaille?.Issuer?.ShortName      }}
+                </li>
+                <li class="list-group-item">
+                  Currrency :  {{ detaille?.Currency?.ShortName      }}
+                </li>
+              </ul>
+            </div>
+            <mat-action-row>
+            <button *ngIf="detaille.CanValidate"
+              matTooltip="Validate"
+              (click)="onValidate()"
+            mat-raised-button
+            color="primary"
+          >
+            <mat-icon>check</mat-icon>
+            Validate
+          </button>
+            </mat-action-row>
+          </mat-tab>
     </mat-tab-group>
 </div>

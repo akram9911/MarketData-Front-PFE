@@ -33,6 +33,8 @@
             <div class="row">
               <div class="col">
                 <mat-form-field appearance="outline">
+                  <mat-label>ISIN
+                  </mat-label>
                   <input
                     matInput
                     placeholder="Isin"
@@ -45,6 +47,8 @@
               </div>
               <div class="col">
                 <mat-form-field appearance="outline">
+                  <mat-label>Name
+                  </mat-label>
                   <input
                     matInput
                     placeholder="Name"
@@ -57,12 +61,14 @@
               </div>
               <div class="col">
                 <mat-form-field appearance="outline">
+                  <mat-label>Asset Class
+                  </mat-label>
                   <mat-select
-                    placeholder="Place Cotation"
-                    [(ngModel)]="searchCriteria?.DividendeDTO.StockExchangeID"
+                    placeholder="Asset Class"
+                    [(ngModel)]="searchCriteria?.DividendeDTO.AssetClassID"
                   >
                     <mat-option [value]="null" selected>None</mat-option>
-                    <mat-option *ngFor="let bsc of stockExchanges" [value]="bsc.ID">{{
+                    <mat-option *ngFor="let bsc of assetClasses" [value]="bsc.ID">{{
                       bsc.Description
                     }}</mat-option>
                   </mat-select>
@@ -72,6 +78,8 @@
             <div class="row">
               <div class="col">
                 <mat-form-field appearance="outline">
+                  <mat-label>Devise
+                  </mat-label>
                   <mat-select
                     placeholder="Devise"
                     [(ngModel)]="searchCriteria?.DividendeDTO.CurrencyID"
@@ -134,7 +142,22 @@
           {{ element.Isin }}
         </mat-cell>
       </ng-container>
-
+      <ng-container matColumnDef="Description">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Description
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.Description }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="AssetClass.ShortName">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Asset Class
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element?.AssetClass?.ShortName }}
+        </mat-cell>
+      </ng-container>
       <ng-container matColumnDef="Currency.ShortName">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           Currency
@@ -224,13 +247,7 @@
           >
           <mat-icon>check</mat-icon>
           </button>
-        <!--   <button *ngIf="element.CanPending"
-          matTooltip="Pending"
-          (click)="Pending(element)"
-          mat-icon-button
-        >
-        <mat-icon>cancel</mat-icon>
-        </button> -->
+          
           </div>
 
           <button
