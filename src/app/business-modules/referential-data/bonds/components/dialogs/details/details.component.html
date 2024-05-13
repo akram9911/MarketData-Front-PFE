@@ -488,6 +488,12 @@
           <td>{{ selectedBond?.ValidationStatus?.Description }}</td>
         </tr>
         <tr>
+          <td><b>Motif Cancel</b></td>
+          <td>
+            {{ selectedBond?.Motif }}
+          </td>
+        </tr>
+        <tr>
           <td><b>Tick</b></td>
           <td>
             {{ selectedBond?.Tick | number : ".8" : "fr-FR" }}

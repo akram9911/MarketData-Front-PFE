@@ -228,4 +228,6 @@ export class Bond implements IModel {
   CanValidate:boolean;
   CanPending:boolean;
   CanEdited:boolean;
+  CanCanceled:boolean;
+  Motif:string;
 }

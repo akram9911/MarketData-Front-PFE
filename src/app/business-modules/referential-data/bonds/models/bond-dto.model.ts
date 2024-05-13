@@ -133,7 +133,7 @@ export class BondDto implements IModel {
   CouponResetDays: number=null;//enum
 
   DepositaireCentralID: number=null;
-
+  Motif:string;
   public constructor(init?: Partial<BondDto | Bond>) {
     Object.assign(this, init);
   }
