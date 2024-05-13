@@ -57,6 +57,7 @@ export class OpcvmDto {
   CodeAMMC:string;
   MinCapital:number;
   StatutLegalID:number=null;
+  Motif:string;
   public constructor(init?: Partial<OpcvmDto>) {
     Object.assign(this, init);
   }
