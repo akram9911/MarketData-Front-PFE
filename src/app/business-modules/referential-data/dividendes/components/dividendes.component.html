@@ -220,20 +220,22 @@
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
           <div class="desktop-operations">
-            <button
+            <button 
               matTooltip="Details"
               (click)="Details(element)"
               mat-icon-button
             >
               <mat-icon>dehaze</mat-icon>
             </button>
-            <button  matTooltip="Audit" mat-icon-button (click)="Audit(element)">
+            <button *ngIf="element.CanEdited"
+             matTooltip="Audit" mat-icon-button (click)="Audit(element)">
               <mat-icon>history</mat-icon>
             </button>
-            <button  matTooltip="Update" mat-icon-button (click)="Edit(element)">
+            <button  *ngIf="element.CanEdited"
+            matTooltip="Update" mat-icon-button (click)="Edit(element)">
               <mat-icon>border_color</mat-icon>
             </button>
-            <button 
+            <button *ngIf="element.CanEdited"
               matTooltip="Delete"
               mat-icon-button
               (click)="Delete(element)"
@@ -247,7 +249,13 @@
           >
           <mat-icon>check</mat-icon>
           </button>
-          
+          <button *ngIf="element.CanCanceled"
+          matTooltip="Cancel"
+          mat-icon-button
+          (click)="Cancel(element)"
+        >
+          <mat-icon>cancel_outline</mat-icon>
+        </button>
           </div>
 
           <button
@@ -257,28 +265,28 @@
             matTooltip="operations"
           >
             <mat-menu #opmenu="matMenu">
-              <button
+              <button 
                 matTooltip="Details"
                 (click)="Details(element)"
                 mat-icon-button
               >
                 <mat-icon>dehaze</mat-icon>
               </button>
-              <button 
+              <button *ngIf="element.CanEdited"
                 matTooltip="Audit"
                 mat-icon-button
                 (click)="Audit(element)"
               >
                 <mat-icon>history</mat-icon>
               </button>
-              <button 
+              <button *ngIf="element.CanEdited"
                 matTooltip="Update"
                 mat-icon-button
                 (click)="Edit(element)"
               >
                 <mat-icon>border_color</mat-icon>
               </button>
-              <button 
+              <button *ngIf="element.CanEdited"
                 matTooltip="Delete"
                 mat-icon-button
                 (click)="Delete(element)"

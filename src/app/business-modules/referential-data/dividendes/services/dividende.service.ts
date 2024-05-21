@@ -80,4 +80,8 @@ export class DividendeService extends ApiService<Dividende> {
   public validateStatus(id: number): Observable<any> {
     return super.post(Routes.api_dividende_prefix+CommonRoutes.api_validate_suffix + id);
   }
+  public CancelStatus(motif: string,id: number): Observable<any> {
+    console.log(motif); console.log(id);
+    return super.post(Routes.api_dividende_prefix+CommonRoutes.api_cancel_suffix + id,motif);
+  }
 }

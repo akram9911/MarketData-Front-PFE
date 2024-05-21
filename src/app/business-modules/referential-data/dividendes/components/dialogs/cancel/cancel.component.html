@@ -1,0 +1,30 @@
+<h6>Are you sure you want to cancel this record ?</h6>
+<div mat-dialog-actions align="end">
+    <form class="mat-dialog-content" (ngSubmit)="confirm()" [formGroup]="_editForm">
+        <mat-grid-list cols="1" rowHeight="80px">
+            <mat-grid-tile>
+                <mat-form-field color="primary" appearance="outline">
+                    <mat-label>Motif
+                    </mat-label>
+                    <input matInput type="text" formControlName="Motif" />
+                    <mat-error *ngIf="_editForm.controls['Motif'].hasError('ServerValidation')">
+                        <div *ngFor="let err of errors.Motif">- {{ err }}</div>
+                    </mat-error>
+                </mat-form-field>
+            </mat-grid-tile>
+        </mat-grid-list>
+        <mat-action-row>
+            <button mat-button (click)="onNoClick()">Cancel</button>
+            <button mat-raised-button color="primary" type="submit" [disabled]="!_editForm.valid">
+                <mat-icon>edit</mat-icon>
+                Confirm
+            </button>
+        </mat-action-row>
+        <div class="alert alert-danger" *ngIf="errors != null">
+            <div *ngFor="let err of flattenErrors(errors)" class="text-muted">
+              - {{ err }}
+            </div>
+          </div>
+    </form>
+</div>
+

@@ -113,6 +113,7 @@ import { DividendeDataComponent } from './dividendes/components/dialogs/dividend
 import { CancelComponent as ActionsCancelComponent } from './actions/components/dialogs/cancel/cancel.component';
 import { CancelComponent as BondsCancelComponent} from './bonds/components/dialogs/cancel/cancel.component';
 import { CancelComponent as  OpcvmCancelComponent} from './opcvm/components/dialogs/cancel/cancel.component';
+import { CancelComponent as DividendeCancelComponent } from './dividendes/components/dialogs/cancel/cancel.component';
 @NgModule({
   declarations: [
     HomeComponent,
@@ -177,7 +178,7 @@ import { CancelComponent as  OpcvmCancelComponent} from './opcvm/components/dial
     IndicesComponent,
     IndiceAddComponent,IndiceDetailsComponent, IndiceDeleteComponent, IndiceEditComponent,
     TenorComponent, TenorAddComponent, TenorEditComponent, TenorDeleteComponent, TenorDetailsComponent, 
-    DividendesComponent, DividendeAddComponent, DividendeEditComponent, DividendeDetailsComponent, DividendeDataComponent, ActionsCancelComponent, BondsCancelComponent, OpcvmCancelComponent,
+    DividendesComponent, DividendeAddComponent, DividendeEditComponent, DividendeDetailsComponent, DividendeDataComponent, ActionsCancelComponent, BondsCancelComponent, OpcvmCancelComponent, DividendeCancelComponent,
   ],
   imports: [BrowserModule, ReferentialDataRoutingModule,CoreModule, FormsModule.withConfig({callSetDisabledState:'whenDisabledForLegacyCode'})],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
