@@ -10,7 +10,7 @@ import { ActivatedRoute } from '@angular/router';
 import { PswCRUDComponent } from 'src/app/core/ui/components/psw-crud/psw-crud.component';
 import { AddComponent } from './dialogs/add/add.component';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
-import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT, NOTIFICATION_VALIDATED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
+import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_CANCELED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT, NOTIFICATION_VALIDATED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
 import { PageEvent } from '@angular/material/paginator';
 import { takeUntil } from 'rxjs/operators';
 import { Dividende } from '../models/dividende.model';
@@ -25,6 +25,7 @@ import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.comp
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { ExportDialogComponent } from 'src/app/core/ui/components/export-dialog/export-dialog.component';
 import { AssetClassDividendeEnum } from '../../common/enums/common-eums.enum';
+import { CancelComponent } from './dialogs/cancel/cancel.component';
 
 @Component({
   selector: 'app-dividendes',
@@ -224,6 +225,25 @@ export class DividendesComponent extends PswCRUDComponent {
       },
       "80%",
       "80%"
+    );
+  }
+  Cancel(element: Dividende) {
+    super.Dialog(
+      {
+        id: element.ID,
+        service: this._dividendeService,
+      },
+      CancelComponent,
+      (result) => {
+        if (result  ) {
+          switch (result.status){
+            case DialogResponseStatus.Success:
+            this.ShowNotification(NOTIFICATION_CANCELED_ELEMENT);
+            this.getPagedList(null);
+          }
+        }
+      },
+      "40%"
     );
   }
   Audit(element: Dividende){

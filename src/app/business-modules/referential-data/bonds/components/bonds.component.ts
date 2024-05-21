@@ -33,6 +33,7 @@ import { BondAuditService } from "../services/audit/bond-audit.service";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import {
   NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_CANCELED_ELEMENT,
   NOTIFICATION_DELETED_ELEMENT,
   NOTIFICATION_EDITED_ELEMENT,
   NOTIFICATION_PENDING_ELEMENT,
@@ -42,6 +43,7 @@ import {
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { CONSTS } from "src/environments/environment.consts";
+import { CancelComponent } from "./dialogs/cancel/cancel.component";
 
 @Component({
   selector: "app-bonds",
@@ -288,7 +290,25 @@ export class BondsComponent extends PswCRUDComponent {
       "40%"
     );
   }
-
+  Cancel(element: Bond) {
+    super.Dialog(
+      {
+        id: element.ID,
+        service: this._bondService,
+      },
+      CancelComponent,
+      (result) => {
+        if (result  ) {
+          switch (result.status){
+            case DialogResponseStatus.Success:
+            this.ShowNotification(NOTIFICATION_CANCELED_ELEMENT);
+            this.getPagedList(null);
+          }
+        }
+      },
+      "40%"
+    );
+  }
   /**
    * Add Dialog
    */

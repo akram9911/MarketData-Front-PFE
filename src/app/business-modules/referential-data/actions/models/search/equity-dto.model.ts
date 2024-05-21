@@ -72,6 +72,7 @@ export class EquityDto {
   IndexationRateId: number;
   IsIndex: boolean;
   NominalDecimalCount: number;
+  Motif:string;
 
   public constructor(init?: Partial<EquityDto>) {
     Object.assign(this, init);

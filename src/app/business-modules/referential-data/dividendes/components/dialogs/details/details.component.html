@@ -137,6 +137,12 @@
                         <basic-model-chip [element]="detaille?.ValidationStatus"></basic-model-chip>
                     </td>
                 </tr>
+                <tr>
+                    <td><b>Motif Cancel</b></td>
+                    <td>
+                      {{ detaille?.Motif }}
+                    </td>
+                  </tr>
             </table>
         </mat-tab>
         <mat-tab *ngIf="forValidate" label="Summary">

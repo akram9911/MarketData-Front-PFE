@@ -37,6 +37,7 @@ import { SORTSTRING } from "src/app/core/common/helpers/helpers";
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import {
   NOTIFICATION_ADDED_ELEMENT,
+  NOTIFICATION_CANCELED_ELEMENT,
   NOTIFICATION_DELETED_ELEMENT,
   NOTIFICATION_EDITED_ELEMENT,
   NOTIFICATION_PENDING_ELEMENT,
@@ -49,6 +50,7 @@ import { EquityAuditService } from "../services/audit/equity-audit.service";
 import { DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
+import { CancelComponent } from "./dialogs/cancel/cancel.component";
 
 @Component({
   selector: "app-actions",
@@ -339,6 +341,26 @@ export class ActionsComponent extends PswCRUDComponent {
           switch (result.status){
             case DialogResponseStatus.Success:
             this.ShowNotification(NOTIFICATION_DELETED_ELEMENT);
+            this.getPagedList(null);
+          }
+        }
+      },
+      "40%"
+    );
+  }
+
+  Cancel(element: Equity) {
+    super.Dialog(
+      {
+        id: element.ID,
+        service: this._equityService,
+      },
+      CancelComponent,
+      (result) => {
+        if (result  ) {
+          switch (result.status){
+            case DialogResponseStatus.Success:
+            this.ShowNotification(NOTIFICATION_CANCELED_ELEMENT);
             this.getPagedList(null);
           }
         }

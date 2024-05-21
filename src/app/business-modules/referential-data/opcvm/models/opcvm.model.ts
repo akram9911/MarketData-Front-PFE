@@ -125,6 +125,8 @@ export class Opcvm {
   CanValidate:boolean;
   CanPending:boolean;
   CanEdited:boolean;
+  CanCanceled:boolean;
+  Motif:string;
 }
 
 export const OpcvmDtoDefaultValues = new Map<string, any>([

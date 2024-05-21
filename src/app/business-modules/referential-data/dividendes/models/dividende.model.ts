@@ -50,6 +50,8 @@ export class Dividende implements IModel {
     Bond: Bond;
     BondID: number;
     CanValidate:boolean;
+    CanCanceled:boolean;
+    Motif:string;
 }
 
 

@@ -24,4 +24,5 @@ export class DividendeDto{
     AssetSubClassID:number;
     EquityID: number;
     OpcvmID: number;
+    Motif:string;
 }

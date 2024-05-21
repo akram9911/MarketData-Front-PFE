@@ -94,4 +94,8 @@ export class OpcvmService extends ApiService<Opcvm> {
   public pendingStatus(id: number): Observable<any> {
     return super.post(Routes.api_opcvm_prefix+CommonRoutes.api_pending_suffix + id);
   }
+  public CancelStatus(motif: string,id: number): Observable<any> {
+    console.log(motif); console.log(id);
+    return super.post(Routes.api_opcvm_prefix+CommonRoutes.api_cancel_suffix + id,motif);
+  }
 }
