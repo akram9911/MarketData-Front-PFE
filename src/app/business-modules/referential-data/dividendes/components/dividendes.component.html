@@ -235,13 +235,13 @@
             matTooltip="Update" mat-icon-button (click)="Edit(element)">
               <mat-icon>border_color</mat-icon>
             </button>
-            <button *ngIf="element.CanEdited"
+           <!--  <button *ngIf="element.CanEdited"
               matTooltip="Delete"
               mat-icon-button
               (click)="Delete(element)"
             >
               <mat-icon>delete_outline</mat-icon>
-            </button>
+            </button> -->
             <button *ngIf="element.CanValidate"
             matTooltip="Validate"
             (click)="Validate(element)"
@@ -286,13 +286,13 @@
               >
                 <mat-icon>border_color</mat-icon>
               </button>
-              <button *ngIf="element.CanEdited"
+             <!--  <button *ngIf="element.CanEdited"
                 matTooltip="Delete"
                 mat-icon-button
                 (click)="Delete(element)"
               >
                 <mat-icon>delete_outline</mat-icon>
-              </button>
+              </button> -->
              
             </mat-menu>
             <mat-icon>more_vert</mat-icon>
