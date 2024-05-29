@@ -23,6 +23,7 @@ import { HistoryGenerationComponent } from "./history-generation/components/hist
 import { EuroBondZcSettingComponent } from "./euro-bond-zc-setting/components/euro-bond-zc-setting.component";
 import { GlobalMarketSidebarComponent } from "../business-workspace/components/global-markets/sidebar/global-market-sidebar.component";
 import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
+import { SwapCurveComponent } from "./swap-curve/components/swap-curve.component";
 
 const routes: Routes = [
   {
@@ -42,6 +43,10 @@ const routes: Routes = [
           {
             path: "funding-curve",
             component: FundingCurveComponent,
+          },
+          {
+            path: "swap-curve",
+            component: SwapCurveComponent,
           },
           {
             path: "home",
