@@ -1,1 +1,132 @@
-<p>swap-curve works!</p>
+<div>
+  <mat-progress-bar mode="indeterminate" color="primary" *ngIf="isLoadingResults"></mat-progress-bar>
+  <div class="download-spinner" *ngIf="downloadLoading">
+    <mat-progress-spinner mode="indeterminate" color="primary"></mat-progress-spinner>
+    <b>Download in progress ...</b>
+  </div>
+  <mat-toolbar class="head-banner-controls">
+    <h3>{{ title }}</h3>
+    <span class="spacer"></span>
+    &nbsp;
+  </mat-toolbar>
+  <div class="head-banner"></div>
+  <div class="actions-banner">
+    <button mat-fab class="add-button" matTooltip="Filter" (click)="expanded = !expanded">
+      <mat-icon>search</mat-icon>
+    </button>
+    &nbsp;
+    <button mat-fab class="add-button" matTooltip="Refresh" (click)="pagination(null)">
+      <mat-icon>refresh</mat-icon></button>&nbsp;
+    &nbsp;
+  </div>
+  <mat-accordion>
+    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
+      <br />
+      <div class="row">
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Currency
+            </mat-label>
+            <mat-select [(ngModel)]="searchCriteria.Currency">
+              <mat-option [value]=null selected>None</mat-option>
+              <mat-option *ngFor="let c of currencies | enumToArray" [value]="c.index">
+                <div class="currency-flag currency-flag-{{ c.name | lowercase }}"></div>
+                {{ c.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field> 
+        </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Curve name
+            </mat-label>
+            <mat-select placeholder="Curve name" [(ngModel)]="searchCriteria?.FundingCurveSWAPDto.CurveName">
+              <mat-option [value]="" selected>None</mat-option>
+              <mat-option *ngFor="let c of curveNames" [value]="c">{{ c }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <button
+            mat-flat-button
+            class="float-end"
+            color="primary"
+            (click)="applySearchCriteria()"
+          >
+            <mat-icon>search</mat-icon> Search
+          </button>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+  <div class="mat-elevation-z8 table-area">
+    <mat-table mat-table [dataSource]="listData" class="ptf_table_hover" id="datatable" matSort>
+      <div class="ptf-loading-shade" *ngIf="isLoadingResults">
+        <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+      </div>
+      <ng-container matColumnDef="Description">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Description
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.Description }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="TradeDate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Trade Date
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element.TradeDate | date : "dd/MM/yyyy" }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="MaturityDate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Maturity Date
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          {{ element.MaturityDate | date : "dd/MM/yyyy" }}
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="Rate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Rate
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{ element.Rate }}</mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="Operations">
+        <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <div class="desktop-operations">
+            <button matTooltip="Details" (click)="Details(element)" mat-icon-button>
+              <mat-icon>dehaze</mat-icon>
+            </button>
+          </div>
+          <button mat-icon-button id="responsive-operations" [matMenuTriggerFor]="opmenu" matTooltip="operations">
+            <mat-menu #opmenu="matMenu">
+              <button matTooltip="Details" (click)="Details(element)" mat-icon-button>
+                <mat-icon>dehaze</mat-icon>
+              </button>
+            </mat-menu>
+          </button>
+        </mat-cell>
+      </ng-container>
+      <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns" class="hover-element-row">
+      </mat-row>
+
+    </mat-table>
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-info">
+        <br />
+        <mat-icon>info</mat-icon>
+        <h5>No records</h5>
+      </div>
+    </ng-container>
+
+    <mat-paginator [length]="length" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
+      (page)="pagination($event)" showFirstLastButtons></mat-paginator>
+  </div>
+</div>

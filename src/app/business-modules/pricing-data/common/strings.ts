@@ -12,3 +12,4 @@ export const bamCurveExtendedTitle = "Bam Curve Extended";
 export const issuerSpreadsTitle = "Issuer Spreads";
 export const tenorConfigTitle = "Tenor Configuration";
 export const jobsTitle = "Jobs Monitor";
+export const swapCurveTitle = "SWAP Curve";
