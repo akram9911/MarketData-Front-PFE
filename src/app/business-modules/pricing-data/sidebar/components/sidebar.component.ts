@@ -69,6 +69,17 @@ export class SidebarComponent implements OnInit {
           project: CONSTS.PRICING_PROJECT_NAME,
           areas: null,
         },
+        {
+          name: "Funding swap curve",
+          route: "pricing-data/swap-curve",
+          icon: "account_balance",
+          children: [],
+          active: false,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.PRICING_PROJECT_NAME,
+          areas: null,
+        },
         /* {
           name: "FX forward",
           route: "pricing-data/fx-forward",

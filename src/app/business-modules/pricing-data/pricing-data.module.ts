@@ -84,6 +84,8 @@ import { HistoryGenerationComponent } from './history-generation/components/hist
 import { EuroBondZcSettingComponent } from './euro-bond-zc-setting/components/euro-bond-zc-setting.component';
 import { UpdateComponent as EuroBondZcSettingUpdateDialog } from './euro-bond-zc-setting/components/dialogs/update/update.component';
 import { PricingDataRoutingModule } from "./pricing-data-routing.module";
+import { SwapCurveComponent } from './swap-curve/components/swap-curve.component';
+import { DetailsComponent as SwapCurveDetailsComponent } from './swap-curve/components/dialogs/details/details.component';
 
 
 
@@ -141,7 +143,9 @@ import { PricingDataRoutingModule } from "./pricing-data-routing.module";
     DiscountedExchangeRateComponent,
     HistoryGenerationComponent,
     EuroBondZcSettingComponent,
-    EuroBondZcSettingUpdateDialog
+    EuroBondZcSettingUpdateDialog,
+    SwapCurveComponent,
+    SwapCurveDetailsComponent
   ],
   imports: [
     BrowserModule,
