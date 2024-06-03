@@ -12,6 +12,7 @@ import { PageEvent } from '@angular/material/paginator';
 import { takeUntil } from 'rxjs/operators';
 import { FundingCurveSWAP } from '../models/swap-curve';
 import { Currency, CurrencyMap } from '../../common/enums/currency.enum';
+import { DetailsComponent } from './dialogs/details/details.component';
 
 @Component({
   selector: 'app-swap-curve',
@@ -96,7 +97,8 @@ export class SwapCurveComponent extends PswCRUDComponent {
        const fundingCurveCriteria:FundingCurveSWAPSearchModelDto=new FundingCurveSWAPSearchModelDto();
        fundingCurveCriteria.FundingCurveSWAPDto=this.searchCriteria.FundingCurveSWAPDto;
       if(this.searchCriteria.Currency){
-        fundingCurveCriteria.FundingCurveSWAPDto.Currency=Currency[this.searchCriteria.Currency];
+        fundingCurveCriteria.FundingCurveSWAPDto.Currency=this.currenciesMap.get(this.searchCriteria.Currency) ;
+        //Currency[this.searchCriteria.Currency];  
       }else{
         fundingCurveCriteria.FundingCurveSWAPDto.Currency="";
       }
@@ -120,7 +122,16 @@ export class SwapCurveComponent extends PswCRUDComponent {
     }
 
     Details(element: FundingCurveSWAP){
-
+      super.Dialog(
+        {
+          element,
+        },
+        DetailsComponent,
+        (result) => {
+        
+        },
+        "45%"
+      );
     }
 
 }

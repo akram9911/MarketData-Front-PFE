@@ -1,1 +1,48 @@
-<p>details works!</p>
+<h1 mat-dialog-title>
+    Details Funding Curve SWAP
+  </h1>
+  <div class="container-fluid" mat-dialog-content>
+    <table class="table table-hover table-stripped">
+      <tr >
+        <td width="30%">Currency</td>
+        <td>{{data.element.Currency}}</td>
+      </tr>
+      <tr >
+        <td>Curve Name</td>
+        <td>{{ data.element.CurveName }}</td>
+      </tr>
+      <tr >
+        <td>Trade Date</td>
+        <td>{{ data.element.TradeDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+      </tr>
+      <tr >
+        <td>Maturity Date</td>
+        <td>{{ data.element.MaturityDate | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+      </tr>
+      <tr >
+        <td>Rate</td>
+        <td>{{ data.element.Rate }}</td>
+      </tr>
+      <tr >
+        <td>Tenor</td>
+        <td>{{ data.element.Tenor }}</td>
+      </tr>
+      <tr >
+        <td>Description</td>
+        <td>{{ data.element.Description }}</td>
+      </tr>
+      <tr >
+        <td>Row Version</td>
+        <td>{{ data.element.RowVersion }}</td>
+      </tr>
+      <tr >
+        <td>Created On</td>
+        <td>{{ data.element.CreatedOn | date: "dd/MM/yyyy HH:mm:ss" }}</td>
+      </tr>
+    </table>
+  
+    <div mat-dialog-actions align="end">
+      <button mat-button (click)="onNoClick()" tabindex="-1">Cancel</button>
+    </div>
+  </div>
+  

@@ -10,7 +10,7 @@ export class FundingCurveSWAP implements  IModel {
     Description:string;
     MaturityDate:Date;
     Rate:number;
-    TradeDate:number;
+    TradeDate:Date;
 }
 
 export class FundingCurveSWAPDto{
@@ -20,5 +20,5 @@ export class FundingCurveSWAPDto{
     Description:string;
     MaturityDate:Date;
     Rate:number;
-    TradeDate:number;
+    TradeDate:Date;
 }
