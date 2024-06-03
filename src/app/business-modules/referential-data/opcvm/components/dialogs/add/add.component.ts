@@ -294,7 +294,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CategorieFiscaleID: [, [ServerValidation]],
       ModeReglementID: [, [ServerValidation]],
       StatutLegalID: [, [ServerValidation]],
-      CodeAMMC:[, [ServerValidation, Validators.required]],
+      CodeAMMC:[, [ServerValidation]],
       MinCapital: [, [ServerValidation]],
     });
 
