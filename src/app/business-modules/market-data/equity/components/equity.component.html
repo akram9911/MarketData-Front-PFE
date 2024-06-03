@@ -331,6 +331,14 @@
           {{ element.ClosePrice | number: ".8" }}
         </mat-cell>
       </ng-container>
+      <ng-container matColumnDef="UniversalClosePrice">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Universal Close Price
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element">
+          {{ element.UniversalClosePrice | number: ".8" }}
+        </mat-cell>
+      </ng-container>
 
       <ng-container matColumnDef="Volume">
         <mat-header-cell *matHeaderCellDef mat-sort-header>

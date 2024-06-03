@@ -88,6 +88,10 @@
       <td>{{ selectedEntity?.ClosePrice | number: ".8" }}</td>
     </tr>
     <tr *ngIf="data.instrumentTemplate == 'EndOfDay'">
+      <td><b>Universal Close Price</b></td>
+      <td>{{ selectedEntity?.UniversalClosePrice | number: ".8" }}</td>
+    </tr>
+    <tr *ngIf="data.instrumentTemplate == 'EndOfDay'">
       <td><b>Last Updated Close Price</b></td>
       <td>{{ selectedEntity?.LastUpdatedClosePrice | number: ".8" }}</td>
     </tr>

@@ -57,6 +57,7 @@ export const INDEX_INTRADAY_COLUMNS = [
 export const INDEX_ENDOFDAY_COLUMNS = [
   "Ric",
   "ClosePrice",
+  "UniversalClosePrice",
   "TradeDate",
   "CreatedOn",
   "Operations",

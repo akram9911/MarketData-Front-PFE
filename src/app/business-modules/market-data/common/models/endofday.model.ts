@@ -32,4 +32,6 @@ export class EndOfDay implements IModel {
   AccruedInterest: number;
   LastUpdatedClosePrice: number;
   LastUpdatedClosePriceDate: Date;
+  UniversalClosePrice: number;
+  UniversalClosePriceDate: Date;
 }
