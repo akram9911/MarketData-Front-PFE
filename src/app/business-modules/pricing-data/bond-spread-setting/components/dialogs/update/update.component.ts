@@ -37,6 +37,7 @@ export class UpdateComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    //console.log("in BondSpreadSettingComponent: UpdateComponent");
     this.initForm();
     this.fillLists();
   }
@@ -112,7 +113,7 @@ export class UpdateComponent implements OnInit {
         this.bondService.GetByIsin(e.option.viewValue).subscribe((res) => {
           this.updateForm.patchValue({
             Name: res.Name,
-            Issuer: this.issuers.find((x) => x.ID === res.IssuerID)?.ShortName,
+            Issuer: res.Issuer?.ShortName,  //this.issuers.find((x) => x.ID === res.IssuerID)?.ShortName,
             Isin: e.option.viewValue,
           });
         });
