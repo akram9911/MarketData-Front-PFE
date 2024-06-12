@@ -350,25 +350,62 @@ export class DividendeDataComponent extends TerminateComponent implements OnInit
     }
     let type:AssetClassDividendeEnum= this.mapAssetClass.get(idAssetClass) as AssetClassDividendeEnum;
     if (typeof value == "string") {
-      let listEquities: Observable<TitreRelieType[]> = this._equityService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Action)));
+      //dividende: le titre relié est de type action et opcvm
+      //droit:le titre relié est de type bond ou action
+      //coupons:le titre relié est de type Bonds/TCN
+      let listEquities: Observable<TitreRelieType[]> =new Observable<TitreRelieType[]>();
       let listDataTitre: Observable<TitreRelieType[]>=new Observable<TitreRelieType[]>();
       switch(type){
         case AssetClassDividendeEnum.DROIT:
+          listEquities = this._equityService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Action)));
           listDataTitre= this._bondService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Bond)));
           break;
         case AssetClassDividendeEnum.DIVIDENDE:
-        case AssetClassDividendeEnum.COUPON:
+          listEquities = this._equityService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Action)));
           listDataTitre= this._opcvmService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Opcvm)));
+          break;
+        case AssetClassDividendeEnum.COUPON:
+          listDataTitre= this._bondService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Bond)));
+          break;
+      }
+      switch(type){
+        case AssetClassDividendeEnum.DROIT:
+        case AssetClassDividendeEnum.DIVIDENDE:
+          forkJoin([listEquities, listDataTitre]).pipe(takeUntil(this._destroyed$)).subscribe(
+            (resTab) => {
+              this.filteredTitres = [];
+              let list1 = resTab[0];
+              let list2 = resTab[1];
+              if (list1.length === 0 && list2.length === 0) {
+                this._ctrlsTitreRelie.patchValue({ ID: null });
+              } else {
+                this.filteredTitres.push(...list1);
+                this.filteredTitres.push(...list2);
+              }
+            }
+          );
+          break;
+        case AssetClassDividendeEnum.COUPON:
+          listDataTitre.pipe(takeUntil(this._destroyed$)).subscribe(res=>{
+            if(res.length===0){
+              this._ctrlsTitreRelie.patchValue({ ID: null });
+            }else{
+              this.filteredTitres=res;
+            }
+          });
           break;
       }
       forkJoin([listEquities, listDataTitre]).pipe(takeUntil(this._destroyed$)).subscribe(
         (resTab) => {
+          console.log(resTab);
           this.filteredTitres = [];
           let list1 = resTab[0];
           let list2 = resTab[1];
           if (list1.length === 0 && list2.length === 0) {
             this._ctrlsTitreRelie.patchValue({ ID: null });
           } else {
+            console.log("list1= "+list1);
+            console.log("list2= "+list2);
             this.filteredTitres.push(...list1);
             this.filteredTitres.push(...list2);
           }
