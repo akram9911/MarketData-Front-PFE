@@ -395,22 +395,6 @@ export class DividendeDataComponent extends TerminateComponent implements OnInit
           });
           break;
       }
-      forkJoin([listEquities, listDataTitre]).pipe(takeUntil(this._destroyed$)).subscribe(
-        (resTab) => {
-          console.log(resTab);
-          this.filteredTitres = [];
-          let list1 = resTab[0];
-          let list2 = resTab[1];
-          if (list1.length === 0 && list2.length === 0) {
-            this._ctrlsTitreRelie.patchValue({ ID: null });
-          } else {
-            console.log("list1= "+list1);
-            console.log("list2= "+list2);
-            this.filteredTitres.push(...list1);
-            this.filteredTitres.push(...list2);
-          }
-        }
-      );
     }
 
   }

@@ -12,7 +12,7 @@ import { AddComponent } from './dialogs/add/add.component';
 import { DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
 import { NOTIFICATION_ADDED_ELEMENT, NOTIFICATION_CANCELED_ELEMENT, NOTIFICATION_DELETED_ELEMENT, NOTIFICATION_EDITED_ELEMENT, NOTIFICATION_RESTORED_ELEMENT, NOTIFICATION_VALIDATED_ELEMENT } from 'src/app/core/ui/helpers/notification-messages';
 import { PageEvent } from '@angular/material/paginator';
-import { takeUntil } from 'rxjs/operators';
+import { map, takeUntil } from 'rxjs/operators';
 import { Dividende } from '../models/dividende.model';
 import { DividendeSearchCriteria } from '../models/search/dividende-search-criteria.model';
 import { AssetClass, Currency, Issuer, StockExchange } from '../../common/models/common-models.model';
@@ -24,9 +24,18 @@ import { DetailsComponent } from './dialogs/details/details.component';
 import { AuditComponent } from "src/app/core/ui/components/crud/audit/audit.component";
 import { DeleteComponent } from "src/app/core/ui/components/crud/delete/delete.component";
 import { ExportDialogComponent } from 'src/app/core/ui/components/export-dialog/export-dialog.component';
-import { AssetClassDividendeEnum } from '../../common/enums/common-eums.enum';
+import { AssetClassDividendeEnum, TypeTitreEnum } from '../../common/enums/common-eums.enum';
 import { CancelComponent } from './dialogs/cancel/cancel.component';
-
+import { KeyValType } from '../../common/enums/users-types';
+import { Observable, forkJoin } from 'rxjs';
+import { BondService } from '../../bonds/services/bond.service';
+import { EquityService } from '../../actions/services/equity.service';
+import { OpcvmService } from '../../opcvm/services/opcvm.service';
+type TitreRelieType = {
+  ID: number;
+  Name: string;
+  Type: TypeTitreEnum
+};
 @Component({
   selector: 'app-dividendes',
   templateUrl: './dividendes.component.html',
@@ -39,6 +48,8 @@ export class DividendesComponent extends PswCRUDComponent {
   issuers: Issuer[] = [];
   assetClasses: AssetClass[] = [];
   listAssetClass: string[] = [AssetClassDividendeEnum.DIVIDENDE, AssetClassDividendeEnum.COUPON, AssetClassDividendeEnum.DROIT];
+  mapAssetClass:Map<number,string>=new Map<number,string>();
+  filteredTitres: KeyValType[];
   constructor(
     private _dividendeService: DividendeService,
     private _dividendeAuditService: DividendeAuditService,
@@ -49,6 +60,9 @@ export class DividendesComponent extends PswCRUDComponent {
     private _currencyService: CurrenciesService,
     private _issuerService: IssuerService,
     private _assetClassesService: AssetClassesService,
+    private _bondService: BondService,
+    private _equityService: EquityService,
+    private _opcvmService: OpcvmService,
     route: ActivatedRoute
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
@@ -114,11 +128,57 @@ export class DividendesComponent extends PswCRUDComponent {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.assetClasses =res.filter(e => this.listAssetClass.includes(e.ShortName)).sort(SORTSTRING);
-       
+        let filterAssetClass=res.filter(e => this.listAssetClass.includes(e.ShortName));
+        filterAssetClass.forEach(e=>this.mapAssetClass.set(e.ID,e.ShortName));
       });
+    
+  }
+  
+  onChangeTitre(value: any){
+    //console.log("onChangeTitre");
+    //console.log(value);
+    this._filterTitreRelie(value);
+  }
+  onChangeAssetClass(value: any){
+    //console.log("onChangeAssetClass");
+    //console.log(value);
+    //this._ctrlsTitreRelie.patchValue({ ID: null,Name:null });
+    this.searchCriteria.TitreID=null;
+    this.searchCriteria.TitreName=null;
+  }
+ 
+  onSelectTitreRelie(value: any) {
+    //console.log(value);
+    //this._ctrlsTitreRelie.patchValue({ ID: value.ID, Name: value.Name, Type: value.Type });
+    this.searchCriteria.TitreID=value.ID;
+    this.searchCriteria.TitreName=value.Name;
+    this.searchCriteria.TitreType=value.Type;
+  }
+  resetTitreRelie() {
+    //this._ctrlsTitreRelie.patchValue({ ID: null, Name: null, Type: null });
+    this.searchCriteria.TitreID=null;
+    this.searchCriteria.TitreName=null;
+    this.searchCriteria.TitreType=null;
   }
   applySearchCriteria(event?: PageEvent) {
     super.applySearchCriteria(event);
+    switch(this.searchCriteria.TitreType ){
+      case TypeTitreEnum.Action:
+        this.searchCriteria.DividendeDTO.EquityID = this.searchCriteria.TitreID;
+        this.searchCriteria.DividendeDTO.OpcvmID = null;
+        this.searchCriteria.DividendeDTO.BondID=null;
+        break;
+      case TypeTitreEnum.Opcvm:
+        this.searchCriteria.DividendeDTO.EquityID = null;
+        this.searchCriteria.DividendeDTO.OpcvmID = this.searchCriteria.TitreID;
+        this.searchCriteria.DividendeDTO.BondID=null;
+        break;
+      case TypeTitreEnum.Bond:
+        this.searchCriteria.DividendeDTO.EquityID = null;
+        this.searchCriteria.DividendeDTO.OpcvmID =null ;
+        this.searchCriteria.DividendeDTO.BondID=this.searchCriteria.TitreID;
+        break;
+    }
     this._dividendeService
       .Search(this.searchCriteria, this.pageIndex(), this.pageSize)
       .pipe(takeUntil(this._destroyed$))
@@ -136,6 +196,68 @@ export class DividendesComponent extends PswCRUDComponent {
         }
       );
     return event;
+  }
+  private _filterTitreRelie(value: any) {
+    this.filteredTitres = [];
+    let idAssetClass=this.searchCriteria.DividendeDTO.AssetClassID;
+    if(!idAssetClass){
+      return;
+    }
+    let type:AssetClassDividendeEnum= this.mapAssetClass.get(idAssetClass) as AssetClassDividendeEnum;
+    if (typeof value == "string") {
+      //dividende: le titre relié est de type action et opcvm
+      //droit:le titre relié est de type bond ou action
+      //coupons:le titre relié est de type Bonds/TCN
+      let listEquities: Observable<TitreRelieType[]> =new Observable<TitreRelieType[]>();
+      let listDataTitre: Observable<TitreRelieType[]>=new Observable<TitreRelieType[]>();
+      switch(type){
+        case AssetClassDividendeEnum.DROIT:
+          listEquities = this._equityService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Action)));
+          listDataTitre= this._bondService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Bond)));
+          break;
+        case AssetClassDividendeEnum.DIVIDENDE:
+          listEquities = this._equityService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Action)));
+          listDataTitre= this._opcvmService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Opcvm)));
+          break;
+        case AssetClassDividendeEnum.COUPON:
+          listDataTitre= this._bondService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Bond)));
+          break;
+      }
+      switch(type){
+        case AssetClassDividendeEnum.DROIT:
+        case AssetClassDividendeEnum.DIVIDENDE:
+          forkJoin([listEquities, listDataTitre]).pipe(takeUntil(this._destroyed$)).subscribe(
+            (resTab) => {
+              this.filteredTitres = [];
+              let list1 = resTab[0];
+              let list2 = resTab[1];
+              if (list1.length === 0 && list2.length === 0) {
+                //this._ctrlsTitreRelie.patchValue({ ID: null });
+                this.searchCriteria.TitreID=null;
+              } else {
+                this.filteredTitres.push(...list1);
+                this.filteredTitres.push(...list2);
+              }
+            }
+          );
+          break;
+        case AssetClassDividendeEnum.COUPON:
+          listDataTitre.pipe(takeUntil(this._destroyed$)).subscribe(res=>{
+            if(res.length===0){
+              //this._ctrlsTitreRelie.patchValue({ ID: null });
+            }else{
+              this.filteredTitres=res;
+            }
+          });
+          break;
+      }
+    }
+
+  }
+
+  private mapToTitres(val: any, type: TypeTitreEnum): TitreRelieType[] {
+    let list: TitreRelieType[] = val.map(e => { return { ID: e.ID, Name: e.Isin, Type: type } as TitreRelieType; });
+    return list;
   }
   selectIssuer(e) {
     if (e != null)
@@ -306,4 +428,5 @@ export class DividendesComponent extends PswCRUDComponent {
       "40%"
     );
   }
+ 
 }
