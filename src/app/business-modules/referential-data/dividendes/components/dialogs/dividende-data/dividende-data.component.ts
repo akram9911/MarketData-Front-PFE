@@ -357,15 +357,15 @@ export class DividendeDataComponent extends TerminateComponent implements OnInit
       let listDataTitre: Observable<TitreRelieType[]>=new Observable<TitreRelieType[]>();
       switch(type){
         case AssetClassDividendeEnum.DROIT:
-          listEquities = this._equityService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Action)));
-          listDataTitre= this._bondService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Bond)));
+          listEquities = this._equityService.AutoCompleteISINWithIdsValide(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Action)));
+          listDataTitre= this._bondService.AutoCompleteISINWithIdsValide(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Bond)));
           break;
         case AssetClassDividendeEnum.DIVIDENDE:
-          listEquities = this._equityService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Action)));
-          listDataTitre= this._opcvmService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Opcvm)));
+          listEquities = this._equityService.AutoCompleteISINWithIdsValide(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Action)));
+          listDataTitre= this._opcvmService.AutoCompleteISINWithIdsValide(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Opcvm)));
           break;
         case AssetClassDividendeEnum.COUPON:
-          listDataTitre= this._bondService.AutoCompleteISINWithIds(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Bond)));
+          listDataTitre= this._bondService.AutoCompleteISINWithIdsValide(value).pipe(map((v) => this.mapToTitres(v, TypeTitreEnum.Bond)));
           break;
       }
       switch(type){
