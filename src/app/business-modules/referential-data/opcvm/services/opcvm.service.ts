@@ -98,4 +98,9 @@ export class OpcvmService extends ApiService<Opcvm> {
     console.log(motif); console.log(id);
     return super.post(Routes.api_opcvm_prefix+CommonRoutes.api_cancel_suffix + id,motif);
   }
+  public AutoCompleteISINWithIdsValide(query: string): Observable<any[]> {
+    return super.getAnyList<string>(
+      Routes.api_opcvm_prefix + "AutoCompleteWithIdsValide?isin=" + query
+    );
+  }
 }

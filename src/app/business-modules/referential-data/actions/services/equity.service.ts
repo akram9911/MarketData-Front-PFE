@@ -101,4 +101,10 @@ export class EquityService extends ApiService<Equity> {
     console.log(motif); console.log(id);
     return super.post(Routes.api_equities_prefix+CommonRoutes.api_cancel_suffix + id,motif);
   }
+
+  public AutoCompleteISINWithIdsValide(query: string): Observable<any[]> {
+    return super.getAnyList<string>(
+      Routes.api_equities_prefix + "AutoCompleteWithIdsValide?isin=" + query
+    );
+  }
 }

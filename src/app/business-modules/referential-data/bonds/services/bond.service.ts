@@ -131,4 +131,9 @@ export class BondService extends ApiService<Bond> {
     console.log(motif); console.log(id);
     return super.post(Routes.api_bond_prefix+CommonRoutes.api_cancel_suffix + id,motif);
   }
+  public AutoCompleteISINWithIdsValide(query: string): Observable<any[]> {
+    return super.getAnyList<string>(
+      Routes.api_bond_prefix + "AutoCompleteWithIdsValide?isin=" + query
+    );
+  }
 }
