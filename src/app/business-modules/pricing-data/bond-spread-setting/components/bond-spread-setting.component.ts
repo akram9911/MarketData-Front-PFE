@@ -77,9 +77,9 @@ export class BondSpreadSettingComponent extends PswCRUDComponent {
       UpdateComponent,
       (res: DialogResponse) => {
         if (res.status == DialogResponseStatus.Success) {
-          this.pagination(null);
+          this.getPagedList(null);
           this.snackBarNotification.open(
-            "Element has been deleted successfully ! ",
+            "Element has been updated successfully ! ",
             "Ok",
             { duration: 1000 }
           );
@@ -94,7 +94,7 @@ export class BondSpreadSettingComponent extends PswCRUDComponent {
       DeleteComponent,
       (res: DialogResponse) => {
         if (res.status == DialogResponseStatus.Success) {
-          this.pagination(null);
+          this.getPagedList(null);
           this.snackBarNotification.open(
             "Element has been deleted successfully ! ",
             "Ok",

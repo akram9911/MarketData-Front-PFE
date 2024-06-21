@@ -124,7 +124,7 @@ export class UpdateComponent implements OnInit {
   submit() {
     if (this.data.update) {
       this.bondSpreadSettingService
-        .Update(this.updateForm.getRawValue(), this.data.element.ID)
+        .Update(this.data.element.ID,this.updateForm.getRawValue())
         .subscribe(
           (res) => {
             this.dialogRef.close({
