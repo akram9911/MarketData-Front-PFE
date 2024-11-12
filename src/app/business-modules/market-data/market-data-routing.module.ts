@@ -25,6 +25,7 @@ import { environment } from "src/environments/environment";
 import { CONSTS } from "src/environments/environment.consts";
 import { ImportCurveComponent } from "./import-curve/components/import-curve.component";
 import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
+import { ImportComponent } from "./import/components/import.component";
 
 const routes: Routes = [
   {
@@ -154,6 +155,14 @@ const routes: Routes = [
           {
             path: "market-data/import-curve",
             component: ImportCurveComponent,
+            data: {
+              project: CONSTS.MARKET_PROJECT_NAME,
+              areas: ["config"],
+            },
+          },
+          {
+            path: "import-data",
+            component: ImportComponent,
             data: {
               project: CONSTS.MARKET_PROJECT_NAME,
               areas: ["config"],
