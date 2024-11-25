@@ -101,7 +101,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     });
     this._datesGroup = this._fb.group({
       RecordDate: ["", [Validators.required, ServerValidation]],
-      ExDate: ["", [, ServerValidation]],
+      ExDate: ["", [ServerValidation]],
       PaymentDate: ["", [Validators.required, ServerValidation]],
       OptionPeriodStart: ["", [ServerValidation]],
       OptionPeriodEnd: ["", [ServerValidation]],
@@ -292,6 +292,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   flattenErrors(obj) {
-    return Object.keys(obj).map((x) => obj[x]);
+    return Object.values(obj.message);
   }
 }
