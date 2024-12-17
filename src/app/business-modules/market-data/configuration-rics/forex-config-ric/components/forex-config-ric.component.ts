@@ -55,6 +55,7 @@ export class ForexConfigRicComponent extends PswCRUDComponent {
     this.displayedColumns = this.columns = [
       "Ric",
       "Description",
+      "RateFactor",
       "SourceApi",
       "IsActive",
       "Operations",

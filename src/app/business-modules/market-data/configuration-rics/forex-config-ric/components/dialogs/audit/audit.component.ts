@@ -22,6 +22,7 @@ const COLUMNS = [
   "UserName",
   "CreatedOn",
   "Description",
+  "RateFactor",
   "Type",
   "CurrencyID",
   "CurrencyDestID",

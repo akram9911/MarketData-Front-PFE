@@ -10,4 +10,5 @@ export interface ForexConfigRicDto {
   CurrencyID: number;
   CurrencyDestID: number;
   TenorDescriptionID: number;
+  RateFactor: number;
 }

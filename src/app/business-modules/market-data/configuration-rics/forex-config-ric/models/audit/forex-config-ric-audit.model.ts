@@ -17,4 +17,5 @@ export interface ForexConfigRicAudit {
   IntraDayTemplate: boolean;
   IsActive: boolean;
   SourceApi: string;
+  RateFactor: string;
 }

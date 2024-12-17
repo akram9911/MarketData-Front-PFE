@@ -68,6 +68,16 @@
           >{{ element?.Description }}
         </mat-cell>
       </ng-container>
+
+      <ng-container matColumnDef="RateFactor">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Rate Factor
+        </mat-header-cell>
+        <mat-cell mat-cell *matCellDef="let element"
+          >{{ element?.RateFactor }}
+        </mat-cell>
+      </ng-container>
+
       <ng-container matColumnDef="SourceApi">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
           SourceApi

@@ -104,7 +104,7 @@
       </div>
     </div>
     <div class="row">
-      <div class="col">
+      <div class="col-6">
         <mat-form-field color="accent">
           <mat-label>Tenor Description</mat-label>
           <mat-select formControlName="TenorDescriptionID">
@@ -120,6 +120,21 @@
             "
           >
             <div *ngFor="let err of errors.TenorDescriptionID">- {{ err }}</div>
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="col-6">
+        <mat-form-field color="accent">
+          <mat-label>Rate Factor</mat-label>
+          <mat-select formControlName="RateFactor">
+            <mat-option *ngFor="let e of rateFactorMap | keyvalue" [value]="e.key">
+              {{ e.value }}
+            </mat-option>
+          </mat-select>
+          <mat-error
+            *ngIf="addForm.controls['RateFactor'].hasError('ServerValidation')"
+          >
+            <div *ngFor="let err of errors.RateFactor">- {{ err }}</div>
           </mat-error>
         </mat-form-field>
       </div>

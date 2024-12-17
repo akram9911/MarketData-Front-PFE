@@ -92,3 +92,17 @@ export enum TransactionCurveType {
 export const TransactionCurveTypeMap = new Map<number, string>([
   [TransactionCurveType.MoroccanBondCurve, "MoroccanBondCurve"],
 ]);
+
+export enum ForexRateFactor {
+  One = 1,
+  Ten = 10,
+  Hundred = 100,
+  Thousand = 1000,
+}
+
+export const ForexRateFactorMap = new Map<number, string>([
+  [ForexRateFactor.One, "1"],
+  [ForexRateFactor.Ten, "10"],
+  [ForexRateFactor.Hundred, "100"],
+  [ForexRateFactor.Thousand, "1000"],
+]);

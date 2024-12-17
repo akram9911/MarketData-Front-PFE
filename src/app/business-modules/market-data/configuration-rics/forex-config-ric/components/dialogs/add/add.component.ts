@@ -10,6 +10,7 @@ import {
   TenorDescription,
 } from "../../../../../common/basic.model";
 import {
+  ForexRateFactorMap,
   InternalForexTypeMap,
   SourceApiMap,
 } from "../../../../../common/enums.enum";
@@ -34,6 +35,7 @@ export class AddComponent implements OnInit {
   tenorDescriptions: TenorDescription[] = [];
   typesMap = InternalForexTypeMap;
   sourceApiMap = SourceApiMap;
+  rateFactorMap = ForexRateFactorMap;
 
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
@@ -78,6 +80,7 @@ export class AddComponent implements OnInit {
       Type: ["", [Validators.required, ServerValidation]],
       TenorDescriptionID: ["", [ServerValidation]],
       SourceApi: ["", [ServerValidation]],
+      RateFactor: [1, [Validators.required, ServerValidation]],
     });
   }
 
