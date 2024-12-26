@@ -37,7 +37,10 @@ export class OpcvmComponent extends PswCRUDComponent {
         this.displayedColumns = this.columns = [
             "Isin",
             "DateValue",
-            "Value"
+            "Value",
+            "Funds",
+            "Sensitivity",
+            "Source",
           ];
         this.searchCriteria = new OpcvmSearchCriteria();
         this.SEARCH_CONTRAINT = () => {

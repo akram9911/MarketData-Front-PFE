@@ -3,4 +3,7 @@ export class Opcvm {
     Isin: string;
     ValueDate: Date;
     Value: number;
+    Funds: number;
+    Sensitivity: number;
+    Source: string;
   }

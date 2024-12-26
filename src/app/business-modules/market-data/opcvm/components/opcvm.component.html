@@ -114,6 +114,33 @@
           </mat-cell>
         </ng-container>
   
+        <ng-container matColumnDef="Funds">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Funds
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element?.Funds || '_' }}
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="Sensitivity">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Sensitivity
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element?.Sensitivity }}
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="Source">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Source
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element?.Source }}
+          </mat-cell>
+        </ng-container>
+
         <mat-header-row
           *matHeaderRowDef="displayedColumns; sticky: true"
         ></mat-header-row>
