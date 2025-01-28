@@ -120,15 +120,33 @@ export class AddComponent extends TerminateComponent implements OnInit {
   ngOnInit() {
     this.initForms();
     this.fillLists();
+    this.CotationValueChange(); 
   }
 
+  CotationValueChange() {
+    this._addForm.get('cotation.Quotation').valueChanges.subscribe((quotation) => {
+      const quotationModeControl = this._addForm.get('cotation.QuotationModeID');
+      const stockExchangeControl = this._addForm.get('cotation.StockExchangeID');
+ 
+      if (quotation) {
+        quotationModeControl.setValidators([Validators.required, ServerValidation]);
+        stockExchangeControl.setValidators([Validators.required, ServerValidation]);
+      } else {
+        quotationModeControl.clearValidators();
+        stockExchangeControl.clearValidators();
+      }
+ 
+      quotationModeControl.updateValueAndValidity();
+      stockExchangeControl.updateValueAndValidity();
+    });
+  }
   initForms() {
     this._generalGroup = this._fb.group({
       Isin: ["", [Validators.required, ServerValidation]],
       Ticker: ["", [Validators.required, ServerValidation]],
       Description: ["", [Validators.required, ServerValidation]],
       // AssetClassID: ["", [Validators.required, ServerValidation]],
-      AssetSubClassID: ["", [ServerValidation]],
+      AssetSubClassID: ["", [Validators.required, ServerValidation]],
 
       //SectorID: ["", [Validators.required, ServerValidation]],
       IssuerID: ["", [Validators.required, ServerValidation]],
