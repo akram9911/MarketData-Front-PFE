@@ -126,18 +126,14 @@ export class EditComponent extends TerminateComponent implements OnInit {
   CotationValueChange() {
     this._editForm.get('cotation.Quotation').valueChanges.subscribe((quotation) => {
       const quotationModeControl = this._editForm.get('cotation.QuotationModeID');
-      const stockExchangeControl = this._editForm.get('cotation.StockExchangeID');
  
       if (quotation) {
         quotationModeControl.setValidators([Validators.required, ServerValidation]);
-        stockExchangeControl.setValidators([Validators.required, ServerValidation]);
       } else {
         quotationModeControl.clearValidators();
-        stockExchangeControl.clearValidators();
       }
  
       quotationModeControl.updateValueAndValidity();
-      stockExchangeControl.updateValueAndValidity();
     });
   }
 
