@@ -54,6 +54,11 @@ import { EditComponent as RequiredFieldsEditComponent } from "./configuration/re
 import { AuditComponent as RequiredFieldsAuditComponent } from "./configuration/required-fields/components/dialogs/audit/audit.component";
 import { DeleteComponent as RequiredFieldsDeleteComponent } from "./configuration/required-fields/components/dialogs/delete/delete.component";
 
+import { AddComponent as NotificationRecipientAddComponent } from "./configuration/notification-recipients/components/dialogs/add/add.component";
+import { EditComponent as NotificationRecipientEditComponent } from "./configuration/notification-recipients/components/dialogs/edit/edit.component";
+import { AuditComponent as NotificationRecipientAuditComponent } from "./configuration/notification-recipients/components/dialogs/audit/audit.component";
+import { DeleteComponent as NotificationRecipientDeleteComponent } from "./configuration/notification-recipients/components/dialogs/delete/delete.component";
+
 import { AddComponent as DefaultValueAddComponent } from "./configuration/default-values/components/dialogs/add/add.component";
 import { EditComponent as DefaultValueEditComponent } from "./configuration/default-values/components/dialogs/edit/edit.component";
 import { DeleteComponent as DefaultValueDeleteComponent } from "./configuration/default-values/components/dialogs/delete/delete.component";
@@ -114,6 +119,9 @@ import { CancelComponent as ActionsCancelComponent } from './actions/components/
 import { CancelComponent as BondsCancelComponent} from './bonds/components/dialogs/cancel/cancel.component';
 import { CancelComponent as  OpcvmCancelComponent} from './opcvm/components/dialogs/cancel/cancel.component';
 import { CancelComponent as DividendeCancelComponent } from './dividendes/components/dialogs/cancel/cancel.component';
+import { NotificationRecipientService } from "./configuration/notification-recipients/services/notification-recipient.service";
+import { NotificationRecipientAuditService } from "./configuration/notification-recipients/services/audit/notification-recipient-audit.service";
+import { NotificationRecipientsComponent } from "./configuration/notification-recipients/components/notification-recipients.component";
 @NgModule({
   declarations: [
     HomeComponent,
@@ -141,6 +149,7 @@ import { CancelComponent as DividendeCancelComponent } from './dividendes/compon
     DefaultValuesComponent,
     HolidaysRuleComponent,
     RequiredFieldsComponent,
+    NotificationRecipientsComponent,
     EntitiesAddComponent,
     EntitiesEditComponent,
     EntitiesDeleteComponent,
@@ -160,6 +169,10 @@ import { CancelComponent as DividendeCancelComponent } from './dividendes/compon
     RequiredFieldsEditComponent,
     RequiredFieldsAuditComponent,
     RequiredFieldsDeleteComponent,
+    NotificationRecipientAddComponent,
+    NotificationRecipientEditComponent,
+    NotificationRecipientAuditComponent,
+    NotificationRecipientDeleteComponent,
     DefaultValueAddComponent,
     DefaultValueEditComponent,
     DefaultValueDeleteComponent,
@@ -205,6 +218,9 @@ import { CancelComponent as DividendeCancelComponent } from './dividendes/compon
 
     RequiredFieldsService,
     RequiredFieldsAuditService,
+
+    NotificationRecipientService,
+    NotificationRecipientAuditService,
 
     CorporateActionService,
     CorporateActionAuditService,

@@ -85,6 +85,7 @@ export const api_default_values_prefix =
 export const api_holidays_rule_prefix = "/HolidaysRules/";
 export const api_holidays_prefix = "/Holidays/";
 export const api_required_fields_prefix = "/CaRequiredFields/";
+export const api_notification_recipients_prefix = "/NotificationRecipients/";
 
 //Opcvm
 export const api_opcvm_prefix = "/Opcvms/";

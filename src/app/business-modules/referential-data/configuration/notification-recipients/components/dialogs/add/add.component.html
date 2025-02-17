@@ -1,0 +1,48 @@
+<h1 mat-dialog-title>Add Required Field</h1>
+<div class="container-fluid" mat-dialog-content>
+  <form class="mat-dialog-content" (ngSubmit)="submit()" [formGroup]="_addForm">
+    <mat-form-field color="primary" appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput type="text" formControlName="Name" />
+      <mat-error
+        *ngIf="_addForm.controls['Name'].hasError('ServerValidation')"
+      >
+        <div *ngFor="let err of errors?.message?.Name">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field color="primary" appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="Email" />
+      <mat-error
+        *ngIf="_addForm.controls['Email'].hasError('ServerValidation')"
+      >
+        <div *ngFor="let err of errors?.message?.Email">- {{ err }}</div>
+      </mat-error>
+    </mat-form-field>
+    <div formArrayName="NotificationPreferences">
+      <div *ngFor="let preference of notificationPreferences.controls; let i = index">
+        <mat-checkbox color="primary" [formControlName]="i">
+          {{ NotificationTypeMap.get(i) }}
+        </mat-checkbox>
+        <mat-error *ngIf="notificationPreferences.controls[i].hasError('ServerValidation')">
+          <div *ngFor="let err of errors?.message?.NotificationPreferences">- {{ err }}</div>
+        </mat-error>
+      </div>
+    </div>
+    
+    <hr>
+    <div mat-dialog-actions align="end">
+      <button mat-button (click)="onNoClick()" tabindex="-1" color="warn" type="button">
+        Cancel
+      </button>
+      <button
+        mat-raised-button
+        type="submit"
+        color="primary"
+        [disabled]="!_addForm.valid"
+      >
+        <mat-icon>add</mat-icon> Add
+      </button>
+    </div>
+  </form>
+</div>

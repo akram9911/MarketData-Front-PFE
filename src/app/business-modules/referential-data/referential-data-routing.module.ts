@@ -25,6 +25,7 @@ import { OpcvmComponent } from "./opcvm/components/opcvm.component";
 import { IndicesComponent } from "./indices/components/indices.component";
 import { TenorComponent } from "./Tenors/components/tenor.component";
 import { DividendesComponent } from "./dividendes/components/dividendes.component";
+import { NotificationRecipientsComponent } from "./configuration/notification-recipients/components/notification-recipients.component";
 
 
 const routes: Routes = [
@@ -111,6 +112,16 @@ const routes: Routes = [
                   areas: ["administration"],
                   envurl: environment.REFERENTIAL_API_URL,
                   entity: "CaRequiredFieldAudit",
+                },
+              },
+              {
+                path: "notification-recipients",
+                component: NotificationRecipientsComponent,
+                data: {
+                  project: CONSTS.REFERENTIAL_PROJECT_NAME,
+                  areas: ["administration"],
+                  envurl: environment.REFERENTIAL_API_URL,
+                  entity: "NotificationRecipientAudit",
                 },
               },
             ],

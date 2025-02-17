@@ -745,6 +745,17 @@ export class SidebarComponent implements OnInit {
           areas: ["administration"],
         },
         {
+          name: "Notification Recipients",
+          route: "referential/configuration/notification-recipients",
+          icon: "keyboard_arrow_right",
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.REFERENTIAL_PROJECT_NAME,
+          areas: ["administration"],
+          children: [],
+        },
+        {
           name: "Import Data",
           route: "referential/import",
           icon: "cloud_upload",

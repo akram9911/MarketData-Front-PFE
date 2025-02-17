@@ -11,3 +11,11 @@ export const TablesMap = new Map<number, string>([
   [Tables.Equities, "Equities"],
   [Tables.OPCVM, "OPCVM"],
 ]);
+
+export enum NotificationType {
+  InstrumentCreated,
+}
+
+export const NotificationTypeMap = new Map<number, string>([
+  [NotificationType.InstrumentCreated, "InstrumentCreated"],
+]);

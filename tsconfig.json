@@ -29,5 +29,5 @@
   "include": [
     "src/**/*.ts",
     "projects/**/*.ts"
-  ]
+, "src/app/business-modules/referential-data/configuration/notification-recipients/services/notification-recipient.service.ts"  ]
 }
