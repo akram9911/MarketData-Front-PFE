@@ -282,18 +282,19 @@
             <b>Prospectus</b>
           </td>
           <td>
-            <mat-chip-listbox *ngIf="selectedBond?.TermSheet != null">
+            <mat-chip-listbox *ngIf="termsheets?.length > 0">
               <mat-chip-option
+                *ngFor="let termSheet of termsheets"
                 (click)="
                   Download(
-                    selectedBond?.TermSheet.InformationDocContent,
-                    selectedBond?.TermSheet.InformationDocName
+                    termSheet.InformationDocContent,
+                    termSheet.InformationDocName
                   )
                 "
                 class="download-chip"
               >
                 <mat-icon>attach_file</mat-icon>
-                {{ selectedBond?.TermSheet.InformationDocName }}
+                {{ termSheet.InformationDocName }}
               </mat-chip-option>
             </mat-chip-listbox>
           </td>

@@ -1325,6 +1325,29 @@
               </mat-form-field>
             </div>
           </div>
+          <div class="row">
+            <div class="col-6">
+              <input type="file" (change)="onFileChange($event)" multiple />
+            </div>
+          
+            <div class="col-6">
+              <mat-chip-listbox *ngIf="termSheets?.length > 0">
+                <mat-chip-option
+                  *ngFor="let termSheet of termSheets; let i = index"
+                  (click)="Download(termSheet.InformationDocContent, termSheet.InformationDocName)"
+                  class="download-chip"
+                >
+                  <mat-icon>
+                    attach_file
+                  </mat-icon>
+                  {{ termSheet.InformationDocName }}
+                  <button mat-icon-button color="warn" (click)="removeTermSheet(i)">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </mat-chip-option>
+              </mat-chip-listbox>
+            </div>
+          </div>
         </div>
         <mat-action-row>
           <button

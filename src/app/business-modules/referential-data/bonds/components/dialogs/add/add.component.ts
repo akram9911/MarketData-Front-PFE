@@ -106,6 +106,7 @@ import { Tenor } from "../../../../Tenors/models/tenor.model";
 import { TenorService } from "../../../../Tenors/services/tenor.service";
 import { IndexationTenorService } from "../../../../IndexationTenor/services/indexationTenor.service";
 import { IndexationTenor } from "../../../../IndexationTenor/models/indexationTenor.model";
+import { BondTermsheetService } from "../../../services/bond-termsheet.service";
 @Component({
   selector: "app-add",
   templateUrl: "./add.component.html",
@@ -224,6 +225,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     private _bondOptionservice: BondOptionService,
     private _bondCOptionService: BondConvertibilityOptionService,
     private _cashflowService: CashflowService,
+    private _termsheetService: BondTermsheetService,
     private _issuerService: IssuerService,
     private _centralizingAgentService: CentralizingAgentService,
     private _guarantorService: GuarantorService,
@@ -991,27 +993,43 @@ export class AddComponent extends TerminateComponent implements OnInit {
       return flattenObject(element);
     });
   }
-
-  prospectus: TermSheet;
-  // Upload prospectus
-  onFileChange(event) {
-    const reader = new FileReader();
-
-    if (event.target.files && event.target.files.length) {
-      const [file] = event.target.files;
-      reader.readAsArrayBuffer(file);
-      const fileByteArray = [];
-
-      reader.onload = () => {
-        const arr = new Uint8Array(reader.result as ArrayBuffer);
-        for (let i = 0; i < arr.length; i++) {
-          fileByteArray.push(arr[i]);
-        }
-        this.prospectus = new TermSheet(fileByteArray);
-        this.prospectus.InformationDocName = file.name;
-      };
-    }
+  
+  mapProspectusesWithBondId(id: number): TermSheet[] {
+    return this.prospectuses.map(prospectus => ({
+      ...prospectus,
+      BondID: id 
+    }));
   }
+
+  prospectuses: TermSheet[] = [];
+  // Upload prospectus
+  onFileChange(event: any) {
+    const files: FileList = event.target.files;
+  
+    if (files && files.length) {
+      Array.from(files).forEach((file: File) => {
+        const reader = new FileReader();
+        const fileByteArray: number[] = [];
+  
+        reader.onload = () => {
+          const arr = new Uint8Array(reader.result as ArrayBuffer);
+          for (let i = 0; i < arr.length; i++) {
+            fileByteArray.push(arr[i]);
+          }
+  
+          const termSheet = new TermSheet(fileByteArray);
+          termSheet.InformationDocName = file.name;
+  
+          const alreadyExists = this.prospectuses.some(p => p.InformationDocName === file.name);
+          if (!alreadyExists) {
+            this.prospectuses.push(termSheet);
+          }
+        };
+  
+        reader.readAsArrayBuffer(file);
+      });
+    }
+  }  
 
   loading = false;
 
@@ -1039,6 +1057,9 @@ export class AddComponent extends TerminateComponent implements OnInit {
             ),
             this._cashflowService.AddItems(
               this.getBondCashflowsFromForm(this.createdBond.ID)
+            ),
+            this._termsheetService.AddItems(
+              this.mapProspectusesWithBondId(this.createdBond.ID)
             ),
           ];
           if (obs.length === 0) {
@@ -1207,8 +1228,12 @@ IsFloatingOnChangeValue() {
   getValueFromForm() {
     //  return new BondDto(flattenObject(this._addForm.value))
     const addFormRawValue = this._addForm.getRawValue();
-    if (this.prospectus) {
-      this.prospectus.Isin = addFormRawValue.general.Isin;
+    if (this.prospectuses && this.prospectuses.length) {
+      const isin = addFormRawValue.general.Isin;
+  
+      this.prospectuses.forEach((prospectus) => {
+        prospectus.Isin = isin;
+      });
     }
     const othersRawValue=this._extrasGroup.getRawValue();
     return new BondDto({
@@ -1273,7 +1298,7 @@ IsFloatingOnChangeValue() {
       IsCallable: this._optionaliteGroup.value.IsCallable,
       IsPuttable: this._optionaliteGroup.value.IsPuttable,
       IsConvertible: this._convertibiliteGroup.value.IsConvertible,
-      TermSheet: this.prospectus,
+      TermSheet: this.prospectuses,
 
       DepositaireID: this._extrasGroup.value.DepositaireID,
       IsTaxExemption: this._extrasGroup.value.IsTaxExemption,

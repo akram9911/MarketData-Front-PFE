@@ -100,6 +100,9 @@ import { Tenor } from "../../../../Tenors/models/tenor.model";
 import { TenorService } from "../../../../Tenors/services/tenor.service";
 import { IndexationTenorService } from "../../../../IndexationTenor/services/indexationTenor.service";
 import { IndexationTenor } from "../../../../IndexationTenor/models/indexationTenor.model";
+import { TermSheet } from "src/app/business-modules/referential-data/common/models/termsheet.model";
+import { saveAs } from "file-saver";
+import { BondTermsheetService } from "../../../services/bond-termsheet.service";
 
 @Component({
   selector: "app-edit",
@@ -178,7 +181,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
   depositairesCentral: BasicModel[] = [];
   tenors : Tenor[] = [];
   allTenors : Tenor[] = [];
-
+ 
+  termSheets: TermSheet[] = [];
   indexationsTenors : IndexationTenor[];
 
   _editForm: UntypedFormGroup;
@@ -219,6 +223,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _bondOptionservice: BondOptionService,
     private _bondCOptionService: BondConvertibilityOptionService,
     private _cashflowService: CashflowService,
+    private _termsheetService: BondTermsheetService,
     private _issuerService: IssuerService,
     private _guarantorService: GuarantorService,
     private _basicTypeGetterService: BasicTypeGetterService,
@@ -680,6 +685,18 @@ export class EditComponent extends TerminateComponent implements OnInit {
               this.addCashflow(x);
             });
           });
+
+        this._bondService
+          .getTermsheets(bond.ID)
+          .pipe(takeUntil(this._destroyed$))
+          .subscribe(
+            (res) => {
+              this.termSheets = res;
+            },
+            (err) => {
+              this.termSheets = [];
+            }
+          );
       });
   }
 
@@ -1158,6 +1175,57 @@ export class EditComponent extends TerminateComponent implements OnInit {
     });
   }
 
+  mapTermSheetsWithBondId(id: number): TermSheet[] {
+    return this.termSheets.map(ts => ({
+      ...ts,
+      BondID: id 
+    }));
+  }
+
+  // Upload prospectus
+  onFileChange(event: any) {
+    const files: FileList = event.target.files;
+
+    if (files && files.length) {
+      Array.from(files).forEach((file: File) => {
+        const reader = new FileReader();
+        const fileByteArray: number[] = [];
+
+        reader.onload = () => {
+          const arr = new Uint8Array(reader.result as ArrayBuffer);
+          for (let i = 0; i < arr.length; i++) {
+            fileByteArray.push(arr[i]);
+          }
+
+          const termSheet = new TermSheet(fileByteArray);
+          termSheet.InformationDocName = file.name;
+
+          const alreadyExists = this.termSheets.some(p => p.InformationDocName === file.name);
+          if (!alreadyExists) {
+            this.termSheets.push(termSheet);
+          }
+        };
+
+        reader.readAsArrayBuffer(file);
+      });
+    }
+  }  
+
+  removeTermSheet(index: number) {
+    this.termSheets.splice(index, 1);
+  }
+
+  Download(file, filename) {
+    const byteCharacters = atob(file);
+    const byteNumbers = new Array(byteCharacters.length);
+    for (let i = 0; i < byteCharacters.length; i++) {
+      byteNumbers[i] = byteCharacters.charCodeAt(i);
+    }
+    const byteArray = new Uint8Array(byteNumbers);
+    const blob = new Blob([byteArray]);
+    saveAs(blob, filename);
+  }
+
   submit() {
     this.loading = true;
     this.updatedFlag = false;
@@ -1223,6 +1291,9 @@ export class EditComponent extends TerminateComponent implements OnInit {
               );
             }
           });
+
+          obs.push(this._termsheetService.UpdateAllByBond(this.data.ID, this.mapTermSheetsWithBondId(this.data.ID)));
+
           if (obs.length == 0) {
             this.loading = false;
             this.updatedFlag = true;
@@ -1393,6 +1464,14 @@ export class EditComponent extends TerminateComponent implements OnInit {
 
   // Form Value Getters
   getValueFromForm() {
+    const addFormRawValue = this._editForm.getRawValue();
+    if (this.termSheets && this.termSheets.length) {
+      const isin = addFormRawValue.general.Isin;
+  
+      this.termSheets.forEach((ts) => {
+        ts.Isin = isin;
+      });
+    }
     //  return new BondDto(flattenObject(this._editForm.value))
     const updateFormRawValue = this._editForm.getRawValue();
     const othersRawValue=this._extrasGroup.getRawValue();

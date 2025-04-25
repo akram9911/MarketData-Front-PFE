@@ -5,6 +5,7 @@ export class TermSheet {
   Isin: string;
   InformationDocContent: any;
   InformationDocName: string;
+  BondId: number;
 
   constructor(filecontent: any) {
     this.InformationDocContent = filecontent;

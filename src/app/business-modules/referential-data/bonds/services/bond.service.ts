@@ -14,6 +14,7 @@ import { BondCashFlows } from "../models/bond-cashflow.model";
 import { BondSearchCriteria } from "../../entities/models/bond-search-criteria.model";
 import { BondDto } from "../models/bond-dto.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
+import { TermSheet } from "../../common/models/termsheet.model";
 
 @Injectable({
   providedIn: "root",
@@ -79,6 +80,12 @@ export class BondService extends ApiService<Bond> {
   public getBondCashFlows(id: number): Observable<BondCashFlows[]> {
     return super.getAnyList<BondCashFlows>(
       Routes.api_bond_prefix + id + "/BondCashFlows"
+    );
+  }
+
+  public getTermsheets(id: number): Observable<TermSheet[]> {
+    return super.getAnyList<TermSheet>(
+      Routes.api_bond_prefix + id + "/Termsheets"
     );
   }
 

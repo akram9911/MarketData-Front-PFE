@@ -1322,9 +1322,22 @@
 
           <div class="row">
             <div class="col-6">
-              <input type="file" (change)="onFileChange($event)" />
+              <input type="file" (change)="onFileChange($event)" multiple />
+            </div>
+          
+            <div class="col-6">
+              <mat-chip-listbox *ngIf="prospectuses?.length > 0">
+                <mat-chip-option
+                  *ngFor="let p of prospectuses"
+                  class="download-chip"
+                >
+                  <mat-icon>attach_file</mat-icon>
+                  {{ p.InformationDocName }}
+                </mat-chip-option>
+              </mat-chip-listbox>
             </div>
           </div>
+          
         </div>
         <mat-action-row>
           <button

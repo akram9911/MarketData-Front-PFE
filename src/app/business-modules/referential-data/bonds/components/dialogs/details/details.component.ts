@@ -15,6 +15,7 @@ import { saveAs } from "file-saver";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
 import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { TermSheet } from "src/app/business-modules/referential-data/common/models/termsheet.model";
 
 @Component({
   selector: "app-details",
@@ -81,6 +82,8 @@ export class DetailsComponent extends TerminateComponent implements OnInit {
     "ResetFrequency",
   ];
 
+  termsheets: TermSheet[] = [];
+
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -135,6 +138,18 @@ export class DetailsComponent extends TerminateComponent implements OnInit {
         },
         (err) => {
           this.bondCashFlows = [];
+        }
+      );
+
+    this._bondService
+      .getTermsheets(this.data.element.ID)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.termsheets = res;
+        },
+        (err) => {
+          this.termsheets = [];
         }
       );
   }

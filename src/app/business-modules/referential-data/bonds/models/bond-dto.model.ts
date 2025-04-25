@@ -180,7 +180,7 @@ export const BondDtoDefaultValues = new Map<string, any>([
   ["CalendarID", ""],
   ["MaturityDateRollingID", "NON_AJUSTE"],
   ["DayCountID", "ACT_ACT"],
-  ["DateRollingID", "NON_AJUSTE"],
+  ["DateRollingID", "FOLLOWING"],
   ["AccruedDayCountID", "ACT_ACT"],
   ["CouponRounding", 9],
   ["AmortizationRounding", 9],
@@ -192,5 +192,5 @@ export const BondDtoDefaultValues = new Map<string, any>([
   ["TypeOfPaymentLagDaysID", ""],
   ["ValidationStatusID", "NEW"],
   ["CouponResetBusLagB", true],
-  ["CouponResetInArrearB",true]
+  ["CouponResetInArrearB",false]
 ]);

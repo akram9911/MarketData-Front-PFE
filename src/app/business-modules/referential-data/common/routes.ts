@@ -14,6 +14,7 @@ export const api_bond_cashflows_prefix = "/BondCashFlows/";
 export const api_bond_options_prefix = "/BondOptions/";
 export const api_bond_convertibility_options_prefix =
   "/BondConvertibilityOptions/";
+export const api_bond_termsheet_prefix = "/Termsheets/";
 export const api_guarantor_prefix = "/Guarantors/";
 export const api_issuer_prefix = "/Issuers/";
 export const api_centralizing_agent_prefix = "/CentralizingAgents/";
