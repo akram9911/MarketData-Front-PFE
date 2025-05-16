@@ -26,3 +26,20 @@ export class DividendeDto{
     OpcvmID: number;
     Motif:string;
 }
+
+export const DividendeDtoDefaultValues = new Map<string, any>([
+    ["FormID", ""],
+    ["InitialFaceValue", 1],
+    ["CurrencyID", ""],
+    ["StockExchangeID", ""],
+    ["QuotationNatureID", ""],
+    ["QuantityTypeID", ""],
+    ["IssueAmount", 1],
+    ["NombreTitreEmis", 1],
+    ["DepositaireCentralID", ""],
+    ["CategorieFiscaleID", ""],
+    ["ModeReglementID", ""],
+    ["DebutExercice", ""],
+    ["FinExercice", ""],
+  ]);
+  

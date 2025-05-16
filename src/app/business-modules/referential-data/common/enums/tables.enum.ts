@@ -2,7 +2,8 @@ export enum Tables {
   Bonds = 1,
   Equities,
   BondConvertibilities,
-  OPCVM
+  OPCVM,
+  Dividendes
 }
 
 export const TablesMap = new Map<number, string>([
@@ -10,6 +11,7 @@ export const TablesMap = new Map<number, string>([
   [Tables.BondConvertibilities, "BondConvertibilities"],
   [Tables.Equities, "Equities"],
   [Tables.OPCVM, "OPCVM"],
+  [Tables.Dividendes, "Dividendes"],
 ]);
 
 export enum NotificationType {

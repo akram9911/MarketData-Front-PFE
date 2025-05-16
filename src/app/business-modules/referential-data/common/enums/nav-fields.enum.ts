@@ -19,7 +19,12 @@ export enum Navfields {
   Form,
   CentralizingAgent,
   Issuer,
-  ValidationStatus
+  ValidationStatus,
+  QuotationNature, 
+  QuantityType,
+  DepositaireCentral, 
+  CategorieFiscale, 
+  ModeReglement
 }
 
 export const NavfieldsMap = new Map<number, string>([
@@ -44,4 +49,9 @@ export const NavfieldsMap = new Map<number, string>([
   [Navfields.CentralizingAgent, "CentralizingAgent"],
   [Navfields.Issuer, "Issuer"],
   [Navfields.ValidationStatus, "ValidationStatus"],
+  [Navfields.QuotationNature, "QuotationNature"],
+  [Navfields.QuantityType, "QuantityType"],
+  [Navfields.DepositaireCentral, "DepositaireCentral"],
+  [Navfields.CategorieFiscale, "CategorieFiscale"],
+  [Navfields.ModeReglement, "ModeReglement"],
 ]);
