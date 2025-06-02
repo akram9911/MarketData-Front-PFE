@@ -9,6 +9,7 @@ import * as CommonRoutes from "src/app/core/common/routes";
 import * as Routes from "../../common/routes";
 import { OpcvmDto } from '../models/opcvm-dto.model';
 import { OpcvmSearchCriteria } from '../models/opcvm-search-criteria.model';
+import { OpcvmTermSheet } from '../models/opcvm-term-sheet.model';
 
 @Injectable({
   providedIn: 'root'
@@ -57,6 +58,11 @@ export class OpcvmService extends ApiService<Opcvm> {
     );
   }
 
+  public getTermsheets(id: number): Observable<OpcvmTermSheet[]> {
+    return super.getAnyList<OpcvmTermSheet>(
+      Routes.api_opcvm_prefix + id + "/Termsheets"
+    );
+  }
 
   public Add(model: OpcvmDto): Observable<Opcvm> {
     return super.post(Routes.api_opcvm_prefix, model);

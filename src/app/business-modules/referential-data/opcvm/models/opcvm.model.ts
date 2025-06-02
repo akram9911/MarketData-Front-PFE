@@ -31,6 +31,7 @@ import {
   ModeReglement,
   StatutLegal
 } from "../../common/models/common-models.model";
+import { OpcvmTermSheet } from "./opcvm-term-sheet.model";
 
 export class Opcvm {
   ID: number;
@@ -78,6 +79,7 @@ export class Opcvm {
   IsDematerialized: boolean;
   CentralizingAgentID: number;
   CentralizingAgent: CentralizingAgent;
+  OpcvmTermSheets: OpcvmTermSheet[]
   IsDelisted: boolean;
   DelistingDate: Date;
   IsIndex: boolean;

@@ -5,6 +5,8 @@ import { Equity } from "../../../models/equity.model";
 import { TerminateComponent } from "src/app/core/ui/components/terminate/terminate.component";
 import { takeUntil } from "rxjs/operators";
 import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { EquityTermSheet } from "../../../models/equity-term-sheet.model";
+import * as saveAs from "file-saver";
 
 @Component({
   selector: "app-details",
@@ -15,6 +17,9 @@ export class DetailsComponent extends TerminateComponent implements OnInit {
   detailedAction: Equity;
   forValidate: boolean;
   errors: any;
+
+  termsheets: EquityTermSheet[] = [];
+
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -31,11 +36,34 @@ export class DetailsComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.detailedAction = res;
       });
-      if(this.data.forValidate){
-        this.forValidate=true;
-      }else{
-        this.forValidate=false;
-      }
+    if (this.data.forValidate) {
+      this.forValidate = true;
+    } else {
+      this.forValidate = false;
+    }
+
+    this._equityService
+      .getTermsheets(this.data.element.ID)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.termsheets = res;
+        },
+        (err) => {
+          this.termsheets = [];
+        }
+      );
+  }
+
+  Download(file, filename) {
+    const byteCharacters = atob(file);
+    const byteNumbers = new Array(byteCharacters.length);
+    for (let i = 0; i < byteCharacters.length; i++) {
+      byteNumbers[i] = byteCharacters.charCodeAt(i);
+    }
+    const byteArray = new Uint8Array(byteNumbers);
+    const blob = new Blob([byteArray]);
+    saveAs(blob, filename);
   }
 
   onNoClick() {

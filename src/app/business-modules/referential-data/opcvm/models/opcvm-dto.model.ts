@@ -1,3 +1,4 @@
+import { OpcvmTermSheet } from "./opcvm-term-sheet.model";
 import { OpcvmCompositionType } from "./opcvm.model";
 
 export class OpcvmDto {
@@ -31,6 +32,7 @@ export class OpcvmDto {
   IsPayDividend: boolean;
   IsDematerialized: boolean;
   CentralizingAgentID: number;
+  OpcvmTermSheets: OpcvmTermSheet[]
   IsDelisted: boolean;
   DelistingDate: string;
   IsIndex: boolean;

@@ -1298,7 +1298,7 @@ IsFloatingOnChangeValue() {
       IsCallable: this._optionaliteGroup.value.IsCallable,
       IsPuttable: this._optionaliteGroup.value.IsPuttable,
       IsConvertible: this._convertibiliteGroup.value.IsConvertible,
-      TermSheet: this.prospectuses,
+      TermSheets: this.prospectuses,
 
       DepositaireID: this._extrasGroup.value.DepositaireID,
       IsTaxExemption: this._extrasGroup.value.IsTaxExemption,

@@ -50,6 +50,9 @@ import { BasicTypes } from "../../../../basic/services/basic-factory";
 import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
 import { ServerValidation } from "src/app/core/forms/validators/custom-validators";
 import { BondSubClassService } from "../../../../basic/services/basic.service";
+import { EquityTermsheetService } from "../../../services/equity-termsheet.service";
+import { EquityTermSheet } from "../../../models/equity-term-sheet.model";
+import { Equity } from "../../../models/equity.model";
 
 @Component({
   selector: "app-add",
@@ -102,6 +105,10 @@ export class AddComponent extends TerminateComponent implements OnInit {
   _otherGroup: UntypedFormGroup;
   errors: any;
 
+  // submit Equity
+    createdFlag = false;
+    createdEquity: Equity;
+
   constructor(
     public dialogRef: MatDialogRef<AddComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -111,6 +118,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     private _defaultValueService: DefaultValuesService,
     private _basicTypeGetterService: BasicTypeGetterService,
     private _bondSubClassService : BondSubClassService,
+    private _termsheetService: EquityTermsheetService,
     private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -428,12 +436,62 @@ export class AddComponent extends TerminateComponent implements OnInit {
 
   }
 
+  mapProspectusesWithEquityId(id: number): EquityTermSheet[] {
+    return this.prospectuses.map(prospectus => ({
+      ...prospectus,
+      EquityID: id
+    }));
+  }
+
+  prospectuses: EquityTermSheet[] = [];
+  // Upload prospectus
+  onFileChange(event: any) {
+    const files: FileList = event.target.files;
+
+    if (files && files.length) {
+      Array.from(files).forEach((file: File) => {
+        const reader = new FileReader();
+        const fileByteArray: number[] = [];
+
+        reader.onload = () => {
+          const arr = new Uint8Array(reader.result as ArrayBuffer);
+          for (let i = 0; i < arr.length; i++) {
+            fileByteArray.push(arr[i]);
+          }
+
+          const termSheet = new EquityTermSheet(fileByteArray);
+          termSheet.InformationDocName = file.name;
+
+          const alreadyExists = this.prospectuses.some(p => p.InformationDocName === file.name);
+          if (!alreadyExists) {
+            this.prospectuses.push(termSheet);
+          }
+        };
+
+        reader.readAsArrayBuffer(file);
+      });
+    }
+  }
+
   submit() {
     this._equityService
       .Add(this.getValueFromForm())
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
+          this.createdEquity = res;
+          this._termsheetService.AddItems(
+            this.mapProspectusesWithEquityId(this.createdEquity.ID)
+          ).pipe(takeUntil(this._destroyed$))
+          .subscribe(
+              (res) => {
+                this.createdFlag = true;
+                this.errors = null;
+              },
+              (err) => {
+                this.errors = err.message;
+              }
+          );
           this.dialogRef.close({
             status : DialogResponseStatus.Success
           } as DialogResponse);
@@ -446,6 +504,15 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   getValueFromForm() {
+    //  return new EquityDto(flattenObject(this._addForm.value))
+    const addFormRawValue = this._addForm.getRawValue();
+    if (this.prospectuses && this.prospectuses.length) {
+      const isin = addFormRawValue.general.Isin;
+  
+      this.prospectuses.forEach((prospectus) => {
+        prospectus.Isin = isin;
+      });
+    }
     const othersRawValue=this._otherGroup.getRawValue();
     return new EquityDto({
       Isin: this._addForm.value.general.Isin,
@@ -480,6 +547,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CurrentFaceValueDate: SHORTDATE(
         this._addForm.value.other.CurrentFaceValueDate
       ),
+      EquityTermSheets: this.prospectuses,
       //New fields
       IsPayDevidend: this._addForm.value.other.IsPayDevidend,
       IsTaxExemption: this._addForm.value.other.IsTaxExemption,

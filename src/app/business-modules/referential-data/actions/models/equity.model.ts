@@ -71,7 +71,7 @@ export class Equity implements IModel {
   Form: Form;
   IsDematerialized: boolean;
   DataSourceType: string;
-  EquityTermSheet: EquityTermSheet;
+  EquityTermSheets: EquityTermSheet[];
 
   //New fields
   IsPayDevidend: boolean;

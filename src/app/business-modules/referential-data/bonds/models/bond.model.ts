@@ -71,7 +71,7 @@ export class Bond implements IModel {
   MaturityDateRolling: MaturityDateRolling;
   Sector: Sector;
   Seniority: Seniority;
-  TermSheet?: TermSheet[];
+  TermSheets?: TermSheet[];
   TypeOfExDvdDays?: TypeOfExDvdDays;
   TypeOfPaymentLagDays?: TypeOfPaymentLagDays;
   ID: number;

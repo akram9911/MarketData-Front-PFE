@@ -7,4 +7,9 @@ export class EquityTermSheet implements IModel {
   Isin: string;
   InformationDocContent: Blob;
   InformationDocName: string;
+  EquityId: number;
+
+  constructor(filecontent: any) {
+    this.InformationDocContent = filecontent;
+  }
 }

@@ -10,6 +10,7 @@ import * as CommonRoutes from "../../../../core/common/routes";
 import { EquitySearchCriteria } from "../models/search/equity-search-criteria.model";
 import { EquityDto } from "../models/search/equity-dto.model";
 import { EnvService } from "src/app/core/services/settings/env.service";
+import { EquityTermSheet } from "../models/equity-term-sheet.model";
 
 @Injectable({
   providedIn: "root",
@@ -56,6 +57,12 @@ export class EquityService extends ApiService<Equity> {
         "&pageSize=" +
         pageSize,
       model
+    );
+  }
+
+  public getTermsheets(id: number): Observable<EquityTermSheet[]> {
+    return super.getAnyList<EquityTermSheet>(
+      Routes.api_equities_prefix + id + "/Termsheets"
     );
   }
 

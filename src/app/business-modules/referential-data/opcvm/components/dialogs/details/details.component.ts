@@ -12,6 +12,8 @@ import {
 import { OpcvmCompositionService } from "../../../services/opcvm-composition.service";
 import { OpcvmComponent } from "../../opcvm.component";
 import { DialogResponse, DialogResponseStatus } from "src/app/core/ui/models/dialog-response.model";
+import { OpcvmTermSheet } from "../../../models/opcvm-term-sheet.model";
+import * as saveAs from "file-saver";
 
 @Component({
   selector: "app-details",
@@ -24,6 +26,8 @@ export class DetailsComponent extends TerminateComponent implements OnInit {
   opcvmLinkType = OpcvmCompositionType;
   forValidate: boolean;
   errors: any;
+
+  termsheets: OpcvmTermSheet[] = [];
 
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,
@@ -44,11 +48,34 @@ export class DetailsComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => {
         this.opcvmLinks = res;
       });
-      if(this.data.forValidate){
-        this.forValidate=true;
-      }else{
-        this.forValidate=false;
-      }
+    if (this.data.forValidate) {
+      this.forValidate = true;
+    } else {
+      this.forValidate = false;
+    }
+
+    this._opcvmService
+      .getTermsheets(this.data.element.ID)
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe(
+        (res) => {
+          this.termsheets = res;
+        },
+        (err) => {
+          this.termsheets = [];
+        }
+      );
+  }
+
+  Download(file, filename) {
+    const byteCharacters = atob(file);
+    const byteNumbers = new Array(byteCharacters.length);
+    for (let i = 0; i < byteCharacters.length; i++) {
+      byteNumbers[i] = byteCharacters.charCodeAt(i);
+    }
+    const byteArray = new Uint8Array(byteNumbers);
+    const blob = new Blob([byteArray]);
+    saveAs(blob, filename);
   }
 
   onNoClick() {

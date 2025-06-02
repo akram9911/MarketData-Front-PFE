@@ -66,12 +66,16 @@ import { ServerValidation } from "src/app/core/forms/validators/custom-validator
 import { OpcvmCompositionDto, OpcvmDto } from "../../../models/opcvm-dto.model";
 import { OpcvmService } from "../../../services/opcvm.service";
 import {
+  Opcvm,
   OpcvmCompositionType,
   OpcvmCompositionTypeMap,
   OpcvmDtoDefaultValues,
 } from "../../../models/opcvm.model";
 import { OpcvmCompositionService } from "../../../services/opcvm-composition.service";
 import { BondSubClassService, IndexationsService } from "../../../../basic/services/basic.service";
+import { OpcvmTermsheetService } from "../../../services/opcvm-termsheet.service";
+import { OpcvmTermSheet } from "../../../models/opcvm-term-sheet.model";
+import { forkJoin, Observable, of } from "rxjs";
 
 @Component({
   selector: "app-add",
@@ -131,6 +135,10 @@ export class AddComponent extends TerminateComponent implements OnInit {
   _otherGroup: UntypedFormGroup;
   _linksGroup: UntypedFormArray;
   errors: any;
+
+  // submit Equity
+  createdFlag = false;
+  createdOpcvm: Opcvm;
 
   selectedIsins = {
     Bonds: [],
@@ -196,6 +204,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
     private _defaultvalueService: DefaultValuesService,
     private _bondSubClassService: BondSubClassService,
     private _indexationsService: IndexationsService,
+    private _termsheetService: OpcvmTermsheetService,
     private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -646,8 +655,46 @@ export class AddComponent extends TerminateComponent implements OnInit {
     });
   }
 
+  mapProspectusesWithOpcvmId(id: number): OpcvmTermSheet[] {
+    return this.prospectuses.map(prospectus => ({
+      ...prospectus,
+      OpcvmID: id
+    }));
+  }
+
+  prospectuses: OpcvmTermSheet[] = [];
+  // Upload prospectus
+  onFileChange(event: any) {
+    const files: FileList = event.target.files;
+
+    if (files && files.length) {
+      Array.from(files).forEach((file: File) => {
+        const reader = new FileReader();
+        const fileByteArray: number[] = [];
+
+        reader.onload = () => {
+          const arr = new Uint8Array(reader.result as ArrayBuffer);
+          for (let i = 0; i < arr.length; i++) {
+            fileByteArray.push(arr[i]);
+          }
+
+          const termSheet = new OpcvmTermSheet(fileByteArray);
+          termSheet.InformationDocName = file.name;
+
+          const alreadyExists = this.prospectuses.some(p => p.InformationDocName === file.name);
+          if (!alreadyExists) {
+            this.prospectuses.push(termSheet);
+          }
+        };
+
+        reader.readAsArrayBuffer(file);
+      });
+    }
+  }
+
   linksError = false;
   loading = false;
+
   submit() {
     this.linksError = false;
     this.loading = true;
@@ -656,32 +703,41 @@ export class AddComponent extends TerminateComponent implements OnInit {
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (opcvm) => {
+          this.createdOpcvm = opcvm;
+
           const compositionLinks: OpcvmCompositionDto[] = this.getCompositionLinks(opcvm.ID);
+          const optionsObs: Observable<any>[] = [];
           if (compositionLinks.length > 0) {
-            this._opcvmCompositionService
-              .AddItems(compositionLinks)
-              .subscribe(
-                (res) => {
-                  this.loading = true;
-                  this.dialogRef.close({
-                    status: DialogResponseStatus.Success,
-                  } as DialogResponse);
-                },
-                (err) => {
-                  this.linksError = true;
-                  this.errors = err.message;
-                  this.loading = false;
-                  this._opcvmService.Delete(opcvm.ID).subscribe((deleteRes) => {
-                    console.log("OPCVM Deleted");
-                  });
-                }
-              );
-          }else{
-            this.loading = true;
-            this.dialogRef.close({
-              status: DialogResponseStatus.Success,
-            } as DialogResponse);
+            optionsObs.push(this._opcvmCompositionService.AddItems(compositionLinks));
           }
+          if (this.prospectuses.length > 0) {
+            optionsObs.push(
+              this._termsheetService.AddItems(
+                this.mapProspectusesWithOpcvmId(this.createdOpcvm.ID)
+              )
+            );
+          }
+
+          optionsObs.push(of(1));
+          forkJoin(optionsObs)
+            .pipe(takeUntil(this._destroyed$))
+            .subscribe(
+              (res) => {
+                this.createdFlag = true;
+                this.loading = true;
+                this.dialogRef.close({
+                  status: DialogResponseStatus.Success,
+                } as DialogResponse);
+              },
+              (err) => {
+                this.linksError = true;
+                this.errors = err.message;
+                this.loading = false;
+                this._opcvmService.Delete(opcvm.ID).subscribe((deleteRes) => {
+                  console.log("OPCVM Deleted");
+                });
+              }
+            );
         },
         (err) => {
           this.loading = false;
@@ -692,6 +748,15 @@ export class AddComponent extends TerminateComponent implements OnInit {
   }
 
   getValueFromForm() {
+    //  return new OpcvmDto(flattenObject(this._addForm.value))
+    const addFormRawValue = this._addForm.getRawValue();
+    if (this.prospectuses && this.prospectuses.length) {
+      const isin = addFormRawValue.general.Isin;
+  
+      this.prospectuses.forEach((prospectus) => {
+        prospectus.Isin = isin;
+      });
+    }
     const othersRawValue=this._otherGroup.getRawValue();
     return new OpcvmDto({
       Isin: this._addForm.value.general.Isin,
@@ -750,6 +815,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
       CodeAMMC: this._addForm.value.other.CodeAMMC,
       MinCapital: this._addForm.value.other.MinCapital,
       StatutLegalID: this._addForm.value.other.StatutLegalID,
+      OpcvmTermSheets: this.prospectuses,
     });
   }
 

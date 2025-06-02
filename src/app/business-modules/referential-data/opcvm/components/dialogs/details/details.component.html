@@ -321,6 +321,28 @@
           <td><b>Min Capital</b></td>
           <td>{{ detailedOpcvm.MinCapital }}</td>
         </tr>
+        <tr>
+          <td>
+            <b>Prospectus</b>
+          </td>
+          <td>
+            <mat-chip-listbox *ngIf="termsheets?.length > 0">
+              <mat-chip-option
+                *ngFor="let termSheet of termsheets"
+                (click)="
+                  Download(
+                    termSheet.InformationDocContent,
+                    termSheet.InformationDocName
+                  )
+                "
+                class="download-chip"
+              >
+                <mat-icon>attach_file</mat-icon>
+                {{ termSheet.InformationDocName }}
+              </mat-chip-option>
+            </mat-chip-listbox>
+          </td>
+        </tr>
       </table>
     </mat-tab>
     <mat-tab label="Links">

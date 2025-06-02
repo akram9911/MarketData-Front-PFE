@@ -51,6 +51,9 @@ import {
   DialogResponseStatus,
 } from "src/app/core/ui/models/dialog-response.model";
 import { BondSubClassService, IndexationsService } from "../../../../basic/services/basic.service";
+import { EquityTermSheet } from "../../../models/equity-term-sheet.model";
+import { EquityTermsheetService } from "../../../services/equity-termsheet.service";
+import * as saveAs from "file-saver";
 
 @Component({
   selector: "app-edit",
@@ -92,6 +95,8 @@ export class EditComponent extends TerminateComponent implements OnInit {
 
   depositairesCentral: BasicModel[] = [];
 
+  termSheets: EquityTermSheet[] = [];
+
   _editForm: UntypedFormGroup;
   _generalGroup: UntypedFormGroup;
   _emissionGroup: UntypedFormGroup;
@@ -108,6 +113,7 @@ export class EditComponent extends TerminateComponent implements OnInit {
     private _basicTypeGetterService: BasicTypeGetterService,
     private _bondSubClassService : BondSubClassService,
     private _indexationsService : IndexationsService,
+    private _termsheetService: EquityTermsheetService,
     private _fb: UntypedFormBuilder,
     private _cdr: ChangeDetectorRef
   ) {
@@ -282,6 +288,18 @@ export class EditComponent extends TerminateComponent implements OnInit {
             NominalDecimalCount: this.selectedEquity.NominalDecimalCount,
             DepositaireCentralID: this.selectedEquity.DepositaireCentralID
           });
+
+          this._equityService
+            .getTermsheets(res.ID)
+            .pipe(takeUntil(this._destroyed$))
+            .subscribe(
+              (res) => {
+                this.termSheets = res;
+              },
+              (err) => {
+                this.termSheets = [];
+              }
+            );
         },
         (err) => {
           // ERROR MANAGEMENT
@@ -461,15 +479,74 @@ export class EditComponent extends TerminateComponent implements OnInit {
       .subscribe((res) => (this.depositairesCentral = res));
   }
 
+  mapTermSheetsWithEquityId(id: number): EquityTermSheet[] {
+      return this.termSheets.map(ts => ({
+        ...ts,
+        EquityID: id 
+      }));
+    }
+  
+    // Upload prospectus
+    onFileChange(event: any) {
+      const files: FileList = event.target.files;
+  
+      if (files && files.length) {
+        Array.from(files).forEach((file: File) => {
+          const reader = new FileReader();
+          const fileByteArray: number[] = [];
+  
+          reader.onload = () => {
+            const arr = new Uint8Array(reader.result as ArrayBuffer);
+            for (let i = 0; i < arr.length; i++) {
+              fileByteArray.push(arr[i]);
+            }
+  
+            const termSheet = new EquityTermSheet(fileByteArray);
+            termSheet.InformationDocName = file.name;
+  
+            const alreadyExists = this.termSheets.some(p => p.InformationDocName === file.name);
+            if (!alreadyExists) {
+              this.termSheets.push(termSheet);
+            }
+          };
+  
+          reader.readAsArrayBuffer(file);
+        });
+      }
+    }  
+  
+    removeTermSheet(index: number) {
+      this.termSheets.splice(index, 1);
+    }
+  
+    Download(file, filename) {
+      const byteCharacters = atob(file);
+      const byteNumbers = new Array(byteCharacters.length);
+      for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
+      const blob = new Blob([byteArray]);
+      saveAs(blob, filename);
+    }
+
   submit() {
     this._equityService
       .Edit(this.getValueFromForm(), this.data.element.ID)
       .pipe(takeUntil(this._destroyed$))
       .subscribe(
         (res) => {
-          this.dialogRef.close({
-            status: DialogResponseStatus.Success,
-          } as DialogResponse);
+          this._termsheetService.UpdateAllByEquity(this.data.element.ID, this.mapTermSheetsWithEquityId(this.data.element.ID)).pipe(takeUntil(this._destroyed$))
+            .subscribe(
+              (res) => {
+                this.dialogRef.close({
+                  status: DialogResponseStatus.Success,
+                } as DialogResponse);
+              },
+              (err) => {
+                this.errors = err.message;
+              }
+            );
         },
         (err) => {
           this.errors = err.message;
@@ -479,6 +556,14 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
 
   getValueFromForm() {
+    const addFormRawValue = this._editForm.getRawValue();
+    if (this.termSheets && this.termSheets.length) {
+      const isin = addFormRawValue.general.Isin;
+  
+      this.termSheets.forEach((ts) => {
+        ts.Isin = isin;
+      });
+    }
     const othersRawValue=this._otherGroup.getRawValue();
     return new EquityDto({
       Isin: this._editForm.value.general.Isin,

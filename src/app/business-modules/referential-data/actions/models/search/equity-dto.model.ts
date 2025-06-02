@@ -29,7 +29,7 @@ export class EquityDto {
   DividendFrequencyID: number;
   CurrentFaceValue: number;
   CurrentFaceValueDate: string;
-  EquityTermSheet: EquityTermSheet;
+  EquityTermSheets: EquityTermSheet[];
 
   //new fields
   IsPayDevidend: boolean;
