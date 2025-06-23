@@ -20,6 +20,7 @@ import { BondService } from 'src/app/business-modules/referential-data/bonds/ser
 import { DefaultValuesService } from 'src/app/business-modules/referential-data/configuration/default-values/services/default-values.service';
 import { Tables, TablesMap } from 'src/app/business-modules/referential-data/common/enums/tables.enum';
 import { BasicModel } from 'projects/Deals/src/app/common/basic.model';
+import * as moment from 'moment';
  
 type TitreRelieType = {
   ID: number;
@@ -470,6 +471,14 @@ export class DividendeDataComponent extends TerminateComponent implements OnInit
   protected submit() {
     this.onSubmitEvent.emit(this.getDataFromForm());
   }
+
+  private toDate(value: any): Date | null {
+    if (!value) return null;
+    if (value instanceof Date) return value;
+    if (moment.isMoment(value)) return value.toDate();
+    return null;
+  }
+  
   private getDataFromForm(): DividendeDto {
     let data: DividendeDto = new DividendeDto();
     let dataForm = this._editForm.getRawValue().general;
@@ -489,21 +498,25 @@ export class DividendeDataComponent extends TerminateComponent implements OnInit
     data.IssueAmount = dataForm.IssueAmount;
     data.NombreTitreEmis = dataForm.NombreTitreEmis;
     data.DepositaireCentralID = dataForm.DepositaireCentralID;
-    data.DebutExercice = dataForm.DebutExercice
-      ? new Date(Date.UTC(
-        dataForm.DebutExercice.getFullYear(),
-        dataForm.DebutExercice.getMonth(),
-        dataForm.DebutExercice.getDate(),
-        12, 0, 0))
-      : null;
+    
+    const debutDate = this.toDate(dataForm.DebutExercice);
+    const finDate = this.toDate(dataForm.FinExercice);
 
-    data.FinExercice = dataForm.FinExercice
+    data.DebutExercice = debutDate
       ? new Date(Date.UTC(
-        dataForm.FinExercice.getFullYear(),
-        dataForm.FinExercice.getMonth(),
-        dataForm.FinExercice.getDate(),
+        debutDate.getFullYear(),
+        debutDate.getMonth(),
+        debutDate.getDate(),
         12, 0, 0))
       : null;
+    data.FinExercice = finDate
+      ? new Date(Date.UTC(
+        finDate.getFullYear(),
+        finDate.getMonth(),
+        finDate.getDate(),
+        12, 0, 0))
+      : null;
+      
     data.CategorieFiscaleID = dataForm.CategorieFiscaleID;
     data.ModeReglementID = dataForm.ModeReglementID;
     data.Description = dataForm.Description;
