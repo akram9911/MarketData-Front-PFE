@@ -12,11 +12,13 @@ import {
   Issuer,
   BondSubClass,
   Currency,
+  ValidationStatus,
 } from "../../common/models/common-models.model";
 import { IssuerService } from "../../entities/services/entity.service";
 import {
   CurrenciesService,
   BondSubClassService,
+  ValidationStatusService,
 } from "../../basic/services/basic.service";
 import { BondSearchCriteria } from "../../entities/models/bond-search-criteria.model";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
@@ -54,6 +56,7 @@ export class BondsComponent extends PswCRUDComponent {
   issuers: Issuer[] = [];
   bondSubClasses: BondSubClass[] = [];
   currencies: Currency[] = [];
+  validationStatus: ValidationStatus[] = [];
 
   searchCriteria: BondSearchCriteria;
 
@@ -72,6 +75,7 @@ export class BondsComponent extends PswCRUDComponent {
     private snackBarNotification: MatSnackBar,
     private _issuerService: IssuerService,
     private _currencyService: CurrenciesService,
+    private _validationStatusService: ValidationStatusService,
     private _bscService: BondSubClassService,
     private _sss: SidebarStateService,
     route: ActivatedRoute
@@ -107,6 +111,10 @@ export class BondsComponent extends PswCRUDComponent {
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.currencies = res));
+    this._validationStatusService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.validationStatus = res));
     this._bscService
       .getAll()
       .pipe(takeUntil(this._destroyed$))
@@ -169,7 +177,7 @@ export class BondsComponent extends PswCRUDComponent {
   selectIssuer(e) {
     this.searchCriteria.Bond.IssuerID = e.ID;
   }
-
+  
   /**
    * Details Dialog
    * @param element
@@ -406,6 +414,10 @@ export class BondsComponent extends PswCRUDComponent {
       IssuerIDList:
         this.searchCriteria.Bond.IssuerID != null
           ? [this.searchCriteria.Bond.IssuerID]
+          : null,
+      ValidationStatusIDList:
+        this.searchCriteria.Bond.ValidationStatusID != null
+          ? [this.searchCriteria.Bond.ValidationStatusID]
           : null,
     };
   }

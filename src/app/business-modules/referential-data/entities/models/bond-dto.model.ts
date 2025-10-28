@@ -3,4 +3,5 @@ export class BondDto {
   CurrencyID: number;
   BondSubClassID: number;
   IssuerID: number;
+  ValidationStatusID: number;
 }

@@ -85,6 +85,17 @@
             (selected)="selectIssuer($event)"
           ></psw-autocomplete>
         </div>
+        <div class="col-6">
+          <mat-form-field appearance="outline">
+            <mat-select placeholder="Validation Status" [(ngModel)]="searchCriteria?.Opcvm.ValidationStatusID">
+              <mat-option [value]="null" selected>None</mat-option>
+        
+              <mat-option *ngFor="let c of validationStatus" [value]="c.ID">
+                {{ c.ShortName }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
       </div>
       <div class="row">
         <div class="col">

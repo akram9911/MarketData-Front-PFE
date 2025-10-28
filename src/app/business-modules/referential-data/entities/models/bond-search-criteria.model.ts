@@ -22,6 +22,7 @@ export class BondSearchCriteria {
       this.Bond.Isin != "" ||
       this.Bond.CurrencyID != null ||
       this.Bond.IssuerID != null ||
+      this.Bond.ValidationStatusID != null ||
       this.Bond.BondSubClassID != null ||
       this.StartMaturityDate != null
     ) {

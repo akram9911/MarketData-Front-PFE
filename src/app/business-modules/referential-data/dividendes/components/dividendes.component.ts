@@ -15,8 +15,8 @@ import { PageEvent } from '@angular/material/paginator';
 import { map, takeUntil } from 'rxjs/operators';
 import { Dividende } from '../models/dividende.model';
 import { DividendeSearchCriteria } from '../models/search/dividende-search-criteria.model';
-import { AssetClass, Currency, Issuer, StockExchange } from '../../common/models/common-models.model';
-import { AssetClassesService, CurrenciesService, StockExchangeService } from '../../basic/services/basic.service';
+import { AssetClass, Currency, Issuer, StockExchange, ValidationStatus } from '../../common/models/common-models.model';
+import { AssetClassesService, CurrenciesService, StockExchangeService, ValidationStatusService } from '../../basic/services/basic.service';
 import { IssuerService } from '../../entities/services/entity.service';
 import { SORTSTRING } from 'src/app/core/common';
 import { EditComponent } from './dialogs/edit/edit.component';
@@ -47,6 +47,7 @@ export class DividendesComponent extends PswCRUDComponent {
   currencies: Currency[] = [];
   issuers: Issuer[] = [];
   assetClasses: AssetClass[] = [];
+  validationStatus: ValidationStatus[] = [];
   listAssetClass: string[] = [AssetClassDividendeEnum.DIVIDENDE, AssetClassDividendeEnum.COUPON, AssetClassDividendeEnum.DROIT];
   mapAssetClass:Map<number,string>=new Map<number,string>();
   filteredTitres: KeyValType[];
@@ -63,6 +64,7 @@ export class DividendesComponent extends PswCRUDComponent {
     private _bondService: BondService,
     private _equityService: EquityService,
     private _opcvmService: OpcvmService,
+    private _validationStatusService: ValidationStatusService,
     route: ActivatedRoute
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
@@ -123,15 +125,18 @@ export class DividendesComponent extends PswCRUDComponent {
         this.issuers = res.sort(SORTSTRING);
 
       });
-    
-      this._assetClassesService.getAll()
+
+    this._assetClassesService.getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
-        this.assetClasses =res.filter(e => this.listAssetClass.includes(e.ShortName)).sort(SORTSTRING);
-        let filterAssetClass=res.filter(e => this.listAssetClass.includes(e.ShortName));
-        filterAssetClass.forEach(e=>this.mapAssetClass.set(e.ID,e.ShortName));
+        this.assetClasses = res.filter(e => this.listAssetClass.includes(e.ShortName)).sort(SORTSTRING);
+        let filterAssetClass = res.filter(e => this.listAssetClass.includes(e.ShortName));
+        filterAssetClass.forEach(e => this.mapAssetClass.set(e.ID, e.ShortName));
       });
-    
+    this._validationStatusService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.validationStatus = res));
   }
   
   onChangeTitre(value: any){

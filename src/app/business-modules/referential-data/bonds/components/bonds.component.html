@@ -123,6 +123,21 @@
             <mat-date-range-picker #MaturityDatePicker></mat-date-range-picker>
           </mat-form-field>
         </div>
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-select
+              placeholder="Validation Status"
+              [(ngModel)]="searchCriteria?.Bond.ValidationStatusID"
+            >
+              <mat-option [value]="null" selected>None</mat-option>
+
+              <mat-option *ngFor="let c of validationStatus" [value]="c.ID">
+                {{ c.ShortName }}
+              </mat-option
+              >
+            </mat-select>
+          </mat-form-field>
+        </div>
       </div>
       <div class="row">
         <mat-checkbox

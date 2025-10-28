@@ -22,6 +22,7 @@ export class EquitySearchCriteria {
       this.Equity.StockExchangeID != null ||
       this.Equity.SectorID != null ||
       this.Equity.IssuerID != null ||
+      this.Equity.ValidationStatusID != null ||
       this.StartIntroductionDate != null ||
       this.EndIntroductionDate != null
     ) {

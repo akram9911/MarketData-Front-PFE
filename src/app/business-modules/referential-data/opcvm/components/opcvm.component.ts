@@ -7,6 +7,7 @@ import { SidebarStateService } from "src/app/core/services/singelton/sidebar-sta
 import { PswCRUDComponent } from "src/app/core/ui/components/psw-crud/psw-crud.component";
 import {
   CurrenciesService,
+  ValidationStatusService,
 } from "../../basic/services/basic.service";
 import { IssuerService } from "../../entities/services/entity.service";
 import { OpcvmAuditService } from "../services/audit/opcvm-audit.service";
@@ -15,6 +16,7 @@ import * as Titles from "../../common/strings";
 import {
   Currency,
   Issuer,
+  ValidationStatus,
 } from "../../common/models/common-models.model";
 import { PageEvent as PageEvent } from "@angular/material/paginator";
 import { SORTSTRING } from "src/app/core/common/helpers/helpers";
@@ -41,6 +43,7 @@ import { CancelComponent } from "./dialogs/cancel/cancel.component";
 export class OpcvmComponent extends PswCRUDComponent {
   issuers: Issuer[] = [];
   currencies: Currency[] = [];
+  validationStatus: ValidationStatus[] = [];
   searchCriteria: OpcvmSearchCriteria;
   searchForm: UntypedFormGroup;
 
@@ -59,6 +62,7 @@ export class OpcvmComponent extends PswCRUDComponent {
     private snackBarNotification: MatSnackBar,
     private _issuerService: IssuerService,
     private _currencyService: CurrenciesService,
+    private _validationStatusService: ValidationStatusService,
     private _sss: SidebarStateService,
     route: ActivatedRoute,
     private fb: UntypedFormBuilder
@@ -92,6 +96,10 @@ export class OpcvmComponent extends PswCRUDComponent {
       .getAll()
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => (this.currencies = res));
+    this._validationStatusService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.validationStatus = res));
   }
 
   /**
@@ -335,7 +343,8 @@ export class OpcvmComponent extends PswCRUDComponent {
     return {
       Isin: this.searchCriteria.Opcvm.Isin,
       CurrencyId : this.searchCriteria.Opcvm.CurrencyID,
-      IssuerId : this.searchCriteria.Opcvm.IssuerID
+      IssuerId : this.searchCriteria.Opcvm.IssuerID,
+      ValidationStatus: this.searchCriteria.Opcvm.ValidationStatusID,
     };
   }
 

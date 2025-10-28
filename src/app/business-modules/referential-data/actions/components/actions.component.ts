@@ -14,6 +14,7 @@ import {
   SectorsService,
   EquityTypesService,
   StockExchangeService,
+  ValidationStatusService,
 } from "../../basic/services/basic.service";
 import {
   EntityService,
@@ -26,6 +27,7 @@ import {
   Issuer,
   Sector,
   StockExchange,
+  ValidationStatus,
 } from "../../common/models/common-models.model";
 import { AddComponent } from "./dialogs/add/add.component";
 import { DetailsComponent } from "./dialogs/details/details.component";
@@ -67,6 +69,7 @@ export class ActionsComponent extends PswCRUDComponent {
   issuers: Issuer[] = [];
   sectors: Sector[] = [];
   stockExchanges: StockExchange[] = [];
+  validationStatus: ValidationStatus[] = [];
 
   /**
    *  Equity Component Constructor
@@ -88,6 +91,7 @@ export class ActionsComponent extends PswCRUDComponent {
     private _equityTypeService: EquityTypesService,
     private _issuerService: IssuerService,
     private _stockEService: StockExchangeService,
+    private _validationStatusService: ValidationStatusService,
     route: ActivatedRoute
   ) {
     super(dialog, _sss, titleService, snackBarNotification, route);
@@ -145,7 +149,6 @@ export class ActionsComponent extends PswCRUDComponent {
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.issuers = res.sort(SORTSTRING);
-
       });
     this._stockEService
       .getAll()
@@ -153,6 +156,10 @@ export class ActionsComponent extends PswCRUDComponent {
       .subscribe((res) => {
         this.stockExchanges = res.sort(SORTSTRING);
       });
+    this._validationStatusService
+      .getAll()
+      .pipe(takeUntil(this._destroyed$))
+      .subscribe((res) => (this.validationStatus = res));
   }
 
   /**
@@ -457,6 +464,10 @@ export class ActionsComponent extends PswCRUDComponent {
       EquityIsins:
         this.searchCriteria.Equity.Isin != null
           ? [this.searchCriteria.Equity.Isin]
+          : null,
+      ValidationStatusIDList:
+        this.searchCriteria.Equity.ValidationStatusID != null
+          ? [this.searchCriteria.Equity.ValidationStatusID]
           : null,
     };
   }
