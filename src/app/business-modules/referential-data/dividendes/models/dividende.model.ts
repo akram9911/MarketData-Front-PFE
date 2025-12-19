@@ -3,6 +3,7 @@ import { Bond } from "../../bonds/models/bond.model";
 import { AssetClass, BondSubClass, CategorieFiscale, CentralizingAgent, Currency, DepositaireCentral, Form, Issuer, ModeReglement, QuantityType, QuotationNature, RiskSecteur, StockExchange, ValidationStatus } from "../../common/models/common-models.model";
 import { Equity } from "../../actions/models/equity.model";
 import { Opcvm } from "../../opcvm/models/opcvm.model";
+import { OpcvmTermSheet } from "../../opcvm/models/opcvm-term-sheet.model";
 
 export class Dividende implements IModel {
     RowVersion: number;
@@ -52,6 +53,7 @@ export class Dividende implements IModel {
     CanValidate:boolean;
     CanCanceled:boolean;
     Motif:string;
+    OpcvmTermSheets: OpcvmTermSheet[]
 }
 
 

@@ -5,6 +5,8 @@ import { TerminateComponent } from 'src/app/core/ui/components/terminate/termina
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { takeUntil } from 'rxjs/operators';
 import { DialogResponse, DialogResponseStatus } from 'src/app/core/ui/models/dialog-response.model';
+import * as saveAs from 'file-saver';
+import { DividendeTermSheet } from '../../../models/dividende-term-sheet.model';
 
 @Component({
   selector: 'app-details',
@@ -15,6 +17,7 @@ export class DetailsComponent extends TerminateComponent implements OnInit{
   detaille: Dividende;
   forValidate: boolean;
   errors: any;
+  termSheets: DividendeTermSheet[] = [];
   constructor(
     public dialogRef: MatDialogRef<DetailsComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -29,6 +32,17 @@ export class DetailsComponent extends TerminateComponent implements OnInit{
       .pipe(takeUntil(this._destroyed$))
       .subscribe((res) => {
         this.detaille = res;
+        this._dividendeService
+              .getTermsheets(this.detaille.ID)
+              .pipe(takeUntil(this._destroyed$))
+              .subscribe(
+                (res) => {
+                  this.termSheets = res;
+                },
+                (err) => {
+                  this.termSheets = [];
+                }
+              );
       });
       if(this.data.forValidate){
         this.forValidate=true;
@@ -57,5 +71,16 @@ export class DetailsComponent extends TerminateComponent implements OnInit{
   }
   flattenErrors(obj) {
     return Object.keys(obj).map((x) => obj[x]);
+  }
+
+  Download(file, filename) {
+    const byteCharacters = atob(file);
+    const byteNumbers = new Array(byteCharacters.length);
+    for (let i = 0; i < byteCharacters.length; i++) {
+      byteNumbers[i] = byteCharacters.charCodeAt(i);
+    }
+    const byteArray = new Uint8Array(byteNumbers);
+    const blob = new Blob([byteArray]);
+    saveAs(blob, filename);
   }
 }

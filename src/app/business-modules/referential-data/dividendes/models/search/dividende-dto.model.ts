@@ -1,3 +1,5 @@
+import { DividendeTermSheet } from "../dividende-term-sheet.model";
+
 export class DividendeDto{
     Isin: string;
     Quotation: boolean;
@@ -25,6 +27,7 @@ export class DividendeDto{
     EquityID: number;
     OpcvmID: number;
     Motif:string;
+    DividendeTermSheets: DividendeTermSheet[]
 }
 
 export const DividendeDtoDefaultValues = new Map<string, any>([

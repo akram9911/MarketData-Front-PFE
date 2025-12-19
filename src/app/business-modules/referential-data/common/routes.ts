@@ -109,4 +109,5 @@ export const api_indexation_tenor_prefix = "/IndexationTenors/"
 
 //Dividende
 export const api_dividende_prefix = "/Dividendes/";
+export const api_dividende_termsheet_prefix = "/DividendeTermSheets/";
 

@@ -136,7 +136,7 @@ export class AddComponent extends TerminateComponent implements OnInit {
   _linksGroup: UntypedFormArray;
   errors: any;
 
-  // submit Equity
+  // submit Opcvm
   createdFlag = false;
   createdOpcvm: Opcvm;
 
@@ -733,9 +733,6 @@ export class AddComponent extends TerminateComponent implements OnInit {
                 this.linksError = true;
                 this.errors = err.message;
                 this.loading = false;
-                this._opcvmService.Delete(opcvm.ID).subscribe((deleteRes) => {
-                  console.log("OPCVM Deleted");
-                });
               }
             );
         },

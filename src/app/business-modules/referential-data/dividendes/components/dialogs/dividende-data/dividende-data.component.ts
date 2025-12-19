@@ -21,6 +21,9 @@ import { DefaultValuesService } from 'src/app/business-modules/referential-data/
 import { Tables, TablesMap } from 'src/app/business-modules/referential-data/common/enums/tables.enum';
 import { BasicModel } from 'projects/Deals/src/app/common/basic.model';
 import * as moment from 'moment';
+import { DividendeTermsheetService } from '../../../services/dividende-termsheet.service';
+import { DividendeTermSheet } from '../../../models/dividende-term-sheet.model';
+import * as saveAs from 'file-saver';
  
 type TitreRelieType = {
   ID: number;
@@ -88,6 +91,7 @@ export class DividendeDataComponent extends TerminateComponent implements OnInit
   validationStatuss: ValidationStatus[] = [];
   filteredIssuers: Observable<Issuer[]>;
   filteredTitres: KeyValType[];
+  termSheets: DividendeTermSheet[] = [];
  
   isNewRecord: boolean = false;
 
@@ -101,8 +105,14 @@ export class DividendeDataComponent extends TerminateComponent implements OnInit
   errors: any
   listAssetClass: string[] = [AssetClassDividendeEnum.DIVIDENDE, AssetClassDividendeEnum.COUPON, AssetClassDividendeEnum.DROIT];
   mapAssetClass:Map<number,string>=new Map<number,string>();
+
+  // submit Dividende
+  createdFlag = false;
+  createdDividende: Dividende;
+
   constructor(
     private _dividendeService: DividendeService,
+    private _termsheetService: DividendeTermsheetService,
     private _issuerService: IssuerService,
     private _centralagentService: CentralizingAgentService,
     private _basicTypeGetterService: BasicTypeGetterService,
@@ -307,8 +317,8 @@ export class DividendeDataComponent extends TerminateComponent implements OnInit
             IssueAmount: dividende.IssueAmount,
             NombreTitreEmis: dividende.NombreTitreEmis,
             DepositaireCentralID: dividende.DepositaireCentralID,
-            DebutExercice: dividende.DebutExercice,
-            FinExercice: dividende.FinExercice,
+            DebutExercice: dividende.DebutExercice ? new Date(dividende.DebutExercice) : null,
+            FinExercice: dividende.FinExercice ? new Date(dividende.FinExercice)  : null,
             CategorieFiscaleID: dividende.CategorieFiscaleID,
             ModeReglementID: dividende.ModeReglementID,
             Description: dividende.Description,
@@ -320,7 +330,20 @@ export class DividendeDataComponent extends TerminateComponent implements OnInit
           }
  
           this._generalGroup.patchValue(generalValues);
-          
+
+          if (!this.isNewRecord) {
+            this._dividendeService
+              .getTermsheets(dividende.ID)
+              .pipe(takeUntil(this._destroyed$))
+              .subscribe(
+                (res) => {
+                  this.termSheets = res;
+                },
+                (err) => {
+                  this.termSheets = [];
+                }
+              );
+          }
         }
       );
   }
@@ -468,6 +491,58 @@ export class DividendeDataComponent extends TerminateComponent implements OnInit
   onSelectTitreRelie(value: TitreRelieType) {
     this._ctrlsTitreRelie.patchValue({ ID: value.ID, Name: value.Name, Type: value.Type });
   }
+
+  mapTermSheetsWithDividendeId(id: number): DividendeTermSheet[] {
+    return this.termSheets.map(ts => ({
+      ...ts,
+      DividendeID: id
+    }));
+  }
+
+  // Upload prospectus
+  onFileChange(event: any) {
+    const files: FileList = event.target.files;
+
+    if (files && files.length) {
+      Array.from(files).forEach((file: File) => {
+        const reader = new FileReader();
+        const fileByteArray: number[] = [];
+
+        reader.onload = () => {
+          const arr = new Uint8Array(reader.result as ArrayBuffer);
+          for (let i = 0; i < arr.length; i++) {
+            fileByteArray.push(arr[i]);
+          }
+
+          const termSheet = new DividendeTermSheet(fileByteArray);
+          termSheet.InformationDocName = file.name;
+
+          const alreadyExists = this.termSheets.some(p => p.InformationDocName === file.name);
+          if (!alreadyExists) {
+            this.termSheets.push(termSheet);
+          }
+        };
+
+        reader.readAsArrayBuffer(file);
+      });
+    }
+  }
+
+  removeTermSheet(index: number) {
+    this.termSheets.splice(index, 1);
+  }
+
+  Download(file, filename) {
+    const byteCharacters = atob(file);
+    const byteNumbers = new Array(byteCharacters.length);
+    for (let i = 0; i < byteCharacters.length; i++) {
+      byteNumbers[i] = byteCharacters.charCodeAt(i);
+    }
+    const byteArray = new Uint8Array(byteNumbers);
+    const blob = new Blob([byteArray]);
+    saveAs(blob, filename);
+  }
+
   protected submit() {
     this.onSubmitEvent.emit(this.getDataFromForm());
   }
@@ -480,6 +555,14 @@ export class DividendeDataComponent extends TerminateComponent implements OnInit
   }
   
   private getDataFromForm(): DividendeDto {
+    const addFormRawValue = this._editForm.getRawValue();
+    if (this.termSheets && this.termSheets.length) {
+      const isin = addFormRawValue.general.Isin;
+  
+      this.termSheets.forEach((prospectus) => {
+        prospectus.Isin = isin;
+      });
+    }
     let data: DividendeDto = new DividendeDto();
     let dataForm = this._editForm.getRawValue().general;
     data.Isin = dataForm.Isin;
@@ -498,6 +581,7 @@ export class DividendeDataComponent extends TerminateComponent implements OnInit
     data.IssueAmount = dataForm.IssueAmount;
     data.NombreTitreEmis = dataForm.NombreTitreEmis;
     data.DepositaireCentralID = dataForm.DepositaireCentralID;
+    data.DividendeTermSheets = this.termSheets;
     
     const debutDate = this.toDate(dataForm.DebutExercice);
     const finDate = this.toDate(dataForm.FinExercice);

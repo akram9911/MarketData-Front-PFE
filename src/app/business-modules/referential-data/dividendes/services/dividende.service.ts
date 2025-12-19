@@ -9,6 +9,7 @@ import { EnvService } from "src/app/core/services/settings/env.service";
 import { Dividende } from "../models/dividende.model";
 import { DividendeDto } from "../models/search/dividende-dto.model";
 import { DividendeSearchCriteria } from "../models/search/dividende-search-criteria.model";
+import { DividendeTermSheet } from "../models/dividende-term-sheet.model";
 
 @Injectable({
   providedIn: "root",
@@ -66,6 +67,12 @@ export class DividendeService extends ApiService<Dividende> {
         "&pageSize=" +
         pageSize,
       model
+    );
+  }
+
+  public getTermsheets(id: number): Observable<DividendeTermSheet[]> {
+    return super.getAnyList<DividendeTermSheet>(
+      Routes.api_dividende_prefix + id + "/Termsheets"
     );
   }
 

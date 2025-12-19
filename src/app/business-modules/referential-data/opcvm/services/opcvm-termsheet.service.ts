@@ -56,7 +56,6 @@ export class OpcvmTermsheetService extends ApiService<OpcvmTermSheet> {
   public AddItems(
     models: OpcvmTermSheet[]
   ): Observable<OpcvmTermSheet[]> {
-    console.log("additems called");
     return super.postAny<OpcvmTermSheet>(
       Routes.api_opcvm_termsheet_prefix + "Items",
       models
