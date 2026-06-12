@@ -34,8 +34,8 @@
         Start Date
       </mat-header-cell>
       <mat-cell mat-cell *matCellDef="let element">
-        {{ element.StartDate | date: "dd/MM/yyyy HH:mm:ss" }}
-      </mat-cell>
+  {{ element.StartDate ? (element.StartDate | date:"dd/MM/yyyy HH:mm:ss") : "-" }}
+</mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="EndDate">
@@ -43,8 +43,8 @@
         End Date
       </mat-header-cell>
       <mat-cell mat-cell *matCellDef="let element">
-        {{ element.EndDate | date: "dd/MM/yyyy HH:mm:ss" }}
-      </mat-cell>
+  {{ element.StartDate ? (element.StartDate | date:"dd/MM/yyyy HH:mm:ss") : "-" }}
+</mat-cell>
     </ng-container>
     <ng-container matColumnDef="Cancelled">
       <mat-header-cell *matHeaderCellDef mat-sort-header>
@@ -121,10 +121,9 @@
     </div>
   </ng-container>
   <mat-paginator
-    [length]="length"
-    [pageSize]="pageSize"
-    [pageSizeOptions]="pageSizeOptions"
-    (page)="pageEvent = getPagedList($event)"
-    showFirstLastButtons
-  ></mat-paginator>
+  [length]="length"
+  [pageSize]="pageSize"
+  [pageSizeOptions]="pageSizeOptions"
+  showFirstLastButtons
+></mat-paginator>
 </div>

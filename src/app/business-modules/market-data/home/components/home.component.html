@@ -1,79 +1,99 @@
-<div class="dashboard-container">
-  <div class="header-area">
-    <h3>Market Data Dashboard - new modules</h3>
-    <div class="row kpis">
-      <div class="col">
+<div class="dashboard-page">
+  <section class="dashboard-hero">
+    <div class="dashboard-hero__content">
+      <div class="dashboard-hero__text">
+        <div class="hero-kicker">
+          <mat-icon>dashboard</mat-icon>
+          Market Data Dashboard
+        </div>
+
+        <h1 class="hero-title">Market Data Dashboard</h1>
+
+        <div class="hero-accent"></div>
+
+        <p class="hero-subtitle">
+          Monitor major forex indicators, explore curve data, and review stock
+          KPIs from a cleaner premium dashboard layout.
+        </p>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-grid__item">
         <app-forex-kpi ric="MAD="></app-forex-kpi>
       </div>
-      <div class="col">
+      <div class="kpi-grid__item">
         <app-forex-kpi ric="EUR="></app-forex-kpi>
       </div>
-      <div class="col">
+      <div class="kpi-grid__item">
         <app-forex-kpi ric="GBP="></app-forex-kpi>
       </div>
     </div>
-  </div>
-  <br />
-  <div class="content-area justify-content-md-center">
-    <mat-card appearance="outlined">
-      <div class="row" *ngIf="chainRics.length > 0">
-        <div class="col">
-          <mat-form-field>
-            <mat-select
-              placeholder="Curve Description"
-              [(ngModel)]="criteria.ChainRic"
-              (selectionChange)="getCurves()"
-              [disabled]="isLoading"
-            >
-              <mat-option
-                *ngFor="let cr of chainRics"
-                [value]="[cr.ChainRic]"
-                >{{ cr.Description }}</mat-option
-              >
-            </mat-select>
-          </mat-form-field>
-          <!--  <mat-slide-toggle
-            color="primary"
-            (change)="ToggleSeries()"
-            [disabled]="SeriesDisabled"
-            [checked]="rateChecked"
-            [disabled]="isLoading"
-            >{{ SelectedSeries }}</mat-slide-toggle
-          > -->
-        </div>
+  </section>
+
+  <section class="curve-panel">
+    <div class="curve-panel__header">
+      <div>
+        <h2 class="curve-panel__title">Yield Curve Overview</h2>
+        <p class="curve-panel__subtitle">
+          Select a curve and visualize the latest available rate series.
+        </p>
       </div>
+    </div>
+
+    <mat-card appearance="outlined" class="curve-card">
+      <div class="curve-toolbar" *ngIf="chainRics.length > 0">
+        <mat-form-field appearance="outline" class="curve-select">
+          <mat-label>Curve Description</mat-label>
+          <mat-select
+            [(ngModel)]="criteria.ChainRic"
+            (selectionChange)="getCurves()"
+            [disabled]="isLoading"
+          >
+            <mat-option
+              *ngFor="let cr of chainRics"
+              [value]="[cr.ChainRic]"
+            >
+              {{ cr.Description }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
       <div class="graph-spinner" *ngIf="isLoading">
         <mat-progress-spinner
           mode="indeterminate"
-          diameter="30"
+          diameter="34"
           color="primary"
-        >
-        </mat-progress-spinner>
-        <p>Gathering data ...</p>
+        ></mat-progress-spinner>
+        <p>Gathering data...</p>
       </div>
-      <div class="row justify-content-md-center" *ngIf="chartOptions != null">
-        <div class="col">
-          <apx-chart
-            *ngIf="chartOptions.series.length > 0"
-            id="chart"
-            [series]="chartOptions.series"
-            [chart]="chartOptions.chart"
-            [xaxis]="chartOptions.xaxis"
-            [yaxis]="chartOptions.yaxis"
-            [title]="chartOptions.title"
-            [dataLabels]="chartOptions.dataLabels"
-          ></apx-chart>
-        </div>
+
+      <div class="chart-shell" *ngIf="chartOptions != null">
+        <apx-chart
+          *ngIf="chartOptions.series.length > 0"
+          id="chart"
+          [series]="chartOptions.series"
+          [chart]="chartOptions.chart"
+          [xaxis]="chartOptions.xaxis"
+          [yaxis]="chartOptions.yaxis"
+          [title]="chartOptions.title"
+          [dataLabels]="chartOptions.dataLabels"
+        ></apx-chart>
       </div>
     </mat-card>
-  </div>
-  <br />
-  <div class="content">
-    <div class="row">
-      <div class="col-12">
-        <stock-kpi></stock-kpi>
-      </div>
+  </section>
+
+  <section class="stock-section">
+    <div class="stock-section__header">
+      <h2 class="stock-section__title">Stock KPI Overview</h2>
+      <p class="stock-section__subtitle">
+        Quick access to stock indicators and related market metrics.
+      </p>
     </div>
-  </div>
-  <br />
+
+    <div class="stock-card">
+      <stock-kpi></stock-kpi>
+    </div>
+  </section>
 </div>

@@ -6,6 +6,7 @@
 <mat-sidenav-container>
   <!-- Sidenav -->
   <mat-sidenav
+  class="app-sidebar-drawer"
     #sidenav
     [mode]="isBiggerScreen() ? 'over' : 'side'"
     [(opened)]="opened"
@@ -25,7 +26,7 @@
   </mat-sidenav>
   <!-- Main content -->
   <mat-sidenav-content>
-    <div style="height: 100% !important">
+    <div style="min-height: 100% !important">
       <mat-progress-bar mode="indeterminate" color="primary" *ngIf="loading"></mat-progress-bar>
       <router-outlet> </router-outlet>
     </div>

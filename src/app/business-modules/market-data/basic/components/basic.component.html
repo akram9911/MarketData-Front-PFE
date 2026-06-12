@@ -1,78 +1,120 @@
-<div>
+<div class="basic-page" [class.common-page]="isCommonPage">
   <mat-progress-bar
     mode="indeterminate"
     color="primary"
     *ngIf="isLoadingResults"
+    class="top-progress"
   ></mat-progress-bar>
-  <mat-toolbar class="head-banner-controls">
-    <h3>{{ title }}</h3>
-    <span class="spacer"></span>
-  </mat-toolbar>
-  <div class="head-banner"></div>
 
-  <div class="actions-banner">
-    <button mat-fab class="add-button" matTooltip="Export">
-      <mat-icon>cloud_download</mat-icon>
-    </button>
-    &nbsp;
-  </div>
-  <mat-accordion>
-    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
-      <mat-form-field class="expansion-filter-field">
+  <section class="hero-card">
+    <div class="hero-card__content">
+      <div class="hero-card__text">
+        <div class="eyebrow" *ngIf="isCommonPage">Common Reference Data</div>
+
+        <h1 class="page-title">
+          {{ title }}
+          
+        </h1>
+
+        <div class="title-accent"></div>
+
+        <p class="page-subtitle" *ngIf="pageSubtitle">
+          {{ pageSubtitle }}
+        </p>
+      </div>
+
+      <div class="hero-card__stats">
+        <div class="stat-chip">
+          <span class="stat-chip__label">Records</span>
+          <span class="stat-chip__value">{{ totalRecords }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="toolbar-card">
+    <div class="toolbar-card__left">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>{{ searchPlaceholder }}</mat-label>
         <input
           matInput
-          placeholder="Search"
           type="text"
           (keyup)="applyFilter($event.target.value)"
         />
         <mat-icon matSuffix>search</mat-icon>
       </mat-form-field>
-    </mat-expansion-panel>
-  </mat-accordion>
+    </div>
 
-  <div class="mat-elevation-z8 table-area">
-    <mat-table
-      mat-table
-      [dataSource]="listData"
-      class="ptf_table_hover"
-      matSort
-    >
-      <div class="ptf-loading-shade" *ngIf="isLoadingResults">
-        <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+    <div class="toolbar-card__right">
+      <button mat-stroked-button type="button" class="btn-secondary" (click)="refresh()">
+        <mat-icon>refresh</mat-icon>
+        Refresh
+      </button>
+
+      <button mat-stroked-button type="button" class="btn-secondary" (click)="export()">
+        <mat-icon>cloud_download</mat-icon>
+        Export
+      </button>
+    </div>
+  </section>
+
+  <section class="table-card">
+    <div class="table-card__header">
+      <div>
+        <h2 class="table-card__title">Reference List</h2>
+        <p class="table-card__subtitle">Browse and manage the selected common dataset.</p>
       </div>
+    </div>
 
-      <ng-container matColumnDef="ID">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          ID
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element.ID }}
-        </mat-cell>
-      </ng-container>
-
-      <ng-container matColumnDef="ShortName">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          ShortName
-        </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{ element.ShortName }}</mat-cell>
-      </ng-container>
-
-      <mat-header-row
-        *matHeaderRowDef="displayedColumns; sticky: true"
-      ></mat-header-row>
-
-      <mat-row
-        *matRowDef="let row; columns: displayedColumns"
-        class="hover-element-row"
+    <div class="table-wrapper">
+      <mat-table
+        [dataSource]="listData"
+        class="common-table ptf_table_hover"
+        matSort
       >
-      </mat-row>
-    </mat-table>
+        <div class="ptf-loading-shade" *ngIf="isLoadingResults">
+          <mat-spinner diameter="34"></mat-spinner>
+        </div>
+
+        <ng-container matColumnDef="ID">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            ID
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <span class="cell-id">{{ element.ID }}</span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="ShortName">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Short Name
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <div class="shortname-cell">
+              <span class="shortname-cell__text">{{ element.ShortName }}</span>
+            </div>
+          </mat-cell>
+        </ng-container>
+
+        <mat-header-row
+          *matHeaderRowDef="displayedColumns; sticky: true"
+        ></mat-header-row>
+
+        <mat-row
+          *matRowDef="let row; columns: displayedColumns"
+          class="hover-element-row"
+        ></mat-row>
+      </mat-table>
+    </div>
+
     <ng-container *ngIf="isEmptyResults">
-      <div class="no-data-info">
-        <br />
-        <mat-icon>info</mat-icon>
-        <h3>No records</h3>
+      <div class="no-data-state">
+        <div class="no-data-state__icon-wrap">
+          <mat-icon>inventory_2</mat-icon>
+        </div>
+        <h3>No records found</h3>
+        <p>The selected dataset does not contain any records yet.</p>
       </div>
     </ng-container>
-  </div>
+  </section>
 </div>

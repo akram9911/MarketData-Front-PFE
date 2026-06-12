@@ -1,0 +1,125 @@
+<div class="schedule-page">
+  <section class="schedule-hero">
+    <div>
+      <div class="hero-chip">
+        <mat-icon>schedule</mat-icon>
+        Scheduler Configuration
+      </div>
+
+      <h1>Configuration des heures</h1>
+      <p>
+        Sélectionnez un job, modifiez son heure d’exécution, puis sauvegardez la configuration.
+      </p>
+    </div>
+  </section>
+
+  <section class="schedule-card">
+    <div class="card-header">
+      <div>
+        <h2>Paramètres du job</h2>
+        <p>Configuration stockée dans la base de données.</p>
+      </div>
+
+      <button
+        mat-icon-button
+        class="refresh-btn"
+        (click)="loadJobs()"
+        [disabled]="isLoading"
+      >
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width compact-field">
+      <mat-label>Job</mat-label>
+      <mat-select
+        [(ngModel)]="selectedJobId"
+        [ngModelOptions]="{ standalone: true }"
+        (selectionChange)="onJobChange($event.value)"
+      >
+        <mat-option *ngFor="let job of jobs" [value]="job.id">
+          {{ job.jobName }} — {{ job.jobKey }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div *ngIf="selectedJob" class="content-grid">
+      <div class="summary-box">
+        <span>Job Key</span>
+        <strong>{{ selectedJob.jobKey }}</strong>
+      </div>
+
+      <div class="summary-box">
+        <span>Time Zone</span>
+        <strong>{{ selectedJob.timeZoneId }}</strong>
+      </div>
+
+      <mat-form-field appearance="outline" class="compact-field">
+        <mat-label>Heure</mat-label>
+        <mat-select
+          [(ngModel)]="selectedJob.hour"
+          [ngModelOptions]="{ standalone: true }"
+        >
+          <mat-option *ngFor="let h of hours" [value]="h">
+            {{ h < 10 ? "0" + h : h }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="compact-field">
+        <mat-label>Minute</mat-label>
+        <mat-select
+          [(ngModel)]="selectedJob.minute"
+          [ngModelOptions]="{ standalone: true }"
+        >
+          <mat-option *ngFor="let m of minutes" [value]="m">
+            {{ m < 10 ? "0" + m : m }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="compact-field">
+        <mat-label>Timeout seconds</mat-label>
+        <input
+          matInput
+          type="number"
+          [(ngModel)]="selectedJob.timeoutSeconds"
+          [ngModelOptions]="{ standalone: true }"
+        />
+      </mat-form-field>
+
+      <div class="enabled-box">
+        <mat-checkbox
+          [(ngModel)]="selectedJob.isEnabled"
+          [ngModelOptions]="{ standalone: true }"
+        >
+          Job activé
+        </mat-checkbox>
+      </div>
+    </div>
+
+    <div *ngIf="selectedJob" class="footer-bar">
+      <div class="time-preview">
+        <mat-icon>access_time</mat-icon>
+        <span>
+          Heure configurée :
+          <strong>
+            {{ selectedJob.hour < 10 ? "0" + selectedJob.hour : selectedJob.hour }}:{{
+              selectedJob.minute < 10 ? "0" + selectedJob.minute : selectedJob.minute
+            }}
+          </strong>
+        </span>
+      </div>
+
+      <button
+        mat-raised-button
+        class="save-btn"
+        (click)="save()"
+        [disabled]="isSaving"
+      >
+        <mat-icon>save</mat-icon>
+        Enregistrer
+      </button>
+    </div>
+  </section>
+</div>

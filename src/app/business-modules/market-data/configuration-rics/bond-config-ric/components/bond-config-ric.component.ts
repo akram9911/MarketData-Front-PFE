@@ -23,6 +23,7 @@ import { BondConfigRicAuditService } from "../services/audit/bond-config-ric-aud
 import { BondConfigRicService } from "../services/bond-config-ric.service";
 import { CONSTS } from "src/environments/environment.consts";
 
+
 @Component({
   selector: "app-bond-config-ric",
   templateUrl: "./bond-config-ric.component.html",
@@ -66,11 +67,14 @@ export class BondConfigRicComponent extends PswCRUDComponent {
     super.getAll();
     this.bondConfigService.GetAll().subscribe(
       (res) => {
-        this.listData = new MatTableDataSource(res);
-      },
-      (err) => {
-        console.log(err);
-      },
+  this.listData = new MatTableDataSource<BondConfigRic>(res || []);
+  this.isEmptyResults = !res || res.length === 0;
+},
+(err) => {
+  console.log(err);
+  this.isEmptyResults = true;
+  this.listData = new MatTableDataSource<BondConfigRic>([]);
+},
       () => {
         this.isLoadingResults = false;
       }

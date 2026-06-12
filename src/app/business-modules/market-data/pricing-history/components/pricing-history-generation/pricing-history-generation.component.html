@@ -1,0 +1,98 @@
+<div class="config-page">
+  <section class="hero-card">
+    <div class="hero-card__content">
+      <div class="hero-card__text">
+        <div class="eyebrow-row">
+          <div class="eyebrow">
+            <mat-icon>auto_graph</mat-icon>
+            Pricing History Generation
+          </div>
+        </div>
+
+        <h1 class="page-title">
+          Pricing History Generation
+          <span class="title-badge">Admin</span>
+        </h1>
+
+        <div class="title-accent"></div>
+
+        <p class="page-subtitle">
+          Generate pricing history data by selecting the curve type, defining a
+          trade date range, and optionally forcing an update.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-shell">
+    <div class="form-shell__header">
+      <div>
+        <h2 class="form-shell__title">Generation Parameters</h2>
+        <p class="form-shell__subtitle">
+          Configure the generation scope before launching the process.
+        </p>
+      </div>
+    </div>
+
+    <mat-card class="form-card">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Type</mat-label>
+        <mat-select
+          [(ngModel)]="selectedCurve"
+          [ngModelOptions]="{ standalone: true }"
+          required
+        >
+          <mat-option *ngFor="let curve of curves" [value]="curve.value">
+            {{ curve.label }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Trade Date Range</mat-label>
+
+        <mat-date-range-input [rangePicker]="picker">
+          <input
+            matStartDate
+            name="startDate"
+            placeholder="Start date"
+            [(ngModel)]="startDate"
+            [ngModelOptions]="{ standalone: true }"
+          />
+
+          <input
+            matEndDate
+            name="endDate"
+            placeholder="End date"
+            [(ngModel)]="endDate"
+            [ngModelOptions]="{ standalone: true }"
+          />
+        </mat-date-range-input>
+
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-date-range-picker #picker></mat-date-range-picker>
+      </mat-form-field>
+
+      <div class="checkbox-wrap">
+        <mat-checkbox
+          [(ngModel)]="forceUpdate"
+          [ngModelOptions]="{ standalone: true }"
+        >
+          Force Update
+        </mat-checkbox>
+      </div>
+
+      <div class="actions">
+        <button
+          mat-raised-button
+          class="btn-primary"
+          (click)="generate()"
+          [disabled]="isLoading || !selectedCurve || !startDate || !endDate"
+        >
+          <mat-icon>play_arrow</mat-icon>
+          Generate
+        </button>
+      </div>
+    </mat-card>
+  </section>
+</div>

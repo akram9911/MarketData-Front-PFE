@@ -12,7 +12,7 @@ export const environment = {
 
   PRICING_URL: `${BASE_URL}:63087/${CONSTS.API_VERSION_SUFFIX}`,
   QR_API_URL:  `${BASE_URL}:1280/${CONSTS.API_VERSION_SUFFIX}`,
-  REFERENTIAL_API_URL: `${BASE_URL}:65462/${CONSTS.API_VERSION_SUFFIX}`,
+  REFERENTIAL_API_URL: `${BASE_URL}:62837/${CONSTS.API_VERSION_SUFFIX}`,
   MARKET_API_URL: `${BASE_URL}:62837/${CONSTS.API_VERSION_SUFFIX}`,
   //SECURITY_API_URL : `${BASE_URL}:5050/${CONSTS.API_VERSION_SUFFIX}`,
   SECURITY_API_URL : `${BASE_URL}:49970/${CONSTS.API_VERSION_SUFFIX}`,
@@ -30,7 +30,7 @@ export const environment = {
   WIRIS_PLUGIN_PATH: `${BASE_URL}/assets/scripts/plugin.min.js`,
 
   manualEndpoints : false,
-  bypassSecurity : false,
+  bypassSecurity : true,
 
   PRICING_API_NAME : ":64087/",
   QR_API_NAME : ":1280/",

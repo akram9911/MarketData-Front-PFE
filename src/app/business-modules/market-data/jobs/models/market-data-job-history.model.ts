@@ -13,3 +13,4 @@ export class MarketDataJobHistory {
   EndDate: Date;
   ExtractionTemplate: string;
 }
+

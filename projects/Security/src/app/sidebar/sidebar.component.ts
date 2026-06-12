@@ -17,6 +17,17 @@ export class SidebarComponent implements OnInit {
   sidebar = "security-sidebar";
   TREE_DATA: MenuNode[] = [
     {
+  name: "Dashboard",
+  route: "security/home",
+  icon: "dashboard",
+  children: [],
+  active: true,
+  ext: false,
+  sidebar: this.sidebar,
+  project: CONSTS.SECURITY_PROJECT_NAME,
+  areas: null,
+},
+    {
       name: "Users",
       route: "security/users",
       icon: "person",

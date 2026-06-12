@@ -26,6 +26,11 @@ import { CONSTS } from "src/environments/environment.consts";
 import { ImportCurveComponent } from "./import-curve/components/import-curve.component";
 import { AvailabilityGuard } from "src/app/auth/_helpers/availability.guard";
 import { ImportComponent } from "./import/components/import.component";
+import { SenegalYieldCurvesComponent } from "./senegal-yield-curves/senegal-yield-curves.component";
+// ajout import 
+import { PricingHistoryGenerationComponent } from "./pricing-history/components/pricing-history-generation/pricing-history-generation.component";
+import { AiAnalysisComponent } from "./ai-analysis/components/ai-analysis";
+import { ConfigurationHeureComponent } from "./configuration-heure/components/configuration-heure";
 
 const routes: Routes = [
   {
@@ -42,6 +47,16 @@ const routes: Routes = [
             path: "home",
             component: HomeComponent,
           },
+
+          {
+  path: "ai-analysis",
+  component: AiAnalysisComponent,
+  data: { project: CONSTS.MARKET_PROJECT_NAME, areas: ["config"] },
+},
+{
+  path: "configuration-heure",
+  component: ConfigurationHeureComponent
+},
           {
             path: "configuration",
             component: ConfigurationComponent,
@@ -60,6 +75,11 @@ const routes: Routes = [
             component: OpcvmComponent,
           },
           {
+            path: "senegal-yield-curves",
+            component: SenegalYieldCurvesComponent,
+            data: { project: CONSTS.MARKET_PROJECT_NAME, areas: ["config"] },
+          },
+          {
             path: "forex/:type",
             component: ForexComponent,
           },
@@ -67,6 +87,16 @@ const routes: Routes = [
             path: "bond",
             component: BondComponent,
           },
+
+          // ajout children 
+          {
+            path: "configuration/pricing-history",
+            component: PricingHistoryGenerationComponent
+          },
+          {
+  path: "configuration-heure",
+  component: ConfigurationHeureComponent
+},
           {
             path: "jobs",
             component: JobsComponent,
@@ -92,6 +122,7 @@ const routes: Routes = [
               entity: "DssFieldAudit",
             },
           },
+          
           {
             path: "basic/:type",
             component: BasicComponent,

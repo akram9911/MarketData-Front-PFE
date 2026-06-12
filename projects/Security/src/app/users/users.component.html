@@ -1,40 +1,72 @@
-<div>
+<div class="users-page">
   <mat-progress-bar
     mode="indeterminate"
     color="primary"
     *ngIf="isLoadingResults"
   ></mat-progress-bar>
-  <mat-toolbar class="head-banner-controls">
-    <h3>Users</h3>
-    <span class="spacer"></span>
-  </mat-toolbar>
-  <div class="head-banner"></div>
-  <div class="actions-banner">
-    <button
-      mat-fab
-      class="add-button"
-      matTooltip="Filter"
-      (click)="expanded = !expanded"
-    >
-      <mat-icon>search</mat-icon>
-    </button>
-    &nbsp;
-    <button mat-fab class="add-button" matTooltip="Export">
-      <mat-icon>cloud_download</mat-icon>
-    </button>
-    &nbsp;
-    <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
-      <mat-icon>add</mat-icon>
-    </button>
-    &nbsp;
-  </div>
+
+  <section class="users-hero">
+    <div>
+      <span class="eyebrow">Security</span>
+      <h1>User Management</h1>
+      <p>Manage platform users, application access and security permissions.</p>
+    </div>
+
+    <div class="hero-actions">
+      <button mat-mini-fab class="action-btn" matTooltip="Filter" (click)="expanded = !expanded">
+        <mat-icon>search</mat-icon>
+      </button>
+
+      <button mat-mini-fab class="action-btn" matTooltip="Export">
+        <mat-icon>cloud_download</mat-icon>
+      </button>
+
+      <button mat-mini-fab class="action-btn primary" matTooltip="Add" (click)="Add()">
+        <mat-icon>add</mat-icon>
+      </button>
+    </div>
+  </section>
+
+  <section class="stats-grid">
+    <div class="stat-card green">
+      <mat-icon>groups</mat-icon>
+      <div>
+        <h3>{{ totalUsers }}</h3>
+        <p>Total Users</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <mat-icon>check_circle</mat-icon>
+      <div>
+        <h3>{{ activeUsers }}</h3>
+        <p>Active Users</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <mat-icon>block</mat-icon>
+      <div>
+        <h3>{{ inactiveUsers }}</h3>
+        <p>Inactive Users</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <mat-icon>apps</mat-icon>
+      <div>
+        <h3>{{ platformWebUsers }}</h3>
+        <p>Platform Web</p>
+      </div>
+    </div>
+  </section>
 
   <mat-accordion>
-    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
-      <mat-form-field class="expansion-filter-field">
+    <mat-expansion-panel [(expanded)]="expanded" class="filter-panel">
+      <mat-form-field class="filter-field" appearance="outline">
+        <mat-label>Search users</mat-label>
         <input
           matInput
-          placeholder="Search"
           type="text"
           (keyup)="applyFilter($event.target.value)"
         />
@@ -43,101 +75,100 @@
     </mat-expansion-panel>
   </mat-accordion>
 
-  <div class="mat-elevation-z8 table-area">
-    <mat-table
-      mat-table
-      [dataSource]="listData"
-      class="ptf_table_hover"
-      matSort
-    >
+  <section class="table-card">
+    <div class="table-header">
+      <div>
+        <h2>Users list</h2>
+        <p>{{ totalUsers }} records available</p>
+      </div>
+    </div>
+
+    <mat-table [dataSource]="listData" class="users-table" matSort>
       <div class="ptf-loading-shade" *ngIf="isLoadingResults">
-        <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+        <mat-spinner></mat-spinner>
       </div>
 
       <ng-container matColumnDef="Id">
-        <mat-header-cell *matHeaderCellDef mat-sort-header> # </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element.Id }}
-        </mat-cell>
+        <mat-header-cell *matHeaderCellDef mat-sort-header>#</mat-header-cell>
+        <mat-cell *matCellDef="let element">{{ element.Id }}</mat-cell>
       </ng-container>
 
       <ng-container matColumnDef="UserName">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          UserName
-        </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{ element.UserName }}</mat-cell>
+        <mat-header-cell *matHeaderCellDef mat-sort-header>User</mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <div class="user-cell">
+            <div class="avatar">
+              {{ (element.FirstName || element.UserName || '?')?.charAt(0) }}
+            </div>
+            <div>
+              <strong>{{ element.UserName }}</strong>
+              <span>{{ element.FirstName }} {{ element.LastName }}</span>
+            </div>
+          </div>
+        </mat-cell>
       </ng-container>
+
       <ng-container matColumnDef="FirstName">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          FirstName
-        </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{ element.FirstName }}</mat-cell>
+        <mat-header-cell *matHeaderCellDef mat-sort-header>FirstName</mat-header-cell>
+        <mat-cell *matCellDef="let element">{{ element.FirstName }}</mat-cell>
       </ng-container>
+
       <ng-container matColumnDef="LastName">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          LastName
-        </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{ element.LastName }}</mat-cell>
+        <mat-header-cell *matHeaderCellDef mat-sort-header>LastName</mat-header-cell>
+        <mat-cell *matCellDef="let element">{{ element.LastName }}</mat-cell>
       </ng-container>
+
       <ng-container matColumnDef="Email">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Email
-        </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{ element.Email }}</mat-cell>
+        <mat-header-cell *matHeaderCellDef mat-sort-header>Email</mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <span class="email-text">{{ element.Email }}</span>
+        </mat-cell>
       </ng-container>
 
       <ng-container matColumnDef="ApplicationType">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Application Type
-        </mat-header-cell>
+        <mat-header-cell *matHeaderCellDef mat-sort-header>Application</mat-header-cell>
         <mat-cell *matCellDef="let element">
-          <mat-chip-listbox>
-            <mat-chip-option>{{
-              applicationTypesMap.get(element.ApplicationType)
-            }}</mat-chip-option>
-          </mat-chip-listbox>
+          <span class="app-chip">
+            {{ applicationTypesMap.get(element.ApplicationType) }}
+          </span>
         </mat-cell>
       </ng-container>
 
       <ng-container matColumnDef="Operations">
         <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
         <mat-cell *matCellDef="let element">
-          <button matTooltip="Addins" (click)="Addins(element)" mat-icon-button>
-            <mat-icon>extensions</mat-icon>
-          </button>
-          <button
-            matTooltip="Security Claims"
-            mat-icon-button
-            (click)="Claims(element)"
-          >
-            <mat-icon>security</mat-icon>
-          </button>
-          <button matTooltip="Update" mat-icon-button (click)="Edit(element)">
-            <mat-icon>border_color</mat-icon>
-          </button>
-          <button
-            matTooltip="Delete"
-            mat-icon-button
-            (click)="Delete(element)"
-          >
-            <mat-icon>delete_outline</mat-icon>
-          </button>
+          <div class="row-actions">
+            <button matTooltip="Addins" (click)="Addins(element)" mat-icon-button>
+              <mat-icon>extension</mat-icon>
+            </button>
+
+            <button matTooltip="Security Claims" mat-icon-button (click)="Claims(element)">
+              <mat-icon>security</mat-icon>
+            </button>
+
+            <button matTooltip="Update" mat-icon-button (click)="Edit(element)">
+              <mat-icon>border_color</mat-icon>
+            </button>
+
+            <button matTooltip="Delete" mat-icon-button (click)="Delete(element)">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
         </mat-cell>
       </ng-container>
-      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
 
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
       <mat-row
         *matRowDef="let row; columns: displayedColumns"
         class="hover-element-row"
-      >
-      </mat-row>
+      ></mat-row>
     </mat-table>
+
     <ng-container *ngIf="isEmptyResults">
       <div class="no-data-info">
-        <br />
         <mat-icon>info</mat-icon>
         <h3>No records</h3>
       </div>
     </ng-container>
-  </div>
+  </section>
 </div>

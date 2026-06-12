@@ -1,414 +1,414 @@
-<div>
+<div class="rates-page">
   <mat-progress-bar
     mode="indeterminate"
     *ngIf="isLoadingResults"
     color="primary"
+    class="top-progress"
   ></mat-progress-bar>
-  <div class="download-spinner" *ngIf="downloadLoading">
-    <mat-progress-spinner
-      mode="indeterminate"
-      color="primary"
-    ></mat-progress-spinner>
-    <b>Download in progress ...</b>
+
+  <div class="download-overlay" *ngIf="downloadLoading">
+    <div class="download-card">
+      <mat-progress-spinner mode="indeterminate" color="primary"></mat-progress-spinner>
+      <p>Download in progress...</p>
+    </div>
   </div>
-  <mat-toolbar class="head-banner-controls">
-    <h3>
-      {{ title }}
-      <span *ngIf="searchRicControl.value.Description != null"
-        >[{{ searchRicControl.value.Description }}]</span
+
+  <section class="page-head">
+    <div>
+      <div class="page-kicker">
+        <mat-icon>trending_up</mat-icon>
+        Equities
+      </div>
+
+      <h1 class="page-title">
+        {{ title }}
+        <span
+          class="title-context"
+          *ngIf="searchRicControl.value.Description != null"
+        >
+          {{ searchRicControl.value.Description }}
+        </span>
+      </h1>
+
+      <p class="page-subtitle">
+        Search, analyze and export equity/index market data using instrument,
+        dates, snap time and template criteria.
+      </p>
+    </div>
+  </section>
+
+  <section class="action-bar">
+    <div class="action-bar__left">
+      <span class="mini-info">
+        <mat-icon>tune</mat-icon>
+        Search panel
+      </span>
+    </div>
+
+    <div class="action-bar__right">
+      <button
+        mat-stroked-button
+        class="btn-secondary"
+        type="button"
+        (click)="expanded = !expanded"
       >
-    </h3>
-    <span class="spacer"></span>
-  </mat-toolbar>
-  <div class="head-banner"></div>
-  <div class="actions-banner">
-    <button
-      mat-fab
-      class="add-button"
-      matTooltip="Filter"
-      (click)="expanded = !expanded"
-    >
-      <mat-icon>search</mat-icon>
-    </button>
-    &nbsp;
-    <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
-      <mat-icon>cloud_download</mat-icon>
-    </button>
-    &nbsp;
-    <button
-      mat-fab
-      class="add-button"
-      matTooltip="Analytics"
-      (click)="graphExpanded = !graphExpanded"
-    >
-      <mat-icon>timeline</mat-icon>
-    </button>
-    &nbsp;
-  </div>
-  <mat-accordion>
+        <mat-icon>search</mat-icon>
+        Filter
+      </button>
+
+      <button
+        mat-stroked-button
+        class="btn-secondary"
+        type="button"
+        (click)="Export()"
+      >
+        <mat-icon>cloud_download</mat-icon>
+        Export
+      </button>
+
+      <button
+        mat-stroked-button
+        class="btn-secondary"
+        type="button"
+        (click)="graphExpanded = !graphExpanded"
+      >
+        <mat-icon>timeline</mat-icon>
+        Analytics
+      </button>
+    </div>
+  </section>
+
+  <mat-accordion class="premium-accordion">
     <mat-expansion-panel
       [(expanded)]="expanded"
-      class="expansion-area"
+      class="filter-panel"
       *ngIf="searchForm"
     >
-      <br />
-      <form [formGroup]="searchForm" (ngSubmit)="getCurves(null)">
-        <div>
-          <div class="row" style="display: flex; align-items: center">
-            <div class="col">
-              <mat-form-field appearance="outline">
-                <input
-                  type="text"
-                  placeholder="Instrument Description"
-                  matInput
-                  [formControl]="searchRicControl"
-                  [matAutocomplete]="autocompleteRic"
-                />
-                <mat-autocomplete
-                  #autocompleteRic="matAutocomplete"
-                  [displayWith]="displayFn"
-                >
-                  <mat-option
-                    *ngFor="let e of filteredRics | async"
-                    [value]="e"
-                    class="autocomplete-option"
-                    >{{ e.Description }}</mat-option
-                  >
-                </mat-autocomplete>
-                <mat-icon matSuffix (click)="resetRics()">clear</mat-icon>
-              </mat-form-field>
-            </div>
-            <div class="col">
-              <mat-form-field appearance="outline">
-                <mat-select
-                  placeholder="Instrument Template"
-                  formControlName="InstrumentTemplate"
-                >
-                  <mat-option value="IntraDay">IntraDay</mat-option>
-                  <mat-option value="EndOfDay">EndOfDay</mat-option>
-                </mat-select>
-              </mat-form-field>
-            </div>
-            <div class="col-2">
-              <mat-checkbox
-                (change)="snapInterval = !snapInterval"
-                color="primary"
-                >Search history</mat-checkbox
+      <form [formGroup]="searchForm" (ngSubmit)="getCurves(null)" class="filter-form">
+        <div class="filter-grid">
+          <mat-form-field appearance="outline" class="field-wide">
+            <mat-label>Instrument Description</mat-label>
+            <input
+              type="text"
+              matInput
+              [formControl]="searchRicControl"
+              [matAutocomplete]="autocompleteRic"
+            />
+
+            <mat-autocomplete
+              #autocompleteRic="matAutocomplete"
+              [displayWith]="displayFn"
+            >
+              <mat-option
+                *ngFor="let e of filteredRics | async"
+                [value]="e"
+                class="autocomplete-option"
               >
-            </div>
+                {{ e.Description }}
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="field-medium">
+            <mat-label>Instrument Template</mat-label>
+            <mat-select formControlName="InstrumentTemplate">
+              <mat-option value="IntraDay">IntraDay</mat-option>
+              <mat-option value="EndOfDay">EndOfDay</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <div class="checkbox-tile">
+            <mat-checkbox
+              (change)="snapInterval = !snapInterval"
+              color="primary"
+            >
+              Search history
+            </mat-checkbox>
+          </div>
+        </div>
+
+        <div class="filter-grid filter-grid--with-action" *ngIf="!snapInterval">
+          <mat-form-field appearance="outline">
+            <mat-label>Trade Date</mat-label>
+            <input
+              matInput
+              [matDatepicker]="TradeDate"
+              (focus)="TradeDate.open()"
+              name="TradeDate"
+              formControlName="TradeDate"
+            />
+            <mat-datepicker-toggle matSuffix [for]="TradeDate"></mat-datepicker-toggle>
+            <mat-datepicker #TradeDate></mat-datepicker>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Snap Date</mat-label>
+            <input
+              matInput
+              [matDatepicker]="DssSnapTime"
+              (focus)="DssSnapTime.open()"
+              name="DssSnapTime"
+              formControlName="DssSnapTime"
+            />
+            <mat-datepicker-toggle matSuffix [for]="DssSnapTime"></mat-datepicker-toggle>
+            <mat-datepicker #DssSnapTime></mat-datepicker>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Snap Time</mat-label>
+            <mat-select formControlName="SnapTime">
+              <mat-option *ngFor="let e of snapTimeValues" [value]="e">
+                {{ e }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <div class="search-action">
+            <button mat-raised-button class="btn-primary" type="submit">
+              <mat-icon>search</mat-icon>
+              Search
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="snapInterval">
+          <div class="filter-grid filter-grid--two">
+            <mat-form-field appearance="outline">
+              <mat-label>Snap Date Start</mat-label>
+              <input
+                matInput
+                [matDatepicker]="SnapDateStart"
+                (focus)="SnapDateStart.open()"
+                name="SnapDateStart"
+                formControlName="SnapDateStart"
+              />
+              <mat-datepicker-toggle matSuffix [for]="SnapDateStart"></mat-datepicker-toggle>
+              <mat-datepicker #SnapDateStart></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Snap Date End</mat-label>
+              <input
+                matInput
+                [matDatepicker]="SnapDateEnd"
+                (focus)="SnapDateEnd.open()"
+                name="SnapDateEnd"
+                [min]="criteria.SnapDateStart"
+                formControlName="SnapDateEnd"
+              />
+              <mat-datepicker-toggle matSuffix [for]="SnapDateEnd"></mat-datepicker-toggle>
+              <mat-datepicker
+                #SnapDateEnd
+                [startAt]="criteria.SnapDateStart"
+              ></mat-datepicker>
+            </mat-form-field>
           </div>
 
-          <div class="row" *ngIf="!snapInterval">
-            <div class="col">
-              <mat-form-field appearance="outline">
-                <input
-                  matInput
-                  [matDatepicker]="TradeDate"
-                  (focus)="TradeDate.open()"
-                  placeholder="Trade Date"
-                  name="TradeDate"
-                  formControlName="TradeDate"
-                />
-                <mat-datepicker-toggle
-                  matSuffix
-                  [for]="TradeDate"
-                ></mat-datepicker-toggle>
-                <mat-datepicker #TradeDate></mat-datepicker>
-              </mat-form-field>
-            </div>
-            <div class="col">
-              <mat-form-field appearance="outline">
-                <input
-                  matInput
-                  [matDatepicker]="DssSnapTime"
-                  (focus)="DssSnapTime.open()"
-                  placeholder="Snap Date"
-                  name="DssSnapTime"
-                  formControlName="DssSnapTime"
-                />
-                <mat-datepicker-toggle
-                  matSuffix
-                  [for]="DssSnapTime"
-                ></mat-datepicker-toggle>
-                <mat-datepicker #DssSnapTime></mat-datepicker>
-              </mat-form-field>
-            </div>
-            <div class="col">
-              <mat-form-field appearance="outline">
-                <mat-select placeholder="Snap Time" formControlName="SnapTime">
-                  <mat-option *ngFor="let e of snapTimeValues" [value]="e">{{
-                    e
-                  }}</mat-option>
-                </mat-select>
-              </mat-form-field>
-            </div>
-          </div>
-          <div *ngIf="snapInterval">
-            <div class="row snap-row">
-              <div class="col-6">
-                <mat-form-field appearance="outline">
-                  <input
-                    matInput
-                    [matDatepicker]="SnapDateStart"
-                    (focus)="SnapDateStart.open()"
-                    placeholder="Snap Date Start"
-                    name="SnapDateStart"
-                    formControlName="SnapDateStart"
-                  />
-                  <mat-datepicker-toggle
-                    matSuffix
-                    [for]="SnapDateStart"
-                  ></mat-datepicker-toggle>
-                  <mat-datepicker #SnapDateStart></mat-datepicker>
-                </mat-form-field>
-              </div>
-              <div class="col-6">
-                <mat-form-field appearance="outline">
-                  <input
-                    matInput
-                    [matDatepicker]="SnapDateEnd"
-                    (focus)="SnapDateEnd.open()"
-                    placeholder="Snap Date End"
-                    name="SnapDateEnd"
-                    [min]="criteria.SnapDateStart"
-                    formControlName="SnapDateEnd"
-                  />
-                  <mat-datepicker-toggle
-                    matSuffix
-                    [for]="SnapDateEnd"
-                  ></mat-datepicker-toggle>
-                  <mat-datepicker
-                    #SnapDateEnd
-                    [startAt]="criteria.SnapDateStart"
-                  ></mat-datepicker>
-                </mat-form-field>
-              </div>
-            </div>
-            <div class="row trade-row">
-              <div class="col-6">
-                <mat-form-field appearance="outline">
-                  <input
-                    matInput
-                    [matDatepicker]="TradeDateStart"
-                    (focus)="TradeDateStart.open()"
-                    placeholder="Trade Date Start"
-                    name="Trade Date Start"
-                    formControlName="TradeDateStart"
-                  />
-                  <mat-datepicker-toggle
-                    matSuffix
-                    [for]="TradeDateStart"
-                  ></mat-datepicker-toggle>
-                  <mat-datepicker #TradeDateStart></mat-datepicker>
-                </mat-form-field>
-              </div>
-              <div class="col-6">
-                <mat-form-field appearance="outline">
-                  <input
-                    matInput
-                    [matDatepicker]="TradeDateEnd"
-                    (focus)="TradeDateEnd.open()"
-                    placeholder="Trade Date End"
-                    name="Trade Date End"
-                    [min]="criteria.TradeDateStart"
-                    formControlName="TradeDateEnd"
-                  />
-                  <mat-datepicker-toggle
-                    matSuffix
-                    [for]="TradeDateEnd"
-                  ></mat-datepicker-toggle>
-                  <mat-datepicker
-                    #TradeDateEnd
-                    [startAt]="criteria.TradeDateStart"
-                  ></mat-datepicker>
-                </mat-form-field>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col button-group">
-              <button
-                mat-flat-button
-                class="float-end"
-                color="primary"
-                type="submit"
-              >
-                <mat-icon>search</mat-icon> Search
+          <div class="filter-grid filter-grid--two-action">
+            <mat-form-field appearance="outline">
+              <mat-label>Trade Date Start</mat-label>
+              <input
+                matInput
+                [matDatepicker]="TradeDateStart"
+                (focus)="TradeDateStart.open()"
+                name="TradeDateStart"
+                formControlName="TradeDateStart"
+              />
+              <mat-datepicker-toggle matSuffix [for]="TradeDateStart"></mat-datepicker-toggle>
+              <mat-datepicker #TradeDateStart></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Trade Date End</mat-label>
+              <input
+                matInput
+                [matDatepicker]="TradeDateEnd"
+                (focus)="TradeDateEnd.open()"
+                name="TradeDateEnd"
+                [min]="criteria.TradeDateStart"
+                formControlName="TradeDateEnd"
+              />
+              <mat-datepicker-toggle matSuffix [for]="TradeDateEnd"></mat-datepicker-toggle>
+              <mat-datepicker
+                #TradeDateEnd
+                [startAt]="criteria.TradeDateStart"
+              ></mat-datepicker>
+            </mat-form-field>
+
+            <div class="search-action">
+              <button mat-raised-button class="btn-primary" type="submit">
+                <mat-icon>search</mat-icon>
+                Search
               </button>
             </div>
           </div>
         </div>
       </form>
     </mat-expansion-panel>
+
     <mat-expansion-panel
       [(expanded)]="graphExpanded"
-      class="expansion-area expansion-area-graph"
+      class="filter-panel graph-panel"
     >
-      <div
-        class="row justify-content-md-center"
-        *ngIf="chartOptions != null"
-        style="margin-top: 30px"
-      >
-        <div class="col">
-          <div *ngIf="chartOptions.series.length == 0">
-            <div class="no-data-info">
-              <br />
-              <mat-icon>info</mat-icon>
-              <h5>No data</h5>
-            </div>
-          </div>
-          <apx-chart
-            *ngIf="chartOptions.series.length > 0"
-            id="chart"
-            [series]="chartOptions.series"
-            [chart]="chartOptions.chart"
-            [xaxis]="chartOptions.xaxis"
-            [title]="chartOptions.title"
-          ></apx-chart>
+      <div class="chart-wrap" *ngIf="chartOptions != null">
+        <div *ngIf="chartOptions.series.length == 0" class="no-data-state">
+          <mat-icon>info</mat-icon>
+          <h3>No data</h3>
         </div>
+
+        <apx-chart
+          *ngIf="chartOptions.series.length > 0"
+          id="chart"
+          [series]="chartOptions.series"
+          [chart]="chartOptions.chart"
+          [xaxis]="chartOptions.xaxis"
+          [title]="chartOptions.title"
+        ></apx-chart>
       </div>
     </mat-expansion-panel>
   </mat-accordion>
-  <div class="mat-elevation-z8 table-area">
-    <mat-table
-      mat-table
-      matTableExporter
-      [dataSource]="listData"
-      class="ptf_table_hover"
-      matSort
-    >
-      <div class="ptf-loading-shade" *ngIf="isLoadingResults">
-        <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+
+  <section class="table-card">
+    <div class="table-card__header">
+      <div>
+        <h2 class="table-card__title">{{ title }} Data</h2>
+        <p class="table-card__subtitle">
+          Review prices, volume, trade date, snap time and detailed market data records.
+        </p>
       </div>
 
-      <ng-container matColumnDef="Ric">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Ric
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <b>{{ element.Ric }}</b>
-        </mat-cell>
-      </ng-container>
+      <div class="table-card__meta">
+        <span class="meta-chip">
+          <mat-icon>table_rows</mat-icon>
+          {{ length || 0 }} items
+        </span>
+      </div>
+    </div>
 
-      <ng-container matColumnDef="MidPrice">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Mid Price
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element.MidPrice | number: ".8" }}
-        </mat-cell>
-      </ng-container>
-
-      <ng-container matColumnDef="OpenPrice">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Open Price
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element.OpenPrice | number: ".8" }}
-        </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="HighPrice">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          High Price
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element.HighPrice | number: ".8" }}
-        </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="LowPrice">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Low Price
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element.LowPrice | number: ".8" }}
-        </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="ClosePrice">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Close Price
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element.ClosePrice | number: ".8" }}
-        </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="UniversalClosePrice">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Universal Close Price
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element.UniversalClosePrice | number: ".8" }}
-        </mat-cell>
-      </ng-container>
-
-      <ng-container matColumnDef="Volume">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Volume
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element.Volume | number: ".8" }}
-        </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="TradeDate">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Trade Date
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element.TradeDate | date: "dd/MM/yyyy" }}
-        </mat-cell>
-      </ng-container>
-
-      <ng-container matColumnDef="DssSnapTime">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Dss Snap Time
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element.DssSnapTime | date: "dd/MM/yyyy HH:mm:ss" }}
-        </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="CreatedOn">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          CreatedOn
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element.CreatedOn | date: "dd/MM/yyyy HH:mm:ss" }}
-        </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="Operations">
-        <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
-        <mat-cell *matCellDef="let element">
-          <button
-            matTooltip="Details"
-            (click)="Details(element)"
-            mat-icon-button
-          >
-            <mat-icon>dehaze</mat-icon>
-          </button>
-        </mat-cell>
-      </ng-container>
-
-      <mat-header-row
-        *matHeaderRowDef="displayedColumns; sticky: true"
-      ></mat-header-row>
-
-      <mat-row
-        *matRowDef="let row; columns: displayedColumns"
-        class="hover-element-row"
+    <div class="table-wrapper">
+      <mat-table
+        matTableExporter
+        [dataSource]="listData"
+        class="config-table ptf_table_hover"
+        matSort
       >
-      </mat-row>
-    </mat-table>
+        <div class="ptf-loading-shade" *ngIf="isLoadingResults">
+          <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+        </div>
+
+        <ng-container matColumnDef="Ric">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>Ric</mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <span class="ric-pill">{{ element.Ric }}</span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="MidPrice">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>Mid Price</mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element.MidPrice | number: ".8" }}
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="OpenPrice">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>Open Price</mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element.OpenPrice | number: ".8" }}
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="HighPrice">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>High Price</mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element.HighPrice | number: ".8" }}
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="LowPrice">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>Low Price</mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element.LowPrice | number: ".8" }}
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="ClosePrice">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>Close Price</mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element.ClosePrice | number: ".8" }}
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="UniversalClosePrice">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Universal Close Price
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element.UniversalClosePrice | number: ".8" }}
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="Volume">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>Volume</mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element.Volume | number: ".8" }}
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="TradeDate">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>Trade Date</mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element.TradeDate | date: "dd/MM/yyyy" }}
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="DssSnapTime">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>Dss Snap Time</mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element.DssSnapTime | date: "dd/MM/yyyy HH:mm:ss" }}
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="CreatedOn">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>Created On</mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element.CreatedOn | date: "dd/MM/yyyy HH:mm:ss" }}
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="Operations">
+          <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <button
+              mat-icon-button
+              matTooltip="Details"
+              class="action-btn"
+              (click)="Details(element)"
+            >
+              <mat-icon>visibility</mat-icon>
+            </button>
+          </mat-cell>
+        </ng-container>
+
+        <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns" class="hover-element-row"></mat-row>
+      </mat-table>
+    </div>
+
     <ng-container *ngIf="isEmptyResults">
-      <div class="no-data-info">
-        <br />
+      <div class="no-data-state">
         <mat-icon>info</mat-icon>
-        <h5>No records</h5>
+        <h3>No records</h3>
       </div>
     </ng-container>
-    <mat-paginator
-      [length]="length"
-      [pageSize]="pageSize"
-      [pageSizeOptions]="pageSizeOptions"
-      (page)="pageEvent = getCurves($event)"
-      showFirstLastButtons
-    ></mat-paginator>
-  </div>
+
+    <div class="paginator-wrap">
+      <mat-paginator
+        [length]="length"
+        [pageSize]="pageSize"
+        [pageSizeOptions]="pageSizeOptions"
+        (page)="pageEvent = getCurves($event)"
+        showFirstLastButtons
+      ></mat-paginator>
+    </div>
+  </section>
 </div>

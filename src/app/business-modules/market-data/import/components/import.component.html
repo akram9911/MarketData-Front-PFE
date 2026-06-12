@@ -1,48 +1,81 @@
-<div>
-  <mat-progress-spinner
-    mode="indeterminate"
-    color="primary"
-    class="import-spinner"
-    *ngIf="uploadLoading"
-  ></mat-progress-spinner>
-  <mat-toolbar class="head-banner-controls">
-    <h3>Importation</h3>
-    &nbsp;&nbsp;
+<div class="import-page">
+  <div class="import-loading-overlay" *ngIf="uploadLoading">
+    <div class="import-loading-card">
+      <mat-progress-spinner
+        mode="indeterminate"
+        color="primary"
+        diameter="56"
+      ></mat-progress-spinner>
+      <p>Import in progress...</p>
+    </div>
+  </div>
 
-    <span class="spacer"></span>
-  </mat-toolbar>
-  <div class="head-banner"></div>
-  <div class="actions-banner"></div>
+  <section class="hero-card">
+    <div class="hero-card__content">
+      <div class="hero-card__text">
+        <div class="eyebrow-row">
+          <div class="eyebrow">
+            <mat-icon>upload_file</mat-icon>
+            Data Import
+          </div>
+        </div>
 
-  <mat-card appearance="outlined" class="table-area">
-    <mat-card-title>
-      <h6>Select XLS/XLSX Files to import</h6>
-    </mat-card-title>
+        <h1 class="page-title">
+          Importation
+          <span class="title-badge">Admin</span>
+        </h1>
 
-    <div class="alert alert-danger" role="alert" *ngIf="errors != null">
-      <div
-        class="lead"
-        style="font-size: 1rem !important"
-      >
-        <pre>{{errors |json }}</pre>
+        <div class="title-accent"></div>
+
+        <p class="page-subtitle">
+          Import XLS and XLSX files into your selected data model with optional
+          update mode and clear validation feedback.
+        </p>
+      </div>
+
+      <div class="hero-card__stats">
+        <div class="stat-chip">
+          <span class="stat-chip__label">Mode</span>
+          <span class="stat-chip__value">
+            {{ commonFLag ? 'Common' : 'Main' }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="import-card">
+    <div class="import-card__header">
+      <div>
+        <h2 class="import-card__title">Import Files</h2>
+        <p class="import-card__subtitle">
+          Select the import mode, target table, and upload one Excel file.
+        </p>
       </div>
     </div>
 
-    <div class="row">
-      <div class="col">
+    <div class="error-box" *ngIf="errors != null">
+      <div class="error-box__head">
+        <mat-icon>error_outline</mat-icon>
+        <span>Import errors detected</span>
+      </div>
+      <pre>{{ errors | json }}</pre>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-col">
         <mat-form-field appearance="outline" class="import-select">
           <mat-label>Import Mode</mat-label>
           <mat-select [(ngModel)]="commonFLag">
             <mat-option [value]="false">Main Models</mat-option>
-
             <mat-option [value]="true" [disabled]="true">Common Models</mat-option>
           </mat-select>
         </mat-form-field>
       </div>
     </div>
 
-    <div class="row">
-      <div class="col-10">
+    <div class="form-grid form-grid--align">
+      <div class="form-col form-col--wide">
         <mat-form-field
           appearance="outline"
           class="import-select"
@@ -53,10 +86,12 @@
             <mat-option
               *ngFor="let t of importEntity | enumToArray"
               [value]="t.index"
-              >{{ t.name }}</mat-option
             >
+              {{ t.name }}
+            </mat-option>
           </mat-select>
         </mat-form-field>
+
         <mat-form-field
           appearance="outline"
           class="import-select"
@@ -67,22 +102,33 @@
             <mat-option
               *ngFor="let t of importCommonEntity | enumToArray"
               [value]="t.index"
-              >{{ t.name }}</mat-option
             >
+              {{ t.name }}
+            </mat-option>
           </mat-select>
         </mat-form-field>
       </div>
-      <div class="col-2">
-        <mat-checkbox
-          [(ngModel)]="allowUpdate"
-          color="primary"
-          class="allow-update-checkbox"
-          >Allow Update
-        </mat-checkbox>
+
+      <div class="form-col form-col--compact">
+        <div class="checkbox-wrap">
+          <mat-checkbox
+            [(ngModel)]="allowUpdate"
+            color="primary"
+            class="allow-update-checkbox"
+          >
+            Allow Update
+          </mat-checkbox>
+        </div>
       </div>
     </div>
-    <div class="row">
-      <div class="col">
+
+    <div class="upload-zone-card">
+      <div class="upload-zone-card__header">
+        <mat-icon>description</mat-icon>
+        <span>Upload XLS / XLSX file</span>
+      </div>
+
+      <div class="upload-zone-card__body">
         <app-psw-upload
           [extensions]="['xls', 'xlsx']"
           [multiple]="false"
@@ -90,15 +136,18 @@
         ></app-psw-upload>
       </div>
     </div>
-    <mat-action-row>
+
+    <div class="actions-row">
       <button
         mat-flat-button
+        class="btn-import"
         (click)="submit()"
         color="primary"
         [disabled]="selectedTable == null"
       >
-        <mat-icon>done_all</mat-icon> Import
+        <mat-icon>done_all</mat-icon>
+        Import
       </button>
-    </mat-action-row>
-  </mat-card>
+    </div>
+  </section>
 </div>

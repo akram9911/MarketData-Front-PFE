@@ -1,40 +1,83 @@
-<div>
-    <mat-progress-bar
-      mode="indeterminate"
-      color="primary"
-      *ngIf="isLoadingResults"
-    ></mat-progress-bar>
-    <div class="download-spinner" *ngIf="downloadLoading">
+<div class="rates-page">
+  <mat-progress-bar
+    mode="indeterminate"
+    color="primary"
+    *ngIf="isLoadingResults"
+    class="top-progress"
+  ></mat-progress-bar>
+
+  <div class="download-overlay" *ngIf="downloadLoading">
+    <div class="download-card">
       <mat-progress-spinner
         mode="indeterminate"
         color="primary"
+        diameter="56"
       ></mat-progress-spinner>
-      <b>Download in progress ...</b>
+      <p>Download in progress...</p>
     </div>
-    <mat-toolbar class="head-banner-controls">
-      <h3>{{ title }}</h3>
-      <span class="spacer"></span>
-    </mat-toolbar>
-    <div class="head-banner"></div>
-  
-    <div class="actions-banner">
+  </div>
+
+  <section class="page-head">
+    <div class="page-head__left">
+      <div class="page-kicker">
+        <mat-icon>monitoring</mat-icon>
+        VL OPCVM
+      </div>
+
+      <h1 class="page-title">
+        {{ title }}
+      </h1>
+
+      <p class="page-subtitle">
+        Search and export VL OPCVM data by ISIN and value date with a cleaner,
+        more structured back-office layout.
+      </p>
+    </div>
+
+    <div class="page-head__right">
+      <div class="summary-chip">
+        <span class="summary-chip__label">Rows</span>
+        <span class="summary-chip__value">{{ length || 0 }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="action-bar">
+    <div class="action-bar__left">
+      <span class="mini-info">
+        <mat-icon>tune</mat-icon>
+        Search and export controls
+      </span>
+    </div>
+
+    <div class="action-bar__right">
       <button
-        mat-fab
-        class="add-button"
-        matTooltip="Filter"
+        mat-stroked-button
+        type="button"
+        class="btn-secondary"
         (click)="expanded = !expanded"
       >
         <mat-icon>search</mat-icon>
-      </button> &nbsp;
-      <button mat-fab class="add-button" (click)="Export()" matTooltip="Export">
+        Filter
+      </button>
+
+      <button
+        mat-stroked-button
+        type="button"
+        class="btn-secondary"
+        (click)="Export()"
+      >
         <mat-icon>cloud_download</mat-icon>
+        Export
       </button>
     </div>
-    <mat-accordion>
-      <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
-        <br />
-        <div class="row">
-          <div class="col">
+  </section>
+
+  <mat-accordion class="filter-accordion">
+    <mat-expansion-panel [(expanded)]="expanded" class="filter-panel">
+      <div class="search-form">
+        <div class="search-grid">
+          <div class="search-field search-field--wide">
             <isin-autocomplete
               (isinSelected)="selectIsin($event)"
               type="vlopcvm"
@@ -42,60 +85,76 @@
               appearance="outline"
             ></isin-autocomplete>
           </div>
-          <div class="col">
-            <mat-form-field appearance="outline">
-              <input
-                matInput
-                [matDatepicker]="DateValue"
-                (focus)="DateValue.open()"
-                placeholder="Value Date"
-                name="DateValue"
-                [(ngModel)]="searchCriteria.ValueDate"
-              />
-              <mat-datepicker-toggle
-                matSuffix
-                [for]="DateValue"
-              ></mat-datepicker-toggle>
-              <mat-datepicker #DateValue></mat-datepicker>
-            </mat-form-field>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col">
-            <button
-              mat-flat-button
-              class="float-end"
-              color="primary"
-              (click)="applySearchCriteria()"
-            >
-              <mat-icon>search</mat-icon> Search
-            </button>
-          </div>
-        </div>
-      </mat-expansion-panel>
-    </mat-accordion>
 
-    <div class="mat-elevation-z8 table-area">
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Value Date</mat-label>
+            <input
+              matInput
+              [matDatepicker]="DateValue"
+              (focus)="DateValue.open()"
+              name="DateValue"
+              [(ngModel)]="searchCriteria.ValueDate"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="DateValue"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #DateValue></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <div class="search-actions">
+          <button
+            mat-raised-button
+            class="btn-primary"
+            color="primary"
+            (click)="applySearchCriteria()"
+          >
+            <mat-icon>search</mat-icon>
+            Search
+          </button>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <section class="table-card">
+    <div class="table-card__header">
+      <div>
+        <h2 class="table-card__title">VL OPCVM Data</h2>
+        <p class="table-card__subtitle">
+          Review ISIN, value date, value, funds, sensitivity, and source information.
+        </p>
+      </div>
+
+      <div class="table-card__meta">
+        <span class="meta-chip">
+          <mat-icon>table_rows</mat-icon>
+          {{ length || 0 }} items
+        </span>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
       <mat-table
-        mat-table
         [dataSource]="listData"
-        class="ptf_table_hover"
+        class="config-table ptf_table_hover"
         id="datatable"
         matSort
       >
         <div class="ptf-loading-shade" *ngIf="isLoadingResults">
           <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
         </div>
-  
+
         <ng-container matColumnDef="Isin">
           <mat-header-cell *matHeaderCellDef mat-sort-header>
             ISIN
           </mat-header-cell>
-          <mat-cell mat-cell *matCellDef="let element">
-            {{ element.Isin }}
+          <mat-cell *matCellDef="let element">
+            <span class="isin-pill">{{ element.Isin }}</span>
           </mat-cell>
         </ng-container>
-  
+
         <ng-container matColumnDef="DateValue">
           <mat-header-cell *matHeaderCellDef mat-sort-header>
             Value Date
@@ -113,13 +172,13 @@
             {{ element?.Value }}
           </mat-cell>
         </ng-container>
-  
+
         <ng-container matColumnDef="Funds">
           <mat-header-cell *matHeaderCellDef mat-sort-header>
             Funds
           </mat-header-cell>
           <mat-cell *matCellDef="let element">
-            {{ element?.Funds || '_' }}
+            {{ element?.Funds || "_" }}
           </mat-cell>
         </ng-container>
 
@@ -137,28 +196,33 @@
             Source
           </mat-header-cell>
           <mat-cell *matCellDef="let element">
-            {{ element?.Source }}
+            <span class="source-badge">{{ element?.Source || "-" }}</span>
           </mat-cell>
         </ng-container>
 
         <mat-header-row
           *matHeaderRowDef="displayedColumns; sticky: true"
         ></mat-header-row>
-  
+
         <mat-row
           *matRowDef="let row; columns: displayedColumns"
           class="hover-element-row"
           [ngClass]="{ 'simulated-row': row.DataSourceType === 'Simulation' }"
-        >
-        </mat-row>
+        ></mat-row>
       </mat-table>
-      <ng-container *ngIf="isEmptyResults">
-        <div class="no-data-info">
-          <br />
+    </div>
+
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-state">
+        <div class="no-data-state__icon-wrap">
           <mat-icon>info</mat-icon>
-          <h3>No records</h3>
         </div>
-      </ng-container>
+        <h3>No records found</h3>
+        <p>No VL OPCVM data is available for the selected criteria.</p>
+      </div>
+    </ng-container>
+
+    <div class="paginator-wrap">
       <mat-paginator
         [length]="length"
         [pageSize]="pageSize"
@@ -167,5 +231,5 @@
         showFirstLastButtons
       ></mat-paginator>
     </div>
-  </div>
-  
+  </section>
+</div>

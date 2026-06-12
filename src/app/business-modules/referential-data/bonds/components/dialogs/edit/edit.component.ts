@@ -1090,55 +1090,158 @@ export class EditComponent extends TerminateComponent implements OnInit {
   }
 
   addCashflow(V?: BondCashFlows) {
-    this.DynamicCashflows.push(
-      this._fb.group({
-        ID: V ? V.ID : null,
-        periode_montant: this._fb.group({
-          PeriodStart: [
-            V ? V.PeriodStart : "",
-            [Validators.required, ServerValidation],
-          ],
-          PeriodEnd: [
-            V ? V.PeriodEnd : "",
-            [Validators.required, ServerValidation],
-          ],
-          PaymentDate: [
-            V ? V.PaymentDate : "",
-            [Validators.required, ServerValidation],
-          ],
-          InterestCashFlow: [
-            V ? V.InterestCashFlow : "",
-            [Validators.required, ServerValidation],
-          ],
-          RedemptionCashFlow: [
-            V ? V.RedemptionCashFlow : "",
-            [Validators.required, ServerValidation],
-          ],
-          ReimbursedNominal: [
-            V ? V.ReimbursedNominal : "",
-            [Validators.required, ServerValidation],
-          ],
-          RemainingNominal: [
-            V ? V.RemainingNominal : "",
-            [Validators.required, ServerValidation],
-          ],
-        }),
-        fixing_taux: this._fb.group({
-          FixStart: [V ? V.FixStart : "", [ServerValidation]],
-          FixEnd: [V ? V.FixEnd : "", [ServerValidation]],
-          ModeID: [V ? V.ModeID : "", [ServerValidation]],
-          AdditiveMargin: [V ? V.AdditiveMargin : 0, [ServerValidation]],
-          MultiplicativeMargin: [
-            V ? V.MultiplicativeMargin : "",
-            [ServerValidation],
-          ],
-          Cap: [V ? V.Cap : "", [ServerValidation]],
-          Floor: [V ? V.Floor : "", [ServerValidation]],
-          EffectiveRate: [V ? V.EffectiveRate : 0, [ServerValidation]],
-          ResetFrequencyID: [V ? V.ResetFrequencyID : "", [ServerValidation]],
-        }),
-      })
-    );
+    const cashflowGroup = this._fb.group({
+      ID: V ? V.ID : null,
+      periode_montant: this._fb.group({
+        PeriodStart: [
+          V ? V.PeriodStart : "",
+          [Validators.required, ServerValidation],
+        ],
+        PeriodEnd: [
+          V ? V.PeriodEnd : "",
+          [Validators.required, ServerValidation],
+        ],
+        PaymentDate: [
+          V ? V.PaymentDate : "",
+          [Validators.required, ServerValidation],
+        ],
+        InterestCashFlow: [
+          V ? V.InterestCashFlow : "",
+          [Validators.required, ServerValidation],
+        ],
+        RedemptionCashFlow: [
+          V ? V.RedemptionCashFlow : "",
+          [Validators.required, ServerValidation],
+        ],
+        ReimbursedNominal: [
+          V ? V.ReimbursedNominal : "",
+          [Validators.required, ServerValidation],
+        ],
+        RemainingNominal: [
+          V ? V.RemainingNominal : "",
+          [Validators.required, ServerValidation],
+        ],
+      }),
+      fixing_taux: this._fb.group({
+        FixStart: [V ? V.FixStart : "", [ServerValidation]],
+        FixEnd: [V ? V.FixEnd : "", [ServerValidation]],
+        ModeID: [V ? V.ModeID : "", [ServerValidation]],
+        AdditiveMargin: [V ? V.AdditiveMargin : 0, [ServerValidation]],
+        MultiplicativeMargin: [
+          V ? V.MultiplicativeMargin : "",
+          [ServerValidation],
+        ],
+        Cap: [V ? V.Cap : "", [ServerValidation]],
+        Floor: [V ? V.Floor : "", [ServerValidation]],
+        EffectiveRate: [V ? V.EffectiveRate : 0, [ServerValidation]],
+        ResetFrequencyID: [V ? V.ResetFrequencyID : "", [ServerValidation]],
+      }),
+    })
+
+    // Add value change listener for EffectiveRate
+    const effectiveRateControl = cashflowGroup.get('fixing_taux.EffectiveRate');
+    const interestCashFlowControl = cashflowGroup.get('periode_montant.InterestCashFlow');
+    const remainingNominalControl = cashflowGroup.get('periode_montant.RemainingNominal');
+    
+    if (effectiveRateControl && interestCashFlowControl) {
+      effectiveRateControl.valueChanges.pipe(
+        takeUntil(this._destroyed$)
+      ).subscribe((effectiveRate: number) => {
+        if (effectiveRate !== null && effectiveRate !== undefined) {
+          // Get remaining nominal or use face value as principal
+          let principal = 0;
+          if (remainingNominalControl?.value) {
+            principal = remainingNominalControl.value;
+          }
+          else {
+            remainingNominalControl.setErrors({ 
+              required: 'Remaining nominal is required to calculate interest' 
+            });
+  
+            return;
+          }
+          
+          // Calculate days in period if available
+          const periodStart = cashflowGroup.get('periode_montant.PeriodStart')?.value;
+          const periodEnd = cashflowGroup.get('periode_montant.PeriodEnd')?.value;
+          let daysInPeriod = 0;
+          
+          if (periodStart && periodEnd) {
+            const start = new Date(periodStart);
+            const end = new Date(periodEnd);
+            daysInPeriod = Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
+          }
+          
+          // Calculate and update interest
+          const calculatedInterest = this.calculateInterestCashFlow(effectiveRate, principal, daysInPeriod);
+          interestCashFlowControl.patchValue(calculatedInterest, { emitEvent: false });
+
+          // 2. Propager aux cashflows FUTURS
+          this.propagateRateChangeToFutureCashflows(
+            this.DynamicCashflows.controls.indexOf(cashflowGroup),
+            effectiveRate
+          );
+        }
+      });
+    }
+
+    this.DynamicCashflows.push(cashflowGroup);
+  }
+
+  calculateInterestCashFlow(effectiveRate: number, principal: number, daysInPeriod?: number): number {
+    if (!effectiveRate || !principal) return 0;
+    
+    let interest = principal * (effectiveRate / 100) * (daysInPeriod / 360);
+
+    return interest;
+  }
+
+  propagateRateChangeToFutureCashflows(currentIndex: number, newEffectiveRate: number) {
+    // Récupérer tous les cashflows à partir de l'index suivant
+    const futureCashflows = this.DynamicCashflows.controls.slice(currentIndex + 1);
+    
+    futureCashflows.forEach((futureCashflow, index) => {
+      const futureEffectiveRateControl = futureCashflow.get('fixing_taux.EffectiveRate');
+      const futureInterestControl = futureCashflow.get('periode_montant.InterestCashFlow');
+      const futureRemainingNominalControl = futureCashflow.get('periode_montant.RemainingNominal');
+      
+      if (futureEffectiveRateControl && futureInterestControl) {
+        // Mettre à jour l'EffectiveRate du cashflow futur
+        futureEffectiveRateControl.patchValue(newEffectiveRate, { emitEvent: false });
+        
+        // Recalculer l'intérêt pour le cashflow futur
+        let futurePrincipal = 0;
+        if (futureRemainingNominalControl?.value) {
+          futurePrincipal = futureRemainingNominalControl.value;
+        } else {
+          // Set error if remaining nominal is missing
+          futureRemainingNominalControl?.setErrors({ 
+            required: 'Remaining nominal is required to calculate interest' 
+          });
+
+          return;
+        }
+        
+        // Calculer les jours pour le cashflow futur
+        const futurePeriodStart = futureCashflow.get('periode_montant.PeriodStart')?.value;
+        const futurePeriodEnd = futureCashflow.get('periode_montant.PeriodEnd')?.value;
+        let futureDaysInPeriod = 0;
+        
+        if (futurePeriodStart && futurePeriodEnd) {
+          const start = new Date(futurePeriodStart);
+          const end = new Date(futurePeriodEnd);
+          futureDaysInPeriod = Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
+        }
+        
+        // Recalculer et mettre à jour l'intérêt
+        const futureCalculatedInterest = this.calculateInterestCashFlow(
+          newEffectiveRate, 
+          futurePrincipal, 
+          futureDaysInPeriod
+        );
+        futureInterestControl.patchValue(futureCalculatedInterest, { emitEvent: false });
+      }
+    });
   }
 
   generateCashflow() {

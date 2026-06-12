@@ -51,15 +51,15 @@ export class HistoryComponent implements OnInit {
     private _jobHistoryService: MarketDataJobsHistoryService
   ) {}
 
-  ngOnInit() {
+  /**ngOnInit() {
     this.getPagedList(null);
-  }
+  /
 
   /**
    * Get paginated result set of Job histories
    * @param event
    */
-  getPagedList(event?: PageEvent) {
+  /**getPagedList(event?: PageEvent) {
     this.isLoadingResults = true;
     if (event != null) {
       this.pageSize = event.pageSize;
@@ -86,7 +86,42 @@ export class HistoryComponent implements OnInit {
     );
     return event;
   }
+*/
+  ngOnInit() {
+  this.load();
+}
 
+load() {
+  this.isLoadingResults = true;
+
+  const jobName = this.data?.element?.EndUserFriendlyName; // ex: "EndOfDay/Bond 02h"
+
+  this._jobHistoryService.GetAll().subscribe({
+    next: (rows) => {
+      const filtered = (rows || []).filter(x => x.EndUserFriendlyName === jobName);
+
+      // ✅ parse dates (au cas où ApiService te renvoie string ou format bizarre)
+      filtered.forEach(x => {
+        x.StartDate = x.StartDate ? new Date(x.StartDate as any) : null;
+        x.EndDate = x.EndDate ? new Date(x.EndDate as any) : null;
+      });
+
+      this.listData = new MatTableDataSource(filtered);
+      this.listData.sort = this.sort;
+      this.listData.paginator = this.paginator;
+
+      this.length = filtered.length;
+      this.isEmptyResults = filtered.length === 0;
+      this.isLoadingResults = false;
+    },
+    error: () => {
+      this.listData = new MatTableDataSource([]);
+      this.length = 0;
+      this.isEmptyResults = true;
+      this.isLoadingResults = false;
+    },
+  });
+}
   /**
    * update the count of the total list (for pagination usage)
    * @param headers

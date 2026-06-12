@@ -140,7 +140,8 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "PSW:build"
+            "browserTarget": "PSW:build",
+            "proxyConfig": "proxy.conf.json"
           },
           "configurations": {
             "production": {
@@ -152,8 +153,9 @@
             "cdgkTest":{
               "browserTarget": "PSW:build:cdgkTest"
             },
-            "cdglocaldev":{
-              "browserTarget": "PSW:build:cdglocaldev"
+            "cdglocaldev": {
+              "browserTarget": "PSW:build:cdglocaldev",
+              "proxyConfig": "proxy.conf.json"
             }
           }
         },
@@ -987,5 +989,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

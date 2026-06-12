@@ -1,0 +1,244 @@
+:host {
+  display: block;
+}
+
+.config-page {
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at top right, rgba(130, 190, 60, 0.08), transparent 22%),
+    linear-gradient(180deg, #f8fafc 0%, #f4f7fb 100%);
+}
+
+/* =========================
+   HERO
+========================= */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ffffff 0%, #f9fcf5 100%);
+  border: 1px solid rgba(106, 156, 31, 0.14);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 179, 66, 0.14), transparent 70%);
+  pointer-events: none;
+}
+
+.hero-card::after {
+  content: "";
+  position: absolute;
+  bottom: -100px;
+  left: -80px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(106, 156, 31, 0.06), transparent 72%);
+  pointer-events: none;
+}
+
+.hero-card__content {
+  position: relative;
+  z-index: 1;
+  padding: 22px 24px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.hero-card__text {
+  max-width: 900px;
+}
+
+.eyebrow-row {
+  margin-bottom: 8px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #5f8f1d;
+  background: rgba(123, 180, 56, 0.12);
+  border: 1px solid rgba(106, 156, 31, 0.12);
+}
+
+.eyebrow mat-icon {
+  font-size: 15px;
+  width: 15px;
+  height: 15px;
+}
+
+.page-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 34px;
+  line-height: 1.08;
+  font-weight: 300;
+  color: #132033;
+}
+
+.title-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #5c8d1a;
+  background: #edf7e2;
+  border: 1px solid rgba(106, 156, 31, 0.14);
+}
+
+.title-accent {
+  width: 64px;
+  height: 4px;
+  margin: 10px 0 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5e9418 0%, #8ec63f 100%);
+  box-shadow: 0 6px 18px rgba(106, 156, 31, 0.24);
+}
+
+.page-subtitle {
+  margin: 0;
+  max-width: 760px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #5f6b7a;
+}
+
+/* =========================
+   FORM SHELL
+========================= */
+.form-shell {
+  max-width: 760px;
+}
+
+.form-shell__header {
+  margin-bottom: 12px;
+  padding: 0 2px;
+}
+
+.form-shell__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #162234;
+}
+
+.form-shell__subtitle {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #6b7280;
+}
+
+.form-card {
+  padding: 24px;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 16px 42px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e8edf2;
+}
+
+.full-width {
+  width: 100%;
+}
+
+mat-form-field {
+  margin-bottom: 16px;
+}
+
+.checkbox-wrap {
+  margin-top: 4px;
+  margin-bottom: 6px;
+}
+
+mat-checkbox {
+  display: block;
+  font-size: 14px;
+  color: #374151;
+  font-weight: 600;
+}
+
+/* =========================
+   ACTIONS
+========================= */
+.actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.btn-primary {
+  min-width: 160px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #fff;
+  background: linear-gradient(135deg, #6a9c1f, #7fbf2a);
+  box-shadow: 0 8px 18px rgba(106, 156, 31, 0.22);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #5a8c1c, #6da823);
+  box-shadow: 0 10px 22px rgba(106, 156, 31, 0.28);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-primary mat-icon {
+  margin-right: 6px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 640px) {
+  .config-page {
+    padding: 16px;
+  }
+
+  .hero-card__content {
+    padding: 20px 16px 16px;
+  }
+
+  .page-title {
+    font-size: 28px;
+  }
+
+  .form-card {
+    padding: 18px;
+  }
+
+  .btn-primary {
+    width: 100%;
+  }
+}

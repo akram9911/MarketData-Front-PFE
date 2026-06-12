@@ -66,12 +66,29 @@ import { NgApexchartsModule } from "ng-apexcharts";
 import { IndexChartComponent } from "./charts/components/index-chart/index-chart.component";
 import { ImportCurveComponent } from './import-curve/components/import-curve.component';
 import { ImportComponent } from "./import/components/import.component";
+import { PricingHistoryGenerationComponent } from './pricing-history/components/pricing-history-generation/pricing-history-generation.component';
+import { SenegalYieldCurvesComponent } from "./senegal-yield-curves/senegal-yield-curves.component";
+import { FormsModule } from "@angular/forms";
+import { AiAnalysisComponent } from "./ai-analysis/components/ai-analysis";
+
+
+import { MatIconModule } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
+import { MatSelectModule } from '@angular/material/select';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatButtonModule } from '@angular/material/button';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { ConfigurationHeureComponent } from "./configuration-heure/components/configuration-heure";
 
 @NgModule({
   declarations: [
     HomeComponent,
     SidebarComponent,
+    AiAnalysisComponent,
     ConfigurationComponent,
+    ConfigurationHeureComponent,
     RatesComponent,
     EquityComponent,
     OpcvmComponent,
@@ -127,13 +144,24 @@ import { ImportComponent } from "./import/components/import.component";
     IndexChartComponent,
     ImportCurveComponent,
     ImportComponent,
+    PricingHistoryGenerationComponent,
+    SenegalYieldCurvesComponent,
   ],
   imports: [
     BrowserModule,
     HttpClientModule,
+    FormsModule, 
     MarketDataRoutingModule,
     NgApexchartsModule,
-    CoreModule
+    CoreModule,
+    MatIconModule,
+  MatCardModule,
+  MatSelectModule,
+  MatFormFieldModule,
+  MatInputModule,
+  MatCheckboxModule,
+  MatButtonModule,
+  MatProgressSpinnerModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [],

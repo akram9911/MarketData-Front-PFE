@@ -1,0 +1,107 @@
+ .jumbotron {
+  background: transparent;
+  padding: 30px 40px;
+}
+
+/* TITLE */
+.display-4 {
+  font-size: 42px;
+  font-weight: 300;
+  color: #1f2937;
+  margin-bottom: 10px;
+}
+
+.lead {
+  font-size: 16px;
+  color: #6b7280;
+  max-width: 700px;
+}
+
+/* LINE */
+hr {
+  border-top: 1px solid #e5e7eb;
+  margin: 25px 0;
+}
+
+/* FEATURES GRID */
+.features {
+  margin-top: 20px;
+}
+
+/* CARDS */
+.feature {
+  background: white;
+  padding: 25px 15px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  transition: 0.25s ease;
+  cursor: pointer;
+}
+
+/* ICON */
+.feature i {
+  color: #4b5563;
+  margin-bottom: 10px;
+}
+
+/* TITLE */
+.feature h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 6px;
+}
+
+/* TEXT */
+.feature p {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* HOVER EFFECT */
+.feature:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  background: #6a9f1c;
+  color: white;
+}
+
+/* CHANGE COLORS ON HOVER */
+.feature:hover h4,
+.feature:hover p,
+.feature:hover i {
+  color: white;
+}
+
+/* ACTIVE GREEN CARD (OPTIONNEL pour 1 carte) */
+.feature:first-child {
+  background: linear-gradient(135deg, #6a9f1c, #4f7d14);
+  color: white;
+}
+
+.feature:first-child h4,
+.feature:first-child p,
+.feature:first-child i {
+  color: white;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .col-3 {
+    flex: 0 0 50%;
+    max-width: 50%;
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .col-3 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .jumbotron {
+    padding: 20px;
+  }
+}

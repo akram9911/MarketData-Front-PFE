@@ -1,113 +1,174 @@
-<div class="dashboard-container">
-  <div class="header-area">
-    <h3>{{ title }}</h3>
-    <div class="row kpis">
-      <div class="col-6">
-        <mat-card appearance="outlined">
-          <mat-card-header>
-            <mat-card-title>{{ successfulJobs.length }}</mat-card-title>
-            <mat-card-subtitle>Successful Jobs</mat-card-subtitle>
-            <div class="icon-wrapper">
-              <mat-icon>done_all</mat-icon>
-            </div>
-          </mat-card-header>
-        </mat-card>
-      </div>
-      <div class="col-6">
-        <mat-card appearance="outlined">
-          <mat-card-header>
-            <mat-card-title>{{ failedJobs.length }}</mat-card-title>
-            <mat-card-subtitle>Failed Jobs</mat-card-subtitle>
-            <div class="icon-wrapper">
-              <mat-icon>clear</mat-icon>
-            </div>
-          </mat-card-header>
-        </mat-card>
+<div class="config-page">
+  <mat-progress-bar
+    mode="indeterminate"
+    *ngIf="isLoadingResults"
+    color="primary"
+    class="top-progress"
+  ></mat-progress-bar>
+
+  <section class="hero-card">
+    <div class="hero-card__content">
+      <div class="hero-card__text">
+        <div class="eyebrow">Jobs Management</div>
+
+        <h1 class="page-title">
+          {{ title }}
+          
+        </h1>
+
+        <div class="title-accent"></div>
+
+        <p class="page-subtitle">
+          Monitor scheduled market data jobs, review execution settings, inspect
+          history, run jobs manually, and reschedule operational workflows.
+        </p>
       </div>
     </div>
-  </div>
-  <br />
-  <div class="row content-area">
-    <div class="col-12">
-      <div class="ptf_table_hover mat-elevation-z8">
-        <mat-table
-          mat-table
-          [dataSource]="listData"
-          class="ptf_table_hover"
-          matSort
-        >
-          <div class="ptf-loading-shade" *ngIf="isLoadingResults">
-            <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
-          </div>
+  </section>
 
-          <ng-container matColumnDef="Name">
-            <mat-header-cell *matHeaderCellDef mat-sort-header>
-              Name
-            </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element">
-              {{ element.EndUserFriendlyName }}
-            </mat-cell>
-          </ng-container>
+  <section class="kpi-grid">
+    <mat-card appearance="outlined" class="kpi-card kpi-card--success">
+      <div class="kpi-card__content">
+        <div>
+          <div class="kpi-card__value">{{ successfulJobs.length }}</div>
+          <div class="kpi-card__label">Successful Jobs</div>
+          <div class="kpi-card__hint">Jobs executed without exception</div>
+        </div>
 
-          <ng-container matColumnDef="DueTime">
-            <mat-header-cell *matHeaderCellDef mat-sort-header>
-              DueTime
-            </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element">
-              <i>{{ element.DueTime }}</i>
-            </mat-cell>
-          </ng-container>
+        <div class="kpi-icon-wrap">
+          <mat-icon>done_all</mat-icon>
+        </div>
+      </div>
+    </mat-card>
 
-          <ng-container matColumnDef="Period">
-            <mat-header-cell *matHeaderCellDef mat-sort-header>
-              Period
-            </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element">
-              {{ element.Period }}
-            </mat-cell>
-          </ng-container>
-          <ng-container matColumnDef="FirstExecution">
-            <mat-header-cell *matHeaderCellDef mat-sort-header>
-              First Execution
-            </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element">
-              {{ element.FirstExecution | date: "dd/MM/yyyy HH:mm:SS" }}
-            </mat-cell>
-          </ng-container>
+    <mat-card appearance="outlined" class="kpi-card kpi-card--danger">
+      <div class="kpi-card__content">
+        <div>
+          <div class="kpi-card__value">{{ failedJobs.length }}</div>
+          <div class="kpi-card__label">Failed Jobs</div>
+          <div class="kpi-card__hint">Jobs with execution exception</div>
+        </div>
 
-          <ng-container matColumnDef="IsScheduled">
-            <mat-header-cell *matHeaderCellDef mat-sort-header>
-              Scheduled
-            </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element">
-              <mat-icon *ngIf="element.IsScheduled">done</mat-icon>
-              <mat-icon *ngIf="!element.IsScheduled">clear</mat-icon>
-            </mat-cell>
-          </ng-container>
-          <ng-container matColumnDef="IsSingleRecurrence">
-            <mat-header-cell *matHeaderCellDef mat-sort-header>
-              SingleRecurrence
-            </mat-header-cell>
-            <mat-cell mat-cell *matCellDef="let element">
-              <mat-icon *ngIf="element.IsSingleRecurrence">done</mat-icon>
-              <mat-icon *ngIf="!element.IsSingleRecurrence">clear</mat-icon>
-            </mat-cell>
-          </ng-container>
+        <div class="kpi-icon-wrap kpi-icon-wrap--danger">
+          <mat-icon>clear</mat-icon>
+        </div>
+      </div>
+    </mat-card>
+  </section>
 
-          <ng-container matColumnDef="Operations">
-            <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
-            <mat-cell *matCellDef="let element">
+  <section class="toolbar-card">
+    <div class="toolbar-card__left">
+      <div class="toolbar-title-block">
+        <h2>Jobs List</h2>
+        <p>
+          Review schedules, recurrence settings, execution dates, and available
+          operations.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="table-card">
+    <div class="table-wrapper">
+      <mat-table
+        [dataSource]="listData"
+        class="config-table ptf_table_hover"
+        matSort
+      >
+        <div class="ptf-loading-shade" *ngIf="isLoadingResults">
+          <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+        </div>
+
+        <ng-container matColumnDef="Name">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Name
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <span class="name-badge">
+              {{ element?.EndUserFriendlyName || "-" }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="DueTime">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Due Time
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <span class="time-badge">{{ element?.DueTime || "-" }}</span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="IsScheduled">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Scheduled
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <span
+              class="status-badge"
+              [class.status-badge--active]="element?.IsScheduled"
+            >
+              <mat-icon>
+                {{ element?.IsScheduled ? 'verified' : 'block' }}
+              </mat-icon>
+              {{ element?.IsScheduled ? 'Yes' : 'No' }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="IsSingleRecurrence">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Single Recurrence
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <span
+              class="status-badge status-badge--neutral"
+              [class.status-badge--active]="element?.IsSingleRecurrence"
+            >
+              <mat-icon>
+                {{ element?.IsSingleRecurrence ? 'check_circle' : 'remove_circle' }}
+              </mat-icon>
+              {{ element?.IsSingleRecurrence ? 'Yes' : 'No' }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="FirstExecution">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            First Execution
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            {{ element?.FirstExecution | date: "dd/MM/yyyy HH:mm:ss" }}
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="Period">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Period
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <span class="type-badge">{{ element?.Period || "-" }}</span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="Operations">
+          <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <div class="desktop-operations">
               <button
                 matTooltip="Details"
                 (click)="Details(element)"
                 mat-icon-button
+                class="action-btn"
               >
                 <mat-icon>dehaze</mat-icon>
               </button>
+
               <button
                 matTooltip="Job History"
                 (click)="History(element)"
                 mat-icon-button
+                class="action-btn"
               >
                 <mat-icon>history</mat-icon>
               </button>
@@ -116,6 +177,7 @@
                 matTooltip="Run Manually"
                 (click)="RunManually(element)"
                 mat-icon-button
+                class="action-btn action-btn--play"
               >
                 <mat-icon>play_arrow</mat-icon>
               </button>
@@ -124,31 +186,63 @@
                 matTooltip="Re-Schedule"
                 (click)="Reschedule(element)"
                 mat-icon-button
+                class="action-btn"
               >
                 <mat-icon>calendar_today</mat-icon>
               </button>
-            </mat-cell>
-          </ng-container>
+            </div>
 
-          <mat-header-row
-            *matHeaderRowDef="displayedColumns; sticky: true"
-          ></mat-header-row>
+            <button
+              mat-icon-button
+              id="responsive-operations"
+              [matMenuTriggerFor]="opmenu"
+              matTooltip="Actions"
+              class="action-btn"
+            >
+              <mat-icon>more_vert</mat-icon>
+            </button>
 
-          <mat-row
-            *matRowDef="let row; columns: displayedColumns"
-            class="hover-element-row"
-            [ngClass]="{ 'running-row': row?.State.IsRunning }"
-          >
-          </mat-row>
-        </mat-table>
-        <ng-container *ngIf="isEmptyResults">
-          <div class="no-data-info">
-            <br />
-            <mat-icon>info</mat-icon>
-            <h5>No records</h5>
-          </div>
+            <mat-menu #opmenu="matMenu">
+              <button mat-menu-item (click)="Details(element)">
+                <mat-icon>dehaze</mat-icon>
+                <span>Details</span>
+              </button>
+              <button mat-menu-item (click)="History(element)">
+                <mat-icon>history</mat-icon>
+                <span>Job History</span>
+              </button>
+              <button mat-menu-item (click)="RunManually(element)">
+                <mat-icon>play_arrow</mat-icon>
+                <span>Run Manually</span>
+              </button>
+              <button mat-menu-item (click)="Reschedule(element)">
+                <mat-icon>calendar_today</mat-icon>
+                <span>Re-Schedule</span>
+              </button>
+            </mat-menu>
+          </mat-cell>
         </ng-container>
-      </div>
+
+        <mat-header-row
+          *matHeaderRowDef="displayedColumns; sticky: true"
+        ></mat-header-row>
+
+        <mat-row
+          *matRowDef="let row; columns: displayedColumns"
+          class="hover-element-row"
+          [ngClass]="{ 'running-row': row?.State?.IsRunning }"
+        ></mat-row>
+      </mat-table>
     </div>
-  </div>
+
+    <ng-container *ngIf="isEmptyResults">
+      <div class="no-data-state">
+        <div class="no-data-state__icon-wrap">
+          <mat-icon>work_history</mat-icon>
+        </div>
+        <h3>No records found</h3>
+        <p>No market data job is available yet.</p>
+      </div>
+    </ng-container>
+  </section>
 </div>

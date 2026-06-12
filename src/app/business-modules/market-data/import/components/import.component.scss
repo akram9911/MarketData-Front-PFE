@@ -1,3 +1,342 @@
+:host {
+  display: block;
+}
+
+.import-page {
+  min-height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at top right, rgba(130, 190, 60, 0.08), transparent 22%),
+    linear-gradient(180deg, #f8fafc 0%, #f4f7fb 100%);
+  position: relative;
+}
+
+/* =========================
+   LOADING OVERLAY
+========================= */
+.import-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.18);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.import-loading-card {
+  min-width: 220px;
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.import-loading-card p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ffffff 0%, #f9fcf5 100%);
+  border: 1px solid rgba(106, 156, 31, 0.14);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 179, 66, 0.14), transparent 70%);
+  pointer-events: none;
+}
+
+.hero-card::after {
+  content: "";
+  position: absolute;
+  bottom: -100px;
+  left: -80px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(106, 156, 31, 0.06), transparent 72%);
+  pointer-events: none;
+}
+
+.hero-card__content {
+  position: relative;
+  z-index: 1;
+  padding: 22px 24px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.hero-card__text {
+  max-width: 900px;
+}
+
+.eyebrow-row {
+  margin-bottom: 8px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #5f8f1d;
+  background: rgba(123, 180, 56, 0.12);
+  border: 1px solid rgba(106, 156, 31, 0.12);
+}
+
+.eyebrow mat-icon {
+  font-size: 15px;
+  width: 15px;
+  height: 15px;
+}
+
+.page-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 34px;
+  line-height: 1.08;
+  font-weight: 300;
+  color: #132033;
+}
+
+.title-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #5c8d1a;
+  background: #edf7e2;
+  border: 1px solid rgba(106, 156, 31, 0.14);
+}
+
+.title-accent {
+  width: 64px;
+  height: 4px;
+  margin: 10px 0 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5e9418 0%, #8ec63f 100%);
+  box-shadow: 0 6px 18px rgba(106, 156, 31, 0.24);
+}
+
+.page-subtitle {
+  margin: 0;
+  max-width: 760px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #5f6b7a;
+}
+
+.hero-card__stats {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.stat-chip {
+  min-width: 110px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(6px);
+}
+
+.stat-chip__label {
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.stat-chip__value {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1f2937;
+}
+
+/* =========================
+   IMPORT CARD
+========================= */
+.import-card {
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #e8edf2;
+  box-shadow: 0 16px 42px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.import-card__header {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid #eef2f6;
+  background: linear-gradient(180deg, rgba(248, 252, 245, 0.92) 0%, #ffffff 100%);
+}
+
+.import-card__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #162234;
+}
+
+.import-card__subtitle {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #6b7280;
+}
+
+/* =========================
+   ERROR BOX
+========================= */
+.error-box {
+  margin: 18px 20px 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #fff1f2;
+  border: 1px solid rgba(239, 68, 68, 0.14);
+}
+
+.error-box__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.error-box__head mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+.error-box pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #7f1d1d;
+  font-family: Consolas, Monaco, monospace;
+}
+
+/* =========================
+   FORM
+========================= */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+  padding: 18px 20px 0;
+}
+
+.form-grid--align {
+  align-items: start;
+}
+
+.form-col {
+  grid-column: span 12;
+}
+
+.form-col--wide {
+  grid-column: span 10;
+}
+
+.form-col--compact {
+  grid-column: span 2;
+}
+
+.import-select {
+  width: 100%;
+}
+
+.checkbox-wrap {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.allow-update-checkbox {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* =========================
+   UPLOAD CARD
+========================= */
+.upload-zone-card {
+  margin: 18px 20px 0;
+  border: 1px solid #e7edf3;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdf9 100%);
+  overflow: hidden;
+}
+
+.upload-zone-card__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #eef2f6;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+  background: #f8fbf5;
+}
+
+.upload-zone-card__header mat-icon {
+  color: #6a9c1f;
+}
+
+.upload-zone-card__body {
+  padding: 18px 16px 10px;
+}
+
+/* =========================
+   LEGACY upload styles kept
+========================= */
 .uploadfilecontainer {
   background-image: url("/assets/imgs/icons/upload.png");
   background-repeat: no-repeat;
@@ -6,14 +345,15 @@
   height: 200px;
   width: 80%;
   margin: 0 auto 20px auto;
-  border: 2px dashed #1c8adb;
-  border-radius: 10px;
+  border: 2px dashed #6a9c1f;
+  border-radius: 16px;
+  transition: all 0.2s ease;
 }
 
 .uploadfilecontainer:hover {
   cursor: pointer;
-  background-color: #9ecbec !important;
-  opacity: 0.8;
+  background-color: #eef7e5 !important;
+  opacity: 0.95;
 }
 
 .files-list {
@@ -22,11 +362,10 @@
   width: 80%;
   margin: 10px auto;
   background: #ffffff;
-  /*  border: 1px dashed;
-  padding: 5px; */
-  p {
-    margin: 5px 10px !important;
-  }
+}
+
+.files-list p {
+  margin: 5px 10px !important;
 }
 
 .files-list .delete-file {
@@ -43,11 +382,6 @@
   width: 30px;
 }
 
-.import-select {
-  /* width: 80%;
-  margin-left: 10% ; */
-}
-
 .import-files {
   width: 80%;
   margin: 0 auto 0 10%;
@@ -56,35 +390,37 @@
 .container {
   padding: 2rem;
   text-align: center;
-  border: dashed 1px #979797;
+  border: dashed 1px #cbd5e1;
+  border-radius: 16px;
   position: relative;
   margin: 0 auto;
   margin-bottom: 20px;
+  background: #f8fafc;
+}
 
-  input {
-    opacity: 0;
-    position: absolute;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-  }
+.container input {
+  opacity: 0;
+  position: absolute;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
 
-  label {
-    color: white;
-    width: 183px;
-    height: 44px;
-    border-radius: 21.5px;
-    background-color: #db202f;
-    padding: 8px 16px;
-  }
+.container label {
+  color: white;
+  width: 183px;
+  height: 44px;
+  border-radius: 21.5px;
+  background-color: #6a9c1f;
+  padding: 8px 16px;
+}
 
-  h3 {
-    font-size: 20px;
-    font-weight: 600;
-    color: #38424c;
-  }
+.container h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #38424c;
 }
 
 .fileover {
@@ -94,105 +430,141 @@
 
 .files-list {
   margin-top: 1.5rem;
+}
 
-  .single-file {
-    display: flex;
-    padding: 0.5rem;
-    justify-content: space-between;
-    align-items: center;
-    border: dashed 1px #979797;
-    margin-bottom: 1rem;
+.files-list .single-file {
+  display: flex;
+  padding: 0.75rem;
+  justify-content: space-between;
+  align-items: center;
+  border: dashed 1px #d4dbe3;
+  border-radius: 14px;
+  margin-bottom: 1rem;
+  background: #fff;
+}
 
-    .delete {
-      display: flex;
-      margin-left: 0.5rem;
-      cursor: pointer;
-      align-self: flex-end;
-    }
+.files-list .single-file .delete {
+  display: flex;
+  margin-left: 0.5rem;
+  cursor: pointer;
+  align-self: flex-end;
+}
 
-    display: flex;
-    flex-grow: 1;
+.files-list .single-file .name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #353f4a;
+  margin: 0;
+}
 
-    .name {
-      font-size: 14px;
-      font-weight: 500;
-      color: #353f4a;
-      margin: 0;
-    }
+.files-list .single-file .size {
+  font-size: 12px;
+  font-weight: 500;
+  color: #94a3b8;
+  margin: 0;
+  margin-bottom: 0.25rem;
+}
 
-    .size {
-      font-size: 12px;
-      font-weight: 500;
-      color: #a4a4a4;
-      margin: 0;
-      margin-bottom: 0.25rem;
-    }
-
-    .info {
-      width: 100%;
-    }
-  }
+.files-list .single-file .info {
+  width: 100%;
 }
 
 .info {
   width: 100%;
 }
 
+/* =========================
+   ACTIONS
+========================= */
+.actions-row {
+  padding: 18px 20px 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-import {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #6a9c1f, #7fbf2a);
+  box-shadow: 0 8px 18px rgba(106, 156, 31, 0.22);
+}
+
+.btn-import:hover {
+  background: linear-gradient(135deg, #5a8c1c, #6da823);
+}
+
 /* Shake animation */
 @keyframes shake {
-  0% {
-    transform: translate(1px, 1px) rotate(0deg);
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -2px) rotate(-1deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  30% { transform: translate(3px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(3px, 1px) rotate(-1deg); }
+  80% { transform: translate(-1px, -1px) rotate(1deg); }
+  90% { transform: translate(1px, 2px) rotate(0deg); }
+  100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 1100px) {
+  .hero-card__content {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  10% {
-    transform: translate(-1px, -2px) rotate(-1deg);
+  .hero-card__stats {
+    justify-content: flex-start;
   }
 
-  20% {
-    transform: translate(-3px, 0px) rotate(1deg);
+  .form-col--wide,
+  .form-col--compact {
+    grid-column: span 12;
   }
 
-  30% {
-    transform: translate(3px, 2px) rotate(0deg);
-  }
-
-  40% {
-    transform: translate(1px, -1px) rotate(1deg);
-  }
-
-  50% {
-    transform: translate(-1px, 2px) rotate(-1deg);
-  }
-
-  60% {
-    transform: translate(-3px, 1px) rotate(0deg);
-  }
-
-  70% {
-    transform: translate(3px, 1px) rotate(-1deg);
-  }
-
-  80% {
-    transform: translate(-1px, -1px) rotate(1deg);
-  }
-
-  90% {
-    transform: translate(1px, 2px) rotate(0deg);
-  }
-
-  100% {
-    transform: translate(1px, -2px) rotate(-1deg);
+  .checkbox-wrap {
+    height: auto;
+    padding-top: 2px;
   }
 }
 
-.allow-update-checkbox {
-  position: relative;
-  top: 20px;
-}
+@media (max-width: 640px) {
+  .import-page {
+    padding: 16px;
+  }
 
-.import-spinner {
-  position: absolute;
-  top: 50%;
-  left: 45%;
-  z-index: 9999999999999;
+  .hero-card__content {
+    padding: 20px 16px 16px;
+  }
+
+  .page-title {
+    font-size: 28px;
+  }
+
+  .import-card__header,
+  .form-grid,
+  .actions-row {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .upload-zone-card,
+  .error-box {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .uploadfilecontainer,
+  .files-list,
+  .import-files {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
 }

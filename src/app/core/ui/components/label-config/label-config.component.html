@@ -1,183 +1,252 @@
-<div>
+<div class="config-page">
   <mat-progress-bar
     mode="indeterminate"
     *ngIf="isLoadingResults"
     color="primary"
+    class="top-progress"
   ></mat-progress-bar>
-  <mat-toolbar class="head-banner-controls">
-    <h3>Label Configuration</h3>
-    <mat-select
-      name="selectedEntity"
-      (selectionChange)="filterConfigs($event)"
-      class="mat-select-header"
-    >
-      <mat-option *ngFor="let c of models" [value]="c.ID">
-        {{ c.Name + " " + (c.Description || "") }}
-      </mat-option>
-    </mat-select>
-    &nbsp;
-    <span class="spacer"></span>
-  </mat-toolbar>
-  <div class="head-banner"></div>
-  <div class="actions-banner">
-    <button
-      mat-fab
-      class="add-button"
-      matTooltip="Filter"
-      (click)="expanded = !expanded"
-    >
-      <mat-icon>search</mat-icon>
-    </button>
-    &nbsp;
-    <button
-      mat-fab
-      class="add-button"
-      matTooltip="Manage entities"
-      (click)="Model()"
-    >
-      <mat-icon>crop_free</mat-icon>
-    </button>
-    &nbsp;
-    <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
-      <mat-icon>add</mat-icon></button
-    >&nbsp;
-     <!-- <button mat-fab class="add-button" matTooltip="Add" (click)="LoadLocalFiles()">
-      <mat-icon>refresh</mat-icon></button
-    >&nbsp; -->
-  </div>
-  <mat-accordion>
-    <mat-expansion-panel [(expanded)]="expanded" class="expansion-area">
-      <mat-form-field class="expansion-filter-field">
-        <input
-          matInput
-          placeholder="Search"
-          type="text"
-          (keyup)="applyFilter($event.target.value)"
-        />
-        <mat-icon matSuffix>search</mat-icon>
+
+  <section class="hero-card">
+    <div class="hero-card__content">
+      <div class="hero-card__text">
+        <div class="eyebrow-row">
+          <div class="eyebrow">
+            <mat-icon>label</mat-icon>
+            Label Configuration
+          </div>
+        </div>
+
+        <h1 class="page-title">
+          {{ title }}
+          <span class="title-badge">Admin</span>
+        </h1>
+
+        <div class="title-accent"></div>
+
+        <p class="page-subtitle">
+          Manage label names, display labels, groups, base models, and checked
+          status in a structured premium interface.
+        </p>
+      </div>
+
+      <div class="hero-card__stats">
+        <div class="stat-chip">
+          <span class="stat-chip__label">Records</span>
+          <span class="stat-chip__value">{{ listData?.data?.length || 0 }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="toolbar-card">
+    <div class="toolbar-card__left">
+      <mat-form-field appearance="outline" class="entity-select-field">
+        <mat-label>Select base model</mat-label>
+        <mat-select
+          name="selectedEntity"
+          (selectionChange)="filterConfigs($event)"
+        >
+          <mat-option *ngFor="let c of models" [value]="c.ID">
+            {{ c.Name + " " + (c.Description || "") }}
+          </mat-option>
+        </mat-select>
       </mat-form-field>
+    </div>
+
+    <div class="toolbar-card__right">
+      <button
+        mat-stroked-button
+        type="button"
+        class="btn-secondary"
+        (click)="expanded = !expanded"
+      >
+        <mat-icon>search</mat-icon>
+        Filter
+      </button>
+
+      <button
+        mat-stroked-button
+        type="button"
+        class="btn-secondary"
+        (click)="Model()"
+      >
+        <mat-icon>crop_free</mat-icon>
+        Manage entities
+      </button>
+
+      <button
+        mat-raised-button
+        type="button"
+        class="btn-primary"
+        (click)="Add()"
+      >
+        <mat-icon>add</mat-icon>
+        Add
+      </button>
+    </div>
+  </section>
+
+  <mat-accordion class="filter-accordion">
+    <mat-expansion-panel [(expanded)]="expanded" class="premium-expansion">
+      <div class="filter-panel">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Search labels...</mat-label>
+          <input
+            matInput
+            type="text"
+            (keyup)="applyFilter($event.target.value)"
+          />
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+      </div>
     </mat-expansion-panel>
   </mat-accordion>
 
-  <div class="mat-elevation-z8 table-area">
-    <mat-table
-      mat-table
-      matTableExporter
-      [dataSource]="listData"
-      class="ptf_table_hover"
-      matSort
-    >
-      <ng-container matColumnDef="Name">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Name
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <div>
-            {{ element?.Name || "-" }}
-          </div>
-        </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="DisplayName">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Display Name
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <div>
-            {{ element?.DisplayName }}
-          </div>
-        </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="Group">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Group
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <div>
-            {{ element?.Group }}
-          </div>
-        </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="BaseModel">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Base Model
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <div>
-            <mat-chip-listbox>
-              <mat-chip-option>{{
-                element?.BaseModel.Name +
-                  " " +
-                  (element?.BaseModel.Description || "")
-              }}</mat-chip-option>
-            </mat-chip-listbox>
-          </div>
-        </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="IsChecked">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          IsChecked
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <div>
-            <mat-icon *ngIf="element.IsChecked">done</mat-icon>
-            <mat-icon *ngIf="!element.IsChecked">clear</mat-icon>
-          </div>
-        </mat-cell>
-      </ng-container>
+  <section class="table-card">
+    <div class="table-card__header">
+      <div>
+        <h2 class="table-card__title">Labels List</h2>
+        <p class="table-card__subtitle">
+          Review label name, display name, group, linked base model, and checked state.
+        </p>
+      </div>
 
-      <ng-container matColumnDef="Operations">
-        <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
-        <mat-cell *matCellDef="let element">
-          <div class="desktop-operations">
-            <button matTooltip="Edit" mat-icon-button (click)="Edit(element)">
-              <mat-icon>border_color</mat-icon>
-            </button>
-            <button
-              matTooltip="Delete"
-              mat-icon-button
-              (click)="Delete(element)"
+      <div class="table-card__meta">
+        <span class="meta-chip">
+          <mat-icon>table_rows</mat-icon>
+          {{ listData?.data?.length || 0 }} items
+        </span>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <mat-table
+        matTableExporter
+        [dataSource]="listData"
+        class="config-table ptf_table_hover"
+        matSort
+      >
+        <ng-container matColumnDef="Name">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Name
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <span class="name-pill">{{ element?.Name || "-" }}</span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="DisplayName">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Display Name
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <span class="cell-text-main">{{ element?.DisplayName || "-" }}</span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="Group">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Group
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <span class="group-badge">{{ element?.Group || "-" }}</span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="BaseModel">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Base Model
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <span class="base-model-badge">
+              {{
+                (element?.BaseModel?.Name || "-") +
+                  (element?.BaseModel?.Description ? " " + element?.BaseModel?.Description : "")
+              }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="IsChecked">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            IsChecked
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <span
+              class="status-badge"
+              [class.status-badge--active]="element?.IsChecked"
             >
-              <mat-icon>delete_outline</mat-icon>
-            </button>
-          </div>
+              <mat-icon>{{ element?.IsChecked ? 'verified' : 'block' }}</mat-icon>
+              {{ element?.IsChecked ? 'Checked' : 'Unchecked' }}
+            </span>
+          </mat-cell>
+        </ng-container>
 
-          <button
-            mat-icon-button
-            id="responsive-operations"
-            [matMenuTriggerFor]="opmenu"
-            matTooltip="operations"
-          >
-            <mat-menu #opmenu="matMenu">
-              <button matTooltip="Audit" mat-icon-button>
-                <mat-icon>history</mat-icon>
+        <ng-container matColumnDef="Operations">
+          <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <div class="desktop-operations">
+              <button
+                mat-icon-button
+                matTooltip="Edit"
+                class="action-btn"
+                (click)="Edit(element)"
+              >
+                <mat-icon>edit</mat-icon>
               </button>
-              <button matTooltip="Update" mat-icon-button>
-                <mat-icon>border_color</mat-icon>
-              </button>
-              <button matTooltip="Delete" mat-icon-button>
+
+              <button
+                mat-icon-button
+                matTooltip="Delete"
+                class="action-btn action-btn--danger"
+                (click)="Delete(element)"
+              >
                 <mat-icon>delete_outline</mat-icon>
               </button>
-            </mat-menu>
-            <mat-icon>more_vert</mat-icon>
-          </button>
-        </mat-cell>
-      </ng-container>
-      <mat-header-row
-        *matHeaderRowDef="displayedColumns; sticky: true"
-      ></mat-header-row>
+            </div>
 
-      <mat-row
-        *matRowDef="let row; columns: displayedColumns"
-        class="hover-element-row"
-      >
-      </mat-row>
-    </mat-table>
+            <button
+              mat-icon-button
+              id="responsive-operations"
+              [matMenuTriggerFor]="opmenu"
+              matTooltip="Actions"
+              class="action-btn"
+            >
+              <mat-icon>more_vert</mat-icon>
+            </button>
+
+            <mat-menu #opmenu="matMenu">
+              <button mat-menu-item (click)="Edit(element)">
+                <mat-icon>edit</mat-icon>
+                <span>Edit</span>
+              </button>
+              <button mat-menu-item (click)="Delete(element)">
+                <mat-icon>delete_outline</mat-icon>
+                <span>Delete</span>
+              </button>
+            </mat-menu>
+          </mat-cell>
+        </ng-container>
+
+        <mat-header-row
+          *matHeaderRowDef="displayedColumns; sticky: true"
+        ></mat-header-row>
+
+        <mat-row
+          *matRowDef="let row; columns: displayedColumns"
+          class="hover-element-row"
+        ></mat-row>
+      </mat-table>
+    </div>
+
     <ng-container *ngIf="isEmptyResults">
-      <div class="no-data-info">
-        <br />
-        <mat-icon>info</mat-icon>
-        <h3>No records</h3>
+      <div class="no-data-state">
+        <div class="no-data-state__icon-wrap">
+          <mat-icon>info</mat-icon>
+        </div>
+        <h3>No records found</h3>
+        <p>No label configuration is available yet.</p>
       </div>
     </ng-container>
-  </div>
+  </section>
 </div>

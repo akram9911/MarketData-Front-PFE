@@ -1,0 +1,167 @@
+<div class="yield-page">
+  <section class="hero-card">
+    <div class="hero-card__content">
+      <div class="hero-card__text">
+        <div class="eyebrow-row">
+          <div class="eyebrow">
+            <mat-icon>show_chart</mat-icon>
+            Senegal Yield Curves
+          </div>
+        </div>
+
+        <h1 class="page-title">
+          Senegal Yield Curves
+          <span class="title-badge">Analytics</span>
+        </h1>
+
+        <div class="title-accent"></div>
+
+        <p class="page-subtitle">
+          Generate and review Senegal yield curve data by trade date range with
+          a cleaner, more structured analysis interface.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="filter-shell">
+    <div class="filter-shell__header">
+      <div>
+        <h2 class="filter-shell__title">Generation Criteria</h2>
+        <p class="filter-shell__subtitle">
+          Choose a trade date range, launch the generation, and review the results below.
+        </p>
+      </div>
+    </div>
+
+    <mat-card class="filter-card">
+      <div class="filter-grid">
+        <mat-form-field appearance="outline" class="trade-date-field">
+          <mat-label>Trade Date Range</mat-label>
+
+          <mat-date-range-input [rangePicker]="picker">
+            <input
+              matStartDate
+              placeholder="Start date"
+              [(ngModel)]="startDate"
+              name="startDate"
+            />
+            <input
+              matEndDate
+              placeholder="End date"
+              [(ngModel)]="endDate"
+              name="endDate"
+            />
+          </mat-date-range-input>
+
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-date-range-picker #picker></mat-date-range-picker>
+        </mat-form-field>
+
+        <div class="generate-action">
+          <button
+            mat-raised-button
+            class="btn-generate"
+            [disabled]="!startDate || !endDate"
+            (click)="generate()"
+          >
+            <mat-icon>play_arrow</mat-icon>
+            Generate
+          </button>
+        </div>
+      </div>
+
+      <div class="message-box" *ngIf="message">
+        <mat-icon>info</mat-icon>
+        <span>{{ message }}</span>
+      </div>
+    </mat-card>
+  </section>
+
+  <section class="table-shell">
+    <div class="table-shell__header">
+      <div>
+        <h2 class="table-shell__title">Generated Yield Data</h2>
+        <p class="table-shell__subtitle">
+          Review maturity, coupon, smoothed value, trade date, and creation timestamp.
+        </p>
+      </div>
+
+      <div class="table-shell__meta" *ngIf="rows.length > 0">
+        <span class="meta-chip">
+          <mat-icon>table_rows</mat-icon>
+          {{ totalItems }} items
+        </span>
+      </div>
+    </div>
+
+    <mat-card class="table-card">
+      <div class="table-wrapper">
+        <table class="yield-table">
+          <thead>
+            <tr>
+              <th>Maturity</th>
+              <th>Coupon (%)</th>
+              <th>Lissage (%)</th>
+              <th>Trade Date</th>
+              <th>Created On</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let row of pagedRows">
+              <td>
+                <span class="maturity-pill">{{ row.maturite }}</span>
+              </td>
+              <td>{{ row.coupon }}</td>
+              <td>{{ row.lissage }}</td>
+              <td>{{ row.tradeDate | date: 'yyyy-MM-dd' }}</td>
+              <td>{{ row.createdOn | date: 'yyyy-MM-dd HH:mm' }}</td>
+            </tr>
+
+            <tr *ngIf="rows.length === 0">
+              <td colspan="5" class="empty-row">No data yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-footer" *ngIf="rows.length > 0">
+        <div class="items-per-page">
+          <span>Items per page</span>
+          <select [value]="pageSize" (change)="changePageSize($any($event.target).value)">
+            <option *ngFor="let size of pageSizeOptions" [value]="size">
+              {{ size }}
+            </option>
+          </select>
+        </div>
+
+        <div class="pagination-info">
+          {{ currentPage * pageSize + 1 }} -
+          {{ (currentPage * pageSize + pageSize) > totalItems ? totalItems : (currentPage * pageSize + pageSize) }}
+          of {{ totalItems }}
+        </div>
+
+        <div class="pagination-actions">
+          <button
+            type="button"
+            class="nav-btn"
+            (click)="goToPreviousPage()"
+            [disabled]="currentPage === 0"
+          >
+            Previous
+          </button>
+
+          <button
+            type="button"
+            class="nav-btn nav-btn--primary"
+            (click)="goToNextPage()"
+            [disabled]="currentPage >= totalPages - 1"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+    </mat-card>
+  </section>
+</div>

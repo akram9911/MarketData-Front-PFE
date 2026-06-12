@@ -20,55 +20,43 @@ import {
   `,
 })
 export class SidebarComponent implements OnInit {
-  errorMessage;
-  constructor(
-    private claimVerifier: ClaimVerifier,
-    private authService: AuthenticationService
-  ) {}
-  ngOnInit(): void {
-    this.authService.currentUser.subscribe(
-      (user) => {
-        if (user != null) {
-          this.verifyMenus(user.claims);
-        }
-      },
-      (err) => {
-        this.errorMessage = "Error Loading Claims !";
-      }
-    );
-  }
-  verifyMenus(claims): void {
-    this.TREE_DATA.forEach((menu) => {
-      menu.active = this.claimVerifier.VerifiyWithArea(
-        menu.project,
-        menu.areas,
-        claims
-      );
-    });
-  }
+  errorMessage: string;
+  private readonly sidebar = "market-data-sidebar";
+
   TREE_DATA: MenuNode[] = [
     {
       name: "Dashboard",
       route: "market-data/home",
-      icon: "dashboard",
+      icon: "space_dashboard",
       children: [],
       active: false,
-      sidebar: "market-data-sidebar",
+      sidebar: this.sidebar,
       ext: false,
       project: CONSTS.MARKET_PROJECT_NAME,
       areas: null,
     },
     {
+      name: "AI Analysis",
+      route: "market-data/ai-analysis",
+      icon: "auto_awesome",
+      children: [],
+      active: false,
+      sidebar: this.sidebar,
+      ext: false,
+      project: CONSTS.MARKET_PROJECT_NAME,
+      areas: ["config"],
+    },
+    {
       name: "Rates",
       route: "",
-      icon: "account_balance",
+      icon: "show_chart",
       children: [
         {
           name: "Bond curves",
           route: "market-data/rates/" + InternalCurveType.BondCurve,
-          icon: "",
+          icon: "keyboard_arrow_right",
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
@@ -77,9 +65,9 @@ export class SidebarComponent implements OnInit {
         {
           name: "Swap curves",
           route: "market-data/rates/" + InternalCurveType.SwapCurve,
-          icon: "",
+          icon: "keyboard_arrow_right",
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
@@ -88,9 +76,9 @@ export class SidebarComponent implements OnInit {
         {
           name: "Currency basis curves",
           route: "market-data/rates/" + InternalCurveType.CurrencyBasisCurve,
-          icon: "",
+          icon: "keyboard_arrow_right",
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
@@ -99,9 +87,9 @@ export class SidebarComponent implements OnInit {
         {
           name: "Moroccan curve",
           route: "market-data/rates/" + InternalCurveType.MoroccanBondCurve,
-          icon: "",
+          icon: "keyboard_arrow_right",
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
@@ -110,17 +98,28 @@ export class SidebarComponent implements OnInit {
         {
           name: "Fixings",
           route: "market-data/rates/" + InternalCurveType.Fixing,
-          icon: "",
+          icon: "keyboard_arrow_right",
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
           children: [],
         },
+        {
+          name: "Senegal Yield Curves",
+          route: "market-data/senegal-yield-curves",
+          icon: "trending_up",
+          children: [],
+          active: false,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: ["config"],
+        },
       ],
       active: false,
-      sidebar: "market-data-sidebar",
+      sidebar: this.sidebar,
       ext: false,
       project: CONSTS.MARKET_PROJECT_NAME,
       areas: null,
@@ -128,14 +127,14 @@ export class SidebarComponent implements OnInit {
     {
       name: "Equities",
       route: "",
-      icon: "attach_money",
+      icon: "candlestick_chart",
       children: [
         {
           name: "Stocks",
           route: "market-data/equities/" + InternalEquityType.Stock,
-          icon: "",
+          icon: "keyboard_arrow_right",
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
@@ -144,9 +143,9 @@ export class SidebarComponent implements OnInit {
         {
           name: "Indexes",
           route: "market-data/equities/" + InternalEquityType.Index,
-          icon: "",
+          icon: "keyboard_arrow_right",
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
@@ -154,7 +153,7 @@ export class SidebarComponent implements OnInit {
         },
       ],
       active: false,
-      sidebar: "market-data-sidebar",
+      sidebar: this.sidebar,
       ext: false,
       project: CONSTS.MARKET_PROJECT_NAME,
       areas: null,
@@ -165,7 +164,7 @@ export class SidebarComponent implements OnInit {
       icon: "visibility",
       children: [],
       active: false,
-      sidebar: "market-data-sidebar",
+      sidebar: this.sidebar,
       ext: false,
       project: CONSTS.MARKET_PROJECT_NAME,
       areas: null,
@@ -175,14 +174,14 @@ export class SidebarComponent implements OnInit {
     {
       name: "Forex",
       route: "",
-      icon: "attach_money",
+      icon: "currency_exchange",
       children: [
         {
           name: "Spots",
           route: "market-data/forex/" + InternalForexType.Spot,
-          icon: "",
+          icon: "keyboard_arrow_right",
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
@@ -191,9 +190,9 @@ export class SidebarComponent implements OnInit {
         {
           name: "BAM MAD Fixings",
           route: "market-data/forex/" + InternalForexType.BAMFixing,
-          icon: "",
+          icon: "keyboard_arrow_right",
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
@@ -202,9 +201,9 @@ export class SidebarComponent implements OnInit {
         {
           name: "Forwards",
           route: "market-data/forex/" + InternalForexType.Forward,
-          icon: "",
+          icon: "keyboard_arrow_right",
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
@@ -212,7 +211,7 @@ export class SidebarComponent implements OnInit {
         },
       ],
       active: false,
-      sidebar: "market-data-sidebar",
+      sidebar: this.sidebar,
       ext: false,
       project: CONSTS.MARKET_PROJECT_NAME,
       areas: null,
@@ -220,18 +219,18 @@ export class SidebarComponent implements OnInit {
     {
       name: "Bonds",
       route: "market-data/bond",
-      icon: "attach_money",
+      icon: "account_balance_wallet",
       children: [],
       active: false,
-      sidebar: "market-data-sidebar",
+      sidebar: this.sidebar,
       ext: false,
       project: CONSTS.MARKET_PROJECT_NAME,
       areas: null,
     },
     {
       name: "Configuration",
-      route: "market-data",
-      icon: "build",
+      route: "",
+      icon: "settings",
       children: [
         {
           name: "Jobs management",
@@ -239,7 +238,7 @@ export class SidebarComponent implements OnInit {
           icon: "schedule",
           children: [],
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: ["config"],
@@ -247,10 +246,10 @@ export class SidebarComponent implements OnInit {
         {
           name: "Field mapping",
           route: "market-data/dss-fields",
-          icon: "list",
+          icon: "list_alt",
           children: [],
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: ["config"],
@@ -261,7 +260,7 @@ export class SidebarComponent implements OnInit {
           icon: "cloud_download",
           children: [],
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: ["config"],
@@ -269,10 +268,10 @@ export class SidebarComponent implements OnInit {
         {
           name: "Label configuration",
           route: "market-data/label-config",
-          icon: "cloud_download",
+          icon: "label",
           children: [],
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: ["config"],
@@ -280,10 +279,10 @@ export class SidebarComponent implements OnInit {
         {
           name: "Import curves",
           route: "market-data/import-curve",
-          icon: "cloud_download",
+          icon: "upload_file",
           children: [],
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: ["config"],
@@ -291,100 +290,122 @@ export class SidebarComponent implements OnInit {
         {
           name: "Import data",
           route: "market-data/import-data",
-          icon: "cloud_download",
+          icon: "drive_folder_upload",
           children: [],
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: ["config"],
+        },
+        {
+          name: "Pricing History",
+          route: "market-data/configuration/pricing-history",
+          icon: "history",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: ["config"],
+        },
+        {
+          name: "Configuration Heure",
+          route: "market-data/configuration-heure",
+          icon: "access_time",
+          children: [],
+          active: true,
+          sidebar: this.sidebar,
+          ext: false,
+          project: CONSTS.MARKET_PROJECT_NAME,
+          areas: ["config"],
+        },
+        {
+          name: "RIC Configuration",
+          route: "",
+          icon: "tune",
+          children: [
+            {
+              name: "Bonds",
+              route: "market-data/config-ric/bonds",
+              icon: "keyboard_arrow_right",
+              children: [],
+              active: true,
+              sidebar: this.sidebar,
+              ext: false,
+              project: CONSTS.MARKET_PROJECT_NAME,
+              areas: ["config"],
+            },
+            {
+              name: "Curves",
+              route: "market-data/config-ric/curves",
+              icon: "keyboard_arrow_right",
+              children: [],
+              active: true,
+              sidebar: this.sidebar,
+              ext: false,
+              project: CONSTS.MARKET_PROJECT_NAME,
+              areas: ["config"],
+            },
+            {
+              name: "Fixings",
+              route: "market-data/config-ric/fixings",
+              icon: "keyboard_arrow_right",
+              children: [],
+              active: true,
+              sidebar: this.sidebar,
+              ext: false,
+              project: CONSTS.MARKET_PROJECT_NAME,
+              areas: ["config"],
+            },
+            {
+              name: "Forexes",
+              route: "market-data/config-ric/forexes",
+              icon: "keyboard_arrow_right",
+              children: [],
+              active: true,
+              sidebar: this.sidebar,
+              ext: false,
+              project: CONSTS.MARKET_PROJECT_NAME,
+              areas: ["config"],
+            },
+            {
+              name: "Equities",
+              route: "market-data/config-ric/equities",
+              icon: "keyboard_arrow_right",
+              children: [],
+              active: true,
+              sidebar: this.sidebar,
+              ext: false,
+              project: CONSTS.MARKET_PROJECT_NAME,
+              areas: ["config"],
+            },
+          ],
+          active: true,
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: ["config"],
         },
       ],
       active: false,
-      sidebar: "market-data-sidebar",
+      sidebar: this.sidebar,
       ext: false,
       project: CONSTS.MARKET_PROJECT_NAME,
       areas: ["config"],
     },
     {
-      name: "Configuration rics",
+      name: "Reference Data",
       route: "",
-      icon: "build",
-      children: [
-        {
-          name: "Bonds",
-          route: "market-data/config-ric/bonds",
-          icon: "",
-          children: [],
-          active: true,
-          sidebar: "market-data-sidebar",
-          ext: false,
-          project: CONSTS.MARKET_PROJECT_NAME,
-          areas: ["config"],
-        },
-        {
-          name: "Curves",
-          route: "market-data/config-ric/curves",
-          icon: "",
-          children: [],
-          active: true,
-          sidebar: "market-data-sidebar",
-          ext: false,
-          project: CONSTS.MARKET_PROJECT_NAME,
-          areas: ["config"],
-        },
-        {
-          name: "Fixings",
-          route: "market-data/config-ric/fixings",
-          icon: "",
-          children: [],
-          active: true,
-          sidebar: "market-data-sidebar",
-          ext: false,
-          project: CONSTS.MARKET_PROJECT_NAME,
-          areas: ["config"],
-        },
-        {
-          name: "Forexes",
-          route: "market-data/config-ric/forexes",
-          icon: "",
-          children: [],
-          active: true,
-          sidebar: "market-data-sidebar",
-          ext: false,
-          project: CONSTS.MARKET_PROJECT_NAME,
-          areas: ["config"],
-        },
-        {
-          name: "Equities",
-          route: "market-data/config-ric/equities",
-          icon: "",
-          children: [],
-          active: true,
-          sidebar: "market-data-sidebar",
-          ext: false,
-          project: CONSTS.MARKET_PROJECT_NAME,
-          areas: ["config"],
-        },
-      ],
-      active: false,
-      sidebar: "market-data-sidebar",
-      ext: false,
-      project: CONSTS.MARKET_PROJECT_NAME,
-      areas: ["config"],
-    },
-    {
-      name: "Common",
-      route: "",
-      icon: "build",
+      icon: "dataset",
       children: [
         {
           name: "Issuers",
           route: "market-data/basic/" + BasicTypes.Issuer,
-          icon: "",
+          icon: "keyboard_arrow_right",
           children: [],
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
@@ -392,10 +413,10 @@ export class SidebarComponent implements OnInit {
         {
           name: "Countries",
           route: "market-data/basic/" + BasicTypes.Country,
-          icon: "",
+          icon: "keyboard_arrow_right",
           children: [],
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
@@ -403,10 +424,10 @@ export class SidebarComponent implements OnInit {
         {
           name: "Currencies",
           route: "market-data/basic/" + BasicTypes.Currency,
-          icon: "",
+          icon: "keyboard_arrow_right",
           children: [],
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
@@ -414,10 +435,10 @@ export class SidebarComponent implements OnInit {
         {
           name: "Index Descriptions",
           route: "market-data/basic/" + BasicTypes.IndexDescription,
-          icon: "",
+          icon: "keyboard_arrow_right",
           children: [],
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
@@ -425,17 +446,17 @@ export class SidebarComponent implements OnInit {
         {
           name: "Tenor Descriptions",
           route: "market-data/basic/" + BasicTypes.TenorDescription,
-          icon: "",
+          icon: "keyboard_arrow_right",
           children: [],
           active: true,
-          sidebar: "market-data-sidebar",
+          sidebar: this.sidebar,
           ext: false,
           project: CONSTS.MARKET_PROJECT_NAME,
           areas: null,
         },
       ],
       active: false,
-      sidebar: "market-data-sidebar",
+      sidebar: this.sidebar,
       ext: false,
       project: CONSTS.MARKET_PROJECT_NAME,
       areas: null,
@@ -443,13 +464,61 @@ export class SidebarComponent implements OnInit {
     {
       name: "FAQ",
       route: "market-data/help",
-      icon: "help",
+      icon: "help_outline",
       children: [],
       active: false,
-      sidebar: "market-data-sidebar",
+      sidebar: this.sidebar,
       ext: false,
       project: CONSTS.MARKET_PROJECT_NAME,
       areas: null,
     },
   ];
+
+  constructor(
+    private claimVerifier: ClaimVerifier,
+    private authService: AuthenticationService
+  ) {}
+
+  ngOnInit(): void {
+    this.authService.currentUser.subscribe(
+      (user) => {
+        if (user != null) {
+          this.verifyMenus(user.claims);
+        }
+      },
+      () => {
+        this.errorMessage = "Error Loading Claims !";
+      }
+    );
+  }
+
+  verifyMenus(claims): void {
+    this.TREE_DATA.forEach((menu) => {
+      menu.active = this.claimVerifier.VerifiyWithArea(
+        menu.project,
+        menu.areas,
+        claims
+      );
+
+      if (menu.children && menu.children.length > 0) {
+        menu.children.forEach((child) => {
+          child.active = this.claimVerifier.VerifiyWithArea(
+            child.project,
+            child.areas,
+            claims
+          );
+
+          if (child.children && child.children.length > 0) {
+            child.children.forEach((subChild) => {
+              subChild.active = this.claimVerifier.VerifiyWithArea(
+                subChild.project,
+                subChild.areas,
+                claims
+              );
+            });
+          }
+        });
+      }
+    });
+  }
 }

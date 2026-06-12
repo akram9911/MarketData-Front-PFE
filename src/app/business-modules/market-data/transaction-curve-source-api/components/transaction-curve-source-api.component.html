@@ -1,92 +1,205 @@
-<div>
+<div class="config-page">
   <mat-progress-bar
     mode="indeterminate"
     *ngIf="isLoadingResults"
     color="primary"
+    class="top-progress"
   ></mat-progress-bar>
-  <mat-toolbar class="head-banner-controls">
-    <h3>{{ title }}</h3>
-    <span class="spacer"></span>
-  </mat-toolbar>
-  <div class="head-banner"></div>
 
-  <div class="actions-banner">
-    <button mat-fab class="add-button" matTooltip="Export">
-      <mat-icon>cloud_download</mat-icon>
-    </button>
-    &nbsp;
-    <button mat-fab class="add-button" matTooltip="Add" (click)="Add()">
-      <mat-icon>add</mat-icon>
-    </button>
-    &nbsp;
-  </div>
-  <div class="mat-elevation-z8 table-area">
-    <mat-table
-      mat-table
-      [dataSource]="listData"
-      class="ptf_table_hover"
-      matSort
-    >
-      <div class="ptf-loading-shade" *ngIf="isLoadingResults">
-        <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+  <section class="hero-card">
+    <div class="hero-card__content">
+      <div class="hero-card__text">
+        <div class="eyebrow-row">
+          <div class="eyebrow">
+            <mat-icon>hub</mat-icon>
+            Transaction Curve Source API
+          </div>
+        </div>
+
+        <h1 class="page-title">
+          {{ title }}
+          <span class="title-badge">Admin</span>
+        </h1>
+
+        <div class="title-accent"></div>
+
+        <p class="page-subtitle">
+          Manage transaction curve source types, mapped source APIs, and
+          configuration records in a structured premium interface.
+        </p>
       </div>
 
-      <ng-container matColumnDef="Type">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Type
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          {{ element.Type }}
-        </mat-cell>
-      </ng-container>
+      <div class="hero-card__stats">
+        <div class="stat-chip">
+          <span class="stat-chip__label">Records</span>
+          <span class="stat-chip__value">{{ length || 0 }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <ng-container matColumnDef="SourceApi">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>
-          Source Api
-        </mat-header-cell>
-        <mat-cell mat-cell *matCellDef="let element">
-          <i>{{ element.SourceApi }}</i>
-        </mat-cell>
-      </ng-container>
+  <section class="toolbar-card">
+    <div class="toolbar-card__left">
+      <div class="toolbar-info">
+        <mat-icon>view_list</mat-icon>
+        <span>Paginated source API list</span>
+      </div>
+    </div>
 
-      <ng-container matColumnDef="Operations">
-        <mat-header-cell *matHeaderCellDef>Operations</mat-header-cell>
-        <mat-cell *matCellDef="let element">
-          <button matTooltip="Edit" (click)="Edit(element)" mat-icon-button>
-            <mat-icon>edit</mat-icon>
-          </button>
-          <button matTooltip="Edit" (click)="Audit(element)" mat-icon-button>
-            <mat-icon>history</mat-icon>
-          </button>
-          <button matTooltip="Delete" (click)="Delete(element)" mat-icon-button>
-            <mat-icon>delete</mat-icon>
-          </button>
-        </mat-cell>
-      </ng-container>
+    <div class="toolbar-card__right">
+      <button mat-stroked-button type="button" class="btn-secondary" matTooltip="Export">
+        <mat-icon>cloud_download</mat-icon>
+        Export
+      </button>
 
-      <mat-header-row
-        *matHeaderRowDef="displayedColumns; sticky: true"
-      ></mat-header-row>
-
-      <mat-row
-        *matRowDef="let row; columns: displayedColumns"
-        class="hover-element-row"
+      <button
+        mat-raised-button
+        type="button"
+        class="btn-primary"
+        matTooltip="Add"
+        (click)="Add()"
       >
-      </mat-row>
-    </mat-table>
+        <mat-icon>add</mat-icon>
+        Add
+      </button>
+    </div>
+  </section>
+
+  <section class="table-card">
+    <div class="table-card__header">
+      <div>
+        <h2 class="table-card__title">Source API List</h2>
+        <p class="table-card__subtitle">
+          Review transaction curve types, linked source APIs, and available actions.
+        </p>
+      </div>
+
+      <div class="table-card__meta">
+        <span class="meta-chip">
+          <mat-icon>table_rows</mat-icon>
+          {{ length || 0 }} items
+        </span>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <mat-table
+        [dataSource]="listData"
+        class="config-table ptf_table_hover"
+        matSort
+      >
+        <div class="ptf-loading-shade" *ngIf="isLoadingResults">
+          <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+        </div>
+
+        <ng-container matColumnDef="Type">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Type
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <span class="type-badge type-badge--green">
+              {{ element?.Type || "-" }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="SourceApi">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            Source Api
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <span class="source-badge">{{ element?.SourceApi || "-" }}</span>
+          </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="Operations">
+          <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <div class="desktop-operations">
+              <button
+                mat-icon-button
+                matTooltip="Edit"
+                class="action-btn"
+                (click)="Edit(element)"
+              >
+                <mat-icon>edit</mat-icon>
+              </button>
+
+              <button
+                mat-icon-button
+                matTooltip="Audit"
+                class="action-btn"
+                (click)="Audit(element)"
+              >
+                <mat-icon>history</mat-icon>
+              </button>
+
+              <button
+                mat-icon-button
+                matTooltip="Delete"
+                class="action-btn action-btn--danger"
+                (click)="Delete(element)"
+              >
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </div>
+
+            <button
+              mat-icon-button
+              id="responsive-operations"
+              [matMenuTriggerFor]="opmenu"
+              matTooltip="Actions"
+              class="action-btn"
+            >
+              <mat-icon>more_vert</mat-icon>
+            </button>
+
+            <mat-menu #opmenu="matMenu">
+              <button mat-menu-item (click)="Edit(element)">
+                <mat-icon>edit</mat-icon>
+                <span>Edit</span>
+              </button>
+              <button mat-menu-item (click)="Audit(element)">
+                <mat-icon>history</mat-icon>
+                <span>Audit</span>
+              </button>
+              <button mat-menu-item (click)="Delete(element)">
+                <mat-icon>delete_outline</mat-icon>
+                <span>Delete</span>
+              </button>
+            </mat-menu>
+          </mat-cell>
+        </ng-container>
+
+        <mat-header-row
+          *matHeaderRowDef="displayedColumns; sticky: true"
+        ></mat-header-row>
+
+        <mat-row
+          *matRowDef="let row; columns: displayedColumns"
+          class="hover-element-row"
+        ></mat-row>
+      </mat-table>
+    </div>
+
     <ng-container *ngIf="isEmptyResults">
-      <div class="no-data-info">
-        <br />
-        <mat-icon>info</mat-icon>
-        <h5>No records</h5>
+      <div class="no-data-state">
+        <div class="no-data-state__icon-wrap">
+          <mat-icon>info</mat-icon>
+        </div>
+        <h3>No records found</h3>
+        <p>No transaction curve source API is available yet.</p>
       </div>
     </ng-container>
-    <mat-paginator
-      [length]="length"
-      [pageSize]="pageSize"
-      [pageSizeOptions]="pageSizeOptions"
-      (page)="pageEvent = getPagedList($event)"
-      showFirstLastButtons
-    ></mat-paginator>
-  </div>
+
+    <div class="paginator-wrap">
+      <mat-paginator
+        [length]="length"
+        [pageSize]="pageSize"
+        [pageSizeOptions]="pageSizeOptions"
+        (page)="pageEvent = getPagedList($event)"
+        showFirstLastButtons
+      ></mat-paginator>
+    </div>
+  </section>
 </div>

@@ -1,156 +1,211 @@
 @import "../../../../../variables.scss";
 
-mat-expansion-panel {
-  background-color: transparent;
-  box-shadow: none !important;
-  font-size: 13px;
-  font-weight: 400;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
-  border-radius: none !important;
-}
+/* ================================
+   SIDEBAR ROOT
+================================ */
 
-mat-expansion-panel:disabled {
-  color: grey !important;
-}
-
-.nav-node {
-  color: white;
-  font-size: 13px;
-  font-weight: 400;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
-  cursor: pointer;
-}
-
-.level-0{
-  background-color: #333f48;
-}
-.level-1{
-  background-color: #43535f;
-}
-.level-2{
-  background-color: #546776;
-}
-.level-3{
-  background-color: #647b8d;
-}
-
-.nav-node:hover {
-  background-color: whitesmoke;
-  color: #333f48;
-}
-
-.nav-tree {
-  background-color: #333f48;
-}
-
-.nav-node-title {
-  margin: auto 10px;
-}
-
-.active {
-  background-color: whitesmoke;
-  color: black !important;
-}
-.node-header.active {
-  color: black !important;
-}
-.node-header-disabled {
-  color: grey !important;
-  cursor: not-allowed;
-  pointer-events: none;
-  font-size: 13px;
-  font-weight: 400;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
-  .nav-node-title,
-  .nav-node-icon {
-    color: grey !important;
-  }
-}
-
-.node-header {
-  color: white;
-  font-size: 13px;
-  font-weight: 400;
+:host {
+  display: block;
+  height: 100%;
+  background: linear-gradient(180deg, #173528 0%, #20553a 100%);
+  color: #ffffff;
+  overflow: hidden !important;
   font-family: Roboto, "Helvetica Neue", sans-serif;
 }
-.mat-expansion-panel-header-title {
-  color: white;
-}
-::ng-deep {
-  mat-list-item.active:hover,
-  mat-list-item.active:focus {
-    background-color: whitesmoke !important;
-  }
-  /* TODO(mdc-migration): The following rule targets internal classes of list that may no longer apply for the MDC version. */
-  mat-list-item,
-  .mat-expansion-panel-header {
-    border-bottom: white 1px solid;
-    border-width: thin;
-    border-radius: 0px !important;
-  }
 
-  .mat-expansion-panel-header {
-    cursor: pointer;
-  }
-
-  .mat-expansion-panel:disabled {
-    color: grey !important;
-  }
-
-  .mat-expanded {
-    padding: 0px !important;
-  }
-
-  .mat-accordion .mat-expansion-panel:first-of-type {
-    border-top-right-radius: 0px !important;
-    border-top-left-radius: 0px !important;
-  }
-}
-
-::ng-deep .node-header > .mat-expansion-indicator:after {
-  color: white;
-}
-
-.fa {
-  margin-top: 5px !important;
-}
-.button-back {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  margin-bottom: 30px;
-  border-radius: 0px;
-  width: 100%;
-}
-
-.sidebar-footer {
-  position: absolute;
-  bottom: 15px;
-  width: 90%;
-  text-align: center;
-  font-size: smaller;
-  font-weight: 100;
-}
+/* ================================
+   SIDEBAR HEADER
+================================ */
 
 .back {
-  border-bottom: 2px white solid;
-  padding: 20px 0 1px 0;
-  margin-bottom: 25px;
+  height: 74px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  background: rgba(8, 28, 18, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  .back-button {
+    display: none !important;
+  }
+
+  .back-title {
+    color: #ffffff !important;
+    font-size: 21px;
+    font-family: "Montserrat", Roboto, sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    padding: 0 !important;
+  }
+}
+
+/* ================================
+   TREE
+================================ */
+
+.nav-tree {
+  height: auto;
+  min-height: calc(100% - 74px);
+  background: transparent !important;
+  padding: 12px 10px 18px;
+  overflow: visible !important;
+}
+
+/* ================================
+   MENU NODE
+================================ */
+
+.nav-node {
+  min-height: 43px;
+  height: 43px;
+  margin: 3px 0;
+  padding: 0 12px !important;
+
   display: flex;
   align-items: center;
 
-  .back-button {
-    font-size: 14px;
+  color: #cbd5df;
+  background: transparent;
 
-    position: absolute;
-    left: 8px;
-    display: none;
-  }
-  .back-title {
-    font-size: 25px;
-    font-family: 'Montserrat' , sans-serif;
-    font-weight: 300;
-    padding-left: 0 !important;
-    color: white !important;
-  }
+  font-size: 13px;
+  font-weight: 400;
+
+  cursor: pointer;
+  border-radius: 8px;
+  border-left: 3px solid transparent;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
+
+.nav-node > div {
+  width: 100%;
+  height: 43px;
+  display: flex !important;
+  align-items: center;
+}
+
+/* ================================
+   LEVELS
+================================ */
+
+.level-0 {
+  color: #f3f6f9;
+  font-weight: 500;
+}
+
+.level-1 {
+  padding-left: 24px !important;
+  color: #c2ccd6;
+}
+
+.level-2 {
+  padding-left: 40px !important;
+  color: #aeb9c4;
+}
+
+.level-3 {
+  padding-left: 56px !important;
+  color: #9ca8b4;
+}
+
+/* ================================
+   HOVER + ACTIVE
+================================ */
+
+.nav-node:hover {
+  background: rgba(134, 239, 172, 0.14);
+  color: #ffffff;
+}
+
+.nav-node.active {
+  background: #dff7e8 !important;
+  color: #173528 !important;
+  border-left-color: #56c27a;
+  font-weight: 600;
+}
+
+.nav-node.active .menu-title,
+.nav-node.active mat-icon,
+.nav-node.active .mat-icon-rtl-mirror {
+  color: #1f2933 !important;
+}
+
+/* ================================
+   TEXT
+================================ */
+
+.menu-title {
+  line-height: 43px;
+  margin-left: 6px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  letter-spacing: 0.1px;
+}
+
+/* ================================
+   ICONS
+================================ */
+
+button[mat-icon-button] {
+  color: inherit !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  line-height: 30px !important;
+  padding: 0 !important;
+}
+
+.mat-icon-rtl-mirror {
+  color: inherit !important;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+/* Bouton invisible pour les leaf nodes */
+::ng-deep .mat-tree-node button[disabled] {
+  visibility: hidden !important;
+  width: 18px !important;
+  min-width: 18px !important;
+}
+
+/* ================================
+   BADGES
+================================ */
+
+.badge {
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.badge-success {
+  background-color: #4f7cff;
+  color: #ffffff;
+}
+
+/* ================================
+   MATERIAL FIX
+================================ */
+
+::ng-deep .mat-tree {
+  background: transparent !important;
+}
+
+::ng-deep .mat-tree-node {
+  min-height: 43px !important;
+}
+
+::ng-deep .mat-ripple-element {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+

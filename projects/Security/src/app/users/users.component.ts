@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { User, ApplicationTypeMap } from "./models/user.model";
+import { User, ApplicationTypeMap, ApplicationType } from "./models/user.model";
 import { UserService } from "./services/user.service";
 import { Title } from "@angular/platform-browser";
 import { SidebarStateService } from "src/app/core/services/singelton/sidebar-state.service";
@@ -8,8 +8,8 @@ import { ClaimsManagementComponent } from "./dialogs/claims-management/claims-ma
 import { AddComponent } from "./dialogs/add/add.component";
 import { DeleteComponent } from "./dialogs/delete/delete.component";
 import { EditComponent } from "./dialogs/edit/edit.component";
-import { MatDialog as MatDialog } from "@angular/material/dialog";
-import { MatTableDataSource as MatTableDataSource } from "@angular/material/table";
+import { MatDialog } from "@angular/material/dialog";
+import { MatTableDataSource } from "@angular/material/table";
 
 @Component({
   selector: "app-users",
@@ -17,10 +17,10 @@ import { MatTableDataSource as MatTableDataSource } from "@angular/material/tabl
   styleUrls: ["./users.component.scss"],
 })
 export class UsersComponent implements OnInit {
-  // Data Table Props
-  listData: MatTableDataSource<User>;
+  listData: MatTableDataSource<User> = new MatTableDataSource<User>([]);
   isLoadingResults = true;
   isEmptyResults = false;
+
   displayedColumns: string[] = [
     "Id",
     "UserName",
@@ -32,8 +32,14 @@ export class UsersComponent implements OnInit {
   ];
 
   expanded = false;
-
   applicationTypesMap = ApplicationTypeMap;
+
+  totalUsers = 0;
+  activeUsers = 0;
+  inactiveUsers = 0;
+  platformWebUsers = 0;
+  apiUsers = 0;
+  addinUsers = 0;
 
   constructor(
     private _userService: UserService,
@@ -49,19 +55,49 @@ export class UsersComponent implements OnInit {
   }
 
   getAll() {
+    this.isLoadingResults = true;
+
     this._userService.GetAll().subscribe(
       (response) => {
-        this.isEmptyResults = false;
+        this.isEmptyResults = response.length === 0;
         this.listData = new MatTableDataSource(response);
+        this.calculateStats(response);
         this.isLoadingResults = false;
       },
       (err) => {
-        this.listData.data = [];
+        this.listData = new MatTableDataSource([]);
+        this.resetStats();
         this.isEmptyResults = true;
         this.isLoadingResults = false;
       }
     );
-    return event;
+  }
+
+  calculateStats(users: User[]) {
+    this.totalUsers = users.length;
+    this.activeUsers = users.filter((u) => u.Active === true).length;
+    this.inactiveUsers = users.filter((u) => u.Active === false).length;
+
+    this.platformWebUsers = users.filter(
+      (u) => u.ApplicationType === ApplicationType.PlatformWeb
+    ).length;
+
+    this.apiUsers = users.filter(
+      (u) => u.ApplicationType === ApplicationType.Api
+    ).length;
+
+    this.addinUsers = users.filter(
+      (u) => u.ApplicationType === ApplicationType.Addin
+    ).length;
+  }
+
+  resetStats() {
+    this.totalUsers = 0;
+    this.activeUsers = 0;
+    this.inactiveUsers = 0;
+    this.platformWebUsers = 0;
+    this.apiUsers = 0;
+    this.addinUsers = 0;
   }
 
   applyFilter(filterValue) {
@@ -70,9 +106,7 @@ export class UsersComponent implements OnInit {
 
   Addins(element: User) {
     const dialogRef = this.dialog.open(AddinsComponent, {
-      data: {
-        element,
-      },
+      data: { element },
       width: "70%",
       height: "80%",
     });
@@ -84,26 +118,9 @@ export class UsersComponent implements OnInit {
     });
   }
 
-  Audit(element: User) {
-    // const dialogRef = this.dialog.open(AuditComponent, {
-    //   data: {
-    //     element: element
-    //   },
-    //   width: "80%"
-    // });
-    // dialogRef.afterClosed().subscribe(result => {
-    //   if (result === 1) {
-    //     this.getPagedList(null);
-    //     this.showNotification("Tenor restored");
-    //   }
-    // });
-  }
-
   Edit(element: User) {
     const dialogRef = this.dialog.open(EditComponent, {
-      data: {
-        element,
-      },
+      data: { element },
       width: "70%",
       height: "80%",
     });
@@ -117,9 +134,7 @@ export class UsersComponent implements OnInit {
 
   Delete(element: User) {
     const dialogRef = this.dialog.open(DeleteComponent, {
-      data: {
-        element,
-      },
+      data: { element },
       width: "40%",
     });
 
@@ -144,9 +159,7 @@ export class UsersComponent implements OnInit {
 
   Claims(element: User) {
     const dialogRef = this.dialog.open(ClaimsManagementComponent, {
-      data: {
-        element,
-      },
+      data: { element },
       width: "70%",
       height: "80%",
     });
@@ -157,6 +170,4 @@ export class UsersComponent implements OnInit {
       }
     });
   }
-
-
 }

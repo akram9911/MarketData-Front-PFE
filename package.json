@@ -17,7 +17,7 @@
     "upgrade-version-minor": "npm version minor",
     "prepare": "husky install",
     "cdgktest": "ng serve --configuration=cdgkTest",
-    "local": "ng serve --configuration=cdglocaldev"
+    "local": "ng serve --configuration=cdglocaldev --proxy-config proxy.conf.json"
   },
   "private": true,
   "dependencies": {
@@ -42,7 +42,7 @@
     "@wiris/mathtype-tinymce4": "^7.20.0",
     "apexcharts": "^3.26.0",
     "bootstrap": "^5.3.3",
-    "file-saver": "^2.0.2",
+    "file-saver": "^2.0.5",
     "jquery": "^3.5.1",
     "lodash": "^4.17.15",
     "moment": "^2.24.0",
@@ -53,6 +53,7 @@
     "rxjs": "^6.5.3",
     "sweetalert2": "^11.6.13",
     "tslib": "^2.0.0",
+    "xlsx": "^0.18.5",
     "zone.js": "~0.13.3"
   },
   "devDependencies": {
@@ -63,7 +64,7 @@
     "@angular/language-service": "^16.2.12",
     "@compodoc/compodoc": "^1.1.10",
     "@fortawesome/fontawesome-free": "^5.10.2",
-    "@types/file-saver": "^2.0.1",
+    "@types/file-saver": "^2.0.7",
     "@types/html-to-text": "^1.4.31",
     "@types/jasmine": "~3.6.0",
     "@types/jasminewd2": "~2.0.3",

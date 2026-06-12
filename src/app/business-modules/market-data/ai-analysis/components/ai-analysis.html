@@ -1,0 +1,202 @@
+<div class="config-page">
+  
+
+  <section class="hero-card">
+    <div class="hero-card__content">
+      <div class="hero-card__text">
+        <div class="eyebrow">Artificial Intelligence</div>
+        <h1 class="page-title">
+          {{ title }}
+        </h1>
+        <div class="title-accent"></div>
+        <p class="page-subtitle">
+          Launch intelligent analysis on market datasets such as End Of Day,
+          Job History, Transaction Curve, and Senegal Yield.
+        </p>
+      </div>
+
+      <div class="hero-card__stats">
+        <div class="stat-chip">
+          
+          <span class="stat-chip__label">Status</span>
+<span class="stat-chip__value">
+  {{ result?.Success ? 'OK' : '-' }}
+</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="toolbar-card ai-toolbar-card">
+    <div class="toolbar-card__left toolbar-card__left--full">
+      <div class="filters-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Analysis Type</mat-label>
+          <mat-select
+            [value]="request.analysisType"
+            (selectionChange)="onAnalysisTypeChange($event.value)"
+          >
+            <mat-option *ngFor="let item of analysisTypes" [value]="item.value">
+              {{ item.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Date Start</mat-label>
+          <input
+            matInput
+            type="date"
+            [value]="request.dateStart"
+            (change)="onDateStartChange($event.target.value)"
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Date End</mat-label>
+          <input
+            matInput
+            type="date"
+            [value]="request.dateEnd"
+            (change)="onDateEndChange($event.target.value)"
+          />
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="question-field">
+        <mat-label>Question</mat-label>
+        <textarea
+          matInput
+          rows="5"
+          placeholder="Ex: Analyse les anomalies des prix de clôture"
+          [value]="request.question"
+          (input)="onQuestionChange($event.target.value)"
+        ></textarea>
+      </mat-form-field>
+    </div>
+
+    <div class="toolbar-card__right ai-toolbar-card__actions">
+      <button
+        mat-stroked-button
+        type="button"
+        class="btn-secondary"
+        (click)="Reset()"
+        [disabled]="isLoadingResults"
+      >
+        <mat-icon>restart_alt</mat-icon>
+        Reset
+      </button>
+
+      <button
+        mat-raised-button
+        type="button"
+        class="btn-primary"
+        (click)="Analyze()"
+        [disabled]="isLoadingResults"
+      >
+        <mat-icon>smart_toy</mat-icon>
+        Analyze
+      </button>
+    </div>
+  </section>
+
+  <section class="analysis-loading-card" *ngIf="isLoadingResults">
+    <mat-progress-spinner
+      mode="indeterminate"
+      diameter="52"
+      color="primary"
+    ></mat-progress-spinner>
+    <div class="analysis-loading-card__text">
+      <h3>AI analysis in progress</h3>
+      <p>We are generating your result. Please wait a few seconds.</p>
+    </div>
+  </section>
+
+  <section class="table-card" *ngIf="result">
+    <div class="table-card__header">
+      <div>
+        <h2 class="table-card__title">Analysis Result</h2>
+        <p class="table-card__subtitle">
+          Review metadata and AI-generated explanation.
+        </p>
+      </div>
+
+      <div class="table-card__header-actions">
+        <button
+          mat-stroked-button
+          type="button"
+          class="btn-secondary"
+          (click)="copyAnswer()"
+          [disabled]="!result?.Answer"
+        >
+          <mat-icon>content_copy</mat-icon>
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="result-meta-grid">
+      <div class="meta-box">
+        <span class="meta-box__label">Type</span>
+        <span class="meta-box__value">{{ result.AnalysisType || "-" }}</span>
+      </div>
+
+      <div class="meta-box">
+        <span class="meta-box__label">Date Start</span>
+        <span class="meta-box__value">{{ result.DateStart || "-" }}</span>
+      </div>
+
+      <div class="meta-box">
+        <span class="meta-box__label">Date End</span>
+        <span class="meta-box__value">{{ result.DateEnd || "-" }}</span>
+      </div>
+
+      <div class="meta-box">
+        <span class="meta-box__label">Rows Analyzed</span>
+        <span class="meta-box__value">{{ result.DataRowsAnalyzed || 0 }}</span>
+      </div>
+
+      <div class="meta-box">
+        <span class="meta-box__label">Status</span>
+        <span
+          class="status-badge"
+          [class.status-badge--active]="result.Success"
+        >
+          <mat-icon>{{ result.Success ? 'check_circle' : 'cancel' }}</mat-icon>
+          {{ result.Success ? "Success" : "Failed" }}
+        </span>
+      </div>
+    </div>
+
+    <div class="answer-card" *ngIf="result.Answer">
+      <div class="answer-card__header">
+        <h3>AI Answer</h3>
+      </div>
+      <div class="answer-card__content">
+        {{ result.Answer }}
+      </div>
+    </div>
+
+    <div class="error-panel" *ngIf="result.ErrorMessage">
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ result.ErrorMessage }}</span>
+    </div>
+  </section>
+
+  <section class="table-card" *ngIf="!result && !errorMessage && !isLoadingResults">
+    <div class="no-data-state">
+      <div class="no-data-state__icon-wrap">
+        <mat-icon>psychology</mat-icon>
+      </div>
+      <h3>No analysis launched yet</h3>
+      <p>Select a dataset, choose a period, and click Analyze.</p>
+    </div>
+  </section>
+
+  <section class="table-card" *ngIf="errorMessage && !isLoadingResults">
+    <div class="error-panel error-panel--large">
+      <mat-icon>error</mat-icon>
+      <span>{{ errorMessage }}</span>
+    </div>
+  </section>
+</div>

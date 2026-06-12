@@ -23,10 +23,11 @@ module.exports = {
         "prettier"
     ],
     "parser": "@typescript-eslint/parser",
-    "parserOptions": {
-        "project": "tsconfig.json",
-        "sourceType": "module"
-    },
+"parserOptions": {
+  "project": ["./tsconfig.json"],
+  "tsconfigRootDir": __dirname,
+  "sourceType": "module"
+},
     "plugins": [
         "eslint-plugin-import",
         "@angular-eslint/eslint-plugin",

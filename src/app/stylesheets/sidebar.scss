@@ -1,34 +1,73 @@
 @import "../../variables.scss";
 
-.mat-sidenav {
-  padding: 15px;
-  //width: 100%
-}
+/* ================================
+   SIDEBAR CONTAINER
+================================ */
 
-.mat-mdc-list-item.active {
+.app-sidebar-drawer {
+  width: 300px;
+  padding: 0 !important;
+  color: #ffffff !important;
+  background: linear-gradient(180deg, #173528 0%, #20553a 100%) !important;
+  overflow: hidden !important;
+  border-right: none !important;
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.04) inset;
   background: rgba(0, 0, 0, 0.04);
 }
 
-.mat-sidenav-content {
-  //padding: 5px 5px 0;
-  // padding: 0 0 30px 0 ;
-}
-
-.mat-sidenav {
-  width: 300px;
-  //background-color: $color-primary-light;
-  // background: rgb(101,141,27);
-  // background: linear-gradient(0deg, rgba(101,141,27,1) 0%, rgba(51,63,72,1) 34%);
-  color: #fff !important;
-  background-color: $color-primary-dark !important;
-}
-
+/* Container global sous la navbar */
 .mat-sidenav-container {
-  height: 93%;
-  display: flex;
-  flex: 1 1 auto;
+  height: calc(100vh - 58px);
+  width: 100%;
+  background: #eef2f5;
 }
+
+/* ================================
+   MAIN CONTENT
+================================ */
+
+.mat-sidenav-content {
+  height: calc(100vh - 58px);
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background: #eef2f5;
+
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(31, 41, 51, 0.35) transparent;
+}
+
+/* Scrollbar page principale Chrome / Edge / Safari */
+.mat-sidenav-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.mat-sidenav-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mat-sidenav-content::-webkit-scrollbar-thumb {
+  background: rgba(31, 41, 51, 0.28);
+  border-radius: 999px;
+  border: 2px solid #eef2f5;
+}
+
+.mat-sidenav-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(31, 41, 51, 0.45);
+}
+
+/* ================================
+   ICONS + VERSION
+================================ */
 
 mat-sidenav mat-icon {
   margin-right: 12px;
+}
+
+.version-number {
+  margin: 0;
+  padding: 14px 18px;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.55);
 }
